@@ -42,9 +42,9 @@ accepts IPv4 TCP/UDP filters with explicit `any`, host, or network endpoints.
 Command order may vary, but the three settings must use one capture name.
 
 ```text
-monitor capture LAB-CAP interface GigabitEthernet0/0/0 both
-monitor capture LAB-CAP match ipv4 protocol icmp any any
-monitor capture LAB-CAP buffer circular size 10
+monitor capture LAB_CAP interface GigabitEthernet0/0/0 both
+monitor capture LAB_CAP match ipv4 protocol icmp any any
+monitor capture LAB_CAP buffer circular size 10
 ```
 
 Cisco's [IOS XE 17 EPC guide](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/epc/configuration/xe-17/epc-xe-17-book/nm-packet-capture-xe.html)
@@ -52,6 +52,10 @@ documents the named capture interface, inline match and circular buffer
 commands. The model expresses the buffer size in MB for this XE syntax. The
 guide's interface and platform support notes still apply. This parser makes no
 hardware qualification claim.
+
+Cisco’s [Catalyst capture guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/mgmt/management-configuration-guide/embedded-packet-capture.html) limits a capture name to eight letters, digits or underscores. Rosetta warns about longer names or other characters in autonomous IOS XE plans. It can still read saved examples from other releases, including earlier failed trials.
+
+On a [Catalyst 8000V](iosxe-management.md#inactive-capture-points), a point named `LAB-CAP` was unavailable on both queries. Both reads found a second point named `ROSE2`. The port, direction and buffer size also differed between attempts, so this test cannot isolate the effect of the name.
 
 ## Catalyst SD-WAN inline filters
 

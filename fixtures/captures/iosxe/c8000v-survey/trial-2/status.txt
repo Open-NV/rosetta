@@ -1,0 +1,6 @@
+C8000V stage: package and mode survey first
+C8000V stage: survey querying version
+C8000V stage: survey querying summary
+C8000V stage: survey querying boot
+C8000V stage: survey boot timeout after 19 lines and 0 recognized labels
+Incomplete survey. Only the separate inactive point observations were saved.

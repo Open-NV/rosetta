@@ -1,0 +1,34 @@
+{
+  "platform": "iosxe",
+  "release": "17.18.5",
+  "image": "c8000v-universalk9_8G_serial.17.18.05.qcow2",
+  "image_sha512": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "source": "https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5",
+  "emulator": "QEMU x86_64 TCG, snapshot disk, isolated NICs",
+  "resources": {
+    "cpus": 1,
+    "container_memory_gib": 6,
+    "network": "none",
+    "host_mounts": false
+  },
+  "started_utc": "2026-12-30T21:10:50Z",
+  "last_stage_utc": "2026-12-30T21:36:41Z",
+  "runner_image_id": "sha256:b727560f370edc59c0f8d2cd49b0d93f657e10de6e407ddbc930dea3acda3c6e",
+  "runner_sha256": {
+    "lab/c8000v/Dockerfile": "b540710cdab09e1a634ab180f77e703db5551f8b1e631b408ed66def6bf07db4",
+    "lab/c8000v/run.sh": "9256624de19bdf9f5899c64995061b8b86bbd4d48b30045046ba2c666f682e5b",
+    "lab/c8000v/run-container.sh": "10c9e3d3c8ae2b5797653896c5ec459bd0451ba7f149192ccc810281ef9eded1",
+    "lab/c8000v/run-c8000v.exp": "f69a3c460a12714e0936471ce9624b6647dda2a52802a21ba45c60d07850210e",
+    "lab/c8000v/run-c8000v-eogre.exp": "db0b150bb067b627289a9920b441265f240ebf02f6e376ef1a2beee6ed15b36b",
+    "lab/c8000v/run-c8000v-handoff.exp": "a182ad16974a5085713a9adf684e89e1579cd9820d96c46fa1d696cddef9c15a",
+    "lab/c8000v/run-c8000v-survey.exp": "56ab4270e6af5ef8fd6b6ea947deba93a02c8745f6adbfd5c0325ca8021323e8"
+  },
+  "artifact_sha256": {
+    "lab-cap-setup.txt": "6353c7d5d05838508f5696aaa52e2096412289b248020a7ad961d62276085355",
+    "points.txt": "b2978ae74dde40ac207b7da06e40f0ef816f45c4336bde86ce965bf5473950fc",
+    "rose2-setup.txt": "bf88e28a5e078185db168710175e4fc043aa07682c197449ad4a7f68d6d148be",
+    "status.txt": "d41421a670a7068de3093bf723a4fea509874abb04b9d58b0d742196086275bf"
+  },
+  "outcome": "partial",
+  "scope": "Both temporary point checks finished before the filtered running-configuration query for the boot level timed out. LAB-CAP was unavailable. Both ROSE2 reads identified the incoming Ethernet port and host match. Its buffer appeared in both status views, but an unclassified parameter and an extra status label prevent a complete match. The setup files describe attempts. No packets were recorded. No package result or persistent configuration is claimed."
+}

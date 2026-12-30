@@ -4106,3 +4106,15 @@ iosxe-campus-clear-actions|802.1X and MAB
 iosxe-campus-dormant-voice|802.1X and MAB
 ios-campus-phone-range|Access VLAN
 iosxe-campus-phone-range|Access VLAN
+iosxe-license-boot-router-essentials|Licensing
+iosxe-license-boot-router-remove-essentials|Licensing
+iosxe-license-boot-switch-essentials|Licensing
+iosxe-license-boot-router-advantage|Licensing
+iosxe-license-boot-router-remove-advantage|Licensing
+iosxe-license-boot-switch-advantage|Licensing
+iosxe-license-boot-router-premier|Licensing
+iosxe-license-boot-router-remove-premier|Licensing
+iosxe-license-boot-switch-reset|Licensing
+iosxe-license-boot-reporting-off|Licensing
+iosxe-license-boot-reporting-cslu|Licensing
+iosxe-license-boot-reporting-smart|Licensing

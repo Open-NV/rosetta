@@ -1,0 +1,31 @@
+{
+  "platform": "iosxe",
+  "release": "17.18.5",
+  "image": "c8000v-universalk9_8G_serial.17.18.05.qcow2",
+  "image_sha512": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "source": "https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5",
+  "emulator": "QEMU x86_64 TCG, snapshot disk, isolated NICs",
+  "resources": {
+    "cpus": 1,
+    "container_memory_gib": 6,
+    "network": "none",
+    "host_mounts": false
+  },
+  "started_utc": "2026-12-30T20:40:43Z",
+  "last_stage_utc": "2026-12-30T21:09:11Z",
+  "runner_image_id": "sha256:9278281be049c92f61ceffe8922864e72b5b58a98e7ca2ad705e0726992799d5",
+  "runner_sha256": {
+    "lab/c8000v/Dockerfile": "b540710cdab09e1a634ab180f77e703db5551f8b1e631b408ed66def6bf07db4",
+    "lab/c8000v/run.sh": "64272a8acc60645c15b5aa5d402ce2e8abd044a67ba27a1281daa9557fc80667",
+    "lab/c8000v/run-container.sh": "10c9e3d3c8ae2b5797653896c5ec459bd0451ba7f149192ccc810281ef9eded1",
+    "lab/c8000v/run-c8000v.exp": "f69a3c460a12714e0936471ce9624b6647dda2a52802a21ba45c60d07850210e",
+    "lab/c8000v/run-c8000v-eogre.exp": "db0b150bb067b627289a9920b441265f240ebf02f6e376ef1a2beee6ed15b36b",
+    "lab/c8000v/run-c8000v-handoff.exp": "a182ad16974a5085713a9adf684e89e1579cd9820d96c46fa1d696cddef9c15a",
+    "lab/c8000v/run-c8000v-survey.exp": "86282eaf0ab069449e4211c66d01c0cdd51652ffcb959ad48e6a5fc7df776624"
+  },
+  "artifact_sha256": {
+    "status.txt": "40674965b2acc62363daff288b51e48a87b864cebb7c8ba5457f71d8dfca7590"
+  },
+  "outcome": "incomplete",
+  "scope": "The first group of version, license summary and boot configuration queries timed out before any complete report was saved. The failing query was not identified. Neither temporary capture point was configured. No license setting was changed."
+}

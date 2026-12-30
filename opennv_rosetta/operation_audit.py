@@ -1,5 +1,7 @@
 """Check ephemeral declarations offline. Never echo source text or execute an action."""
 
+import re
+
 from .capture_plan import parse_capture_plan, render_capture_plan
 from .change_marker import parse_change_marker, render_change_marker
 from .model import ConfigError
@@ -32,6 +34,14 @@ def audit_operation(kind: str, profile: str, native: str) -> dict:
             else "nxos-checkpoint-name-and-storage-review-required"
         ]
     model = parse(profile, native)
+    if (
+        kind == "capture-setup"
+        and profile == "iosxe"
+        and not re.fullmatch(r"[A-Za-z0-9_]{1,8}", model["capture"]["name"])
+    ):
+        # The switch guide constrains names. Keep other documented dialects
+        # readable and warn before assuming a command will create the point.
+        reviews.append("iosxe-capture-name-length-and-characters-review-required")
     replay = render(profile, model)
     if parse(profile, replay) != model:
         raise ConfigError("Unstable offline declaration")

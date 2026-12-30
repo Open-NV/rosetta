@@ -1,6 +1,6 @@
 # Standalone IOS XE management checks
 
-A single Catalyst 8000V running IOS XE 17.18.5 returned 18 of 21 management commands in the expected sections on two reads. The other three commands produced invalid input diagnostics. The separate packet capture check was inconclusive.
+A single Catalyst 8000V running IOS XE 17.18.5 returned 18 of 21 management commands in the expected sections on two reads. The other three commands produced invalid input diagnostics. The initial packet capture check was inconclusive. A [follow-up](#inactive-capture-points) confirmed some settings.
 
 | Feature | What the router returned | What remains open |
 |---|---|---|
@@ -12,6 +12,19 @@ A single Catalyst 8000V running IOS XE 17.18.5 returned 18 of 21 management comm
 | Telemetry | Subscription 101 retained its encoding, XPath, source, stream, interval and receiver. | Verify the sensor path and delivery to a running collector. |
 | gNMI | `gnxi`, `gnxi server` and `gnxi port 50000` each returned invalid input. | Check image and feature availability before retrying. The secure listener was not tried. |
 | Packet capture | The three setup commands and cleanup returned to EXEC. Neither parameter query matched the expected settings. | Determine how this release reports a capture point, then test direction, filters and cleanup with synthetic traffic. |
+
+## Inactive capture points
+
+On a second [survey run](../fixtures/captures/iosxe/c8000v-survey/trial-2/provenance.json), the router answered two queries about each temporary setup twice. We never started a capture. No packets were collected.
+
+| Setup | What the router reported | What we can conclude |
+|---|---|---|
+| [LAB-CAP](../fixtures/captures/iosxe/c8000v-survey/trial-2/lab-cap-setup.txt) | Both views reported the point as unavailable. | The setup commands returned to the prompt, but we could not verify any settings. |
+| [ROSE2](../fixtures/captures/iosxe/c8000v-survey/trial-2/rose2-setup.txt) | Both reads showed inbound traffic on GigabitEthernet2, the expected pair of IPv4 hosts and an inactive point with a 5 MB circular buffer. | A parameter on both reads and an extra setting on the second status check went unrecognized. The match is partial. |
+
+The [saved observations](../fixtures/captures/iosxe/c8000v-survey/trial-2/points.txt) show an empty result after each cleanup. The name, port, direction and buffer size all changed between setups. To test whether the hyphen matters, keep the other settings fixed and change only the name.
+
+A later query for the configured software level [timed out](../fixtures/captures/iosxe/c8000v-survey/trial-2/status.txt). We could not verify the active or next boot level. No license settings changed.
 
 ## Reuse the saved results
 

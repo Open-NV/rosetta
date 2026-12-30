@@ -7,7 +7,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
 | ios | [244](../fixtures/typed/ios.json) | [492](../fixtures/research/ios.json) | 483 | 0 | 155 |
-| iosxe | [280](../fixtures/typed/iosxe.json) | [673](../fixtures/research/iosxe.json) | 650 | 0 | 173 |
+| iosxe | [280](../fixtures/typed/iosxe.json) | [685](../fixtures/research/iosxe.json) | 662 | 0 | 173 |
 | iosxe_sdwan | [271](../fixtures/typed/iosxe_sdwan.json) | [264](../fixtures/research/iosxe_sdwan.json) | 254 | 0 | 97 |
 | nxos | [236](../fixtures/typed/nxos.json) | [441](../fixtures/research/nxos.json) | 414 | 0 | 148 |
 | iosxr | [185](../fixtures/typed/iosxr.json) | [524](../fixtures/research/iosxr.json) | 449 | 52 | 140 |
@@ -1189,6 +1189,18 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-campus-clear-actions | security-dot1x | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst4500/XE3-11-0E/command/reference/xe-311-cmd.pdf#page=64) |
 | iosxe-campus-dormant-voice | security-dot1x | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/sec/b_1715_sec_9300_cg/configuring_ieee_802_1x_port_based_authentication.html) |
 | iosxe-campus-phone-range | catalyst-voice | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/layer_2_3_commands.pdf#page=174) |
+| iosxe-license-boot-router-essentials | licensing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/C8000V/configure-licenses-throughput-c8000v.html) |
+| iosxe-license-boot-router-remove-essentials | licensing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/C8000V/configure-licenses-throughput-c8000v.html) |
+| iosxe-license-boot-switch-essentials | licensing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/system_management_commands.pdf#page=55) |
+| iosxe-license-boot-router-advantage | licensing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/C8000V/configure-licenses-throughput-c8000v.html) |
+| iosxe-license-boot-router-remove-advantage | licensing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/C8000V/configure-licenses-throughput-c8000v.html) |
+| iosxe-license-boot-switch-advantage | licensing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/system_management_commands.pdf#page=55) |
+| iosxe-license-boot-router-premier | licensing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/C8000V/configure-licenses-throughput-c8000v.html) |
+| iosxe-license-boot-router-remove-premier | licensing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/C8000V/configure-licenses-throughput-c8000v.html) |
+| iosxe-license-boot-switch-reset | licensing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/system_management_commands.pdf#page=55) |
+| iosxe-license-boot-reporting-off | licensing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/C8000V/configure-licenses-throughput-c8000v.html) |
+| iosxe-license-boot-reporting-cslu | licensing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/C8000V/configure-licenses-throughput-c8000v.html) |
+| iosxe-license-boot-reporting-smart | licensing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/C8000V/configure-licenses-throughput-c8000v.html) |
 
 ## iosxe_sdwan
 

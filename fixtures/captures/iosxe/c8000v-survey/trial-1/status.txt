@@ -1,0 +1,4 @@
+C8000V stage: survey settled after 95 console lines
+C8000V stage: confirmed confirm EXEC after settling
+C8000V stage: package and mode survey first
+C8000V stage: survey query timeout

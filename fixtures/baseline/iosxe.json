@@ -15521,6 +15521,221 @@
       }
     }
   },
+  "iosxe-license-boot-reporting-cslu": {
+    "native_sha256": "099a36694b76ddccc12b96746a714ee4ce0716a398bf4408f300dd63f1b4dc79",
+    "statements": 2,
+    "syntax_sha256": "10291a4780a9d8186531b76bbf3b91bc3457563c09cdedfb4eb7efa768c1a6b6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-licensing": {
+          "boot": {
+            "action": "select",
+            "addon": "dna-essentials",
+            "network": "network-essentials"
+          },
+          "control": "boot-level",
+          "profile": "iosxe",
+          "transport": "cslu"
+        }
+      }
+    }
+  },
+  "iosxe-license-boot-reporting-off": {
+    "native_sha256": "60127cd542986d5614e3e262ccf0bf10184b6a24ccc18cbf9b7f34c8d717ff48",
+    "statements": 2,
+    "syntax_sha256": "604a73c0ad8c0a5417167d654b221b67ea3be1fef635084f7c9530d5834e8699",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-licensing": {
+          "boot": {
+            "action": "select",
+            "addon": "dna-advantage",
+            "network": "network-advantage"
+          },
+          "control": "boot-level",
+          "profile": "iosxe",
+          "transport": "off"
+        }
+      }
+    }
+  },
+  "iosxe-license-boot-reporting-smart": {
+    "native_sha256": "1cc05d1e767791ced21e1b6b33a0b64aa478a28d785ae70e4451e2fb11ce9b8b",
+    "statements": 2,
+    "syntax_sha256": "bb8fd67b3dced66ba1c17fd85b9aae216bf9c979a9b0cea3e9656bb60b7e43de",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-licensing": {
+          "boot": {
+            "action": "select",
+            "addon": "dna-premier",
+            "network": "network-premier"
+          },
+          "control": "boot-level",
+          "profile": "iosxe",
+          "transport": "smart"
+        }
+      }
+    }
+  },
+  "iosxe-license-boot-router-advantage": {
+    "native_sha256": "f593624b702fc5ce3685979d22497e138859dd0a24e1f8a5b0e2bd5fec3664e5",
+    "statements": 1,
+    "syntax_sha256": "a0ab0fbe0ff9905eb4f4756b970ab43aa7c70957e9a94cda887b4b092adc84e2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-licensing": {
+          "boot": {
+            "action": "select",
+            "addon": "dna-advantage",
+            "network": "network-advantage"
+          },
+          "control": "boot-level",
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-license-boot-router-essentials": {
+    "native_sha256": "f5595f562ddd21022dde66e534da9ae978bf82b7424de9d482bb2cb02f014515",
+    "statements": 1,
+    "syntax_sha256": "06cb528d5e860313d18697f8060f9a54208f8fcd35213264f62c9daa1615dc2a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-licensing": {
+          "boot": {
+            "action": "select",
+            "addon": "dna-essentials",
+            "network": "network-essentials"
+          },
+          "control": "boot-level",
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-license-boot-router-premier": {
+    "native_sha256": "e7f963d00935c0bb17594063f19526714e83fe3e4d9cc81ddccb150117c969d9",
+    "statements": 1,
+    "syntax_sha256": "90135fc746e7ba7bc7eba70090b3d0b7956aa1d127991ee33071ecaaa0c00696",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-licensing": {
+          "boot": {
+            "action": "select",
+            "addon": "dna-premier",
+            "network": "network-premier"
+          },
+          "control": "boot-level",
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-license-boot-router-remove-advantage": {
+    "native_sha256": "1676e6f6709604fddc97fa75c6852216cc539146ac21f0b17054d2dd51eccb2c",
+    "statements": 1,
+    "syntax_sha256": "df8f90ac65d6387a5d23ca9c49e7205f91f3902e6701780a081c8b0af2b90f9a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-licensing": {
+          "boot": {
+            "action": "remove",
+            "addon": "dna-advantage",
+            "network": "network-advantage"
+          },
+          "control": "boot-level",
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-license-boot-router-remove-essentials": {
+    "native_sha256": "d2d26dc119b2142c4531d317e30812dd89f8ffbfeaba7a18254d342ada5b93f7",
+    "statements": 1,
+    "syntax_sha256": "dde4e800f94d963a08744d6bee1db1c2018081b2af65feee56e52b1cf25d2d78",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-licensing": {
+          "boot": {
+            "action": "remove",
+            "addon": "dna-essentials",
+            "network": "network-essentials"
+          },
+          "control": "boot-level",
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-license-boot-router-remove-premier": {
+    "native_sha256": "c4c43b199eb9b681de98b88fd83bfd405ed0de0e64777e26bca57d165c1bbe92",
+    "statements": 1,
+    "syntax_sha256": "b16011ea5478e2e12afab0c5d16b7be742c9f5f495ab9e288a10e861de20ae1f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-licensing": {
+          "boot": {
+            "action": "remove",
+            "addon": "dna-premier",
+            "network": "network-premier"
+          },
+          "control": "boot-level",
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-license-boot-switch-advantage": {
+    "native_sha256": "8242f91fe2c5e6c8e0fbef023ad3884ddad40a8fc46ffb9a742608836d582ecd",
+    "statements": 1,
+    "syntax_sha256": "ee287e56facbe9c4407dbb3ecc4eeb0e714dd8f92dbcefdd317791f4ef1515a8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-licensing": {
+          "boot": {
+            "action": "select",
+            "network": "network-advantage"
+          },
+          "control": "boot-level",
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-license-boot-switch-essentials": {
+    "native_sha256": "2c99f6d867bd4babff06f919182a8c902580d0e4fbccb37b59c583b4d31c9d0a",
+    "statements": 1,
+    "syntax_sha256": "fe4f44a50062e218d180c717e078b8770df57a5c94df37689783f7286f03d835",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-licensing": {
+          "boot": {
+            "action": "select",
+            "network": "network-essentials"
+          },
+          "control": "boot-level",
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-license-boot-switch-reset": {
+    "native_sha256": "c54ab33c83ea5a5727eda5a42959fa97a430924560b5d33d1fb2a0d0d47259a5",
+    "statements": 1,
+    "syntax_sha256": "19bae596b865c0490cf4986e81314510492c84feb578118bf2a3780324ca63ad",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-licensing": {
+          "boot": {
+            "action": "reset"
+          },
+          "control": "boot-level",
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
   "iosxe-link-state-implicit": {
     "native_sha256": "41d94aeb0cbadc99ca16f8a193e02c9692efa17e2726a9de9b3478babbe3bbcd",
     "statements": 2,

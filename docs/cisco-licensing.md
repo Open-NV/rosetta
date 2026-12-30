@@ -2,7 +2,7 @@
 
 `opennv_rosetta.cisco_licensing` models a small set of declarative licensing
 configuration statements. Each candidate is bound to one Cisco CLI profile and
-contains one control. The parser rejects credentials, registration actions,
+can specify one boot request and one reporting transport where supported. The parser rejects credentials, registration actions,
 usage-report actions, unknown licensing statements, duplicate controls and
 statements nested under another configuration scope.
 
@@ -11,6 +11,7 @@ statements nested under another configuration scope.
 | Profile | Control | Accepted values |
 | --- | --- | --- |
 | IOS | `license boot level` | `ipbase`, `ipservices`, `lanbase`, with optional stack member 1 through 9 |
+| IOS XE | `license boot level` | [Router and switch tier selection](#ios-xe-boot-requests) |
 | IOS XE | `license smart transport` | `automatic`, `callhome`, `cslu`, `off`, `smart` |
 | IOS XE Catalyst SD-WAN cEdge | `license smart transport` | `cslu`, `off`, `smart` |
 | NX-OS | `license smart transport` | `callhome`, `cslu`, `off`, `smart` |
@@ -44,8 +45,28 @@ A transport candidate has the shape
 {"profile": "iosxe", "control": "smart-transport", "transport": "off"}
 ```
 
-The `switch` leaf is optional. All other controls have a single required value.
+The IOS `switch` leaf is optional. IOS XE keeps a structured `boot` request and optionally a reporting transport.
 Rendering verifies that the requested profile matches the candidate.
+
+## IOS XE boot requests
+
+On an autonomous IOS XE device, a boot request and a reporting transport can appear in either order. Rosetta writes the boot request first. The settings describe a future selection and how the device reports usage. An operator still needs to confirm which software is running now.
+
+| Documented target | Supported request | Removal |
+|---|---|---|
+| [Catalyst 8000V](https://www.cisco.com/c/en/us/td/docs/routers/C8000V/configure-licenses-throughput-c8000v.html) | Match the Network and DNA tiers. Both are required. The tiers are Essentials, Advantage and Premier. | The documented `no` form names the pair. Check the release and fallback on the intended device. |
+| [Catalyst 9300 with IOS XE 17.15](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/system_management_commands.pdf#page=55) | Choose Network Essentials or Advantage, with an optional matching DNA add-on. | The bare `no license boot level` clears the selection. |
+
+For example, this input requests Advantage and separately selects the Cisco Smart License Utility reporting transport.
+
+```text
+license boot level network-advantage addon dna-advantage
+license smart transport cslu
+```
+
+The [offline examples](../fixtures/research/iosxe.json) keep the requested boot action, network tier, optional add-on and transport in separate fields. A missing add-on does not mean that a router can use the switch form. The `iosxe` profile alone cannot distinguish these devices. The checker therefore requires a model and entitlement review for every boot request. Cisco documents a reload before a changed level takes effect.
+
+Use the current and next boot columns reported by the device to check actual software state. A configured request, a reported package and permission to use a feature are separate facts. The examples do not change a license, configure a managed SD-WAN device or initiate a restart.
 
 ## Scope and review
 
@@ -60,7 +81,7 @@ Reporting and acknowledgement transfer may require separate manual work. The
 other modes require their matching licensing topology and service reachability.
 The review flag returned by `review()` marks these obligations. The projection
 does not configure a transport URL, proxy, VRF, source interface, reporting
-interval, utility mode or license tier.
+interval or utility mode.
 
 The projection excludes privileged EXEC commands such as usage synchronization,
 usage-file export/import, reset, register and trust operations. It rejects

@@ -45,7 +45,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Configuration transactions | V | [local-readback 1147](#source-1147) · [local-readback 1187](#source-1187) | [Path](../schema/search.md#match-iosxe-configuration-transactions) | [Strict 5](../../fixtures/research/iosxe.json#L1060) | Archive, checkpoint, rollback, commit confirmed and persistence |
 | Event automation | V | [local-readback 1397](#source-1397) | — | [Strict 7](../../fixtures/research/iosxe.json#L451) | Applet, scheduler, event trigger, on-box script and restricted runtime |
 | Zero-touch provisioning | P | — | — | [Vector 5](../../fixtures/typed/iosxe.json#L5777) · [Strict 4](../../fixtures/research/iosxe.json#L1277) | DHCP options, identity, bootstrap, template assignment, image drift |
-| Licensing | P | — | [Path](../schema/search.md#match-iosxe-licensing) | [Vector 2](../../fixtures/typed/iosxe.json#L4771) · [Strict 5](../../fixtures/research/iosxe.json#L1284) | Entitlements, evaluation tags, feature gates and offline registration |
+| Licensing | P | [documented 1422](#source-1422) · [documented 1423](#source-1423) · [local-incomplete 1426](#source-1426) · [local-incomplete 1428](#source-1428) | [Path](../schema/search.md#match-iosxe-licensing) | [Vector 2](../../fixtures/typed/iosxe.json#L4771) · [Strict 17](../../fixtures/research/iosxe.json#L1284) | Entitlements, evaluation tags, feature gates and offline registration |
 
 ## API
 
@@ -66,7 +66,7 @@ Example links open the first case in each group. Vector includes independent exp
 | NetFlow and IPFIX | P | — | [Path](../schema/search.md#match-iosxe-netflow-and-ipfix) | [Strict 5](../../fixtures/research/iosxe.json#L73) | Records, exporters, caches, sampling, templates and direction |
 | sFlow | ? | [caveat 1033](#source-1033) | — | — | Collectors, polling, agent ID, ingress/egress and sample rates |
 | SPAN and ERSPAN | P | — | [Path](../schema/search.md#match-iosxe-span-and-erspan) | [Strict 3](../../fixtures/research/iosxe.json#L479) | Local, remote, tunnel session ID, filtering, truncation and replication |
-| Packet capture | V | [caveat 1087](#source-1087) · [local-mismatch 1400](#source-1400) | — | [Inspect 1](../../fixtures/research/iosxe.json#L472) | Embedded capture, direction, circular buffer, ACL and export |
+| Packet capture | V | [caveat 1087](#source-1087) · [local-mismatch 1400](#source-1400) · [documented 1424](#source-1424) · [caveat 1425](#source-1425) · [local-mismatch 1427](#source-1427) | — | [Inspect 1](../../fixtures/research/iosxe.json#L472) | Embedded capture, direction, circular buffer, ACL and export |
 | Active probes | V | [local-readback 927](#source-927) · [caveat 951](#source-951) | [Path](../schema/search.md#match-iosxe-active-probes) | [Strict 7](../../fixtures/research/iosxe.json#L458) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
 | Counters and thresholds | P | — | — | [Strict 3](../../fixtures/research/iosxe.json#L465) | Counter width, refresh, clear, link transitions, rates and storms |
 | Environmental alarms | H | — | [Path](../schema/search.md#match-iosxe-environmental-alarms) | [Plan 2](../../fixtures/hardware/iosxe.json#L84) | Power budget, sensors, fan thresholds and failure notifications |
@@ -1714,3 +1714,45 @@ Inline retry accepts 0 through 5 in this reference. The Catalyst 9300 guide show
 **caveat** · [Catalyst 9300 IOS XE 17.18 policy controls](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/1718-ibns-commands.html)
 
 Interface authentication events do not represent an IBNS subscriber control policy. Check the active policy mode before conversion or deployment.
+
+### Source 1422
+
+**documented** · [Catalyst 8000V package selection](https://www.cisco.com/c/en/us/td/docs/routers/C8000V/configure-licenses-throughput-c8000v.html)
+
+The documented boot selection pairs a Network tier with the matching DNA add-on. Current and next reload states must be distinguished. No guest license was modified.
+
+### Source 1423
+
+**documented** · [Catalyst 9300 IOS XE 17.15 boot options](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/system_management_commands.pdf#page=55)
+
+An optional matching DNA add-on and bare removal differ from the documented 8000V pair. Check the specific device before accepting a base-only selection.
+
+### Source 1424
+
+**documented** · [IOS XE 17 temporary capture parameters](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services.pdf#page=146)
+
+The parameter view can return the setup in command form. A prompt after setup alone cannot establish the interface, direction, filter or buffer.
+
+### Source 1425
+
+**caveat** · [Catalyst switch inactive capture status](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/mgmt/management-configuration-guide/embedded-packet-capture.html)
+
+The switch guide shows status, interface, direction, filter and buffer separately. Verify the actual 8000V display format before assuming it is identical.
+
+### Source 1426
+
+**local-incomplete** · [Catalyst 8000V 17.18.05 software survey trial 1](../../fixtures/captures/iosxe/c8000v-survey/trial-1/provenance.json)
+
+The first software query group timed out before a complete result. No active tier was determined, and neither temporary capture point was attempted.
+
+### Source 1427
+
+**local-mismatch** · [Catalyst 8000V 17.18.05 inactive points trial 2](../../fixtures/captures/iosxe/c8000v-survey/trial-2/provenance.json)
+
+LAB-CAP was unavailable. Both ROSE2 reads found the incoming interface and IPv4 host pair. Both status views showed an inactive point and circular 5 MB buffer. An unclassified parameter and extra status label leave complete verification open. No packets recorded.
+
+### Source 1428
+
+**local-incomplete** · [Catalyst 8000V 17.18.05 software survey trial 2](../../fixtures/captures/iosxe/c8000v-survey/trial-2/provenance.json)
+
+The filtered boot setting query timed out after the version and usage queries. No software label report was saved. Licensing was unchanged.

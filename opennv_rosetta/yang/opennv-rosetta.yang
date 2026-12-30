@@ -5518,20 +5518,35 @@ module opennv-rosetta {
         mandatory true;
       }
       leaf control { type enumeration { enum boot-level; enum smart-transport; } mandatory true; }
-      must "(profile = 'ios' and control = 'boot-level') or (profile != 'ios' and control = 'smart-transport')";
+      must "(profile = 'ios' and control = 'boot-level') or (profile = 'iosxe' and control = 'boot-level' and boot) or (profile != 'ios' and control = 'smart-transport' and transport)";
+      container boot {
+        when "../profile = 'iosxe' and ../control = 'boot-level'";
+        presence "Explicit autonomous IOS XE next-boot selection or removal.";
+        leaf action { type enumeration { enum select; enum remove; enum reset; } mandatory true; }
+        leaf network {
+          when "../action != 'reset'";
+          type enumeration { enum network-essentials; enum network-advantage; enum network-premier; }
+          mandatory true;
+        }
+        leaf addon {
+          when "../action != 'reset'";
+          type enumeration { enum dna-essentials; enum dna-advantage; enum dna-premier; }
+          must "substring-after(., 'dna-') = substring-after(../network, 'network-')";
+        }
+        must "addon or (action != 'remove' and not(network = 'network-premier'))";
+      }
       leaf level {
-        when "../control = 'boot-level'";
+        when "../profile = 'ios'";
         type enumeration { enum ipbase; enum ipservices; enum lanbase; }
         mandatory true;
       }
       leaf switch {
-        when "../control = 'boot-level'";
+        when "../profile = 'ios'";
         type uint8 { range "1..9"; }
       }
       leaf transport {
-        when "../control = 'smart-transport'";
+        when "../profile != 'ios'";
         type enumeration { enum automatic; enum callhome; enum cslu; enum off; enum smart; }
-        mandatory true;
         must "../profile = 'iosxe' or (. = 'callhome' and ../profile = 'nxos') or . = 'off' or . = 'smart' or . = 'cslu'";
       }
     }

@@ -1,0 +1,175 @@
+# A bounded survey of this guest's reported packages and inert capture settings.
+# Only closed categories cross the console boundary. Never log the version,
+# license report, terminal lines, packet data, identities or device identifiers.
+proc survey_label {name} {
+    set name [string tolower $name]
+    if {[regexp {^(none|not-configured|-|default|base|(dna|network)-(essentials|advantage|premier))$} $name]} {
+        return $name
+    }
+    return unknown
+}
+
+proc survey_fact {kind line} {
+    # Strip terminal color only. A prompt-prefixed echo is not readback.
+    regsub -all {\x1b\[[0-9;]*m} $line {} line
+    regsub -all {[ \t]+} [string trim $line] { } line
+    if {$line eq ""} { return "" }
+    if {[regexp -nocase {% *(invalid|incomplete|ambiguous|unrecognized|unknown command|error|failed|unsupported|not supported|authorization)|--More--} $line]} {
+        return diagnostic
+    }
+    if {$kind eq "version"} {
+        if {[regexp -nocase {^Cisco IOS XE Software, Version 17\.18\.0?5$} $line]} { return xe-17.18.5 }
+        if {[regexp -nocase {^Cisco C8000V .*processor} $line]} { return c8000v }
+        if {[regexp -nocase {^Router operating mode: (Autonomous|Controller-Managed)$} $line -> mode]} {
+            return [string tolower $mode]
+        }
+        if {[regexp -nocase {^Technology Package License Information:} $line]} { return package-heading }
+        if {[regexp -nocase {^Smart License (Perpetual|Subscription) (\S+) (\S+)$} $line -> type current next]} {
+            return "[string tolower $type]:[survey_label $current]:[survey_label $next]"
+        }
+        if {[regexp -nocase {^Smart License (Perpetual|Subscription)( |$)} $line -> type]} {
+            return "[string tolower $type]:unparsed"
+        }
+        if {[regexp -nocase {^(License Level|Next reload license Level): *(\S+)$} $line -> field label]} {
+            set key [expr {[string match -nocase "next*" $field] ? "next" : "level"}]
+            return "$key:[survey_label $label]"
+        }
+    } elseif {$kind eq "summary"} {
+        if {[regexp -nocase {^License Usage:} $line]} { return usage-heading }
+        if {[regexp -nocase {^(No licenses in use|No licenses are in use|No licenses are in use on this device|No licenses are currently in use|No licenses are being used)[.]?$} $line]} {
+            return no-usage
+        }
+        if {[regexp -nocase {^((network|dna)-(essentials|advantage|premier))(_T[0-9]+)? .+ IN USE$} $line -> label]} {
+            return "in-use:[survey_label $label]"
+        }
+        if {[regexp -nocase { IN USE$} $line]} { return other-in-use }
+    } elseif {$kind eq "boot"} {
+        if {[regexp -nocase {^license boot level (\S+)(?: addon (\S+))?$} $line -> base addon]} {
+            if {$addon eq ""} { return "boot:[survey_label $base]" }
+            return "boot:[survey_label $base]:[survey_label $addon]"
+        }
+        if {[string match "license boot *" $line]} { return boot-unparsed }
+    } else {
+        if {[regexp -nocase {^Status Information for Capture (LAB-CAP|ROSE2)$} $line -> point]} {
+            return "point:[string toupper $point]"
+        }
+        if {[regexp -nocase {^Interface: GigabitEthernet ?([12]), Direction: (in|out|both)$} $line -> port side]} {
+            return "interface:$port:[string tolower $side]"
+        }
+        if {[regexp -nocase {^Status *: *(Inactive|Active|Stopped)$} $line -> status]} {
+            return "status:[string tolower $status]"
+        }
+        if {[regexp -nocase {^Buffer Type: (LINEAR|CIRCULAR)( \(default\))?$} $line -> mode]} {
+            return "buffer:[string tolower $mode]"
+        }
+        if {[regexp -nocase {^Buffer Size \(in MB\): (5|10)( \(default\))?$} $line -> size]} {
+            return "size:$size"
+        }
+        if {[string equal -nocase $line "Capture all packets"]} { return match-any }
+        if {[regexp -nocase {^monitor capture (LAB-CAP|ROSE2) (.+)$} $line -> point tail]} {
+            set prefix "config:[string toupper $point]"
+            if {[regexp -nocase {^interface GigabitEthernet ?([12]) (both|in|out)$} $tail -> port side]} {
+                return "$prefix:interface:$port:[string tolower $side]"
+            }
+            if {[string equal -nocase $tail "match ipv4 host 192.0.2.10 host 198.51.100.10"]} {
+                return "$prefix:hosts"
+            }
+            if {[regexp -nocase {^buffer (circular|linear) size (5|10)$} $tail -> mode size]} {
+                return "$prefix:[string tolower $mode]:$size"
+            }
+            if {[regexp -nocase {^buffer size (5|10)$} $tail -> size]} { return "$prefix:size:$size" }
+            return "$prefix:other"
+        }
+        if {[regexp -nocase {^(ipv4|ip) host 192\.0\.2\.10 host 198\.51\.100\.10$} $line]} {
+            return hosts
+        }
+        if {[regexp -nocase {192\.0\.2\.10.*198\.51\.100\.10} $line]} { return address-pair }
+        if {[regexp -nocase {(capture|epc).*(not (found|configured|supported|available)|does not exist|invalid)|no capture|not a valid capture|invalid capture} $line]} { return capture-unavailable }
+        if {[regexp -nocase {^(Filter Details|Target Type|Buffer Details):$} $line]} { return section }
+        if {[regexp -nocase {^(Interface:|Status *:|Buffer (Type|Size)|Status Information for Capture |monitor capture )} $line]} { return other-setting }
+    }
+    if {[string index $line 0] eq "%"} { return notice }
+    return ""
+}
+
+proc survey_query {kind command} {
+    global timeout terms_prompt_pattern readback_timeout_seconds
+    set_stage_timeout "survey $kind" $readback_timeout_seconds "filtered observation"
+    puts stderr "C8000V stage: survey querying $kind"
+    set facts {}
+    set count 0
+    send -- "$command\r"
+    expect {
+        -nocase -re $terms_prompt_pattern { exit 2 }
+        -re {([^\r\n]*)[\r\n]+} {
+            set line [string trim $expect_out(1,string)]
+            if {$line ne "" && $line ne $command && $line ne "ROSETTA-C8000V#$command"} {
+                incr count
+                if {$count > 1024} { error "excess output in survey" }
+                set token [survey_fact $kind $line]
+                if {$token ne ""} { lappend facts $token }
+            }
+            exp_continue -continue_timer
+        }
+        -re {^([ \t]|\x1b\[[0-9;]*[mK])*ROSETTA-C8000V#([ \t]|\x1b\[[0-9;]*[mK])*$} {}
+        timeout {
+            puts stderr "C8000V stage: survey $kind timeout after $count lines and [llength $facts] recognized labels"
+            exit 124
+        }
+        eof { qemu_failure "survey query" }
+    }
+    if {![llength $facts]} { return [expr {$count ? "unrecognized" : "empty"}] }
+    return [join $facts "|"]
+}
+
+proc survey_run {} {
+    global capture
+    set exec {ROSETTA-C8000V# *$}
+    checked_command end $exec "leave survey setup"
+    checked_command "terminal length 0" $exec "disable pagination"
+    checked_command "terminal width 200" $exec "avoid line wrapping"
+    eogre_settle 30 survey
+    set result {}
+    # Two different, sequential, inactive points. No start, dump or export.
+    foreach {point port side size} {LAB-CAP 1 both 10 ROSE2 2 in 5} {
+        puts stderr "C8000V stage: checking inactive point $point"
+        set prefix "monitor capture $point"
+        set answers {}
+        foreach setup [list "interface GigabitEthernet $port $side" \
+            "match ipv4 host 192.0.2.10 host 198.51.100.10" "buffer circular size $size"] {
+            lappend answers [lindex [handoff_command "$prefix $setup" survey $exec $exec] 0]
+        }
+        lappend result "$point|setup|[join $answers |]"
+        foreach pass {first second} {
+            lappend result "$point|$pass-parameter|[survey_query parameter "show $prefix parameter"]"
+            lappend result "$point|$pass-status|[survey_query status "show $prefix"]"
+        }
+        set removal [lindex [handoff_command "no $prefix" cleanup $exec $exec] 0]
+        lappend result "$point|cleanup|$removal"
+        lappend result "$point|after|[survey_query status "show monitor capture"]"
+        if {$removal ne "accepted"} { error "inactive point cleanup not accepted" }
+    }
+    # Checkpoint only closed categories so a later OS query timeout can
+    # never erase completed observations or create a complete survey.
+    set checkpoint [open "$capture.points" {WRONLY CREAT EXCL} 0600]
+    puts $checkpoint [join $result "\n"]
+    close $checkpoint
+    set points $result
+    set result {}
+    foreach pass {first second} {
+        puts stderr "C8000V stage: package and mode survey $pass"
+        foreach {kind command} {
+            version {show version | include Cisco IOS XE Software|Technology Package License|Perpetual|Subscription|Router operating mode|License Level|Next reload license}
+            summary {show license summary | include License Usage|IN USE|No licenses}
+            boot {show running-config | include ^license boot level}
+        } {
+            lappend result "$pass|$kind|[survey_query $kind $command]"
+        }
+    }
+    set result [concat $result $points]
+    set output [open "$capture.part" {WRONLY CREAT EXCL} 0600]
+    puts $output [join $result "\n"]
+    close $output
+    file rename "$capture.part" $capture
+    puts stderr "C8000V stage: package and inactive point survey complete"
+}

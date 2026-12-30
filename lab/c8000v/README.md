@@ -819,3 +819,21 @@ A return code of 3 flags a readback or diagnostic difference. Inspect the saniti
 Use the [saved observations](../../docs/iosxe-management.md) for routine tests. To repeat the live experiment, build the runner with `bash lab/c8000v/run.sh build` and run `bash lab/c8000v/run.sh management` in a fresh cache after all other lab guests have stopped. It uses one isolated snapshot with two disconnected Ethernet ports. The [fixed commands](management.psv) are checksum-verified before boot. The serial reader checks a baseline and two complete running configurations. The [offline reader](management_report.py) reconstructs only exact matches.
 
 The [management script](run-c8000v-management.exp) supplies fresh random material for the synthetic user, checks its privilege without storing any credentials and recognizes only the exact synthetic banner. No login, applet execution, file transfer or external connection is part of this test. It checks temporary capture parameters twice before issuing the removal command. There is no capture start or payload display. The guest and its temporary configuration disappear on teardown.
+
+## Software levels and inactive capture points
+
+Use the saved reports for ordinary testing. A new `survey` boot checks software information and two temporary Ethernet capture setups in one isolated guest. It leaves licensing unchanged. It never starts recording, displays buffers, sends traffic or exports data.
+
+Follow the image verification and build instructions above. With a fresh private `ROSETTA_CACHE_DIR` and no other network guest, run `bash lab/c8000v/run.sh survey`. The [survey reader](run-c8000v-survey.exp) checks the named parameter and status views twice for each point, removes the point and queries the remaining state before trying the next point. It then compares two sets of filtered software queries. The reader retains only fixed labels. The host receives no raw version output, account details, serial number or console transcript.
+
+Run `python -m lab.c8000v.survey_report "$ROSETTA_CACHE_DIR/captures/c8000v-survey.psv"` to replay a complete report. An incomplete run exits with an error. If both point checks finished before a later timeout, a separate `.psv.points` checkpoint can remain in the private cache. The full report requires the software results as well. Never concatenate results from separate boots.
+
+The [first survey attempt](../../fixtures/captures/iosxe/c8000v-survey/trial-1/provenance.json) used an earlier reader. It reached privileged mode but timed out in the first group of queries. No capture commands were sent. Later readers identify the exact query, filter version and usage output on the router, handle additional terminal control sequences and save the inactive point checks first. The original timeout has no confirmed cause.
+
+Replay the two [inactive capture point checks](../../docs/iosxe-management.md#inactive-capture-points) from the second attempt without starting a guest.
+
+```sh
+python -m lab.c8000v.survey_report --points fixtures/captures/iosxe/c8000v-survey/trial-2/points.txt
+```
+
+The second attempt timed out on `show running-config | include ^license boot level`. Only the point checks survived. Before another run, save the version and summary results separately and isolate the slow command.

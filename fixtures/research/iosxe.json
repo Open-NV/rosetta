@@ -4709,5 +4709,89 @@
     "native": "vlan 110\n name STAFF\n!\nvlan 210\n name PHONES\n!\ninterface range GigabitEthernet1/0/15 - 18\n switchport mode access\n switchport access vlan 110\n switchport voice vlan name PHONES\n",
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/layer_2_3_commands.pdf#page=174",
     "assumption": "Four adjacent access ports share one phone VLAN. Check every expanded port before use."
+  },
+  {
+    "id": "iosxe-license-boot-router-essentials",
+    "feature": "licensing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/C8000V/configure-licenses-throughput-c8000v.html",
+    "assumption": "Catalyst 8000V matching network and DNA Essentials levels requested for a future boot. Verify entitlement, software release and current versus next boot separately.",
+    "native": "license boot level network-essentials addon dna-essentials"
+  },
+  {
+    "id": "iosxe-license-boot-router-remove-essentials",
+    "feature": "licensing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/C8000V/configure-licenses-throughput-c8000v.html",
+    "assumption": "Catalyst 8000V documented negated form for the Essentials pair. Verify exact removal behavior, fallback and service impact on the intended image. Offline only.",
+    "native": "no license boot level network-essentials addon dna-essentials"
+  },
+  {
+    "id": "iosxe-license-boot-switch-essentials",
+    "feature": "licensing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/system_management_commands.pdf#page=55",
+    "assumption": "Catalyst 9300 IOS XE 17.15 accepts Network Essentials without an explicit DNA add-on. Do not infer a complete 8000V pairing from this switch form.",
+    "native": "license boot level network-essentials"
+  },
+  {
+    "id": "iosxe-license-boot-router-advantage",
+    "feature": "licensing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/C8000V/configure-licenses-throughput-c8000v.html",
+    "assumption": "Catalyst 8000V matching network and DNA Advantage levels requested for a future boot. Verify entitlement, software release and current versus next boot separately.",
+    "native": "license boot level network-advantage addon dna-advantage"
+  },
+  {
+    "id": "iosxe-license-boot-router-remove-advantage",
+    "feature": "licensing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/C8000V/configure-licenses-throughput-c8000v.html",
+    "assumption": "Catalyst 8000V documented negated form for the Advantage pair. Verify exact removal behavior, fallback and service impact on the intended image. Offline only.",
+    "native": "no license boot level network-advantage addon dna-advantage"
+  },
+  {
+    "id": "iosxe-license-boot-switch-advantage",
+    "feature": "licensing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/system_management_commands.pdf#page=55",
+    "assumption": "Catalyst 9300 IOS XE 17.15 accepts Network Advantage without an explicit DNA add-on. Do not infer a complete 8000V pairing from this switch form.",
+    "native": "license boot level network-advantage"
+  },
+  {
+    "id": "iosxe-license-boot-router-premier",
+    "feature": "licensing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/C8000V/configure-licenses-throughput-c8000v.html",
+    "assumption": "Catalyst 8000V matching network and DNA Premier levels requested for a future boot. Verify entitlement, software release and current versus next boot separately.",
+    "native": "license boot level network-premier addon dna-premier"
+  },
+  {
+    "id": "iosxe-license-boot-router-remove-premier",
+    "feature": "licensing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/C8000V/configure-licenses-throughput-c8000v.html",
+    "assumption": "Catalyst 8000V documented negated form for the Premier pair. Verify exact removal behavior, fallback and service impact on the intended image. Offline only.",
+    "native": "no license boot level network-premier addon dna-premier"
+  },
+  {
+    "id": "iosxe-license-boot-switch-reset",
+    "feature": "licensing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/system_management_commands.pdf#page=55",
+    "assumption": "Catalyst 9300 bare reset form. Do not infer the previous level or the effective feature set after a restart.",
+    "native": "no license boot level"
+  },
+  {
+    "id": "iosxe-license-boot-reporting-off",
+    "feature": "licensing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/C8000V/configure-licenses-throughput-c8000v.html",
+    "assumption": "A future Advantage boot selection coexists with an independent off reporting transport. Confirm the reporting policy and service reachability separately.",
+    "native": "license boot level network-advantage addon dna-advantage\nlicense smart transport off"
+  },
+  {
+    "id": "iosxe-license-boot-reporting-cslu",
+    "feature": "licensing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/C8000V/configure-licenses-throughput-c8000v.html",
+    "assumption": "A future Essentials boot selection coexists with an independent cslu reporting transport. Confirm the reporting policy and service reachability separately.",
+    "native": "license smart transport cslu\nlicense boot level network-essentials addon dna-essentials"
+  },
+  {
+    "id": "iosxe-license-boot-reporting-smart",
+    "feature": "licensing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/C8000V/configure-licenses-throughput-c8000v.html",
+    "assumption": "A future Premier boot selection coexists with an independent smart reporting transport. Confirm the reporting policy and service reachability separately.",
+    "native": "license boot level network-premier addon dna-premier\nlicense smart transport smart"
   }
 ]

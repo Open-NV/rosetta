@@ -7,14 +7,14 @@ Each example appears once. The four outcome columns partition the examples. The 
 | Profile | Examples | Offline pass | Typed with flags | Separate artifact | Other untyped | Mixed round trips | Missing example |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | [ios](platforms/ios.md) | 808 | 295 | 500 | 2 | 11 | 11 | 22 |
-| [iosxe](platforms/iosxe.md) | 1,015 | 286 | 705 | 3 | 21 | 21 | 9 |
+| [iosxe](platforms/iosxe.md) | 1,027 | 286 | 717 | 3 | 21 | 21 | 9 |
 | [iosxe_sdwan](platforms/iosxe_sdwan.md) | 708 | 275 | 414 | 7 | 12 | 11 | 51 |
 | [nxos](platforms/nxos.md) | 745 | 269 | 449 | 3 | 24 | 17 | 14 |
 | [iosxr](platforms/iosxr.md) | 832 | 204 | 545 | 60 | 23 | 40 | 16 |
 | [eos](platforms/eos.md) | 902 | 260 | 620 | 3 | 19 | 18 | 18 |
 | [sonic](platforms/sonic.md) | 725 | 267 | 454 | 0 | 4 | 4 | 48 |
 | [vyos](platforms/vyos.md) | 851 | 184 | 655 | 0 | 12 | 11 | 17 |
-| Total | 6,586 | 2,040 | 4,342 | 78 | 126 | 133 | 195 |
+| Total | 6,598 | 2,040 | 4,354 | 78 | 126 | 133 | 195 |
 
 An offline pass requires a stable native → model → native → model round trip with no review flags or unresolved references. Each input is checked in isolation. A complete device may supply missing objects. The CSV records only issue and dependency types. Locate the original text by fixture path and ID, then compare its UTF-8 SHA-256 digest.
 

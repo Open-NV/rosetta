@@ -1,0 +1,14 @@
+LAB-CAP|setup|accepted|accepted|accepted
+LAB-CAP|first-parameter|capture-unavailable
+LAB-CAP|first-status|capture-unavailable
+LAB-CAP|second-parameter|capture-unavailable
+LAB-CAP|second-status|capture-unavailable
+LAB-CAP|cleanup|accepted
+LAB-CAP|after|empty
+ROSE2|setup|accepted|accepted|accepted
+ROSE2|first-parameter|config:ROSE2:interface:2:in|config:ROSE2:hosts|config:ROSE2:other
+ROSE2|first-status|point:ROSE2|section|interface:2:in|status:inactive|section|section|buffer:circular|size:5
+ROSE2|second-parameter|config:ROSE2:interface:2:in|config:ROSE2:hosts|config:ROSE2:other
+ROSE2|second-status|other-setting|point:ROSE2|section|interface:2:in|status:inactive|section|section|buffer:circular|size:5
+ROSE2|cleanup|accepted
+ROSE2|after|empty
