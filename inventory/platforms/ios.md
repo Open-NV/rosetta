@@ -108,12 +108,12 @@ Example links open the first case in each group. Vector includes independent exp
 | Private VLAN | X | [excluded 11](#source-11) | — | [Strict 1](../../fixtures/research/ios.json#L437) · [Plan 1](../../fixtures/hardware/ios.json#L84) | Isolated, community, promiscuous, associations and trunk mapping |
 | Bridging and FDB | P | — | — | [Vector 4](../../fixtures/typed/ios.json#L3624) · [Strict 5](../../fixtures/research/ios.json#L1312) · [Inspect 1](../../fixtures/research/ios.json#L948) | Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast |
 | STP | T | [excluded 9](#source-9) · [vendor-pass 10](#source-10) | — | [Strict 3](../../fixtures/research/ios.json#L444) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
-| STP edge protection | V | — | — | [Vector 1](../../fixtures/typed/ios.json#L2631) · [Inspect 1](../../fixtures/research/ios.json#L451) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
+| STP edge protection | V | [documented 1280](#source-1280) | — | [Vector 1](../../fixtures/typed/ios.json#L2631) · [Strict 5](../../fixtures/research/ios.json#L451) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Storm control | P | — | — | [Strict 1](../../fixtures/research/ios.json#L458) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
 | CDP | T | [vendor-pass 7](#source-7) | — | [Strict 4](../../fixtures/research/ios.json#L864) | Version, timers, holdtime, global and per-interface overrides |
 | LLDP | V | — | — | [Vector 6](../../fixtures/typed/ios.json#L1605) · [Strict 1](../../fixtures/research/ios.json#L367) | Transmit/receive, timers, optional TLVs, management addresses and MED |
 | Multichassis aggregation | H | [caveat 428](#source-428) | — | [Strict 5](../../fixtures/research/ios.json#L1403) | vPC domain, peer link, keepalive, MLAG, ICCP, mLACP, isolation timers and peer consistency checks |
-| Fabric extenders | H | [documented 1123](#source-1123) | — | [Plan 16](../../fixtures/hardware/ios.json#L507) | FEX IDs, pinning, parent fabric, host ports, dual homing |
+| Fabric extenders | H | [documented 1123](#source-1123) | — | [Plan 16](../../fixtures/hardware/ios.json#L507) | FEX IDs, pinning, parent fabric, host ports, dual homing and XR nV satellite links |
 | TRILL and FabricPath | - | — | — | — | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
 | Storage Ethernet | ? | — | — | — | FCoE, VSAN membership, vFC, FIP snooping and zoning |
 | Port security | T | [vendor-pass 10](#source-10) | — | [Strict 1](../../fixtures/research/ios.json#L465) | Learned MAC limits, secure MAC, aging, violation actions and recovery |
@@ -151,10 +151,10 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Static routes | V | — | — | [Vector 9](../../fixtures/typed/ios.json#L2210) · [Strict 12](../../fixtures/research/ios.json#L3) | v4/v6, default, recursive, discard, distance, tag, name, track and VRF |
+| Static routes | V | — | — | [Vector 9](../../fixtures/typed/ios.json#L2210) · [Strict 15](../../fixtures/research/ios.json#L3) | v4/v6, default, recursive, discard, distance, tag, name, track and VRF |
 | Policy-based routing | V | — | — | [Vector 2](../../fixtures/typed/ios.json#L3568) · [Strict 1](../../fixtures/research/ios.json#L514) | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | P | — | — | [Strict 1](../../fixtures/research/ios.json#L563) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
-| BFD | X | [excluded 8](#source-8) | — | [Strict 1](../../fixtures/research/ios.json#L584) · [Plan 1](../../fixtures/hardware/ios.json#L93) | Single/multihop, echo, timers, demand mode, bundle members, per-family destinations, profiles and protocol binding |
+| BFD | X | [excluded 8](#source-8) | — | [Strict 10](../../fixtures/research/ios.json#L584) · [Plan 1](../../fixtures/hardware/ios.json#L93) | Single/multihop, echo, timers, demand mode, bundle members, per-family destinations, profiles and protocol binding |
 | RIP and RIPng | V | [documented 4](#source-4) | — | [Vector 4](../../fixtures/typed/ios.json#L3879) · [Strict 6](../../fixtures/research/ios.json#L521) | Versions, default origination, authentication, passive interfaces, partner prefix filters, directional route maps and policies by process and port, offsets, timers and, on managed IOS XE cEdge only, RIPng service VPNs and summaries |
 | EIGRP | V | [documented 4](#source-4) | — | [Strict 3](../../fixtures/research/ios.json#L528) | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
 | OSPFv2 | T | [vendor-pass 7](#source-7) | — | [Vector 7](../../fixtures/typed/ios.json#L565) · [Strict 1](../../fixtures/research/ios.json#L38) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
@@ -521,3 +521,9 @@ The standalone or VSS port-group command selects 10G operation for a compatible 
 **documented** · [Catalyst Supervisor 6T IOS 15.4SY](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup6T/15_4_sy_swcg_6T/configuring_interfaces.pdf#page=15)
 
 The reverse adapter combines SFP+ ports into a 40G interface on eligible C6800 cards. Group numbering, power limits and physical mappings are card specific.
+
+### Source 1280
+
+**documented** · [Catalyst 2960 IOS 15.0(1)SE](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_1_se/command/reference/cr_2960/cli3.html)
+
+Per-port BPDU guard has explicit enable and disable forms. Check role, PortFast and recovery independently. No IOSvL2 credit.

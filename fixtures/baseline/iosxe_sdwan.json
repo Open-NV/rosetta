@@ -5940,6 +5940,205 @@
       }
     }
   },
+  "iosxe-sdwan-transport-encap-dual": {
+    "native_sha256": "ed56ac134bdb78caa229a0d42208260214bf096ff0358fb89ae3ba5f4ca770bd",
+    "statements": 7,
+    "syntax_sha256": "67898a1afd6badc60a10a0a2a9f10ce2e35d030fa4fbd45fe76b09b648ca0157",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "color": "biz-internet",
+                "encapsulation-options": [
+                  {
+                    "type": "ipsec"
+                  },
+                  {
+                    "type": "gre"
+                  }
+                ],
+                "service": [
+                  {
+                    "enabled": true,
+                    "name": "icmp"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-transport-encap-dual-boundary": {
+    "native_sha256": "7fa4302f6ba767da4414a840472d82e14e86f2496e8dc7e1f0545ce153bf2b57",
+    "statements": 7,
+    "syntax_sha256": "f77edee2907703d14705bc756f3513975a3279ddc7a8101c5be600b722a60f72",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "color": "biz-internet",
+                "encapsulation-options": [
+                  {
+                    "type": "ipsec",
+                    "weight": 1
+                  },
+                  {
+                    "type": "gre",
+                    "weight": 255
+                  }
+                ],
+                "service": [
+                  {
+                    "enabled": true,
+                    "name": "icmp"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-transport-encap-dual-weight": {
+    "native_sha256": "9298fffa0045a225c85c8f4fb88b32e73952bd3c337a39c97ba7dd31ea3a2039",
+    "statements": 7,
+    "syntax_sha256": "fb37bce6a82482579d2180ff21ed5613753be5abe9f9324c346b7398202d1a98",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "color": "biz-internet",
+                "encapsulation-options": [
+                  {
+                    "type": "gre",
+                    "weight": 10
+                  },
+                  {
+                    "type": "ipsec",
+                    "weight": 20
+                  }
+                ],
+                "service": [
+                  {
+                    "enabled": true,
+                    "name": "icmp"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-transport-encap-gre-min": {
+    "native_sha256": "1b11c78e8caf6d51fa11fefce2a94f9280f5ca1532c89e3781d450651d77cf61",
+    "statements": 6,
+    "syntax_sha256": "40fdd582815dc08e61b9cec82b37e273dbbb9e9a6f218dc9a6e809cf321b735b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "color": "biz-internet",
+                "encapsulation-options": [
+                  {
+                    "type": "gre",
+                    "weight": 1
+                  }
+                ],
+                "service": [
+                  {
+                    "enabled": true,
+                    "name": "icmp"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-transport-encap-ipsec-max": {
+    "native_sha256": "14745eb66b6c9de6bef45aa88291feb1e1b344865b9b0f2f16757f7430d25490",
+    "statements": 6,
+    "syntax_sha256": "6c1dfb9b07ce9909355f8406b0bf93cb047d72f6cdcabed8491d1b9490227239",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "color": "biz-internet",
+                "encapsulation-options": [
+                  {
+                    "type": "ipsec",
+                    "weight": 255
+                  }
+                ],
+                "service": [
+                  {
+                    "enabled": true,
+                    "name": "icmp"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-transport-encap-mixed": {
+    "native_sha256": "9636c5cbb1565e82ec3edeae36227befa9d863965a23fc2ce19db6ba7e7ea77a",
+    "statements": 7,
+    "syntax_sha256": "9e39884caa544f6b7aefc3152c80ec6359764ff14c1a1965ffd193a43fbf0ec1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "color": "biz-internet",
+                "encapsulation-options": [
+                  {
+                    "type": "ipsec",
+                    "weight": 7
+                  },
+                  {
+                    "type": "gre"
+                  }
+                ],
+                "service": [
+                  {
+                    "enabled": true,
+                    "name": "icmp"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-sdwan-transport-explicit-denials": {
     "native_sha256": "3b7f9548beb692a470dd52791a5fa3b8a051f25e36643c33167c0e081fe74672",
     "statements": 9,

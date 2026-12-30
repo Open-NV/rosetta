@@ -1,5 +1,10 @@
 # Replaying stored configuration evidence
 
+The [Ethernet BFD trial](bfd.md#what-the-catalyst-8000v-returned) compares a
+baseline and two later readings. The positive echo command was accepted
+but absent from both later snapshots. Run the separate replay with
+`python -m pytest -q tests/opennv/test_c8000v_bfd_capture.py`.
+
 The [dual-stack Catalyst trial](iosxe-routing.md#what-the-isolated-catalyst-returned) compares 31 planned settings with two context-checked reads. The first incomplete attempt is retained separately.
 
 [Arista custom roles](eos-roles.md#what-the-guest-returned) and [VyOS staged changes](../lab/vyos/commit_review/README.md) have separate phase-by-phase tests. Run `python -m pytest -q tests/opennv/test_eos_management_observations.py tests/opennv/test_vyos_review_observations.py` to replay these observations, including the incomplete VyOS attempt.

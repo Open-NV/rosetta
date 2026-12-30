@@ -40,6 +40,19 @@ checks say nothing about router-level LSP authentication.
 
 ## What cEOS stored
 
+**Check activation after removing passive mode.** In a [cEOSarm 4.35.8M
+trial](../fixtures/captures/eos/isis/passive/trial-5/observations.json),
+`no passive ethernet 1` under the router removed `isis enable EOS-ISIS-LAB`
+from both selected Ethernet1 readbacks. The metric and point-to-point
+network type remained. The [replay](../tests/opennv/test_eos_isis_passive_capture.py)
+rejects an equivalence claim for those orphaned commands. Treat the two
+positive spellings as equivalent only for the tested active attachment.
+Do not assume their removal commands have the same effect. See the
+[trial sequence](../lab/eos/isis/passive/) before planning a rollback.
+In [trial six](../fixtures/captures/eos/isis/passive/trial-6/observations.json),
+clearing passive mode with `no isis passive` under Ethernet1 preserved
+activation and restored adjacency after each of the two positive forms.
+
 [Trial 5](../fixtures/captures/eos/flowspec/trial-5.json) on cEOSarm-lab 4.35.8M matched the NET, IPv4 and IPv6 families, the 90-second startup timer, and an enabled, passive Ethernet1 with metric 45. The process accepted `passive ethernet 2`, but that line was absent under the router. [Trial 6](../fixtures/captures/eos/flowspec/trial-6.json) confirmed the same input appears as `isis passive` under Ethernet2.
 
 Rosetta maps both forms to the same state. On an explicitly activated port, the passive flag belongs to its IS-IS attachment. An unattached port retains `eos-isis-passive` without adding `isis enable`. Duplicate settings and conflicting process ownership fail validation. The [regression tests](../tests/opennv/test_nexus_isis.py) cover both cases.

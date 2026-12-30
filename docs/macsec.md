@@ -1,5 +1,7 @@
 # MACsec profile boundaries
 
+**IOS XR satellite exception.** Cisco [excludes MACsec on ASR 9000-hosted 8011 satellite port extenders in XR 26.2.1](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/nv-systems/configuration/guide/b-nv-system-cg-asr9000-26xx.pdf#page=57). Check the [satellite model, host line card and release](xr-satellite.md) independently of local port capabilities.
+
 Rosetta models explicit policy fields under `device/macsec/policy[name]/config` and the attachment under `device/interfaces/interface[name]/config/macsec` or the managed XE `managed-macsec` sibling. A binding may refer to a policy or key chain provisioned in another configuration. A matching name does not prove that the object exists. The renderer orders policy definitions before bindings. The model leaves unspecified properties absent, including the security policy. Never infer a fail-closed default from absence.
 
 | Platform and source | Typed scope | Outstanding checks |

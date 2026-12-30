@@ -126,7 +126,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | CDP | T | T | C | T | V | ? | ? | P | Version, timers, holdtime, global and per-interface overrides |
 | LLDP | V | V | C | V | V | V | V | V | Transmit/receive, timers, optional TLVs, management addresses and MED |
 | Multichassis aggregation | H | P | ? | T | P | V | P | ? | vPC domain, peer link, keepalive, MLAG, ICCP, mLACP, isolation timers and peer consistency checks |
-| Fabric extenders | H | ? | - | H | ? | ? | - | - | FEX IDs, pinning, parent fabric, host ports, dual homing |
+| Fabric extenders | H | ? | - | H | H | ? | - | - | FEX IDs, pinning, parent fabric, host ports, dual homing and XR nV satellite links |
 | TRILL and FabricPath | - | - | - | H | - | - | - | - | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
 | Storage Ethernet | ? | ? | - | H | ? | ? | ? | - | FCoE, VSAN membership, vFC, FIP snooping and zoning |
 | Port security | T | P | C | T | P | P | P | ? | Learned MAC limits, secure MAC, aging, violation actions and recovery |

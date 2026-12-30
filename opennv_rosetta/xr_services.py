@@ -37,6 +37,15 @@ def consume(config, line):
             efp["inner-id"] = int(tags[3])
         if tags[4]:
             efp["exact"] = True
+    elif tags := re.fullmatch(
+        r"dot1q vlan ([1-9][0-9]{0,3})(?: vlan (any|[1-9][0-9]{0,3}))?", line
+    ):
+        require("match" not in efp)
+        efp.update({"match": "dot1q", "outer-id": int(tags[1]), "ncs6k-dot1q-vlan": True})
+        if tags[2] == "any":
+            efp["ncs6k-inner-any"] = True
+        elif tags[2]:
+            efp["inner-id"] = int(tags[2])
     elif pop := re.fullmatch(r"rewrite ingress tag pop ([12]) symmetric", line):
         require("pop" not in efp and efp.get("match") == "dot1q")
         efp["pop"] = int(pop[1])
@@ -50,6 +59,13 @@ def consume(config, line):
 def lines(efp):
     if efp["match"] == "untagged":
         return [" encapsulation untagged"]
+    if efp.get("ncs6k-dot1q-vlan"):
+        value = f" dot1q vlan {efp['outer-id']}"
+        if "inner-id" in efp:
+            value += f" vlan {efp['inner-id']}"
+        elif efp.get("ncs6k-inner-any"):
+            value += " vlan any"
+        return [value]
     value = f" encapsulation dot1q {efp['outer-id']}"
     if "outer-end" in efp:
         value += f"-{efp['outer-end']}"
@@ -176,6 +192,21 @@ def validate_interfaces(rows, services):
             start = efp["outer-id"]
             end = efp.get("outer-end", start)
             inner = efp.get("inner-id")
+            if "ncs6k-dot1q-vlan" in efp:
+                require(
+                    efp["ncs6k-dot1q-vlan"] is True
+                    and name.startswith(("GigabitEthernet", "TenGigE", "Bundle-Ether"))
+                    and int(name.rsplit(".", 1)[1]) <= 4095
+                    and not set(efp)
+                    - {"match", "outer-id", "ncs6k-dot1q-vlan", "inner-id", "ncs6k-inner-any"}
+                    and 1 <= start <= 4094
+                    and (inner is None or 1 <= inner <= 4094)
+                )
+            if "ncs6k-inner-any" in efp:
+                # A wildcard occupies the whole outer-tag match for overlap checks.
+                require(
+                    efp["ncs6k-inner-any"] is True and efp.get("ncs6k-dot1q-vlan") and inner is None
+                )
             if "outer-end" in efp:
                 require(end > start and inner is None and "pop" not in efp)
             if "exact" in efp:

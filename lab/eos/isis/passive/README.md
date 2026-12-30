@@ -1,31 +1,68 @@
-# EOS IS-IS passive peer trial
+# IS-IS passive changes on one cEOS Ethernet link
 
-With the pinned cEOSarm-lab 4.35.8M image installed and the shared lab slot
-empty, run `bash lab/eos/run.sh isis-passive` with a fresh private
-`ROSETTA_CACHE_DIR`. The launcher removes its own guest on exit.
+The [Arista IS-IS manual](https://www.arista.com/en/um-eos/eos-is-is)
+describes process-level passive settings and their removal. This experiment
+checks what one 4.35.8M guest actually stored on its Ethernet1 interface
+and what happened to a synthetic Level 2 point-to-point neighbor.
 
-The trial starts with the [fixed IS-IS baseline](../../campaign/isis-peer-v1.json).
-The existing peer setup moves the internal labdata0 endpoint into a private
-namespace in the offline container. One synthetic Level 2 peer and Ethernet1
-stay connected while the test applies the [documented EOS passive settings](https://www.arista.com/en/um-eos/eos-is-is).
+With the pinned cEOS image installed and the lab slot free, run
+`ROSETTA_CACHE_DIR="$(mktemp -d)" bash lab/eos/run.sh isis-passive`
+from the repository root. The [fixed baseline](../../campaign/isis-peer-v1.json)
+is applied to a fresh, disconnected guest each time. A private namespace
+inside the same container runs an [IIH peer](worker.py). It advertises a
+nine-second hold time, checks the extended three-way handshake and sends
+one hello per second while measuring. All observations below concern this
+single process, address family, interface and release.
 
-| Stage | Change | Required observation |
-| --- | --- | --- |
-| Baseline | Active Ethernet1 | Level 2 peer present |
-| Interface passive | `isis passive` under Ethernet1 | Passive readback and no neighbor |
-| Interface recovery | `no isis passive` | Peer returns |
-| Process passive | `passive ethernet 1` under the IS-IS process | Passive readback under Ethernet1 and no neighbor |
-| Process recovery | `no passive ethernet 1` | Peer returns |
+## What constitutes a pass
 
-The synthetic peer sends [three-way IS-IS hellos](https://www.rfc-editor.org/rfc/rfc5303)
-about once a second with a nine-second hold time. Active samples must stay
-up for eleven seconds. Each passive check samples the neighbor table over
-twenty seconds, requires at least fourteen peer sends on a live link, and
-fails on a received EOS hello during that window. The neighbor must stay
-absent after its first observed removal. Only then does the synthetic peer
-reset its handshake to wait for a fresh hello on recovery.
+1. Start with an empty neighbor table. Observe the correct peer Up, then
+   check stability over 11 seconds. Require the configured IPv4 address,
+   activation, metric 45 and point-to-point network type.
+2. Set `isis passive` on the interface. Read the complete selected interface
+   block. Require an absent neighbor for the final three samples of a
+   20-second window, with no reappearance after loss. Require at least 14
+   peer transmissions and no received EOS hellos in that window.
+3. Use `no isis passive` on the interface. Require the active configuration,
+   another handshake and another 11 seconds of stable Up samples.
+4. Repeat the passive check using `passive ethernet 1` under the process.
+   Check that EOS stores the setting on the interface. Remove it using
+   `no passive ethernet 1` under the process and check recovery independently.
 
-The observer retains only the scoped Ethernet1 lines, neighbor presence
-samples, check results, case IDs, hashes and timing metadata. Raw CLI
-output and packet bytes are discarded. No route or traffic forwarding
-qualification follows from the adjacency check.
+The peer arms before the configuration change so a transition to Down can
+be distinguished from traffic observed during measurement. Any matching
+hello in the measured quiet window fails it. The peer resets its circuit
+state only after the quiet window. This permits a fresh handshake on
+recovery without restarting the guest. The tests exercise no LSP database
+synchronization, route installation, forwarding or persistence.
+
+## Trial history
+
+The [captures](../../../../fixtures/captures/eos/isis/passive/) include the
+baseline commands and their selected readback, a restricted observation
+file and a record of the exact runner and image. These repetitions of an
+existing baseline are excluded from the separate campaign count.
+
+| Run | Observation |
+| --- | --- |
+| [1](../../../../fixtures/captures/eos/isis/passive/trial-1/observations.json) | Active baseline passed. The first expiry check stopped with an unspecific error. |
+| [2](../../../../fixtures/captures/eos/isis/passive/trial-2/observations.json) | The observer received a Down event when it expected the quiet window to begin. |
+| [3](../../../../fixtures/captures/eos/isis/passive/trial-3/observations.json) | Both passive windows and interface recovery passed. The process reset differed from the active baseline. |
+| [4](../../../../fixtures/captures/eos/isis/passive/trial-4/observations.json) | Missing interface configuration after the process reset. Both passive windows and interface recovery passed. |
+| [5](../../../../fixtures/captures/eos/isis/passive/trial-5/observations.json) | Both reads after `no passive ethernet 1` lacked `isis enable EOS-ISIS-LAB`. The IPv4 address, metric and network type remained. |
+| [6](../../../../fixtures/captures/eos/isis/passive/trial-6/observations.json) | Both passive windows and both restorations passed when clearing passive mode under Ethernet1. |
+
+The alternate run uses
+`ROSETTA_CACHE_DIR="$(mktemp -d)" bash lab/eos/run.sh isis-passive-interface-reset`.
+It changes only the final reset in the sequence above. After setting
+`passive ethernet 1` under the router, it enters Ethernet1 and issues
+`no isis passive`. The interface retained `isis enable EOS-ISIS-LAB`.
+The peer completed a new handshake and the EOS neighbor was Up through
+the final 11-second observation. Confirm this behavior on the intended
+image and topology before relying on the reset.
+
+Run `python -m pytest -q tests/opennv/test_eos_isis_passive_*.py` to
+[replay the captures](../../../../tests/opennv/test_eos_isis_passive_capture.py)
+and check the worker and observer without a guest. The negative regression
+uses the two actual projections from trial five. Rosetta cannot compare
+the orphaned metric and network type as an active attachment.

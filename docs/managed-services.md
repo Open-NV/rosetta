@@ -5,6 +5,13 @@ configuration subset for AppQoE TCP optimization, router-local service-chain
 definitions, and selected SSL proxy settings. It does not model a Manager
 policy, device template, certificate, trustpoint, key, or secret.
 
+The autonomous XE inventory keeps application optimization and service
+insertion open. The [CSR and ASR AppNav-XE guide](https://www.cisco.com/c/en/us/td/docs/routers/access/4400/appnav/csr-asr/appnav-book/csr_detail_config.html)
+describes interception for WAAS. Cisco lists [WAAS software](https://www.cisco.com/c/en/us/support/routers/wide-area-application-services-waas-software/series.html)
+as out of support since October 2023. This project excludes that legacy
+path. Qualifying an autonomous implementation requires a supported service,
+a release-specific configuration and an independent forwarding check.
+
 ## AppQoE TCP optimization
 
 The adapter places AppQoE under `sdwan`.

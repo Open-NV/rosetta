@@ -138,11 +138,13 @@ def _cli(
     legacy = os in {"ios", "iosxe", "iosxe_sdwan"}
     isis_links = isis.attachments(os, routing.get("isis-process", []))
     bfd_interfaces = {}
+    static_neighbors = []
     bfd_processes = {}
     if config := routing.get("bfd"):
         bfd.validate(config, os)
         for setting in config["setting"]:
             children = bfd.children(setting)
+            static_neighbors.extend(bfd.static_lines(setting))
             if "interface" in setting:
                 bfd_interfaces[setting["interface"]] = children
             else:
@@ -339,7 +341,12 @@ def _cli(
         lines.extend(nxos_fabric.interface_lines(os, cfg))
         if row["name"] in flow_ports:
             lines.append(" flow-spec ipv4 ipv6")
-        lines.extend(bfd_interfaces.pop(row["name"], []))
+        # Apply the redirect setting before timers can start BFD echo.
+        bfd_port = bfd_interfaces.pop(row["name"], [])
+        early_icmp = bool(bfd_port and os in {"ios", "iosxe"} and "ipv4-icmp" in cfg)
+        if early_icmp:
+            lines.extend(" " + command for command in icmp.lines(os, row["name"], cfg))
+        lines.extend(bfd_port)
         lines.extend(isis_links.pop(row["name"], []))
         if cfg.get("eos-isis-passive"):
             lines.append(" isis passive")
@@ -404,6 +411,10 @@ def _cli(
             lines.append(
                 " spanning-tree port type edge" if os == "nxos" else " spanning-tree portfast"
             )
+        if guard := cfg.get("ios-bpdu-guard"):
+            lines.append(
+                " spanning-tree bpduguard " + ("enable" if guard["enabled"] else "disable")
+            )
         lines.extend(managed_switching.interface_lines(cfg))
         if group := cfg.get("channel-group"):
             if not xr and os not in SWITCHES | {managed_switching.PROFILE}:
@@ -443,7 +454,7 @@ def _cli(
             lines.append(" mpls bgp forwarding" if os == "iosxe_sdwan" else " mpls ip")
         if nbar.KEY in cfg:
             lines.extend(" " + command for command in nbar.lines(os, row["name"], cfg))
-        if "ipv4-icmp" in cfg:
+        if "ipv4-icmp" in cfg and not early_icmp:
             lines.extend(" " + command for command in icmp.lines(os, row["name"], cfg))
         if "urpf" in cfg:
             lines.extend(" " + command for command in urpf.lines(os, row["name"], cfg))
@@ -473,6 +484,7 @@ def _cli(
     if bfd_interfaces or bfd_processes:
         raise ConfigError("BFD requires a matching interface or routing process")
     lines.extend(ospfv3.settings(os, routing.get("ospfv3-process", [])))
+    lines.extend(static_neighbors)
     lines.extend(render_vrf_routes(os, routing.get("vrf-static-route", [])))
     routes = routing.get("static-route", [])
     if xr and routes:
@@ -489,7 +501,8 @@ def _cli(
                 lines.append(f"ipv6 route {prefix} {hop}")
             elif legacy:
                 net = ip_network(prefix)
-                command = f"ip route {net.network_address} {net.netmask} {hop}"
+                path = f"{route['exit-interface']} {hop}" if "exit-interface" in route else hop
+                command = f"ip route {net.network_address} {net.netmask} {path}"
                 if "distance" in route:
                     command += f" {route['distance']}"
                 if "track" in route:
@@ -1052,6 +1065,12 @@ def translate(platform, candidate):
         {"xr-efp", "xr-l2transport"} & row["config"].keys() for row in args[1]
     ):
         raise ConfigError("IOS XR Ethernet flow points require an IOS XR renderer")
+    if any(
+        setting["profile"] != platform
+        for row in args[1]
+        if (setting := row["config"].get("ios-bpdu-guard"))
+    ):
+        raise ConfigError("BPDU guard requires its source IOS switching profile")
     if platform != "eos" and (
         "eos-spanning-tree" in args[0]
         or "eos-track" in args[0]

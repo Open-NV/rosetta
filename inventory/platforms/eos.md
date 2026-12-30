@@ -111,7 +111,7 @@ Example links open the first case in each group. Vector includes independent exp
 | CDP | ? | [caveat 389](#source-389) · [caveat 588](#source-588) | — | — | Version, timers, holdtime, global and per-interface overrides |
 | LLDP | V | [local-readback 904](#source-904) | [Path](../schema/search.md#match-eos-lldp) | [Vector 6](../../fixtures/typed/eos.json#L1368) · [Strict 2](../../fixtures/research/eos.json#L171) | Transmit/receive, timers, optional TLVs, management addresses and MED |
 | Multichassis aggregation | V | [local-readback 786](#source-786) · [caveat 789](#source-789) | [Path](../schema/search.md#match-eos-multichassis-aggregation) | [Strict 1](../../fixtures/research/eos.json#L38) · [Plan 2](../../fixtures/hardware/eos.json#L183) | vPC domain, peer link, keepalive, MLAG, ICCP, mLACP, isolation timers and peer consistency checks |
-| Fabric extenders | ? | — | — | — | FEX IDs, pinning, parent fabric, host ports, dual homing |
+| Fabric extenders | ? | — | — | — | FEX IDs, pinning, parent fabric, host ports, dual homing and XR nV satellite links |
 | TRILL and FabricPath | - | — | — | — | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
 | Storage Ethernet | ? | — | — | — | FCoE, VSAN membership, vFC, FIP snooping and zoning |
 | Port security | P | [local-mismatch 528](#source-528) | — | [Strict 1](../../fixtures/research/eos.json#L157) | Learned MAC limits, secure MAC, aging, violation actions and recovery |
@@ -159,7 +159,7 @@ Example links open the first case in each group. Vector includes independent exp
 | OSPFv3 | V | [local-incomplete 757](#source-757) · [local-incomplete 758](#source-758) · [local-mismatch 759](#source-759) · [local-readback 760](#source-760) · [local-readback 908](#source-908) · [local-readback 910](#source-910) · [local-readback 912](#source-912) | — | [Vector 5](../../fixtures/typed/eos.json#L513) · [Strict 8](../../fixtures/research/eos.json#L885) | IPv4 and IPv6 families, instances, areas, link cost, network type, timers, priority, inheritance, passive, MTU, BFD and IPsec authentication |
 | OSPF areas | V | [local-mismatch 906](#source-906) · [local-readback 908](#source-908) · [local-readback 910](#source-910) · [local-readback 912](#source-912) | [Path](../schema/search.md#match-eos-ospf-areas) | [Strict 2](../../fixtures/research/eos.json#L892) | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
 | OSPF convergence | V | [local-readback 905](#source-905) | — | [Strict 1](../../fixtures/research/eos.json#L136) | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
-| IS-IS | V | [local-readback 381](#source-381) · [local-readback 387](#source-387) · [local-readback 595](#source-595) · [local-readback 698](#source-698) · [local-readback 740](#source-740) · [local-mismatch 741](#source-741) · [local-readback 742](#source-742) · [local-readback 877](#source-877) · [local-readback 878](#source-878) · [local-control-plane 879](#source-879) · [local-readback 893](#source-893) | [Path](../schema/search.md#match-eos-is-is) | [Vector 3](../../fixtures/typed/eos.json#L4738) · [Strict 5](../../fixtures/research/eos.json#L899) · [Inspect 3](../../fixtures/research/eos.json#L983) | NET, levels, topology, circuit type, wide metrics, authentication and overload |
+| IS-IS | V | [local-readback 381](#source-381) · [local-readback 387](#source-387) · [local-readback 595](#source-595) · [local-readback 698](#source-698) · [local-readback 740](#source-740) · [local-mismatch 741](#source-741) · [local-readback 742](#source-742) · [local-readback 877](#source-877) · [local-readback 878](#source-878) · [local-control-plane 879](#source-879) · [local-readback 893](#source-893) · [local-incomplete 1282](#source-1282) · [local-incomplete 1283](#source-1283) · [local-mismatch 1284](#source-1284) · [local-mismatch 1285](#source-1285) · [local-mismatch 1286](#source-1286) · [local-readback 1287](#source-1287) · [local-control-plane 1288](#source-1288) | [Path](../schema/search.md#match-eos-is-is) | [Vector 3](../../fixtures/typed/eos.json#L4738) · [Strict 5](../../fixtures/research/eos.json#L899) · [Inspect 3](../../fixtures/research/eos.json#L983) | NET, levels, topology, circuit type, wide metrics, authentication and overload |
 | IGP fast reroute | P | [local-readback 698](#source-698) | — | [Strict 4](../../fixtures/research/eos.json#L1704) · [Inspect 1](../../fixtures/research/eos.json#L906) | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
 | Redistribution | V | [local-readback 595](#source-595) · [local-incomplete 1249](#source-1249) · [local-incomplete 1250](#source-1250) · [local-mismatch 1251](#source-1251) · [local-readback 1252](#source-1252) · [local-mismatch 1253](#source-1253) · [local-incomplete 1260](#source-1260) · [local-readback 1261](#source-1261) · [local-control-plane 1262](#source-1262) | [Path](../schema/search.md#match-eos-redistribution) | [Vector 2](../../fixtures/typed/eos.json#L2999) · [Strict 7](../../fixtures/research/eos.json#L913) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
 | Prefix sets | V | [local-rejection 212](#source-212) · [local-readback 214](#source-214) · [local-readback 302](#source-302) · [local-readback 352](#source-352) · [local-control-plane 353](#source-353) · [local-control-plane 640](#source-640) · [local-control-plane 641](#source-641) · [local-readback 767](#source-767) · [local-control-plane 869](#source-869) · [local-readback 884](#source-884) · [local-readback 1001](#source-1001) · [local-control-plane 1002](#source-1002) | [Path](../schema/search.md#match-eos-prefix-sets) | [Vector 7](../../fixtures/typed/eos.json#L907) · [Strict 4](../../fixtures/research/eos.json#L220) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
@@ -2019,3 +2019,45 @@ No responses during shutdown, eight during active export and four after removal.
 **documented** · [EOS 4.37.1F physical Ethernet](https://www.arista.com/en/um-eos/eos-layer-2-protocol-forwarding)
 
 Layer 2 protocol transit across Ethernet ports and subinterfaces requires a compatible TCAM profile. Verify each tagged and untagged selector on hardware. Companion combinations beyond the manual example are assumptions. Endpoint encryption is separate.
+
+### Source 1282
+
+**local-incomplete** · [cEOSarm-lab 4.35.8M IS-IS passive trial 1](../../fixtures/captures/eos/isis/passive/trial-1/provenance.json)
+
+The active baseline passed. Interface passive expiry was incomplete and returned a generic failure code.
+
+### Source 1283
+
+**local-incomplete** · [cEOSarm-lab 4.35.8M IS-IS passive trial 2](../../fixtures/captures/eos/isis/passive/trial-2/provenance.json)
+
+The peer reported Down while entering passive mode. The original observer did not distinguish the transition from the quiet period.
+
+### Source 1284
+
+**local-mismatch** · [cEOSarm-lab 4.35.8M IS-IS passive trial 3](../../fixtures/captures/eos/isis/passive/trial-3/provenance.json)
+
+Both passive checks and interface recovery passed. The process recovery readback differed from the expected active baseline, so no final recovery credit.
+
+### Source 1285
+
+**local-mismatch** · [cEOSarm-lab 4.35.8M IS-IS passive trial 4](../../fixtures/captures/eos/isis/passive/trial-4/provenance.json)
+
+The router-mode reset left a baseline interface setting missing. The interface reset and both measured passive windows passed.
+
+### Source 1286
+
+**local-mismatch** · [cEOSarm-lab 4.35.8M IS-IS passive trial 5](../../fixtures/captures/eos/isis/passive/trial-5/provenance.json)
+
+Both selected Ethernet1 reads after no passive ethernet 1 lacked isis enable EOS-ISIS-LAB. Address, metric and network type remained. Do not assume interface activation survives this reset.
+
+### Source 1287
+
+**local-readback** · [cEOSarm-lab 4.35.8M IS-IS passive trial 6](../../fixtures/captures/eos/isis/passive/trial-6/provenance.json)
+
+Interface and process passive both appeared as isis passive under Ethernet1. Clearing under Ethernet1 each time preserved activation, metric and point-to-point type.
+
+### Source 1288
+
+**local-control-plane** · [cEOSarm-lab 4.35.8M IS-IS passive trial 6](../../fixtures/captures/eos/isis/passive/trial-6/provenance.json)
+
+Both 20-second passive windows suppressed hellos despite peer transmissions. Both interface resets recovered the Level 2 adjacency with stable Up samples over 11 seconds. No routing or forwarding claim.

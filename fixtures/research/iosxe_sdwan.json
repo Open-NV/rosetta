@@ -1622,5 +1622,47 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html",
     "assumption": "Managed IOS XE 17.2.1v or later, synthetic coordinates only. Keep site identity separate from location, routing and tunnel settings. Compare Manager preview and device readback. No geofence is requested.",
     "native": "system\n system-ip 192.0.2.24\n site-id 24\n gps-location latitude 0.600060 longitude 0.700007\n"
+  },
+  {
+    "id": "iosxe-sdwan-transport-encap-gre-min",
+    "feature": "sdwan-transport",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-sdwan-tunnel-interface-cmds.html",
+    "assumption": "Cisco Catalyst SD-WAN qualified CLI from 17.2.1v. One Ethernet transport and an explicit boundary weight. Verify effective Manager preview, TLOC preference and forwarding on the target release. The example preserves explicit versus omitted weights.",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   encapsulation gre weight 1\n   color biz-internet\n   allow-service icmp\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-transport-encap-ipsec-max",
+    "feature": "sdwan-transport",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-sdwan-tunnel-interface-cmds.html",
+    "assumption": "Cisco Catalyst SD-WAN qualified CLI from 17.2.1v. One Ethernet transport and an explicit boundary weight. Verify effective Manager preview, TLOC preference and forwarding on the target release. The example preserves explicit versus omitted weights.",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   encapsulation ipsec weight 255\n   color biz-internet\n   allow-service icmp\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-transport-encap-dual",
+    "feature": "sdwan-transport",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-sdwan-tunnel-interface-cmds.html",
+    "assumption": "Cisco Catalyst SD-WAN qualified CLI from 17.2.1v. Two distinct encapsulations share one Ethernet transport. Verify effective Manager preview, TLOC preference and forwarding on the target release. The example preserves explicit versus omitted weights.",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   encapsulation ipsec\n   encapsulation gre\n   color biz-internet\n   allow-service icmp\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-transport-encap-dual-weight",
+    "feature": "sdwan-transport",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-sdwan-tunnel-interface-cmds.html",
+    "assumption": "Cisco Catalyst SD-WAN qualified CLI from 17.2.1v. Two distinct encapsulations share one Ethernet transport. Verify effective Manager preview, TLOC preference and forwarding on the target release. The example preserves explicit versus omitted weights.",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   encapsulation gre weight 10\n   encapsulation ipsec weight 20\n   color biz-internet\n   allow-service icmp\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-transport-encap-mixed",
+    "feature": "sdwan-transport",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-sdwan-tunnel-interface-cmds.html",
+    "assumption": "Cisco Catalyst SD-WAN qualified CLI from 17.2.1v. Two distinct encapsulations share one Ethernet transport. Verify effective Manager preview, TLOC preference and forwarding on the target release. The example preserves explicit versus omitted weights.",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   encapsulation ipsec weight 7\n   encapsulation gre\n   color biz-internet\n   allow-service icmp\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-transport-encap-dual-boundary",
+    "feature": "sdwan-transport",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-sdwan-tunnel-interface-cmds.html",
+    "assumption": "Cisco Catalyst SD-WAN qualified CLI from 17.2.1v. Two distinct encapsulations share one Ethernet transport. Verify effective Manager preview, TLOC preference and forwarding on the target release. The example preserves explicit versus omitted weights.",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   encapsulation ipsec weight 1\n   encapsulation gre weight 255\n   color biz-internet\n   allow-service icmp\n  !\n !\n!\n"
   }
 ]

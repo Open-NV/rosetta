@@ -1,0 +1,28 @@
+{
+  "trial": 3,
+  "platform": "eos",
+  "version": "cEOSarm-lab 4.35.8M",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "docker_image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "started_utc": "2026-12-30T07:41:16Z",
+  "finished_utc": "2026-12-30T07:43:50Z",
+  "runner_revision": "bd62c8da4bd2d4b7ec2d3e1a47f854814c3b8f41",
+  "runner_sha256": {
+    "lab/eos/run.sh": "43d3607d3fec16acbef83634fa37350c3cfa3d20ee9e3addf23acb8aedba32e8",
+    "lab/eos/isis/passive/invoke.py": "25b0c0a572127f43ba5320f10fe1c304d20e584a126d613f84749b98f6de1f28",
+    "lab/eos/isis/passive/worker.py": "1bb6ddef86ac4c5d72ee032964898afb2c9118c6d76bb70ba929cc63513f34a7",
+    "lab/eos/isis/invoke.py": "51c3fffe40b1dcde784bc0bbd705de207a55e40f6d75a8beb3a6faa0f9ba5a2a",
+    "lab/eos/peer/invoke.py": "d2d5db1df3683302cb44de09cef3c57d6d284b6306ac20088e18d96d6fb7d3d4",
+    "lab/eos/peer/prepare.py": "31b70d5cd78d872070d31af94ed338aec1f40b5fd20251117d10973d051b8962",
+    "lab/eos/campaign/run.py": "7e76cacbbf2b9d5e5d29c63b9fd6a4c842273be6cead91f93fd403c5a4bd76f5",
+    "lab/eos/campaign/isis-peer-v1.json": "722160fb2a718adf3872bf4a78a7780edf59a6a4709233d666f4a6720a926d5c"
+  },
+  "removed": true,
+  "exit_code": 1,
+  "status": "failed",
+  "artifact_sha256": {
+    "baseline.json": "40f5403cb5199746f03c4f92c604c381ef4cd5881b1d3cf7b782a2affa5fb518",
+    "observations.json": "9571d5e33719f6348a638a5cfd708bbe7beb8278d161eb0e98b81481f2e4e510"
+  },
+  "scope": "Single isolated cEOSarm guest, Ethernet1 Level 2 point-to-point adjacency to a synthetic hello peer. Compare active, interface passive, recovery, process passive and recovery. No LSP synchronization, route installation, forwarding or hardware checks."
+}

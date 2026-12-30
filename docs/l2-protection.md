@@ -17,7 +17,25 @@ The parser rejects interface source guard when the interface is absent from the 
 
 ## Interface boundaries
 
-Explicit standalone Ethernet switchports are required for every port setting.
+Apply each port setting to an explicit standalone Ethernet switchport, with
+one additional scope for NX-OS DHCP snooping trust. The
+[Nexus 9000 10.7(x) DHCP guide](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html)
+also permits trust on a Layer 2 port-channel. The model accepts
+`interface port-channel 12` and `interface port-channel12` with
+`switchport` and `ip dhcp snooping trust` on the logical interface.
+It rejects trust on a physical member and excludes source guard and ARP
+inspection from this aggregate scope. VLAN admission, LACP negotiation
+and the upstream DHCP server path still need independent checks.
+
+For a hardware trial, start with the trusted port-channel and untrusted
+access client in VLAN 120. Record `show ip dhcp snooping binding` and
+`show ip dhcp snooping statistics` before and after lease allocation.
+Check that the server reply on the aggregate creates the intended binding,
+a server reply on the untrusted client port is dropped and a lease release
+removes the binding. Repeat after a member failure. For vPC, also compare
+binding synchronization on both peers. The stored cases exercise CLI
+translation only. No binding or enforcement behavior has been measured.
+
 The supported guard path requires an untrusted access port with an explicit
 VLAN in the snooped set. A trusted uplink and a guarded client use separate
 ports. Inherited switchport defaults and port-channel members are excluded.

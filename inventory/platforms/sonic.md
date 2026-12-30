@@ -4,7 +4,7 @@
 
 Lab target — [SONiC VS](https://github.com/sonic-net/sonic-buildimage/blob/master/platform/vs/README.vsdocker.md) CONFIG_DB and software paths.
 
-Of 210 feature families, **119** have primary examples, **117** have strict offline cases and **117** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 210 feature families, **119** have primary examples, **117** have strict offline cases and **118** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -112,7 +112,7 @@ Example links open the first case in each group. Vector includes independent exp
 | CDP | ? | — | — | — | Version, timers, holdtime, global and per-interface overrides |
 | LLDP | V | [local-mismatch 86](#source-86) · [local-readback 398](#source-398) | [Path](../schema/search.md#match-sonic-lldp) | [Vector 2](../../fixtures/typed/sonic.json#L1118) · [Strict 2](../../fixtures/research/sonic.json#L339) | Transmit/receive, timers, optional TLVs, management addresses and MED |
 | Multichassis aggregation | P | [local-readback 236](#source-236) · [local-readback 676](#source-676) · [local-readback 677](#source-677) | [Path](../schema/search.md#match-sonic-multichassis-aggregation) | [Strict 1](../../fixtures/research/sonic.json#L451) | vPC domain, peer link, keepalive, MLAG, ICCP, mLACP, isolation timers and peer consistency checks |
-| Fabric extenders | - | — | — | — | FEX IDs, pinning, parent fabric, host ports, dual homing |
+| Fabric extenders | - | — | — | — | FEX IDs, pinning, parent fabric, host ports, dual homing and XR nV satellite links |
 | TRILL and FabricPath | - | — | — | — | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
 | Storage Ethernet | ? | — | — | — | FCoE, VSAN membership, vFC, FIP snooping and zoning |
 | Port security | P | [local-readback 283](#source-283) · [local-readback 288](#source-288) · [local-readback 289](#source-289) | — | [Strict 3](../../fixtures/research/sonic.json#L780) | Learned MAC limits, secure MAC, aging, violation actions and recovery |
@@ -151,7 +151,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Static routes | V | [local-readback 35](#source-35) · [local-readback 310](#source-310) · [local-readback 948](#source-948) · [local-readback 986](#source-986) | [Path](../schema/search.md#match-sonic-static-routes) | [Vector 9](../../fixtures/typed/sonic.json#L645) · [Strict 17](../../fixtures/research/sonic.json#L94) | v4/v6, default, recursive, discard, distance, tag, name, track and VRF |
-| Policy-based routing | P | [caveat 561](#source-561) · [local-syntax 565](#source-565) | — | — | Source, destination, marks, next-hop groups, tracking and local traffic |
+| Policy-based routing | P | [caveat 561](#source-561) · [local-syntax 565](#source-565) · [local-incomplete 1274](#source-1274) · [local-incomplete 1275](#source-1275) · [local-incomplete 1276](#source-1276) · [local-incomplete 1277](#source-1277) · [local-readback 1278](#source-1278) · [local-software-forwarding 1279](#source-1279) | — | — | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | P | [local-readback 242](#source-242) · [local-readback 631](#source-631) | [Path](../schema/search.md#match-sonic-ecmp-and-hashing) | [Strict 5](../../fixtures/research/sonic.json#L493) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
 | BFD | P | [local-readback 310](#source-310) · [local-mismatch 409](#source-409) · [local-readback 632](#source-632) · [local-readback 948](#source-948) · [caveat 1032](#source-1032) | [Path](../schema/search.md#match-sonic-bfd) | [Strict 7](../../fixtures/research/sonic.json#L913) | Single/multihop, echo, timers, demand mode, bundle members, per-family destinations, profiles and protocol binding |
 | RIP and RIPng | ? | [caveat 485](#source-485) · [local-syntax 542](#source-542) · [local-readback 744](#source-744) · [local-control-plane 745](#source-745) · [local-readback 746](#source-746) · [local-control-plane 747](#source-747) · [caveat 1032](#source-1032) · [local-readback 1237](#source-1237) · [local-control-plane 1238](#source-1238) · [local-readback 1239](#source-1239) · [local-control-plane 1240](#source-1240) · [local-readback 1241](#source-1241) · [local-control-plane 1242](#source-1242) · [local-readback 1243](#source-1243) · [local-control-plane 1244](#source-1244) · [local-readback 1245](#source-1245) · [local-control-plane 1246](#source-1246) | — | — | Versions, default origination, authentication, passive interfaces, partner prefix filters, directional route maps and policies by process and port, offsets, timers and, on managed IOS XE cEdge only, RIPng service VPNs and summaries |
@@ -2404,3 +2404,39 @@ Both daemon sections and filters matched before and after the exchange. Normal s
 **local-control-plane** · [SONiC VS master.1318746-cbd805516 direct packaged FRR 10.7.1 passive-both](../../fixtures/captures/sonic/rip/partner/partner-passive-both.json)
 
 Both families learned permitted routes. The peer observed neither test prefix as reachable during the announcement window. Withdrawal cleared the learned set. No transit forwarding measurement.
+
+### Source 1274
+
+**local-incomplete** · [SONiC VS master.1318746-cbd805516 direct packaged FRR 10.7.1 PBR trial 1](../../fixtures/captures/sonic/split/pbr/trial-1/provenance.json)
+
+Interactive removal stopped before rollback verification. No result credited.
+
+### Source 1275
+
+**local-incomplete** · [SONiC VS master.1318746-cbd805516 direct packaged FRR 10.7.1 PBR trial 2](../../fixtures/captures/sonic/split/pbr/trial-2/provenance.json)
+
+File removal stopped before rollback verification. No result credited.
+
+### Source 1276
+
+**local-incomplete** · [SONiC VS master.1318746-cbd805516 direct packaged FRR 10.7.1 PBR trial 3](../../fixtures/captures/sonic/split/pbr/trial-3/provenance.json)
+
+The withdrawal check stopped with all three routing daemons still running. No result credited.
+
+### Source 1277
+
+**local-incomplete** · [SONiC VS master.1318746-cbd805516 direct packaged FRR 10.7.1 PBR trial 4](../../fixtures/captures/sonic/split/pbr/trial-4/provenance.json)
+
+A combined CLI diagnostic stopped the run despite a zero exit and a detached policy. No rollback traffic result.
+
+### Source 1278
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 direct packaged FRR 10.7.1 PBR trial 5](../../fixtures/captures/sonic/split/pbr/trial-5/provenance.json)
+
+The combined readback matched the attached policy and its removal via pbrd. Packaged daemons only, no normal startup, CONFIG_DB or persistence.
+
+### Source 1279
+
+**local-software-forwarding** · [SONiC VS master.1318746-cbd805516 direct packaged FRR 10.7.1 PBR trial 5](../../fixtures/captures/sonic/split/pbr/trial-5/provenance.json)
+
+All 18 ICMP probes returned. Only 198.51.100.10 moved to Ethernet8 under policy and back to Ethernet4 after removal. The control stayed on Ethernet4. Isolated Linux paths only, no ASIC or CONFIG_DB.

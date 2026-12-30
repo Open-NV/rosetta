@@ -125,6 +125,7 @@ from . import (
     xr_nat64,
     xr_reactions,
     xr_rsvp,
+    xr_satellite,
     xr_segment,
     xr_services,
     xr_snoop,
@@ -260,6 +261,7 @@ FEATURES = {
     "xr-mirroring": xr_mirror,
     "xr-mstp": xr_mstp,
     "xr-services": xr_services,
+    "xr-satellite": xr_satellite,
     "xr-segment": xr_segment,
     "xr-storm": xr_storm,
     "xr-rsvp": xr_rsvp,
@@ -291,7 +293,7 @@ def validate(device):
             if key == "flowspec":
                 module.validate_device(device[key], device)
                 continue
-            if key in {"nxos-fex", "ios-instant-access"}:
+            if key in {"nxos-fex", "ios-instant-access", "xr-satellite"}:
                 module.validate_device(device[key], device)
                 continue
             if key == "xr-te":
@@ -367,6 +369,7 @@ EMBEDDED = (
     "eos-l2-forwarding",
     "nxos-fex",
     "ios-instant-access",
+    "xr-satellite",
     "eos-segment",
     "interface-logging",
     "ipv6-first-hop-security",

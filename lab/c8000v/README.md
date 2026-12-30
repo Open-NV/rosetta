@@ -253,6 +253,14 @@ contains IDs, command outcomes and three presence bits. Replay with
 validates the record format and dependency checks. Read each outcome
 before drawing conclusions about support. See the [profile limits](../../docs/bfd.md).
 
+[Trial one](../../fixtures/captures/iosxe/c8000v-bfd/trial-1/provenance.json)
+retained both sets of timers and the explicit negative echo command.
+The accepted positive command never appeared in the two later readings.
+See [the comparison](../../docs/bfd.md#what-the-catalyst-8000v-returned).
+The current decoder also enforces the two interface anchors that the
+original capture script required on every complete read. A missing anchor
+invalidates the frame even if the interface command encountered an error.
+
 ## Autonomous IOS XE Ethernet /31, uRPF and MPLS/LDP candidate
 
 The separate [candidate](mpls.cfg) configures `GigabitEthernet1` with the documentation /31 `192.0.2.0/31`, strict IPv4 uRPF and interface MPLS forwarding. It first creates `Loopback102` as a /32, then selects it as the LDP router ID without `force`. Cisco says the selected interface should be operational before it is assigned as the LDP router ID; the input order follows that requirement. The interface-level `mpls ip` is explicit because Cisco documents that global MPLS forwarding alone does not enable forwarding on interfaces. The global `mpls ip` command is omitted because Cisco documents it as enabled by default. The script never saves startup configuration.

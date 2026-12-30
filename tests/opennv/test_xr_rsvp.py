@@ -271,7 +271,7 @@ def test_main_yang_accepts_typed_payload_and_rejects_other_interface_families(tm
                     "module": [
                         {
                             "name": "opennv-rosetta",
-                            "revision": "2026-12-29",
+                            "revision": "2026-12-30",
                             "conformance-type": "implement",
                         }
                     ],

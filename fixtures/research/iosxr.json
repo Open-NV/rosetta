@@ -10,7 +10,7 @@
     "id": "iosxr-subinterface-dot1q",
     "feature": "interfaces-vlan",
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/ncs6000/software/ncs6k-r7-0/interfaces/configuration/guide/b-interfaces-hardware-component-cg-ncs6000-70x.pdf#page=100",
-    "assumption": "NCS 6000 XR 7.0 dot1q vlan command form. Check support on the exact XR hardware and release.",
+    "assumption": "NCS 6000 XR 7.0 routed form adapted from the VLAN subinterface examples on printed page 120. Interface type, IPv4 syntax and release require confirmation. Preserve the explicit commit as a session boundary. No L2 attachment.",
     "native": "interface GigabitEthernet0/0/0/1.120\n description LAB-VLAN120\n dot1q vlan 120\n ipv4 address 10.120.0.1 255.255.255.0\n commit\n"
   },
   {
@@ -3568,5 +3568,40 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs560/routing/710x/configuration/guide/b-routing-cg-710x-ncs560.pdf#page=197",
     "assumption": "Deliberately remove the policy from the NCS 560 redistribution example. Keep the unfiltered export review flag and verify release requirements. Never apply this negative control to a router.",
     "native": "router ospf 12\nrouter bgp 64512\n address-family ipv4 unicast\n  redistribute ospf 12\n"
+  },
+  {
+    "id": "iosxr-ncs6k-l2-ac-gigabit",
+    "feature": "interfaces-vlan",
+    "native": "interface GigabitEthernet0/0/0/0.1 l2transport\n dot1q vlan 20\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ncs6000/software/ncs6k-r7-0/interfaces/configuration/guide/b-interfaces-hardware-component-cg-ncs6000-70x.pdf#page=128",
+    "assumption": "NCS 6000 IOS XR 7.0(x) attachment circuit only. Single tag on a physical attachment with distinct service and VLAN IDs. Confirm the local service binding and remote peer before use. Other XR families can require a different selector."
+  },
+  {
+    "id": "iosxr-ncs6k-l2-ac-bundle",
+    "feature": "interfaces-vlan",
+    "native": "interface Bundle-Ether7\n description LAB-NNI\n!\ninterface Bundle-Ether7.100 l2transport\n dot1q vlan 120\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ncs6000/software/ncs6k-r7-0/interfaces/configuration/guide/b-interfaces-hardware-component-cg-ncs6000-70x.pdf#page=128",
+    "assumption": "NCS 6000 IOS XR 7.0(x) attachment circuit only. Single tag on a bundle subinterface. Verify member and bundle state separately. Confirm the local service binding and remote peer before use. Other XR families can require a different selector."
+  },
+  {
+    "id": "iosxr-ncs6k-l2-ac-double",
+    "feature": "interfaces-vlan",
+    "native": "interface TenGigE0/1/0/0.1 l2transport\n dot1q vlan 10 vlan 20\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ncs6000/software/ncs6k-r7-0/interfaces/configuration/guide/b-interfaces-hardware-component-cg-ncs6000-70x.pdf#page=128",
+    "assumption": "NCS 6000 IOS XR 7.0(x) attachment circuit only. Fixed outer and inner tags. Confirm that a second customer VLAN does not match. Confirm the local service binding and remote peer before use. Other XR families can require a different selector."
+  },
+  {
+    "id": "iosxr-ncs6k-l2-ac-any",
+    "feature": "interfaces-vlan",
+    "native": "interface TenGigE0/1/0/0.2 l2transport\n dot1q vlan 10 vlan any\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ncs6000/software/ncs6k-r7-0/interfaces/configuration/guide/b-interfaces-hardware-component-cg-ncs6000-70x.pdf#page=128",
+    "assumption": "NCS 6000 IOS XR 7.0(x) attachment circuit only. Wildcard inner tag. Check discrimination of untagged and single-tagged frames. Confirm the local service binding and remote peer before use. Other XR families can require a different selector."
+  },
+  {
+    "id": "iosxr-ncs6k-l2-ac-double-boundary",
+    "feature": "interfaces-vlan",
+    "native": "interface Bundle-Ether7\n description LAB-NNI\n!\ninterface Bundle-Ether7.4095 l2transport\n dot1q vlan 1 vlan 4094\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ncs6000/software/ncs6k-r7-0/interfaces/configuration/guide/b-interfaces-hardware-component-cg-ncs6000-70x.pdf#page=128",
+    "assumption": "NCS 6000 IOS XR 7.0(x) attachment circuit only. Upper subinterface index and inner VLAN boundary. Verify line card support and tag handling. Confirm the local service binding and remote peer before use. Other XR families can require a different selector."
   }
 ]

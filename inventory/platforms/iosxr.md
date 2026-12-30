@@ -4,15 +4,15 @@
 
 Lab target — [IOS XRv 9000](https://developer.cisco.com/docs/modeling-labs/2-9/ios-xrv-9000/) or separately licensed XRd.
 
-Of 210 feature families, **154** have primary examples, **134** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 210 feature families, **155** have primary examples, **134** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
 | T | 2 | Cisco reports a passing CML test for a subset. See the image-specific references below. |
 | V | 86 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
 | P | 51 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
-| H | 17 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
-| ? | 17 | Unresolved applicability or lab path. Do not assume support. |
+| H | 18 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
+| ? | 16 | Unresolved applicability or lab path. Do not assume support. |
 | - | 37 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
@@ -90,7 +90,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Loopback | V | — | [Path](../schema/search.md#match-iosxr-loopback) | [Strict 2](../../fixtures/research/iosxr.json#L1774) · [Candidate 1](../../fixtures/research/iosxr.json#L206) | Numbered, host routes, secondary addresses, VRF, source use |
 | Ethernet WAN | P | [documented 438](#source-438) · [documented 439](#source-439) · [documented 647](#source-647) | [Path](../schema/search.md#match-iosxr-ethernet-wan) | [Strict 3](../../fixtures/research/iosxr.json#L1396) | Routed and tagged handoffs, /31 and /127 endpoints, service VRFs, MTU, edge policy and link protection |
 | Routed Ethernet | V | — | — | [Strict 1](../../fixtures/research/iosxr.json#L878) | No switchport, unnumbered, v4/v6, VRF, secondary address |
-| 802.1Q subinterfaces | V | [documented 94](#source-94) · [caveat 95](#source-95) | [Path](../schema/search.md#match-iosxr-802-1q-subinterfaces) | [Vector 3](../../fixtures/typed/iosxr.json#L1153) · [Candidate 1](../../fixtures/research/iosxr.json#L10) | Native, tagged, VLAN ID, TPID, parent MTU and VRF |
+| 802.1Q subinterfaces | V | [documented 94](#source-94) · [caveat 95](#source-95) | [Path](../schema/search.md#match-iosxr-802-1q-subinterfaces) | [Vector 3](../../fixtures/typed/iosxr.json#L1153) · [Strict 5](../../fixtures/research/iosxr.json#L3573) · [Candidate 1](../../fixtures/research/iosxr.json#L10) | Native, tagged, VLAN ID, TPID, parent MTU and VRF |
 | QinQ and EVC | P | [documented 647](#source-647) | [Path](../schema/search.md#match-iosxr-qinq-and-evc) | [Vector 13](../../fixtures/typed/iosxr.json#L2635) · [Strict 5](../../fixtures/research/iosxr.json#L885) | Inner/outer tags, service instance, match ranges, rewrite, bridge domain |
 | Port aggregation | V | — | — | [Strict 3](../../fixtures/research/iosxr.json#L1788) · [Candidate 2](../../fixtures/research/iosxr.json#L52) | Static bundle, min-links, fallback, member inheritance, hashing |
 | LACP | V | — | [Path](../schema/search.md#match-iosxr-lacp) | [Strict 7](../../fixtures/research/iosxr.json#L892) | Active and passive, member timers, system and port priorities, minimum links and review interval, maximum active members, standby, suspension and fallback |
@@ -112,7 +112,7 @@ Example links open the first case in each group. Vector includes independent exp
 | CDP | V | — | [Path](../schema/search.md#match-iosxr-cdp) | [Strict 4](../../fixtures/research/iosxr.json#L941) | Version, timers, holdtime, global and per-interface overrides |
 | LLDP | V | — | [Path](../schema/search.md#match-iosxr-lldp) | [Vector 1](../../fixtures/typed/iosxr.json#L1341) · [Candidate 1](../../fixtures/research/iosxr.json#L353) | Transmit/receive, timers, optional TLVs, management addresses and MED |
 | Multichassis aggregation | P | [caveat 781](#source-781) | — | [Strict 9](../../fixtures/research/iosxr.json#L948) · [Plan 2](../../fixtures/hardware/iosxr.json#L345) | vPC domain, peer link, keepalive, MLAG, ICCP, mLACP, isolation timers and peer consistency checks |
-| Fabric extenders | ? | — | — | — | FEX IDs, pinning, parent fabric, host ports, dual homing |
+| Fabric extenders | H | [documented 1289](#source-1289) · [caveat 1290](#source-1290) | [Path](../schema/search.md#match-iosxr-fabric-extenders) | [Plan 3](../../fixtures/hardware/iosxr.json#L453) | FEX IDs, pinning, parent fabric, host ports, dual homing and XR nV satellite links |
 | TRILL and FabricPath | - | — | — | — | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
 | Storage Ethernet | ? | — | — | — | FCoE, VSAN membership, vFC, FIP snooping and zoning |
 | Port security | P | — | — | [Plan 3](../../fixtures/hardware/iosxr.json#L174) | Learned MAC limits, secure MAC, aging, violation actions and recovery |
@@ -241,8 +241,8 @@ Example links open the first case in each group. Vector includes independent exp
 | Control-plane policing | P | — | — | [Vector 1](../../fixtures/typed/iosxr.json#L3357) · [Strict 5](../../fixtures/research/iosxr.json#L1130) | Class maps, system policies, ACL match, exception rates and punt paths |
 | Firewall | ? | — | — | — | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |
 | Threat and content policy | - | — | — | — | IDS/IPS, URL filtering, app classification, update feeds and inspection |
-| MACsec policy | P | — | [Path](../schema/search.md#match-iosxr-macsec-policy) | [Vector 14](../../fixtures/typed/iosxr.json#L397) · [Candidate 3](../../fixtures/research/iosxr.json#L101) | MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay |
-| MACsec forwarding | H | — | — | [Plan 2](../../fixtures/hardware/iosxr.json#L57) | Endpoint key rollover, peer fallback, encrypted packet counters, replay drops, line rate and separate tagged frame transit |
+| MACsec policy | P | [caveat 1290](#source-1290) | [Path](../schema/search.md#match-iosxr-macsec-policy) | [Vector 14](../../fixtures/typed/iosxr.json#L397) · [Candidate 3](../../fixtures/research/iosxr.json#L101) | MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay |
+| MACsec forwarding | H | [caveat 1290](#source-1290) | — | [Plan 2](../../fixtures/hardware/iosxr.json#L57) | Endpoint key rollover, peer fallback, encrypted packet counters, replay drops, line rate and separate tagged frame transit |
 | IPsec and IKE | P | [documented 886](#source-886) | [Path](../schema/search.md#match-iosxr-ipsec-and-ike) | [Vector 2](../../fixtures/typed/iosxr.json#L3375) · [Strict 1](../../fixtures/research/iosxr.json#L3034) · [Inspect 1](../../fixtures/research/iosxr.json#L1137) | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
 | Remote access | ? | [caveat 700](#source-700) | — | — | IKEv2, TLS VPNs, user pools, split routing, accounting and policy |
 | WireGuard | - | — | — | — | Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive |
@@ -331,9 +331,9 @@ CML sample MPLS VPN cases. No claim of physical forwarding rates.
 
 ### Source 94
 
-**documented** · [NCS 6000 XR 7.0](https://www.cisco.com/c/en/us/td/docs/routers/ncs6000/software/ncs6k-r7-0/interfaces/configuration/guide/b-interfaces-hardware-component-cg-ncs6000-70x.pdf#page=100)
+**documented** · [NCS 6000 XR 7.0](https://www.cisco.com/c/en/us/td/docs/routers/ncs6000/software/ncs6k-r7-0/interfaces/configuration/guide/b-interfaces-hardware-component-cg-ncs6000-70x.pdf#page=128)
 
-Retain the documented dot1q vlan form. Do not generalize this form to all XR releases and families.
+The L2 attachment procedure specifies l2transport and single, fixed double or wildcard inner VLAN matches. The routed examples separately illustrate dot1q vlan. Confirm the target hardware and train.
 
 ### Source 95
 
@@ -520,3 +520,15 @@ The sandbox guide says RESTCONF is unavailable. Its NETCONF and gNMI examples ca
 **documented** · [ASR 9000 application hosting](https://www.cisco.com/c/en/us/td/docs/iosxr/asr9000/app-hosting/b-application-hosting-configuration-guide-asr9000/access-the-networking-stack.html)
 
 Linux traffic protection restricts delivery to local applications by service and interface. Confirm both permitted and denied traffic on the selected image. This is separate from transit policy.
+
+### Source 1289
+
+**documented** · [ASR 9000 XR 26.2.1 nV 8011 hosts](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/nv-systems/configuration/guide/b-nv-system-cg-asr9000-26xx.pdf#page=19)
+
+Fifth-generation high-density Ethernet line cards only. Check 8011 identity, supported inter-chassis link speeds, optics and actual access ports. Distinct from Nexus FEX.
+
+### Source 1290
+
+**caveat** · [ASR 9000 XR 26.2.1 nV 8011 satellite restrictions](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/nv-systems/configuration/guide/b-nv-system-cg-asr9000-26xx.pdf#page=57)
+
+Cisco excludes MACsec on these satellite port extenders in 26.2.1. Do not infer satellite forwarding from policy syntax or a different physical XR port.

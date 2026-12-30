@@ -694,7 +694,7 @@ class Projection:
                 "session": self.sonic_mirror_rows,
             }
         if self.routes:
-            device["routing"] = {"static-route": self.routes}
+            device.setdefault("routing", {})["static-route"] = self.routes
         if telephony := self.telephony.data(self.platform):
             device["voice"] = telephony
         if monitor := self.monitoring.data(self.platform):
@@ -997,19 +997,22 @@ class Projection:
             elif os in {"ios", "iosxe"} and (
                 m := re.fullmatch(
                     r"ip route (\d+\.\d+\.\d+\.\d+) (\d+\.\d+\.\d+\.\d+) "
-                    r"(\d+\.\d+\.\d+\.\d+)(?: ([0-9]+))?(?: track ([0-9]+))?",
+                    r"(?:([A-Za-z]+) ?([0-9/]+) )?(\d+\.\d+\.\d+\.\d+)"
+                    r"(?: ([0-9]+))?(?: track ([0-9]+))?",
                     line,
                 )
             ):
                 route = {
                     "prefix": ip(f"{m[1]}/{m[2]}", "network"),
-                    "next-hop": ip(m[3], family=4),
+                    "next-hop": ip(m[5], family=4),
                     "profile": os,
                 }
-                if m[4] is not None:
-                    route["distance"] = number(m[4])
-                if m[5] is not None:
-                    route["track"] = number(m[5])
+                if m[3] is not None:
+                    route["exit-interface"] = m[3] + m[4]
+                if m[6] is not None:
+                    route["distance"] = number(m[6])
+                if m[7] is not None:
+                    route["track"] = number(m[7])
                 self.routes.append(route)
             elif not xr and (m := re.fullmatch(r"(ip|ipv6) route (\S+/\d+) (\S+)", line)):
                 if legacy and m[1] == "ip":
@@ -1203,6 +1206,12 @@ class Projection:
                 if "eos-portfast" in cfg:
                     raise ConfigError("Repeated EOS portfast setting")
                 assign(cfg, "eos-portfast", m[1] or "enabled")
+            elif os in {"ios", "iosxe"} and (
+                m := re.fullmatch(r"spanning-tree bpduguard (enable|disable)", line)
+            ):
+                if "ios-bpdu-guard" in cfg:
+                    raise ConfigError("Repeated IOS BPDU guard setting")
+                assign(cfg, "ios-bpdu-guard", {"profile": os, "enabled": m[1] == "enable"})
             elif os == "eos" and (
                 m := re.fullmatch(r"spanning-tree bpduguard (enable|disable)", line)
             ):

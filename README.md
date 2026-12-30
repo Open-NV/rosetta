@@ -150,6 +150,7 @@ Review [tracked static routes on IOS and IOS XE](docs/tracked-static-routes.md),
 - [Private VLANs](docs/private-vlan.md) cover selected Cisco and EOS domain and port configurations.
 - [Priority flow control](docs/pfc.md) and [SNMP notifications](docs/snmp-notifications.md) cover selected physical Ethernet and chassis settings.
 - [Ethernet breakout](docs/ethernet-breakout.md) maps selected Catalyst, Nexus, IOS XR, managed XE and Arista port settings, including both directions of classic Catalyst adapter conversion.
+- [IOS XR satellite ports](docs/xr-satellite.md) covers ASR 9000 host associations and the 8011 MACsec restriction.
 - [Instant Access](docs/ios-instant-access.md) covers Catalyst VSS parent associations and static Ethernet members.
 - [Autonomous IOS XE interconnect](docs/iosxe-dci.md) separates ordinary VPN route targets from EVPN stitching targets on ASR1000.
 - [IOS XR Linux traffic protection](docs/xr-linux-protection.md) limits access to hosted applications.
@@ -216,6 +217,7 @@ Review [tracked static routes on IOS and IOS XE](docs/tracked-static-routes.md),
 - [RIP and RIPng](docs/rip.md) covers process state, timers, partner filters, external authentication references, metrics and default export.
 - [Recovery settings](docs/recovery.md) covers VyOS history, unconfirmed commits and watchdogs alongside switch hardware cases.
 - [EOS MLAG and NX-OS vPC pairs](docs/ethernet-pairs.md) explains the offline `check-pair` command and the two-sided Ethernet cases.
+- [Cisco BPDU Guard](docs/ios-bpdu-guard.md) covers explicit physical access and trunk overrides on IOS and autonomous XE.
 - [EOS spanning tree](docs/eos-spanning-tree.md) covers MST priorities, port types and BPDU Guard.
 - [Aggregation across eight profiles](docs/aggregation-labs.md) explains the generated configurations, changed readbacks and field checks for Ethernet bundles.
 - [Ethernet LACP](docs/lacp.md) covers Catalyst, Nexus and EOS controls and a [two-member failover trial](lab/eos/lacp/README.md) with a Linux bond.

@@ -2903,5 +2903,26 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html",
     "assumption": "Nexus 9000 NX-OS 10.7(x), physical Ethernet1/44. LSP flooding interval is milliseconds (10..65535). Verify behavior with the selected LSP lifetime and network scale.",
     "native": "feature isis\nrouter isis FABRIC\n net 49.0001.0000.0000.0002.00\n is-type level-2\n address-family ipv4 unicast\ninterface Ethernet1/44\n ip router isis FABRIC\n isis lsp-interval 33\n"
+  },
+  {
+    "id": "nxos-dhcp-snooping-port-channel-lacp",
+    "feature": "security-dhcp-snooping",
+    "native": "feature dhcp\nfeature lacp\nvlan 120\n!\nip dhcp snooping\nip dhcp snooping vlan 120\ninterface port-channel 12\n switchport\n switchport mode trunk\n ip dhcp snooping trust\n!\ninterface Ethernet1/47\n switchport\n switchport mode trunk\n channel-group 12 mode active\n!\ninterface Ethernet1/48\n switchport\n switchport mode trunk\n channel-group 12 mode active\n!\ninterface Ethernet1/10\n switchport\n switchport mode access\n switchport access vlan 120\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html",
+    "assumption": "Nexus 9000 NX-OS 10.7(x). Server-side trust on the logical switchport only. Ethernet1/10 retains default untrusted state. Two active-mode LACP members. Confirm bundle compatibility, VLAN admission and behavior on member loss. Binding, vPC and enforcement behavior remain untested."
+  },
+  {
+    "id": "nxos-dhcp-snooping-port-channel-static",
+    "feature": "security-dhcp-snooping",
+    "native": "feature dhcp\nvlan 120\n!\nip dhcp snooping\nip dhcp snooping vlan 120\ninterface port-channel34\n switchport\n switchport mode trunk\n ip dhcp snooping trust\n!\ninterface Ethernet1/46\n switchport\n switchport mode trunk\n channel-group 34 mode on\n!\ninterface Ethernet1/10\n switchport\n switchport mode access\n switchport access vlan 120\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html",
+    "assumption": "Nexus 9000 NX-OS 10.7(x). Server-side trust on the logical switchport only. Ethernet1/10 retains default untrusted state. Static aggregation with one declared member. Match the remote bundle mode before bringing up the link. Binding, vPC and enforcement behavior remain untested."
+  },
+  {
+    "id": "nxos-dhcp-snooping-port-channel-access",
+    "feature": "security-dhcp-snooping",
+    "native": "feature dhcp\nvlan 120\n!\nip dhcp snooping\nip dhcp snooping vlan 120\ninterface port-channel 15\n switchport\n switchport mode access\n switchport access vlan 120\n ip dhcp snooping trust\n!\ninterface Ethernet1/10\n switchport\n switchport mode access\n switchport access vlan 120\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html",
+    "assumption": "Nexus 9000 NX-OS 10.7(x). Server-side trust on the logical switchport only. Ethernet1/10 retains default untrusted state. Trusted Layer 2 access bundle with implicit member provisioning outside the fragment. Check server placement on this VLAN. Binding, vPC and enforcement behavior remain untested."
   }
 ]

@@ -1254,7 +1254,38 @@
     "native_sha256": "d30f41ba50ad760c802dd7a9c71bfe75d8151b97daf8f081b0578b621c0a9a9b",
     "statements": 3,
     "syntax_sha256": "789341a3757eb5f0efba1f87485e9dc048c615e1bf3bead25580b6db7bac7835",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/0"
+              },
+              "name": "GigabitEthernet0/0"
+            }
+          ]
+        },
+        "routing": {
+          "bfd": {
+            "setting": [
+              {
+                "id": "interface-GigabitEthernet0/0",
+                "interface": "GigabitEthernet0/0",
+                "kind": "interface-timers",
+                "multiplier": 3,
+                "profile": "ios",
+                "receive-interval-ms": 300,
+                "static-neighbor": [
+                  "192.0.2.2"
+                ],
+                "transmit-interval-ms": 300
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "ios-lab-hardware-environment-traps": {
     "native_sha256": "3f907aa183d5f7dbe1845a66c6d0af029487e66e8ddf60164fdc6cdf93746cc1",

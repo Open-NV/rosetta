@@ -88,11 +88,20 @@ def test_failed_interface_header_blocks_only_its_children():
     for row_id in ("gi1-address", "gi1-redirects", "gi1-interval", "gi1-echo"):
         statuses[row_id] = "parent-rejected"
     observations = {row_id: (False, False, False) for row_id in statuses if row_id != "gi1-header"}
-    observations["gi1-header"] = (False, False, False)
     outcomes, _ = replay_bfd.verify(sample(statuses, observations))
-    assert outcomes["gi1-header"] == "rejected"
+    assert outcomes["gi1-header"] == "rejected-observed"
     assert outcomes["gi1-echo"] == "parent-rejected"
     assert outcomes["gi2-echo"] == "observed-stable"
+
+
+@pytest.mark.parametrize("port", ["gi1", "gi2"])
+@pytest.mark.parametrize("bits", ["0|1|1", "1|0|1", "1|1|0", "1|0|0"])
+def test_replay_requires_the_same_interface_anchors_as_fixed_scan(port, bits):
+    header = f"{port}-header|accepted|".encode()
+    original = header + b"1|1|1"
+    assert sample().count(original) == 1
+    with pytest.raises(ValueError, match="interface anchor"):
+        replay_bfd.verify(sample().replace(original, header + bits.encode()))
 
 
 def test_failed_echo_prerequisite_must_be_reported_as_blocked():

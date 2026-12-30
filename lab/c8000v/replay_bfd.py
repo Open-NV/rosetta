@@ -106,6 +106,9 @@ def verify(data: bytes) -> tuple[dict[str, str], dict[str, str]]:
             raise ValueError("accepted BFD command was already present at baseline")
 
         if expected_row[1] == "":
+            # fixed_scan discards frames without either original Ethernet port.
+            if not (baseline and first and repeat):
+                raise ValueError("incomplete BFD interface anchor")
             if status not in {"accepted", "rejected", "error"}:
                 raise ValueError("invalid BFD interface-header status")
         else:

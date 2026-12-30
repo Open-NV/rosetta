@@ -66,7 +66,7 @@ Switching|Storm control|Broadcast/multicast thresholds, pps/bps, traps and shutd
 Switching|CDP|Version, timers, holdtime, global and per-interface overrides|T|T|C|T|V|?|?|P
 Switching|LLDP|Transmit/receive, timers, optional TLVs, management addresses and MED|V|V|C|V|V|V|V|V
 Switching|Multichassis aggregation|vPC domain, peer link, keepalive, MLAG, ICCP, mLACP, isolation timers and peer consistency checks|H|P|?|T|P|V|P|?
-Switching|Fabric extenders|FEX IDs, pinning, parent fabric, host ports, dual homing|H|?|-|H|?|?|-|-
+Switching|Fabric extenders|FEX IDs, pinning, parent fabric, host ports, dual homing and XR nV satellite links|H|?|-|H|H|?|-|-
 Switching|TRILL and FabricPath|Switch IDs, IS-IS fabric, edge ports and multi-destination trees|-|-|-|H|-|-|-|-
 Switching|Storage Ethernet|FCoE, VSAN membership, vFC, FIP snooping and zoning|?|?|-|H|?|?|?|-
 Switching|Port security|Learned MAC limits, secure MAC, aging, violation actions and recovery|T|P|C|T|P|P|P|?

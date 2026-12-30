@@ -1,0 +1,53 @@
+{
+  "platform": "iosxe",
+  "release": "17.18.5",
+  "image": "c8000v-universalk9_8G_serial.17.18.05.qcow2",
+  "image_sha512": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "source": "https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5",
+  "resources": {
+    "cpus": 1,
+    "container_memory_gib": 6,
+    "network": "none",
+    "host_mounts": false
+  },
+  "emulator": "QEMU x86_64 TCG, snapshot disk, isolated NICs",
+  "trial": 1,
+  "candidate": "lab/c8000v/bfd.cfg",
+  "started_utc": "2026-12-30T07:52:46Z",
+  "finished_utc": "2026-12-30T08:15:50Z",
+  "container_image_id": "sha256:d93937007e2974377fa4f9903780118f213762be62b95fd00840f6ce37e47f4c",
+  "removed": true,
+  "runner_revision": "fc6194f4c7ee17bc270f30531e966707c153ac7d",
+  "runner_sha256": {
+    "lab/c8000v/Dockerfile": "7d24ee9ea553279b0b36074d7a565ad560e3d0851b90fdb34289dccba89fa5ef",
+    "lab/c8000v/run.sh": "2dc30781e610467527d32cb9be3da6d99ce11420ae473498f9a037ad50730881",
+    "lab/c8000v/run-container.sh": "985cf7a983dcfa756d51750dd0e053bac36732a03c4cd59754fc17976ec18c7d",
+    "lab/c8000v/run-c8000v.exp": "2d8b2382b4c18731469504fecb6778a64a568075d5760b760a7d724bd6a62828",
+    "lab/c8000v/run-c8000v-te.exp": "27b8fe8ba94e2405d3fdbac509cd9752f6da143a61fbb9687e4bc0c49f57c777",
+    "lab/c8000v/run-c8000v-eogre.exp": "db0b150bb067b627289a9920b441265f240ebf02f6e376ef1a2beee6ed15b36b",
+    "lab/c8000v/run-c8000v-handoff.exp": "cd263d92276057ecca2f168a61513b087a24724c5b8e9ff6fe3d3c751e3de63a",
+    "lab/c8000v/run-c8000v-bfd.exp": "4385f0d4c4853e12f644460c58e9c5472655e29ba360efd9f9b4603dc3119fac",
+    "lab/c8000v/bfd.cfg": "0a546c71c8c0224cd81e756a004d2dfa435874ab4719dd26ac0043d36d9b70e4",
+    "lab/c8000v/replay_bfd.py": "215f7d102d0e2748083ffd0cf7b65231968a2139dce56a697428d4481cf58906"
+  },
+  "exit_code": 0,
+  "status": "observed",
+  "artifact_sha256": {
+    "projection.psv": "1f0d641f321c6896e9cd96b1c85f852f101f28201853ff7e99425731aba5c476"
+  },
+  "outcomes": {
+    "gi1-header": "observed-stable",
+    "gi1-address": "observed-stable",
+    "gi1-redirects": "observed-stable",
+    "gi1-interval": "observed-stable",
+    "gi1-echo": "observed-stable",
+    "gi2-header": "observed-stable",
+    "gi2-address": "observed-stable",
+    "gi2-redirects": "observed-stable",
+    "gi2-interval": "observed-stable",
+    "gi2-echo": "accepted-unobserved"
+  },
+  "managed_tested": false,
+  "persistence_tested": false,
+  "scope": "Autonomous IOS XE. Two disconnected Ethernet interfaces, one baseline and two targeted readbacks. Command acceptance and explicit presence recorded separately. No BFD sessions, forwarding, detection times, negotiated timers, hardware offload or default inference."
+}

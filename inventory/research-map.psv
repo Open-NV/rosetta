@@ -3591,3 +3591,49 @@ iosxe-efp-policer-rate-no-burst|Policing
 iosxe-efp-policer-cos-zero|Policing
 iosxe-efp-policer-cos-seven|Policing
 iosxe-efp-policer-policy-output|Policing
+nxos-dhcp-snooping-port-channel-lacp|DHCP snooping
+nxos-dhcp-snooping-port-channel-static|DHCP snooping
+nxos-dhcp-snooping-port-channel-access|DHCP snooping
+iosxe-sdwan-transport-encap-gre-min|Transport VPN
+iosxe-sdwan-transport-encap-ipsec-max|Transport VPN
+iosxe-sdwan-transport-encap-dual|Transport VPN
+iosxe-sdwan-transport-encap-dual-weight|Transport VPN
+iosxe-sdwan-transport-encap-mixed|Transport VPN
+iosxe-sdwan-transport-encap-dual-boundary|Transport VPN
+iosxr-ncs6k-l2-ac-gigabit|802.1Q subinterfaces
+iosxr-ncs6k-l2-ac-bundle|802.1Q subinterfaces
+iosxr-ncs6k-l2-ac-double|802.1Q subinterfaces
+iosxr-ncs6k-l2-ac-any|802.1Q subinterfaces
+iosxr-ncs6k-l2-ac-double-boundary|802.1Q subinterfaces
+ios-bfd-echo-enabled|BFD
+ios-bfd-echo-disabled|BFD
+ios-bfd-echo-min|BFD
+ios-bfd-echo-max|BFD
+ios-bfd-echo-asymmetric|BFD
+ios-bfd-echo-implicit|BFD
+ios-bfd-static-single|BFD
+ios-bfd-static-pair|BFD
+iosxe-bfd-echo-enabled|BFD
+iosxe-bfd-echo-disabled|BFD
+iosxe-bfd-echo-min|BFD
+iosxe-bfd-echo-max|BFD
+iosxe-bfd-echo-asymmetric|BFD
+iosxe-bfd-echo-implicit|BFD
+iosxe-bfd-static-single|BFD
+iosxe-bfd-static-pair|BFD
+ios-guard-access-enable-explicit|STP edge protection
+ios-guard-access-disable-explicit|STP edge protection
+ios-guard-trunk-enable-explicit|STP edge protection
+ios-guard-trunk-disable-explicit|STP edge protection
+iosxe-guard-access-enable-explicit|STP edge protection
+iosxe-guard-access-disable-explicit|STP edge protection
+iosxe-guard-trunk-enable-explicit|STP edge protection
+iosxe-guard-trunk-disable-explicit|STP edge protection
+ios-ethernet-exit-same-lan|Static routes
+ios-ethernet-exit-floating|Static routes
+ios-ethernet-exit-tracked-default|Static routes
+ios-ethernet-exit-bfd-dual|BFD
+iosxe-ethernet-exit-same-lan|Static routes
+iosxe-ethernet-exit-floating|Static routes
+iosxe-ethernet-exit-tracked-default|Static routes
+iosxe-ethernet-exit-bfd-dual|BFD

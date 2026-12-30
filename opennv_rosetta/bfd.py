@@ -10,8 +10,13 @@ from .ospfv3 import interface_name
 from .xr_interfaces import BUNDLE
 
 # Per-profile interval ceiling (ms), multiplier floor and receive keyword.
-CLI_TIMERS = {"ios": (999, 3, "min_rx"), "nxos": (999, 1, "min_rx"), "eos": (60000, 3, "min-rx")}
-PROFILES = {*CLI_TIMERS, "iosxe", "iosxr", "vyos"}
+CLI_TIMERS = {
+    "ios": (999, 3, "min_rx"),
+    "iosxe": (999, 3, "min_rx"),
+    "nxos": (999, 1, "min_rx"),
+    "eos": (60000, 3, "min-rx"),
+}
+PROFILES = {*CLI_TIMERS, "iosxr", "vyos"}
 VYOS_INTERVALS = {
     "transmit": "transmit-interval-ms",
     "receive": "receive-interval-ms",
@@ -27,6 +32,26 @@ VYOS_VALUES = {
     ("minimum-ttl",): "minimum-ttl",
 }
 VYOS_COMMON = {*VYOS_INTERVALS.values(), "echo-mode", "passive", "shutdown", "minimum-ttl"}
+IOS_ETHERNET = re.compile(
+    r"(?:Ethernet|FastEthernet|GigabitEthernet|TenGigabitEthernet|FortyGigabitEthernet|HundredGigE)[0-9]+(?:/[0-9]+){0,3}"
+)
+
+
+def static_address(value):
+    if not isinstance(value, str):
+        raise ConfigError("Invalid static BFD neighbor")
+    ip(value, family=4)
+    addr = ip_address(value)
+    if addr.is_multicast or addr.is_loopback or addr.is_reserved or not int(addr) >> 24:
+        raise ConfigError("Expected an IPv4 unicast BFD neighbor")
+    return value
+
+
+def static_lines(row):
+    if "static-neighbor" not in row:
+        return []
+    name = re.sub(r"(?<=[A-Za-z])(?=[0-9])", " ", row["interface"], count=1)
+    return [f"ip route static bfd {name} {peer}" for peer in row["static-neighbor"]]
 
 
 def _integer(value):
@@ -63,8 +88,31 @@ class BFD:
             identity, {"id": identity, "profile": platform, "kind": kind, key: name}
         )
 
+    @staticmethod
+    def _ios_ethernet(platform, interface):
+        return platform in {"ios", "iosxe"} and IOS_ETHERNET.fullmatch(interface) is not None
+
     def cli(self, platform, stmt):
-        if len(stmt.parents) != 1 or not stmt.command.startswith("bfd "):
+        if (
+            not stmt.parents
+            and platform in {"ios", "iosxe"}
+            and (
+                match := re.fullmatch(
+                    r"ip route static bfd ([A-Za-z]+) ?([0-9/]+) ([0-9.]+)", stmt.command
+                )
+            )
+        ):
+            name = match[1] + match[2]
+            if not self._ios_ethernet(platform, name):
+                raise ConfigError("Expected a static Ethernet BFD neighbor")
+            row = self.row(platform, "interface-timers", "interface", name)
+            peers = row.setdefault("static-neighbor", [])
+            value = static_address(match[3])
+            if value in peers:
+                raise ConfigError("Duplicate static BFD neighbor")
+            peers.append(value)
+            return True
+        if len(stmt.parents) != 1 or not stmt.command.startswith(("bfd ", "no bfd ")):
             return False
         parent, line = stmt.parents[0], stmt.command
         if platform == "iosxe" and line == "bfd all-interfaces":
@@ -77,6 +125,12 @@ class BFD:
         if not parent.startswith("interface "):
             return False
         interface = interface_name(platform, parent[10:])
+        if platform in {"ios", "iosxe"} and line in {"bfd echo", "no bfd echo"}:
+            if not self._ios_ethernet(platform, interface):
+                raise ConfigError("IOS BFD echo is modeled only on Ethernet interfaces")
+            row = self.row(platform, "interface-timers", "interface", interface)
+            _put(row, "echo-mode", line == "bfd echo")
+            return True
         if platform in CLI_TIMERS:
             high, low, keyword = CLI_TIMERS[platform]
             m = re.fullmatch(rf"bfd interval ([0-9]+) {keyword} ([0-9]+) multiplier ([0-9]+)", line)
@@ -225,12 +279,36 @@ def validate(data, expected_profile=None):
         kind = row.get("kind")
         fields = set(row) - {"profile", "kind", "id"}
         if kind == "interface-timers" and profile in CLI_TIMERS:
-            if fields != {"interface", "transmit-interval-ms", "receive-interval-ms", "multiplier"}:
+            timers = {"transmit-interval-ms", "receive-interval-ms", "multiplier"}
+            attributes = {"echo-mode", "static-neighbor"}
+            if (
+                "interface" not in fields
+                or fields - {"interface"} - timers - attributes
+                or (fields & timers != timers and (fields & timers or not fields & attributes))
+            ):
                 raise ConfigError("Invalid BFD timer fields")
-            high, low, _ = CLI_TIMERS[profile]
-            _bounds(row["transmit-interval-ms"], 50, high)
-            _bounds(row["receive-interval-ms"], 50, high)
-            _bounds(row["multiplier"], low, 50)
+            if (profile == "iosxe" or "static-neighbor" in row or "echo-mode" in row) and (
+                not isinstance(row["interface"], str)
+                or not IOS_ETHERNET.fullmatch(row["interface"])
+            ):
+                raise ConfigError("Expected an IOS Ethernet BFD interface")
+            if "static-neighbor" in row:
+                peers = row["static-neighbor"]
+                if (
+                    profile not in {"ios", "iosxe"}
+                    or not isinstance(peers, list)
+                    or not peers
+                    or len({static_address(item) for item in peers}) != len(peers)
+                ):
+                    raise ConfigError("Invalid static BFD peers")
+            if "echo-mode" in row:
+                if profile not in {"ios", "iosxe"} or type(row["echo-mode"]) is not bool:
+                    raise ConfigError("BFD echo is supported only on IOS Ethernet interfaces")
+            if timers <= fields:
+                high, low, _ = CLI_TIMERS[profile]
+                _bounds(row["transmit-interval-ms"], 50, high)
+                _bounds(row["receive-interval-ms"], 50, high)
+                _bounds(row["multiplier"], low, 50)
             identity = _identity("interface", row["interface"])
         elif kind == "protocol-binding" and profile == "iosxe":
             if (
@@ -286,13 +364,17 @@ def validate(data, expected_profile=None):
             identity = _vyos(row, kind, fields)
         else:
             raise ConfigError("Unsupported BFD setting kind")
+        boolean_flags = (
+            ("ipv4-fast-detect", "ipv6-fast-detect")
+            if kind == "interface-detection"
+            else VYOS_FLAGS
+            if profile == "vyos"
+            else ()
+        )
         if (
             row.get("id") != identity
             or identity in seen
-            or any(
-                row.get(k, True) is not True
-                for k in (*VYOS_FLAGS, "ipv4-fast-detect", "ipv6-fast-detect")
-            )
+            or any(row.get(k) is not True for k in boolean_flags if k in row)
         ):
             raise ConfigError("Duplicate or noncanonical BFD setting")
         seen.add(identity)
@@ -301,22 +383,44 @@ def validate(data, expected_profile=None):
 
 def validate_parents(device):
     routing = device.get("routing", {})
-    interfaces = {r["name"] for r in device.get("interfaces", {}).get("interface", [])}
+    interfaces = {
+        r["name"]: r.get("config", {}) for r in device.get("interfaces", {}).get("interface", [])
+    }
     processes = {r["id"] for r in routing.get("ospfv2-process", []) if "vrf" not in r}
     for row in validate(routing["bfd"])["setting"]:
         if ("interface" in row and row["interface"] not in interfaces) or (
             "process-id" in row and row["process-id"] not in processes
         ):
             raise ConfigError("BFD requires a matching interface or routing process")
+        if row["kind"] == "interface-timers" and (
+            "static-neighbor" in row or "echo-mode" in row or row["profile"] == "iosxe"
+        ):
+            port = interfaces[row["interface"]]
+            if port.get("routed") is False or "mode" in port or "channel-group" in port:
+                raise ConfigError("BFD requires a routed interface")
+            if "static-neighbor" in row and "vrf" in port:
+                raise ConfigError("VRF static BFD neighbors are outside this profile")
+        if row.get("profile") in {"ios", "iosxe"} and row.get("echo-mode") is True:
+            interface_config = interfaces[row["interface"]]
+            icmp = interface_config.get("ipv4-icmp", {})
+            if icmp.get("redirects-enabled") is not False:
+                raise ConfigError("IOS BFD echo requires no ip redirects on the interface")
+            if row["profile"] == "iosxe" and "urpf" in interface_config:
+                raise ConfigError("IOS XE BFD echo is incompatible with interface uRPF")
 
 
 def children(row):
     kind = row["kind"]
     if kind == "interface-timers":
         keyword = CLI_TIMERS[row["profile"]][2]
-        return [
-            f" bfd interval {row['transmit-interval-ms']} {keyword} {row['receive-interval-ms']} multiplier {row['multiplier']}"
-        ]
+        result = []
+        if "transmit-interval-ms" in row:
+            result.append(
+                f" bfd interval {row['transmit-interval-ms']} {keyword} {row['receive-interval-ms']} multiplier {row['multiplier']}"
+            )
+        if "echo-mode" in row:
+            result.append(" bfd echo" if row["echo-mode"] else " no bfd echo")
+        return result
     if kind == "protocol-binding":
         return [" bfd all-interfaces"]
     result = [" bfd mode ietf"] if "mode" in row else []
@@ -349,6 +453,9 @@ def render(profile, data):
                     name = "ethernet " + name[len("Ethernet") :]
                 result.append("interface " + name)
             result.extend(children(row))
+            if "static-neighbor" in row:
+                result.append("!")
+                result.extend(static_lines(row))
             continue
         base = "set protocols bfd " + (
             "profile " + row["name"] if "name" in row else "peer " + row["peer"]

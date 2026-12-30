@@ -1162,6 +1162,346 @@
       }
     }
   },
+  "ios-bfd-echo-asymmetric": {
+    "native_sha256": "540bf3af01700e0799a743b9d6e03d14e1ef10bea58c388ee6ee2b2b0f494c05",
+    "statements": 4,
+    "syntax_sha256": "d65e02c8f5af4c442a33e123d5c79e06f039e945857d029b3ba2f4e05d4689f9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ipv4-icmp": {
+                  "profile": "ios",
+                  "redirects-enabled": false
+                },
+                "name": "GigabitEthernet0/0"
+              },
+              "name": "GigabitEthernet0/0"
+            }
+          ]
+        },
+        "routing": {
+          "bfd": {
+            "setting": [
+              {
+                "echo-mode": false,
+                "id": "interface-GigabitEthernet0/0",
+                "interface": "GigabitEthernet0/0",
+                "kind": "interface-timers",
+                "multiplier": 4,
+                "profile": "ios",
+                "receive-interval-ms": 400,
+                "transmit-interval-ms": 300
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "ios-bfd-echo-disabled": {
+    "native_sha256": "ebd053d74b20bc3fa3ec5f2869d7eb4c39e36dc54808756f01df5c1fa972179f",
+    "statements": 4,
+    "syntax_sha256": "d858d285140266f04baaccbbf53fef61ff6cc47b4cdb6cf8fdd4377d71aa1e5d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ipv4-icmp": {
+                  "profile": "ios",
+                  "redirects-enabled": false
+                },
+                "name": "GigabitEthernet0/0"
+              },
+              "name": "GigabitEthernet0/0"
+            }
+          ]
+        },
+        "routing": {
+          "bfd": {
+            "setting": [
+              {
+                "echo-mode": false,
+                "id": "interface-GigabitEthernet0/0",
+                "interface": "GigabitEthernet0/0",
+                "kind": "interface-timers",
+                "multiplier": 3,
+                "profile": "ios",
+                "receive-interval-ms": 300,
+                "transmit-interval-ms": 300
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "ios-bfd-echo-enabled": {
+    "native_sha256": "ec5b22e1b65a481410f736dad1841b6300bf2164cabd08959e254fd2ec2068cc",
+    "statements": 4,
+    "syntax_sha256": "e94346767dd79c06a418d35a47181b084a9042eb326fc4bee058fbb6cd8ed460",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ipv4-icmp": {
+                  "profile": "ios",
+                  "redirects-enabled": false
+                },
+                "name": "GigabitEthernet0/0"
+              },
+              "name": "GigabitEthernet0/0"
+            }
+          ]
+        },
+        "routing": {
+          "bfd": {
+            "setting": [
+              {
+                "echo-mode": true,
+                "id": "interface-GigabitEthernet0/0",
+                "interface": "GigabitEthernet0/0",
+                "kind": "interface-timers",
+                "multiplier": 5,
+                "profile": "ios",
+                "receive-interval-ms": 500,
+                "transmit-interval-ms": 500
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "ios-bfd-echo-implicit": {
+    "native_sha256": "01483deb74e9c94360001b82cc40c806472847311fe6e515cedec0b4fd66bf72",
+    "statements": 3,
+    "syntax_sha256": "c99fb81175dc4eba128fb27f5d7588f59895c22f21ac98de5aa3230da0e065bf",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ipv4-icmp": {
+                  "profile": "ios",
+                  "redirects-enabled": false
+                },
+                "name": "GigabitEthernet0/0"
+              },
+              "name": "GigabitEthernet0/0"
+            }
+          ]
+        },
+        "routing": {
+          "bfd": {
+            "setting": [
+              {
+                "id": "interface-GigabitEthernet0/0",
+                "interface": "GigabitEthernet0/0",
+                "kind": "interface-timers",
+                "multiplier": 4,
+                "profile": "ios",
+                "receive-interval-ms": 750,
+                "transmit-interval-ms": 750
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "ios-bfd-echo-max": {
+    "native_sha256": "cddf54b1200997809b55308fe8cabc903ec8c1a36101497c7cd3526d1ab0bc7f",
+    "statements": 4,
+    "syntax_sha256": "d73f6834c3ec45cc14c218e46c66deee082d7854dd106738dd9669e47cba4d79",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ipv4-icmp": {
+                  "profile": "ios",
+                  "redirects-enabled": false
+                },
+                "name": "GigabitEthernet0/0"
+              },
+              "name": "GigabitEthernet0/0"
+            }
+          ]
+        },
+        "routing": {
+          "bfd": {
+            "setting": [
+              {
+                "echo-mode": false,
+                "id": "interface-GigabitEthernet0/0",
+                "interface": "GigabitEthernet0/0",
+                "kind": "interface-timers",
+                "multiplier": 50,
+                "profile": "ios",
+                "receive-interval-ms": 999,
+                "transmit-interval-ms": 999
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "ios-bfd-echo-min": {
+    "native_sha256": "4a3d825716cdd8cd439c4aa97801627c4d56c841cbe89dc69033bab6e241c4af",
+    "statements": 4,
+    "syntax_sha256": "0f3913d49188628d4951a37c3334b970ee7827b2921142c8ed6bc85df7c223d3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ipv4-icmp": {
+                  "profile": "ios",
+                  "redirects-enabled": false
+                },
+                "name": "GigabitEthernet0/0"
+              },
+              "name": "GigabitEthernet0/0"
+            }
+          ]
+        },
+        "routing": {
+          "bfd": {
+            "setting": [
+              {
+                "echo-mode": false,
+                "id": "interface-GigabitEthernet0/0",
+                "interface": "GigabitEthernet0/0",
+                "kind": "interface-timers",
+                "multiplier": 3,
+                "profile": "ios",
+                "receive-interval-ms": 50,
+                "transmit-interval-ms": 50
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "ios-bfd-static-pair": {
+    "native_sha256": "51f34660bf279179d088f673dd70abe680000507caaff38f1ca4bb35ccf867b2",
+    "statements": 9,
+    "syntax_sha256": "d278ba5f951b3729baf3b6aa9919cf94de22a7d46529ae74aab62da9e439b93b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/29"
+                ],
+                "ipv4-icmp": {
+                  "profile": "ios",
+                  "redirects-enabled": false
+                },
+                "name": "GigabitEthernet0/0"
+              },
+              "name": "GigabitEthernet0/0"
+            }
+          ]
+        },
+        "routing": {
+          "bfd": {
+            "setting": [
+              {
+                "echo-mode": false,
+                "id": "interface-GigabitEthernet0/0",
+                "interface": "GigabitEthernet0/0",
+                "kind": "interface-timers",
+                "multiplier": 3,
+                "profile": "ios",
+                "receive-interval-ms": 300,
+                "static-neighbor": [
+                  "192.0.2.2",
+                  "192.0.2.3"
+                ],
+                "transmit-interval-ms": 300
+              }
+            ]
+          },
+          "static-route": [
+            {
+              "next-hop": "192.0.2.2",
+              "prefix": "198.51.100.0/24"
+            },
+            {
+              "next-hop": "192.0.2.3",
+              "prefix": "203.0.113.0/24"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-bfd-static-single": {
+    "native_sha256": "fca9c14a0073b9eb6652cdf7939d0528cc1313bb4ef3ffd1113744889a0c1359",
+    "statements": 7,
+    "syntax_sha256": "be36acaafdd6169e4ccbb9071aaf16d19a4b7dd4cddb61d2b60ca0af0c135be5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/29"
+                ],
+                "ipv4-icmp": {
+                  "profile": "ios",
+                  "redirects-enabled": false
+                },
+                "name": "GigabitEthernet0/0"
+              },
+              "name": "GigabitEthernet0/0"
+            }
+          ]
+        },
+        "routing": {
+          "bfd": {
+            "setting": [
+              {
+                "echo-mode": false,
+                "id": "interface-GigabitEthernet0/0",
+                "interface": "GigabitEthernet0/0",
+                "kind": "interface-timers",
+                "multiplier": 3,
+                "profile": "ios",
+                "receive-interval-ms": 300,
+                "static-neighbor": [
+                  "192.0.2.2"
+                ],
+                "transmit-interval-ms": 300
+              }
+            ]
+          },
+          "static-route": [
+            {
+              "next-hop": "192.0.2.2",
+              "prefix": "198.51.100.0/24"
+            }
+          ]
+        }
+      }
+    }
+  },
   "ios-bgp-address-family": {
     "native_sha256": "02664b4c59d3bbbb519f0b931c35977037d13cea86ac6e246501d9f1d803f139",
     "statements": 5,
@@ -4275,6 +4615,239 @@
       }
     }
   },
+  "ios-ethernet-exit-bfd-dual": {
+    "native_sha256": "8031b595235e4dd965871b1dc3281985d9dca30fe4eaa016c27dbb7b2cf92ffa",
+    "statements": 14,
+    "syntax_sha256": "79a9c5d4006c803eb8a9e296f1165fe3edbe3d0eefd6cb40ef5953e9a3a410cc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "ipv4-icmp": {
+                  "profile": "ios",
+                  "redirects-enabled": false
+                },
+                "name": "GigabitEthernet0/0"
+              },
+              "name": "GigabitEthernet0/0"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "ipv4-icmp": {
+                  "profile": "ios",
+                  "redirects-enabled": false
+                },
+                "name": "GigabitEthernet0/1"
+              },
+              "name": "GigabitEthernet0/1"
+            }
+          ]
+        },
+        "routing": {
+          "bfd": {
+            "setting": [
+              {
+                "echo-mode": false,
+                "id": "interface-GigabitEthernet0/0",
+                "interface": "GigabitEthernet0/0",
+                "kind": "interface-timers",
+                "multiplier": 3,
+                "profile": "ios",
+                "receive-interval-ms": 300,
+                "static-neighbor": [
+                  "192.0.2.2"
+                ],
+                "transmit-interval-ms": 300
+              },
+              {
+                "echo-mode": false,
+                "id": "interface-GigabitEthernet0/1",
+                "interface": "GigabitEthernet0/1",
+                "kind": "interface-timers",
+                "multiplier": 3,
+                "profile": "ios",
+                "receive-interval-ms": 300,
+                "static-neighbor": [
+                  "198.51.100.2"
+                ],
+                "transmit-interval-ms": 300
+              }
+            ]
+          },
+          "static-route": [
+            {
+              "exit-interface": "GigabitEthernet0/0",
+              "next-hop": "192.0.2.2",
+              "prefix": "203.0.113.0/24",
+              "profile": "ios"
+            },
+            {
+              "exit-interface": "GigabitEthernet0/1",
+              "next-hop": "198.51.100.2",
+              "prefix": "203.0.113.0/24",
+              "profile": "ios"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-ethernet-exit-floating": {
+    "native_sha256": "3caa8f77f90d1580ac9f3056ea3491402a2a6258c5828848d5fd095f412c1132",
+    "statements": 6,
+    "syntax_sha256": "75e04ad64c339363de75e15be5f0781a24ad5d33d7e6a20a362dfeeb8113209a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "GigabitEthernet0/0"
+              },
+              "name": "GigabitEthernet0/0"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "name": "GigabitEthernet0/1"
+              },
+              "name": "GigabitEthernet0/1"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "distance": 5,
+              "exit-interface": "GigabitEthernet0/0",
+              "next-hop": "192.0.2.2",
+              "prefix": "203.0.113.0/24",
+              "profile": "ios"
+            },
+            {
+              "distance": 200,
+              "exit-interface": "GigabitEthernet0/1",
+              "next-hop": "198.51.100.2",
+              "prefix": "203.0.113.0/24",
+              "profile": "ios"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-ethernet-exit-same-lan": {
+    "native_sha256": "745901104a07a0d9eb72a536830526944378197a4deef2b52e5dca9b0ff56ce1",
+    "statements": 4,
+    "syntax_sha256": "67c01c92c774b11c5975ca136d4d532f09c5ea91ee86e1b6a149aef516ad1cd7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/29"
+                ],
+                "name": "GigabitEthernet0/0"
+              },
+              "name": "GigabitEthernet0/0"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "exit-interface": "GigabitEthernet0/0",
+              "next-hop": "192.0.2.2",
+              "prefix": "203.0.113.0/24",
+              "profile": "ios"
+            },
+            {
+              "exit-interface": "GigabitEthernet0/0",
+              "next-hop": "192.0.2.3",
+              "prefix": "203.0.113.0/24",
+              "profile": "ios"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-ethernet-exit-tracked-default": {
+    "native_sha256": "ced83d2054e9dc29f41b4118b52e1c196e1fb144eb23e938efed9bfd6942845d",
+    "statements": 7,
+    "syntax_sha256": "0b92ce97e9e9f171d32da45b96932d278591f2d4768f7574051b66dcb7006899",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "GigabitEthernet0/0"
+              },
+              "name": "GigabitEthernet0/0"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "name": "GigabitEthernet0/1"
+              },
+              "name": "GigabitEthernet0/1"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "distance": 1,
+              "exit-interface": "GigabitEthernet0/0",
+              "next-hop": "192.0.2.2",
+              "prefix": "0.0.0.0/0",
+              "profile": "ios",
+              "track": 101
+            },
+            {
+              "distance": 210,
+              "exit-interface": "GigabitEthernet0/1",
+              "next-hop": "198.51.100.2",
+              "prefix": "0.0.0.0/0",
+              "profile": "ios"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "interface-track": [
+              {
+                "id": 101,
+                "interface": "GigabitEthernet0/0",
+                "mode": "line-protocol"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "ios-ethernet-icmp-redirect-off": {
     "native_sha256": "c79ddb6bd08bb3e7840399a9f02023268432a7683ac81df488ead2a837f5c29b",
     "statements": 3,
@@ -4516,6 +5089,150 @@
     "statements": 2,
     "syntax_sha256": "b9e9426d7f9ba2b77e8f3493d22d1dc816ad71840f2900a01862415e6d160862",
     "typed": null
+  },
+  "ios-guard-access-disable-explicit": {
+    "native_sha256": "524c7e4de17b8dbc00febb0694de8389b77e4d2f9fa6be465654aa49e7e3f1da",
+    "statements": 6,
+    "syntax_sha256": "849b325df1baff47fcf81b5268bd0307c83588a6c624d0d2d9f5034a13df6297",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 120,
+                "ios-bpdu-guard": {
+                  "enabled": false,
+                  "profile": "ios"
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/12",
+                "routed": false
+              },
+              "name": "GigabitEthernet1/0/12"
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-guard-access-enable-explicit": {
+    "native_sha256": "97c334612dbc591ebf0f9c67b20986fa11e5a46ad433089377c769a849b4c1e6",
+    "statements": 6,
+    "syntax_sha256": "cbc99ec1570529f50f75357993a70e6d907f0281d778cf9e55790e16af17dc0c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 120,
+                "ios-bpdu-guard": {
+                  "enabled": true,
+                  "profile": "ios"
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/11",
+                "routed": false
+              },
+              "name": "GigabitEthernet1/0/11"
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-guard-trunk-disable-explicit": {
+    "native_sha256": "d54fe1c48a5e1581e946e72411698e565bcf95f4dfd5d4c79d12c593ad776e17",
+    "statements": 6,
+    "syntax_sha256": "31f3038de201fbd1e359dbe13cf674a3f13781b0bed1d2b174a04c5cbb885780",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ios-bpdu-guard": {
+                  "enabled": false,
+                  "profile": "ios"
+                },
+                "mode": "trunk",
+                "name": "GigabitEthernet1/0/14",
+                "routed": false,
+                "trunk-allowed": "120"
+              },
+              "name": "GigabitEthernet1/0/14"
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-guard-trunk-enable-explicit": {
+    "native_sha256": "2f6b3fbf2c307c4834a93c64f04e582bb6c2ba36cd9012de3f9bba901f4d3026",
+    "statements": 6,
+    "syntax_sha256": "eb34ba8e05dc0229cc4a5d9a31eb5085fca5b2bcdf756b605e72316124bf2060",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ios-bpdu-guard": {
+                  "enabled": true,
+                  "profile": "ios"
+                },
+                "mode": "trunk",
+                "name": "GigabitEthernet1/0/13",
+                "routed": false,
+                "trunk-allowed": "120"
+              },
+              "name": "GigabitEthernet1/0/13"
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-hsrp": {
     "native_sha256": "01a73d1243bc3ffaeaea26233fb7ed200836acdfd14cc846690d0a951e5c05a3",
@@ -11038,7 +11755,26 @@
     "native_sha256": "59900371d88a1a970bf1427c510e731efb8cdd268c896834f8597a5604ce2c6f",
     "statements": 4,
     "syntax_sha256": "23aae8f5043b2de238242ad82a4c29331c77a1bb7955b90b20d51d71c48131a9",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "edge-port": true,
+                "ios-bpdu-guard": {
+                  "enabled": true,
+                  "profile": "ios"
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/10"
+              },
+              "name": "GigabitEthernet1/0/10"
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-stp-root": {
     "native_sha256": "ef0e94ffcae05caab6755ebdd6d41bb553e5906b6c6697033b042435597b1953",

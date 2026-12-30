@@ -48,6 +48,12 @@ started the packaged OSPFv3 and IS-IS processes directly. They tested
 adjacency, host route loss, endpoint echo and recovery. Native boot,
 CONFIG_DB ownership and transit behavior remain open.
 
+The separate [PBR transit trial](../lab/sonic/split/pbr/) started the
+packaged policy daemon explicitly. It verified one IPv4 source match,
+a control source and return to normal routing after detaching the policy.
+The experiment leaves normal SONiC startup, native configuration ownership,
+hardware programming and next-hop failover open.
+
 ## Modeling details
 
 Routed interfaces can carry both IP families for the same IS-IS process.

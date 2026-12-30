@@ -1,0 +1,33 @@
+{
+  "trial": 2,
+  "build": "master.1318746-cbd805516",
+  "archive_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "guest_sha256": "f8ed928e3e320e375d8fb8f9846066da205d6fd8a0e63263ac3d5d3a2e313240",
+  "frr": "10.7.1",
+  "network": "none",
+  "normal_startup": false,
+  "config_db_applied": false,
+  "read_only_root": true,
+  "cpu_limit": 0.5,
+  "memory_mib": 512,
+  "started_utc": "2026-12-30T07:34:22.440796+00:00",
+  "finished_utc": "2026-12-30T07:34:41.845710+00:00",
+  "runner_revision": "61d7c9f47391da4f254a2f815c8dc1a532ef66ef",
+  "runner_sha256": {
+    "lab/sonic/campaign-wan-6.json": "a1e7f9366da9b287fa9988021702cf0f76dd1d29d83ac813253526fb7a1a1e86",
+    "lab/sonic/rip/probe.py": "bf4cf83b6d06492b7ae1f6e59301332eba643f8acf4cc97c0208bfde9469592e",
+    "lab/sonic/frr_lab.py": "13de5691e0f0b93145616fa835543013e7029da473f25dd132a6c0cda40b3114",
+    "lab/sonic/split/pbr/guest.py": "f8ed928e3e320e375d8fb8f9846066da205d6fd8a0e63263ac3d5d3a2e313240",
+    "lab/sonic/split/pbr/run.py": "7c53c47f53dc187fa4d4f53aef5ce54179bb20faf83c29f71e1bc638a009cf09",
+    "lab/sonic/split/pbr/policy.cfg": "426752d41df913b58470f25b8389cc45fdf6059ea03d1d3d20b7e22f37481325",
+    "lab/sonic/split/pbr/withdraw.cfg": "dace35910ee3b3e5f309b46d59cfc886630102d5edf1c65d9848c3808629ca86"
+  },
+  "exit_code": 1,
+  "removed": true,
+  "scope": "Disposable packaged FRR daemon experiment with isolated Ethernet namespaces. No SONiC CONFIG_DB application, switch pipeline programming, normal boot, persistence or hardware verification.",
+  "observations": {
+    "phase": "failed",
+    "step": "policy-withdraw"
+  }
+}

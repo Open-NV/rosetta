@@ -140,14 +140,21 @@ def validate(config: Protection, *, interface_rows=(), nxos_features=()):
             if not isinstance(flag, bool):
                 _fail("Invalid interface protection flag")
         iface = interface_map.get(row.name, {})
+        valid_interface_name = re.fullmatch(
+            r"(?i)(?:[a-z]*Ethernet|Gi|Fa|Eth|Et|Te|Hu)[0-9]+(?:/[0-9]+){0,3}", row.name
+        )
+        if config.profile == "nxos":
+            port_channel = re.fullmatch(r"port-channel([1-9][0-9]{0,3})", row.name)
+            if port_channel and int(port_channel[1]) <= 4096:
+                if row != InterfaceProtection(row.name, dhcp_trust=True):
+                    _fail("Only DHCP snooping trust is modeled on NX-OS port-channels")
+                valid_interface_name = port_channel
         if (
-            not re.fullmatch(
-                r"(?i)(?:[a-z]*Ethernet|Gi|Fa|Eth|Et|Te|Hu)[0-9]+(?:/[0-9]+){0,3}", row.name
-            )
+            not valid_interface_name
             or iface.get("routed") is not False
             or {"address", "vrf", "channel-group"}.intersection(iface)
         ):
-            _fail("Port protection requires an explicit standalone Ethernet switchport")
+            _fail("Port protection requires an explicit eligible Layer 2 switchport")
         if not config.dhcp_vlans:
             _fail("Port protection requires enabled snooping VLANs")
         if not any(
@@ -231,9 +238,17 @@ class Projection:
                 self.dai_vlans.update(values)
                 return True
             return False
-        if len(statement.parents) != 1 or not (match := _IFACE.fullmatch(statement.parents[0])):
+        if len(statement.parents) != 1:
             return False
-        name = match[1]
+        parent = statement.parents[0]
+        if self.profile == "nxos" and (
+            match := re.fullmatch(r"(?i:interface port-channel) ?([1-9][0-9]{0,3})", parent)
+        ):
+            name = "port-channel" + match[1]
+        elif match := _IFACE.fullmatch(parent):
+            name = match[1]
+        else:
+            return False
         setters = {
             "ip dhcp snooping trust": ("dhcp_trust", True),
             "ip arp inspection trust": ("dai_trust", True),
@@ -412,6 +427,8 @@ def scope_issues(device):
     for row in protected:
         port = ports[row["name"]]
         guard = row["config"]
+        if policy["profile"] == "nxos" and row["name"].startswith("port-channel"):
+            issues.add("l2-protection-bundle-members-and-server-path-review-required")
         if guard.get("dhcp-trust") or guard.get("dai-trust"):
             scope = set()
             if port.get("mode") == "trunk" and "trunk-allowed" in port:

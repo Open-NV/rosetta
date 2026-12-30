@@ -1207,14 +1207,14 @@
     "id": "ios-bgp-limit-ebgp-restart-threshold",
     "feature": "prefix-limits",
     "source": "https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp3.html?bookSearch=true",
-    "assumption": "Classic Cisco IOS BGP neighbor maximum-prefix command in router configuration mode. The 80 percent threshold is in the documented 1–100 percent range. Restart is in minutes (1–65535). Exceeding 2,000 prefixes disables the peer, then IOS retries after 15 minutes. Confirm platform resource capacity and peer policy before applying.",
+    "assumption": "Classic Cisco IOS BGP neighbor maximum-prefix command in router configuration mode. The 80 percent threshold is in the documented 1\u2013100 percent range. Restart is in minutes (1\u201365535). Exceeding 2,000 prefixes disables the peer, then IOS retries after 15 minutes. Confirm platform resource capacity and peer policy before applying.",
     "native": "router bgp 64512\n neighbor 192.0.2.31 remote-as 64531\n neighbor 192.0.2.31 maximum-prefix 2000 80 restart 15\n"
   },
   {
     "id": "ios-bgp-limit-ebgp-warning-only",
     "feature": "prefix-limits",
     "source": "https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp3.html?bookSearch=true",
-    "assumption": "Classic Cisco IOS router-mode per-neighbor limit. Threshold 65 is a percentage in the documented 1–100 range. Warning-only logs at the limit and keeps the session established. Prefix maximum is constrained by available router resources. No automatic session restart is configured.",
+    "assumption": "Classic Cisco IOS router-mode per-neighbor limit. Threshold 65 is a percentage in the documented 1\u2013100 range. Warning-only logs at the limit and keeps the session established. Prefix maximum is constrained by available router resources. No automatic session restart is configured.",
     "native": "router bgp 64512\n neighbor 192.0.2.32 remote-as 64532\n neighbor 192.0.2.32 maximum-prefix 800 65 warning-only\n"
   },
   {
@@ -1830,7 +1830,7 @@
     "id": "ios-ospfv3-classic-cost-only",
     "feature": "ospfv3",
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i3.html#wp1049686",
-    "assumption": "Classic IOS interface cost override is 1 through 65535. This value is within range. Cost changes the advertised link metric. The Ethernet link’s default network type is retained.",
+    "assumption": "Classic IOS interface cost override is 1 through 65535. This value is within range. Cost changes the advertised link metric. The Ethernet link\u2019s default network type is retained.",
     "native": "ipv6 router ospf 40\n router-id 192.0.2.40\n!\ninterface GigabitEthernet0/2\n ipv6 address 2001:db8:54::1/64\n ipv6 ospf 40 area 0\n ipv6 ospf cost 120\n"
   },
   {
@@ -2700,5 +2700,117 @@
     "source": "https://community.cisco.com/t5/other-network-architecture-subjects/3550-switch-multicast/m-p/304394/highlight/true",
     "assumption": "Community Catalyst 3550 spelling with two physical outputs. Rosetta normalizes the hyphenated keyword to the current IOS command form. Verify CLI spelling and multicast behavior per release.",
     "native": "vlan 314\ninterface FastEthernet0/4\n switchport\n switchport mode access\n switchport access vlan 314\n!\ninterface FastEthernet0/6\n switchport\n switchport mode access\n switchport access vlan 314\n!\nmac-address-table static 0100.5e40.0401 vlan 314 interface FastEthernet0/4 FastEthernet0/6\n"
+  },
+  {
+    "id": "ios-bfd-echo-enabled",
+    "feature": "bfd",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/iproute_pi/command/reference/iri_book/iri_pi1.html",
+    "assumption": "Classic IOS Ethernet BFD example with explicit bfd echo. Intervals are milliseconds and exercise the model range. Verify supported intervals, hardware offload, peer timers and routing client activation. No BFD session is inferred.",
+    "native": "interface GigabitEthernet0/0\n no ip redirects\n bfd interval 500 min_rx 500 multiplier 5\n bfd echo\n!\n"
+  },
+  {
+    "id": "ios-bfd-echo-disabled",
+    "feature": "bfd",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/iproute_pi/command/reference/iri_book/iri_pi1.html",
+    "assumption": "Classic IOS Ethernet BFD example with explicit no bfd echo. Intervals are milliseconds and exercise the model range. Verify supported intervals, hardware offload, peer timers and routing client activation. No BFD session is inferred.",
+    "native": "interface GigabitEthernet0/0\n no ip redirects\n bfd interval 300 min_rx 300 multiplier 3\n no bfd echo\n!\n"
+  },
+  {
+    "id": "ios-bfd-echo-min",
+    "feature": "bfd",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/iproute_pi/command/reference/iri_book/iri_pi1.html",
+    "assumption": "Classic IOS Ethernet BFD example with explicit no bfd echo. Intervals are milliseconds and exercise the model range. Verify supported intervals, hardware offload, peer timers and routing client activation. No BFD session is inferred.",
+    "native": "interface GigabitEthernet0/0\n no ip redirects\n bfd interval 50 min_rx 50 multiplier 3\n no bfd echo\n!\n"
+  },
+  {
+    "id": "ios-bfd-echo-max",
+    "feature": "bfd",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/iproute_pi/command/reference/iri_book/iri_pi1.html",
+    "assumption": "Classic IOS Ethernet BFD example with explicit no bfd echo. Intervals are milliseconds and exercise the model range. Verify supported intervals, hardware offload, peer timers and routing client activation. No BFD session is inferred.",
+    "native": "interface GigabitEthernet0/0\n no ip redirects\n bfd interval 999 min_rx 999 multiplier 50\n no bfd echo\n!\n"
+  },
+  {
+    "id": "ios-bfd-echo-asymmetric",
+    "feature": "bfd",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/iproute_pi/command/reference/iri_book/iri_pi1.html",
+    "assumption": "Classic IOS Ethernet BFD example with explicit no bfd echo. Intervals are milliseconds and exercise the model range. Verify supported intervals, hardware offload, peer timers and routing client activation. No BFD session is inferred.",
+    "native": "interface GigabitEthernet0/0\n no ip redirects\n bfd interval 300 min_rx 400 multiplier 4\n no bfd echo\n!\n"
+  },
+  {
+    "id": "ios-bfd-echo-implicit",
+    "feature": "bfd",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/iproute_pi/command/reference/iri_book/iri_pi1.html",
+    "assumption": "Classic IOS Ethernet BFD example with echo deliberately omitted. Intervals are milliseconds and exercise the model range. Verify supported intervals, hardware offload, peer timers and routing client activation. No BFD session is inferred.",
+    "native": "interface GigabitEthernet0/0\n no ip redirects\n bfd interval 750 min_rx 750 multiplier 4\n!\n"
+  },
+  {
+    "id": "ios-bfd-static-single",
+    "feature": "bfd",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html",
+    "assumption": "IPv4 single-hop Ethernet static BFD with 1 directly attached peer in the default VRF. Check that static routes actually register with the right peer and react to failure. Platform support, client association and failover have not been demonstrated.",
+    "native": "interface GigabitEthernet0/0\n ip address 192.0.2.1 255.255.255.248\n no ip redirects\n bfd interval 300 min_rx 300 multiplier 3\n no bfd echo\n!\nip route static bfd GigabitEthernet 0/0 192.0.2.2\nip route 198.51.100.0 255.255.255.0 192.0.2.2\n"
+  },
+  {
+    "id": "ios-bfd-static-pair",
+    "feature": "bfd",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html",
+    "assumption": "IPv4 single-hop Ethernet static BFD with 2 directly attached peers in the default VRF. Check that static routes actually register with the right peer and react to failure. Platform support, client association and failover have not been demonstrated.",
+    "native": "interface GigabitEthernet0/0\n ip address 192.0.2.1 255.255.255.248\n no ip redirects\n bfd interval 300 min_rx 300 multiplier 3\n no bfd echo\n!\nip route static bfd GigabitEthernet 0/0 192.0.2.2\nip route static bfd GigabitEthernet0/0 192.0.2.3\nip route 198.51.100.0 255.255.255.0 192.0.2.2\nip route 203.0.113.0 255.255.255.0 192.0.2.3\n"
+  },
+  {
+    "id": "ios-guard-access-enable-explicit",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_1_se/command/reference/cr_2960/cli3.html",
+    "assumption": "Explicit interface override on an isolated access port without a PortFast command. Confirm the global default, port role and recovery behavior before testing a BPDU. Use a disposable switching lab.",
+    "native": "vlan 120\n!\ninterface GigabitEthernet1/0/11\n switchport\n switchport mode access\n switchport access vlan 120\n spanning-tree bpduguard enable\n!\n"
+  },
+  {
+    "id": "ios-guard-access-disable-explicit",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_1_se/command/reference/cr_2960/cli3.html",
+    "assumption": "Explicit interface override on an isolated access port without a PortFast command. Confirm the global default, port role and recovery behavior before testing a BPDU. Disabling protection is a negative control only.",
+    "native": "vlan 120\n!\ninterface GigabitEthernet1/0/12\n switchport\n switchport mode access\n switchport access vlan 120\n spanning-tree bpduguard disable\n!\n"
+  },
+  {
+    "id": "ios-guard-trunk-enable-explicit",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_1_se/command/reference/cr_2960/cli3.html",
+    "assumption": "Explicit interface override on an isolated trunk port without a PortFast command. Confirm the global default, port role and recovery behavior before testing a BPDU. Use a disposable switching lab.",
+    "native": "vlan 120\n!\ninterface GigabitEthernet1/0/13\n switchport\n switchport mode trunk\n switchport trunk allowed vlan 120\n spanning-tree bpduguard enable\n!\n"
+  },
+  {
+    "id": "ios-guard-trunk-disable-explicit",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_1_se/command/reference/cr_2960/cli3.html",
+    "assumption": "Explicit interface override on an isolated trunk port without a PortFast command. Confirm the global default, port role and recovery behavior before testing a BPDU. Disabling protection is a negative control only.",
+    "native": "vlan 120\n!\ninterface GigabitEthernet1/0/14\n switchport\n switchport mode trunk\n switchport trunk allowed vlan 120\n spanning-tree bpduguard disable\n!\n"
+  },
+  {
+    "id": "ios-ethernet-exit-same-lan",
+    "feature": "routing-static",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html",
+    "assumption": "Two explicit IPv4 next hops share one Ethernet subnet. Verify ARP for each neighbor, maximum paths, per-flow selection and the residual path after a peer failure.",
+    "native": "interface GigabitEthernet0/0\n ip address 192.0.2.1 255.255.255.248\n!\nip route 203.0.113.0 255.255.255.0 GigabitEthernet 0/0 192.0.2.2\nip route 203.0.113.0 255.255.255.0 GigabitEthernet 0/0 192.0.2.3\n"
+  },
+  {
+    "id": "ios-ethernet-exit-floating",
+    "feature": "routing-static",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html",
+    "assumption": "Two explicitly addressed uplinks advertise no routes in this example. Verify the distance-200 backup only forwards when the preferred static route is withdrawn. An Ethernet link may stay up when its peer fails.",
+    "native": "interface GigabitEthernet0/0\n ip address 192.0.2.1 255.255.255.252\n!\ninterface GigabitEthernet0/1\n ip address 198.51.100.1 255.255.255.252\n!\nip route 203.0.113.0 255.255.255.0 GigabitEthernet 0/0 192.0.2.2 5\nip route 203.0.113.0 255.255.255.0 GigabitEthernet0/1 198.51.100.2 200\n"
+  },
+  {
+    "id": "ios-ethernet-exit-tracked-default",
+    "feature": "routing-static",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html",
+    "assumption": "Default route tied to local link state with an independent backup path. Compare local link loss against a silent peer on an active port. Confirm track resolution, backup installation and restoration.",
+    "native": "interface GigabitEthernet0/0\n ip address 192.0.2.1 255.255.255.252\n!\ninterface GigabitEthernet0/1\n ip address 198.51.100.1 255.255.255.252\n!\ntrack 101 interface GigabitEthernet0/0 line-protocol\n!\nip route 0.0.0.0 0.0.0.0 GigabitEthernet 0/0 192.0.2.2 1 track 101\nip route 0.0.0.0 0.0.0.0 GigabitEthernet0/1 198.51.100.2 210\n"
+  },
+  {
+    "id": "ios-ethernet-exit-bfd-dual",
+    "feature": "bfd",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bfd/configuration/15-mt/irb-15-mt-book.pdf#page=41",
+    "assumption": "Two static Ethernet BFD peers match the explicit interface and address on each path to the same destination. Verify both clients register and that losing one session withdraws only that path. No session or hardware timing has been tested.",
+    "native": "interface GigabitEthernet0/0\n ip address 192.0.2.1 255.255.255.252\n no ip redirects\n bfd interval 300 min_rx 300 multiplier 3\n no bfd echo\n!\ninterface GigabitEthernet0/1\n ip address 198.51.100.1 255.255.255.252\n no ip redirects\n bfd interval 300 min_rx 300 multiplier 3\n no bfd echo\n!\nip route static bfd GigabitEthernet0/0 192.0.2.2\nip route static bfd GigabitEthernet 0/1 198.51.100.2\nip route 203.0.113.0 255.255.255.0 GigabitEthernet 0/0 192.0.2.2\nip route 203.0.113.0 255.255.255.0 GigabitEthernet0/1 198.51.100.2\n"
   }
 ]

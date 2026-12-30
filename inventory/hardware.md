@@ -3270,6 +3270,30 @@ Synthetic administration body for supported Ethernet hardware. This is a configu
 
 **Verification required**  Check the saved enable or removal state and location for every slice through the dedicated administration parser. Require offline port mapping and an approved hardware maintenance plan before any physical testing.
 
+### iosxr-asr9k-nv-8011-4g24y
+
+**Fabric extenders** · ASR 9000 host, IOS XR 26.2.1, 8011-4G24Y4H-I satellite · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/nv-systems/configuration/guide/b-nv-system-cg-asr9000-26xx.pdf#page=80)
+
+Host fragment with fictional serial numbers. Verify the fifth-generation high-density Ethernet line card, compatible 100G inter-chassis link mode and actual TenGigE access port map. Timing and automatic discovery are separate.
+
+**Verification required**  In an isolated rack verify host inventory, serial and inter-chassis link state, compare the remote port map with the intended satellite, then interrupt one link and verify affected ports and recovery.
+
+### iosxr-asr9k-nv-8011-32y
+
+**Fabric extenders** · ASR 9000 host, IOS XR 26.2.1, 8011-32Y8L2H2FH satellite · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/nv-systems/configuration/guide/b-nv-system-cg-asr9000-26xx.pdf#page=80)
+
+Host fragment with fictional serial numbers. Verify the fifth-generation high-density Ethernet line card, compatible 100G inter-chassis link mode and actual TenGigE access port map. Timing and automatic discovery are separate.
+
+**Verification required**  In an isolated rack verify host inventory, serial and inter-chassis link state, compare the remote port map with the intended satellite, then interrupt one link and verify affected ports and recovery.
+
+### iosxr-asr9k-nv-8011-dual
+
+**Fabric extenders** · ASR 9000 host, IOS XR 26.2.1, 8011-4G24Y4H-I and 8011-32Y8L2H2FH satellites · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/nv-systems/configuration/guide/b-nv-system-cg-asr9000-26xx.pdf#page=80)
+
+Host fragment with fictional serial numbers. Verify the fifth-generation high-density Ethernet line card, compatible 100G inter-chassis link mode and actual TenGigE access port map. Timing and automatic discovery are separate.
+
+**Verification required**  In an isolated rack verify host inventory, serial and inter-chassis link state, compare the remote port map with the intended satellite, then interrupt one link and verify affected ports and recovery.
+
 ## [eos](../fixtures/hardware/eos.json)
 
 ### eos-7050-ptp-boundary-clock

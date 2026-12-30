@@ -568,6 +568,130 @@
       }
     }
   },
+  "iosxr-asr9k-nv-8011-32y": {
+    "native_sha256": "9a309d5fbc1d0d7fcb8405c3c769ec0f82c59d09a4a1e809ff6017b04bac3ce7",
+    "statements": 8,
+    "syntax_sha256": "c1dcebbb9da45f6bc0ff5663aee61989582613473631f42c443004934ba83743",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "HundredGigE0/0/0/0"
+              },
+              "name": "HundredGigE0/0/0/0"
+            }
+          ]
+        },
+        "xr-satellite": {
+          "fabric-link": [
+            {
+              "name": "HundredGigE0/0/0/0",
+              "remote-port": "0/0/18",
+              "satellite-id": 200
+            }
+          ],
+          "profile": "iosxr",
+          "satellite": [
+            {
+              "id": 200,
+              "serial-number": "LAB00000002",
+              "type": "8011-32Y8L2H2FH"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-asr9k-nv-8011-4g24y": {
+    "native_sha256": "13ba6f2306f562ac362cbdd5dc1e4f5b4eb9e22a8c17fb59bd81e3848b5bebb5",
+    "statements": 8,
+    "syntax_sha256": "4aa8ad42248f40de8279031a9e18dd0f9ae7a554770bf4de8cab33038c1c738a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "HundredGigE0/0/0/4"
+              },
+              "name": "HundredGigE0/0/0/4"
+            }
+          ]
+        },
+        "xr-satellite": {
+          "fabric-link": [
+            {
+              "name": "HundredGigE0/0/0/4",
+              "remote-port": "0/0/6",
+              "satellite-id": 100
+            }
+          ],
+          "profile": "iosxr",
+          "satellite": [
+            {
+              "id": 100,
+              "serial-number": "LAB00000001",
+              "type": "8011-4G24Y4H-I"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-asr9k-nv-8011-dual": {
+    "native_sha256": "4c1d4accd97c55c4081a758cdda25c2a4e08b5cfd0bfe5a9c66d2b0eeeb1eba9",
+    "statements": 15,
+    "syntax_sha256": "acef441d30572af1f92152e3ead827372d18d99781c80b4d3ad8b19f09b2e706",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "HundredGigE0/0/0/4"
+              },
+              "name": "HundredGigE0/0/0/4"
+            },
+            {
+              "config": {
+                "name": "HundredGigE0/0/0/0"
+              },
+              "name": "HundredGigE0/0/0/0"
+            }
+          ]
+        },
+        "xr-satellite": {
+          "fabric-link": [
+            {
+              "name": "HundredGigE0/0/0/0",
+              "remote-port": "0/0/18",
+              "satellite-id": 200
+            },
+            {
+              "name": "HundredGigE0/0/0/4",
+              "remote-port": "0/0/6",
+              "satellite-id": 100
+            }
+          ],
+          "profile": "iosxr",
+          "satellite": [
+            {
+              "id": 100,
+              "serial-number": "LAB00000001",
+              "type": "8011-4G24Y4H-I"
+            },
+            {
+              "id": 200,
+              "serial-number": "LAB00000002",
+              "type": "8011-32Y8L2H2FH"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxr-asr9k-port-mac-limit": {
     "native_sha256": "50ffa778217c23cb5ae28aed61fba1a29a9b3773ad33d9294685e425ee640e8b",
     "statements": 11,

@@ -11928,6 +11928,143 @@
       }
     }
   },
+  "iosxr-ncs6k-l2-ac-any": {
+    "native_sha256": "75b3663cd938c66b6dc43989ef0165e4560192c599fc7b87697d5e440eac9137",
+    "statements": 2,
+    "syntax_sha256": "502802def248ac1397396ce2f296731e4ee8dcbb0b0cde43ca38832fc04b7035",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "TenGigE0/1/0/0.2",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "ncs6k-dot1q-vlan": true,
+                  "ncs6k-inner-any": true,
+                  "outer-id": 10
+                }
+              },
+              "name": "TenGigE0/1/0/0.2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-ncs6k-l2-ac-bundle": {
+    "native_sha256": "b46d699f1a503a15c8d4add92f8beb44976c96c0a4f88480981f45cb2c5a4ffc",
+    "statements": 4,
+    "syntax_sha256": "4c68c41280c82c9b6bff463705e3ee7677d3fc057d3909ccbb726a1865534d15",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "LAB-NNI",
+                "name": "Bundle-Ether7"
+              },
+              "name": "Bundle-Ether7"
+            },
+            {
+              "config": {
+                "name": "Bundle-Ether7.100",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "ncs6k-dot1q-vlan": true,
+                  "outer-id": 120
+                }
+              },
+              "name": "Bundle-Ether7.100"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-ncs6k-l2-ac-double": {
+    "native_sha256": "75c91596fc96cb1fd185c9dec590a3a0346828c47091427f49d3513214f52e54",
+    "statements": 2,
+    "syntax_sha256": "d579b5ecce7f733f621666a6eb066e247b8fd34141e95c11f31700f3c8845f92",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "TenGigE0/1/0/0.1",
+                "xr-efp": {
+                  "inner-id": 20,
+                  "match": "dot1q",
+                  "ncs6k-dot1q-vlan": true,
+                  "outer-id": 10
+                }
+              },
+              "name": "TenGigE0/1/0/0.1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-ncs6k-l2-ac-double-boundary": {
+    "native_sha256": "8362f5fa7f36409693b447a267eb961741c0ba4ea804392964f83ec449d2ffd0",
+    "statements": 4,
+    "syntax_sha256": "3704e3642136cb38408d4b08044318d7296c3c069c053d6b8a672896515369be",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "LAB-NNI",
+                "name": "Bundle-Ether7"
+              },
+              "name": "Bundle-Ether7"
+            },
+            {
+              "config": {
+                "name": "Bundle-Ether7.4095",
+                "xr-efp": {
+                  "inner-id": 4094,
+                  "match": "dot1q",
+                  "ncs6k-dot1q-vlan": true,
+                  "outer-id": 1
+                }
+              },
+              "name": "Bundle-Ether7.4095"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-ncs6k-l2-ac-gigabit": {
+    "native_sha256": "c715ad0d32c3e8755093d41dc1cdadeea3824a2bad47e39fa9efbe72746462db",
+    "statements": 2,
+    "syntax_sha256": "b4c5620af22a3b622a06858333763bede56cbdaa64fc07e816536d8ce9155344",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/0/0/0.1",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "ncs6k-dot1q-vlan": true,
+                  "outer-id": 20
+                }
+              },
+              "name": "GigabitEthernet0/0/0/0.1"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxr-nd-advertisement-window": {
     "native_sha256": "3aeb2cfa76e14ed3a710027316839531cc57ad42400f3a1553757fa8d5c2584d",
     "statements": 3,

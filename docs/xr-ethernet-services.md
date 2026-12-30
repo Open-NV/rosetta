@@ -5,6 +5,27 @@ Rosetta keeps the `l2transport` qualifier and the Ethernet flow point (EFP)
 match in `interfaces/interface/config/xr-efp`. The subinterface number
 identifies the attachment. An explicit tag determines the wire match.
 
+The [NCS 6000 XR 7.0 guide, printed pages 116–117](https://www.cisco.com/c/en/us/td/docs/routers/ncs6000/software/ncs6k-r7-0/interfaces/configuration/guide/b-interfaces-hardware-component-cg-ncs6000-70x.pdf#page=128)
+uses `dot1q vlan 10`, `dot1q vlan 10 vlan 20` and `dot1q vlan 10 vlan any`
+on an explicit Layer 2 subinterface. These are distinct match types. The
+`ncs6k-dot1q-vlan` marker preserves the syntax. An explicit inner ID selects
+one customer VLAN, while `ncs6k-inner-any` selects a wildcard. The model
+rejects overlapping outer/inner matches and does not combine this spelling
+with tag rewrites. The `iosxr-ncs6k-l2-ac-*` examples cover GigabitEthernet,
+TenGigE and Bundle-Ether. Verify VLAN admission, service binding and actual
+frame classification on a target NCS 6000 before deployment. Device checks
+flag this attachment for platform and release review. The generic IOS XR
+profile cannot discover a target chassis. Do not apply this spelling to an
+ASR 9000, XRv or another family without independent confirmation.
+
+The same guide also [illustrates routed VLANs on printed page 120](https://www.cisco.com/c/en/us/td/docs/routers/ncs6000/software/ncs6k-r7-0/interfaces/configuration/guide/b-interfaces-hardware-component-cg-ncs6000-70x.pdf#page=132)
+with `dot1q vlan` and an IPv4 address. That form uses the separate routed
+`dot1q/xr-legacy` marker. `parse_xr_session` retains the trailing plain
+`commit` outside the configuration tree. The
+[ASR 9000 command reference](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/interfaces/command/reference/b-interfaces-hardware-component-cr-asr9000/vlan-subinterface-commands.pdf#page=2)
+limits its compatibility spelling to Layer 3. Do not transplant the NCS
+attachment syntax to that platform.
+
 The [ASR 9000 carrier Ethernet guide](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-26xx/carrier-ethernet-model.html)
 describes VLAN matches and the Layer 2 subinterface syntax. The
 [point-to-point service guide](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-26xx/m-implement-point-to-point-layer-2-services.html)

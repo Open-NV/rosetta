@@ -1,0 +1,52 @@
+{
+  "case_set_id": "eos-isis-passive-peer-v1",
+  "source_case_set_id": "eos-isis-peer-v1",
+  "network_mode": "none",
+  "peer_namespace": "rosetta-peer",
+  "interface": "Ethernet1",
+  "peer_hold_seconds": 9,
+  "passive_wait_seconds": 20,
+  "cases": [
+    {
+      "id": "baseline-positive",
+      "status": "passed",
+      "passive": false,
+      "verified_peer_sends_and_suppression": false,
+      "interface_readback": [
+        "interface Ethernet1",
+        "no switchport",
+        "ip address 192.0.2.101/30",
+        "isis enable EOS-ISIS-LAB",
+        "isis metric 45",
+        "isis network point-to-point"
+      ],
+      "neighbor_samples": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "neighbor_wait_seconds": 11
+    },
+    {
+      "id": "interface-passive-expiry",
+      "status": "failed",
+      "step_code": "interface-passive-expiry"
+    }
+  ],
+  "matched": false,
+  "raw_cli_retained": false,
+  "data_forwarding_asserted": false,
+  "config_sha256": "58251ebf88d01762061b619bcc989fd979193a6e9d4ab76115744c0f59955cbb",
+  "worker_sha256": "6e5310999768388ba4bb837ae85e82a748486d70ae1b69eaa5f8a6fce448ce6c",
+  "reason": "trial-check",
+  "status": "failed",
+  "failure_code": "interface-passive-expiry",
+  "captured_utc": "2026-12-30T07:38:32.519142+00:00"
+}

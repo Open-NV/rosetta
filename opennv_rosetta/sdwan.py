@@ -37,6 +37,27 @@ def parse_option(cfg, line, numbers, switches=()):
     return False
 
 
+def parse_encapsulation(cfg, line):
+    """Collect qualified SD-WAN encapsulations without collapsing TLOC weights."""
+    match = re.fullmatch(r"encapsulation (ipsec|gre)(?: weight ([0-9]{1,3}))?", line)
+    if not match:
+        return False
+    kind, raw_weight = match.groups()
+    weight = int(raw_weight) if raw_weight is not None else None
+    if raw_weight is not None and str(weight) != raw_weight:
+        raise ConfigError("SD-WAN encapsulation weight must be a canonical integer")
+    if weight is not None and not 1 <= weight <= 255:
+        raise ConfigError("SD-WAN encapsulation weight must be in 1..255")
+    options = cfg.setdefault("encapsulation-settings", [])
+    if any(row["type"] == kind for row in options):
+        raise ConfigError("Duplicate SD-WAN encapsulation")
+    row = {"type": kind}
+    if weight is not None:
+        row["weight"] = weight
+    options.append(row)
+    return True
+
+
 def option_lines(cfg, numbers, switches=()):
     for name in numbers:
         if name in cfg:
@@ -306,8 +327,8 @@ def parse_statement(state, stmt):
         set_once(tunnel, "color", m[1])
         if m[2]:
             tunnel["restricted"] = True
-    elif m := re.fullmatch(r"encapsulation (ipsec|gre)", line):
-        set_once(tunnel, "encapsulation", m[1])
+    elif parse_encapsulation(tunnel, line):
+        pass
     elif m := re.fullmatch(r"bind (\S+)", line):
         set_once(tunnel, "bind", m[1])
     elif m := re.fullmatch(r"(no )?allow-service (\S+)", line):
@@ -355,7 +376,19 @@ def data(state, *, flow_visibility=False):
     if "multicast-vpn" in state:
         wan["multicast-vpn"] = list(state["multicast-vpn"].values())
     if "transport" in state:
-        wan["transport"] = list(state["transport"].values())
+        transport = []
+        for row in state["transport"].values():
+            row = {**row}
+            if "tunnel" in row:
+                tunnel = {**row["tunnel"]}
+                if settings := tunnel.pop("encapsulation-settings", None):
+                    if len(settings) == 1 and "weight" not in settings[0]:
+                        tunnel["encapsulation"] = settings[0]["type"]
+                    else:
+                        tunnel["encapsulation-options"] = settings
+                row["tunnel"] = tunnel
+            transport.append(row)
+        wan["transport"] = transport
     if "omp" in state:
         omp = state["omp"].copy()
         if "omp-family" in omp:
@@ -533,7 +566,14 @@ def lines(wan, *, flow_commands=()):
         else:
             tunnel = iface["tunnel"]
             result.append("  tunnel-interface")
-            for name in ("encapsulation", "color", "bind", "carrier"):
+            if encapsulation := tunnel.get("encapsulation"):
+                result.append(f"   encapsulation {encapsulation}")
+            for option in tunnel.get("encapsulation-options", []):
+                command = "   encapsulation " + option["type"]
+                if "weight" in option:
+                    command += f" weight {option['weight']}"
+                result.append(command)
+            for name in ("color", "bind", "carrier"):
                 if name in tunnel:
                     suffix = " restrict" if name == "color" and tunnel.get("restricted") else ""
                     result.append(f"   {name} {tunnel[name]}{suffix}")

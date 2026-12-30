@@ -631,9 +631,27 @@ def validate(candidate):
                 "edge-port",
                 "eos-portfast",
                 "eos-bpdu-guard",
+                "ios-bpdu-guard",
             }.intersection(cfg)
         ):
             raise ConfigError("Conflicting switched and routed interface attributes")
+        if "ios-bpdu-guard" in cfg:
+            if (
+                not re.fullmatch(
+                    r"(?:Ethernet|FastEthernet|GigabitEthernet|TenGigabitEthernet|FortyGigabitEthernet|HundredGigE)[0-9]+(?:/[0-9]+){0,3}",
+                    row["name"],
+                )
+                or cfg.get("mode") not in {"access", "trunk"}
+                or {
+                    "eos-bpdu-guard",
+                    "eos-portfast",
+                    "channel-group",
+                    "managed-switching",
+                }.intersection(cfg)
+            ):
+                raise ConfigError(
+                    "IOS BPDU guard requires an explicit physical access or trunk port"
+                )
         if "access-vlan" in cfg and cfg.get("mode") == "trunk":
             raise ConfigError("Access VLAN on a trunk is outside the profile")
         if {"native-vlan", "trunk-allowed"}.intersection(cfg) and (
@@ -646,6 +664,9 @@ def validate(candidate):
     eigrp.validate(
         routing.get("eigrp-process", []), device.get("interfaces", {}).get("interface", [])
     )
+    route_ports = {
+        port["name"]: port["config"] for port in device.get("interfaces", {}).get("interface", [])
+    }
     for row in routing.get("static-route", []):
         prefix, hop = row["prefix"], row["next-hop"]
         if ip(prefix, "network") != prefix:
@@ -655,17 +676,27 @@ def validate(candidate):
                 raise ConfigError("Discard route cannot specify another interface")
         elif ip(hop, family=ip_network(prefix).version) != hop:
             raise ConfigError("Use canonical route keys")
-        if {"profile", "distance", "track"} & set(row):
+        if {"profile", "distance", "track", "exit-interface"} & row.keys():
             if row.get("profile") not in {"ios", "iosxe"}:
                 raise ConfigError(
-                    "Tracked or distance-qualified static routes require IOS or IOS XE"
+                    "Profile-specific IPv4 static route options require IOS or IOS XE"
                 )
             if ip_network(prefix).version != 4 or hop in {"Null0", "blackhole", "reject"}:
                 raise ConfigError("IOS static route options require an IPv4 next-hop route")
-            if not {"distance", "track"}.intersection(row):
+            if not {"distance", "track", "exit-interface"}.intersection(row):
                 raise ConfigError("A static route profile requires an explicit option")
             if {"outgoing-interface", "sonic-options"} & row.keys():
                 raise ConfigError("IOS static route options cannot be combined with SONiC settings")
+            if "exit-interface" in row:
+                name = row["exit-interface"]
+                if not bfd.IOS_ETHERNET.fullmatch(name):
+                    raise ConfigError("Expected a physical Ethernet exit interface")
+                addr = ip_address(hop)
+                if addr.is_multicast or addr.is_loopback or addr.is_reserved or not int(addr) >> 24:
+                    raise ConfigError("Expected a unicast IPv4 Ethernet next hop")
+                port = route_ports.get(name, {})
+                if port.get("routed") is False or {"vrf", "mode", "channel-group"} & port.keys():
+                    raise ConfigError("Global static route requires a routed default-VRF port")
             if "track" in row and (type(row["track"]) is not int or not 1 <= row["track"] <= 500):
                 raise ConfigError("Static route track ID must be between 1 and 500")
     for row in routing.get("vrf-static-route", []):
@@ -1109,6 +1140,7 @@ KEYS = {
     "ios-port-group-operation": ("context", "slot", "port-group"),
     "client": ("port-channel",),
     "transport": ("name",),
+    "encapsulation-options": ("type",),
     "bfd-color": ("color",),
     "endpoint-tracker": ("name",),
     "multicast-vpn": ("vrf",),
@@ -1340,6 +1372,8 @@ def merge(candidate, running):
             prior = {s["name"]: s for s in old}
             if any(s["name"] in prior and s != prior[s["name"]] for s in new):
                 raise ConfigError("Review replacement of mirror sessions separately")
+        if member == "ios-bpdu-guard" and old != new:
+            raise ConfigError("Review changes to IOS BPDU guard separately")
         if member in {"eos-spanning-tree", "eos-portfast", "eos-bpdu-guard"} and old != new:
             raise ConfigError("Review changes to EOS spanning tree separately")
         if member == "sonic-pfc-watchdog" and old != new:
@@ -1468,6 +1502,24 @@ def merge(candidate, running):
             raise ConfigError("Review replacement of ordered BGP filters separately")
         if member == "access-entry" and new != old:
             raise ConfigError("Review a complete replacement of ordered access entries separately")
+        if (
+            member == "tunnel"
+            and isinstance(new, dict)
+            and ("encapsulation-options" in new or "encapsulation" in new)
+        ):
+            # Managed transport updates are keyed by encapsulation, even when
+            # either input uses the compact, one-unweighted-choice shape.
+            def choices(tunnel):
+                values = tunnel.copy()
+                if "encapsulation" in values:
+                    values["encapsulation-options"] = [{"type": values.pop("encapsulation")}]
+                return values
+
+            merged = overlay(choices(old), choices(new))
+            options = merged["encapsulation-options"]
+            if len(options) == 1 and "weight" not in options[0]:
+                merged["encapsulation"] = merged.pop("encapsulation-options")[0]["type"]
+            return merged
         if isinstance(new, dict):
             result = old.copy()
             for field, value in new.items():

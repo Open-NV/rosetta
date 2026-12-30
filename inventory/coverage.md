@@ -6,11 +6,11 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [244](../fixtures/typed/ios.json) | [386](../fixtures/research/ios.json) | 374 | 0 | 148 |
-| iosxe | [276](../fixtures/typed/iosxe.json) | [502](../fixtures/research/iosxe.json) | 479 | 0 | 164 |
-| iosxe_sdwan | [271](../fixtures/typed/iosxe_sdwan.json) | [232](../fixtures/research/iosxe_sdwan.json) | 221 | 0 | 95 |
-| nxos | [236](../fixtures/typed/nxos.json) | [415](../fixtures/research/nxos.json) | 388 | 0 | 146 |
-| iosxr | [185](../fixtures/typed/iosxr.json) | [510](../fixtures/research/iosxr.json) | 435 | 52 | 140 |
+| ios | [244](../fixtures/typed/ios.json) | [402](../fixtures/research/ios.json) | 391 | 0 | 148 |
+| iosxe | [276](../fixtures/typed/iosxe.json) | [518](../fixtures/research/iosxe.json) | 495 | 0 | 166 |
+| iosxe_sdwan | [271](../fixtures/typed/iosxe_sdwan.json) | [238](../fixtures/research/iosxe_sdwan.json) | 227 | 0 | 95 |
+| nxos | [236](../fixtures/typed/nxos.json) | [418](../fixtures/research/nxos.json) | 391 | 0 | 146 |
+| iosxr | [185](../fixtures/typed/iosxr.json) | [515](../fixtures/research/iosxr.json) | 440 | 52 | 140 |
 | eos | [213](../fixtures/typed/eos.json) | [484](../fixtures/research/eos.json) | 463 | 0 | 159 |
 | sonic | [135](../fixtures/typed/sonic.json) | [519](../fixtures/research/sonic.json) | 516 | 0 | 181 |
 | vyos | [249](../fixtures/typed/vyos.json) | [544](../fixtures/research/vyos.json) | 533 | 0 | 174 |
@@ -83,7 +83,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-vtp-transparent | vtp-and-dtp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/vlan/configuration_guide/b_vlan_1522e_2960x_cg.pdf#page=80) |
 | ios-pvlan | private-vlan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_2_e/consolidated_guide/configuration_guide/b_1522e_consolidated_2960xr_cg/b_1522e_consolidated_2960xr_cg_chapter_0110110.html) |
 | ios-stp-root | stp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_2_e/consolidated_guide/configuration_guide/b_1522e_consolidated_2960xr_cg/b_1522e_consolidated_2960xr_cg_chapter_010001.pdf#page=14) |
-| ios-stp-edge-guard | stp-edge-protection | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_2_e/consolidated_guide/configuration_guide/b_1522e_consolidated_2960xr_cg/b_1522e_consolidated_2960xr_cg_chapter_010001.pdf#page=14) |
+| ios-stp-edge-guard | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_2_e/consolidated_guide/configuration_guide/b_1522e_consolidated_2960xr_cg/b_1522e_consolidated_2960xr_cg_chapter_010001.pdf#page=14) |
 | ios-storm-control | storm-control | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/configuration/guide/scg3750.pdf) |
 | ios-port-security | port-security | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_2_e/security/configuration_guide/b_sec_1522e_2960xr_cg/b_sec_1522e_2960xr_cg_chapter_010001.pdf#page=20) |
 | ios-dhcp-snooping | dhcp-snooping | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_2_e/consolidated_guide/configuration_guide/b_1522e_consolidated_2960xr_cg/b_1522e_consolidated_2960xr_cg_chapter_0101001.html) |
@@ -405,6 +405,22 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-global-link-status-boot-default | syslog | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/fundamentals/command/reference/cf_book/cf_l1.html) |
 | ios-static-group-access | bridging-and-fdb | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/command/reference/cr2960/cli1.html) |
 | ios-static-group-pair | bridging-and-fdb | Typed | [Source](https://community.cisco.com/t5/other-network-architecture-subjects/3550-switch-multicast/m-p/304394/highlight/true) |
+| ios-bfd-echo-enabled | bfd | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_pi/command/reference/iri_book/iri_pi1.html) |
+| ios-bfd-echo-disabled | bfd | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_pi/command/reference/iri_book/iri_pi1.html) |
+| ios-bfd-echo-min | bfd | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_pi/command/reference/iri_book/iri_pi1.html) |
+| ios-bfd-echo-max | bfd | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_pi/command/reference/iri_book/iri_pi1.html) |
+| ios-bfd-echo-asymmetric | bfd | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_pi/command/reference/iri_book/iri_pi1.html) |
+| ios-bfd-echo-implicit | bfd | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_pi/command/reference/iri_book/iri_pi1.html) |
+| ios-bfd-static-single | bfd | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html) |
+| ios-bfd-static-pair | bfd | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html) |
+| ios-guard-access-enable-explicit | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_1_se/command/reference/cr_2960/cli3.html) |
+| ios-guard-access-disable-explicit | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_1_se/command/reference/cr_2960/cli3.html) |
+| ios-guard-trunk-enable-explicit | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_1_se/command/reference/cr_2960/cli3.html) |
+| ios-guard-trunk-disable-explicit | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_1_se/command/reference/cr_2960/cli3.html) |
+| ios-ethernet-exit-same-lan | routing-static | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html) |
+| ios-ethernet-exit-floating | routing-static | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html) |
+| ios-ethernet-exit-tracked-default | routing-static | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html) |
+| ios-ethernet-exit-bfd-dual | bfd | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bfd/configuration/15-mt/irb-15-mt-book.pdf#page=41) |
 
 ## iosxe
 
@@ -912,6 +928,22 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-efp-policer-cos-zero | ethernet-evc | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-policing.html) |
 | iosxe-efp-policer-cos-seven | ethernet-evc | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-policing.html) |
 | iosxe-efp-policer-policy-output | ethernet-evc | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-policing.html) |
+| iosxe-bfd-echo-enabled | bfd | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irb-bi-fwd-det-0-1.html) |
+| iosxe-bfd-echo-disabled | bfd | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irb-bi-fwd-det-0-1.html) |
+| iosxe-bfd-echo-min | bfd | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irb-bi-fwd-det-0-1.html) |
+| iosxe-bfd-echo-max | bfd | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irb-bi-fwd-det-0-1.html) |
+| iosxe-bfd-echo-asymmetric | bfd | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irb-bi-fwd-det-0-1.html) |
+| iosxe-bfd-echo-implicit | bfd | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irb-bi-fwd-det-0-1.html) |
+| iosxe-bfd-static-single | bfd | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html) |
+| iosxe-bfd-static-pair | bfd | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html) |
+| iosxe-guard-access-enable-explicit | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/command_reference/b_179_9300_cr/layer_2_3_commands.pdf#page=129) |
+| iosxe-guard-access-disable-explicit | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/command_reference/b_179_9300_cr/layer_2_3_commands.pdf#page=129) |
+| iosxe-guard-trunk-enable-explicit | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/command_reference/b_179_9300_cr/layer_2_3_commands.pdf#page=129) |
+| iosxe-guard-trunk-disable-explicit | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/command_reference/b_179_9300_cr/layer_2_3_commands.pdf#page=129) |
+| iosxe-ethernet-exit-same-lan | routing-static | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html) |
+| iosxe-ethernet-exit-floating | routing-static | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html) |
+| iosxe-ethernet-exit-tracked-default | routing-static | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html) |
+| iosxe-ethernet-exit-bfd-dual | bfd | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irb-bi-fwd-det-0-1.html) |
 
 ## iosxe_sdwan
 
@@ -1149,6 +1181,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-gps-longitude-first | sdwan-system | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html) |
 | iosxe-sdwan-gps-separate-lines | sdwan-system | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html) |
 | iosxe-sdwan-gps-site-identity | sdwan-system | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html) |
+| iosxe-sdwan-transport-encap-gre-min | sdwan-transport | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-sdwan-tunnel-interface-cmds.html) |
+| iosxe-sdwan-transport-encap-ipsec-max | sdwan-transport | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-sdwan-tunnel-interface-cmds.html) |
+| iosxe-sdwan-transport-encap-dual | sdwan-transport | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-sdwan-tunnel-interface-cmds.html) |
+| iosxe-sdwan-transport-encap-dual-weight | sdwan-transport | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-sdwan-tunnel-interface-cmds.html) |
+| iosxe-sdwan-transport-encap-mixed | sdwan-transport | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-sdwan-tunnel-interface-cmds.html) |
+| iosxe-sdwan-transport-encap-dual-boundary | sdwan-transport | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-sdwan-tunnel-interface-cmds.html) |
 
 ## nxos
 
@@ -1569,6 +1607,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-isis-csnp-interval-common | is-is | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html) |
 | nxos-isis-csnp-interval-level-2 | is-is | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html) |
 | nxos-isis-lsp-interval-ms | is-is | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html) |
+| nxos-dhcp-snooping-port-channel-lacp | security-dhcp-snooping | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
+| nxos-dhcp-snooping-port-channel-static | security-dhcp-snooping | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
+| nxos-dhcp-snooping-port-channel-access | security-dhcp-snooping | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
 
 ## iosxr
 
@@ -2084,6 +2125,11 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-bgp-global-ospf-export-route-policy | redistribution | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs560/routing/710x/configuration/guide/b-routing-cg-710x-ncs560.pdf#page=197) |
 | iosxr-bgp-ospf-named-exact-export | redistribution | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs560/routing/710x/configuration/guide/b-routing-cg-710x-ncs560.pdf#page=197) |
 | iosxr-bgp-ospf-unfiltered-export-review | redistribution | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs560/routing/710x/configuration/guide/b-routing-cg-710x-ncs560.pdf#page=197) |
+| iosxr-ncs6k-l2-ac-gigabit | interfaces-vlan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ncs6000/software/ncs6k-r7-0/interfaces/configuration/guide/b-interfaces-hardware-component-cg-ncs6000-70x.pdf#page=128) |
+| iosxr-ncs6k-l2-ac-bundle | interfaces-vlan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ncs6000/software/ncs6k-r7-0/interfaces/configuration/guide/b-interfaces-hardware-component-cg-ncs6000-70x.pdf#page=128) |
+| iosxr-ncs6k-l2-ac-double | interfaces-vlan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ncs6000/software/ncs6k-r7-0/interfaces/configuration/guide/b-interfaces-hardware-component-cg-ncs6000-70x.pdf#page=128) |
+| iosxr-ncs6k-l2-ac-any | interfaces-vlan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ncs6000/software/ncs6k-r7-0/interfaces/configuration/guide/b-interfaces-hardware-component-cg-ncs6000-70x.pdf#page=128) |
+| iosxr-ncs6k-l2-ac-double-boundary | interfaces-vlan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ncs6000/software/ncs6k-r7-0/interfaces/configuration/guide/b-interfaces-hardware-component-cg-ncs6000-70x.pdf#page=128) |
 
 ## eos
 

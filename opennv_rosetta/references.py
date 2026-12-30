@@ -727,6 +727,8 @@ def check_references(
     for index, route in enumerate(routing.get("static-route", []), 1):
         if "track" in route:
             ref("static-route-track", index, route["track"] in tracks)
+        if "exit-interface" in route:
+            ref("static-route-exit-interface", index, route["exit-interface"] in interface_names)
     for index, interface in enumerate(device.get("interfaces", {}).get("interface", []), 1):
         for binding in interface["config"].get("pbr-attachment", []):
             ref("pbr-route-map", index, binding["route-map"] in route_maps)

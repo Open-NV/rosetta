@@ -386,6 +386,7 @@ iosxr,STP edge protection,portfast,Cisco-IOS-XR-um-spanning-tree-cfg.yang,spanni
 iosxr,Storm control,storm-control,Cisco-IOS-XR-um-l2vpn-cfg.yang,l2vpn/vlan-switches/vlan-switch/bridge-domains/bridge-domain/storm-control/broadcast/pps,uint32,1566dd6ef2f929a98cf63402eb879368b245f7df8d28ea81b26eed642d35f599
 iosxr,CDP,cdp,Cisco-IOS-XR-cdp-cfg.yang,cdp/timer,uint32,bf1b0e4d0a840e48b593a4abcf214b67caa8e360f2395877bfd2985bd46bc067
 iosxr,LLDP,lldp,Cisco-IOS-XR-ethernet-lldp-cfg.yang,lldp/timer,uint32,5acd3db2e503f8f7b16ada14be8a989b77c48c2756efc76b23c42d0ea9eee48f
+iosxr,Fabric extenders,nv-satellite-fabric-link,Cisco-IOS-XR-icpe-infra-cfg.yang,interface-configurations/interface-configuration/nv-satellite-fabric-link/satellite,Icpe-sat-id,2e695506e252adbb133edb94e5b90115cf523234e5e7688b1e826870c9bacf85
 iosxr,802.1X and MAB,dot1x,Cisco-IOS-XR-dot1x-cfg.yang,dot1x/dot1x-profile/mab,empty,ce35afd0fc0ee77b5a31532ae39e1a415f8329340d58123e9a718c7355fe4330
 iosxr,ARP inspection and IP source guard,ip-source-guard,Cisco-IOS-XR-l2vpn-cfg.yang,l2vpn/database/vlan-switches/vlan-switch/bridge-domains/bridge-domain/ip-source-guard/enable,empty,16df5860d6413045e32d8764f80b35ff79b9b2f6f085be225cc1ce60abe91fc9
 iosxr,IPv4 addressing,interface/ipv4/addresses,Cisco-IOS-XR-um-if-ip-address-cfg.yang,interfaces/interface/ipv4/addresses/unnumbered,xr:Interface-name,1287b29e15925be432773c717bafa83c6ebfe74aff773b503a70e9455dc7f34f

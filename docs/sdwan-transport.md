@@ -5,7 +5,7 @@ These models describe offline Cisco Catalyst SD-WAN edge configuration. They do 
 | Context | Modeled settings | Scope of the offline check |
 |---|---|---|
 | [System](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html) | System IP, site, hostname, organization, Validator, overlay ID, controller group list, session rate and count limits, port hopping and offset | Ordered group IDs are preserved. The group count needs a controller topology and effective connection limits to validate. |
-| [Transport tunnel](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-sdwan-tunnel-interface-cmds.html) | Color, carrier, encapsulation, bind, per-service toggles, hello timers, NAT refresh, connection limit, Manager preference, port hopping, low-bandwidth and last-resort controls | When both hello timers are present, tolerance in seconds must cover at least twice the interval in milliseconds. An omitted value may come from an existing device or template. |
+| [Transport tunnel](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-sdwan-tunnel-interface-cmds.html) | Color, carrier, GRE and IPsec encapsulations and their weights, bind, per-service toggles, hello timers, NAT refresh, connection limit, Manager preference, port hopping, low-bandwidth and last-resort controls | When both hello timers are present, tolerance in seconds must cover at least twice the interval in milliseconds. An omitted value may come from an existing device or template. |
 | [BFD color](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bfd-commands.html) | Color-specific interval and path MTU discovery | Each color has its own timer and explicit discovery state. These settings remain independent from transport control hellos. |
 | [OMP](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-omp-commands.html) | Address-family advertisements, graceful restart, shutdown, ECMP and sent paths | Installation and advertisement limits are distinct. Values above 16 for sent paths depend on release and architecture. The upper schema bound of 32 does not prove a specific cEdge can install or advertise that many routes. |
 | [Endpoint tracker](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-tracker.html) | Static-route IPv4 probes, optional TCP or UDP port, threshold, multiplier, interval and matching track object | A tracker needs an endpoint. A track object in this subset needs a matching tracker definition. Route attachment and actual probe state are separate checks. |
@@ -72,3 +72,25 @@ sdwan
 ```
 
 Each family accepts `src-ip-only`, `src-dst-ip` or `ip-and-ports`. The model preserves an explicit default and leaves an omitted family unspecified. It never substitutes a vEdge command or a global CEF algorithm. A transport selector alone does not prove there are usable members. The [examples](../fixtures/research/iosxe_sdwan.json) still need a compatible Manager preview, attached cEdge readback and flows with varied endpoints and ports. Compare member utilization before and after failure, including a single flow that should stay on one path.
+
+## Multiple encapsulations on a transport
+
+[Cisco qualifies the tunnel encapsulation command](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-sdwan-tunnel-interface-cmds.html)
+from IOS XE Catalyst SD-WAN 17.2.1v. A transport can use GRE and IPsec together.
+Each has its own optional weight from 1 through 255. The default is 1.
+An omitted weight and an explicitly configured 1 remain distinguishable.
+
+The existing `encapsulation` leaf represents one unweighted encapsulation.
+For one weighted choice or two choices, use `encapsulation-options` keyed
+by `type`, with optional `weight` per entry. A type can appear only once.
+The two representations are mutually exclusive.
+
+The examples under `iosxe-sdwan-transport-encap-*` are device CLI fragments.
+Before rollout, compare the Manager preview and effective running configuration.
+Verify both transport locators, tunnel establishment and flow distribution
+at equal preference. No Manager attachment or traffic distribution has been tested.
+
+Merge updates each encapsulation by type. Adding GRE retains IPsec, and an
+omitted weight keeps an existing explicit value. To remove an encapsulation
+or reset its weight, review a complete replacement. The device checker
+flags dual and weighted choices for TLOC and weight review.

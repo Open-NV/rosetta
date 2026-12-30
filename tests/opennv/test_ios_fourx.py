@@ -29,7 +29,7 @@ def _yang():
             "module": [
                 {
                     "name": "opennv-rosetta",
-                    "revision": "2026-12-29",
+                    "revision": "2026-12-30",
                     "namespace": "urn:opennv:rosetta",
                     "conformance-type": "implement",
                 }

@@ -60,7 +60,7 @@ Storm control|storm-control
 CDP|cdp cdp-global
 LLDP|lldp lldp-port
 Multichassis aggregation|mlag mclag vpc mc-lag mclag-domain
-Fabric extenders|fex fabric-extender
+Fabric extenders|fex fabric-extender nv-satellite-fabric-link satellite-fabric-link
 TRILL and FabricPath|fabricpath trill
 Storage Ethernet|fcoe vsan
 Port security|port-security portsecurity

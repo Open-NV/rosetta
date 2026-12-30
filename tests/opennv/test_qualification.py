@@ -134,8 +134,15 @@ def test_supplemental_cases_are_discoverable_with_independent_evidence_boundarie
                 assert "local-software-forwarding" not in row["local_observations"]
             else:
                 assert row["feature"] == "Policy-based routing"
-                assert row["frr_file_examples"] == "lab/sonic/split/cases.json"
+                assert row["frr_file_examples"].split() == [
+                    "lab/sonic/split/cases.json",
+                    "lab/sonic/split/pbr/policy.cfg",
+                ]
                 assert row["lab_plan"] == "P"
+                assert "native CONFIG_DB integration and persistence" in row["open_checks"]
+                assert {"local-readback", "local-incomplete", "local-software-forwarding"} <= set(
+                    row["local_observations"].split()
+                )
             frr.update(row["frr_file_examples"].split())
     assert manager == {
         p.relative_to(BASE).as_posix() for p in (BASE / "fixtures").glob("manager*/*.json")
@@ -159,6 +166,7 @@ def test_supplemental_cases_are_discoverable_with_independent_evidence_boundarie
         "lab/sonic/rip/partner/partner-passive-both.cfg",
         "lab/sonic/split/cases.json",
         "lab/sonic/segment/cases.json",
+        "lab/sonic/split/pbr/policy.cfg",
         "lab/sonic/split/interior/cases.json",
         *(
             f"lab/sonic/split/interior/{proto}-{side}.cfg"

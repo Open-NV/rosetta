@@ -2711,6 +2711,236 @@
       }
     }
   },
+  "nxos-dhcp-snooping-port-channel-access": {
+    "native_sha256": "90e6be792d0ef92a0362a4986b7603322da9c972eb181b69741ef2aaa99e8afd",
+    "statements": 13,
+    "syntax_sha256": "1ff43b565ec57d0cbbf90460c09c4013afa9374df262fde31aaec15324cb5101",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 120,
+                "mode": "access",
+                "name": "port-channel15",
+                "routed": false
+              },
+              "name": "port-channel15"
+            },
+            {
+              "config": {
+                "access-vlan": 120,
+                "mode": "access",
+                "name": "Ethernet1/10",
+                "routed": false
+              },
+              "name": "Ethernet1/10"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-snooping": true
+          },
+          "dhcp-vlan": [
+            120
+          ],
+          "interface": [
+            {
+              "config": {
+                "dhcp-trust": true
+              },
+              "name": "port-channel15"
+            }
+          ],
+          "profile": "nxos"
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "dhcp"
+            ]
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-dhcp-snooping-port-channel-lacp": {
+    "native_sha256": "d7abd96dfb081e768a6070e9c0e04cd0f7da14cc4a74be5d2483190332a380c3",
+    "statements": 21,
+    "syntax_sha256": "96ce5b2a7a58f82f57528f532504f6029350489b4f33631a6576e487f3dec48c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "port-channel12",
+                "routed": false
+              },
+              "name": "port-channel12"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "active"
+                },
+                "mode": "trunk",
+                "name": "Ethernet1/47",
+                "routed": false
+              },
+              "name": "Ethernet1/47"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "active"
+                },
+                "mode": "trunk",
+                "name": "Ethernet1/48",
+                "routed": false
+              },
+              "name": "Ethernet1/48"
+            },
+            {
+              "config": {
+                "access-vlan": 120,
+                "mode": "access",
+                "name": "Ethernet1/10",
+                "routed": false
+              },
+              "name": "Ethernet1/10"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-snooping": true
+          },
+          "dhcp-vlan": [
+            120
+          ],
+          "interface": [
+            {
+              "config": {
+                "dhcp-trust": true
+              },
+              "name": "port-channel12"
+            }
+          ],
+          "profile": "nxos"
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "dhcp",
+              "lacp"
+            ]
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-dhcp-snooping-port-channel-static": {
+    "native_sha256": "e06a430e2863d353c85da2fb4b6369607f9ebe8575e6484468cdc62a3a01ddbf",
+    "statements": 16,
+    "syntax_sha256": "609e40dd09caad05dedbc9b5dc52dc3f358f547103c9779f1ad7a29d3e7a8ff1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "port-channel34",
+                "routed": false
+              },
+              "name": "port-channel34"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 34,
+                  "mode": "on"
+                },
+                "mode": "trunk",
+                "name": "Ethernet1/46",
+                "routed": false
+              },
+              "name": "Ethernet1/46"
+            },
+            {
+              "config": {
+                "access-vlan": 120,
+                "mode": "access",
+                "name": "Ethernet1/10",
+                "routed": false
+              },
+              "name": "Ethernet1/10"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-snooping": true
+          },
+          "dhcp-vlan": [
+            120
+          ],
+          "interface": [
+            {
+              "config": {
+                "dhcp-trust": true
+              },
+              "name": "port-channel34"
+            }
+          ],
+          "profile": "nxos"
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "dhcp"
+            ]
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
+  },
   "nxos-dhcp-snooping-trusted-trunk": {
     "native_sha256": "ed86fb9e183d7e00bba0e1d8df151cf66f02e079077dabf3babcc1c2bcbe1db4",
     "statements": 8,

@@ -70,6 +70,17 @@ def _tracking_review(profile, device, issues):
         for route in routing.get(key, [])
         if "track" in route
     ]
+    exits = {
+        (route["exit-interface"], route["next-hop"])
+        for route in routing.get("static-route", [])
+        if "exit-interface" in route
+    }
+    if exits:
+        issues.add("static-route-ethernet-next-hop-review-required")
+        for setting in routing.get("bfd", {}).get("setting", []):
+            for peer in setting.get("static-neighbor", []):
+                if (setting["interface"], peer) not in exits:
+                    issues.add("bfd-static-peer-without-explicit-exit-route-review-required")
     if not probes and not routes:
         return
     if routes:
@@ -345,6 +356,19 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
     if "cisco-l2vpn" in device:
         issues.add("mpls-pseudowire-peer-and-l2vpn-service-impact-review-required")
     port_configs = [row["config"] for row in device.get("interfaces", {}).get("interface", [])]
+    if profile in {"ios", "iosxe"}:
+        for setting in device.get("routing", {}).get("bfd", {}).get("setting", []):
+            if setting["kind"] != "interface-timers":
+                continue
+            if "transmit-interval-ms" not in setting:
+                issues.add("bfd-interface-timers-missing-review-required")
+            if "static-neighbor" in setting:
+                issues.add("bfd-static-peer-and-matching-route-review-required")
+            if "echo-mode" in setting or profile == "iosxe":
+                issues.add("bfd-echo-state-timers-and-peer-review-required")
+
+    if any("ios-bpdu-guard" in port for port in port_configs):
+        issues.add("ios-bpdu-guard-port-role-defaults-and-recovery-review-required")
     if any("nxos-fabricpath" in port for port in port_configs):
         issues.add("n7k-fabricpath-module-vdc-license-and-feature-set-review-required")
     if any("nxos-fcoe-vsan" in vlan["config"] for vlan in device.get("vlans", {}).get("vlan", [])):
@@ -468,6 +492,15 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         for port in device["vyos-eapol"]["ethernet-eapol"]:
             if not {"ca-certificate", "certificate"} <= port.keys():
                 issues.add("vyos-eapol-certificate-chain-incomplete")
+    if "xr-satellite" in device:
+        issues.add("xr-satellite-host-icl-remote-ports-and-recovery-review-required")
+        satellites = {row["id"]: row["type"] for row in device["xr-satellite"]["satellite"]}
+        if any(
+            satellites[row["satellite-id"]] == "8011-32Y8L2H2FH"
+            and int(row["remote-port"].rsplit("/", 1)[1]) < 12
+            for row in device["xr-satellite"]["fabric-link"]
+        ):
+            issues.add("xr-satellite-32y-ports-4-11-require-3x100-40x10-review-required")
     if "nxos-fex" in device:
         issues.update(nxos_fex.review(device["nxos-fex"]))
     if "ios-instant-access" in device:
@@ -705,6 +738,8 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
                 if settings.get("encrypt") is not True:
                     issues.add("macsec-authentication-only-review-required")
     for transport in device.get("sd-wan", {}).get("transport", []):
+        if transport.get("tunnel", {}).get("encapsulation-options"):
+            issues.add("sdwan-transport-tloc-and-weight-review-required")
         for service in transport.get("tunnel", {}).get("service", []):
             name = service["name"]
             if service["enabled"]:
@@ -1193,6 +1228,8 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         issues.add("xr-routed-qinq-platform-and-tag-review-required")
     if "xr-services" in device or any("xr-efp" in cfg for cfg in port_configs):
         issues.add("xr-ethernet-service-and-peer-review-required")
+    if any(cfg.get("xr-efp", {}).get("ncs6k-dot1q-vlan") for cfg in port_configs):
+        issues.add("xr-ncs6k-attachment-platform-and-release-review-required")
     if any("vyos-anycast" in cfg for cfg in port_configs):
         issues.add("vyos-anycast-peer-and-fdb-review-required")
     if any("vyos-bridge" in cfg for cfg in port_configs):
