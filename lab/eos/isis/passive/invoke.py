@@ -75,6 +75,9 @@ DIAGNOSTICS = {
     "readback-duplicate",
     "readback-missing",
     "readback-mismatch",
+    "readback-still-passive",
+    "readback-extra-isis",
+    "readback-missing-base",
     "neighbor-readback",
     "neighbor-stability",
     "neighbor-no-samples",
@@ -131,10 +134,18 @@ def interface_block(output: str) -> list[str]:
     return rows
 
 
-def exact_interface(output: str, passive: bool) -> list[str]:
+def exact_interface(output: str, passive: bool, *, recovery: bool = False) -> list[str]:
     rows = interface_block(output)
     wanted = BASE_INTERFACE | ({"isis passive"} if passive else set())
+    if recovery and not passive and "no isis passive" in rows:
+        wanted = wanted | {"no isis passive"}
     if set(rows) != wanted or len(rows) != len(wanted):
+        if not passive and "isis passive" in rows:
+            raise TrialError("readback-still-passive")
+        if not BASE_INTERFACE <= set(rows):
+            raise TrialError("readback-missing-base")
+        if any(extra.startswith(("isis ", "no isis ")) for extra in set(rows) - wanted):
+            raise TrialError("readback-extra-isis")
         raise TrialError("readback-mismatch")
     return rows
 
@@ -158,7 +169,11 @@ def read_interface(cid: str, passive: bool, step: str) -> list[str]:
         session = campaign.CampaignCli(cid, time.monotonic() + 45)
         session.command("terminal length 0", "exec", retries=0)
         output = session.command("show running-config", "exec", retries=0)
-        return exact_interface(output, passive)
+        return exact_interface(
+            output,
+            passive,
+            recovery=step in {"interface-recovery-readback", "process-recovery-readback"},
+        )
     except TrialError:
         raise
     except Exception as exc:

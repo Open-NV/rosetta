@@ -55,6 +55,12 @@ interface Ethernet2
 """
     rows = invoke.exact_interface(source, False)
     assert set(rows) == invoke.BASE_INTERFACE
+    explicit = source.replace("isis metric 45", "isis metric 45\n no isis passive")
+    assert "no isis passive" in invoke.exact_interface(explicit, False, recovery=True)
+    with pytest.raises(invoke.TrialError):
+        invoke.exact_interface(explicit, False)
+    with pytest.raises(invoke.TrialError):
+        invoke.exact_interface(explicit, True, recovery=True)
     assert invoke.exact_interface(
         source.replace("isis metric 45", "isis metric 45\n isis passive"), True
     )
