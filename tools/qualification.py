@@ -480,7 +480,13 @@ LAB_OBJECTIVES = {
     ),
     ("iosxr", "Boot and upgrade"): (
         "On the exact XR platform, verify install activation, rollback, configuration "
-        "retention and recovery after a controlled restart"
+        "retention and recovery after a controlled restart. On hardware, check automatic "
+        "firmware updates, power module inclusion and line card reload after upgrade"
+    ),
+    ("iosxr", "Chassis and stacking"): (
+        "On qualified Cisco 8000 hardware, verify the power budget, feed redundancy, fabric "
+        "monitor and card state. Compare the effective processor power mode after restart. "
+        "Check ASR 9000 slice assignments separately in System Admin"
     ),
     ("iosxr", "Ethernet WAN"): (
         "Check both ends of the Ethernet handoff for matching VLANs, VRF isolation, IPv4 and "

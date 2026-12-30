@@ -4,7 +4,7 @@
 
 Lab target — [IOS XRv 9000](https://developer.cisco.com/docs/modeling-labs/2-9/ios-xrv-9000/) or separately licensed XRd.
 
-Of 210 feature families, **155** have primary examples, **134** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 210 feature families, **156** have primary examples, **134** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -41,7 +41,7 @@ Example links open the first case in each group. Vector includes independent exp
 | TLS and trust | P | — | [Path](../schema/search.md#match-iosxr-tls-and-trust) | [Strict 1](../../fixtures/research/iosxr.json#L829) | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
 | File services | V | — | [Path](../schema/search.md#match-iosxr-file-services) | [Strict 2](../../fixtures/research/iosxr.json#L1228) | SCP, SFTP and TFTP source, VRF and permissions |
 | Redundancy | H | — | — | [Strict 2](../../fixtures/research/iosxr.json#L2579) · [Plan 1](../../fixtures/hardware/iosxr.json#L129) | Standby supervisor, SSO, NSF, BGP NSR, switchover, redundant power feeds and managed application HA |
-| Boot and upgrade | P | — | — | — | Image variables, install/boot modes, rollback, ISSU, warm restart |
+| Boot and upgrade | P | [documented 1415](#source-1415) · [documented 1416](#source-1416) | — | [Plan 13](../../fixtures/hardware/iosxr.json#L480) | Image variables, install/boot modes, rollback, ISSU, warm restart, automatic firmware upgrades and line-card reloads |
 | Configuration transactions | V | — | — | [Candidate 1](../../fixtures/research/iosxr.json#L66) | Archive, checkpoint, rollback, commit confirmed and persistence |
 | Event automation | P | — | [Path](../schema/search.md#match-iosxr-event-automation) | [Vector 3](../../fixtures/typed/iosxr.json#L4036) · [Strict 1](../../fixtures/research/iosxr.json#L1291) | Applet, scheduler, event trigger, on-box script and restricted runtime |
 | Zero-touch provisioning | P | [caveat 790](#source-790) | [Path](../schema/search.md#match-iosxr-zero-touch-provisioning) | [Strict 6](../../fixtures/research/iosxr.json#L2831) | DHCP options, identity, bootstrap, template assignment, image drift |
@@ -85,7 +85,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Hardware flow offload | ? | — | — | — | Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback |
 | Breakout and lanes | H | — | [Path](../schema/search.md#match-iosxr-breakout-and-lanes) | [Plan 3](../../fixtures/hardware/iosxr.json#L12) | Profile selection, child interfaces, naming, reload and dependency order |
 | PoE | ? | — | — | — | Inline power, class, policing, negotiation and fault recovery |
-| Chassis and stacking | H | — | — | [Plan 8](../../fixtures/hardware/iosxr.json#L120) | Stack member IDs, priorities, virtual chassis, SVL and dual-active detection, VDC, slot power and module provisioning |
+| Chassis and stacking | H | [documented 1417](#source-1417) · [caveat 1418](#source-1418) | — | [Plan 27](../../fixtures/hardware/iosxr.json#L120) | Stack member IDs, priorities, virtual chassis, SVL and dual-active detection, VDC, slot power, processor power profiles, feed redundancy and module provisioning |
 | Link detection | P | — | [Path](../schema/search.md#match-iosxr-link-detection) | [Plan 3](../../fixtures/hardware/iosxr.json#L39) | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
 | Loopback | V | — | [Path](../schema/search.md#match-iosxr-loopback) | [Strict 2](../../fixtures/research/iosxr.json#L1774) · [Candidate 1](../../fixtures/research/iosxr.json#L206) | Numbered, host routes, secondary addresses, VRF, source use |
 | Ethernet WAN | P | [documented 438](#source-438) · [documented 439](#source-439) · [documented 647](#source-647) | [Path](../schema/search.md#match-iosxr-ethernet-wan) | [Strict 3](../../fixtures/research/iosxr.json#L1396) | Routed and tagged handoffs, /31 and /127 endpoints, service VRFs, MTU, edge policy and link protection |
@@ -544,3 +544,27 @@ Control unsolicited messages separately from replies to solicitations. Confirm i
 **caveat** · [Cisco 8000 IOS XR local router advertisement controls](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-stack-traffic-control-and-address-management/ipv6-neighbor-discovery.html)
 
 Outgoing router advertisement settings do not establish that the router filters advertisements from an untrusted sender.
+
+### Source 1415
+
+**documented** · [Cisco 8000 XR firmware settings](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/b-setup-and-upgrade-cisco8k/m_upgrading_fpd_on_cisco_ios_xr_software-8k.pdf#page=10)
+
+Automatic firmware upgrade, card reload and power module selection are saved settings. Power supply defaults vary by release and model. Actual programming requires hardware.
+
+### Source 1416
+
+**documented** · [ASR 9000 64-bit XR line cards](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/system-setup/configuration/guide/b-system-setup-cg-asr9000-26xx/m_upgrading_fpd_on_cisco_ios_xr_software.html)
+
+Global firmware upgrade and reload switches differ from System Admin syntax. Verify programmed and active card firmware on hardware.
+
+### Source 1417
+
+**documented** · [Cisco 8000 chassis controls](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/hw-redundancy-node-admin-commands.html)
+
+Chassis wattage, feed redundancy, fabric monitoring and node shutdown require compatible physical modules, feeds and software.
+
+### Source 1418
+
+**caveat** · [Cisco 8200 and 8800 Q200 processors](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/77x/b-interfaces-config-guide-cisco8k-r77x/m-managing-router-hardware-8k.html)
+
+Fixed and modular profiles have different scopes. High mode is unavailable on some line cards. Activation requires a router or card restart on matching hardware.

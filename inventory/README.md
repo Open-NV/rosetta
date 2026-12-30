@@ -55,7 +55,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | TLS and trust | P | P | C | P | P | P | P | P | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
 | File services | V | V | C | V | V | V | ? | P | SCP, SFTP and TFTP source, VRF and permissions |
 | Redundancy | H | H | H | H | H | H | H | - | Standby supervisor, SSO, NSF, BGP NSR, switchover, redundant power feeds and managed application HA |
-| Boot and upgrade | P | P | C | P | P | P | P | P | Image variables, install/boot modes, rollback, ISSU, warm restart |
+| Boot and upgrade | P | P | C | P | P | P | P | P | Image variables, install/boot modes, rollback, ISSU, warm restart, automatic firmware upgrades and line-card reloads |
 | Configuration transactions | P | V | C | V | V | V | V | V | Archive, checkpoint, rollback, commit confirmed and persistence |
 | Event automation | V | V | C | V | P | V | P | V | Applet, scheduler, event trigger, on-box script and restricted runtime |
 | Zero-touch provisioning | P | P | C | P | P | P | P | P | DHCP options, identity, bootstrap, template assignment, image drift |
@@ -99,7 +99,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Hardware flow offload | ? | ? | ? | ? | ? | ? | ? | H | Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback |
 | Breakout and lanes | H | H | H | H | H | H | H | ? | Profile selection, child interfaces, naming, reload and dependency order |
 | PoE | H | H | H | H | ? | H | ? | - | Inline power, class, policing, negotiation and fault recovery |
-| Chassis and stacking | H | H | H | H | H | H | H | - | Stack member IDs, priorities, virtual chassis, SVL and dual-active detection, VDC, slot power and module provisioning |
+| Chassis and stacking | H | H | H | H | H | H | H | - | Stack member IDs, priorities, virtual chassis, SVL and dual-active detection, VDC, slot power, processor power profiles, feed redundancy and module provisioning |
 | Link detection | P | P | ? | P | P | P | P | P | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
 | Loopback | V | V | C | T | V | V | V | V | Numbered, host routes, secondary addresses, VRF, source use |
 | Ethernet WAN | V | V | C | P | P | V | P | V | Routed and tagged handoffs, /31 and /127 endpoints, service VRFs, MTU, edge policy and link protection |

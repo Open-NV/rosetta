@@ -5414,6 +5414,65 @@ module opennv-rosetta {
     container chassis-control {
       presence "Explicit chassis and supervisor commands.";
       leaf profile { type enumeration { enum ios; enum iosxe; enum iosxr; enum nxos; enum eos; } mandatory true; }
+      typedef xr-line-card-location {
+        type string { pattern '(0|[1-9][0-9]*)/(0|[1-9][0-9]*)/CPU0'; }
+        description "Numeric rack and line-card slot, with canonical CPU0.";
+      }
+      typedef xr-power-mode {
+        type enumeration { enum low; enum medium; enum high; }
+      }
+      container fpd {
+        when "../profile = 'iosxr'";
+        presence "Explicit firmware policy in XR global configuration.";
+        must "auto-upgrade or auto-reload or power-module";
+        leaf auto-upgrade { type boolean; }
+        leaf auto-reload { type boolean; }
+        leaf power-module { type enumeration { enum include; enum exclude; } }
+      }
+      container npu-power {
+        when "../profile = 'iosxr'";
+        presence "Power profiles for a fixed chassis or modular cards.";
+        choice chassis {
+          mandatory true;
+          case fixed-router {
+            leaf fixed { type xr-power-mode; mandatory true; }
+          }
+          case modular-router {
+            leaf fabric { type xr-power-mode; }
+            list line-card {
+              key location;
+              ordered-by user;
+              leaf location { type xr-line-card-location; }
+              leaf mode { type xr-power-mode; mandatory true; }
+            }
+          }
+        }
+      }
+      list shutdown {
+        when "../profile = 'iosxr'";
+        key location;
+        ordered-by user;
+        leaf location { type xr-line-card-location; }
+      }
+      leaf fabric-fec-monitor-disabled {
+        when "../profile = 'iosxr'";
+        type boolean;
+        must ". = 'true'";
+      }
+      leaf configured-power-capacity {
+        when "../profile = 'iosxr'";
+        type uint32 { range "1..max"; }
+        units watts;
+      }
+      container feed-redundancy {
+        when "../profile = 'iosxr'";
+        presence "Power supply feed protection and capacity per feed.";
+        leaf protection {
+          type enumeration { enum single-fault-protection; enum dual-fault-protection; }
+          mandatory true;
+        }
+        leaf capacity { type uint32 { range "1..max"; } units watts; mandatory true; }
+      }
       leaf nsr-process-failure-switchover { type boolean; must ". = 'true' and ../profile = 'iosxr'"; }
       leaf supervisor-mode { type enumeration { enum sso; } }
       leaf stackwise-domain { type uint8 { range "1..255"; } }

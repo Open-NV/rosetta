@@ -855,7 +855,7 @@ iosxr,System,SSH,V,,,ssh-version,,iosxr-system-ssh-v2,,
 iosxr,System,TLS and trust,P,,,,iosxr-tls-trustpoint-skeleton,,,
 iosxr,System,File services,V,,,,iosxr-file-services-tftp-loopback-source iosxr-file-source-if,,,
 iosxr,System,Redundancy,H,,,,iosxr-bgp-nsr-disabled iosxr-bgp-nsr-enabled-explicit,,,iosxr-ncs5500-bgp-nsr-disabled
-iosxr,System,Boot and upgrade,P,,,,,,,
+iosxr,System,Boot and upgrade,P,Cisco 8000 XR firmware settings (documented) / ASR 9000 64-bit XR line cards (documented),1415 1416,,,,,iosxr-fpd-auto-reload-disable iosxr-fpd-auto-reload-enable iosxr-fpd-disable iosxr-fpd-enable iosxr-fpd-manual-maintenance iosxr-fpd-psu-excluded iosxr-fpd-psu-excluded-fragment iosxr-fpd-psu-excluded-manual-reload iosxr-fpd-psu-included iosxr-fpd-psu-included-fragment iosxr-fpd-psu-included-manual-reload iosxr-fpd-upgrade-reload-disable iosxr-fpd-upgrade-reload-enable
 iosxr,System,Configuration transactions,V,,,,,iosxr-replace-delimiters,,
 iosxr,System,Event automation,P,,,eventreg-health eventreg-link-down eventreg-monitor,iosxr-eem-policy-registration,,,
 iosxr,System,Zero-touch provisioning,P,Cisco 8000 IOS XR 24.3.1 and 24.4.1 (caveat),790,,iosxr-bootz-hostname iosxr-bootz-ipv6 iosxr-bootz-management-vrf-and-server iosxr-bootz-server-inert-readback iosxr-cisco8000-bootz-server iosxr-cisco8000-bootz-vrf-interface,,,
@@ -884,7 +884,7 @@ iosxr,Interfaces,NIC offload,?,,,,,,,
 iosxr,Interfaces,Hardware flow offload,?,,,,,,,
 iosxr,Interfaces,Breakout and lanes,H,,,,,,,iosxr-ncs5500-breakout-4x10-variant iosxr-ncs5500-breakout-4x25 iosxr-ncs5500-breakout-4x25-pair-variant
 iosxr,Interfaces,PoE,?,,,,,,,
-iosxr,Interfaces,Chassis and stacking,H,,,,,,,iosxr-asr9k-admin-different-cards iosxr-asr9k-admin-slice-1-restore iosxr-asr9k-admin-slice-1-save iosxr-asr9k-admin-slice-2-restore iosxr-asr9k-admin-slice-2-save iosxr-asr9k-admin-two-slices iosxr-asr9k-unused-slice iosxr-asr9k-unused-slice-power-save-clear
+iosxr,Interfaces,Chassis and stacking,H,Cisco 8000 chassis controls (documented) / Cisco 8200 and 8800 Q200 processors (caveat),1417 1418,,,,,iosxr-asr9k-admin-different-cards iosxr-asr9k-admin-slice-1-restore iosxr-asr9k-admin-slice-1-save iosxr-asr9k-admin-slice-2-restore iosxr-asr9k-admin-slice-2-save iosxr-asr9k-admin-two-slices iosxr-asr9k-unused-slice iosxr-asr9k-unused-slice-power-save-clear iosxr-fabric-fec-monitor-disabled iosxr-line-card-shutdown iosxr-line-card-shutdown-pair iosxr-npu-fabric-and-line-card iosxr-npu-fabric-high iosxr-npu-fabric-low iosxr-npu-fabric-medium iosxr-npu-fixed-high iosxr-npu-fixed-low iosxr-npu-fixed-medium iosxr-npu-line-card-high iosxr-npu-line-card-low iosxr-npu-line-card-medium iosxr-npu-mixed-line-cards iosxr-power-feed-dual iosxr-power-feed-single iosxr-power-limit iosxr-power-limit-feed-dual iosxr-power-limit-feed-single
 iosxr,Interfaces,Link detection,P,,,,,,,iosxr-8000-loss-recovery-delay iosxr-8000-single-down-delay iosxr-c8000-carrier-delay
 iosxr,Interfaces,Loopback,V,,,,iosxr-loopback-dual-stack-secondary iosxr-loopback-vrf-dual-stack,iosxr-loopback-interface,,
 iosxr,Interfaces,Ethernet WAN,P,Ethernet handoff guidance (documented) / Ethernet handoff guidance (documented) / IOS XR 7.2 NCS 5500 and NCS 560 (documented),438 439 647,,iosxr-ethernet-wan-dot1q-dual-stack-routed iosxr-ethernet-wan-efp-pseudowire iosxr-ethernet-wan-l3-qinq-mtu-dual-stack,,,

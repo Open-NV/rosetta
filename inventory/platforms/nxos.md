@@ -42,7 +42,7 @@ Example links open the first case in each group. Vector includes independent exp
 | TLS and trust | P | — | [Path](../schema/search.md#match-nxos-tls-and-trust) | [Strict 2](../../fixtures/research/nxos.json#L1277) | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
 | File services | V | — | — | [Strict 1](../../fixtures/research/nxos.json#L745) | SCP, SFTP and TFTP source, VRF and permissions |
 | Redundancy | H | — | — | [Plan 4](../../fixtures/hardware/nxos.json#L111) | Standby supervisor, SSO, NSF, BGP NSR, switchover, redundant power feeds and managed application HA |
-| Boot and upgrade | P | — | — | [Strict 5](../../fixtures/research/nxos.json#L1284) | Image variables, install/boot modes, rollback, ISSU, warm restart |
+| Boot and upgrade | P | — | — | [Strict 5](../../fixtures/research/nxos.json#L1284) | Image variables, install/boot modes, rollback, ISSU, warm restart, automatic firmware upgrades and line-card reloads |
 | Configuration transactions | V | — | — | [Inspect 2](../../fixtures/research/nxos.json#L1291) | Archive, checkpoint, rollback, commit confirmed and persistence |
 | Event automation | V | — | — | [Strict 4](../../fixtures/research/nxos.json#L752) | Applet, scheduler, event trigger, on-box script and restricted runtime |
 | Zero-touch provisioning | P | — | — | [Vector 2](../../fixtures/typed/nxos.json#L5011) · [Strict 1](../../fixtures/research/nxos.json#L1438) | DHCP options, identity, bootstrap, template assignment, image drift |
@@ -86,7 +86,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Hardware flow offload | ? | — | — | — | Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback |
 | Breakout and lanes | H | — | [Path](../schema/search.md#match-nxos-breakout-and-lanes) | [Plan 3](../../fixtures/hardware/nxos.json#L12) | Profile selection, child interfaces, naming, reload and dependency order |
 | PoE | H | [documented 298](#source-298) | [Path](../schema/search.md#match-nxos-poe) | [Plan 4](../../fixtures/hardware/nxos.json#L201) | Inline power, class, policing, negotiation and fault recovery |
-| Chassis and stacking | H | — | — | [Plan 2](../../fixtures/hardware/nxos.json#L129) | Stack member IDs, priorities, virtual chassis, SVL and dual-active detection, VDC, slot power and module provisioning |
+| Chassis and stacking | H | — | — | [Plan 2](../../fixtures/hardware/nxos.json#L129) | Stack member IDs, priorities, virtual chassis, SVL and dual-active detection, VDC, slot power, processor power profiles, feed redundancy and module provisioning |
 | Link detection | P | — | — | [Strict 1](../../fixtures/research/nxos.json#L808) | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
 | Loopback | T | [vendor-pass 14](#source-14) | — | [Strict 1](../../fixtures/research/nxos.json#L1200) | Numbered, host routes, secondary addresses, VRF, source use |
 | Ethernet WAN | P | [documented 440](#source-440) · [documented 441](#source-441) | [Path](../schema/search.md#match-nxos-ethernet-wan) | [Strict 2](../../fixtures/research/nxos.json#L1599) | Routed and tagged handoffs, /31 and /127 endpoints, service VRFs, MTU, edge policy and link protection |

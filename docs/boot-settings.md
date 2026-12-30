@@ -2,6 +2,8 @@
 
 These examples let an operator compare offline declarations with expected configuration. Rosetta does not check files on a device, read certificates, install images, change a console rate, contact a bootstrap server or reboot equipment. A successful parse still produces a review finding in `check-device`. Review the exact hardware, installed release, boot loader, local image integrity, redundancy state and out-of-band recovery procedure before planning any change.
 
+See [IOS XR firmware and chassis settings](xr-hardware.md) for automatic component upgrades, the power module policy and line card restarts.
+
 ## Local images
 
 | Profile | Preserved setting | Review separately |

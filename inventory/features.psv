@@ -15,7 +15,7 @@ System|SSH|Version, client source interface and VRF, source filtering, authentic
 System|TLS and trust|Trustpoint, enrollment, CA chain, expiry and rotation without key material|P|P|C|P|P|P|P|P
 System|File services|SCP, SFTP and TFTP source, VRF and permissions|V|V|C|V|V|V|?|P
 System|Redundancy|Standby supervisor, SSO, NSF, BGP NSR, switchover, redundant power feeds and managed application HA|H|H|H|H|H|H|H|-
-System|Boot and upgrade|Image variables, install/boot modes, rollback, ISSU, warm restart|P|P|C|P|P|P|P|P
+System|Boot and upgrade|Image variables, install/boot modes, rollback, ISSU, warm restart, automatic firmware upgrades and line-card reloads|P|P|C|P|P|P|P|P
 System|Configuration transactions|Archive, checkpoint, rollback, commit confirmed and persistence|P|V|C|V|V|V|V|V
 System|Event automation|Applet, scheduler, event trigger, on-box script and restricted runtime|V|V|C|V|P|V|P|V
 System|Zero-touch provisioning|DHCP options, identity, bootstrap, template assignment, image drift|P|P|C|P|P|P|P|P
@@ -44,7 +44,7 @@ Interfaces|NIC offload|Checksum, segmentation, merging, switchdev, driver capabi
 Interfaces|Hardware flow offload|Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback|?|?|?|?|?|?|?|H
 Interfaces|Breakout and lanes|Profile selection, child interfaces, naming, reload and dependency order|H|H|H|H|H|H|H|?
 Interfaces|PoE|Inline power, class, policing, negotiation and fault recovery|H|H|H|H|?|H|?|-
-Interfaces|Chassis and stacking|Stack member IDs, priorities, virtual chassis, SVL and dual-active detection, VDC, slot power and module provisioning|H|H|H|H|H|H|H|-
+Interfaces|Chassis and stacking|Stack member IDs, priorities, virtual chassis, SVL and dual-active detection, VDC, slot power, processor power profiles, feed redundancy and module provisioning|H|H|H|H|H|H|H|-
 Interfaces|Link detection|Carrier delay, debounce, dampening, UDLD, errdisable and recovery|P|P|?|P|P|P|P|P
 Interfaces|Loopback|Numbered, host routes, secondary addresses, VRF, source use|V|V|C|T|V|V|V|V
 Interfaces|Ethernet WAN|Routed and tagged handoffs, /31 and /127 endpoints, service VRFs, MTU, edge policy and link protection|V|V|C|P|P|V|P|V

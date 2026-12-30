@@ -897,6 +897,223 @@
       }
     }
   },
+  "iosxr-fabric-fec-monitor-disabled": {
+    "native_sha256": "b8ca7017c34ac5519b5942c6f1b973dc9ccf6113d7d26fb0fc7439e32c26adf6",
+    "statements": 1,
+    "syntax_sha256": "a36d5bda6ee34f14dc976d7eebcb296f78092d80450d24f6974d68d91cf0e04a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "fabric-fec-monitor-disabled": true,
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-fpd-auto-reload-disable": {
+    "native_sha256": "b6ec230490569d9d12ce8efba5c066dc0173657b36babeb41f2dd446d90ceb8d",
+    "statements": 1,
+    "syntax_sha256": "f9db9aeefb2a4b342b2d54df4db9494c70856470b3364ee11b3e9cb460f6d7f7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "fpd": {
+            "auto-reload": false
+          },
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-fpd-auto-reload-enable": {
+    "native_sha256": "2707c18ad6f0aa5a0fbb95a7bf55177106e95705648d825f219a187d73f6ce5e",
+    "statements": 1,
+    "syntax_sha256": "dcd33e37c239c582c68aff40157e44a6328d98d6969e6e5ec10ab0895cfaba54",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "fpd": {
+            "auto-reload": true
+          },
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-fpd-disable": {
+    "native_sha256": "789adfdd0a5e4745ad1ca7fb718282a7cce716d86e509255b93c2a952b4d3c77",
+    "statements": 1,
+    "syntax_sha256": "9a102157eeb8830da6ffdccbf9444974be4f306e7e78001f59c1162484b538f1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "fpd": {
+            "auto-upgrade": false
+          },
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-fpd-enable": {
+    "native_sha256": "2d18c6240acc2f0977a35061c2e83dc087da615ea9ce2d424d98878fb5f1639b",
+    "statements": 1,
+    "syntax_sha256": "aa70d9e88f2f4a152fd69961b6871ddbf362e227988313605b8ffe298c18267a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "fpd": {
+            "auto-upgrade": true
+          },
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-fpd-manual-maintenance": {
+    "native_sha256": "332788bb172b16382cce5b5cf1a01a4ffc562a155a39878d3aee5b6a54d47c6a",
+    "statements": 2,
+    "syntax_sha256": "181cdaa0ee06d9697b530c576712282a7c0fe487e90f9d8d70307128320d6857",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "fpd": {
+            "auto-reload": false,
+            "auto-upgrade": false
+          },
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-fpd-psu-excluded": {
+    "native_sha256": "3a59a699892b409dbde353280452e8c93eb9dff649e05267798b9c86fc2b571c",
+    "statements": 2,
+    "syntax_sha256": "f58cd67bb71a8ff0f54e4969c0bfb76a00371991db017c6520cdaebcc956e5af",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "fpd": {
+            "auto-upgrade": true,
+            "power-module": "exclude"
+          },
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-fpd-psu-excluded-fragment": {
+    "native_sha256": "5ad196c76278242026ca0dff74cdedad8e99ff4201f335c07e9b1b5de5cf6d30",
+    "statements": 1,
+    "syntax_sha256": "38edea92815b276c60cd53a8ebc73944df5e28f098671ccb1c44587d0717316f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "fpd": {
+            "power-module": "exclude"
+          },
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-fpd-psu-excluded-manual-reload": {
+    "native_sha256": "5635f2105dba2a3ec008b7fe1b0bf7e29501c45ef014c467a393edb7e5d01011",
+    "statements": 3,
+    "syntax_sha256": "fed3cfe0ec9d446f2a5e1b5eaa5caec6eb59fcb5905a0f7b40e2cd144c8237d7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "fpd": {
+            "auto-reload": false,
+            "auto-upgrade": true,
+            "power-module": "exclude"
+          },
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-fpd-psu-included": {
+    "native_sha256": "48faf8ed52013415223bc577c57ac36b5f4eda4873d0083e5641a76a49912bad",
+    "statements": 2,
+    "syntax_sha256": "76c42ddedc2fe5cc0a65aae7a85fa5bda9aeb268c780c533fd958d9d74922cbd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "fpd": {
+            "auto-upgrade": true,
+            "power-module": "include"
+          },
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-fpd-psu-included-fragment": {
+    "native_sha256": "544acb3862291837a14ccdb9f6ab733987b97ce19f2008fdd0a9799500ef1d25",
+    "statements": 1,
+    "syntax_sha256": "f54defee155677edc2097636e1fbacd35367dc423c8cd29a6af9bd78968ee413",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "fpd": {
+            "power-module": "include"
+          },
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-fpd-psu-included-manual-reload": {
+    "native_sha256": "bda5b773f01914d3233fee29e8cca3ebd977476bba416f8e8726824a246cf341",
+    "statements": 3,
+    "syntax_sha256": "dabefd6f42edd5c874c4a9fab5a8881196fbf70365461e44a295aad2858d1e91",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "fpd": {
+            "auto-reload": false,
+            "auto-upgrade": true,
+            "power-module": "include"
+          },
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-fpd-upgrade-reload-disable": {
+    "native_sha256": "0fa960a079b8c13aa0555ea6fd8d864b102f53fdaee0d2e44cc3d01c7685370e",
+    "statements": 2,
+    "syntax_sha256": "01d0f00be63580b0d2d94d3ba9128fdbcd6a2f775acbb5bcd1f5db3b966d308a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "fpd": {
+            "auto-reload": false,
+            "auto-upgrade": true
+          },
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-fpd-upgrade-reload-enable": {
+    "native_sha256": "b974ef38756b155b4c0eccc80b90edb59b1ddafc7b3309d5225b5e6cec1ffa05",
+    "statements": 2,
+    "syntax_sha256": "f3dec304512a5f86a57d6a3c4ab45286c718c0bfa7fa511de29c8415840fba5a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "fpd": {
+            "auto-reload": true,
+            "auto-upgrade": true
+          },
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
   "iosxr-iccp-attachment-1": {
     "native_sha256": "9b40f7fb06d3d91708f2a8268d8e67dd9bf105a8701233e410455b57d7fa3d31",
     "statements": 23,
@@ -1045,6 +1262,43 @@
             }
           ],
           "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-line-card-shutdown": {
+    "native_sha256": "7d2df2a57c0aca3733523452f7e310b7da5879358bf6156f4c3351528010b28f",
+    "statements": 1,
+    "syntax_sha256": "9da77485b39491d739c145d653ef7c138d51e112ff59ca0a1f6421767e9e4b7d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "profile": "iosxr",
+          "shutdown": [
+            {
+              "location": "0/3/CPU0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-line-card-shutdown-pair": {
+    "native_sha256": "d04c513c869681d1490ceac1ee8e6bb9b8ba5b1384399a5e493d0422d0ffb32a",
+    "statements": 2,
+    "syntax_sha256": "00c4659f4fbb1e151e2181d544041e57c475e729c9830910bb9deace4370d757",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "profile": "iosxr",
+          "shutdown": [
+            {
+              "location": "0/3/CPU0"
+            },
+            {
+              "location": "0/4/CPU0"
+            }
+          ]
         }
       }
     }
@@ -1408,6 +1662,280 @@
               "name": "HundredGigE0/0/0/0"
             }
           ]
+        }
+      }
+    }
+  },
+  "iosxr-npu-fabric-and-line-card": {
+    "native_sha256": "f493034689265cb8fbc16e4375f7600fad9929295a47cdf7d8f1f6fb01ed3b1f",
+    "statements": 2,
+    "syntax_sha256": "8a6db089b81447c197a4cce497d9ffbcc9bd352239ce5916a9e56ba45716b1ef",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "npu-power": {
+            "fabric": "high",
+            "line-card": [
+              {
+                "location": "0/1/CPU0",
+                "mode": "low"
+              }
+            ]
+          },
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-npu-fabric-high": {
+    "native_sha256": "18f480bc42b4dc592ab7bb90d502aaedec41069faf99c126334ba7c1e6b8582b",
+    "statements": 1,
+    "syntax_sha256": "c5eed0ad780eca2f3be3758cbdf6b95a62fec83cb93d799df02c439557b89788",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "npu-power": {
+            "fabric": "high"
+          },
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-npu-fabric-low": {
+    "native_sha256": "82acbdb08491793732232e3640fd711fa6c966354d4172100d12c25cf048ad83",
+    "statements": 1,
+    "syntax_sha256": "e887ffc69ba3870b5aba96ef8a4b07134eadc366f2b80f5ac973efd7dd4be84f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "npu-power": {
+            "fabric": "low"
+          },
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-npu-fabric-medium": {
+    "native_sha256": "bb311c68349bd2bfa5d5e323c5209c8efe835b74d92df4483e55159d51ea1cb5",
+    "statements": 1,
+    "syntax_sha256": "84e493456dfbe6ff8a03ded98b3dc9b2b083ef527143650d5c11fff3b7cad75a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "npu-power": {
+            "fabric": "medium"
+          },
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-npu-fixed-high": {
+    "native_sha256": "e0243c20da09dba4f5b725e5b1139a1f7281b959849dc7ab8f994d27b454ec43",
+    "statements": 1,
+    "syntax_sha256": "fea0248fc0360ec9ef99cc5bf43e5b9176569c5798466cab830081bd81bb1de9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "npu-power": {
+            "fixed": "high"
+          },
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-npu-fixed-low": {
+    "native_sha256": "6b97b4bef95ca2747795b0aa1739db7077b40fb541ead9ad8889afcb857c9374",
+    "statements": 1,
+    "syntax_sha256": "bd579281120ac9819939797847f6be87c7ed9372ce8f3afc88e15e68fe521393",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "npu-power": {
+            "fixed": "low"
+          },
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-npu-fixed-medium": {
+    "native_sha256": "d732c1fd5cff30a9f04160cddd93bd4ac41d41732302c17ff59afcf2851f3da1",
+    "statements": 1,
+    "syntax_sha256": "9713012a770a159f83d27aa9d2a276dac84d27ed712cf35027b51e8ebe0c5c7b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "npu-power": {
+            "fixed": "medium"
+          },
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-npu-line-card-high": {
+    "native_sha256": "cb43ad4952a11883db99f2bb7cb043ec29eead00973f69f95aa6a53aca4eaa16",
+    "statements": 1,
+    "syntax_sha256": "3d9de278ac2c0656225538d44c61e1899137f847f5788541c48524257437bfa5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "npu-power": {
+            "line-card": [
+              {
+                "location": "0/1/CPU0",
+                "mode": "high"
+              }
+            ]
+          },
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-npu-line-card-low": {
+    "native_sha256": "bb924b2da629b92b7836a22472232f03a2bb6d772f32e1845be15450a86ed97a",
+    "statements": 1,
+    "syntax_sha256": "6c438d4a6204ff7a6f28b71df15e467e47c8c893e6708317a7ba302c9a8cea13",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "npu-power": {
+            "line-card": [
+              {
+                "location": "0/1/CPU0",
+                "mode": "low"
+              }
+            ]
+          },
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-npu-line-card-medium": {
+    "native_sha256": "a83cd2f092098e3a1d5e50b8c715ccfca530f04393da451cbbc25652a6f7d57c",
+    "statements": 1,
+    "syntax_sha256": "a1e8c0d5c7d2081c46ec5a81e6a31755697a472d052b6f58ee3f0e6d203d3803",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "npu-power": {
+            "line-card": [
+              {
+                "location": "0/1/CPU0",
+                "mode": "medium"
+              }
+            ]
+          },
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-npu-mixed-line-cards": {
+    "native_sha256": "22ac695879f5822032f3c12ebddffadb3aefdb26a3b558d882736d9b20ddc5fd",
+    "statements": 2,
+    "syntax_sha256": "a8d7de1b2d9455cd3488b00762242acab2f2b992159fdd0d2deb8c064e974a6d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "npu-power": {
+            "line-card": [
+              {
+                "location": "0/1/CPU0",
+                "mode": "low"
+              },
+              {
+                "location": "0/2/CPU0",
+                "mode": "high"
+              }
+            ]
+          },
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-power-feed-dual": {
+    "native_sha256": "7b1c4efdaeaaa8ea3984d3464256127e3bfdc7526901af40d47d7ba992ba03d0",
+    "statements": 1,
+    "syntax_sha256": "c5ffe01bafc1d01d8ea71496c28e41f57e7c1e9a2aa949794646fa83c001351e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "feed-redundancy": {
+            "capacity": 2400,
+            "protection": "dual-fault-protection"
+          },
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-power-feed-single": {
+    "native_sha256": "5f8a794f57ee6a6d5b72146a195aba547f665ac0f2986dd3000865577e29c9a1",
+    "statements": 1,
+    "syntax_sha256": "8b90a3a1195cca6cdf7d0f9d4be9b9478a8a00e321e390e751db55c6e1f25bed",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "feed-redundancy": {
+            "capacity": 2400,
+            "protection": "single-fault-protection"
+          },
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-power-limit": {
+    "native_sha256": "8d76ccb52273d69fc05f1c536153e87f999d95c9e01ffe2ab6ce5b3dcdbb609c",
+    "statements": 1,
+    "syntax_sha256": "7807c58d49cc258991caea2b54be7bc4c6207d9ec84c1034232ac8ee48e22ce0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "configured-power-capacity": 20000,
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-power-limit-feed-dual": {
+    "native_sha256": "028997063295b2b1c8bcb622f5c8157bfb2e249bec148ff60a6177433a037f23",
+    "statements": 2,
+    "syntax_sha256": "f4acd99feca0b4be13329da16e7f8c27b423531ee933c6229c7e08eb74486172",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "configured-power-capacity": 20000,
+          "feed-redundancy": {
+            "capacity": 2400,
+            "protection": "dual-fault-protection"
+          },
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-power-limit-feed-single": {
+    "native_sha256": "125442c7a684619930109a5b4ef01febe0d83f13c9e552d38d925b0ef07e92aa",
+    "statements": 2,
+    "syntax_sha256": "d4305921b291e4462088c2dc482e112adfa38a02be88a8ba8b8dbb0090d194a6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "configured-power-capacity": 20000,
+          "feed-redundancy": {
+            "capacity": 2400,
+            "protection": "single-fault-protection"
+          },
+          "profile": "iosxr"
         }
       }
     }

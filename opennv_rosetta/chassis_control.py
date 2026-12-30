@@ -95,9 +95,8 @@ class Projection:
             return True
         if stmt.parents:
             return False
-        if self.platform == "iosxr" and cmd == "nsr process-failures switchover":
-            insert(data, "nsr-process-failure-switchover", True)
-            return True
+        if self.platform == "iosxr":
+            return consume_xr(data, cmd)
         if self.platform == "nxos":
             if m := re.fullmatch(SUPPLY, cmd):
                 insert(data, "supply-redundancy", {"mode": m[2], "negated": bool(m[1])})
@@ -149,13 +148,125 @@ def virtual_switch(row):
         yield f" standby port bringup {ports} {number(group['interval'], 1, 10)}"
 
 
+XR_LOCATION = r"(?:0|[1-9][0-9]*)/(?:0|[1-9][0-9]*)/CPU0"
+XR_TARGET = XR_LOCATION.replace("CPU0", "(?:CPU0|cpu0)")
+XR_MODES = ("high", "medium", "low")
+XR_PROTECTION = ("single-fault-protection", "dual-fault-protection")
+XR_WATTS = r"([1-9][0-9]{0,9})"
+
+
+def consume_xr(data, cmd):
+    """Only XR global configuration, never admin, firmware actions or reloads."""
+    if cmd == "nsr process-failures switchover":
+        insert(data, "nsr-process-failure-switchover", True)
+    elif m := re.fullmatch(r"fpd (auto-upgrade|auto-reload) (enable|disable)", cmd):
+        insert(data.setdefault("fpd", {}), m[1], m[2] == "enable")
+    elif m := re.fullmatch(r"fpd auto-upgrade (include|exclude) pm", cmd):
+        insert(data.setdefault("fpd", {}), "power-module", m[1])
+    elif m := re.fullmatch(r"hw-module npu-power-profile (card-type FC )?(high|medium|low)", cmd):
+        insert(data.setdefault("npu-power", {}), "fabric" if m[1] else "fixed", m[2])
+    elif m := re.fullmatch(
+        rf"hw-module npu-power-profile card-type LC (high|medium|low) location ({XR_TARGET})", cmd
+    ):
+        data.setdefault("npu-power", {}).setdefault("line-card", []).append(
+            {"location": m[2].upper(), "mode": m[1]}
+        )
+    elif m := re.fullmatch(rf"hw-module shutdown location ({XR_TARGET})", cmd):
+        data.setdefault("shutdown", []).append({"location": m[1].upper()})
+    elif cmd == "hw-module fabric-fec-monitor disable":
+        insert(data, "fabric-fec-monitor-disabled", True)
+    elif m := re.fullmatch(rf"power-mgmt configured-power-capacity {XR_WATTS}", cmd):
+        insert(data, "configured-power-capacity", int(m[1]))
+    elif m := re.fullmatch(
+        rf"power-mgmt feed-redundancy (single-fault-protection|dual-fault-protection) capacity {XR_WATTS}",
+        cmd,
+    ):
+        insert(data, "feed-redundancy", {"protection": m[1], "capacity": int(m[2])})
+    else:
+        return False
+    return True
+
+
+def xr_location(row):
+    location = row["location"]
+    require(isinstance(location, str) and re.fullmatch(XR_LOCATION, location))
+    return location
+
+
+def xr_fpd(fpd):
+    require(
+        isinstance(fpd, dict)
+        and fpd
+        and fpd.keys() <= {"auto-upgrade", "auto-reload", "power-module"}
+    )
+    for name in ("auto-upgrade", "power-module", "auto-reload"):
+        if name not in fpd:
+            continue
+        value = fpd[name]
+        if name == "power-module":
+            require(value in ("include", "exclude"))
+            yield f"fpd auto-upgrade {value} pm"
+        else:
+            require(type(value) is bool)
+            yield f"fpd {name} {'enable' if value else 'disable'}"
+
+
+def xr_npu(npu):
+    require(isinstance(npu, dict) and npu and npu.keys() <= {"fixed", "fabric", "line-card"})
+    if "fixed" in npu:
+        require(len(npu) == 1 and npu["fixed"] in XR_MODES)
+        yield f"hw-module npu-power-profile {npu['fixed']}"
+    if "fabric" in npu:
+        require(npu["fabric"] in XR_MODES)
+        yield f"hw-module npu-power-profile card-type FC {npu['fabric']}"
+    if "line-card" in npu:
+        for row in unique(npu["line-card"], ("location",)):
+            require(row.keys() == {"location", "mode"} and row["mode"] in XR_MODES)
+            yield f"hw-module npu-power-profile card-type LC {row['mode']} location {xr_location(row)}"
+
+
+def xr_lines(data):
+    require(
+        data.keys()
+        <= {
+            "profile",
+            "nsr-process-failure-switchover",
+            "fpd",
+            "npu-power",
+            "shutdown",
+            "fabric-fec-monitor-disabled",
+            "configured-power-capacity",
+            "feed-redundancy",
+        }
+    )
+    if "nsr-process-failure-switchover" in data:
+        require(data["nsr-process-failure-switchover"] is True)
+        yield "nsr process-failures switchover"
+    if "fpd" in data:
+        yield from xr_fpd(data["fpd"])
+    if "npu-power" in data:
+        yield from xr_npu(data["npu-power"])
+    if "configured-power-capacity" in data:
+        yield f"power-mgmt configured-power-capacity {number(data['configured-power-capacity'], 1, 4294967295)}"
+    if "feed-redundancy" in data:
+        feed = data["feed-redundancy"]
+        require(isinstance(feed, dict) and feed.keys() == {"protection", "capacity"})
+        require(feed["protection"] in XR_PROTECTION)
+        yield f"power-mgmt feed-redundancy {feed['protection']} capacity {number(feed['capacity'], 1, 4294967295)}"
+    if "fabric-fec-monitor-disabled" in data:
+        require(data["fabric-fec-monitor-disabled"] is True)
+        yield "hw-module fabric-fec-monitor disable"
+    if "shutdown" in data:
+        for row in unique(data["shutdown"], ("location",)):
+            require(row.keys() == {"location"})
+            yield f"hw-module shutdown location {xr_location(row)}"
+
+
 def lines(profile, data):
     require(isinstance(data, dict) and data.get("profile") == profile and len(data) > 1)
     require(isinstance(profile, str) and profile in PROFILES)
     if profile == "iosxr":
-        require(data.keys() == {"profile", "nsr-process-failure-switchover"})
-        require(data["nsr-process-failure-switchover"] is True)
-        yield "nsr process-failures switchover"
+        yield from xr_lines(data)
         return
     if profile in {"ios", "iosxe"}:
         domain = "virtual-switch" if profile == "ios" else "stackwise-domain"

@@ -15,6 +15,8 @@ NAMES = {
 }
 # Some inventory rows group several protocols. Name just the part represented here.
 FEATURE_NAMES = {
+    ("iosxr", "Boot and upgrade"): "Firmware upgrades and line card restart settings",
+    ("iosxr", "Chassis and stacking"): "Chassis power and line cards",
     ("nxos", "GENEVE and GRETAP"): "GENEVE hardware setting",
     ("sonic", "ICMP and path discovery"): "MTU and TTL exception rates",
 }

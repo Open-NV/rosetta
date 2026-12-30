@@ -475,5 +475,293 @@
     "native": "nv\n satellite 100\n  type 8011-4G24Y4H-I\n  serial-number LAB00000001\n !\n satellite 200\n  type 8011-32Y8L2H2FH\n  serial-number LAB00000002\n !\n!\ninterface HundredGigE0/0/0/4\n nv\n  satellite-fabric-link satellite 100\n   remote-ports TenGigE 0/0/6\n  !\n !\n!\ninterface HundredGigE0/0/0/0\n nv\n  satellite-fabric-link satellite 200\n   remote-ports TenGigE 0/0/18\n  !\n !\n!\n",
     "scope": "ASR 9000 host, IOS XR 26.2.1, 8011-4G24Y4H-I and 8011-32Y8L2H2FH satellites",
     "verification": "In an isolated rack verify host inventory, serial and inter-chassis link state, compare the remote port map with the intended satellite, then interrupt one link and verify affected ports and recovery."
+  },
+  {
+    "id": "iosxr-fpd-enable",
+    "feature": "Boot and upgrade",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/hw-redundancy-node-admin-commands.html",
+    "assumption": "Automatic firmware upgrades are explicitly enabled. No power supply default is assumed.",
+    "native": "fpd auto-upgrade enable",
+    "scope": "Cisco 8000 on a supported IOS XR release, in global configuration. Physical firmware and power supplies required.",
+    "verification": "Confirm the saved policy and the release's effective list of eligible components."
+  },
+  {
+    "id": "iosxr-fpd-disable",
+    "feature": "Boot and upgrade",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/hw-redundancy-node-admin-commands.html",
+    "assumption": "Automatic firmware upgrades are explicitly disabled without specifying a reload policy.",
+    "native": "fpd auto-upgrade disable",
+    "scope": "Cisco 8000 on a supported IOS XR release, in global configuration. Physical firmware and power supplies required.",
+    "verification": "Compare the effective policy and the version requirements of each installed component."
+  },
+  {
+    "id": "iosxr-fpd-psu-included",
+    "feature": "Boot and upgrade",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/hw-redundancy-node-admin-commands.html",
+    "assumption": "Power modules should participate in automatic firmware updates. The release and chassis must support this override.",
+    "native": "fpd auto-upgrade enable\nfpd auto-upgrade include pm",
+    "scope": "Cisco 8000 on a supported IOS XR release, in global configuration. Physical firmware and power supplies required.",
+    "verification": "Check the effective power module policy, supply redundancy and module revisions in a maintenance lab."
+  },
+  {
+    "id": "iosxr-fpd-psu-included-fragment",
+    "feature": "Boot and upgrade",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/b-setup-and-upgrade-cisco8k/m_upgrading_fpd_on_cisco_ios_xr_software-8k.pdf#page=10",
+    "assumption": "This partial input selects whether power modules should participate in automatic firmware updates. The upgrade switch is absent.",
+    "native": "fpd auto-upgrade include pm",
+    "scope": "Cisco 8000 on a supported IOS XR release, in global configuration. Physical firmware and power supplies required.",
+    "verification": "Retrieve the global auto-upgrade setting before interpreting the power module override."
+  },
+  {
+    "id": "iosxr-fpd-psu-included-manual-reload",
+    "feature": "Boot and upgrade",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/b-setup-and-upgrade-cisco8k/m_upgrading_fpd_on_cisco_ios_xr_software-8k.pdf#page=10",
+    "assumption": "Power modules should participate in automatic firmware updates on a compatible release. Automatic card reload is disabled separately.",
+    "native": "fpd auto-upgrade enable\nfpd auto-upgrade include pm\nfpd auto-reload disable",
+    "scope": "Cisco 8000 on a supported IOS XR release, in global configuration. Physical firmware and power supplies required.",
+    "verification": "Check the saved override and distinguish a pending reload from an active firmware revision."
+  },
+  {
+    "id": "iosxr-fpd-psu-excluded",
+    "feature": "Boot and upgrade",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/hw-redundancy-node-admin-commands.html",
+    "assumption": "Power modules should stay outside automatic firmware updates. The release and chassis must support this override.",
+    "native": "fpd auto-upgrade enable\nfpd auto-upgrade exclude pm",
+    "scope": "Cisco 8000 on a supported IOS XR release, in global configuration. Physical firmware and power supplies required.",
+    "verification": "Check the effective power module policy, supply redundancy and module revisions in a maintenance lab."
+  },
+  {
+    "id": "iosxr-fpd-psu-excluded-fragment",
+    "feature": "Boot and upgrade",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/b-setup-and-upgrade-cisco8k/m_upgrading_fpd_on_cisco_ios_xr_software-8k.pdf#page=10",
+    "assumption": "This partial input selects whether power modules should stay outside automatic firmware updates. The upgrade switch is absent.",
+    "native": "fpd auto-upgrade exclude pm",
+    "scope": "Cisco 8000 on a supported IOS XR release, in global configuration. Physical firmware and power supplies required.",
+    "verification": "Retrieve the global auto-upgrade setting before interpreting the power module override."
+  },
+  {
+    "id": "iosxr-fpd-psu-excluded-manual-reload",
+    "feature": "Boot and upgrade",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/b-setup-and-upgrade-cisco8k/m_upgrading_fpd_on_cisco_ios_xr_software-8k.pdf#page=10",
+    "assumption": "Power modules should stay outside automatic firmware updates on a compatible release. Automatic card reload is disabled separately.",
+    "native": "fpd auto-upgrade enable\nfpd auto-upgrade exclude pm\nfpd auto-reload disable",
+    "scope": "Cisco 8000 on a supported IOS XR release, in global configuration. Physical firmware and power supplies required.",
+    "verification": "Check the saved override and distinguish a pending reload from an active firmware revision."
+  },
+  {
+    "id": "iosxr-fpd-auto-reload-enable",
+    "feature": "Boot and upgrade",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/system_management/command/reference/b-system-managment-cr-asr9000/hardware-redundancy-and-node-administration-commands.html",
+    "assumption": "Automatic line card reload after a firmware upgrade is explicitly permitted. The upgrade policy is outside this fragment.",
+    "native": "fpd auto-reload enable",
+    "scope": "ASR 9000 running 64-bit IOS XR with supported field-programmable devices. These are XR global settings, outside System Admin.",
+    "verification": "Verify the complete upgrade policy and which cards are eligible for automatic reload."
+  },
+  {
+    "id": "iosxr-fpd-upgrade-reload-enable",
+    "feature": "Boot and upgrade",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/system-setup/configuration/guide/b-system-setup-cg-asr9000-26xx/m_upgrading_fpd_on_cisco_ios_xr_software.html",
+    "assumption": "Firmware upgrade is automatic. A subsequent line card reload is permitted on supported hardware.",
+    "native": "fpd auto-upgrade enable\nfpd auto-reload enable",
+    "scope": "ASR 9000 running 64-bit IOS XR with supported field-programmable devices. These are XR global settings, outside System Admin.",
+    "verification": "After an approved change in an isolated rack compare running and programmed revisions and line card availability."
+  },
+  {
+    "id": "iosxr-fpd-auto-reload-disable",
+    "feature": "Boot and upgrade",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/system_management/command/reference/b-system-managment-cr-asr9000/hardware-redundancy-and-node-administration-commands.html",
+    "assumption": "Automatic line card reload after a firmware upgrade is explicitly suppressed. The upgrade policy is outside this fragment.",
+    "native": "fpd auto-reload disable",
+    "scope": "ASR 9000 running 64-bit IOS XR with supported field-programmable devices. These are XR global settings, outside System Admin.",
+    "verification": "Verify the complete upgrade policy and which cards are eligible for automatic reload."
+  },
+  {
+    "id": "iosxr-fpd-upgrade-reload-disable",
+    "feature": "Boot and upgrade",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/system-setup/configuration/guide/b-system-setup-cg-asr9000-26xx/m_upgrading_fpd_on_cisco_ios_xr_software.html",
+    "assumption": "Firmware upgrade is automatic. A subsequent line card reload is suppressed on supported hardware.",
+    "native": "fpd auto-upgrade enable\nfpd auto-reload disable",
+    "scope": "ASR 9000 running 64-bit IOS XR with supported field-programmable devices. These are XR global settings, outside System Admin.",
+    "verification": "After an approved change in an isolated rack compare running and programmed revisions and line card availability."
+  },
+  {
+    "id": "iosxr-fpd-manual-maintenance",
+    "feature": "Boot and upgrade",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/system-setup/configuration/guide/b-system-setup-cg-asr9000-26xx/m_upgrading_fpd_on_cisco_ios_xr_software.html",
+    "assumption": "Both automatic actions are explicitly disabled. Manual work may still be pending.",
+    "native": "fpd auto-upgrade disable\nfpd auto-reload disable",
+    "scope": "ASR 9000 running 64-bit IOS XR with supported field-programmable devices. These are XR global settings, outside System Admin.",
+    "verification": "Compare both saved states and inspect pending upgrades and activation requirements."
+  },
+  {
+    "id": "iosxr-npu-fixed-low",
+    "feature": "Chassis and stacking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/77x/b-interfaces-config-guide-cisco8k-r77x/m-managing-router-hardware-8k.html",
+    "assumption": "The router-wide low profile targets a Q200 fixed chassis without a card selector.",
+    "native": "hw-module npu-power-profile low",
+    "scope": "Cisco 8200 fixed chassis with a Q200 processor on supported IOS XR software. Physical chassis restart required to check the resulting mode.",
+    "verification": "Compare the requested mode with the effective processor mode after an approved chassis restart."
+  },
+  {
+    "id": "iosxr-npu-fixed-medium",
+    "feature": "Chassis and stacking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/77x/b-interfaces-config-guide-cisco8k-r77x/m-managing-router-hardware-8k.html",
+    "assumption": "The router-wide medium profile targets a Q200 fixed chassis without a card selector.",
+    "native": "hw-module npu-power-profile medium",
+    "scope": "Cisco 8200 fixed chassis with a Q200 processor on supported IOS XR software. Physical chassis restart required to check the resulting mode.",
+    "verification": "Compare the requested mode with the effective processor mode after an approved chassis restart."
+  },
+  {
+    "id": "iosxr-npu-fixed-high",
+    "feature": "Chassis and stacking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/77x/b-interfaces-config-guide-cisco8k-r77x/m-managing-router-hardware-8k.html",
+    "assumption": "The router-wide high profile targets a Q200 fixed chassis without a card selector.",
+    "native": "hw-module npu-power-profile high",
+    "scope": "Cisco 8200 fixed chassis with a Q200 processor on supported IOS XR software. Physical chassis restart required to check the resulting mode.",
+    "verification": "Compare the requested mode with the effective processor mode after an approved chassis restart."
+  },
+  {
+    "id": "iosxr-npu-fabric-low",
+    "feature": "Chassis and stacking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/77x/b-interfaces-config-guide-cisco8k-r77x/m-managing-router-hardware-8k.html",
+    "assumption": "The low setting selects the fabric cards as a group without a line card location.",
+    "native": "hw-module npu-power-profile card-type FC low",
+    "scope": "Cisco 8800 modular chassis. Verify Q200 card part numbers and release compatibility before interpreting the profile.",
+    "verification": "Compare fabric card mode and health after an approved chassis restart."
+  },
+  {
+    "id": "iosxr-npu-line-card-low",
+    "feature": "Chassis and stacking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/77x/b-interfaces-config-guide-cisco8k-r77x/m-managing-router-hardware-8k.html",
+    "assumption": "The low setting targets only the line card in slot one.",
+    "native": "hw-module npu-power-profile card-type LC low location 0/1/CPU0",
+    "scope": "Cisco 8800 modular chassis. Verify Q200 card part numbers and release compatibility before interpreting the profile.",
+    "verification": "Verify the card part number and check effective mode on the target and an unchanged neighbor after a card reload."
+  },
+  {
+    "id": "iosxr-npu-fabric-medium",
+    "feature": "Chassis and stacking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/77x/b-interfaces-config-guide-cisco8k-r77x/m-managing-router-hardware-8k.html",
+    "assumption": "The medium setting selects the fabric cards as a group without a line card location.",
+    "native": "hw-module npu-power-profile card-type FC medium",
+    "scope": "Cisco 8800 modular chassis. Verify Q200 card part numbers and release compatibility before interpreting the profile.",
+    "verification": "Compare fabric card mode and health after an approved chassis restart."
+  },
+  {
+    "id": "iosxr-npu-line-card-medium",
+    "feature": "Chassis and stacking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/77x/b-interfaces-config-guide-cisco8k-r77x/m-managing-router-hardware-8k.html",
+    "assumption": "The medium setting targets only the line card in slot one.",
+    "native": "hw-module npu-power-profile card-type LC medium location 0/1/CPU0",
+    "scope": "Cisco 8800 modular chassis. Verify Q200 card part numbers and release compatibility before interpreting the profile.",
+    "verification": "Verify the card part number and check effective mode on the target and an unchanged neighbor after a card reload."
+  },
+  {
+    "id": "iosxr-npu-fabric-high",
+    "feature": "Chassis and stacking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/77x/b-interfaces-config-guide-cisco8k-r77x/m-managing-router-hardware-8k.html",
+    "assumption": "The high setting selects the fabric cards as a group without a line card location.",
+    "native": "hw-module npu-power-profile card-type FC high",
+    "scope": "Cisco 8800 modular chassis. Verify Q200 card part numbers and release compatibility before interpreting the profile.",
+    "verification": "Compare fabric card mode and health after an approved chassis restart."
+  },
+  {
+    "id": "iosxr-npu-line-card-high",
+    "feature": "Chassis and stacking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/77x/b-interfaces-config-guide-cisco8k-r77x/m-managing-router-hardware-8k.html",
+    "assumption": "The high setting targets only the line card in slot one. High mode excludes 88-LC0-36FH-M and 88-LC0-34H14FH.",
+    "native": "hw-module npu-power-profile card-type LC high location 0/1/CPU0",
+    "scope": "Cisco 8800 modular chassis. Verify Q200 card part numbers and release compatibility before interpreting the profile.",
+    "verification": "Verify the card part number and check effective mode on the target and an unchanged neighbor after a card reload."
+  },
+  {
+    "id": "iosxr-npu-fabric-and-line-card",
+    "feature": "Chassis and stacking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/hw-redundancy-node-admin-commands.html",
+    "assumption": "The common fabric profile differs from the setting for one line card. The lowercase CPU location names the same node.",
+    "native": "hw-module npu-power-profile card-type FC high\nhw-module npu-power-profile card-type LC low location 0/1/cpu0",
+    "scope": "Cisco 8800 modular chassis. Verify Q200 card part numbers and release compatibility before interpreting the profile.",
+    "verification": "Verify both scopes independently after an approved restart. Check the line card by its canonical location."
+  },
+  {
+    "id": "iosxr-npu-mixed-line-cards",
+    "feature": "Chassis and stacking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/77x/b-interfaces-config-guide-cisco8k-r77x/m-managing-router-hardware-8k.html",
+    "assumption": "Each line card has its own power profile. The second card must support high mode.",
+    "native": "hw-module npu-power-profile card-type LC low location 0/1/cpu0\nhw-module npu-power-profile card-type LC high location 0/2/CPU0",
+    "scope": "Cisco 8800 modular chassis. Verify Q200 card part numbers and release compatibility before interpreting the profile.",
+    "verification": "Confirm both card identities, active profiles and link health after planned card reloads."
+  },
+  {
+    "id": "iosxr-power-limit",
+    "feature": "Chassis and stacking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/hw-redundancy-node-admin-commands.html",
+    "assumption": "The configured maximum is 20000 watts. This value is illustrative and depends on installed supplies and chassis demand.",
+    "native": "power-mgmt configured-power-capacity 20000",
+    "scope": "Cisco 8000 modular hardware on a release supporting the named XR global setting. Power feeds and module inventory must match the lab.",
+    "verification": "Compare the limit with installed capacity and minimum chassis demand, then inspect reservation alarms."
+  },
+  {
+    "id": "iosxr-power-feed-single",
+    "feature": "Chassis and stacking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/hw-redundancy-node-admin-commands.html",
+    "assumption": "The single-fault setting uses 2400 watts per feed on a compatible power supply.",
+    "native": "power-mgmt feed-redundancy single-fault-protection capacity 2400",
+    "scope": "Cisco 8000 modular hardware on a release supporting the named XR global setting. Power feeds and module inventory must match the lab.",
+    "verification": "Verify the wiring, capacity of one feed and the reported redundancy budget against the planned failure model."
+  },
+  {
+    "id": "iosxr-power-limit-feed-single",
+    "feature": "Chassis and stacking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/hw-redundancy-node-admin-commands.html",
+    "assumption": "The chassis ceiling and the single-fault feed calculation specify different quantities. Their joint feasibility depends on the power system.",
+    "native": "power-mgmt configured-power-capacity 20000\npower-mgmt feed-redundancy single-fault-protection capacity 2400",
+    "scope": "Cisco 8000 modular hardware on a release supporting the named XR global setting. Power feeds and module inventory must match the lab.",
+    "verification": "Check both saved values and confirm the platform admits the intended load with the selected feed protection."
+  },
+  {
+    "id": "iosxr-power-feed-dual",
+    "feature": "Chassis and stacking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/hw-redundancy-node-admin-commands.html",
+    "assumption": "The dual-fault setting uses 2400 watts per feed on a compatible power supply.",
+    "native": "power-mgmt feed-redundancy dual-fault-protection capacity 2400",
+    "scope": "Cisco 8000 modular hardware on a release supporting the named XR global setting. Power feeds and module inventory must match the lab.",
+    "verification": "Verify the wiring, capacity of one feed and the reported redundancy budget against the planned failure model."
+  },
+  {
+    "id": "iosxr-power-limit-feed-dual",
+    "feature": "Chassis and stacking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/hw-redundancy-node-admin-commands.html",
+    "assumption": "The chassis ceiling and the dual-fault feed calculation specify different quantities. Their joint feasibility depends on the power system.",
+    "native": "power-mgmt configured-power-capacity 20000\npower-mgmt feed-redundancy dual-fault-protection capacity 2400",
+    "scope": "Cisco 8000 modular hardware on a release supporting the named XR global setting. Power feeds and module inventory must match the lab.",
+    "verification": "Check both saved values and confirm the platform admits the intended load with the selected feed protection."
+  },
+  {
+    "id": "iosxr-line-card-shutdown",
+    "feature": "Chassis and stacking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/hw-redundancy-node-admin-commands.html",
+    "assumption": "The global setting removes power from one numbered node. It must never be applied on a live path as a test.",
+    "native": "hw-module shutdown location 0/3/CPU0",
+    "scope": "Cisco 8000 modular hardware on a release supporting the named XR global setting. Power feeds and module inventory must match the lab.",
+    "verification": "In a disconnected rack check the target slot, service impact, power state and restoration procedure."
+  },
+  {
+    "id": "iosxr-line-card-shutdown-pair",
+    "feature": "Chassis and stacking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/hw-redundancy-node-admin-commands.html",
+    "assumption": "Two distinct numbered nodes have administrative shutdown configured. Other slots have no declaration here.",
+    "native": "hw-module shutdown location 0/3/CPU0\nhw-module shutdown location 0/4/CPU0",
+    "scope": "Cisco 8000 modular hardware on a release supporting the named XR global setting. Power feeds and module inventory must match the lab.",
+    "verification": "Confirm exact slot identities and verify the unaffected cards remain available in an isolated rack."
+  },
+  {
+    "id": "iosxr-fabric-fec-monitor-disabled",
+    "feature": "Chassis and stacking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/hw-redundancy-node-admin-commands.html",
+    "assumption": "Disabling fabric error monitoring is distinct from configuring Ethernet port forward error correction.",
+    "native": "hw-module fabric-fec-monitor disable",
+    "scope": "Cisco 8000 modular hardware on a release supporting the named XR global setting. Power feeds and module inventory must match the lab.",
+    "verification": "Check monitoring and alarm state and confirm port error correction settings are unchanged."
   }
 ]

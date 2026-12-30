@@ -859,9 +859,28 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         issues.add("stack-members-sku-ring-and-interface-map-review-required")
     if chassis := device.get("chassis-control"):
         issues.add("chassis-hardware-and-redundancy-review-required")
-        if chassis.keys() & {"supply-redundancy", "module-power"}:
+        if fpd := chassis.get("fpd"):
+            issues.add("iosxr-fpd-maintenance-window-review-required")
+            if "power-module" in fpd or fpd.get("auto-upgrade"):
+                issues.add("iosxr-fpd-power-module-release-review-required")
+            if ("power-module" in fpd or fpd.get("auto-reload")) and not fpd.get("auto-upgrade"):
+                issues.add("iosxr-fpd-auto-upgrade-state-review-required")
+        if npu := chassis.get("npu-power"):
+            issues.add("iosxr-npu-power-profile-reload-review-required")
+            if any(row["mode"] == "high" for row in npu.get("line-card", [])):
+                issues.add("iosxr-npu-high-mode-line-card-support-review-required")
+        if "fabric-fec-monitor-disabled" in chassis:
+            issues.add("iosxr-fabric-fec-monitor-disabled-review-required")
+        if chassis.keys() & {
+            "supply-redundancy",
+            "module-power",
+            "configured-power-capacity",
+            "feed-redundancy",
+        }:
             issues.add("chassis-power-budget-and-redundancy-review-required")
-        if any(row["state"] == "disabled" for row in chassis.get("module-power", [])):
+        if "shutdown" in chassis or any(
+            row["state"] == "disabled" for row in chassis.get("module-power", [])
+        ):
             issues.add("chassis-module-shutdown-review-required")
     if stack := device.get("stackwise-ports"):
         issues.add("stackwise-virtual-reload-and-physical-peer-review-required")
