@@ -163,3 +163,9 @@ and keeps the bounded report for review.
 With the lab slot empty, run `bash lab/eos/run.sh views` in a fresh private cache. The [fixed plan](views/probe.py) uses only two synthetic names. It starts with no matching entries, samples the running configuration twice after each change and checks final removal. It never binds a community, user or remote host. Keep the private session log out of source control.
 
 The [recorded results](../../docs/snmp-views.md#what-the-isolated-eos-guest-returned) include one incomplete attempt, one token classification and one eight-phase readback. The original input and observed spelling are both tested.
+
+## Static client protection
+
+Run `bash lab/eos/run.sh source-guard` with a fresh external `ROSETTA_CACHE_DIR` and no other network OS running. The guest has no network attachments. The probe sets up Ethernet1 and VLAN 231, enables snooping with Option 82, switches to bridging and submits the fixed synthetic binding. It checks the DAI VLAN, source guard and trust commands independently. For each accepted change it compares two readbacks, then undoes the changes in reverse order. Switching from bridging to plain snooping restores the prior mode.
+
+The trunk phase starts only after rollback. It checks the precise VLAN database and allowed list before trying direct bridging, filtering, an exemption and a binding over VLANs 231, 232 and 239. An interface exemption is attempted only if the global command is rejected. Guest removal discards the trunk setup. A completed run can contain explicit CLI rejections. Keep the session log private. See [results and limitations](../../docs/static-source-protection.md).

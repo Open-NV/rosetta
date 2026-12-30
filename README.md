@@ -212,7 +212,7 @@ Review [tracked static routes on IOS and IOS XE](docs/tracked-static-routes.md),
 - [DHCPv6 relay and server pools](docs/dhcpv6.md) covers all eight relay profiles, selected Cisco server bindings, and [EOS global and subnet DNS readbacks](lab/eos/campaign-dhcpv6.md).
 - [IPv6 eBGP on EOS](lab/eos/ipv6/README.md) checks permitted and denied prefixes in both directions and explicit withdrawals. [VyOS BGP policy](docs/vyos-bgp-policy.md) covers family-specific filters and session settings.
 - The [VyOS forwarding test](lab/vyos/forwarding/README.md) checks UDP filtering, established replies and DSCP rewriting over two isolated Ethernet segments.
-- [DHCP snooping and ARP inspection](docs/l2-protection.md) covers VLAN scope, trusted uplinks and IP source guard on client ports.
+- [DHCP snooping and ARP inspection](docs/l2-protection.md) covers VLAN scope and trusted uplinks. See [static client protection](docs/static-source-protection.md) for bindings, ARP filters, guarded trunks and cEOS readbacks.
 - [IOS XE global SRv6 locators](docs/iosxe-srv6.md) and [NAT operating mode](docs/ios-cgn.md) identify settings that require platform and forwarding checks.
 - [Managed BGP group limits](docs/managed-bgp-limits.md) keeps limits on an existing group separate from peer membership and inheritance.
 - [IPv4 BGP neighbor policy](docs/bgp-session-policy.md) covers conditional defaults, inbound update retention and TTL security.

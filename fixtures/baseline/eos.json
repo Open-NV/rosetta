@@ -5112,6 +5112,260 @@
       }
     }
   },
+  "eos-dhcp-snooping-bridging-bound": {
+    "native_sha256": "c68ddb1d1586b4975e9c7a3d850674ad757f31921355104b83031709bf99c66c",
+    "statements": 9,
+    "syntax_sha256": "ee3010e4444d220ec5464fa126e3fb97ac39552dc3c0fb86ecd3579e462ddcd3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "Ethernet1",
+                "routed": false
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-bridging": true,
+            "dhcp-option82": true,
+            "dhcp-snooping": true
+          },
+          "dhcp-vlan": [
+            231
+          ],
+          "profile": "eos",
+          "source-binding": [
+            {
+              "interface": "Ethernet1",
+              "ipv4": "192.0.2.31",
+              "mac": "0200.0000.0031",
+              "vlan": 231
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-dhcp-snooping-bridging-inspection": {
+    "native_sha256": "a59158aaa5a705c6ebba662da0323034d8a4e88d226ae5d60e385ec499d85e89",
+    "statements": 11,
+    "syntax_sha256": "7fad0cc0d1f6f243cf6f1f54c55c20963f1069f754d3778f8b7941de84ef4254",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "Ethernet1",
+                "routed": false
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-bridging": true,
+            "dhcp-option82": true,
+            "dhcp-snooping": true
+          },
+          "dai-vlan": [
+            231
+          ],
+          "dhcp-vlan": [
+            231
+          ],
+          "interface": [
+            {
+              "config": {
+                "ip-source-guard": true
+              },
+              "name": "Ethernet1"
+            }
+          ],
+          "profile": "eos",
+          "source-binding": [
+            {
+              "interface": "Ethernet1",
+              "ipv4": "192.0.2.31",
+              "mac": "0200.0000.0031",
+              "vlan": 231
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-dhcp-snooping-bridging-range": {
+    "native_sha256": "1e05abde7fbf402f6729806203e7c83a0b38444745b122cd13184e597c4ef865",
+    "statements": 5,
+    "syntax_sha256": "08f10b21a30b0d3a4b1444077714c61da78ae8db94967b1cecb0e066cb9825ff",
+    "typed": {
+      "opennv-rosetta:device": {
+        "l2-protection": {
+          "config": {
+            "dhcp-bridging": true,
+            "dhcp-option82": true,
+            "dhcp-snooping": true
+          },
+          "dhcp-vlan": [
+            231,
+            232
+          ],
+          "profile": "eos"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            },
+            {
+              "config": {
+                "vlan-id": 232
+              },
+              "vlan-id": 232
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-dhcp-snooping-bridging-readback": {
+    "native_sha256": "c2affb4047d065fb08b2624188745bd4b5e762879d6e62a72e5bf57eed5903de",
+    "statements": 4,
+    "syntax_sha256": "b3528474623f949f8a16990fd2cff488fa8953556d200d69590f5cd198f21219",
+    "typed": {
+      "opennv-rosetta:device": {
+        "l2-protection": {
+          "config": {
+            "dhcp-bridging": true,
+            "dhcp-option82": true,
+            "dhcp-snooping": true
+          },
+          "dhcp-vlan": [
+            231
+          ],
+          "profile": "eos"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-dhcp-snooping-bridging-sparse": {
+    "native_sha256": "d9b01b11e239c6e580e4b3ab06f357bfd26c370aeba245c1487c3ba3f8854975",
+    "statements": 6,
+    "syntax_sha256": "4d60ebfb4455ecdf90fa4cf40c2d4f61aa6aaad04411a6ab2342d5465bbc2d42",
+    "typed": {
+      "opennv-rosetta:device": {
+        "l2-protection": {
+          "config": {
+            "dhcp-bridging": true,
+            "dhcp-option82": true,
+            "dhcp-snooping": true
+          },
+          "dhcp-vlan": [
+            231,
+            232,
+            239
+          ],
+          "profile": "eos"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            },
+            {
+              "config": {
+                "vlan-id": 232
+              },
+              "vlan-id": 232
+            },
+            {
+              "config": {
+                "vlan-id": 239
+              },
+              "vlan-id": 239
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-dhcp-snooping-bridging-transition": {
+    "native_sha256": "79a6739231e48dd53ac495b5f2a8bb6902829f142bde1d3f3d60e0013ada57b6",
+    "statements": 5,
+    "syntax_sha256": "0981309aa8521f31690f1be10d194210b36d4c2ba8a76743fe68f3a9ccc2e2ca",
+    "typed": {
+      "opennv-rosetta:device": {
+        "l2-protection": {
+          "config": {
+            "dhcp-bridging": true,
+            "dhcp-option82": true,
+            "dhcp-snooping": true
+          },
+          "dhcp-vlan": [
+            231
+          ],
+          "profile": "eos"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            }
+          ]
+        }
+      }
+    }
+  },
   "eos-dhcp-snooping-option82": {
     "native_sha256": "821bc6e8e4a8254b1677bd872ffcf95fedece83c7807006d28fd738774b43a99",
     "statements": 2,
@@ -7768,6 +8022,195 @@
     "statements": 2,
     "syntax_sha256": "563f9b91d290f52e4dd6c2f37007750d509299e7ac8930d859b8d2d1bb68ae38",
     "typed": null
+  },
+  "eos-ip-source-guard-sparse-trunk": {
+    "native_sha256": "99b6e5b88420c4809b6512b25406ad4c922cfb25f01300eb9e6f9986fe943e38",
+    "statements": 11,
+    "syntax_sha256": "16d3ba05f9877d57525507b08b996d1e745731f2962786035b731ca3ddaf4316",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Ethernet1",
+                "routed": false,
+                "trunk-allowed": "231-232,239"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-option82": true,
+            "dhcp-snooping": true
+          },
+          "dhcp-vlan": [
+            231,
+            232,
+            239
+          ],
+          "interface": [
+            {
+              "config": {
+                "ip-source-guard": true
+              },
+              "name": "Ethernet1"
+            }
+          ],
+          "profile": "eos"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            },
+            {
+              "config": {
+                "vlan-id": 232
+              },
+              "vlan-id": 232
+            },
+            {
+              "config": {
+                "vlan-id": 239
+              },
+              "vlan-id": 239
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-ip-source-guard-trunk-bypass": {
+    "native_sha256": "0b2a492c8ec4e96e2bb959757f4636c9273ce9954e1bc5a857372eeed3518329",
+    "statements": 11,
+    "syntax_sha256": "d520d2e11a7cefbe72c72992b59ccec687e7cbe27e8086b8e3aec6507b1a686b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Ethernet1",
+                "routed": false,
+                "trunk-allowed": "231-232"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-option82": true,
+            "dhcp-snooping": true
+          },
+          "dhcp-vlan": [
+            231
+          ],
+          "guard-excluded-vlan": [
+            232
+          ],
+          "interface": [
+            {
+              "config": {
+                "ip-source-guard": true
+              },
+              "name": "Ethernet1"
+            }
+          ],
+          "profile": "eos"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            },
+            {
+              "config": {
+                "vlan-id": 232
+              },
+              "vlan-id": 232
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-ip-source-guard-trunk-bypass-range": {
+    "native_sha256": "2f57b0b23c17b5a590d59f025388de8c35c45e7602873f9a8733aa24010e08d5",
+    "statements": 12,
+    "syntax_sha256": "2b2811f6f271ceda93bba46672a00a9fb49bb44d82d3efc67af4436e20747fc0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Ethernet1",
+                "routed": false,
+                "trunk-allowed": "231-232,239"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-option82": true,
+            "dhcp-snooping": true
+          },
+          "dhcp-vlan": [
+            239
+          ],
+          "guard-excluded-vlan": [
+            231,
+            232
+          ],
+          "interface": [
+            {
+              "config": {
+                "ip-source-guard": true
+              },
+              "name": "Ethernet1"
+            }
+          ],
+          "profile": "eos"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            },
+            {
+              "config": {
+                "vlan-id": 232
+              },
+              "vlan-id": 232
+            },
+            {
+              "config": {
+                "vlan-id": 239
+              },
+              "vlan-id": 239
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-ipfix-hardware-tracker": {
     "native_sha256": "baeaefb1cf99b164f1e8bde1b5492b42b27849fb14061da89c3ecb1cbd6fb67c",
@@ -17049,6 +17492,994 @@
             {
               "next-hop": "198.51.100.2",
               "prefix": "203.0.113.128/25"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-static-source-binding-access": {
+    "native_sha256": "ac33d0b9e2946b86d652ab17f7f9c964e12725b9704fab6cae56014902c1ecf4",
+    "statements": 6,
+    "syntax_sha256": "e762934efdd593d956c4d95f0501b5ccc850b8fe718c71415a03242debfec303",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "Ethernet1",
+                "routed": false
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {},
+          "profile": "eos",
+          "source-binding": [
+            {
+              "interface": "Ethernet1",
+              "ipv4": "192.0.2.31",
+              "mac": "0200.0000.0031",
+              "vlan": 231
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-static-source-binding-case": {
+    "native_sha256": "5d621730543733f38f2153a900332d9b32999cd628d05d3a5dee24d72b8ad1f3",
+    "statements": 6,
+    "syntax_sha256": "fc8edad50fb222403f54c320a0c2eb13471d9e047b8a7143869e5c0f04b176c3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "Ethernet1",
+                "routed": false
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {},
+          "profile": "eos",
+          "source-binding": [
+            {
+              "interface": "Ethernet1",
+              "ipv4": "192.0.2.31",
+              "mac": "02ab.00ff.0a01",
+              "vlan": 231
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-static-source-binding-colon-readback": {
+    "native_sha256": "2fc0cf0f6f0ddd6d019b92aac24a9b5bea692ac17ef5d6b22a8d26cd421a07f3",
+    "statements": 9,
+    "syntax_sha256": "63dc601f0417aac0ca7d60157262b38849d09c658f66c8f9400478270bc33499",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "Ethernet1",
+                "routed": false
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-bridging": true,
+            "dhcp-option82": true,
+            "dhcp-snooping": true
+          },
+          "dhcp-vlan": [
+            231
+          ],
+          "profile": "eos",
+          "source-binding": [
+            {
+              "interface": "Ethernet1",
+              "ipv4": "192.0.2.31",
+              "mac": "0200.0000.0031",
+              "vlan": 231
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-static-source-binding-guard": {
+    "native_sha256": "d5e91ac3fb0ca7e885de6a60d396bc4cc8705a22f7a28f19eb757865afcc31d7",
+    "statements": 10,
+    "syntax_sha256": "1e94e2e715077ff0d8f5cca1efae8f948a9cd057a0993fe20dd0b873d880c0d2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "Ethernet1",
+                "routed": false
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-option82": true,
+            "dhcp-snooping": true
+          },
+          "dhcp-vlan": [
+            231
+          ],
+          "interface": [
+            {
+              "config": {
+                "ip-source-guard": true
+              },
+              "name": "Ethernet1"
+            }
+          ],
+          "profile": "eos",
+          "source-binding": [
+            {
+              "interface": "Ethernet1",
+              "ipv4": "192.0.2.31",
+              "mac": "0200.0000.0031",
+              "vlan": 231
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-static-source-binding-overlap-address": {
+    "native_sha256": "c71c647ed91e687ca51d6838e79f89b3da66df834ee3cec90d7df445259809d4",
+    "statements": 12,
+    "syntax_sha256": "36e8ebb26a440ad0e0ab30fa92dd943a61e1f07ccecd97da14ddbfc210e3d436",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "Ethernet1",
+                "routed": false
+              },
+              "name": "Ethernet1"
+            },
+            {
+              "config": {
+                "access-vlan": 232,
+                "mode": "access",
+                "name": "Ethernet2",
+                "routed": false
+              },
+              "name": "Ethernet2"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {},
+          "profile": "eos",
+          "source-binding": [
+            {
+              "interface": "Ethernet1",
+              "ipv4": "192.0.2.31",
+              "mac": "0200.0000.0031",
+              "vlan": 231
+            },
+            {
+              "interface": "Ethernet2",
+              "ipv4": "192.0.2.31",
+              "mac": "02aa.0000.0032",
+              "vlan": 232
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            },
+            {
+              "config": {
+                "vlan-id": 232
+              },
+              "vlan-id": 232
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-static-source-binding-range": {
+    "native_sha256": "9b008cace5ccf99022af63c6fea2bc6020ef2b2f40774a39f1eca0b085818afb",
+    "statements": 8,
+    "syntax_sha256": "a2fd94a461e4bd6b53e53eb1336efaa12ed79a682445ba59c48a4dd5f8e5a473",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Ethernet1",
+                "routed": false,
+                "trunk-allowed": "231-232,239"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {},
+          "profile": "eos",
+          "source-binding": [
+            {
+              "interface": "Ethernet1",
+              "ipv4": "192.0.2.31",
+              "mac": "0200.0000.0031",
+              "vlan": 231
+            },
+            {
+              "interface": "Ethernet1",
+              "ipv4": "192.0.2.31",
+              "mac": "0200.0000.0031",
+              "vlan": 232
+            },
+            {
+              "interface": "Ethernet1",
+              "ipv4": "192.0.2.31",
+              "mac": "0200.0000.0031",
+              "vlan": 239
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            },
+            {
+              "config": {
+                "vlan-id": 232
+              },
+              "vlan-id": 232
+            },
+            {
+              "config": {
+                "vlan-id": 239
+              },
+              "vlan-id": 239
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-static-source-binding-range-readback": {
+    "native_sha256": "6e7f878c409c8b4bd44de0da3786bb2f506d228f759ea97586bb9e8bc07a1a59",
+    "statements": 11,
+    "syntax_sha256": "21e7750c616c14fcf73a8971173a63ac050651e8d1f09c12131fde1b1965bfe5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Ethernet1",
+                "routed": false,
+                "trunk-allowed": "231-232,239"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-bridging": true,
+            "dhcp-option82": true,
+            "dhcp-snooping": true
+          },
+          "dhcp-vlan": [
+            231,
+            232,
+            239
+          ],
+          "profile": "eos",
+          "source-binding": [
+            {
+              "interface": "Ethernet1",
+              "ipv4": "192.0.2.31",
+              "mac": "0200.0000.0031",
+              "vlan": 231
+            },
+            {
+              "interface": "Ethernet1",
+              "ipv4": "192.0.2.31",
+              "mac": "0200.0000.0031",
+              "vlan": 232
+            },
+            {
+              "interface": "Ethernet1",
+              "ipv4": "192.0.2.31",
+              "mac": "0200.0000.0031",
+              "vlan": 239
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            },
+            {
+              "config": {
+                "vlan-id": 232
+              },
+              "vlan-id": 232
+            },
+            {
+              "config": {
+                "vlan-id": 239
+              },
+              "vlan-id": 239
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-static-source-binding-range-render": {
+    "native_sha256": "e8a24791ac73fab810e46a325f314e3adf83be7d94ab050290e413a6e223a100",
+    "statements": 13,
+    "syntax_sha256": "f1ca5c905ec9e4b48e8cfebf1749d28f03456264caf1872637d90a4fe38bae85",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Ethernet1",
+                "routed": false,
+                "trunk-allowed": "231-232,239"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-bridging": true,
+            "dhcp-option82": true,
+            "dhcp-snooping": true
+          },
+          "dhcp-vlan": [
+            231,
+            232,
+            239
+          ],
+          "profile": "eos",
+          "source-binding": [
+            {
+              "interface": "Ethernet1",
+              "ipv4": "192.0.2.31",
+              "mac": "0200.0000.0031",
+              "vlan": 231
+            },
+            {
+              "interface": "Ethernet1",
+              "ipv4": "192.0.2.31",
+              "mac": "0200.0000.0031",
+              "vlan": 232
+            },
+            {
+              "interface": "Ethernet1",
+              "ipv4": "192.0.2.31",
+              "mac": "0200.0000.0031",
+              "vlan": 239
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            },
+            {
+              "config": {
+                "vlan-id": 232
+              },
+              "vlan-id": 232
+            },
+            {
+              "config": {
+                "vlan-id": 239
+              },
+              "vlan-id": 239
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-static-source-binding-separate-ports": {
+    "native_sha256": "608e7c37caf70a663df0d2eeef3c65c0e08fc9d5e45ed4c570ddd3f0133f7ef3",
+    "statements": 16,
+    "syntax_sha256": "507c6cee9deff9e63807adf3af58e6878cb2641ceeda5d7279a8d2b1829eacf9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "Ethernet1",
+                "routed": false
+              },
+              "name": "Ethernet1"
+            },
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "Ethernet2",
+                "routed": false
+              },
+              "name": "Ethernet2"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-option82": true,
+            "dhcp-snooping": true
+          },
+          "dhcp-vlan": [
+            231
+          ],
+          "interface": [
+            {
+              "config": {
+                "ip-source-guard": true
+              },
+              "name": "Ethernet1"
+            },
+            {
+              "config": {
+                "ip-source-guard": true
+              },
+              "name": "Ethernet2"
+            }
+          ],
+          "profile": "eos",
+          "source-binding": [
+            {
+              "interface": "Ethernet1",
+              "ipv4": "192.0.2.31",
+              "mac": "0200.0000.0031",
+              "vlan": 231
+            },
+            {
+              "interface": "Ethernet2",
+              "ipv4": "192.0.2.32",
+              "mac": "02aa.0000.0032",
+              "vlan": 231
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-static-source-binding-separate-vlans": {
+    "native_sha256": "85c0a918dc596de047d8eb38e9b362f5e8b51c088a103beb89a06ca6a852eafe",
+    "statements": 17,
+    "syntax_sha256": "d23e5516fca34173eebe0d969739cd25d70f61213319a493230e19b21f00f803",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "Ethernet1",
+                "routed": false
+              },
+              "name": "Ethernet1"
+            },
+            {
+              "config": {
+                "access-vlan": 232,
+                "mode": "access",
+                "name": "Ethernet2",
+                "routed": false
+              },
+              "name": "Ethernet2"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-option82": true,
+            "dhcp-snooping": true
+          },
+          "dhcp-vlan": [
+            231,
+            232
+          ],
+          "interface": [
+            {
+              "config": {
+                "ip-source-guard": true
+              },
+              "name": "Ethernet1"
+            },
+            {
+              "config": {
+                "ip-source-guard": true
+              },
+              "name": "Ethernet2"
+            }
+          ],
+          "profile": "eos",
+          "source-binding": [
+            {
+              "interface": "Ethernet1",
+              "ipv4": "192.0.2.31",
+              "mac": "0200.0000.0031",
+              "vlan": 231
+            },
+            {
+              "interface": "Ethernet2",
+              "ipv4": "192.0.2.32",
+              "mac": "0200.0000.0031",
+              "vlan": 232
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            },
+            {
+              "config": {
+                "vlan-id": 232
+              },
+              "vlan-id": 232
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-static-source-binding-shared-port": {
+    "native_sha256": "04a485ed8e23c4f7dd42e2122ec070e0c7a632ec693fbba6acaad34b57a218b3",
+    "statements": 11,
+    "syntax_sha256": "1932d5319a94627f023760aaf053d4c410a56a7ba74898a95c8c87086bffee4f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "Ethernet1",
+                "routed": false
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-option82": true,
+            "dhcp-snooping": true
+          },
+          "dhcp-vlan": [
+            231
+          ],
+          "interface": [
+            {
+              "config": {
+                "ip-source-guard": true
+              },
+              "name": "Ethernet1"
+            }
+          ],
+          "profile": "eos",
+          "source-binding": [
+            {
+              "interface": "Ethernet1",
+              "ipv4": "192.0.2.31",
+              "mac": "0200.0000.0031",
+              "vlan": 231
+            },
+            {
+              "interface": "Ethernet1",
+              "ipv4": "192.0.2.32",
+              "mac": "02aa.0000.0032",
+              "vlan": 231
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-static-source-binding-split": {
+    "native_sha256": "a5b8c773b01dfb890847ad36dbb1a2f706258bca245690d6ce5f756cf99f7ac3",
+    "statements": 6,
+    "syntax_sha256": "dacd77d400bebb08bad1fcc9e70abcc4587a410c58bdb91a073ed29ed9f7073b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "Ethernet1",
+                "routed": false
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {},
+          "profile": "eos",
+          "source-binding": [
+            {
+              "interface": "Ethernet1",
+              "ipv4": "192.0.2.31",
+              "mac": "0200.0000.0031",
+              "vlan": 231
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-static-source-binding-static-guard": {
+    "native_sha256": "9cd2b730ad16853042b41003cef51b72c97d4da48d2b6e008fbaed8cedf38650",
+    "statements": 7,
+    "syntax_sha256": "a1af32aa22cc9468c5cceb477bcfeba60778546a8dc00a49b037586b1939c625",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "Ethernet1",
+                "routed": false
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {},
+          "interface": [
+            {
+              "config": {
+                "ip-source-guard": true
+              },
+              "name": "Ethernet1"
+            }
+          ],
+          "profile": "eos",
+          "source-binding": [
+            {
+              "interface": "Ethernet1",
+              "ipv4": "192.0.2.31",
+              "mac": "0200.0000.0031",
+              "vlan": 231
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-static-source-binding-static-inspection": {
+    "native_sha256": "26fa910f3ba4165b59472ed69f34a9b46a8b4b0874618aae1754edb413f677e7",
+    "statements": 7,
+    "syntax_sha256": "c0f5fcd143acd10cd73847fdc41fa4584b9ad799ff4acfb7e3e3a88446bf2406",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "Ethernet1",
+                "routed": false
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {},
+          "dai-vlan": [
+            231
+          ],
+          "profile": "eos",
+          "source-binding": [
+            {
+              "interface": "Ethernet1",
+              "ipv4": "192.0.2.31",
+              "mac": "0200.0000.0031",
+              "vlan": 231
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-static-source-binding-static-inspection-guard": {
+    "native_sha256": "414ecf5100fbcfe23cd1f1d0fa783e1077cd96852ee69165d0357c27aea64a50",
+    "statements": 11,
+    "syntax_sha256": "444a72728c0e0308284b4a70fa730bb634dd69ac24bbc45c10af4fb7614f120f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "Ethernet1",
+                "routed": false
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-option82": true,
+            "dhcp-snooping": true
+          },
+          "dai-vlan": [
+            231
+          ],
+          "dhcp-vlan": [
+            231
+          ],
+          "interface": [
+            {
+              "config": {
+                "ip-source-guard": true
+              },
+              "name": "Ethernet1"
+            }
+          ],
+          "profile": "eos",
+          "source-binding": [
+            {
+              "interface": "Ethernet1",
+              "ipv4": "192.0.2.31",
+              "mac": "0200.0000.0031",
+              "vlan": 231
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-static-source-binding-tagged": {
+    "native_sha256": "97364dc92769057b36b6c58b032ff43c2dd1ed4ca834ee53215aaeb96ac0c129",
+    "statements": 12,
+    "syntax_sha256": "2bc77549142b4c82409d963493f1e9c2716f04c18bb250981a2bda51d60df512",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Ethernet1",
+                "routed": false,
+                "trunk-allowed": "231-232"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-option82": true,
+            "dhcp-snooping": true
+          },
+          "dhcp-vlan": [
+            231,
+            232
+          ],
+          "interface": [
+            {
+              "config": {
+                "ip-source-guard": true
+              },
+              "name": "Ethernet1"
+            }
+          ],
+          "profile": "eos",
+          "source-binding": [
+            {
+              "interface": "Ethernet1",
+              "ipv4": "192.0.2.31",
+              "mac": "0200.0000.0031",
+              "vlan": 231
+            },
+            {
+              "interface": "Ethernet1",
+              "ipv4": "192.0.2.32",
+              "mac": "02aa.0000.0032",
+              "vlan": 232
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            },
+            {
+              "config": {
+                "vlan-id": 232
+              },
+              "vlan-id": 232
             }
           ]
         }

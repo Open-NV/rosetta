@@ -3008,5 +3008,138 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/command/nm-snmp-cr-book/nm-snmp-cr-s5.html",
     "assumption": "A broad root can interact with the release defaults for sensitive management subtrees. Review each exclusion and its intended authorization. Preserve the OID spelling. Confirm target MIB aliases, permissions and release before attaching this view.",
     "native": "snmp-server view LAB-RO internet included\nsnmp-server view LAB-RO 1.3.6.1.6.3.15 excluded\nsnmp-server view LAB-RO 1.3.6.1.6.3.16 excluded\nsnmp-server view LAB-RO 1.3.6.1.6.3.18 excluded\n"
+  },
+  {
+    "id": "ios-static-source-binding-access",
+    "feature": "static-source-binding",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/configuring_ip___source_guard.html",
+    "assumption": "Catalyst 3750-X IOS 15.2(3)E. Pre-stage one untrusted physical access binding. The entry alone provides no evidence of enforcement.",
+    "native": "vlan 231\n!\nip source binding 0200.0000.0031 vlan 231 192.0.2.31 interface GigabitEthernet1/0/1\ninterface GigabitEthernet1/0/1\n switchport\n switchport mode access\n switchport access vlan 231\n!\n"
+  },
+  {
+    "id": "ios-static-source-binding-guard",
+    "feature": "static-source-binding",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/configuring_ip___source_guard.html",
+    "assumption": "Catalyst 3750-X IOS 15.2(3)E. Guard on the same untrusted port with VLAN snooping. Check server path and forwarding hardware before activation.",
+    "native": "vlan 231\n!\nip dhcp snooping\nip dhcp snooping vlan 231\nip source binding 0200.0000.0031 vlan 231 192.0.2.31 interface GigabitEthernet1/0/1\ninterface GigabitEthernet1/0/1\n switchport\n switchport mode access\n switchport access vlan 231\n ip verify source\n!\n"
+  },
+  {
+    "id": "ios-static-source-binding-case",
+    "feature": "static-source-binding",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/configuring_ip___source_guard.html",
+    "assumption": "Catalyst 3750-X IOS 15.2(3)E. Normalize the dotted unicast address to lowercase. Verify host ownership and physical port.",
+    "native": "vlan 231\n!\nip source binding 02AB.00FF.0A01 vlan 231 192.0.2.31 interface GigabitEthernet1/0/1\ninterface GigabitEthernet1/0/1\n switchport\n switchport mode access\n switchport access vlan 231\n!\n"
+  },
+  {
+    "id": "ios-static-source-binding-shared-port",
+    "feature": "static-source-binding",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/configuring_ip___source_guard.html",
+    "assumption": "Catalyst 3750-X IOS 15.2(3)E. Two distinct clients share a port. Check downstream topology, limits and permitted identities.",
+    "native": "vlan 231\n!\nip dhcp snooping\nip dhcp snooping vlan 231\nip source binding 0200.0000.0031 vlan 231 192.0.2.31 interface GigabitEthernet1/0/1\nip source binding 02aa.0000.0032 vlan 231 192.0.2.32 interface GigabitEthernet1/0/1\ninterface GigabitEthernet1/0/1\n switchport\n switchport mode access\n switchport access vlan 231\n ip verify source\n!\n"
+  },
+  {
+    "id": "ios-static-source-binding-separate-ports",
+    "feature": "static-source-binding",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/configuring_ip___source_guard.html",
+    "assumption": "Catalyst 3750-X IOS 15.2(3)E. Two guarded ports use one snooping VLAN and disjoint client tuples.",
+    "native": "vlan 231\n!\nip dhcp snooping\nip dhcp snooping vlan 231\nip source binding 0200.0000.0031 vlan 231 192.0.2.31 interface GigabitEthernet1/0/1\nip source binding 02aa.0000.0032 vlan 231 192.0.2.32 interface GigabitEthernet1/0/2\ninterface GigabitEthernet1/0/1\n switchport\n switchport mode access\n switchport access vlan 231\n ip verify source\n!\ninterface GigabitEthernet1/0/2\n switchport\n switchport mode access\n switchport access vlan 231\n ip verify source\n!\n"
+  },
+  {
+    "id": "ios-static-source-binding-separate-vlans",
+    "feature": "static-source-binding",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/configuring_ip___source_guard.html",
+    "assumption": "Catalyst 3750-X IOS 15.2(3)E. The same MAC in two VLANs represents separate forwarding domains. Review platform uniqueness rules.",
+    "native": "vlan 231\n!\nvlan 232\n!\nip dhcp snooping\nip dhcp snooping vlan 231-232\nip source binding 0200.0000.0031 vlan 231 192.0.2.31 interface GigabitEthernet1/0/1\nip source binding 0200.0000.0031 vlan 232 192.0.2.32 interface GigabitEthernet1/0/2\ninterface GigabitEthernet1/0/1\n switchport\n switchport mode access\n switchport access vlan 231\n ip verify source\n!\ninterface GigabitEthernet1/0/2\n switchport\n switchport mode access\n switchport access vlan 232\n ip verify source\n!\n"
+  },
+  {
+    "id": "ios-static-source-binding-overlap-address",
+    "feature": "static-source-binding",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/configuring_ip___source_guard.html",
+    "assumption": "Catalyst 3750-X IOS 15.2(3)E. Distinct isolated VLANs reuse a host address. No inter-VLAN path or enforcement is inferred.",
+    "native": "vlan 231\n!\nvlan 232\n!\nip source binding 0200.0000.0031 vlan 231 192.0.2.31 interface GigabitEthernet1/0/1\nip source binding 02aa.0000.0032 vlan 232 192.0.2.31 interface GigabitEthernet1/0/2\ninterface GigabitEthernet1/0/1\n switchport\n switchport mode access\n switchport access vlan 231\n!\ninterface GigabitEthernet1/0/2\n switchport\n switchport mode access\n switchport access vlan 232\n!\n"
+  },
+  {
+    "id": "ios-static-source-binding-tagged",
+    "feature": "static-source-binding",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/configuring_ip___source_guard.html",
+    "assumption": "Catalyst 3750-X IOS 15.2(3)E. The guarded trunk carries only enumerated snooped VLANs. Check trunk support, hardware filters and native VLAN policy.",
+    "native": "vlan 231\n!\nvlan 232\n!\nip dhcp snooping\nip dhcp snooping vlan 231-232\nip source binding 0200.0000.0031 vlan 231 192.0.2.31 interface GigabitEthernet1/0/1\nip source binding 02aa.0000.0032 vlan 232 192.0.2.32 interface GigabitEthernet1/0/1\ninterface GigabitEthernet1/0/1\n switchport\n switchport mode trunk\n switchport trunk allowed vlan 231-232\n ip verify source\n!\n"
+  },
+  {
+    "id": "ios-ip-source-guard-sparse-trunk",
+    "feature": "ip-source-guard",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/configuring_ip___source_guard.html",
+    "assumption": "Catalyst 3750-X IOS 15.2(3)E. Enforce the entire explicit client trunk with DHCP. Review upstream trust and snooping changes during maintenance.",
+    "native": "vlan 231\n!\nvlan 232\n!\nvlan 239\n!\nip dhcp snooping\nip dhcp snooping vlan 231-232,239\ninterface GigabitEthernet1/0/1\n switchport\n switchport mode trunk\n switchport trunk allowed vlan 231-232,239\n ip verify source\n!\n"
+  },
+  {
+    "id": "ios-ip-source-guard-mac-access",
+    "feature": "ip-source-guard",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/configuring_ip___source_guard.html",
+    "assumption": "Catalyst 3750-X IOS 15.2(3)E. Require port security, Option 82 insertion and an Option 82 capable server.",
+    "native": "vlan 231\n!\nip dhcp snooping\nip dhcp snooping information option\nip dhcp snooping vlan 231\ninterface GigabitEthernet1/0/1\n switchport\n switchport mode access\n switchport access vlan 231\n switchport port-security\n ip verify source port-security\n!\n"
+  },
+  {
+    "id": "ios-ip-source-guard-mac-trusted-uplink",
+    "feature": "ip-source-guard",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/configuring_ip___source_guard.html",
+    "assumption": "Catalyst 3750-X IOS 15.2(3)E. Require port security, Option 82 insertion and an Option 82 capable server. The trusted uplink must reach a legitimate server.",
+    "native": "vlan 231\n!\nip dhcp snooping\nip dhcp snooping information option\nip dhcp snooping vlan 231\ninterface GigabitEthernet1/0/1\n switchport\n switchport mode access\n switchport access vlan 231\n ip dhcp snooping limit rate 25\n switchport port-security\n ip verify source port-security\n!\ninterface GigabitEthernet1/0/24\n switchport\n switchport mode trunk\n switchport trunk allowed vlan 231\n ip dhcp snooping trust\n!\n"
+  },
+  {
+    "id": "ios-arp-host-filter-static",
+    "feature": "arp-host-filter",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/configuring_dynamic_arp_inspection.html",
+    "assumption": "Catalyst 3750-X IOS 15.2(3)E. Only the explicit host may pass the static filter. No fallback to DHCP.",
+    "native": "vlan 231\n!\narp access-list CLIENTS\n permit ip host 192.0.2.31 mac host 0200.0000.0031\n!\nip arp inspection filter CLIENTS vlan 231 static\nip arp inspection vlan 231\n"
+  },
+  {
+    "id": "ios-arp-host-filter-fallback",
+    "feature": "arp-host-filter",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/configuring_dynamic_arp_inspection.html",
+    "assumption": "Catalyst 3750-X IOS 15.2(3)E. An unmatched host falls through to the snooping database. Check the learned table.",
+    "native": "vlan 231\n!\nip dhcp snooping\nip dhcp snooping vlan 231\narp access-list CLIENTS\n permit ip host 192.0.2.31 mac host 0200.0000.0031\n!\nip arp inspection filter CLIENTS vlan 231\nip arp inspection vlan 231\n"
+  },
+  {
+    "id": "ios-arp-host-filter-two-hosts",
+    "feature": "arp-host-filter",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/configuring_dynamic_arp_inspection.html",
+    "assumption": "Catalyst 3750-X IOS 15.2(3)E. Two permitted clients share one inspection scope. Validate the burst limit against actual traffic.",
+    "native": "vlan 231\n!\narp access-list CLIENTS\n permit ip host 192.0.2.31 mac host 0200.0000.0031\n permit ip host 192.0.2.32 mac host 02aa.0000.0032\n!\nip arp inspection filter CLIENTS vlan 231 static\nip arp inspection vlan 231\ninterface GigabitEthernet1/0/1\n switchport\n switchport mode access\n switchport access vlan 231\n ip arp inspection limit rate 80 burst interval 2\n!\n"
+  },
+  {
+    "id": "ios-arp-host-filter-trusted-trunk",
+    "feature": "arp-host-filter",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/configuring_dynamic_arp_inspection.html",
+    "assumption": "Catalyst 3750-X IOS 15.2(3)E. Trust belongs only on a verified upstream link. No trust on the access port is inferred.",
+    "native": "vlan 231\n!\narp access-list CLIENTS\n permit ip host 192.0.2.31 mac host 0200.0000.0031\n!\nip arp inspection filter CLIENTS vlan 231 static\nip arp inspection vlan 231\ninterface GigabitEthernet1/0/24\n switchport\n switchport mode trunk\n switchport trunk allowed vlan 231\n ip arp inspection trust\n!\n"
+  },
+  {
+    "id": "ios-arp-host-filter-binding",
+    "feature": "arp-host-filter",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/configuring_dynamic_arp_inspection.html",
+    "assumption": "Catalyst 3750-X IOS 15.2(3)E. The static ARP permit and separate switchport binding must match exactly. Neither implies the other.",
+    "native": "vlan 231\n!\narp access-list CLIENTS\n permit ip host 192.0.2.31 mac host 0200.0000.0031\n!\nip arp inspection filter CLIENTS vlan 231 static\nip arp inspection vlan 231\nip source binding 0200.0000.0031 vlan 231 192.0.2.31 interface GigabitEthernet1/0/1\ninterface GigabitEthernet1/0/1\n switchport\n switchport mode access\n switchport access vlan 231\n!\n"
+  },
+  {
+    "id": "ios-arp-host-filter-ipsg",
+    "feature": "arp-host-filter",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/configuring_dynamic_arp_inspection.html",
+    "assumption": "Catalyst 3750-X IOS 15.2(3)E. Both guarded IPv4 clients also need explicit ARP permission. Check TCAM and forwarding.",
+    "native": "vlan 231\n!\nip dhcp snooping\nip dhcp snooping vlan 231\narp access-list CLIENTS\n permit ip host 192.0.2.31 mac host 0200.0000.0031\n permit ip host 192.0.2.32 mac host 02aa.0000.0032\n!\nip arp inspection filter CLIENTS vlan 231 static\nip arp inspection vlan 231\nip source binding 0200.0000.0031 vlan 231 192.0.2.31 interface GigabitEthernet1/0/1\nip source binding 02aa.0000.0032 vlan 231 192.0.2.32 interface GigabitEthernet1/0/1\ninterface GigabitEthernet1/0/1\n switchport\n switchport mode access\n switchport access vlan 231\n ip verify source\n!\n"
+  },
+  {
+    "id": "ios-arp-host-filter-sparse",
+    "feature": "arp-host-filter",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/configuring_dynamic_arp_inspection.html",
+    "assumption": "Catalyst 3750-X IOS 15.2(3)E. The same permits apply to the full VLAN list. Verify that all three VLANs should share one policy.",
+    "native": "vlan 231\n!\nvlan 232\n!\nvlan 239\n!\narp access-list CLIENTS\n permit ip host 192.0.2.31 mac host 0200.0000.0031\n permit ip host 192.0.2.32 mac host 02aa.0000.0032\n!\nip arp inspection filter CLIENTS vlan 231-232,239 static\nip arp inspection vlan 231-232,239\n"
+  },
+  {
+    "id": "ios-arp-host-filter-mixed",
+    "feature": "arp-host-filter",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/configuring_dynamic_arp_inspection.html",
+    "assumption": "Catalyst 3750-X IOS 15.2(3)E. Only the second VLAN uses DHCP fallback. Verify independent filter behavior on each VLAN.",
+    "native": "vlan 231\n!\nvlan 232\n!\nip dhcp snooping\nip dhcp snooping vlan 232\narp access-list CLIENTS\n permit ip host 192.0.2.31 mac host 0200.0000.0031\n!\nip arp inspection filter CLIENTS vlan 231 static\narp access-list DYNAMIC\n permit ip host 192.0.2.31 mac host 0200.0000.0031\n permit ip host 192.0.2.32 mac host 02aa.0000.0032\n!\nip arp inspection filter DYNAMIC vlan 232\nip arp inspection vlan 231-232\n"
   }
 ]

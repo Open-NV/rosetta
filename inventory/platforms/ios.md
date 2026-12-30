@@ -119,7 +119,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Port security | T | [vendor-pass 10](#source-10) | — | [Strict 1](../../fixtures/research/ios.json#L465) | Learned MAC limits, secure MAC, aging, violation actions and recovery |
 | 802.1X and MAB | P | [documented 953](#source-953) | — | [Vector 3](../../fixtures/typed/ios.json#L3735) · [Strict 8](../../fixtures/research/ios.json#L150) · [Inspect 1](../../fixtures/research/ios.json#L157) | Authenticator, MAC authentication, host mode, order, priority, reauthentication, timeouts, guest VLAN, CoA and fallback ACL |
 | DHCP snooping | T | [vendor-pass 10](#source-10) | — | [Strict 3](../../fixtures/research/ios.json#L472) | Trust, rate limits, Option 82, bindings and persistence |
-| ARP inspection and IP source guard | V | — | — | [Strict 4](../../fixtures/research/ios.json#L479) | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
+| ARP inspection and IP source guard | V | — | — | [Strict 23](../../fixtures/research/ios.json#L479) | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
 | IPv6 first-hop security | P | — | — | [Strict 1](../../fixtures/research/ios.json#L759) | RA guard, DHCPv6 guard, ND inspection, source guard and device tracking |
 
 ## IP

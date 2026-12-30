@@ -1,0 +1,29 @@
+{
+  "platform": "eos",
+  "version": "cEOSarm-lab 4.35.8M",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "docker_image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "container": {
+    "network": "none",
+    "cpu_limit": 1,
+    "memory_limit_bytes": 3221225472,
+    "mounts": 0
+  },
+  "trial": 1,
+  "started_utc": "2026-12-30T14:36:15Z",
+  "finished_utc": "2026-12-30T14:37:29Z",
+  "removed": true,
+  "runner_revision": "40b26015440804d03c76dce13333bccc1be1881e",
+  "runner_sha256": {
+    "lab/eos/run.sh": "017aeeae476fa820b4bb26a1bef7b894aa9b207ff6b7ac312a3da0153d25bc03",
+    "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+    "lab/eos/campaign/run.py": "7e76cacbbf2b9d5e5d29c63b9fd6a4c842273be6cead91f93fd403c5a4bd76f5",
+    "lab/eos/source_guard/probe.py": "058118f46169cee1c66720a0633a4d5d855bd3c5e607c49ea394a5f549d0595b"
+  },
+  "artifact_sha256": {
+    "observations.json": "e3de1b20bb421ec7460a8cbda4b0bf30c1f0dc154baca4a763427616b789d819"
+  },
+  "plan_sha256": "a002814029e01a9c074f10fafcdd2c22e3dc4ef61464b1df07a3842547764f1c",
+  "exit_status": 1,
+  "scope": "The isolated cEOS guest replaced plain snooping with bridging. Both snapshots showed the same change. The probe stopped on the unexpected difference before attempting source binding or inspection. The disposable container was removed."
+}

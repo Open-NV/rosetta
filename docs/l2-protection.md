@@ -7,13 +7,13 @@ The candidate is profile-bound. Translation to another profile fails. VLAN lists
 ## Modeled dependencies
 
 - DHCP VLAN selection requires global DHCP snooping.
-- DAI VLANs must be a subset of DHCP snooping VLANs. This subset does not model ARP ACL fallback for static-addressed hosts, so DAI without DHCP binding coverage is rejected.
-- IP source guard requires at least one modeled snooped VLAN and an explicitly modeled Layer 2 interface. It does not model static bindings, port-channel corner cases, TCAM capacity, or platform-specific binding persistence.
-- EOS DHCP snooping VLAN selection requires the modeled Option 82 setting. EOS also requires an operational DHCP relay path for a snooped VLAN. This model checks only the Option 82 configuration dependency, so a candidate is not a claim that the VLAN can learn bindings.
+- The [static client protection guide](static-source-protection.md) covers ARP inspection with Catalyst ARP ACLs, static IPv4 bindings and guarded trunks. Unmatched clients on a static ARP filter encounter an implicit deny. Without the static modifier, this model requires DHCP snooping for fallback.
+- IP source guard requires an untrusted switchport and a defined source of bindings for its protected VLANs. Confirm TCAM capacity, actual client learning and restart behavior on the target.
+- EOS snooping needs Option 82 in this model. In relay mode confirm the relay path. Bridging mode can operate without a relay and replaces the plain snooping line on the tested release.
 - NX-OS requires the explicit `feature dhcp` system feature whenever DHCP snooping, DAI, or snooping-backed source guard is present. NX-OS source guard uses `ip verify source dhcp-snooping-vlan`.
 - An accepted rate needs separate SKU and operational checks.
 
-The parser rejects interface source guard when the interface is absent from the typed interface inventory or is routed. Native DAI/IPSG examples without modeled snooping prerequisites are rejected rather than treated as complete configurations.
+The parser rejects interface source guard when the interface is absent from the typed interface inventory or is routed. A partial DAI or source guard example needs its documented configuration context.
 
 ## Interface boundaries
 
@@ -33,11 +33,11 @@ access client in VLAN 120. Record `show ip dhcp snooping binding` and
 Check that the server reply on the aggregate creates the intended binding,
 a server reply on the untrusted client port is dropped and a lease release
 removes the binding. Repeat after a member failure. For vPC, also compare
-binding synchronization on both peers. The stored cases exercise CLI
-translation only. No binding or enforcement behavior has been measured.
+binding synchronization on both peers. The stored cases exercise CLI translation. The EOS lab also measured static
+binding readback and withdrawal. Client enforcement remains unverified.
 
-The supported guard path requires an untrusted access port with an explicit
-VLAN in the snooped set. A trusted uplink and a guarded client use separate
+The guard path requires an untrusted access port with an explicit VLAN or
+a trunk with an explicit allowed list. A trusted uplink and a guarded client use separate
 ports. Inherited switchport defaults and port-channel members are excluded.
 DAI port options require a nonempty inspection VLAN set. The model permits
 DHCP interface trust on IOS, autonomous XE and NX-OS. DHCP rates are limited

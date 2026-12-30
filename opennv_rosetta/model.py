@@ -240,11 +240,14 @@ def validate(candidate):
             vlan_rows=device.get("vlans", {}).get("vlan", []),
             interface_rows=device.get("interfaces", {}).get("interface", []),
         )
+    if "arp-inspection" in device and "l2-protection" not in device:
+        raise ConfigError("ARP inspection filters require explicit inspection VLANs")
     if "l2-protection" in device:
         from . import l2_protection
 
         l2_protection.validate(
             l2_protection.from_candidate(device["l2-protection"]),
+            inspection=device.get("arp-inspection"),
             interface_rows=device.get("interfaces", {}).get("interface", []),
             nxos_features=system.get("nxos-feature", []),
         )
@@ -893,6 +896,10 @@ def validate(candidate):
 
 
 KEYS = {
+    "source-binding": ("mac", "vlan"),
+    "arp-acl": ("name",),
+    "permit": ("ipv4", "mac"),
+    "filter": ("name",),
     "event-handler": ("name",),
     "eem-policy": ("basename",),
     "host-bridge": ("id",),
@@ -1421,6 +1428,8 @@ def merge(candidate, running):
             raise ConfigError("Replace NX-OS name servers as a complete ordered list")
         if member == "static-fdb" and old != new:
             raise ConfigError("Review static forwarding changes as a unit")
+        if member == "arp-inspection" and old != new:
+            raise ConfigError("Review ARP inspection filters and permit changes as a unit")
         if member == "l2-protection" and old != new:
             raise ConfigError("Replace Layer 2 protection as a reviewed unit")
         if member == "ios-netconf" and old != new:

@@ -1,0 +1,290 @@
+{
+  "plan_sha256": "8fd5dbab703175bd3be01fffcc43a6333587651aa633f2a15314a4a70cb3205b",
+  "cases": {
+    "dhcp_snooping": {
+      "command": "ip dhcp snooping",
+      "attempts": [
+        {
+          "context": "global",
+          "status": "accepted",
+          "prompt": "global"
+        }
+      ],
+      "after_change": {
+        "immediate": {
+          "selected": [
+            {
+              "line": "ip dhcp snooping",
+              "context": "global"
+            },
+            {
+              "line": "vlan 231",
+              "context": "global"
+            },
+            {
+              "line": "switchport access vlan 231",
+              "context": "interface"
+            }
+          ]
+        },
+        "repeat": {
+          "selected": [
+            {
+              "line": "ip dhcp snooping",
+              "context": "global"
+            },
+            {
+              "line": "vlan 231",
+              "context": "global"
+            },
+            {
+              "line": "switchport access vlan 231",
+              "context": "interface"
+            }
+          ]
+        },
+        "stable": true,
+        "matches_expected": true
+      }
+    },
+    "option82": {
+      "command": "ip dhcp snooping information option",
+      "attempts": [
+        {
+          "context": "global",
+          "status": "accepted",
+          "prompt": "global"
+        }
+      ],
+      "after_change": {
+        "immediate": {
+          "selected": [
+            {
+              "line": "ip dhcp snooping",
+              "context": "global"
+            },
+            {
+              "line": "ip dhcp snooping information option",
+              "context": "global"
+            },
+            {
+              "line": "vlan 231",
+              "context": "global"
+            },
+            {
+              "line": "switchport access vlan 231",
+              "context": "interface"
+            }
+          ]
+        },
+        "repeat": {
+          "selected": [
+            {
+              "line": "ip dhcp snooping",
+              "context": "global"
+            },
+            {
+              "line": "ip dhcp snooping information option",
+              "context": "global"
+            },
+            {
+              "line": "vlan 231",
+              "context": "global"
+            },
+            {
+              "line": "switchport access vlan 231",
+              "context": "interface"
+            }
+          ]
+        },
+        "stable": true,
+        "matches_expected": true
+      }
+    },
+    "dhcp_snooping_vlan": {
+      "command": "ip dhcp snooping vlan 231",
+      "attempts": [
+        {
+          "context": "global",
+          "status": "accepted",
+          "prompt": "global"
+        }
+      ],
+      "after_change": {
+        "immediate": {
+          "selected": [
+            {
+              "line": "ip dhcp snooping",
+              "context": "global"
+            },
+            {
+              "line": "ip dhcp snooping information option",
+              "context": "global"
+            },
+            {
+              "line": "ip dhcp snooping vlan 231",
+              "context": "global"
+            },
+            {
+              "line": "vlan 231",
+              "context": "global"
+            },
+            {
+              "line": "switchport access vlan 231",
+              "context": "interface"
+            }
+          ]
+        },
+        "repeat": {
+          "selected": [
+            {
+              "line": "ip dhcp snooping",
+              "context": "global"
+            },
+            {
+              "line": "ip dhcp snooping information option",
+              "context": "global"
+            },
+            {
+              "line": "ip dhcp snooping vlan 231",
+              "context": "global"
+            },
+            {
+              "line": "vlan 231",
+              "context": "global"
+            },
+            {
+              "line": "switchport access vlan 231",
+              "context": "interface"
+            }
+          ]
+        },
+        "stable": true,
+        "matches_expected": true
+      }
+    },
+    "dhcp_snooping_bridging": {
+      "command": "ip dhcp snooping bridging",
+      "attempts": [
+        {
+          "context": "global",
+          "status": "accepted",
+          "prompt": "global"
+        }
+      ],
+      "after_change": {
+        "immediate": {
+          "selected": [
+            {
+              "line": "ip dhcp snooping bridging",
+              "context": "global"
+            },
+            {
+              "line": "ip dhcp snooping information option",
+              "context": "global"
+            },
+            {
+              "line": "ip dhcp snooping vlan 231",
+              "context": "global"
+            },
+            {
+              "line": "vlan 231",
+              "context": "global"
+            },
+            {
+              "line": "switchport access vlan 231",
+              "context": "interface"
+            }
+          ]
+        },
+        "repeat": {
+          "selected": [
+            {
+              "line": "ip dhcp snooping bridging",
+              "context": "global"
+            },
+            {
+              "line": "ip dhcp snooping information option",
+              "context": "global"
+            },
+            {
+              "line": "ip dhcp snooping vlan 231",
+              "context": "global"
+            },
+            {
+              "line": "vlan 231",
+              "context": "global"
+            },
+            {
+              "line": "switchport access vlan 231",
+              "context": "interface"
+            }
+          ]
+        },
+        "stable": true,
+        "matches_expected": true
+      }
+    },
+    "source_binding_global": {
+      "command": "ip source binding 192.0.2.31 0200.0000.0031 vlan 231 interface Ethernet1",
+      "attempts": []
+    }
+  },
+  "complete": false,
+  "baseline": {
+    "selected": []
+  },
+  "prerequisites": {
+    "vlan_231": {
+      "outcome": {
+        "status": "accepted",
+        "prompt": "vlan"
+      }
+    },
+    "switchport": {
+      "outcome": {
+        "status": "accepted",
+        "prompt": "interface"
+      }
+    },
+    "switchport mode access": {
+      "outcome": {
+        "status": "accepted",
+        "prompt": "interface"
+      }
+    },
+    "switchport access vlan 231": {
+      "outcome": {
+        "status": "accepted",
+        "prompt": "interface"
+      }
+    },
+    "readback": {
+      "immediate": {
+        "selected": [
+          {
+            "line": "vlan 231",
+            "context": "global"
+          },
+          {
+            "line": "switchport access vlan 231",
+            "context": "interface"
+          }
+        ]
+      },
+      "repeat": {
+        "selected": [
+          {
+            "line": "vlan 231",
+            "context": "global"
+          },
+          {
+            "line": "switchport access vlan 231",
+            "context": "interface"
+          }
+        ]
+      },
+      "stable": true
+    }
+  }
+}

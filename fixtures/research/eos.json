@@ -3582,5 +3582,180 @@
     "source": "https://www.arista.com/en/um-eos/eos-snmp",
     "assumption": "A symbolic and a numeric view coexist with separate exclusions. The observation probe selects only these two names. Preserve the OID spelling. Confirm target MIB aliases, permissions and release before attaching this view.",
     "native": "snmp-server view LAB-SYS system include\nsnmp-server view LAB-SYS system.2 exclude\nsnmp-server view LAB-OID 1.3.6.1.2.1.1 include\nsnmp-server view LAB-OID 1.3.6.1.2.1.1.5 exclude\n"
+  },
+  {
+    "id": "eos-static-source-binding-access",
+    "feature": "static-source-binding",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+    "assumption": "Arista EOS 4.37.1F guide. Pre-stage one untrusted physical access binding. The entry alone provides no evidence of enforcement.",
+    "native": "vlan 231\n!\nip source binding 192.0.2.31 0200.0000.0031 vlan 231 interface Ethernet1\ninterface Ethernet1\n switchport\n switchport mode access\n switchport access vlan 231\n!\n"
+  },
+  {
+    "id": "eos-static-source-binding-guard",
+    "feature": "static-source-binding",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+    "assumption": "Arista EOS 4.37.1F guide. Guard on the same untrusted port with VLAN snooping. Check server path and forwarding hardware before activation.",
+    "native": "vlan 231\n!\nip dhcp snooping\nip dhcp snooping information option\nip dhcp snooping vlan 231\nip source binding 192.0.2.31 0200.0000.0031 vlan 231 interface Ethernet1\ninterface Ethernet1\n switchport\n switchport mode access\n switchport access vlan 231\n ip verify source\n!\n"
+  },
+  {
+    "id": "eos-static-source-binding-case",
+    "feature": "static-source-binding",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+    "assumption": "Arista EOS 4.37.1F guide. Normalize the dotted unicast address to lowercase. Verify host ownership and physical port.",
+    "native": "vlan 231\n!\nip source binding 192.0.2.31 02AB.00FF.0A01 vlan 231 interface Ethernet1\ninterface Ethernet1\n switchport\n switchport mode access\n switchport access vlan 231\n!\n"
+  },
+  {
+    "id": "eos-static-source-binding-shared-port",
+    "feature": "static-source-binding",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+    "assumption": "Arista EOS 4.37.1F guide. Two distinct clients share a port. Check downstream topology, limits and permitted identities.",
+    "native": "vlan 231\n!\nip dhcp snooping\nip dhcp snooping information option\nip dhcp snooping vlan 231\nip source binding 192.0.2.31 0200.0000.0031 vlan 231 interface Ethernet1\nip source binding 192.0.2.32 02aa.0000.0032 vlan 231 interface Ethernet1\ninterface Ethernet1\n switchport\n switchport mode access\n switchport access vlan 231\n ip verify source\n!\n"
+  },
+  {
+    "id": "eos-static-source-binding-separate-ports",
+    "feature": "static-source-binding",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+    "assumption": "Arista EOS 4.37.1F guide. Two guarded ports use one snooping VLAN and disjoint client tuples.",
+    "native": "vlan 231\n!\nip dhcp snooping\nip dhcp snooping information option\nip dhcp snooping vlan 231\nip source binding 192.0.2.31 0200.0000.0031 vlan 231 interface Ethernet1\nip source binding 192.0.2.32 02aa.0000.0032 vlan 231 interface Ethernet2\ninterface Ethernet1\n switchport\n switchport mode access\n switchport access vlan 231\n ip verify source\n!\ninterface Ethernet2\n switchport\n switchport mode access\n switchport access vlan 231\n ip verify source\n!\n"
+  },
+  {
+    "id": "eos-static-source-binding-separate-vlans",
+    "feature": "static-source-binding",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+    "assumption": "Arista EOS 4.37.1F guide. The same MAC in two VLANs represents separate forwarding domains. Review platform uniqueness rules.",
+    "native": "vlan 231\n!\nvlan 232\n!\nip dhcp snooping\nip dhcp snooping information option\nip dhcp snooping vlan 231-232\nip source binding 192.0.2.31 0200.0000.0031 vlan 231 interface Ethernet1\nip source binding 192.0.2.32 0200.0000.0031 vlan 232 interface Ethernet2\ninterface Ethernet1\n switchport\n switchport mode access\n switchport access vlan 231\n ip verify source\n!\ninterface Ethernet2\n switchport\n switchport mode access\n switchport access vlan 232\n ip verify source\n!\n"
+  },
+  {
+    "id": "eos-static-source-binding-overlap-address",
+    "feature": "static-source-binding",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+    "assumption": "Arista EOS 4.37.1F guide. Distinct isolated VLANs reuse a host address. No inter-VLAN path or enforcement is inferred.",
+    "native": "vlan 231\n!\nvlan 232\n!\nip source binding 192.0.2.31 0200.0000.0031 vlan 231 interface Ethernet1\nip source binding 192.0.2.31 02aa.0000.0032 vlan 232 interface Ethernet2\ninterface Ethernet1\n switchport\n switchport mode access\n switchport access vlan 231\n!\ninterface Ethernet2\n switchport\n switchport mode access\n switchport access vlan 232\n!\n"
+  },
+  {
+    "id": "eos-static-source-binding-tagged",
+    "feature": "static-source-binding",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+    "assumption": "Arista EOS 4.37.1F guide. The guarded trunk carries only enumerated snooped VLANs. Check trunk support, hardware filters and native VLAN policy.",
+    "native": "vlan 231\n!\nvlan 232\n!\nip dhcp snooping\nip dhcp snooping information option\nip dhcp snooping vlan 231-232\nip source binding 192.0.2.31 0200.0000.0031 vlan 231 interface Ethernet1\nip source binding 192.0.2.32 02aa.0000.0032 vlan 232 interface Ethernet1\ninterface Ethernet1\n switchport\n switchport mode trunk\n switchport trunk allowed vlan 231-232\n ip verify source\n!\n"
+  },
+  {
+    "id": "eos-ip-source-guard-sparse-trunk",
+    "feature": "ip-source-guard",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+    "assumption": "Arista EOS 4.37.1F guide. Enforce the entire explicit client trunk with DHCP. Review upstream trust and snooping changes during maintenance.",
+    "native": "vlan 231\n!\nvlan 232\n!\nvlan 239\n!\nip dhcp snooping\nip dhcp snooping information option\nip dhcp snooping vlan 231-232,239\ninterface Ethernet1\n switchport\n switchport mode trunk\n switchport trunk allowed vlan 231-232,239\n ip verify source\n!\n"
+  },
+  {
+    "id": "eos-static-source-binding-split",
+    "feature": "static-source-binding",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+    "assumption": "Arista EOS 4.37.1F guide. Normalize the documented split Ethernet port spelling to a physical interface.",
+    "native": "vlan 231\n!\nip source binding 192.0.2.31 0200.0000.0031 vlan 231 interface ethernet 1\ninterface Ethernet1\n switchport\n switchport mode access\n switchport access vlan 231\n!\n"
+  },
+  {
+    "id": "eos-static-source-binding-static-inspection",
+    "feature": "static-source-binding",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+    "assumption": "Arista EOS 4.37.1F guide. Assume a manually maintained entry can supply the inspection table. Validate hardware programming before use.",
+    "native": "vlan 231\n!\nip source binding 192.0.2.31 0200.0000.0031 vlan 231 interface Ethernet1\nip arp inspection vlan 231\ninterface Ethernet1\n switchport\n switchport mode access\n switchport access vlan 231\n!\n"
+  },
+  {
+    "id": "eos-static-source-binding-static-guard",
+    "feature": "static-source-binding",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+    "assumption": "Arista EOS 4.37.1F guide. One manual entry covers the guarded port. Check static table programming and release prerequisites separately.",
+    "native": "vlan 231\n!\nip source binding 192.0.2.31 0200.0000.0031 vlan 231 interface Ethernet1\ninterface Ethernet1\n switchport\n switchport mode access\n switchport access vlan 231\n ip verify source\n!\n"
+  },
+  {
+    "id": "eos-static-source-binding-static-inspection-guard",
+    "feature": "static-source-binding",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+    "assumption": "Arista EOS 4.37.1F guide. DHCP, inspection and guard share one VLAN. Confirm hardware tables, trust and packet behavior.",
+    "native": "vlan 231\n!\nip dhcp snooping\nip dhcp snooping information option\nip dhcp snooping vlan 231\nip source binding 192.0.2.31 0200.0000.0031 vlan 231 interface Ethernet1\nip arp inspection vlan 231\ninterface Ethernet1\n switchport\n switchport mode access\n switchport access vlan 231\n ip verify source\n!\n"
+  },
+  {
+    "id": "eos-ip-source-guard-trunk-bypass",
+    "feature": "ip-source-guard",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+    "assumption": "Arista EOS 4.37.1F guide. Follow the EOS global-mode example. Its command-mode label differs. Confirm the effective trunk exemption scope.",
+    "native": "vlan 231\n!\nvlan 232\n!\nip dhcp snooping\nip dhcp snooping information option\nip dhcp snooping vlan 231\nno ip verify source vlan 232\ninterface Ethernet1\n switchport\n switchport mode trunk\n switchport trunk allowed vlan 231-232\n ip verify source\n!\n"
+  },
+  {
+    "id": "eos-ip-source-guard-trunk-bypass-range",
+    "feature": "ip-source-guard",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+    "assumption": "Arista EOS 4.37.1F guide. Follow the EOS global-mode example. Its command-mode label differs. Confirm the effective trunk exemption scope.",
+    "native": "vlan 231\n!\nvlan 232\n!\nvlan 239\n!\nip dhcp snooping\nip dhcp snooping information option\nip dhcp snooping vlan 239\nno ip verify source vlan 231-232\ninterface Ethernet1\n switchport\n switchport mode trunk\n switchport trunk allowed vlan 231-232,239\n ip verify source\n!\n"
+  },
+  {
+    "id": "eos-static-source-binding-colon-readback",
+    "feature": "static-source-binding",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+    "assumption": "Arista EOS 4.37.1F guide. Use the cEOSarm 4.35.8M colon-delimited readback with explicit switchport and mode context from the known setup.",
+    "native": "vlan 231\n!\nip dhcp snooping bridging\nip dhcp snooping information option\nip dhcp snooping vlan 231\nip source binding 192.0.2.31 02:00:00:00:00:31 vlan 231 interface Ethernet1\ninterface Ethernet1\n switchport\n switchport mode access\n switchport access vlan 231\n!\n"
+  },
+  {
+    "id": "eos-static-source-binding-range",
+    "feature": "static-source-binding",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+    "assumption": "Arista EOS 4.37.1F guide. cEOSarm 4.35.8M rejected the combined range. Use the expanded one-command-per-VLAN render and verify the hardware.",
+    "native": "vlan 231\n!\nvlan 232\n!\nvlan 239\n!\nip source binding 192.0.2.31 0200.0000.0031 vlan 231-232,239 interface Ethernet1\ninterface Ethernet1\n switchport\n switchport mode trunk\n switchport trunk allowed vlan 231-232,239\n!\n"
+  },
+  {
+    "id": "eos-static-source-binding-range-render",
+    "feature": "static-source-binding",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+    "assumption": "Arista EOS 4.37.1F guide. Three global binding commands matched on cEOSarm 4.35.8M after the range was rejected. No packet checks.",
+    "native": "vlan 231\n!\nvlan 232\n!\nvlan 239\n!\nip dhcp snooping bridging\nip dhcp snooping information option\nip dhcp snooping vlan 231-232,239\nip source binding 192.0.2.31 0200.0000.0031 vlan 231 interface Ethernet1\nip source binding 192.0.2.31 0200.0000.0031 vlan 232 interface Ethernet1\nip source binding 192.0.2.31 0200.0000.0031 vlan 239 interface Ethernet1\ninterface Ethernet1\n switchport\n switchport mode trunk\n switchport trunk allowed vlan 231-232,239\n!\n"
+  },
+  {
+    "id": "eos-static-source-binding-range-readback",
+    "feature": "static-source-binding",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+    "assumption": "Arista EOS 4.37.1F guide. Use the observed cEOSarm 4.35.8M binding order and grouped VLAN declaration with explicit switchport context. Compare by key.",
+    "native": "vlan 231-232,239\n!\nip dhcp snooping bridging\nip dhcp snooping information option\nip dhcp snooping vlan 231-232,239\nip source binding 192.0.2.31 02:00:00:00:00:31 vlan 231 interface Ethernet1\nip source binding 192.0.2.31 02:00:00:00:00:31 vlan 239 interface Ethernet1\nip source binding 192.0.2.31 02:00:00:00:00:31 vlan 232 interface Ethernet1\ninterface Ethernet1\n switchport\n switchport mode trunk\n switchport trunk allowed vlan 231-232,239\n!\n"
+  },
+  {
+    "id": "eos-dhcp-snooping-bridging-transition",
+    "feature": "dhcp-snooping-bridging",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+    "assumption": "Arista EOS 4.37.1F guide. The bridging mode supersedes plain snooping. Check Option 82 server support, relay behavior and actual packet handling.",
+    "native": "vlan 231\n!\nip dhcp snooping\nip dhcp snooping information option\nip dhcp snooping vlan 231\nip dhcp snooping bridging\n"
+  },
+  {
+    "id": "eos-dhcp-snooping-bridging-readback",
+    "feature": "dhcp-snooping-bridging",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+    "assumption": "Arista EOS 4.37.1F guide. The bridging mode supersedes plain snooping. Check Option 82 server support, relay behavior and actual packet handling.",
+    "native": "vlan 231\n!\nip dhcp snooping bridging\nip dhcp snooping information option\nip dhcp snooping vlan 231\n"
+  },
+  {
+    "id": "eos-dhcp-snooping-bridging-range",
+    "feature": "dhcp-snooping-bridging",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+    "assumption": "Arista EOS 4.37.1F guide. The bridging mode supersedes plain snooping. Check Option 82 server support, relay behavior and actual packet handling.",
+    "native": "vlan 231\n!\nvlan 232\n!\nip dhcp snooping bridging\nip dhcp snooping information option\nip dhcp snooping vlan 231-232\n"
+  },
+  {
+    "id": "eos-dhcp-snooping-bridging-sparse",
+    "feature": "dhcp-snooping-bridging",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+    "assumption": "Arista EOS 4.37.1F guide. The bridging mode supersedes plain snooping. Check Option 82 server support, relay behavior and actual packet handling.",
+    "native": "vlan 231\n!\nvlan 232\n!\nvlan 239\n!\nip dhcp snooping bridging\nip dhcp snooping information option\nip dhcp snooping vlan 231-232,239\n"
+  },
+  {
+    "id": "eos-dhcp-snooping-bridging-bound",
+    "feature": "dhcp-snooping-bridging",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+    "assumption": "Arista EOS 4.37.1F guide. The bridging mode supersedes plain snooping. Check Option 82 server support, relay behavior and actual packet handling.",
+    "native": "vlan 231\n!\nip dhcp snooping bridging\nip dhcp snooping information option\nip dhcp snooping vlan 231\nip source binding 192.0.2.31 0200.0000.0031 vlan 231 interface Ethernet1\ninterface Ethernet1\n switchport\n switchport mode access\n switchport access vlan 231\n!\n"
+  },
+  {
+    "id": "eos-dhcp-snooping-bridging-inspection",
+    "feature": "dhcp-snooping-bridging",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+    "assumption": "Arista EOS 4.37.1F guide. The bridging mode supersedes plain snooping. Check Option 82 server support, relay behavior and actual packet handling.",
+    "native": "vlan 231\n!\nip dhcp snooping bridging\nip dhcp snooping information option\nip dhcp snooping vlan 231\nip source binding 192.0.2.31 0200.0000.0031 vlan 231 interface Ethernet1\nip arp inspection vlan 231\ninterface Ethernet1\n switchport\n switchport mode access\n switchport access vlan 231\n ip verify source\n!\n"
   }
 ]

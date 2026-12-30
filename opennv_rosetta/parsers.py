@@ -12,6 +12,7 @@ from . import (
     acl,
     address_client,
     archive,
+    arp_inspection,
     bfd,
     bgp_controls,
     bgp_paths,
@@ -195,6 +196,7 @@ class Projection:
     bfd_config: bfd.BFD = field(default_factory=bfd.BFD)
     templates: bgp_templates.Templates = field(default_factory=bgp_templates.Templates)
     fdb_config: static_fdb.Projection = field(init=False)
+    arp_inspector: arp_inspection.Projection | None = field(init=False)
     l2_protection: l2_protection.Projection = field(init=False)
     eos_chassis_config: eos_chassis.Projection = field(init=False)
     netconf_config: netconf.Projection = field(init=False)
@@ -204,6 +206,11 @@ class Projection:
         self.fdb_config = static_fdb.Projection.create(self.platform)
         self.isis_config = isis.Projection(self.platform)
         self.dhcpv6_config = dhcpv6.Projection(self.platform)
+        self.arp_inspector = (
+            arp_inspection.Projection(self.platform)
+            if self.platform in arp_inspection.PROFILES
+            else None
+        )
         self.l2_protection = l2_protection.Projection(self.platform)
         self.eos_chassis_config = eos_chassis.Projection(self.platform)
         self.netconf_config = netconf.Projection(self.platform)
@@ -594,6 +601,8 @@ class Projection:
             device["vyos-files" if self.platform == "vyos" else "file-services"] = self.file_config
         if chassis := self.eos_chassis_config.data():
             device["eos-chassis"] = chassis
+        if self.arp_inspector and (inspection := self.arp_inspector.data()):
+            device["arp-inspection"] = inspection
         if protection := self.l2_protection.data():
             device["l2-protection"] = protection
         if bfd_data := self.bfd_config.data():
@@ -822,6 +831,8 @@ class Projection:
         if self.fdb_config.cli(s):
             return True
         if self.dhcpv6_config.cli(s):
+            return True
+        if self.arp_inspector and self.arp_inspector.cli(s):
             return True
         if self.l2_protection.cli(s):
             return True

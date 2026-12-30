@@ -5111,6 +5111,213 @@
       }
     }
   },
+  "nxos-ip-source-guard-sparse-trunk": {
+    "native_sha256": "15dc4ab29969a77948b0bb4ac2924884f31292c631d7f4b4a88ecea19e45b0d3",
+    "statements": 11,
+    "syntax_sha256": "0daa259a4655d68242de4c9fc454a8b8b9d8e6eccfba3db70c1e2f092d567f29",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Ethernet1/1",
+                "routed": false,
+                "trunk-allowed": "231-232,239"
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-snooping": true
+          },
+          "dhcp-vlan": [
+            231,
+            232,
+            239
+          ],
+          "interface": [
+            {
+              "config": {
+                "ip-source-guard": true
+              },
+              "name": "Ethernet1/1"
+            }
+          ],
+          "profile": "nxos"
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "dhcp"
+            ]
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            },
+            {
+              "config": {
+                "vlan-id": 232
+              },
+              "vlan-id": 232
+            },
+            {
+              "config": {
+                "vlan-id": 239
+              },
+              "vlan-id": 239
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-ip-source-guard-trunk-bypass": {
+    "native_sha256": "80dbc435d21ed50f2f0761ca16f6efdbf110d66b5d57fc69ac727146d7bb33e6",
+    "statements": 11,
+    "syntax_sha256": "62c18240c1c13156cb62a182c408edf279115a0c6b7ea763c2ac5774a39f3d73",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Ethernet1/1",
+                "routed": false,
+                "trunk-allowed": "231-232"
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-snooping": true
+          },
+          "dhcp-vlan": [
+            231
+          ],
+          "guard-excluded-vlan": [
+            232
+          ],
+          "interface": [
+            {
+              "config": {
+                "ip-source-guard": true
+              },
+              "name": "Ethernet1/1"
+            }
+          ],
+          "profile": "nxos"
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "dhcp"
+            ]
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            },
+            {
+              "config": {
+                "vlan-id": 232
+              },
+              "vlan-id": 232
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-ip-source-guard-trunk-bypass-range": {
+    "native_sha256": "9713282abf83106d5dc45c991fd540fd756e641100822e8fc08e7c1f47eba38e",
+    "statements": 12,
+    "syntax_sha256": "42dd36ddbac9bd2e9730379efca5e38b40b23ae6297d5f40f21eb66e4749dd79",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Ethernet1/1",
+                "routed": false,
+                "trunk-allowed": "231-232,239"
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-snooping": true
+          },
+          "dhcp-vlan": [
+            239
+          ],
+          "guard-excluded-vlan": [
+            231,
+            232
+          ],
+          "interface": [
+            {
+              "config": {
+                "ip-source-guard": true
+              },
+              "name": "Ethernet1/1"
+            }
+          ],
+          "profile": "nxos"
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "dhcp"
+            ]
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            },
+            {
+              "config": {
+                "vlan-id": 232
+              },
+              "vlan-id": 232
+            },
+            {
+              "config": {
+                "vlan-id": 239
+              },
+              "vlan-id": 239
+            }
+          ]
+        }
+      }
+    }
+  },
   "nxos-ip-verify-rpf": {
     "native_sha256": "169d2f486141e6466e03a79d6a31aad8ece904da9d71f126ec72fa79de4ea81d",
     "statements": 2,
@@ -13840,6 +14047,801 @@
                 "vlan-id": 314
               },
               "vlan-id": 314
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-static-source-binding-access": {
+    "native_sha256": "94bd4b9c525edc793b49db8efaef2dc2839043e1df8258d74448e1799ebe8420",
+    "statements": 7,
+    "syntax_sha256": "27e9d432a18e765086442f9285046b5b9bc308a6425d986fff00a9aea29a8ac4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "Ethernet1/1",
+                "routed": false
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {},
+          "profile": "nxos",
+          "source-binding": [
+            {
+              "interface": "Ethernet1/1",
+              "ipv4": "192.0.2.31",
+              "mac": "0200.0000.0031",
+              "vlan": 231
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "dhcp"
+            ]
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-static-source-binding-case": {
+    "native_sha256": "a0c86308453b4d637eff9c8349a9ba9fe1659472e2645076fe74ea7b9b6ebdcc",
+    "statements": 7,
+    "syntax_sha256": "48654c8b10f4c9175539a2fb3b521aed6f0e7109e8f211637dc14e6f1c2ad37b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "Ethernet1/1",
+                "routed": false
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {},
+          "profile": "nxos",
+          "source-binding": [
+            {
+              "interface": "Ethernet1/1",
+              "ipv4": "192.0.2.31",
+              "mac": "02ab.00ff.0a01",
+              "vlan": 231
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "dhcp"
+            ]
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-static-source-binding-guard": {
+    "native_sha256": "1a3413db2f029b14b2fad14c57e5643e77489132165b189b8f1c3e45c1ef9712",
+    "statements": 10,
+    "syntax_sha256": "d2a9c044134802c583b2b4991e3c9da98118e330f18d5bae9f9d69c2781f645a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "Ethernet1/1",
+                "routed": false
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-snooping": true
+          },
+          "dhcp-vlan": [
+            231
+          ],
+          "interface": [
+            {
+              "config": {
+                "ip-source-guard": true
+              },
+              "name": "Ethernet1/1"
+            }
+          ],
+          "profile": "nxos",
+          "source-binding": [
+            {
+              "interface": "Ethernet1/1",
+              "ipv4": "192.0.2.31",
+              "mac": "0200.0000.0031",
+              "vlan": 231
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "dhcp"
+            ]
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-static-source-binding-overlap-address": {
+    "native_sha256": "364de74a3cf2df7eb8f1e40f3d34d91e418e943d0045f80e260a3a28919bb000",
+    "statements": 13,
+    "syntax_sha256": "ed1dd430cc6230285c990c4b230ca7e19a59c324bb951e4b402c64929f3f94c2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "Ethernet1/1",
+                "routed": false
+              },
+              "name": "Ethernet1/1"
+            },
+            {
+              "config": {
+                "access-vlan": 232,
+                "mode": "access",
+                "name": "Ethernet1/2",
+                "routed": false
+              },
+              "name": "Ethernet1/2"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {},
+          "profile": "nxos",
+          "source-binding": [
+            {
+              "interface": "Ethernet1/1",
+              "ipv4": "192.0.2.31",
+              "mac": "0200.0000.0031",
+              "vlan": 231
+            },
+            {
+              "interface": "Ethernet1/2",
+              "ipv4": "192.0.2.31",
+              "mac": "02aa.0000.0032",
+              "vlan": 232
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "dhcp"
+            ]
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            },
+            {
+              "config": {
+                "vlan-id": 232
+              },
+              "vlan-id": 232
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-static-source-binding-separate-ports": {
+    "native_sha256": "7fa6b9d910f59dcf3f65c5389087aa793c0cdb248e04c4b5fff58d03b38dc42f",
+    "statements": 16,
+    "syntax_sha256": "139255979d32e3b2f89bd75fa14580c8dcfb3b0813e840ef08ec34230ede7cb2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "Ethernet1/1",
+                "routed": false
+              },
+              "name": "Ethernet1/1"
+            },
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "Ethernet1/2",
+                "routed": false
+              },
+              "name": "Ethernet1/2"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-snooping": true
+          },
+          "dhcp-vlan": [
+            231
+          ],
+          "interface": [
+            {
+              "config": {
+                "ip-source-guard": true
+              },
+              "name": "Ethernet1/1"
+            },
+            {
+              "config": {
+                "ip-source-guard": true
+              },
+              "name": "Ethernet1/2"
+            }
+          ],
+          "profile": "nxos",
+          "source-binding": [
+            {
+              "interface": "Ethernet1/1",
+              "ipv4": "192.0.2.31",
+              "mac": "0200.0000.0031",
+              "vlan": 231
+            },
+            {
+              "interface": "Ethernet1/2",
+              "ipv4": "192.0.2.32",
+              "mac": "02aa.0000.0032",
+              "vlan": 231
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "dhcp"
+            ]
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-static-source-binding-separate-vlans": {
+    "native_sha256": "beb5aaeee945ec9e3f158545c80dbeec662afce2a583f9bdee765930aa68c008",
+    "statements": 17,
+    "syntax_sha256": "660a8c44dc88188e89cb8568942af2559dd3bac2a92d8b5a40d8b05147333e99",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "Ethernet1/1",
+                "routed": false
+              },
+              "name": "Ethernet1/1"
+            },
+            {
+              "config": {
+                "access-vlan": 232,
+                "mode": "access",
+                "name": "Ethernet1/2",
+                "routed": false
+              },
+              "name": "Ethernet1/2"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-snooping": true
+          },
+          "dhcp-vlan": [
+            231,
+            232
+          ],
+          "interface": [
+            {
+              "config": {
+                "ip-source-guard": true
+              },
+              "name": "Ethernet1/1"
+            },
+            {
+              "config": {
+                "ip-source-guard": true
+              },
+              "name": "Ethernet1/2"
+            }
+          ],
+          "profile": "nxos",
+          "source-binding": [
+            {
+              "interface": "Ethernet1/1",
+              "ipv4": "192.0.2.31",
+              "mac": "0200.0000.0031",
+              "vlan": 231
+            },
+            {
+              "interface": "Ethernet1/2",
+              "ipv4": "192.0.2.32",
+              "mac": "0200.0000.0031",
+              "vlan": 232
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "dhcp"
+            ]
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            },
+            {
+              "config": {
+                "vlan-id": 232
+              },
+              "vlan-id": 232
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-static-source-binding-shared-port": {
+    "native_sha256": "f13118f5ee057bd7fd2920136007135c03d3b19967a07f0ded0b6192db0c3361",
+    "statements": 11,
+    "syntax_sha256": "474c81bdb6e24ec0016ae8043664655b0c146193aad0b274fa29fc89b31c3d15",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "Ethernet1/1",
+                "routed": false
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-snooping": true
+          },
+          "dhcp-vlan": [
+            231
+          ],
+          "interface": [
+            {
+              "config": {
+                "ip-source-guard": true
+              },
+              "name": "Ethernet1/1"
+            }
+          ],
+          "profile": "nxos",
+          "source-binding": [
+            {
+              "interface": "Ethernet1/1",
+              "ipv4": "192.0.2.31",
+              "mac": "0200.0000.0031",
+              "vlan": 231
+            },
+            {
+              "interface": "Ethernet1/1",
+              "ipv4": "192.0.2.32",
+              "mac": "02aa.0000.0032",
+              "vlan": 231
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "dhcp"
+            ]
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-static-source-binding-split": {
+    "native_sha256": "56bde12fd5e5e0632c40f50682c84a8a404c5bcd3374340bbfbe35bcbe812647",
+    "statements": 7,
+    "syntax_sha256": "d2f00c9b88510e38cb9d4eace18339ced578ed29d453102721753011ca2c0ccf",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "Ethernet1/1",
+                "routed": false
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {},
+          "profile": "nxos",
+          "source-binding": [
+            {
+              "interface": "Ethernet1/1",
+              "ipv4": "192.0.2.31",
+              "mac": "0200.0000.0031",
+              "vlan": 231
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "dhcp"
+            ]
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-static-source-binding-static-guard": {
+    "native_sha256": "1d18f4ca052f4428f9a5712080c3dbd24439b00a824b389f41c00d178b77746a",
+    "statements": 9,
+    "syntax_sha256": "ade3bc2626969018c366616ea7ba14b3c6f9de565d30beaa108dfacfc27732e2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "Ethernet1/1",
+                "routed": false
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-snooping": true
+          },
+          "interface": [
+            {
+              "config": {
+                "ip-source-guard": true
+              },
+              "name": "Ethernet1/1"
+            }
+          ],
+          "profile": "nxos",
+          "source-binding": [
+            {
+              "interface": "Ethernet1/1",
+              "ipv4": "192.0.2.31",
+              "mac": "0200.0000.0031",
+              "vlan": 231
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "dhcp"
+            ]
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-static-source-binding-static-inspection": {
+    "native_sha256": "6db2a3f0f9397c53f10ad20d056cf4c77a34c13a57276304b364da32b5d095a6",
+    "statements": 8,
+    "syntax_sha256": "35f3c4967ac80acda9357f346fd92c2be90e346c958c054b1a9aebdd775bcdd0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "Ethernet1/1",
+                "routed": false
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {},
+          "dai-vlan": [
+            231
+          ],
+          "profile": "nxos",
+          "source-binding": [
+            {
+              "interface": "Ethernet1/1",
+              "ipv4": "192.0.2.31",
+              "mac": "0200.0000.0031",
+              "vlan": 231
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "dhcp"
+            ]
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-static-source-binding-static-inspection-guard": {
+    "native_sha256": "aea0aa4b16650c2b207b884651bf05e0a52062af6b72bdfb1f340cfa12c4358b",
+    "statements": 11,
+    "syntax_sha256": "29a8ebc3c941b846f517ec84ca4a902d9d30774cf70df89ff3ed1d23eb08c769",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "Ethernet1/1",
+                "routed": false
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-snooping": true
+          },
+          "dai-vlan": [
+            231
+          ],
+          "dhcp-vlan": [
+            231
+          ],
+          "interface": [
+            {
+              "config": {
+                "ip-source-guard": true
+              },
+              "name": "Ethernet1/1"
+            }
+          ],
+          "profile": "nxos",
+          "source-binding": [
+            {
+              "interface": "Ethernet1/1",
+              "ipv4": "192.0.2.31",
+              "mac": "0200.0000.0031",
+              "vlan": 231
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "dhcp"
+            ]
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-static-source-binding-tagged": {
+    "native_sha256": "6a57478329e5c1113cba0becd54a90823757177f106d8a88855cfc2ef5ba1a2f",
+    "statements": 12,
+    "syntax_sha256": "f224841672976b7358c05cbabbbd4aba7e0220ae8809791cbf927f327907b757",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Ethernet1/1",
+                "routed": false,
+                "trunk-allowed": "231-232"
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-snooping": true
+          },
+          "dhcp-vlan": [
+            231,
+            232
+          ],
+          "interface": [
+            {
+              "config": {
+                "ip-source-guard": true
+              },
+              "name": "Ethernet1/1"
+            }
+          ],
+          "profile": "nxos",
+          "source-binding": [
+            {
+              "interface": "Ethernet1/1",
+              "ipv4": "192.0.2.31",
+              "mac": "0200.0000.0031",
+              "vlan": 231
+            },
+            {
+              "interface": "Ethernet1/1",
+              "ipv4": "192.0.2.32",
+              "mac": "02aa.0000.0032",
+              "vlan": 232
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "dhcp"
+            ]
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            },
+            {
+              "config": {
+                "vlan-id": 232
+              },
+              "vlan-id": 232
             }
           ]
         }

@@ -11,6 +11,7 @@ from . import (
     acl,
     address_client,
     archive,
+    arp_inspection,
     bfd,
     bgp_controls,
     bgp_paths,
@@ -133,6 +134,7 @@ def _cli(
     xr_sr=(),
     xr_repairs=(),
     managed_ip=None,
+    inspection=None,
     flow_settings=None,
 ):
     wan = overlay.get("config", {})
@@ -172,8 +174,13 @@ def _cli(
         if os != "nxos":
             raise ConfigError("Explicit feature activation requires NX-OS")
         lines.extend(f"feature {name}" for name in features)
+    if inspection:
+        lines.extend(arp_inspection.render(inspection))
     globals_, protected_ports = l2_protection.render(
-        protection, nxos_features=system.get("nxos-feature", []), interface_rows=interfaces
+        protection,
+        nxos_features=system.get("nxos-feature", []),
+        interface_rows=interfaces,
+        inspection=inspection,
     )
     lines.extend(globals_)
     lines.extend(management.lines(os, system))
@@ -1241,6 +1248,7 @@ def translate(platform, candidate):
             device.get("sflow"),
             profiles.embedded(platform, device),
             managed_ip=device.get(managed_lan.KEY),
+            inspection=device.get("arp-inspection"),
             flow_settings=device.get("flowspec"),
             xr_sr=xr_sid.scoped_commands(device.get("xr-segment")),
             xr_repairs={

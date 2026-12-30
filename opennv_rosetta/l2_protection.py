@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
+from . import source_binding
 from .model import ConfigError
 
 PROFILES = {"ios", "iosxe", "nxos", "eos"}
@@ -61,6 +62,7 @@ class InterfaceProtection:
     dai_rate: int | None = None
     dai_burst: int | None = None
     ip_source_guard: bool = False
+    guard_mac: str | None = None
 
 
 @dataclass(frozen=True)
@@ -71,6 +73,9 @@ class Protection:
     dhcp_vlans: tuple[int, ...] = ()
     dai_vlans: tuple[int, ...] = ()
     interfaces: tuple[InterfaceProtection, ...] = ()
+    source_bindings: tuple[dict, ...] = ()
+    dhcp_bridging: bool = False
+    excluded: tuple[int, ...] = ()
 
 
 def _integer(value, low, high, field_name):
@@ -79,7 +84,44 @@ def _integer(value, low, high, field_name):
     return value
 
 
-def validate(config: Protection, *, interface_rows=(), nxos_features=()):
+def _port_vlans(port):
+    from .switching import expand
+
+    if port.get("mode") == "access" and "access-vlan" in port:
+        return {port["access-vlan"]}
+    if port.get("mode") == "trunk" and "trunk-allowed" in port:
+        return expand(port["trunk-allowed"])
+    return set()
+
+
+def _bound_ports(config, ports):
+    """Check attachment and VLAN membership without assuming runtime learning."""
+    if not isinstance(config.source_bindings, tuple):
+        _fail("Invalid static binding collection")
+    if not config.source_bindings:
+        return set()
+    source_binding.validate(config.profile, list(config.source_bindings))
+    if any(not isinstance(row.name, str) for row in config.interfaces):
+        _fail("Invalid protection interface name")
+    trusted = {row.name for row in config.interfaces if row.dhcp_trust or row.dai_trust}
+    scope = {}
+    for binding in config.source_bindings:
+        name = binding["interface"]
+        cfg = ports.get(name, {})
+        if (
+            cfg.get("routed") is not False
+            or name in trusted
+            or cfg.keys() & {"address", "vrf", "channel-group"}
+        ):
+            _fail("Static binding needs an explicit untrusted Layer 2 port")
+        if name not in scope:
+            scope[name] = _port_vlans(cfg)
+        if binding["vlan"] not in scope[name]:
+            _fail("Static binding is outside the port VLAN scope")
+    return {row["vlan"] for row in config.source_bindings}
+
+
+def validate(config: Protection, *, interface_rows=(), nxos_features=(), inspection=None):
     if (
         not isinstance(config, Protection)
         or not isinstance(config.profile, str)
@@ -94,16 +136,29 @@ def validate(config: Protection, *, interface_rows=(), nxos_features=()):
         or config.dhcp_vlans
         or config.dai_vlans
         or config.interfaces
+        or config.source_bindings
     ):
         _fail("Empty Layer 2 protection candidate")
     if config.dhcp_snooping is False and config.dhcp_option82:
         _fail("Option 82 requires enabled DHCP snooping")
-    if config.profile == "nxos" and (config.dhcp_snooping or config.dhcp_vlans or config.dai_vlans):
+    if not isinstance(config.dhcp_bridging, bool):
+        _fail("Invalid DHCP bridging mode")
+    if config.dhcp_bridging and not (
+        config.profile == "eos" and config.dhcp_option82 and config.dhcp_vlans
+    ):
+        _fail("Bridging requires EOS snooping, Option 82 and a VLAN scope")
+    if not isinstance(nxos_features, (list, tuple, set)):
+        _fail("Invalid NX-OS feature list")
+    if config.profile == "nxos":
         if "dhcp" not in nxos_features:
             _fail("NX-OS DHCP security requires the explicit dhcp feature")
-    if config.dhcp_option82 and config.profile not in {"eos", "nxos"}:
+    if config.dhcp_option82 and config.profile not in {"ios", "eos", "nxos"}:
         _fail("Option 82 is not modeled on this profile")
-    for name, vlans in (("DHCP", config.dhcp_vlans), ("DAI", config.dai_vlans)):
+    for name, vlans in (
+        ("DHCP", config.dhcp_vlans),
+        ("DAI", config.dai_vlans),
+        ("excluded", config.excluded),
+    ):
         if not isinstance(vlans, tuple) or any(
             isinstance(v, bool) or not isinstance(v, int) or not 1 <= v <= 4094 for v in vlans
         ):
@@ -114,12 +169,10 @@ def validate(config: Protection, *, interface_rows=(), nxos_features=()):
         _fail("DHCP snooping VLANs require global snooping")
     if config.profile == "eos" and config.dhcp_vlans and not config.dhcp_option82:
         _fail("EOS VLAN snooping requires Option 82 in this modeled path")
-    if not set(config.dai_vlans).issubset(config.dhcp_vlans):
-        _fail("DAI VLANs require DHCP snooping bindings in this subset")
+    if config.excluded and config.profile not in {"nxos", "eos"}:
+        _fail("IP source guard exclusions require the Nexus or EOS profile")
     if not isinstance(config.interfaces, tuple):
         _fail("Invalid protection interface collection")
-    if not isinstance(nxos_features, (list, tuple, set)):
-        _fail("Invalid NX-OS feature list")
     interface_map = {}
     for row in interface_rows:
         if (
@@ -129,6 +182,41 @@ def validate(config: Protection, *, interface_rows=(), nxos_features=()):
         ):
             _fail("Invalid interface model")
         interface_map[row["name"]] = row["config"]
+    if any(not isinstance(r, InterfaceProtection) for r in config.interfaces):
+        _fail("Invalid protection interface")
+    bound = _bound_ports(config, interface_map)
+    supported_dai = set(config.dhcp_vlans)
+    if config.profile in {"eos", "nxos"}:
+        supported_dai.update(bound)
+    if inspection is not None:
+        from . import arp_inspection
+
+        arp_inspection.validate(inspection)
+        if inspection["profile"] != config.profile:
+            _fail("ARP ACLs and inspection must share a profile")
+        if any(
+            not set(row["vlan"]) <= set(config.dai_vlans) for row in inspection.get("filter", [])
+        ):
+            _fail("ARP filter requires inspection on every selected VLAN")
+        permits = {
+            acl["name"]: {(item["ipv4"], item["mac"]) for item in acl["permit"]}
+            for acl in inspection["arp-acl"]
+        }
+        static = {
+            vlan: permits[row["name"]]
+            for row in inspection["filter"]
+            if row.get("static")
+            for vlan in row["vlan"]
+        }
+        for binding in config.source_bindings:
+            allowed = static.get(binding["vlan"])
+            if allowed is not None and (binding["ipv4"], binding["mac"]) not in allowed:
+                _fail("Static ARP filter would deny the configured source binding")
+        supported_dai.update(static)
+    if not set(config.dai_vlans) <= supported_dai:
+        _fail("DAI needs snooping, explicit static bindings or a static ARP ACL")
+    guarded_trunks = set()
+    static_ports = {(b["interface"], b["vlan"]) for b in config.source_bindings}
     seen = set()
     for row in config.interfaces:
         if not isinstance(row, InterfaceProtection):
@@ -155,8 +243,8 @@ def validate(config: Protection, *, interface_rows=(), nxos_features=()):
             or {"address", "vrf", "channel-group"}.intersection(iface)
         ):
             _fail("Port protection requires an explicit eligible Layer 2 switchport")
-        if not config.dhcp_vlans:
-            _fail("Port protection requires enabled snooping VLANs")
+        if (row.dhcp_trust or row.dhcp_rate is not None) and not config.dhcp_vlans:
+            _fail("DHCP port settings require enabled snooping VLANs")
         if not any(
             (
                 row.dhcp_trust,
@@ -183,13 +271,41 @@ def validate(config: Protection, *, interface_rows=(), nxos_features=()):
             _integer(row.dai_burst, 1, 15, "DAI burst interval")
             if row.dai_rate is None:
                 _fail("DAI burst interval requires a rate")
-        if row.ip_source_guard and (
-            row.dhcp_trust
-            or row.dai_trust
-            or iface.get("mode") != "access"
-            or iface.get("access-vlan") not in config.dhcp_vlans
-        ):
-            _fail("IP source guard requires an untrusted access port in the snooped scope")
+        if row.guard_mac is not None:
+            if not row.ip_source_guard or iface.get("mode") != "access":
+                _fail("Source MAC verification needs a guarded access port")
+            if config.profile == "ios":
+                if not config.dhcp_option82:
+                    _fail("IOS source MAC verification requires Option 82")
+                if row.guard_mac != "port-security" or not iface.get("port-security", {}).get(
+                    "enabled"
+                ):
+                    _fail("IOS MAC verification needs explicit port security")
+            elif config.profile != "iosxe" or row.guard_mac != "mac-check":
+                _fail("Invalid source MAC verification for this profile")
+        if row.ip_source_guard:
+            if (
+                config.profile == "eos"
+                and iface.get("mode") == "access"
+                and iface.get("access-vlan") in config.excluded
+            ):
+                _fail("Ambiguous EOS exclusion intersects a guarded access VLAN")
+            if row.dhcp_trust or row.dai_trust:
+                _fail("Source guard conflicts with a trusted port")
+            scope = _port_vlans(iface)
+            if iface.get("mode") == "trunk":
+                guarded_trunks.update(scope)
+                scope = scope.difference(config.excluded)
+            if not scope:
+                _fail("IP source guard needs at least one explicit protected VLAN")
+            for vlan in scope:
+                if vlan not in config.dhcp_vlans and not (
+                    (config.profile == "eos" or (config.profile == "nxos" and config.dhcp_snooping))
+                    and (row.name, vlan) in static_ports
+                ):
+                    _fail("Source guard needs snooping or an eligible static binding")
+    if not set(config.excluded) <= guarded_trunks:
+        _fail("An excluded VLAN must be carried on a guarded trunk")
     return config
 
 
@@ -202,6 +318,9 @@ class Projection:
     dai_vlans: set[int] = field(default_factory=set)
     interfaces: dict[str, dict] = field(default_factory=dict)
     globals_seen: set[str] = field(default_factory=set)
+    source_bindings: list = field(default_factory=list)
+    dhcp_bridging: bool = False
+    excluded: set[int] = field(default_factory=set)
 
     def _set_global(self, name):
         if name in self.globals_seen:
@@ -213,12 +332,31 @@ class Projection:
             return False
         line = statement.command
         if not statement.parents:
+            if line.startswith("ip source binding "):
+                self.source_bindings.extend(source_binding.parse_line(self.profile, line))
+                return True
+            if line == "ip dhcp snooping bridging" and self.profile == "eos":
+                self._set_global("dhcp-bridging")
+                self.dhcp_bridging = self.dhcp_snooping = True
+                return True
+            exclusion = {
+                "nxos": "ip dhcp snooping ipsg-excluded vlan ",
+                "eos": "no ip verify source vlan ",
+            }.get(self.profile)
+            if exclusion and line.startswith(exclusion):
+                values = parse_vlans(line[len(exclusion) :])
+                if self.excluded.intersection(values):
+                    _fail("Overlapping source guard exclusions")
+                self.excluded.update(values)
+                return True
             if line == "ip dhcp snooping":
+                if self.dhcp_bridging:
+                    _fail("Plain snooping after bridging would change modes")
                 self._set_global("dhcp-snooping")
                 self.dhcp_snooping = True
                 return True
             if line == "ip dhcp snooping information option":
-                if self.profile not in {"eos", "nxos"}:
+                if self.profile not in {"ios", "eos", "nxos"}:
                     return False
                 self._set_global("dhcp-option82")
                 self.dhcp_option82 = True
@@ -255,6 +393,13 @@ class Projection:
             "ip verify source": ("ip_source_guard", True),
             "ip verify source dhcp-snooping-vlan": ("ip_source_guard", True),
         }
+        extra = {"ios": "port-security", "iosxe": "mac-check"}.get(self.profile)
+        if extra and line == "ip verify source " + extra:
+            row = self.interfaces.setdefault(name, {})
+            if "ip_source_guard" in row:
+                _fail("Duplicate source guard command")
+            row.update(ip_source_guard=True, guard_mac=extra)
+            return True
         if line in setters:
             if line.endswith("dhcp-snooping-vlan") and self.profile != "nxos":
                 return False
@@ -287,14 +432,34 @@ class Projection:
         return False
 
     def data(self):
-        if not (self.globals_seen or self.dhcp_vlans or self.dai_vlans or self.interfaces):
+        if not (
+            self.globals_seen
+            or self.dhcp_vlans
+            or self.dai_vlans
+            or self.interfaces
+            or self.source_bindings
+            or self.excluded
+        ):
             return {}
         return {
             "profile": self.profile,
             "config": {
                 **({"dhcp-snooping": True} if self.dhcp_snooping else {}),
                 **({"dhcp-option82": True} if self.dhcp_option82 else {}),
+                **({"dhcp-bridging": True} if self.dhcp_bridging else {}),
             },
+            # EOS returned 231, 239, 232 for three consecutive inserts.
+            # A binding table is keyed. Insertion order carries no policy meaning.
+            **(
+                {
+                    "source-binding": sorted(
+                        self.source_bindings, key=lambda b: (b["vlan"], b["mac"])
+                    )
+                }
+                if self.source_bindings
+                else {}
+            ),
+            **({"guard-excluded-vlan": sorted(self.excluded)} if self.excluded else {}),
             **({"dhcp-vlan": sorted(self.dhcp_vlans)} if self.dhcp_vlans else {}),
             **({"dai-vlan": sorted(self.dai_vlans)} if self.dai_vlans else {}),
             **(
@@ -323,11 +488,13 @@ def from_candidate(data):
         "config",
         "dhcp-vlan",
         "dai-vlan",
+        "source-binding",
+        "guard-excluded-vlan",
         "interface",
     }:
         _fail("Invalid Layer 2 protection candidate")
     cfg = data.get("config", {})
-    if not isinstance(cfg, dict) or set(cfg) - {"dhcp-snooping", "dhcp-option82"}:
+    if not isinstance(cfg, dict) or set(cfg) - {"dhcp-snooping", "dhcp-option82", "dhcp-bridging"}:
         _fail("Invalid Layer 2 protection config")
     if any(value is not True for value in cfg.values()):
         _fail("Only explicitly enabled DHCP protection settings are modeled")
@@ -341,9 +508,19 @@ def from_candidate(data):
             or set(row) != {"name", "config"}
             or not isinstance(row["config"], dict)
             or set(row["config"])
-            - {"dhcp-trust", "dhcp-rate", "dai-trust", "dai-rate", "dai-burst", "ip-source-guard"}
+            - {
+                "dhcp-trust",
+                "dhcp-rate",
+                "dai-trust",
+                "dai-rate",
+                "dai-burst",
+                "ip-source-guard",
+                "guard-mac",
+            }
         ):
             _fail("Invalid protection interface candidate")
+        if "guard-mac" in row["config"] and not isinstance(row["config"]["guard-mac"], str):
+            _fail("Invalid source MAC verification type")
         config = {key.replace("-", "_"): value for key, value in row["config"].items()}
         if not isinstance(row["name"], str):
             _fail("Invalid protection interface name")
@@ -360,6 +537,9 @@ def from_candidate(data):
     dai_vlans = data.get("dai-vlan", [])
     if not isinstance(dhcp_vlans, (list, tuple)) or not isinstance(dai_vlans, (list, tuple)):
         _fail("Invalid protection VLAN list")
+    for field_name in ("guard-excluded-vlan", "source-binding"):
+        if field_name in data and (not isinstance(data[field_name], list) or not data[field_name]):
+            _fail("Expected nonempty protection list")
     return Protection(
         profile,
         cfg.get("dhcp-snooping", False),
@@ -367,22 +547,41 @@ def from_candidate(data):
         tuple(dhcp_vlans),
         tuple(dai_vlans),
         tuple(interfaces),
+        tuple(data.get("source-binding", ())),
+        cfg.get("dhcp-bridging", False),
+        tuple(data.get("guard-excluded-vlan", ())),
     )
 
 
-def render(config, *, nxos_features=(), interface_rows=()):
+def render(config, *, nxos_features=(), interface_rows=(), inspection=None):
     protection = from_candidate(config)
     if protection is None:
         return [], {}
-    validate(protection, nxos_features=nxos_features, interface_rows=interface_rows)
+    validate(
+        protection,
+        nxos_features=nxos_features,
+        interface_rows=interface_rows,
+        inspection=inspection,
+    )
     profile = protection.profile
     lines = []
     if protection.dhcp_snooping:
-        lines.append("ip dhcp snooping")
+        lines.append(
+            "ip dhcp snooping bridging" if protection.dhcp_bridging else "ip dhcp snooping"
+        )
     if protection.dhcp_option82:
         lines.append("ip dhcp snooping information option")
     if protection.dhcp_vlans:
         lines.append("ip dhcp snooping vlan " + format_vlans(protection.dhcp_vlans))
+    if protection.source_bindings:
+        lines.extend(source_binding.render(profile, list(protection.source_bindings)))
+    if protection.excluded:
+        prefix = (
+            "no ip verify source vlan "
+            if profile == "eos"
+            else "ip dhcp snooping ipsg-excluded vlan "
+        )
+        lines.append(prefix + format_vlans(protection.excluded))
     if protection.dai_vlans:
         lines.append("ip arp inspection vlan " + format_vlans(protection.dai_vlans))
     ports = {}
@@ -400,9 +599,8 @@ def render(config, *, nxos_features=(), interface_rows=()):
                 line += f" burst interval {row.dai_burst}"
             commands.append(line)
         if row.ip_source_guard:
-            commands.append(
-                " ip verify source dhcp-snooping-vlan" if profile == "nxos" else " ip verify source"
-            )
+            option = "dhcp-snooping-vlan" if profile == "nxos" else row.guard_mac
+            commands.append(" ip verify source" + (" " + option if option else ""))
     return lines, ports
 
 
@@ -412,10 +610,26 @@ def scope_issues(device):
 
     policy = device.get("l2-protection", {})
     protected = policy.get("interface", [])
-    if not protected:
-        return set()
-    ports = {row["name"]: row["config"] for row in device["interfaces"]["interface"]}
+    ports = {
+        row["name"]: row["config"] for row in device.get("interfaces", {}).get("interface", [])
+    }
     issues = set()
+    if policy.get("profile") == "ios" and policy.get("config", {}).get("dhcp-option82"):
+        issues.add("l2-protection-option82-server-review-required")
+    if policy.get("config", {}).get("dhcp-bridging"):
+        issues.add("l2-protection-dhcp-bridging-and-relay-review-required")
+    if bindings := policy.get("source-binding"):
+        issues.add("l2-protection-static-host-and-port-review-required")
+        if policy["profile"] == "eos":
+            clients = {(b["mac"], b["ipv4"], b["interface"]) for b in bindings}
+            if len(clients) != len(bindings):
+                issues.add("l2-protection-eos-multiple-vlan-binding-syntax-review-required")
+        if policy["profile"] == "nxos":
+            issues.add("l2-protection-tcam-and-binding-table-review-required")
+    if policy.get("guard-excluded-vlan"):
+        issues.add("l2-protection-trunk-bypass-review-required")
+    if not protected:
+        return issues
     upstream = set()
     clients = set()
     # EOS Option 82 has no modeled DHCP trust command. DAI trust is distinct
@@ -441,7 +655,13 @@ def scope_issues(device):
             if guard.get("dhcp-trust"):
                 upstream.update(scope)
         if guard.get("ip-source-guard"):
-            clients.add(port["access-vlan"])
+            if guard.get("guard-mac"):
+                issues.add("l2-protection-source-mac-platform-review-required")
+            if port.get("mode") == "trunk":
+                issues.add("l2-protection-trunk-filtering-review-required")
+                clients.update(_port_vlans(port).difference(policy.get("guard-excluded-vlan", [])))
+            else:
+                clients.add(port["access-vlan"])
     if not clients <= upstream:
         issues.add("l2-protection-endpoint-binding-review-required")
     return issues

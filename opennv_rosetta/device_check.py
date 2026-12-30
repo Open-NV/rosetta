@@ -619,6 +619,10 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         or any("iosxe-sdwan-nat-interface" in cfg for cfg in port_configs)
     ):
         issues.add("sdwan-nat-manager-preview-and-forwarding-review-required")
+    if inspection := device.get("arp-inspection"):
+        issues.add("arp-inspection-host-permits-and-binding-review-required")
+        if any(item.get("static") for item in inspection["filter"]):
+            issues.add("arp-inspection-static-implicit-deny-review-required")
     if "l2-protection" in device:
         from .l2_protection import scope_issues
 

@@ -1,0 +1,29 @@
+{
+  "platform": "eos",
+  "version": "cEOSarm-lab 4.35.8M",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "docker_image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "container": {
+    "network": "none",
+    "cpu_limit": 1,
+    "memory_limit_bytes": 3221225472,
+    "mounts": 0
+  },
+  "trial": 2,
+  "started_utc": "2026-12-30T14:38:01Z",
+  "finished_utc": "2026-12-30T14:39:06Z",
+  "removed": true,
+  "runner_revision": "53fbde3a9cf1eafb1ba88fd29cf9230d4489ddca",
+  "runner_sha256": {
+    "lab/eos/run.sh": "017aeeae476fa820b4bb26a1bef7b894aa9b207ff6b7ac312a3da0153d25bc03",
+    "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+    "lab/eos/campaign/run.py": "7e76cacbbf2b9d5e5d29c63b9fd6a4c842273be6cead91f93fd403c5a4bd76f5",
+    "lab/eos/source_guard/probe.py": "0c6ac20a43814d3c47867f9059a6dfb03a3044e0f56259689d5266080eeaea48"
+  },
+  "artifact_sha256": {
+    "observations.json": "7f4e80bbc26d767a6845f6eea4e49bb4469a6f0e4ad6c83392f0a94edcb55f8d"
+  },
+  "plan_sha256": "8fd5dbab703175bd3be01fffcc43a6333587651aa633f2a15314a4a70cb3205b",
+  "exit_status": 1,
+  "scope": "The plain-to-bridging transition matched twice on the isolated guest. The selector stopped before recording a static binding because an unrecognized global line appeared. No verdict on that command or later steps. The disposable container was removed."
+}

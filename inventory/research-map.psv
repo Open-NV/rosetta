@@ -3828,3 +3828,81 @@ sonic-feature-log-capability|Application hosting
 sonic-feature-manifest|Application hosting
 sonic-feature-all-fields|Application hosting
 sonic-feature-multiple|Application hosting
+ios-static-source-binding-access|ARP inspection and IP source guard
+ios-static-source-binding-guard|ARP inspection and IP source guard
+ios-static-source-binding-case|ARP inspection and IP source guard
+ios-static-source-binding-shared-port|ARP inspection and IP source guard
+ios-static-source-binding-separate-ports|ARP inspection and IP source guard
+ios-static-source-binding-separate-vlans|ARP inspection and IP source guard
+ios-static-source-binding-overlap-address|ARP inspection and IP source guard
+ios-static-source-binding-tagged|ARP inspection and IP source guard
+ios-ip-source-guard-sparse-trunk|ARP inspection and IP source guard
+ios-ip-source-guard-mac-access|ARP inspection and IP source guard
+ios-ip-source-guard-mac-trusted-uplink|ARP inspection and IP source guard
+ios-arp-host-filter-static|ARP inspection and IP source guard
+ios-arp-host-filter-fallback|ARP inspection and IP source guard
+ios-arp-host-filter-two-hosts|ARP inspection and IP source guard
+ios-arp-host-filter-trusted-trunk|ARP inspection and IP source guard
+ios-arp-host-filter-binding|ARP inspection and IP source guard
+ios-arp-host-filter-ipsg|ARP inspection and IP source guard
+ios-arp-host-filter-sparse|ARP inspection and IP source guard
+ios-arp-host-filter-mixed|ARP inspection and IP source guard
+iosxe-static-source-binding-access|ARP inspection and IP source guard
+iosxe-static-source-binding-guard|ARP inspection and IP source guard
+iosxe-static-source-binding-case|ARP inspection and IP source guard
+iosxe-static-source-binding-shared-port|ARP inspection and IP source guard
+iosxe-static-source-binding-separate-ports|ARP inspection and IP source guard
+iosxe-static-source-binding-separate-vlans|ARP inspection and IP source guard
+iosxe-static-source-binding-overlap-address|ARP inspection and IP source guard
+iosxe-static-source-binding-tagged|ARP inspection and IP source guard
+iosxe-ip-source-guard-sparse-trunk|ARP inspection and IP source guard
+iosxe-ip-source-guard-mac-access|ARP inspection and IP source guard
+iosxe-ip-source-guard-mac-trusted-uplink|ARP inspection and IP source guard
+iosxe-arp-host-filter-static|ARP inspection and IP source guard
+iosxe-arp-host-filter-fallback|ARP inspection and IP source guard
+iosxe-arp-host-filter-two-hosts|ARP inspection and IP source guard
+iosxe-arp-host-filter-trusted-trunk|ARP inspection and IP source guard
+iosxe-arp-host-filter-binding|ARP inspection and IP source guard
+iosxe-arp-host-filter-ipsg|ARP inspection and IP source guard
+iosxe-arp-host-filter-sparse|ARP inspection and IP source guard
+iosxe-arp-host-filter-mixed|ARP inspection and IP source guard
+nxos-static-source-binding-access|ARP inspection and IP source guard
+nxos-static-source-binding-guard|ARP inspection and IP source guard
+nxos-static-source-binding-case|ARP inspection and IP source guard
+nxos-static-source-binding-shared-port|ARP inspection and IP source guard
+nxos-static-source-binding-separate-ports|ARP inspection and IP source guard
+nxos-static-source-binding-separate-vlans|ARP inspection and IP source guard
+nxos-static-source-binding-overlap-address|ARP inspection and IP source guard
+nxos-static-source-binding-tagged|ARP inspection and IP source guard
+nxos-ip-source-guard-sparse-trunk|ARP inspection and IP source guard
+nxos-static-source-binding-split|ARP inspection and IP source guard
+nxos-static-source-binding-static-inspection|ARP inspection and IP source guard
+nxos-static-source-binding-static-guard|ARP inspection and IP source guard
+nxos-static-source-binding-static-inspection-guard|ARP inspection and IP source guard
+nxos-ip-source-guard-trunk-bypass|ARP inspection and IP source guard
+nxos-ip-source-guard-trunk-bypass-range|ARP inspection and IP source guard
+eos-static-source-binding-access|ARP inspection and IP source guard
+eos-static-source-binding-guard|ARP inspection and IP source guard
+eos-static-source-binding-case|ARP inspection and IP source guard
+eos-static-source-binding-shared-port|ARP inspection and IP source guard
+eos-static-source-binding-separate-ports|ARP inspection and IP source guard
+eos-static-source-binding-separate-vlans|ARP inspection and IP source guard
+eos-static-source-binding-overlap-address|ARP inspection and IP source guard
+eos-static-source-binding-tagged|ARP inspection and IP source guard
+eos-ip-source-guard-sparse-trunk|ARP inspection and IP source guard
+eos-static-source-binding-split|ARP inspection and IP source guard
+eos-static-source-binding-static-inspection|ARP inspection and IP source guard
+eos-static-source-binding-static-guard|ARP inspection and IP source guard
+eos-static-source-binding-static-inspection-guard|ARP inspection and IP source guard
+eos-ip-source-guard-trunk-bypass|ARP inspection and IP source guard
+eos-ip-source-guard-trunk-bypass-range|ARP inspection and IP source guard
+eos-static-source-binding-colon-readback|ARP inspection and IP source guard
+eos-static-source-binding-range|ARP inspection and IP source guard
+eos-static-source-binding-range-render|ARP inspection and IP source guard
+eos-static-source-binding-range-readback|ARP inspection and IP source guard
+eos-dhcp-snooping-bridging-transition|DHCP snooping
+eos-dhcp-snooping-bridging-readback|DHCP snooping
+eos-dhcp-snooping-bridging-range|DHCP snooping
+eos-dhcp-snooping-bridging-sparse|DHCP snooping
+eos-dhcp-snooping-bridging-bound|DHCP snooping
+eos-dhcp-snooping-bridging-inspection|DHCP snooping

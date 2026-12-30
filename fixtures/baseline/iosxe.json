@@ -1540,6 +1540,565 @@
       }
     }
   },
+  "iosxe-arp-host-filter-binding": {
+    "native_sha256": "dca8138ae9445d889300b9e4d4cc65700a7005eb0c2eef340a8cb4ed6bdf351c",
+    "statements": 10,
+    "syntax_sha256": "402cfb5c27abdc865608632e4924dc1563855d7a4ea3b7a1e9db60f336c0ee8d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "arp-inspection": {
+          "arp-acl": [
+            {
+              "name": "CLIENTS",
+              "permit": [
+                {
+                  "ipv4": "192.0.2.31",
+                  "mac": "0200.0000.0031"
+                }
+              ]
+            }
+          ],
+          "filter": [
+            {
+              "name": "CLIENTS",
+              "static": true,
+              "vlan": [
+                231
+              ]
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/1",
+                "routed": false
+              },
+              "name": "GigabitEthernet1/0/1"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {},
+          "dai-vlan": [
+            231
+          ],
+          "profile": "iosxe",
+          "source-binding": [
+            {
+              "interface": "GigabitEthernet1/0/1",
+              "ipv4": "192.0.2.31",
+              "mac": "0200.0000.0031",
+              "vlan": 231
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-arp-host-filter-fallback": {
+    "native_sha256": "07d07facc33ee8ddb7da9c3436ff101f3283905e8ffc721b5fd3bc6de31cd10b",
+    "statements": 7,
+    "syntax_sha256": "7d57fc847cbac00bba2181900284525d361d22a47ef144421388b3b6509f35cb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "arp-inspection": {
+          "arp-acl": [
+            {
+              "name": "CLIENTS",
+              "permit": [
+                {
+                  "ipv4": "192.0.2.31",
+                  "mac": "0200.0000.0031"
+                }
+              ]
+            }
+          ],
+          "filter": [
+            {
+              "name": "CLIENTS",
+              "vlan": [
+                231
+              ]
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-snooping": true
+          },
+          "dai-vlan": [
+            231
+          ],
+          "dhcp-vlan": [
+            231
+          ],
+          "profile": "iosxe"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-arp-host-filter-ipsg": {
+    "native_sha256": "a396b64368a4938ebfdb649cf50babef0c85d7cd79254090643b1e9efafd138a",
+    "statements": 15,
+    "syntax_sha256": "ad9c24ec011499ce307755f2792d12cb9a5399c28e40c0569c5936685593de57",
+    "typed": {
+      "opennv-rosetta:device": {
+        "arp-inspection": {
+          "arp-acl": [
+            {
+              "name": "CLIENTS",
+              "permit": [
+                {
+                  "ipv4": "192.0.2.31",
+                  "mac": "0200.0000.0031"
+                },
+                {
+                  "ipv4": "192.0.2.32",
+                  "mac": "02aa.0000.0032"
+                }
+              ]
+            }
+          ],
+          "filter": [
+            {
+              "name": "CLIENTS",
+              "static": true,
+              "vlan": [
+                231
+              ]
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/1",
+                "routed": false
+              },
+              "name": "GigabitEthernet1/0/1"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-snooping": true
+          },
+          "dai-vlan": [
+            231
+          ],
+          "dhcp-vlan": [
+            231
+          ],
+          "interface": [
+            {
+              "config": {
+                "ip-source-guard": true
+              },
+              "name": "GigabitEthernet1/0/1"
+            }
+          ],
+          "profile": "iosxe",
+          "source-binding": [
+            {
+              "interface": "GigabitEthernet1/0/1",
+              "ipv4": "192.0.2.31",
+              "mac": "0200.0000.0031",
+              "vlan": 231
+            },
+            {
+              "interface": "GigabitEthernet1/0/1",
+              "ipv4": "192.0.2.32",
+              "mac": "02aa.0000.0032",
+              "vlan": 231
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-arp-host-filter-mixed": {
+    "native_sha256": "cea08a47376ec33fda3500d569bb2f1dc3081adebd03dc087ad4e1c38e1b0e79",
+    "statements": 12,
+    "syntax_sha256": "186928c97f33dde4876acfd2c75a23dd5e03d03f075295bfa29a101c9ebf00f1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "arp-inspection": {
+          "arp-acl": [
+            {
+              "name": "CLIENTS",
+              "permit": [
+                {
+                  "ipv4": "192.0.2.31",
+                  "mac": "0200.0000.0031"
+                }
+              ]
+            },
+            {
+              "name": "DYNAMIC",
+              "permit": [
+                {
+                  "ipv4": "192.0.2.31",
+                  "mac": "0200.0000.0031"
+                },
+                {
+                  "ipv4": "192.0.2.32",
+                  "mac": "02aa.0000.0032"
+                }
+              ]
+            }
+          ],
+          "filter": [
+            {
+              "name": "CLIENTS",
+              "static": true,
+              "vlan": [
+                231
+              ]
+            },
+            {
+              "name": "DYNAMIC",
+              "vlan": [
+                232
+              ]
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-snooping": true
+          },
+          "dai-vlan": [
+            231,
+            232
+          ],
+          "dhcp-vlan": [
+            232
+          ],
+          "profile": "iosxe"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            },
+            {
+              "config": {
+                "vlan-id": 232
+              },
+              "vlan-id": 232
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-arp-host-filter-sparse": {
+    "native_sha256": "14d8a4608a77a52fdf4f7375b0c85b3379bc8623b4be906a8baa5004a9b30b36",
+    "statements": 8,
+    "syntax_sha256": "12c46346c6e49c745f414d77910b2bf55e4ae287e65c36e8016c9bf7bfb33b84",
+    "typed": {
+      "opennv-rosetta:device": {
+        "arp-inspection": {
+          "arp-acl": [
+            {
+              "name": "CLIENTS",
+              "permit": [
+                {
+                  "ipv4": "192.0.2.31",
+                  "mac": "0200.0000.0031"
+                },
+                {
+                  "ipv4": "192.0.2.32",
+                  "mac": "02aa.0000.0032"
+                }
+              ]
+            }
+          ],
+          "filter": [
+            {
+              "name": "CLIENTS",
+              "static": true,
+              "vlan": [
+                231,
+                232,
+                239
+              ]
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "l2-protection": {
+          "config": {},
+          "dai-vlan": [
+            231,
+            232,
+            239
+          ],
+          "profile": "iosxe"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            },
+            {
+              "config": {
+                "vlan-id": 232
+              },
+              "vlan-id": 232
+            },
+            {
+              "config": {
+                "vlan-id": 239
+              },
+              "vlan-id": 239
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-arp-host-filter-static": {
+    "native_sha256": "86bae6c21b53e4d1a6950243079d628980d5e912b1b5133a20cd03a4e5bbc390",
+    "statements": 5,
+    "syntax_sha256": "2935f7e279389e6ac0f33697accaa13552a25a1d700ff9ac8364f8871587273a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "arp-inspection": {
+          "arp-acl": [
+            {
+              "name": "CLIENTS",
+              "permit": [
+                {
+                  "ipv4": "192.0.2.31",
+                  "mac": "0200.0000.0031"
+                }
+              ]
+            }
+          ],
+          "filter": [
+            {
+              "name": "CLIENTS",
+              "static": true,
+              "vlan": [
+                231
+              ]
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "l2-protection": {
+          "config": {},
+          "dai-vlan": [
+            231
+          ],
+          "profile": "iosxe"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-arp-host-filter-trusted-trunk": {
+    "native_sha256": "3493298168c996321f7c2338bd6e07165e6c96dc8159684712e3e0432028aa4d",
+    "statements": 10,
+    "syntax_sha256": "bda6719918b2471a3c7c1ce27dc0c9b9aea854e19057113aaa553ccc72deaaed",
+    "typed": {
+      "opennv-rosetta:device": {
+        "arp-inspection": {
+          "arp-acl": [
+            {
+              "name": "CLIENTS",
+              "permit": [
+                {
+                  "ipv4": "192.0.2.31",
+                  "mac": "0200.0000.0031"
+                }
+              ]
+            }
+          ],
+          "filter": [
+            {
+              "name": "CLIENTS",
+              "static": true,
+              "vlan": [
+                231
+              ]
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "GigabitEthernet1/0/24",
+                "routed": false,
+                "trunk-allowed": "231"
+              },
+              "name": "GigabitEthernet1/0/24"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {},
+          "dai-vlan": [
+            231
+          ],
+          "interface": [
+            {
+              "config": {
+                "dai-trust": true
+              },
+              "name": "GigabitEthernet1/0/24"
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-arp-host-filter-two-hosts": {
+    "native_sha256": "cdeed9e627249bb6b7302a6ae7329c2d3dfa11d331b69bbef4626bc2baf97d17",
+    "statements": 11,
+    "syntax_sha256": "e8f384121f5730bb72e63bd057faa0f763e48488851c707fb016eda58231e952",
+    "typed": {
+      "opennv-rosetta:device": {
+        "arp-inspection": {
+          "arp-acl": [
+            {
+              "name": "CLIENTS",
+              "permit": [
+                {
+                  "ipv4": "192.0.2.31",
+                  "mac": "0200.0000.0031"
+                },
+                {
+                  "ipv4": "192.0.2.32",
+                  "mac": "02aa.0000.0032"
+                }
+              ]
+            }
+          ],
+          "filter": [
+            {
+              "name": "CLIENTS",
+              "static": true,
+              "vlan": [
+                231
+              ]
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/1",
+                "routed": false
+              },
+              "name": "GigabitEthernet1/0/1"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {},
+          "dai-vlan": [
+            231
+          ],
+          "interface": [
+            {
+              "config": {
+                "dai-burst": 2,
+                "dai-rate": 80
+              },
+              "name": "GigabitEthernet1/0/1"
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-arp-inspection-source-guard": {
     "native_sha256": "9ff22e6c22ddc6afff7a93b7e3a8922b9d42a7f30f57fabadaa23b567f4aaf4e",
     "statements": 3,
@@ -9532,6 +10091,185 @@
             }
           ],
           "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-ip-source-guard-mac-access": {
+    "native_sha256": "2c98bdd88fcae839b34c6e1edd362b0d52bb902571d89e6ad720755f508b86ad",
+    "statements": 8,
+    "syntax_sha256": "46b3d1be7e34951f8536f1d7810314aaabda404ea943268510435e9dd3a6742c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/1",
+                "routed": false
+              },
+              "name": "GigabitEthernet1/0/1"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-snooping": true
+          },
+          "dhcp-vlan": [
+            231
+          ],
+          "interface": [
+            {
+              "config": {
+                "guard-mac": "mac-check",
+                "ip-source-guard": true
+              },
+              "name": "GigabitEthernet1/0/1"
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-ip-source-guard-mac-trusted-uplink": {
+    "native_sha256": "1fdbf8e51d5b56773a7cbfd29b9e7cd68ee9f07b9278507a8299b9c71469d0ff",
+    "statements": 14,
+    "syntax_sha256": "4e71f0193927ddd0fd9745d781dbf3c5656287d6a2253bba85b8ad8e9c9b4055",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/1",
+                "routed": false
+              },
+              "name": "GigabitEthernet1/0/1"
+            },
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "GigabitEthernet1/0/24",
+                "routed": false,
+                "trunk-allowed": "231"
+              },
+              "name": "GigabitEthernet1/0/24"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-snooping": true
+          },
+          "dhcp-vlan": [
+            231
+          ],
+          "interface": [
+            {
+              "config": {
+                "dhcp-rate": 25,
+                "guard-mac": "mac-check",
+                "ip-source-guard": true
+              },
+              "name": "GigabitEthernet1/0/1"
+            },
+            {
+              "config": {
+                "dhcp-trust": true
+              },
+              "name": "GigabitEthernet1/0/24"
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-ip-source-guard-sparse-trunk": {
+    "native_sha256": "a714efaa8afdb0460dada2a2207344246c5cac1623a866af9f390d8dde5708e1",
+    "statements": 10,
+    "syntax_sha256": "20b44a8283e2dec537e3158072faa0daeab102e87ede9239e169c2429c437bb1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "GigabitEthernet1/0/1",
+                "routed": false,
+                "trunk-allowed": "231-232,239"
+              },
+              "name": "GigabitEthernet1/0/1"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-snooping": true
+          },
+          "dhcp-vlan": [
+            231,
+            232,
+            239
+          ],
+          "interface": [
+            {
+              "config": {
+                "ip-source-guard": true
+              },
+              "name": "GigabitEthernet1/0/1"
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            },
+            {
+              "config": {
+                "vlan-id": 232
+              },
+              "vlan-id": 232
+            },
+            {
+              "config": {
+                "vlan-id": 239
+              },
+              "vlan-id": 239
+            }
+          ]
         }
       }
     }
@@ -18138,6 +18876,512 @@
                 "vlan-id": 314
               },
               "vlan-id": 314
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-static-source-binding-access": {
+    "native_sha256": "054b7ce741b6196dc0bf74e78c130c92445ed89dd39a808902a86b2988f21fc4",
+    "statements": 6,
+    "syntax_sha256": "05620dbba6cf7a19771356dfa76d1f4ca914e675f64cd0addebed5588f557ccf",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/1",
+                "routed": false
+              },
+              "name": "GigabitEthernet1/0/1"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {},
+          "profile": "iosxe",
+          "source-binding": [
+            {
+              "interface": "GigabitEthernet1/0/1",
+              "ipv4": "192.0.2.31",
+              "mac": "0200.0000.0031",
+              "vlan": 231
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-static-source-binding-case": {
+    "native_sha256": "e1a5f89d48c2e23b2a86d362bf808c04ac71ab72f68e8ec09a4c51cded207d04",
+    "statements": 6,
+    "syntax_sha256": "a7c61347b073c3de52a95918eb46f835d94722bcb2a0892c799370f5f53ee83f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/1",
+                "routed": false
+              },
+              "name": "GigabitEthernet1/0/1"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {},
+          "profile": "iosxe",
+          "source-binding": [
+            {
+              "interface": "GigabitEthernet1/0/1",
+              "ipv4": "192.0.2.31",
+              "mac": "02ab.00ff.0a01",
+              "vlan": 231
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-static-source-binding-guard": {
+    "native_sha256": "bdf28e95ddbe84fcb18651e79e6269471c30f5112b74b345bf868c82793372d5",
+    "statements": 9,
+    "syntax_sha256": "fd27a0e0c79b4aeceaaf0a818a45d71382fa97e446129adfecc089f7f14b5e6c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/1",
+                "routed": false
+              },
+              "name": "GigabitEthernet1/0/1"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-snooping": true
+          },
+          "dhcp-vlan": [
+            231
+          ],
+          "interface": [
+            {
+              "config": {
+                "ip-source-guard": true
+              },
+              "name": "GigabitEthernet1/0/1"
+            }
+          ],
+          "profile": "iosxe",
+          "source-binding": [
+            {
+              "interface": "GigabitEthernet1/0/1",
+              "ipv4": "192.0.2.31",
+              "mac": "0200.0000.0031",
+              "vlan": 231
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-static-source-binding-overlap-address": {
+    "native_sha256": "09b208ead380cb9f4ba016e574e2487d5807946e32a989d3a6a9ba8177702b5b",
+    "statements": 12,
+    "syntax_sha256": "4d96e960754e790290adece447a7f370e8fa24f5b532e67c0042508b8622710e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/1",
+                "routed": false
+              },
+              "name": "GigabitEthernet1/0/1"
+            },
+            {
+              "config": {
+                "access-vlan": 232,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/2",
+                "routed": false
+              },
+              "name": "GigabitEthernet1/0/2"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {},
+          "profile": "iosxe",
+          "source-binding": [
+            {
+              "interface": "GigabitEthernet1/0/1",
+              "ipv4": "192.0.2.31",
+              "mac": "0200.0000.0031",
+              "vlan": 231
+            },
+            {
+              "interface": "GigabitEthernet1/0/2",
+              "ipv4": "192.0.2.31",
+              "mac": "02aa.0000.0032",
+              "vlan": 232
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            },
+            {
+              "config": {
+                "vlan-id": 232
+              },
+              "vlan-id": 232
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-static-source-binding-separate-ports": {
+    "native_sha256": "ab54635d2dab57fd1fedbced00df38da1f950fc3b25cb476b48f0fd01a2ce282",
+    "statements": 15,
+    "syntax_sha256": "e85fe117780f0e7a9e0b7b25ea1b2bdf082636fdfa972f519fb460c2459305d1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/1",
+                "routed": false
+              },
+              "name": "GigabitEthernet1/0/1"
+            },
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/2",
+                "routed": false
+              },
+              "name": "GigabitEthernet1/0/2"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-snooping": true
+          },
+          "dhcp-vlan": [
+            231
+          ],
+          "interface": [
+            {
+              "config": {
+                "ip-source-guard": true
+              },
+              "name": "GigabitEthernet1/0/1"
+            },
+            {
+              "config": {
+                "ip-source-guard": true
+              },
+              "name": "GigabitEthernet1/0/2"
+            }
+          ],
+          "profile": "iosxe",
+          "source-binding": [
+            {
+              "interface": "GigabitEthernet1/0/1",
+              "ipv4": "192.0.2.31",
+              "mac": "0200.0000.0031",
+              "vlan": 231
+            },
+            {
+              "interface": "GigabitEthernet1/0/2",
+              "ipv4": "192.0.2.32",
+              "mac": "02aa.0000.0032",
+              "vlan": 231
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-static-source-binding-separate-vlans": {
+    "native_sha256": "c1b8b07aaa73fe6ec5395b1fd4dc6879ce3ea731190832eda991735f80370308",
+    "statements": 16,
+    "syntax_sha256": "5bb25a2fa7fb1feced02fc7efc3c9bc575ba103820ac60033011e59bee85c469",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/1",
+                "routed": false
+              },
+              "name": "GigabitEthernet1/0/1"
+            },
+            {
+              "config": {
+                "access-vlan": 232,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/2",
+                "routed": false
+              },
+              "name": "GigabitEthernet1/0/2"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-snooping": true
+          },
+          "dhcp-vlan": [
+            231,
+            232
+          ],
+          "interface": [
+            {
+              "config": {
+                "ip-source-guard": true
+              },
+              "name": "GigabitEthernet1/0/1"
+            },
+            {
+              "config": {
+                "ip-source-guard": true
+              },
+              "name": "GigabitEthernet1/0/2"
+            }
+          ],
+          "profile": "iosxe",
+          "source-binding": [
+            {
+              "interface": "GigabitEthernet1/0/1",
+              "ipv4": "192.0.2.31",
+              "mac": "0200.0000.0031",
+              "vlan": 231
+            },
+            {
+              "interface": "GigabitEthernet1/0/2",
+              "ipv4": "192.0.2.32",
+              "mac": "0200.0000.0031",
+              "vlan": 232
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            },
+            {
+              "config": {
+                "vlan-id": 232
+              },
+              "vlan-id": 232
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-static-source-binding-shared-port": {
+    "native_sha256": "648f6bec0e08b62c723df35ed858812797f0b99c4bc0c6f2bd14958c0a5c658d",
+    "statements": 10,
+    "syntax_sha256": "32800cde43ccb81cfdf959cd4bab35dcdef202ba05672a0896a2c39818e74596",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/1",
+                "routed": false
+              },
+              "name": "GigabitEthernet1/0/1"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-snooping": true
+          },
+          "dhcp-vlan": [
+            231
+          ],
+          "interface": [
+            {
+              "config": {
+                "ip-source-guard": true
+              },
+              "name": "GigabitEthernet1/0/1"
+            }
+          ],
+          "profile": "iosxe",
+          "source-binding": [
+            {
+              "interface": "GigabitEthernet1/0/1",
+              "ipv4": "192.0.2.31",
+              "mac": "0200.0000.0031",
+              "vlan": 231
+            },
+            {
+              "interface": "GigabitEthernet1/0/1",
+              "ipv4": "192.0.2.32",
+              "mac": "02aa.0000.0032",
+              "vlan": 231
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-static-source-binding-tagged": {
+    "native_sha256": "6f1fe3edc98d8f0a25173d0a76a73930deee75840dc79aeb7879f3b7bd3f8f7d",
+    "statements": 11,
+    "syntax_sha256": "a4e7321a49cd8f4a00c1048621297cce5eff5b09e9c7225a609b74d33a1269de",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "GigabitEthernet1/0/1",
+                "routed": false,
+                "trunk-allowed": "231-232"
+              },
+              "name": "GigabitEthernet1/0/1"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-snooping": true
+          },
+          "dhcp-vlan": [
+            231,
+            232
+          ],
+          "interface": [
+            {
+              "config": {
+                "ip-source-guard": true
+              },
+              "name": "GigabitEthernet1/0/1"
+            }
+          ],
+          "profile": "iosxe",
+          "source-binding": [
+            {
+              "interface": "GigabitEthernet1/0/1",
+              "ipv4": "192.0.2.31",
+              "mac": "0200.0000.0031",
+              "vlan": 231
+            },
+            {
+              "interface": "GigabitEthernet1/0/1",
+              "ipv4": "192.0.2.32",
+              "mac": "02aa.0000.0032",
+              "vlan": 232
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            },
+            {
+              "config": {
+                "vlan-id": 232
+              },
+              "vlan-id": 232
             }
           ]
         }

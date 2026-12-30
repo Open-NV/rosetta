@@ -1576,6 +1576,14 @@ def check_references(
             if "port" in row:
                 ref("dhcp-binding-port", index, row["port"] in interface_names)
     protection = device.get("l2-protection", {})
+    for index, binding in enumerate(protection.get("source-binding", []), start=1):
+        ref("static-source-binding-vlan", index, binding["vlan"] in vlans)
+        ref("static-source-binding-port", index, binding["interface"] in interface_names)
+    for index, vlan in enumerate(protection.get("guard-excluded-vlan", []), start=1):
+        ref("source-guard-excluded-vlan", index, vlan in vlans)
+    for index, vlan in enumerate(protection.get("dai-vlan", []), start=1):
+        if vlan not in protection.get("dhcp-vlan", []):
+            ref("static-inspection-vlan", index, vlan in vlans)
     for index, vlan in enumerate(protection.get("dhcp-vlan", []), start=1):
         ref("snooping-vlan", index, vlan in vlans)
     for index, row in enumerate(device.get("dhcpv6", {}).get("relay", []), start=1):

@@ -22,6 +22,8 @@ module opennv-rosetta {
        Retain managed IOS XE application redundancy and DHCP smart relay
        scope, Cisco privilege-specific command authorization and
        accounting, and EXEC, network, connection and system accounting.
+       Add Ethernet static IP source bindings, Catalyst ARP ACLs,
+       protected trunk scopes and explicit IP source guard exclusions.
        Preserve SONiC FEATURE startup policy, scope and ownership.
        Preserve Cisco and EOS SNMP view subtree selection and exclusions.";
   }
@@ -4941,6 +4943,33 @@ module opennv-rosetta {
         }
       }
     }
+    container arp-inspection {
+      presence "Catalyst host ARP permit lists and per-VLAN filter policy.";
+      leaf profile { type enumeration { enum ios; enum iosxe; } mandatory true; }
+      list arp-acl {
+        key name;
+        min-elements 1;
+        leaf name { type string { pattern '[A-Za-z][A-Za-z0-9_-]{0,31}'; } }
+        list permit {
+          key "ipv4 mac";
+          min-elements 1;
+          ordered-by user;
+          leaf ipv4 { type string; }
+          leaf mac { type string { pattern '[0-9a-f]{4}(\.[0-9a-f]{4}){2}'; } }
+        }
+      }
+      list filter {
+        key name;
+        min-elements 1;
+        leaf name { type leafref { path "../../arp-acl/name"; } }
+        leaf-list vlan { type uint16 { range "1..4094"; } min-elements 1; }
+        leaf static {
+          type boolean;
+          must ". = 'true'";
+          description "Omit for DHCP fallback. Explicit static makes implicit deny final.";
+        }
+      }
+    }
     container l2-protection {
       presence "Explicit typed Layer 2 protection configuration.";
       description "Conservative Layer 2 DHCP snooping, DAI and IPv4 source-guard configuration.";
@@ -4948,9 +4977,27 @@ module opennv-rosetta {
       container config {
         leaf dhcp-snooping { type boolean; }
         leaf dhcp-option82 { type boolean; }
+        leaf dhcp-bridging {
+          type boolean;
+          must "../dhcp-snooping = 'true' and ../dhcp-option82 = 'true' and ../../dhcp-vlan";
+          description "EOS bridging replaces the plain snooping line on readback.";
+        }
       }
       leaf-list dhcp-vlan { type uint16 { range "1..4094"; } }
       leaf-list dai-vlan { type uint16 { range "1..4094"; } }
+      leaf-list guard-excluded-vlan {
+        type uint16 { range "1..4094"; }
+        description "Explicit trunk exemptions bypass source verification.";
+      }
+      list source-binding {
+        key "mac vlan";
+        unique "ipv4 vlan";
+        description "Static Ethernet client identity in one VLAN on one physical port.";
+        leaf mac { type string { pattern '[0-9a-f]{4}(\.[0-9a-f]{4}){2}'; } }
+        leaf vlan { type uint16 { range "1..4094"; } }
+        leaf ipv4 { type string; mandatory true; }
+        leaf interface { type leafref { path "../../../interfaces/interface/name"; } mandatory true; }
+      }
       list interface {
         key name;
         leaf name { type identifier; }
@@ -4961,6 +5008,10 @@ module opennv-rosetta {
           leaf dai-rate { type uint16 { range "1..2048"; } }
           leaf dai-burst { type uint8 { range "1..15"; } }
           leaf ip-source-guard { type boolean; }
+          leaf guard-mac {
+            type enumeration { enum port-security; enum mac-check; }
+            must "../ip-source-guard = 'true'";
+          }
         }
       }
     }

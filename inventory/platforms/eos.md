@@ -4,7 +4,7 @@
 
 Lab target — [cEOS-lab](https://www.arista.com/en/support/software-download) ARM on Apple Silicon.
 
-Of 210 feature families, **154** have primary examples, **138** have strict offline cases and **114** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 210 feature families, **154** have primary examples, **138** have strict offline cases and **115** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -98,9 +98,9 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| VLAN database | V | [local-readback 214](#source-214) · [local-readback 302](#source-302) · [local-readback 395](#source-395) · [local-readback 614](#source-614) · [local-readback 658](#source-658) · [local-readback 666](#source-666) · [local-readback 786](#source-786) | [Path](../schema/search.md#match-eos-vlan-database) | [Vector 3](../../fixtures/typed/eos.json#L1817) | Single, list, range, name, suspension and reserved IDs |
+| VLAN database | V | [local-readback 214](#source-214) · [local-readback 302](#source-302) · [local-readback 395](#source-395) · [local-readback 614](#source-614) · [local-readback 658](#source-658) · [local-readback 666](#source-666) · [local-readback 786](#source-786) · [local-incomplete 1345](#source-1345) · [local-readback 1346](#source-1346) | [Path](../schema/search.md#match-eos-vlan-database) | [Vector 3](../../fixtures/typed/eos.json#L1817) | Single, list, range, name, suspension and reserved IDs |
 | Access VLAN | V | [local-mismatch 392](#source-392) · [local-readback 396](#source-396) · [local-readback 614](#source-614) | [Path](../schema/search.md#match-eos-access-vlan) | [Vector 3](../../fixtures/typed/eos.json#L1836) · [Strict 1](../../fixtures/research/eos.json#L3) | Untagged PVID, voice, auxiliary, access fallback and default VLAN |
-| Trunk VLANs | V | [local-readback 214](#source-214) · [local-readback 302](#source-302) · [local-readback 395](#source-395) · [local-readback 396](#source-396) · [local-readback 500](#source-500) · [local-readback 614](#source-614) · [local-readback 658](#source-658) · [local-readback 666](#source-666) · [local-software-forwarding 667](#source-667) · [local-readback 786](#source-786) | [Path](../schema/search.md#match-eos-trunk-vlans) | [Vector 9](../../fixtures/typed/eos.json#L1934) · [Strict 1](../../fixtures/research/eos.json#L10) | Native, allowed all/none, add/remove/except, disjoint ranges and tagging |
+| Trunk VLANs | V | [local-readback 214](#source-214) · [local-readback 302](#source-302) · [local-readback 395](#source-395) · [local-readback 396](#source-396) · [local-readback 500](#source-500) · [local-readback 614](#source-614) · [local-readback 658](#source-658) · [local-readback 666](#source-666) · [local-software-forwarding 667](#source-667) · [local-readback 786](#source-786) · [local-incomplete 1345](#source-1345) · [local-readback 1346](#source-1346) · [local-readback 1348](#source-1348) | [Path](../schema/search.md#match-eos-trunk-vlans) | [Vector 9](../../fixtures/typed/eos.json#L1934) · [Strict 1](../../fixtures/research/eos.json#L10) | Native, allowed all/none, add/remove/except, disjoint ranges and tagging |
 | SVI and IRB | V | [local-readback 214](#source-214) · [local-readback 302](#source-302) · [local-readback 786](#source-786) | — | [Strict 2](../../fixtures/research/eos.json#L17) | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
 | VTP and DTP | - | — | — | — | Version, domain, pruning, server/client/transparent and negotiation |
 | Private VLAN | P | [local-readback 614](#source-614) | — | [Strict 5](../../fixtures/research/eos.json#L773) | Isolated, community, promiscuous, associations and trunk mapping |
@@ -116,8 +116,8 @@ Example links open the first case in each group. Vector includes independent exp
 | Storage Ethernet | ? | — | — | — | FCoE, VSAN membership, vFC, FIP snooping and zoning |
 | Port security | P | [local-mismatch 528](#source-528) | — | [Strict 1](../../fixtures/research/eos.json#L157) | Learned MAC limits, secure MAC, aging, violation actions and recovery |
 | 802.1X and MAB | P | [local-readback 527](#source-527) · [local-mismatch 528](#source-528) · [local-readback 956](#source-956) | — | [Vector 1](../../fixtures/typed/eos.json#L3914) · [Strict 10](../../fixtures/research/eos.json#L801) | Authenticator, MAC authentication, host mode, order, priority, reauthentication, timeouts, guest VLAN, CoA and fallback ACL |
-| DHCP snooping | P | [local-mismatch 392](#source-392) · [local-readback 395](#source-395) | — | [Strict 2](../../fixtures/research/eos.json#L808) | Trust, rate limits, Option 82, bindings and persistence |
-| ARP inspection and IP source guard | P | [local-rejection 393](#source-393) | — | [Strict 2](../../fixtures/research/eos.json#L1284) · [Inspect 1](../../fixtures/research/eos.json#L815) | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
+| DHCP snooping | P | [local-mismatch 392](#source-392) · [local-readback 395](#source-395) · [local-mismatch 1341](#source-1341) · [local-readback 1343](#source-1343) · [local-readback 1346](#source-1346) | — | [Strict 8](../../fixtures/research/eos.json#L808) | Trust, rate limits, Option 82, bindings and persistence |
+| ARP inspection and IP source guard | P | [local-rejection 393](#source-393) · [local-incomplete 1342](#source-1342) · [local-readback 1343](#source-1343) · [local-rejection 1344](#source-1344) · [local-rejection 1347](#source-1347) · [local-readback 1348](#source-1348) | — | [Strict 21](../../fixtures/research/eos.json#L1284) · [Inspect 1](../../fixtures/research/eos.json#L815) | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
 | IPv6 first-hop security | P | — | — | [Strict 1](../../fixtures/research/eos.json#L1158) | RA guard, DHCPv6 guard, ND inspection, source guard and device tracking |
 
 ## IP
@@ -2187,3 +2187,51 @@ The input used include and exclude. The filter recognized the longer included an
 **local-readback** · [cEOSarm-lab 4.35.8M detached views trial 3](../../fixtures/captures/eos/snmp-views/trial-3/observations.json)
 
 Eight isolated phases with two stable reads per phase. Both action spellings were accepted and the guest returned included and excluded. Symbolic and numeric subtree spelling survived. Both views were removed. No effective MIB access tested.
+
+### Source 1341
+
+**local-mismatch** · [cEOSarm-lab 4.35.8M source guard trial 1](../../fixtures/captures/eos/source-guard/trial-1/observations.json)
+
+Bridging replaced the plain snooping line in two stable reads. The probe stopped before binding tests.
+
+### Source 1342
+
+**local-incomplete** · [cEOSarm-lab 4.35.8M source guard trial 2](../../fixtures/captures/eos/source-guard/trial-2/observations.json)
+
+The selector stopped at the static binding step after matching the snooping transition. No binding verdict.
+
+### Source 1343
+
+**local-readback** · [cEOSarm-lab 4.35.8M source guard trial 3](../../fixtures/captures/eos/source-guard/trial-3/observations.json)
+
+Global snooping, Option 82, VLAN scope, bridging and one static IPv4 source binding matched twice with reverse changes. The binding MAC returned in colon form. No enforcement claim.
+
+### Source 1344
+
+**local-rejection** · [cEOSarm-lab 4.35.8M source guard trial 3](../../fixtures/captures/eos/source-guard/trial-3/observations.json)
+
+The DAI VLAN, Ethernet1 source guard and DAI trust commands each returned unavailable with stable prior configuration.
+
+### Source 1345
+
+**local-incomplete** · [cEOSarm-lab 4.35.8M source guard trial 4](../../fixtures/captures/eos/source-guard/trial-4/observations.json)
+
+Trunk mode and allowed VLANs were visible. The individual VLAN declarations were missing from the selected lines. No exemption or range test ran.
+
+### Source 1346
+
+**local-readback** · [cEOSarm-lab 4.35.8M source guard trial 5](../../fixtures/captures/eos/source-guard/trial-5/observations.json)
+
+Direct bridging with Option 82, snooping VLANs 231-232,239 and an explicit tagged trunk matched twice. The VLAN database used a single grouped declaration.
+
+### Source 1347
+
+**local-rejection** · [cEOSarm-lab 4.35.8M source guard trial 5](../../fixtures/captures/eos/source-guard/trial-5/observations.json)
+
+Guard was unavailable on the trunk. The global and interface VLAN exemption commands returned unavailable. A static binding using 231-232,239 returned invalid input.
+
+### Source 1348
+
+**local-readback** · [cEOSarm-lab 4.35.8M source guard trial 6](../../fixtures/captures/eos/source-guard/trial-6/observations.json)
+
+After the combined range returned invalid input, one static binding per VLAN succeeded. The last two reads contained all three VLANs in order 231, 239, 232. No enforcement claim.
