@@ -43,6 +43,9 @@ gateway/trial-1.json|af5a2424f41dcbb83803ed2ec82fd1b9437bbff1030b0cdd5792bb3bfbd
 gateway/trial-2.json|462edc0b09e2c2cc5f99f4287e27af860b2fa5bc171ae58393e569d464a225e1|current-plan|7|3|0|0|6|1|0|0|1|
 gateway/trial-3.json|d8da9274496ca75f40463ecb62a9b968b7d77a48ded763f3eb430eada89df46f|current-plan|9|8|0|0|8|1|0|0|1|
 gtsm/trial-1.json|ba99454aab51fbdeb4fa02769b21172d2411c694dbadf09359bcb2f154670d4e|current-plan|3|0|0|0|3|0|0|0|0|
+icmp6/trial-1/observations.json|161d67140db7bdc20bcbe940370de81f766e42c0df29ca3485b8c059a60f95f4|current-plan|3|0|0|3|3|0|0|0|3|
+icmp6/trial-2/observations.json|3b244bdd6a42154fc95938022127d81ef56bb18b5686b51f0a6f400cb2c27c8c|current-plan|5|0|0|1|5|0|0|0|5|
+icmp6/trial-3/observations.json|5c718c914da919f1d6370d3eea2e4fdaa4941e35b51f4ad5782d7b6344a8aa53|current-plan|6|0|0|0|6|0|0|0|6|
 interconnect/trial-1.json|864c2ee222c8f79c1b1af1529dbf3815010f8fb64a13a27b8750514f77a9493a|current-plan|0|0|1|0|0|0|0|0|0|
 interconnect/trial-2.json|2cff288324e96639975a5f5f3a8a40da8d3b15c1af51aa4b2f8003ddb46d7d67|current-plan|0|0|0|1|0|0|0|0|0|
 interconnect/trial-3.json|a3dab9471e0e8a6f15d6ad9c30ae578b4371add697f1f32e5ae9b65894ecc0f2|current-plan|0|0|0|1|0|0|0|0|0|

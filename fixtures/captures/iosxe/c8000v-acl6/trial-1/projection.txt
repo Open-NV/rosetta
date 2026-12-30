@@ -1,0 +1,67 @@
+read|before|full|ok
+cmd|routing|accepted
+cmd|deny|accepted
+cmd|permit|accepted
+cmd|left|accepted
+cmd|left-up|accepted
+cmd|right|accepted
+cmd|right-up|accepted
+cmd|source|accepted
+cmd|destination|accepted
+read|unbound|full|ok
+head|ipv6 access-list LAB6
+ace| sequence 10 deny udp any host 2001:DB8::80 range 5000 5100
+ace| sequence 30 permit ipv6 any any
+read|unbound|section|ok
+head|ipv6 access-list LAB6
+ace| sequence 10 deny udp any host 2001:DB8::80 range 5000 5100
+ace| sequence 30 permit ipv6 any any
+read|unbound|display|ok
+head|IPv6 access list LAB6
+ace|    deny udp any host 2001:DB8::80 range 5000 5100 sequence 10
+ace|    permit ipv6 any any sequence 30
+traffic|unbound|1|3|3|3|3|3|0
+cmd|attach-left|accepted
+read|inbound|full|ok
+bind|1| ipv6 traffic-filter LAB6 in
+head|ipv6 access-list LAB6
+ace| sequence 10 deny udp any host 2001:DB8::80 range 5000 5100
+ace| sequence 30 permit ipv6 any any
+read|inbound|section|ok
+head|ipv6 access-list LAB6
+ace| sequence 10 deny udp any host 2001:DB8::80 range 5000 5100
+ace| sequence 30 permit ipv6 any any
+read|inbound|display|ok
+head|IPv6 access list LAB6
+ace|    deny udp any host 2001:DB8::80 range 5000 5100 sequence 10
+ace|    permit ipv6 any any sequence 30
+traffic|inbound|1|3|0|0|0|3|0
+cmd|detach-left|accepted
+cmd|attach-right|accepted
+read|outbound|full|ok
+head|ipv6 access-list LAB6
+ace| sequence 10 deny udp any host 2001:DB8::80 range 5000 5100
+ace| sequence 30 permit ipv6 any any
+read|outbound|section|ok
+head|ipv6 access-list LAB6
+ace| sequence 10 deny udp any host 2001:DB8::80 range 5000 5100
+ace| sequence 30 permit ipv6 any any
+read|outbound|display|ok
+head|IPv6 access list LAB6
+ace|    deny udp any host 2001:DB8::80 range 5000 5100 sequence 10
+ace|    permit ipv6 any any sequence 30
+traffic|outbound|1|3|0|0|0|3|0
+cmd|detach-right|accepted
+read|restored|full|ok
+head|ipv6 access-list LAB6
+ace| sequence 10 deny udp any host 2001:DB8::80 range 5000 5100
+ace| sequence 30 permit ipv6 any any
+read|restored|section|ok
+head|ipv6 access-list LAB6
+ace| sequence 10 deny udp any host 2001:DB8::80 range 5000 5100
+ace| sequence 30 permit ipv6 any any
+read|restored|display|ok
+head|IPv6 access list LAB6
+ace|    deny udp any host 2001:DB8::80 range 5000 5100 sequence 10
+ace|    permit ipv6 any any sequence 30
+traffic|restored|1|3|3|3|3|3|0

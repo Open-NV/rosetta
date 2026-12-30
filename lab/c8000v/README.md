@@ -1,5 +1,9 @@
 # Catalyst 8000V isolated serial lab
 
+For IPv6 filters, [the two-port test](../../docs/iosxe-handoff.md#ipv6-filtering-on-two-ethernet-ports)
+checks both directions of attachment, traffic inside and outside a UDP
+range, removal, and a separate unbound ICMPv6 list.
+
 This directory prepares an x86-64 Catalyst 8000V IOS XE 17.18.05 disk runner inside an ARM64 Debian container. It uses QEMU TCG with `-cpu max`, one guest vCPU and 4 GiB guest RAM. Docker is capped at one CPU and 6 GiB RAM with swap disabled. The run path has no host network access. Two guest NIC models attach only to a private QEMU hub with no uplink.
 
 The default local image path is `~/Downloads/c8000v-universalk9_8G_serial.17.18.05.qcow2`. Set `C8000V_IMAGE_PATH` to override it. Its expected SHA-512 is:

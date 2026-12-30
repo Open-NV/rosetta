@@ -235,7 +235,7 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | Standard IPv4 ACLs | V | — | — | [Strict 2](../../fixtures/research/iosxr.json#L269) | Numbered, named, wildcard, host, remark, sequence and ordered actions |
 | Extended IPv4 ACLs | V | — | — | [Vector 4](../../fixtures/typed/iosxr.json#L3) · [Strict 3](../../fixtures/research/iosxr.json#L283) · [Candidate 1](../../fixtures/research/iosxr.json#L45) | Protocols, object groups, ranges, fragments, flags, logging and time windows |
-| IPv6 ACLs | V | — | [Path](../schema/search.md#match-iosxr-ipv6-acls) | [Vector 4](../../fixtures/typed/iosxr.json#L200) · [Strict 2](../../fixtures/research/iosxr.json#L304) | Prefix, extension headers, ND/ICMPv6, ports, fragments and direction |
+| IPv6 ACLs | V | — | [Path](../schema/search.md#match-iosxr-ipv6-acls) | [Vector 4](../../fixtures/typed/iosxr.json#L200) · [Strict 4](../../fixtures/research/iosxr.json#L304) | Prefix, extension headers, ND/ICMPv6, ports, fragments and direction |
 | MAC ACLs | P | — | — | [Vector 2](../../fixtures/typed/iosxr.json#L2938) · [Strict 2](../../fixtures/research/iosxr.json#L1410) · [Inspect 1](../../fixtures/research/iosxr.json#L1123) | EtherType, VLAN, masks, port/VLAN ACLs, statistics and hardware resources |
 | ACL bindings | P | — | — | [Vector 4](../../fixtures/typed/iosxr.json#L148) | Routed, bridged, management, control plane, ingress/egress and detach order |
 | Control-plane policing | P | — | — | [Vector 1](../../fixtures/typed/iosxr.json#L3357) · [Strict 5](../../fixtures/research/iosxr.json#L1130) | Class maps, system policies, ACL match, exception rates and punt paths |

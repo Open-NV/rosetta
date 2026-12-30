@@ -3937,3 +3937,20 @@ iosxe-stack-members-access-pair|Chassis and stacking
 iosxe-stack-members-access-boundary|Chassis and stacking
 iosxe-stack-members-mixed-downlinks|Chassis and stacking
 iosxe-stack-members-sso|Chassis and stacking
+ios-acl-ipv6-icmp6-path-signals|IPv6 ACLs
+ios-acl-ipv6-icmp6-neighbors|IPv6 ACLs
+ios-acl-ipv6-icmp6-numeric|IPv6 ACLs
+ios-acl-ipv6-icmp6-messages|IPv6 ACLs
+ios-acl-ipv6-fragment-range|IPv6 ACLs
+iosxe-acl-ipv6-icmp6-path-signals|IPv6 ACLs
+iosxe-acl-ipv6-icmp6-neighbors|IPv6 ACLs
+iosxe-acl-ipv6-icmp6-numeric|IPv6 ACLs
+iosxe-acl-ipv6-icmp6-messages|IPv6 ACLs
+iosxe-acl-ipv6-fragment-range|IPv6 ACLs
+iosxr-acl-ipv6-icmp6-numeric|IPv6 ACLs
+iosxr-acl-ipv6-fragment-range|IPv6 ACLs
+nxos-acl-ipv6-icmp6-numeric|IPv6 ACLs
+nxos-acl-ipv6-icmp6-neighbors|IPv6 ACLs
+nxos-acl-ipv6-fragment-range|IPv6 ACLs
+eos-acl-ipv6-icmp6-neighbors|IPv6 ACLs
+eos-acl-ipv6-icmp6-host|IPv6 ACLs

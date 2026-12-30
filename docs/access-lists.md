@@ -51,6 +51,47 @@ shows a narrower IPv6 sequence example. The new standalone options remain
 unverified for Manager templates. The [selector tests](../tests/opennv/test_acl.py)
 keep platform boundaries explicit.
 
+The [two-port IOS XE trial](iosxe-handoff.md#ipv6-filtering-on-two-ethernet-ports)
+confirmed both ends of a UDP port range and a change of direction. The same
+guest rejected a separate UDP denial combining `fragments` and `log-input`.
+Rosetta preserves the documented syntax and flags this combination for review
+on autonomous IOS XE. On that profile, device comparisons recognize
+`port-unreachable` for ICMPv6 type 1 code 4. They preserve type 1 without a code.
+
+## Arista message names in running configuration
+
+The [first cEOS guest](../fixtures/captures/eos/icmp6/trial-1/observations.json)
+accepted all six standalone lists. Three lists were missing numeric
+spellings on readback. The [second guest](../fixtures/captures/eos/icmp6/trial-2/observations.json)
+confirmed five lists but did not return the two short neighbor names.
+On the [third guest](../fixtures/captures/eos/icmp6/trial-3/observations.json),
+all six selected lists matched in order. Each run used the same commands
+and a fresh cEOSarm-lab 4.35.8M container. The test changed only the
+expected output between runs.
+
+| Entered after the ICMPv6 addresses | Read back |
+| --- | --- |
+| 1 4 | port-unreachable |
+| 2 | packet-too-big |
+| 2 0 | 2 0 |
+| 128, 129 | echo-request, echo-reply |
+| 133, 134 | router-solicitation, router-advertisement |
+| 135, 136 | neighbor-solicitation, neighbor-advertisement |
+
+Rosetta keeps the original form for editing. The offline device comparison
+recognizes those eight numeric-to-name changes on EOS. It still flags an
+explicit code of zero changing to an omitted code. It checks the actions,
+addresses, sequence and order too. The [replay tests](../tests/opennv/test_eos_icmp6.py)
+compare each original command list to the selected output in both directions.
+
+The [test plan](../lab/eos/campaign/icmp6-v1.json) leaves all six lists
+unattached. Matching an unbound list gives no evidence of hardware capacity or
+filtering. To repeat the final comparison on its own, use
+`bash lab/eos/run.sh campaign-icmp6-neighbors` with the
+[isolated EOS lab](../lab/eos/README.md). The two earlier modes
+`campaign-icmp6` and `campaign-icmp6-names` retain the stricter spelling
+checks and are expected to report discrepancies on this release.
+
 ## SONiC and VyOS
 
 The packet-filters tree retains native table or chain semantics. A standard label in a SONiC or VyOS case describes a source-only example. It does not imply a Cisco-style list type.

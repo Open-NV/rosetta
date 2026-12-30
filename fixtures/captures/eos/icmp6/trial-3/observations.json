@@ -1,0 +1,347 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-icmp6-v3",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "neighbors",
+      "expected_readback": [
+        "ipv6 access-list EDGE-DISCOVERY",
+        " 10 permit icmpv6 fe80::/10 host ff02::1 router-advertisement",
+        " 20 permit icmpv6 any host ff02::2 router-solicitation",
+        " 30 permit icmpv6 any any neighbor-solicitation",
+        " 40 permit icmpv6 any any neighbor-advertisement"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ipv6 access-list EDGE-DISCOVERY",
+          "mode": "acl6-neighbors",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "10 permit icmpv6 fe80::/10 host ff02::1 134",
+          "mode": "acl6-neighbors",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "20 permit icmpv6 any host ff02::2 133",
+          "mode": "acl6-neighbors",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "30 permit icmpv6 any any 135",
+          "mode": "acl6-neighbors",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "40 permit icmpv6 any any 136",
+          "mode": "acl6-neighbors",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "ipv6 access-list EDGE-DISCOVERY",
+        " 10 permit icmpv6 fe80::/10 host ff02::1 router-advertisement",
+        " 20 permit icmpv6 any host ff02::2 router-solicitation",
+        " 30 permit icmpv6 any any neighbor-solicitation",
+        " 40 permit icmpv6 any any neighbor-advertisement"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "host",
+      "expected_readback": [
+        "ipv6 access-list EDGE-TEST",
+        " 10 permit icmpv6 any host 2001:db8:10::1 packet-too-big",
+        " 20 deny icmpv6 host 2001:db8:10::80 any echo-request",
+        " 30 permit icmpv6 any any echo-reply"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ipv6 access-list EDGE-TEST",
+          "mode": "acl6-host",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "10 permit icmpv6 any host 2001:db8:10::1 2",
+          "mode": "acl6-host",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "20 deny icmpv6 host 2001:db8:10::80 any 128",
+          "mode": "acl6-host",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "30 permit icmpv6 any any 129",
+          "mode": "acl6-host",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "ipv6 access-list EDGE-TEST",
+        " 10 permit icmpv6 any host 2001:db8:10::1 packet-too-big",
+        " 20 deny icmpv6 host 2001:db8:10::80 any echo-request",
+        " 30 permit icmpv6 any any echo-reply"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "range",
+      "expected_readback": [
+        "ipv6 access-list EDGE-RANGE",
+        " 10 deny udp any host 2001:db8::80 range 5000 5100",
+        " 30 permit ipv6 any any"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ipv6 access-list EDGE-RANGE",
+          "mode": "acl6-range",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "10 deny udp any host 2001:db8::80 range 5000 5100",
+          "mode": "acl6-range",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "30 permit ipv6 any any",
+          "mode": "acl6-range",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "ipv6 access-list EDGE-RANGE",
+        " 10 deny udp any host 2001:db8::80 range 5000 5100",
+        " 30 permit ipv6 any any"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "code",
+      "expected_readback": [
+        "ipv6 access-list EDGE-CODE",
+        " 10 permit icmpv6 any any port-unreachable",
+        " 20 permit icmpv6 any any 2 0"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ipv6 access-list EDGE-CODE",
+          "mode": "acl6-code",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "10 permit icmpv6 any any 1 4",
+          "mode": "acl6-code",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "20 permit icmpv6 any any 2 0",
+          "mode": "acl6-code",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "ipv6 access-list EDGE-CODE",
+        " 10 permit icmpv6 any any port-unreachable",
+        " 20 permit icmpv6 any any 2 0"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "names",
+      "expected_readback": [
+        "ipv6 access-list EDGE-NAMES",
+        " 10 permit icmpv6 any any router-solicitation",
+        " 20 permit icmpv6 any any router-advertisement"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ipv6 access-list EDGE-NAMES",
+          "mode": "acl6-names",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "10 permit icmpv6 any any router-solicitation",
+          "mode": "acl6-names",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "20 permit icmpv6 any any router-advertisement",
+          "mode": "acl6-names",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "ipv6 access-list EDGE-NAMES",
+        " 10 permit icmpv6 any any router-solicitation",
+        " 20 permit icmpv6 any any router-advertisement"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "size",
+      "expected_readback": [
+        "ipv6 access-list EDGE-SIZE",
+        " 10 permit icmpv6 any any packet-too-big"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ipv6 access-list EDGE-SIZE",
+          "mode": "acl6-size",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "10 permit icmpv6 any any packet-too-big",
+          "mode": "acl6-size",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "ipv6 access-list EDGE-SIZE",
+        " 10 permit icmpv6 any any packet-too-big"
+      ],
+      "missing": [],
+      "status": "passed"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "passed",
+  "captured_utc": "2026-12-30T17:44:05.017472+00:00"
+}

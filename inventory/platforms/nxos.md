@@ -236,7 +236,7 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | Standard IPv4 ACLs | V | — | — | [Strict 1](../../fixtures/research/nxos.json#L598) | Numbered, named, wildcard, host, remark, sequence and ordered actions |
 | Extended IPv4 ACLs | V | — | — | [Vector 4](../../fixtures/typed/nxos.json#L3) · [Strict 5](../../fixtures/research/nxos.json#L269) | Protocols, object groups, ranges, fragments, flags, logging and time windows |
-| IPv6 ACLs | V | — | — | [Vector 4](../../fixtures/typed/nxos.json#L200) · [Strict 2](../../fixtures/research/nxos.json#L304) | Prefix, extension headers, ND/ICMPv6, ports, fragments and direction |
+| IPv6 ACLs | V | — | — | [Vector 4](../../fixtures/typed/nxos.json#L200) · [Strict 5](../../fixtures/research/nxos.json#L304) | Prefix, extension headers, ND/ICMPv6, ports, fragments and direction |
 | MAC ACLs | P | — | — | [Vector 2](../../fixtures/typed/nxos.json#L3801) · [Strict 1](../../fixtures/research/nxos.json#L605) | EtherType, VLAN, masks, port/VLAN ACLs, statistics and hardware resources |
 | ACL bindings | P | — | — | [Vector 4](../../fixtures/typed/nxos.json#L148) · [Strict 1](../../fixtures/research/nxos.json#L52) · [Inspect 1](../../fixtures/research/nxos.json#L640) | Routed, bridged, management, control plane, ingress/egress and detach order |
 | Control-plane policing | P | — | [Path](../schema/search.md#match-nxos-control-plane-policing) | [Strict 1](../../fixtures/research/nxos.json#L612) | Class maps, system policies, ACL match, exception rates and punt paths |

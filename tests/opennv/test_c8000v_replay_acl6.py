@@ -104,3 +104,61 @@ def test_private_values_do_not_reach_cli(tmp_path, capsys):
     assert replay.main(path) == 2
     out = capsys.readouterr()
     assert "PRIVATE-CANARY" not in out.out + out.err
+
+
+def followup():
+    first = projection()
+    rows = ["version|2"]
+    for row in first.splitlines():
+        rows.append(row)
+        if not row.startswith("traffic|"):
+            continue
+        phase = row.split("|")[1]
+        for i, address in (("1", "2001:DB8:1::1"), ("2", "2001:DB8::1")):
+            rows.append(f"read|{phase}|port{i}|ok")
+            prefix = f"seen|{phase}|port{i}|interface GigabitEthernet{i}| "
+            rows.append(prefix + f"ipv6 address {address}/64")
+            if (i, phase) in {("1", "inbound"), ("2", "outbound")}:
+                rows.append(prefix + "ipv6 traffic-filter LAB6 " + ("in" if i == "1" else "out"))
+        early = first.split(f"read|{phase}|full|ok\n")[1].split(f"read|{phase}|section|ok")[0]
+        rows.append(f"read|{phase}-late|full|ok")
+        rows.extend(early.splitlines())
+    replies = []
+    for line in replay.MESSAGES.read_text().splitlines():
+        _, key, header, cmd = line.split("|")
+        rows.append(f"cmd|{key}|accepted")
+        body, n = cmd.rsplit(" sequence ", 1)
+        replies.append(f"{header}| sequence {n} {body}")
+    for view in ("full", "section"):
+        rows.append(f"read|messages|{view}|ok")
+        rows.extend(f"seen|messages|{view}|{message}" for message in replies)
+    return ("\n".join(rows) + "\n").encode()
+
+
+def test_followup_keeps_each_read_separate():
+    raw = followup()
+    assert replay.decode(raw)["matched"]
+    data = replay.decode(raw.replace(b"bind|2| ipv6 traffic-filter LAB6 out\n", b"", 1))
+    assert data["late_matched"] and data["ports_matched"]
+    assert not data["full_matched"] and not data["matched"]
+    one = replay.decode(raw.replace(b"2001:DB8:1::1/64", b"2001:DB8::1/64", 1))
+    assert not one["ports_matched"] and not one["matched"]
+    alias = replay.decode(
+        raw.replace(b"20 permit icmp any any 2\n", b"20 permit icmp any any packet-too-big\n", 1)
+    )
+    assert not alias["messages"]["matches"] and alias["messages"]["section"]["matches"]
+    assert not alias["matched"] and alias["traffic_matched"]
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        b"version|2",
+        b"EDGE-MSG",
+        b"seen|outbound|port2|interface GigabitEthernet2",
+        b"messages|section|ok",
+    ],
+)
+def test_reject_cross_view_injection(value):
+    with pytest.raises(ValueError):
+        replay.decode(followup().replace(value, b"unexpected", 1))

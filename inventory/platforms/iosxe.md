@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V](https://developer.cisco.com/docs/modeling-labs/cat-8000v/) for routing. Check Catalyst hardware for switching.
 
-Of 210 feature families, **170** have primary examples, **155** have strict offline cases and **72** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 210 feature families, **170** have primary examples, **155** have strict offline cases and **73** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -235,7 +235,7 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | Standard IPv4 ACLs | V | [local-readback 1148](#source-1148) · [local-readback 1188](#source-1188) | [Path](../schema/search.md#match-iosxe-standard-ipv4-acls) | [Strict 2](../../fixtures/research/iosxe.json#L269) | Numbered, named, wildcard, host, remark, sequence and ordered actions |
 | Extended IPv4 ACLs | V | [local-readback 1149](#source-1149) · [local-readback 1189](#source-1189) | [Path](../schema/search.md#match-iosxe-extended-ipv4-acls) | [Vector 4](../../fixtures/typed/iosxe.json#L3) · [Strict 3](../../fixtures/research/iosxe.json#L283) | Protocols, object groups, ranges, fragments, flags, logging and time windows |
-| IPv6 ACLs | V | [local-mismatch 1150](#source-1150) · [local-mismatch 1190](#source-1190) · [local-mismatch 1356](#source-1356) | [Path](../schema/search.md#match-iosxe-ipv6-acls) | [Vector 4](../../fixtures/typed/iosxe.json#L200) · [Strict 3](../../fixtures/research/iosxe.json#L171) | Prefix, extension headers, ND/ICMPv6, ports, fragments and direction |
+| IPv6 ACLs | V | [local-mismatch 1150](#source-1150) · [local-mismatch 1190](#source-1190) · [local-mismatch 1356](#source-1356) · [local-readback 1370](#source-1370) · [local-mismatch 1371](#source-1371) · [local-software-forwarding 1372](#source-1372) · [local-readback 1373](#source-1373) · [local-software-forwarding 1374](#source-1374) · [local-rejection 1375](#source-1375) · [local-mismatch 1376](#source-1376) | [Path](../schema/search.md#match-iosxe-ipv6-acls) | [Vector 4](../../fixtures/typed/iosxe.json#L200) · [Strict 8](../../fixtures/research/iosxe.json#L171) | Prefix, extension headers, ND/ICMPv6, ports, fragments and direction |
 | MAC ACLs | P | — | [Path](../schema/search.md#match-iosxe-mac-acls) | [Vector 2](../../fixtures/typed/iosxe.json#L4260) · [Strict 1](../../fixtures/research/iosxe.json#L605) | EtherType, VLAN, masks, port/VLAN ACLs, statistics and hardware resources |
 | ACL bindings | P | — | [Path](../schema/search.md#match-iosxe-acl-bindings) | [Vector 4](../../fixtures/typed/iosxe.json#L148) · [Strict 1](../../fixtures/research/iosxe.json#L927) | Routed, bridged, management, control plane, ingress/egress and detach order |
 | Control-plane policing | P | — | [Path](../schema/search.md#match-iosxe-control-plane-policing) | [Strict 1](../../fixtures/research/iosxe.json#L612) | Class maps, system policies, ACL match, exception rates and punt paths |
@@ -1540,3 +1540,45 @@ All four scoped reads of GigabitEthernet1 returned vrrp 1 ip 192.0.2.1. No secon
 **local-mismatch** · [Catalyst 8000V 17.18.05 focused comparison trial 1](../../fixtures/captures/iosxe/c8000v-probe/trial-1/provenance.json)
 
 The separate access-list display returned ordered LAB6 sequences 10 and 30 four times. The filtered running configuration never selected those lines. Preserve the discrepancy. No ACL binding or traffic test.
+
+### Source 1370
+
+**local-readback** · [Catalyst 8000V 17.18.05 IPv6 filters trial 1](../../fixtures/captures/iosxe/c8000v-acl6/trial-1/provenance.json)
+
+The same two ordered LAB6 entries came back in four full and four filtered configuration reads with the sequence keyword first. The incoming binding matched on GigabitEthernet1. The separate operational view put the sequence last.
+
+### Source 1371
+
+**local-mismatch** · [Catalyst 8000V 17.18.05 IPv6 filters trial 1](../../fixtures/captures/iosxe/c8000v-acl6/trial-1/provenance.json)
+
+The full read immediately after moving the list to GigabitEthernet2 did not select the outbound binding. The command was accepted. Traffic behavior is recorded separately. No line was reconstructed.
+
+### Source 1372
+
+**local-software-forwarding** · [Catalyst 8000V 17.18.05 IPv6 filters trial 1](../../fixtures/captures/iosxe/c8000v-acl6/trial-1/provenance.json)
+
+Fifteen IPv6 UDP packets arrived before attaching the list and fifteen after detaching. On each of the inbound and outbound trials, all six control packets arrived on ports 4999 and 5101. None of nine packets on ports 5000, 5050 and 5100 reached the second Ethernet link. No physical switch tested.
+
+### Source 1373
+
+**local-readback** · [Catalyst 8000V 17.18.05 IPv6 filters trial 2](../../fixtures/captures/iosxe/c8000v-acl6/trial-2/provenance.json)
+
+Full running configuration before and after traffic and separate interface queries confirmed moving LAB6 from ingress on GigabitEthernet1 to egress on GigabitEthernet2 and removing the binding. Both message queries returned the name port-unreachable for numeric ICMPv6 type 1 code 4.
+
+### Source 1374
+
+**local-software-forwarding** · [Catalyst 8000V 17.18.05 IPv6 filters trial 2](../../fixtures/captures/iosxe/c8000v-acl6/trial-2/provenance.json)
+
+The second guest repeated all 60 scored packets. All fifteen crossed before and after binding. Six passed with each binding while none on or between the tested UDP limits reached the destination. This applies only to the tested samples and virtual forwarding path.
+
+### Source 1375
+
+**local-rejection** · [Catalyst 8000V 17.18.05 IPv6 filters trial 2](../../fixtures/captures/iosxe/c8000v-acl6/trial-2/provenance.json)
+
+One unbound IPv6 UDP deny using fragments together with log-input was rejected. Both individual options and other releases require separate checks. Offline device review flags this combination.
+
+### Source 1376
+
+**local-mismatch** · [Catalyst 8000V 17.18.05 IPv6 filters trial 2](../../fixtures/captures/iosxe/c8000v-acl6/trial-2/provenance.json)
+
+The first LAB6 filtered read was empty. Only five EDGE-MSG entries were selected in the full read and ten in the filtered read. Neither included the accepted numeric type 2 without a code after the named rule. No missing statements inferred.

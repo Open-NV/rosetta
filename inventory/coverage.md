@@ -6,12 +6,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [244](../fixtures/typed/ios.json) | [462](../fixtures/research/ios.json) | 453 | 0 | 154 |
-| iosxe | [280](../fixtures/typed/iosxe.json) | [583](../fixtures/research/iosxe.json) | 560 | 0 | 172 |
+| ios | [244](../fixtures/typed/ios.json) | [467](../fixtures/research/ios.json) | 458 | 0 | 154 |
+| iosxe | [280](../fixtures/typed/iosxe.json) | [588](../fixtures/research/iosxe.json) | 565 | 0 | 172 |
 | iosxe_sdwan | [271](../fixtures/typed/iosxe_sdwan.json) | [264](../fixtures/research/iosxe_sdwan.json) | 254 | 0 | 97 |
-| nxos | [236](../fixtures/typed/nxos.json) | [438](../fixtures/research/nxos.json) | 411 | 0 | 148 |
-| iosxr | [185](../fixtures/typed/iosxr.json) | [515](../fixtures/research/iosxr.json) | 440 | 52 | 140 |
-| eos | [213](../fixtures/typed/eos.json) | [537](../fixtures/research/eos.json) | 516 | 0 | 163 |
+| nxos | [236](../fixtures/typed/nxos.json) | [441](../fixtures/research/nxos.json) | 414 | 0 | 148 |
+| iosxr | [185](../fixtures/typed/iosxr.json) | [517](../fixtures/research/iosxr.json) | 442 | 52 | 140 |
+| eos | [213](../fixtures/typed/eos.json) | [539](../fixtures/research/eos.json) | 518 | 0 | 163 |
 | sonic | [135](../fixtures/typed/sonic.json) | [555](../fixtures/research/sonic.json) | 552 | 0 | 182 |
 | vyos | [258](../fixtures/typed/vyos.json) | [584](../fixtures/research/vyos.json) | 573 | 0 | 174 |
 
@@ -481,6 +481,11 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-stack-members-access-boundary | stack-members | Typed | [Source](https://www.cisco.com/c/dam/en/us/td/docs/solutions/Enterprise/Borderless_Networks/Smart_Business_Architecture/February2012/SBA_Mid_BN_FoundationConfigurationFilesGuide-February2012.pdf#page=35) |
 | ios-stack-members-mixed-downlinks | stack-members | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_4_e/command/reference/CR_3750X/cli3.html) |
 | ios-stack-members-sso | stack-members | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_4_e/command/reference/CR_3750X/cli3.html) |
+| ios-acl-ipv6-icmp6-path-signals | acl-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-m1.html) |
+| ios-acl-ipv6-icmp6-neighbors | acl-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-m1.html) |
+| ios-acl-ipv6-icmp6-numeric | acl-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-d2.html) |
+| ios-acl-ipv6-icmp6-messages | acl-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-d2.html) |
+| ios-acl-ipv6-fragment-range | acl-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-d2.html) |
 
 ## iosxe
 
@@ -1069,6 +1074,11 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-stack-members-access-boundary | stack-members | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/system_management_commands.html) |
 | iosxe-stack-members-mixed-downlinks | stack-members | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/stack_manager_and_high_availability_commands.html) |
 | iosxe-stack-members-sso | stack-members | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/stack_manager_and_high_availability_commands.html) |
+| iosxe-acl-ipv6-icmp6-path-signals | acl-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-m1.html) |
+| iosxe-acl-ipv6-icmp6-neighbors | acl-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-m1.html) |
+| iosxe-acl-ipv6-icmp6-numeric | acl-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-d2.html) |
+| iosxe-acl-ipv6-icmp6-messages | acl-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-d2.html) |
+| iosxe-acl-ipv6-fragment-range | acl-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-d2.html) |
 
 ## iosxe_sdwan
 
@@ -1781,6 +1791,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-static-source-binding-static-inspection-guard | static-source-binding | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dai.html) |
 | nxos-ip-source-guard-trunk-bypass | ip-source-guard | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-ipsg.html) |
 | nxos-ip-source-guard-trunk-bypass-range | ip-source-guard | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-ipsg.html) |
+| nxos-acl-ipv6-icmp6-numeric | acl-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/7-x/command_references/configuration_commands/b_N9K_Config_Commands_703i4x/b_N9K_Config_Commands_703i4x_chapter_01110.html) |
+| nxos-acl-ipv6-icmp6-neighbors | acl-ipv6 | Typed | [Source](https://developer.cisco.com/docs/nx-api-cli-reference-for-the-cisco-nexus-9000-series-platform/access-list-commands/) |
+| nxos-acl-ipv6-fragment-range | acl-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/7-x/command_references/configuration_commands/b_N9K_Config_Commands_703i4x/b_N9K_Config_Commands_703i4x_chapter_01110.html) |
 
 ## iosxr
 
@@ -2301,6 +2314,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-ncs6k-l2-ac-double | interfaces-vlan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ncs6000/software/ncs6k-r7-0/interfaces/configuration/guide/b-interfaces-hardware-component-cg-ncs6000-70x.pdf#page=128) |
 | iosxr-ncs6k-l2-ac-any | interfaces-vlan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ncs6000/software/ncs6k-r7-0/interfaces/configuration/guide/b-interfaces-hardware-component-cg-ncs6000-70x.pdf#page=128) |
 | iosxr-ncs6k-l2-ac-double-boundary | interfaces-vlan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ncs6000/software/ncs6k-r7-0/interfaces/configuration/guide/b-interfaces-hardware-component-cg-ncs6000-70x.pdf#page=128) |
+| iosxr-acl-ipv6-icmp6-numeric | acl-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/ip-addresses/command/reference/b-ip-addresses-cr-asr9000/b-ipaddr-cr-asr9k_chapter_01.html) |
+| iosxr-acl-ipv6-fragment-range | acl-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/ip-addresses/command/reference/b-ip-addresses-cr-asr9000/b-ipaddr-cr-asr9k_chapter_01.html) |
 
 ## eos
 
@@ -2843,6 +2858,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-dhcp-snooping-bridging-sparse | dhcp-snooping-bridging | Typed | [Source](https://www.arista.com/en/um-eos/eos-ipv4) |
 | eos-dhcp-snooping-bridging-bound | dhcp-snooping-bridging | Typed | [Source](https://www.arista.com/en/um-eos/eos-ipv4) |
 | eos-dhcp-snooping-bridging-inspection | dhcp-snooping-bridging | Typed | [Source](https://www.arista.com/en/um-eos/eos-ipv4) |
+| eos-acl-ipv6-icmp6-neighbors | acl-ipv6 | Typed | [Source](https://www.arista.com/en/support/advisories-notices/security-advisory/1356-security-advisory-22?format=pdf&tmpl=component#page=3) |
+| eos-acl-ipv6-icmp6-host | acl-ipv6 | Typed | [Source](https://www.arista.com/en/support/advisories-notices/security-advisory/1356-security-advisory-22?format=pdf&tmpl=component#page=3) |
 
 ## sonic
 

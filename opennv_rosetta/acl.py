@@ -73,6 +73,40 @@ NX_IPV6_MESSAGES = frozenset(
 )
 
 
+# The cEOS 4.35.8M trials preserve an explicitly supplied code on type 2
+# but rewrite 1 4 as port-unreachable. None denotes an omitted code.
+EOS_IPV6_MESSAGES = {
+    "packet-too-big": (2, None),
+    "echo-request": (128, None),
+    "echo-reply": (129, None),
+    "router-solicitation": (133, None),
+    "router-advertisement": (134, None),
+    "neighbor-solicitation": (135, None),
+    "neighbor-advertisement": (136, None),
+    "port-unreachable": (1, 4),
+}
+
+
+def compare_ipv6_messages(groups):
+    """Normalize observed aliases only in the private comparison copy."""
+    verified = {
+        "eos": ("icmpv6", EOS_IPV6_MESSAGES),
+        "iosxe": ("icmp", {"port-unreachable": (1, 4)}),
+    }
+    for group in groups:
+        if group["family"] != "ipv6" or group["platform"] not in verified:
+            continue
+        proto, names = verified[group["platform"]]
+        for entry in group["access-entry"]:
+            name = entry.get("icmp-type")
+            if entry.get("protocol") == proto and name in names:
+                number, code = names[name]
+                del entry["icmp-type"]
+                entry["icmp-type-number"] = number
+                if code is not None:
+                    entry["icmp-code"] = code
+
+
 def pop(words):
     if not words:
         raise ConfigError("Incomplete access list entry")
@@ -174,9 +208,13 @@ def ace(platform, group, line):
     if words and (eos6 or (proto == "icmp" and (ios6 or xr6 or nx6))):
         if words[0].isdigit():
             entry["icmp-type-number"] = decimal(pop(words), 255)
-            if not eos6 and words and words[0].isdigit():
+            if words and words[0].isdigit():
                 entry["icmp-code"] = decimal(pop(words), 255)
-        elif (ios6 and words[0] in IOS_IPV6_MESSAGES) or (nx6 and words[0] in NX_IPV6_MESSAGES):
+        elif (
+            (ios6 and words[0] in IOS_IPV6_MESSAGES)
+            or (nx6 and words[0] in NX_IPV6_MESSAGES)
+            or (eos6 and words[0] in EOS_IPV6_MESSAGES)
+        ):
             entry["icmp-type"] = pop(words)
     while words:
         flag = pop(words)

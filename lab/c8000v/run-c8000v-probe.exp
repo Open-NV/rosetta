@@ -110,7 +110,7 @@ proc probe_read {out rows phase} {
     set acl {}
     foreach addr {2001:DB8::80 2001:db8::80} {
         foreach {seq rule} [list 10 "deny udp any host $addr range 5000 5100" 30 "permit ipv6 any any"] {
-            lappend acl " $rule sequence $seq" " $seq $rule" " $rule"
+            lappend acl " $rule sequence $seq" " sequence $seq $rule" " $seq $rule" " $rule"
         }
     }
     probe_query $out $phase acl {show running-config | section ^ipv6 access-list LAB6} \

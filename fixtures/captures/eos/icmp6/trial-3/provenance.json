@@ -1,0 +1,28 @@
+{
+  "platform": "eos",
+  "image": "cEOSarm-lab-4.35.8M",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "local_image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "runner_revision": "8a34e7123ab820f93412d73db8795103cc1a7d84",
+  "runner_sha256": {
+    "lab/eos/run.sh": "e2863befd24bbcf48a48e01da7d5bb22b19f8e12ca80206bbffe434c4e492534",
+    "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+    "lab/eos/campaign/run.py": "318d7be6008482bde718d105c4a8cbab09d28cd06cf412e6229673c1b2436329",
+    "lab/eos/campaign/icmp6-v1.json": "d268e116c119c9dc569d02fdc4f758e1208178be8a98507e1f9a7e8713d8739b"
+  },
+  "artifact_sha256": {
+    "observations.json": "5c718c914da919f1d6370d3eea2e4fdaa4941e35b51f4ad5782d7b6344a8aa53"
+  },
+  "started_utc": "2026-12-30T17:42:58Z",
+  "finished_utc": "2026-12-30T17:44:06Z",
+  "exit_status": 0,
+  "case_set": "eos-icmp6-v3",
+  "container": {
+    "network": "none",
+    "cpus": 1,
+    "memory_gib": 3
+  },
+  "removed": true,
+  "scope": "Independent guest with six unbound IPv6 ACLs. Same input in all three runs. Checks use scoped expected statements only. No traffic, no interface binding and no hardware enforcement claim.",
+  "comparison": "Full neighbor message names matched. Verify rule order and every selected type and code offline."
+}

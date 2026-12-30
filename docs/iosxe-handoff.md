@@ -20,7 +20,7 @@ Rows reference the [typed examples](../fixtures/typed/iosxe.json) and [documenta
 | `ssh`, `discovery` | `ssh-version`, `discovery-global` | Version and discovery toggles only. No user, key or line configuration. |
 | `routing4`, `routing6`, `icmp` | `routing4-1`, `routing6-1`, `icmp-general` | Check explicit routing commands and ICMP rate limiting. Defaults may be suppressed on readback. |
 | `archive-path`, `archive-count` | `iosxe-archive-bootflash-periodic` | Leave out the periodic timer and never initiate an archive or restore. |
-| `std4`, `ext4`, `ext6` | `iosxe-acl-standard-sequenced-wildcard`, `acl4-transport-1`, `acl6-transport-1` | Keep one standard permit, resequenced to 10, and two independent UDP denies. ACL enforcement remains untested. |
+| `std4`, `ext4`, `ext6` | `iosxe-acl-standard-sequenced-wildcard`, `acl4-transport-1`, `acl6-transport-1` | Keep one standard permit, resequenced to 10, and two independent UDP denies. This original run did not test enforcement. See the [later traffic test](#ipv6-filtering-on-two-ethernet-ports). |
 | `pbr-acl`, `pbr-match`, `pbr-next`, `pbr-binding` | `pbr-ipv4-direct`, `pbr-binding-ipv4` | Add the PARTNERS selector, match it in RELAY, select a next hop and attach the policy on GigabitEthernet1. |
 | `loopback`, `port4`, `port6` | `iosxe-autonomous-dmvpn-mgre-spoke`, `address-24`, `address-64` | Use a separate /32 for Loopback0 and documentation addresses on the Ethernet port. |
 | `multicast`, `rp`, `pim`, `igmp-version`, `igmp-interval` | `pim-static-rp-10`, `iosxe-pim-rp`, `iosxe-igmp-version` | A global RP and interface-scoped PIM sparse mode and IGMPv3 on GigabitEthernet1. |
@@ -107,7 +107,7 @@ The [commands](../lab/c8000v/probe.psv) ran in one disposable Catalyst 8000V 17.
 | VRRP | All four interface reads contained group 1 and virtual address 192.0.2.1. | No election or failover test. |
 | Management VRF | GigabitEthernet2 returned the Mgmt-vrf binding and 198.51.100.10/24 in both stages. | This is an ordinary virtual Ethernet port. Dedicated management hardware and reachability need separate checks. |
 | Console | IOS XE shortened `line console 0` to `line con 0`. Only one read showed 15 minutes 30 seconds. Both final reads showed 5 minutes 30 seconds. Rosetta now reads either header on standalone IOS XE. | No remote terminal or timer expiry test. |
-| IPv6 access list | The [access-list display](../fixtures/captures/iosxe/c8000v-probe/trial-1/acl-display.txt) returned the two rules in order on all four checks. The filtered running configuration never returned a matching pair. | Keep the running configuration discrepancy open. Neither interface attachment nor traffic filtering was tested. |
+| IPv6 access list | The [access-list display](../fixtures/captures/iosxe/c8000v-probe/trial-1/acl-display.txt) returned the two rules in order on all four checks. The filtered running configuration never returned a matching pair. | The [two-port follow-up](#ipv6-filtering-on-two-ethernet-ports) identified a different sequence spelling and tested both attachments. |
 
 Read the [initial selections](../fixtures/captures/iosxe/c8000v-probe/trial-1/apply.cfg) and [later selections](../fixtures/captures/iosxe/c8000v-probe/trial-1/change.cfg) as fragments. Each retains ordinary configuration lines seen twice in its own stage. The [complete set of selected observations](../fixtures/captures/iosxe/c8000v-probe/trial-1/projection.txt) keeps each query separate. An `ok` query reached the expected prompt without a detected error. It can still be missing lines.
 
@@ -118,3 +118,86 @@ Run the [offline comparison](../tests/opennv/test_c8000v_probe_observations.py) 
 ```sh
 python -m pytest -q tests/opennv/test_c8000v_probe_observations.py
 ```
+
+## IPv6 filtering on two Ethernet ports
+
+On two separate Catalyst 8000V guests running autonomous IOS XE 17.18.05,
+the router forwarded every control packet and blocked every packet in the
+tested range while the filter was attached. Removing the filter restored
+forwarding. The [first guest](../fixtures/captures/iosxe/c8000v-acl6/trial-1/provenance.json)
+and [second guest](../fixtures/captures/iosxe/c8000v-acl6/trial-2/provenance.json)
+produced the same counts.
+
+The [commands](../lab/c8000v/acl6.psv) deny UDP to one destination host
+on ports 5000 through 5100 and permit the rest of IPv6. The test sends
+three packets to each of five ports per stage. Each cell below gives the
+number received by the second endpoint in **one** run.
+
+| State | 4999 | 5000 | 5050 | 5100 | 5101 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| No binding | 3 | 3 | 3 | 3 | 3 |
+| Inbound on GigabitEthernet1 | 3 | 0 | 0 | 0 | 3 |
+| Outbound on GigabitEthernet2 | 3 | 0 | 0 | 0 | 3 |
+| Binding removed | 3 | 3 | 3 | 3 | 3 |
+
+The [two endpoints](../lab/c8000v/acl6_peer.py) use private Ethernet links
+inside the disconnected container. They check the addresses, UDP ports,
+checksum, per-stage marker and the drop in hop limit from 64 to 63.
+Readiness probes are excluded. Each trial scores 60 packets. Both
+positive controls must work in each stage, and duplicates fail the check.
+This covers one direction of traffic, two ways of attaching the same list,
+and three ports within its range. Physical forwarding, other destinations,
+fragmented traffic and persistence through a reboot remain untested.
+
+### Why the earlier check missed the rules
+
+The router accepted a trailing sequence number and placed it first in the
+[running configuration](../fixtures/captures/iosxe/c8000v-acl6/trial-2/policy.cfg).
+The operational display kept it last. The earlier reader only looked for
+a trailing keyword, a bare leading number or an unnumbered rule. The reader
+now recognizes the leading keyword too. The earlier captures remain unchanged.
+
+The first guest's full configuration selection missed the outbound binding.
+On the second guest, all eight full reads and the separate port checks
+confirmed both the [incoming](../fixtures/captures/iosxe/c8000v-acl6/trial-2/inbound.cfg)
+and [outgoing](../fixtures/captures/iosxe/c8000v-acl6/trial-2/outbound.cfg)
+settings and their removal. One early filtered read was empty. A missing
+line in a single selection cannot prove that a setting was removed.
+
+### Separate message and fragment checks
+
+The [additional rules](../fixtures/captures/iosxe/c8000v-acl6/trial-2/messages-input.cfg)
+were never attached. The guest rejected sequence 60, which combines a UDP
+fragment match with input logging. The test does not isolate which part
+caused the rejection. Both [the full selection](../fixtures/captures/iosxe/c8000v-acl6/trial-2/messages-full.cfg)
+and [the section selection](../fixtures/captures/iosxe/c8000v-acl6/trial-2/messages-section.cfg)
+returned `port-unreachable` for ICMPv6 type 1 code 4 and preserved an
+explicit zero code for type 2. The two selections contained five and ten
+entries respectively. Neither selected sequence 20, a type-only rule
+following the named packet-too-big entry. No deduplication or default
+behavior is inferred. These discrepancies keep the whole trial partial.
+
+### Replay
+
+The [saved tests](../tests/opennv/test_c8000v_acl6_observations.py)
+recheck the counts, scope and partial results without an OS boot.
+
+```sh
+python -m pytest -q tests/opennv/test_c8000v_acl6_observations.py tests/opennv/test_c8000v_replay_acl6.py
+```
+
+For a fresh live run, use a new private cache directory and the
+[verified lab image](../lab/c8000v/README.md). Start only with the
+other network labs stopped.
+
+```sh
+export ROSETTA_CACHE_DIR="$(mktemp -d)"
+bash lab/c8000v/run.sh build
+bash lab/c8000v/run.sh acl6
+python -m lab.c8000v.replay_acl6 "$ROSETTA_CACHE_DIR/captures/c8000v-acl6.psv"
+```
+
+The runner's exit code confirms collection. The replay returns 0 for a
+complete match, 1 for a valid partial or mismatched trial and 2 for an
+invalid record. Both saved trials return 1. Keep the traffic result
+separate from the text comparisons.

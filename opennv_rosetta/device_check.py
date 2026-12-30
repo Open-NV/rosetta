@@ -6,6 +6,7 @@ import json
 from dataclasses import dataclass
 
 from . import (
+    acl,
     bgp_paths,
     cisco_licensing,
     control_plane_rates,
@@ -147,6 +148,12 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         intent = normalized(candidate)
         if normalized(parse(profile, rendered, mirror_platform=mirror_platform)) != intent:
             return InputCheck(count, False, ("projection-mismatch",), ()), None
+        if profile in {"eos", "iosxe"}:
+            # Compare known numeric/name rewrites only after verifying that
+            # the original spelling survives an independent round trip.
+            acl.compare_ipv6_messages(
+                intent[ROOT].get("access-lists", {}).get("cli-acl", {}).values()
+            )
         if profile == "sonic":
             # A CONFIG_DB object has no member ordering contract. Compare the
             # validated canonical renderings, retaining array order and types.
@@ -157,6 +164,18 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         return InputCheck(count, False, ("invalid-or-unsupported-configuration",), ()), None
 
     device = candidate[ROOT]
+    if profile == "iosxe" and any(
+        ace.get("action") == "deny"
+        and ace.get("protocol") == "udp"
+        and ace.get("fragments")
+        and ace.get("log-input")
+        for group in device.get("access-lists", {}).get("cli-acl", [])
+        if group["family"] == "ipv6"
+        for ace in group["access-entry"]
+    ):
+        # The 17.18.05 guest rejected the combined command. Keep the
+        # documented syntax parseable for target-specific review.
+        issues.add("iosxe-ipv6-udp-fragments-log-input-c8000v-review-required")
     if profile == "nxos" and "qos" in device:
         qos = device["qos"]
         types = (

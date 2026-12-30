@@ -1,0 +1,155 @@
+{
+  "platform": "iosxe",
+  "release": "17.18.5",
+  "image": "c8000v-universalk9_8G_serial.17.18.05.qcow2",
+  "image_sha512": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "source": "https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5",
+  "resources": {
+    "cpus": 1,
+    "container_memory_gib": 6,
+    "network": "none",
+    "host_mounts": false
+  },
+  "emulator": "QEMU TCG snapshot with two loopback-only Ethernet links inside one container",
+  "candidate": "lab/c8000v/acl6.psv",
+  "runner_revision": "88da527dbb10844750c7147ad1b5d947dafb34c3",
+  "runner_sha256": {
+    "lab/c8000v/Dockerfile": "97555532226a79f7495688eb6424b9092c945d6ed898d4f036439fd41bc08649",
+    "lab/c8000v/run.sh": "d777e2fb168925c00da9e39dd75ce8e5447fffbaef86a2c4b73528321c6ce4b7",
+    "lab/c8000v/run-container.sh": "e5cd7cdb6cb95efb5a40f69732f0f2a08b8c48e73d7e858bfcfcdb7b2798f644",
+    "lab/c8000v/run-c8000v.exp": "0d62c6025a3fa7ad8a81c5ab4daf450814d2b7042a1b976b118c2abfa3fac2d2",
+    "lab/c8000v/run-c8000v-full-readback.exp": "888cad6570635f1a6e673f390fb298da81f7f6b2bb55e538a65307613ee3b54a",
+    "lab/c8000v/run-c8000v-eogre.exp": "db0b150bb067b627289a9920b441265f240ebf02f6e376ef1a2beee6ed15b36b",
+    "lab/c8000v/run-c8000v-handoff.exp": "cd263d92276057ecca2f168a61513b087a24724c5b8e9ff6fe3d3c751e3de63a",
+    "lab/c8000v/run-c8000v-probe.exp": "637be65c5387093ed6fe28c6dca786f8f0c9fea53fc4bd65119eeacd5167d36d",
+    "lab/c8000v/run-c8000v-acl6.exp": "74873c7b9643d522ebddda3f204c0b205273f03907ef5e261800ccb959402b94",
+    "lab/c8000v/acl6.psv": "0a9b2f239cc28c328af4d0a4483e2de87404a382816c6ffafe60131cbd4e6dc8",
+    "lab/c8000v/acl6_peer.py": "53014de97d0d6eeb42dffc70b3d400af7f51ce70d6fa30a6cb2041a50bee4b2b",
+    "lab/c8000v/acl6-messages.psv": "85d047a80346483034eab9b002052da6c619dc399a857a72207310f87ab1630b"
+  },
+  "started_utc": "2026-12-30T17:45:03Z",
+  "finished_utc": "2026-12-30T18:07:21Z",
+  "exit_code": 0,
+  "owned_container_removed": true,
+  "artifact_sha256": {
+    "projection.txt": "fe4a420a444547a516b39f34f2ee787a5c4fc1f596d06cf5aa97e90857eaefc9",
+    "policy.cfg": "8d5d9197a32230112dc8f959a8e6b9da597b791616897222c7b697752f1092d4",
+    "inbound.cfg": "90b412bfcc5ab89cacf33f414f05ef745170a5a2a8405fd9f3d189fc2900d202",
+    "outbound.cfg": "a0e2942e14bc426b1181b94882b7d016c502cdd717992ddcfed8b174d5e7bb4f",
+    "messages-full.cfg": "8b228b19f77f65851207968a690a0bb4161f4fce57c985eb2598593a1854fb58",
+    "messages-section.cfg": "4a076a04aec578272998ad3e6abf0de50433d9870a8ef5fdbe1a18578d0fa19a",
+    "messages-input.cfg": "5fd2c980ec468d9de23583af1aa0149b767da50a9652e45073dbcfef796771b7"
+  },
+  "configuration_views": {
+    "unbound": {
+      "full": true,
+      "section": false,
+      "display": true,
+      "late": true
+    },
+    "inbound": {
+      "full": true,
+      "section": true,
+      "display": true,
+      "late": true
+    },
+    "outbound": {
+      "full": true,
+      "section": true,
+      "display": true,
+      "late": true
+    },
+    "restored": {
+      "full": true,
+      "section": true,
+      "display": true,
+      "late": true
+    }
+  },
+  "ports": {
+    "unbound": {
+      "1": true,
+      "2": true
+    },
+    "inbound": {
+      "1": true,
+      "2": true
+    },
+    "outbound": {
+      "1": true,
+      "2": true
+    },
+    "restored": {
+      "1": true,
+      "2": true
+    }
+  },
+  "traffic": {
+    "unbound": {
+      "status": "matched",
+      "ready": true,
+      "received": {
+        "4999": 3,
+        "5000": 3,
+        "5050": 3,
+        "5100": 3,
+        "5101": 3
+      },
+      "duplicates": false
+    },
+    "inbound": {
+      "status": "matched",
+      "ready": true,
+      "received": {
+        "4999": 3,
+        "5000": 0,
+        "5050": 0,
+        "5100": 0,
+        "5101": 3
+      },
+      "duplicates": false
+    },
+    "outbound": {
+      "status": "matched",
+      "ready": true,
+      "received": {
+        "4999": 3,
+        "5000": 0,
+        "5050": 0,
+        "5100": 0,
+        "5101": 3
+      },
+      "duplicates": false
+    },
+    "restored": {
+      "status": "matched",
+      "ready": true,
+      "received": {
+        "4999": 3,
+        "5000": 3,
+        "5050": 3,
+        "5100": 3,
+        "5101": 3
+      },
+      "duplicates": false
+    }
+  },
+  "message_commands": {
+    "large": "accepted",
+    "type": "accepted",
+    "zero": "accepted",
+    "closed": "accepted",
+    "input": "accepted",
+    "pieces": "rejected",
+    "ns": "accepted",
+    "na": "accepted",
+    "advertise": "accepted",
+    "solicit": "accepted",
+    "request": "accepted",
+    "drop": "accepted"
+  },
+  "all_checks_matched": false,
+  "hardware_tested": false,
+  "startup_persistence_tested": false,
+  "scope": "All eight full LAB6 reads and both port sections at each stage agreed. The initial filtered LAB6 read was empty. Both traffic controls and the two bindings matched. EDGE-MSG was unbound. The combined UDP fragments and log-input command was rejected. Only five message entries were selected from the full read and ten from the section. Neither selected sequence 20. Keep each partial view separate."
+}

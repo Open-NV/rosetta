@@ -234,7 +234,7 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | Standard IPv4 ACLs | V | [local-readback 923](#source-923) | — | [Strict 2](../../fixtures/research/eos.json#L276) | Numbered, named, wildcard, host, remark, sequence and ordered actions |
 | Extended IPv4 ACLs | V | [local-readback 216](#source-216) · [local-readback 302](#source-302) · [local-readback 419](#source-419) · [local-readback 624](#source-624) | — | [Vector 4](../../fixtures/typed/eos.json#L3) · [Strict 3](../../fixtures/research/eos.json#L66) | Protocols, object groups, ranges, fragments, flags, logging and time windows |
-| IPv6 ACLs | V | [local-readback 216](#source-216) · [local-readback 302](#source-302) | — | [Vector 4](../../fixtures/typed/eos.json#L200) · [Strict 3](../../fixtures/research/eos.json#L150) | Prefix, extension headers, ND/ICMPv6, ports, fragments and direction |
+| IPv6 ACLs | V | [local-readback 216](#source-216) · [local-readback 302](#source-302) · [local-mismatch 1367](#source-1367) · [local-mismatch 1368](#source-1368) · [local-readback 1369](#source-1369) | — | [Vector 4](../../fixtures/typed/eos.json#L200) · [Strict 5](../../fixtures/research/eos.json#L150) | Prefix, extension headers, ND/ICMPv6, ports, fragments and direction |
 | MAC ACLs | P | [local-readback 526](#source-526) | — | [Vector 2](../../fixtures/typed/eos.json#L3930) · [Strict 1](../../fixtures/research/eos.json#L563) | EtherType, VLAN, masks, port/VLAN ACLs, statistics and hardware resources |
 | ACL bindings | P | [local-rejection 215](#source-215) · [local-rejection 217](#source-217) · [local-rejection 303](#source-303) · [local-rejection 308](#source-308) · [local-readback 311](#source-311) · [local-rejection 312](#source-312) · [local-readback 526](#source-526) · [local-readback 624](#source-624) | [Path](../schema/search.md#match-eos-acl-bindings) | [Vector 4](../../fixtures/typed/eos.json#L148) · [Inspect 1](../../fixtures/research/eos.json#L570) | Routed, bridged, management, control plane, ingress/egress and detach order |
 | Control-plane policing | P | [local-incomplete 851](#source-851) · [local-incomplete 852](#source-852) · [local-incomplete 853](#source-853) · [local-incomplete 854](#source-854) · [local-rejection 855](#source-855) | — | [Vector 1](../../fixtures/typed/eos.json#L4222) · [Strict 6](../../fixtures/research/eos.json#L2131) · [Inspect 1](../../fixtures/research/eos.json#L577) | Class maps, system policies, ACL match, exception rates and punt paths |
@@ -2235,3 +2235,21 @@ Guard was unavailable on the trunk. The global and interface VLAN exemption comm
 **local-readback** · [cEOSarm-lab 4.35.8M source guard trial 6](../../fixtures/captures/eos/source-guard/trial-6/observations.json)
 
 After the combined range returned invalid input, one static binding per VLAN succeeded. The last two reads contained all three VLANs in order 231, 239, 232. No enforcement claim.
+
+### Source 1367
+
+**local-mismatch** · [cEOSarm-lab 4.35.8M ICMPv6 trial 1](../../fixtures/captures/eos/icmp6/trial-1/observations.json)
+
+The six unbound lists were accepted. Exact numeric text was absent for three lists. The UDP range and explicit router control and packet-too-big names matched. No binding or traffic test.
+
+### Source 1368
+
+**local-mismatch** · [cEOSarm-lab 4.35.8M ICMPv6 trial 2](../../fixtures/captures/eos/icmp6/trial-2/observations.json)
+
+Using the same commands, five lists matched. Two abbreviated neighbor message names were missing from the selected output. The router solicitation and advertisement names matched.
+
+### Source 1369
+
+**local-readback** · [cEOSarm-lab 4.35.8M ICMPv6 trial 3](../../fixtures/captures/eos/icmp6/trial-3/observations.json)
+
+All six selected lists matched in order. Eight numeric selectors returned named messages, including neighbor-solicitation and neighbor-advertisement. Explicit type 2 code 0 remained numeric. Unbound, no hardware or traffic test.

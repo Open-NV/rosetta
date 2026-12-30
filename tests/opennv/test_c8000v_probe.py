@@ -58,7 +58,11 @@ while True:
             print(" exec-timeout 5 30" if changed else " exec-timeout 15 30")
         elif "access-list LAB6" in command and applied:
             print("IPv6 access list LAB6" if command.startswith("show ipv6") else "ipv6 access-list LAB6")
-            print(" deny udp any host 2001:DB8::80 range 5000 5100")
+            if scenario == "leading":
+                print(" sequence 10 deny udp any host 2001:DB8::80 range 5000 5100")
+                print(" sequence 30 permit ipv6 any any")
+            else:
+                print(" deny udp any host 2001:DB8::80 range 5000 5100")
             if scenario == "bad":
                 print("% Invalid input")
             if scenario == "banner":
@@ -89,7 +93,7 @@ def test_plan_pinned():
     assert f"{digest}  /lab/probe.psv" in (LAB / "run-container.sh").read_text()
 
 
-@pytest.mark.parametrize("scenario", ["normal", "bad", "banner", "duplicate", "reject"])
+@pytest.mark.parametrize("scenario", ["normal", "bad", "banner", "duplicate", "reject", "leading"])
 def test_probe(tmp_path, scenario):
     mock = tmp_path / "qemu-system-x86_64"
     mock.write_text(CONSOLE)
@@ -121,6 +125,12 @@ def test_probe(tmp_path, scenario):
     if scenario in {"bad", "banner"}:
         assert "read|apply-1|acl|invalid" in snapshot
         assert "seen|apply-1|acl|" not in snapshot
+    elif scenario == "leading":
+        assert (
+            "seen|apply-1|acl|ipv6 access-list LAB6| sequence 10 deny udp any host 2001:DB8::80 range 5000 5100"
+            in snapshot
+        )
+        assert "seen|apply-1|acl|ipv6 access-list LAB6| sequence 30 permit ipv6 any any" in snapshot
     else:
         assert (
             "seen|apply-1|acl|ipv6 access-list LAB6| deny udp any host 2001:DB8::80 range 5000 5100"
