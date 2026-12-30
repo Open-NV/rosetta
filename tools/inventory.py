@@ -113,6 +113,7 @@ def generate():
         from .operations import index as operation_index
         from .profile_report import profiles
         from .qualification import build as qualification
+        from .readme_features import readme_tables
     else:
         from evidence import hardware_plan, matrix
         from feature_paths import guide, references
@@ -120,6 +121,7 @@ def generate():
         from operations import index as operation_index
         from profile_report import profiles
         from qualification import build as qualification
+        from readme_features import readme_tables
 
     rows = read_features()
     csv_data = matrix(rows)
@@ -129,6 +131,8 @@ def generate():
     hints = references({row["feature"]: row for row in rows}, PLATFORMS)
     gaps, summary_md = qualification(csv_data, ops, hints)
     yield INV / "gaps.csv", gaps
+    readme = BASE / "README.md"
+    yield readme, readme_tables(readme.read_text(), gaps)
     yield INV / "unresolved-references.csv", unresolved_examples()
     yield INV / "qualification.md", summary_md
     yield INV / "schema/search.md", guide(rows, PLATFORMS)
