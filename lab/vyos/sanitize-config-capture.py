@@ -52,6 +52,21 @@ PHASES: dict[str, dict[str, Any]] = {
         "count": 6,
         "strict_prefixes": ("set protocols bgp ",),
     },
+    "staticpaths": {
+        "candidate": "staticpaths.set",
+        "sha256": "ebf8ce624fa89ce2f04dbd239ba9af1d9b1433e8a3b39df43634ff29e036c754",
+        "raw": "staticpaths.raw.txt",
+        "fixture": None,
+        "start": "ROSETTA_STATICPATHS_READBACK_START",
+        "end": "ROSETTA_STATICPATHS_READBACK_END",
+        "count": 31,
+        "strict_prefixes": (
+            "set interfaces ethernet ",
+            "set protocols bfd ",
+            "set protocols static ",
+            "set vrf ",
+        ),
+    },
     "largecomm": {
         "candidate": "largecomm.set",
         "raw": "largecomm.raw.txt",
@@ -688,6 +703,7 @@ def main() -> int:
     boot_defaults = set()
     if phase in {
         "aflimits",
+        "staticpaths",
         "largecomm",
         "segment",
         "igp",
@@ -750,6 +766,15 @@ def main() -> int:
                     return 1
                 boot_defaults.add(tokens)
                 continue
+            if phase == "staticpaths" and (
+                tokens[:2] == ("set", "vrf")
+                or tokens[:3] in {("set", "protocols", "static"), ("set", "protocols", "bfd")}
+                or tokens[:3] == ("set", "interfaces", "ethernet")
+                and tokens != ("set", "interfaces", "ethernet", "eth0")
+                and tokens[3:5] != ("eth0", "hw-id")
+            ):
+                print("Unexpected initial routing or interface setting.", file=sys.stderr)
+                return 1
             scoped_prefix = {
                 "updates": ("set", "system", "update-check"),
                 "restauth": ("set", "service", "https"),
@@ -784,6 +809,7 @@ def main() -> int:
             if (
                 phase
                 in {
+                    "staticpaths",
                     "segment",
                     "access",
                     "pbr",
@@ -853,6 +879,7 @@ def main() -> int:
     populated = (
         phase
         in {
+            "staticpaths",
             "segment",
             "pbr",
             "fabric",
@@ -866,7 +893,7 @@ def main() -> int:
         and required_readback <= observed.keys()
         and observed.keys() <= allowed.keys()
         and sum(tokens[:5] == (*bare_eth0, "address") for tokens in observed)
-        == (2 if phase in {"pbr", "mgmt", "bgppolicy", "transit"} else 1)
+        == (2 if phase in {"pbr", "mgmt", "bgppolicy", "transit", "staticpaths"} else 1)
     )
     if phase == "ipoe":
         # A populated MAC entry may appear only as its child statements.
@@ -973,6 +1000,7 @@ def main() -> int:
             else ["eth0"]
             if phase
             in {
+                "staticpaths",
                 "segment",
                 "pbr",
                 "fabric",
@@ -1005,6 +1033,15 @@ def main() -> int:
         ],
         "raw_transcript_removed_after_sanitization": True,
     }
+    if phase == "staticpaths":
+        provenance.update(
+            {
+                "readback_scope": "Dual-stack Ethernet, static paths, BFD profile and GREEN table. Scoped lines in candidate order.",
+                "bare_ethernet_parent_replaced_by_addresses": populated,
+                "forwarding_asserted": False,
+                "bfd_session_state_asserted": False,
+            }
+        )
     if phase in EDGE_PHASES and phase not in {"rings", "offload"}:
         provenance.update(
             {

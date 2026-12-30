@@ -80,10 +80,12 @@ from . import (
     vyos_bonding,
     vyos_bridge,
     vyos_files,
+    vyos_interface_route,
     vyos_l2_tunnel,
     vyos_mac_learning,
     vyos_macsec,
     vyos_qinq,
+    vyos_static,
     xr_bundle,
     xr_gateway,
     xr_services,
@@ -696,18 +698,12 @@ def _vyos(system, interfaces, vlans, routing):
     lines.extend(ospf.settings("vyos", routing.get("ospfv2-process", [])))
     lines.extend(isis.settings("vyos", routing.get("isis-process", [])))
     lines.extend(ospfv3.settings("vyos", routing.get("ospfv3-process", [])))
-    for route in routing.get("vrf-static-route", []):
-        if route["next-hop"] == "Null0":
-            raise ConfigError("VyOS VRF routes require a literal next hop")
-        kind = "route6" if ":" in route["prefix"] else "route"
-        lines.append(
-            f"set vrf name {route['vrf']} protocols static {kind} {route['prefix']} next-hop {route['next-hop']}"
-        )
-    for route in routing.get("static-route", []):
-        kind = "route6" if ":" in route["prefix"] else "route"
-        hop = route["next-hop"]
-        suffix = hop if hop in {"blackhole", "reject"} else f"next-hop {hop}"
-        lines.append(f"set protocols static {kind} {route['prefix']} {suffix}")
+    lines.extend(vyos_interface_route.lines(routing.get("vyos-interface-route", [])))
+    for key in ("vrf-static-route", "static-route"):
+        for route in routing.get(key, []):
+            if route["next-hop"] == "Null0":
+                raise ConfigError("VyOS requires an explicit discard mapping")
+            lines.extend(vyos_static.lines(route))
     if bgp := routing.get("bgp"):
         cfg = bgp["config"]
         bgp_paths.options(cfg, "vyos")
@@ -1023,6 +1019,11 @@ def translate(platform, candidate):
     if platform != "iosxr" and xr_bundle.has_profile_bound_bundle(device):
         raise ConfigError("IOS XR Bundle-Ether settings require the IOS XR renderer")
     scoped_routes = device.get("routing", {}).get("vrf-static-route", [])
+    if platform != "vyos" and (
+        "vyos-interface-route" in device.get("routing", {})
+        or any(route.get("profile") == "vyos" for route in scoped_routes)
+    ):
+        raise ConfigError("VyOS static route options require their source profile")
     if any(
         route.get("profile") in {"ios", "iosxe"} and route["profile"] != platform
         for route in scoped_routes

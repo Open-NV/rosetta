@@ -75,10 +75,12 @@ from . import (
     vyos_bonding,
     vyos_bridge,
     vyos_files,
+    vyos_interface_route,
     vyos_l2_tunnel,
     vyos_mac_learning,
     vyos_macsec,
     vyos_qinq,
+    vyos_static,
     xr_bundle,
     xr_gateway,
     xr_services,
@@ -158,6 +160,10 @@ class Projection:
     xr_gateways: dict = field(default_factory=dict)
     scoped_routes: list = field(default_factory=list)
     routes: list = field(default_factory=list)
+    vyos_paths: vyos_static.Projection = field(default_factory=vyos_static.Projection)
+    vyos_ports: vyos_interface_route.Projection = field(
+        default_factory=vyos_interface_route.Projection
+    )
     bgp: dict = field(default_factory=dict)
     telephony: voice.Projection = field(default_factory=voice.Projection)
     monitoring: bmp.Projection = field(default_factory=bmp.Projection)
@@ -693,6 +699,8 @@ class Projection:
                 "profile": "sonic",
                 "session": self.sonic_mirror_rows,
             }
+        if self.vyos_ports.rows:
+            device.setdefault("routing", {})["vyos-interface-route"] = self.vyos_ports.rows
         if self.routes:
             device.setdefault("routing", {})["static-route"] = self.routes
         if telephony := self.telephony.data(self.platform):
@@ -1521,30 +1529,19 @@ class Projection:
                 "static",
                 ("route" | "route6") as kind,
                 prefix,
-                "next-hop",
-                hop,
+                *parts,
             ):
-                if "/" not in prefix or hop.lower() == "null0":
-                    raise ConfigError("Expected an explicit VyOS VRF network and next hop")
-                self.vrf_route(name, prefix, hop, 4 if kind == "route" else 6)
+                if len(parts) >= 2 and parts[0] == "interface":
+                    return self.vyos_ports.consume(name, kind, prefix, parts[1], parts[2:])
+                return self.vyos_paths.consume(self.scoped_routes, name, kind, prefix, parts)
             case ("set", "vrf", "name", name, "table", table):
                 assign(self.instances.setdefault(name, {"name": name}), "table", number(table))
             case ("set", "system", "host-name", name):
                 assign(self.system, "hostname", name)
-            case (
-                "set",
-                "protocols",
-                "static",
-                ("route" | "route6") as kind,
-                prefix,
-                ("blackhole" | "reject") as action,
-            ):
-                self.routes.append(
-                    {
-                        "prefix": ip(prefix, "network", 4 if kind == "route" else 6),
-                        "next-hop": action,
-                    }
-                )
+            case ("set", "protocols", "static", ("route" | "route6") as kind, prefix, *parts):
+                if len(parts) >= 2 and parts[0] == "interface":
+                    return self.vyos_ports.consume(None, kind, prefix, parts[1], parts[2:])
+                return self.vyos_paths.consume(self.routes, None, kind, prefix, parts)
             case ("set", "service", "ntp", "server", server):
                 self.ntp(server)
             case ("set", "service", "ntp", "server", server, "prefer"):
@@ -1558,16 +1555,6 @@ class Projection:
                 if not 1 <= value <= 65535:
                     raise ConfigError("NTP PTP transport port is outside the valid range")
                 assign(self.system, "ntp-ptp-port", value)
-            case (
-                "set",
-                "protocols",
-                "static",
-                ("route" | "route6") as kind,
-                prefix,
-                "next-hop",
-                hop,
-            ):
-                self.route(ip(prefix, "network", 4 if kind == "route" else 6), hop)
             case (
                 "set",
                 "protocols",

@@ -177,6 +177,24 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
     if profile in {"ios", "iosxe", "iosxe_sdwan"}:
         _tracking_review(profile, device, issues)
     if profile == "vyos":
+        routing = device.get("routing", {})
+        if routing.get("vyos-interface-route"):
+            issues.add("vyos-static-interface-on-link-review-required")
+        for key in ("static-route", "vrf-static-route", "vyos-interface-route"):
+            for route in routing.get(key, []):
+                if key != "vyos-interface-route" and route.get("profile") != "vyos":
+                    continue
+                data = route if key == "vyos-interface-route" else route.get("vyos-options", {})
+                if "bfd" in data:
+                    issues.add("vyos-static-bfd-failover-review-required")
+                    if "multi-hop-source" in data["bfd"]:
+                        issues.add("vyos-static-bfd-multihop-source-review-required")
+                if data.get("disabled") or route.get("distance") == 255:
+                    issues.add("vyos-static-path-disabled-review-required")
+                if "distance" in route or "interface" in data or "next-hop-vrf" in data:
+                    issues.add("vyos-static-path-selection-review-required")
+                if route.get("next-hop") in {"blackhole", "reject"}:
+                    issues.add("vyos-static-discard-review-required")
         # A global network or an AF on a different peer did not activate a
         # peer-group member on the rolling image. Review inherited AFs, too.
         policy_peers = {

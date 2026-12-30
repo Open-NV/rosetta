@@ -1,0 +1,35 @@
+{
+  "platform": "vyos",
+  "trial": 1,
+  "iso": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "minisign_verified": true,
+  "started_utc": "2026-12-30T11:41:01Z",
+  "finished_utc": "2026-12-30T11:47:51Z",
+  "removed": true,
+  "exit_code": 0,
+  "status": "verified",
+  "scope": "One disposable guest, two isolated Ethernet segments, in-guest peer namespace, IPv4 single-hop static BFD. No physical link or ASIC claim.",
+  "runner_revision": "046cc01f99ccfbf1c7fa23b6d23850690b036ebe",
+  "runner_sha256": {
+    "lab/vyos/Dockerfile": "79ae31e6f32916735b12bc9eb7b90ba1300f4fb9d1f589fab11d69edee76f32d",
+    "lab/vyos/run.sh": "7487c1766da1674e71d4e8a282e7d073d2f4ea6985ed5f44d4ad937fe4c5f1df",
+    "lab/vyos/run-container.py": "8b8e9ad246b8cfb1eeecad75ee2be567b0751454b104dda2a1d295f8101c61b3",
+    "lab/vyos/run-container.sh": "74532f308db56784a2f129f056b8fd138f134c03ce8b97d9914d8c76a7dfc784",
+    "lab/vyos/macsec/run.exp": "049fdd776c2053dcfe19b74d4a33d23b01611c632c162c8ab1d2a8cd25a0e3b2",
+    "lab/vyos/bfd_static/bundle.py": "132f486aed533ed5c50cf6e612009772ba2435ca11a1edf1595f691b5ee19987",
+    "lab/vyos/bfd_static/report.py": "4bd48e92890976507ce20de056b27438ef97ddad47452fb1bb59c34b2932b519",
+    "lab/c8000v/bfd_path.py": "5d6bf9b677ce253d4f3650d431d39c8ebb38e84bdd1f92d112e9c8e4a156e318",
+    "lab/c8000v/bfd_wire.py": "f58119e8a12bd743848537050c887363e365b7fbfaef29dbaf8e78dbda9e176b",
+    "lab/c8000v/rip_peer.py": "572a9cf3042158fb67b57e985491b496f85bb1e12f69ca11c06279bd5a9e4f3d",
+    "lab/vyos/forwarding/probe.py": "cd2e537abe58ef8adad406b5abdab78edf601f7f67a9cef4a80764e4f5df380a",
+    "lab/vyos/bfd_static/candidate.set": "46a683e161db77634b36f42d8c22305f97ff92f2274e899210dbe487f009d990",
+    "lab/vyos/bfd_static/probe.py": "7c2705f26bd9ade332c03924c6fa58cf662fc0f701b30736a5a29f1e9ae4da7d",
+    "lab/vyos/bfd_static/peer.py": "3d1106d6abeabe561899b8f7f9060a9b477bb71cf7823472aad8f52ca9b5cd13"
+  },
+  "artifact_sha256": {
+    "observations.json": "dcc2c27b73710811f8bc5ea0e7dd7b83e631ad8c3dd3ac71aa7896a234f87c65",
+    "readback-1.set": "6548d6dba17999d2e7f0e1c969c46ab7b67b97cca89359afebd1576d307039cf",
+    "readback-2.set": "6548d6dba17999d2e7f0e1c969c46ab7b67b97cca89359afebd1576d307039cf"
+  }
+}

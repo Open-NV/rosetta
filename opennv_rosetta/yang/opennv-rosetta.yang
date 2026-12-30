@@ -16,7 +16,9 @@ module opennv-rosetta {
        Preserve explicit per-port BPDU guard on IOS and autonomous XE.
        Represent 8011 satellite identities and fabric links on an
        IOS XR ASR 9000 host. Retain the exit port of a fully specified
-       IOS or autonomous IOS XE IPv4 Ethernet static route.";
+       IOS or autonomous IOS XE IPv4 Ethernet static route.
+       Preserve VyOS IPv4 and IPv6 static BFD clients, per-path
+       overrides, interface paths and scoped discard behavior.";
   }
   revision 2026-12-29 {
     description
@@ -301,6 +303,23 @@ module opennv-rosetta {
     description
       "An explicit blank in a multi-hop CONFIG_DB list retains its position.
        Omission indicates that the entire optional column is absent.";
+  }
+  grouping vyos-static-path {
+    container vyos-options {
+      presence "Explicit VyOS IP next-hop or discard settings.";
+      must "../profile = 'vyos' and (interface or next-hop-vrf or disabled or bfd or tag)";
+      must "not(tag) or ../next-hop = 'blackhole' or ../next-hop = 'reject'";
+      must "not(interface or bfd or next-hop-vrf) or (../next-hop != 'blackhole' and ../next-hop != 'reject')";
+      leaf disabled { type boolean; must ". = 'true'"; }
+      leaf interface { type identifier; }
+      leaf next-hop-vrf { type identifier; }
+      leaf tag { type uint32 { range "1..4294967295"; } }
+      container bfd {
+        presence "Static BFD client, including a bare activation.";
+        leaf profile-name { type identifier; }
+        leaf multi-hop-source { type ip-literal; }
+      }
+    }
   }
   grouping static-path {
     leaf outgoing-interface { type sonic-path-slot; }
@@ -9909,13 +9928,28 @@ module opennv-rosetta {
           leaf decrement { type uint8 { range "1..255"; } }
         }
       }
+      list vyos-interface-route {
+        key "table prefix interface";
+        description
+          "An interface-only route is a separate path from an IP next hop
+           with an exit port. Table default denotes the global table.";
+        leaf table { type identifier; }
+        leaf prefix { type prefix; }
+        leaf interface { type identifier; }
+        leaf disabled { type boolean; must ". = 'true'"; }
+        leaf distance { type uint8 { range "1..255"; } }
+        leaf next-hop-vrf { type identifier; }
+      }
       list vrf-static-route {
+        uses vyos-static-path;
         key "vrf prefix next-hop";
         uses static-path;
         description "Routes may refer to pre-existing VRFs outside the fragment.";
         leaf vrf { type identifier; }
         leaf prefix { type prefix; }
-        leaf next-hop { type union { type ip-literal; type enumeration { enum Null0; } } }
+        leaf next-hop { type union { type ip-literal; type enumeration { enum Null0; enum blackhole; enum reject; } } }
+        must "not(next-hop = 'blackhole' or next-hop = 'reject') or profile = 'vyos'";
+        must "not(profile = 'vyos') or ((distance or vyos-options or next-hop = 'blackhole' or next-hop = 'reject') and next-hop != 'Null0' and not(track or tracker or outgoing-interface or sonic-options))";
         leaf distance { type uint8 { range "1..255"; } }
         leaf track {
           type uint16 { range "1..500"; }
@@ -9927,7 +9961,7 @@ module opennv-rosetta {
           description "Native profile required when route syntax has profile-specific semantics.";
         }
         must "not(tracker) or (profile = 'iosxe_sdwan' and distance and not(contains(prefix, ':')) and not(contains(next-hop, ':')))";
-        must "not(distance) or tracker or profile = 'ios' or profile = 'iosxe'";
+        must "not(distance) or tracker or profile = 'ios' or profile = 'iosxe' or profile = 'vyos'";
         must "not(track) or ((profile = 'ios' or profile = 'iosxe' or (profile = 'iosxe_sdwan' and not(distance))) and not(tracker) and not(contains(prefix, ':')) and not(contains(next-hop, ':')) and next-hop != 'Null0')";
         must "not(profile = 'ios' or profile = 'iosxe') or ((distance or track) and not(tracker))";
       }
@@ -9946,9 +9980,11 @@ module opennv-rosetta {
         }
         uses static-path;
         leaf profile {
-          type enumeration { enum ios; enum iosxe; enum eos; }
-          description "Source profile for explicit IPv4 static-route options.";
+          type enumeration { enum ios; enum iosxe; enum eos; enum vyos; }
+          description "Source profile for explicit static-route options.";
         }
+        uses vyos-static-path;
+        must "not(profile = 'vyos') or (next-hop != 'Null0' and not(track or track-bfd or exit-interface or outgoing-interface or sonic-options))";
         leaf distance { type uint8 { range "1..255"; } }
         leaf track {
           type uint16 { range "1..500"; }
@@ -9972,7 +10008,7 @@ module opennv-rosetta {
              alone does not express this dependency.";
         }
         must "not(distance or track or track-bfd or exit-interface) or profile";
-        must "not(profile) or distance or track or track-bfd or exit-interface";
+        must "not(profile) or distance or track or track-bfd or exit-interface or vyos-options";
         must "not(profile = 'eos') or (not(track or exit-interface or outgoing-interface or sonic-options) and not(contains(prefix, ':')) and not(contains(next-hop, ':')) and contains(next-hop, '.'))";
         must "not(track) or (not(contains(prefix, ':')) and not(contains(next-hop, ':')))";
       }

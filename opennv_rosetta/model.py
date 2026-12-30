@@ -664,6 +664,10 @@ def validate(candidate):
     eigrp.validate(
         routing.get("eigrp-process", []), device.get("interfaces", {}).get("interface", [])
     )
+    from . import vyos_interface_route, vyos_static
+
+    if "vyos-interface-route" in routing:
+        vyos_interface_route.validate(routing["vyos-interface-route"])
     route_ports = {
         port["name"]: port["config"] for port in device.get("interfaces", {}).get("interface", [])
     }
@@ -676,6 +680,9 @@ def validate(candidate):
                 raise ConfigError("Discard route cannot specify another interface")
         elif ip(hop, family=ip_network(prefix).version) != hop:
             raise ConfigError("Use canonical route keys")
+        if row.get("profile") == "vyos" or "vyos-options" in row:
+            vyos_static.validate(row)
+            continue
         if {"profile", "distance", "track", "track-bfd", "exit-interface"} & row.keys():
             if row.get("profile") not in {"ios", "iosxe", "eos"}:
                 raise ConfigError("Unknown IPv4 static route profile")
@@ -709,9 +716,13 @@ def validate(candidate):
     for row in routing.get("vrf-static-route", []):
         prefix, hop = row["prefix"], row["next-hop"]
         if ip(prefix, "network") != prefix or (
-            hop != "Null0" and ip(hop, family=ip_network(prefix).version) != hop
+            hop not in {"Null0", "blackhole", "reject"}
+            and ip(hop, family=ip_network(prefix).version) != hop
         ):
             raise ConfigError("Use canonical VRF route keys")
+        if row.get("profile") == "vyos" or "vyos-options" in row or hop in vyos_static.DISCARD:
+            vyos_static.validate(row)
+            continue
         if "track" in row or row.get("profile") in {"ios", "iosxe"}:
             if (
                 row.get("profile") not in {"ios", "iosxe", "iosxe_sdwan"}
@@ -1227,6 +1238,7 @@ KEYS = {
     "ntp-options": ("address",),
     "sonic-ntp-association": ("host",),
     "static-route": ("prefix", "next-hop"),
+    "vyos-interface-route": ("table", "prefix", "interface"),
 }
 
 

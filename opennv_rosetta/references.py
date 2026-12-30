@@ -793,6 +793,20 @@ def check_references(
     v3_ids = {row["id"] for row in v3_processes}
     bfd = routing.get("bfd", {}).get("setting", [])
     profiles = {r["name"] for r in bfd if r["kind"] == "named-profile"}
+    for kind in ("static-route", "vrf-static-route", "vyos-interface-route"):
+        for index, route in enumerate(routing.get(kind, []), 1):
+            if kind == "vyos-interface-route":
+                data = route
+                if route["table"] != "default":
+                    ref("vyos-interface-route-vrf", index, route["table"] in vrfs)
+            else:
+                data = route.get("vyos-options", {})
+            if "interface" in data:
+                ref(f"{kind}-interface", index, data["interface"] in interface_names)
+            if "next-hop-vrf" in data and data["next-hop-vrf"] != "default":
+                ref(f"{kind}-next-hop-vrf", index, data["next-hop-vrf"] in vrfs)
+            if "profile-name" in data.get("bfd", {}):
+                ref(f"{kind}-bfd-profile", index, data["bfd"]["profile-name"] in profiles)
     for index, row in enumerate(bfd, 1):
         if "profile-name" in row:
             ref("bfd-profile", index, row["profile-name"] in profiles)
