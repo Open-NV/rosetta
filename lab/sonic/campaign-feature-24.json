@@ -1,0 +1,45 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign/v1",
+  "campaign_id": "sonic-feature-24",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "source_fixture_ids": [
+    "sonic-feature-start",
+    "sonic-feature-stop",
+    "sonic-feature-immutable",
+    "sonic-feature-unavailable",
+    "sonic-feature-restart",
+    "sonic-feature-no-restart",
+    "sonic-feature-delayed",
+    "sonic-feature-immediate",
+    "sonic-feature-local",
+    "sonic-feature-kube",
+    "sonic-feature-prestage",
+    "sonic-feature-global",
+    "sonic-feature-asic",
+    "sonic-feature-mixed",
+    "sonic-feature-dpu",
+    "sonic-feature-no-dpu",
+    "sonic-feature-json-true",
+    "sonic-feature-json-false",
+    "sonic-feature-memory-alert",
+    "sonic-feature-readiness",
+    "sonic-feature-log-capability",
+    "sonic-feature-manifest",
+    "sonic-feature-all-fields",
+    "sonic-feature-multiple"
+  ],
+  "excluded": [
+    "MACsec fixtures"
+  ],
+  "limits": {
+    "container_name": "opennv-rosetta-lab",
+    "network": "none",
+    "cpus": 1,
+    "memory_bytes": 3221225472,
+    "host_mounts": false,
+    "privileged": false
+  }
+}
