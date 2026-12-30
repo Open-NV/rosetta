@@ -14,6 +14,21 @@ A successful result means the input passed the offline workflow rules.
 It makes no assertion about image availability or device eligibility in
 a real Manager deployment.
 
+## Settings saved on the router
+
+The [qualified system commands](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html) include a confirmation window and a separate option for collecting diagnostics at reboot. For example, this configuration requests a 15-minute window.
+
+```text
+system
+ upgrade-confirm 15
+ admin-tech-on-failure
+!
+```
+
+Rosetta reads and writes an explicit window of 5 through 60 minutes. The command `no upgrade-confirm` requests removal. A missing line makes no request. Rosetta rejects contradictory settings in the same candidate and flags explicit removal for review. Reboot diagnostics may contain confidential information. Keep them private.
+
+The [six boot examples](../fixtures/research/iosxe_sdwan.json) combine both ends of the timer range, an intermediate value, explicit removal and both diagnostic choices. They are documentation-based. They cover settings that affect recovery after an upgrade. No image was installed or activated. Verify the previous image, confirmation deadline, control reconnection, diagnostic storage and recovery on an isolated enrolled edge. Capture both Manager and device views before and after the change. Keep the [transaction history](managed-bootstrap.md) alongside the configuration snapshots.
+
 ## Workflow scope
 
 Cisco's device software workflow covers multiple Manager releases and

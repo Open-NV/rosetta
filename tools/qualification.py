@@ -432,8 +432,8 @@ LAB_OBJECTIVES = {
         "Ethernet handoff. Verify effective link state even if no shutdown is omitted"
     ),
     ("iosxe_sdwan", "Boot and upgrade"): (
-        "On the exact cEdge and Manager release, verify image activation, rollback selection "
-        "and recovery after restart"
+        "Verify Manager preview, timer presence or explicit removal, reboot diagnostics, "
+        "confirmation, rollback and recovery on the exact cEdge and Manager releases"
     ),
     ("iosxe_sdwan", "Chassis and stacking"): (
         "Verify supported module inventory, slot state, redundancy role, restart behavior and "
@@ -477,8 +477,12 @@ LAB_OBJECTIVES = {
         "configuration, readback and authorization failures"
     ),
     ("iosxe_sdwan", "Zero-touch provisioning"): (
-        "In an isolated cEdge onboarding workflow, verify bootstrap identity, Manager "
-        "attachment, intended template delivery and recovery from a failed step"
+        "In an isolated cEdge lab, verify the Ethernet source and ordered WAN commits, "
+        "bootstrap identity, Validator trust and port, Manager attachment and recovery"
+    ),
+    ("iosxe_sdwan", "Configuration transactions"): (
+        "Compare pending changes with each explicit commit, the Manager preview and "
+        "device readback. Verify discard, rollback and the order of Ethernet and tunnel commits"
     ),
     ("iosxr", "Boot and upgrade"): (
         "On the exact XR platform, verify install activation, rollback, configuration "

@@ -191,8 +191,10 @@ def test_proposals_and_procedures_remain_discoverable_without_primary_or_live_cr
         ]
         for path in files:
             assert (checkout / path).resolve().is_relative_to(checkout / "fixtures")
+    upgrade = linked[("iosxe_sdwan", "Boot and upgrade")]
+    assert upgrade["primary_case"] == "typed fragment"
+    assert upgrade["examples"] and "no upgrade-confirm" in json.dumps(upgrade["examples"])
     for key in [
-        ("iosxe_sdwan", "Boot and upgrade"),
         ("iosxe_sdwan", "Storm control"),
         ("sonic", "QinQ and EVC"),
         ("vyos", "DHCP snooping"),

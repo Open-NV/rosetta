@@ -55,6 +55,7 @@ from . import (
     port_security,
     sdwan,
     sdwan_bfd,
+    sdwan_bootstrap,
     sonic,
     sonic_buffers,
     sonic_features,
@@ -140,6 +141,7 @@ class Projection:
     interfaces: dict = field(default_factory=dict)
     vlans: dict = field(default_factory=dict)
     wan: dict = field(default_factory=dict)
+    sdwan_tunnels: set[str] = field(default_factory=set)
     overlay: dict = field(default_factory=dict)
     archive_config: dict = field(default_factory=dict)
     applets: dict = field(default_factory=dict)
@@ -1182,6 +1184,8 @@ class Projection:
                     raise ConfigError("DTP on a routed port")
                 cfg["routed"] = False
                 return True
+            if interface_name in self.sdwan_tunnels and sdwan_bootstrap.consume(cfg, line):
+                return True
             if tunnels.cli(os, interface_name, line, cfg):
                 return True
             if os in nat44.ROLES and line in {"ip nat inside", "ip nat outside"}:
@@ -1376,9 +1380,6 @@ class Projection:
             if managed_lan.system_command(os, line, self.managed_lan_state):
                 return True
             if sdwan.system_option(self.wan, line):
-                return True
-            if m := re.fullmatch(r"vbond (\S+)", line):
-                assign(self.wan, "validator", m[1])
                 return True
             if m := re.fullmatch(r"(host-name|system-ip|site-id|organization-name) (.+)", line):
                 key, val = m.groups()
@@ -2053,6 +2054,7 @@ def parse(platform, text, *, mirror_platform: str | None = None):
     statements = snapshot.statements
     if platform == "iosxe_sdwan":
         sdwan_bfd.check_headers(statements)
+        project.sdwan_tunnels = sdwan_bootstrap.tunnel_names(statements)
     if platform in {"ios", "iosxe", "eos"}:
         from .ethernet_ranges import expand as expand_ranges
 

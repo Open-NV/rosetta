@@ -8,7 +8,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 |---|---:|---:|---:|---:|---:|
 | ios | [244](../fixtures/typed/ios.json) | [492](../fixtures/research/ios.json) | 483 | 0 | 155 |
 | iosxe | [280](../fixtures/typed/iosxe.json) | [685](../fixtures/research/iosxe.json) | 662 | 0 | 173 |
-| iosxe_sdwan | [278](../fixtures/typed/iosxe_sdwan.json) | [275](../fixtures/research/iosxe_sdwan.json) | 265 | 0 | 98 |
+| iosxe_sdwan | [278](../fixtures/typed/iosxe_sdwan.json) | [307](../fixtures/research/iosxe_sdwan.json) | 297 | 0 | 102 |
 | nxos | [236](../fixtures/typed/nxos.json) | [441](../fixtures/research/nxos.json) | 414 | 0 | 148 |
 | iosxr | [185](../fixtures/typed/iosxr.json) | [536](../fixtures/research/iosxr.json) | 461 | 52 | 141 |
 | eos | [227](../fixtures/typed/eos.json) | [573](../fixtures/research/eos.json) | 552 | 0 | 164 |
@@ -1481,6 +1481,38 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-sig-ha-weighted-pairs | sig-gateway | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html) |
 | iosxe-sdwan-sig-route-global-ha | sig-gateway | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html) |
 | iosxe-sdwan-sig-regional-branch | sig-gateway | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/security/security-configuration-guide/secure-internet-gateway.html) |
+| iosxe-sdwan-boot-disabled | upgrade-rollback | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html) |
+| iosxe-sdwan-boot-failure-diagnostics | upgrade-rollback | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html) |
+| iosxe-sdwan-boot-minimum-diagnostics-off | upgrade-rollback | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html) |
+| iosxe-sdwan-boot-maximum-diagnostics-on | upgrade-rollback | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html) |
+| iosxe-sdwan-boot-diagnostics-only | upgrade-rollback | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html) |
+| iosxe-sdwan-boot-rollback-no-diagnostics | upgrade-rollback | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html) |
+| iosxe-sdwan-validator-ipv4 | validator-and-control | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html) |
+| iosxe-sdwan-validator-ipv4-min | validator-and-control | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html) |
+| iosxe-sdwan-validator-dns-max | validator-and-control | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html) |
+| iosxe-sdwan-validator-dns | validator-and-control | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html) |
+| iosxe-sdwan-validator-ipv6 | validator-and-control | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html) |
+| iosxe-sdwan-validator-ipv6-auto | validator-and-control | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html) |
+| iosxe-sdwan-control-family-ipv6 | validator-and-control | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html) |
+| iosxe-sdwan-control-family-ipv4 | validator-and-control | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html) |
+| iosxe-sdwan-control-family-reset | validator-and-control | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html) |
+| iosxe-sdwan-provider-spaces | validator-and-control | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html) |
+| iosxe-sdwan-bootstrap-minimum | ethernet-bootstrap | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/hardware-and-software-installation.html) |
+| iosxe-sdwan-bootstrap-ethernet | ethernet-bootstrap | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/hardware-and-software-installation.html) |
+| iosxe-sdwan-bootstrap-gre | ethernet-bootstrap | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/hardware-and-software-installation.html) |
+| iosxe-sdwan-bootstrap-dns | ethernet-bootstrap | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/hardware-and-software-installation.html) |
+| iosxe-sdwan-bootstrap-provider | ethernet-bootstrap | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/hardware-and-software-installation.html) |
+| iosxe-sdwan-bootstrap-documented-onboard | ethernet-bootstrap | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/routers/xe-sd-wan-routers/218137-configure-basic-parameters-to-form-contr.html) |
+| iosxe-sdwan-transport-tunnel-source | transport-tunnel-source | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/routers/xe-sd-wan-routers/218137-configure-basic-parameters-to-form-contr.html) |
+| iosxe-sdwan-transport-source-first | transport-tunnel-source | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/routers/xe-sd-wan-routers/218137-configure-basic-parameters-to-form-contr.html) |
+| iosxe-sdwan-transport-dot1q | transport-tunnel-source | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/routers/xe-sd-wan-routers/218137-configure-basic-parameters-to-form-contr.html) |
+| iosxe-sdwan-transport-ipv6-enabled | transport-tunnel-source | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/ipv6-in-dual-stack.html) |
+| iosxe-sdwan-transport-ipv6-addon | transport-tunnel-source | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/ipv6-in-dual-stack.html) |
+| iosxe-sdwan-transport-ipv6-incomplete | transport-tunnel-source | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/ipv6-in-dual-stack.html) |
+| iosxe-sdwan-transport-wrong-donor | transport-tunnel-source | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/routers/xe-sd-wan-routers/218137-configure-basic-parameters-to-form-contr.html) |
+| iosxe-sdwan-transport-wrong-source | transport-tunnel-source | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/routers/xe-sd-wan-routers/218137-configure-basic-parameters-to-form-contr.html) |
+| iosxe-sdwan-transport-disabled | transport-tunnel-source | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/routers/xe-sd-wan-routers/218137-configure-basic-parameters-to-form-contr.html) |
+| iosxe-sdwan-transport-no-encapsulation | transport-tunnel-source | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/hardware-and-software-installation.html) |
 
 ## nxos
 

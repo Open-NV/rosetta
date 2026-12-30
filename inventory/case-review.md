@@ -8,17 +8,17 @@ Each example appears once. The four outcome columns partition the examples. The 
 |---|---:|---:|---:|---:|---:|---:|---:|
 | [ios](platforms/ios.md) | 808 | 295 | 500 | 2 | 11 | 11 | 22 |
 | [iosxe](platforms/iosxe.md) | 1,027 | 286 | 717 | 3 | 21 | 21 | 9 |
-| [iosxe_sdwan](platforms/iosxe_sdwan.md) | 726 | 275 | 432 | 7 | 12 | 12 | 51 |
+| [iosxe_sdwan](platforms/iosxe_sdwan.md) | 758 | 272 | 467 | 8 | 11 | 12 | 49 |
 | [nxos](platforms/nxos.md) | 745 | 269 | 449 | 3 | 24 | 17 | 14 |
 | [iosxr](platforms/iosxr.md) | 844 | 201 | 560 | 60 | 23 | 40 | 16 |
 | [eos](platforms/eos.md) | 931 | 267 | 642 | 3 | 19 | 18 | 18 |
 | [sonic](platforms/sonic.md) | 737 | 272 | 461 | 0 | 4 | 4 | 48 |
 | [vyos](platforms/vyos.md) | 851 | 184 | 655 | 0 | 12 | 11 | 17 |
-| Total | 6,669 | 2,049 | 4,416 | 78 | 126 | 134 | 195 |
+| Total | 6,701 | 2,046 | 4,451 | 79 | 125 | 134 | 193 |
 
 An offline pass requires a stable native → model → native → model round trip with no review flags or unresolved references. Each input is checked in isolation. A complete device may supply missing objects. The CSV records only issue and dependency types. Locate the original text by fixture path and ID, then compare its UTF-8 SHA-256 digest.
 
-Separate artifacts have their own replay check. [Catalyst stack elections](../docs/stack-members.md) retain the command mode and selected family. [Controller policies](../docs/controller-policy.md) use a separate YANG model. Audit site, list and external tag dependencies before activation. IOS XR transactions preserve an explicit commit boundary. IOS XR administration commands stay outside the router and transaction parsers. Cisco and Arista MACsec templates preserve approved placeholders and block deployment. EOS session openers, NX-OS checkpoint commands and Cisco packet capture setup are checked separately. Ordinary device input checks reject these artifacts by design. Other untyped inputs include partial examples, deliberate negative controls and unsupported syntax.
+Separate artifacts have their own replay check. [Catalyst stack elections](../docs/stack-members.md) retain the command mode and selected family. [Controller policies](../docs/controller-policy.md) use a separate YANG model. Audit site, list and external tag dependencies before activation. IOS XR transactions preserve an explicit commit boundary. [Managed IOS XE sessions](../docs/managed-bootstrap.md) keep staged changes separate from explicit commits. IOS XR administration commands stay outside the router and transaction parsers. Cisco and Arista MACsec templates preserve approved placeholders and block deployment. EOS session openers, NX-OS checkpoint commands and Cisco packet capture setup are checked separately. Ordinary device input checks reject these artifacts by design. Other untyped inputs include partial examples, deliberate negative controls and unsupported syntax.
 
 Mixed round trips means some examples for a feature round-trip as ordinary device input and others do not. Missing examples include unresolved applicability. Neither column establishes device support. Use the feature matrix for lab planning and read each capture for the exact commands, image and limits. An image observation never transfers to all examples in a family.
 

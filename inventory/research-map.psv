@@ -4168,3 +4168,35 @@ iosxr-mtu-ipv4-too-large|Frame size
 iosxr-mtu-ipv6-too-large|Frame size
 iosxr-mtu-ipv6-too-small|Frame size
 iosxr-mtu-subinterface-ip|Frame size
+iosxe-sdwan-boot-disabled|Boot and upgrade
+iosxe-sdwan-boot-failure-diagnostics|Boot and upgrade
+iosxe-sdwan-boot-minimum-diagnostics-off|Boot and upgrade
+iosxe-sdwan-boot-maximum-diagnostics-on|Boot and upgrade
+iosxe-sdwan-boot-diagnostics-only|Boot and upgrade
+iosxe-sdwan-boot-rollback-no-diagnostics|Boot and upgrade
+iosxe-sdwan-validator-ipv4|Controller connections
+iosxe-sdwan-validator-ipv4-min|Controller connections
+iosxe-sdwan-validator-dns-max|Controller connections
+iosxe-sdwan-validator-dns|Controller connections
+iosxe-sdwan-validator-ipv6|Controller connections
+iosxe-sdwan-validator-ipv6-auto|Controller connections
+iosxe-sdwan-control-family-ipv6|Controller connections
+iosxe-sdwan-control-family-ipv4|Controller connections
+iosxe-sdwan-control-family-reset|Controller connections
+iosxe-sdwan-provider-spaces|Controller connections
+iosxe-sdwan-bootstrap-minimum|Zero-touch provisioning
+iosxe-sdwan-bootstrap-ethernet|Zero-touch provisioning
+iosxe-sdwan-bootstrap-gre|Zero-touch provisioning
+iosxe-sdwan-bootstrap-dns|Zero-touch provisioning
+iosxe-sdwan-bootstrap-provider|Zero-touch provisioning
+iosxe-sdwan-bootstrap-documented-onboard|Zero-touch provisioning
+iosxe-sdwan-transport-tunnel-source|Transport VPN
+iosxe-sdwan-transport-source-first|Transport VPN
+iosxe-sdwan-transport-dot1q|Transport VPN
+iosxe-sdwan-transport-ipv6-enabled|Transport VPN
+iosxe-sdwan-transport-ipv6-addon|Transport VPN
+iosxe-sdwan-transport-ipv6-incomplete|Transport VPN
+iosxe-sdwan-transport-wrong-donor|Transport VPN
+iosxe-sdwan-transport-wrong-source|Transport VPN
+iosxe-sdwan-transport-disabled|Transport VPN
+iosxe-sdwan-transport-no-encapsulation|Transport VPN

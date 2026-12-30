@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V SD-WAN](https://software.cisco.com/download/home/286327102/type) plus managed lab.
 
-Of 210 feature families, **145** have primary examples, **116** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 210 feature families, **147** have primary examples, **118** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -40,10 +40,10 @@ Example links open the first case in each group. Vector includes independent exp
 | TLS and trust | C | [documented 125](#source-125) | [Path](../schema/search.md#match-iosxe_sdwan-tls-and-trust) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L500) · [Plan 6](../../fixtures/hardware/iosxe_sdwan.json#L1056) | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
 | File services | C | [documented 193](#source-193) | [Path](../schema/search.md#match-iosxe_sdwan-file-services) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L591) | SCP, SFTP and TFTP source, VRF and permissions |
 | Redundancy | H | [documented 136](#source-136) · [caveat 780](#source-780) | [Path](../schema/search.md#match-iosxe_sdwan-redundancy) | [Plan 12](../../fixtures/hardware/iosxe_sdwan.json#L84) | Standby supervisor, SSO, NSF, BGP NSR, switchover, redundant power feeds and managed application HA |
-| Boot and upgrade | C | [documented 558](#source-558) | [Path](../schema/search.md#match-iosxe_sdwan-boot-and-upgrade) | — | Image variables, install/boot modes, rollback, ISSU, warm restart, automatic firmware upgrades and line-card reloads |
-| Configuration transactions | C | [documented 132](#source-132) | [Path](../schema/search.md#match-iosxe_sdwan-configuration-transactions) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L417) | Archive, checkpoint, rollback, commit confirmed and persistence |
+| Boot and upgrade | C | [documented 558](#source-558) · [documented 1438](#source-1438) | [Path](../schema/search.md#match-iosxe_sdwan-boot-and-upgrade) | [Strict 6](../../fixtures/research/iosxe_sdwan.json#L1928) | Image variables, install/boot modes, rollback, ISSU, warm restart, automatic firmware upgrades and line-card reloads |
+| Configuration transactions | C | [documented 132](#source-132) · [documented 1440](#source-1440) | [Path](../schema/search.md#match-iosxe_sdwan-configuration-transactions) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L417) | Archive, checkpoint, rollback, commit confirmed and persistence |
 | Event automation | C | [documented 128](#source-128) | — | [Plan 3](../../fixtures/hardware/iosxe_sdwan.json#L399) | Applet, scheduler, event trigger, on-box script and restricted runtime |
-| Zero-touch provisioning | C | [documented 559](#source-559) · [caveat 584](#source-584) · [documented 743](#source-743) | — | — | DHCP options, identity, bootstrap, template assignment, image drift |
+| Zero-touch provisioning | C | [documented 559](#source-559) · [caveat 584](#source-584) · [documented 743](#source-743) · [documented 1439](#source-1439) | — | [Strict 6](../../fixtures/research/iosxe_sdwan.json#L2040) | DHCP options, identity, bootstrap, template assignment, image drift |
 | Licensing | C | [documented 196](#source-196) | [Path](../schema/search.md#match-iosxe_sdwan-licensing) | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L4634) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L766) · [Plan 2](../../fixtures/hardware/iosxe_sdwan.json#L408) | Entitlements, evaluation tags, feature gates and offline registration |
 
 ## API
@@ -271,8 +271,8 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Mode and onboarding | C | — | [Path](../schema/search.md#match-iosxe_sdwan-mode-and-onboarding) | [Vector 3](../../fixtures/typed/iosxe_sdwan.json#L1311) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L3) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L3) | Controller mode, bootstrap, identity, system IP, site, organization and certificates |
-| Controller connections | C | [documented 199](#source-199) | — | [Vector 8](../../fixtures/typed/iosxe_sdwan.json#L820) · [Plan 2](../../fixtures/hardware/iosxe_sdwan.json#L138) | Manager, Controller, Validator, preferences, affinity and control connection state |
-| Transport VPN | C | [documented 190](#source-190) | — | [Vector 29](../../fixtures/typed/iosxe_sdwan.json#L1337) · [Strict 14](../../fixtures/research/iosxe_sdwan.json#L10) · [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L192) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L12) | VPN 0 underlay, tunnels, colors, encapsulation, NAT, allow-service and restrict |
+| Controller connections | C | [documented 199](#source-199) · [documented 1440](#source-1440) · [documented 1441](#source-1441) | — | [Vector 8](../../fixtures/typed/iosxe_sdwan.json#L820) · [Strict 10](../../fixtures/research/iosxe_sdwan.json#L1970) · [Plan 2](../../fixtures/hardware/iosxe_sdwan.json#L138) | Manager, Controller, Validator, preferences, affinity and control connection state |
+| Transport VPN | C | [documented 190](#source-190) · [documented 1440](#source-1440) · [documented 1441](#source-1441) | — | [Vector 29](../../fixtures/typed/iosxe_sdwan.json#L1337) · [Strict 24](../../fixtures/research/iosxe_sdwan.json#L10) · [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L192) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L12) | VPN 0 underlay, tunnels, colors, encapsulation, NAT, allow-service and restrict |
 | Management VPN | C | — | — | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L661) | VPN 512, management VRF, DNS, default route, SSH source and reachability |
 | Service VPNs | C | [documented 206](#source-206) | — | [Strict 3](../../fixtures/research/iosxe_sdwan.json#L24) | Tenant VRFs, VLAN/subinterface, default route, NAT, DHCP and import/export |
 | OMP | C | [documented 170](#source-170) | [Path](../schema/search.md#match-iosxe_sdwan-omp) | [Vector 18](../../fixtures/typed/iosxe_sdwan.json#L1158) · [Strict 7](../../fixtures/research/iosxe_sdwan.json#L38) · [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L773) | vRoutes, TLOCs, services, preferences, path limits, graceful restart and redistribution |
@@ -310,7 +310,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Device resource behavior | H | [documented 135](#source-135) | — | [Plan 3](../../fixtures/hardware/iosxe_sdwan.json#L120) | TCAM, FIB, MAC and neighbor limits, policy scale, latency, churn and exhaustion |
-| Failure and upgrade behavior | C | [documented 201](#source-201) | — | [Strict 3](../../fixtures/research/iosxe_sdwan.json#L598) | Boot order, concurrent management, failover, restart, rollback and route convergence |
+| Failure and upgrade behavior | C | [documented 201](#source-201) · [documented 1438](#source-1438) | — | [Strict 3](../../fixtures/research/iosxe_sdwan.json#L598) | Boot order, concurrent management, failover, restart, rollback and route convergence |
 
 ## Services
 
@@ -1269,3 +1269,27 @@ The module guide describes storm control on switched ports. Offline candidates r
 **caveat** · [Catalyst 8300 C-NIM-8T switch module](https://www.cisco.com/c/en/us/td/docs/routers/cloud_edge/c8300/Interface_Module_SCG/c-nim-4x-8m-8t/b-c-nim-4x-8m-8t-scg-book/m-c-nim-4x-c-nim-8t-module-cg.html)
 
 The module guide describes global DHCP snooping and physical port trust. Confirm release-specific Manager qualification, preview, readback and physical forwarding before deployment.
+
+### Source 1438
+
+**documented** · [Managed IOS XE qualified system commands](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html)
+
+The system confirmation window is 5 to 60 minutes. Explicit removal and reboot diagnostic collection are distinct settings. No upgrade, timing or automatic reversion was observed.
+
+### Source 1439
+
+**documented** · [Managed IOS XE 17.x minimum bootstrap procedure](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/hardware-and-software-installation.html)
+
+Ethernet bootstrap configuration for onboarding. The guide requires a trusted controller root and excludes policy and module-specific settings from the bootstrap file. No file was installed or saved.
+
+### Source 1440
+
+**documented** · [Cisco cEdge onboarding order on 17.6.3](https://www.cisco.com/c/en/us/support/docs/routers/xe-sd-wan-routers/218137-configure-basic-parameters-to-form-contr.html)
+
+Compare an earlier WAN commit with a separate tunnel and transport stage, then the system identity and explicit Validator port. No device contact.
+
+### Source 1441
+
+**documented** · [Managed IOS XE 17.10.1a dual-stack control](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/ipv6-in-dual-stack.html)
+
+Separate IPv6 tunnel enablement from the control connection family. Test reachability, family selection and fall back on the selected releases.

@@ -7820,6 +7820,15 @@ module opennv-rosetta {
               leaf advertise { type boolean; mandatory true; }
             }
           }
+          container sdwan-tunnel {
+            presence "Managed overlay tunnel settings or an explicit IPv6 add-on.";
+            description "The unnumbered address donor and the physical transport are separate commands.";
+            leaf profile { type enumeration { enum iosxe_sdwan; } mandatory true; }
+            leaf mode { type enumeration { enum sdwan; } }
+            leaf source-interface { type identifier; }
+            leaf ipv4-unnumbered { type identifier; }
+            leaf ipv6-enabled { type boolean; must ". = 'true'"; }
+          }
           container ip-tunnel {
             presence "Explicit GRE tunnel settings.";
             description "Outer endpoints and native encapsulation. Inner addresses belong to the parent interface.";
@@ -11681,6 +11690,28 @@ module opennv-rosetta {
       container config {
         leaf system-ip { type ip-literal; }
         leaf validator { type string { length "1..253"; } }
+        leaf validator-port {
+          type uint16 { range "1..65535"; }
+          must "../validator";
+          description "Explicit Validator port. Omission preserves built-in discovery behavior.";
+        }
+        leaf domain-id {
+          type uint32;
+          description "Domain identifier from the minimum bootstrap example. Verify applicability on the target release.";
+        }
+        leaf sp-organization-name { type string { length "1..128"; } }
+        leaf admin-tech-on-failure { type boolean; }
+        leaf ipv6-strict-control { type boolean; }
+        leaf ipv6-strict-control-reset {
+          type boolean;
+          must ". = 'true' and not(../ipv6-strict-control)";
+          description "Explicit no ipv6-strict-control. Do not infer the selected family.";
+        }
+        leaf upgrade-confirm-disabled {
+          type boolean;
+          must ". = 'true' and not(../upgrade-confirm)";
+          description "An explicit no upgrade-confirm command. Absence alone does not request removal.";
+        }
         leaf site-id { type uint32; }
         leaf overlay-id { type uint32; }
         leaf control-session-pps { type uint16 { range "1..65535"; } }

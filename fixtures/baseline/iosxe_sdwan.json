@@ -1753,6 +1753,383 @@
       }
     }
   },
+  "iosxe-sdwan-boot-diagnostics-only": {
+    "native_sha256": "22bee6f9062c563928d01693c58c65096dc5ebd265a38937bf87d7e5314a2106",
+    "statements": 3,
+    "syntax_sha256": "cf592bc029b013953e1a6ed755746e4fdfa1c54ce8ee817c17378519fd870d1d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "config": {
+            "admin-tech-on-failure": true,
+            "upgrade-confirm-disabled": true
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-boot-disabled": {
+    "native_sha256": "7755b0b64706005c6b3166f4e913f01aeebb1c579cf566e1884a62d6a0ab65e9",
+    "statements": 2,
+    "syntax_sha256": "31e93285f4479aff4edc499276c2930303798e20d98d80b68319a9d7b86d31e4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "config": {
+            "upgrade-confirm-disabled": true
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-boot-failure-diagnostics": {
+    "native_sha256": "22a53ab3be615e327fbbb1fc5c43d64c5598fd16019c1289246e42d30a65fddd",
+    "statements": 3,
+    "syntax_sha256": "2a79b7d1ebb67aba07674e0ff0f043c9297b64409f3b92334f2bd9ce538e843a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "config": {
+            "admin-tech-on-failure": true,
+            "upgrade-confirm": 15
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-boot-maximum-diagnostics-on": {
+    "native_sha256": "7e49d01f54b142ee801789a139c2e113d2f1e44feae750f4c5fb70fa4dd6992a",
+    "statements": 3,
+    "syntax_sha256": "5d4dc1369dc44165d9bf32a05a21c82e389e21bace192b486ac1b9c9aa637c6a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "config": {
+            "admin-tech-on-failure": true,
+            "upgrade-confirm": 60
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-boot-minimum-diagnostics-off": {
+    "native_sha256": "6df2d06ccc7ac88b6a67138531e9d4be2a38f169411c676746af91406873f4e1",
+    "statements": 3,
+    "syntax_sha256": "ef6ad3bda0e5dfadfedd73ba9859e39675ca466f6b30148586f35fc2a99ca53b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "config": {
+            "admin-tech-on-failure": false,
+            "upgrade-confirm": 5
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-boot-rollback-no-diagnostics": {
+    "native_sha256": "e5d25eb3ca2cad4e13204dc5d0475a7449444f900efca5508eb6163d70fe4c89",
+    "statements": 3,
+    "syntax_sha256": "118b4169c82d4ef807319a773b1dc11b58665a9c9173abe42a5a26bd2c2c53d4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "config": {
+            "admin-tech-on-failure": false,
+            "upgrade-confirm-disabled": true
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-bootstrap-dns": {
+    "native_sha256": "093f2927a9bd9a0b172ea50b95afbaa758ce77436c815fcd418f2e84da0b49bc",
+    "statements": 22,
+    "syntax_sha256": "218ef27ffd98791c39519357fb86312d5ddb82c8733974efd5147490af35b368",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/30"
+                ],
+                "enabled": true,
+                "ethernet": {
+                  "autonegotiation": true,
+                  "profile": "iosxe_sdwan"
+                },
+                "name": "GigabitEthernet0/0/0"
+              },
+              "name": "GigabitEthernet0/0/0"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "name": "Tunnel1",
+                "sdwan-tunnel": {
+                  "ipv4-unnumbered": "GigabitEthernet0/0/0",
+                  "mode": "sdwan",
+                  "profile": "iosxe_sdwan",
+                  "source-interface": "GigabitEthernet0/0/0"
+                }
+              },
+              "name": "Tunnel1"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "192.0.2.1",
+              "prefix": "0.0.0.0/0"
+            }
+          ]
+        },
+        "sd-wan": {
+          "config": {
+            "admin-tech-on-failure": false,
+            "domain-id": 1,
+            "organization-name": "Branch Fabric",
+            "site-id": 17,
+            "sp-organization-name": "Branch Provider",
+            "system-ip": "192.0.2.17",
+            "validator": "validator.lab.example"
+          },
+          "transport": [
+            {
+              "name": "GigabitEthernet0/0/0",
+              "tunnel": {
+                "encapsulation": "ipsec"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-bootstrap-documented-onboard": {
+    "native_sha256": "c1f2dab71669a183b4ff55d246b4343d7cf6f24e05b4775112c393312814bbb5",
+    "statements": 5,
+    "syntax_sha256": "c9436aa05a2ca0f13a2dcc481cad975797489f546ebd84ac6117d942d301a827",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "config": {
+            "organization-name": "Lab",
+            "site-id": 80,
+            "system-ip": "192.0.2.8",
+            "validator": "198.51.100.17",
+            "validator-port": 12346
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-bootstrap-ethernet": {
+    "native_sha256": "45b0eda9f2d6b4aea6a70956f8cd88f132b2ce14b23cc64c1bc937bb8c664c7e",
+    "statements": 22,
+    "syntax_sha256": "449fa0ae46e4c81d68f07cc616a3ffef634ac1b5715a9c98d16ec97fd3c9e38d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/30"
+                ],
+                "enabled": true,
+                "ethernet": {
+                  "autonegotiation": true,
+                  "profile": "iosxe_sdwan"
+                },
+                "name": "GigabitEthernet0/0/0"
+              },
+              "name": "GigabitEthernet0/0/0"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "name": "Tunnel1",
+                "sdwan-tunnel": {
+                  "ipv4-unnumbered": "GigabitEthernet0/0/0",
+                  "mode": "sdwan",
+                  "profile": "iosxe_sdwan",
+                  "source-interface": "GigabitEthernet0/0/0"
+                }
+              },
+              "name": "Tunnel1"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "192.0.2.1",
+              "prefix": "0.0.0.0/0"
+            }
+          ]
+        },
+        "sd-wan": {
+          "config": {
+            "admin-tech-on-failure": true,
+            "domain-id": 1,
+            "organization-name": "Branch Fabric",
+            "site-id": 17,
+            "sp-organization-name": "Branch Provider",
+            "system-ip": "192.0.2.17",
+            "validator": "198.51.100.10",
+            "validator-port": 12346
+          },
+          "transport": [
+            {
+              "name": "GigabitEthernet0/0/0",
+              "tunnel": {
+                "encapsulation": "ipsec"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-bootstrap-gre": {
+    "native_sha256": "f8a46590afca2447b7247cdc36579f1eb6d3b2b4ad290c0039c9f3dec776ed7c",
+    "statements": 22,
+    "syntax_sha256": "32531d8f39c29dcb6e09f841a15c9cc0cbc99a6965e436cfce48358c7449b939",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/30"
+                ],
+                "enabled": true,
+                "ethernet": {
+                  "autonegotiation": true,
+                  "profile": "iosxe_sdwan"
+                },
+                "name": "GigabitEthernet0/0/0"
+              },
+              "name": "GigabitEthernet0/0/0"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "name": "Tunnel20",
+                "sdwan-tunnel": {
+                  "ipv4-unnumbered": "GigabitEthernet0/0/0",
+                  "mode": "sdwan",
+                  "profile": "iosxe_sdwan",
+                  "source-interface": "GigabitEthernet0/0/0"
+                }
+              },
+              "name": "Tunnel20"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "192.0.2.1",
+              "prefix": "0.0.0.0/0"
+            }
+          ]
+        },
+        "sd-wan": {
+          "config": {
+            "admin-tech-on-failure": true,
+            "domain-id": 1,
+            "organization-name": "Branch Fabric",
+            "site-id": 17,
+            "sp-organization-name": "Branch Provider",
+            "system-ip": "192.0.2.17",
+            "validator": "198.51.100.10",
+            "validator-port": 12346
+          },
+          "transport": [
+            {
+              "name": "GigabitEthernet0/0/0",
+              "tunnel": {
+                "encapsulation": "gre"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-bootstrap-minimum": {
+    "native_sha256": "fefb661c26d323640fb3abed8fda59c4d231ada81e8b21865e6b8b6118278445",
+    "statements": 17,
+    "syntax_sha256": "00b3036d481bf59831dfe9f25dfbfcd3bdc4030dc4ab6e3f6348acdeed78cbcc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "name": "Tunnel1",
+                "sdwan-tunnel": {
+                  "ipv4-unnumbered": "GigabitEthernet0/0/0",
+                  "mode": "sdwan",
+                  "profile": "iosxe_sdwan",
+                  "source-interface": "GigabitEthernet0/0/0"
+                }
+              },
+              "name": "Tunnel1"
+            }
+          ]
+        },
+        "sd-wan": {
+          "config": {
+            "admin-tech-on-failure": true,
+            "domain-id": 1,
+            "organization-name": "Branch Fabric",
+            "site-id": 17,
+            "sp-organization-name": "Branch Provider",
+            "system-ip": "192.0.2.17",
+            "validator": "198.51.100.10",
+            "validator-port": 12346
+          },
+          "transport": [
+            {
+              "name": "GigabitEthernet0/0/0",
+              "tunnel": {
+                "encapsulation": "ipsec"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-bootstrap-provider": {
+    "native_sha256": "d179b483eae855b0ab845ec889548ed91539a6afa93f0f2696ff7b2a2340219e",
+    "statements": 8,
+    "syntax_sha256": "60d95825a9746716125f826363af8c79de2201004b34baa6588de0147e712ade",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "config": {
+            "admin-tech-on-failure": true,
+            "domain-id": 1,
+            "organization-name": "Branch Fabric",
+            "site-id": 17,
+            "sp-organization-name": "Branch Provider",
+            "system-ip": "192.0.2.17",
+            "validator": "198.51.100.10",
+            "validator-port": 12346
+          }
+        }
+      }
+    }
+  },
   "iosxe-sdwan-capture-filter-v4-source-host": {
     "native_sha256": "d2ae7fd9df8a8b8c229026d2b2c758bb72b2915620f093484daf05b28f6293e6",
     "statements": 1,
@@ -2118,6 +2495,48 @@
         "sd-wan": {
           "config": {
             "upgrade-confirm": 60
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-control-family-ipv4": {
+    "native_sha256": "0a86d634fe5ef3519b7461f0aba6c4057f1c9c5fb0f0f42d4fa96e42f8e932aa",
+    "statements": 2,
+    "syntax_sha256": "76327faa0b657b94f765d62338525e56fbc1e4c418f45f830106cfa4e843b73f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "config": {
+            "ipv6-strict-control": false
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-control-family-ipv6": {
+    "native_sha256": "ea6fefde13773f8c7250beb5bd3c6aac4de763217002b1f7aaf2f0ffe45b07b9",
+    "statements": 2,
+    "syntax_sha256": "33d278fb25f4a3253a7877f54fba7424b99a25686301f647b426a5327d51b9ae",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "config": {
+            "ipv6-strict-control": true
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-control-family-reset": {
+    "native_sha256": "caaa85a50d431b8f04efa807236833cce53d916070b14c5626200239aa961ff3",
+    "statements": 2,
+    "syntax_sha256": "b12008c9852c977a989a95ee184a8d408e98bf9d4980026f1d0a565bd7b76f19",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "config": {
+            "ipv6-strict-control-reset": true
           }
         }
       }
@@ -5168,6 +5587,21 @@
       }
     }
   },
+  "iosxe-sdwan-provider-spaces": {
+    "native_sha256": "6d36146d59b28e071a7580cc0d5f59fed35a22a6cf5a87ab8e838409a0ab469b",
+    "statements": 3,
+    "syntax_sha256": "2b06290bd060b53ddecfe665f3f3fd2c6c42b3e13751e18f628fd110833dd538",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "config": {
+            "organization-name": "Retail Group",
+            "sp-organization-name": "Branch Provider"
+          }
+        }
+      }
+    }
+  },
   "iosxe-sdwan-qos-wred-class-default": {
     "native_sha256": "dfacfb625139608fee51d701e971f6cd19c2f0783d34ba2a6be97ca82f75f2a0",
     "statements": 3,
@@ -7063,6 +7497,110 @@
       }
     }
   },
+  "iosxe-sdwan-transport-disabled": {
+    "native_sha256": "17c8f5a4d5455283ab6deb317873c9d5ffb73103825411fad5e3b5923afcf952",
+    "statements": 22,
+    "syntax_sha256": "6382744021937892d5e78360778a15f73726f2249a8d2ce994d967dffa030603",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/30"
+                ],
+                "enabled": false,
+                "ethernet": {
+                  "autonegotiation": true,
+                  "profile": "iosxe_sdwan"
+                },
+                "name": "GigabitEthernet0/0/0"
+              },
+              "name": "GigabitEthernet0/0/0"
+            },
+            {
+              "config": {
+                "enabled": false,
+                "name": "Tunnel1",
+                "sdwan-tunnel": {
+                  "ipv4-unnumbered": "GigabitEthernet0/0/0",
+                  "mode": "sdwan",
+                  "profile": "iosxe_sdwan",
+                  "source-interface": "GigabitEthernet0/0/0"
+                }
+              },
+              "name": "Tunnel1"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "192.0.2.1",
+              "prefix": "0.0.0.0/0"
+            }
+          ]
+        },
+        "sd-wan": {
+          "config": {
+            "admin-tech-on-failure": true,
+            "domain-id": 1,
+            "organization-name": "Branch Fabric",
+            "site-id": 17,
+            "sp-organization-name": "Branch Provider",
+            "system-ip": "192.0.2.17",
+            "validator": "198.51.100.10",
+            "validator-port": 12346
+          },
+          "transport": [
+            {
+              "name": "GigabitEthernet0/0/0",
+              "tunnel": {
+                "encapsulation": "ipsec"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-transport-dot1q": {
+    "native_sha256": "84ae5361c04ea9e9a03ab50c845e81cbe7bfb9749955a67a0e8924b3e80df0e3",
+    "statements": 9,
+    "syntax_sha256": "95c33cc3e135d5474762e1d3c2dca8dcf74f33aed2ce2500c30b6394a0acfdae",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "name": "Tunnel100",
+                "sdwan-tunnel": {
+                  "ipv4-unnumbered": "GigabitEthernet0/0/0.100",
+                  "mode": "sdwan",
+                  "profile": "iosxe_sdwan",
+                  "source-interface": "GigabitEthernet0/0/0.100"
+                }
+              },
+              "name": "Tunnel100"
+            }
+          ]
+        },
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet0/0/0.100",
+              "tunnel": {
+                "encapsulation": "ipsec"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-sdwan-transport-encap-dual": {
     "native_sha256": "ed56ac134bdb78caa229a0d42208260214bf096ff0358fb89ae3ba5f4ca770bd",
     "statements": 7,
@@ -7397,6 +7935,114 @@
       }
     }
   },
+  "iosxe-sdwan-transport-ipv6-addon": {
+    "native_sha256": "b17d3404cb6607d32b6909b636d38b512703522df1aaf74fab581704f13efdb6",
+    "statements": 5,
+    "syntax_sha256": "40fdc73e8bc03548f6b9d496f843aee0f96959cc51e5a6d7060b639d586af7dd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "name": "Tunnel1",
+                "sdwan-tunnel": {
+                  "ipv6-enabled": true,
+                  "profile": "iosxe_sdwan"
+                }
+              },
+              "name": "Tunnel1"
+            }
+          ]
+        },
+        "sd-wan": {
+          "config": {
+            "ipv6-strict-control": true
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-transport-ipv6-enabled": {
+    "native_sha256": "30a32edebc6bfacff402fefe94017634947dbf7677bfe9a32625ca1f14d5b15f",
+    "statements": 12,
+    "syntax_sha256": "28b4a5f4e3febd05a8cd81936bedae556985e77f8a294435e8c9f1f9741028f0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "name": "Tunnel1",
+                "sdwan-tunnel": {
+                  "ipv4-unnumbered": "GigabitEthernet0/0/0",
+                  "ipv6-enabled": true,
+                  "mode": "sdwan",
+                  "profile": "iosxe_sdwan",
+                  "source-interface": "GigabitEthernet0/0/0"
+                }
+              },
+              "name": "Tunnel1"
+            }
+          ]
+        },
+        "sd-wan": {
+          "config": {
+            "ipv6-strict-control": true
+          },
+          "transport": [
+            {
+              "name": "GigabitEthernet0/0/0",
+              "tunnel": {
+                "encapsulation": "ipsec"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-transport-ipv6-incomplete": {
+    "native_sha256": "2c22caad43430fd8d351d270247cfe389c50f729abdf41e7b912102389779f26",
+    "statements": 11,
+    "syntax_sha256": "6209414e9da334403cacfe84daf531c33461654ac1d4d9a599e817149cf0cf36",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "name": "Tunnel1",
+                "sdwan-tunnel": {
+                  "ipv4-unnumbered": "GigabitEthernet0/0/0",
+                  "mode": "sdwan",
+                  "profile": "iosxe_sdwan",
+                  "source-interface": "GigabitEthernet0/0/0"
+                }
+              },
+              "name": "Tunnel1"
+            }
+          ]
+        },
+        "sd-wan": {
+          "config": {
+            "ipv6-strict-control": true
+          },
+          "transport": [
+            {
+              "name": "GigabitEthernet0/0/0",
+              "tunnel": {
+                "encapsulation": "ipsec"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-sdwan-transport-netconf": {
     "native_sha256": "de0a99e2302a2b79cd21c3a4bc9e8878187580eabca508b12bb1798c6611fa06",
     "statements": 6,
@@ -7458,6 +8104,42 @@
       }
     }
   },
+  "iosxe-sdwan-transport-no-encapsulation": {
+    "native_sha256": "7c3c24b39b0209a19efa8103d269031fb816a875bb26ed81d66a13b87c6b1481",
+    "statements": 9,
+    "syntax_sha256": "074d2e0a5a9c8fb27fead5d22a74ceba5306de7a3158189a01f58c383be5a9dd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "name": "Tunnel1",
+                "sdwan-tunnel": {
+                  "ipv4-unnumbered": "GigabitEthernet0/0/0",
+                  "mode": "sdwan",
+                  "profile": "iosxe_sdwan",
+                  "source-interface": "GigabitEthernet0/0/0"
+                }
+              },
+              "name": "Tunnel1"
+            }
+          ]
+        },
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet0/0/0",
+              "tunnel": {
+                "color": "default"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-sdwan-transport-routing-services": {
     "native_sha256": "8221c8a52e031bc0239a9b0b5727f9209b5355c4cc9256998b5a338a18eef2c3",
     "statements": 8,
@@ -7491,6 +8173,42 @@
                     "name": "https"
                   }
                 ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-transport-source-first": {
+    "native_sha256": "4766a3e96191d7e62bd4d643f8eb39dedbe4a99c86820f2e8a0a8c4657ce2db2",
+    "statements": 9,
+    "syntax_sha256": "c93fa2fee7c20ef5e25c54058af63d33272f8b779061f74c01b71edc781a62f2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "name": "Tunnel1",
+                "sdwan-tunnel": {
+                  "ipv4-unnumbered": "GigabitEthernet0/0/0",
+                  "mode": "sdwan",
+                  "profile": "iosxe_sdwan",
+                  "source-interface": "GigabitEthernet0/0/0"
+                }
+              },
+              "name": "Tunnel1"
+            }
+          ]
+        },
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet0/0/0",
+              "tunnel": {
+                "encapsulation": "ipsec"
               }
             }
           ]
@@ -7536,11 +8254,208 @@
       }
     }
   },
+  "iosxe-sdwan-transport-tunnel-source": {
+    "native_sha256": "ef962284c0d243b711acb602bb60499a556529b7b235458567624c2967ad8e5c",
+    "statements": 9,
+    "syntax_sha256": "cf70c91df9b6025dcb6a3e405fbbd321f48adb6e10972d3783cbe1e25730ca60",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "name": "Tunnel1",
+                "sdwan-tunnel": {
+                  "ipv4-unnumbered": "GigabitEthernet0/0/0",
+                  "mode": "sdwan",
+                  "profile": "iosxe_sdwan",
+                  "source-interface": "GigabitEthernet0/0/0"
+                }
+              },
+              "name": "Tunnel1"
+            }
+          ]
+        },
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet0/0/0",
+              "tunnel": {
+                "encapsulation": "ipsec"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-transport-wrong-donor": {
+    "native_sha256": "a7150ae98f62eb48d3da86a023b289867088b0889a3ae7bc399ea1d047a9120a",
+    "statements": 9,
+    "syntax_sha256": "90189c70c0139391ca30059cdfe198c0cbf3064627711d8b609bba5aed9a6ff4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "name": "Tunnel1",
+                "sdwan-tunnel": {
+                  "ipv4-unnumbered": "GigabitEthernet0/0/1",
+                  "mode": "sdwan",
+                  "profile": "iosxe_sdwan",
+                  "source-interface": "GigabitEthernet0/0/0"
+                }
+              },
+              "name": "Tunnel1"
+            }
+          ]
+        },
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet0/0/0",
+              "tunnel": {
+                "encapsulation": "ipsec"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-transport-wrong-source": {
+    "native_sha256": "f490998de91208b249fe1e14ddde338862d69cf7bcc93484842d19171047a6f1",
+    "statements": 9,
+    "syntax_sha256": "41eb5685ef4c6421b40ba1f2bd85aa7048f7e880756969633f0ae0d445766af1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "name": "Tunnel1",
+                "sdwan-tunnel": {
+                  "ipv4-unnumbered": "GigabitEthernet0/0/0",
+                  "mode": "sdwan",
+                  "profile": "iosxe_sdwan",
+                  "source-interface": "GigabitEthernet0/0/0"
+                }
+              },
+              "name": "Tunnel1"
+            }
+          ]
+        },
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet0/0/1",
+              "tunnel": {
+                "encapsulation": "ipsec"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-sdwan-urpf-cli-addon-defect-reproducer": {
     "native_sha256": "d8669cd822d5fa5dba789ac8f9cd55bed2a815cac914e1cbf0be0cb566f3cc36",
     "statements": 2,
     "syntax_sha256": "d2b75a3da69046b38160f9936e14e56ce8c9c63f77f14bba34dbbd4aefdae152",
     "typed": null
+  },
+  "iosxe-sdwan-validator-dns": {
+    "native_sha256": "e8321b0132d3054e5e79244fb9382e26dbfc1788ba8f2d125da6a21daab919e6",
+    "statements": 2,
+    "syntax_sha256": "2656638fdd64a39d33d21f45f4c24498e7e11571d112befb0ef9e17b4e0bba0f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "config": {
+            "validator": "validator.lab.example",
+            "validator-port": 12446
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-validator-dns-max": {
+    "native_sha256": "1cec5cf697c2f8f3af6b1b0267bc6c7b1c478367e686f07646a098dbada30a87",
+    "statements": 2,
+    "syntax_sha256": "cf9d6d469ae7f0a2be3b8be8cb0e19e5b7d22df306e595dd34d047788310bb89",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "config": {
+            "validator": "validator.lab.example",
+            "validator-port": 65535
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-validator-ipv4": {
+    "native_sha256": "0a6a7f994edbadc8c800e41978224abe261a4fffe1d09089d7fb28d35f8cfb0c",
+    "statements": 2,
+    "syntax_sha256": "9b73f2463968382cc887b42aa21660c3f10485ab10e0e5c2e27d585af093fbd1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "config": {
+            "validator": "192.0.2.17",
+            "validator-port": 12346
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-validator-ipv4-min": {
+    "native_sha256": "b2d90388e296d0586ad379bdfa77564212382192d5763727a72a678a289af55f",
+    "statements": 2,
+    "syntax_sha256": "3be8b33b82bf07aa0acad281d74e5d034872d032ca447e969836465d6f60b607",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "config": {
+            "validator": "192.0.2.17",
+            "validator-port": 1
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-validator-ipv6": {
+    "native_sha256": "91fa43c4ae5c30dbdadd01c3d6acfd54ca8ed878353ded66892e2f5f9f19d4b1",
+    "statements": 2,
+    "syntax_sha256": "ca89f3c26f91b9f57e7ac732e0c8a03d4c67f2e6691e15e96bfe8559ba9986d4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "config": {
+            "validator": "2001:db8::100",
+            "validator-port": 12346
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-validator-ipv6-auto": {
+    "native_sha256": "8f660d4434042f085c309f621730be087e3b648751bd80d720d3992cddc5af5a",
+    "statements": 2,
+    "syntax_sha256": "3702d06f6e1174b06ee43b47728277efc9393076ff9d6f23afbb2a4f6297e361",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "config": {
+            "validator": "2001:db8::100"
+          }
+        }
+      }
+    }
   },
   "iosxe-sdwan-vrf-interface-svi": {
     "native_sha256": "512fece174f71d25380a733cd641832f1f0b593b4bbcea1b6ff53347e2bcc1ed",

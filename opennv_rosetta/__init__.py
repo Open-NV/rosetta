@@ -7,6 +7,7 @@ from .model import PLATFORMS, ROOT, ConfigError, merge, validate
 from .native import inspect
 from .parsers import parse
 from .render import translate
+from .sdwan_session import SDWANSession, SDWANStage, parse_sdwan_session, render_sdwan_session
 from .session import parse_xr_session, render_xr_session
 from .xr_admin import parse_xr_admin, render_xr_admin
 
@@ -23,6 +24,10 @@ __all__ = [
     "render_cli_addon",
     "parse_xr_admin",
     "render_xr_admin",
+    "SDWANSession",
+    "SDWANStage",
+    "parse_sdwan_session",
+    "render_sdwan_session",
     "parse_xr_session",
     "render_xr_session",
     "translate",

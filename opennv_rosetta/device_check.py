@@ -20,6 +20,7 @@ from . import (
     nat64_checks,
     nxos_fex,
     resource_controls,
+    sdwan_bootstrap,
     sonic,
     sonic_features,
     sonic_management,
@@ -1147,6 +1148,7 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
             issues.update(managed_policy.review(local))
             issues.add("managed-release-template-ownership-and-rollback-review-required")
         wan = device.get("sd-wan", {})
+        issues.update(sdwan_bootstrap.review(wan, port_configs))
         if "gps-location" in wan.get("config", {}):
             issues.add("sdwan-location-privacy-and-manager-preview-review-required")
         if wan.keys() & {"bfd-app-route", "bfd-enhanced-app-route", "bfd-sla-dampening"}:

@@ -10,7 +10,7 @@ Cisco describes SD-WAN telemetry collection and its management controls in the [
 
 ## Reverse path validation
 
-No cEdge fixture is included. Cisco documents `ip verify unicast source reachable-via` for IOS XE routing platforms, but the command does not appear in Cisco's current [cEdge qualified IP command chapter](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html). Generic IOS XE syntax alone does not establish managed template qualification or cEdge release support.
+The [omitted-command example](managed-urpf.md) records a reported failure. We have no qualified positive cEdge example. Cisco documents `ip verify unicast source reachable-via` for IOS XE routing platforms, but the command does not appear in Cisco's current [cEdge qualified IP command chapter](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html). Generic IOS XE syntax alone does not establish managed template qualification or cEdge release support.
 
 ## Route reflection
 
@@ -51,7 +51,7 @@ monitor commands still need their own managed-mode references.
 
 ## Controller-mode onboarding
 
-The inventory groups onboarding under zero-touch provisioning. The controller-managed workflow uses PnP or a Manager bootstrap. Cisco's [17.2.1r and later installation guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/install-upgrade-17-2-later.html) explicitly excludes classic AutoInstall and ZTP in controller mode. DHCP discovery of those workflows can switch the device to autonomous mode. Keep an isolated controller lab for enrollment and verify the operating mode before applying policy.
+The [saved bootstrap and transaction examples](managed-bootstrap.md) cover an Ethernet handoff, tunnel binding and Validator settings. The inventory groups onboarding under zero-touch provisioning. The controller-managed workflow uses PnP or a Manager bootstrap. Cisco's [17.2.1r and later installation guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/install-upgrade-17-2-later.html) explicitly excludes classic AutoInstall and ZTP in controller mode. DHCP discovery of those workflows can switch the device to autonomous mode. Keep an isolated controller lab for enrollment and verify the operating mode before applying policy.
 
 The [managed troubleshooting reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html) documents three read-only [operational examples](../fixtures/operations/iosxe_sdwan.json). Check certificate validity and local control properties against the expected authorized WAN edge before inspecting control connections. Keep the identity, serial numbers, addresses and raw output private. The chassis inventory command can identify installed modules. Compare them with the [supported controller-mode hardware](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/device-info.html) for the exact image. These checks do not claim the device in Manager or establish stack or failover behavior. The offline tests reject all three commands as configuration input.
 

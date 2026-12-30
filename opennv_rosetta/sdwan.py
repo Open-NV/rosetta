@@ -9,6 +9,7 @@ from .policy import clause, qualifiers, validate_rule
 
 SYSTEM_NUMBERS = (
     "control-session-pps",
+    "domain-id",
     "max-omp-sessions",
     "overlay-id",
     "port-offset",
@@ -67,7 +68,28 @@ def option_lines(cfg, numbers, switches=()):
             yield toggle(name, cfg[name])
 
 
+SYSTEM_SWITCHES = ("port-hop", "admin-tech-on-failure")
+
+
 def system_option(cfg, line):
+    if line == "no ipv6-strict-control":
+        set_once(cfg, "ipv6-strict-control-reset", True)
+        return True
+    if line in {"ipv6-strict-control true", "ipv6-strict-control false"}:
+        set_once(cfg, "ipv6-strict-control", line.endswith("true"))
+        return True
+    if line == "no upgrade-confirm":
+        set_once(cfg, "upgrade-confirm-disabled", True)
+        return True
+    if match := re.fullmatch(r"vbond (\S+)(?: port ([1-9][0-9]{0,4}))?", line):
+        host, port = match.groups()
+        set_once(cfg, "validator", ip(host, family=6) if ":" in host else host)
+        if port:
+            set_once(cfg, "validator-port", int(port))
+        return True
+    if line.startswith("sp-organization-name "):
+        set_once(cfg, "sp-organization-name", line.removeprefix("sp-organization-name "))
+        return True
     if line.startswith("gps-location "):
         # The two coordinates may arrive together in either order, or on
         # separate system lines. YANG requires the pair in the final model.
@@ -87,7 +109,7 @@ def system_option(cfg, line):
     ):
         set_once(cfg, "controller-group-list", [int(value) for value in m[1].split()])
         return True
-    return parse_option(cfg, line, SYSTEM_NUMBERS, ("port-hop",))
+    return parse_option(cfg, line, SYSTEM_NUMBERS, SYSTEM_SWITCHES)
 
 
 def canonical_decimal(value):
@@ -99,7 +121,15 @@ def canonical_decimal(value):
 
 
 def system_lines(cfg):
-    yield from option_lines(cfg, SYSTEM_NUMBERS, ("port-hop",))
+    yield from option_lines(cfg, SYSTEM_NUMBERS, SYSTEM_SWITCHES)
+    if "ipv6-strict-control" in cfg:
+        yield "ipv6-strict-control " + ("true" if cfg["ipv6-strict-control"] else "false")
+    if "ipv6-strict-control-reset" in cfg:
+        yield "no ipv6-strict-control"
+    if "upgrade-confirm-disabled" in cfg:
+        yield "no upgrade-confirm"
+    if "sp-organization-name" in cfg:
+        yield "sp-organization-name " + cfg["sp-organization-name"]
     if groups := cfg.get("controller-group-list"):
         yield "controller-group-list " + " ".join(str(value) for value in groups)
     if location := cfg.get("gps-location"):
@@ -453,7 +483,10 @@ def validate_wan(wan):
                 raise ConfigError("Data prefix objects require exact entries")
             validate_rule(entry, family)
     if host := wan.get("config", {}).get("validator"):
-        if re.fullmatch(r"[0-9.]+", host):
+        if ":" in host:
+            if ip(host, family=6) != host:
+                raise ConfigError("Expected a canonical IPv6 Validator address")
+        elif re.fullmatch(r"[0-9.]+", host):
             ip(host, family=4)
         elif len(host) > 253 or any(
             not re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?", label)

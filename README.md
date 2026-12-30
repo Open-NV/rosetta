@@ -144,7 +144,7 @@ Use the Rosetta name as the OS argument in each command.
 |---|---|---:|
 | Cisco IOS | `ios` | 152 |
 | Cisco IOS XE (standalone) | `iosxe` | 169 |
-| Cisco IOS XE (SD-WAN managed) | `iosxe_sdwan` | 141 |
+| Cisco IOS XE (SD-WAN managed) | `iosxe_sdwan` | 143 |
 | Cisco NX-OS | `nxos` | 160 |
 | Cisco IOS XR | `iosxr` | 156 |
 | Arista EOS | `eos` | 153 |
@@ -212,7 +212,7 @@ Open a table to see what Rosetta can read and write for that OS. Each entry has 
 
 | Area | Features |
 |---|---|
-| System | Hostname · Domain and resolver · Banners · Clock · NTP · PTP and SyncE · Management VRF · Console and VTY · Local users and RBAC · AAA method lists · RADIUS · TACACS+ · SSH · TLS and trust · File services · Redundancy · Event automation · Licensing |
+| System | Hostname · Domain and resolver · Banners · Clock · NTP · PTP and SyncE · Management VRF · Console and VTY · Local users and RBAC · AAA method lists · RADIUS · TACACS+ · SSH · TLS and trust · File services · Redundancy · Boot and upgrade · Event automation · Zero-touch provisioning · Licensing |
 | API | NETCONF · Telemetry |
 | Visibility | Syslog · SNMP · NetFlow and IPFIX · Active probes · Counters and thresholds |
 | Interfaces | Ethernet identity · Administrative state · Frame size · Port speed and duplex · Optics and PHY · Breakout and lanes · PoE · Loopback · Ethernet WAN · Routed Ethernet · 802.1Q subinterfaces · QinQ and EVC · Port aggregation · LACP |

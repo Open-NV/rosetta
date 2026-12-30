@@ -32,9 +32,12 @@ def test_all_primary_example_results_are_current():
             else:
                 assert row["collection"] == (
                     "hardware"
-                    if row["special_handling"] in {"XR administration", "Stack election"}
+                    if row["special_handling"]
+                    in {"XR administration", "Stack election", "SD-WAN transaction"}
                     else "research"
                 )
+        if row["special_handling"] == "SD-WAN transaction":
+            assert row["id"] == "iosxe-sdwan-system-preview"
         if row["special_handling"] == "XR transaction":
             assert row["platform"] == "iosxr"
         assert len(row["native_sha256"]) == 64

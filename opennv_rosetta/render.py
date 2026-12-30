@@ -60,6 +60,7 @@ from . import (
     route_map,
     rpki,
     sdwan,
+    sdwan_bootstrap,
     sflow,
     sonic,
     sonic_buffers,
@@ -169,7 +170,8 @@ def _cli(
             lines.extend(" " + s for s in sdwan.system_lines(wan))
             lines.extend(managed_lan.system_lines(managed_ip))
             if "validator" in wan:
-                lines.append(" vbond " + wan["validator"])
+                port = f" port {wan['validator-port']}" if "validator-port" in wan else ""
+                lines.append(" vbond " + wan["validator"] + port)
             lines.append("!")
     elif "hostname" in system:
         lines.append(f"hostname {system['hostname']}")
@@ -295,6 +297,8 @@ def _cli(
             lines.extend(" " + command for command in storm_control.lines(os, row["name"], cfg))
         if "ethernet" in cfg:
             lines.extend(" " + line for line in ethernet.lines(cfg["ethernet"]))
+        if "sdwan-tunnel" in cfg:
+            lines.extend(sdwan_bootstrap.lines(os, cfg))
         if "ip-tunnel" in cfg:
             lines.extend(tunnels.render_cli(os, row["name"], cfg["ip-tunnel"]))
         if "description" in cfg:
@@ -1190,6 +1194,8 @@ def translate(platform, candidate):
         raise ConfigError("SONiC router-advertisement options require the SONiC renderer")
     if "sonic-mirroring" in device and platform != "sonic":
         raise ConfigError("Mirror sessions require the SONiC renderer")
+    if platform != "iosxe_sdwan" and any("sdwan-tunnel" in row["config"] for row in args[1]):
+        raise ConfigError("Transport tunnels require the managed SD-WAN profile")
     if "sd-wan" in device and platform != "iosxe_sdwan":
         raise ConfigError("SD-WAN data requires the managed IOS XE target")
     protection = device.get("l2-protection")

@@ -1923,5 +1923,229 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/security/security-configuration-guide/secure-internet-gateway.html",
     "assumption": "A synthetic Ethernet branch uses a more-specific service route and two global tunnel pairs. Check the documented commands in combination, site selection, VPN, central policy precedence and rollback. This is not a Manager export.",
     "native": "system\n host-name LAB-BRANCH\n system-ip 192.0.2.140\n site-id 140\n organization-name LAB-OVERLAY\n vbond validator.example\n!\nvrf definition 40\n address-family ipv4\n exit-address-family\n!\ninterface GigabitEthernet2\n description Branch service LAN\n vrf forwarding 40\n ip address 192.0.2.1 255.255.255.128\n!\nip sdwan route vrf 40 203.0.113.0/24 service sig\nsdwan service sig vrf global\n ha-pairs\n  interface-pair Tunnel100101 active-interface-weight 100 Tunnel100102 backup-interface-weight 100\n  interface-pair Tunnel100103 active-interface-weight 200 Tunnel100104 backup-interface-weight 200\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-boot-disabled",
+    "feature": "upgrade-rollback",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html",
+    "assumption": "Explicitly remove the confirmation timer. Omission is different. A rollback did not occur. Verify the exact Manager and edge releases before use.",
+    "native": "system\n no upgrade-confirm\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-boot-failure-diagnostics",
+    "feature": "upgrade-rollback",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html",
+    "assumption": "Allow fifteen minutes with reboot diagnostics requested. Protect any diagnostic files. Verify the exact Manager and edge releases before use.",
+    "native": "system\n admin-tech-on-failure\n upgrade-confirm 15\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-boot-minimum-diagnostics-off",
+    "feature": "upgrade-rollback",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html",
+    "assumption": "Shortest documented window and no automatic reboot diagnostics. Confirm a recovery plan. Verify the exact Manager and edge releases before use.",
+    "native": "system\n upgrade-confirm 5\n no admin-tech-on-failure\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-boot-maximum-diagnostics-on",
+    "feature": "upgrade-rollback",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html",
+    "assumption": "Longest documented window. Verify storage for diagnostic data. Verify the exact Manager and edge releases before use.",
+    "native": "system\n upgrade-confirm 60\n admin-tech-on-failure\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-boot-diagnostics-only",
+    "feature": "upgrade-rollback",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html",
+    "assumption": "Reboot diagnostics do not replace a confirmation deadline. Verify the exact Manager and edge releases before use.",
+    "native": "system\n admin-tech-on-failure\n no upgrade-confirm\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-boot-rollback-no-diagnostics",
+    "feature": "upgrade-rollback",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html",
+    "assumption": "Two explicit removals. Verify rollback and diagnostic impact independently. Verify the exact Manager and edge releases before use.",
+    "native": "system\n no admin-tech-on-failure\n no upgrade-confirm\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-validator-ipv4",
+    "feature": "validator-and-control",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html",
+    "assumption": "Preserve explicit ports separately from omission. Synthetic destinations do not establish public reachability, identity, listener configuration or fallback. Verify the exact Manager and edge releases before use.",
+    "native": "system\n vbond 192.0.2.17 port 12346\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-validator-ipv4-min",
+    "feature": "validator-and-control",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html",
+    "assumption": "Preserve explicit ports separately from omission. Synthetic destinations do not establish public reachability, identity, listener configuration or fallback. Verify the exact Manager and edge releases before use.",
+    "native": "system\n vbond 192.0.2.17 port 1\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-validator-dns-max",
+    "feature": "validator-and-control",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html",
+    "assumption": "Preserve explicit ports separately from omission. Synthetic destinations do not establish public reachability, identity, listener configuration or fallback. Verify the exact Manager and edge releases before use.",
+    "native": "system\n vbond validator.lab.example port 65535\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-validator-dns",
+    "feature": "validator-and-control",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html",
+    "assumption": "Preserve explicit ports separately from omission. Synthetic destinations do not establish public reachability, identity, listener configuration or fallback. Verify the exact Manager and edge releases before use.",
+    "native": "system\n vbond validator.lab.example port 12446\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-validator-ipv6",
+    "feature": "validator-and-control",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html",
+    "assumption": "Preserve explicit ports separately from omission. Synthetic destinations do not establish public reachability, identity, listener configuration or fallback. Verify the exact Manager and edge releases before use.",
+    "native": "system\n vbond 2001:db8::100 port 12346\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-validator-ipv6-auto",
+    "feature": "validator-and-control",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html",
+    "assumption": "Preserve explicit ports separately from omission. Synthetic destinations do not establish public reachability, identity, listener configuration or fallback. Verify the exact Manager and edge releases before use.",
+    "native": "system\n vbond 2001:db8::100\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-control-family-ipv6",
+    "feature": "validator-and-control",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html",
+    "assumption": "Keep the explicit choice or reset separate from omission. Verify control connections at both ends after a family change. Verify the exact Manager and edge releases before use.",
+    "native": "system\n ipv6-strict-control true\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-control-family-ipv4",
+    "feature": "validator-and-control",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html",
+    "assumption": "Keep the explicit choice or reset separate from omission. Verify control connections at both ends after a family change. Verify the exact Manager and edge releases before use.",
+    "native": "system\n ipv6-strict-control false\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-control-family-reset",
+    "feature": "validator-and-control",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html",
+    "assumption": "Keep the explicit choice or reset separate from omission. Verify control connections at both ends after a family change. Verify the exact Manager and edge releases before use.",
+    "native": "system\n no ipv6-strict-control\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-provider-spaces",
+    "feature": "validator-and-control",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html",
+    "assumption": "Keep provider and tenant names distinct and case-sensitive. Check the certificate roles. Verify the exact Manager and edge releases before use.",
+    "native": "system\n sp-organization-name Branch Provider\n organization-name Retail Group\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-bootstrap-minimum",
+    "feature": "ethernet-bootstrap",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/hardware-and-software-installation.html",
+    "assumption": "Settings from the documented minimum bootstrap procedure. Review the preexisting WAN attachment, installed root certificate and Validator role separately. Verify the exact Manager and edge releases before use.",
+    "native": "system\n system-ip 192.0.2.17\n domain-id 1\n site-id 17\n admin-tech-on-failure\n sp-organization-name Branch Provider\n organization-name Branch Fabric\n vbond 198.51.100.10 port 12346\n!\ninterface Tunnel1\n no shutdown\n ip unnumbered GigabitEthernet0/0/0\n tunnel source GigabitEthernet0/0/0\n tunnel mode sdwan\n!\nsdwan\n interface GigabitEthernet0/0/0\n  tunnel-interface\n   encapsulation ipsec\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-bootstrap-ethernet",
+    "feature": "ethernet-bootstrap",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/hardware-and-software-installation.html",
+    "assumption": "Minimum settings with an Ethernet WAN attachment and a documentation-only route. Never treat a device snapshot as a command order. Verify the exact Manager and edge releases before use.",
+    "native": "system\n system-ip 192.0.2.17\n domain-id 1\n site-id 17\n admin-tech-on-failure\n sp-organization-name Branch Provider\n organization-name Branch Fabric\n vbond 198.51.100.10 port 12346\n!\ninterface GigabitEthernet0/0/0\n ip address 192.0.2.2 255.255.255.252\n no shutdown\n negotiation auto\n!\nip route 0.0.0.0 0.0.0.0 192.0.2.1\n!\ninterface Tunnel1\n no shutdown\n ip unnumbered GigabitEthernet0/0/0\n tunnel source GigabitEthernet0/0/0\n tunnel mode sdwan\n!\nsdwan\n interface GigabitEthernet0/0/0\n  tunnel-interface\n   encapsulation ipsec\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-bootstrap-gre",
+    "feature": "ethernet-bootstrap",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/hardware-and-software-installation.html",
+    "assumption": "Use the alternative GRE encapsulation named in the prerequisites. Do not assume a secure data path. Verify the exact Manager and edge releases before use.",
+    "native": "system\n system-ip 192.0.2.17\n domain-id 1\n site-id 17\n admin-tech-on-failure\n sp-organization-name Branch Provider\n organization-name Branch Fabric\n vbond 198.51.100.10 port 12346\n!\ninterface GigabitEthernet0/0/0\n ip address 192.0.2.2 255.255.255.252\n no shutdown\n negotiation auto\n!\nip route 0.0.0.0 0.0.0.0 192.0.2.1\n!\ninterface Tunnel20\n no shutdown\n ip unnumbered GigabitEthernet0/0/0\n tunnel source GigabitEthernet0/0/0\n tunnel mode sdwan\n!\nsdwan\n interface GigabitEthernet0/0/0\n  tunnel-interface\n   encapsulation gre\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-bootstrap-dns",
+    "feature": "ethernet-bootstrap",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/hardware-and-software-installation.html",
+    "assumption": "Variation using DNS with an omitted port. Verify name resolution, authentication, fallback and trust. Verify the exact Manager and edge releases before use.",
+    "native": "system\n system-ip 192.0.2.17\n domain-id 1\n site-id 17\n no admin-tech-on-failure\n sp-organization-name Branch Provider\n organization-name Branch Fabric\n vbond validator.lab.example\n!\ninterface GigabitEthernet0/0/0\n ip address 192.0.2.2 255.255.255.252\n no shutdown\n negotiation auto\n!\nip route 0.0.0.0 0.0.0.0 192.0.2.1\n!\ninterface Tunnel1\n no shutdown\n ip unnumbered GigabitEthernet0/0/0\n tunnel source GigabitEthernet0/0/0\n tunnel mode sdwan\n!\nsdwan\n interface GigabitEthernet0/0/0\n  tunnel-interface\n   encapsulation ipsec\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-bootstrap-provider",
+    "feature": "ethernet-bootstrap",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/hardware-and-software-installation.html",
+    "assumption": "Identity subset only. The published example includes domain 1 and provider organization. Check whether these fields apply to this tenancy. Verify the exact Manager and edge releases before use.",
+    "native": "system\n system-ip 192.0.2.17\n domain-id 1\n site-id 17\n admin-tech-on-failure\n sp-organization-name Branch Provider\n organization-name Branch Fabric\n vbond 198.51.100.10 port 12346\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-bootstrap-documented-onboard",
+    "feature": "ethernet-bootstrap",
+    "source": "https://www.cisco.com/c/en/us/support/docs/routers/xe-sd-wan-routers/218137-configure-basic-parameters-to-form-contr.html",
+    "assumption": "The manual system stage follows the WAN commits. It does not claim or authorize a device. Verify the exact Manager and edge releases before use.",
+    "native": "system\n system-ip 192.0.2.8\n site-id 80\n organization-name Lab\n vbond 198.51.100.17 port 12346\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-transport-tunnel-source",
+    "feature": "transport-tunnel-source",
+    "source": "https://www.cisco.com/c/en/us/support/docs/routers/xe-sd-wan-routers/218137-configure-basic-parameters-to-form-contr.html",
+    "assumption": "A tunnel and its matching WAN interface in one stage. Confirm the underlay was committed first. Verify the exact Manager and edge releases before use.",
+    "native": "interface Tunnel1\n no shutdown\n ip unnumbered GigabitEthernet0/0/0\n tunnel source GigabitEthernet0/0/0\n tunnel mode sdwan\n!\nsdwan\n interface GigabitEthernet0/0/0\n  tunnel-interface\n   encapsulation ipsec\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-transport-source-first",
+    "feature": "transport-tunnel-source",
+    "source": "https://www.cisco.com/c/en/us/support/docs/routers/xe-sd-wan-routers/218137-configure-basic-parameters-to-form-contr.html",
+    "assumption": "Parse the WAN source before the address donor without confusing this tunnel with service GRE. Verify the exact Manager and edge releases before use.",
+    "native": "interface Tunnel1\n no shutdown\n tunnel source GigabitEthernet0/0/0\n ip unnumbered GigabitEthernet0/0/0\n tunnel mode sdwan\n!\nsdwan\n interface GigabitEthernet0/0/0\n  tunnel-interface\n   encapsulation ipsec\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-transport-dot1q",
+    "feature": "transport-tunnel-source",
+    "source": "https://www.cisco.com/c/en/us/support/docs/routers/xe-sd-wan-routers/218137-configure-basic-parameters-to-form-contr.html",
+    "assumption": "The subinterface is the transport and address donor. Its tag configuration belongs in the earlier WAN stage. Verify the exact Manager and edge releases before use.",
+    "native": "interface Tunnel100\n no shutdown\n ip unnumbered GigabitEthernet0/0/0.100\n tunnel source GigabitEthernet0/0/0.100\n tunnel mode sdwan\n!\nsdwan\n interface GigabitEthernet0/0/0.100\n  tunnel-interface\n   encapsulation ipsec\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-transport-ipv6-enabled",
+    "feature": "transport-tunnel-source",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/ipv6-in-dual-stack.html",
+    "assumption": "Enable IPv6 on the tunnel separately from preferring IPv6 for control. Check IPv6 underlay reachability. Verify the exact Manager and edge releases before use.",
+    "native": "interface Tunnel1\n no shutdown\n ip unnumbered GigabitEthernet0/0/0\n tunnel source GigabitEthernet0/0/0\n tunnel mode sdwan\n ipv6 enable\n!\nsdwan\n interface GigabitEthernet0/0/0\n  tunnel-interface\n   encapsulation ipsec\n  !\n !\n!\nsystem\n ipv6-strict-control true\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-transport-ipv6-addon",
+    "feature": "transport-tunnel-source",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/ipv6-in-dual-stack.html",
+    "assumption": "Partial CLI add-on for an existing tunnel. Do not invent a tunnel source, encapsulation or new overlay. Verify the exact Manager and edge releases before use.",
+    "native": "interface Tunnel1\n no shutdown\n ipv6 enable\n!\nsystem\n ipv6-strict-control true\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-transport-ipv6-incomplete",
+    "feature": "transport-tunnel-source",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/ipv6-in-dual-stack.html",
+    "assumption": "Deliberately omit IPv6 enablement from the tunnel while selecting IPv6 control. Flag the missing evidence. Verify the exact Manager and edge releases before use.",
+    "native": "interface Tunnel1\n no shutdown\n ip unnumbered GigabitEthernet0/0/0\n tunnel source GigabitEthernet0/0/0\n tunnel mode sdwan\n!\nsdwan\n interface GigabitEthernet0/0/0\n  tunnel-interface\n   encapsulation ipsec\n  !\n !\n!\nsystem\n ipv6-strict-control true\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-transport-wrong-donor",
+    "feature": "transport-tunnel-source",
+    "source": "https://www.cisco.com/c/en/us/support/docs/routers/xe-sd-wan-routers/218137-configure-basic-parameters-to-form-contr.html",
+    "assumption": "Deliberate mismatch between donor and source. Review the intended address and binding. Verify the exact Manager and edge releases before use.",
+    "native": "interface Tunnel1\n no shutdown\n ip unnumbered GigabitEthernet0/0/1\n tunnel source GigabitEthernet0/0/0\n tunnel mode sdwan\n!\nsdwan\n interface GigabitEthernet0/0/0\n  tunnel-interface\n   encapsulation ipsec\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-transport-wrong-source",
+    "feature": "transport-tunnel-source",
+    "source": "https://www.cisco.com/c/en/us/support/docs/routers/xe-sd-wan-routers/218137-configure-basic-parameters-to-form-contr.html",
+    "assumption": "The declared source has no matching SD-WAN transport. Cisco documents a related commit failure. Do not deploy. Verify the exact Manager and edge releases before use.",
+    "native": "interface Tunnel1\n no shutdown\n ip unnumbered GigabitEthernet0/0/0\n tunnel source GigabitEthernet0/0/0\n tunnel mode sdwan\n!\nsdwan\n interface GigabitEthernet0/0/1\n  tunnel-interface\n   encapsulation ipsec\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-transport-disabled",
+    "feature": "transport-tunnel-source",
+    "source": "https://www.cisco.com/c/en/us/support/docs/routers/xe-sd-wan-routers/218137-configure-basic-parameters-to-form-contr.html",
+    "assumption": "Deliberately disable both levels. Stored tunnel configuration cannot establish an active control path. Verify the exact Manager and edge releases before use.",
+    "native": "system\n system-ip 192.0.2.17\n domain-id 1\n site-id 17\n admin-tech-on-failure\n sp-organization-name Branch Provider\n organization-name Branch Fabric\n vbond 198.51.100.10 port 12346\n!\ninterface GigabitEthernet0/0/0\n ip address 192.0.2.2 255.255.255.252\n shutdown\n negotiation auto\n!\nip route 0.0.0.0 0.0.0.0 192.0.2.1\n!\ninterface Tunnel1\n shutdown\n ip unnumbered GigabitEthernet0/0/0\n tunnel source GigabitEthernet0/0/0\n tunnel mode sdwan\n!\nsdwan\n interface GigabitEthernet0/0/0\n  tunnel-interface\n   encapsulation ipsec\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-transport-no-encapsulation",
+    "feature": "transport-tunnel-source",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/hardware-and-software-installation.html",
+    "assumption": "Deliberately incomplete tunnel with no explicit encapsulation. Check an inherited configuration before concluding it cannot operate. Verify the exact Manager and edge releases before use.",
+    "native": "interface Tunnel1\n no shutdown\n ip unnumbered GigabitEthernet0/0/0\n tunnel source GigabitEthernet0/0/0\n tunnel mode sdwan\n!\nsdwan\n interface GigabitEthernet0/0/0\n  tunnel-interface\n   color default\n  !\n !\n!\n"
   }
 ]

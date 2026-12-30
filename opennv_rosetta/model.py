@@ -204,6 +204,7 @@ def validate(candidate):
         managed_switching,
         pbr,
         port_security,
+        sdwan_bootstrap,
         storm_control,
         urpf,
         vpn,
@@ -567,6 +568,8 @@ def validate(candidate):
         validate_tunnel(row["name"], cfg)
         irb.validate(row["name"], cfg)
         urpf.validate(row["name"], cfg)
+        if "sdwan-tunnel" in cfg:
+            sdwan_bootstrap.validate(cfg)
         if "sonic-ra" in cfg:
             sonic.validate_ra(row["name"], cfg["sonic-ra"])
         arp_config = {}
@@ -877,8 +880,9 @@ def validate(candidate):
     wan = device.get("sd-wan", {}).get("config", {})
     if "system-ip" in wan:
         ip(wan["system-ip"], family=4)
-    if "organization-name" in wan:
-        text_value(wan["organization-name"])
+    for key in ("organization-name", "sp-organization-name"):
+        if key in wan:
+            text_value(wan[key])
     overlays = device.get("overlays", {})
     vrf_rows = device.get("network-instances", {}).get("network-instance", [])
     if "nvgre" in overlays:
