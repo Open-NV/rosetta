@@ -15267,6 +15267,242 @@
       }
     }
   },
+  "eos-static-fdb-context-access-pinned": {
+    "native_sha256": "7706cfa26140d0feedf9b83fc5bf98ecfa631bda46f5beac8625b610b38af220",
+    "statements": 21,
+    "syntax_sha256": "c7cbe4794cdc47abc91e8fa094e129006a6e3f1728ce436ca366d8d86df034bc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 100,
+                "mode": "access",
+                "name": "Ethernet2",
+                "routed": false
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "access-vlan": 100,
+                "mode": "access",
+                "name": "Ethernet3",
+                "routed": false
+              },
+              "name": "Ethernet3"
+            },
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Ethernet4",
+                "native-vlan": 999,
+                "routed": false,
+                "trunk-allowed": "100,999"
+              },
+              "name": "Ethernet4"
+            },
+            {
+              "config": {
+                "access-vlan": 101,
+                "mode": "access",
+                "name": "Ethernet5",
+                "routed": false
+              },
+              "name": "Ethernet5"
+            }
+          ]
+        },
+        "static-fdb": {
+          "entry": [
+            {
+              "interface": "Ethernet3",
+              "mac-address": "0200.0000.0010",
+              "vlan": 100
+            }
+          ],
+          "profile": "eos"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 100
+              },
+              "vlan-id": 100
+            },
+            {
+              "config": {
+                "vlan-id": 101
+              },
+              "vlan-id": 101
+            },
+            {
+              "config": {
+                "vlan-id": 999
+              },
+              "vlan-id": 999
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-static-fdb-context-baseline": {
+    "native_sha256": "6b6b7e4f488f0b3121aface078d30a83f3cc89dbf17b42694b50bcc2148c812d",
+    "statements": 20,
+    "syntax_sha256": "1a1cc2275c9becd66db9854562107f15558eac1bb76dcc3497aa0401a698bea6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 100,
+                "mode": "access",
+                "name": "Ethernet2",
+                "routed": false
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "access-vlan": 100,
+                "mode": "access",
+                "name": "Ethernet3",
+                "routed": false
+              },
+              "name": "Ethernet3"
+            },
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Ethernet4",
+                "native-vlan": 999,
+                "routed": false,
+                "trunk-allowed": "100,999"
+              },
+              "name": "Ethernet4"
+            },
+            {
+              "config": {
+                "access-vlan": 101,
+                "mode": "access",
+                "name": "Ethernet5",
+                "routed": false
+              },
+              "name": "Ethernet5"
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 100
+              },
+              "vlan-id": 100
+            },
+            {
+              "config": {
+                "vlan-id": 101
+              },
+              "vlan-id": 101
+            },
+            {
+              "config": {
+                "vlan-id": 999
+              },
+              "vlan-id": 999
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-static-fdb-context-trunk-pinned": {
+    "native_sha256": "dbe206501babdaef2062d672101cae45c8b4944ca87f3ec24d49fe77ca1b4a70",
+    "statements": 21,
+    "syntax_sha256": "f4cdb221a9a2e952096727033a2c10d8363c18e9941abb6eed61f33ea938ccff",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 100,
+                "mode": "access",
+                "name": "Ethernet2",
+                "routed": false
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "access-vlan": 100,
+                "mode": "access",
+                "name": "Ethernet3",
+                "routed": false
+              },
+              "name": "Ethernet3"
+            },
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Ethernet4",
+                "native-vlan": 999,
+                "routed": false,
+                "trunk-allowed": "100,999"
+              },
+              "name": "Ethernet4"
+            },
+            {
+              "config": {
+                "access-vlan": 101,
+                "mode": "access",
+                "name": "Ethernet5",
+                "routed": false
+              },
+              "name": "Ethernet5"
+            }
+          ]
+        },
+        "static-fdb": {
+          "entry": [
+            {
+              "interface": "Ethernet4",
+              "mac-address": "0200.0000.0010",
+              "vlan": 100
+            }
+          ],
+          "profile": "eos"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 100
+              },
+              "vlan-id": 100
+            },
+            {
+              "config": {
+                "vlan-id": 101
+              },
+              "vlan-id": 101
+            },
+            {
+              "config": {
+                "vlan-id": 999
+              },
+              "vlan-id": 999
+            }
+          ]
+        }
+      }
+    }
+  },
   "eos-static-fdb-entry": {
     "native_sha256": "0c74e8a42eed036605c4cc6cecffdd9d43f3fc8bed8b24c7f74934b9687b6940",
     "statements": 1,

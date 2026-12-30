@@ -11552,6 +11552,90 @@
       }
     }
   },
+  "ios-static-fdb-fragment-access": {
+    "native_sha256": "7995a3ecf576faba37c978339a40f810ea0b927b96340e6334d26d3db7e03e91",
+    "statements": 6,
+    "syntax_sha256": "843c5bd788edcf72f807961dbbd81053d5d185fc6d2daa429b0d1bda120926c5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 100,
+                "mode": "access",
+                "name": "GigabitEthernet0/1",
+                "routed": false
+              },
+              "name": "GigabitEthernet0/1"
+            }
+          ]
+        },
+        "static-fdb": {
+          "entry": [
+            {
+              "interface": "GigabitEthernet0/1",
+              "mac-address": "0200.0000.0010",
+              "vlan": 100
+            }
+          ],
+          "profile": "ios"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 100
+              },
+              "vlan-id": 100
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-static-fdb-fragment-trunk": {
+    "native_sha256": "4e7707d1d64f551afa5188d2fb3f66fb5de07ffa832775570b46bac6edb9885c",
+    "statements": 6,
+    "syntax_sha256": "5df17dc439cdbaf9118c94bf8a6a39842915b1dbf60dec3305933e6614284f59",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "GigabitEthernet0/1",
+                "routed": false,
+                "trunk-allowed": "100"
+              },
+              "name": "GigabitEthernet0/1"
+            }
+          ]
+        },
+        "static-fdb": {
+          "entry": [
+            {
+              "interface": "GigabitEthernet0/1",
+              "mac-address": "0200.0000.0010",
+              "vlan": 100
+            }
+          ],
+          "profile": "ios"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 100
+              },
+              "vlan-id": 100
+            }
+          ]
+        }
+      }
+    }
+  },
   "ios-static-fdb-trunk": {
     "native_sha256": "792c691bf0524ef38cc32fba814cf77e1dcb1aa53fe98de211a7e3d7aa95a1ea",
     "statements": 8,

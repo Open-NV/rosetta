@@ -3386,5 +3386,26 @@
     "source": "https://www.arista.com/en/um-eos/eos-layer-2-protocol-forwarding",
     "assumption": "Keep adjacent Ethernet subinterfaces independent. Confirm support for the untagged selector and the active PBR and TCAM combination. Assume global l2-protocol context. Verify TCAM and both tagged and untagged packet paths on the target. No endpoint encryption claim.",
     "native": "l2-protocol\n   forwarding profile LAB-ODD\n      macsec tagged forward\n   forwarding profile LAB-EVEN\n      macsec untagged forward\ninterface Ethernet1/2.101\n   l2-protocol forwarding profile LAB-ODD\ninterface Ethernet1/2.102\n   l2-protocol forwarding profile LAB-EVEN\n"
+  },
+  {
+    "id": "eos-static-fdb-context-baseline",
+    "feature": "bridging-and-fdb",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "Flooding control for the unicast address before the first pin and after each removal. Access ingress and a separate unknown destination test the flood set. Ethernet5 in VLAN 101 is an isolation control. Port defaults and hardware forwarding need independent verification.",
+    "native": "vlan 100\nvlan 101\nvlan 999\ninterface Ethernet2\n switchport\n switchport mode access\n switchport access vlan 100\ninterface Ethernet3\n switchport\n switchport mode access\n switchport access vlan 100\ninterface Ethernet4\n switchport\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 100,999\ninterface Ethernet5\n switchport\n switchport mode access\n switchport access vlan 101\n!\n"
+  },
+  {
+    "id": "eos-static-fdb-context-access-pinned",
+    "feature": "bridging-and-fdb",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "The original static MAC command targets the access port Ethernet3. Verify untagged egress. Access ingress and a separate unknown destination test the flood set. Ethernet5 in VLAN 101 is an isolation control. Port defaults and hardware forwarding need independent verification.",
+    "native": "vlan 100\nvlan 101\nvlan 999\ninterface Ethernet2\n switchport\n switchport mode access\n switchport access vlan 100\ninterface Ethernet3\n switchport\n switchport mode access\n switchport access vlan 100\ninterface Ethernet4\n switchport\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 100,999\ninterface Ethernet5\n switchport\n switchport mode access\n switchport access vlan 101\n!\nmac address-table static 0200.0000.0010 vlan 100 interface ethernet 3\n"
+  },
+  {
+    "id": "eos-static-fdb-context-trunk-pinned",
+    "feature": "bridging-and-fdb",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "The same destination moves to Ethernet4 on the trunk. VLAN 999 is native. Verify a single VLAN 100 tag on egress. Access ingress and a separate unknown destination test the flood set. Ethernet5 in VLAN 101 is an isolation control. Port defaults and hardware forwarding need independent verification.",
+    "native": "vlan 100\nvlan 101\nvlan 999\ninterface Ethernet2\n switchport\n switchport mode access\n switchport access vlan 100\ninterface Ethernet3\n switchport\n switchport mode access\n switchport access vlan 100\ninterface Ethernet4\n switchport\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 100,999\ninterface Ethernet5\n switchport\n switchport mode access\n switchport access vlan 101\n!\nmac address-table static 0200.0000.0010 vlan 100 interface Ethernet4\n"
   }
 ]

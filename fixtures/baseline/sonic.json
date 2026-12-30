@@ -16234,6 +16234,93 @@
     "syntax_sha256": "be1c04d0a0882b861a65bb93ccd31a6106747ac84bb9357c964c46362d4c6330",
     "typed": null
   },
+  "sonic-vxlan-evpn-vlan-complete-numeric": {
+    "native_sha256": "f85a70acd9f82da3bd7d7d387ae801fb35f839a81cd3084724a874cd9fee8284",
+    "statements": 4,
+    "syntax_sha256": "bd32424fad102c104d64ae930f1d7fb65ca59fc7905e9ad6f991319ba6d64a5a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "overlays": {
+          "vxlan": {
+            "nvo": [
+              {
+                "name": "nvo1",
+                "source-vtep": "vtep1"
+              }
+            ],
+            "tunnel": [
+              {
+                "name": "vtep1",
+                "source-ip": "192.0.2.20"
+              }
+            ],
+            "vlan-vni": [
+              {
+                "map-name": "Vlan120",
+                "tunnel": "vtep1",
+                "vlan": 120,
+                "vlan-encoding": "numeric-string",
+                "vni": 10120
+              }
+            ]
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-vxlan-evpn-vlan-complete-prefixed": {
+    "native_sha256": "45b29b53fab9df534360e6a56d7656800c07b7bd9c6d6d08257543fd13b84240",
+    "statements": 4,
+    "syntax_sha256": "22b5a6f508ab10dd9cf7600e4552aa6ae74af91e34a52a7ad437f6ff6d7eab7d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "overlays": {
+          "vxlan": {
+            "nvo": [
+              {
+                "name": "nvo1",
+                "source-vtep": "vtep1"
+              }
+            ],
+            "tunnel": [
+              {
+                "name": "vtep1",
+                "source-ip": "192.0.2.20"
+              }
+            ],
+            "vlan-vni": [
+              {
+                "map-name": "Vlan120",
+                "tunnel": "vtep1",
+                "vlan": 120,
+                "vni": 10120
+              }
+            ]
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
+  },
   "sonic-vxlan-l2-pipe": {
     "native_sha256": "09513df0c3f21b05c8d0316dce26e338ae8ead2b46b2a35d83442fc98e697f92",
     "statements": 3,
@@ -16559,6 +16646,81 @@
     "statements": 2,
     "syntax_sha256": "dcca90e4f41d895405b55d4834496f151d620c9b1175034959fbdd76420e6187",
     "typed": null
+  },
+  "sonic-vxlan-tunnel-complete-numeric": {
+    "native_sha256": "547fa00525dc8e45f037bb4b7381238ddbdc9779b54019fb359034c0adf50b51",
+    "statements": 3,
+    "syntax_sha256": "1a9fa809da2c5d316af8a8d5e725a54ca91e6c67517b1c08210033d1a28b4991",
+    "typed": {
+      "opennv-rosetta:device": {
+        "overlays": {
+          "vxlan": {
+            "tunnel": [
+              {
+                "name": "vtep1",
+                "source-ip": "192.0.2.20"
+              }
+            ],
+            "vlan-vni": [
+              {
+                "map-name": "Vlan120",
+                "tunnel": "vtep1",
+                "vlan": 120,
+                "vlan-encoding": "numeric-string",
+                "vni": 10120
+              }
+            ]
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-vxlan-tunnel-complete-prefixed": {
+    "native_sha256": "a68fa138caf9069a79ef1429a88940a2e74705bf3709aa2f33690fbcb14b900a",
+    "statements": 3,
+    "syntax_sha256": "9df6898228ebd285a3ed7ec234364912a1de32cd8639db2b2cdb2e812e21ff01",
+    "typed": {
+      "opennv-rosetta:device": {
+        "overlays": {
+          "vxlan": {
+            "tunnel": [
+              {
+                "name": "vtep1",
+                "source-ip": "192.0.2.20"
+              }
+            ],
+            "vlan-vni": [
+              {
+                "map-name": "Vlan120",
+                "tunnel": "vtep1",
+                "vlan": 120,
+                "vni": 10120
+              }
+            ]
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
   },
   "sonic-wan-bundle-partner": {
     "native_sha256": "03fc43e609a3ca6141ed9bf75ced3b8df9cbab921c2a7514a1d15ec3d90226a5",

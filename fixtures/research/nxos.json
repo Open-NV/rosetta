@@ -2924,5 +2924,19 @@
     "native": "feature dhcp\nvlan 120\n!\nip dhcp snooping\nip dhcp snooping vlan 120\ninterface port-channel 15\n switchport\n switchport mode access\n switchport access vlan 120\n ip dhcp snooping trust\n!\ninterface Ethernet1/10\n switchport\n switchport mode access\n switchport access vlan 120\n!\n",
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html",
     "assumption": "Nexus 9000 NX-OS 10.7(x). Server-side trust on the logical switchport only. Ethernet1/10 retains default untrusted state. Trusted Layer 2 access bundle with implicit member provisioning outside the fragment. Check server placement on this VLAN. Binding, vPC and enforcement behavior remain untested."
+  },
+  {
+    "id": "nxos-static-fdb-fragment-access",
+    "feature": "bridging-and-fdb",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-106x.pdf#page=131",
+    "assumption": "Synthetic access-port context for the original static unicast entry. Confirm VLAN existence, interface state, address ownership and forwarding intent on the target.",
+    "native": "vlan 120\n!\ninterface ethernet 1/14\n switchport\n switchport mode access\n switchport access vlan 120\n!\nmac address-table static 0200.0000.0120 vlan 120 interface ethernet 1/14\n"
+  },
+  {
+    "id": "nxos-static-fdb-fragment-trunk",
+    "feature": "bridging-and-fdb",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-106x.pdf#page=131",
+    "assumption": "Synthetic trunk-port context for the original static unicast entry. The allowed list includes its VLAN. Confirm VLAN existence, interface state, address ownership and forwarding intent on the target.",
+    "native": "vlan 120\n!\ninterface ethernet 1/14\n switchport\n switchport mode trunk\n switchport trunk allowed vlan 120\n!\nmac address-table static 0200.0000.0120 vlan 120 interface ethernet 1/14\n"
   }
 ]

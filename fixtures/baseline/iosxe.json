@@ -17228,6 +17228,90 @@
     "syntax_sha256": "6e195f1bec462a5a8752496af7d6c230aafdb1571198a15066721f33d8497ddf",
     "typed": null
   },
+  "iosxe-static-fdb-fragment-access": {
+    "native_sha256": "b448df9516dfa3842e0b394e8ec3fa3443bb310abb48ab3becc3e5b2e63dc803",
+    "statements": 6,
+    "syntax_sha256": "987a028f3656e4ce427a9cb457897d39848d4085a43a6d9fe8c834d7fa2a7a93",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 100,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/1",
+                "routed": false
+              },
+              "name": "GigabitEthernet1/0/1"
+            }
+          ]
+        },
+        "static-fdb": {
+          "entry": [
+            {
+              "interface": "GigabitEthernet1/0/1",
+              "mac-address": "0200.0000.0010",
+              "vlan": 100
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 100
+              },
+              "vlan-id": 100
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-static-fdb-fragment-trunk": {
+    "native_sha256": "3c026a54905c5c7fb02fe2006b6fe2e217ae44811539e166fd71028837bff486",
+    "statements": 6,
+    "syntax_sha256": "267fbfe0d56431e9e09b3f6be7d964e00281c58f99f61134111ffb0fd7380a06",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "GigabitEthernet1/0/1",
+                "routed": false,
+                "trunk-allowed": "100"
+              },
+              "name": "GigabitEthernet1/0/1"
+            }
+          ]
+        },
+        "static-fdb": {
+          "entry": [
+            {
+              "interface": "GigabitEthernet1/0/1",
+              "mac-address": "0200.0000.0010",
+              "vlan": 100
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 100
+              },
+              "vlan-id": 100
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-static-fdb-trunk": {
     "native_sha256": "4dcc350ef6d3953e700f4137417dd7998da2685b1cefe750290d9feffaedc05f",
     "statements": 8,

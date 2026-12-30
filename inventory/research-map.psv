@@ -3637,3 +3637,16 @@ iosxe-ethernet-exit-same-lan|Static routes
 iosxe-ethernet-exit-floating|Static routes
 iosxe-ethernet-exit-tracked-default|Static routes
 iosxe-ethernet-exit-bfd-dual|BFD
+sonic-vxlan-tunnel-complete-prefixed|VXLAN
+sonic-vxlan-tunnel-complete-numeric|VXLAN
+sonic-vxlan-evpn-vlan-complete-prefixed|EVPN
+sonic-vxlan-evpn-vlan-complete-numeric|EVPN
+eos-static-fdb-context-baseline|Bridging and FDB
+eos-static-fdb-context-access-pinned|Bridging and FDB
+eos-static-fdb-context-trunk-pinned|Bridging and FDB
+ios-static-fdb-fragment-access|Bridging and FDB
+ios-static-fdb-fragment-trunk|Bridging and FDB
+iosxe-static-fdb-fragment-access|Bridging and FDB
+iosxe-static-fdb-fragment-trunk|Bridging and FDB
+nxos-static-fdb-fragment-access|Bridging and FDB
+nxos-static-fdb-fragment-trunk|Bridging and FDB

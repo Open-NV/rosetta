@@ -28,6 +28,7 @@ Commands:
   db-start start local Redis for CONFIG_DB probes
   apply ID clear CONFIG_DB, apply one fixture and compare every provided field
   probe [ID ...] create an isolated container, roundtrip fixtures, always clean up
+  vxlan-schema DIR  validate fixed VXLAN cases against the VS image's installed models
   macsec-metadata  check four profile and port variants inside a fresh isolated database
   campaign [SPEC]  run the fixed offline-prepared additional-fixture campaign
   export-campaign  export verified campaign readbacks into a new capture subdirectory
@@ -503,6 +504,29 @@ PY_VERIFY
   python3 lab/sonic/macsec/report.py "$filename" "$bitmap" "$actual_sha" "$image_ref"
 }
 
+run_vxlan_schema() {
+  [[ "$#" == 1 && -n "$1" && ! -e "$1" ]] || { echo 'Provide a new private output directory.' >&2; return 2; }
+  local work="$1" digest image cid
+  umask 077
+  mkdir -m 700 -- "$work"
+  digest="$(verify_cache | awk '{print $1}')"
+  image="$(cat "$IMAGE_PATH")"
+  python3 -I lab/sonic/vxlan_cases.py "$work/cases.json" "$digest" "$image"
+  trap probe_cleanup EXIT
+  trap 'exit 130' INT
+  trap 'exit 143' TERM
+  trap 'exit 129' HUP
+  trap 'exit 131' QUIT
+  start_container
+  cid="$(require_running_container)"
+  verify_container_isolation "$cid" "$RUN_TOKEN"
+  docker_call cp lab/sonic/vxlan_schema.py "$cid:/tmp/vxlan_schema.py"
+  docker_call cp "$work/cases.json" "$cid:/tmp/vxlan-cases.json"
+  DOCKER_COMMAND_DEADLINE=240
+  docker_call exec --env OPENNV_SONIC_DISPOSABLE=isolated-config-db "$cid" timeout 210s python3 /tmp/vxlan_schema.py /tmp/vxlan-cases.json >"$work/schema.json"
+  test -s "$work/schema.json"
+}
+
 run_campaign() {
   local spec="${1:-lab/sonic/campaign-extra-20.json}" actual_sha image_ref ids fixture campaign_id
   [[ "$#" -le 1 ]] || { echo 'campaign accepts at most one campaign spec.' >&2; return 2; }
@@ -629,6 +653,7 @@ case "$command_name" in
   apply) shift; apply_fixture "${1:-}" ;;
   probe) shift; probe "$@" ;;
   macsec-metadata) [[ "$#" == 1 ]] || exit 2; probe_macsec_metadata ;;
+  vxlan-schema) shift; run_vxlan_schema "$@" ;;
   campaign) shift; run_campaign "$@" ;;
   export-campaign) shift; export_campaign "$@" ;;
   buffer-wred) shift; run_buffer_wred "$@" ;;

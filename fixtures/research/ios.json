@@ -2812,5 +2812,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bfd/configuration/15-mt/irb-15-mt-book.pdf#page=41",
     "assumption": "Two static Ethernet BFD peers match the explicit interface and address on each path to the same destination. Verify both clients register and that losing one session withdraws only that path. No session or hardware timing has been tested.",
     "native": "interface GigabitEthernet0/0\n ip address 192.0.2.1 255.255.255.252\n no ip redirects\n bfd interval 300 min_rx 300 multiplier 3\n no bfd echo\n!\ninterface GigabitEthernet0/1\n ip address 198.51.100.1 255.255.255.252\n no ip redirects\n bfd interval 300 min_rx 300 multiplier 3\n no bfd echo\n!\nip route static bfd GigabitEthernet0/0 192.0.2.2\nip route static bfd GigabitEthernet 0/1 198.51.100.2\nip route 203.0.113.0 255.255.255.0 GigabitEthernet 0/0 192.0.2.2\nip route 203.0.113.0 255.255.255.0 GigabitEthernet0/1 198.51.100.2\n"
+  },
+  {
+    "id": "ios-static-fdb-fragment-access",
+    "feature": "bridging-and-fdb",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/command/reference/cr2960/cli1.html",
+    "assumption": "Synthetic access-port context for the original static unicast entry. Confirm VLAN existence, interface state, address ownership and forwarding intent on the target.",
+    "native": "vlan 100\n!\ninterface GigabitEthernet0/1\n switchport\n switchport mode access\n switchport access vlan 100\n!\nmac address-table static 0200.0000.0010 vlan 100 interface GigabitEthernet0/1\n"
+  },
+  {
+    "id": "ios-static-fdb-fragment-trunk",
+    "feature": "bridging-and-fdb",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/command/reference/cr2960/cli1.html",
+    "assumption": "Synthetic trunk-port context for the original static unicast entry. The allowed list includes its VLAN. Confirm VLAN existence, interface state, address ownership and forwarding intent on the target.",
+    "native": "vlan 100\n!\ninterface GigabitEthernet0/1\n switchport\n switchport mode trunk\n switchport trunk allowed vlan 100\n!\nmac address-table static 0200.0000.0010 vlan 100 interface GigabitEthernet0/1\n"
   }
 ]

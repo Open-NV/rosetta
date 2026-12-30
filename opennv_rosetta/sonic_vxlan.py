@@ -374,6 +374,17 @@ def validate(config: SonicVxlanConfig) -> SonicVxlanConfig:
     return config
 
 
+def _check_vlan_row(name, row):
+    # A fragment may omit the optional vlanid leaf, but never contradict it.
+    if not isinstance(row, Mapping):
+        raise ConfigError("Invalid SONiC VLAN row")
+    if "vlanid" in row:
+        vid = _vlan_id(name)
+        value = row["vlanid"]
+        if vid is None or type(value) not in (int, str) or str(value) != str(vid):
+            raise ConfigError("Mismatched SONiC VLAN key")
+
+
 def parse(text: str) -> SonicVxlanConfig:
     """Parse the VXLAN-related portion of a SONiC CONFIG_DB JSON object."""
     if not isinstance(text, str) or "\x00" in text:
@@ -439,7 +450,10 @@ def parse(text: str) -> SonicVxlanConfig:
             raise ConfigError("Invalid SONiC VLAN VRF reference")
         vlan_vrf.append(VlanVrf(key, raw["vrf_name"]))
 
-    vlan_names = tuple(_table(data, "VLAN").keys())
+    vlans = _table(data, "VLAN")
+    for name, row in vlans.items():
+        _check_vlan_row(name, row)
+    vlan_names = tuple(vlans)
 
     return validate(
         SonicVxlanConfig(
@@ -509,7 +523,8 @@ def render(config: SonicVxlanConfig, db: Mapping[str, Any] | None = None) -> dic
             raise ConfigError("Invalid SONiC VLAN row")
         result["VLAN"][key] = dict(value)
     for name in config.vlan_names:
-        result["VLAN"].setdefault(name, {"vlanid": str(_vlan_id(name))})
+        row = result["VLAN"].setdefault(name, {"vlanid": str(_vlan_id(name))})
+        _check_vlan_row(name, row)
     for name in config.vrf_names:
         result["VRF"].setdefault(name, {})
     for item in config.vrf_vni:

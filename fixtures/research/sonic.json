@@ -3631,5 +3631,33 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/frrcfgd/frrcfgd.py",
     "assumption": "Interface, group and source follow the pinned frrcfgd handler. The positive enable string is an assumed add marker. A host join does not test L2 snooping or transit forwarding. Verify the interface, routing mode, daemon handoff and resulting membership independently.",
     "native": "{\n  \"IGMP_INTERFACE\": {\n    \"Ethernet8|232.64.0.1|192.0.2.100\": {\n      \"enable\": \"true\"\n    }\n  },\n  \"IGMP_INTERFACE_QUERY\": {\n    \"Ethernet8\": {\n      \"enabled\": \"true\",\n      \"version\": \"3\",\n      \"query-interval\": \"125\",\n      \"query-max-response-time\": \"80\",\n      \"last-member-query-count\": \"3\",\n      \"last-member-query-interval\": \"25\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-vxlan-tunnel-complete-prefixed",
+    "feature": "vxlan",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vxlan.yang#L62-L117",
+    "assumption": "Adds a VLAN row and explicit map value to sonic-vxlan-tunnel. The map key is a name. The map value supplies the schema-required VLAN field. Check storage, schema validation, VNI programming and traffic independently.",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan120\": {\n      \"vlanid\": \"120\"\n    }\n  },\n  \"VXLAN_TUNNEL\": {\n    \"vtep1\": {\n      \"src_ip\": \"192.0.2.20\"\n    }\n  },\n  \"VXLAN_TUNNEL_MAP\": {\n    \"vtep1|Vlan120\": {\n      \"vni\": \"10120\",\n      \"vlan\": \"Vlan120\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-vxlan-tunnel-complete-numeric",
+    "feature": "vxlan",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/doc/Configuration.md#L3371-L3392",
+    "assumption": "Adds a VLAN row and explicit map value to sonic-vxlan-tunnel. The configuration guide uses a decimal string while the YANG pattern requires the prefixed spelling. Keep the original scalar and review both on the target image. Check storage, schema validation, VNI programming and traffic independently.",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan120\": {\n      \"vlanid\": \"120\"\n    }\n  },\n  \"VXLAN_TUNNEL\": {\n    \"vtep1\": {\n      \"src_ip\": \"192.0.2.20\"\n    }\n  },\n  \"VXLAN_TUNNEL_MAP\": {\n    \"vtep1|Vlan120\": {\n      \"vni\": \"10120\",\n      \"vlan\": \"120\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-vxlan-evpn-vlan-complete-prefixed",
+    "feature": "evpn",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vxlan.yang#L62-L117",
+    "assumption": "Adds a VLAN row and explicit map value to sonic-vxlan-evpn-vlan. The map key is a name. The map value supplies the schema-required VLAN field. Check storage, schema validation, VNI programming and traffic independently. Resolve the NVO source and verify EVPN routes with a remote VTEP.",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan120\": {\n      \"vlanid\": \"120\"\n    }\n  },\n  \"VXLAN_TUNNEL\": {\n    \"vtep1\": {\n      \"src_ip\": \"192.0.2.20\"\n    }\n  },\n  \"VXLAN_TUNNEL_MAP\": {\n    \"vtep1|Vlan120\": {\n      \"vni\": \"10120\",\n      \"vlan\": \"Vlan120\"\n    }\n  },\n  \"VXLAN_EVPN_NVO\": {\n    \"nvo1\": {\n      \"source_vtep\": \"vtep1\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-vxlan-evpn-vlan-complete-numeric",
+    "feature": "evpn",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/doc/Configuration.md#L3371-L3392",
+    "assumption": "Adds a VLAN row and explicit map value to sonic-vxlan-evpn-vlan. The configuration guide uses a decimal string while the YANG pattern requires the prefixed spelling. Keep the original scalar and review both on the target image. Check storage, schema validation, VNI programming and traffic independently. Resolve the NVO source and verify EVPN routes with a remote VTEP.",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan120\": {\n      \"vlanid\": \"120\"\n    }\n  },\n  \"VXLAN_TUNNEL\": {\n    \"vtep1\": {\n      \"src_ip\": \"192.0.2.20\"\n    }\n  },\n  \"VXLAN_TUNNEL_MAP\": {\n    \"vtep1|Vlan120\": {\n      \"vni\": \"10120\",\n      \"vlan\": \"120\"\n    }\n  },\n  \"VXLAN_EVPN_NVO\": {\n    \"nvo1\": {\n      \"source_vtep\": \"vtep1\"\n    }\n  }\n}\n"
   }
 ]
