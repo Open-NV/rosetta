@@ -16,7 +16,9 @@ from typing import Any
 from .model import ConfigError
 from .native import decode_json
 
-_NAME = re.compile(r"[A-Za-z][A-Za-z0-9_-]{0,63}\Z")
+# Keep the CONFIG_DB compound-key separator out of each component. The VS
+# schema accepts both digit-leading names and dotted names, including NVOs.
+_NAME = re.compile(r"(?=.{1,64}\Z)[A-Za-z0-9][A-Za-z0-9_-]*(?:\.[A-Za-z0-9_-]+)*\Z")
 _VRF_NAME = re.compile(r"(?:default|Vrf[A-Za-z0-9_-]+)\Z")
 _VLAN = re.compile(r"Vlan([1-9][0-9]{0,3})\Z")
 _VLAN_ID = re.compile(r"(?:Vlan)?([1-9][0-9]{0,3})\Z")

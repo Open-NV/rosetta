@@ -3650,3 +3650,11 @@ iosxe-static-fdb-fragment-access|Bridging and FDB
 iosxe-static-fdb-fragment-trunk|Bridging and FDB
 nxos-static-fdb-fragment-access|Bridging and FDB
 nxos-static-fdb-fragment-trunk|Bridging and FDB
+sonic-vxlan-vs-vni-1|VXLAN
+sonic-vxlan-vs-vni-16777215|VXLAN
+sonic-vxlan-vs-bridge-2|VXLAN
+sonic-vxlan-vs-bridge-4094|VXLAN
+sonic-vxlan-vs-tunnel-vtep-1|EVPN
+sonic-vxlan-vs-tunnel-1vtep|EVPN
+sonic-vxlan-vs-dotted-map|VXLAN
+sonic-vxlan-vs-dotted-nvo|EVPN

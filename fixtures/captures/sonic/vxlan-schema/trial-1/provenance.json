@@ -1,0 +1,31 @@
+{
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "limits": {
+    "container_name": "opennv-rosetta-lab",
+    "network": "none",
+    "cpus": 1,
+    "memory_bytes": 3221225472,
+    "host_mounts": false,
+    "privileged": false
+  },
+  "platform": "sonic",
+  "trial": 1,
+  "started_utc": "2026-12-30T09:36:23Z",
+  "finished_utc": "2026-12-30T09:37:05Z",
+  "runner_revision": "bc2788fdd2263da48d152899c06ba4e2b36a9ef8",
+  "runner_sha256": {
+    "lab/sonic/run.sh": "a05cfcb64e1fea59310c35b1055301d1bb031a82ca7175573cb0d3ecb9443132",
+    "lab/sonic/campaign-vxlan-companions-4.json": "df6af24f652607ceaba212f3d767d408066081d22c7e37a7c4406ec1604b1b81",
+    "lab/sonic/vxlan_cases.py": "9aff5827cbd3e0e11bab67539c835f20fd68fb93f9da2135ac920405c84ccedd",
+    "lab/sonic/vxlan_schema.py": "9f1cccfabc419a230d166af8f4fb4d46c379232da8dffe105282f12c5344a319"
+  },
+  "removed": true,
+  "exit_code": 0,
+  "status": "observed",
+  "input_sha256": "0b59e477a2084201f64a4e45ccd0342e071324eaf3a392c9722d48c5f577bd6e",
+  "scope": "Read-only validation with the packaged SONiC YANG library. The test passes complete candidates and intentionally incomplete controls directly to the validator. No Redis writes, orchestration, peer exchange, persistent changes or packet tests.",
+  "observations_sha256": "0075ee110ae732e5907da2f3c4fd5b60c7e7880827c09237a22e7ab0ea74a68d"
+}

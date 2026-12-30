@@ -1,0 +1,32 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-vxlan-companions-4",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 4,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "sonic-vxlan-tunnel-complete-prefixed",
+      "status": "passed",
+      "input_sha256": "a68fa138caf9069a79ef1429a88940a2e74705bf3709aa2f33690fbcb14b900a"
+    },
+    {
+      "case_id": "sonic-vxlan-tunnel-complete-numeric",
+      "status": "passed",
+      "input_sha256": "547fa00525dc8e45f037bb4b7381238ddbdc9779b54019fb359034c0adf50b51"
+    },
+    {
+      "case_id": "sonic-vxlan-evpn-vlan-complete-prefixed",
+      "status": "passed",
+      "input_sha256": "45b29b53fab9df534360e6a56d7656800c07b7bd9c6d6d08257543fd13b84240"
+    },
+    {
+      "case_id": "sonic-vxlan-evpn-vlan-complete-numeric",
+      "status": "passed",
+      "input_sha256": "f85a70acd9f82da3bd7d7d387ae801fb35f839a81cd3084724a874cd9fee8284"
+    }
+  ]
+}

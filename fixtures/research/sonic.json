@@ -3659,5 +3659,61 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/doc/Configuration.md#L3371-L3392",
     "assumption": "Adds a VLAN row and explicit map value to sonic-vxlan-evpn-vlan. The configuration guide uses a decimal string while the YANG pattern requires the prefixed spelling. Keep the original scalar and review both on the target image. Check storage, schema validation, VNI programming and traffic independently. Resolve the NVO source and verify EVPN routes with a remote VTEP.",
     "native": "{\n  \"VLAN\": {\n    \"Vlan120\": {\n      \"vlanid\": \"120\"\n    }\n  },\n  \"VXLAN_TUNNEL\": {\n    \"vtep1\": {\n      \"src_ip\": \"192.0.2.20\"\n    }\n  },\n  \"VXLAN_TUNNEL_MAP\": {\n    \"vtep1|Vlan120\": {\n      \"vni\": \"10120\",\n      \"vlan\": \"120\"\n    }\n  },\n  \"VXLAN_EVPN_NVO\": {\n    \"nvo1\": {\n      \"source_vtep\": \"vtep1\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-vxlan-vs-vni-1",
+    "feature": "vxlan",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vxlan.yang#L60-L100",
+    "assumption": "Exercise the lowest mapped 24-bit VNI on VLAN 120. A platform can reserve additional VNIs. Validation on one VS build cannot establish provisioning, installed state, remote VTEP reachability or hardware limits.",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan120\": {\n      \"vlanid\": \"120\"\n    }\n  },\n  \"VXLAN_TUNNEL\": {\n    \"vtep1\": {\n      \"src_ip\": \"192.0.2.20\"\n    }\n  },\n  \"VXLAN_TUNNEL_MAP\": {\n    \"vtep1|Vlan120\": {\n      \"vni\": \"1\",\n      \"vlan\": \"Vlan120\"\n    }\n  },\n  \"VXLAN_EVPN_NVO\": {\n    \"nvo1\": {\n      \"source_vtep\": \"vtep1\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-vxlan-vs-vni-16777215",
+    "feature": "vxlan",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vxlan.yang#L60-L100",
+    "assumption": "Exercise the highest mapped 24-bit VNI on VLAN 120. A platform can reserve additional VNIs. Validation on one VS build cannot establish provisioning, installed state, remote VTEP reachability or hardware limits.",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan120\": {\n      \"vlanid\": \"120\"\n    }\n  },\n  \"VXLAN_TUNNEL\": {\n    \"vtep1\": {\n      \"src_ip\": \"192.0.2.20\"\n    }\n  },\n  \"VXLAN_TUNNEL_MAP\": {\n    \"vtep1|Vlan120\": {\n      \"vni\": \"16777215\",\n      \"vlan\": \"Vlan120\"\n    }\n  },\n  \"VXLAN_EVPN_NVO\": {\n    \"nvo1\": {\n      \"source_vtep\": \"vtep1\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-vxlan-vs-bridge-2",
+    "feature": "vxlan",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vlan.yang#L239-L255",
+    "assumption": "Test the lower VLAN boundary. The map key retains the label Vlan120. The VLAN field and matching VLAN row identify the actual VLAN. Confirm orchestration uses the field before deployment. Validation on one VS build cannot establish provisioning, installed state, remote VTEP reachability or hardware limits.",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan2\": {\n      \"vlanid\": \"2\"\n    }\n  },\n  \"VXLAN_TUNNEL\": {\n    \"vtep1\": {\n      \"src_ip\": \"192.0.2.20\"\n    }\n  },\n  \"VXLAN_TUNNEL_MAP\": {\n    \"vtep1|Vlan120\": {\n      \"vni\": \"10120\",\n      \"vlan\": \"Vlan2\"\n    }\n  },\n  \"VXLAN_EVPN_NVO\": {\n    \"nvo1\": {\n      \"source_vtep\": \"vtep1\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-vxlan-vs-bridge-4094",
+    "feature": "vxlan",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vlan.yang#L239-L255",
+    "assumption": "Test the upper VLAN boundary. The map key retains the label Vlan120. The VLAN field and matching VLAN row identify the actual VLAN. Confirm orchestration uses the field before deployment. Validation on one VS build cannot establish provisioning, installed state, remote VTEP reachability or hardware limits.",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan4094\": {\n      \"vlanid\": \"4094\"\n    }\n  },\n  \"VXLAN_TUNNEL\": {\n    \"vtep1\": {\n      \"src_ip\": \"192.0.2.20\"\n    }\n  },\n  \"VXLAN_TUNNEL_MAP\": {\n    \"vtep1|Vlan120\": {\n      \"vni\": \"10120\",\n      \"vlan\": \"Vlan4094\"\n    }\n  },\n  \"VXLAN_EVPN_NVO\": {\n    \"nvo1\": {\n      \"source_vtep\": \"vtep1\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-vxlan-vs-tunnel-vtep-1",
+    "feature": "evpn",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vxlan.yang#L31-L122",
+    "assumption": "Dotted tunnel name in all three references. Validation on one VS build cannot establish provisioning, installed state, remote VTEP reachability or hardware limits.",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan120\": {\n      \"vlanid\": \"120\"\n    }\n  },\n  \"VXLAN_TUNNEL\": {\n    \"vtep.1\": {\n      \"src_ip\": \"192.0.2.20\"\n    }\n  },\n  \"VXLAN_TUNNEL_MAP\": {\n    \"vtep.1|Vlan120\": {\n      \"vni\": \"10120\",\n      \"vlan\": \"Vlan120\"\n    }\n  },\n  \"VXLAN_EVPN_NVO\": {\n    \"nvo1\": {\n      \"source_vtep\": \"vtep.1\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-vxlan-vs-tunnel-1vtep",
+    "feature": "evpn",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vxlan.yang#L31-L122",
+    "assumption": "Digit-leading tunnel name in the source, map key and NVO reference. Validation on one VS build cannot establish provisioning, installed state, remote VTEP reachability or hardware limits.",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan120\": {\n      \"vlanid\": \"120\"\n    }\n  },\n  \"VXLAN_TUNNEL\": {\n    \"1vtep\": {\n      \"src_ip\": \"192.0.2.20\"\n    }\n  },\n  \"VXLAN_TUNNEL_MAP\": {\n    \"1vtep|Vlan120\": {\n      \"vni\": \"10120\",\n      \"vlan\": \"Vlan120\"\n    }\n  },\n  \"VXLAN_EVPN_NVO\": {\n    \"nvo1\": {\n      \"source_vtep\": \"1vtep\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-vxlan-vs-dotted-map",
+    "feature": "vxlan",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vxlan.yang#L31-L122",
+    "assumption": "Dotted map name, separate from the VLAN reference. Validation on one VS build cannot establish provisioning, installed state, remote VTEP reachability or hardware limits.",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan120\": {\n      \"vlanid\": \"120\"\n    }\n  },\n  \"VXLAN_TUNNEL\": {\n    \"vtep1\": {\n      \"src_ip\": \"192.0.2.20\"\n    }\n  },\n  \"VXLAN_TUNNEL_MAP\": {\n    \"vtep1|map.1\": {\n      \"vni\": \"10120\",\n      \"vlan\": \"Vlan120\"\n    }\n  },\n  \"VXLAN_EVPN_NVO\": {\n    \"nvo1\": {\n      \"source_vtep\": \"vtep1\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-vxlan-vs-dotted-nvo",
+    "feature": "evpn",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vxlan.yang#L31-L122",
+    "assumption": "Dotted NVO key with the original tunnel reference. Validation on one VS build cannot establish provisioning, installed state, remote VTEP reachability or hardware limits.",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan120\": {\n      \"vlanid\": \"120\"\n    }\n  },\n  \"VXLAN_TUNNEL\": {\n    \"vtep1\": {\n      \"src_ip\": \"192.0.2.20\"\n    }\n  },\n  \"VXLAN_TUNNEL_MAP\": {\n    \"vtep1|Vlan120\": {\n      \"vni\": \"10120\",\n      \"vlan\": \"Vlan120\"\n    }\n  },\n  \"VXLAN_EVPN_NVO\": {\n    \"nvo.1\": {\n      \"source_vtep\": \"vtep1\"\n    }\n  }\n}\n"
   }
 ]

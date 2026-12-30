@@ -74,6 +74,10 @@ def test_schema_controls_are_separate_from_the_applied_campaign():
     expected_valid = set(CAMPAIGN_IDS) | {
         "sonic-vxlan-control-" + suffix
         for suffix in (
+            "dotted-map",
+            "dotted-nvo",
+            "tunnel-1vtep",
+            "tunnel-vtep-1",
             "tenant-blue",
             "map-10120-vlan120",
             "vni-1",
