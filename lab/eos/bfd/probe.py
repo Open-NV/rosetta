@@ -70,8 +70,27 @@ FAILURES = {
 }
 
 
-def commands():
-    for parent, lines in CONFIG.items():
+def plan(mode):
+    if mode == "bfd-static":
+        return CONFIG
+    if mode == "bfd-auto":
+        port = "interface Ethernet2"
+        return {
+            **CONFIG,
+            port: tuple(
+                line for line in CONFIG[port] if not line.startswith("bfd static neighbor ")
+            ),
+        }
+    if mode == "bfd-distance":
+        return {
+            **CONFIG,
+            "": tuple(line.replace(" track bfd", " 25 track bfd") for line in CONFIG[""]),
+        }
+    raise CampaignError("unexpected experiment")
+
+
+def commands(mode="bfd-static"):
+    for parent, lines in plan(mode).items():
         if parent:
             yield "interface", parent
         for line in lines:
@@ -80,8 +99,9 @@ def commands():
             yield "global", "exit"
 
 
-def project(raw):
+def project(raw, mode="bfd-static"):
     """Keep exact plan lines under their expected parent. Count unrecognized changes."""
+    config = plan(mode)
     parent = ""
     selected = []
     other = 0
@@ -90,13 +110,13 @@ def project(raw):
         if not value:
             continue
         if not row[0].isspace():
-            parent = value if value in CONFIG else ""
-            if parent or value in CONFIG[""]:
+            parent = value if value in config else ""
+            if parent or value in config[""]:
                 selected.append(value)
             elif value.startswith("ip route "):
                 other += 1
         elif parent:
-            if value in CONFIG[parent]:
+            if value in config[parent]:
                 selected.append("   " + value)
             else:
                 other += 1
@@ -130,18 +150,10 @@ def routes(raw):
         if m := re.fullmatch(
             r"S\s+"
             + re.escape(current)
-            + r"\s+\[(1|200)/0\]\s+via (192\.0\.2\.[13]),\s+(?:Ethernet|Et)2",
+            + r"\s+\[(1|25|200)/0\]\s+via (192\.0\.2\.[13]),\s+(?:Ethernet|Et)2",
             path,
         ):
             value = m[2] + "/" + m[1]
-        elif re.fullmatch(r"[S0-9/., \[\]*]+via [0-9.]+, (?:Et|Ethernet)2", path):
-            print("Unclassified lab path", path, flush=True)
-        else:
-            print(
-                "Unexpected lab route format",
-                re.sub(r"[^0-9 ./,\[\]]", "x", path)[:110],
-                flush=True,
-            )
         if entry[-1] == "unknown":
             entry[-1] = value
         else:
@@ -193,9 +205,9 @@ def bounded(result):
     return result
 
 
-def sample(cli):
+def sample(cli, mode):
     return {
-        "config": project(cli.command("show running-config", "exec", retries=0)),
+        "config": project(cli.command("show running-config", "exec", retries=0), mode),
         "neighbors": neighbors(cli.command("show bfd peers", "exec", retries=0)),
         "rib": routes(cli.command("show ip route", "exec", retries=0)),
     }
@@ -218,9 +230,9 @@ def measure(cli, cid, source, report):
                 report["started"].append(name)
                 if name in STABLE:
                     time.sleep(3)
-                    first = sample(cli)
+                    first = sample(cli, report["mode"])
                     time.sleep(2)
-                    report["states"][name] = [first, sample(cli)]
+                    report["states"][name] = [first, sample(cli, report["mode"])]
             else:
                 raw = child.stdout.readline(16385)
             if child.wait(timeout=8) != 0 or not raw or len(raw) > 16384 or child.stdout.read(1):
@@ -232,18 +244,22 @@ def measure(cli, cid, source, report):
 
 
 def validate(report):
+    mode = report.get("mode", "bfd-static")
+    config = plan(mode)
+    if report.get("worker_sha256") != hashlib.sha256(worker_source()).hexdigest():
+        raise CampaignError("different packet engine")
     if report["started"] != list(PLAN) or list(report["states"]) != list(STABLE):
         raise CampaignError("missing phase")
-    if report["accepted"] != [line for _, line in commands()] or "rejected" in report:
+    if report["accepted"] != [line for _, line in commands(mode)] or "rejected" in report:
         raise CampaignError("incomplete configuration")
     packets = bounded(report["packets"])
     if packets["status"] != "passed":
         raise CampaignError("failed packet check")
     verify(packets["series"])
     expected = (
-        [p for p in CONFIG if p]
-        + list(CONFIG[""])
-        + ["   " + cmd for p, lines in CONFIG.items() if p for cmd in lines if cmd != "no shutdown"]
+        [p for p in config if p]
+        + list(config[""])
+        + ["   " + cmd for p, lines in config.items() if p for cmd in lines if cmd != "no shutdown"]
     )
     for name, reads in report["states"].items():
         if len(reads) != 2 or reads[0] != reads[1]:
@@ -252,12 +268,12 @@ def validate(report):
         view = state["config"]
         if (
             sorted(expected) != sorted(view["lines"])
-            or project("\n".join(view["lines"])) != view
+            or project("\n".join(view["lines"]), mode) != view
             or view["unexpected"]
         ):
             raise CampaignError("running configuration mismatch")
         up = PLAN[name][2] == "up"
-        main = [PRIMARY + "/1"]
+        main = [PRIMARY + ("/25" if mode == "bfd-distance" else "/1")]
         if state["neighbors"] != [PLAN[name][2]] or state["rib"] != {
             "connected": True,
             "static": {SINGLE: main if up else [], FLOATING: main if up else [BACKUP + "/200"]},
@@ -265,12 +281,14 @@ def validate(report):
             raise CampaignError("control-plane mismatch")
 
 
-def run(cid, output):
+def run(cid, output, experiment):
+    plan(experiment)
     if not re.fullmatch(r"[0-9a-f]{64}", cid) or output.exists():
         raise ValueError("expected immutable guest ID and new report path")
     verify_owned_container(cid)
     source = worker_source()
     report = {
+        "mode": experiment,
         "worker_sha256": hashlib.sha256(source).hexdigest(),
         "accepted": [],
         "started": [],
@@ -287,7 +305,7 @@ def run(cid, output):
             raise CampaignError("preflight conflict")
         cli.command("configure", "global")
         try:
-            for mode, line in commands():
+            for mode, line in commands(experiment):
                 try:
                     cli.command(line, mode)
                 except StepError as exc:
@@ -297,7 +315,7 @@ def run(cid, output):
         finally:
             cli.command("end", "exec")
         time.sleep(6)
-        report["initial"] = sample(cli)
+        report["initial"] = sample(cli, experiment)
         measure(cli, cid, source, report)
         validate(report)
         report["complete"] = True
@@ -309,6 +327,6 @@ def run(cid, output):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
+    if len(sys.argv) != 4:
         raise SystemExit(2)
-    run(sys.argv[1], Path(sys.argv[2]))
+    run(sys.argv[1], Path(sys.argv[2]), sys.argv[3])

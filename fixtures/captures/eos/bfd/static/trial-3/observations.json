@@ -1,0 +1,471 @@
+{
+  "worker_sha256": "5d780ac0dc1c4a6c2515326032fc6c50cca3b5d6c5344e61ae28eca700f358c8",
+  "accepted": [
+    "interface Ethernet2",
+    "no switchport",
+    "ip address 192.0.2.2/29",
+    "bfd interval 500 min-rx 500 multiplier 5",
+    "bfd static neighbor 192.0.2.1",
+    "no shutdown",
+    "exit",
+    "interface Ethernet3",
+    "no switchport",
+    "ip address 203.0.113.1/24",
+    "no shutdown",
+    "exit",
+    "ip routing",
+    "ip route 198.18.5.0/24 192.0.2.1 track bfd",
+    "ip route 198.51.100.0/24 192.0.2.1 track bfd",
+    "ip route 198.51.100.0/24 192.0.2.3 200"
+  ],
+  "started": [
+    "baseline",
+    "negotiate",
+    "active",
+    "interrupt",
+    "withdrawn",
+    "restart",
+    "recovered"
+  ],
+  "states": {
+    "baseline": [
+      {
+        "config": {
+          "lines": [
+            "interface Ethernet2",
+            "   no switchport",
+            "   ip address 192.0.2.2/29",
+            "   bfd interval 500 min-rx 500 multiplier 5",
+            "   bfd static neighbor 192.0.2.1",
+            "interface Ethernet3",
+            "   no switchport",
+            "   ip address 203.0.113.1/24",
+            "ip routing",
+            "ip route 198.18.5.0/24 192.0.2.1 track bfd",
+            "ip route 198.51.100.0/24 192.0.2.1 track bfd",
+            "ip route 198.51.100.0/24 192.0.2.3 200"
+          ],
+          "unexpected": 0
+        },
+        "neighbors": [
+          "down"
+        ],
+        "rib": {
+          "connected": true,
+          "static": {
+            "198.18.5.0/24": [],
+            "198.51.100.0/24": [
+              "192.0.2.3/200"
+            ]
+          }
+        }
+      },
+      {
+        "config": {
+          "lines": [
+            "interface Ethernet2",
+            "   no switchport",
+            "   ip address 192.0.2.2/29",
+            "   bfd interval 500 min-rx 500 multiplier 5",
+            "   bfd static neighbor 192.0.2.1",
+            "interface Ethernet3",
+            "   no switchport",
+            "   ip address 203.0.113.1/24",
+            "ip routing",
+            "ip route 198.18.5.0/24 192.0.2.1 track bfd",
+            "ip route 198.51.100.0/24 192.0.2.1 track bfd",
+            "ip route 198.51.100.0/24 192.0.2.3 200"
+          ],
+          "unexpected": 0
+        },
+        "neighbors": [
+          "down"
+        ],
+        "rib": {
+          "connected": true,
+          "static": {
+            "198.18.5.0/24": [],
+            "198.51.100.0/24": [
+              "192.0.2.3/200"
+            ]
+          }
+        }
+      }
+    ],
+    "active": [
+      {
+        "config": {
+          "lines": [
+            "interface Ethernet2",
+            "   no switchport",
+            "   ip address 192.0.2.2/29",
+            "   bfd interval 500 min-rx 500 multiplier 5",
+            "   bfd static neighbor 192.0.2.1",
+            "interface Ethernet3",
+            "   no switchport",
+            "   ip address 203.0.113.1/24",
+            "ip routing",
+            "ip route 198.18.5.0/24 192.0.2.1 track bfd",
+            "ip route 198.51.100.0/24 192.0.2.1 track bfd",
+            "ip route 198.51.100.0/24 192.0.2.3 200"
+          ],
+          "unexpected": 0
+        },
+        "neighbors": [
+          "up"
+        ],
+        "rib": {
+          "connected": true,
+          "static": {
+            "198.18.5.0/24": [
+              "192.0.2.1/1"
+            ],
+            "198.51.100.0/24": [
+              "192.0.2.1/1"
+            ]
+          }
+        }
+      },
+      {
+        "config": {
+          "lines": [
+            "interface Ethernet2",
+            "   no switchport",
+            "   ip address 192.0.2.2/29",
+            "   bfd interval 500 min-rx 500 multiplier 5",
+            "   bfd static neighbor 192.0.2.1",
+            "interface Ethernet3",
+            "   no switchport",
+            "   ip address 203.0.113.1/24",
+            "ip routing",
+            "ip route 198.18.5.0/24 192.0.2.1 track bfd",
+            "ip route 198.51.100.0/24 192.0.2.1 track bfd",
+            "ip route 198.51.100.0/24 192.0.2.3 200"
+          ],
+          "unexpected": 0
+        },
+        "neighbors": [
+          "up"
+        ],
+        "rib": {
+          "connected": true,
+          "static": {
+            "198.18.5.0/24": [
+              "192.0.2.1/1"
+            ],
+            "198.51.100.0/24": [
+              "192.0.2.1/1"
+            ]
+          }
+        }
+      }
+    ],
+    "withdrawn": [
+      {
+        "config": {
+          "lines": [
+            "interface Ethernet2",
+            "   no switchport",
+            "   ip address 192.0.2.2/29",
+            "   bfd interval 500 min-rx 500 multiplier 5",
+            "   bfd static neighbor 192.0.2.1",
+            "interface Ethernet3",
+            "   no switchport",
+            "   ip address 203.0.113.1/24",
+            "ip routing",
+            "ip route 198.18.5.0/24 192.0.2.1 track bfd",
+            "ip route 198.51.100.0/24 192.0.2.1 track bfd",
+            "ip route 198.51.100.0/24 192.0.2.3 200"
+          ],
+          "unexpected": 0
+        },
+        "neighbors": [
+          "down"
+        ],
+        "rib": {
+          "connected": true,
+          "static": {
+            "198.18.5.0/24": [],
+            "198.51.100.0/24": [
+              "192.0.2.3/200"
+            ]
+          }
+        }
+      },
+      {
+        "config": {
+          "lines": [
+            "interface Ethernet2",
+            "   no switchport",
+            "   ip address 192.0.2.2/29",
+            "   bfd interval 500 min-rx 500 multiplier 5",
+            "   bfd static neighbor 192.0.2.1",
+            "interface Ethernet3",
+            "   no switchport",
+            "   ip address 203.0.113.1/24",
+            "ip routing",
+            "ip route 198.18.5.0/24 192.0.2.1 track bfd",
+            "ip route 198.51.100.0/24 192.0.2.1 track bfd",
+            "ip route 198.51.100.0/24 192.0.2.3 200"
+          ],
+          "unexpected": 0
+        },
+        "neighbors": [
+          "down"
+        ],
+        "rib": {
+          "connected": true,
+          "static": {
+            "198.18.5.0/24": [],
+            "198.51.100.0/24": [
+              "192.0.2.3/200"
+            ]
+          }
+        }
+      }
+    ],
+    "recovered": [
+      {
+        "config": {
+          "lines": [
+            "interface Ethernet2",
+            "   no switchport",
+            "   ip address 192.0.2.2/29",
+            "   bfd interval 500 min-rx 500 multiplier 5",
+            "   bfd static neighbor 192.0.2.1",
+            "interface Ethernet3",
+            "   no switchport",
+            "   ip address 203.0.113.1/24",
+            "ip routing",
+            "ip route 198.18.5.0/24 192.0.2.1 track bfd",
+            "ip route 198.51.100.0/24 192.0.2.1 track bfd",
+            "ip route 198.51.100.0/24 192.0.2.3 200"
+          ],
+          "unexpected": 0
+        },
+        "neighbors": [
+          "up"
+        ],
+        "rib": {
+          "connected": true,
+          "static": {
+            "198.18.5.0/24": [
+              "192.0.2.1/1"
+            ],
+            "198.51.100.0/24": [
+              "192.0.2.1/1"
+            ]
+          }
+        }
+      },
+      {
+        "config": {
+          "lines": [
+            "interface Ethernet2",
+            "   no switchport",
+            "   ip address 192.0.2.2/29",
+            "   bfd interval 500 min-rx 500 multiplier 5",
+            "   bfd static neighbor 192.0.2.1",
+            "interface Ethernet3",
+            "   no switchport",
+            "   ip address 203.0.113.1/24",
+            "ip routing",
+            "ip route 198.18.5.0/24 192.0.2.1 track bfd",
+            "ip route 198.51.100.0/24 192.0.2.1 track bfd",
+            "ip route 198.51.100.0/24 192.0.2.3 200"
+          ],
+          "unexpected": 0
+        },
+        "neighbors": [
+          "up"
+        ],
+        "rib": {
+          "connected": true,
+          "static": {
+            "198.18.5.0/24": [
+              "192.0.2.1/1"
+            ],
+            "198.51.100.0/24": [
+              "192.0.2.1/1"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "complete": true,
+  "initial": {
+    "config": {
+      "lines": [
+        "interface Ethernet2",
+        "   no switchport",
+        "   ip address 192.0.2.2/29",
+        "   bfd interval 500 min-rx 500 multiplier 5",
+        "   bfd static neighbor 192.0.2.1",
+        "interface Ethernet3",
+        "   no switchport",
+        "   ip address 203.0.113.1/24",
+        "ip routing",
+        "ip route 198.18.5.0/24 192.0.2.1 track bfd",
+        "ip route 198.51.100.0/24 192.0.2.1 track bfd",
+        "ip route 198.51.100.0/24 192.0.2.3 200"
+      ],
+      "unexpected": 0
+    },
+    "neighbors": [
+      "down"
+    ],
+    "rib": {
+      "connected": true,
+      "static": {
+        "198.18.5.0/24": [],
+        "198.51.100.0/24": []
+      }
+    }
+  },
+  "packets": {
+    "status": "passed",
+    "series": {
+      "baseline": {
+        "sent": 12,
+        "tx": 0,
+        "down": 13,
+        "init": 0,
+        "up": 0,
+        "poll": 13,
+        "final": 0,
+        "expired": 0,
+        "connected": 12,
+        "alternate": 12,
+        "single": 0,
+        "primary": 0,
+        "backup": 12,
+        "connected_return": 12,
+        "alternate_return": 12,
+        "single_return": 0,
+        "primary_return": 0,
+        "backup_return": 12
+      },
+      "negotiate": {
+        "sent": 20,
+        "tx": 28,
+        "down": 0,
+        "init": 1,
+        "up": 46,
+        "poll": 3,
+        "final": 3,
+        "expired": 0,
+        "connected": 20,
+        "alternate": 20,
+        "single": 19,
+        "primary": 19,
+        "backup": 1,
+        "connected_return": 20,
+        "alternate_return": 20,
+        "single_return": 19,
+        "primary_return": 19,
+        "backup_return": 1
+      },
+      "active": {
+        "sent": 16,
+        "tx": 19,
+        "down": 0,
+        "init": 0,
+        "up": 37,
+        "poll": 0,
+        "final": 0,
+        "expired": 0,
+        "connected": 16,
+        "alternate": 16,
+        "single": 16,
+        "primary": 16,
+        "backup": 0,
+        "connected_return": 16,
+        "alternate_return": 16,
+        "single_return": 16,
+        "primary_return": 16,
+        "backup_return": 0
+      },
+      "interrupt": {
+        "sent": 24,
+        "tx": 0,
+        "down": 23,
+        "init": 0,
+        "up": 11,
+        "poll": 23,
+        "final": 0,
+        "expired": 23,
+        "connected": 24,
+        "alternate": 24,
+        "single": 5,
+        "primary": 5,
+        "backup": 19,
+        "connected_return": 24,
+        "alternate_return": 24,
+        "single_return": 5,
+        "primary_return": 5,
+        "backup_return": 19
+      },
+      "withdrawn": {
+        "sent": 16,
+        "tx": 0,
+        "down": 18,
+        "init": 0,
+        "up": 0,
+        "poll": 18,
+        "final": 0,
+        "expired": 18,
+        "connected": 16,
+        "alternate": 16,
+        "single": 0,
+        "primary": 0,
+        "backup": 16,
+        "connected_return": 16,
+        "alternate_return": 16,
+        "single_return": 0,
+        "primary_return": 0,
+        "backup_return": 16
+      },
+      "restart": {
+        "sent": 20,
+        "tx": 28,
+        "down": 0,
+        "init": 1,
+        "up": 47,
+        "poll": 3,
+        "final": 3,
+        "expired": 0,
+        "connected": 20,
+        "alternate": 20,
+        "single": 19,
+        "primary": 19,
+        "backup": 1,
+        "connected_return": 20,
+        "alternate_return": 20,
+        "single_return": 19,
+        "primary_return": 19,
+        "backup_return": 1
+      },
+      "recovered": {
+        "sent": 16,
+        "tx": 19,
+        "down": 0,
+        "init": 0,
+        "up": 35,
+        "poll": 0,
+        "final": 0,
+        "expired": 0,
+        "connected": 16,
+        "alternate": 16,
+        "single": 16,
+        "primary": 16,
+        "backup": 0,
+        "connected_return": 16,
+        "alternate_return": 16,
+        "single_return": 16,
+        "primary_return": 16,
+        "backup_return": 0
+      }
+    }
+  }
+}

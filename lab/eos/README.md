@@ -123,3 +123,37 @@ From the repository root, replay the public recording without Docker.
 python lab/eos/fdb/context/verify_report.py fixtures/captures/eos/fdb/context/trial-1/observations.json
 python -m pytest -q tests/opennv/test_eos_fdb_transition.py
 ```
+
+## Static IPv4 BFD over Ethernet
+
+Run `bash lab/eos/run.sh bfd-static` with the pinned local archive and
+no other NOS running. The launcher limits the guest to one CPU and
+removes it on exit. Only two pairs of private veths carry the measured
+traffic. Both synthetic gateways share Ethernet2. Traffic comes from a
+sender on Ethernet3. The only change during interruption is silence
+from the synthetic BFD peer. Ethernet and the two directly connected
+echo responders stay up.
+
+The [probe](bfd/probe.py) stores the accepted commands, an initial
+configuration projection, two steady reads per phase and per-window
+counters. It verifies the BFD state, both connected prefixes, each
+selected route, and delivery and return by destination and gateway.
+The [packet engine](../c8000v/bfd_path.py) is shared with the IOS XE
+experiment. Only the [transport](bfd/ethernet.py) changes to use
+the isolated container links. The private session log stays local.
+
+The separate `bfd-help` mode starts a fresh disposable guest and stores
+a small allowlist of command-completion keywords. Empty results may
+reflect filtering. The [saved option list](../../fixtures/captures/eos/bfd/options/trial-1/observations.json)
+identifies `track bfd` after the route next hop. Check the [lab results](../../docs/bfd.md)
+before relying on configuration or forwarding behavior.
+
+## Static BFD variations
+
+Run each variation separately after the previous guest is removed.
+
+- `bash lab/eos/run.sh bfd-auto` omits only the explicit interface neighbor. The route tracking commands and Ethernet timers remain.
+- `bash lab/eos/run.sh bfd-distance` keeps the explicit neighbor and sets distance 25 on both tracked primary routes. The floating backup stays at 200.
+
+Use the same checks for all three variants. A mismatch exits nonzero
+and keeps the bounded report for review.
