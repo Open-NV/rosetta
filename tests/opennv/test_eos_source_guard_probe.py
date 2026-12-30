@@ -206,7 +206,8 @@ def test_binding_spelling_is_evidence(address):
     assert "PRIVATE-HOST" not in str(failure.value).upper()
 
 
-def test_trunk_fallback_and_expansion(monkeypatch):
+@pytest.mark.parametrize("range_accepted", [True, False])
+def test_trunk_fallback_and_expansion(monkeypatch, range_accepted):
     state = [{"line": x, "context": probe.GLOBAL} for x in ("vlan 231", *probe.TRUNK_VLANS)]
 
     class Cli:
@@ -217,9 +218,15 @@ def test_trunk_fallback_and_expansion(monkeypatch):
         if line == probe.IPSG or (line == probe.BYPASS and context == probe.GLOBAL):
             return {"status": "rejected", "reason": "unavailable_command"}
         if line == probe.RANGE_BINDING:
+            if not range_accepted:
+                return {"status": "rejected", "reason": "invalid_input"}
             state.extend(
                 {"line": probe.BINDING.replace("231", v), "context": context}
                 for v in ("231", "232", "239")
+            )
+        elif line.startswith("ip source binding ") and line != probe.BINDING:
+            state.append(
+                {"line": line.replace("0200.0000.0031", "02:00:00:00:00:31"), "context": context}
             )
         elif line != probe.TRUNK_SETUP[0]:
             state.append({"line": line, "context": context})
@@ -231,7 +238,9 @@ def test_trunk_fallback_and_expansion(monkeypatch):
     report = {}
     probe.trunk_experiment(Cli(), report)
     assert report["complete"] and report["trunk"]["bypass_interface"]["context"] == "interface"
-    assert report["trunk"]["binding_range"]["immediate"]["selected"] == state
+    final = "binding_range" if range_accepted else "binding_239"
+    assert report["trunk"][final]["immediate"]["selected"] == state
+    assert len([r for r in state if r["line"].startswith("ip source binding ")]) == 3
 
 
 def test_trunk_selector_retains_only_fixed_vlan_scopes():

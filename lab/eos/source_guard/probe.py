@@ -74,6 +74,9 @@ TRUNK_CASES = (
     ("ipsg_trunk", PORT_MODE, IPSG),
     ("bypass_global", GLOBAL, BYPASS),
     ("binding_range", GLOBAL, RANGE_BINDING),
+    ("binding_231", GLOBAL, BINDING),
+    ("binding_232", GLOBAL, BINDING.replace("231", "232")),
+    ("binding_239", GLOBAL, BINDING.replace("231", "239")),
 )
 ALLOWED_COMMANDS.update(TRUNK_SETUP)
 ALLOWED_COMMANDS.update(c[2] for c in TRUNK_CASES)
@@ -421,6 +424,12 @@ def trunk_experiment(cli, report):
     if not _same_selected(before["selected"], required):
         raise CampaignError("Trunk setup did not match readback")
     for name, mode, command in TRUNK_CASES:
+        if (
+            name in {"binding_231", "binding_232", "binding_239"}
+            and results["binding_range"]["outcome"]["status"] != "rejected"
+        ):
+            # Do not duplicate an accepted range on a release that supports it.
+            break
         for context in [mode, PORT_MODE] if command == BYPASS else [mode]:
             key = "bypass_interface" if command == BYPASS and context == PORT_MODE else name
             outcome = _run_one(cli, command, context)
@@ -446,6 +455,13 @@ def trunk_experiment(cli, report):
                 if scope != {231, 232, 239}:
                     raise CampaignError("Static binding VLAN scope did not match")
                 required.extend(rows)
+            elif name in {"binding_232", "binding_239"}:
+                required.append(
+                    {
+                        "line": command.replace("0200.0000.0031", "02:00:00:00:00:31"),
+                        "context": GLOBAL,
+                    }
+                )
             else:
                 required.append({"line": command, "context": context})
             if not _same_selected(after["selected"], required):
