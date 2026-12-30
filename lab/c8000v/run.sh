@@ -19,6 +19,7 @@ Commands:
   build    build the arm64 runner image from the local Dockerfile
   start    create and start the isolated named container
   full     start once with the isolated streaming full-config readback mode
+  rip-peer check live RIP advertisements, import controls, forwarding and withdrawal
   rip      check two isolated Ethernet ports and RIPv2 prefix filters
   ethernet check Ethernet first and record individual uRPF/MPLS/LDP parser outcomes
   urpf     check fixed isolated dual-stack strict/loose uRPF command forms
@@ -160,6 +161,12 @@ start_container() {
   umask 077
   mkdir -p "$CACHE_ROOT" "$CAPTURE_DIR"
   chmod 700 "$CACHE_ROOT" "$CAPTURE_DIR"
+  if [[ "$readback_mode" == 'rip-peer' ]]; then
+    test ! -e "$CAPTURE_DIR/rip-peer.json" && test ! -e "$CAPTURE_DIR/c8000v-readback-verified.txt" || {
+      echo 'Use a fresh cache for rip-peer.' >&2
+      exit 1
+    }
+  fi
   rm -f "$CAPTURE_DIR/c8000v-readback-verified.txt"
   rm -f "$CAPTURE_DIR/c8000v-fabric-bgp-checkpoint.txt" "$CAPTURE_DIR/c8000v-fabric-base.txt"
   rm -f "$CAPTURE_DIR/c8000v-servers-rpki-status.txt" "$CAPTURE_DIR/c8000v-servers-rpki-checkpoint.txt"
@@ -168,6 +175,8 @@ start_container() {
   local -a readback_env=(-e ROSETTA_C8000V_READBACK=)
   if [[ "$readback_mode" == 'full' ]]; then
     readback_env=(-e ROSETTA_C8000V_READBACK=full)
+  elif [[ "$readback_mode" == 'rip-peer' ]]; then
+    readback_env=(-e ROSETTA_C8000V_READBACK=rip-peer)
   elif [[ "$readback_mode" == 'rip' ]]; then
     readback_env=(-e ROSETTA_C8000V_READBACK=rip)
   elif [[ "$readback_mode" == 'ethernet' ]]; then
@@ -274,6 +283,17 @@ PY
     start_status=0
   else
     start_status=$?
+  fi
+  if [[ "$readback_mode" == 'rip-peer' ]]; then
+    local observations="$CAPTURE_DIR/rip-peer.json"
+    docker cp "$OWNED_CID:/captures/rip-peer.json" "$observations" >/dev/null || return 1
+    chmod 600 "$observations"
+    docker cp "$OWNED_CID:/captures/c8000v-readback-verified.txt" "$CAPTURE_DIR/" >/dev/null || return 1
+    chmod 600 "$CAPTURE_DIR/c8000v-readback-verified.txt"
+    [[ "$start_status" == 0 ]] || return "$start_status"
+    PYTHONPATH="$SCRIPT_DIR/../.." python3 -m lab.c8000v.replay_rip "$CAPTURE_DIR/c8000v-readback-verified.txt" >/dev/null || return 1
+    python3 -I "$SCRIPT_DIR/rip_peer.py" --verify "$observations"
+    return $?
   fi
   if [[ "$readback_mode" == 'routing' ]]; then
     [[ "$start_status" == 0 ]] || return "$start_status"
@@ -520,7 +540,7 @@ case "$command_name" in
   build) build_image ;;
   start) start_container scoped ;;
   full) start_container full ;;
-  rip) start_container rip ;;
+  rip|rip-peer) start_container "$command_name" ;;
   mpls) start_container mpls ;;
   ethernet) start_container ethernet ;;
   urpf) start_container urpf ;;

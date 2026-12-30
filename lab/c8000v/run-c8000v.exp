@@ -56,6 +56,13 @@ proc set_stage_timeout {stage maximum_seconds description} {
 }
 
 puts stderr "C8000V stage: starting QEMU TCG with the read-only disk"
+set rip_peer [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "rip-peer"}]
+set partner hubport,id=isolated0,hubid=1
+set lan hubport,id=isolated1,hubid=2
+if {$rip_peer} {
+    set partner socket,id=isolated0,udp=127.0.0.1:21701,localaddr=127.0.0.1:21711
+    set lan socket,id=isolated1,udp=127.0.0.1:21702,localaddr=127.0.0.1:21712
+}
 spawn qemu-system-x86_64 \
     -machine pc,accel=tcg \
     -cpu max \
@@ -67,9 +74,9 @@ spawn qemu-system-x86_64 \
     -serial stdio \
     -monitor none \
     -no-reboot \
-    -netdev hubport,id=isolated0,hubid=1 \
+    -netdev $partner \
     -device virtio-net-pci,netdev=isolated0 \
-    -netdev hubport,id=isolated1,hubid=2 \
+    -netdev $lan \
     -device virtio-net-pci,netdev=isolated1
 
 set_stage_timeout "boot" $boot_timeout_seconds "waiting for the privileged IOS XE prompt"
@@ -306,10 +313,17 @@ if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) 
     ipsec_readback
     exit 0
 }
-if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "rip"} {
+if {[info exists env(ROSETTA_C8000V_READBACK)] && ($env(ROSETTA_C8000V_READBACK) eq "rip" || $rip_peer)} {
     source [file join [file dirname [info script]] run-c8000v-full-readback.exp]
     source [file join [file dirname [info script]] run-c8000v-rip.exp]
     rip_readback
+    if {$rip_peer} {
+        puts stderr "C8000V stage: starting isolated partner and LAN checks"
+        if {[catch {exec timeout 430 python3 -I /lab/rip_peer.py >&@ stderr}]} {
+            puts stderr "C8000V stage: isolated partner check failed"
+            exit 1
+        }
+    }
     exit 0
 }
 if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "ethernet"} {

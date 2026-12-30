@@ -207,6 +207,10 @@ if [ "${ROSETTA_C8000V_READBACK:-scoped}" = ipsec ]; then
 fi
 case "${ROSETTA_C8000V_READBACK:-scoped}" in
     scoped) readback_heading='Matched lines from actual show running-config serial output:' ;;
+    rip-peer)
+        echo '091daedcbc3db96462286b678a42a05c81ea929c258fe37afeaabdf21ae9306d  /lab/rip.cfg' | sha256sum -c - >/dev/null
+        test ! -e /captures/rip-peer.json
+        readback_heading='Allowlisted lines matched while streaming full show running-config output:' ;;
     full|rip|mpls|ethernet|ipsec) readback_heading='Allowlisted lines matched while streaming full show running-config output:' ;;
     fabric) readback_heading='Allowlisted final running-config lines matched:' ;;
     *) echo 'Unsupported C8000V readback mode.' >&2; exit 2 ;;
@@ -230,7 +234,7 @@ if [ "${ROSETTA_C8000V_READBACK:-scoped}" = ipsec ]; then
     echo 'C8000V independent IKEv2 proposal and policy readback completed.'
     exit 0
 fi
-if [ "${ROSETTA_C8000V_READBACK:-scoped}" = rip ]; then
+if [ "${ROSETTA_C8000V_READBACK:-scoped}" = rip ] || [ "${ROSETTA_C8000V_READBACK:-scoped}" = rip-peer ]; then
     # Expect validated line identity and parent context before writing the artifact.
     [ "$(printf '%s\n' "$readback" | wc -l | tr -d ' ')" = 19 ] || {
         echo 'Unexpected number of selected RIPv2 readback lines.' >&2
