@@ -327,13 +327,14 @@ def save(path: Path, report: dict) -> None:
         output.write("\n")
 
 
-def run(cid: str, output_dir: Path) -> int:
+def run(cid: str, output_dir: Path, *, interface_reset: bool = False) -> int:
     report = {
         "case_set_id": "eos-isis-passive-peer-v1",
         "source_case_set_id": CASE_SET,
         "network_mode": "none",
         "peer_namespace": "rosetta-peer",
         "interface": IFACE,
+        "process_reset_mode": "interface" if interface_reset else "process",
         "peer_hold_seconds": HOLD_SECONDS,
         "passive_wait_seconds": PASSIVE_WAIT_SECONDS,
         "cases": [],
@@ -436,7 +437,10 @@ def run(cid: str, output_dir: Path) -> int:
         )
 
         current_case = "process-recovery-config"
-        configure_process(cid, False, current_case)
+        if interface_reset:
+            configure_interface(cid, False, current_case)
+        else:
+            configure_process(cid, False, current_case)
         projections = report["process_reset_observations"] = []
         try:
             process_recovery_rows = read_interface(
@@ -504,7 +508,13 @@ def run(cid: str, output_dir: Path) -> int:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
+    if len(sys.argv) != 4 or sys.argv[3] not in {"isis-passive", "isis-passive-interface-reset"}:
         raise SystemExit(2)
     os.umask(0o077)
-    raise SystemExit(run(sys.argv[1], Path(sys.argv[2])))
+    raise SystemExit(
+        run(
+            sys.argv[1],
+            Path(sys.argv[2]),
+            interface_reset=sys.argv[3] == "isis-passive-interface-reset",
+        )
+    )

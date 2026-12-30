@@ -154,7 +154,8 @@ def test_output_failures_are_fixed_codes_not_exception_text():
 
 
 @pytest.mark.parametrize("silence_proved", [True, False])
-def test_isis_campaign_json_and_same_peer_recovery(tmp_path, monkeypatch, silence_proved):
+@pytest.mark.parametrize("reset", [True, False])
+def test_isis_campaign_json_and_same_peer_recovery(tmp_path, monkeypatch, silence_proved, reset):
     from io import BytesIO
     from types import SimpleNamespace
 
@@ -216,9 +217,10 @@ def test_isis_campaign_json_and_same_peer_recovery(tmp_path, monkeypatch, silenc
         )
 
     monkeypatch.setattr(invoke.peer, "docker", docker)
-    assert invoke.run("lab", tmp_path) == (0 if silence_proved else 1)
+    assert invoke.run("lab", tmp_path, interface_reset=reset) == (0 if silence_proved else 1)
     report = json.loads(next(tmp_path.glob("passive*.json")).read_text())
     assert report["matched"] is silence_proved
+    assert report["process_reset_mode"] == ("interface" if reset else "process")
     if silence_proved:
         assert len(report["cases"]) == 5
         assert enabled == [True, False, True, False]
