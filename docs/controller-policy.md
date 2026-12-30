@@ -37,6 +37,22 @@ can read and render its bounded model.
 
 The [AAR](../fixtures/controller/aar.cfg), [OMP preference](../fixtures/controller/omp.cfg) and [SIG](../fixtures/controller/sig.cfg) cases define their local list references. The [tag counter](../fixtures/controller/tags.cfg) intentionally leaves its VPN list and tag definitions external. The reader rejects overlapping attachments even when two singleton site lists use different names for the same site ID.
 
+## Check the target sites
+
+A site list can mix single IDs and inclusive ranges such as `site-id 100-199`.
+Rosetta checks the endpoints without expanding the range. It rejects overlapping
+members within a list and conflicting attachments across lists, including a
+shared endpoint. For data policies, `all` covers both `from-service` and
+`from-tunnel`. Separate directions can use the same sites.
+
+Use [the branch example](managed-sig.md#check-a-branch-against-its-policy)
+to compare site membership and declared VPNs with `--data-edge`. This option
+checks data policy scope only. It never activates the policy. The
+[central policy guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/policies/policies-configuration-guide/sd-wan-centralized-policy/config-centralized-policies.html)
+documents site ranges and the default treatment of unmatched traffic. When
+a data policy omits its default action, the audit warns about an implicit drop
+and the renderer preserves the omission.
+
 ## Supported policy subset
 
 Use one `policy` block and an optional `apply-policy` block. The reader accepts

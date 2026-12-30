@@ -51,6 +51,7 @@ VECTOR_FEATURE = {
     "vendorapi": "Vendor APIs",
     "updates": "Boot and upgrade",
     "appqoe": "Application optimization",
+    "sig": "Cloud and security integration",
     "tlsproxy": "TLS inspection",
     "insertion": "Service insertion",
     "policing": "Policing",

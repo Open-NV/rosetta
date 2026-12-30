@@ -404,6 +404,16 @@ def check_references(
                 ref("xr-reaction-trigger", index, row["id"] in sources)
         for index, row in enumerate(reactions.get("trigger", []), 1):
             ref("xr-reaction-target-operation", index, row["target-operation"] in operations)
+    managed_sig = device.get("managed-sig", {})
+    if managed_sig:
+        families = {row["name"]: row["config"].get("address-family", []) for row in instances}
+        for kind in ("sig-route", "sig-service"):
+            for index, row in enumerate(managed_sig.get(kind, []), 1):
+                vrf = row["vrf"]
+                if vrf != "global":
+                    ref(f"managed-{kind}-vrf", index, vrf in vrfs)
+                if kind == "sig-route" and families.get(vrf):
+                    ref("managed-sig-route-ipv4-family", index, "ipv4" in families[vrf])
     managed_nat = device.get("iosxe-sdwan-nat", {})
     mapped_vpns = {row["vrf"] for row in managed_nat.get("nat64-mapping", [])}
     for index, port in enumerate(interfaces, 1):

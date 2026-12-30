@@ -1290,7 +1290,7 @@ def merge(candidate, running):
         # local list keys need not match similarly named lists elsewhere.
         if member in FEATURES and old == new:
             return old
-        if member in {"managed-policy", "managed-services"} and old != new:
+        if member in {"managed-policy", "managed-services", "managed-sig"} and old != new:
             raise ConfigError("Review managed policy and service changes as a unit")
         if member in {"redistribute-omp", "stub"} and isinstance(new, dict):
             return new

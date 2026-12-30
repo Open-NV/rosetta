@@ -6,6 +6,9 @@ module opennv-sdwan-controller {
   description
     "Offline projection of selected Cisco Catalyst SD-WAN Controller policy
      documents. These resources do not belong to a local edge device.";
+  revision 2026-12-30 {
+    description "Preserve inclusive site ranges for policy scope and overlap checks.";
+  }
   revision 2026-12-29 {
     description "Controller policy definitions, references and site attachments.";
   }
@@ -127,6 +130,11 @@ module opennv-sdwan-controller {
       key "name site-id";
       leaf name { type label; }
       leaf site-id { type uint32 { range "1..4294967295"; } mandatory true; }
+      leaf last-site-id {
+        type uint32;
+        must ". > ../site-id";
+        description "Inclusive upper end of a range. Omit for one site.";
+      }
     }
     list app-list {
       key "name kind member";

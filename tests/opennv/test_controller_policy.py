@@ -129,12 +129,17 @@ def test_audit_reports_only_safe_counts_codes_and_external_dependencies():
 
     tags = audit(native("iosxe-sdwan-policy-tag-count"))
     assert tags["unresolved"] == ["external-tag-instance", "vpn-list"]
-    assert tags["reviews"] == ["controller-release-site-scope-and-activation", "unattached-policy"]
+    assert tags["reviews"] == [
+        "controller-release-site-scope-and-activation",
+        "implicit-drop-unmatched-traffic",
+        "unattached-policy",
+    ]
 
     sig = audit(native("iosxe-sdwan-sig-action"))
     assert sig["unresolved"] == ["vpn-list"]
     assert sig["reviews"] == [
         "controller-release-site-scope-and-activation",
+        "implicit-drop-unmatched-traffic",
         "sig-tunnel-reachability-and-failover",
         "unattached-policy",
     ]

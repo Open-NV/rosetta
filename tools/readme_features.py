@@ -15,6 +15,10 @@ NAMES = {
 }
 # Some inventory rows group several protocols. Name just the part represented here.
 FEATURE_NAMES = {
+    (
+        "iosxe_sdwan",
+        "Cloud and security integration",
+    ): "Secure internet gateway routes and backup tunnels",
     ("iosxr", "Boot and upgrade"): "Firmware upgrades and line card restart settings",
     ("iosxr", "Chassis and stacking"): "Chassis power and line cards",
     ("iosxr", "IPv6 first-hop security"): "IPv6 router advertisement filtering",

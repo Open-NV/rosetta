@@ -2633,6 +2633,53 @@ def platform_service_vectors(platform, case):
             "set system update-check url 'https://updates.example.invalid/status.json'\nset system update-check auto-check",
         )
     if platform == "iosxe_sdwan":
+        for vrf, prefix, tag in [
+            ("1", "0.0.0.0/0", "default"),
+            ("40", "203.0.113.0/24", "network"),
+            ("513", "192.0.2.5/32", "host"),
+        ]:
+            yield bound(
+                "managed-sig",
+                {"sig-route": [{"vrf": vrf, "prefix": prefix}]},
+                f"sig-route-{tag}",
+                f"ip sdwan route vrf {vrf} {prefix} service sig",
+            )
+        for tag, vrf, options, pair in [
+            ("omitted", "global", {}, "Tunnel601 Tunnel602"),
+            (
+                "explicit-one",
+                "global",
+                {"active-weight": 1, "backup-weight": 1},
+                "Tunnel601 active-interface-weight 1 Tunnel602 backup-interface-weight 1",
+            ),
+            (
+                "active-only",
+                "40",
+                {"active-weight": 255},
+                "Tunnel601 active-interface-weight 255 Tunnel602",
+            ),
+            (
+                "backup-only",
+                "40",
+                {"backup-weight": 100},
+                "Tunnel601 Tunnel602 backup-interface-weight 100",
+            ),
+        ]:
+            yield bound(
+                "managed-sig",
+                {
+                    "sig-service": [
+                        {
+                            "vrf": vrf,
+                            "interface-pair": [
+                                {"active": "Tunnel601", "backup": "Tunnel602", **options}
+                            ],
+                        }
+                    ]
+                },
+                f"sig-pair-{tag}",
+                f"sdwan service sig vrf {vrf}\n ha-pairs\n  interface-pair {pair}",
+            )
         for enabled in [True, False]:
             negation = "" if enabled else "no "
             yield bound(

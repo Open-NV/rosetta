@@ -233,9 +233,14 @@ def _definitions(data, entries):
                 data.setdefault(kind, []).append({"name": name, "kind": key, "member": value})
                 continue
             _require(key == LISTS[kind])
-            data.setdefault(kind, []).append(
-                {"name": name, key: value if key == "ip-prefix" else _number(value)}
-            )
+            if kind == "site-list":
+                bounds = _interval(value)
+                row = {"name": name, key: bounds["first"]}
+                if "last" in bounds:
+                    row["last-site-id"] = bounds["last"]
+            else:
+                row = {"name": name, key: value if key == "ip-prefix" else _number(value)}
+            data.setdefault(kind, []).append(row)
 
 
 def _attachments(entries):
@@ -391,21 +396,39 @@ def validate(candidate: dict) -> dict:
             _validate_rule(kind, seq)
             last = seq["id"]
         _require(last)
+    _validate_sites(data)
+    return raw
+
+
+def _disjoint(ranges):
+    """Inclusive endpoints. The cost depends on list entries, never the size of a site range."""
+    previous = 0
+    for first, last in sorted(ranges):
+        _require(first > previous)
+        previous = last
+
+
+def _validate_sites(data):
     sites = {}
     for item in data.get("site-list", []):
-        sites.setdefault(item["name"], set()).add(item["site-id"])
-    seen = set()
+        first = item["site-id"]
+        sites.setdefault(item["name"], []).append((first, item.get("last-site-id", first)))
+    for intervals in sites.values():
+        _disjoint(intervals)
+
+    # One attachment per policy type and direction, even through a differently
+    # named list. Check repeated unresolved names before looking up membership.
+    scopes = {}
     for link in data.get("apply-policy", []):
-        kind = link["kind"]
-        direction = link["direction"]
+        kind, direction, name = link["kind"], link["direction"], link["site-list"]
         _require(direction in DIRECTIONS[kind])
         directions = {"from-service", "from-tunnel"} if direction == "all" else {direction}
-        for site in sites.get(link["site-list"], {link["site-list"]}):
-            for scope in directions:
-                identifier = (site, kind, scope)
-                _require(identifier not in seen)
-                seen.add(identifier)
-    return raw
+        for direction in directions:
+            names = scopes.setdefault((kind, direction), set())
+            _require(name not in names)
+            names.add(name)
+    for names in scopes.values():
+        _disjoint(span for name in names for span in sites.get(name, ()))
 
 
 def _groups(rows):
@@ -436,7 +459,10 @@ def render(candidate: dict) -> str:
                 lines.append(f"  {key} {name}")
                 for item in members:
                     command = item["kind"] if key == "app-list" else attr
-                    lines.append(f"   {command} {item[attr]}")
+                    value = str(item[attr])
+                    if key == "site-list" and "last-site-id" in item:
+                        value += "-" + str(item["last-site-id"])
+                    lines.append(f"   {command} {value}")
                 lines.append("  !")
         lines.append(" !")
     for item in data.get("sla-class", []):
@@ -515,7 +541,71 @@ def render(candidate: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
-def audit(text: str) -> dict:
+def _edge_scope(data, text, missing, reviews):
+    """Compare declared data policy scope only, without simulating packet forwarding."""
+    from .model import ROOT as DEVICE
+    from .parsers import parse as parse_edge
+    from .references import check_references
+    from .render import translate
+
+    candidate = parse_edge("iosxe_sdwan", text)
+    _require(parse_edge("iosxe_sdwan", translate("iosxe_sdwan", candidate)) == candidate)
+    edge = candidate[DEVICE]
+    site = edge.get("sd-wan", {}).get("config", {}).get("site-id")
+    if not site:
+        missing.add("edge-site-id")
+    selected = {
+        row["name"]
+        for row in data.get("site-list", [])
+        if site and row["site-id"] <= site <= row.get("last-site-id", row["site-id"])
+    }
+    vpns = {row["name"] for row in edge.get("network-instances", {}).get("network-instance", [])}
+    groups = {}
+    for item in data.get("vpn-list", []):
+        groups.setdefault(item["name"], set()).add(str(item["vpn"]))
+    policies = {p["name"]: p for p in data["policy"] if p["kind"] == DATA}
+    attached = matched = 0
+    matched_vpns = set()
+    sig_vpns = set()
+    for link in data.get("apply-policy", []):
+        if link["kind"] != DATA or link["site-list"] not in selected:
+            continue
+        attached += 1
+        policy = policies.get(link["name"])
+        if not policy or policy["vpn-list"] not in groups:
+            continue  # The Controller audit already reports the missing object.
+        members = groups[policy["vpn-list"]]
+        common = members & vpns
+        if not common:
+            missing.add("edge-data-policy-vpn")
+            continue
+        if common != members:
+            reviews.add("other-policy-vpns-absent-on-edge")
+        matched += 1
+        matched_vpns.update(common)
+        if any(seq["action"].get("sig") for seq in policy["sequence"]):
+            sig_vpns.update(common)
+    if site and not attached:
+        missing.add("edge-data-policy-attachment")
+    if check_references(candidate):
+        missing.add("edge-configuration-reference")
+    gateway = edge.get("managed-sig", {})
+    route_vpns = {row["vrf"] for row in gateway.get("sig-route", [])}
+    if sig_vpns & route_vpns:
+        reviews.add("sig-service-route-and-policy-share-vpn")
+    if sig_vpns and not gateway.get("sig-service"):
+        reviews.add("sig-tunnel-pairing-not-in-edge-input")
+    reviews.add("verify-effective-edge-policy-and-traffic")
+    return {
+        "site_attachments": attached,
+        "vpn_matched_attachments": matched,
+        "matching_vpns": len(matched_vpns),
+        "sig_policy_vpns": len(sig_vpns),
+        "sig_policy_and_route_vpns": len(sig_vpns & route_vpns),
+    }
+
+
+def audit(text: str, *, data_edge: str | None = None) -> dict:
     """Report only counts, review codes and dependency classes, with no configuration values."""
     model = parse(text)
     _require(parse(render(model)) == model)
@@ -539,6 +629,8 @@ def audit(text: str) -> dict:
             missing.add("vpn-list")
         if "default-sla-class" in p and p["default-sla-class"] not in definitions["sla-class"]:
             missing.add("sla-class")
+        if p["kind"] == DATA and "default-action" not in p:
+            reviews.add("implicit-drop-unmatched-traffic")
         if p.get("default-action") == "drop":
             reviews.add("default-drop-unmatched-traffic")
         if p["kind"] == CONTROL:
@@ -576,8 +668,10 @@ def audit(text: str) -> dict:
                 reviews.add("strict-sla-loss-of-reachability")
             if action.get("sig"):
                 reviews.add("sig-tunnel-reachability-and-failover")
+    scope = _edge_scope(data, data_edge, missing, reviews) if data_edge is not None else None
     return {
         "target": "sdwan-controller",
+        **({"edge_scope": scope} if scope is not None else {}),
         "round_trip": True,
         "policies": len(policies),
         "sequences": sum(len(p["sequence"]) for p in data["policy"]),

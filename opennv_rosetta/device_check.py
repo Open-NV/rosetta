@@ -15,6 +15,7 @@ from . import (
     iox,
     managed_policy,
     managed_services,
+    managed_sig,
     nat64_checks,
     nxos_fex,
     resource_controls,
@@ -1117,6 +1118,7 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
             "cisco-licensing",
             "iox",
             "managed-services",
+            "managed-sig",
         }:
             issues.add("managed-release-template-ownership-and-rollback-review-required")
         if any(
@@ -1124,6 +1126,8 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
             for b in device.get("qos", {}).get("qos-service-policy-binding", [])
         ):
             issues.add("managed-interface-control-policy-template-syntax-and-punt-review-required")
+        if sig := device.get("managed-sig"):
+            issues.update(managed_sig.review(sig))
         if services := device.get("managed-services"):
             issues.update(managed_services.review(services))
         if local := device.get("sd-wan", {}).get("managed-policy"):

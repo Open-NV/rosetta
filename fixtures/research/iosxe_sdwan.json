@@ -1846,5 +1846,82 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-snmp-commands.html",
     "assumption": "The managed command reference qualifies this subtree selection from 17.2.1v. Review the breadth of the selection. Qualified include-only CLI form. Verify Manager template, target security settings and effective OID access.",
     "native": "snmp-server view LAB-SITE 1.3.1 included\n"
+  },
+  {
+    "id": "iosxe-sdwan-sig-default-route",
+    "feature": "sig-gateway",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/security/security-configuration-guide/secure-internet-gateway.html",
+    "assumption": "The documented default route belongs to a service VPN. Check SIG tunnel reachability, the installed route and withdrawal when all tunnels fail.",
+    "native": "ip sdwan route vrf 1 0.0.0.0/0 service sig\n"
+  },
+  {
+    "id": "iosxe-sdwan-sig-two-defaults",
+    "feature": "sig-gateway",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/security/security-configuration-guide/secure-internet-gateway.html",
+    "assumption": "Independent service VPNs can request the same prefix. Verify both VPNs and check that neither inherits the other VPN's traffic.",
+    "native": "ip sdwan route vrf 1 0.0.0.0/0 service sig\nip sdwan route vrf 10 0.0.0.0/0 service sig\n"
+  },
+  {
+    "id": "iosxe-sdwan-sig-specific-network",
+    "feature": "sig-gateway",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/security/security-configuration-guide/secure-internet-gateway.html",
+    "assumption": "The guide describes a configurable prefix. This synthetic network uses the CLI spelling extrapolated from its default route example. Check Manager preview and forwarding inside and outside the prefix.",
+    "native": "ip sdwan route vrf 40 203.0.113.0/24 service sig\n"
+  },
+  {
+    "id": "iosxe-sdwan-sig-host-and-default",
+    "feature": "sig-gateway",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/security/security-configuration-guide/secure-internet-gateway.html",
+    "assumption": "A host route alongside a default is a candidate variation. Confirm prefix-length support and longest-match behavior before deployment.",
+    "native": "ip sdwan route vrf 1 0.0.0.0/0 service sig\nip sdwan route vrf 1 192.0.2.10/32 service sig\n"
+  },
+  {
+    "id": "iosxe-sdwan-sig-global-ha",
+    "feature": "sig-gateway",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/security/security-configuration-guide/secure-internet-gateway.html",
+    "assumption": "The global HA context is separate from the service VPN route. Both tunnel definitions and provider settings are external.",
+    "native": "sdwan service sig vrf global\n ha-pairs\n  interface-pair Tunnel601 active-interface-weight 1 Tunnel602 backup-interface-weight 1\n"
+  },
+  {
+    "id": "iosxe-sdwan-sig-no-weights",
+    "feature": "sig-gateway",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html",
+    "assumption": "Both weight keywords are optional. Verify the displayed default without silently inserting either setting.",
+    "native": "sdwan service sig vrf global\n ha-pairs\n  interface-pair Tunnel601 Tunnel602\n"
+  },
+  {
+    "id": "iosxe-sdwan-sig-ha-active-weight",
+    "feature": "sig-gateway",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html",
+    "assumption": "Only the primary has an explicit weight. Verify the release accepts the numeric context and the upper weight boundary.",
+    "native": "sdwan service sig vrf 1\n ha-pairs\n  interface-pair Tunnel100101 active-interface-weight 255 Tunnel100102\n"
+  },
+  {
+    "id": "iosxe-sdwan-sig-ha-backup-weight",
+    "feature": "sig-gateway",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html",
+    "assumption": "Only the backup has an explicit weight. This is a parameter check, not a measured change in load sharing.",
+    "native": "sdwan service sig vrf 1\n ha-pairs\n  interface-pair Tunnel100101 Tunnel100102 backup-interface-weight 1\n"
+  },
+  {
+    "id": "iosxe-sdwan-sig-ha-weighted-pairs",
+    "feature": "sig-gateway",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html",
+    "assumption": "Two distinct active and backup pairs follow the qualified interface-pair example. Check provider eligibility, unequal distribution across flows, single failures and recovery.",
+    "native": "sdwan service sig vrf 1\n ha-pairs\n  interface-pair Tunnel100101 active-interface-weight 100 Tunnel100102 backup-interface-weight 200\n  interface-pair Tunnel100103 active-interface-weight 200 Tunnel100104 backup-interface-weight 200\n"
+  },
+  {
+    "id": "iosxe-sdwan-sig-route-global-ha",
+    "feature": "sig-gateway",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html",
+    "assumption": "The service VPN uses a global tunnel set. Provision GRE or IPsec provider tunnels separately and verify forwarding through each member.",
+    "native": "ip sdwan route vrf 1 0.0.0.0/0 service sig\nsdwan service sig vrf global\n ha-pairs\n  interface-pair Tunnel100511 active-interface-weight 100 Tunnel100512 backup-interface-weight 200\n"
+  },
+  {
+    "id": "iosxe-sdwan-sig-regional-branch",
+    "feature": "sig-gateway",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/security/security-configuration-guide/secure-internet-gateway.html",
+    "assumption": "A synthetic Ethernet branch uses a more-specific service route and two global tunnel pairs. Check the documented commands in combination, site selection, VPN, central policy precedence and rollback. This is not a Manager export.",
+    "native": "system\n host-name LAB-BRANCH\n system-ip 192.0.2.140\n site-id 140\n organization-name LAB-OVERLAY\n vbond validator.example\n!\nvrf definition 40\n address-family ipv4\n exit-address-family\n!\ninterface GigabitEthernet2\n description Branch service LAN\n vrf forwarding 40\n ip address 192.0.2.1 255.255.255.128\n!\nip sdwan route vrf 40 203.0.113.0/24 service sig\nsdwan service sig vrf global\n ha-pairs\n  interface-pair Tunnel100101 active-interface-weight 100 Tunnel100102 backup-interface-weight 100\n  interface-pair Tunnel100103 active-interface-weight 200 Tunnel100104 backup-interface-weight 200\n!\n"
   }
 ]

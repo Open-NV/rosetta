@@ -95,6 +95,7 @@ CONTROLLER_EXAMPLES = {
     "Central data policy": (
         "tags",
         "sig",
+        "regional-sig",
         "variants/services",
         "variants/joint",
         "scenarios/central-data-voice-sig",
@@ -103,6 +104,7 @@ CONTROLLER_EXAMPLES = {
     ),
     "Cloud and security integration": (
         "sig",
+        "regional-sig",
         "scenarios/central-data-voice-sig",
         "scenarios/central-sig-fallback",
     ),

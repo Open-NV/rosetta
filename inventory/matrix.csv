@@ -609,7 +609,7 @@ iosxe_sdwan,SD-WAN,Central data policy,C,cEdge qualified CLI guide (documented),
 iosxe_sdwan,SD-WAN,Localized policy,C,cEdge qualified CLI guide (documented),174,localpolicy-implicit,,,,iosxe-sdwan-local-filter-explicit iosxe-sdwan-local-filter-implicit iosxe-sdwan-local-filter-order iosxe-sdwan-local-filter-ref iosxe-sdwan-policy-local-filter
 iosxe_sdwan,SD-WAN,Device and feature templates,C,,,,iosxe-sdwan-cli-addon-description iosxe-sdwan-cli-template-acl iosxe-sdwan-manager-mode-cli-template iosxe-sdwan-syslog-manager-template,,,
 iosxe_sdwan,SD-WAN,Configuration groups,C,Catalyst SD-WAN Manager API 26.1 (documented),295,,iosxe-sdwan-addon-interface iosxe-sdwan-addon-multi-mode,,,
-iosxe_sdwan,SD-WAN,Cloud and security integration,C,cEdge qualified CLI guide (documented),177,,,,iosxe-sdwan-sig-action,
+iosxe_sdwan,SD-WAN,Cloud and security integration,C,cEdge qualified CLI guide (documented),177,sig-pair-active-only sig-pair-backup-only sig-pair-explicit-one sig-pair-omitted sig-route-default sig-route-host sig-route-network,iosxe-sdwan-sig-default-route iosxe-sdwan-sig-global-ha iosxe-sdwan-sig-ha-active-weight iosxe-sdwan-sig-ha-backup-weight iosxe-sdwan-sig-ha-weighted-pairs iosxe-sdwan-sig-host-and-default iosxe-sdwan-sig-no-weights iosxe-sdwan-sig-regional-branch iosxe-sdwan-sig-route-global-ha iosxe-sdwan-sig-specific-network iosxe-sdwan-sig-two-defaults,,iosxe-sdwan-sig-action,
 iosxe_sdwan,SD-WAN,Redundancy and topology,C,,,,,,,iosxe-sdwan-tunnel-standby
 iosxe_sdwan,Platform,NX-OS feature activation,-,,,,,,,
 iosxe_sdwan,Platform,IOS XR hierarchy,-,,,,,,,

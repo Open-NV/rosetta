@@ -18,6 +18,7 @@ RESULTS = {
     "aar": ("app-route-policy", 2, []),
     "omp": ("control-policy", 1, []),
     "sig": ("data-policy", 1, []),
+    "regional-sig": ("data-policy", 1, []),
     "tags": ("data-policy", 1, ["external-tag-instance", "vpn-list"]),
 }
 
@@ -98,6 +99,7 @@ def test_every_controller_example_has_a_separate_qualification_link():
         "Central data policy": [
             "tags",
             "sig",
+            "regional-sig",
             "services",
             "joint",
             "central-data-voice-sig",
@@ -105,7 +107,12 @@ def test_every_controller_example_has_a_separate_qualification_link():
             "central-nat-transport",
         ],
         "Central control policy": ["omp", "joint"],
-        "Cloud and security integration": ["sig", "central-data-voice-sig", "central-sig-fallback"],
+        "Cloud and security integration": [
+            "sig",
+            "regional-sig",
+            "central-data-voice-sig",
+            "central-sig-fallback",
+        ],
     }
     assert {p.stem for p in EXAMPLES.glob("*.cfg")} == set(RESULTS)
     assert {

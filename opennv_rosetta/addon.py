@@ -27,6 +27,7 @@ ROOT_MODES = (
     r"router ospfv3 [0-9]+",
     r"route-map \S+ (permit|deny) [0-9]+",
     r"sdwan",
+    r"sdwan service sig vrf (?:global|[1-9][0-9]{0,4})",
     r"bfd color \S+",
     r"endpoint-tracker \S+",
 )
@@ -46,6 +47,7 @@ GLOBAL_LEAVES = (
     "logging trap ",
     "logging host ",
     "ip route ",
+    "ip sdwan route vrf ",
     "ipv6 route ",
     "track ",
 )
@@ -68,6 +70,8 @@ def _opening(parents, line):
     elif parents == ["redundancy", "application redundancy"] and re.fullmatch(r"group [12]", line):
         return "exit"
     elif len(parents) == 1:
+        if parents[0].startswith("sdwan service sig vrf ") and line == "ha-pairs":
+            return "exit"
         if parents[0].startswith("interface ") and re.fullmatch(
             r"service instance [0-9]+ ethernet", line
         ):

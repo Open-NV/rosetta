@@ -8,7 +8,8 @@ module opennv-rosetta {
      identify resources. Omitted configuration is unspecified.";
   revision 2026-12-30 {
     description
-      "Model weighted and dual SD-WAN transport encapsulations on
+      "Record managed SIG routes and weighted backup tunnel pairs.
+       Model weighted and dual SD-WAN transport encapsulations on
        managed IOS XE. Preserve single unweighted encapsulation.
        Distinguish NCS 6000 single, double and wildcard tag selectors on
        IOS XR Layer 2 attachment circuits. Preserve IOS and autonomous
@@ -11322,6 +11323,37 @@ module opennv-rosetta {
         must "not(bandwidth and shape) or bandwidth <= shape";
       }
       must "(profile = 'iosxr' and iosxr-lpts-flow and not(eos-copp-class)) or (profile = 'eos' and eos-copp-class and not(iosxr-lpts-flow))";
+    }
+    container managed-sig {
+      presence "Explicit cEdge Secure Internet Gateway routes or tunnel pairing.";
+      leaf profile { type enumeration { enum iosxe_sdwan; } mandatory true; }
+      must "sig-route or sig-service";
+      list sig-route {
+        key "vrf prefix";
+        leaf vrf {
+          type string { pattern '[1-9][0-9]{0,4}'; }
+          must ". != '512' and number(.) <= 65525";
+        }
+        leaf prefix { type prefix; description "IPv4 destination network in the service VPN."; }
+      }
+      list sig-service {
+        key vrf;
+        leaf vrf {
+          type string { pattern 'global|[1-9][0-9]{0,4}'; }
+          must ". = 'global' or (. != '512' and number(.) <= 65525)";
+        }
+        list interface-pair {
+          key active;
+          unique backup;
+          min-elements 1;
+          ordered-by user;
+          must "active != backup";
+          leaf active { type string { pattern 'Tunnel[1-9][0-9]{0,9}'; } }
+          leaf backup { type string { pattern 'Tunnel[1-9][0-9]{0,9}'; } mandatory true; }
+          leaf active-weight { type uint8 { range "1..255"; } }
+          leaf backup-weight { type uint8 { range "1..255"; } }
+        }
+      }
     }
     container managed-services {
       description

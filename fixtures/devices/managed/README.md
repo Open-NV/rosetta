@@ -1,5 +1,7 @@
 # Managed IOS XE Ethernet edge
 
+[regional-sig.cfg](regional-sig.cfg) is a synthetic Ethernet branch with a secure internet gateway route and two active and backup tunnel pairs. Use the [policy and branch check](../../../docs/managed-sig.md#check-a-branch-against-its-policy) to compare site and VPN selection. Provider tunnels and Manager activation remain external.
+
 [service-vpn.cfg](service-vpn.cfg) is a synthetic integration fixture.
 Service VPN 62 combines directional IPv4 route targets, an eBGP neighbor,
 PIM, IGMPv3 and an SD-WAN multicast replicator. Service VPN 34 uses IPv6

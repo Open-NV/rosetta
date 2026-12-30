@@ -4118,3 +4118,14 @@ iosxe-license-boot-switch-reset|Licensing
 iosxe-license-boot-reporting-off|Licensing
 iosxe-license-boot-reporting-cslu|Licensing
 iosxe-license-boot-reporting-smart|Licensing
+iosxe-sdwan-sig-default-route|Cloud and security integration
+iosxe-sdwan-sig-two-defaults|Cloud and security integration
+iosxe-sdwan-sig-specific-network|Cloud and security integration
+iosxe-sdwan-sig-host-and-default|Cloud and security integration
+iosxe-sdwan-sig-global-ha|Cloud and security integration
+iosxe-sdwan-sig-no-weights|Cloud and security integration
+iosxe-sdwan-sig-ha-active-weight|Cloud and security integration
+iosxe-sdwan-sig-ha-backup-weight|Cloud and security integration
+iosxe-sdwan-sig-ha-weighted-pairs|Cloud and security integration
+iosxe-sdwan-sig-route-global-ha|Cloud and security integration
+iosxe-sdwan-sig-regional-branch|Cloud and security integration

@@ -90,6 +90,12 @@ def main():
         if name in {"parse", "translate", "inspect", "audit", "check-device"}:
             cmd.add_argument("platform", choices=PLATFORMS)
         cmd.add_argument("input", type=Path)
+        if name == "audit-controller":
+            cmd.add_argument(
+                "--data-edge",
+                type=Path,
+                help="Check data policy site and VPN scope against a managed IOS XE configuration",
+            )
         if name in {"parse", "translate", "validate"}:
             cmd.add_argument(
                 "--openconfig", action="store_true",
@@ -439,7 +445,8 @@ def main():
         if args.action == "audit-controller":
             from .controller import audit as audit_controller
 
-            result = audit_controller(text)
+            edge = args.data_edge.read_bytes().decode() if args.data_edge is not None else None
+            result = audit_controller(text, data_edge=edge)
             print(json.dumps(result, indent=2))
             if result["unresolved"]:
                 raise SystemExit(1)

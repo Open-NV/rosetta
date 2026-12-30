@@ -6053,6 +6053,322 @@
     "syntax_sha256": "17b1b064b7da4e7d5ad050e14a4a94eed898ead1dcb07d6c26d34c1d3820c5c0",
     "typed": null
   },
+  "iosxe-sdwan-sig-default-route": {
+    "native_sha256": "ffc0ce9fc09d1ae984f798699f43ceb618d7c48bad7c20b0531879ba4b126b63",
+    "statements": 1,
+    "syntax_sha256": "11ab04072c329d3e465a2db7f2e52e38671bd4fcec911049f4d2f0439c52ddc0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "managed-sig": {
+          "profile": "iosxe_sdwan",
+          "sig-route": [
+            {
+              "prefix": "0.0.0.0/0",
+              "vrf": "1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-sig-global-ha": {
+    "native_sha256": "2e0599beff1360088759d3d6d989128bc0964a59c0d58752e3bc9374fc15538b",
+    "statements": 3,
+    "syntax_sha256": "be2df5888f3058399e41531a2f7d3a8132fcf4e8ca52f1977ac4d2ffac42907a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "managed-sig": {
+          "profile": "iosxe_sdwan",
+          "sig-service": [
+            {
+              "interface-pair": [
+                {
+                  "active": "Tunnel601",
+                  "active-weight": 1,
+                  "backup": "Tunnel602",
+                  "backup-weight": 1
+                }
+              ],
+              "vrf": "global"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-sig-ha-active-weight": {
+    "native_sha256": "d98b49d5351e4bdf5ed0e8e37fa333c3de0dc52f4029e415ed5ec4c17e3d46df",
+    "statements": 3,
+    "syntax_sha256": "a3c4707d786bc7dab809843b719f9011beae95c5b4307f5040fbe5c89d86150c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "managed-sig": {
+          "profile": "iosxe_sdwan",
+          "sig-service": [
+            {
+              "interface-pair": [
+                {
+                  "active": "Tunnel100101",
+                  "active-weight": 255,
+                  "backup": "Tunnel100102"
+                }
+              ],
+              "vrf": "1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-sig-ha-backup-weight": {
+    "native_sha256": "423070902f7cb2e2fd29a3532ffb76835d58b058f9388a12cc32cf9789e879ff",
+    "statements": 3,
+    "syntax_sha256": "7aded3bedbb125337a48a6a7cd7d2d9542ed481e8a791cf5515865feb9ae0dd9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "managed-sig": {
+          "profile": "iosxe_sdwan",
+          "sig-service": [
+            {
+              "interface-pair": [
+                {
+                  "active": "Tunnel100101",
+                  "backup": "Tunnel100102",
+                  "backup-weight": 1
+                }
+              ],
+              "vrf": "1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-sig-ha-weighted-pairs": {
+    "native_sha256": "53965067e9d4333e5e6a012437ad9f8968997f92960c628d869c9ef893c4688d",
+    "statements": 4,
+    "syntax_sha256": "479de495ae927febabcab797efd0c35eb9b9b69ef148375aeeb6a235f0ff9d76",
+    "typed": {
+      "opennv-rosetta:device": {
+        "managed-sig": {
+          "profile": "iosxe_sdwan",
+          "sig-service": [
+            {
+              "interface-pair": [
+                {
+                  "active": "Tunnel100101",
+                  "active-weight": 100,
+                  "backup": "Tunnel100102",
+                  "backup-weight": 200
+                },
+                {
+                  "active": "Tunnel100103",
+                  "active-weight": 200,
+                  "backup": "Tunnel100104",
+                  "backup-weight": 200
+                }
+              ],
+              "vrf": "1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-sig-host-and-default": {
+    "native_sha256": "9fa5bbd2dc9bb7dafe8275fffa950b0f8b2025b29e3ddef00e7490e45ae5deee",
+    "statements": 2,
+    "syntax_sha256": "cd2c7db3442bb31f0d81d55ee27478c33f8ea19f43d017318e3443f6b5df1908",
+    "typed": {
+      "opennv-rosetta:device": {
+        "managed-sig": {
+          "profile": "iosxe_sdwan",
+          "sig-route": [
+            {
+              "prefix": "0.0.0.0/0",
+              "vrf": "1"
+            },
+            {
+              "prefix": "192.0.2.10/32",
+              "vrf": "1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-sig-no-weights": {
+    "native_sha256": "39e4b6ceba754c376060a9b01e2dade3ab68ebc5a18e73f4855240196498a928",
+    "statements": 3,
+    "syntax_sha256": "b6e92c9d0eaf6d72b18f0f3213e566e44a9d80a2f591093ffa5bba0293260ee3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "managed-sig": {
+          "profile": "iosxe_sdwan",
+          "sig-service": [
+            {
+              "interface-pair": [
+                {
+                  "active": "Tunnel601",
+                  "backup": "Tunnel602"
+                }
+              ],
+              "vrf": "global"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-sig-regional-branch": {
+    "native_sha256": "543687db47be51d0587d6097b0f9199b615b46ef076061d80ad741bebf206414",
+    "statements": 18,
+    "syntax_sha256": "2fec1d31bea544a3548201bf98f7c2988b125850fd1b7f8136877d89b33f2626",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/25"
+                ],
+                "description": "Branch service LAN",
+                "name": "GigabitEthernet2",
+                "vrf": "40"
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        },
+        "managed-sig": {
+          "profile": "iosxe_sdwan",
+          "sig-route": [
+            {
+              "prefix": "203.0.113.0/24",
+              "vrf": "40"
+            }
+          ],
+          "sig-service": [
+            {
+              "interface-pair": [
+                {
+                  "active": "Tunnel100101",
+                  "active-weight": 100,
+                  "backup": "Tunnel100102",
+                  "backup-weight": 100
+                },
+                {
+                  "active": "Tunnel100103",
+                  "active-weight": 200,
+                  "backup": "Tunnel100104",
+                  "backup-weight": 200
+                }
+              ],
+              "vrf": "global"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "40"
+              },
+              "name": "40"
+            }
+          ]
+        },
+        "sd-wan": {
+          "config": {
+            "organization-name": "LAB-OVERLAY",
+            "site-id": 140,
+            "system-ip": "192.0.2.140",
+            "validator": "validator.example"
+          }
+        },
+        "system": {
+          "config": {
+            "hostname": "LAB-BRANCH"
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-sig-route-global-ha": {
+    "native_sha256": "a1a1e5efeeb50431189ea2228f881aed2dd6c240bcf619bc401e5c78037a6a25",
+    "statements": 4,
+    "syntax_sha256": "6f7bbf7621a44d2d8964d56da23573d40f0ac94d1fd8b09af9a6f01401e7b816",
+    "typed": {
+      "opennv-rosetta:device": {
+        "managed-sig": {
+          "profile": "iosxe_sdwan",
+          "sig-route": [
+            {
+              "prefix": "0.0.0.0/0",
+              "vrf": "1"
+            }
+          ],
+          "sig-service": [
+            {
+              "interface-pair": [
+                {
+                  "active": "Tunnel100511",
+                  "active-weight": 100,
+                  "backup": "Tunnel100512",
+                  "backup-weight": 200
+                }
+              ],
+              "vrf": "global"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-sig-specific-network": {
+    "native_sha256": "ede7edf1f11278ae0ca17a25c7644a362d53539da912aea5daf91016561cad13",
+    "statements": 1,
+    "syntax_sha256": "324ff9c20d4bde706923f7f61c0b5b3abe078436a7c8ae5e5cd319f7304c76e6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "managed-sig": {
+          "profile": "iosxe_sdwan",
+          "sig-route": [
+            {
+              "prefix": "203.0.113.0/24",
+              "vrf": "40"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-sig-two-defaults": {
+    "native_sha256": "7654fb8be1b5d02944fee2d8b79a693142d8895b080490553dc941c4dbb7379f",
+    "statements": 2,
+    "syntax_sha256": "07d241485fc1c2219e86a5bec2bcb572a7f85fe02b7a39d11fb8511173266f04",
+    "typed": {
+      "opennv-rosetta:device": {
+        "managed-sig": {
+          "profile": "iosxe_sdwan",
+          "sig-route": [
+            {
+              "prefix": "0.0.0.0/0",
+              "vrf": "1"
+            },
+            {
+              "prefix": "0.0.0.0/0",
+              "vrf": "10"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-sdwan-sip-codec-list": {
     "native_sha256": "7f85411daf0ef99f448af2df94d46e96adc476cbf7ff86be853d60e18a7dc9f7",
     "statements": 7,

@@ -138,7 +138,7 @@ Use the Rosetta name as the OS argument in each command.
 |---|---|---:|
 | Cisco IOS | `ios` | 152 |
 | Cisco IOS XE (standalone) | `iosxe` | 169 |
-| Cisco IOS XE (SD-WAN managed) | `iosxe_sdwan` | 140 |
+| Cisco IOS XE (SD-WAN managed) | `iosxe_sdwan` | 141 |
 | Cisco NX-OS | `nxos` | 160 |
 | Cisco IOS XR | `iosxr` | 156 |
 | Arista EOS | `eos` | 153 |
@@ -219,7 +219,7 @@ Open a table to see what Rosetta can read and write for that OS. Each entry has 
 | Overlay | GRE and IP tunnels · LISP and fabric access |
 | Security | Standard IPv4 ACLs · Extended IPv4 ACLs · IPv6 ACLs · ACL bindings · Control-plane policing · Firewall · Threat and content policy · MACsec policy · MACsec forwarding · IPsec and IKE · Remote access · TrustSec |
 | QoS | Classification · Marking and trust · Policing · Shaping and scheduling · Buffers and WRED |
-| SD-WAN | Mode and onboarding · Controller connections · Transport VPN · Management VPN · Service VPNs · OMP · TLOC extension · Overlay BFD · Application-aware routing · Central control policy · Localized policy · Device and feature templates · Configuration groups · Redundancy and topology · Application optimization · Service insertion · Endpoint tracking · Underlay transport limits · Device identity and location |
+| SD-WAN | Mode and onboarding · Controller connections · Transport VPN · Management VPN · Service VPNs · OMP · TLOC extension · Overlay BFD · Application-aware routing · Central control policy · Localized policy · Device and feature templates · Configuration groups · Secure internet gateway routes and backup tunnels · Redundancy and topology · Application optimization · Service insertion · Endpoint tracking · Underlay transport limits · Device identity and location |
 | Scale | Device resource behavior · Failure and upgrade behavior |
 | Services | Voice and SIP · Application hosting · TLS inspection |
 

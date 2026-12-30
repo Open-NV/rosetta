@@ -4,6 +4,7 @@ Select `iosxe_sdwan` for a Catalyst SD-WAN cEdge. The autonomous `iosxe` profile
 
 ## Scope
 
+- [Secure internet gateways](managed-sig.md) explains how to check service routes, weighted tunnel pairs, Manager CLI add-on syntax and the scope of a Controller policy.
 - [System commands](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html) cover the modeled hostname, system IP, site ID, organization and Validator IP or DNS name. Routers at one site share a site ID. Each system IP must be unique. The local option assigns the Validator role and is excluded from the edge profile.
 - [Tunnel interface commands](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-sdwan-tunnel-interface-cmds.html) cover selected encapsulations and colors, explicit service enables and disables, loopback binding and TLOC extension. A color restriction stays on the color command. This profile does not infer which services are enabled by default. A service rule by itself is a fragment. Check the effective service list and exposure before approving a change.
 - [OMP commands](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-omp-commands.html) cover explicit shutdown and graceful restart settings, IPv4 and IPv6 global connected, static and BGP advertisements. VRF-specific OMP redistribution and route policy require additional mappings.

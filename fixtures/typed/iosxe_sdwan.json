@@ -4669,6 +4669,149 @@
     }
   },
   {
+    "id": "sig-route-default",
+    "native": "ip sdwan route vrf 1 0.0.0.0/0 service sig\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "managed-sig": {
+          "profile": "iosxe_sdwan",
+          "sig-route": [
+            {
+              "vrf": "1",
+              "prefix": "0.0.0.0/0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "sig-route-network",
+    "native": "ip sdwan route vrf 40 203.0.113.0/24 service sig\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "managed-sig": {
+          "profile": "iosxe_sdwan",
+          "sig-route": [
+            {
+              "vrf": "40",
+              "prefix": "203.0.113.0/24"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "sig-route-host",
+    "native": "ip sdwan route vrf 513 192.0.2.5/32 service sig\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "managed-sig": {
+          "profile": "iosxe_sdwan",
+          "sig-route": [
+            {
+              "vrf": "513",
+              "prefix": "192.0.2.5/32"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "sig-pair-omitted",
+    "native": "sdwan service sig vrf global\n ha-pairs\n  interface-pair Tunnel601 Tunnel602\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "managed-sig": {
+          "profile": "iosxe_sdwan",
+          "sig-service": [
+            {
+              "vrf": "global",
+              "interface-pair": [
+                {
+                  "active": "Tunnel601",
+                  "backup": "Tunnel602"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "sig-pair-explicit-one",
+    "native": "sdwan service sig vrf global\n ha-pairs\n  interface-pair Tunnel601 active-interface-weight 1 Tunnel602 backup-interface-weight 1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "managed-sig": {
+          "profile": "iosxe_sdwan",
+          "sig-service": [
+            {
+              "vrf": "global",
+              "interface-pair": [
+                {
+                  "active": "Tunnel601",
+                  "backup": "Tunnel602",
+                  "active-weight": 1,
+                  "backup-weight": 1
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "sig-pair-active-only",
+    "native": "sdwan service sig vrf 40\n ha-pairs\n  interface-pair Tunnel601 active-interface-weight 255 Tunnel602\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "managed-sig": {
+          "profile": "iosxe_sdwan",
+          "sig-service": [
+            {
+              "vrf": "40",
+              "interface-pair": [
+                {
+                  "active": "Tunnel601",
+                  "backup": "Tunnel602",
+                  "active-weight": 255
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "sig-pair-backup-only",
+    "native": "sdwan service sig vrf 40\n ha-pairs\n  interface-pair Tunnel601 Tunnel602 backup-interface-weight 100\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "managed-sig": {
+          "profile": "iosxe_sdwan",
+          "sig-service": [
+            {
+              "vrf": "40",
+              "interface-pair": [
+                {
+                  "active": "Tunnel601",
+                  "backup": "Tunnel602",
+                  "backup-weight": 100
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "appqoe-tcpopt-true",
     "native": "sdwan\n appqoe tcpopt enable\n",
     "expected": {
