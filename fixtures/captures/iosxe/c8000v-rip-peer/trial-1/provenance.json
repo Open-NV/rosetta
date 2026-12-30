@@ -1,0 +1,45 @@
+{
+  "platform": "iosxe",
+  "release": "17.18.5",
+  "image": "c8000v-universalk9_8G_serial.17.18.05.qcow2",
+  "image_sha512": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "source": "https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5",
+  "resources": {
+    "cpus": 1,
+    "container_memory_gib": 6,
+    "network": "none",
+    "host_mounts": false
+  },
+  "emulator": "QEMU x86_64 TCG, snapshot disk, two private loopback UDP Ethernet links",
+  "trial": 1,
+  "candidate": "lab/c8000v/rip.cfg",
+  "started_utc": "2026-12-30T07:07:59Z",
+  "finished_utc": "2026-12-30T07:33:23Z",
+  "container_image_id": "sha256:94654daabc37ff9c5acad2a2ed84291d40350242031015e4ae7b9110f8e9893a",
+  "removed": true,
+  "runner_revision": "17c6cbe630c5b2511bd3aca5ca7b75a50941b870",
+  "runner_sha256": {
+    "lab/c8000v/Dockerfile": "315f7e038f7664b4711157d1cdd89050f6bb41fc19bdbb36c5e1996c684c7fde",
+    "lab/c8000v/run.sh": "af862cfe8c3968da318b113b25172c10d0e44bb98256396ea4030b54e8cb5386",
+    "lab/c8000v/run-container.sh": "efc5d7f0e6edf3c3b001e0bbff8455fc3fdb10f29340323f2ee4c242b1a6cee8",
+    "lab/c8000v/run-c8000v.exp": "fb59e9fe38070faefe3d308858c5368539ef738f9f465fc69da46f956746b237",
+    "lab/c8000v/run-c8000v-full-readback.exp": "888cad6570635f1a6e673f390fb298da81f7f6b2bb55e538a65307613ee3b54a",
+    "lab/c8000v/run-c8000v-rip.exp": "636d81ceee34df03d89ceccbe76aacc71018fe820d7e227060c625a399170c7f",
+    "lab/c8000v/rip.cfg": "091daedcbc3db96462286b678a42a05c81ea929c258fe37afeaabdf21ae9306d",
+    "lab/c8000v/rip_peer.py": "7cdb29ba5189b0c4577030d2b9a5d570e72d1ddb0ef78579e98761029685bfc6",
+    "lab/c8000v/replay_rip.py": "9ddf221421c23f916497e6e808f663f6f96b95b5312a75d0e4ed2803469a0f62",
+    "lab/c8000v/replay.py": "de39c439ec745e5a3cb2b9ff2b4c74414dfc45e1d87ca5ecc7fa9661b510fe9d"
+  },
+  "status": "matched",
+  "exit_code": 0,
+  "selected_lines": 19,
+  "artifact_sha256": {
+    "readback.txt": "e60b8b3137eaf79f26f8b77725a257e94a17fec0f792334eca65276c933d3d09",
+    "selected.cfg": "7bc29051f64def00bc2022c7f1b378958e0cd5e9f6233c44d41cefc4ac221eb4",
+    "observations.json": "7d531ecd2fe0d43c10b5c21baa6c9705e188f7d42c3b9dd57180e3928646ab0c"
+  },
+  "peer_checks_passed": true,
+  "managed_tested": false,
+  "persistence_tested": false,
+  "scope": "Autonomous IOS XE in a disposable two-port VM. Filtered running configuration excludes interface enablement. The traffic check compares original LAN probe IDs with routed packets emitted on the partner link. No remote echo replies, production filters, negative export control, hardware forwarding, throughput, RIPng or VRF behavior tested."
+}

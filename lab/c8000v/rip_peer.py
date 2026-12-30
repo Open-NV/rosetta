@@ -149,7 +149,7 @@ def verify(report):
             or row["sent"] != rounds
             or row["updates"] != (0 if metric is None else (rounds + 2) // 3)
             or any(row[key] > rounds for key in DEST)
-            or row["connected"] < rounds * 3 // 4
+            or 4 * row["connected"] < rounds * 3
             or row["deny"]
             or row["unexpected_udp520"]
             or row["passive_udp520"]

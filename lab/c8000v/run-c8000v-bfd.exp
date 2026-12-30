@@ -1,0 +1,98 @@
+# Fixed BFD interface readback trial. Source after the TE, EoGRE and handoff
+# helpers; the caller owns boot, capture path, and guest cleanup.
+proc bfd_run {} {
+    global capture te_allow
+    set rows {
+        {gi1-header {} {interface GigabitEthernet1}}
+        {gi1-address {interface GigabitEthernet1} {ip address 192.0.2.2 255.255.255.252}}
+        {gi1-redirects {interface GigabitEthernet1} {no ip redirects}}
+        {gi1-interval {interface GigabitEthernet1} {bfd interval 300 min_rx 300 multiplier 3}}
+        {gi1-echo {interface GigabitEthernet1} {no bfd echo}}
+        {gi2-header {} {interface GigabitEthernet2}}
+        {gi2-address {interface GigabitEthernet2} {ip address 203.0.113.1 255.255.255.0}}
+        {gi2-redirects {interface GigabitEthernet2} {no ip redirects}}
+        {gi2-interval {interface GigabitEthernet2} {bfd interval 500 min_rx 500 multiplier 5}}
+        {gi2-echo {interface GigabitEthernet2} {bfd echo}}
+    }
+    set f [open [file join [file dirname [info script]] bfd.cfg] r]
+    set configured [string trimright [read $f] "\n"]
+    close $f
+    set expected "interface GigabitEthernet1\n ip address 192.0.2.2 255.255.255.252\n no ip redirects\n bfd interval 300 min_rx 300 multiplier 3\n no bfd echo\n exit\ninterface GigabitEthernet2\n ip address 203.0.113.1 255.255.255.0\n no ip redirects\n bfd interval 500 min_rx 500 multiplier 5\n bfd echo\n exit"
+    if {$configured ne $expected} {
+        puts stderr "C8000V stage: BFD fixed plan changed"
+        exit 1
+    }
+    set te_allow(|hostname\ ROSETTA-C8000V) 1
+    foreach row $rows {
+        lassign $row id parent command
+        if {![regexp {^[a-z0-9-]+$} $id] || [info exists plan($id)]} { exit 1 }
+        set plan($id) 1
+        if {$parent ne ""} { set te_allow(|$parent) 1 }
+        set te_allow($parent|$command) 1
+    }
+
+    set exec_mode {ROSETTA-C8000V# *$}
+    set config_mode {ROSETTA-C8000V\(config\)# *$}
+    set child_mode {ROSETTA-C8000V\(config-if\)# *$}
+    checked_command end $exec_mode "leave BFD setup"
+    checked_command "terminal length 0" $exec_mode "disable pagination for BFD"
+    checked_command "terminal width 200" $exec_mode "avoid BFD readback wrapping"
+    eogre_settle 30 BFD
+    set baseline [fixed_read baseline BFD {GigabitEthernet1 GigabitEthernet2}]
+
+    array set result {}
+    set current ""
+    set current_header accepted
+    set current_redirects accepted
+    set current_interval accepted
+    foreach row $rows {
+        lassign $row id parent command
+        if {$parent eq ""} {
+            if {$current ne ""} { checked_command end $exec_mode "close BFD interface" }
+            checked_command "configure terminal" $config_mode "enter BFD global"
+            lassign [handoff_command $command "$id-header" $config_mode $child_mode] status prompt
+            set result($id) $status
+            set current $command
+            set current_header $status
+            set current_redirects accepted
+            set current_interval accepted
+            puts stderr "C8000V stage: BFD $id $status"
+            continue
+        }
+        if {$current ne $parent} { exit 1 }
+        if {$current_header ne "accepted"} {
+            set result($id) "parent-$current_header"
+        } elseif {"$parent|$command" in $baseline} {
+            set result($id) preexisting
+        } elseif {[string match "*echo" $id] && $current_interval ni {accepted preexisting}} {
+            set result($id) blocked-prerequisite
+        } elseif {$id eq "gi2-echo" && $current_redirects ni {accepted preexisting}} {
+            set result($id) blocked-prerequisite
+        } else {
+            set mode $child_mode
+            set result($id) [lindex [handoff_command $command $id $mode $mode] 0]
+        }
+        if {$id eq "gi1-redirects" || $id eq "gi2-redirects"} { set current_redirects $result($id) }
+        if {$id eq "gi1-interval" || $id eq "gi2-interval"} { set current_interval $result($id) }
+        puts stderr "C8000V stage: BFD $id $result($id)"
+    }
+    checked_command end $exec_mode "leave BFD probe"
+    eogre_settle 60 BFD
+    set first [fixed_read first BFD {GigabitEthernet1 GigabitEthernet2}]
+    eogre_settle 10 BFD
+    set second [fixed_read repeat BFD {GigabitEthernet1 GigabitEthernet2}]
+    set out [open "$capture.part" {WRONLY CREAT EXCL} 0600]
+    puts $out "ROSETTA-C8000V BFD projection v1"
+    foreach row $rows {
+        lassign $row id parent command
+        set key "$parent|$command"
+        set b [expr {$key in $baseline}]
+        set a [expr {$key in $first}]
+        set r [expr {$key in $second}]
+        if {$parent ne "" && $result($id) eq "accepted" && $b} { exit 1 }
+        puts $out "$id|$result($id)|$b|$a|$r"
+    }
+    close $out
+    file rename "$capture.part" $capture
+    puts stderr "C8000V stage: BFD projection complete"
+}

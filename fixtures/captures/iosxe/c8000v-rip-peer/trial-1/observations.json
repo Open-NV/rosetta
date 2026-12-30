@@ -1,0 +1,57 @@
+{
+  "baseline": {
+    "sent": 12,
+    "connected": 12,
+    "permit": 0,
+    "deny": 0,
+    "updates": 0,
+    "exports": 1,
+    "requests": 0,
+    "unexpected_udp520": 0,
+    "passive_udp520": 0
+  },
+  "learn": {
+    "sent": 50,
+    "connected": 50,
+    "permit": 49,
+    "deny": 0,
+    "updates": 17,
+    "exports": 2,
+    "requests": 0,
+    "unexpected_udp520": 0,
+    "passive_udp520": 0
+  },
+  "poison": {
+    "sent": 16,
+    "connected": 16,
+    "permit": 1,
+    "deny": 0,
+    "updates": 6,
+    "exports": 1,
+    "requests": 0,
+    "unexpected_udp520": 0,
+    "passive_udp520": 0
+  },
+  "withdrawn": {
+    "sent": 24,
+    "connected": 24,
+    "permit": 0,
+    "deny": 0,
+    "updates": 0,
+    "exports": 2,
+    "requests": 0,
+    "unexpected_udp520": 0,
+    "passive_udp520": 0
+  },
+  "relearn": {
+    "sent": 30,
+    "connected": 30,
+    "permit": 29,
+    "deny": 0,
+    "updates": 10,
+    "exports": 1,
+    "requests": 0,
+    "unexpected_udp520": 0,
+    "passive_udp520": 0
+  }
+}

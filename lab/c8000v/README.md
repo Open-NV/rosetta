@@ -185,6 +185,74 @@ The offline verifier accepts only the bounded filtered artifact. It checks 25 co
 python -m lab.c8000v.replay_rip /path/to/c8000v-readback-verified.txt
 ```
 
+### Live partner check
+
+Build the current runner first. Choose a fresh private capture directory and
+ensure the shared lab slot is empty. Run only one network OS at a time.
+
+```sh
+bash lab/c8000v/run.sh build
+ROSETTA_CACHE_DIR="$(mktemp -d)" bash lab/c8000v/run.sh rip-peer
+```
+
+This opt-in mode uses the same [configuration](rip.cfg) and 19-line check.
+The [two Ethernet endpoints](rip_peer.py) exchange frames over private
+[QEMU UDP socket links](https://www.qemu.org/docs/master/system/invocation.html)
+in the container's loopback namespace. Docker networking stays disabled.
+There are no host links or listening services on the laptop. The links must
+return ARP replies from distinct gateway MACs within 120 seconds.
+
+Every 1.5 seconds the LAN endpoint injects three numbered ICMP requests from
+`203.0.113.2`. The partner endpoint counts each request at most once, after
+matching both Ethernet addresses and the complete routed IP packet, including
+the decremented TTL and checksums. The connected control goes to `192.0.2.1`,
+the permitted probe to `198.51.100.9` and the excluded probe to `198.18.5.9`.
+The two remote /24 prefixes share each [RIPv2](https://www.rfc-editor.org/rfc/rfc2453)
+multicast update. The excluded route comes first. The observer attributes a
+packet to its send window even if the packet arrives in a later window.
+
+| Window | Probe groups | Partner advertisements | Required remote egress |
+| --- | ---: | --- | --- |
+| Baseline | 12 | None | None |
+| Learn | 50 | Both routes at metric 1 | At least 25 permitted |
+| Poison | 16 | Both routes at metric 16 | Allow convergence |
+| Withdrawn | 24 | None | None |
+| Relearn | 30 | Both routes at metric 1 | At least 15 permitted |
+
+Each window requires at least 75% of connected controls and zero excluded
+probes on the partner link. Once measuring, the observer rejects UDP/520
+on the passive LAN and unexpected partner-facing RIP updates. It requires
+an advertisement of `203.0.113.0/24` during learning. Only one exportable
+network is present, so this cannot establish the negative export policy.
+Counts show egress on an emulated link. They do not measure end-to-end
+delivery, loss tolerance in production, convergence SLAs or an ASIC.
+The launcher rechecks the selected CLI and canonical counter file. A partial
+file or a nonzero exit does not qualify the trial.
+
+The [17.18.5 trial](../../fixtures/captures/iosxe/c8000v-rip-peer/trial-1/provenance.json)
+matched all selected commands. The [counters](../../fixtures/captures/iosxe/c8000v-rip-peer/trial-1/observations.json)
+record 0, 49, 1, 0 and 29 permitted probes in the five windows above. The
+single packet in the poison window arrived during the allowed convergence
+period. All 132 connected controls crossed. No excluded probe crossed.
+The saved runner rounded fractional control thresholds down. The current
+[replay](../../tests/opennv/test_c8000v_rip_capture.py) uses at least 75%
+without rounding down. The same observations pass both checks.
+
+## Ethernet BFD timer and echo readback
+
+After building the runner, use a fresh private cache with
+`ROSETTA_CACHE_DIR="$(mktemp -d)" bash lab/c8000v/run.sh bfd`.
+The [fixed input](bfd.cfg) lists the two interface groups in order.
+The runner uses `end` to leave each interface and re-enters configuration
+mode for the second group. It neither enables the links nor creates a
+client session. It compares each selected command with a clean snapshot,
+then with two complete running configurations after settling for 60
+and 10 seconds. These are minimum waits between samples. The saved file
+contains IDs, command outcomes and three presence bits. Replay with
+`python -m lab.c8000v.replay_bfd PATH_TO_PROJECTION`. A successful replay
+validates the record format and dependency checks. Read each outcome
+before drawing conclusions about support. See the [profile limits](../../docs/bfd.md).
+
 ## Autonomous IOS XE Ethernet /31, uRPF and MPLS/LDP candidate
 
 The separate [candidate](mpls.cfg) configures `GigabitEthernet1` with the documentation /31 `192.0.2.0/31`, strict IPv4 uRPF and interface MPLS forwarding. It first creates `Loopback102` as a /32, then selects it as the LDP router ID without `force`. Cisco says the selected interface should be operational before it is assigned as the LDP router ID; the input order follows that requirement. The interface-level `mpls ip` is explicit because Cisco documents that global MPLS forwarding alone does not enable forwarding on interfaces. The global `mpls ip` command is omitted because Cisco documents it as enabled by default. The script never saves startup configuration.

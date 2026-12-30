@@ -28,6 +28,7 @@ Commands:
   routing  compare nested BGP, templates, both address families and filtered OSPF export
   evc-explicit  test a named EVC with explicit CIR, burst and nested actions
   evc      probe isolated EVC declaration, policy policing and EFP attachment syntax
+  bfd      compare two autonomous Ethernet BFD timer and echo settings
   handoff  compare the isolated Ethernet handoff plan to baseline and two full reads
   eogre    check six fixed Ethernet over GRE fragments and two independent reads
   te       probe Ethernet RSVP, OSPF repairs and segment routing in one disposable boot
@@ -193,6 +194,9 @@ start_container() {
   elif [[ "$readback_mode" == 'evc' || "$readback_mode" == 'evc-explicit' ]]; then
     readback_env=(-e "ROSETTA_C8000V_READBACK=$readback_mode")
     test ! -e "$CAPTURE_DIR/c8000v-$readback_mode.psv" || { echo 'Use a fresh cache for EVC.' >&2; exit 1; }
+  elif [[ "$readback_mode" == 'bfd' ]]; then
+    readback_env=(-e ROSETTA_C8000V_READBACK=bfd)
+    test ! -e "$CAPTURE_DIR/c8000v-bfd.psv" || { echo 'Use a fresh cache for bfd.' >&2; exit 1; }
   elif [[ "$readback_mode" == 'handoff' ]]; then
     readback_env=(-e ROSETTA_C8000V_READBACK=handoff)
     test ! -e "$CAPTURE_DIR/c8000v-handoff.psv" || { echo 'Use a fresh cache for handoff.' >&2; exit 1; }
@@ -309,6 +313,14 @@ PY
     docker cp "$OWNED_CID:/captures/c8000v-$readback_mode.psv" "$selected" >/dev/null || return 1
     chmod 600 "$selected"
     python3 "$SCRIPT_DIR/replay_evc.py" "$selected" "$readback_mode"
+    return $?
+  fi
+  if [[ "$readback_mode" == 'bfd' ]]; then
+    [[ "$start_status" == 0 ]] || return "$start_status"
+    local selected="$CAPTURE_DIR/c8000v-bfd.psv"
+    docker cp "$OWNED_CID:/captures/c8000v-bfd.psv" "$selected" >/dev/null || return 1
+    chmod 600 "$selected"
+    PYTHONPATH="$SCRIPT_DIR/../.." python3 -m lab.c8000v.replay_bfd "$selected"
     return $?
   fi
   if [[ "$readback_mode" == 'handoff' ]]; then
@@ -547,6 +559,7 @@ case "$command_name" in
   fabric) start_container fabric ;;
   routing) start_container routing ;;
   evc|evc-explicit) start_container "$command_name" ;;
+  bfd) start_container bfd ;;
   handoff) start_container handoff ;;
   eogre) start_container eogre ;;
   te) start_container te ;;

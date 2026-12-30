@@ -270,3 +270,46 @@ def test_rip_readback_mode_is_opt_in_and_has_its_own_validation_branch():
     runner = RUNNER.read_text(encoding="utf-8")
     assert "ROSETTA_C8000V_READBACK" in runner
     assert '"rip"' in runner or "rip-readback" in runner
+
+
+@pytest.mark.parametrize(
+    "scenario,peer_status,expected",
+    [("success", 0, 0), ("success", 1, 1), ("missing_hostname", 0, 1)],
+)
+def test_partner_is_opt_in_and_gated_by_projected_readback(
+    tmp_path, scenario, peer_status, expected
+):
+    emulator = tmp_path / "qemu-system-x86_64"
+    wiring = """
+assert [arg for arg in sys.argv if arg.startswith("socket,")] == [
+    "socket,id=isolated0,udp=127.0.0.1:21701,localaddr=127.0.0.1:21711",
+    "socket,id=isolated1,udp=127.0.0.1:21702,localaddr=127.0.0.1:21712",
+]
+assert not any(arg.startswith(("hubport,", "tap,", "user,")) for arg in sys.argv)
+"""
+    emulator.write_text(CONSOLE.replace("import sys", "import sys\n" + wiring))
+    emulator.chmod(0o700)
+    marker = tmp_path / "invoked"
+    stub = tmp_path / "timeout"
+    stub.write_text(
+        '#!/bin/sh\n[ "$*" = "430 python3 -I /lab/rip_peer.py" ] || exit 2\ntouch "$MARKER"\nexit "$RESULT"\n'
+    )
+    stub.chmod(0o700)
+    capture = tmp_path / "selected.txt"
+    result = subprocess.run(
+        ["expect", "-f", str(RUNNER), "dummy.qcow2", str(capture)],
+        env={
+            **os.environ,
+            "PATH": str(tmp_path) + os.pathsep + os.environ["PATH"],
+            "RIP_CONFIG_CASE": scenario,
+            "RIP_CONFIG_QUERY_MARKER": str(tmp_path / "query"),
+            "ROSETTA_C8000V_READBACK": "rip-peer",
+            "RESULT": str(peer_status),
+            "MARKER": str(marker),
+        },
+        capture_output=True,
+        text=True,
+        timeout=10,
+    )
+    assert result.returncode == expected, result.stderr
+    assert capture.exists() == marker.exists() == (scenario == "success")

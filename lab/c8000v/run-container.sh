@@ -127,6 +127,16 @@ if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = evc-explicit ];
     exit 0
 fi
 
+if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = bfd ]; then
+    target=/captures/c8000v-bfd.psv
+    test ! -e "$target"
+    echo '0a546c71c8c0224cd81e756a004d2dfa435874ab4719dd26ac0043d36d9b70e4  /lab/bfd.cfg' | sha256sum -c - >/dev/null
+    export ROSETTA_C8000V_SETTLE=1
+    timeout --signal=TERM --kill-after=30s 50m expect -f /lab/run-c8000v.exp "$image" "$target"
+    test -s "$target"
+    exit 0
+fi
+
 if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = handoff ]; then
     target=/captures/c8000v-handoff.psv
     test ! -e "$target"
