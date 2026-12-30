@@ -8,24 +8,29 @@ from ipaddress import ip_interface
 from yangson.enumerations import ContentType
 from yangson.exceptions import YangsonException
 
-from .model import ROOT, ConfigError, validate
+from . import encapsulation, ethernet, sonic, xr_interfaces
+from .model import PLATFORMS, ROOT, ConfigError, validate
+from .openconfig_system import expand_default_ports, export_system, import_system
 
 SYSTEM = "openconfig-system:system"
 INTERFACES = "openconfig-interfaces:interfaces"
+VLAN = "openconfig-vlan:vlan"
+INSTANCES = "openconfig-network-instance:network-instances"
+L3VRF = "openconfig-network-instance-types:L3VRF"
 IPV4 = "openconfig-if-ip:ipv4"
 IPV6 = "openconfig-if-ip:ipv6"
 _ETHERNET = re.compile(
     r"(?:Ethernet|(?:Ten|TwentyFive|Forty|Hundred|FourHundred)?GigabitEthernet|FastEthernet|TenGigE|TwentyFiveGigE|"
-    r"FortyGigE|HundredGigE|FourHundredGigE|eth)[0-9]+(?:/[0-9]+)*"
+    r"FortyGigE|HundredGigE|FourHundredGigE|eth|lan)[0-9]+(?:/[0-9]+)*"
 )
-_ERROR = "Outside the supported OpenConfig system and interface subset"
+_ERROR = "Outside the supported OpenConfig subset"
 
 
 def _check_schema(data):
     # Keep the larger OpenConfig library off the default CLI path.
     from ntc_rosetta.yang import get_data_model
 
-    if not isinstance(data, dict) or not data or data.keys() - {SYSTEM, INTERFACES}:
+    if not isinstance(data, dict) or not data or data.keys() - {SYSTEM, INTERFACES, INSTANCES}:
         raise ConfigError(_ERROR)
     try:
         tree = get_data_model().from_raw(deepcopy(data))
@@ -53,102 +58,277 @@ def _interface_type(name):
     raise ConfigError("OpenConfig requires a recognized loopback or Ethernet interface")
 
 
-def _export_interface(item):
-    cfg = item["config"]
-    if item.keys() != {"name", "config"} or cfg.keys() - {
-        "name",
-        "description",
-        "enabled",
-        "address",
-    }:
-        raise ConfigError(_ERROR)
-    name = item["name"]
-    config = {"name": name, "type": _interface_type(name)}
-    for key in ("description", "enabled"):
-        if key in cfg:
-            config[key] = cfg[key]
-    row = {"name": name, "config": config}
-    if "address" in cfg:
-        unit = {"index": 0, "config": {"index": 0}}
-        for address in cfg["address"]:
-            iface = ip_interface(address)
-            family = IPV4 if iface.version == 4 else IPV6
-            if family == IPV4 and family in unit:
-                # A keyed OpenConfig list alone cannot encode which IPv4 is primary.
-                raise ConfigError("Multiple IPv4 addresses need explicit primary address semantics")
-            ip = str(iface.ip)
-            entry = {"ip": ip, "config": {"ip": ip, "prefix-length": iface.network.prefixlen}}
-            unit.setdefault(family, {"addresses": {"address": []}})["addresses"]["address"].append(
-                entry
-            )
-        row["subinterfaces"] = {"subinterface": [unit]}
-    return row
+def _settings(config):
+    return {k: config[k] for k in ("description", "enabled") if k in config}
 
 
-def _export(candidate):
-    device = candidate[ROOT]
-    if not device or device.keys() - {"system", "interfaces"}:
+def _wire_match(cfg, index, platform):
+    tags = cfg.get("dot1q")
+    if platform == "sonic":
+        # CONFIG_DB encodes the tag in the VLAN_SUB_INTERFACE key, unlike EOS.
+        if sonic.interface_table(cfg["name"]) != "VLAN_SUB_INTERFACE" or tags is not None:
+            raise ConfigError(_ERROR)
+        tags = {"outer-id": index}
+    if not tags or type(tags["outer-id"]) is not int:
+        raise ConfigError("A routed subinterface needs an exact VLAN match")
+    if tags.keys() == {"outer-id"}:
+        return {"single-tagged": {"config": {"vlan-id": tags["outer-id"]}}}
+    if platform == "iosxr":
+        if tags.get("xr-outer-tag") != "dot1q":
+            raise ConfigError("Only explicit IOS XR dot1q pairs are supported")
+        tags = {k: v for k, v in tags.items() if k != "xr-outer-tag"}
+    if tags.keys() != {"outer-id", "inner-id"} or type(tags["inner-id"]) is not int:
+        raise ConfigError("Unsupported VLAN match or tag protocol")
+    if platform not in (None, "iosxr", "iosxe"):
+        raise ConfigError("No double tag mapping for this platform")
+    pair = {"outer-vlan-id": tags["outer-id"], "inner-vlan-id": tags["inner-id"]}
+    return {"double-tagged": {"config": pair}}
+
+
+def _export_unit(cfg, index, platform):
+    unit = {"index": index, "config": {"index": index}}
+    if index:
+        unit["config"].update(_settings(cfg))
+        unit[VLAN] = {"match": _wire_match(cfg, index, platform)}
+    for address in cfg.get("address", []):
+        iface = ip_interface(address)
+        family = IPV4 if iface.version == 4 else IPV6
+        if family == IPV4 and family in unit:
+            # A keyed OpenConfig list alone cannot encode which IPv4 is primary.
+            raise ConfigError("Multiple IPv4 addresses need explicit primary address semantics")
+        if family == IPV4 and IPV6 in unit:
+            # Rosetta preserves address order. JSON object key order cannot represent it.
+            raise ConfigError("Rosetta requires IPv4 before IPv6 on the same OpenConfig unit")
+        ip = str(iface.ip)
+        entry = {"ip": ip, "config": {"ip": ip, "prefix-length": iface.network.prefixlen}}
+        unit.setdefault(family, {"addresses": {"address": []}})["addresses"]["address"].append(
+            entry
+        )
+    return unit
+
+
+def _export_vrfs(instances):
+    if instances.keys() != {"network-instance"} or not instances["network-instance"]:
         raise ConfigError(_ERROR)
     result = {}
-    if "system" in device:
-        system = device["system"]
-        if (
-            system.keys() != {"config"}
-            or not system["config"]
-            or system["config"].keys() - {"hostname", "domain-name"}
-        ):
-            raise ConfigError(_ERROR)
-        result[SYSTEM] = deepcopy(system)
-    if "interfaces" in device:
-        interfaces = device["interfaces"]
-        if interfaces.keys() != {"interface"} or not interfaces["interface"]:
-            raise ConfigError(_ERROR)
-        result[INTERFACES] = {
-            "interface": [_export_interface(row) for row in interfaces["interface"]]
-        }
+    for row in instances["network-instance"]:
+        name = row["name"]
+        if row != {"name": name, "config": {"name": name}} or name == "default":
+            raise ConfigError("Only named Layer 3 VRFs without extra settings are supported")
+        result[name] = {"name": name, "config": {"name": name, "type": L3VRF}}
     return result
 
 
-def to_openconfig(candidate):
-    """Convert a Rosetta candidate and validate it with the packaged OpenConfig YANG."""
-    result = _export(validate(candidate))
+def _export_ports(interfaces, vrfs, platform):
+    if interfaces.keys() != {"interface"} or not interfaces["interface"]:
+        raise ConfigError(_ERROR)
+    ports = {}
+    bare = set()
+    for item in interfaces["interface"]:
+        cfg = item["config"]
+        if (
+            item.keys() != {"name", "config"}
+            or cfg.keys() - {"name", "description", "enabled", "address", "dot1q", "vrf"}
+            or cfg.get("address") == []
+        ):
+            raise ConfigError(_ERROR)
+        name = item["name"]
+        parent, dot, suffix = name.partition(".")
+        if dot and (not _ETHERNET.fullmatch(parent) or not encapsulation.PHYSICAL.fullmatch(name)):
+            raise ConfigError("Expected a numbered Ethernet subinterface")
+        index = int(suffix) if dot else 0
+        config = {"name": parent, "type": _interface_type(parent)}
+        port = ports.setdefault(parent, {"name": parent, "config": config})
+        if not index:
+            port["config"].update(_settings(cfg))
+            if cfg.keys() == {"name"}:
+                bare.add(parent)
+        if index or "address" in cfg or "vrf" in cfg:
+            units = port.setdefault("subinterfaces", {"subinterface": []})["subinterface"]
+            units.append(_export_unit(cfg, index, platform))
+        if "vrf" in cfg:
+            if cfg["vrf"] not in vrfs:
+                raise ConfigError("Include the VRF declaration for this interface")
+            vrf = vrfs[cfg["vrf"]]
+            binding = {"id": name, "interface": parent, "subinterface": index}
+            vrf.setdefault("interfaces", {"interface": []})["interface"].append(
+                {"id": name, "config": binding}
+            )
+    if any("subinterfaces" in ports[name] for name in bare):
+        raise ConfigError("Cannot distinguish an empty parent from an implied Ethernet port")
+    return list(ports.values())
+
+
+def _export(candidate, platform=None):
+    device = candidate[ROOT]
+    if not device or device.keys() - {"system", "interfaces", "network-instances"}:
+        raise ConfigError(_ERROR)
+    result = {}
+    if "system" in device:
+        result[SYSTEM] = export_system(device["system"])
+    vrfs = {}
+    if "network-instances" in device:
+        vrfs = _export_vrfs(device["network-instances"])
+        result[INSTANCES] = {"network-instance": list(vrfs.values())}
+    if "interfaces" in device:
+        result[INTERFACES] = {"interface": _export_ports(device["interfaces"], vrfs, platform)}
+    return result
+
+
+def to_openconfig(candidate, *, platform=None):
+    """Export a native candidate. Supply the source OS for implicit or OS-specific tags."""
+    if platform is not None and platform not in PLATFORMS:
+        raise ConfigError("Unknown platform")
+    result = _export(validate(candidate), platform)
     _check_schema(result)
     return result
 
 
-def _import_interface(item):
-    cfg = {"name": item["name"]}
-    for key in ("description", "enabled"):
-        if key in item["config"]:
-            cfg[key] = item["config"][key]
-    if "subinterfaces" in item:
-        units = item["subinterfaces"]["subinterface"]
-        if len(units) != 1 or type(units[0]["index"]) is not int or units[0]["index"] != 0:
-            raise ConfigError("Only OpenConfig subinterface 0 is supported")
-        unit = units[0]
+def _integer(value):
+    if type(value) is not int:
+        raise ConfigError("Expected an OpenConfig integer")
+    return value
+
+
+def _import_tags(unit):
+    match = unit[VLAN]["match"]
+    if match.keys() == {"single-tagged"}:
+        return {"outer-id": _integer(match["single-tagged"]["config"]["vlan-id"])}
+    if match.keys() == {"double-tagged"}:
+        cfg = match["double-tagged"]["config"]
+        return {
+            "outer-id": _integer(cfg["outer-vlan-id"]),
+            "inner-id": _integer(cfg["inner-vlan-id"]),
+        }
+    raise ConfigError("Expected one exact OpenConfig VLAN match")
+
+
+def _import_vrfs(instances, bindings):
+    rows = []
+    for vrf in instances["network-instance"]:
+        name = vrf["name"]
+        rows.append({"name": name, "config": {"name": name}})
+        for member in vrf.get("interfaces", {}).get("interface", []):
+            cfg = member["config"]
+            key = (cfg["interface"], _integer(cfg["subinterface"]))
+            if key in bindings:
+                raise ConfigError("An interface cannot belong to multiple VRFs")
+            bindings[key] = name
+    return {"network-instance": rows}
+
+
+def _import_port(item, bindings):
+    parent = item["name"]
+    base = {"name": parent, **_settings(item["config"])}
+    units = item.get("subinterfaces", {}).get("subinterface", [])
+    rows = []
+    for unit in units:
+        index = _integer(unit["index"])
+        if _integer(unit["config"]["index"]) != index:
+            raise ConfigError(_ERROR)
+        cfg = base
+        if index:
+            cfg = {
+                "name": f"{parent}.{index}",
+                "dot1q": _import_tags(unit),
+                **_settings(unit["config"]),
+            }
+        if (parent, index) in bindings:
+            cfg["vrf"] = bindings.pop((parent, index))
         for family in (IPV4, IPV6):
             if family not in unit:
                 continue
             for address in unit[family]["addresses"]["address"]:
-                prefix = address["config"]["prefix-length"]
+                prefix = _integer(address["config"]["prefix-length"])
                 cfg.setdefault("address", []).append(f"{address['ip']}/{prefix}")
-    return {"name": item["name"], "config": cfg}
+        if index:
+            rows.append({"name": cfg["name"], "config": cfg})
+    if not units or base.keys() != {"name"}:
+        rows.insert(0, {"name": parent, "config": base})
+    return rows
 
 
-def from_openconfig(data):
-    """Require a reversible mapping. Reject extra settings even if valid in OpenConfig."""
+def _ordered(data):
+    """Compare keyed unit and VRF lists independently of order and expand default ports."""
+    result = deepcopy(data)
+    if SYSTEM in data:
+        expand_default_ports(result[SYSTEM])
+    for port in result.get(INTERFACES, {}).get("interface", []):
+        port.get("subinterfaces", {}).get("subinterface", []).sort(key=lambda row: row["index"])
+    for vrf in result.get(INSTANCES, {}).get("network-instance", []):
+        vrf.get("interfaces", {}).get("interface", []).sort(key=lambda row: row["id"])
+    return result
+
+
+def _target_ports(device, platform, interface_map):
+    ports = device.get("interfaces", {}).get("interface", [])
+    parents = {item["name"].partition(".")[0] for item in ports}
+    if not isinstance(interface_map, dict) or interface_map.keys() - parents:
+        raise ConfigError("Unknown source interface in port mapping")
+    targets = set()
+    for parent in parents:
+        target = interface_map.get(parent, parent)
+        if not isinstance(target, str) or _interface_type(parent) != _interface_type(target):
+            raise ConfigError("The target interface must be the same type")
+        if target in targets:
+            raise ConfigError("Multiple source ports map to the same target")
+        targets.add(target)
+        if not platform:
+            continue
+        if _ETHERNET.fullmatch(parent):
+            pattern = {
+                "iosxr": xr_interfaces.ETHERNET,
+                "sonic": sonic.L3_TABLES["INTERFACE"],
+                "vyos": r"(?:eth|lan)[0-9]+",
+            }.get(platform, ethernet.PORTS.get(platform, ethernet.CATALYST))
+        else:
+            pattern = "lo" if platform == "vyos" else r"Loopback[0-9]+"
+        if not re.fullmatch(pattern, target):
+            raise ConfigError("Specify a valid target interface name with --rename-interface")
+    for item in ports:
+        parent, dot, suffix = item["name"].partition(".")
+        cfg = item["config"]
+        item["name"] = cfg["name"] = interface_map.get(parent, parent) + dot + suffix
+        if not dot:
+            continue
+        tags = cfg["dot1q"]
+        if platform in {"sonic", "vyos"} and tags != {"outer-id": int(suffix)}:
+            raise ConfigError("Target requires one VLAN tag equal to the subinterface index")
+        if platform == "sonic":
+            sonic.interface_table(item["name"])
+            del cfg["dot1q"]
+        elif "inner-id" in tags and platform == "iosxr":
+            tags["xr-outer-tag"] = "dot1q"
+        elif "inner-id" in tags and platform not in (None, "iosxe"):
+            raise ConfigError("Target does not support this double tag mapping")
+
+
+def from_openconfig(data, *, platform=None, interface_map=None):
+    """Check losslessness before adapting port names and tag syntax for a target."""
+    if platform is not None and platform not in PLATFORMS:
+        raise ConfigError("Unknown platform")
     _check_schema(data)
     device = {}
+    bindings = {}
     try:
         if SYSTEM in data:
-            device["system"] = {"config": deepcopy(data[SYSTEM]["config"])}
+            device["system"] = import_system(data[SYSTEM])
+        if INSTANCES in data:
+            device["network-instances"] = _import_vrfs(data[INSTANCES], bindings)
         if INTERFACES in data:
             device["interfaces"] = {
-                "interface": [_import_interface(item) for item in data[INTERFACES]["interface"]]
+                "interface": [
+                    row
+                    for item in data[INTERFACES]["interface"]
+                    for row in _import_port(item, bindings)
+                ]
             }
-    except (KeyError, IndexError, TypeError):
+        candidate = validate({ROOT: device})
+        if bindings or _ordered(_export(candidate)) != _ordered(data):
+            raise ConfigError(_ERROR)
+    except (KeyError, IndexError, TypeError, AttributeError):
         raise ConfigError(_ERROR) from None
-    candidate = validate({ROOT: device})
-    if _export(candidate) != data:
-        raise ConfigError(_ERROR)
-    return candidate
+    if interface_map is None and (platform is None or "interfaces" not in device):
+        return candidate
+    _target_ports(device, platform, {} if interface_map is None else interface_map)
+    return validate({ROOT: device})

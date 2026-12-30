@@ -92,7 +92,7 @@ def test_from_openconfig_accepts_both_families_in_one_subinterface():
     assert to_openconfig(converted) == data
 
 
-def test_nonzero_subinterface_index_is_rejected():
+def test_nonzero_subinterface_index_without_tag_is_rejected():
     data = {INTERFACES: {"interface": [openconfig_interface("Ethernet1")]}}
     data[INTERFACES]["interface"][0]["subinterfaces"] = {
         "subinterface": [{"index": 17, "config": {"index": 17}}]

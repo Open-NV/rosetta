@@ -1,0 +1,88 @@
+{
+  "openconfig-system:system": {
+    "dns": {
+      "servers": {
+        "server": [
+          {
+            "address": "192.0.2.53",
+            "config": {
+              "address": "192.0.2.53",
+              "port": 53
+            }
+          }
+        ]
+      }
+    },
+    "ntp": {
+      "servers": {
+        "server": [
+          {
+            "address": "192.0.2.123",
+            "config": {
+              "address": "192.0.2.123",
+              "port": 123
+            }
+          }
+        ]
+      }
+    }
+  },
+  "openconfig-interfaces:interfaces": {
+    "interface": [
+      {
+        "name": "GigabitEthernet0/0/0",
+        "config": {
+          "name": "GigabitEthernet0/0/0",
+          "type": "iana-if-type:ethernetCsmacd"
+        },
+        "subinterfaces": {
+          "subinterface": [
+            {
+              "index": 17,
+              "config": {
+                "index": 17,
+                "description": "Extranet",
+                "enabled": true
+              },
+              "openconfig-vlan:vlan": {
+                "match": {
+                  "single-tagged": {
+                    "config": {
+                      "vlan-id": 410
+                    }
+                  }
+                }
+              },
+              "openconfig-if-ip:ipv4": {
+                "addresses": {
+                  "address": [
+                    {
+                      "ip": "192.0.2.0",
+                      "config": {
+                        "ip": "192.0.2.0",
+                        "prefix-length": 31
+                      }
+                    }
+                  ]
+                }
+              },
+              "openconfig-if-ip:ipv6": {
+                "addresses": {
+                  "address": [
+                    {
+                      "ip": "2001:db8:410::1",
+                      "config": {
+                        "ip": "2001:db8:410::1",
+                        "prefix-length": 127
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

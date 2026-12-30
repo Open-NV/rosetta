@@ -121,11 +121,11 @@ IOS XR uses `ipv4 address` where IOS XE uses `ip address`. To check that the set
 diff -u loopback.json iosxr.json
 ```
 
-The [OpenConfig option](docs/openconfig.md) covers selected system and interface settings. Omit `--openconfig` on both commands to use Rosetta’s broader network model.
+See [how to translate a tagged Ethernet link, DNS and NTP](docs/openconfig.md#move-a-tagged-ethernet-link-from-ios-xe-to-eos). Omit `--openconfig` on both commands to use Rosetta’s broader network model.
 
 ## Help test Rosetta on real networks
 
-We developed and tested most feature areas in virtual labs. We need your help checking hardware, software versions and configuration styles we haven’t seen.
+We developed and tested most features in virtual labs on at least one operating system. [Coverage varies by OS](inventory/qualification.md). Help us check how Rosetta handles real hardware, software versions and configurations we haven’t seen.
 
 **Test a production configuration offline.** Use a copy you’re authorized to review and keep it outside the repository. For example, to check an Arista EOS file in the parent directory, run
 

@@ -101,7 +101,15 @@ def main():
             cmd.add_argument(
                 "--openconfig",
                 action="store_true",
-                help="Use OpenConfig JSON for supported system and interface settings",
+                help="Use OpenConfig JSON for supported system, interface and VRF settings",
+            )
+        if name == "translate":
+            cmd.add_argument(
+                "--rename-interface",
+                action="append",
+                default=[],
+                metavar="SOURCE=TARGET",
+                help="Rename an OpenConfig parent and its subinterfaces (repeat for each port)",
             )
         if name in {"parse", "check-device"}:
             cmd.add_argument(
@@ -560,11 +568,19 @@ def main():
         elif args.action == "parse":
             result = parse(args.platform, text, mirror_platform=args.mirror_platform)
             if args.openconfig:
-                result = to_openconfig(result)
+                result = to_openconfig(result, platform=args.platform)
         elif args.action == "translate":
             data = decode_json(text)
+            if args.rename_interface and not args.openconfig:
+                raise ConfigError("--rename-interface requires --openconfig")
             if args.openconfig:
-                data = from_openconfig(data)
+                ports = {}
+                for pair in args.rename_interface:
+                    source, _, target = pair.partition("=")
+                    if not source or not target or "=" in target or source in ports:
+                        raise ConfigError("Use one --rename-interface SOURCE=TARGET per port")
+                    ports[source] = target
+                data = from_openconfig(data, platform=args.platform, interface_map=ports or None)
             sys.stdout.write(translate(args.platform, data))
             return
         elif args.action == "merge":

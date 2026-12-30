@@ -75,7 +75,7 @@
       {
         "name": "openconfig-network-instance-types",
         "revision": "2018-11-21",
-        "conformance-type": "import"
+        "conformance-type": "implement"
       },
       {
         "name": "openconfig-network-instance",

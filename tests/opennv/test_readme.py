@@ -1,5 +1,6 @@
 """Check the public quick start and keep unsupported items out of the OS tables."""
 
+import csv
 import json
 import re
 import sys
@@ -78,6 +79,16 @@ def test_openconfig_flag_validates_without_changing_default_model(tmp_path, monk
         with pytest.raises(SystemExit) as exit_status:
             run(*args)
         assert exit_status.value.code == 2 and capsys.readouterr().out == ""
+
+
+def test_virtual_lab_statement_counts_each_feature_once():
+    # A readback on one OS supports the feature-level claim, not every OS or variant.
+    with (ROOT / "inventory/gaps.csv").open(encoding="utf-8", newline="") as stream:
+        rows = [row for row in csv.DictReader(stream) if row["lab_plan"] not in {"-", "N"}]
+    observed = {
+        row["feature"] for row in rows if "local-readback" in row["local_observations"].split()
+    }
+    assert len(observed) * 2 > len({row["feature"] for row in rows})
 
 
 def test_os_tables_keep_only_supported_examples_and_preserve_prose():
