@@ -66,9 +66,29 @@ def reports():
     for path in sorted(EOS.rglob("*.json")):
         raw = path.read_bytes()
         doc = json.loads(raw)
+        record = path.relative_to(EOS).as_posix()
+        if path.match("source-guard/trial-*/observations.json"):
+            # Diagnostic snapshots include staged prerequisites, incomplete
+            # attempts and withdrawals. They are not independent CLI cases.
+            meta = json.loads(path.with_name("provenance.json").read_bytes())
+            _require(
+                isinstance(doc, dict)
+                and isinstance(doc.get("cases"), dict)
+                and "dhcp_snooping" in doc["cases"]
+                and meta.get("platform") == "eos"
+                and meta.get("container", {}).get("network") == "none"
+                and meta.get("removed") is True
+                and meta.get("exit_status") in (0, 1)
+                and doc.get("complete") is (meta["exit_status"] == 0)
+                and doc.get("plan_sha256")
+                and doc["plan_sha256"] == meta.get("plan_sha256")
+                and meta.get("artifact_sha256")
+                == {"observations.json": hashlib.sha256(raw).hexdigest()},
+                record,
+            )
+            continue
         if not isinstance(doc, dict) or "cases" not in doc:
             continue
-        record = path.relative_to(EOS).as_posix()
         if path.match("isis/passive/trial-*/observations.json"):
             # Peer transitions reference a campaign baseline but are not CLI cases.
             # The capture tests replay each peer's state machine separately.

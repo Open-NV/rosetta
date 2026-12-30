@@ -113,10 +113,10 @@ class FakePty:
 
 class FakeCli:
     hostname = "LAB-EOS"
-    deadline = time.monotonic() + 20
 
     def __init__(self, prompt, response):
         self.pty = FakePty(prompt, response)
+        self.deadline = time.monotonic() + 20
 
 
 def test_command_outcome_accepts_only_expected_prompt():
@@ -137,17 +137,16 @@ def test_known_cli_rejection_is_bounded_and_preserves_expected_prompt():
 
 
 @pytest.mark.parametrize(
-    "cli",
+    "prompt,response",
     [
-        FakeCli("LAB-EOS(config-if-Et1)#", "% Invalid input\nLAB-EOS(config-if-Et1)#"),
-        FakeCli(
-            "LAB-EOS(config-if-Et1)#", "No diagnostic but mode changed\nLAB-EOS(config-if-Et1)#"
-        ),
-        FakeCli("LAB-EOS(config)#", "% Error\nLAB-EOS(config)#"),
+        ("LAB-EOS(config-if-Et1)#", "% Invalid input\nLAB-EOS(config-if-Et1)#"),
+        ("LAB-EOS(config-if-Et1)#", "No diagnostic but mode changed\nLAB-EOS(config-if-Et1)#"),
+        ("LAB-EOS(config)#", "% Error\nLAB-EOS(config)#"),
     ],
 )
-def test_command_outcome_fails_closed_on_unexpected_error_or_prompt(cli):
-    with pytest.raises(CampaignError):
+def test_command_outcome_fails_closed_on_unexpected_error_or_prompt(prompt, response):
+    cli = FakeCli(prompt, response)
+    with pytest.raises(CampaignError, match="Unexpected"):
         probe._send_candidate(cli, probe.SNOOP, probe.GLOBAL)
 
 
@@ -257,3 +256,11 @@ def test_trunk_grouped_vlan_declaration_is_preserved():
     assert probe.select(line + "\nend", trunk=True)["selected"] == [
         {"line": line, "context": "global"}
     ]
+
+
+def test_expired_deadline_aborts_before_send(monkeypatch):
+    cli = FakeCli("LAB-EOS(config)#", "")
+    cli.deadline = time.monotonic() - 1
+    monkeypatch.setattr(probe.os, "write", lambda *_: pytest.fail("unexpected write"))
+    with pytest.raises(CampaignError, match="deadline"):
+        probe._send_candidate(cli, probe.SNOOP, probe.GLOBAL)

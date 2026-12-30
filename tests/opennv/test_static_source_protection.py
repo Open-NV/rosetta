@@ -297,3 +297,30 @@ def test_ceos_grouped_configuration_does_not_imply_binding_range_support():
         in ("eos-static-source-binding-range-render", "eos-static-source-binding-range-readback")
     ]
     assert models == [model, model]
+
+
+def test_guests_are_serial_and_terminal_states_match_each_observation():
+    from datetime import datetime
+    from hashlib import sha256
+
+    previous = None
+    for number in range(1, 7):
+        path = FIXTURES / f"captures/eos/source-guard/trial-{number}"
+        meta = json.loads((path / "provenance.json").read_bytes())
+        raw = (path / "observations.json").read_bytes()
+        record = json.loads(raw)
+        assert meta["trial"] == number and meta["removed"] is True
+        assert meta["container"] == {
+            "network": "none",
+            "cpu_limit": 1,
+            "memory_limit_bytes": 3221225472,
+            "mounts": 0,
+        }
+        assert meta["artifact_sha256"] == {"observations.json": sha256(raw).hexdigest()}
+        assert meta["plan_sha256"] == record["plan_sha256"]
+        assert record["complete"] is (number in {3, 5, 6})
+        assert meta["exit_status"] == (0 if record["complete"] else 1)
+        start = datetime.fromisoformat(meta["started_utc"].replace("Z", "+00:00"))
+        finish = datetime.fromisoformat(meta["finished_utc"].replace("Z", "+00:00"))
+        assert start < finish and (previous is None or previous < start)
+        previous = finish

@@ -101,3 +101,24 @@ def test_readback_order_and_per_trial_exceptions_are_visible():
         "comparison": "unavailable",
         "offline_pass": False,
     }
+
+
+@pytest.mark.parametrize(
+    "attribute", ["removed", "container", "plan_sha256", "exit_status", "artifact_sha256"]
+)
+def test_guard_diagnostics_are_checked_separately_from_campaigns(tmp_path, monkeypatch, attribute):
+    from tools import eos_campaign_audit
+
+    rel = "source-guard/trial-1"
+    source, target = EOS / rel, tmp_path / rel
+    target.mkdir(parents=True)
+    (target / "observations.json").write_bytes((source / "observations.json").read_bytes())
+    meta = json.loads((source / "provenance.json").read_bytes())
+    evidence = target / "provenance.json"
+    evidence.write_text(json.dumps(meta))
+    monkeypatch.setattr(eos_campaign_audit, "EOS", tmp_path)
+    assert not list(reports())
+    del meta[attribute]
+    evidence.write_text(json.dumps(meta))
+    with pytest.raises(ValueError, match="Inconsistent cEOS evidence"):
+        list(reports())
