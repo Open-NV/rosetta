@@ -8184,6 +8184,24 @@ module opennv-rosetta {
           leaf lldp-transmit { type boolean; }
           leaf lldp-receive { type boolean; }
           leaf mtu { type uint16 { range "68..65535"; } }
+          leaf xr-frame-mtu {
+            type uint16 { range "64..65535"; }
+            units octets;
+            must "not(../mtu)";
+            description "IOS XR Ethernet frame size including the Ethernet header, excluding FCS. Platform limits vary.";
+          }
+          leaf xr-ipv4-mtu {
+            type uint16 { range "68..65535"; }
+            units octets;
+            must "not(../mtu)";
+            description "Explicit IOS XR IPv4 packet size, including the IP header.";
+          }
+          leaf xr-ipv6-mtu {
+            type uint16 { range "1280..65535"; }
+            units octets;
+            must "not(../mtu)";
+            description "Explicit IOS XR IPv6 packet size, including the IP header.";
+          }
           container neighbor-discovery {
             description "Explicit interface options. No assumed timer defaults.";
             reference "RFC 4861 section 6.2.1";
@@ -8473,7 +8491,13 @@ module opennv-rosetta {
           leaf fec { type enumeration { enum rs; enum fc; enum none; enum auto; } }
           leaf min-links { type uint16 { range "1..1024"; } }
           container sonic-portchannel {
-            presence "Explicit SONiC PortChannel switchport mode and LACP key.";
+            presence "Explicit SONiC PortChannel attributes.";
+            leaf mtu {
+              type uint16 { range "1..9216"; }
+              units octets;
+              must "not(../../mtu)";
+              description "PORTCHANNEL MTU. The schema admits values below the physical port minimum.";
+            }
             leaf profile { type enumeration { enum sonic; } mandatory true; }
             leaf mode { type enumeration { enum routed; enum access; enum trunk; } }
             leaf lacp-key {
@@ -8482,7 +8506,7 @@ module opennv-rosetta {
                 type uint16 { range "1..65535"; }
               }
             }
-            must "mode or lacp-key";
+            must "mode or lacp-key or mtu";
           }
           leaf aggregate-id {
             type identifier;
@@ -8950,6 +8974,11 @@ module opennv-rosetta {
           leaf vlan-id { type uint16 { range "1..4094"; } mandatory true; }
           leaf name { type identifier; }
           leaf enabled { type boolean; }
+          leaf sonic-mtu {
+            type uint16 { range "1..9216"; }
+            units octets;
+            description "VLAN table MTU, independent of an advertised IPv6 limit on VLAN_INTERFACE.";
+          }
           leaf nxos-fcoe-vsan {
             type uint16 { range "1..4093"; }
             must "../vlan-id != 1";

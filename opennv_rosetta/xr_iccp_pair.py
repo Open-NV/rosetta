@@ -109,7 +109,8 @@ def _endpoint(text):
         "requires-enabled-global-backbone",
     )
     _require(
-        "mtu" not in link or (type(link["mtu"]) is int and 1 <= link["mtu"] <= 65535),
+        "xr-frame-mtu" not in link
+        or (type(link["xr-frame-mtu"]) is int and 64 <= link["xr-frame-mtu"] <= 65535),
         "invalid-backbone-mtu",
     )
     try:
@@ -138,11 +139,14 @@ def _endpoint(text):
     for name, cfg in ports.items():
         if name == core[0]:
             _require(
-                set(cfg) <= {"name", "address", "enabled", "mtu"}
+                set(cfg) <= {"name", "address", "enabled", "xr-frame-mtu"}
                 and cfg.get("enabled") is True
                 and "vrf" not in cfg
                 and len(cfg.get("address", [])) == 1
-                and ("mtu" not in cfg or (type(cfg["mtu"]) is int and 1 <= cfg["mtu"] <= 65535)),
+                and (
+                    "xr-frame-mtu" not in cfg
+                    or (type(cfg["xr-frame-mtu"]) is int and 64 <= cfg["xr-frame-mtu"] <= 65535)
+                ),
                 "unsupported-backbone-service",
             )
             continue
@@ -151,7 +155,7 @@ def _endpoint(text):
         if name.startswith("Bundle-Ether"):
             bundle = cfg.get("iosxr-bundle", {})
             _require(
-                set(cfg) <= {"name", "iosxr-bundle", "enabled", "mtu"}
+                set(cfg) <= {"name", "iosxr-bundle", "enabled", "xr-frame-mtu"}
                 and cfg.get("enabled") is True,
                 "unsupported-bundle-service",
             )
@@ -188,7 +192,8 @@ def _endpoint(text):
                 "bundle-timer-policy",
             )
             _require(
-                "mtu" not in cfg or (type(cfg["mtu"]) is int and 1 <= cfg["mtu"] <= 65535),
+                "xr-frame-mtu" not in cfg
+                or (type(cfg["xr-frame-mtu"]) is int and 64 <= cfg["xr-frame-mtu"] <= 65535),
                 "invalid-bundle-mtu",
             )
             bundle_id = int(name.removeprefix("Bundle-Ether"))
@@ -217,7 +222,7 @@ def _endpoint(text):
             )
             bundles[bundle_id] = _Bundle(
                 mac,
-                cfg.get("mtu"),
+                cfg.get("xr-frame-mtu"),
                 bundle["wait-while"],
                 bundle["lacp-switchover-suppress-flaps"],
                 bundle.get("lacp-non-revertive"),
@@ -242,7 +247,7 @@ def _endpoint(text):
     }
     _require(member_ids == set(bundles), "orphan-or-unbound-member")
     _require(not check_references(model), "unresolved-references")
-    return _Peer(peer, link.get("mtu"), group, bundles)
+    return _Peer(peer, link.get("xr-frame-mtu"), group, bundles)
 
 
 def check_xr_iccp_pair(left: str, right: str) -> IccpPairResult:

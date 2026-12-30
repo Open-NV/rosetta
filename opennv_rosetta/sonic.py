@@ -32,7 +32,6 @@ PORT_SWITCHES = {
 }
 LAG_FIELDS = {
     "description": "description",
-    "mtu": "mtu",
     "admin_status": "enabled",
     "min_links": "min-links",
 }
@@ -88,6 +87,54 @@ def ra_mtu(value):
     return number
 
 
+def link_mtu(table, value):
+    """Read the explicit MTU, keeping the database table's own lower bound."""
+    minimum = 68 if table == "PORT" else 1
+    if (
+        not isinstance(value, str)
+        or not re.fullmatch(r"[1-9][0-9]{0,3}", value)
+        or not minimum <= int(value) <= 9216
+    ):
+        raise ConfigError("Invalid SONiC link MTU")
+    return int(value)
+
+
+def mtu_reviews(device):
+    """Compare only limits explicitly configured on the same logical path."""
+    ports = [row["config"] for row in device.get("interfaces", {}).get("interface", ())]
+    vlans = device.get("vlans", {})
+    limits = {
+        f"Vlan{row['vlan-id']}": row["config"]["sonic-mtu"]
+        for row in vlans.get("vlan", ())
+        if "sonic-mtu" in row["config"]
+    }
+    for cfg in ports:
+        mtu = cfg.get("sonic-portchannel", {}).get("mtu", cfg.get("mtu"))
+        if mtu is not None:
+            limits[cfg["name"]] = mtu
+
+    issues = set()
+    if any(value < 68 for value in limits.values()):
+        issues.add("sonic-link-mtu-below-ipv4-minimum")
+    for cfg in ports:
+        local = limits.get(cfg["name"])
+        bundle = limits.get(cfg.get("aggregate-id"))
+        if local is not None and bundle is not None and local != bundle:
+            issues.add("sonic-portchannel-member-mtu-differs")
+        advertised = cfg.get("sonic-ra", {}).get("nd-mtu")
+        if advertised is not None:
+            if advertised < 1280:
+                issues.add("sonic-ra-mtu-below-ipv6-minimum")
+            if local is not None and advertised > local:
+                issues.add("sonic-ra-mtu-exceeds-configured-link-mtu")
+    for member in vlans.get("member", ()):
+        vlan = limits.get(f"Vlan{member['vlan-id']}")
+        link = limits.get(member["interface"])
+        if vlan is not None and link is not None and vlan > link:
+            issues.add("sonic-vlan-mtu-exceeds-configured-member-mtu")
+    return issues
+
+
 def port_config(table, key, fields):
     expected = "INTERFACE" if table == "PORT" else "PORTCHANNEL_INTERFACE"
     if interface_table(key) != expected:
@@ -97,6 +144,14 @@ def port_config(table, key, fields):
     for field, value in fields.items():
         if not isinstance(value, str):
             raise ConfigError("Unsupported SONiC port field or type")
+        if field == "mtu":
+            target = (
+                cfg
+                if table == "PORT"
+                else cfg.setdefault("sonic-portchannel", {"profile": "sonic"})
+            )
+            target["mtu"] = link_mtu(table, value)
+            continue
         if table == "PORTCHANNEL" and field in {"mode", "lacp_key"}:
             if field == "mode" and value not in {"routed", "access", "trunk"}:
                 raise ConfigError("Invalid SONiC PortChannel mode")
@@ -115,12 +170,10 @@ def port_config(table, key, fields):
             continue
         if field not in aliases:
             raise ConfigError("Unsupported SONiC port field or type")
-        if field in {"mtu", "min_links", "speed", "index"}:
+        if field in {"min_links", "speed", "index"}:
             if not re.fullmatch(r"0|[1-9][0-9]{0,9}", value):
                 raise ConfigError("Invalid SONiC port number")
             value = int(value)
-            if field == "mtu" and value > 9216:
-                raise ConfigError("MTU exceeds pinned SONiC port range")
         elif field in PORT_SWITCHES:
             if value not in PORT_SWITCHES[field]:
                 raise ConfigError("Invalid SONiC port switch")
@@ -203,6 +256,8 @@ def write_interface(result, row):
     if arp_config:
         sonic_proxy_arp.validate(name, arp_config)
     is_lag = table == "PORTCHANNEL_INTERFACE"
+    if "mtu" in cfg and (table != "INTERFACE" or cfg["mtu"] > 9216):
+        raise ConfigError("Expected a physical SONiC port MTU within the port range")
     fields = {}
     aliases = LAG_FIELDS if is_lag else PORT_FIELDS
     if table == "VLAN_SUB_INTERFACE":
@@ -224,8 +279,10 @@ def write_interface(result, row):
     if portchannel is not None:
         if not is_lag or not isinstance(portchannel, dict) or portchannel.get("profile") != "sonic":
             raise ConfigError("SONiC PortChannel settings require a PortChannel interface")
-        if set(portchannel) - {"profile", "mode", "lacp-key"} or len(portchannel) < 2:
+        if set(portchannel) - {"profile", "mode", "lacp-key", "mtu"} or len(portchannel) < 2:
             raise ConfigError("Invalid SONiC PortChannel settings")
+        if "mtu" in portchannel:
+            fields["mtu"] = str(portchannel["mtu"])
         if "mode" in portchannel:
             if portchannel["mode"] not in {"routed", "access", "trunk"}:
                 raise ConfigError("Invalid SONiC PortChannel mode")

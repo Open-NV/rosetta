@@ -13256,6 +13256,390 @@
       }
     }
   },
+  "sonic-mtu-port-max": {
+    "native_sha256": "2c37a9b5d8539614c6e196e24318ef8237701288677b7424c6e87233acbb6573",
+    "statements": 1,
+    "syntax_sha256": "7715dbcdd1cd51065b3ea478910277eeb81a77d8193dfbf0fdcd4c89a8e2d1c0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "lanes": "0,1,2,3",
+                "mtu": 9216,
+                "name": "Ethernet0",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-mtu-port-min": {
+    "native_sha256": "05110b7902c9d3a712c73dd4013c002069b216998f51c77cd6694d29aba12512",
+    "statements": 1,
+    "syntax_sha256": "c61b0d571da2ac6b53d756468b7c71282ed6dda107f6e9a53540948f9f449d94",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "lanes": "0,1,2,3",
+                "mtu": 68,
+                "name": "Ethernet0",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-mtu-port-ra-smaller": {
+    "native_sha256": "54df5f091a0370a238bdc0464edb0bcf8da87f3fac1d859497ec80e8867f0a27",
+    "statements": 2,
+    "syntax_sha256": "1367325294adcfe34f671cdf8fe61d7498b3bcbb9fbc0674c54a89282504d9f1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "lanes": "0,1,2,3",
+                "mtu": 9000,
+                "name": "Ethernet0",
+                "sonic-ra": {
+                  "nd-mtu": 1500,
+                  "profile": "sonic"
+                },
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-mtu-port-standard": {
+    "native_sha256": "131eb9ba4555f3e6f4b34c0310ccc6c18ac8ba366675afbfca2d12327ead112b",
+    "statements": 1,
+    "syntax_sha256": "7161a3165c1b2b164900769d7863f71caba11305fa069c56972ad6bd57a28a71",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "lanes": "0,1,2,3",
+                "mtu": 1500,
+                "name": "Ethernet0",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-mtu-portchannel-max": {
+    "native_sha256": "acfb564ba9eb18166999d276b47e3739a2ae6105458dcc890d287bfec8d983da",
+    "statements": 3,
+    "syntax_sha256": "cafeb2945f764e4d65893d1330b85abab29f04752922646c889fdc703a9bc19b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "name": "PortChannel10",
+                "sonic-portchannel": {
+                  "mtu": 9216,
+                  "profile": "sonic"
+                }
+              },
+              "name": "PortChannel10"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel10",
+                "lanes": "0,1,2,3",
+                "mtu": 9216,
+                "name": "Ethernet0",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-mtu-portchannel-min": {
+    "native_sha256": "9f4a9730a0928a9b957acc02e078c470013e715aad86aee8cc238a7c179ffaa6",
+    "statements": 1,
+    "syntax_sha256": "2ae4bef8aa068cec2041d89a1453373375b52abf869d6e4150e1b29e6d724e8d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "name": "PortChannel10",
+                "sonic-portchannel": {
+                  "mtu": 1,
+                  "profile": "sonic"
+                }
+              },
+              "name": "PortChannel10"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-mtu-portchannel-mismatch": {
+    "native_sha256": "06c966b60728406a41b0506e6fea88b61acee670bdd28bc9e2739c8d3daf4727",
+    "statements": 3,
+    "syntax_sha256": "6c7ad77dd2ce74039d8bd06d6826e516e22df4ff347fbd3e345e5d64cf48bfbe",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "name": "PortChannel10",
+                "sonic-portchannel": {
+                  "mtu": 9100,
+                  "profile": "sonic"
+                }
+              },
+              "name": "PortChannel10"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel10",
+                "lanes": "0,1,2,3",
+                "mtu": 1500,
+                "name": "Ethernet0",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-mtu-portchannel-ra-larger": {
+    "native_sha256": "9916db11708a5eaae56f188a33ea4f3804784d7b569820b1f172e02c4f28b650",
+    "statements": 2,
+    "syntax_sha256": "ff165f8c5a42fef9fc3331b8fe8a245660695d287c714631c89e1b932c56076b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "name": "PortChannel10",
+                "sonic-portchannel": {
+                  "mtu": 1500,
+                  "profile": "sonic"
+                },
+                "sonic-ra": {
+                  "nd-mtu": 9000,
+                  "profile": "sonic"
+                }
+              },
+              "name": "PortChannel10"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-mtu-vlan-max": {
+    "native_sha256": "23549c6249737b2c11730e9c872ecfb5c563c16bbcf8d18098f8ca124dc1833a",
+    "statements": 3,
+    "syntax_sha256": "a4b31e795d7b5deecc022f4bf48f2213fa692bc7f2f65d092ee7f43c09bff857",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "lanes": "0,1,2,3",
+                "mtu": 9216,
+                "name": "Ethernet0",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "vlans": {
+          "member": [
+            {
+              "interface": "Ethernet0",
+              "tagging-mode": "untagged",
+              "vlan-id": 200
+            }
+          ],
+          "vlan": [
+            {
+              "config": {
+                "sonic-mtu": 9216,
+                "vlan-id": 200
+              },
+              "vlan-id": 200
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-mtu-vlan-min": {
+    "native_sha256": "8979f619cda346aded82d09f90a32819ea3f9d99ede7f9b13c5a6942534d46a1",
+    "statements": 1,
+    "syntax_sha256": "63c4e0e5732ec7f9e6cb3d948bdeb0ad33ac62af89332b551fd0eff98239975f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "sonic-mtu": 1,
+                "vlan-id": 200
+              },
+              "vlan-id": 200
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-mtu-vlan-mismatch": {
+    "native_sha256": "dd152b5b4809638909d9537a3c6eb8c11e81f0f72334026f683ee3af245c8a94",
+    "statements": 4,
+    "syntax_sha256": "bd58ca3455ea550ea1cc41d556c31d5f0c05857263b87d7cfc7c87d6165710f3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "lanes": "0,1,2,3",
+                "mtu": 1500,
+                "name": "Ethernet0",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            },
+            {
+              "config": {
+                "name": "Vlan200",
+                "sonic-ra": {
+                  "nd-mtu": 1200,
+                  "profile": "sonic"
+                }
+              },
+              "name": "Vlan200"
+            }
+          ]
+        },
+        "vlans": {
+          "member": [
+            {
+              "interface": "Ethernet0",
+              "tagging-mode": "tagged",
+              "vlan-id": 200
+            }
+          ],
+          "vlan": [
+            {
+              "config": {
+                "sonic-mtu": 9000,
+                "vlan-id": 200
+              },
+              "vlan-id": 200
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-mtu-vlan-tagged-bundle": {
+    "native_sha256": "cd916ac6233489ae240fd2593f2923bb8cae1a31a5574a5125757f69a7547657",
+    "statements": 6,
+    "syntax_sha256": "139a151841681c4dbf55c2963d73b7c51dfd474f016d6ab6c7dd4ffadd237895",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "name": "PortChannel10",
+                "sonic-portchannel": {
+                  "mtu": 9100,
+                  "profile": "sonic"
+                }
+              },
+              "name": "PortChannel10"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel10",
+                "lanes": "0,1,2,3",
+                "mtu": 9100,
+                "name": "Ethernet0",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            },
+            {
+              "config": {
+                "name": "Vlan200",
+                "sonic-ra": {
+                  "nd-mtu": 9000,
+                  "profile": "sonic"
+                }
+              },
+              "name": "Vlan200"
+            }
+          ]
+        },
+        "vlans": {
+          "member": [
+            {
+              "interface": "PortChannel10",
+              "tagging-mode": "tagged",
+              "vlan-id": 200
+            }
+          ],
+          "vlan": [
+            {
+              "config": {
+                "sonic-mtu": 9000,
+                "vlan-id": 200
+              },
+              "vlan-id": 200
+            }
+          ]
+        }
+      }
+    }
+  },
   "sonic-mux-active-active": {
     "native_sha256": "711f8ce0b82e1a5febe45c1d807480b10f768e1f3b80aa5bb3dbeaeaa8171228",
     "statements": 1,
@@ -14901,8 +15285,11 @@
               "config": {
                 "enabled": true,
                 "min-links": 1,
-                "mtu": 9100,
-                "name": "PortChannel10"
+                "name": "PortChannel10",
+                "sonic-portchannel": {
+                  "mtu": 9100,
+                  "profile": "sonic"
+                }
               },
               "name": "PortChannel10"
             },

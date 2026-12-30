@@ -1238,6 +1238,11 @@ class Projection:
                 assign(cfg, "description", line[12:])
             elif line in {"shutdown", "no shutdown"}:
                 assign(cfg, "enabled", line == "no shutdown")
+            elif os == "iosxr" and (m := re.fullmatch(r"(?:(ipv[46]) )?mtu ([0-9]+)", line)):
+                key = f"xr-{m[1] or 'frame'}-mtu"
+                if key in cfg:
+                    raise ConfigError("Repeated IOS XR MTU")
+                cfg[key] = number(m[2])
             elif m := re.fullmatch(r"mtu (\d+)", line):
                 assign(cfg, "mtu", number(m[1]))
             elif os in SWITCHES | {managed_switching.PROFILE} and (
@@ -1974,12 +1979,14 @@ class Projection:
         elif (
             table == "VLAN"
             and "vlanid" in fields
-            and set(fields) <= {"vlanid", "alias", "admin_status"}
+            and set(fields) <= {"vlanid", "alias", "admin_status", "mtu"}
         ):
             vid = fields["vlanid"]
             if key != f"Vlan{number(vid)}":
                 raise ConfigError("Mismatched SONiC VLAN key")
             cfg = self.vlan(vid)
+            if "mtu" in fields:
+                assign(cfg, "sonic-mtu", sonic.link_mtu(table, fields["mtu"]))
             if "alias" in fields:
                 assign(cfg, "name", fields["alias"])
             if "admin_status" in fields:

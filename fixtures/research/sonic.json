@@ -3995,5 +3995,89 @@
     "native": "{\n  \"COPP_GROUP\": {\n    \"LAB_NEIGHBOR\": {\n      \"meter_type\": \"packets\",\n      \"mode\": \"sr_tcm\",\n      \"trap_action\": \"trap\",\n      \"queue\": \"4\",\n      \"cir\": \"600\",\n      \"cbs\": \"600\",\n      \"red_action\": \"drop\"\n    },\n    \"LAB_BGP\": {\n      \"meter_type\": \"packets\",\n      \"mode\": \"tr_tcm\",\n      \"trap_action\": \"trap\",\n      \"queue\": \"4\",\n      \"cir\": \"240\",\n      \"cbs\": \"300\",\n      \"red_action\": \"drop\",\n      \"pir\": \"480\",\n      \"pbs\": \"600\",\n      \"color\": \"blind\",\n      \"green_action\": \"forward\",\n      \"yellow_action\": \"forward\"\n    }\n  },\n  \"COPP_TRAP\": {\n    \"bgp\": {\n      \"trap_ids\": \"bgpv6,bgp\",\n      \"trap_group\": \"LAB_BGP\"\n    },\n    \"neighbor_miss\": {\n      \"trap_ids\": \"neighbor_miss\",\n      \"trap_group\": \"LAB_NEIGHBOR\",\n      \"always_enabled\": \"true\"\n    }\n  }\n}\n",
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-copp.yang",
     "assumption": "Separate always-on neighbor misses from feature-driven BGP. Preserve identifier order within each trap list. Verify SWSS activation and hardware queues before use."
+  },
+  {
+    "id": "sonic-mtu-port-min",
+    "feature": "ethernet-mtu",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"lanes\": \"0,1,2,3\",\n      \"speed\": \"100000\",\n      \"mtu\": \"68\"\n    }\n  }\n}\n",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-port.yang",
+    "assumption": "Lowest physical port value in this build. Do not use it for IPv6. Compare saved fields only. Verify effective limits and tag overhead separately."
+  },
+  {
+    "id": "sonic-mtu-port-max",
+    "feature": "ethernet-mtu",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"lanes\": \"0,1,2,3\",\n      \"speed\": \"100000\",\n      \"mtu\": \"9216\"\n    }\n  }\n}\n",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-port.yang",
+    "assumption": "Upper bound with four lanes and explicit speed. Compare saved fields only. Verify effective limits and tag overhead separately."
+  },
+  {
+    "id": "sonic-mtu-port-standard",
+    "feature": "ethernet-mtu",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"lanes\": \"0,1,2,3\",\n      \"speed\": \"100000\",\n      \"mtu\": \"1500\"\n    }\n  }\n}\n",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-port.yang",
+    "assumption": "No advertised IPv6 limit or VLAN is implied. Compare saved fields only. Verify effective limits and tag overhead separately."
+  },
+  {
+    "id": "sonic-mtu-port-ra-smaller",
+    "feature": "ethernet-mtu",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"lanes\": \"0,1,2,3\",\n      \"speed\": \"100000\",\n      \"mtu\": \"9000\"\n    }\n  },\n  \"INTERFACE\": {\n    \"Ethernet0\": {\n      \"nd_mtu\": \"1500\"\n    }\n  }\n}\n",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-port.yang",
+    "assumption": "Announce a smaller host limit than the local port setting. Compare saved fields only. Verify effective limits and tag overhead separately."
+  },
+  {
+    "id": "sonic-mtu-portchannel-min",
+    "feature": "ethernet-mtu",
+    "native": "{\n  \"PORTCHANNEL\": {\n    \"PortChannel10\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"1\"\n    }\n  }\n}\n",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-portchannel.yang",
+    "assumption": "Schema boundary only. This is too small to operate an IP link. Compare saved fields only. Verify effective limits and tag overhead separately."
+  },
+  {
+    "id": "sonic-mtu-portchannel-max",
+    "feature": "ethernet-mtu",
+    "native": "{\n  \"PORTCHANNEL\": {\n    \"PortChannel10\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9216\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"lanes\": \"0,1,2,3\",\n      \"speed\": \"100000\",\n      \"mtu\": \"9216\"\n    }\n  },\n  \"PORTCHANNEL_MEMBER\": {\n    \"PortChannel10|Ethernet0\": {}\n  }\n}\n",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-portchannel.yang",
+    "assumption": "One physical member and a bundle at the same upper bound. Compare saved fields only. Verify effective limits and tag overhead separately."
+  },
+  {
+    "id": "sonic-mtu-portchannel-mismatch",
+    "feature": "ethernet-mtu",
+    "native": "{\n  \"PORTCHANNEL\": {\n    \"PortChannel10\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"lanes\": \"0,1,2,3\",\n      \"speed\": \"100000\",\n      \"mtu\": \"1500\"\n    }\n  },\n  \"PORTCHANNEL_MEMBER\": {\n    \"PortChannel10|Ethernet0\": {}\n  }\n}\n",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-portchannel.yang",
+    "assumption": "Deliberate discrepancy. A member setting may be overridden while bundled. Compare saved fields only. Verify effective limits and tag overhead separately."
+  },
+  {
+    "id": "sonic-mtu-portchannel-ra-larger",
+    "feature": "ethernet-mtu",
+    "native": "{\n  \"PORTCHANNEL\": {\n    \"PortChannel10\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"1500\"\n    }\n  },\n  \"PORTCHANNEL_INTERFACE\": {\n    \"PortChannel10\": {\n      \"nd_mtu\": \"9000\"\n    }\n  }\n}\n",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-portchannel.yang",
+    "assumption": "Deliberately advertise a larger limit than the bundle requests. Compare saved fields only. Verify effective limits and tag overhead separately."
+  },
+  {
+    "id": "sonic-mtu-vlan-min",
+    "feature": "ethernet-mtu",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan200\": {\n      \"vlanid\": \"200\",\n      \"mtu\": \"1\"\n    }\n  }\n}\n",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vlan.yang",
+    "assumption": "Schema boundary only. This does not qualify a routed VLAN. Compare saved fields only. Verify effective limits and tag overhead separately."
+  },
+  {
+    "id": "sonic-mtu-vlan-max",
+    "feature": "ethernet-mtu",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan200\": {\n      \"vlanid\": \"200\",\n      \"mtu\": \"9216\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"lanes\": \"0,1,2,3\",\n      \"speed\": \"100000\",\n      \"mtu\": \"9216\"\n    }\n  },\n  \"VLAN_MEMBER\": {\n    \"Vlan200|Ethernet0\": {\n      \"tagging_mode\": \"untagged\"\n    }\n  }\n}\n",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vlan.yang",
+    "assumption": "An access port and its VLAN request the same maximum. Compare saved fields only. Verify effective limits and tag overhead separately."
+  },
+  {
+    "id": "sonic-mtu-vlan-tagged-bundle",
+    "feature": "ethernet-mtu",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan200\": {\n      \"vlanid\": \"200\",\n      \"mtu\": \"9000\"\n    }\n  },\n  \"PORTCHANNEL\": {\n    \"PortChannel10\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"lanes\": \"0,1,2,3\",\n      \"speed\": \"100000\",\n      \"mtu\": \"9100\"\n    }\n  },\n  \"PORTCHANNEL_MEMBER\": {\n    \"PortChannel10|Ethernet0\": {}\n  },\n  \"VLAN_MEMBER\": {\n    \"Vlan200|PortChannel10\": {\n      \"tagging_mode\": \"tagged\"\n    }\n  },\n  \"VLAN_INTERFACE\": {\n    \"Vlan200\": {\n      \"nd_mtu\": \"9000\"\n    }\n  }\n}\n",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vlan.yang",
+    "assumption": "Tag the bundle and keep a separate advertised limit on the VLAN interface. Compare saved fields only. Verify effective limits and tag overhead separately."
+  },
+  {
+    "id": "sonic-mtu-vlan-mismatch",
+    "feature": "ethernet-mtu",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan200\": {\n      \"vlanid\": \"200\",\n      \"mtu\": \"9000\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"lanes\": \"0,1,2,3\",\n      \"speed\": \"100000\",\n      \"mtu\": \"1500\"\n    }\n  },\n  \"VLAN_MEMBER\": {\n    \"Vlan200|Ethernet0\": {\n      \"tagging_mode\": \"tagged\"\n    }\n  },\n  \"VLAN_INTERFACE\": {\n    \"Vlan200\": {\n      \"nd_mtu\": \"1200\"\n    }\n  }\n}\n",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vlan.yang",
+    "assumption": "Check a tagged member smaller than its VLAN and an advertised limit below the IPv6 minimum. Compare saved fields only. Verify effective limits and tag overhead separately."
   }
 ]

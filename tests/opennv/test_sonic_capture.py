@@ -231,7 +231,9 @@ VXLAN_BOUNDARIES = json.loads((ROOT / "lab/sonic/campaign-vxlan-boundaries-8.jso
 RA_MTU = json.loads((ROOT / "lab/sonic/campaign-ra-mtu-6.json").read_text())
 FEATURE = json.loads((ROOT / "lab/sonic/campaign-feature-24.json").read_text())
 COPP_TRAPS = json.loads((ROOT / "lab/sonic/campaign-copp-traps-16.json").read_text())
+LINK_MTU = json.loads((ROOT / "lab/sonic/campaign-mtu-12.json").read_text())
 CAMPAIGNS = [
+    (LINK_MTU, 12, 0),
     (COPP_TRAPS, 16, 0),
     (FEATURE, 24, 2),
     (VXLAN_COMPANIONS, 4, 0),
@@ -366,6 +368,7 @@ def test_sonic_campaign_pins_exact_observed_values(plan, key):
             GATEWAY,
             RESOURCES,
             RESTART_EVENTS,
+            LINK_MTU,
             COPP_TRAPS,
             FEATURE,
             PASSWH,
@@ -435,8 +438,8 @@ def test_all_database_campaigns_are_accounted_for_without_double_counting():
         for manifest in CAPTURES.rglob("manifest.json")
         for case in json.loads(manifest.read_text())["cases"]
     ]
-    assert len(results) == len({row["case_id"] for row in results}) == 549
-    assert sum(row["status"] == "passed" for row in results) == 543
+    assert len(results) == len({row["case_id"] for row in results}) == 561
+    assert sum(row["status"] == "passed" for row in results) == 555
     assert {row["case_id"] for row in results if row["status"] == "failed"} == set(OBSERVED_TYPES)
 
 

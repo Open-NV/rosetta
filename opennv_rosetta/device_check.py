@@ -20,6 +20,7 @@ from . import (
     nat64_checks,
     nxos_fex,
     resource_controls,
+    sonic,
     sonic_features,
     sonic_management,
     sonic_mux,
@@ -425,6 +426,8 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
     if "cisco-l2vpn" in device:
         issues.add("mpls-pseudowire-peer-and-l2vpn-service-impact-review-required")
     port_configs = [row["config"] for row in device.get("interfaces", {}).get("interface", [])]
+    if profile == "iosxr":
+        issues.update(ethernet.xr_mtu_review(port_configs))
     for port in port_configs:
         issues.update(catalyst_access.issues(port))
         nd = port.get("neighbor-discovery", {})
@@ -780,6 +783,8 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         issues.add("sonic-fdb-sync-transport-review-required")
     if any("sonic-ra" in cfg and cfg["name"].startswith("Vlan") for cfg in port_configs):
         issues.add("sonic-vlan-router-advertisement-review-required")
+    if profile == "sonic":
+        issues.update(sonic.mtu_reviews(device))
     if any("nd-mtu" in cfg.get("sonic-ra", {}) for cfg in port_configs):
         issues.add("sonic-ra-mtu-advertisement-and-host-behavior-review-required")
     if any({"sonic-proxy-arp", "sonic-grat-arp"} & cfg.keys() for cfg in port_configs):
@@ -1275,7 +1280,9 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         if any(not name.isascii() or not name.isalnum() for name in objects):
             issues.add("eos-track-name-punctuation-rejected-on-ceos")
     if profile == "eos":
-        issues.update(ethernet.eos_review(system, device.get("interfaces", {}).get("interface", [])))
+        issues.update(
+            ethernet.eos_review(system, device.get("interfaces", {}).get("interface", []))
+        )
     if (
         "ethernet" in system
         or "eos-track" in system

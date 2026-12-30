@@ -125,9 +125,15 @@ The [OpenConfig option](docs/openconfig.md) covers selected system and interface
 
 ## Help test Rosetta on real networks
 
-We’ve developed and tested most feature areas in virtual labs. Real networks have combinations of hardware, software versions and configuration styles we haven’t seen.
+We developed and tested most feature areas in virtual labs. We need your help checking hardware, software versions and configuration styles we haven’t seen.
 
-**Try Rosetta offline on a copy of a production configuration.** If a setting is missing, changes meaning or works differently on your hardware, [contribute a sanitized example](CONTRIBUTING.md#share-a-production-example). Include the OS version, device model and expected result. Never publish a full production configuration or secrets.
+**Test a production configuration offline.** Use a copy you’re authorized to review and keep it outside the repository. For example, to check an Arista EOS file in the parent directory, run
+
+```sh
+.venv/bin/rosetta audit eos ../leaf.cfg
+```
+
+If Rosetta misses a command or changes its meaning, [contribute a small, sanitized example](CONTRIBUTING.md#share-a-production-example). Include the device model, OS version and expected result. Never post a full configuration or secrets.
 
 ## Supported operating systems
 

@@ -29,6 +29,14 @@ def test_readme_examples_match_output(tmp_path, monkeypatch, capsys):
     system, loopback = [json.loads(s) for s in re.findall(r"```json\n(.*?)```", text, re.S)]
     assert eos_before == (ROOT / "examples/eos-system.cfg").read_text()
     assert xe == (ROOT / "examples/iosxe-loopback.cfg").read_text()
+    checkout = tmp_path / "checkout"
+    checkout.mkdir()
+    (tmp_path / "leaf.cfg").write_text(eos_before)
+    monkeypatch.chdir(checkout)
+    audit = json.loads(run("audit", "eos", "../leaf.cfg"))
+    assert audit["input_round_tripped"] and audit["unsupported_stanzas"] == 0
+    assert "leaf-01" not in json.dumps(audit)
+    monkeypatch.chdir(tmp_path)
     for source, path, name, expected in [
         ("eos", "examples/eos-system.cfg", "system.json", system),
         ("iosxe", "examples/iosxe-loopback.cfg", "loopback.json", loopback),

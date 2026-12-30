@@ -1474,7 +1474,7 @@
               "name": "GigabitEthernet0/0/0/0",
               "config": {
                 "name": "GigabitEthernet0/0/0/0",
-                "mtu": 1500
+                "xr-frame-mtu": 1500
               }
             }
           ]
@@ -1493,7 +1493,7 @@
               "name": "GigabitEthernet0/0/0/0",
               "config": {
                 "name": "GigabitEthernet0/0/0/0",
-                "mtu": 9000
+                "xr-frame-mtu": 9000
               }
             }
           ]
@@ -1512,7 +1512,7 @@
               "name": "GigabitEthernet0/0/0/0",
               "config": {
                 "name": "GigabitEthernet0/0/0/0",
-                "mtu": 9216
+                "xr-frame-mtu": 9216
               }
             }
           ]

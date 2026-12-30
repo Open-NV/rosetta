@@ -120,7 +120,14 @@ def validate_cfm(rows, oam, services=None, storms=None, snooping=None, mac_acl=N
         name, cfg = row["name"], row["config"]
         if "xr-l2transport" in cfg:
             require(BRIDGE_PORT.fullmatch(name) and cfg["xr-l2transport"] is True)
-            allowed = {"name", "xr-l2transport", "description", "mtu", "enabled", "access-group"}
+            allowed = {
+                "name",
+                "xr-l2transport",
+                "description",
+                "xr-frame-mtu",
+                "enabled",
+                "access-group",
+            }
             if groups := cfg.get("access-group"):
                 require(all(group["platform"] == "iosxr" for group in groups))
                 bound.add(name)
@@ -191,7 +198,7 @@ def validate_interfaces(rows, services):
             continue
         require(
             PORT.fullmatch(name)
-            and not set(cfg) - {"name", "xr-efp", "description", "mtu", "enabled"}
+            and not set(cfg) - {"name", "xr-efp", "description", "xr-frame-mtu", "enabled"}
         )
         efps.add(name)
         parent = name.rsplit(".", 1)[0]

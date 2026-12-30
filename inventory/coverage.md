@@ -10,9 +10,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe | [280](../fixtures/typed/iosxe.json) | [685](../fixtures/research/iosxe.json) | 662 | 0 | 173 |
 | iosxe_sdwan | [278](../fixtures/typed/iosxe_sdwan.json) | [275](../fixtures/research/iosxe_sdwan.json) | 265 | 0 | 98 |
 | nxos | [236](../fixtures/typed/nxos.json) | [441](../fixtures/research/nxos.json) | 414 | 0 | 148 |
-| iosxr | [185](../fixtures/typed/iosxr.json) | [524](../fixtures/research/iosxr.json) | 449 | 52 | 140 |
+| iosxr | [185](../fixtures/typed/iosxr.json) | [536](../fixtures/research/iosxr.json) | 461 | 52 | 141 |
 | eos | [227](../fixtures/typed/eos.json) | [573](../fixtures/research/eos.json) | 552 | 0 | 164 |
-| sonic | [135](../fixtures/typed/sonic.json) | [571](../fixtures/research/sonic.json) | 568 | 0 | 183 |
+| sonic | [135](../fixtures/typed/sonic.json) | [583](../fixtures/research/sonic.json) | 580 | 0 | 184 |
 | vyos | [258](../fixtures/typed/vyos.json) | [584](../fixtures/research/vyos.json) | 573 | 0 | 174 |
 
 ## ios
@@ -2456,6 +2456,18 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-c8k-ra-silent | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-stack-traffic-control-and-address-management/ipv6-neighbor-discovery.html) |
 | iosxr-c8k-ra-interval | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-stack-traffic-control-and-address-management/ipv6-neighbor-discovery.html) |
 | iosxr-c8k-ra-two-ports | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-stack-traffic-control-and-address-management/ipv6-neighbor-discovery.html) |
+| iosxr-mtu-main-untagged | ethernet-mtu | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/interfaces-and-hardware-component/configuration-guide/interfaces-and-hardware-component-config-cisco8000/mtu-overview/ip-mtu.html) |
+| iosxr-mtu-main-short | ethernet-mtu | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/interfaces-and-hardware-component/configuration-guide/interfaces-and-hardware-component-config-cisco8000/mtu-overview/ip-mtu.html) |
+| iosxr-mtu-main-jumbo | ethernet-mtu | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/interfaces-and-hardware-component/configuration-guide/interfaces-and-hardware-component-config-cisco8000/mtu-overview/ip-mtu.html) |
+| iosxr-mtu-main-asymmetric | ethernet-mtu | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/interfaces-and-hardware-component/configuration-guide/interfaces-and-hardware-component-config-cisco8000/mtu-overview/ip-mtu.html) |
+| iosxr-mtu-bundle-main | ethernet-mtu | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/interfaces-and-hardware-component/configuration-guide/interfaces-and-hardware-component-config-cisco8000/mtu-overview/ip-mtu.html) |
+| iosxr-mtu-ipv4-min | ethernet-mtu | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/ip-addresses/command/reference/b-ip-addresses-cr-asr9000/b-ipaddr-cr-asr9k_chapter_01000.html) |
+| iosxr-mtu-ipv6-min | ethernet-mtu | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/ip-addresses/command/reference/b-ip-addresses-cr-asr9000/b-ipaddr-cr-asr9k_chapter_01000.html) |
+| iosxr-mtu-ip-max | ethernet-mtu | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/ip-addresses/command/reference/b-ip-addresses-cr-asr9000/b-ipaddr-cr-asr9k_chapter_01000.html) |
+| iosxr-mtu-ipv4-too-large | ethernet-mtu | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/ip-addresses/command/reference/b-ip-addresses-cr-asr9000/b-ipaddr-cr-asr9k_chapter_01000.html) |
+| iosxr-mtu-ipv6-too-large | ethernet-mtu | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/ip-addresses/command/reference/b-ip-addresses-cr-asr9000/b-ipaddr-cr-asr9k_chapter_01000.html) |
+| iosxr-mtu-ipv6-too-small | ethernet-mtu | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/interfaces-and-hardware-component/configuration-guide/interfaces-and-hardware-component-config-cisco8000/mtu-overview/ip-mtu.html) |
+| iosxr-mtu-subinterface-ip | ethernet-mtu | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/ip-addresses/command/reference/b-ip-addresses-cr-asr9000/b-ipaddr-cr-asr9k_chapter_01000.html) |
 
 ## eos
 
@@ -3610,6 +3622,18 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-copp-trap-igp | copp-trap | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-copp.yang) |
 | sonic-copp-trap-host | copp-trap | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-copp.yang) |
 | sonic-copp-trap-routing-split | copp-trap | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-copp.yang) |
+| sonic-mtu-port-min | ethernet-mtu | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-port.yang) |
+| sonic-mtu-port-max | ethernet-mtu | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-port.yang) |
+| sonic-mtu-port-standard | ethernet-mtu | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-port.yang) |
+| sonic-mtu-port-ra-smaller | ethernet-mtu | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-port.yang) |
+| sonic-mtu-portchannel-min | ethernet-mtu | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-portchannel.yang) |
+| sonic-mtu-portchannel-max | ethernet-mtu | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-portchannel.yang) |
+| sonic-mtu-portchannel-mismatch | ethernet-mtu | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-portchannel.yang) |
+| sonic-mtu-portchannel-ra-larger | ethernet-mtu | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-portchannel.yang) |
+| sonic-mtu-vlan-min | ethernet-mtu | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vlan.yang) |
+| sonic-mtu-vlan-max | ethernet-mtu | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vlan.yang) |
+| sonic-mtu-vlan-tagged-bundle | ethernet-mtu | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vlan.yang) |
+| sonic-mtu-vlan-mismatch | ethernet-mtu | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vlan.yang) |
 
 ## vyos
 

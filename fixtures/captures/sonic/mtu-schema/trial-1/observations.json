@@ -1,0 +1,27 @@
+{
+  "model_sha256": {
+    "sonic-port.yang": "3d3c612a9107b4daab74a0c69847e3a5f286f13f94834868a3106b434b49bcdc",
+    "sonic-portchannel.yang": "a6f9adc6f9f32817020436871aef1450344c377c47c5b3fd3acd684d488a79a5",
+    "sonic-vlan.yang": "9121f9977dd8a0a0b4b936f6a63b89e9b6f8cee15b1e88c1027143a5fc742b36"
+  },
+  "results": {
+    "control-port-above-max": "rejected-during-load",
+    "control-port-below-min": "rejected-during-load",
+    "control-portchannel-above-max": "rejected-during-load",
+    "control-portchannel-below-min": "rejected-during-load",
+    "control-vlan-above-max": "rejected-during-load",
+    "control-vlan-below-min": "rejected-during-load",
+    "sonic-mtu-port-max": "accepted",
+    "sonic-mtu-port-min": "accepted",
+    "sonic-mtu-port-ra-smaller": "accepted",
+    "sonic-mtu-port-standard": "accepted",
+    "sonic-mtu-portchannel-max": "accepted",
+    "sonic-mtu-portchannel-min": "accepted",
+    "sonic-mtu-portchannel-mismatch": "accepted",
+    "sonic-mtu-portchannel-ra-larger": "accepted",
+    "sonic-mtu-vlan-max": "accepted",
+    "sonic-mtu-vlan-min": "accepted",
+    "sonic-mtu-vlan-mismatch": "accepted",
+    "sonic-mtu-vlan-tagged-bundle": "accepted"
+  }
+}

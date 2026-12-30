@@ -77,7 +77,7 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | Ethernet identity | V | — | — | [Vector 3](../../fixtures/typed/iosxr.json#L1524) | Aliases, slot/port/lane, description, subinterface naming and ranges |
 | Administrative state | V | — | — | [Vector 2](../../fixtures/typed/iosxr.json#L1581) | Shutdown, no shutdown, disable, absence, inherited defaults |
-| Frame size | P | — | [Path](../schema/search.md#match-iosxr-frame-size) | [Vector 3](../../fixtures/typed/iosxr.json#L1467) | System MTU, L2/L3 MTU, jumbo, MSS, DF and encapsulation overhead |
+| Frame size | P | [documented 1437](#source-1437) | [Path](../schema/search.md#match-iosxr-frame-size) | [Vector 3](../../fixtures/typed/iosxr.json#L1467) · [Strict 12](../../fixtures/research/iosxr.json#L3671) | System MTU, L2/L3 MTU, jumbo, MSS, DF and encapsulation overhead |
 | Port speed and duplex | H | — | — | [Plan 1](../../fixtures/hardware/iosxr.json#L48) | Autonegotiation, advertise sets, forced mode and partner mismatch |
 | Optics and PHY | H | — | [Path](../schema/search.md#match-iosxr-optics-and-phy) | [Plan 1](../../fixtures/hardware/iosxr.json#L21) | Media type, DOM, laser controls, FEC, polarity and signal loss |
 | Ethernet pause | H | — | — | [Plan 1](../../fixtures/hardware/iosxr.json#L111) | Transmit and receive control, advertisement, peer response and pause counters |
@@ -586,3 +586,9 @@ Egress filters need compatible hardware and release. An outgoing advertisement f
 **caveat** · [Cisco 8000 ACL permit statistics](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/b-ip-addresses-cr-8k/access-list-commands.pdf#page=30)
 
 Permit statistics can require a restart and conflict with bridged IP filters. Check additional FlowSpec and MPLS counter limits on the target processor.
+
+### Source 1437
+
+**documented** · [Cisco 8000 IP MTU guide](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/interfaces-and-hardware-component/configuration-guide/interfaces-and-hardware-component-config-cisco8000/mtu-overview/ip-mtu.html)
+
+Ethernet MTU on a main port includes a 14-byte header. Verify tag handling and ASIC-specific enforcement. No router trial.

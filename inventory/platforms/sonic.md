@@ -4,7 +4,7 @@
 
 Lab target — [SONiC VS](https://github.com/sonic-net/sonic-buildimage/blob/master/platform/vs/README.vsdocker.md) CONFIG_DB and software paths.
 
-Of 210 feature families, **121** have primary examples, **119** have strict offline cases and **120** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 210 feature families, **121** have primary examples, **119** have strict offline cases and **121** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -77,7 +77,7 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | Ethernet identity | V | [local-readback 920](#source-920) | [Path](../schema/search.md#match-sonic-ethernet-identity) | [Vector 3](../../fixtures/typed/sonic.json#L1300) · [Strict 4](../../fixtures/research/sonic.json#L2740) | Aliases, slot/port/lane, description, subinterface naming and ranges |
 | Administrative state | V | [local-readback 23](#source-23) | [Path](../schema/search.md#match-sonic-administrative-state) | [Vector 2](../../fixtures/typed/sonic.json#L1357) · [Strict 1](../../fixtures/research/sonic.json#L3) | Shutdown, no shutdown, disable, absence, inherited defaults |
-| Frame size | P | — | [Path](../schema/search.md#match-sonic-frame-size) | [Vector 3](../../fixtures/typed/sonic.json#L1243) | System MTU, L2/L3 MTU, jumbo, MSS, DF and encapsulation overhead |
+| Frame size | P | [local-readback 1436](#source-1436) | [Path](../schema/search.md#match-sonic-frame-size) | [Vector 3](../../fixtures/typed/sonic.json#L1243) · [Strict 12](../../fixtures/research/sonic.json#L4000) | System MTU, L2/L3 MTU, jumbo, MSS, DF and encapsulation overhead |
 | Port speed and duplex | H | — | [Path](../schema/search.md#match-sonic-port-speed-and-duplex) | [Vector 6](../../fixtures/typed/sonic.json#L24) · [Plan 2](../../fixtures/hardware/sonic.json#L30) | Autonegotiation, advertise sets, forced mode and partner mismatch |
 | Optics and PHY | H | — | [Path](../schema/search.md#match-sonic-optics-and-phy) | [Vector 4](../../fixtures/typed/sonic.json#L138) · [Plan 1](../../fixtures/hardware/sonic.json#L39) | Media type, DOM, laser controls, FEC, polarity and signal loss |
 | Ethernet pause | N | [platform-limit 54](#source-54) | — | — | Transmit and receive control, advertisement, peer response and pause counters |
@@ -2548,3 +2548,9 @@ Fifteen of sixteen examples passed the installed validator, including all four M
 **local-rejection** · [SONiC VS master.1318746-cbd805516 packaged YANG](../../fixtures/captures/sonic/copp-schema/trial-2/observations.json)
 
 Both trials rejected the short ip2me policer that CONFIG_DB stored. Explicit nonzero rate and burst together passed the second trial. Adding just a queue or rate did not help.
+
+### Source 1436
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 link MTU](../../fixtures/captures/sonic/campaigns/sonic-mtu-12/manifest.json)
+
+All twelve CONFIG_DB reads matched. The image models also accepted twelve examples, including intentional conflicts, and rejected six range controls. No forwarding, link negotiation or ASIC behavior was measured.

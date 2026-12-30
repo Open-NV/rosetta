@@ -4715,7 +4715,7 @@ def vectors(platform):
             f"mtu {mtu}",
             f"mtu '{mtu}'",
             {"PORT": {port: {"mtu": str(mtu)}}},
-            mtu=mtu,
+            **({"xr-frame-mtu": mtu} if platform == "iosxr" else {"mtu": mtu}),
         )
     for i, description in enumerate(
         ("Lab transit uplink", "EDGE_to_CORE-02", "Transit: rack A / patch 7")

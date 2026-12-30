@@ -451,6 +451,10 @@ def _cli(
             lines.append(f" {vrf} {cfg['vrf']}")
         if "mtu" in cfg:
             lines.append(f" mtu {cfg['mtu']}")
+        if os == "iosxr":
+            for key, command in ethernet.XR_MTU.items():
+                if key in cfg:
+                    lines.append(f" {command} {cfg[key]}")
         lines.extend(" " + line for line in address_client.lines(os, cfg))
         seen = False
         for addr in cfg.get("address", []):
@@ -828,6 +832,8 @@ def _sonic(
             vlan["alias"] = row["config"]["name"]
         if "enabled" in row["config"]:
             vlan["admin_status"] = "up" if row["config"]["enabled"] else "down"
+        if "sonic-mtu" in row["config"]:
+            vlan["mtu"] = str(row["config"]["sonic-mtu"])
         result.setdefault("VLAN", {})["Vlan" + vid] = vlan
     for row in members:
         key = f"Vlan{row['vlan-id']}|{row['interface']}"
@@ -1163,6 +1169,8 @@ def translate(platform, candidate):
         raise ConfigError("QoS maps require the SONiC renderer")
     if "sonic-buffers" in device and platform != "sonic":
         raise ConfigError("SONiC buffer configuration requires the SONiC renderer")
+    if platform != "sonic" and any("sonic-mtu" in row["config"] for row in args[2]):
+        raise ConfigError("A SONiC VLAN MTU requires the SONiC renderer")
     if platform != "sonic" and any("sonic-portchannel" in row["config"] for row in args[1]):
         raise ConfigError("Explicit SONiC aggregation properties need the SONiC renderer")
     if "sonic-feature" in device and platform != "sonic":

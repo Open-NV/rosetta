@@ -1,0 +1,72 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-mtu-12",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 12,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "sonic-mtu-port-min",
+      "status": "passed",
+      "input_sha256": "05110b7902c9d3a712c73dd4013c002069b216998f51c77cd6694d29aba12512"
+    },
+    {
+      "case_id": "sonic-mtu-port-max",
+      "status": "passed",
+      "input_sha256": "2c37a9b5d8539614c6e196e24318ef8237701288677b7424c6e87233acbb6573"
+    },
+    {
+      "case_id": "sonic-mtu-port-standard",
+      "status": "passed",
+      "input_sha256": "131eb9ba4555f3e6f4b34c0310ccc6c18ac8ba366675afbfca2d12327ead112b"
+    },
+    {
+      "case_id": "sonic-mtu-port-ra-smaller",
+      "status": "passed",
+      "input_sha256": "54df5f091a0370a238bdc0464edb0bcf8da87f3fac1d859497ec80e8867f0a27"
+    },
+    {
+      "case_id": "sonic-mtu-portchannel-min",
+      "status": "passed",
+      "input_sha256": "9f4a9730a0928a9b957acc02e078c470013e715aad86aee8cc238a7c179ffaa6"
+    },
+    {
+      "case_id": "sonic-mtu-portchannel-max",
+      "status": "passed",
+      "input_sha256": "acfb564ba9eb18166999d276b47e3739a2ae6105458dcc890d287bfec8d983da"
+    },
+    {
+      "case_id": "sonic-mtu-portchannel-mismatch",
+      "status": "passed",
+      "input_sha256": "06c966b60728406a41b0506e6fea88b61acee670bdd28bc9e2739c8d3daf4727"
+    },
+    {
+      "case_id": "sonic-mtu-portchannel-ra-larger",
+      "status": "passed",
+      "input_sha256": "9916db11708a5eaae56f188a33ea4f3804784d7b569820b1f172e02c4f28b650"
+    },
+    {
+      "case_id": "sonic-mtu-vlan-min",
+      "status": "passed",
+      "input_sha256": "8979f619cda346aded82d09f90a32819ea3f9d99ede7f9b13c5a6942534d46a1"
+    },
+    {
+      "case_id": "sonic-mtu-vlan-max",
+      "status": "passed",
+      "input_sha256": "23549c6249737b2c11730e9c872ecfb5c563c16bbcf8d18098f8ca124dc1833a"
+    },
+    {
+      "case_id": "sonic-mtu-vlan-tagged-bundle",
+      "status": "passed",
+      "input_sha256": "cd916ac6233489ae240fd2593f2923bb8cae1a31a5574a5125757f69a7547657"
+    },
+    {
+      "case_id": "sonic-mtu-vlan-mismatch",
+      "status": "passed",
+      "input_sha256": "dd152b5b4809638909d9537a3c6eb8c11e81f0f72334026f683ee3af245c8a94"
+    }
+  ]
+}

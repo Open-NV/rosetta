@@ -876,7 +876,7 @@ iosxr,Visibility,Counters and thresholds,P,,,,iosxr-ipsla-jitter-average-thresho
 iosxr,Visibility,Environmental alarms,H,,,,,,,iosxr-8000-entity-sensor-variant iosxr-entity-sensor-notifications
 iosxr,Interfaces,Ethernet identity,V,,,description-0 description-1 description-2,,,,
 iosxr,Interfaces,Administrative state,V,,,enabled-false enabled-true,,,,
-iosxr,Interfaces,Frame size,P,,,mtu-1500 mtu-9000 mtu-9216,,,,
+iosxr,Interfaces,Frame size,P,Cisco 8000 IP MTU guide (documented),1437,mtu-1500 mtu-9000 mtu-9216,iosxr-mtu-bundle-main iosxr-mtu-ip-max iosxr-mtu-ipv4-min iosxr-mtu-ipv4-too-large iosxr-mtu-ipv6-min iosxr-mtu-ipv6-too-large iosxr-mtu-ipv6-too-small iosxr-mtu-main-asymmetric iosxr-mtu-main-jumbo iosxr-mtu-main-short iosxr-mtu-main-untagged iosxr-mtu-subinterface-ip,,,
 iosxr,Interfaces,Port speed and duplex,H,,,,,,,iosxr-ncs5500-gige-speed
 iosxr,Interfaces,Optics and PHY,H,,,,,,,iosxr-ncs6000-standard-fec
 iosxr,Interfaces,Ethernet pause,H,,,,,,,iosxr-asr9k-ingress-pause
@@ -1296,7 +1296,7 @@ sonic,Visibility,Counters and thresholds,P,SONiC VS 70edc086 CONFIG_DB (local-re
 sonic,Visibility,Environmental alarms,H,Docker VS master.1318746-cbd805516 chassis trial 1 (local-readback),607,,sonic-chassis-thermal-fast sonic-chassis-thermal-interval sonic-chassis-thermal-slow sonic-chassis-thermal-status,,,sonic-hw-asic-temperature-poller
 sonic,Interfaces,Ethernet identity,V,SONiC VS master.1318746-cbd805516 Ethernet and BGP (local-readback),920,description-0 description-1 description-2,sonic-edge-description-lanes sonic-edge-description-punctuation sonic-edge-description-slashes sonic-edge-description-space,,,
 sonic,Interfaces,Administrative state,V,SONiC VS 70edc086 CONFIG_DB (local-readback),23,enabled-false enabled-true,sonic-port-basic,,,
-sonic,Interfaces,Frame size,P,,,mtu-1500 mtu-9000 mtu-9216,,,,
+sonic,Interfaces,Frame size,P,SONiC VS master.1318746-cbd805516 link MTU (local-readback),1436,mtu-1500 mtu-9000 mtu-9216,sonic-mtu-port-max sonic-mtu-port-min sonic-mtu-port-ra-smaller sonic-mtu-port-standard sonic-mtu-portchannel-max sonic-mtu-portchannel-min sonic-mtu-portchannel-mismatch sonic-mtu-portchannel-ra-larger sonic-mtu-vlan-max sonic-mtu-vlan-min sonic-mtu-vlan-mismatch sonic-mtu-vlan-tagged-bundle,,,
 sonic,Interfaces,Port speed and duplex,H,,,speed-1000 speed-100000 speed-1600000 speed-25000 speed-400000 speed-800000,,,,sonic-autoneg-link-training sonic-hw-port-speed
 sonic,Interfaces,Optics and PHY,H,,,fec-auto fec-fc fec-none fec-rs,,,,sonic-hw-fec-state
 sonic,Interfaces,Ethernet pause,N,Community SONiC FAQ (platform-limit),54,,,,,

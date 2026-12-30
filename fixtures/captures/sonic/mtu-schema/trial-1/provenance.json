@@ -1,0 +1,35 @@
+{
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "platform": "sonic",
+  "limits": {
+    "container_name": "opennv-rosetta-lab",
+    "network": "none",
+    "cpus": 0.5,
+    "memory_bytes": 805306368,
+    "host_mounts": false,
+    "privileged": false,
+    "read_only": true,
+    "cap_drop": [
+      "ALL"
+    ],
+    "pids_limit": 32
+  },
+  "trial": 1,
+  "started_utc": "2026-12-30T22:06:36Z",
+  "finished_utc": "2026-12-30T22:06:48Z",
+  "runner_sha256": {
+    "lab/sonic/mtu_schema.py": "01da642479b935c60155176fbbd7310644dfaab39a8e3fbc617d15d9039d309b",
+    "lab/sonic/feature_schema.py": "bc26d3a8e3e838d3c3b43ec9bb47a8049293301ba2f1e49e7dca7bd764d7492c",
+    "lab/sonic/vxlan_schema.py": "9f1cccfabc419a230d166af8f4fb4d46c379232da8dffe105282f12c5344a319",
+    "lab/sonic/rip/probe.py": "bf4cf83b6d06492b7ae1f6e59301332eba643f8acf4cc97c0208bfde9469592e",
+    "lab/sonic/campaign-wan-6.json": "a1e7f9366da9b287fa9988021702cf0f76dd1d29d83ac813253526fb7a1a1e86",
+    "lab/sonic/campaign-mtu-12.json": "698f8e20f84092684e63ca41de27adaa96f7c85dbd4483c18bfda8fc33bdb71f"
+  },
+  "input_sha256": "8fc7b6286ee750659a62fa41a368c151dd06a5d15151bd690caf9c35cfdbfcd5",
+  "observations_sha256": "60d9d061c05d45efd2f479b97748acf311e0ee9b7a837fdb9f2bfc06fb0653bb",
+  "exit_code": 0,
+  "removed": true
+}

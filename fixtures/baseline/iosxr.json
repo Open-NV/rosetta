@@ -5282,8 +5282,8 @@
                   "outer-id": 100,
                   "xr-outer-tag": "dot1q"
                 },
-                "mtu": 1400,
-                "name": "TenGigE0/0/0/6.111"
+                "name": "TenGigE0/0/0/6.111",
+                "xr-frame-mtu": 1400
               },
               "name": "TenGigE0/0/0/6.111"
             }
@@ -11947,6 +11947,268 @@
             "originator-id": "Loopback0"
           },
           "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-mtu-bundle-main": {
+    "native_sha256": "94dd074f4039d7014960ba2f33b136a7eeaf1586a0ce5c143962e4383be59f4b",
+    "statements": 4,
+    "syntax_sha256": "288d8b9fca5b4c8dfc3121105e10931fe232fc38f37d9afcf71628af21c849d4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Bundle-Ether10",
+                "xr-frame-mtu": 1514,
+                "xr-ipv4-mtu": 1492,
+                "xr-ipv6-mtu": 1280
+              },
+              "name": "Bundle-Ether10"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-mtu-ip-max": {
+    "native_sha256": "0c9601a515334ab05c0669ac5527aea5f126a62061258cbfc29e251c1f7baad6",
+    "statements": 3,
+    "syntax_sha256": "bed5d507c1d21b58059e5b6756c3b5b2585cd7b35579b7d20a267a818a57bd53",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "TenGigE0/0/0/2",
+                "xr-ipv4-mtu": 65535,
+                "xr-ipv6-mtu": 65535
+              },
+              "name": "TenGigE0/0/0/2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-mtu-ipv4-min": {
+    "native_sha256": "c86b13f91cb970625e9d8b6febcc3641795700dd05d2e7063bceaa982fd8fae9",
+    "statements": 2,
+    "syntax_sha256": "b2d0ae9d796573695fadaee6a93988f7a9610580c272e48e9225c734b99b7f34",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "TenGigE0/0/0/2",
+                "xr-ipv4-mtu": 68
+              },
+              "name": "TenGigE0/0/0/2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-mtu-ipv4-too-large": {
+    "native_sha256": "39ec7b83adb657a5e130a0eae5d98bae7e5f3d23aba3845522f574863b30ccdc",
+    "statements": 3,
+    "syntax_sha256": "d9652e6fc6540e4efc6216b715c31ff36035ea12aa67e6f83059b413a802af9a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "TenGigE0/0/0/2",
+                "xr-frame-mtu": 1514,
+                "xr-ipv4-mtu": 1501
+              },
+              "name": "TenGigE0/0/0/2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-mtu-ipv6-min": {
+    "native_sha256": "a0aade4b0e6155190bdd69ab0b26a261d16fcb0503c53ddb72a9c89a497e141b",
+    "statements": 2,
+    "syntax_sha256": "24b67a28e953bca1dd137af340cf4f94c78f90fa2686d2e2442cf7dc9031c24c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "TenGigE0/0/0/2",
+                "xr-ipv6-mtu": 1280
+              },
+              "name": "TenGigE0/0/0/2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-mtu-ipv6-too-large": {
+    "native_sha256": "abf728e74fe32997a3e85cf5d8ba988195f67e1f3e272f50dec1d9f54fe1f4e0",
+    "statements": 3,
+    "syntax_sha256": "6aea709df2de55759913f98f485371bafdf33f638d1607c07484da7a8e289fb5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "TenGigE0/0/0/2",
+                "xr-frame-mtu": 9014,
+                "xr-ipv6-mtu": 9001
+              },
+              "name": "TenGigE0/0/0/2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-mtu-ipv6-too-small": {
+    "native_sha256": "51065c01d6ae45f291ea997ac92242d6721040585f0f2c8799e5616aa9010cfe",
+    "statements": 3,
+    "syntax_sha256": "dbdce929a007e4815e92c7f2ee33e96a5f3bb5b277340c03f7651b53a73df0d3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::1/64"
+                ],
+                "name": "TenGigE0/0/0/2",
+                "xr-frame-mtu": 1293
+              },
+              "name": "TenGigE0/0/0/2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-mtu-main-asymmetric": {
+    "native_sha256": "21c39e05e998c2536f75806f0be38b0fdcc6f778e3a50a42bfc4fc20a0007255",
+    "statements": 4,
+    "syntax_sha256": "935288957319f0ddd842ed74bf038992fb556d80e960cabcfcf9669c6867e822",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "TenGigE0/0/0/2",
+                "xr-frame-mtu": 9216,
+                "xr-ipv4-mtu": 9000,
+                "xr-ipv6-mtu": 1500
+              },
+              "name": "TenGigE0/0/0/2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-mtu-main-jumbo": {
+    "native_sha256": "9cc65d661ba41b05d7d64ca1be3358c09a78580a7f5045b775740de97131901f",
+    "statements": 4,
+    "syntax_sha256": "07bdabd0c003675b63cdcb6176cc127ff34189d8f8f6a0d882b798e7d4bb7773",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "HundredGigE0/0/0/8",
+                "xr-frame-mtu": 9014,
+                "xr-ipv4-mtu": 9000,
+                "xr-ipv6-mtu": 9000
+              },
+              "name": "HundredGigE0/0/0/8"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-mtu-main-short": {
+    "native_sha256": "a2e2cc6c303687c8c9bdaff2d71bb3ff4499b7ce0a6347d97c0d4367076dda7b",
+    "statements": 3,
+    "syntax_sha256": "2909d24fe5b8631f8b7329c6a8110db9a4be5927c0cd8f547e97af0b2d7a6396",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "TenGigE0/0/0/2",
+                "xr-frame-mtu": 1500
+              },
+              "name": "TenGigE0/0/0/2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-mtu-main-untagged": {
+    "native_sha256": "e42586c92dc38180d6ec7e68699e1c83e5aea9e66ce2a3ba69919cbe97fdeaf8",
+    "statements": 3,
+    "syntax_sha256": "e0345b723051368e724ed8f53d88a3c9f1b876ad2b8c5017f72955e0bb6aba33",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "TenGigE0/0/0/2",
+                "xr-frame-mtu": 1514
+              },
+              "name": "TenGigE0/0/0/2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-mtu-subinterface-ip": {
+    "native_sha256": "d4443520f4a4fe6ca33a1c48d48b6df88446a3c2fcbda3c308f3caaf0794c93d",
+    "statements": 4,
+    "syntax_sha256": "8c1e8136a53b7f05cdd58ecfc2a33849a17a27887b023942a3d163cd47ee5ed6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "dot1q": {
+                  "outer-id": 111
+                },
+                "name": "TenGigE0/0/0/2.111",
+                "xr-ipv4-mtu": 1480,
+                "xr-ipv6-mtu": 1400
+              },
+              "name": "TenGigE0/0/0/2.111"
+            }
+          ]
         }
       }
     }

@@ -424,3 +424,21 @@ model with SonicYang, without touching CONFIG_DB. Compare the result with
 [the recorded outcomes](../../fixtures/captures/sonic/feature-schema/trial-1/observations.json).
 The [service policy notes](../../docs/sonic-feature.md) distinguish stored
 field equality, YANG acceptance and package behavior.
+
+## Physical port, bundle and VLAN MTU
+
+Use the already verified VS image and a fresh campaign cache. Run the database
+and schema checks serially. Stop if removal of the first guest fails.
+
+```sh
+set -e
+plan=lab/sonic/campaign-mtu-12.json
+bash lab/sonic/run.sh campaign "$plan"
+python3 lab/sonic/compare_campaign.py "$plan"
+python3 -m lab.sonic.mtu_schema
+```
+
+The schema process uses a read-only root filesystem, no network and half a CPU.
+Compare its JSON with the [saved statuses](../../fixtures/captures/sonic/mtu-schema/trial-1/observations.json).
+The six invalid controls go only to SonicYang. Read the [MTU analysis](../../docs/ethernet-mtu.md)
+before interpreting a match as evidence of packet delivery.

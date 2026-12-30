@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from .ethernet import CATALYST, PORTS
+from .ethernet import CATALYST, PORTS, XR_MTU, xr_mtu_review, xr_payload
 from .model import ROOT, ConfigError
 from .parsers import parse
 from .render import normalized, translate
@@ -45,9 +45,65 @@ def _endpoint(profile, text, selected):
                 values[key] = config[field]
     if values.get("disable-flow-control"):
         values["send-pause"] = values["receive-pause"] = False
-    if "enabled" in config:
-        values["enabled"] = config["enabled"]
+    for key in ("enabled", "mtu", "routed", *XR_MTU):
+        if key in config:
+            values[key] = config[key]
+    values["families"] = {"ipv6" if ":" in addr else "ipv4" for addr in config.get("address", ())}
+    values["bundled"] = bool(
+        {"aggregate-id", "channel-group", "iosxr-bundle-member"} & config.keys()
+    )
+    if profile == "iosxr":
+        values["mtu-issues"] = xr_mtu_review([config]) - {
+            "iosxr-mtu-platform-and-encapsulation-review-required"
+        }
     return values
+
+
+def _compare_mtu(left, a, right, b, issues, reviews, compared):
+    """Withhold a pass when the two configured limits cannot be reconciled."""
+    keys = {"mtu", *XR_MTU}
+    if not (keys & (a.keys() | b.keys())):
+        return True
+    reviews.add("operational-mtu-unverified")
+    if not keys.intersection(a) or not keys.intersection(b):
+        reviews.add("mtu-not-explicit-on-both")
+        return False
+    if a.get("bundled") or b.get("bundled"):
+        reviews.add("aggregate-mtu-review-required")
+        return False
+    for profile, values in ((left, a), (right, b)):
+        if profile == "eos" and values.get("mtu", 0) > 9214:
+            issues.add("eos-ip-mtu-above-documented-limit")
+        if profile == "iosxr":
+            issues.update(values["mtu-issues"])
+    if left == right:
+        if keys.intersection(a) != keys.intersection(b):
+            reviews.add("mtu-scope-not-explicit-on-both")
+        for key in keys.intersection(a, b):
+            compared.add(key)
+            if a[key] != b[key]:
+                issues.add(key + "-mismatch")
+        return keys.intersection(a) == keys.intersection(b)
+    if {left, right} == {"iosxr", "eos"}:
+        xr, eos = (a, b) if left == "iosxr" else (b, a)
+        # Physical routed ports only. Do not infer the payload from a tag stack,
+        # an aggregate member, an omitted default or an EOS switchport.
+        families = xr["families"] & eos["families"]
+        if eos.get("routed") and families:
+            for family in families:
+                limit = xr.get(f"xr-{family}-mtu")
+                if limit is None:
+                    if "xr-frame-mtu" not in xr:
+                        reviews.add("mtu-scope-not-explicit-on-both")
+                        continue
+                    limit = xr_payload(xr)
+                    reviews.add("iosxr-main-ethernet-header-assumption")
+                compared.add(family + "-mtu")
+                if limit != eos["mtu"]:
+                    issues.add(family + "-mtu-mismatch")
+            return "mtu-scope-not-explicit-on-both" not in reviews
+    reviews.add("mtu-units-or-interface-role-unverified")
+    return False
 
 
 def check_ethernet_pair(
@@ -102,7 +158,8 @@ def check_ethernet_pair(
             reviews.add("pause-" + direction + "-incomplete")
 
     # An automatic or absent speed leaves the essential rate comparison open.
-    passed = not issues and "speed-mbps" in compared
+    mtu_checked = _compare_mtu(left_profile, a, right_profile, b, issues, reviews, compared)
+    passed = mtu_checked and not issues and "speed-mbps" in compared
     return EthernetPairResult(
         passed, tuple(sorted(issues)), tuple(sorted(reviews)), tuple(sorted(compared))
     )

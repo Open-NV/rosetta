@@ -3,6 +3,7 @@
 import re
 from collections import Counter
 
+from . import xr_interfaces
 from .model import ConfigError
 
 IOS = {"ios", "iosxe"}
@@ -48,6 +49,7 @@ PORTS = {
     "iosxr": r"(?:GigabitEthernet|TenGigE|HundredGigE|FortyGigE|FourHundredGigE)[0-9]+(?:/[0-9]+){3}",
 }
 CATALYST = r"(?:Ethernet|FastEthernet|GigabitEthernet|TenGigabitEthernet|TwentyFiveGigE|FortyGigabitEthernet|HundredGigE)[0-9]+(?:/[0-9]+){0,3}"
+XR_MTU = {"xr-frame-mtu": "mtu", "xr-ipv4-mtu": "ipv4 mtu", "xr-ipv6-mtu": "ipv6 mtu"}
 SONIC_SWITCHES = {
     "sonic-mpls-enabled",
     "sonic-fast-linkup",
@@ -433,6 +435,15 @@ def validate(system, interfaces):
         profiles.add(system["ethernet"]["profile"])
     for row in interfaces:
         name, cfg = row["name"], row["config"]
+        if cfg.keys() & XR_MTU.keys():
+            _require(
+                re.fullmatch(
+                    rf"(?:{xr_interfaces.ETHERNET}|{xr_interfaces.BUNDLE})(?:{xr_interfaces.SUBINTERFACE})?",
+                    name,
+                )
+                and xr_interfaces.normalize_name(name) == name
+            )
+            profiles.add("iosxr")
         if SONIC_SWITCHES & cfg.keys():
             _require(re.fullmatch(r"Ethernet[0-9]+", name))
             profiles.add("sonic")
@@ -486,6 +497,30 @@ def validate(system, interfaces):
     _require(len(profiles) <= 1)
 
 
+def xr_payload(cfg):
+    """Main Ethernet payload for the documented 14-byte header convention."""
+    return cfg["xr-frame-mtu"] - 14
+
+
+def xr_mtu_review(ports):
+    """Compare configured main Ethernet limits without predicting ASIC behavior."""
+    issues = set()
+    for cfg in ports:
+        if not cfg.keys() & XR_MTU.keys():
+            continue
+        issues.add("iosxr-mtu-platform-and-encapsulation-review-required")
+        if "." in cfg["name"] or "xr-frame-mtu" not in cfg:
+            continue
+        ip_limit = xr_payload(cfg)
+        for family in ("ipv4", "ipv6"):
+            explicit = cfg.get(f"xr-{family}-mtu")
+            if explicit is not None and explicit > ip_limit:
+                issues.add(f"iosxr-{family}-mtu-exceeds-ethernet-payload")
+        if ip_limit < 1280 and any(":" in address for address in cfg.get("address", ())):
+            issues.add("iosxr-ethernet-payload-below-ipv6-minimum")
+    return issues
+
+
 def eos_review(system, ports):
     """Keep entered values intact and call out platform and topology assumptions."""
     issues = set()
@@ -533,5 +568,9 @@ def require_profile(platform, system, interfaces):
         cfg = row["config"]
         for key in ("ethernet", "urpf", "storm-control", "port-security"):
             _require(cfg.get(key, {}).get("profile", platform) == platform)
+        if cfg.keys() & XR_MTU.keys() and platform != "iosxr":
+            raise ConfigError("Review IOS XR frame and IP MTUs before changing platforms")
+        if "mtu" in cfg and platform == "iosxr":
+            raise ConfigError("Choose an explicit IOS XR frame or IP MTU before translating")
         if SONIC_SWITCHES & cfg.keys():
             _require(platform == "sonic")
