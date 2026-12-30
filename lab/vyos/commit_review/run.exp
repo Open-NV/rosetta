@@ -1,0 +1,111 @@
+#!/usr/bin/expect -f
+log_user 0
+set timeout 720
+match_max -d 160000
+if {[gets stdin pass] < 1} { exit 2 }
+set record [open /scratch/observed.tsv {WRONLY CREAT EXCL} 0600]
+fconfigure $record -buffering line
+set src [open /review/candidate.set r]
+set lines [split [string trim [read $src]] "\n"]
+close $src
+if {[llength $lines] != 10} { exit 2 }
+spawn qemu-system-x86_64 -machine pc,accel=tcg -cpu qemu64 -smp 1 -m 2048 \
+    -drive file=/inputs/live.iso,media=cdrom,readonly=on -boot order=d \
+    -display none -serial stdio -monitor none -no-reboot \
+    -netdev hubport,id=net0,hubid=0 -device virtio-net-pci,netdev=net0
+set op {vyos@[^\r\n]+\$ *$}
+set cfg {vyos@[^\r\n]+# *$}
+proc wait_for {prompt} {
+    expect {
+        -re $prompt { return $expect_out(buffer) }
+        timeout { puts stderr "Timed out waiting for console prompt"; exit 124 }
+        eof { puts stderr "Console ended unexpectedly"; exit 1 }
+    }
+}
+proc command {cmd prompt} {
+    send -- "$cmd\r"
+    return [wait_for $prompt]
+}
+proc outcome {output} {
+    if {[regexp -nocase {invalid (command|value)|value validation failed|set failed|configuration path .*not valid|commit failed|failed to commit|configuration error|error:|not a valid|could not commit} $output]} {
+        return diagnostic
+    }
+    if {[regexp -nocase {warning:|warning\b} $output]} { return warning }
+    return prompt
+}
+proc required {cmd prompt} {
+    set text [command $cmd $prompt]
+    if {[outcome $text] eq "diagnostic"} { puts stderr "Control command rejected"; exit 1 }
+    return $text
+}
+proc snapshot {tag} {
+    global record op
+    set text [required "show configuration commands" $op]
+    set anchor 0
+    set rows {}
+    foreach raw [split $text "\n"] {
+        set line [string trim $raw]
+        if {[string match "set system host-name *" $line]} { incr anchor }
+        if {[regexp {^set (system config-management commit-revisions|firewall ipv[46] input filter|service snmp (location|contact)|protocols static route6)( |$)} $line]} {
+            lappend rows $line
+        }
+    }
+    if {$anchor != 1} { puts stderr "Unframed readback"; exit 1 }
+    puts $record "begin\t$tag"
+    foreach row $rows { puts $record "row\t$row" }
+    puts $record "end\t$tag"
+}
+wait_for {login: *$}
+send -- "vyos\r"
+wait_for {Password: *$}
+send -- "$pass\r"
+unset pass
+wait_for $op
+set timeout 140
+required "set terminal length 0" $op
+required "stty cols 260" $op
+snapshot baseline
+foreach {stage first last} {discard 0 0 revisions 0 0 ipv4 1 3 ipv6 4 6 srv6 9 9 snmp 7 8} {
+    required configure $cfg
+    set failed 0
+    for {set idx $first} {$idx <= $last} {incr idx} {
+        set state [outcome [command [lindex $lines $idx] $cfg]]
+        puts $record "set\t$stage\t$idx\t$state"
+        if {$state eq "diagnostic"} { set failed 1; break }
+    }
+    if {$stage eq "discard" || $failed} {
+        set state discarded
+    } else {
+        set state [outcome [command commit $cfg]]
+    }
+    puts $record "commit\t$stage\t$state"
+    if {$state in {discarded diagnostic}} { required discard $cfg }
+    required exit $op
+    snapshot "$stage-1"
+    after 1800
+    snapshot "$stage-2"
+}
+# Foreground only. No packets are generated or saved, and no payload is logged.
+set timeout 12
+send -- "monitor traffic interface eth0 filter 'icmp and host 192.0.2.10'\r"
+expect {
+    -re {(?i)(listening on eth0|capturing on '?eth0)} { set state listening }
+    -re $op { set state returned }
+    timeout { set state unconfirmed }
+    eof { exit 1 }
+}
+set timeout 45
+if {$state ne "returned"} {
+    after 1800
+    send -- "\003"
+    set tail [wait_for $op]
+    if {[regexp {(^|[\r\n])0 packets captured} $tail]} { append state "-zero" }
+}
+puts $record "monitor\t$state"
+close $record
+send -- "sudo poweroff\r"
+set timeout 180
+expect {
+    eof { catch wait result; if {[lindex $result 2] || [lindex $result 3]} {exit 1} }
+    timeout { exit 124 }
+}
