@@ -46,3 +46,48 @@ The negative LLDP variant uses `no lldp run` as documented for [classic IOS](htt
 Confirm [virtual Ethernet numbering](https://www.cisco.com/c/en/us/td/docs/routers/C8000V/config/c8000v-installation-configuration-guide/map-network-interfaces-to-vm-network-interfaces/map-network-interfaces-to-vm-interfaces.html) first. In a dedicated topology, test name resolution, NTP synchronization, logging delivery, SSH negotiation, discovery, leases, relay paths, VRRP transition and return, and route policy decisions with both permitted and disallowed sources. Verify multicast joins and forwarding, MSDP source advertisements, adjacencies, BFD transitions, route export and withdrawal, and NHRP registration with a compatible peer. Repeat after rollback and reload. Review IPsec and filtering separately before using any real WAN.
 
 See the Cisco references for [time settings](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/syst-mgmt/b-system-management/m_bsm-time-calendar-set.html), [ACL definitions](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-create-ip-apply-0.html), [multicast and MSDP](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-multicast/b-ip-multicast/m_imc_msdp_im_pim_sim.html), [EIGRP](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_ire-enhanced-igrp.html) and [DMVPN](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/security-vpn/security-vpn/m_sec-conn-dmvpn-dmvpn-0.html).
+
+## Investigating a missing line
+
+The [documented alternatives](../fixtures/devices/iosxe-handoff/documented-variants.json) are offline changes. None of the following variations were submitted to a guest in this experiment.
+
+- Cisco's [IGMP guide](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-multicast/b-ip-multicast/m_imc_customizing_igmp-0.html) includes a `distributed` multicast-routing form. Treat this as a different configuration. Check availability and forwarding support on the intended product.
+- The [OSPF link-state export example](cisco-link-state.md) sets an explicit instance ID and throttle interval. A successful parse cannot establish that a given image includes the command.
+- Cisco's [DMVPN guide](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/security-vpn/security-vpn/m_sec-conn-dmvpn-dmvpn-0.html) notes a change to the default for dynamic multicast mapping with IOS XE Denali 16.3. This is a possible explanation for an omitted positive line. The [command reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr/command/ipaddr-cr-book/ipaddr-i4.html) documents the negative form. Rosetta keeps the enabled, explicitly disabled and unspecified states distinct for classic IOS and autonomous XE. Never issue a negative command merely to test whether a default was suppressed on a working device.
+
+## Offline capture replay
+
+The stored projection contains only fixed command IDs, recognized prompt outcomes and presence bits. `accepted` means the expected prompt returned without a recognized error. It carries no readback credit on its own. The first launcher did not classify two diagnostic prefixes, `% Command rejected` and `% Invalid command`. The next launcher includes both. The saved projections cannot identify unrecognized diagnostics retrospectively.
+
+To reconstruct selected lines from the first capture, run these commands in the repository root.
+
+```sh
+base=fixtures/captures/iosxe/c8000v-handoff
+python -m lab.c8000v.handoff_report "$base/trial-1/projection.txt" --selected
+```
+
+The reconstructed text contains only repeated selections from a clean baseline in plan order. The original CLI order, other configuration, service state and operational defaults are unknown. A partial projection may also omit required dependencies. Never use reconstructed text as a replacement configuration.
+
+## Catalyst 8000V 17.18.05 results
+
+**29 of 54 settings matched under their intended parents on all four post-change reads.** The [comparison](../fixtures/captures/iosxe/c8000v-handoff/comparison.json) groups results by probe ID, and the [settings index](../fixtures/captures/iosxe/c8000v-handoff/settings.json) maps IDs to the feature inventory. Each guest used a snapshot of the same verified disk with no external network. The second guest started after the first was removed.
+
+| Guest | Matched twice | Matched once | Absent both times | Rejected |
+|---|---:|---:|---:|---:|
+| [First](../fixtures/captures/iosxe/c8000v-handoff/trial-1/provenance.json) | 29 | 12 | 11 | 2 |
+| [Repeat](../fixtures/captures/iosxe/c8000v-handoff/trial-2/provenance.json) | 36 | 6 | 10 | 2 |
+
+The first guest waited 15 seconds after the last change. The second waited 60 seconds, then another 10 seconds between reads. The second launcher discarded a frame with trailing data before the first complete read. Both complete reads on that guest contained 53 selected lines including anchors. Six settings still differed between reads. Matching line counts cannot establish that the same settings were observed. The measurements cannot distinguish a console issue from a device-side change.
+
+Both guests rejected `ip multicast-routing` and OSPF `distribute link-state` in this plan. These results apply to the tested mode, image and dependencies only. The explicit IPv4 routing and SSH commands, for example, returned a prompt but were absent from both reads on both guests. Keep such misses separate from a CLI rejection.
+
+The [first reconstruction](../fixtures/captures/iosxe/c8000v-handoff/trial-1/selected.cfg) and [second reconstruction](../fixtures/captures/iosxe/c8000v-handoff/trial-2/selected.cfg) both round-trip. In the second, `ip policy route-map RELAY` appeared twice but the two route-map settings appeared only once each. Rosetta correctly reports an unresolved policy reference in the partial reconstruction. The probe cannot establish that the policy was absent from the guest.
+
+Run the comparison from the repository root.
+
+```sh
+base=fixtures/captures/iosxe/c8000v-handoff
+python -m lab.c8000v.handoff_report "$base/trial-1/projection.txt" --compare "$base/trial-2/projection.txt"
+```
+
+The comparison uses outcome categories. A setting marked `changed` in both trials may have appeared on different reads. Inspect the presence bits in the [first](../fixtures/captures/iosxe/c8000v-handoff/trial-1/projection.txt) and [second](../fixtures/captures/iosxe/c8000v-handoff/trial-2/projection.txt) records to check direction.

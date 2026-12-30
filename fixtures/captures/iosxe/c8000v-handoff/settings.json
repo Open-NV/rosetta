@@ -1,0 +1,258 @@
+{
+  "platform": "iosxe",
+  "plan_sha256": "9aa521348ce939f1ae45f3bf7516803b763b2672cb5f9dbc7ac789fa66a0738c",
+  "groups": [
+    {
+      "feature": "Domain and resolver",
+      "selectors": [
+        "resolver",
+        "host"
+      ],
+      "scope": "One DNS server and one static host. No resolver query or proxy traffic."
+    },
+    {
+      "feature": "Clock",
+      "selectors": [
+        "clock"
+      ],
+      "scope": "LAB offset of two hours and thirty minutes. No time source check."
+    },
+    {
+      "feature": "NTP",
+      "selectors": [
+        "ntp"
+      ],
+      "scope": "Preferred server only. No association or synchronized time."
+    },
+    {
+      "feature": "Syslog",
+      "selectors": [
+        "syslog"
+      ],
+      "scope": "Trap severity only. No remote receiver or message delivery."
+    },
+    {
+      "feature": "SSH",
+      "selectors": [
+        "ssh"
+      ],
+      "scope": "Protocol version only. No login or transport negotiation."
+    },
+    {
+      "feature": "LLDP",
+      "selectors": [
+        "discovery"
+      ],
+      "scope": "Global enable only. No neighbor or advertised fields."
+    },
+    {
+      "feature": "Global IPv4 routing",
+      "selectors": [
+        "routing4"
+      ],
+      "scope": "Explicit IPv4 routing setting. A default can be omitted by the image."
+    },
+    {
+      "feature": "Global IPv6 unicast routing",
+      "selectors": [
+        "routing6"
+      ],
+      "scope": "Global IPv6 unicast switch. No forwarding check."
+    },
+    {
+      "feature": "ICMP and path discovery",
+      "selectors": [
+        "icmp",
+        "redirect"
+      ],
+      "scope": "Unreachable rate and redirect suppression on the first Ethernet port. No ICMP exchange."
+    },
+    {
+      "feature": "Configuration transactions",
+      "selectors": [
+        "archive-path",
+        "archive-count"
+      ],
+      "scope": "Archive target and retention only. No file write, restore or rollback."
+    },
+    {
+      "feature": "Standard IPv4 ACLs",
+      "selectors": [
+        "std4"
+      ],
+      "scope": "One unbound sequenced IPv4 wildcard permit. No traffic test."
+    },
+    {
+      "feature": "Extended IPv4 ACLs",
+      "selectors": [
+        "ext4",
+        "pbr-acl"
+      ],
+      "scope": "A UDP destination port range and a separate policy selector. No packet evaluation."
+    },
+    {
+      "feature": "IPv6 ACLs",
+      "selectors": [
+        "ext6"
+      ],
+      "scope": "One unbound sequenced IPv6 UDP destination range. Case-sensitive expected spelling."
+    },
+    {
+      "feature": "Policy-based routing",
+      "selectors": [
+        "pbr-match",
+        "pbr-next",
+        "pbr-binding"
+      ],
+      "scope": "RELAY selects PARTNERS and a next hop on GigabitEthernet1. No route decision or reachability proof."
+    },
+    {
+      "feature": "Loopback",
+      "selectors": [
+        "loopback"
+      ],
+      "scope": "One dedicated Loopback0 address only."
+    },
+    {
+      "feature": "PIM",
+      "selectors": [
+        "multicast",
+        "rp",
+        "pim"
+      ],
+      "scope": "Multicast routing, static RP and sparse mode on GigabitEthernet1. No join or forwarding."
+    },
+    {
+      "feature": "MSDP and anycast RP",
+      "selectors": [
+        "msdp-peer",
+        "msdp-id"
+      ],
+      "scope": "MSDP peer and originator using Loopback0. No session or anycast test."
+    },
+    {
+      "feature": "IPv4 addressing",
+      "selectors": [
+        "port4"
+      ],
+      "scope": "Documentation /24 on GigabitEthernet1."
+    },
+    {
+      "feature": "IPv6 addressing",
+      "selectors": [
+        "port6"
+      ],
+      "scope": "Documentation /64 on GigabitEthernet1."
+    },
+    {
+      "feature": "Neighbor discovery",
+      "selectors": [
+        "nd-interval",
+        "nd-life"
+      ],
+      "scope": "RA interval pair and advertised lifetime. No advertisement or host test."
+    },
+    {
+      "feature": "DHCP relay",
+      "selectors": [
+        "helper"
+      ],
+      "scope": "One IPv4 UDP helper. No lease, forwarding or server."
+    },
+    {
+      "feature": "FHRP VRRP",
+      "selectors": [
+        "vrrp"
+      ],
+      "scope": "VRRP group 1 and a virtual IPv4 address. No election or traffic."
+    },
+    {
+      "feature": "IGMP and MLD",
+      "selectors": [
+        "igmp-version",
+        "igmp-interval"
+      ],
+      "scope": "IGMPv3 and query interval on GigabitEthernet1. No membership or MLD test."
+    },
+    {
+      "feature": "DHCPv6",
+      "selectors": [
+        "dhcp6"
+      ],
+      "scope": "Client rapid commit on GigabitEthernet2. No server or lease."
+    },
+    {
+      "feature": "EIGRP",
+      "selectors": [
+        "eigrp-network",
+        "eigrp-passive"
+      ],
+      "scope": "Classic AS 64512 network statement and default passive mode. No adjacency."
+    },
+    {
+      "feature": "OSPFv2",
+      "selectors": [
+        "ospf-id",
+        "ospf-passive"
+      ],
+      "scope": "Process 10 router ID and passive default. No adjacency."
+    },
+    {
+      "feature": "OSPF areas",
+      "selectors": [
+        "ospf-backbone",
+        "ospf-branch",
+        "ospf-stub"
+      ],
+      "scope": "Two network matches and a stub area with summary suppression. No LSDB check."
+    },
+    {
+      "feature": "OSPF convergence",
+      "selectors": [
+        "ospf-spf"
+      ],
+      "scope": "SPF schedule only. No timing or convergence measurement."
+    },
+    {
+      "feature": "BFD",
+      "selectors": [
+        "bfd"
+      ],
+      "scope": "OSPF process binding only. No BFD peer or timer verification."
+    },
+    {
+      "feature": "Redistribution",
+      "selectors": [
+        "redistribution"
+      ],
+      "scope": "Unfiltered static export into OSPF with explicit subnet inclusion. No static route, learned route or export test."
+    },
+    {
+      "feature": "Link state",
+      "selectors": [
+        "link-state"
+      ],
+      "scope": "OSPF distribute link-state source setting only. No BGP address family or collector test."
+    },
+    {
+      "feature": "IS-IS",
+      "selectors": [
+        "isis-net",
+        "isis-metric"
+      ],
+      "scope": "NET and wide metrics. No attached interface or adjacency."
+    },
+    {
+      "feature": "DMVPN and NHRP",
+      "selectors": [
+        "hub-ip",
+        "hub-source",
+        "hub-mode",
+        "hub-network",
+        "hub-map",
+        "hub-redirect"
+      ],
+      "scope": "Tunnel210, Ethernet source, mGRE and selected NHRP settings. No hub registration, IPsec or peer traffic."
+    }
+  ]
+}

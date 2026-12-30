@@ -1,0 +1,23 @@
+[
+  {
+    "id": "multicast-distributed",
+    "probe": "multicast",
+    "replacement": "ip multicast-routing distributed",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-multicast/b-ip-multicast/m_imc_customizing_igmp-0.html",
+    "scope": "Explicit distributed switching form. Check forwarding platform support separately."
+  },
+  {
+    "id": "link-state-options",
+    "probe": "link-state",
+    "replacement": "distribute link-state instance-id 33 throttle 6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_segment-routing-bgp-ls.html",
+    "scope": "OSPF source options only. Check exact release, license, BGP address family and peer activation separately."
+  },
+  {
+    "id": "disable-dynamic",
+    "probe": "hub-map",
+    "replacement": "no ip nhrp map multicast dynamic",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr/command/ipaddr-cr-book/ipaddr-i4.html",
+    "scope": "Intentional change. Disable dynamic multicast mapping. A missing positive line cannot establish this intent."
+  }
+]

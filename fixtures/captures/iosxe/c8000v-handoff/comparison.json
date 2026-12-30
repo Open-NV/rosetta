@@ -1,0 +1,86 @@
+{
+  "matched_in_both": [
+    "resolver",
+    "host",
+    "clock",
+    "ntp",
+    "syslog",
+    "discovery",
+    "routing6",
+    "icmp",
+    "archive-path",
+    "archive-count",
+    "std4",
+    "ext4",
+    "pbr-acl",
+    "loopback",
+    "rp",
+    "msdp-peer",
+    "msdp-id",
+    "port4",
+    "helper",
+    "dhcp6",
+    "eigrp-passive",
+    "ospf-id",
+    "ospf-stub",
+    "ospf-spf",
+    "hub-ip",
+    "hub-source",
+    "hub-mode",
+    "hub-network",
+    "hub-redirect"
+  ],
+  "same_other_result": {
+    "ssh": "not-observed",
+    "routing4": "not-observed",
+    "ext6": "not-observed",
+    "pbr-match": "changed",
+    "pbr-next": "changed",
+    "multicast": "rejected",
+    "nd-interval": "not-observed",
+    "nd-life": "not-observed",
+    "vrrp": "not-observed",
+    "igmp-interval": "not-observed",
+    "eigrp-network": "not-observed",
+    "ospf-backbone": "changed",
+    "ospf-branch": "changed",
+    "bfd": "changed",
+    "redistribution": "not-observed",
+    "link-state": "rejected",
+    "hub-map": "not-observed"
+  },
+  "different_results": {
+    "port6": [
+      "not-observed",
+      "changed"
+    ],
+    "redirect": [
+      "changed",
+      "matched"
+    ],
+    "pbr-binding": [
+      "changed",
+      "matched"
+    ],
+    "pim": [
+      "changed",
+      "matched"
+    ],
+    "igmp-version": [
+      "changed",
+      "matched"
+    ],
+    "ospf-passive": [
+      "changed",
+      "matched"
+    ],
+    "isis-net": [
+      "changed",
+      "matched"
+    ],
+    "isis-metric": [
+      "changed",
+      "matched"
+    ]
+  }
+}

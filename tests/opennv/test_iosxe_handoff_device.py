@@ -104,3 +104,49 @@ def test_do_not_drop_an_explicit_negative_lldp_setting(profile):
     model = parse("iosxe", "no lldp run\n")
     with pytest.raises(ConfigError):
         translate(profile, model)
+
+
+@pytest.mark.parametrize(
+    "case",
+    json.loads((DATA / "documented-variants.json").read_text()),
+    ids=lambda case: case["id"],
+)
+def test_documented_alternatives_remain_distinct_from_the_trial(case):
+    assert case["source"].startswith("https://www.cisco.com/") and case["scope"]
+    changed = compile_plan(replacements={case["probe"]: case["replacement"]})
+    model = parse("iosxe", changed)
+    assert parse("iosxe", translate("iosxe", model)) == model
+    report = check_device("iosxe", CANDIDATE, readback=changed)
+    assert report.comparison == "different" and report.readback.round_trip
+    assert not report.passed_offline_checks
+
+
+@pytest.mark.parametrize("profile", ["ios", "iosxe"])
+def test_explicit_nhrp_disablement_is_distinct_from_both_default_and_enable(profile):
+    base = (
+        "interface GigabitEthernet1\n ip address 198.51.100.10 255.255.255.0\n"
+        "interface Tunnel210\n ip address 10.50.0.1 255.255.255.0\n"
+        " tunnel source GigabitEthernet1\n tunnel mode gre multipoint\n ip nhrp network-id 210\n"
+    )
+    positive = " ip nhrp map multicast dynamic\n"
+    negative = " no ip nhrp map multicast dynamic\n"
+    for extra, expected in (("", None), (positive, True), (negative, False)):
+        model = parse(profile, base + extra)
+        tunnel = next(
+            row["config"]["ip-tunnel"]
+            for row in model[ROOT]["interfaces"]["interface"]
+            if row["name"] == "Tunnel210"
+        )
+        assert tunnel["nhrp"].get("map-multicast-dynamic") is expected
+        if expected is None:
+            assert "map-multicast-dynamic" not in tunnel["nhrp"]
+        rendered = translate(profile, model)
+        assert parse(profile, rendered) == model
+        assert [
+            line for line in rendered.splitlines() if "map multicast" in line
+        ] == extra.splitlines()
+    for duplicate in (positive + negative, negative + negative):
+        with pytest.raises(ConfigError):
+            parse(profile, base + duplicate)
+    with pytest.raises(ConfigError):
+        parse("iosxe_sdwan", base + negative)

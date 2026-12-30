@@ -1,0 +1,117 @@
+{
+  "platform": "iosxe",
+  "release": "17.18.5",
+  "image": "c8000v-universalk9_8G_serial.17.18.05.qcow2",
+  "image_sha512": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "source": "https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5",
+  "emulator": "QEMU x86_64 TCG, snapshot disk, isolated NICs",
+  "resources": {
+    "cpus": 1,
+    "container_memory_gib": 6,
+    "network": "none",
+    "host_mounts": false
+  },
+  "candidate": "lab/c8000v/handoff.psv",
+  "started_utc": "2026-12-30T02:14:42Z",
+  "finished_utc": "2026-12-30T02:35:07Z",
+  "runner_revision": "b5ebf91a82e9bd084019ab2430d5f1a50e5b8786",
+  "runner_sha256": {
+    "lab/c8000v/Dockerfile": "5f9d857223887b909aa9e5160bcddf63a80354435d2de0123bd787f35c3abfe4",
+    "lab/c8000v/run.sh": "a7c5a525867e676ab343b38c83d3c539a8d5534a03d74d2d2d0bde5fb429d40e",
+    "lab/c8000v/run-container.sh": "1f9742d2bb12ce25fd35d0ee4253268ccf910c11751dff2b121288d5df220b6e",
+    "lab/c8000v/run-c8000v.exp": "fb6f0e0b93ecc40299839cc22bb8742c7c82088005ce12220079ecc24cc9f07b",
+    "lab/c8000v/run-c8000v-te.exp": "27b8fe8ba94e2405d3fdbac509cd9752f6da143a61fbb9687e4bc0c49f57c777",
+    "lab/c8000v/run-c8000v-eogre.exp": "db0b150bb067b627289a9920b441265f240ebf02f6e376ef1a2beee6ed15b36b",
+    "lab/c8000v/run-c8000v-handoff.exp": "cd263d92276057ecca2f168a61513b087a24724c5b8e9ff6fe3d3c751e3de63a",
+    "lab/c8000v/replay_handoff.py": "baf08a31403345d1f9928bd4e07f1764312baee9ea660e99c6aaf8c95024306b",
+    "lab/c8000v/handoff.psv": "9aa521348ce939f1ae45f3bf7516803b763b2672cb5f9dbc7ac789fa66a0738c"
+  },
+  "status": "projection-complete",
+  "exit_code": 0,
+  "selected_lines": {
+    "baseline": {
+      "attempt": 1,
+      "lines_including_anchors": 3
+    },
+    "first": {
+      "attempt": 2,
+      "lines_including_anchors": 53
+    },
+    "repeat": {
+      "attempt": 1,
+      "lines_including_anchors": 53
+    }
+  },
+  "command_results": {
+    "counts": {
+      "matched": 36,
+      "not-observed": 10,
+      "changed": 6,
+      "rejected": 2
+    },
+    "by_id": {
+      "resolver": "matched",
+      "host": "matched",
+      "clock": "matched",
+      "ntp": "matched",
+      "syslog": "matched",
+      "ssh": "not-observed",
+      "discovery": "matched",
+      "routing4": "not-observed",
+      "routing6": "matched",
+      "icmp": "matched",
+      "archive-path": "matched",
+      "archive-count": "matched",
+      "std4": "matched",
+      "ext4": "matched",
+      "ext6": "not-observed",
+      "pbr-acl": "matched",
+      "pbr-match": "changed",
+      "pbr-next": "changed",
+      "loopback": "matched",
+      "multicast": "rejected",
+      "rp": "matched",
+      "msdp-peer": "matched",
+      "msdp-id": "matched",
+      "port4": "matched",
+      "port6": "changed",
+      "nd-interval": "not-observed",
+      "nd-life": "not-observed",
+      "helper": "matched",
+      "vrrp": "not-observed",
+      "redirect": "matched",
+      "pbr-binding": "matched",
+      "pim": "matched",
+      "igmp-version": "matched",
+      "igmp-interval": "not-observed",
+      "dhcp6": "matched",
+      "eigrp-network": "not-observed",
+      "eigrp-passive": "matched",
+      "ospf-id": "matched",
+      "ospf-backbone": "changed",
+      "ospf-branch": "changed",
+      "ospf-stub": "matched",
+      "ospf-passive": "matched",
+      "ospf-spf": "matched",
+      "bfd": "changed",
+      "redistribution": "not-observed",
+      "link-state": "rejected",
+      "isis-net": "matched",
+      "isis-metric": "matched",
+      "hub-ip": "matched",
+      "hub-source": "matched",
+      "hub-mode": "matched",
+      "hub-network": "matched",
+      "hub-map": "not-observed",
+      "hub-redirect": "matched"
+    }
+  },
+  "artifact_sha256": {
+    "projection.txt": "ab486d442d8cc4230bbf62368d81c7eef686f1b0a19f86295c838b76261219bf"
+  },
+  "forwarding_tested": false,
+  "managed_tested": false,
+  "persistence_tested": false,
+  "peer_tested": false,
+  "scope": "Fixed global and parent-scoped command selectors. A match requires a new line in two complete scans after the initial read. Prompt outcomes only reflect diagnostics recognized by the pinned launcher. No assertion about order, other lines, packet handling, adjacency, persistence or service availability."
+}

@@ -124,7 +124,8 @@ def cli(profile: str, interface: str, line: str, cfg: dict) -> bool:
             raise ConfigError("Tunnel options require a tunnel interface")
         return False
     if profile in {"ios", "iosxe"} and (
-        line == "tunnel mode gre multipoint" or line.startswith("ip nhrp ")
+        line in {"tunnel mode gre multipoint", "no ip nhrp map multicast dynamic"}
+        or line.startswith("ip nhrp ")
     ):
         settings = cfg.setdefault("ip-tunnel", {"profile": profile})
         if settings.get("profile") != profile:
@@ -139,8 +140,8 @@ def cli(profile: str, interface: str, line: str, cfg: dict) -> bool:
                 raise ConfigError("Invalid NHRP network identifier")
             _set(nhrp, "network-id", value)
             return True
-        if line == "ip nhrp map multicast dynamic":
-            _set(nhrp, "map-multicast-dynamic", True)
+        if line in {"ip nhrp map multicast dynamic", "no ip nhrp map multicast dynamic"}:
+            _set(nhrp, "map-multicast-dynamic", not line.startswith("no "))
             return True
         if m := re.fullmatch(r"ip nhrp nhs ((?:[0-9]{1,3}\.){3}[0-9]{1,3})", line):
             _add_nhs(nhrp, m[1])
@@ -359,7 +360,10 @@ def validate(profile: str, interface: str, settings: dict) -> None:
         network_id = nhrp.get("network-id")
         if type(network_id) is not int or not 1 <= network_id <= 4294967295:
             raise ConfigError("Invalid NHRP network identifier")
-        if "map-multicast-dynamic" in nhrp and nhrp["map-multicast-dynamic"] is not True:
+        if "map-multicast-dynamic" in nhrp and (
+            type(nhrp["map-multicast-dynamic"]) is not bool
+            or (profile == "vyos" and not nhrp["map-multicast-dynamic"])
+        ):
             raise ConfigError("Invalid dynamic NHRP multicast mapping")
         for field in ("nhs", "static-map", "multicast-map"):
             rows = nhrp.get(field, [])
@@ -493,8 +497,9 @@ def render_cli(profile: str, interface: str, settings: dict) -> list[str]:
         lines = [" tunnel mode gre multipoint", " tunnel source " + settings["source-interface"]]
         if "network-id" in nhrp:
             lines.append(f" ip nhrp network-id {nhrp['network-id']}")
-        if nhrp.get("map-multicast-dynamic"):
-            lines.append(" ip nhrp map multicast dynamic")
+        if "map-multicast-dynamic" in nhrp:
+            prefix = "" if nhrp["map-multicast-dynamic"] else "no "
+            lines.append(f" {prefix}ip nhrp map multicast dynamic")
         lines.extend(
             " ip nhrp map multicast " + address for address in nhrp.get("multicast-map", [])
         )
