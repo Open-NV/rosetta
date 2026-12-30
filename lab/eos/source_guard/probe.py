@@ -58,6 +58,25 @@ WITHDRAW = {
 ALLOWED_COMMANDS = (
     {case[2] for case in CASES} | set(WITHDRAW.values()) | set(PORT_PREREQS) | {"vlan 231"}
 )
+TRUNK_VLANS = ("vlan 232", "vlan 239")
+TRUNK_SETUP = (
+    "no switchport access vlan",
+    "switchport mode trunk",
+    "switchport trunk allowed vlan 231-232,239",
+)
+TRUNK_SNOOP = SNOOP_VLAN + "-232,239"
+BYPASS = "no ip verify source vlan 239"
+RANGE_BINDING = BINDING.replace("231", "231-232,239")
+TRUNK_CASES = (
+    ("bridge_direct", GLOBAL, BRIDGING),
+    ("option82", GLOBAL, OPTION82),
+    ("snoop_range", GLOBAL, TRUNK_SNOOP),
+    ("ipsg_trunk", PORT_MODE, IPSG),
+    ("bypass_global", GLOBAL, BYPASS),
+    ("binding_range", GLOBAL, RANGE_BINDING),
+)
+ALLOWED_COMMANDS.update(TRUNK_SETUP)
+ALLOWED_COMMANDS.update(c[2] for c in TRUNK_CASES)
 EXPECTED_REJECTIONS = frozenset(
     {
         "invalid_input",
@@ -70,11 +89,16 @@ EXPECTED_REJECTIONS = frozenset(
 
 
 def signature() -> str:
-    plan = {"prereqs": ["vlan 231", *PORT_PREREQS], "cases": CASES, "withdraw_reverse": WITHDRAW}
+    plan = {
+        "prereqs": ["vlan 231", *PORT_PREREQS],
+        "cases": CASES,
+        "withdraw_reverse": WITHDRAW,
+        "trunk": [TRUNK_VLANS, TRUNK_SETUP, TRUNK_CASES],
+    }
     return hashlib.sha256(json.dumps(plan, separators=(",", ":")).encode("ascii")).hexdigest()
 
 
-def select(text: str) -> dict:
+def select(text: str, *, trunk=False) -> dict:
     """Return only fixed source-guard lines and their observed context."""
     selected: list[dict[str, str]] = []
     parent: str | None = None
@@ -83,6 +107,14 @@ def select(text: str) -> dict:
     spellings = []
     allowed_globals = {SNOOP, OPTION82, SNOOP_VLAN, BRIDGING, DAI_VLAN, BINDING, "vlan 231"}
     allowed_port = set(PORT_PREREQS) | {IPSG, DAI_TRUST, BINDING}
+    if trunk:
+        allowed_globals.update((*TRUNK_VLANS, TRUNK_SNOOP, BYPASS))
+        allowed_port.update((*TRUNK_SETUP[1:], BYPASS))
+        for value in ("232", "239", "231-232", "231-232,239"):
+            allowed_globals.add(SNOOP_VLAN.replace("231", value))
+            allowed_globals.add(
+                BINDING.replace("231", value).replace("0200.0000.0031", "02:00:00:00:00:31")
+            )
     for raw in text.splitlines():
         if banner:
             banner = raw != "EOF"
@@ -114,7 +146,13 @@ def select(text: str) -> dict:
             elif line in allowed_globals:
                 selected.append({"line": line, "context": GLOBAL})
             elif line.startswith(
-                ("ip dhcp snooping", "ip arp inspection", "ip source binding", "ip verify source")
+                (
+                    "ip dhcp snooping",
+                    "ip arp inspection",
+                    "ip source binding",
+                    "ip verify source",
+                    "no ip verify source",
+                )
             ):
                 tokens = {
                     "ip",
@@ -156,6 +194,7 @@ def select(text: str) -> dict:
                 "ip arp inspection",
                 "ip source binding",
                 "ip verify source",
+                "no ip verify source",
                 "switchport",
             )
         ):
@@ -342,6 +381,61 @@ def experiment(cli, report: dict) -> dict:
     return report
 
 
+def _trunk_snapshot(cli):
+    return select(cli.command("show running-config", "exec", retries=0), trunk=True)
+
+
+def trunk_experiment(cli, report):
+    # Start only after every accepted change from the access test was undone.
+    report["complete"] = False
+    report["trunk"] = results = {}
+    for vlan in TRUNK_VLANS:
+        cli.command("configure", GLOBAL, retries=0)
+        cli.command(vlan, "vlan", retries=0)
+        _end(cli)
+    for line in TRUNK_SETUP:
+        if _run_one(cli, line, PORT_MODE)["status"] != "accepted":
+            raise CampaignError("Trunk setup was rejected")
+    before = report["trunk_baseline"] = _trunk_snapshot(cli)
+    required = [{"line": cmd, "context": PORT_MODE} for cmd in TRUNK_SETUP[1:]]
+    required.extend({"line": cmd, "context": GLOBAL} for cmd in ("vlan 231", *TRUNK_VLANS))
+    if not _same_selected(before["selected"], required):
+        raise CampaignError("Trunk setup did not match readback")
+    for name, mode, command in TRUNK_CASES:
+        for context in [mode, PORT_MODE] if command == BYPASS else [mode]:
+            key = "bypass_interface" if command == BYPASS and context == PORT_MODE else name
+            outcome = _run_one(cli, command, context)
+            results[key] = result = {"command": command, "context": context, "outcome": outcome}
+            result["immediate"] = _trunk_snapshot(cli)
+            time.sleep(1)
+            result["repeat"] = after = _trunk_snapshot(cli)
+            if result["immediate"] != after:
+                raise CampaignError("Unstable trunk readback")
+            if outcome["status"] == "rejected":
+                if before != after:
+                    raise CampaignError("Trunk changed during rejected command")
+                continue
+            if command == RANGE_BINDING:
+                # The release may expand a list into individual observed rows.
+                rows = [r for r in after["selected"] if r["line"].startswith("ip source binding ")]
+                scope = set()
+                for row in rows:
+                    vlans = row["line"].split()[6]
+                    for part in vlans.split(","):
+                        span = part.split("-")
+                        scope.update(range(int(span[0]), int(span[-1]) + 1))
+                if scope != {231, 232, 239}:
+                    raise CampaignError("Static binding VLAN scope did not match")
+                required.extend(rows)
+            else:
+                required.append({"line": command, "context": context})
+            if not _same_selected(after["selected"], required):
+                raise CampaignError("Accepted trunk change differs from readback")
+            before = after
+            break
+    report["complete"] = True
+
+
 def run(cid: str, out: Path) -> None:
     if not re.fullmatch(r"[0-9a-f]{64}", cid) or out.exists():
         raise ValueError("A new output and a full container ID are required")
@@ -350,6 +444,7 @@ def run(cid: str, out: Path) -> None:
     report = {"plan_sha256": signature(), "cases": {}, "complete": False}
     try:
         experiment(cli, report)
+        trunk_experiment(cli, report)
     finally:
         cli.close()
         out.parent.mkdir(parents=True, exist_ok=True)

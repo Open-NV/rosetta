@@ -204,3 +204,40 @@ def test_binding_spelling_is_evidence(address):
     with pytest.raises(ValueError) as failure:
         probe.select(line + " PRIVATE-HOST\nend")
     assert "PRIVATE-HOST" not in str(failure.value).upper()
+
+
+def test_trunk_fallback_and_expansion(monkeypatch):
+    state = [{"line": x, "context": probe.GLOBAL} for x in ("vlan 231", *probe.TRUNK_VLANS)]
+
+    class Cli:
+        def command(self, *args, **kwargs):
+            pass
+
+    def submit(cli, line, context):
+        if line == probe.IPSG or (line == probe.BYPASS and context == probe.GLOBAL):
+            return {"status": "rejected", "reason": "unavailable_command"}
+        if line == probe.RANGE_BINDING:
+            state.extend(
+                {"line": probe.BINDING.replace("231", v), "context": context}
+                for v in ("231", "232", "239")
+            )
+        elif line != probe.TRUNK_SETUP[0]:
+            state.append({"line": line, "context": context})
+        return {"status": "accepted"}
+
+    monkeypatch.setattr(probe, "_run_one", submit)
+    monkeypatch.setattr(probe, "_trunk_snapshot", lambda cli: {"selected": state.copy()})
+    monkeypatch.setattr(probe.time, "sleep", lambda seconds: None)
+    report = {}
+    probe.trunk_experiment(Cli(), report)
+    assert report["complete"] and report["trunk"]["bypass_interface"]["context"] == "interface"
+    assert report["trunk"]["binding_range"]["immediate"]["selected"] == state
+
+
+def test_trunk_selector_retains_only_fixed_vlan_scopes():
+    line = probe.RANGE_BINDING.replace("0200.0000.0031", "02:00:00:00:00:31")
+    assert probe.select(line + "\nend", trunk=True)["selected"] == [
+        {"line": line, "context": "global"}
+    ]
+    with pytest.raises(ValueError):
+        probe.select(line.replace("239", "240") + "\nend", trunk=True)
