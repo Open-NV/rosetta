@@ -170,6 +170,16 @@ if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = accounting ]; t
     exit 0
 fi
 
+if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = probe ]; then
+    target=/captures/c8000v-probe.psv
+    test ! -e "$target"
+    echo '432cd7455e9ae2d7f276c6a8e74d8384712669827e17325ab8f09f6077de8917  /lab/probe.psv' | sha256sum -c - >/dev/null
+    export ROSETTA_C8000V_SETTLE=1
+    timeout --signal=TERM --kill-after=30s 50m expect -f /lab/run-c8000v.exp "$image" "$target"
+    test -s "$target"
+    exit 0
+fi
+
 if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = handoff ]; then
     target=/captures/c8000v-handoff.psv
     test ! -e "$target"

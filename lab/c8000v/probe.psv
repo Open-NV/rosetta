@@ -1,0 +1,21 @@
+apply|ssh||ip ssh version 2
+apply|ssh-timeout||ip ssh time-out 45
+apply|routing4||ip routing
+apply|routing6||ipv6 unicast-routing
+apply|ext6|ipv6 access-list LAB6|deny udp any host 2001:db8::80 range 5000 5100 sequence 10
+apply|other6|ipv6 access-list LAB6|permit ipv6 any any sequence 30
+apply|port4|interface GigabitEthernet1|ip address 192.0.2.2 255.255.255.0
+apply|port6|interface GigabitEthernet1|ipv6 address 2001:DB8:30::2/64
+apply|nd-interval|interface GigabitEthernet1|ipv6 nd ra interval 120 40
+apply|nd-life|interface GigabitEthernet1|ipv6 nd ra lifetime 600
+apply|vrrp|interface GigabitEthernet1|vrrp 1 ip 192.0.2.1
+apply|up|interface GigabitEthernet1|no shutdown
+apply|mgmt-af|vrf definition Mgmt-vrf|address-family ipv4
+apply|mgmt-bind|interface GigabitEthernet2|vrf forwarding Mgmt-vrf
+apply|mgmt-ip|interface GigabitEthernet2|ip address 198.51.100.10 255.255.255.0
+apply|console|line console 0|exec-timeout 15 30
+change|ssh-change||ip ssh time-out 60
+change|nd-change|interface GigabitEthernet1|ipv6 nd ra interval 150 50
+change|life-change|interface GigabitEthernet1|ipv6 nd ra lifetime 601
+change|down|interface GigabitEthernet1|shutdown
+change|console-change|line console 0|exec-timeout 5 30

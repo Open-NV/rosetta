@@ -30,6 +30,7 @@ Commands:
   evc      probe isolated EVC declaration, policy policing and EFP attachment syntax
   bfd-static  interrupt an isolated BFD peer while testing primary and backup forwarding
   bfd      compare two autonomous Ethernet BFD timer and echo settings
+  probe    compare selected IOS XE defaults, interface, console and IPv6 ACL spellings
   handoff  compare the isolated Ethernet handoff plan to baseline and two full reads
   eogre    check six fixed Ethernet over GRE fragments and two independent reads
   te       probe Ethernet RSVP, OSPF repairs and segment routing in one disposable boot
@@ -212,6 +213,9 @@ start_container() {
   elif [[ "$readback_mode" == 'accounting' ]]; then
     readback_env=(-e ROSETTA_C8000V_READBACK=accounting)
     test ! -e "$CAPTURE_DIR/c8000v-accounting.psv" || { echo 'Use a fresh cache for accounting.' >&2; exit 1; }
+  elif [[ "$readback_mode" == 'probe' ]]; then
+    readback_env=(-e ROSETTA_C8000V_READBACK=probe)
+    test ! -e "$CAPTURE_DIR/c8000v-probe.psv" || { echo 'Use a fresh cache for probe.' >&2; exit 1; }
   elif [[ "$readback_mode" == 'handoff' ]]; then
     readback_env=(-e ROSETTA_C8000V_READBACK=handoff)
     test ! -e "$CAPTURE_DIR/c8000v-handoff.psv" || { echo 'Use a fresh cache for handoff.' >&2; exit 1; }
@@ -366,6 +370,14 @@ PY
     chmod 600 "$selected"
     python3 -I "$SCRIPT_DIR/replay_accounting.py" "$selected"
     return $?
+  fi
+  if [[ "$readback_mode" == 'probe' ]]; then
+    [[ "$start_status" == 0 ]] || return "$start_status"
+    local selected="$CAPTURE_DIR/c8000v-probe.psv"
+    docker cp "$OWNED_CID:/captures/c8000v-probe.psv" "$selected" >/dev/null || return 1
+    chmod 600 "$selected"
+    test -s "$selected" || return 1
+    return 0
   fi
   if [[ "$readback_mode" == 'handoff' ]]; then
     [[ "$start_status" == 0 ]] || return "$start_status"
@@ -607,6 +619,7 @@ case "$command_name" in
   bfd) start_container bfd ;;
   audit) start_container audit ;;
   accounting) start_container accounting ;;
+  probe) start_container probe ;;
   handoff) start_container handoff ;;
   eogre) start_container eogre ;;
   te) start_container te ;;

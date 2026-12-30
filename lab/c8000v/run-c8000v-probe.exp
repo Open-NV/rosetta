@@ -1,0 +1,146 @@
+# Isolate console losses and IOS spelling changes from rejected commands.
+# Only fixed, synthetic lines may leave the console. A missing match says
+# nothing about the default or operational state of the router.
+proc probe_plan {} {
+    set f [open [file join [file dirname [info script]] probe.psv] r]
+    set rows [split [string trimright [read $f] "\n"] "\n"]
+    close $f
+    if {[llength $rows] != 21} { exit 1 }
+    foreach row $rows {
+        lassign [split $row "|"] phase id parent command
+        if {[llength [split $row "|"]] != 4 || $phase ni {apply change} ||
+            ![regexp {^[a-z0-9-]+$} $id] || [info exists seen($id)] ||
+            ![regexp {^[a-zA-Z0-9:. /-]+$} $command] ||
+            $parent ni {{} {line console 0} {interface GigabitEthernet1} {interface GigabitEthernet2} {vrf definition Mgmt-vrf} {ipv6 access-list LAB6}}} { exit 1 }
+        set seen($id) 1
+    }
+    return $rows
+}
+
+proc probe_apply {out rows stage} {
+    set exec {ROSETTA-C8000V# *$}
+    set config {ROSETTA-C8000V\(config\)# *$}
+    set child {ROSETTA-C8000V\(config[-a-zA-Z0-9_]+\)# *$}
+    set current __exec__
+    foreach row $rows {
+        lassign [split $row "|"] phase id parent command
+        if {$phase ne $stage} { continue }
+        if {$current ne $parent} {
+            if {$current ne "__exec__"} { checked_command end $exec "close probe section" }
+            checked_command "configure terminal" $config "enter probe"
+            set mode $config
+            set header accepted
+            if {$parent ne ""} {
+                lassign [handoff_command $parent "$id-header" $config $child] header prompt
+                if {$header eq "accepted"} {
+                    set mode [string map [list "(" "\\(" ")" "\\)"] $prompt]
+                    append mode { *$}
+                }
+            }
+            set current $parent
+        }
+        if {$header ne "accepted"} {
+            set status "parent-$header"
+        } else {
+            set after [expr {$id eq "mgmt-af" ? $child : $mode}]
+            lassign [handoff_command $command $id $mode $after] status
+        }
+        puts $out "cmd|$id|$status"
+    }
+    checked_command end $exec "leave probe"
+}
+
+proc probe_query {out phase name command parents allowed} {
+    global timeout terms_prompt_pattern readback_timeout_seconds
+    set_stage_timeout "probe read" $readback_timeout_seconds "$phase $name"
+    set status ok
+    set selected {}
+    set parent ""
+    set count 0
+    send -- "$command\r"
+    expect {
+        -nocase -re $terms_prompt_pattern { exit 2 }
+        -re {([^\r\n]*)[\r\n]+} {
+            if {[incr count] > 2048} { exit 1 }
+            if {[catch {full_clean_line $expect_out(1,string)} line] ||
+                [regexp -nocase -- {--more--|press any key|^ *%|^banner |unknown command} $line]} {
+                set status invalid
+            } elseif {$status eq "ok" && $line ne ""} {
+                if {[llength $parents] && ![regexp {^[ \t]} $line]} {
+                    set parent ""
+                    if {$line in $parents} { set parent $line }
+                } elseif {$line in $allowed && (![llength $parents] || $parent ne "")} {
+                    set item "seen|$phase|$name|$parent|$line"
+                    if {$item in $selected} { set status invalid }
+                    lappend selected $item
+                }
+            }
+            exp_continue -continue_timer
+        }
+        -re {ROSETTA-C8000V# *$} {
+            puts $out "read|$phase|$name|$status"
+            if {$status eq "ok"} {
+                foreach item $selected { puts $out $item }
+            }
+        }
+        timeout { puts stderr "C8000V stage: probe timeout $phase $name"; exit 124 }
+        eof { qemu_failure "probe read" }
+    }
+}
+
+proc probe_read {out rows phase} {
+    foreach row $rows {
+        lassign [split $row "|"] stage id parent command
+        if {$parent eq ""} {
+            lappend allowed() $command
+        } else {
+            lappend allowed($parent) " $command"
+        }
+    }
+    lappend allowed() "no ip routing" "ip ssh version 1" "ip ssh version 1.99" "ip ssh time-out 120"
+    set global_filter { | include ^ip ssh version|^ip ssh time-out|^ip routing$|^no ip routing$|^ipv6 unicast-routing$}
+    probe_query $out $phase normal "show running-config$global_filter" {} $allowed()
+    probe_query $out $phase defaults "show running-config all$global_filter" {} $allowed()
+    foreach n {1 2} {
+        set parent "interface GigabitEthernet$n"
+        probe_query $out $phase port$n "show running-config $parent" [list $parent] $allowed($parent)
+    }
+    probe_query $out $phase console {show running-config | section ^line con} \
+        {{line con 0} {line console 0}} $allowed(line\ console\ 0)
+    set acl {}
+    foreach addr {2001:DB8::80 2001:db8::80} {
+        foreach {seq rule} [list 10 "deny udp any host $addr range 5000 5100" 30 "permit ipv6 any any"] {
+            lappend acl " $rule sequence $seq" " $seq $rule" " $rule"
+        }
+    }
+    probe_query $out $phase acl {show running-config | section ^ipv6 access-list LAB6} \
+        {{ipv6 access-list LAB6}} $acl
+    if {$phase ne "before"} {
+        set operational {}
+        foreach rule $acl {
+            lappend operational "   $rule" "  $rule" " $rule" $rule
+        }
+        probe_query $out $phase acl-display {show ipv6 access-list LAB6} \
+            {{IPv6 access list LAB6} {IPv6 access-list LAB6}} $operational
+    }
+    flush $out
+}
+
+proc probe_run {} {
+    global capture
+    set rows [probe_plan]
+    set exec {ROSETTA-C8000V# *$}
+    checked_command end $exec "leave probe setup"
+    checked_command "terminal length 0" $exec "disable pagination"
+    checked_command "terminal width 200" $exec "avoid line wrapping"
+    eogre_settle 30 probe
+    set out [open $capture {WRONLY CREAT EXCL} 0600]
+    probe_read $out $rows before
+    foreach stage {apply change} {
+        probe_apply $out $rows $stage
+        eogre_settle 5 probe
+        foreach pass {1 2} { probe_read $out $rows "$stage-$pass" }
+    }
+    close $out
+    puts stderr "C8000V stage: probe complete"
+}

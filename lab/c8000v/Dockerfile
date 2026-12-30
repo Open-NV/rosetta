@@ -36,6 +36,7 @@ COPY evc.psv evc-explicit.psv run-c8000v-evc.exp /lab/
 COPY bfd.cfg run-c8000v-bfd.exp /lab/
 COPY bfd-static.cfg run-c8000v-bfd-static.exp /lab/
 COPY bfd_path.py bfd_wire.py rip_peer.py /peer/lab/c8000v/
+COPY probe.psv run-c8000v-probe.exp /lab/
 COPY handoff.psv run-c8000v-handoff.exp /lab/
 COPY eogre.psv run-c8000v-eogre.exp /lab/
 COPY run-c8000v-servers.exp /lab/run-c8000v-servers.exp
