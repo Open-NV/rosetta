@@ -1,0 +1,80 @@
+module opennv-sonic-asternos-raguard {
+  yang-version 1.1;
+  namespace "urn:opennv:sonic-asternos-raguard";
+  prefix oar;
+
+  organization "OpenNV";
+  description
+    "Offline typed subset of AsterNOS Routing & Gateway (AsterNOS-VPP)
+     IPv6 RA Guard CLI. Separate from AsterNOS Enterprise v6 switching and
+     community SONiC CONFIG_DB. Does not model DHCPv6 guard or ND inspection.";
+
+  revision 2026-12-30 {
+    description "Model documented AsterNOS-VPP v6.1 RA Guard CLI forms.";
+    reference
+      "https://docs.asternos.com/routing/command-line-reference/security/ipv6-ra-guard-configuration/
+       https://cloudswit.ch/sonic-software-updates/asternos-vpp-v61-r0101p02/";
+  }
+
+  typedef interface-name {
+    type string { pattern 'Ethernet[1-9][0-9]{0,3}'; }
+  }
+
+  typedef mac-address {
+    type string { pattern '[0-9a-fA-F]{2}(:[0-9a-fA-F]{2}){5}'; }
+  }
+
+  container raguard {
+    leaf profile {
+      type enumeration { enum asternos-routing-gateway-v6.1; }
+      mandatory true;
+    }
+    list vlan {
+      key id;
+      ordered-by user;
+      max-elements 64;
+      leaf id { type uint16 { range "1..4094"; } }
+      must "policy" {
+        error-message "Each VLAN entry must include an explicit RA Guard policy.";
+      }
+      container policy {
+        presence "VLAN RA Guard policy.";
+        leaf-list src-ip {
+          type string;
+          ordered-by user;
+          max-elements 64;
+        }
+        leaf-list src-mac {
+          type mac-address;
+          ordered-by user;
+          max-elements 64;
+        }
+        leaf hop-limit-high { type uint8; }
+        leaf hop-limit-low { type uint8; }
+        leaf managed-flag { type enumeration { enum on; enum off; } }
+        leaf other-flag { type enumeration { enum on; enum off; } }
+        leaf-list prefix {
+          type string;
+          ordered-by user;
+          max-elements 64;
+        }
+        leaf router-pref-max {
+          type enumeration { enum low; enum medium; enum high; }
+        }
+        must "src-ip or src-mac or hop-limit-high or hop-limit-low or managed-flag or other-flag or prefix or router-pref-max" {
+          error-message "RA Guard policy must contain an explicit documented match rule.";
+        }
+      }
+    }
+    list interface {
+      key name;
+      ordered-by user;
+      max-elements 128;
+      leaf name { type interface-name; }
+      leaf role { type enumeration { enum user; enum router; enum hybrid; } mandatory true; }
+    }
+    must "vlan or interface" {
+      error-message "Configure at least one VLAN policy or interface role.";
+    }
+  }
+}

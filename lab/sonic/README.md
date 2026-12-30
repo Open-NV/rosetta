@@ -388,3 +388,27 @@ campaign in sequence and check cleanup before starting the next guest.
 The exporter expects a fresh output directory. Use a private second
 argument after the plan to compare with existing published observations.
 See the [results and limitations](../../docs/sonic-vxlan.md#image-schema-and-storage-comparison).
+
+## Service policy storage and schema
+
+The [FEATURE plan](campaign-feature-24.json) uses 24 fictional package
+configurations. Use the verified VS image and a new private campaign cache
+as above. Complete each step and verify the named container is absent before
+starting another guest. The storage runner exits with code 1 when it finds
+the two recorded scalar differences. Inspect all case statuses and confirm
+cleanup before comparing the results or continuing.
+
+```sh
+bash lab/sonic/run.sh campaign lab/sonic/campaign-feature-24.json
+docker ps -a --filter name=opennv-rosetta-lab
+python lab/sonic/compare_campaign.py lab/sonic/campaign-feature-24.json
+python -m lab.sonic.feature_schema
+```
+
+The [schema runner](feature_schema.py) uses a separate read-only container,
+no network or host mounts, no added capabilities and half a CPU. Its fixed
+input includes seven additional controls. It reads the image's installed
+model with SonicYang, without touching CONFIG_DB. Compare the result with
+[the recorded outcomes](../../fixtures/captures/sonic/feature-schema/trial-1/observations.json).
+The [service policy notes](../../docs/sonic-feature.md) distinguish stored
+field equality, YANG acceptance and package behavior.

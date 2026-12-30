@@ -1,0 +1,156 @@
+[
+  {
+    "id": "sonic-asternos-qinq-tpid-default",
+    "feature": "QinQ and EVC",
+    "profile": "asternos-enterprise-v6",
+    "source": "https://docs.asternos.com/enterprise/v6/command-line-reference/ethernet-switching/qinq-configuration/",
+    "scope": "AsterNOS Enterprise v6 QinQ CLI shape only. No exact image, SKU, interface capability or forwarding behavior is verified.",
+    "assumption": "The documentation identifies 0x8100 as the default TPID; this row models explicitly setting that documented value.",
+    "native": "interface ethernet 1\n qinq protocol 0x8100\n exit",
+    "expected": {"opennv-sonic-asternos-qinq:qinq": {"profile": "asternos-enterprise-v6", "interface": [{"name": "Ethernet1", "protocol": "0x8100"}]}},
+    "verification": "On the target release, confirm `show interface qinq protocol 1`, the selected TPID, and tagged ingress/egress behavior on a supported port."
+  },
+  {
+    "id": "sonic-asternos-qinq-tpid-88a8",
+    "feature": "QinQ and EVC",
+    "profile": "asternos-enterprise-v6",
+    "source": "https://docs.asternos.com/enterprise/v6/command-line-reference/ethernet-switching/qinq-configuration/",
+    "scope": "AsterNOS Enterprise v6 QinQ CLI shape only; port and hardware eligibility are unverified.",
+    "assumption": "0x88a8 is the source's explicit example value.",
+    "native": "interface ethernet 1\n qinq protocol 0x88a8\n exit",
+    "expected": {"opennv-sonic-asternos-qinq:qinq": {"profile": "asternos-enterprise-v6", "interface": [{"name": "Ethernet1", "protocol": "0x88a8"}]}},
+    "verification": "Read back the interface TPID and verify inbound parsing and outbound TPID with tagged frames."
+  },
+  {
+    "id": "sonic-asternos-qinq-tpid-reset",
+    "feature": "QinQ and EVC",
+    "profile": "asternos-enterprise-v6",
+    "source": "https://docs.asternos.com/enterprise/v6/command-line-reference/ethernet-switching/qinq-configuration/",
+    "scope": "AsterNOS Enterprise v6 documented TPID reset form only.",
+    "assumption": "`no qinq protocol` restores the platform default; the default value is documented as 0x8100.",
+    "native": "interface ethernet 1\n no qinq protocol\n exit",
+    "expected": {"opennv-sonic-asternos-qinq:qinq": {"profile": "asternos-enterprise-v6", "interface": [{"name": "Ethernet1", "reset-protocol": true}]}},
+    "verification": "Confirm the command resets the configured interface value to 0x8100 on the selected image."
+  },
+  {
+    "id": "sonic-asternos-qinq-basic-enable",
+    "feature": "QinQ and EVC",
+    "profile": "asternos-enterprise-v6",
+    "source": "https://docs.asternos.com/enterprise/v6/command-line-reference/ethernet-switching/qinq-configuration/",
+    "scope": "Basic QinQ interface command shape only. Requires a valid access/PVID setup not represented here.",
+    "assumption": "The documented command adds the interface PVID as an outer tag to ingress packets.",
+    "native": "interface ethernet 1\n qinq enable\n exit",
+    "expected": {"opennv-sonic-asternos-qinq:qinq": {"profile": "asternos-enterprise-v6", "interface": [{"name": "Ethernet1", "basic-enabled": true}]}},
+    "verification": "Configure the interface PVID on a supported port and capture tagged and untagged ingress frames."
+  },
+  {
+    "id": "sonic-asternos-qinq-tagged-basic",
+    "feature": "QinQ and EVC",
+    "profile": "asternos-enterprise-v6",
+    "source": "https://docs.asternos.com/enterprise/v6/command-line-reference/ethernet-switching/qinq-configuration/",
+    "scope": "Tagged VLAN-stack command shape only; a compatible service VLAN and interface are assumed.",
+    "assumption": "Tagged ingress match VLAN 100 receives outer stack VLAN 200.",
+    "native": "interface ethernet 1\n vlan-stack tagged 100 200\n exit",
+    "expected": {"opennv-sonic-asternos-qinq:qinq": {"profile": "asternos-enterprise-v6", "interface": [{"name": "Ethernet1", "stack-rule": [{"mode": "tagged", "vlan-id": 100, "stack-id": 200}]}]}},
+    "verification": "Confirm matched tagged traffic receives the outer service tag and unmatched VLANs do not."
+  },
+  {
+    "id": "sonic-asternos-qinq-untagged-basic",
+    "feature": "QinQ and EVC",
+    "profile": "asternos-enterprise-v6",
+    "source": "https://docs.asternos.com/enterprise/v6/command-line-reference/ethernet-switching/qinq-configuration/",
+    "scope": "Untagged VLAN-stack command shape only; service VLAN and port eligibility are unverified.",
+    "assumption": "Untagged ingress is assigned inner VLAN 10 and outer stack VLAN 200.",
+    "native": "interface ethernet 2\n vlan-stack untagged 10 200\n exit",
+    "expected": {"opennv-sonic-asternos-qinq:qinq": {"profile": "asternos-enterprise-v6", "interface": [{"name": "Ethernet2", "stack-rule": [{"mode": "untagged", "vlan-id": 10, "stack-id": 200}]}]}},
+    "verification": "Confirm untagged ingress receives the expected inner and outer VLAN treatment."
+  },
+  {
+    "id": "sonic-asternos-qinq-dot1p-remark",
+    "feature": "QinQ and EVC",
+    "profile": "asternos-enterprise-v6",
+    "source": "https://docs.asternos.com/enterprise/v6/command-line-reference/ethernet-switching/qinq-configuration/",
+    "scope": "Tagged stack and outer 802.1p remark syntax only.",
+    "assumption": "0..7 is the local 3-bit 802.1p value bound; the article gives no numeric range.",
+    "native": "interface ethernet 3\n vlan-stack tagged 100 300 remark-dot1p 4\n exit",
+    "expected": {"opennv-sonic-asternos-qinq:qinq": {"profile": "asternos-enterprise-v6", "interface": [{"name": "Ethernet3", "stack-rule": [{"mode": "tagged", "vlan-id": 100, "stack-id": 300, "remark-dot1p": 4}]}]}},
+    "verification": "Capture the egress outer VLAN tag and confirm the expected priority bits."
+  },
+  {
+    "id": "sonic-asternos-qinq-tc-remark",
+    "feature": "QinQ and EVC",
+    "profile": "asternos-enterprise-v6",
+    "source": "https://docs.asternos.com/enterprise/v6/command-line-reference/ethernet-switching/qinq-configuration/",
+    "scope": "Tagged stack and local traffic-class remark syntax only.",
+    "assumption": "The adapter bounds traffic-class values to 0..7; vendor documentation does not give a numeric range.",
+    "native": "interface ethernet 3\n vlan-stack tagged 100 300 remark-tc 5\n exit",
+    "expected": {"opennv-sonic-asternos-qinq:qinq": {"profile": "asternos-enterprise-v6", "interface": [{"name": "Ethernet3", "stack-rule": [{"mode": "tagged", "vlan-id": 100, "stack-id": 300, "remark-tc": 5}]}]}},
+    "verification": "Confirm the local traffic class mapping and its interaction with the selected QoS profile."
+  },
+  {
+    "id": "sonic-asternos-qinq-tagged-dual-remark",
+    "feature": "QinQ and EVC",
+    "profile": "asternos-enterprise-v6",
+    "source": "https://docs.asternos.com/enterprise/v6/command-line-reference/ethernet-switching/qinq-configuration/",
+    "scope": "This uses the reference's complete tagged example; no packet behavior is asserted.",
+    "assumption": "Remark order follows the source example: dot1p before TC.",
+    "native": "interface ethernet 1\n qinq protocol 0x88a8\n vlan-stack tagged 100 101 remark-dot1p 4 remark-tc 4\n exit",
+    "expected": {"opennv-sonic-asternos-qinq:qinq": {"profile": "asternos-enterprise-v6", "interface": [{"name": "Ethernet1", "protocol": "0x88a8", "stack-rule": [{"mode": "tagged", "vlan-id": 100, "stack-id": 101, "remark-dot1p": 4, "remark-tc": 4}]}]}},
+    "verification": "Check input TPID matching, outer-tag insertion, both remark values, and egress handling."
+  },
+  {
+    "id": "sonic-asternos-qinq-untagged-dual-remark",
+    "feature": "QinQ and EVC",
+    "profile": "asternos-enterprise-v6",
+    "source": "https://docs.asternos.com/enterprise/v6/command-line-reference/ethernet-switching/qinq-configuration/",
+    "scope": "Untagged stack with both documented remark parameters; release and SKU unverified.",
+    "assumption": "VLAN 20 is assigned as the inner VLAN and 300 as the stack VLAN.",
+    "native": "interface ethernet 4\n vlan-stack untagged 20 300 remark-dot1p 0 remark-tc 7\n exit",
+    "expected": {"opennv-sonic-asternos-qinq:qinq": {"profile": "asternos-enterprise-v6", "interface": [{"name": "Ethernet4", "stack-rule": [{"mode": "untagged", "vlan-id": 20, "stack-id": 300, "remark-dot1p": 0, "remark-tc": 7}]}]}},
+    "verification": "Inspect ingress classification and the resulting outer priority on the target port."
+  },
+  {
+    "id": "sonic-asternos-qinq-multiple-rules",
+    "feature": "QinQ and EVC",
+    "profile": "asternos-enterprise-v6",
+    "source": "https://docs.asternos.com/enterprise/v6/command-line-reference/ethernet-switching/qinq-configuration/",
+    "scope": "Two explicit tagged VLAN-stack rules on one interface; interaction and scale are unverified.",
+    "assumption": "Each rule maps a distinct customer VLAN to an outer service VLAN.",
+    "native": "interface ethernet 5\n vlan-stack tagged 100 200\n vlan-stack tagged 101 200\n exit",
+    "expected": {"opennv-sonic-asternos-qinq:qinq": {"profile": "asternos-enterprise-v6", "interface": [{"name": "Ethernet5", "stack-rule": [{"mode": "tagged", "vlan-id": 100, "stack-id": 200}, {"mode": "tagged", "vlan-id": 101, "stack-id": 200}]}]}},
+    "verification": "Verify both customer VLANs map to the outer VLAN and check supported rule scale."
+  },
+  {
+    "id": "sonic-asternos-qinq-clear-tagged",
+    "feature": "QinQ and EVC",
+    "profile": "asternos-enterprise-v6",
+    "source": "https://docs.asternos.com/enterprise/v6/command-line-reference/ethernet-switching/qinq-configuration/",
+    "scope": "Documented removal operation only; it clears tagged stack rules in the interface context.",
+    "assumption": "No tagged stack additions are mixed with the clear operation in this fragment.",
+    "native": "interface ethernet 5\n no vlan-stack tagged\n exit",
+    "expected": {"opennv-sonic-asternos-qinq:qinq": {"profile": "asternos-enterprise-v6", "interface": [{"name": "Ethernet5", "clear-stack": ["tagged"]}]}},
+    "verification": "Read back the VLAN-stack table and confirm tagged rules are absent while untagged rules remain."
+  },
+  {
+    "id": "sonic-asternos-qinq-clear-untagged",
+    "feature": "QinQ and EVC",
+    "profile": "asternos-enterprise-v6",
+    "source": "https://docs.asternos.com/enterprise/v6/command-line-reference/ethernet-switching/qinq-configuration/",
+    "scope": "Documented removal operation only; it clears untagged stack rules in the interface context.",
+    "assumption": "No untagged stack additions are mixed with the clear operation in this fragment.",
+    "native": "interface ethernet 6\n no vlan-stack untagged\n exit",
+    "expected": {"opennv-sonic-asternos-qinq:qinq": {"profile": "asternos-enterprise-v6", "interface": [{"name": "Ethernet6", "clear-stack": ["untagged"]}]}},
+    "verification": "Read back the VLAN-stack table and confirm untagged rules are absent."
+  },
+  {
+    "id": "sonic-asternos-qinq-multiple-interfaces",
+    "feature": "QinQ and EVC",
+    "profile": "asternos-enterprise-v6",
+    "source": "https://docs.asternos.com/enterprise/v6/command-line-reference/ethernet-switching/qinq-configuration/",
+    "scope": "Two documented interface command contexts composed as an offline snippet.",
+    "assumption": "Ethernet1 and Ethernet2 are syntax examples only, not claims of hardware support.",
+    "native": "interface ethernet 1\n qinq enable\n exit\ninterface ethernet 2\n vlan-stack tagged 200 300\n exit",
+    "expected": {"opennv-sonic-asternos-qinq:qinq": {"profile": "asternos-enterprise-v6", "interface": [{"name": "Ethernet1", "basic-enabled": true}, {"name": "Ethernet2", "stack-rule": [{"mode": "tagged", "vlan-id": 200, "stack-id": 300}]}]}},
+    "verification": "Check each interface independently and confirm the intended basic-QinQ and VLAN-stack operation."
+  }
+]

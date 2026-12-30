@@ -12,7 +12,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos | [236](../fixtures/typed/nxos.json) | [423](../fixtures/research/nxos.json) | 396 | 0 | 146 |
 | iosxr | [185](../fixtures/typed/iosxr.json) | [515](../fixtures/research/iosxr.json) | 440 | 52 | 140 |
 | eos | [213](../fixtures/typed/eos.json) | [512](../fixtures/research/eos.json) | 491 | 0 | 160 |
-| sonic | [135](../fixtures/typed/sonic.json) | [531](../fixtures/research/sonic.json) | 528 | 0 | 181 |
+| sonic | [135](../fixtures/typed/sonic.json) | [555](../fixtures/research/sonic.json) | 552 | 0 | 182 |
 | vyos | [249](../fixtures/typed/vyos.json) | [584](../fixtures/research/vyos.json) | 573 | 0 | 174 |
 
 ## ios
@@ -3270,6 +3270,30 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-vxlan-vs-tunnel-1vtep | evpn | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vxlan.yang#L31-L122) |
 | sonic-vxlan-vs-dotted-map | vxlan | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vxlan.yang#L31-L122) |
 | sonic-vxlan-vs-dotted-nvo | evpn | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vxlan.yang#L31-L122) |
+| sonic-feature-start | application-hosting | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/sonic-application-extension/sonic-application-extention-hld.md) |
+| sonic-feature-stop | application-hosting | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-feature.yang) |
+| sonic-feature-immutable | application-hosting | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/files/build_templates/init_cfg.json.j2) |
+| sonic-feature-unavailable | application-hosting | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/files/build_templates/init_cfg.json.j2) |
+| sonic-feature-restart | application-hosting | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-feature.yang) |
+| sonic-feature-no-restart | application-hosting | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-feature.yang) |
+| sonic-feature-delayed | application-hosting | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/files/build_templates/init_cfg.json.j2) |
+| sonic-feature-immediate | application-hosting | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/files/build_templates/init_cfg.json.j2) |
+| sonic-feature-local | application-hosting | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/kubernetes/Kubernetes-support.md) |
+| sonic-feature-kube | application-hosting | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/kubernetes/Kubernetes-support.md) |
+| sonic-feature-prestage | application-hosting | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/kubernetes/Kubernetes-support.md) |
+| sonic-feature-global | application-hosting | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-config-engine/config_samples.py) |
+| sonic-feature-asic | application-hosting | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/files/build_templates/init_cfg.json.j2) |
+| sonic-feature-mixed | application-hosting | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/files/build_templates/init_cfg.json.j2) |
+| sonic-feature-dpu | application-hosting | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-feature.yang) |
+| sonic-feature-no-dpu | application-hosting | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-feature.yang) |
+| sonic-feature-json-true | application-hosting | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/files/build_templates/init_cfg.json.j2) |
+| sonic-feature-json-false | application-hosting | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/files/build_templates/init_cfg.json.j2) |
+| sonic-feature-memory-alert | application-hosting | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-feature.yang) |
+| sonic-feature-readiness | application-hosting | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-feature.yang) |
+| sonic-feature-log-capability | application-hosting | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/files/build_templates/init_cfg.json.j2) |
+| sonic-feature-manifest | application-hosting | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-config-engine/config_samples.py) |
+| sonic-feature-all-fields | application-hosting | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-feature.yang) |
+| sonic-feature-multiple | application-hosting | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/kubernetes/Kubernetes-support.md) |
 
 ## vyos
 

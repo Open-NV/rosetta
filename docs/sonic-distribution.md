@@ -1,6 +1,25 @@
 # SONiC distribution CLI examples
 
-The offline inventory separates vendor CLI examples from upstream CONFIG_DB. For VLAN IGMP snooping, see the [Supermicro profile](sonic-supermicro.md). The Dell examples below cover DHCP snooping and PTP. The [AsterNOS profile](sonic-asternos-urpf.md) handles version-specific source validation. Two competing [VLAN stacking proposals](../fixtures/proposals/sonic/vlan-stacking/README.md) are retained as negative tests for community SONiC.
+The offline inventory separates vendor CLI examples from upstream CONFIG_DB. For VLAN IGMP snooping, see the [Supermicro profile](sonic-supermicro.md). Dell examples cover DHCP snooping, PTP and [Power over Ethernet](sonic-dell-poe.md). The [AsterNOS profile](sonic-asternos-urpf.md) handles version-specific source validation. Two competing [VLAN stacking proposals](../fixtures/proposals/sonic/vlan-stacking/README.md) are retained as negative tests for community SONiC.
+
+## AsterNOS product lines
+
+| CLI profile | Example scope | What remains to test |
+|---|---|---|
+| [Enterprise v6 source guard](sonic-asternos-source-guard.md) | Dynamic ARP inspection and IPv4 and IPv6 source checks | Binding lifecycle and packet disposition on each trust boundary |
+| [Enterprise v6 QinQ](sonic-asternos-qinq.md) | TPID, VLAN stacking, remarking and explicit clear operations | Wire tags in both directions and service behavior |
+| [Routing and Gateway RA Guard](sonic-asternos-raguard.md) | Interface roles and VLAN policies for IPv6 router advertisements | Role precedence, membership, permitted routers and malformed advertisements |
+
+The command families have independent schema libraries and tests. Do not infer support across AsterNOS products. The community VS lab does not exercise these CLIs.
+
+### Virtual image limits
+
+The [vAsterNOS Campus appliance](https://help.cloudswit.ch/portal/en/kb/articles/vasternos-campus)
+requires KVM and is limited to basic CLI exploration. Asterfusion excludes
+official software testing with that appliance. The [VPP KVM guide](https://docs.asternos.com/routing/getting-started-with-linux-kvm/)
+specifies SSE4 and illustrates a four-core, 8 GB virtual router. Neither
+image was used for the switch or routing profiles above. A community VS
+database comparison provides no evidence of distribution CLI acceptance.
 
 ## DHCP snooping on Micas and Dell
 

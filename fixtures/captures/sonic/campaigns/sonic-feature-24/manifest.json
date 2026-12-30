@@ -1,0 +1,132 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-feature-24",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 22,
+  "failed": 2,
+  "cases": [
+    {
+      "case_id": "sonic-feature-start",
+      "status": "passed",
+      "input_sha256": "b14c27519c1cb296c359c9ef408b098e6f25818b72f5497019b7434a531aca51"
+    },
+    {
+      "case_id": "sonic-feature-stop",
+      "status": "passed",
+      "input_sha256": "29b91d6cc383bb2a053ba8a441f529cdbdc7a708fabf699f44929bef9e794b40"
+    },
+    {
+      "case_id": "sonic-feature-immutable",
+      "status": "passed",
+      "input_sha256": "6c2d66195678912d9f030a35a3440361f1508b9fd930265e2a367af5fc86c02f"
+    },
+    {
+      "case_id": "sonic-feature-unavailable",
+      "status": "passed",
+      "input_sha256": "a5a83cd4230cf5e655255b285d48778e95ace012268cb54b6ae92987a7281559"
+    },
+    {
+      "case_id": "sonic-feature-restart",
+      "status": "passed",
+      "input_sha256": "863f5e5d11f0318ea122f85fbe6671e1b89e738a7cd18a4558f82f16642b6a90"
+    },
+    {
+      "case_id": "sonic-feature-no-restart",
+      "status": "passed",
+      "input_sha256": "eaa43b8895fbd4a97c2c0b89b8e9813b8d3c5ae340950032f5ac4a30779b7dd8"
+    },
+    {
+      "case_id": "sonic-feature-delayed",
+      "status": "passed",
+      "input_sha256": "aa44f21cdba77bba496c890695090772c33b015424a55682ccadf55fbe29531f"
+    },
+    {
+      "case_id": "sonic-feature-immediate",
+      "status": "passed",
+      "input_sha256": "43c49f22069a52db0ebf3f48a49224b811d3fcd43e6635380bbcdb66f2256d28"
+    },
+    {
+      "case_id": "sonic-feature-local",
+      "status": "passed",
+      "input_sha256": "638d4e2dd9d1751a006ddf8b9d6fb84b0bd02df16638460fc9e74c1fcd2aa968"
+    },
+    {
+      "case_id": "sonic-feature-kube",
+      "status": "passed",
+      "input_sha256": "635110fcc3a18bd0e6487afb072307c8185fed6882188c8e501a840cf2ccf824"
+    },
+    {
+      "case_id": "sonic-feature-prestage",
+      "status": "passed",
+      "input_sha256": "b6a233479fcfe16960f3a645826c7e40083cb6257d56c1f4170eac94cbef1645"
+    },
+    {
+      "case_id": "sonic-feature-global",
+      "status": "passed",
+      "input_sha256": "745eb2a6c75c8270306c0ce645fa947ab51afa1f3cdd2f2c8e08933764f96904"
+    },
+    {
+      "case_id": "sonic-feature-asic",
+      "status": "passed",
+      "input_sha256": "ebe4e395b89ba6d9dfe4654915c5f7b14e99ca972d70aef967b11aecf6620d11"
+    },
+    {
+      "case_id": "sonic-feature-mixed",
+      "status": "passed",
+      "input_sha256": "e585600b874643e2d8889aa27d17d90e56d81640b0ba6dc607047a4f80bc4b2d"
+    },
+    {
+      "case_id": "sonic-feature-dpu",
+      "status": "passed",
+      "input_sha256": "f9e3fa72f34b6cecef6ffd9c1d68c23286cf8ed7427e2b9461f0a36e07015a53"
+    },
+    {
+      "case_id": "sonic-feature-no-dpu",
+      "status": "passed",
+      "input_sha256": "088b8185f25769bc6161c829aaf9c1dc5dcbb00c03eb1e1c7888b7c144ea0e87"
+    },
+    {
+      "case_id": "sonic-feature-json-true",
+      "status": "failed",
+      "input_sha256": "422fe47bb08a64d9e806302435ffaae5dccc0d6d881e38d8e9896383f15aa98d"
+    },
+    {
+      "case_id": "sonic-feature-json-false",
+      "status": "failed",
+      "input_sha256": "7248e1ec9f3cc97b1979e1486b6542c99dd849e9ce347863b5da885d1e038e54"
+    },
+    {
+      "case_id": "sonic-feature-memory-alert",
+      "status": "passed",
+      "input_sha256": "6956c7dd021bef8c9f50a4f859fdb835b84a6559882b9db3fc1480906688a66d"
+    },
+    {
+      "case_id": "sonic-feature-readiness",
+      "status": "passed",
+      "input_sha256": "f6f5cfae011626de3333401f0a802ff988b1fd15652c0deb80c4f908cf117660"
+    },
+    {
+      "case_id": "sonic-feature-log-capability",
+      "status": "passed",
+      "input_sha256": "b90cb795a79516426bece43d44273340c09862938ec05ae01d9987081cee1272"
+    },
+    {
+      "case_id": "sonic-feature-manifest",
+      "status": "passed",
+      "input_sha256": "60ea47dcd31cf24f1fc3165911ff3e5bab859a21003b3be40ba43cf90c4f6a74"
+    },
+    {
+      "case_id": "sonic-feature-all-fields",
+      "status": "passed",
+      "input_sha256": "007a91c0603df2e8a0a7917dc3f02d4418b301089c0722635697defbe30dc6fa"
+    },
+    {
+      "case_id": "sonic-feature-multiple",
+      "status": "passed",
+      "input_sha256": "15ec6d59d7207ce06a0e3d385c2a09596e3222c02c9c8ddb944770033ecda232"
+    }
+  ]
+}

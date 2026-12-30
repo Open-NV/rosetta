@@ -229,7 +229,9 @@ IGMP = json.loads((ROOT / "lab/sonic/campaign-igmp-12.json").read_text())
 VXLAN_COMPANIONS = json.loads((ROOT / "lab/sonic/campaign-vxlan-companions-4.json").read_text())
 VXLAN_BOUNDARIES = json.loads((ROOT / "lab/sonic/campaign-vxlan-boundaries-8.json").read_text())
 RA_MTU = json.loads((ROOT / "lab/sonic/campaign-ra-mtu-6.json").read_text())
+FEATURE = json.loads((ROOT / "lab/sonic/campaign-feature-24.json").read_text())
 CAMPAIGNS = [
+    (FEATURE, 24, 2),
     (VXLAN_COMPANIONS, 4, 0),
     (VXLAN_BOUNDARIES, 8, 0),
     (RA_MTU, 6, 0),
@@ -269,6 +271,8 @@ CAMPAIGNS = [
     (RESEARCH, 21, 0),
 ]
 OBSERVED_TYPES = {
+    "sonic-feature-json-true": {"FEATURE:labext:has_global_scope": "True"},
+    "sonic-feature-json-false": {"FEATURE:labext:has_global_scope": "False"},
     **{
         f"sonic-pac-db-{variant}": {
             "PAC_PORT_CONFIG:Ethernet4:reauth_period": "900",
@@ -360,6 +364,7 @@ def test_sonic_campaign_pins_exact_observed_values(plan, key):
             GATEWAY,
             RESOURCES,
             RESTART_EVENTS,
+            FEATURE,
             PASSWH,
             MUX,
             PFCWD,
@@ -427,8 +432,8 @@ def test_all_database_campaigns_are_accounted_for_without_double_counting():
         for manifest in CAPTURES.rglob("manifest.json")
         for case in json.loads(manifest.read_text())["cases"]
     ]
-    assert len(results) == len({row["case_id"] for row in results}) == 509
-    assert sum(row["status"] == "passed" for row in results) == 505
+    assert len(results) == len({row["case_id"] for row in results}) == 533
+    assert sum(row["status"] == "passed" for row in results) == 527
     assert {row["case_id"] for row in results if row["status"] == "failed"} == set(OBSERVED_TYPES)
 
 

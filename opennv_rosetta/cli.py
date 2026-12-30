@@ -6,7 +6,20 @@ import sys
 from dataclasses import asdict
 from pathlib import Path
 
-from . import PLATFORMS, ConfigError, check_device, inspect, merge, parse, translate, validate
+from . import (
+    PLATFORMS,
+    ConfigError,
+    check_device,
+    inspect,
+    merge,
+    parse,
+    sonic_asternos_qinq,
+    sonic_asternos_raguard,
+    sonic_asternos_source_guard,
+    sonic_dell_poe,
+    translate,
+    validate,
+)
 from .audit import audit
 from .cybervision import check_cybervision
 from .ethernet_pair import check_ethernet_pair
@@ -22,6 +35,17 @@ from .sdwan_pair import check_sdwan_pair
 from .sonic_frr import check_ospf_template
 from .vpn_pair import EXPECTATIONS, check_vpn_pair
 from .vpn_pair import SUPPORTED_PROFILES as VPN_PROFILES
+
+_DISTRIBUTION_COMMANDS = {
+    verb + "-" + profile: module
+    for profile, module in {
+        "asternos-qinq": sonic_asternos_qinq,
+        "asternos-raguard": sonic_asternos_raguard,
+        "asternos-source-guard": sonic_asternos_source_guard,
+        "dell-poe": sonic_dell_poe,
+    }.items()
+    for verb in ("parse", "translate")
+}
 
 
 def main():
@@ -40,6 +64,7 @@ def main():
         "translate-sonic-dhcp-snooping",
         "parse-iosxe-eogre",
         "translate-iosxe-eogre",
+        *_DISTRIBUTION_COMMANDS,
         "parse-dell-ptp",
         "translate-dell-ptp",
         "parse-asternos-urpf",
@@ -308,6 +333,18 @@ def main():
             else:
                 sys.stdout.write(vyos_monitor_traffic.render(decode_json(text)))
             return
+        if args.action in _DISTRIBUTION_COMMANDS:
+            adapter = _DISTRIBUTION_COMMANDS[args.action]
+            with args.input.open("rb") as stream:
+                payload = stream.read(65537)
+            if len(payload) > 65536:
+                raise ConfigError("Oversized distribution profile input")
+            text = payload.decode("ascii")
+            if args.action.startswith("parse-"):
+                print(json.dumps(adapter.parse(text), indent=2))
+            else:
+                sys.stdout.write(adapter.render(decode_json(text)))
+            return
         if args.action in {"parse-dell-ptp", "translate-dell-ptp"}:
             from . import sonic_dell_ptp
 
@@ -496,6 +533,8 @@ def main():
             cli.error("Cannot read or validate the offline declaration")
         if args.action in {"parse-supermicro-igmp", "translate-supermicro-igmp"}:
             cli.error("Cannot read or validate a Supermicro IGMP snooping input")
+        if args.action in _DISTRIBUTION_COMMANDS:
+            cli.error("Cannot read or validate the SONiC distribution input")
         if args.action in {"parse-dell-ptp", "translate-dell-ptp"}:
             cli.error("Cannot read or validate a Dell Enterprise SONiC PTP input")
         if args.action in {"parse-sonic-dhcp-snooping", "translate-sonic-dhcp-snooping"}:

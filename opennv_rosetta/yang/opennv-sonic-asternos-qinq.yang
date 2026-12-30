@@ -1,0 +1,76 @@
+module opennv-sonic-asternos-qinq {
+  yang-version 1.1;
+  namespace "urn:opennv:sonic-asternos-qinq";
+  prefix oaq;
+
+  organization "OpenNV";
+  description
+    "Offline representation of a bounded AsterNOS Enterprise v6 QinQ CLI
+     subset. It is distribution-specific and does not describe community
+     SONiC CONFIG_DB or qualify hardware behavior.";
+
+  revision 2026-12-30 {
+    description "Model documented Enterprise v6 QinQ interface commands.";
+    reference
+      "https://docs.asternos.com/enterprise/v6/command-line-reference/ethernet-switching/qinq-configuration/";
+  }
+
+  container qinq {
+    leaf profile {
+      type enumeration { enum asternos-enterprise-v6; }
+      mandatory true;
+    }
+    list interface {
+      key name;
+      ordered-by user;
+      min-elements 1;
+      max-elements 64;
+      leaf name {
+        type string { pattern 'Ethernet[1-9][0-9]{0,3}'; }
+      }
+      leaf protocol {
+        type enumeration { enum "0x8100"; enum "0x88a8"; }
+        description
+          "This local subset admits only the documented default and the
+           reference's explicit 0x88a8 example.";
+      }
+      leaf reset-protocol {
+        type boolean;
+        must ". = 'true'";
+      }
+      leaf basic-enabled {
+        type boolean;
+        must ". = 'true'";
+        must "not(../stack-rule)" {
+          error-message "The local profile keeps basic QinQ separate from VLAN-stack rules";
+        }
+      }
+      leaf-list clear-stack {
+        type enumeration { enum tagged; enum untagged; }
+        ordered-by user;
+        max-elements 2;
+      }
+      list stack-rule {
+        key "mode vlan-id";
+        ordered-by user;
+        max-elements 128;
+        leaf mode { type enumeration { enum tagged; enum untagged; } }
+        must "not(../basic-enabled = 'true')" {
+          error-message "The local profile keeps basic QinQ separate from VLAN-stack rules";
+        }
+        leaf vlan-id { type uint16 { range "1..4094"; } }
+        leaf stack-id { type uint16 { range "1..4094"; } mandatory true; }
+        leaf remark-dot1p { type uint8 { range "0..7"; } }
+        leaf remark-tc {
+          type uint8 { range "0..7"; }
+          description
+            "The source omits numeric bounds. The local adapter intentionally
+             limits this 3-bit marking field to 0..7.";
+        }
+      }
+      must "not(reset-protocol = 'true' and protocol)" {
+        error-message "Set or reset the QinQ protocol in one interface fragment";
+      }
+    }
+  }
+}

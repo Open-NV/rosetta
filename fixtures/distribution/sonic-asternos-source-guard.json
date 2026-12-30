@@ -1,0 +1,454 @@
+[
+  {
+    "id": "sonic-asternos-source-guard-dai-vlan-enable",
+    "feature": "ARP inspection and IP source guard",
+    "source": "https://docs.asternos.com/enterprise/v6/command-line-reference/security-configuration/arp-detection-configuration/",
+    "scope": "AsterNOS Enterprise v6 documented CLI only; not community SONiC CONFIG_DB.",
+    "release_context": "AsterNOS Enterprise & Campus documentation v6 channel; documentation does not identify a specific image build or qualify a hardware SKU.",
+    "assumption": "One manually bounded documented command example; no device readback or enforcement claim.",
+    "verification": "Use the documented show *-source-check config / show anti-attack-check config readback and validate actual binding, trust, and packet-drop behavior on the target SKU.",
+    "native": "vlan 100\n arp anti-attack-check enable",
+    "expected": {
+      "opennv-sonic-asternos-source-guard:source-guard": {
+        "profile": "asternos-enterprise-v6",
+        "vlan": [
+          {
+            "id": 100,
+            "dai": "enabled"
+          }
+        ],
+        "interface": []
+      }
+    },
+    "secondary_source": "https://docs.asternos.com/enterprise/v6/command-line-reference/security-configuration/ipsg-configuration/"
+  },
+  {
+    "id": "sonic-asternos-source-guard-dai-interface-enable",
+    "feature": "ARP inspection and IP source guard",
+    "source": "https://docs.asternos.com/enterprise/v6/command-line-reference/security-configuration/arp-detection-configuration/",
+    "scope": "AsterNOS Enterprise v6 documented CLI only; not community SONiC CONFIG_DB.",
+    "release_context": "AsterNOS Enterprise & Campus documentation v6 channel; documentation does not identify a specific image build or qualify a hardware SKU.",
+    "assumption": "One manually bounded documented command example; no device readback or enforcement claim.",
+    "verification": "Use the documented show *-source-check config / show anti-attack-check config readback and validate actual binding, trust, and packet-drop behavior on the target SKU.",
+    "native": "interface ethernet 1\n arp anti-attack-check enable",
+    "expected": {
+      "opennv-sonic-asternos-source-guard:source-guard": {
+        "profile": "asternos-enterprise-v6",
+        "vlan": [],
+        "interface": [
+          {
+            "name": "Ethernet1",
+            "dai": "enabled"
+          }
+        ]
+      }
+    },
+    "secondary_source": "https://docs.asternos.com/enterprise/v6/command-line-reference/security-configuration/ipsg-configuration/"
+  },
+  {
+    "id": "sonic-asternos-source-guard-dai-vlan-trusted-port",
+    "feature": "ARP inspection and IP source guard",
+    "source": "https://docs.asternos.com/enterprise/v6/command-line-reference/security-configuration/arp-detection-configuration/",
+    "scope": "AsterNOS Enterprise v6 documented CLI only; not community SONiC CONFIG_DB.",
+    "release_context": "AsterNOS Enterprise & Campus documentation v6 channel; documentation does not identify a specific image build or qualify a hardware SKU.",
+    "assumption": "The v6 CLI reference documents the VLAN-view trust-interface command; this alone does not enable DAI.",
+    "verification": "Use the documented show *-source-check config / show anti-attack-check config readback and validate actual binding, trust, and packet-drop behavior on the target SKU.",
+    "native": "vlan 100\n arp anti-attack-check trust interface ethernet 2",
+    "expected": {
+      "opennv-sonic-asternos-source-guard:source-guard": {
+        "profile": "asternos-enterprise-v6",
+        "vlan": [
+          {
+            "id": 100,
+            "dai-trusted-interfaces": [
+              "Ethernet2"
+            ]
+          }
+        ],
+        "interface": []
+      }
+    },
+    "secondary_source": "https://docs.asternos.com/enterprise/v6/command-line-reference/security-configuration/ipsg-configuration/"
+  },
+  {
+    "id": "sonic-asternos-source-guard-dai-vlan-enable-and-trust",
+    "feature": "ARP inspection and IP source guard",
+    "source": "https://docs.asternos.com/enterprise/v6/command-line-reference/security-configuration/arp-detection-configuration/",
+    "scope": "AsterNOS Enterprise v6 documented CLI only; not community SONiC CONFIG_DB.",
+    "release_context": "AsterNOS Enterprise & Campus documentation v6 channel; documentation does not identify a specific image build or qualify a hardware SKU.",
+    "assumption": "DAI enabled on VLAN 100, with Ethernet2 bypassing inspection per the documented trust command.",
+    "verification": "Use the documented show *-source-check config / show anti-attack-check config readback and validate actual binding, trust, and packet-drop behavior on the target SKU.",
+    "native": "vlan 100\n arp anti-attack-check enable\n arp anti-attack-check trust interface ethernet 2",
+    "expected": {
+      "opennv-sonic-asternos-source-guard:source-guard": {
+        "profile": "asternos-enterprise-v6",
+        "vlan": [
+          {
+            "id": 100,
+            "dai": "enabled",
+            "dai-trusted-interfaces": [
+              "Ethernet2"
+            ]
+          }
+        ],
+        "interface": []
+      }
+    },
+    "secondary_source": "https://docs.asternos.com/enterprise/v6/command-line-reference/security-configuration/ipsg-configuration/"
+  },
+  {
+    "id": "sonic-asternos-source-guard-ipsgv4-vlan-enable",
+    "feature": "ARP inspection and IP source guard",
+    "source": "https://docs.asternos.com/enterprise/v6/command-line-reference/security-configuration/arp-detection-configuration/",
+    "scope": "AsterNOS Enterprise v6 documented CLI only; not community SONiC CONFIG_DB.",
+    "release_context": "AsterNOS Enterprise & Campus documentation v6 channel; documentation does not identify a specific image build or qualify a hardware SKU.",
+    "assumption": "The v6 IPSG reference documents IPv4 inspection enabled in VLAN view.",
+    "verification": "Use the documented show *-source-check config / show anti-attack-check config readback and validate actual binding, trust, and packet-drop behavior on the target SKU.",
+    "native": "vlan 100\n ipv4-source-check enable",
+    "expected": {
+      "opennv-sonic-asternos-source-guard:source-guard": {
+        "profile": "asternos-enterprise-v6",
+        "vlan": [
+          {
+            "id": 100,
+            "ipsgv4": "enabled"
+          }
+        ],
+        "interface": []
+      }
+    },
+    "secondary_source": "https://docs.asternos.com/enterprise/v6/command-line-reference/security-configuration/ipsg-configuration/"
+  },
+  {
+    "id": "sonic-asternos-source-guard-ipsgv6-vlan-enable",
+    "feature": "ARP inspection and IP source guard",
+    "source": "https://docs.asternos.com/enterprise/v6/command-line-reference/security-configuration/arp-detection-configuration/",
+    "scope": "AsterNOS Enterprise v6 documented CLI only; not community SONiC CONFIG_DB.",
+    "release_context": "AsterNOS Enterprise & Campus documentation v6 channel; documentation does not identify a specific image build or qualify a hardware SKU.",
+    "assumption": "The v6 IPSG reference documents IPv6 inspection enabled in VLAN view.",
+    "verification": "Use the documented show *-source-check config / show anti-attack-check config readback and validate actual binding, trust, and packet-drop behavior on the target SKU.",
+    "native": "vlan 100\n ipv6-source-check enable",
+    "expected": {
+      "opennv-sonic-asternos-source-guard:source-guard": {
+        "profile": "asternos-enterprise-v6",
+        "vlan": [
+          {
+            "id": 100,
+            "ipsgv6": "enabled"
+          }
+        ],
+        "interface": []
+      }
+    },
+    "secondary_source": "https://docs.asternos.com/enterprise/v6/command-line-reference/security-configuration/ipsg-configuration/"
+  },
+  {
+    "id": "sonic-asternos-source-guard-ipsg-dual-stack-vlan-enable",
+    "feature": "ARP inspection and IP source guard",
+    "source": "https://docs.asternos.com/enterprise/v6/command-line-reference/security-configuration/arp-detection-configuration/",
+    "scope": "AsterNOS Enterprise v6 documented CLI only; not community SONiC CONFIG_DB.",
+    "release_context": "AsterNOS Enterprise & Campus documentation v6 channel; documentation does not identify a specific image build or qualify a hardware SKU.",
+    "assumption": "IPv4 and IPv6 inspection enabled in the same VLAN, as shown in AsterNOS IPSG example.",
+    "verification": "Use the documented show *-source-check config / show anti-attack-check config readback and validate actual binding, trust, and packet-drop behavior on the target SKU.",
+    "native": "vlan 100\n ipv4-source-check enable\n ipv6-source-check enable",
+    "expected": {
+      "opennv-sonic-asternos-source-guard:source-guard": {
+        "profile": "asternos-enterprise-v6",
+        "vlan": [
+          {
+            "id": 100,
+            "ipsgv4": "enabled",
+            "ipsgv6": "enabled"
+          }
+        ],
+        "interface": []
+      }
+    },
+    "secondary_source": "https://docs.asternos.com/enterprise/v6/command-line-reference/security-configuration/ipsg-configuration/"
+  },
+  {
+    "id": "sonic-asternos-source-guard-ipsgv4-vlan-trusted-port",
+    "feature": "ARP inspection and IP source guard",
+    "source": "https://docs.asternos.com/enterprise/v6/command-line-reference/security-configuration/arp-detection-configuration/",
+    "scope": "AsterNOS Enterprise v6 documented CLI only; not community SONiC CONFIG_DB.",
+    "release_context": "AsterNOS Enterprise & Campus documentation v6 channel; documentation does not identify a specific image build or qualify a hardware SKU.",
+    "assumption": "Trusted interface bypass is VLAN-scoped; no IPSG enable command is implied.",
+    "verification": "Use the documented show *-source-check config / show anti-attack-check config readback and validate actual binding, trust, and packet-drop behavior on the target SKU.",
+    "native": "vlan 100\n ipv4-source-check trust interface ethernet 2",
+    "expected": {
+      "opennv-sonic-asternos-source-guard:source-guard": {
+        "profile": "asternos-enterprise-v6",
+        "vlan": [
+          {
+            "id": 100,
+            "ipsgv4-trusted-interfaces": [
+              "Ethernet2"
+            ]
+          }
+        ],
+        "interface": []
+      }
+    },
+    "secondary_source": "https://docs.asternos.com/enterprise/v6/command-line-reference/security-configuration/ipsg-configuration/"
+  },
+  {
+    "id": "sonic-asternos-source-guard-ipsgv6-vlan-trusted-port",
+    "feature": "ARP inspection and IP source guard",
+    "source": "https://docs.asternos.com/enterprise/v6/command-line-reference/security-configuration/arp-detection-configuration/",
+    "scope": "AsterNOS Enterprise v6 documented CLI only; not community SONiC CONFIG_DB.",
+    "release_context": "AsterNOS Enterprise & Campus documentation v6 channel; documentation does not identify a specific image build or qualify a hardware SKU.",
+    "assumption": "Trusted interface bypass is VLAN-scoped; no IPSG enable command is implied.",
+    "verification": "Use the documented show *-source-check config / show anti-attack-check config readback and validate actual binding, trust, and packet-drop behavior on the target SKU.",
+    "native": "vlan 100\n ipv6-source-check trust interface ethernet 2",
+    "expected": {
+      "opennv-sonic-asternos-source-guard:source-guard": {
+        "profile": "asternos-enterprise-v6",
+        "vlan": [
+          {
+            "id": 100,
+            "ipsgv6-trusted-interfaces": [
+              "Ethernet2"
+            ]
+          }
+        ],
+        "interface": []
+      }
+    },
+    "secondary_source": "https://docs.asternos.com/enterprise/v6/command-line-reference/security-configuration/ipsg-configuration/"
+  },
+  {
+    "id": "sonic-asternos-source-guard-ipsg-dual-stack-vlan-trusted-port",
+    "feature": "ARP inspection and IP source guard",
+    "source": "https://docs.asternos.com/enterprise/v6/command-line-reference/security-configuration/arp-detection-configuration/",
+    "scope": "AsterNOS Enterprise v6 documented CLI only; not community SONiC CONFIG_DB.",
+    "release_context": "AsterNOS Enterprise & Campus documentation v6 channel; documentation does not identify a specific image build or qualify a hardware SKU.",
+    "assumption": "Ethernet2 bypasses the documented IPv4 and IPv6 inspection checks for VLAN 100.",
+    "verification": "Use the documented show *-source-check config / show anti-attack-check config readback and validate actual binding, trust, and packet-drop behavior on the target SKU.",
+    "native": "vlan 100\n ipv4-source-check trust interface ethernet 2\n ipv6-source-check trust interface ethernet 2",
+    "expected": {
+      "opennv-sonic-asternos-source-guard:source-guard": {
+        "profile": "asternos-enterprise-v6",
+        "vlan": [
+          {
+            "id": 100,
+            "ipsgv4-trusted-interfaces": [
+              "Ethernet2"
+            ],
+            "ipsgv6-trusted-interfaces": [
+              "Ethernet2"
+            ]
+          }
+        ],
+        "interface": []
+      }
+    },
+    "secondary_source": "https://docs.asternos.com/enterprise/v6/command-line-reference/security-configuration/ipsg-configuration/"
+  },
+  {
+    "id": "sonic-asternos-source-guard-ipsgv4-interface-trusted",
+    "feature": "ARP inspection and IP source guard",
+    "source": "https://docs.asternos.com/enterprise/v6/command-line-reference/security-configuration/arp-detection-configuration/",
+    "scope": "AsterNOS Enterprise v6 documented CLI only; not community SONiC CONFIG_DB.",
+    "release_context": "AsterNOS Enterprise & Campus documentation v6 channel; documentation does not identify a specific image build or qualify a hardware SKU.",
+    "assumption": "Interface-view trusted mode is explicitly documented; it trusts traffic entering through this interface.",
+    "verification": "Use the documented show *-source-check config / show anti-attack-check config readback and validate actual binding, trust, and packet-drop behavior on the target SKU.",
+    "native": "interface ethernet 1\n ipv4-source-check trusted",
+    "expected": {
+      "opennv-sonic-asternos-source-guard:source-guard": {
+        "profile": "asternos-enterprise-v6",
+        "vlan": [],
+        "interface": [
+          {
+            "name": "Ethernet1",
+            "ipsgv4": "trusted"
+          }
+        ]
+      }
+    },
+    "secondary_source": "https://docs.asternos.com/enterprise/v6/command-line-reference/security-configuration/ipsg-configuration/"
+  },
+  {
+    "id": "sonic-asternos-source-guard-ipsgv6-interface-trusted",
+    "feature": "ARP inspection and IP source guard",
+    "source": "https://docs.asternos.com/enterprise/v6/command-line-reference/security-configuration/arp-detection-configuration/",
+    "scope": "AsterNOS Enterprise v6 documented CLI only; not community SONiC CONFIG_DB.",
+    "release_context": "AsterNOS Enterprise & Campus documentation v6 channel; documentation does not identify a specific image build or qualify a hardware SKU.",
+    "assumption": "Interface-view trusted mode is explicitly documented; it trusts traffic entering through this interface.",
+    "verification": "Use the documented show *-source-check config / show anti-attack-check config readback and validate actual binding, trust, and packet-drop behavior on the target SKU.",
+    "native": "interface ethernet 1\n ipv6-source-check trusted",
+    "expected": {
+      "opennv-sonic-asternos-source-guard:source-guard": {
+        "profile": "asternos-enterprise-v6",
+        "vlan": [],
+        "interface": [
+          {
+            "name": "Ethernet1",
+            "ipsgv6": "trusted"
+          }
+        ]
+      }
+    },
+    "secondary_source": "https://docs.asternos.com/enterprise/v6/command-line-reference/security-configuration/ipsg-configuration/"
+  },
+  {
+    "id": "sonic-asternos-source-guard-ipsg-dual-stack-interface-trusted",
+    "feature": "ARP inspection and IP source guard",
+    "source": "https://docs.asternos.com/enterprise/v6/command-line-reference/security-configuration/arp-detection-configuration/",
+    "scope": "AsterNOS Enterprise v6 documented CLI only; not community SONiC CONFIG_DB.",
+    "release_context": "AsterNOS Enterprise & Campus documentation v6 channel; documentation does not identify a specific image build or qualify a hardware SKU.",
+    "assumption": "Ethernet1 is trusted for both IPv4 and IPv6 source verification.",
+    "verification": "Use the documented show *-source-check config / show anti-attack-check config readback and validate actual binding, trust, and packet-drop behavior on the target SKU.",
+    "native": "interface ethernet 1\n ipv4-source-check trusted\n ipv6-source-check trusted",
+    "expected": {
+      "opennv-sonic-asternos-source-guard:source-guard": {
+        "profile": "asternos-enterprise-v6",
+        "vlan": [],
+        "interface": [
+          {
+            "name": "Ethernet1",
+            "ipsgv4": "trusted",
+            "ipsgv6": "trusted"
+          }
+        ]
+      }
+    },
+    "secondary_source": "https://docs.asternos.com/enterprise/v6/command-line-reference/security-configuration/ipsg-configuration/"
+  },
+  {
+    "id": "sonic-asternos-source-guard-dai-interface-trusted",
+    "feature": "ARP inspection and IP source guard",
+    "source": "https://docs.asternos.com/enterprise/v6/command-line-reference/security-configuration/arp-detection-configuration/",
+    "scope": "AsterNOS Enterprise v6 documented CLI only; not community SONiC CONFIG_DB.",
+    "release_context": "AsterNOS Enterprise & Campus documentation v6 channel; documentation does not identify a specific image build or qualify a hardware SKU.",
+    "assumption": "The v6 ARP reference documents interface-view enable/trusted modes; trusted exempts ingress ARP from inspection.",
+    "verification": "Use the documented show *-source-check config / show anti-attack-check config readback and validate actual binding, trust, and packet-drop behavior on the target SKU.",
+    "native": "interface ethernet 1\n arp anti-attack-check trusted",
+    "expected": {
+      "opennv-sonic-asternos-source-guard:source-guard": {
+        "profile": "asternos-enterprise-v6",
+        "vlan": [],
+        "interface": [
+          {
+            "name": "Ethernet1",
+            "dai": "trusted"
+          }
+        ]
+      }
+    },
+    "secondary_source": "https://docs.asternos.com/enterprise/v6/command-line-reference/security-configuration/ipsg-configuration/"
+  },
+  {
+    "id": "sonic-asternos-source-guard-mixed-vlan-security",
+    "feature": "ARP inspection and IP source guard",
+    "source": "https://docs.asternos.com/enterprise/v6/command-line-reference/security-configuration/arp-detection-configuration/",
+    "scope": "AsterNOS Enterprise v6 documented CLI only; not community SONiC CONFIG_DB.",
+    "release_context": "AsterNOS Enterprise & Campus documentation v6 channel; documentation does not identify a specific image build or qualify a hardware SKU.",
+    "assumption": "DAI and IPv4 IPSG are separately enabled and have distinct trusted-port sets on VLAN 100.",
+    "verification": "Use the documented show *-source-check config / show anti-attack-check config readback and validate actual binding, trust, and packet-drop behavior on the target SKU.",
+    "native": "vlan 100\n arp anti-attack-check enable\n arp anti-attack-check trust interface ethernet 2\n ipv4-source-check enable\n ipv4-source-check trust interface ethernet 3",
+    "expected": {
+      "opennv-sonic-asternos-source-guard:source-guard": {
+        "profile": "asternos-enterprise-v6",
+        "vlan": [
+          {
+            "id": 100,
+            "dai": "enabled",
+            "ipsgv4": "enabled",
+            "dai-trusted-interfaces": [
+              "Ethernet2"
+            ],
+            "ipsgv4-trusted-interfaces": [
+              "Ethernet3"
+            ]
+          }
+        ],
+        "interface": []
+      }
+    },
+    "secondary_source": "https://docs.asternos.com/enterprise/v6/command-line-reference/security-configuration/ipsg-configuration/"
+  },
+  {
+    "id": "sonic-asternos-source-guard-multiple-vlans-and-interfaces",
+    "feature": "ARP inspection and IP source guard",
+    "source": "https://docs.asternos.com/enterprise/v6/command-line-reference/security-configuration/arp-detection-configuration/",
+    "scope": "AsterNOS Enterprise v6 documented CLI only; not community SONiC CONFIG_DB.",
+    "release_context": "AsterNOS Enterprise & Campus documentation v6 channel; documentation does not identify a specific image build or qualify a hardware SKU.",
+    "assumption": "Combines independently documented VLAN and interface command contexts; no cross-context inheritance is inferred.",
+    "verification": "Use the documented show *-source-check config / show anti-attack-check config readback and validate actual binding, trust, and packet-drop behavior on the target SKU.",
+    "native": "vlan 100\n arp anti-attack-check enable\n ipv4-source-check enable\nvlan 200\n ipv6-source-check enable\ninterface ethernet 1\n arp anti-attack-check trusted\ninterface ethernet 2\n ipv4-source-check trusted\n ipv6-source-check trusted",
+    "expected": {
+      "opennv-sonic-asternos-source-guard:source-guard": {
+        "profile": "asternos-enterprise-v6",
+        "vlan": [
+          {
+            "id": 100,
+            "dai": "enabled",
+            "ipsgv4": "enabled"
+          },
+          {
+            "id": 200,
+            "ipsgv6": "enabled"
+          }
+        ],
+        "interface": [
+          {
+            "name": "Ethernet1",
+            "dai": "trusted"
+          },
+          {
+            "name": "Ethernet2",
+            "ipsgv4": "trusted",
+            "ipsgv6": "trusted"
+          }
+        ]
+      }
+    },
+    "secondary_source": "https://docs.asternos.com/enterprise/v6/command-line-reference/security-configuration/ipsg-configuration/"
+  },
+  {
+    "id": "sonic-asternos-source-guard-ipsgv4-interface-enable",
+    "feature": "ARP inspection and IP source guard",
+    "source": "https://docs.asternos.com/enterprise/v6/command-line-reference/security-configuration/arp-detection-configuration/",
+    "scope": "AsterNOS Enterprise v6 documented CLI only; not community SONiC CONFIG_DB.",
+    "release_context": "AsterNOS Enterprise & Campus documentation v6 channel; documentation does not identify a specific image build or qualify a hardware SKU.",
+    "assumption": "Interface-view enable syntax is explicitly listed by the v6 IPSG command reference; this example does not infer a VLAN setting.",
+    "verification": "Use show ipv4-source-check config / show ipv6-source-check config readback and validate bindings and packet drops on the target SKU.",
+    "native": "interface ethernet 3\n ipv4-source-check enable",
+    "expected": {
+      "opennv-sonic-asternos-source-guard:source-guard": {
+        "profile": "asternos-enterprise-v6",
+        "vlan": [],
+        "interface": [
+          {
+            "name": "Ethernet3",
+            "ipsgv4": "enabled"
+          }
+        ]
+      }
+    },
+    "secondary_source": "https://docs.asternos.com/enterprise/v6/command-line-reference/security-configuration/ipsg-configuration/"
+  },
+  {
+    "id": "sonic-asternos-source-guard-ipsgv6-interface-enable",
+    "feature": "ARP inspection and IP source guard",
+    "source": "https://docs.asternos.com/enterprise/v6/command-line-reference/security-configuration/arp-detection-configuration/",
+    "scope": "AsterNOS Enterprise v6 documented CLI only; not community SONiC CONFIG_DB.",
+    "release_context": "AsterNOS Enterprise & Campus documentation v6 channel; documentation does not identify a specific image build or qualify a hardware SKU.",
+    "assumption": "Interface-view enable syntax is explicitly listed by the v6 IPSG command reference; this example does not infer a VLAN setting.",
+    "verification": "Use show ipv4-source-check config / show ipv6-source-check config readback and validate bindings and packet drops on the target SKU.",
+    "native": "interface ethernet 4\n ipv6-source-check enable",
+    "expected": {
+      "opennv-sonic-asternos-source-guard:source-guard": {
+        "profile": "asternos-enterprise-v6",
+        "vlan": [],
+        "interface": [
+          {
+            "name": "Ethernet4",
+            "ipsgv6": "enabled"
+          }
+        ]
+      }
+    },
+    "secondary_source": "https://docs.asternos.com/enterprise/v6/command-line-reference/security-configuration/ipsg-configuration/"
+  }
+]

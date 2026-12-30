@@ -1,0 +1,51 @@
+module opennv-sonic-dell-poe {
+  yang-version 1.1;
+  namespace "urn:opennv:sonic-dell-poe";
+  prefix osdp;
+
+  organization "OpenNV";
+  description
+    "Offline typed subset of the Dell Enterprise SONiC PoE CLI. This
+     distribution-specific model does not imply community SONiC support or
+     PoE eligibility on any particular port or hardware platform.";
+
+  revision 2026-12-30 {
+    description "Model documented Dell Enterprise SONiC PoE command forms.";
+    reference
+      "Dell Networking SONiC: Power Over Ethernet, article 000218146,
+       https://www.dell.com/support/kbdoc/en-us/000218146/dell-networking-sonic-power-over-ethernet";
+  }
+
+  container poe {
+    must "power-management or port" {
+      error-message "Configure global power management or at least one port.";
+    }
+    leaf profile {
+      type enumeration { enum dell-enterprise; }
+      mandatory true;
+    }
+    leaf power-management {
+      type enumeration { enum class; enum dynamic; }
+    }
+    list port {
+      key name;
+      ordered-by user;
+      max-elements 64;
+      must "enabled or detection or priority" {
+        error-message "A port entry must contain at least one explicit PoE setting.";
+      }
+      leaf name {
+        type string {
+          pattern 'Eth ([1-9][0-9]{0,2}/){1,2}[1-9][0-9]{0,2}';
+        }
+      }
+      leaf enabled { type boolean; }
+      leaf detection {
+        type enumeration { enum dot3bt; enum "dot3bt+legacy"; }
+      }
+      leaf priority {
+        type enumeration { enum critical; enum high; enum medium; enum low; }
+      }
+    }
+  }
+}

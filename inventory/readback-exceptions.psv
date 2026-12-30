@@ -10,3 +10,5 @@ sonic/campaigns/sonic-relay-pac-8/sonic-pac-db-example.json|different|The expect
 sonic/campaigns/sonic-relay-pac-8/sonic-pac-db-fields.json|different|The second port access control form also failed the field comparison. No authentication conclusion follows.
 sonic/sonic-vxlan-evpn-vlan.json|unavailable|An arbitrary map name cannot supply the missing mandatory vlan or define the VLAN row, even when the NVO exists.
 sonic/sonic-vxlan-tunnel.json|unavailable|This map lacks an explicit mandatory vlan and its corresponding VLAN row.
+sonic/campaigns/sonic-feature-24/sonic-feature-json-true.json|different|The image returned the title-case string True for the JSON boolean true in has_global_scope. The separate string control matched exactly.
+sonic/campaigns/sonic-feature-24/sonic-feature-json-false.json|different|The image returned the title-case string False for the JSON boolean false in has_global_scope. Preserve the type change independently from service status.

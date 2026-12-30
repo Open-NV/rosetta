@@ -1,0 +1,60 @@
+module opennv-sonic-asternos-source-guard {
+  yang-version 1.1;
+  namespace "urn:opennv:sonic-asternos-source-guard";
+  prefix oasg;
+
+  organization "OpenNV";
+  description
+    "Offline AsterNOS Enterprise v6 DAI and IPSG CLI representation. This
+     distribution-specific model does not describe community SONiC CONFIG_DB
+     or establish support beyond the cited vendor documentation.";
+
+  revision 2026-12-30 {
+    description "Model documented AsterNOS Enterprise v6 DAI/IPSG CLI.";
+    reference
+      "https://docs.asternos.com/enterprise/v6/command-line-reference/security-configuration/arp-detection-configuration/
+       https://docs.asternos.com/enterprise/v6/command-line-reference/security-configuration/ipsg-configuration/";
+  }
+
+  typedef ethernet-name {
+    type string { pattern 'Ethernet[1-9][0-9]{0,3}'; }
+  }
+
+  container source-guard {
+    leaf profile {
+      type enumeration { enum asternos-enterprise-v6; }
+      mandatory true;
+    }
+    list vlan {
+      key "id";
+      ordered-by user;
+      leaf id { type uint16 { range "1..4094"; } }
+      leaf dai { type enumeration { enum enabled; } }
+      leaf-list dai-trusted-interfaces {
+        type ethernet-name;
+        ordered-by user;
+      }
+      leaf ipsgv4 { type enumeration { enum enabled; } }
+      leaf-list ipsgv4-trusted-interfaces {
+        type ethernet-name;
+        ordered-by user;
+      }
+      leaf ipsgv6 { type enumeration { enum enabled; } }
+      leaf-list ipsgv6-trusted-interfaces {
+        type ethernet-name;
+        ordered-by user;
+      }
+      must "dai or dai-trusted-interfaces or ipsgv4 or ipsgv4-trusted-interfaces or ipsgv6 or ipsgv6-trusted-interfaces";
+    }
+    list interface {
+      key "name";
+      ordered-by user;
+      leaf name { type ethernet-name; }
+      leaf dai { type enumeration { enum enabled; enum trusted; } }
+      leaf ipsgv4 { type enumeration { enum enabled; enum trusted; } }
+      leaf ipsgv6 { type enumeration { enum enabled; enum trusted; } }
+      must "dai or ipsgv4 or ipsgv6";
+    }
+    must "vlan or interface";
+  }
+}

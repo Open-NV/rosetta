@@ -1,0 +1,12 @@
+{
+  "ietf-yang-library:modules-state": {
+    "module-set-id": "opennv-sonic-dell-poe-2026-12-30",
+    "module": [
+      {
+        "name": "opennv-sonic-dell-poe",
+        "revision": "2026-12-30",
+        "conformance-type": "implement"
+      }
+    ]
+  }
+}

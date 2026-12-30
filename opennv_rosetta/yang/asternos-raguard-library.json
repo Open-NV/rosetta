@@ -1,0 +1,12 @@
+{
+  "ietf-yang-library:modules-state": {
+    "module-set-id": "opennv-sonic-asternos-raguard-2026-12-30",
+    "module": [
+      {
+        "name": "opennv-sonic-asternos-raguard",
+        "revision": "2026-12-30",
+        "conformance-type": "implement"
+      }
+    ]
+  }
+}

@@ -234,7 +234,11 @@ def test_sonic_campaign_is_six_configdb_only_cases_with_matching_input_and_runne
         )
     }
     for relative, expected in original.items():
-        if relative != "lab/sonic/run.sh":
+        # Both launch and comparison utilities have evolved. The original
+        # Git objects are checked by tools/runner_history.py.
+        if relative == "lab/sonic/compare_campaign.py":
+            assert expected == "542d08b3e3e33e7179d68546982586aa17b63355ebd5847a7856199477ab433d"
+        elif relative != "lab/sonic/run.sh":
             assert _digest(ROOT / relative) == expected
 
     assert provenance["configdb"]["started_utc"] == "2026-12-29T16:41:38Z"

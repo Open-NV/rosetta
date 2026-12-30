@@ -1,0 +1,534 @@
+[
+  {
+    "id": "sonic-asternos-raguard-role-user",
+    "feature": "IPv6 first-hop security",
+    "profile": "asternos-routing-gateway-v6.1",
+    "source": "https://docs.asternos.com/routing/command-line-reference/security/ipv6-ra-guard-configuration/",
+    "scope": "AsterNOS Routing & Gateway / AsterNOS-VPP v6.1 Klish CLI, separate from AsterNOS Enterprise v6 switching and community SONiC CONFIG_DB. This models RA Guard only; it does not establish hardware forwarding behavior.",
+    "release_context": "AsterNOS-VPP V6.1R0101P02 release notes list RA Guard protection; exact model/image operation remains to be checked on the intended target.",
+    "native": "interface ethernet 1\n raguard role user",
+    "expected": {
+      "opennv-sonic-asternos-raguard:raguard": {
+        "profile": "asternos-routing-gateway-v6.1",
+        "interface": [
+          {
+            "name": "Ethernet1",
+            "role": "user"
+          }
+        ]
+      }
+    },
+    "assumption": "Documented RA Guard interface role user; no VLAN membership is modeled.",
+    "verification": "On the exact AsterNOS-VPP target, verify with show raguard policy and show raguard role, then check permitted and dropped Router Advertisements for the chosen VLAN and interface role."
+  },
+  {
+    "id": "sonic-asternos-raguard-role-router",
+    "feature": "IPv6 first-hop security",
+    "profile": "asternos-routing-gateway-v6.1",
+    "source": "https://docs.asternos.com/routing/command-line-reference/security/ipv6-ra-guard-configuration/",
+    "scope": "AsterNOS Routing & Gateway / AsterNOS-VPP v6.1 Klish CLI, separate from AsterNOS Enterprise v6 switching and community SONiC CONFIG_DB. This models RA Guard only; it does not establish hardware forwarding behavior.",
+    "release_context": "AsterNOS-VPP V6.1R0101P02 release notes list RA Guard protection; exact model/image operation remains to be checked on the intended target.",
+    "native": "interface ethernet 1\n raguard role router",
+    "expected": {
+      "opennv-sonic-asternos-raguard:raguard": {
+        "profile": "asternos-routing-gateway-v6.1",
+        "interface": [
+          {
+            "name": "Ethernet1",
+            "role": "router"
+          }
+        ]
+      }
+    },
+    "assumption": "Documented RA Guard interface role router; no VLAN membership is modeled.",
+    "verification": "On the exact AsterNOS-VPP target, verify with show raguard policy and show raguard role, then check permitted and dropped Router Advertisements for the chosen VLAN and interface role."
+  },
+  {
+    "id": "sonic-asternos-raguard-role-hybrid",
+    "feature": "IPv6 first-hop security",
+    "profile": "asternos-routing-gateway-v6.1",
+    "source": "https://docs.asternos.com/routing/command-line-reference/security/ipv6-ra-guard-configuration/",
+    "scope": "AsterNOS Routing & Gateway / AsterNOS-VPP v6.1 Klish CLI, separate from AsterNOS Enterprise v6 switching and community SONiC CONFIG_DB. This models RA Guard only; it does not establish hardware forwarding behavior.",
+    "release_context": "AsterNOS-VPP V6.1R0101P02 release notes list RA Guard protection; exact model/image operation remains to be checked on the intended target.",
+    "native": "interface ethernet 1\n raguard role hybrid",
+    "expected": {
+      "opennv-sonic-asternos-raguard:raguard": {
+        "profile": "asternos-routing-gateway-v6.1",
+        "interface": [
+          {
+            "name": "Ethernet1",
+            "role": "hybrid"
+          }
+        ]
+      }
+    },
+    "assumption": "Documented RA Guard interface role hybrid; no VLAN membership is modeled.",
+    "verification": "On the exact AsterNOS-VPP target, verify with show raguard policy and show raguard role, then check permitted and dropped Router Advertisements for the chosen VLAN and interface role."
+  },
+  {
+    "id": "sonic-asternos-raguard-src-ip-single",
+    "feature": "IPv6 first-hop security",
+    "profile": "asternos-routing-gateway-v6.1",
+    "source": "https://docs.asternos.com/routing/command-line-reference/security/ipv6-ra-guard-configuration/",
+    "scope": "AsterNOS Routing & Gateway / AsterNOS-VPP v6.1 Klish CLI, separate from AsterNOS Enterprise v6 switching and community SONiC CONFIG_DB. This models RA Guard only; it does not establish hardware forwarding behavior.",
+    "release_context": "AsterNOS-VPP V6.1R0101P02 release notes list RA Guard protection; exact model/image operation remains to be checked on the intended target.",
+    "native": "vlan 100\n raguard policy src-ip fe80::1a17:25ff:fe37:6722",
+    "expected": {
+      "opennv-sonic-asternos-raguard:raguard": {
+        "profile": "asternos-routing-gateway-v6.1",
+        "vlan": [
+          {
+            "id": 100,
+            "policy": {
+              "src-ip": [
+                "fe80::1a17:25ff:fe37:6722"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "assumption": "One source IPv6 match address from the manual example.",
+    "verification": "On the exact AsterNOS-VPP target, verify with show raguard policy and show raguard role, then check permitted and dropped Router Advertisements for the chosen VLAN and interface role."
+  },
+  {
+    "id": "sonic-asternos-raguard-src-ip-multiple",
+    "feature": "IPv6 first-hop security",
+    "profile": "asternos-routing-gateway-v6.1",
+    "source": "https://docs.asternos.com/routing/command-line-reference/security/ipv6-ra-guard-configuration/",
+    "scope": "AsterNOS Routing & Gateway / AsterNOS-VPP v6.1 Klish CLI, separate from AsterNOS Enterprise v6 switching and community SONiC CONFIG_DB. This models RA Guard only; it does not establish hardware forwarding behavior.",
+    "release_context": "AsterNOS-VPP V6.1R0101P02 release notes list RA Guard protection; exact model/image operation remains to be checked on the intended target.",
+    "native": "vlan 101\n raguard policy src-ip fe80::1a17:25ff:fe37:6722,fe80::1a17:25ff:fe37:6723",
+    "expected": {
+      "opennv-sonic-asternos-raguard:raguard": {
+        "profile": "asternos-routing-gateway-v6.1",
+        "vlan": [
+          {
+            "id": 101,
+            "policy": {
+              "src-ip": [
+                "fe80::1a17:25ff:fe37:6722",
+                "fe80::1a17:25ff:fe37:6723"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "assumption": "The manual states multiple IPv6 source addresses are supported; list order is preserved.",
+    "verification": "On the exact AsterNOS-VPP target, verify with show raguard policy and show raguard role, then check permitted and dropped Router Advertisements for the chosen VLAN and interface role."
+  },
+  {
+    "id": "sonic-asternos-raguard-src-mac-single",
+    "feature": "IPv6 first-hop security",
+    "profile": "asternos-routing-gateway-v6.1",
+    "source": "https://docs.asternos.com/routing/command-line-reference/security/ipv6-ra-guard-configuration/",
+    "scope": "AsterNOS Routing & Gateway / AsterNOS-VPP v6.1 Klish CLI, separate from AsterNOS Enterprise v6 switching and community SONiC CONFIG_DB. This models RA Guard only; it does not establish hardware forwarding behavior.",
+    "release_context": "AsterNOS-VPP V6.1R0101P02 release notes list RA Guard protection; exact model/image operation remains to be checked on the intended target.",
+    "native": "vlan 102\n raguard policy src-mac 00:00:01:02:03:11",
+    "expected": {
+      "opennv-sonic-asternos-raguard:raguard": {
+        "profile": "asternos-routing-gateway-v6.1",
+        "vlan": [
+          {
+            "id": 102,
+            "policy": {
+              "src-mac": [
+                "00:00:01:02:03:11"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "assumption": "One source MAC match from the manual example.",
+    "verification": "On the exact AsterNOS-VPP target, verify with show raguard policy and show raguard role, then check permitted and dropped Router Advertisements for the chosen VLAN and interface role."
+  },
+  {
+    "id": "sonic-asternos-raguard-src-mac-multiple",
+    "feature": "IPv6 first-hop security",
+    "profile": "asternos-routing-gateway-v6.1",
+    "source": "https://docs.asternos.com/routing/command-line-reference/security/ipv6-ra-guard-configuration/",
+    "scope": "AsterNOS Routing & Gateway / AsterNOS-VPP v6.1 Klish CLI, separate from AsterNOS Enterprise v6 switching and community SONiC CONFIG_DB. This models RA Guard only; it does not establish hardware forwarding behavior.",
+    "release_context": "AsterNOS-VPP V6.1R0101P02 release notes list RA Guard protection; exact model/image operation remains to be checked on the intended target.",
+    "native": "vlan 103\n raguard policy src-mac 00:00:01:02:03:11,00:00:01:02:03:12",
+    "expected": {
+      "opennv-sonic-asternos-raguard:raguard": {
+        "profile": "asternos-routing-gateway-v6.1",
+        "vlan": [
+          {
+            "id": 103,
+            "policy": {
+              "src-mac": [
+                "00:00:01:02:03:11",
+                "00:00:01:02:03:12"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "assumption": "The manual permits multiple source MACs; this shape is documented syntax but not tested on a target.",
+    "verification": "On the exact AsterNOS-VPP target, verify with show raguard policy and show raguard role, then check permitted and dropped Router Advertisements for the chosen VLAN and interface role."
+  },
+  {
+    "id": "sonic-asternos-raguard-hop-high-minimum",
+    "feature": "IPv6 first-hop security",
+    "profile": "asternos-routing-gateway-v6.1",
+    "source": "https://docs.asternos.com/routing/command-line-reference/security/ipv6-ra-guard-configuration/",
+    "scope": "AsterNOS Routing & Gateway / AsterNOS-VPP v6.1 Klish CLI, separate from AsterNOS Enterprise v6 switching and community SONiC CONFIG_DB. This models RA Guard only; it does not establish hardware forwarding behavior.",
+    "release_context": "AsterNOS-VPP V6.1R0101P02 release notes list RA Guard protection; exact model/image operation remains to be checked on the intended target.",
+    "native": "vlan 104\n raguard policy hop-limit-high 0",
+    "expected": {
+      "opennv-sonic-asternos-raguard:raguard": {
+        "profile": "asternos-routing-gateway-v6.1",
+        "vlan": [
+          {
+            "id": 104,
+            "policy": {
+              "hop-limit-high": 0
+            }
+          }
+        ]
+      }
+    },
+    "assumption": "Tests the documented hop-limit value lower boundary 0.",
+    "verification": "On the exact AsterNOS-VPP target, verify with show raguard policy and show raguard role, then check permitted and dropped Router Advertisements for the chosen VLAN and interface role."
+  },
+  {
+    "id": "sonic-asternos-raguard-hop-high-maximum",
+    "feature": "IPv6 first-hop security",
+    "profile": "asternos-routing-gateway-v6.1",
+    "source": "https://docs.asternos.com/routing/command-line-reference/security/ipv6-ra-guard-configuration/",
+    "scope": "AsterNOS Routing & Gateway / AsterNOS-VPP v6.1 Klish CLI, separate from AsterNOS Enterprise v6 switching and community SONiC CONFIG_DB. This models RA Guard only; it does not establish hardware forwarding behavior.",
+    "release_context": "AsterNOS-VPP V6.1R0101P02 release notes list RA Guard protection; exact model/image operation remains to be checked on the intended target.",
+    "native": "vlan 105\n raguard policy hop-limit-high 255",
+    "expected": {
+      "opennv-sonic-asternos-raguard:raguard": {
+        "profile": "asternos-routing-gateway-v6.1",
+        "vlan": [
+          {
+            "id": 105,
+            "policy": {
+              "hop-limit-high": 255
+            }
+          }
+        ]
+      }
+    },
+    "assumption": "Tests the documented hop-limit value upper boundary 255.",
+    "verification": "On the exact AsterNOS-VPP target, verify with show raguard policy and show raguard role, then check permitted and dropped Router Advertisements for the chosen VLAN and interface role."
+  },
+  {
+    "id": "sonic-asternos-raguard-hop-low-minimum",
+    "feature": "IPv6 first-hop security",
+    "profile": "asternos-routing-gateway-v6.1",
+    "source": "https://docs.asternos.com/routing/command-line-reference/security/ipv6-ra-guard-configuration/",
+    "scope": "AsterNOS Routing & Gateway / AsterNOS-VPP v6.1 Klish CLI, separate from AsterNOS Enterprise v6 switching and community SONiC CONFIG_DB. This models RA Guard only; it does not establish hardware forwarding behavior.",
+    "release_context": "AsterNOS-VPP V6.1R0101P02 release notes list RA Guard protection; exact model/image operation remains to be checked on the intended target.",
+    "native": "vlan 106\n raguard policy hop-limit-low 0",
+    "expected": {
+      "opennv-sonic-asternos-raguard:raguard": {
+        "profile": "asternos-routing-gateway-v6.1",
+        "vlan": [
+          {
+            "id": 106,
+            "policy": {
+              "hop-limit-low": 0
+            }
+          }
+        ]
+      }
+    },
+    "assumption": "Tests the documented hop-limit value lower boundary 0.",
+    "verification": "On the exact AsterNOS-VPP target, verify with show raguard policy and show raguard role, then check permitted and dropped Router Advertisements for the chosen VLAN and interface role."
+  },
+  {
+    "id": "sonic-asternos-raguard-hop-low-maximum",
+    "feature": "IPv6 first-hop security",
+    "profile": "asternos-routing-gateway-v6.1",
+    "source": "https://docs.asternos.com/routing/command-line-reference/security/ipv6-ra-guard-configuration/",
+    "scope": "AsterNOS Routing & Gateway / AsterNOS-VPP v6.1 Klish CLI, separate from AsterNOS Enterprise v6 switching and community SONiC CONFIG_DB. This models RA Guard only; it does not establish hardware forwarding behavior.",
+    "release_context": "AsterNOS-VPP V6.1R0101P02 release notes list RA Guard protection; exact model/image operation remains to be checked on the intended target.",
+    "native": "vlan 107\n raguard policy hop-limit-low 255",
+    "expected": {
+      "opennv-sonic-asternos-raguard:raguard": {
+        "profile": "asternos-routing-gateway-v6.1",
+        "vlan": [
+          {
+            "id": 107,
+            "policy": {
+              "hop-limit-low": 255
+            }
+          }
+        ]
+      }
+    },
+    "assumption": "Tests the documented hop-limit value upper boundary 255.",
+    "verification": "On the exact AsterNOS-VPP target, verify with show raguard policy and show raguard role, then check permitted and dropped Router Advertisements for the chosen VLAN and interface role."
+  },
+  {
+    "id": "sonic-asternos-raguard-managed-flag-on",
+    "feature": "IPv6 first-hop security",
+    "profile": "asternos-routing-gateway-v6.1",
+    "source": "https://docs.asternos.com/routing/command-line-reference/security/ipv6-ra-guard-configuration/",
+    "scope": "AsterNOS Routing & Gateway / AsterNOS-VPP v6.1 Klish CLI, separate from AsterNOS Enterprise v6 switching and community SONiC CONFIG_DB. This models RA Guard only; it does not establish hardware forwarding behavior.",
+    "release_context": "AsterNOS-VPP V6.1R0101P02 release notes list RA Guard protection; exact model/image operation remains to be checked on the intended target.",
+    "native": "vlan 108\n raguard policy managed-flag on",
+    "expected": {
+      "opennv-sonic-asternos-raguard:raguard": {
+        "profile": "asternos-routing-gateway-v6.1",
+        "vlan": [
+          {
+            "id": 108,
+            "policy": {
+              "managed-flag": "on"
+            }
+          }
+        ]
+      }
+    },
+    "assumption": "Documented managed-flag match value on.",
+    "verification": "On the exact AsterNOS-VPP target, verify with show raguard policy and show raguard role, then check permitted and dropped Router Advertisements for the chosen VLAN and interface role."
+  },
+  {
+    "id": "sonic-asternos-raguard-managed-flag-off",
+    "feature": "IPv6 first-hop security",
+    "profile": "asternos-routing-gateway-v6.1",
+    "source": "https://docs.asternos.com/routing/command-line-reference/security/ipv6-ra-guard-configuration/",
+    "scope": "AsterNOS Routing & Gateway / AsterNOS-VPP v6.1 Klish CLI, separate from AsterNOS Enterprise v6 switching and community SONiC CONFIG_DB. This models RA Guard only; it does not establish hardware forwarding behavior.",
+    "release_context": "AsterNOS-VPP V6.1R0101P02 release notes list RA Guard protection; exact model/image operation remains to be checked on the intended target.",
+    "native": "vlan 109\n raguard policy managed-flag off",
+    "expected": {
+      "opennv-sonic-asternos-raguard:raguard": {
+        "profile": "asternos-routing-gateway-v6.1",
+        "vlan": [
+          {
+            "id": 109,
+            "policy": {
+              "managed-flag": "off"
+            }
+          }
+        ]
+      }
+    },
+    "assumption": "Documented managed-flag match value off.",
+    "verification": "On the exact AsterNOS-VPP target, verify with show raguard policy and show raguard role, then check permitted and dropped Router Advertisements for the chosen VLAN and interface role."
+  },
+  {
+    "id": "sonic-asternos-raguard-other-flag-on",
+    "feature": "IPv6 first-hop security",
+    "profile": "asternos-routing-gateway-v6.1",
+    "source": "https://docs.asternos.com/routing/command-line-reference/security/ipv6-ra-guard-configuration/",
+    "scope": "AsterNOS Routing & Gateway / AsterNOS-VPP v6.1 Klish CLI, separate from AsterNOS Enterprise v6 switching and community SONiC CONFIG_DB. This models RA Guard only; it does not establish hardware forwarding behavior.",
+    "release_context": "AsterNOS-VPP V6.1R0101P02 release notes list RA Guard protection; exact model/image operation remains to be checked on the intended target.",
+    "native": "vlan 110\n raguard policy other-flag on",
+    "expected": {
+      "opennv-sonic-asternos-raguard:raguard": {
+        "profile": "asternos-routing-gateway-v6.1",
+        "vlan": [
+          {
+            "id": 110,
+            "policy": {
+              "other-flag": "on"
+            }
+          }
+        ]
+      }
+    },
+    "assumption": "Documented other-flag match value on.",
+    "verification": "On the exact AsterNOS-VPP target, verify with show raguard policy and show raguard role, then check permitted and dropped Router Advertisements for the chosen VLAN and interface role."
+  },
+  {
+    "id": "sonic-asternos-raguard-other-flag-off",
+    "feature": "IPv6 first-hop security",
+    "profile": "asternos-routing-gateway-v6.1",
+    "source": "https://docs.asternos.com/routing/command-line-reference/security/ipv6-ra-guard-configuration/",
+    "scope": "AsterNOS Routing & Gateway / AsterNOS-VPP v6.1 Klish CLI, separate from AsterNOS Enterprise v6 switching and community SONiC CONFIG_DB. This models RA Guard only; it does not establish hardware forwarding behavior.",
+    "release_context": "AsterNOS-VPP V6.1R0101P02 release notes list RA Guard protection; exact model/image operation remains to be checked on the intended target.",
+    "native": "vlan 111\n raguard policy other-flag off",
+    "expected": {
+      "opennv-sonic-asternos-raguard:raguard": {
+        "profile": "asternos-routing-gateway-v6.1",
+        "vlan": [
+          {
+            "id": 111,
+            "policy": {
+              "other-flag": "off"
+            }
+          }
+        ]
+      }
+    },
+    "assumption": "Documented other-flag match value off.",
+    "verification": "On the exact AsterNOS-VPP target, verify with show raguard policy and show raguard role, then check permitted and dropped Router Advertisements for the chosen VLAN and interface role."
+  },
+  {
+    "id": "sonic-asternos-raguard-prefix-single",
+    "feature": "IPv6 first-hop security",
+    "profile": "asternos-routing-gateway-v6.1",
+    "source": "https://docs.asternos.com/routing/command-line-reference/security/ipv6-ra-guard-configuration/",
+    "scope": "AsterNOS Routing & Gateway / AsterNOS-VPP v6.1 Klish CLI, separate from AsterNOS Enterprise v6 switching and community SONiC CONFIG_DB. This models RA Guard only; it does not establish hardware forwarding behavior.",
+    "release_context": "AsterNOS-VPP V6.1R0101P02 release notes list RA Guard protection; exact model/image operation remains to be checked on the intended target.",
+    "native": "vlan 110\n raguard policy prefix 2001:db8:100::/64",
+    "expected": {
+      "opennv-sonic-asternos-raguard:raguard": {
+        "profile": "asternos-routing-gateway-v6.1",
+        "vlan": [
+          {
+            "id": 110,
+            "policy": {
+              "prefix": [
+                "2001:db8:100::/64"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "assumption": "Validates the documented IPv6 prefix match command form; the manual example omits its required argument and is not copied.",
+    "verification": "On the exact AsterNOS-VPP target, verify with show raguard policy and show raguard role, then check permitted and dropped Router Advertisements for the chosen VLAN and interface role."
+  },
+  {
+    "id": "sonic-asternos-raguard-prefix-multiple",
+    "feature": "IPv6 first-hop security",
+    "profile": "asternos-routing-gateway-v6.1",
+    "source": "https://docs.asternos.com/routing/command-line-reference/security/ipv6-ra-guard-configuration/",
+    "scope": "AsterNOS Routing & Gateway / AsterNOS-VPP v6.1 Klish CLI, separate from AsterNOS Enterprise v6 switching and community SONiC CONFIG_DB. This models RA Guard only; it does not establish hardware forwarding behavior.",
+    "release_context": "AsterNOS-VPP V6.1R0101P02 release notes list RA Guard protection; exact model/image operation remains to be checked on the intended target.",
+    "native": "vlan 111\n raguard policy prefix 2001:db8:100::/64,2001:db8:200::/64",
+    "expected": {
+      "opennv-sonic-asternos-raguard:raguard": {
+        "profile": "asternos-routing-gateway-v6.1",
+        "vlan": [
+          {
+            "id": 111,
+            "policy": {
+              "prefix": [
+                "2001:db8:100::/64",
+                "2001:db8:200::/64"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "assumption": "The manual says multiple advertised prefixes are supported; exact matching behavior is not claimed.",
+    "verification": "On the exact AsterNOS-VPP target, verify with show raguard policy and show raguard role, then check permitted and dropped Router Advertisements for the chosen VLAN and interface role."
+  },
+  {
+    "id": "sonic-asternos-raguard-router-pref-low",
+    "feature": "IPv6 first-hop security",
+    "profile": "asternos-routing-gateway-v6.1",
+    "source": "https://docs.asternos.com/routing/command-line-reference/security/ipv6-ra-guard-configuration/",
+    "scope": "AsterNOS Routing & Gateway / AsterNOS-VPP v6.1 Klish CLI, separate from AsterNOS Enterprise v6 switching and community SONiC CONFIG_DB. This models RA Guard only; it does not establish hardware forwarding behavior.",
+    "release_context": "AsterNOS-VPP V6.1R0101P02 release notes list RA Guard protection; exact model/image operation remains to be checked on the intended target.",
+    "native": "vlan 112\n raguard policy router-pref-max low",
+    "expected": {
+      "opennv-sonic-asternos-raguard:raguard": {
+        "profile": "asternos-routing-gateway-v6.1",
+        "vlan": [
+          {
+            "id": 112,
+            "policy": {
+              "router-pref-max": "low"
+            }
+          }
+        ]
+      }
+    },
+    "assumption": "Documented router-pref-max value low. The documented less-than-or-equal forwarding rule is handled by the platform, not tested here.",
+    "verification": "On the exact AsterNOS-VPP target, verify with show raguard policy and show raguard role, then check permitted and dropped Router Advertisements for the chosen VLAN and interface role."
+  },
+  {
+    "id": "sonic-asternos-raguard-router-pref-medium",
+    "feature": "IPv6 first-hop security",
+    "profile": "asternos-routing-gateway-v6.1",
+    "source": "https://docs.asternos.com/routing/command-line-reference/security/ipv6-ra-guard-configuration/",
+    "scope": "AsterNOS Routing & Gateway / AsterNOS-VPP v6.1 Klish CLI, separate from AsterNOS Enterprise v6 switching and community SONiC CONFIG_DB. This models RA Guard only; it does not establish hardware forwarding behavior.",
+    "release_context": "AsterNOS-VPP V6.1R0101P02 release notes list RA Guard protection; exact model/image operation remains to be checked on the intended target.",
+    "native": "vlan 113\n raguard policy router-pref-max medium",
+    "expected": {
+      "opennv-sonic-asternos-raguard:raguard": {
+        "profile": "asternos-routing-gateway-v6.1",
+        "vlan": [
+          {
+            "id": 113,
+            "policy": {
+              "router-pref-max": "medium"
+            }
+          }
+        ]
+      }
+    },
+    "assumption": "Documented router-pref-max value medium. The documented less-than-or-equal forwarding rule is handled by the platform, not tested here.",
+    "verification": "On the exact AsterNOS-VPP target, verify with show raguard policy and show raguard role, then check permitted and dropped Router Advertisements for the chosen VLAN and interface role."
+  },
+  {
+    "id": "sonic-asternos-raguard-router-pref-high",
+    "feature": "IPv6 first-hop security",
+    "profile": "asternos-routing-gateway-v6.1",
+    "source": "https://docs.asternos.com/routing/command-line-reference/security/ipv6-ra-guard-configuration/",
+    "scope": "AsterNOS Routing & Gateway / AsterNOS-VPP v6.1 Klish CLI, separate from AsterNOS Enterprise v6 switching and community SONiC CONFIG_DB. This models RA Guard only; it does not establish hardware forwarding behavior.",
+    "release_context": "AsterNOS-VPP V6.1R0101P02 release notes list RA Guard protection; exact model/image operation remains to be checked on the intended target.",
+    "native": "vlan 114\n raguard policy router-pref-max high",
+    "expected": {
+      "opennv-sonic-asternos-raguard:raguard": {
+        "profile": "asternos-routing-gateway-v6.1",
+        "vlan": [
+          {
+            "id": 114,
+            "policy": {
+              "router-pref-max": "high"
+            }
+          }
+        ]
+      }
+    },
+    "assumption": "Documented router-pref-max value high. The documented less-than-or-equal forwarding rule is handled by the platform, not tested here.",
+    "verification": "On the exact AsterNOS-VPP target, verify with show raguard policy and show raguard role, then check permitted and dropped Router Advertisements for the chosen VLAN and interface role."
+  },
+  {
+    "id": "sonic-asternos-raguard-combined-policy-and-role",
+    "feature": "IPv6 first-hop security",
+    "profile": "asternos-routing-gateway-v6.1",
+    "source": "https://docs.asternos.com/routing/command-line-reference/security/ipv6-ra-guard-configuration/",
+    "scope": "AsterNOS Routing & Gateway / AsterNOS-VPP v6.1 Klish CLI, separate from AsterNOS Enterprise v6 switching and community SONiC CONFIG_DB. This models RA Guard only; it does not establish hardware forwarding behavior.",
+    "release_context": "AsterNOS-VPP V6.1R0101P02 release notes list RA Guard protection; exact model/image operation remains to be checked on the intended target.",
+    "native": "vlan 115\n raguard policy src-ip fe80::1\n raguard policy src-mac 00:00:01:02:03:11\n raguard policy hop-limit-high 255\n raguard policy hop-limit-low 1\n raguard policy managed-flag on\n raguard policy other-flag off\n raguard policy prefix 2001:db8:115::/64\n raguard policy router-pref-max medium\ninterface ethernet 2\n raguard role hybrid",
+    "expected": {
+      "opennv-sonic-asternos-raguard:raguard": {
+        "profile": "asternos-routing-gateway-v6.1",
+        "vlan": [
+          {
+            "id": 115,
+            "policy": {
+              "src-ip": [
+                "fe80::1"
+              ],
+              "src-mac": [
+                "00:00:01:02:03:11"
+              ],
+              "hop-limit-high": 255,
+              "hop-limit-low": 1,
+              "managed-flag": "on",
+              "other-flag": "off",
+              "prefix": [
+                "2001:db8:115::/64"
+              ],
+              "router-pref-max": "medium"
+            }
+          }
+        ],
+        "interface": [
+          {
+            "name": "Ethernet2",
+            "role": "hybrid"
+          }
+        ]
+      }
+    },
+    "assumption": "All documented rule fields are composed on VLAN 115 with a hybrid port role. The port-to-VLAN membership is outside this model and must be verified separately.",
+    "verification": "On the exact AsterNOS-VPP target, verify with show raguard policy and show raguard role, then check permitted and dropped Router Advertisements for the chosen VLAN and interface role."
+  }
+]

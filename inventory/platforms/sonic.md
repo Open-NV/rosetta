@@ -4,15 +4,15 @@
 
 Lab target — [SONiC VS](https://github.com/sonic-net/sonic-buildimage/blob/master/platform/vs/README.vsdocker.md) CONFIG_DB and software paths.
 
-Of 210 feature families, **119** have primary examples, **117** have strict offline cases and **118** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 210 feature families, **120** have primary examples, **118** have strict offline cases and **119** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
 | V | 57 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
-| P | 57 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
+| P | 58 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
 | H | 12 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
 | N | 1 | The cited platform source expressly limits support. Check the exact vendor distribution and release. |
-| ? | 43 | Unresolved applicability or lab path. Do not assume support. |
+| ? | 42 | Unresolved applicability or lab path. Do not assume support. |
 | - | 40 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
@@ -318,7 +318,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Voice and SIP | - | — | — | — | Dial peers, codec ordering, SIP registration, media binding and survivability |
-| Application hosting | ? | — | — | — | Resource allocation, virtual NICs, start policy and application attachment |
+| Application hosting | P | [documented 1336](#source-1336) · [local-readback 1337](#source-1337) · [local-mismatch 1338](#source-1338) · [local-mismatch 1339](#source-1339) · [local-rejection 1340](#source-1340) | — | [Strict 24](../../fixtures/research/sonic.json#L3720) | Resource allocation, virtual NICs, start policy and application attachment |
 | TLS inspection | - | — | — | — | Trustpoint references, profile selection, exceptions and verification of consent. Autonomous XE partial coverage requires Manager-enrolled SD-Routing |
 
 ## Image and platform evidence
@@ -2488,3 +2488,33 @@ Exact supplied fields for four complete tunnel and NVO variants, including both 
 **local-readback** · [SONiC VS master.1318746-cbd805516 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-vxlan-boundaries-8/manifest.json)
 
 Eight exact projections including dotted keys, a digit-leading tunnel name and lower and upper VLAN and VNI boundaries. No orchestration, peer, forwarding, reload or hardware test.
+
+### Source 1336
+
+**documented** · [SONiC Application Extension and FEATURE](https://github.com/sonic-net/SONiC/blob/master/doc/sonic-application-extension/sonic-application-extention-hld.md)
+
+Installed packages register as features. FEATURE covers startup controls. A manifest, service units and the selected image determine installation, dependencies and runtime behavior.
+
+### Source 1337
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 FEATURE](../../fixtures/captures/sonic/campaigns/sonic-feature-24/manifest.json)
+
+Twenty-two exact CONFIG_DB projections for service startup, owner, restart and instance flags. No package, service, orchestration or persistence test.
+
+### Source 1338
+
+**local-mismatch** · [SONiC VS master.1318746-cbd805516 FEATURE](../../fixtures/captures/sonic/campaigns/sonic-feature-24/manifest.json)
+
+Both JSON booleans for has_global_scope returned as title-case strings. The matching string controls were exact. Retain the original types and review before use.
+
+### Source 1339
+
+**local-mismatch** · [SONiC VS master.1318746-cbd805516 packaged YANG](../../fixtures/captures/sonic/feature-schema/trial-1/observations.json)
+
+Installed SonicYang retained 22 of 24 policies exactly and reported two projection differences. It accepted an unknown state string that Rosetta rejects.
+
+### Source 1340
+
+**local-rejection** · [SONiC VS master.1318746-cbd805516 packaged YANG](../../fixtures/captures/sonic/feature-schema/trial-1/observations.json)
+
+The image loader rejected four controls for an unknown owner, invalid readiness flag, overlong name and unmodeled fallback setting. This does not test runtime semantics.

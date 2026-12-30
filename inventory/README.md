@@ -332,5 +332,5 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Feature | IOS | XE | XE SD-WAN | NX-OS | XR | EOS | SONiC | VyOS | Variations to check |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | Voice and SIP | P | P | C | - | - | - | - | - | Dial peers, codec ordering, SIP registration, media binding and survivability |
-| Application hosting | ? | P | C | P | P | P | ? | P | Resource allocation, virtual NICs, start policy and application attachment |
+| Application hosting | ? | P | C | P | P | P | P | P | Resource allocation, virtual NICs, start policy and application attachment |
 | TLS inspection | ? | P | C | - | - | - | - | ? | Trustpoint references, profile selection, exceptions and verification of consent. Autonomous XE partial coverage requires Manager-enrolled SD-Routing |

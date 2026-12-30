@@ -26,6 +26,10 @@ representation.
 The campaign capture files retain their original readback evidence and status. Normalization does not rewrite those records or mark their campaign result as
 passed.
 
+The `FEATURE.has_global_scope` cases retain the original scalar type. A caller
+must review this difference before selecting the service scope representation
+for a target build.
+
 ## Isolated database comparisons
 
 | Isolated run | Exact CONFIG_DB matches | Notes |
@@ -68,7 +72,8 @@ passed.
 | [IPv6 RA MTU](../fixtures/captures/sonic/campaigns/sonic-ra-mtu-6/manifest.json) | 6 of 6 | [Advertised values and omission](sonic-icmp.md) on four routed interface tables |
 | [VXLAN map companions](../fixtures/captures/sonic/campaigns/sonic-vxlan-companions-4/manifest.json) | 4 of 4 | [Two numeric values failed YANG loading](sonic-vxlan.md#image-schema-and-storage-comparison) |
 | [VXLAN identifiers and boundaries](../fixtures/captures/sonic/campaigns/sonic-vxlan-boundaries-8/manifest.json) | 8 of 8 | [All eight passed model validation](sonic-vxlan.md#image-schema-and-storage-comparison) |
-| Total | 505 of 509 | Four distinct input cases with type changes |
+| [Service startup](../fixtures/captures/sonic/campaigns/sonic-feature-24/manifest.json) | 22 of 24 | [Global scope booleans became strings](sonic-feature.md) |
+| Total | 527 of 533 | Six distinct input cases with type changes |
 
 All manifests record the same SONiC VS build, `master.1318746-cbd805516`, and the same local image digest. The totals count each case ID once. A retry with different input types has its own ID. The suite compares each supplied row against an isolated CONFIG_DB write and read. It checks the serialized input digest, each observed field and its JSON type. The public projection omits unrelated rows. A matching port-channel reference, for instance, does not prove the port exists or that the switch can apply that queue map. This test covers database representation only. No MACsec profile, production configuration or key material was used.
 

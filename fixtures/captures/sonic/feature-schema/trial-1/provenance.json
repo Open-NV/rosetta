@@ -1,0 +1,36 @@
+{
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "limits": {
+    "container_name": "opennv-rosetta-lab",
+    "network": "none",
+    "cpus": 0.5,
+    "memory_bytes": 805306368,
+    "host_mounts": false,
+    "privileged": false,
+    "read_only": true,
+    "cap_drop": [
+      "ALL"
+    ],
+    "pids_limit": 32
+  },
+  "platform": "sonic",
+  "trial": 1,
+  "started_utc": "2026-12-30T14:00:54Z",
+  "finished_utc": "2026-12-30T14:01:13Z",
+  "runner_revision": "28924d0f08c282939cc134a420e7372af24bfa36",
+  "runner_sha256": {
+    "lab/sonic/feature_schema.py": "bc26d3a8e3e838d3c3b43ec9bb47a8049293301ba2f1e49e7dca7bd764d7492c",
+    "lab/sonic/vxlan_schema.py": "9f1cccfabc419a230d166af8f4fb4d46c379232da8dffe105282f12c5344a319",
+    "lab/sonic/rip/probe.py": "bf4cf83b6d06492b7ae1f6e59301332eba643f8acf4cc97c0208bfde9469592e",
+    "lab/sonic/campaign-wan-6.json": "a1e7f9366da9b287fa9988021702cf0f76dd1d29d83ac813253526fb7a1a1e86",
+    "lab/sonic/campaign-feature-24.json": "fd8413e4273ea6121a9d562edb6e5c74300ab9936d9ea926aee59959dda12c79"
+  },
+  "input_sha256": "0d52c2719246b9ec21db6d8df8a1d0ce895969a27399ebc281a1b947f739c58c",
+  "observations_sha256": "2c057bd2e0f0078c3b94772eeaa9dd46d5369a6dff6f6eb452001fe4d017a1f5",
+  "exit_code": 0,
+  "removed": true,
+  "scope": "Installed SonicYang load, tree validation and strict field projection only. No database writes, package installation, workload or orchestration."
+}

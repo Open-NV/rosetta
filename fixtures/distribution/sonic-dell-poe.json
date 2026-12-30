@@ -1,0 +1,145 @@
+[
+  {
+    "id": "sonic-dell-poe-global-dynamic-only",
+    "feature": "PoE",
+    "profile": "dell-enterprise",
+    "source": "https://www.dell.com/support/kbdoc/en-us/000218146/dell-networking-sonic-power-over-ethernet",
+    "assumption": "Dell documents dynamic power management. The fixture shows only the global command and makes no per-port or hardware claim.",
+    "native": "poe power management dynamic",
+    "scope": "Dell Enterprise SONiC vendor CLI; separate from community SONiC CONFIG_DB. This is syntax coverage only, not hardware validation.",
+    "verification": "show poe; inspect power management mode and budget on supported hardware.",
+    "expected": {"opennv-sonic-dell-poe:poe": {"profile": "dell-enterprise", "power-management": "dynamic"}}
+  },
+  {
+    "id": "sonic-dell-poe-global-class-only",
+    "feature": "PoE",
+    "profile": "dell-enterprise",
+    "source": "https://www.dell.com/support/kbdoc/en-us/000218146/dell-networking-sonic-power-over-ethernet",
+    "assumption": "Dell documents class-based power management, which reserves a class-based amount of power. No per-port or hardware claim is made.",
+    "native": "poe power management class",
+    "scope": "Dell Enterprise SONiC vendor CLI; separate from community SONiC CONFIG_DB. This is syntax coverage only, not hardware validation.",
+    "verification": "show poe; inspect power management mode and budget on supported hardware.",
+    "expected": {"opennv-sonic-dell-poe:poe": {"profile": "dell-enterprise", "power-management": "class"}}
+  },
+  {
+    "id": "sonic-dell-poe-detection-dot3bt",
+    "feature": "PoE",
+    "profile": "dell-enterprise",
+    "source": "https://www.dell.com/support/kbdoc/en-us/000218146/dell-networking-sonic-power-over-ethernet",
+    "assumption": "The documented per-interface detector selector dot3bt is modeled. PoE is enabled by default; the fixture omits an explicit enable command.",
+    "native": "interface Eth 1/1\n poe detection dot3bt\n exit",
+    "scope": "Dell Enterprise SONiC vendor CLI; separate from community SONiC CONFIG_DB. This is syntax coverage only, not hardware validation.",
+    "verification": "show poe port info Eth 1/1; verify port eligibility and detected class on supported hardware.",
+    "expected": {"opennv-sonic-dell-poe:poe": {"profile": "dell-enterprise", "port": [{"name": "Eth 1/1", "detection": "dot3bt"}]}}
+  },
+  {
+    "id": "sonic-dell-poe-detection-dot3bt-legacy",
+    "feature": "PoE",
+    "profile": "dell-enterprise",
+    "source": "https://www.dell.com/support/kbdoc/en-us/000218146/dell-networking-sonic-power-over-ethernet",
+    "assumption": "Dell documents dot3bt+legacy detection as the default mode. The fixture keeps that choice explicit and makes no hardware claim.",
+    "native": "interface Eth 1/2\n poe detection dot3bt+legacy\n exit",
+    "scope": "Dell Enterprise SONiC vendor CLI; separate from community SONiC CONFIG_DB. This is syntax coverage only, not hardware validation.",
+    "verification": "show poe port info Eth 1/2; verify port eligibility and detected class on supported hardware.",
+    "expected": {"opennv-sonic-dell-poe:poe": {"profile": "dell-enterprise", "port": [{"name": "Eth 1/2", "detection": "dot3bt+legacy"}]}}
+  },
+  {
+    "id": "sonic-dell-poe-priority-critical",
+    "feature": "PoE",
+    "profile": "dell-enterprise",
+    "source": "https://www.dell.com/support/kbdoc/en-us/000218146/dell-networking-sonic-power-over-ethernet",
+    "assumption": "The documented critical port priority is modeled without an explicit PoE enable command.",
+    "native": "interface Eth 1/3\n poe priority critical\n exit",
+    "scope": "Dell Enterprise SONiC vendor CLI; priority does not create or guarantee a hardware power budget.",
+    "verification": "show poe port info Eth 1/3; verify configured priority and power state on supported hardware.",
+    "expected": {"opennv-sonic-dell-poe:poe": {"profile": "dell-enterprise", "port": [{"name": "Eth 1/3", "priority": "critical"}]}}
+  },
+  {
+    "id": "sonic-dell-poe-priority-high",
+    "feature": "PoE",
+    "profile": "dell-enterprise",
+    "source": "https://www.dell.com/support/kbdoc/en-us/000218146/dell-networking-sonic-power-over-ethernet",
+    "assumption": "The documented high port priority is modeled without an explicit PoE enable command.",
+    "native": "interface Eth 1/4\n poe priority high\n exit",
+    "scope": "Dell Enterprise SONiC vendor CLI; priority does not create or guarantee a hardware power budget.",
+    "verification": "show poe port info Eth 1/4; verify configured priority and power state on supported hardware.",
+    "expected": {"opennv-sonic-dell-poe:poe": {"profile": "dell-enterprise", "port": [{"name": "Eth 1/4", "priority": "high"}]}}
+  },
+  {
+    "id": "sonic-dell-poe-priority-medium",
+    "feature": "PoE",
+    "profile": "dell-enterprise",
+    "source": "https://www.dell.com/support/kbdoc/en-us/000218146/dell-networking-sonic-power-over-ethernet",
+    "assumption": "The documented medium port priority is modeled without an explicit PoE enable command.",
+    "native": "interface Eth 1/5\n poe priority medium\n exit",
+    "scope": "Dell Enterprise SONiC vendor CLI; priority does not create or guarantee a hardware power budget.",
+    "verification": "show poe port info Eth 1/5; verify configured priority and power state on supported hardware.",
+    "expected": {"opennv-sonic-dell-poe:poe": {"profile": "dell-enterprise", "port": [{"name": "Eth 1/5", "priority": "medium"}]}}
+  },
+  {
+    "id": "sonic-dell-poe-priority-low",
+    "feature": "PoE",
+    "profile": "dell-enterprise",
+    "source": "https://www.dell.com/support/kbdoc/en-us/000218146/dell-networking-sonic-power-over-ethernet",
+    "assumption": "The documented low port priority is modeled explicitly. Dell says low is the default, but this command-form case remains explicit.",
+    "native": "interface Eth 1/6\n poe priority low\n exit",
+    "scope": "Dell Enterprise SONiC vendor CLI; priority does not create or guarantee a hardware power budget.",
+    "verification": "show poe port info Eth 1/6; verify configured priority and power state on supported hardware.",
+    "expected": {"opennv-sonic-dell-poe:poe": {"profile": "dell-enterprise", "port": [{"name": "Eth 1/6", "priority": "low"}]}}
+  },
+  {
+    "id": "sonic-dell-poe-enable-explicit",
+    "feature": "PoE",
+    "profile": "dell-enterprise",
+    "source": "https://www.dell.com/support/kbdoc/en-us/000218146/dell-networking-sonic-power-over-ethernet",
+    "assumption": "Dell documents `no poe disable` to re-enable PoE. This is distinct from omitting the enable state; port eligibility is not asserted.",
+    "native": "interface Eth 1/7\n no poe disable\n exit",
+    "scope": "Dell Enterprise SONiC vendor CLI; separate from community SONiC CONFIG_DB. This is syntax coverage only, not hardware validation.",
+    "verification": "show poe port info Eth 1/7; verify eligibility and status on supported hardware.",
+    "expected": {"opennv-sonic-dell-poe:poe": {"profile": "dell-enterprise", "port": [{"name": "Eth 1/7", "enabled": true}]}}
+  },
+  {
+    "id": "sonic-dell-poe-disable-explicit",
+    "feature": "PoE",
+    "profile": "dell-enterprise",
+    "source": "https://www.dell.com/support/kbdoc/en-us/000218146/dell-networking-sonic-power-over-ethernet",
+    "assumption": "The documented `poe disable` command explicitly prevents this interface from delivering PoE.",
+    "native": "interface Eth 1/8\n poe disable\n exit",
+    "scope": "Dell Enterprise SONiC vendor CLI; separate from community SONiC CONFIG_DB. This is syntax coverage only, not hardware validation.",
+    "verification": "show poe port info Eth 1/8; verify disabled status on supported hardware.",
+    "expected": {"opennv-sonic-dell-poe:poe": {"profile": "dell-enterprise", "port": [{"name": "Eth 1/8", "enabled": false}]}}
+  },
+  {
+    "id": "sonic-dell-poe-multi-port-mixed",
+    "feature": "PoE",
+    "profile": "dell-enterprise",
+    "source": "https://www.dell.com/support/kbdoc/en-us/000218146/dell-networking-sonic-power-over-ethernet",
+    "assumption": "The two interface blocks combine separately documented per-interface settings. No combined hardware behavior is asserted.",
+    "native": "poe power management dynamic\ninterface Eth 1/9\n poe priority critical\n exit\ninterface Eth 1/10\n poe disable\n exit",
+    "scope": "Dell Enterprise SONiC vendor CLI; separate from community SONiC CONFIG_DB. Platform, port eligibility and system power budget remain specific to the hardware.",
+    "verification": "show poe; show poe port info Eth 1/9; show poe port info Eth 1/10; verify both states on supported hardware.",
+    "expected": {"opennv-sonic-dell-poe:poe": {"profile": "dell-enterprise", "power-management": "dynamic", "port": [{"name": "Eth 1/9", "priority": "critical"}, {"name": "Eth 1/10", "enabled": false}]}}
+  },
+  {
+    "id": "sonic-dell-poe-subport-priority",
+    "feature": "PoE",
+    "profile": "dell-enterprise",
+    "source": "https://www.dell.com/support/kbdoc/en-us/000218146/dell-networking-sonic-power-over-ethernet",
+    "assumption": "Dell's command grammar permits an optional subport in the interface identifier. This syntax case does not establish PoE eligibility of a subport.",
+    "native": "interface Eth 1/99/2\n poe priority high\n exit",
+    "scope": "Dell Enterprise SONiC vendor CLI; subport acceptance is syntax-only and physical PoE capability remains unverified.",
+    "verification": "Check exact model/release interface eligibility and show poe port info output before relying on PoE for a subport.",
+    "expected": {"opennv-sonic-dell-poe:poe": {"profile": "dell-enterprise", "port": [{"name": "Eth 1/99/2", "priority": "high"}]}}
+  },
+  {
+    "id": "sonic-dell-poe-explicit-both-controls",
+    "feature": "PoE",
+    "profile": "dell-enterprise",
+    "source": "https://www.dell.com/support/kbdoc/en-us/000218146/dell-networking-sonic-power-over-ethernet",
+    "assumption": "This case explicitly selects enabled state, default legacy-capable detection, and default low priority so those values differ from omitted settings in the typed model.",
+    "native": "interface Eth 1/11\n no poe disable\n poe detection dot3bt+legacy\n poe priority low\n exit",
+    "scope": "Dell Enterprise SONiC vendor CLI; separate from community SONiC CONFIG_DB. This is syntax coverage only, not hardware validation.",
+    "verification": "show poe port info Eth 1/11; verify explicit settings and port eligibility on supported hardware.",
+    "expected": {"opennv-sonic-dell-poe:poe": {"profile": "dell-enterprise", "port": [{"name": "Eth 1/11", "enabled": true, "detection": "dot3bt+legacy", "priority": "low"}]}}
+  }
+]

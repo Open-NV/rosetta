@@ -14,8 +14,12 @@ import opennv_rosetta as app
 from opennv_rosetta import (
     iosxe_eogre,
     managed_cnim_snooping,
+    sonic_asternos_qinq,
+    sonic_asternos_raguard,
     sonic_asternos_rip,
+    sonic_asternos_source_guard,
     sonic_asternos_urpf,
+    sonic_dell_poe,
     sonic_dell_ptp,
     sonic_dhcp_snooping,
     sonic_snooping,
@@ -73,6 +77,16 @@ def smoke():
             assert (
                 managed_cnim_snooping.parse(managed_cnim_snooping.render_candidate(model)) == model
             )
+    for name, adapter in (
+        ("dell-poe", sonic_dell_poe),
+        ("asternos-source-guard", sonic_asternos_source_guard),
+        ("asternos-qinq", sonic_asternos_qinq),
+        ("asternos-raguard", sonic_asternos_raguard),
+    ):
+        for case in load("distribution", "sonic-" + name):
+            model = adapter.parse(case["native"])
+            assert model == case["expected"]
+            assert adapter.parse(adapter.render(model)) == model
     for vendor in ("micas", "dell"):
         for case in load("distribution", f"sonic-{vendor}"):
             if case["feature"] == "PTP and SyncE":

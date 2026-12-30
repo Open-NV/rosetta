@@ -1,0 +1,12 @@
+{
+  "ietf-yang-library:modules-state": {
+    "module-set-id": "opennv-asternos-qinq-2026-12-30",
+    "module": [
+      {
+        "name": "opennv-sonic-asternos-qinq",
+        "revision": "2026-12-30",
+        "conformance-type": "implement"
+      }
+    ]
+  }
+}

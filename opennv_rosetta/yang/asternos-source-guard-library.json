@@ -1,0 +1,12 @@
+{
+  "ietf-yang-library:modules-state": {
+    "module-set-id": "opennv-sonic-asternos-source-guard-2026-12-30",
+    "module": [
+      {
+        "name": "opennv-sonic-asternos-source-guard",
+        "revision": "2026-12-30",
+        "conformance-type": "implement"
+      }
+    ]
+  }
+}
