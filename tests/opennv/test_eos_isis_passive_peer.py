@@ -131,7 +131,8 @@ def test_cli_mutations_are_fixed_and_cover_both_passive_scopes(monkeypatch):
 
 def test_output_failures_are_fixed_codes_not_exception_text():
     error = invoke.TrialError("readback-mismatch")
-    assert str(error) == "trial-check"
+    assert str(error) == "readback-mismatch"
+    assert str(invoke.TrialError("unknown private output")) == "trial-check"
     assert invoke.TrialError("campaign").code == "campaign"
     assert invoke.TrialError("deadline").code == "deadline"
 

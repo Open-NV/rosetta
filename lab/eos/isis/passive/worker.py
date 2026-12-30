@@ -73,9 +73,10 @@ def receive(frame):
         or size + 3 != int.from_bytes(frame[12:14], "big")
         or not 20 <= size <= 1497
         or pdu[8] != 2
-        or pdu[15:17] == b"\x00\x00"
     ):
         raise ValueError("header")
+    if pdu[15:17] == b"\x00\x00":
+        raise ValueError("zero-hold")
     fields = {}
     pos = 20
     while pos < size:
@@ -190,6 +191,8 @@ if __name__ == "__main__":
             "change",
             "send",
             "deadline",
+            "zero-hold",
+            "unexpected-hello",
         }:
             print("ERROR " + code, flush=True)
         sys.exit(1)

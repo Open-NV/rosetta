@@ -68,12 +68,42 @@ ERRORS = {
     "change",
     "send",
     "deadline",
+    "zero-hold",
+    "unexpected-hello",
 }
+DIAGNOSTICS = {
+    "readback-duplicate",
+    "readback-missing",
+    "readback-mismatch",
+    "neighbor-readback",
+    "neighbor-stability",
+    "neighbor-no-samples",
+    "neighbor-reappeared",
+    "neighbor-expiry",
+    "peer-event-timeout",
+    "peer-event-order",
+    "peer-control",
+    "baseline-neighbor",
+    "peer-event-down",
+    "peer-event-up",
+    "peer-event-measuring",
+    "peer-event-suppressed",
+    "neighbor-identity",
+    "neighbor-adjacency",
+    "neighbor-state",
+    "neighbor-missing-field",
+    "interface-passive-readback",
+    "interface-recovery-readback",
+    "process-passive-readback",
+    "process-recovery-readback",
+} | {"peer-" + code for code in ERRORS}
 
 
 class TrialError(RuntimeError):
     def __init__(self, code: str):
-        self.code = code if code in STAGES or code in ERRORS else "trial-check"
+        self.code = (
+            code if code in STAGES or code in ERRORS or code in DIAGNOSTICS else "trial-check"
+        )
         super().__init__(self.code)
 
 
@@ -142,7 +172,14 @@ def neighbor(cid: str) -> bool:
     try:
         return adjacency.query(cid)
     except peer.CheckError as exc:
-        raise TrialError("neighbor-readback") from exc
+        mapped = {
+            "unexpected IS-IS identity": "neighbor-identity",
+            "unexpected IS-IS adjacency": "neighbor-adjacency",
+            "unexpected neighbor link or state": "neighbor-state",
+        }
+        if str(exc).startswith("missing IS-IS field "):
+            raise TrialError("neighbor-missing-field") from exc
+        raise TrialError(mapped.get(str(exc), "neighbor-readback")) from exc
 
 
 def wait_stable(cid: str, wanted: bool, seconds: int) -> list[bool]:
@@ -183,6 +220,8 @@ def read_event(reader: peer.EventReader, wanted: str, timeout: int) -> None:
     if line.startswith("ERROR ") and line[6:] in ERRORS:
         raise TrialError("peer-" + line[6:])
     if line != "EVENT " + wanted or wanted not in EVENTS:
+        if line.startswith("EVENT ") and line[6:] in EVENTS:
+            raise TrialError("peer-event-" + line[6:])
         raise TrialError("peer-event-order")
 
 
