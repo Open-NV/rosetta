@@ -8,9 +8,16 @@ PLAN = Path(__file__).with_name("evc.psv")
 PLAN_SHA256 = "75a08deefcc927b89bae560d2c006360091445d78a2ea25da33cd896ab83d9b8"
 
 
-def plan():
-    data = PLAN.read_bytes()
-    if hashlib.sha256(data).hexdigest() != PLAN_SHA256:
+EXPLICIT = PLAN.with_name("evc-explicit.psv")
+EXPLICIT_SHA256 = "b53e0018fd70bf8756ff8e9e708679557546866afd59e8598f03010ad3248f4d"
+
+
+def plan(phase="evc"):
+    if phase not in ("evc", "evc-explicit"):
+        raise ValueError("Unknown EVC phase")
+    path, expected = (PLAN, PLAN_SHA256) if phase == "evc" else (EXPLICIT, EXPLICIT_SHA256)
+    data = path.read_bytes()
+    if hashlib.sha256(data).hexdigest() != expected:
         raise ValueError("unrecognized EVC plan")
     rows = [
         line.split("|")
@@ -22,9 +29,9 @@ def plan():
     return rows
 
 
-def replay(path):
+def replay(path, phase="evc"):
     data = Path(path).read_bytes()
-    steps = plan()
+    steps = plan(phase)
     if not data.endswith(b"\n") or data.count(b"\n") != len(steps):
         raise ValueError("incomplete EVC capture")
     seen = {}
@@ -33,7 +40,8 @@ def replay(path):
         name, parent, _, command, alias = step
         key, status, base, first, second = line.split("|")
         if key != name or any(
-            value not in {"present", "absent"} for value in (base, first, second)
+            value not in ({"present", "absent", "alias"} if alias else {"present", "absent"})
+            for value in (base, first, second)
         ):
             raise ValueError("unexpected EVC order or state")
         if status not in {"accepted", "rejected", "error", "skipped", "baseline"}:
@@ -51,7 +59,7 @@ def replay(path):
         if status == "baseline" and name not in {"interface", "no-ip"}:
             raise ValueError("baseline status outside startup interface defaults")
         if parent != "-" and any(
-            child == "present" and owner != "present"
+            child != "absent" and owner == "absent"
             for child, owner in zip((base, first, second), seen[parent][1:], strict=True)
         ):
             raise ValueError("EVC child observed without parent")
@@ -62,10 +70,10 @@ def replay(path):
         elif status != "accepted":
             grade = status if first == "absent" else "conflict"
         else:
-            grade = "readback" if first == "present" else "unobserved"
+            grade = {"present": "readback", "alias": "alternate", "absent": "unobserved"}[first]
         outcomes[name] = {
             "grade": grade,
-            "observed": {"readback": alias or command, "baseline-default": alias or command}.get(
+            "observed": {"readback": command, "baseline-default": command, "alternate": alias}.get(
                 grade
             ),
         }
@@ -74,5 +82,5 @@ def replay(path):
 
 
 if __name__ == "__main__":
-    for name, row in replay(sys.argv[1]).items():
+    for name, row in replay(*sys.argv[1:]).items():
         print(f"{name}: {row['grade']}")

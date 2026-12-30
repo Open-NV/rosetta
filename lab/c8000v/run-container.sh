@@ -117,6 +117,15 @@ if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = evc ]; then
     test -s "$target"
     exit 0
 fi
+if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = evc-explicit ]; then
+    target=/captures/c8000v-evc-explicit.psv
+    test ! -e "$target"
+    echo 'b53e0018fd70bf8756ff8e9e708679557546866afd59e8598f03010ad3248f4d  /lab/evc-explicit.psv' | sha256sum -c - >/dev/null
+    export ROSETTA_C8000V_SETTLE=1
+    timeout --signal=TERM --kill-after=30s 50m expect -f /lab/run-c8000v.exp "$image" "$target"
+    test -s "$target"
+    exit 0
+fi
 
 if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = handoff ]; then
     target=/captures/c8000v-handoff.psv

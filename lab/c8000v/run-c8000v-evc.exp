@@ -14,9 +14,10 @@ proc te_line {raw} {
     evc_original_te_line $raw
 }
 
-proc evc_run {} {
+proc evc_run {phase} {
+    if {$phase ni {evc evc-explicit}} { error "Unknown EVC phase" }
     global capture te_allow kind ancestors cmds evc_scan_address evc_scan_service evc_scan_interface
-    set ids [routing_plan [file join [file dirname [info script]] evc.psv]]
+    set ids [routing_plan [file join [file dirname [info script]] $phase.psv] 3]
     set rows {}
     foreach id $ids { lappend rows [list $id $ancestors($id) $kind($id) $cmds($id)] }
     set te_allow(|interface\ GigabitEthernet1) 1
@@ -109,9 +110,9 @@ proc evc_run {} {
         set b [routing_match $base $id]
         set a [routing_match $first $id]
         set r [routing_match $second $id]
-        if {$b eq "absent"} { set b absent } else { set b present }
-        if {$a eq "absent"} { set a absent } else { set a present }
-        if {$r eq "absent"} { set r absent } else { set r present }
+        if {$b eq "input"} { set b present }
+        if {$a eq "input"} { set a present }
+        if {$r eq "input"} { set r present }
         if {$b ne "absent" && $id ni {interface no-ip}} { error "EVC baseline changed during probe" }
         if {($a ne "absent" || $r ne "absent") && $state($id) ni {accepted baseline}} {
             error "EVC readback appeared after a rejected command"

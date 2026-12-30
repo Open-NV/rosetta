@@ -1,0 +1,85 @@
+{
+  "platform": "iosxe",
+  "release": "17.18.5",
+  "image": "c8000v-universalk9_8G_serial.17.18.05.qcow2",
+  "image_sha512": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "source": "https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5",
+  "emulator": "QEMU x86_64 TCG, snapshot disk, isolated NICs",
+  "resources": {
+    "cpus": 1,
+    "container_memory_gib": 6,
+    "network": "none",
+    "host_mounts": false
+  },
+  "trial": 1,
+  "candidate": "lab/c8000v/evc.psv",
+  "started_utc": "2026-12-30T05:53:44Z",
+  "finished_utc": "2026-12-30T06:17:22Z",
+  "container_image_id": "sha256:bc4336be12cf883ace1eac1e7e8aec711b9cf779035d415e25fd8ca4ee57a783",
+  "removed": true,
+  "runner_revision": "2f5b98999b111ad7c4a984b239de6a794b7c2175",
+  "runner_sha256": {
+    "lab/c8000v/Dockerfile": "4198facd424e5414f77ce7ccae005fa0bfa384cadaab34cffcc2d545275d51f1",
+    "lab/c8000v/run.sh": "13634fb5711ff9106e01d598edde8d115cb450a78888b0587047737809b907e4",
+    "lab/c8000v/run-container.sh": "2797a263ea7d62a1360a0ce9fbfb3509e5afd6dad22ccc8f1a302a6d8f8a9ac6",
+    "lab/c8000v/run-c8000v.exp": "9987e8f624990492cf129fa8a05b5ea5544f770bb45afbbab7dff7493826324d",
+    "lab/c8000v/run-c8000v-te.exp": "27b8fe8ba94e2405d3fdbac509cd9752f6da143a61fbb9687e4bc0c49f57c777",
+    "lab/c8000v/run-c8000v-eogre.exp": "db0b150bb067b627289a9920b441265f240ebf02f6e376ef1a2beee6ed15b36b",
+    "lab/c8000v/run-c8000v-handoff.exp": "cd263d92276057ecca2f168a61513b087a24724c5b8e9ff6fe3d3c751e3de63a",
+    "lab/c8000v/run-c8000v-routing.exp": "f1da4b3bcf0e1e138276d6016aae5c0b0200ab42d3081734272033b05fbf2195",
+    "lab/c8000v/run-c8000v-evc.exp": "5eb929742c0f0632befc53c712dbccf5dcb42fee926066c2cbda981e9a7ab4d9",
+    "lab/c8000v/replay_evc.py": "c5cb21c2e8fb4568a8a8156dc8c7397c49ceb691ceeb2156dc777b62dbcb6f9f",
+    "lab/c8000v/evc_report.py": "536f07ffabaeb2350e318603f98373ea78af80ae34c205f78cbeecd7205ebf0e",
+    "lab/c8000v/evc.psv": "75a08deefcc927b89bae560d2c006360091445d78a2ea25da33cd896ab83d9b8"
+  },
+  "status": "projection-complete",
+  "exit_code": 0,
+  "selected_lines": {
+    "baseline": {
+      "attempt": 1,
+      "selected_tokens_including_anchors": 5
+    },
+    "first": {
+      "attempt": 1,
+      "selected_tokens_including_anchors": 14
+    },
+    "repeat": {
+      "attempt": 1,
+      "selected_tokens_including_anchors": 14
+    }
+  },
+  "command_results": {
+    "confirmed": 11,
+    "counts": {
+      "baseline-default": 2,
+      "readback": 9,
+      "rejected": 1,
+      "unobserved": 1
+    },
+    "by_id": {
+      "evc": "readback",
+      "class": "readback",
+      "match-cos": "unobserved",
+      "policy": "readback",
+      "policy-class": "readback",
+      "police": "rejected",
+      "interface": "baseline-default",
+      "no-ip": "baseline-default",
+      "service-instance": "readback",
+      "encapsulation": "readback",
+      "rewrite": "readback",
+      "bridge-domain": "readback",
+      "service-policy": "readback"
+    }
+  },
+  "artifact_sha256": {
+    "candidate.cfg": "423867935348eeebe164c6397c11fe2777a0da71c18e9c72ba639cda70b6d748",
+    "projection.txt": "45063e1c4e9520dbbcbab6792f160cb504d94c5355f1adcdf13c3ad17c1d649b",
+    "selected.cfg": "97b14bf92e383b9d3073de62c7391a1ee58b39f9c994589dc5b8a97123253d28"
+  },
+  "forwarding_tested": false,
+  "managed_tested": false,
+  "persistence_tested": false,
+  "peer_tested": false,
+  "scope": "Commands are checked under their expected parents after a full baseline. Existing interface defaults are counted separately. The selected file is a projection of stable exact matches in plan order. Missing text may reflect canonicalization, including police defaults. Prompt status recognizes only bounded diagnostics. No forwarding, policing behavior, persistence or Manager test."
+}

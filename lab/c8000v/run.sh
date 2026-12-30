@@ -25,6 +25,7 @@ Commands:
   mpls     check isolated Ethernet /31 uRPF and MPLS/LDP configuration
   fabric   verify BGP EVPN first, then probe IOS XE NVE/VNI syntax
   routing  compare nested BGP, templates, both address families and filtered OSPF export
+  evc-explicit  test a named EVC with explicit CIR, burst and nested actions
   evc      probe isolated EVC declaration, policy policing and EFP attachment syntax
   handoff  compare the isolated Ethernet handoff plan to baseline and two full reads
   eogre    check six fixed Ethernet over GRE fragments and two independent reads
@@ -180,9 +181,9 @@ start_container() {
   elif [[ "$readback_mode" == 'routing' ]]; then
     readback_env=(-e ROSETTA_C8000V_READBACK=routing)
     test ! -e "$CAPTURE_DIR/c8000v-routing.psv" || { echo 'Use a fresh cache for routing.' >&2; exit 1; }
-  elif [[ "$readback_mode" == 'evc' ]]; then
-    readback_env=(-e ROSETTA_C8000V_READBACK=evc)
-    test ! -e "$CAPTURE_DIR/c8000v-evc.psv" || { echo 'Use a fresh cache for EVC.' >&2; exit 1; }
+  elif [[ "$readback_mode" == 'evc' || "$readback_mode" == 'evc-explicit' ]]; then
+    readback_env=(-e "ROSETTA_C8000V_READBACK=$readback_mode")
+    test ! -e "$CAPTURE_DIR/c8000v-$readback_mode.psv" || { echo 'Use a fresh cache for EVC.' >&2; exit 1; }
   elif [[ "$readback_mode" == 'handoff' ]]; then
     readback_env=(-e ROSETTA_C8000V_READBACK=handoff)
     test ! -e "$CAPTURE_DIR/c8000v-handoff.psv" || { echo 'Use a fresh cache for handoff.' >&2; exit 1; }
@@ -282,12 +283,12 @@ PY
     python3 "$SCRIPT_DIR/replay_routing.py" "$selected"
     return $?
   fi
-  if [[ "$readback_mode" == 'evc' ]]; then
+  if [[ "$readback_mode" == 'evc' || "$readback_mode" == 'evc-explicit' ]]; then
     [[ "$start_status" == 0 ]] || return "$start_status"
-    local selected="$CAPTURE_DIR/c8000v-evc.psv"
-    docker cp "$OWNED_CID:/captures/c8000v-evc.psv" "$selected" >/dev/null || return 1
+    local selected="$CAPTURE_DIR/c8000v-$readback_mode.psv"
+    docker cp "$OWNED_CID:/captures/c8000v-$readback_mode.psv" "$selected" >/dev/null || return 1
     chmod 600 "$selected"
-    python3 "$SCRIPT_DIR/replay_evc.py" "$selected"
+    python3 "$SCRIPT_DIR/replay_evc.py" "$selected" "$readback_mode"
     return $?
   fi
   if [[ "$readback_mode" == 'handoff' ]]; then
@@ -525,7 +526,7 @@ case "$command_name" in
   urpf) start_container urpf ;;
   fabric) start_container fabric ;;
   routing) start_container routing ;;
-  evc) start_container evc ;;
+  evc|evc-explicit) start_container "$command_name" ;;
   handoff) start_container handoff ;;
   eogre) start_container eogre ;;
   te) start_container te ;;

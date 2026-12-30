@@ -278,13 +278,13 @@ if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) 
     routing_run
     exit 0
 }
-if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "evc"} {
+if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) in {evc evc-explicit}} {
     source [file join [file dirname [info script]] run-c8000v-te.exp]
     source [file join [file dirname [info script]] run-c8000v-eogre.exp]
     source [file join [file dirname [info script]] run-c8000v-handoff.exp]
     source [file join [file dirname [info script]] run-c8000v-routing.exp]
     source [file join [file dirname [info script]] run-c8000v-evc.exp]
-    evc_run
+    evc_run $env(ROSETTA_C8000V_READBACK)
     exit 0
 }
 if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "handoff"} {

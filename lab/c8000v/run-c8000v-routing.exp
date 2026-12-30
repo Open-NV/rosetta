@@ -32,7 +32,7 @@ proc te_line {raw} {
     if {$kind($id) eq "mode"} { lappend route_path $id }
 }
 
-proc routing_plan {source} {
+proc routing_plan {source {max_depth 2}} {
     global lookup kind ancestors cmds
     set ids {}
     set f [open $source r]
@@ -52,7 +52,7 @@ proc routing_plan {source} {
             if {![info exists kind($parent)] || $kind($parent) ne "mode"} { error "invalid routing parent" }
             set ancestors($id) [concat $ancestors($parent) $parent]
         }
-        if {[llength $ancestors($id)] > 2} { error "routing nesting limit" }
+        if {[llength $ancestors($id)] > $max_depth} { error "routing nesting limit" }
         set kind($id) $type
         set cmds($id) $cmd
         set lookup($parent|$cmd) [list $id input]

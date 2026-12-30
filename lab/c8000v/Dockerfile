@@ -25,7 +25,7 @@ COPY run-c8000v-full-readback.exp /lab/run-c8000v-full-readback.exp
 COPY fabric.cfg fabric-nve-probe.cfg run-c8000v-fabric.exp /lab/
 COPY te.psv run-c8000v-te.exp /lab/
 COPY routing.psv run-c8000v-routing.exp /lab/
-COPY evc.psv run-c8000v-evc.exp /lab/
+COPY evc.psv evc-explicit.psv run-c8000v-evc.exp /lab/
 COPY handoff.psv run-c8000v-handoff.exp /lab/
 COPY eogre.psv run-c8000v-eogre.exp /lab/
 COPY run-c8000v-servers.exp /lab/run-c8000v-servers.exp

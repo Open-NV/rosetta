@@ -1,0 +1,13 @@
+evc|accepted|absent|present|present
+class|accepted|absent|present|present
+match-cos|accepted|absent|absent|absent
+policy|accepted|absent|present|present
+policy-class|accepted|absent|present|present
+police|rejected|absent|absent|absent
+interface|baseline|present|present|present
+no-ip|baseline|present|present|present
+service-instance|accepted|absent|present|present
+encapsulation|accepted|absent|present|present
+rewrite|accepted|absent|present|present
+bridge-domain|accepted|absent|present|present
+service-policy|accepted|absent|present|present

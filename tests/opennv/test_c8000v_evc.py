@@ -111,14 +111,14 @@ while True:
         if kind == "mode" and not (key == "evc" and scenario == "no-evc-submode"):
             parent = key
             modes = {"evc":"evc", "class":"cmap", "policy":"pmap",
-                     "policy-class":"pmap-c", "interface":"if", "service-instance":"if-srv"}
+                     "policy-class":"pmap-c", "interface":"if", "service-instance":"if-srv","police":"pmap-c-police"}
             state = "ROSETTA-C8000V(config-" + modes[key] + ")#"
         elif key == "police" and scenario == "police-submode":
             state = "ROSETTA-C8000V(config-pmap-c-police)#"
 """
 
 
-def run_console(tmp_path, scenario):
+def run_console(tmp_path, scenario, phase="evc"):
     mock = tmp_path / "qemu-system-x86_64"
     mock.write_text(STUB)
     mock.chmod(0o700)
@@ -129,8 +129,8 @@ def run_console(tmp_path, scenario):
             **os.environ,
             "PATH": str(tmp_path) + os.pathsep + os.environ["PATH"],
             "SCENARIO": scenario,
-            "PLAN": str(PLAN),
-            "ROSETTA_C8000V_READBACK": "evc",
+            "PLAN": str(PLAN.with_name(phase + ".psv")),
+            "ROSETTA_C8000V_READBACK": phase,
             "ROSETTA_C8000V_SETTLE": "0",
         },
         capture_output=True,
@@ -144,7 +144,8 @@ def run_console(tmp_path, scenario):
 def test_plan_is_pinned_in_replay_and_container():
     assert hashlib.sha256(PLAN.read_bytes()).hexdigest() == replay_evc.PLAN_SHA256
     assert replay_evc.PLAN_SHA256 in (REPO / "lab/c8000v/run-container.sh").read_text()
-    assert "c8000v-evc.psv" in (REPO / "lab/c8000v/run.sh").read_text()
+    assert "c8000v-$readback_mode.psv" in (REPO / "lab/c8000v/run.sh").read_text()
+    assert replay_evc.EXPLICIT_SHA256 in (REPO / "lab/c8000v/run-container.sh").read_text()
 
 
 def test_acceptance_projection_and_selected_candidate_round_trip(tmp_path):
@@ -227,3 +228,23 @@ def test_evc_global_command_may_retain_global_prompt_without_sending_children(tm
     result, capture = run_console(tmp_path, "no-evc-submode")
     assert result.returncode == 0, result.stderr
     assert replay_evc.replay(capture)["evc"]["grade"] == "readback"
+
+
+@pytest.mark.parametrize("scenario", ["ok", "reject-police"])
+def test_explicit_nested_policer_selection_and_rejection(scenario, tmp_path):
+    phase = "evc-explicit"
+    result, path = run_console(tmp_path, scenario, phase)
+    assert result.returncode == 0, result.stderr
+    rows = replay_evc.replay(path, phase)
+    assert rows["match-cos"] == {"grade": "alternate", "observed": "match cos  2"}
+    assert rows["police"]["grade"] == ("readback" if scenario == "ok" else "rejected")
+    assert {rows[key]["grade"] for key in ("conform", "exceed")} == (
+        {"readback"} if scenario == "ok" else {"skipped"}
+    )
+    subset = evc_report.selected(path, phase)
+    assert (
+        "  police cir 1000000 bc 32000\n   conform-action transmit\n   exceed-action drop\n"
+        in subset
+    ) == (scenario == "ok")
+    with pytest.raises(ValueError):
+        replay_evc.replay(path)
