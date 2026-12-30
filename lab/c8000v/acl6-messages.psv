@@ -1,0 +1,12 @@
+messages|large|ipv6 access-list EDGE-MSG|permit icmp any any packet-too-big sequence 10
+messages|type|ipv6 access-list EDGE-MSG|permit icmp any any 2 sequence 20
+messages|zero|ipv6 access-list EDGE-MSG|permit icmp any any 2 0 sequence 30
+messages|closed|ipv6 access-list EDGE-MSG|deny icmp any any 1 4 sequence 40
+messages|input|ipv6 access-list EDGE-MSG|deny icmp any any 128 0 log-input sequence 50
+messages|pieces|ipv6 access-list EDGE-MSG|deny udp any any fragments log-input sequence 60
+messages|ns|ipv6 access-list EDGE-MSG|permit icmp any any nd-ns sequence 70
+messages|na|ipv6 access-list EDGE-MSG|permit icmp any any nd-na sequence 80
+messages|advertise|ipv6 access-list EDGE-MSG|permit icmp any any router-advertisement sequence 90
+messages|solicit|ipv6 access-list EDGE-MSG|permit icmp any any router-solicitation sequence 100
+messages|request|ipv6 access-list EDGE-MSG|permit icmp any any echo-request sequence 110
+messages|drop|ipv6 access-list EDGE-MSG|deny ipv6 any any sequence 120

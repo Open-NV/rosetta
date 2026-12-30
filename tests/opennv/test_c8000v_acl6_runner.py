@@ -67,6 +67,8 @@ while True:
             print("end")
     elif command.startswith("interface "):
         state = "(config-if)"
+    elif command == "ipv6 access-list EDGE-MSG":
+        state = "(config-ipv6-acl)"
     elif command == "ipv6 access-list LAB6":
         state = "(config-ipv6-acl)"
         acl = True
@@ -91,6 +93,8 @@ def test_acl6_runner(tmp_path, case):
     plan = (LAB / "acl6.psv").read_bytes()
     digest = hashlib.sha256(plan).hexdigest()
     assert f"{digest}  /lab/acl6.psv" in (LAB / "run-container.sh").read_text()
+    msg = hashlib.sha256((LAB / "acl6-messages.psv").read_bytes()).hexdigest()
+    assert f"{msg}  /lab/acl6-messages.psv" in (LAB / "run-container.sh").read_text()
     for name, content in (("qemu-system-x86_64", CONSOLE), ("timeout", PEER)):
         tool = tmp_path / name
         tool.write_text(content)
@@ -116,7 +120,11 @@ def test_acl6_runner(tmp_path, case):
         assert "cmd|" not in snapshot
         return
     assert result.returncode == 0, result.stderr
-    assert snapshot.count("cmd|") == 13
+    assert snapshot.startswith("version|2\n")
+    assert snapshot.count("cmd|") == 25
+    assert snapshot.count("-late|full|") == 4
+    assert "cmd|drop|accepted" in snapshot
+    assert "read|messages|section|" in snapshot
     assert snapshot.count("traffic|") == 4
     assert "ace| permit ipv6 any any\n" not in snapshot
     assert "(9 matches)" not in snapshot
@@ -124,10 +132,10 @@ def test_acl6_runner(tmp_path, case):
     if case == "bad-peer":
         assert snapshot.count("|incomplete") == 4
     if case == "banner":
-        assert snapshot.count("|invalid") == 8
+        assert snapshot.count("|invalid") == 22
         assert "ace| sequence " not in snapshot
     else:
-        assert snapshot.count("ace| sequence 30 permit ipv6 any any") == 8
-        assert snapshot.count("bind|1| ipv6 traffic-filter LAB6 in") == 1
-        assert snapshot.count("bind|2| ipv6 traffic-filter LAB6 out") == 1
-        assert snapshot.count("|unknown") == (8 if case == "extra" else 0)
+        assert snapshot.count("ace| sequence 30 permit ipv6 any any") == 12
+        assert snapshot.count("bind|1| ipv6 traffic-filter LAB6 in") == 2
+        assert snapshot.count("bind|2| ipv6 traffic-filter LAB6 out") == 2
+        assert snapshot.count("|unknown") == (12 if case == "extra" else 0)

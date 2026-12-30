@@ -94,6 +94,7 @@ proc acl6_run {} {
     checked_command "terminal width 200" $exec "avoid line wrapping"
     eogre_settle 30 acl6
     set out [open $capture {WRONLY CREAT EXCL} 0600]
+    puts $out "version|2"
     acl6_read $out before full {show running-config}
     foreach stage {unbound inbound outbound restored} {
         probe_apply $out $rows $stage
@@ -109,7 +110,44 @@ proc acl6_run {} {
             puts $out $result
         }
         flush $out
+        # Compare independent interface sections after traffic, then re-read
+        # the whole configuration. Keep early serial omissions in the record.
+        foreach n {1 2} {
+            set parent "interface GigabitEthernet$n"
+            set allowed [list " ipv6 traffic-filter LAB6 in" " ipv6 traffic-filter LAB6 out" \
+                " ipv6 address 2001:DB8:1::1/64" " ipv6 address 2001:DB8::1/64"]
+            probe_query $out $stage port$n "show running-config $parent" [list $parent] $allowed
+        }
+        acl6_read $out "$stage-late" full {show running-config}
         puts stderr "C8000V stage: acl6 $stage recorded"
+    }
+    # New message forms are exercised only on a separate, unbound list.
+    set f [open [file join [file dirname [info script]] acl6-messages.psv] r]
+    set extra [split [string trimright [read $f] "\n"] "\n"]
+    close $f
+    if {[llength $extra] != 12} { exit 1 }
+    set allowed {}
+    foreach row $extra {
+        lassign [split $row "|"] phase id parent command
+        if {$phase ne "messages" || $parent ne "ipv6 access-list EDGE-MSG" ||
+            ![regexp {^[a-z]+$} $id] || [info exists seen($id)] ||
+            ![regexp {^((?:permit|deny) [a-z0-9 -]+) sequence ([0-9]+)$} $command -> rule n]} { exit 1 }
+        set seen($id) 1
+        lappend allowed " sequence $n $rule"
+    }
+    foreach {n rule} {10 {permit icmp any any 2} 20 {permit icmp any any packet-too-big}
+        30 {permit icmp any any packet-too-big} 40 {deny icmp any any port-unreachable}
+        50 {deny icmp any any echo-request log-input} 70 {permit icmp any any 135}
+        80 {permit icmp any any 136} 90 {permit icmp any any 134}
+        100 {permit icmp any any 133} 110 {permit icmp any any 128}} {
+        lappend allowed " sequence $n $rule"
+    }
+    probe_apply $out $extra messages
+    eogre_settle 5 acl6
+    foreach view {full section} {
+        set query "show running-config"
+        if {$view eq "section"} { append query " | section ^ipv6 access-list EDGE-MSG" }
+        probe_query $out messages $view $query {{ipv6 access-list EDGE-MSG}} $allowed
     }
     close $out
 }
