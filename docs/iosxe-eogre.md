@@ -27,6 +27,10 @@ cmp "$work/tunnel.cfg" "$work/roundtrip.cfg"
 
 The [parser](../opennv_rosetta/iosxe_eogre.py) requires one tunnel and explicit source, mode, key, VLAN and address assignment. The accepted subset uses tunnel IDs 1–65535, loopback IDs 0–65535, keys 1–4294967295 and VLAN IDs 1–4094. These bounds are offline assumptions. Verify target limits and reserved VLANs separately. The renderer orders source before mode and uses canonical names. Omission of the virtual MAC does not invent a default. The ordinary device parser must reject this subset to prevent treating Ethernet encapsulation as routed GRE.
 
+## Repeatable variation checks
+
+Run `python -I tools/eogre_variants.py` with the installed wheel to generate independent configurations across every VLAN from 1 to 4094. The [generator](../tools/eogre_variants.py) varies the tunnel ID, key, address family and input spelling, then checks the expected model and canonical text. For each VLAN it also requires the parser to reject a second client VLAN, a routed GRE mode and a second tunnel header. These cases exercise the offline model and make no simultaneous tunnel capacity claim.
+
 ## Isolated image experiment
 
 The [fixed plan](../lab/c8000v/eogre.psv) uses static and DHCP tunnel addresses, locally owned loopbacks and both transport families. [Serial tests](../tests/opennv/test_c8000v_eogre.py) bind six exact fragments to this plan. The [launcher](../lab/c8000v/README.md) requires a locally licensed disk and an isolated host with no other network OS guest. Build the modified runner before requesting `bash lab/c8000v/run.sh eogre`. Use an empty external `ROSETTA_CACHE_DIR` for each trial. A build or simulated console gives no image evidence.
@@ -34,3 +38,26 @@ The [fixed plan](../lab/c8000v/eogre.psv) uses static and DHCP tunnel addresses,
 The [selector](../lab/c8000v/run-c8000v-eogre.exp) requires an empty target baseline. It collects only command IDs, outcomes and two exact presence bits per entry. The [replay](../lab/c8000v/replay_eogre.py) identifies a tunnel as matched only if every chosen line appeared twice under the intended interface. Missing lines can reflect omitted defaults, normalization or a different implementation. Check the native readback before diagnosing rejection. The test has no DHCP server or remote tunnel endpoint.
 
 In a suitable isolated topology, check the actual encapsulation and source, the remote lookup, key and VLAN separation, tagged frame size and delivery. Change one parameter on one peer at a time, verify the loss is confined to that client, then restore the original value and check recovery. Repeat after a reload on the exact planned release.
+
+## Catalyst 8000V 17.18.05 observations
+
+**All 37 selected settings matched in two reads on the [sixth trial](../fixtures/captures/iosxe/c8000v-eogre/trial-6/provenance.json).** The [observations](../fixtures/captures/iosxe/c8000v-eogre/trial-6/projection.txt) cover six tunnels and three loopbacks. The six trials used separate guests, one at a time. Each new guest started from the same disk image and used the same fixed plan.
+
+The [first trial](../fixtures/captures/iosxe/c8000v-eogre/trial-1/provenance.json) returned an interface prompt for each of 37 commands. Thirty-two lines matched in both scans, including four underlay settings. On Tunnel125 the virtual MAC matched twice, while its five other settings appeared only in the second scan. The [selected readbacks](../fixtures/captures/iosxe/c8000v-eogre/trial-1/projection.txt) cannot distinguish a serial capture omission from changing device state. Retain this case as incomplete.
+
+| Tunnel | Transport source | Client address | Virtual MAC | Matched twice in trial 1 | Matched twice in trial 6 |
+|---|---|---|---|---:|---:|
+| 120 | IPv4 literal | Static | Omitted | 5 of 5 | 5 of 5 |
+| 125 | IPv4 Loopback2 | Static | Explicit | 1 of 6 | 6 of 6 |
+| 126 | IPv4 Loopback2 | DHCP | Omitted | 5 of 5 | 5 of 5 |
+| 128 | IPv6 literal | Static | Omitted | 5 of 5 | 5 of 5 |
+| 133 | IPv6 Loopback2 | Static | Explicit | 6 of 6 | 6 of 6 |
+| 135 | IPv6 Loopback2 | DHCP | Explicit | 6 of 6 | 6 of 6 |
+
+In the [second trial](../fixtures/captures/iosxe/c8000v-eogre/trial-2/provenance.json), the reader rejected a malformed baseline before the underlay or tunnel plan started. Its [fixed stage code](../fixtures/captures/iosxe/c8000v-eogre/trial-2/stage.txt) preserves that failure. The [third trial](../fixtures/captures/iosxe/c8000v-eogre/trial-3/provenance.json) required a configuration byte count and stopped on unexpected text before the frame. Again the target plan did not start.
+
+The [fourth trial](../fixtures/captures/iosxe/c8000v-eogre/trial-4/provenance.json) also stopped before the commands, this time with a [section-filtered query](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/fundamentals/command/Cisco_IOS_Configuration_Fundamentals_Command_Reference/show_through_show_fm_summary.html). The section reader requires both existing GigabitEthernet interfaces, plus all nine configured parent interfaces after applying the plan. The [fifth trial](../fixtures/captures/iosxe/c8000v-eogre/trial-5/provenance.json) processed 104 startup lines before its query and confirmed the baseline Ethernet ports. All 37 commands returned the expected prompt. Each of three filtered responses omitted at least one required parent header. No readback credit is assigned to those responses.
+
+The sixth reader keeps the startup wait and returns to a full scan. It requires the fixed hostname, both pre-existing Ethernet ports and the configuration end marker. It also requires every target parent after applying the plan. It discards incomplete selections and starts a fresh read, with at most three attempts per step. It never combines lines from separate responses.
+
+[Regression tests](../tests/opennv/test_c8000v_eogre_observations.py) reconstruct only the complete selections using fixed plan order. These are running-configuration checks on an autonomous virtual router. They do not qualify DHCP leases, throughput, persistence or a physical ASR.

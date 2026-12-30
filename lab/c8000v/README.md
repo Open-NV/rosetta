@@ -631,3 +631,6 @@ CLI rejection. Before relying on the ACL, repeat on an isolated console
 and check the named parent, sequence and permit entry together with the
 interface reference. Test actual exception counters with a disjoint
 source prefix and a valid return-path control.
+## EoGRE serial evidence
+
+The sixth trial matched 37 settings in both reads. The first trial had five unstable selections, and trials two through five stopped without a complete comparison. See the [selected per-interface comparisons](../../docs/iosxe-eogre.md#catalyst-8000v-171805-observations).

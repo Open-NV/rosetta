@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V](https://developer.cisco.com/docs/modeling-labs/cat-8000v/) for routing. Check Catalyst hardware for switching.
 
-Of 210 feature families, **170** have primary examples, **154** have strict offline cases and **32** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 210 feature families, **170** have primary examples, **154** have strict offline cases and **33** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -219,7 +219,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| GRE and IP tunnels | V | — | [Path](../schema/search.md#match-iosxe-gre-and-ip-tunnels) | [Strict 1](../../fixtures/research/iosxe.json#L864) | Source/destination, key, keepalives, DF, tunnel VRF, IPv6 and PMTUD |
+| GRE and IP tunnels | V | [local-readback 1130](#source-1130) · [local-incomplete 1131](#source-1131) · [local-incomplete 1132](#source-1132) · [local-incomplete 1133](#source-1133) · [local-incomplete 1134](#source-1134) · [local-incomplete 1135](#source-1135) · [local-readback 1136](#source-1136) | [Path](../schema/search.md#match-iosxe-gre-and-ip-tunnels) | [Strict 1](../../fixtures/research/iosxe.json#L864) | Source/destination, key, keepalives, DF, tunnel VRF, IPv6 and PMTUD |
 | DMVPN and NHRP | V | — | [Path](../schema/search.md#match-iosxe-dmvpn-and-nhrp) | [Strict 3](../../fixtures/research/iosxe.json#L2166) · [Inspect 1](../../fixtures/research/iosxe.json#L871) | Hub/spoke, NHS, redirect, shortcut, multicast mapping and tunnel protection |
 | VXLAN | P | — | [Path](../schema/search.md#match-iosxe-vxlan) | [Strict 2](../../fixtures/research/iosxe.json#L878) | VTEP/NVE, source loopback, UDP port, VLAN/VNI, VRF/VNI, replication and flood lists |
 | EVPN | P | [local-incomplete 566](#source-566) · [local-incomplete 592](#source-592) | [Path](../schema/search.md#match-iosxe-evpn) | [Vector 5](../../fixtures/typed/iosxe.json#L3362) · [Strict 2](../../fixtures/research/iosxe.json#L885) | Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB and suppression |
@@ -826,3 +826,45 @@ The first scoped ACL query stopped on unexpected content before its first confir
 **documented** · [ASR1000 autonomous IOS XE 17.x](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/application-services/b-application-services/m-evpn-vxlan-l3.html)
 
 Layer 3 VXLAN EVPN interconnect with separate stitching and ordinary route targets. Test the exact platform, overlay and VPN peers. No virtual forwarding claim.
+
+### Source 1130
+
+**local-readback** · [Catalyst 8000V 17.18.05 EoGRE trial 1](../../fixtures/captures/iosxe/c8000v-eogre/trial-1/provenance.json)
+
+Two complete scans matched every selected line for Ethernet over GRE on Tunnel120, Tunnel126, Tunnel128, Tunnel133 and Tunnel135. The four transport addresses also matched. No DHCP service, remote endpoint or forwarding test.
+
+### Source 1131
+
+**local-incomplete** · [Catalyst 8000V 17.18.05 EoGRE trial 1](../../fixtures/captures/iosxe/c8000v-eogre/trial-1/provenance.json)
+
+Only the virtual MAC on Tunnel125 matched in both scans. The address, source, Ethernet GRE mode, key and VLAN were selected in the second scan alone. A serial omission and a device change cannot be distinguished.
+
+### Source 1132
+
+**local-incomplete** · [Catalyst 8000V 17.18.05 EoGRE trial 2](../../fixtures/captures/iosxe/c8000v-eogre/trial-2/provenance.json)
+
+The serial selector rejected a malformed baseline after setup and before applying the fixed underlay or tunnel commands. There is no device acceptance result for this trial.
+
+### Source 1133
+
+**local-incomplete** · [Catalyst 8000V 17.18.05 EoGRE trial 3](../../fixtures/captures/iosxe/c8000v-eogre/trial-3/provenance.json)
+
+The full configuration reader rejected the baseline preamble. No fixed underlay or tunnel command was sent. This checks the serial reader only.
+
+### Source 1134
+
+**local-incomplete** · [Catalyst 8000V 17.18.05 EoGRE trial 4](../../fixtures/captures/iosxe/c8000v-eogre/trial-4/provenance.json)
+
+An interface-only query also stopped at the preamble check. The trial did not enter the fixed tunnel plan. No root cause can be inferred from this stage code alone.
+
+### Source 1135
+
+**local-incomplete** · [Catalyst 8000V 17.18.05 EoGRE trial 5](../../fixtures/captures/iosxe/c8000v-eogre/trial-5/provenance.json)
+
+Startup settling consumed 104 console lines. Both baseline ports appeared and 37 commands returned interface prompts. Each of three filtered reads lacked at least one expected interface header. No complete configuration readback.
+
+### Source 1136
+
+**local-readback** · [Catalyst 8000V 17.18.05 EoGRE trial 6](../../fixtures/captures/iosxe/c8000v-eogre/trial-6/provenance.json)
+
+Two complete running configuration scans matched all 37 selected settings across six Ethernet-over-GRE tunnels and three underlay loopbacks. Static and DHCP client addressing, IPv4 and IPv6 transport, virtual MACs, GRE keys and single VLANs. No lease, forwarding, GRETAP or persistence claim.

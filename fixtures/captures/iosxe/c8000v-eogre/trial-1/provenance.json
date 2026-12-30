@@ -1,0 +1,107 @@
+{
+  "platform": "iosxe",
+  "release": "17.18.5",
+  "image": "c8000v-universalk9_8G_serial.17.18.05.qcow2",
+  "image_sha512": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "source": "https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5",
+  "emulator": "QEMU x86_64 TCG, snapshot disk, isolated NICs",
+  "resources": {
+    "cpus": 1,
+    "container_memory_gib": 6,
+    "network": "none",
+    "host_mounts": false
+  },
+  "candidate": "lab/c8000v/eogre.psv",
+  "started_utc": "2026-12-29T23:25:42Z",
+  "runner_revision": "d6176a8690ad0c6f4c60f18f03ed5f03f94d3053",
+  "runner_sha256": {
+    "lab/c8000v/Dockerfile": "80d9da115d58b3227c42d097a9457233dc25c2f13afd1963778fcd331c16c3d8",
+    "lab/c8000v/run.sh": "7dc5e04ded45cf46cba27c0d9a72bafbbc3abee72e7e39c7ca8b7358561186e6",
+    "lab/c8000v/run-container.sh": "0e925a0f4402c2557e6b6734a601415719c59fc8b57f3c9e69b661ff7a325287",
+    "lab/c8000v/run-c8000v.exp": "f32c516b0c7af538301737f7edb82ac638338367ba6009c727457ad925bd7b5f",
+    "lab/c8000v/run-c8000v-te.exp": "27b8fe8ba94e2405d3fdbac509cd9752f6da143a61fbb9687e4bc0c49f57c777",
+    "lab/c8000v/run-c8000v-eogre.exp": "6b06cb526450f3e9e879de1e32b867d43d6884f224b4b5e1f22f3fa6305a1f5e",
+    "lab/c8000v/eogre.psv": "74892a582fd71150d014efa31afe50a6bed04b16bbad3343f8efc17723e125df",
+    "lab/c8000v/replay_eogre.py": "328d9dc32e5fdd91776c48c99b319896236828a1e8bb1d18cbb4e46d02d403fe"
+  },
+  "capture_written_utc": "2026-12-29T23:46:24Z",
+  "exit_code": 0,
+  "status": "projection-complete",
+  "command_results": {
+    "counts": {
+      "matched": 32,
+      "changed": 5
+    },
+    "matched_tunnels": [
+      "interface Tunnel120",
+      "interface Tunnel128",
+      "interface Tunnel133",
+      "interface Tunnel126",
+      "interface Tunnel135"
+    ],
+    "by_parent": {
+      "interface Loopback2": {
+        "underlay4": "matched",
+        "underlay6": "matched"
+      },
+      "interface Loopback10": {
+        "literal4": "matched"
+      },
+      "interface Loopback18": {
+        "literal6": "matched"
+      },
+      "interface Tunnel120": {
+        "t120-ip": "matched",
+        "t120-source": "matched",
+        "t120-mode": "matched",
+        "t120-key": "matched",
+        "t120-vlan": "matched"
+      },
+      "interface Tunnel125": {
+        "t125-mac-address": "matched",
+        "t125-ip": "changed",
+        "t125-source": "changed",
+        "t125-mode": "changed",
+        "t125-key": "changed",
+        "t125-vlan": "changed"
+      },
+      "interface Tunnel128": {
+        "t128-ip": "matched",
+        "t128-source": "matched",
+        "t128-mode": "matched",
+        "t128-key": "matched",
+        "t128-vlan": "matched"
+      },
+      "interface Tunnel133": {
+        "t133-mac-address": "matched",
+        "t133-ip": "matched",
+        "t133-source": "matched",
+        "t133-mode": "matched",
+        "t133-key": "matched",
+        "t133-vlan": "matched"
+      },
+      "interface Tunnel126": {
+        "t126-ip": "matched",
+        "t126-source": "matched",
+        "t126-mode": "matched",
+        "t126-key": "matched",
+        "t126-vlan": "matched"
+      },
+      "interface Tunnel135": {
+        "t135-mac-address": "matched",
+        "t135-ip": "matched",
+        "t135-source": "matched",
+        "t135-mode": "matched",
+        "t135-key": "matched",
+        "t135-vlan": "matched"
+      }
+    }
+  },
+  "artifact_sha256": {
+    "projection.txt": "7228253d5e9704e33ace004bedd3ee88feeb6e5a62742a0ffe7c505b108ef2c9"
+  },
+  "forwarding_tested": false,
+  "managed_tested": false,
+  "persistence_tested": false,
+  "scope": "Private QEMU guest. Empty target baseline, command prompts and two selected reads. Only the fixed per-interface commands were compared. No lease service or tunnel peer."
+}

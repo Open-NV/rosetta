@@ -1,0 +1,38 @@
+{
+  "platform": "iosxe",
+  "release": "17.18.5",
+  "image": "c8000v-universalk9_8G_serial.17.18.05.qcow2",
+  "image_sha512": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "source": "https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5",
+  "emulator": "QEMU x86_64 TCG, snapshot disk, isolated NICs",
+  "resources": {
+    "cpus": 1,
+    "container_memory_gib": 6,
+    "network": "none",
+    "host_mounts": false
+  },
+  "candidate": "lab/c8000v/eogre.psv",
+  "started_utc": "2026-12-30T00:06:35Z",
+  "runner_revision": "95890ac153be9f27f00f1e0d8b58c879c4f9fd8f",
+  "runner_sha256": {
+    "lab/c8000v/Dockerfile": "80d9da115d58b3227c42d097a9457233dc25c2f13afd1963778fcd331c16c3d8",
+    "lab/c8000v/run.sh": "7dc5e04ded45cf46cba27c0d9a72bafbbc3abee72e7e39c7ca8b7358561186e6",
+    "lab/c8000v/run-container.sh": "0e925a0f4402c2557e6b6734a601415719c59fc8b57f3c9e69b661ff7a325287",
+    "lab/c8000v/run-c8000v.exp": "f32c516b0c7af538301737f7edb82ac638338367ba6009c727457ad925bd7b5f",
+    "lab/c8000v/run-c8000v-te.exp": "27b8fe8ba94e2405d3fdbac509cd9752f6da143a61fbb9687e4bc0c49f57c777",
+    "lab/c8000v/run-c8000v-eogre.exp": "2cd369e1aaeb895995a0c38a85c464bf7d1f2da9d4817c4062db50a5771e47fe",
+    "lab/c8000v/eogre.psv": "74892a582fd71150d014efa31afe50a6bed04b16bbad3343f8efc17723e125df",
+    "lab/c8000v/replay_eogre.py": "328d9dc32e5fdd91776c48c99b319896236828a1e8bb1d18cbb4e46d02d403fe"
+  },
+  "last_stage_utc": "2026-12-30T00:24:36Z",
+  "exit_code": 1,
+  "status": "incomplete",
+  "fixed_plan_commands_sent": 0,
+  "artifact_sha256": {
+    "stage.txt": "9e1f089d2d40b3036b8c0a7a922b5449b717e9da537ff464ee61997cdcdad458"
+  },
+  "forwarding_tested": false,
+  "managed_tested": false,
+  "persistence_tested": false,
+  "scope": "Private QEMU guest. The privileged prompt, lab hostname and terminal setup succeeded. The baseline scan failed before the fixed underlay and EoGRE fragments. No target configuration observation."
+}

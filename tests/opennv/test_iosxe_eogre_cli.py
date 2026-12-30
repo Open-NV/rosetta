@@ -85,3 +85,16 @@ def test_invalid_model_boundaries(field, bad):
     candidate[eogre.ROOT][field] = bad
     with pytest.raises(ConfigError):
         eogre.render(candidate)
+
+
+def test_supplemental_cross_product_checks():
+    from tools.eogre_variants import check
+
+    report = check([*range(1, 17), 4094])
+    assert report["checks"] == 85
+    assert report["round_trips"] == 34
+    assert report["rejected"] == 51
+    assert len(report["by_form"]) == 5
+    assert all(count == 17 for count in report["by_form"].values())
+    with pytest.raises(ValueError):
+        check([True])
