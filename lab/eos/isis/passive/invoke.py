@@ -163,12 +163,26 @@ def cli(cid: str, commands: tuple[tuple[str, str], ...], step: str) -> None:
             session.close()
 
 
-def read_interface(cid: str, passive: bool, step: str) -> list[str]:
+def recovery_projection(output: str) -> dict:
+    """Retain only fixture values and the number of unexpected lines."""
+    rows = interface_block(output)
+    allow = BASE_INTERFACE | {"isis passive", "no isis passive"}
+    selected = [line for line in rows if line in allow]
+    return {
+        "selected": selected,
+        "unrecognized_count": len(rows) - len(selected),
+        "missing": sorted(BASE_INTERFACE - set(rows)),
+    }
+
+
+def read_interface(cid: str, passive: bool, step: str, *, evidence=None) -> list[str]:
     session = None
     try:
         session = campaign.CampaignCli(cid, time.monotonic() + 45)
         session.command("terminal length 0", "exec", retries=0)
         output = session.command("show running-config", "exec", retries=0)
+        if evidence is not None:
+            evidence.append(recovery_projection(output))
         return exact_interface(
             output,
             passive,
@@ -423,7 +437,17 @@ def run(cid: str, output_dir: Path) -> int:
 
         current_case = "process-recovery-config"
         configure_process(cid, False, current_case)
-        process_recovery_rows = read_interface(cid, False, "process-recovery-readback")
+        projections = report["process_reset_observations"] = []
+        try:
+            process_recovery_rows = read_interface(
+                cid, False, "process-recovery-readback", evidence=projections
+            )
+        except TrialError:
+            # Retain a second bounded observation. A later match cannot
+            # turn a mismatched first read into a successful trial.
+            time.sleep(4)
+            read_interface(cid, False, "process-recovery-readback", evidence=projections)
+            raise
         current_case = "process-recovery-peer"
         read_event(reader, "down", 22)
         read_event(reader, "up", 22)

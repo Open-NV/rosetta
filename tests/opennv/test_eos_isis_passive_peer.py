@@ -74,6 +74,16 @@ interface Ethernet2
         )
 
 
+def test_process_reset_diagnostics_never_retain_other_interface_values():
+    report = invoke.recovery_projection(
+        "interface Ethernet1\n  no switchport\n  description PRIVATE-CANARY\n!\n"
+    )
+    assert report["selected"] == ["interface Ethernet1", "no switchport"]
+    assert report["unrecognized_count"] == 1
+    assert "isis enable EOS-ISIS-LAB" in report["missing"]
+    assert "CANARY" not in json.dumps(report)
+
+
 def _eos_hello(state: int) -> bytes:
     fields = worker.tlv(1, b"\x03\x49\x00\x01")
     fields += worker.tlv(129, b"\xcc") + worker.tlv(132, worker.EOS_ADDRESS)
