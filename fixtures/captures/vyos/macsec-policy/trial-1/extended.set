@@ -1,0 +1,9 @@
+set interfaces macsec macsec0 address '192.0.2.1/30'
+set interfaces macsec macsec0 address '2001:db8:20::1/64'
+set interfaces macsec macsec0 description 'LAB-WAN'
+set interfaces macsec macsec0 mtu '1400'
+set interfaces macsec macsec0 security cipher 'gcm-aes-128'
+set interfaces macsec macsec0 security encrypt
+set interfaces macsec macsec0 security mka priority '20'
+set interfaces macsec macsec0 security replay-window '64'
+set interfaces macsec macsec0 source-interface 'eth0'

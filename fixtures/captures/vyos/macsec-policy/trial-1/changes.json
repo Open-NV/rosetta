@@ -1,0 +1,18 @@
+{
+  "priority": [
+    "set interfaces macsec macsec0 security mka priority 20"
+  ],
+  "extended": [
+    "set interfaces macsec macsec0 address 2001:db8:20::1/64",
+    "set interfaces macsec macsec0 description LAB-WAN",
+    "set interfaces macsec macsec0 mtu 1400",
+    "set interfaces macsec macsec0 security replay-window 64"
+  ],
+  "restored": [
+    "set interfaces macsec macsec0 security mka priority 10",
+    "delete interfaces macsec macsec0 address 2001:db8:20::1/64",
+    "delete interfaces macsec macsec0 description",
+    "delete interfaces macsec macsec0 mtu",
+    "delete interfaces macsec macsec0 security replay-window"
+  ]
+}

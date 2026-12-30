@@ -1,0 +1,52 @@
+{
+  "platform": "vyos",
+  "release": "rolling 2026.12.24-0014",
+  "started_utc": "2026-12-30T16:34:28Z",
+  "finished_utc": "2026-12-30T16:39:19Z",
+  "iso": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "minisign_verified": true,
+  "probe_sha256": "67a83531c70e04d1dd44f5c92b6d60cb2db6797b5b3fea183173693b995cc79e",
+  "exit_code": 0,
+  "stages": {
+    "initial": "matched",
+    "priority": "matched",
+    "extended": "matched",
+    "restored": "matched"
+  },
+  "status": "matched",
+  "runner_revision": "2c618c3b800abe2995884e07898ca84f927f8a2c",
+  "runner_sha256": {
+    "lab/vyos/Dockerfile": "79ae31e6f32916735b12bc9eb7b90ba1300f4fb9d1f589fab11d69edee76f32d",
+    "lab/vyos/run.sh": "3087bf4cf3b0418f9c14dc238e6b793391669b30e65593136c7c9edac2a2c44b",
+    "lab/vyos/run-container.sh": "fb74a0fe1592a807d3baa3cf7c5adf95c8b0d5184fec675d1ea5e823e3eb7f8d",
+    "lab/vyos/run-container.py": "8f42f88ddb772696637ddc23c9f94f31005515ca9e03733eaffc891b372cc74b",
+    "lab/vyos/macsec/run.exp": "a722b0e0b0e398023530c2c508829c2e944b9d0af40b26e579694a6959e592fe",
+    "lab/vyos/macsec/probe.py": "4331134695f566cd6f271407a34c41d6bf5483290ea9186b5338663befe328b7",
+    "lab/vyos/macsec_recovery/probe.py": "69022b316633036044b6ff17bef237328cb4be41f456f1c91f9da6f49b0e74ac",
+    "lab/vyos/macsec_policy/probe.py": "5aaaae319d246dbaea322b943ed01cfc436a6f360e3d820cc3e6d055979b6f0b",
+    "lab/vyos/macsec_policy/bundle.py": "122f9cd17578df122c921b25229a744ae4789ccbac88b2b056c2cce144c83b9c",
+    "lab/vyos/macsec_policy/report.py": "6648142131c0076965d5fbf85f4b7a2876e7dfd64ef12dc3994144b491893ade"
+  },
+  "candidate": "fixtures/captures/vyos/macsec/candidate.set",
+  "candidate_sha256": "fa5719d12267553f2c1aa8f348ad98aca64601bbddbc6e550230f577303a36a2",
+  "artifact_sha256": {
+    "initial.set": "983f2c02b00ba2af74f6dc2088b27f3f675a8a09281276bb4e8d2088318840ed",
+    "priority.set": "8702bc2f588078133d85de74403f0dddbeec8d9b086df1fd42dc37cea6539bfe",
+    "extended.set": "f0d2f8cf82e7f56cda5032c7f29e38e1461fe72d6ab1928d1509255605f07c34",
+    "restored.set": "983f2c02b00ba2af74f6dc2088b27f3f675a8a09281276bb4e8d2088318840ed",
+    "progress.txt": "c938cb97d3b3c25074712a9ce23b695ea138e7d7917a99ea00cba22bc629fa1f",
+    "changes.json": "5d6e9c47f6159edbd57c2c7c215d2978bf7861771541377b49f97822783b2b35"
+  },
+  "resources": {
+    "cpus": 1,
+    "container_memory_gib": 3,
+    "network": "none",
+    "emulator": "QEMU TCG with two guest-only Ethernet ports"
+  },
+  "owned_container_removed": true,
+  "peer_tested": false,
+  "forwarding_tested": false,
+  "persistence_tested": false,
+  "scope": "Four commits in a single live guest. Only selected public settings, order and quote positions are reconstructed. Keys remained inside the guest. Restoration compares public logical interface settings after explicit changes. No traffic, restart or hardware checks."
+}

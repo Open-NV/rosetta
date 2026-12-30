@@ -1,0 +1,5 @@
+set interfaces macsec macsec0 address '192.0.2.1/30'
+set interfaces macsec macsec0 security cipher 'gcm-aes-128'
+set interfaces macsec macsec0 security encrypt
+set interfaces macsec macsec0 security mka priority '10'
+set interfaces macsec macsec0 source-interface 'eth0'

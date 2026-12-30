@@ -4,7 +4,7 @@
 
 Lab target — [Signed rolling ISO](https://vyos.io/vyos-rolling-release) in an isolated VM.
 
-Of 210 feature families, **144** have primary examples, **142** have strict offline cases and **118** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 210 feature families, **144** have primary examples, **142** have strict offline cases and **119** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -241,7 +241,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Control-plane policing | P | — | — | [Strict 1](../../fixtures/research/vyos.json#L878) | Class maps, system policies, ACL match, exception rates and punt paths |
 | Firewall | V | [local-readback 630](#source-630) · [local-readback 644](#source-644) · [local-software-forwarding 645](#source-645) · [local-readback 1091](#source-1091) · [local-software-forwarding 1092](#source-1092) | [Path](../schema/search.md#match-vyos-firewall) | [Vector 30](../../fixtures/typed/vyos.json#L3282) · [Strict 9](../../fixtures/research/vyos.json#L66) | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |
 | Threat and content policy | P | [local-readback 887](#source-887) | — | [Vector 2](../../fixtures/typed/vyos.json#L4798) · [Strict 1](../../fixtures/research/vyos.json#L885) | IDS/IPS, URL filtering, app classification, update feeds and inspection |
-| MACsec policy | V | [local-incomplete 348](#source-348) · [local-incomplete 349](#source-349) · [local-incomplete 350](#source-350) · [local-incomplete 351](#source-351) · [local-incomplete 354](#source-354) · [local-incomplete 364](#source-364) · [local-incomplete 365](#source-365) · [local-incomplete 366](#source-366) · [local-commit 367](#source-367) · [local-commit 608](#source-608) | [Path](../schema/search.md#match-vyos-macsec-policy) | [Vector 11](../../fixtures/typed/vyos.json#L155) · [Strict 3](../../fixtures/research/vyos.json#L87) | MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay |
+| MACsec policy | V | [local-incomplete 348](#source-348) · [local-incomplete 349](#source-349) · [local-incomplete 350](#source-350) · [local-incomplete 351](#source-351) · [local-incomplete 354](#source-354) · [local-incomplete 364](#source-364) · [local-incomplete 365](#source-365) · [local-incomplete 366](#source-366) · [local-commit 367](#source-367) · [local-commit 608](#source-608) · [local-readback 1357](#source-1357) | [Path](../schema/search.md#match-vyos-macsec-policy) | [Vector 11](../../fixtures/typed/vyos.json#L155) · [Strict 3](../../fixtures/research/vyos.json#L87) | MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay |
 | MACsec forwarding | P | [local-incomplete 348](#source-348) · [local-incomplete 349](#source-349) · [local-incomplete 350](#source-350) · [local-incomplete 351](#source-351) · [local-incomplete 354](#source-354) · [local-incomplete 364](#source-364) · [local-incomplete 365](#source-365) · [local-incomplete 366](#source-366) · [local-software-forwarding 368](#source-368) · [local-incomplete 606](#source-606) · [local-software-forwarding 609](#source-609) | — | [Strict 1](../../fixtures/research/vyos.json#L1193) | Endpoint key rollover, peer fallback, encrypted packet counters, replay drops, line rate and separate tagged frame transit |
 | IPsec and IKE | V | [local-readback 633](#source-633) | [Path](../schema/search.md#match-vyos-ipsec-and-ike) | [Strict 3](../../fixtures/research/vyos.json#L584) | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD, rekey and OSPFv3 transport protection where applicable |
 | Remote access | V | — | [Path](../schema/search.md#match-vyos-remote-access) | [Vector 2](../../fixtures/typed/vyos.json#L4849) · [Strict 2](../../fixtures/research/vyos.json#L962) | IKEv2, TLS VPNs, user pools, split routing, accounting and policy |
@@ -1534,3 +1534,9 @@ Interruption affected only peer BFD messages. In the withdrawn stage all 16 floa
 **local-readback** · [VyOS rolling 2026.12.24-0014 dual-stack static paths](../../fixtures/captures/vyos/staticpaths/provenance.json)
 
 The second isolated guest retained all 31 statements, including IPv6 multihop BFD, an explicit default-table lookup from GREEN, two interface-only paths, disabled settings and tagged discards. No peer or forwarding check ran in this phase.
+
+### Source 1357
+
+**local-readback** · [VyOS rolling 2026.12.24-0014 MACsec policy trial 1](../../fixtures/captures/vyos/macsec-policy/trial-1/provenance.json)
+
+Four commits returned the selected macsec0 settings. Priority changed from 10 to 20. An IPv6 address, description, MTU 1400 and replay window 64 were then added. Restoring the initial settings reproduced all five public lines. No keys exported, traffic or restart tested.

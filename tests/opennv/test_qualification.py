@@ -82,17 +82,27 @@ def test_host_examples_are_indexed_separately_from_device_cli_or_config_db():
     assert sorted(files) == sorted((BASE / "fixtures/host").glob("*/*.json"))
 
 
-def test_software_macsec_does_not_imply_native_readback_or_rollout():
+def test_vyos_macsec_readback_and_traffic_have_distinct_evidence():
     with (BASE / "inventory/gaps.csv").open() as stream:
         rows = {r["feature"]: r for r in csv.DictReader(stream) if r["platform"] == "vyos"}
-    for label, kind in [
-        ("MACsec forwarding", "local-software-forwarding"),
-        ("MACsec policy", "local-commit"),
-    ]:
-        record = rows[label]
-        assert kind in record["local_observations"].split()
-        assert "readback" in record["open_checks"]
+    policy = rows["MACsec policy"]
+    traffic = rows["MACsec forwarding"]
+    assert {"local-commit", "local-readback"} <= set(policy["local_observations"].split())
+    assert "local-software-forwarding" not in policy["local_observations"]
+    assert "readback" not in policy["open_checks"]
+    assert "local-software-forwarding" in traffic["local_observations"].split()
+    assert "readback" in traffic["open_checks"]
+    for record in (traffic, policy):
         assert "deployment qualification" in record["open_checks"]
+    with (BASE / "inventory/virtual-evidence.psv").open() as stream:
+        matches = [
+            row
+            for row in csv.DictReader(stream, delimiter="|")
+            if row["platform"] == "vyos"
+            and row["evidence"] == "local-readback"
+            and row["source"].endswith("/macsec-policy/trial-1/provenance.json")
+        ]
+    assert len(matches) == 1 and matches[0]["feature"] == "MACsec policy"
 
 
 def test_supplemental_cases_are_discoverable_with_independent_evidence_boundaries():

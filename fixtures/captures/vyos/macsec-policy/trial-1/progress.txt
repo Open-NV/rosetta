@@ -1,0 +1,16 @@
+start 67a83531c70e04d1dd44f5c92b6d60cb2db6797b5b3fea183173693b995cc79e
+login
+shell
+verified
+started
+baseline
+commit initial
+read initial 1:32,2:64,3:0,4:128,0:32
+commit priority
+read priority 1:32,2:64,3:0,5:128,0:32
+commit extended
+read extended 1:32,6:32,7:32,8:32,2:64,3:0,5:128,9:64,0:32
+commit restored
+read restored 1:32,2:64,3:0,4:128,0:32
+complete
+exit 0

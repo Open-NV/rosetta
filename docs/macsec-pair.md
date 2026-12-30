@@ -93,6 +93,8 @@ The [first](../fixtures/devices/macsec/vyos-a.set) and [second](../fixtures/devi
 
 A passing result compares the declared settings only. The examples deliberately leave MKA provisioning outside source control. Verify traffic actually uses the protected logical device, the negotiated parameters match deployment policy, and cleartext is suppressed during failure. The [separate software exchange](../lab/vyos/macsec/) used a Linux peer in the same guest. It does not validate this pair against two independent systems or Cisco hardware.
 
+The [VyOS configuration trial](../lab/vyos/macsec_policy/README.md) separately verified a priority change, four additional settings and explicit restoration of the original public settings. The four captured configurations are suitable for offline regression tests. The trial did not establish a peer connection.
+
 ## SONiC CONFIG_DB examples
 
 Use the [first](../fixtures/devices/macsec/sonic-a.json) and
