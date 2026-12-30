@@ -98,6 +98,7 @@ def main() -> int:
         "rip-tagged",
         "rip-guard",
         "rip-static",
+        "rip-export",
     } or len(sys.argv) not in {5, 6}:
         raise SystemExit("Unsupported VyOS lab phase")
     guest_probe = (
@@ -198,6 +199,8 @@ def main() -> int:
         guest_probe = "macsec_recovery"
     if phase == "rip-guard":
         guest_probe = "rip_guard"
+    if phase == "rip-export":
+        guest_probe = "rip_export"
     if phase == "rip-static":
         guest_probe = "rip_static"
         phase_args = ["rip-static"]
@@ -271,6 +274,7 @@ def main() -> int:
             "relayguard",
             "rip_guard",
             "rip_static",
+            "rip_export",
             "macsec_recovery",
         }:
             subprocess.run(
