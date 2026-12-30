@@ -8,7 +8,8 @@ module opennv-rosetta {
      identify resources. Omitted configuration is unspecified.";
   revision 2026-12-29 {
     description
-      "Preserve autonomous IOS XE SPF timer settings and explicit
+      "Preserve ordered EOS custom role rules and command expressions.
+       Preserve autonomous IOS XE SPF timer settings and explicit
        unfiltered OSPFv2 exports for review.
        Add Catalyst Instant Access clients and port group operations,
        IOS XE EVPN stitching targets, IOS XR Linux service protection,
@@ -5181,6 +5182,43 @@ module opennv-rosetta {
         container crash { presence "Crash directory."; uses export-directory; }
         container file { presence "File directory."; uses export-directory; }
         container flash { presence "Flash directory."; uses export-directory; }
+      }
+    }
+    container eos-roles {
+      presence "EOS custom role definitions without user assignments or default-role changes.";
+      leaf profile { type enumeration { enum eos; } mandatory true; }
+      list role {
+        key "name";
+        ordered-by user;
+        min-elements 1;
+        leaf name {
+          type string { pattern '[A-Za-z][A-Za-z0-9_-]{0,31}'; }
+        }
+        list rule {
+          key "sequence";
+          ordered-by user;
+          min-elements 1;
+          leaf sequence { type uint16 { range "1..256"; } }
+          leaf action { type enumeration { enum permit; enum deny; } mandatory true; }
+          choice mode-selector {
+            leaf mode {
+              type enumeration { enum exec; enum config; enum config-all; }
+            }
+            leaf mode-regex {
+              type string {
+                length "1..64";
+                pattern '[A-Za-z0-9_/,.|()?*+{}\[\]\\^$-]+';
+              }
+            }
+          }
+          leaf command {
+            type string {
+              length "1..256";
+              pattern '[A-Za-z0-9_ /,.|()?*+{}\[\]\\^$-]+';
+            }
+            mandatory true;
+          }
+        }
       }
     }
     container event-registration {

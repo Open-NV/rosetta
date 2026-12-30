@@ -1,0 +1,73 @@
+{
+  "id": "vyos-monitor-traffic-synthetic-icmp",
+  "profile": "vyos-operational-supplement",
+  "source": "https://docs.vyos.io/en/rolling/troubleshooting/monitoring.html",
+  "cases": [
+    {
+      "id": "foreground-doc-peer-a",
+      "native": "monitor traffic interface eth0 filter 'icmp and host 192.0.2.10'\n",
+      "expected": {
+        "opennv-vyos-monitor-traffic:monitor-traffic": {
+          "profile": "vyos",
+          "interface": "eth0",
+          "filter": {
+            "protocol": "icmp",
+            "peer-address": "192.0.2.10"
+          },
+          "foreground": true
+        }
+      }
+    },
+    {
+      "id": "foreground-doc-peer-b",
+      "native": "monitor traffic interface eth0 filter 'icmp and host 198.51.100.20'\n",
+      "expected": {
+        "opennv-vyos-monitor-traffic:monitor-traffic": {
+          "profile": "vyos",
+          "interface": "eth0",
+          "filter": {
+            "protocol": "icmp",
+            "peer-address": "198.51.100.20"
+          },
+          "foreground": true
+        }
+      }
+    },
+    {
+      "id": "save-doc-peer-a",
+      "native": "monitor traffic interface eth0 save /tmp/rosetta-vyos-capture.pcap filter 'icmp and host 192.0.2.10'\n",
+      "expected": {
+        "opennv-vyos-monitor-traffic:monitor-traffic": {
+          "profile": "vyos",
+          "interface": "eth0",
+          "filter": {
+            "protocol": "icmp",
+            "peer-address": "192.0.2.10"
+          },
+          "save-path": "/tmp/rosetta-vyos-capture.pcap"
+        }
+      }
+    },
+    {
+      "id": "save-doc-peer-b",
+      "native": "monitor traffic interface eth0 save /tmp/rosetta-vyos-capture.pcap filter 'icmp and host 198.51.100.20'\n",
+      "expected": {
+        "opennv-vyos-monitor-traffic:monitor-traffic": {
+          "profile": "vyos",
+          "interface": "eth0",
+          "filter": {
+            "protocol": "icmp",
+            "peer-address": "198.51.100.20"
+          },
+          "save-path": "/tmp/rosetta-vyos-capture.pcap"
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "VyOS rolling 2026.12.24-0014 entered listening state and stopped with zero packets for each foreground command. Both file-output variants remain offline only.",
+    "The rolling manual documents interface, filter and save completions. Neither packet matching nor the proposed file destination has been verified.",
+    "No capture duration, packet-count, rotation, remote export or configurable direction is modeled.",
+    "The fixed interface and documentation-only peer addresses are synthetic examples and must not be used as deployment targets."
+  ]
+}

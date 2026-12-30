@@ -71,3 +71,12 @@ def test_set_rejection_skips_remaining_statements_and_discards():
     )
     assert result["phases"]["openvpn"]["set"] == ["diagnostic"]
     assert result["phases"]["openvpn"]["commit"] == "discarded"
+
+
+def test_failed_trial_can_only_preserve_a_complete_configuration_series():
+    sample = transcript("commit_review")
+    partial = sample[: sample.index("monitor\t")]
+    assert sanitize("commit_review", partial, missing_monitor=True)["monitor"] == "incomplete"
+    for malformed in (sample, partial[:-1], partial[: partial.index("end\tsnmp-2")]):
+        with pytest.raises(ValueError):
+            sanitize("commit_review", malformed, missing_monitor=True)

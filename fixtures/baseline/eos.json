@@ -1,4 +1,115 @@
 {
+  "eos-aaa-console-local-method-list": {
+    "native_sha256": "8b4f3813ed5fc05dd694f552ae9f93211e74b4a5e3f2f92aca2af5beda4ac17c",
+    "statements": 1,
+    "syntax_sha256": "34d5ba5bbb4227e9f5f93b3f21ba4ad30efb05cf8a903204ceadfcea08df98fa",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "method-list": [
+            {
+              "kind": "authentication-login",
+              "method": [
+                "local"
+              ],
+              "name": "console",
+              "profile": "eos"
+            }
+          ],
+          "server": []
+        }
+      }
+    }
+  },
+  "eos-aaa-console-named-fallback": {
+    "native_sha256": "4ac361c488054b6f9f21d495b44bb500852d2d3acde118ed140103720d105b61",
+    "statements": 4,
+    "syntax_sha256": "56ea81c14272e9ef0c5c1a8b56a53d3ef5b302b187ebc788b5ceacc7cf7973e6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [
+            {
+              "member": [
+                "192.0.2.1"
+              ],
+              "name": "LAB-TAC",
+              "protocol": "tacacs-plus"
+            }
+          ],
+          "method-list": [
+            {
+              "kind": "authentication-login",
+              "method": [
+                "group LAB-TAC",
+                "local"
+              ],
+              "name": "console",
+              "profile": "eos"
+            }
+          ],
+          "server": [
+            {
+              "address": "192.0.2.1",
+              "protocol": "tacacs-plus"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-aaa-default-five-methods": {
+    "native_sha256": "a9f2e961657a7ab811d1c437c8137aa95a5ea5d597fbdc29ad40572a7740c885",
+    "statements": 7,
+    "syntax_sha256": "c650fcf3a194e7b781ca906841d5c5166c514f5a0be490e6bea291a13a19919b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [
+            {
+              "member": [
+                "192.0.2.1"
+              ],
+              "name": "LAB-TAC",
+              "protocol": "tacacs-plus"
+            },
+            {
+              "member": [
+                "192.0.2.2"
+              ],
+              "name": "LAB-RAD",
+              "protocol": "radius"
+            }
+          ],
+          "method-list": [
+            {
+              "kind": "authentication-login",
+              "method": [
+                "group LAB-TAC",
+                "group radius",
+                "group LAB-RAD",
+                "group tacacs+",
+                "local"
+              ],
+              "name": "default",
+              "profile": "eos"
+            }
+          ],
+          "server": [
+            {
+              "address": "192.0.2.1",
+              "protocol": "tacacs-plus"
+            },
+            {
+              "address": "192.0.2.2",
+              "protocol": "radius"
+            }
+          ]
+        }
+      }
+    }
+  },
   "eos-aaa-local-fallback": {
     "native_sha256": "18915b61c6047c2fd06e52cddc8bcffc2df67cebbe22e67a00a81ad64040b4d9",
     "statements": 1,
@@ -3849,6 +3960,141 @@
               }
             ]
           }
+        }
+      }
+    }
+  },
+  "eos-custom-role-all-modes": {
+    "native_sha256": "9f15fa5c771fbe1ffc0bf01475c97e9b48c0b7571feaf2081a63ece3ac818bfa",
+    "statements": 2,
+    "syntax_sha256": "1919f9a6cef448bc626ca26683dd0d68adf588b32d38642f676ced8d5efbb4ba",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-roles": {
+          "profile": "eos",
+          "role": [
+            {
+              "name": "LAB-ALL-MODES-REVIEW",
+              "rule": [
+                {
+                  "action": "permit",
+                  "command": "show clock",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-custom-role-lab-observer-basic": {
+    "native_sha256": "330770f42712dee737818a110f8b25f23c0f4d07b0ff309fc4f75b6961b32ba3",
+    "statements": 4,
+    "syntax_sha256": "5ba4e475af1082c7f3e15a3e8ce97f7b4a8a0555f7c3d10056b064c6ef98433f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-roles": {
+          "profile": "eos",
+          "role": [
+            {
+              "name": "LAB-OBSERVER",
+              "rule": [
+                {
+                  "action": "permit",
+                  "command": "show clock",
+                  "mode": "exec",
+                  "sequence": 10
+                },
+                {
+                  "action": "deny",
+                  "command": "reload",
+                  "mode": "exec",
+                  "sequence": 20
+                },
+                {
+                  "action": "deny",
+                  "command": "router",
+                  "mode": "config",
+                  "sequence": 30
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-custom-role-lab-observer-insert-15": {
+    "native_sha256": "1662d7d956fc97b137078b5e5c3c572b972819d43bf26e9852351d160f1aa99d",
+    "statements": 5,
+    "syntax_sha256": "a331b1960505a26867d426d41d4f7edbb19e5994e8f2a8a612612801e1ad5765",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-roles": {
+          "profile": "eos",
+          "role": [
+            {
+              "name": "LAB-OBSERVER",
+              "rule": [
+                {
+                  "action": "permit",
+                  "command": "show clock",
+                  "mode": "exec",
+                  "sequence": 10
+                },
+                {
+                  "action": "permit",
+                  "command": "show version",
+                  "mode": "exec",
+                  "sequence": 15
+                },
+                {
+                  "action": "deny",
+                  "command": "reload",
+                  "mode": "exec",
+                  "sequence": 20
+                },
+                {
+                  "action": "deny",
+                  "command": "router",
+                  "mode": "config",
+                  "sequence": 30
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-custom-role-mode-regex": {
+    "native_sha256": "567eac15a289d3015f01e8cd421e690d2864075da67808915d26bed8e47e9265",
+    "statements": 3,
+    "syntax_sha256": "76eaac5482e3f694e74a4fd9eb367e70160c712c4e0524e538031aa1479a929c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-roles": {
+          "profile": "eos",
+          "role": [
+            {
+              "name": "LAB-MODE-REVIEW",
+              "rule": [
+                {
+                  "action": "permit",
+                  "command": "show vlan",
+                  "mode-regex": "if-Vl(1|2)",
+                  "sequence": 10
+                },
+                {
+                  "action": "deny",
+                  "command": "(no |default )?router",
+                  "mode": "config-all",
+                  "sequence": 20
+                }
+              ]
+            }
+          ]
         }
       }
     }

@@ -330,3 +330,22 @@ def test_unresolved_cells_have_a_specific_qualification_path():
         assert text.endswith(LAB_OBJECTIVES.get((platform, name), check))
         assert len(check) >= 60
         assert PLANS["?"] not in text
+
+
+def test_operational_and_manager_context_keep_their_own_evidence_scope():
+    with (BASE / "inventory/gaps.csv").open() as stream:
+        index = {(r["platform"], r["feature"]): r for r in csv.DictReader(stream)}
+    monitor = index["vyos", "Packet capture"]
+    assert monitor["primary_case"] == "missing"
+    assert "local-syntax" in monitor["local_observations"].split()
+    assert "local-readback" not in monitor["local_observations"].split()
+    assert "fixtures/supplements/vyos-monitor-traffic.json" in monitor["supplemental_files"].split()
+    managed = index["iosxe_sdwan", "SPAN and ERSPAN"]
+    assert managed["primary_case"] == "missing"
+    assert "local-readback" not in managed["local_observations"].split()
+    for name in ("dual-source", "context-ir8340", "context-ir1835", "context-ir1101"):
+        assert f"fixtures/manager-cybervision/{name}.json" in managed["manager_examples"].split()
+    assert {"local-readback", "local-mismatch"} <= set(
+        index["eos", "AAA method lists"]["local_observations"].split()
+    )
+    assert "local-rejection" in index["eos", "File services"]["local_observations"].split()

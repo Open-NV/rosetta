@@ -30,3 +30,32 @@ The [Cisco integration guide, pages 8–18](https://www.cisco.com/c/en/us/td/doc
 3. In an authorized lab, compare the deployed configuration and sensor state with the preview. Exercise both intended and excluded traffic with synthetic packets, check for loss, then verify rollback and resource cleanup.
 
 The [fixtures](../fixtures/manager-cybervision/) are documentation-derived profile tests. No cEdge, controller or sensor participated. The inventory keeps the generic native SPAN and ERSPAN row open pending qualified CLI or readback evidence.
+
+## Platform prerequisites
+
+Use `--context` to test a declared deployment against the
+[controller release and monitoring table](sdwan-coverage.md#interface-monitoring-on-industrial-routers).
+The context is local metadata for Rosetta. Keep it separate from the Manager payload.
+
+```sh
+cd fixtures/manager-cybervision
+rosetta check-cybervision routed.json --bindings routed-bindings.json --context context-ir1101.json
+rosetta check-cybervision dual-source.json --context context-ir8340.json
+rosetta check-cybervision dual-source.json --context context-ir1835.json  # expected status 2
+```
+
+Supply exactly four fields as shown in [the IR8340 example](../fixtures/manager-cybervision/context-ir8340.json).
+The `monitoring` value is `layer-2`, `layer-3` or `both`. The checker requires
+at least two distinct resolved sources for `both`. This conservative rule
+keeps the routed and switched examples separate. A port name alone cannot
+prove which role the device actually uses. The IR1835 case deliberately
+requests Layer 2 monitoring outside its documented scope.
+
+Rosetta checks the documented lower bounds for Control Components and Center
+for a limited set of release trains. The supported input format uses three
+or four numeric components. The Control Components trains checked here are
+20.15, 20.16, 20.18, 26.1 and 26.2. Center input is limited to 5.x, starting
+at 5.0.0. Other trains remain unreviewed. A version comparison cannot establish
+that a build exists or that it is compatible with the device, Manager, sensor
+or Center. The result always leaves controller readiness unverified. The
+schema and sample conflict still returns status 1 after a valid context check.

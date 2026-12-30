@@ -1,0 +1,54 @@
+module opennv-vyos-monitor-traffic {
+  yang-version 1.1;
+  namespace "urn:opennv:vyos-monitor-traffic";
+  prefix ovmt;
+  organization "OpenNV";
+  description
+    "Offline typed model for one narrow VyOS Linux monitor traffic
+     operational procedure. This is not persistent configuration or a
+     deployment authorization.";
+  revision 2026-12-29 {
+    description "Model isolated synthetic ICMP capture procedures.";
+    reference
+      "https://docs.vyos.io/en/rolling/troubleshooting/monitoring.html";
+  }
+
+  container monitor-traffic {
+    leaf profile {
+      type enumeration { enum vyos; }
+      mandatory true;
+    }
+    leaf interface {
+      type enumeration { enum eth0; }
+      mandatory true;
+    }
+    container filter {
+      leaf protocol {
+        type enumeration { enum icmp; }
+        mandatory true;
+      }
+      leaf peer-address {
+        type string {
+          pattern '(192\.0\.2\.10|198\.51\.100\.20)';
+        }
+        mandatory true;
+      }
+    }
+    choice destination {
+      mandatory true;
+      case foreground {
+        leaf foreground {
+          type boolean;
+          mandatory true;
+          must ". = 'true'";
+        }
+      }
+      case saved-file {
+        leaf save-path {
+          type string { pattern '/tmp/rosetta-vyos-capture\.pcap'; }
+          mandatory true;
+        }
+      }
+    }
+  }
+}

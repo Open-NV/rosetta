@@ -46,6 +46,8 @@ def main():
         "translate-asternos-urpf",
         "parse-cisco-epc",
         "translate-cisco-epc",
+        "parse-vyos-monitor-traffic",
+        "translate-vyos-monitor-traffic",
         "parse-cnim-storm",
         "translate-cnim-storm",
         "check-sdwan-upgrade",
@@ -154,6 +156,9 @@ def main():
     )
     cv.add_argument("input", type=Path)
     cv.add_argument("--bindings", type=Path)
+    cv.add_argument(
+        "--context", type=Path, help="Check rugged router, release and monitoring prerequisites"
+    )
     args = cli.parse_args()
     try:
         if args.action == "check-fleet":
@@ -270,6 +275,22 @@ def main():
             else:
                 sys.stdout.write(iosxe_eogre.render(decode_json(text)))
             return
+        if args.action in {
+            "parse-vyos-monitor-traffic",
+            "translate-vyos-monitor-traffic",
+        }:
+            from . import vyos_monitor_traffic
+
+            with args.input.open("rb") as stream:
+                payload = stream.read(513)
+            if len(payload) > 512:
+                raise ConfigError("Oversized VyOS monitor traffic input")
+            text = payload.decode("ascii")
+            if args.action == "parse-vyos-monitor-traffic":
+                print(json.dumps(vyos_monitor_traffic.parse(text), indent=2))
+            else:
+                sys.stdout.write(vyos_monitor_traffic.render(decode_json(text)))
+            return
         if args.action in {"parse-dell-ptp", "translate-dell-ptp"}:
             from . import sonic_dell_ptp
 
@@ -332,7 +353,14 @@ def main():
             return
         if args.action == "check-cybervision":
             bindings = args.bindings.read_bytes().decode() if args.bindings else None
-            report = check_cybervision(text, bindings)
+            context = None
+            if args.context:
+                with args.context.open("rb") as stream:
+                    payload = stream.read(2049)
+                if len(payload) > 2048:
+                    raise ConfigError("Oversized Cyber Vision context")
+                context = payload.decode("ascii")
+            report = check_cybervision(text, bindings, context=context)
             print(json.dumps(report, indent=2))
             if not report["schema-form"]:
                 raise SystemExit(1)
@@ -449,6 +477,11 @@ def main():
             cli.error("Cannot read or validate a bounded Cisco EPC example")
         if args.action in {"parse-cnim-storm", "translate-cnim-storm"}:
             cli.error("Cannot read or validate a bounded C-NIM storm-control candidate")
+        if args.action in {
+            "parse-vyos-monitor-traffic",
+            "translate-vyos-monitor-traffic",
+        }:
+            cli.error("Cannot read or validate the offline VyOS monitor traffic procedure")
         if args.action == "check-sdwan-upgrade":
             cli.error("Cannot read or validate an offline SD-WAN upgrade plan")
         if args.action == "audit-controller":

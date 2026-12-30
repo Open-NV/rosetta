@@ -11,7 +11,14 @@ from tempfile import TemporaryDirectory
 
 import ntc_rosetta
 import opennv_rosetta as app
-from opennv_rosetta import iosxe_eogre, sonic_dell_ptp, sonic_dhcp_snooping, sonic_snooping
+from opennv_rosetta import (
+    iosxe_eogre,
+    sonic_dell_ptp,
+    sonic_dhcp_snooping,
+    sonic_snooping,
+    vyos_monitor_traffic,
+)
+from opennv_rosetta.cybervision import check_cybervision
 from opennv_rosetta.render import normalized
 from opennv_rosetta.sonic_paths import validate as sonic_paths
 from opennv_rosetta.vyos_paths import require_valid
@@ -34,6 +41,17 @@ def smoke():
         model = iosxe_eogre.parse(case["native"])
         assert model == case["expected"]
         assert iosxe_eogre.render(model) == case["native"]
+    folder = FIXTURES / "manager-cybervision"
+    result = check_cybervision(
+        (folder / "dual-source.json").read_text(),
+        context=(folder / "context-ir8340.json").read_text(),
+    )
+    assert result["source-count"] == 2 and result["platform-check"]["prerequisites-only"]
+    assert result["controller-verified"] is False
+    for case in load("supplements", "vyos-monitor-traffic")["cases"]:
+        model = vyos_monitor_traffic.parse(case["native"])
+        assert model == case["expected"]
+        assert vyos_monitor_traffic.render(model) == case["native"]
     for vendor in ("micas", "dell"):
         for case in load("distribution", f"sonic-{vendor}"):
             if case["feature"] == "PTP and SyncE":

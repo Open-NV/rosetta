@@ -15,8 +15,13 @@ dependency. When present it must precede the lists and may appear only once.
 | SONiC | `AAA.authentication.login` stored as an ordered string | Local, RADIUS, LDAP or a standalone default. No TACACS+ login, debug, trace, fallback or failthrough flags |
 
 The CLI subset supports `local`, `group radius`, `group tacacs+` and a
-uniquely defined named group. It limits method lists to four entries, with
-a single entry on NX-OS. These are Rosetta limits. Duplicate entries,
+uniquely defined named group. Rosetta models one entry on NX-OS, variable-length
+ordered lists on EOS and up to four entries on other CLI profiles. The
+[Arista login syntax](https://www.arista.com/en/um-eos/eos-user-security#aaa-authentication-login)
+allows successive methods. The five-method example tests preservation of order
+offline and supplies no evidence of a particular release limit. In the
+[local cEOS trials](eos-roles.md#what-the-guest-returned), the console list
+remained explicit and the default local list was omitted. Duplicate entries,
 `none`, missing named groups and secret-bearing syntax fail closed.
 The [NX-OS 10.7 guide](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x.pdf#page=68)
 specifies implicit local fallback when remote groups are unreachable.

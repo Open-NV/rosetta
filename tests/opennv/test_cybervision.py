@@ -170,3 +170,71 @@ def test_invalid_global_address_even_before_other_bindings_are_resolved():
     app["collectionInterfaceIP"]["value"] = "198.51.100.3"
     with pytest.raises(ConfigError):
         parse_cybervision(json.dumps(obj))
+
+
+@pytest.mark.parametrize(
+    ("profile", "bindings", "context", "code"),
+    [
+        ("routed", "routed-bindings", "context-ir1101", 0),
+        ("dual-source", None, "context-ir8340", 0),
+        ("example-shape", None, "context-ir8340", 1),
+        ("dual-source", None, "context-ir1835", 2),
+        ("routed", "routed-bindings", "context-ir8340", 2),
+    ],
+)
+def test_context_gate_keeps_schema_uncertainty_and_rejects_conflicts(
+    profile, bindings, context, code, monkeypatch, capsys
+):
+    args = [
+        "rosetta",
+        "check-cybervision",
+        str(ROOT / f"{profile}.json"),
+        "--context",
+        str(ROOT / f"{context}.json"),
+    ]
+    if bindings:
+        args.extend(["--bindings", str(ROOT / f"{bindings}.json")])
+    monkeypatch.setattr(sys, "argv", args)
+    if code:
+        with pytest.raises(SystemExit) as err:
+            main()
+        assert err.value.code == code
+    else:
+        main()
+    out, err = capsys.readouterr()
+    if code == 2:
+        assert not out
+    else:
+        result = json.loads(out)
+        assert result["platform-check"]["prerequisites-only"] is True
+        assert result["platform-check"]["controller-ready"] is False
+        assert result["controller-verified"] is False
+        assert result["schema-form"] is (code == 0)
+    assert all(
+        secret not in out + err for secret in ("192.0.2.", "EXTRANET", "GigabitEthernet", "Vlan217")
+    )
+
+
+@pytest.mark.parametrize(
+    "malformed",
+    [
+        b'{"model":"IR1101","model":"IR8340"}',
+        b"\xff",
+        b" " * 2049,
+        b'""',
+        b'{"note":"PRIVATE-CANARY"}',
+    ],
+)
+def test_bad_context_is_rejected_without_echo(malformed, tmp_path, monkeypatch, capsys):
+    source = tmp_path / "context"
+    source.write_bytes(malformed)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        ["rosetta", "check-cybervision", str(ROOT / "dual-source.json"), "--context", str(source)],
+    )
+    with pytest.raises(SystemExit) as err:
+        main()
+    assert err.value.code == 2
+    out, error = capsys.readouterr()
+    assert not out and "PRIVATE-CANARY" not in error

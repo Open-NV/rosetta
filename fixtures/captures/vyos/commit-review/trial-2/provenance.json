@@ -1,0 +1,45 @@
+{
+  "trial": 2,
+  "platform": "vyos",
+  "plan": "commit_review",
+  "image": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "signature_verified": true,
+  "docker_image_id": "sha256:d37c240292bb8488042acbe12af55ccc0e3ee2be4b31c27fa33dc66ef2d25f9b",
+  "version_checked_in_console": true,
+  "started_utc": "2026-12-30T03:11:11Z",
+  "finished_utc": "2026-12-30T03:16:23Z",
+  "exit_status": 0,
+  "removed": true,
+  "monitor_finished": true,
+  "guest_poweroff_observed": true,
+  "container": {
+    "network": "none",
+    "cpu_limit": 1,
+    "memory_limit_bytes": 3221225472,
+    "mounts": 5,
+    "read_only_root": true
+  },
+  "qemu": {
+    "cpu_count": 1,
+    "memory_mib": 2048,
+    "network": "isolated Ethernet hub with no peer"
+  },
+  "runner_revision": "dbafc3c45e35b96fa2b834fc5655bb93bcb7b573",
+  "runner_sha256": {
+    "lab/vyos/commit_review/boot.sh": "134b8cf79075ce2686a28933221e4c443fe7c381ce27a0617a620236897496b3",
+    "lab/vyos/commit_review/run.sh": "4bc89259e8a85a3f9ec9c74dc39cae0457f277c6e1152952e1af2f9d1fd9cfdf",
+    "lab/vyos/commit_review/run.exp": "89260754bdeb3c4e42577bdbc8d373bccb9a1c45e98b790975cf8fbd0153720f",
+    "lab/vyos/commit_review/candidate.set": "0d3d5d765ef4c24bd5891a4ef524cee11b60cfa623aa265ff911bb3ce4ff5ed3",
+    "lab/vyos/commit_review/preflight.py": "b3194990f8a06ec75d08ff125dd33e7657d1ab843b8307e2ab6fd73b15a5de67",
+    "lab/vyos/Dockerfile": "79ae31e6f32916735b12bc9eb7b90ba1300f4fb9d1f589fab11d69edee76f32d"
+  },
+  "artifact_sha256": {
+    "observations.json": "948626120dc56b077320df99ea1b3caee7ddf6f86729f0e1f3ba9ae8b244fe4e"
+  },
+  "redactor": "lab/vyos/commit_review/sanitize.py",
+  "redactor_sha256": "977bc88490ff9612d20db1c8d301397a15ac6a5681ba9a5ebb70e5896b3e094a",
+  "scope": "Selected configuration and foreground monitor only. Silent prompts require separate readback checks. No traffic generation, user assignment, external access, packet file or startup save.",
+  "limitation": "A local utility image tag was resolved to its image ID. The live ISO was verified separately. Readbacks do not validate forwarding, authorization, service state or cryptographic operation.",
+  "redactor_revision": "dbafc3c45e35b96fa2b834fc5655bb93bcb7b573"
+}

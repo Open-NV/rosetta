@@ -1,0 +1,35 @@
+{
+  "trial": 1,
+  "platform": "eos",
+  "version": "cEOSarm-lab 4.35.8M",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "docker_image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "started_utc": "2026-12-30T02:59:37Z",
+  "finished_utc": "2026-12-30T03:00:56Z",
+  "exit_status": 0,
+  "removed": true,
+  "container": {
+    "network": "none",
+    "cpu_limit": 1,
+    "memory_limit_bytes": 3221225472,
+    "mounts": 0
+  },
+  "runner_revision": "805d6780dc231d445b4bf5a662ab798853636cec",
+  "runner_sha256": {
+    "lab/eos/run.sh": "c9b2ef968c5aaaf78899aae09ec351b211d4de73f2005eb728374668b7c640c6",
+    "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+    "lab/eos/management/probe.py": "5068aa16be167565f3a19b7aacd8bbee1aad6ce2a8d7109a9f782b4acc9da55b",
+    "lab/eos/campaign/run.py": "7e76cacbbf2b9d5e5d29c63b9fd6a4c842273be6cead91f93fd403c5a4bd76f5"
+  },
+  "plan_sha256": "6e1c8c40212303fb7d08002a3d66d3555933089fc0cf8d2227600c32a42020ed",
+  "artifact_sha256": {
+    "observations.json": "d6c47279872f56eedec4d69de43d043073fa3db4ba0848799a426e7f930877af"
+  },
+  "command": "bash lab/eos/run.sh management",
+  "scope": "Fixed role and rule insertion, two local login lists, NFS target and removal. Two selected running-config reads after each phase.",
+  "user_created": false,
+  "role_assigned": false,
+  "login_tested": false,
+  "file_access_tested": false,
+  "startup_saved": false
+}

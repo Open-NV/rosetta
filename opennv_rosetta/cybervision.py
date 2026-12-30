@@ -193,13 +193,15 @@ def parse_cybervision(text: str) -> CyberVision:
     return profile
 
 
-def check_cybervision(text: str, bindings: str | None = None) -> dict:
+def check_cybervision(
+    text: str, bindings: str | None = None, *, context: str | None = None
+) -> dict:
     """Resolve one device's inputs, without echoing addresses, IDs or descriptions."""
     profile = parse_cybervision(text)
     variables = _json(bindings) if bindings is not None else {}
     _require(isinstance(variables, dict))
     sources = _check(profile, variables)
-    return {
+    result = {
         "encoding": profile.encoding,
         "source-count": len(sources),
         "schema-form": profile.encoding == SCHEMA,
@@ -213,3 +215,14 @@ def check_cybervision(text: str, bindings: str | None = None) -> dict:
             "compare-manager-preview-and-device-readback",
         ],
     }
+    if context is not None:
+        from .cybervision_context import validate
+
+        _require(isinstance(context, str) and 0 < len(context) <= 2048)
+        platform = _json(context)
+        result["platform-check"] = validate(platform)
+        # Manager selects source interfaces. A single entry cannot establish
+        # both a switchport and a routed interface for this profile.
+        if platform["monitoring"] == "both":
+            _require(len(sources) >= 2)
+    return result

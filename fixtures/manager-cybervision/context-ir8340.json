@@ -1,0 +1,6 @@
+{
+  "model": "IR8340",
+  "control-components": "26.1.1.1",
+  "center": "5.0.0",
+  "monitoring": "both"
+}

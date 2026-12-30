@@ -605,7 +605,7 @@
     "id": "vyos-openvpn-server-tun-pool",
     "feature": "openvpn-and-sstp",
     "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/openvpn.html",
-    "assumption": "VyOS rolling documentation. Server address pool is a documentation prefix and has no authentication material. TLS certificates and firewall rules are external. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
+    "assumption": "VyOS rolling documentation. The pool uses private lab addresses. No authentication material is provided. On VyOS 2026.12.24-0014 trial 3 all eight lines returned prompts but commit issued a diagnostic. Both reads omitted the tunnel. TLS certificates and firewall rules are external. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
     "native": "set interfaces openvpn 'vtun20' mode 'server'\nset interfaces openvpn 'vtun20' protocol 'udp'\nset interfaces openvpn 'vtun20' local-port '1194'\nset interfaces openvpn 'vtun20' server subnet '10.23.0.0/24'\nset interfaces openvpn 'vtun20' server topology 'subnet'\nset interfaces openvpn 'vtun20' tls role 'passive'\nset interfaces openvpn 'vtun20' tls certificate 'lab-server-cert'\nset interfaces openvpn 'vtun20' tls ca-certificate 'lab-ca'\n"
   },
   {

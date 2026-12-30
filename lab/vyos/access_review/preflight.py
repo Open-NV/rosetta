@@ -33,12 +33,14 @@ def validate() -> tuple[tuple[str, ...], ...]:
         tuple(found[case_id]["native"].strip().splitlines()) for case_id in CASE_IDS
     ) + (tuple(WIREGUARD.strip().splitlines()),)
     actual_groups = tuple(
-        tuple(line for line in group.splitlines() if line)
-        for group in text.strip().split("\n\n")
+        tuple(line for line in group.splitlines() if line) for group in text.strip().split("\n\n")
     )
     if actual_groups != expected_groups:
         raise ValueError("candidate differs from the four fixed source groups")
-    if any(not found[case_id].get("source") or not found[case_id].get("assumption") for case_id in CASE_IDS):
+    if any(
+        not found[case_id].get("source") or not found[case_id].get("assumption")
+        for case_id in CASE_IDS
+    ):
         raise ValueError("a sourced case is incomplete")
     if len(require_valid(text).commands) != 12:
         raise ValueError("candidate failed the VyOS path profile")
@@ -46,7 +48,10 @@ def validate() -> tuple[tuple[str, ...], ...]:
     model = parse("vyos", typed_text)
     if parse("vyos", translate("vyos", model)) != model:
         raise ValueError("typed round trip changed the candidate")
-    if any(token in text.lower() for token in ("private-key", "public-key", "peer ", "secret", "password")):
+    if any(
+        token in text.lower()
+        for token in ("private-key", "public-key", "peer ", "secret", "password")
+    ):
         raise ValueError("candidate contains forbidden access material")
     return actual_groups
 

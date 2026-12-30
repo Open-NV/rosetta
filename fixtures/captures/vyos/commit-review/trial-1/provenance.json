@@ -1,0 +1,45 @@
+{
+  "trial": 1,
+  "platform": "vyos",
+  "plan": "commit_review",
+  "image": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "signature_verified": true,
+  "docker_image_id": "sha256:d37c240292bb8488042acbe12af55ccc0e3ee2be4b31c27fa33dc66ef2d25f9b",
+  "version_checked_in_console": false,
+  "started_utc": "2026-12-30T03:05:43Z",
+  "finished_utc": "2026-12-30T03:10:46Z",
+  "exit_status": 1,
+  "removed": true,
+  "monitor_finished": false,
+  "guest_poweroff_observed": false,
+  "container": {
+    "network": "none",
+    "cpu_limit": 1,
+    "memory_limit_bytes": 3221225472,
+    "mounts": 4,
+    "read_only_root": true
+  },
+  "qemu": {
+    "cpu_count": 1,
+    "memory_mib": 2048,
+    "network": "isolated Ethernet hub with no peer"
+  },
+  "runner_revision": "c8f61068792decd6025969c97e4f2eaa7a8da6c1",
+  "runner_sha256": {
+    "lab/vyos/commit_review/boot.sh": "4c389450cbcb5bc7c01fb41043ee208c9429cbdcf6d882a18ad1b13b324fa434",
+    "lab/vyos/commit_review/run.sh": "69b1debcbc4a564f4586754fea629bcdb054c20f8fe6cd1fc88cb98e04cdb005",
+    "lab/vyos/commit_review/run.exp": "fde3abe3ad99e6b2a532b754bf730fe394aaa30a17b007621aa67a1bf4c8df6e",
+    "lab/vyos/commit_review/candidate.set": "0d3d5d765ef4c24bd5891a4ef524cee11b60cfa623aa265ff911bb3ce4ff5ed3",
+    "lab/vyos/commit_review/preflight.py": "b3194990f8a06ec75d08ff125dd33e7657d1ab843b8307e2ab6fd73b15a5de67",
+    "lab/vyos/Dockerfile": "79ae31e6f32916735b12bc9eb7b90ba1300f4fb9d1f589fab11d69edee76f32d"
+  },
+  "artifact_sha256": {
+    "observations.json": "b640832970bd2388b31d7d71545ec8f9113b52d3058a92a716e646391706e005"
+  },
+  "redactor": "lab/vyos/commit_review/sanitize.py",
+  "redactor_sha256": "977bc88490ff9612d20db1c8d301397a15ac6a5681ba9a5ebb70e5896b3e094a",
+  "scope": "Selected configuration and foreground monitor only. Silent prompts require separate readback checks. No traffic generation, user assignment, external access, packet file or startup save.",
+  "limitation": "Console ended unexpectedly after configuration readbacks. No monitor result or normal shutdown. The first IPv4 action was missing on some reads.",
+  "redactor_revision": "dbafc3c45e35b96fa2b834fc5655bb93bcb7b573"
+}

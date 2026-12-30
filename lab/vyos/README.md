@@ -2,6 +2,8 @@
 
 This lab boots the official VyOS rolling AMD64 live ISO with `qemu-system-x86_64` TCG inside an ARM64 Debian Docker container. It exercises configuration through the VyOS serial CLI and records a small, allowlisted running-config readback.
 
+The [staged configuration and access trials](commit_review/README.md) compare discard and commit, dual-stack input rules, SNMP metadata, SRv6, role declarations, failed VPN commits and foreground monitor startup.
+
 For Ethernet aggregation, see [802.3ad and a Linux peer](lacp/README.md) and the [active-backup traffic test](failover/README.md). Each runs in a separate boot.
 
 See the [isolated EVPN bond trial](evpnbond/README.md) for the mode, physical member, numeric segment ID, system MAC and designated forwarder preference.

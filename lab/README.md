@@ -8,6 +8,10 @@ Only one network OS guest may run at a time. Every local Docker runner must clai
 
 The [Catalyst Ethernet handoff](../docs/iosxe-handoff.md) links a combined model and 99 individual configuration changes to an [isolated serial plan](c8000v/README.md#ethernet-handoff). [Two fresh guests](../docs/iosxe-handoff.md#catalyst-8000v-171805-results) matched 29 of 54 settings across all four post-change reads and rejected the same two commands.
 
+[VyOS staged changes](vyos/commit_review/README.md) separate discarded edits from committed configuration, preserve a failed console observation and cover the limits of a zero-packet monitor check.
+
+[EOS access declarations](../docs/eos-roles.md) link the five-phase [probe](eos/management/probe.py) to both sanitized trials. No user was created or assigned to the role.
+
 [EOS named sessions](eos/transactions/README.md) reproduced loss of an intervening change in two fresh cEOS guests. The tests cover staging, abort, commit and cleanup on private Ethernet ports.
 
 [Ethernet partner checks](../docs/ethernet-wan.md#checking-an-extranet-agreement) include [VyOS passive port controls](vyos/rip_guard/) and the [cEOS interface filter mismatch](eos/rip/README.md#observed-filter-behavior-on-ceosarm-lab-4358m). Review the observed routes separately from configuration readback.

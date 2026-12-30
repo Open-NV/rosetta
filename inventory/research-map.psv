@@ -3501,3 +3501,10 @@ iosxr-linux-protection-first-port|Application hosting
 iosxr-linux-protection-last-port|Application hosting
 iosxr-linux-protection-multiple-interfaces|Application hosting
 iosxr-linux-protection-multiple-ports|Application hosting
+eos-custom-role-lab-observer-basic|Local users and RBAC
+eos-custom-role-lab-observer-insert-15|Local users and RBAC
+eos-custom-role-mode-regex|Local users and RBAC
+eos-custom-role-all-modes|Local users and RBAC
+eos-aaa-console-local-method-list|AAA method lists
+eos-aaa-console-named-fallback|AAA method lists
+eos-aaa-default-five-methods|AAA method lists

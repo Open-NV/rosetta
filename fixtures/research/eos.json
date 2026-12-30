@@ -637,6 +637,55 @@
     "native": "management console\n   idle-timeout 30\nmanagement ssh\n   idle-timeout 30\n"
   },
   {
+    "id": "eos-custom-role-lab-observer-basic",
+    "feature": "local-users-and-rbac",
+    "source": "https://www.arista.com/en/um-eos/eos-user-security#role-based-authorization",
+    "assumption": "Two fresh cEOSarm-lab 4.35.8M guests returned these three rules on both reads in phase role. No users, role assignments or authorization checks.",
+    "native": "role LAB-OBSERVER\n   10 permit mode exec command show clock\n   20 deny mode exec command reload\n   30 deny mode config command router\n"
+  },
+  {
+    "id": "eos-custom-role-lab-observer-insert-15",
+    "feature": "local-users-and-rbac",
+    "source": "https://www.arista.com/en/um-eos/eos-user-security#role-based-authorization",
+    "assumption": "The insert phase added only rule 15 to the existing role. Two reads in each of two cEOSarm-lab 4.35.8M guests showed this ordered result. No effective access check.",
+    "native": "role LAB-OBSERVER\n   10 permit mode exec command show clock\n   15 permit mode exec command show version\n   20 deny mode exec command reload\n   30 deny mode config command router\n"
+  },
+  {
+    "id": "eos-custom-role-mode-regex",
+    "feature": "local-users-and-rbac",
+    "source": "https://www.arista.com/en/um-eos/eos-user-security#role-based-authorization",
+    "assumption": "Documented role-rule variation for regex mode matching. Regex is retained as inert configuration text and is never executed by Rosetta. Confirm exact mode-key matching on the target EOS release before deployment.",
+    "native": "role LAB-MODE-REVIEW\n   10 permit mode if-Vl(1|2) command show vlan\n   20 deny mode config-all command (no |default )?router\n"
+  },
+  {
+    "id": "eos-custom-role-all-modes",
+    "feature": "local-users-and-rbac",
+    "source": "https://www.arista.com/en/um-eos/eos-user-security#role-based-authorization",
+    "assumption": "Documented role-rule variation omitting the mode selector, which applies the command pattern across modes. Pattern is inert text and is never evaluated by Rosetta. Review first-match behavior before deployment.",
+    "native": "role LAB-ALL-MODES-REVIEW\n   10 permit command show clock\n"
+  },
+  {
+    "id": "eos-aaa-console-local-method-list",
+    "feature": "aaa-method-lists",
+    "source": "https://www.arista.com/en/um-eos/eos-user-security#aaa-authentication-login",
+    "assumption": "Both cEOSarm-lab 4.35.8M guests retained this console login list on both reads. The separate default list was absent. No login was attempted.",
+    "native": "aaa authentication login console local\n"
+  },
+  {
+    "id": "eos-aaa-console-named-fallback",
+    "feature": "aaa-method-lists",
+    "source": "https://www.arista.com/en/um-eos/eos-user-security#aaa-authentication-login",
+    "assumption": "The console first references a defined TACACS+ group. Test login behavior when the group cannot be reached and when it rejects a request separately. Offline documentation addresses with no credentials. No live authentication test.",
+    "native": "tacacs-server host 192.0.2.1\naaa group server tacacs+ LAB-TAC\n   server 192.0.2.1\naaa authentication login console group LAB-TAC local\n"
+  },
+  {
+    "id": "eos-aaa-default-five-methods",
+    "feature": "aaa-method-lists",
+    "source": "https://www.arista.com/en/um-eos/eos-user-security#aaa-authentication-login",
+    "assumption": "The manual describes an ordered service list. This five-method variant reuses servers via named and built-in groups. Verify the target length limit and retry order separately. Offline documentation addresses with no credentials. No live authentication test.",
+    "native": "tacacs-server host 192.0.2.1\nradius-server host 192.0.2.2\naaa group server tacacs+ LAB-TAC\n   server 192.0.2.1\naaa group server radius LAB-RAD\n   server 192.0.2.2\naaa authentication login default group LAB-TAC group radius group LAB-RAD group tacacs+ local\n"
+  },
+  {
     "id": "eos-local-user-role-reference",
     "feature": "local-users-and-rbac",
     "source": "https://www.arista.com/en/um-eos/eos-user-security",
@@ -647,7 +696,7 @@
     "id": "eos-aaa-local-fallback",
     "feature": "aaa-method-lists",
     "source": "https://www.arista.com/en/um-eos/eos-user-security",
-    "assumption": "EOS 4.37 AAA login method-list syntax. Uses local authentication only and avoids changing an active remote access path. Test named/default-list precedence on the target release.",
+    "assumption": "Default local login is documented. Two cEOSarm-lab 4.35.8M guests returned a prompt but omitted this explicit line on both reads. Do not assume literal persistence or effective login behavior.",
     "native": "aaa authentication login default local\n"
   },
   {

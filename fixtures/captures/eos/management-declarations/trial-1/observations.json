@@ -1,0 +1,152 @@
+{
+  "plan_sha256": "6e1c8c40212303fb7d08002a3d66d3555933089fc0cf8d2227600c32a42020ed",
+  "phases": {
+    "role": {
+      "outcomes": [
+        [
+          "prompt",
+          "prompt",
+          "prompt",
+          "prompt"
+        ]
+      ],
+      "immediate": {
+        "selected": [
+          "role LAB-OBSERVER",
+          "   10 permit mode exec command show clock",
+          "   20 deny mode exec command reload",
+          "   30 deny mode config command router"
+        ],
+        "unknown": 0
+      },
+      "repeat": {
+        "selected": [
+          "role LAB-OBSERVER",
+          "   10 permit mode exec command show clock",
+          "   20 deny mode exec command reload",
+          "   30 deny mode config command router"
+        ],
+        "unknown": 0
+      }
+    },
+    "insert": {
+      "outcomes": [
+        [
+          "prompt",
+          "prompt"
+        ]
+      ],
+      "immediate": {
+        "selected": [
+          "role LAB-OBSERVER",
+          "   10 permit mode exec command show clock",
+          "   15 permit mode exec command show version",
+          "   20 deny mode exec command reload",
+          "   30 deny mode config command router"
+        ],
+        "unknown": 0
+      },
+      "repeat": {
+        "selected": [
+          "role LAB-OBSERVER",
+          "   10 permit mode exec command show clock",
+          "   15 permit mode exec command show version",
+          "   20 deny mode exec command reload",
+          "   30 deny mode config command router"
+        ],
+        "unknown": 0
+      }
+    },
+    "methods": {
+      "outcomes": [
+        [
+          "prompt"
+        ],
+        [
+          "prompt"
+        ]
+      ],
+      "immediate": {
+        "selected": [
+          "aaa authentication login console local",
+          "role LAB-OBSERVER",
+          "   10 permit mode exec command show clock",
+          "   15 permit mode exec command show version",
+          "   20 deny mode exec command reload",
+          "   30 deny mode config command router"
+        ],
+        "unknown": 0
+      },
+      "repeat": {
+        "selected": [
+          "aaa authentication login console local",
+          "role LAB-OBSERVER",
+          "   10 permit mode exec command show clock",
+          "   15 permit mode exec command show version",
+          "   20 deny mode exec command reload",
+          "   30 deny mode config command router"
+        ],
+        "unknown": 0
+      }
+    },
+    "files": {
+      "outcomes": [
+        [
+          "prompt",
+          "diagnostic"
+        ]
+      ],
+      "immediate": {
+        "selected": [
+          "aaa authentication login console local",
+          "role LAB-OBSERVER",
+          "   10 permit mode exec command show clock",
+          "   15 permit mode exec command show version",
+          "   20 deny mode exec command reload",
+          "   30 deny mode config command router"
+        ],
+        "unknown": 0
+      },
+      "repeat": {
+        "selected": [
+          "aaa authentication login console local",
+          "role LAB-OBSERVER",
+          "   10 permit mode exec command show clock",
+          "   15 permit mode exec command show version",
+          "   20 deny mode exec command reload",
+          "   30 deny mode config command router"
+        ],
+        "unknown": 0
+      }
+    },
+    "restore": {
+      "outcomes": [
+        [
+          "prompt"
+        ],
+        [
+          "prompt"
+        ],
+        [
+          "prompt"
+        ],
+        [
+          "prompt"
+        ]
+      ],
+      "immediate": {
+        "selected": [],
+        "unknown": 0
+      },
+      "repeat": {
+        "selected": [],
+        "unknown": 0
+      }
+    }
+  },
+  "complete": true,
+  "baseline": {
+    "selected": [],
+    "unknown": 0
+  }
+}

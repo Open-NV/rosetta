@@ -116,6 +116,8 @@ Review [tracked static routes on IOS and IOS XE](docs/tracked-static-routes.md),
 - [Fleet comparison](docs/fleet.md) checks pairs of complete configurations serially and reports drift and missing coverage.
 - [Autonomous IOS XE Ethernet handoff](docs/iosxe-handoff.md) combines 54 settings, including first-hop redundancy, multicast, OSPF, policy routing and multipoint GRE. The regression tests change 45 values and remove each setting in turn.
 - [IOS XE Ethernet over GRE](docs/iosxe-eogre.md) covers 16 independent autonomous tunnel examples with explicit transport, source, key and VLAN.
+- [EOS role and login tests](docs/eos-roles.md) compare ordered rules, console and default lists and an [NFS diagnostic](docs/eos-file-systems.md) across two fresh guests.
+- [VyOS monitoring procedures](docs/vyos-monitor-traffic.md) model foreground and file output independently of persistent configuration.
 - [EOS named session tests](lab/eos/transactions/README.md) show when a stale commit can remove a later edit to another port. Review the [offline session marker](docs/change-marker.md) separately.
 - [Configuration history, notifications and file services](docs/configuration-services.md) covers local Cisco archives, syslog applets, SCP settings and selected TFTP controls.
 - [NETCONF and management APIs](docs/netconf.md) distinguish service configuration, transport bindings and accounting policies.

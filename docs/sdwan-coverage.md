@@ -29,9 +29,17 @@ Manager supplies a monitoring session. The guide also lists VLAN 2340 for
 Layer 2 monitoring. Check for an existing VLAN or session conflict before
 previewing the change.
 
-The platform table lists the IR1101, selected IR1800 models and the IR8340.
-Only the IR8340 entry covers simultaneous Layer 2 and Layer 3 monitoring.
-The table specifies different minimum controller releases. Check the exact
+Cisco lists these minimum Control Components releases in the
+[Cyber Vision platform table](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/integrations/integrations-guide.pdf#page=11).
+
+| Router | Control Components | Documented monitoring |
+|---|---|---|
+| IR1101 | 20.15.1 | Layer 3 |
+| IR1821, IR1831, IR1833 and IR1835 | 20.16.1 | Layer 3 |
+| IR8340 | 26.1.1.1 | Layer 2, Layer 3 or both |
+
+The [offline context check](cybervision.md#platform-prerequisites) checks
+a declared role against those minimums. Check the exact
 device, Manager and sensor combination. Use synthetic traffic in an
 isolated lab. Record the redacted preview, attachment result, running
 session, sensor counters, detachment and restored state.

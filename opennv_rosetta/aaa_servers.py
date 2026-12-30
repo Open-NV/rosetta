@@ -358,10 +358,11 @@ def validate(config):
             _fail("Unsupported AAA connection list name")
         # NX-OS does not use an explicit local suffix after a server group.
         # Keep multi-group NX-OS syntax outside this conservative subset.
-        maximum = 1 if row.profile == "nxos" else 4
+        maximum = 1 if row.profile == "nxos" else (None if row.profile == "eos" else 4)
         if (
             not isinstance(row.methods, tuple)
-            or not 1 <= len(row.methods) <= maximum
+            or not row.methods
+            or (maximum is not None and len(row.methods) > maximum)
             or any(not isinstance(method, str) for method in row.methods)
         ):
             _fail("Invalid AAA method order")

@@ -716,6 +716,8 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         issues.add("eos-macsec-frame-forwarding-tcam-and-port-review-required")
     if "eos-file-systems" in device:
         issues.add("eos-nfs-export-permissions-and-storage-review-required")
+    if "eos-roles" in device:
+        issues.add("eos-custom-role-assignment-and-command-authorization-review-required")
     if events := device.get("event-registration"):
         if events["profile"] == "iosxr":
             issues.add("iosxr-eem-file-authorization-and-runtime-review-required")

@@ -1,0 +1,6 @@
+{
+  "model": "IR1101",
+  "control-components": "20.15.1",
+  "center": "5.0.0",
+  "monitoring": "layer-3"
+}

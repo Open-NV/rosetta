@@ -1,5 +1,7 @@
 # Replaying stored configuration evidence
 
+[Arista custom roles](eos-roles.md#what-the-guest-returned) and [VyOS staged changes](../lab/vyos/commit_review/README.md) have separate phase-by-phase tests. Run `python -m pytest -q tests/opennv/test_eos_management_observations.py tests/opennv/test_vyos_review_observations.py` to replay these observations, including the incomplete VyOS attempt.
+
 [BGP large-community coverage](bgp-large-communities.md) includes an isolated export test with three independent peer sessions. The [decimal controls](../fixtures/captures/eos/largecomm-decimal/trial-1.json) tested alternate expectations for the same values on separate route maps. Both input-order misses remain in the ledger.
 
 [Prefix limit experiments](bgp-prefix-limits.md) compare scoped readbacks with actual route overflow, warning and recovery observations. [SONiC cases](sonic-prefix-limits.md) use configuration database projections.

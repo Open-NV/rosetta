@@ -1,0 +1,169 @@
+{
+  "plan": "commit_review",
+  "candidate_sha256": "0d3d5d765ef4c24bd5891a4ef524cee11b60cfa623aa265ff911bb3ce4ff5ed3",
+  "baseline": {
+    "selected": [
+      "set system config-management commit-revisions '100'"
+    ],
+    "unknown": 0
+  },
+  "phases": {
+    "discard": {
+      "set": [
+        "prompt"
+      ],
+      "commit": "discarded",
+      "immediate": {
+        "selected": [
+          "set system config-management commit-revisions '100'"
+        ],
+        "unknown": 0
+      },
+      "repeat": {
+        "selected": [
+          "set system config-management commit-revisions '100'"
+        ],
+        "unknown": 0
+      }
+    },
+    "revisions": {
+      "set": [
+        "prompt"
+      ],
+      "commit": "prompt",
+      "immediate": {
+        "selected": [
+          "set system config-management commit-revisions '20'"
+        ],
+        "unknown": 0
+      },
+      "repeat": {
+        "selected": [
+          "set system config-management commit-revisions '20'"
+        ],
+        "unknown": 0
+      }
+    },
+    "ipv4": {
+      "set": [
+        "prompt",
+        "prompt",
+        "prompt"
+      ],
+      "commit": "prompt",
+      "immediate": {
+        "selected": [
+          "set firewall ipv4 input filter rule 10 action 'drop'",
+          "set firewall ipv4 input filter rule 10 source address '198.51.100.0/24'",
+          "set firewall ipv4 input filter rule 20 action 'accept'",
+          "set system config-management commit-revisions '20'"
+        ],
+        "unknown": 0
+      },
+      "repeat": {
+        "selected": [
+          "set firewall ipv4 input filter rule 10 source address '198.51.100.0/24'",
+          "set firewall ipv4 input filter rule 20 action 'accept'",
+          "set system config-management commit-revisions '20'"
+        ],
+        "unknown": 0
+      }
+    },
+    "ipv6": {
+      "set": [
+        "prompt",
+        "prompt",
+        "prompt"
+      ],
+      "commit": "prompt",
+      "immediate": {
+        "selected": [
+          "set firewall ipv4 input filter rule 10 source address '198.51.100.0/24'",
+          "set firewall ipv4 input filter rule 20 action 'accept'",
+          "set firewall ipv6 input filter rule 10 action 'drop'",
+          "set firewall ipv6 input filter rule 10 source address '2001:db8:100::/48'",
+          "set firewall ipv6 input filter rule 20 action 'accept'",
+          "set system config-management commit-revisions '20'"
+        ],
+        "unknown": 0
+      },
+      "repeat": {
+        "selected": [
+          "set firewall ipv4 input filter rule 10 source address '198.51.100.0/24'",
+          "set firewall ipv4 input filter rule 20 action 'accept'",
+          "set firewall ipv6 input filter rule 10 action 'drop'",
+          "set firewall ipv6 input filter rule 10 source address '2001:db8:100::/48'",
+          "set firewall ipv6 input filter rule 20 action 'accept'",
+          "set system config-management commit-revisions '20'"
+        ],
+        "unknown": 0
+      }
+    },
+    "srv6": {
+      "set": [
+        "prompt"
+      ],
+      "commit": "prompt",
+      "immediate": {
+        "selected": [
+          "set firewall ipv4 input filter rule 10 source address '198.51.100.0/24'",
+          "set firewall ipv4 input filter rule 20 action 'accept'",
+          "set firewall ipv6 input filter rule 10 action 'drop'",
+          "set firewall ipv6 input filter rule 10 source address '2001:db8:100::/48'",
+          "set firewall ipv6 input filter rule 20 action 'accept'",
+          "set protocols static route6 2001:db8:100::/48 next-hop 2001:db8:1::2 segments '2001:db8:aaaa::7/2002::4/2002::3'",
+          "set system config-management commit-revisions '20'"
+        ],
+        "unknown": 0
+      },
+      "repeat": {
+        "selected": [
+          "set firewall ipv4 input filter rule 10 source address '198.51.100.0/24'",
+          "set firewall ipv4 input filter rule 20 action 'accept'",
+          "set firewall ipv6 input filter rule 10 action 'drop'",
+          "set firewall ipv6 input filter rule 10 source address '2001:db8:100::/48'",
+          "set firewall ipv6 input filter rule 20 action 'accept'",
+          "set protocols static route6 2001:db8:100::/48 next-hop 2001:db8:1::2 segments '2001:db8:aaaa::7/2002::4/2002::3'",
+          "set system config-management commit-revisions '20'"
+        ],
+        "unknown": 0
+      }
+    },
+    "snmp": {
+      "set": [
+        "prompt",
+        "prompt"
+      ],
+      "commit": "prompt",
+      "immediate": {
+        "selected": [
+          "set firewall ipv4 input filter rule 10 source address '198.51.100.0/24'",
+          "set firewall ipv4 input filter rule 20 action 'accept'",
+          "set firewall ipv6 input filter rule 10 action 'drop'",
+          "set firewall ipv6 input filter rule 10 source address '2001:db8:100::/48'",
+          "set firewall ipv6 input filter rule 20 action 'accept'",
+          "set protocols static route6 2001:db8:100::/48 next-hop 2001:db8:1::2 segments '2001:db8:aaaa::7/2002::4/2002::3'",
+          "set service snmp contact 'lab-operations@example.invalid'",
+          "set service snmp location 'LAB-ROOM-08'",
+          "set system config-management commit-revisions '20'"
+        ],
+        "unknown": 0
+      },
+      "repeat": {
+        "selected": [
+          "set firewall ipv4 input filter rule 10 source address '198.51.100.0/24'",
+          "set firewall ipv4 input filter rule 20 action 'accept'",
+          "set firewall ipv6 input filter rule 10 action 'drop'",
+          "set firewall ipv6 input filter rule 10 source address '2001:db8:100::/48'",
+          "set firewall ipv6 input filter rule 20 action 'accept'",
+          "set protocols static route6 2001:db8:100::/48 next-hop 2001:db8:1::2 segments '2001:db8:aaaa::7/2002::4/2002::3'",
+          "set service snmp contact 'lab-operations@example.invalid'",
+          "set service snmp location 'LAB-ROOM-08'",
+          "set system config-management commit-revisions '20'"
+        ],
+        "unknown": 0
+      }
+    }
+  },
+  "monitor": "incomplete"
+}

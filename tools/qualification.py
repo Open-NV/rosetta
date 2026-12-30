@@ -72,7 +72,16 @@ MANAGER_EXAMPLES = {
     "Transport VPN": ("fixtures/manager/transport-change.json",),
     "SPAN and ERSPAN": tuple(
         f"fixtures/manager-cybervision/{name}.json"
-        for name in ("routed", "routed-bindings", "vlan", "example-shape")
+        for name in (
+            "routed",
+            "routed-bindings",
+            "vlan",
+            "example-shape",
+            "dual-source",
+            "context-ir1101",
+            "context-ir8340",
+            "context-ir1835",
+        )
     ),
 }
 CONTROLLER_EXAMPLES = {
@@ -162,6 +171,7 @@ PLANS = {
 # Separate procedures, proposal rejection cases and cross-feature examples.
 # Files in this index never provide primary configuration or image credit.
 SUPPLEMENT_FILES = {
+    ("vyos", "Packet capture"): ("fixtures/supplements/vyos-monitor-traffic.json",),
     ("iosxe", "GRE and IP tunnels"): ("fixtures/supplements/iosxe-eogre.json",),
     ("iosxe", "SPAN and ERSPAN"): ("fixtures/supplements/iosxe-smx-span.json",),
     ("iosxe_sdwan", "Boot and upgrade"): ("fixtures/supplements/iosxe-sdwan-upgrade.json",),
@@ -191,6 +201,65 @@ SUPPLEMENT_FILES = {
 }
 
 LAB_OBJECTIVES = {
+    ("eos", "Local users and RBAC"): (
+        "On a disposable console with an independent recovery path, test actual permit and "
+        "deny decisions for the inserted role rule, then remove the assignment and verify "
+        "the original access."
+    ),
+    ("eos", "AAA method lists"): (
+        "Compare console and default behavior with a controlled local account, an "
+        "unreachable remote group and an explicit rejection. An omitted default can differ "
+        "from an explicit line."
+    ),
+    ("eos", "File services"): (
+        "Check the release-specific NFS destination grammar against the crash directory "
+        "diagnostic. Verify a disposable export and permissions independently before "
+        "testing writes or cleanup."
+    ),
+    ("vyos", "Configuration transactions"): (
+        "Compare discard with commit and confirmed rollback. Verify retained revision "
+        "counts, restoration from a prior revision and reboot behavior on a disposable "
+        "installation."
+    ),
+    ("vyos", "VyOS configuration tree"): (
+        "Compare the retention value and structured configuration across save, archive, "
+        "migration and restart. Test stale commits and confirm deleted settings stay "
+        "absent."
+    ),
+    ("vyos", "SNMP"): (
+        "Verify contact and location via authenticated read-only queries from an "
+        "authorized test manager. Check negative access and service binding without "
+        "retaining credentials."
+    ),
+    ("vyos", "SRv6"): (
+        "Resolve the static next hop, inspect the installed route and use a synthetic IPv6 "
+        "packet to check the actual SID order, MTU handling and loss of a required transit "
+        "SID."
+    ),
+    ("vyos", "ACL bindings"): (
+        "Check IPv4 and IPv6 input counters with matching and nonmatching synthetic "
+        "sources. Test transit separately and confirm rule order after rollback."
+    ),
+    ("vyos", "Local users and RBAC"): (
+        "Verify assigned and unassigned operator roles on an isolated console with a "
+        "recovery path. Check allowed show operations and denied changes without archiving "
+        "credentials."
+    ),
+    ("vyos", "WireGuard"): (
+        "Confirm the key and peer prerequisites of a disabled declaration. Use guest- "
+        "generated temporary material for an isolated peer test and verify teardown "
+        "without exporting keys."
+    ),
+    ("vyos", "OpenVPN and SSTP"): (
+        "Check certificate and CA prerequisites separately from server pool syntax. Verify "
+        "tunnel establishment, address assignment, route withdrawal and negative trust "
+        "controls with synthetic peers."
+    ),
+    ("vyos", "Remote access"): (
+        "Check isolated identity, CA and route-policy dependencies before testing "
+        "certificate-based IKEv2 admission, pool allocation, rejection and tunnel "
+        "teardown."
+    ),
     (
         "ios",
         "Reverse path validation",
@@ -783,7 +852,7 @@ def build(csv_data, operations=None, hints=None):
             "",
             "Each unresolved row has a [proposed acceptance check](qualification-targets.psv) and a platform-specific prerequisite in the CSV and explorer. A single-image test checks configuration. A peer test may use a host, protocol implementation or external service alongside one guest. A physical test targets behavior a software image cannot establish. For managed XE, every path also requires a matching Controller and enrolled device. These proposals leave applicability unresolved.",
             "",
-            "The supplemental_files column identifies [managed C8000V upgrade plans](../fixtures/supplements/iosxe-sdwan-upgrade.json), [C-NIM storm control candidates](../docs/managed-cnim-storm-control.md), [IOS XE Ethernet over GRE examples](../docs/iosxe-eogre.md), [SM-X local SPAN examples](../fixtures/supplements/iosxe-smx-span.json), [Cisco EPC procedure models](../docs/cisco-ethernet-capture.md), [VyOS filter and port controls](../docs/vyos-ethernet-protection-limits.md) and [SONiC proposal rejection cases](../fixtures/proposals/sonic/vlan-stacking/README.md). These supplements receive no primary configuration credit. The remaining supplemental CSV columns point to [MACsec policy variants](../docs/macsec-variants.md), [standalone Controller policy files](../docs/controller-policy.md), [Manager preview examples](../fixtures/manager/), [Cyber Vision profiles and bindings](../docs/cybervision.md), vendor-specific SONiC CLI examples under [distribution fixtures](../fixtures/distribution/) and FRR files for [RIP](../docs/frr-rip.md), [OSPFv3, IS-IS and PBR](../docs/frr-split.md) or [experimental IS-IS SR-MPLS](../lab/sonic/segment/). Distribution examples remain separate from upstream SONiC CONFIG_DB evidence, readbacks and support claims. These files include negative cases. Their presence alone gives no readback credit. The [RIP partners](../lab/sonic/rip/partner/) and [OSPFv3 and IS-IS endpoints](../lab/sonic/split/interior/) used the packaged daemons directly. Their readbacks and route checks leave native SONiC integration open. The local-reachability filter records endpoint replies separately from transit forwarding. It adds no forwarding credit. Use the linked tests to check the expected outcome.",
+            "The supplemental_files column identifies [managed C8000V upgrade plans](../fixtures/supplements/iosxe-sdwan-upgrade.json), [C-NIM storm control candidates](../docs/managed-cnim-storm-control.md), [IOS XE Ethernet over GRE examples](../docs/iosxe-eogre.md), [SM-X local SPAN examples](../fixtures/supplements/iosxe-smx-span.json), [Cisco EPC procedure models](../docs/cisco-ethernet-capture.md), [VyOS packet capture procedures](../docs/vyos-monitor-traffic.md), [VyOS filter and port controls](../docs/vyos-ethernet-protection-limits.md) and [SONiC proposal rejection cases](../fixtures/proposals/sonic/vlan-stacking/README.md). These supplements receive no primary configuration credit. The remaining supplemental CSV columns point to [MACsec policy variants](../docs/macsec-variants.md), [standalone Controller policy files](../docs/controller-policy.md), [Manager preview examples](../fixtures/manager/), [Cyber Vision profiles and bindings](../docs/cybervision.md), vendor-specific SONiC CLI examples under [distribution fixtures](../fixtures/distribution/) and FRR files for [RIP](../docs/frr-rip.md), [OSPFv3, IS-IS and PBR](../docs/frr-split.md) or [experimental IS-IS SR-MPLS](../lab/sonic/segment/). Distribution examples remain separate from upstream SONiC CONFIG_DB evidence, readbacks and support claims. These files include negative cases. Their presence alone gives no readback credit. The [RIP partners](../lab/sonic/rip/partner/) and [OSPFv3 and IS-IS endpoints](../lab/sonic/split/interior/) used the packaged daemons directly. Their readbacks and route checks leave native SONiC integration open. The local-reachability filter records endpoint replies separately from transit forwarding. It adds no forwarding credit. Use the linked tests to check the expected outcome.",
             "",
             "Local columns overlap each other and the example counts. A local syntax check exercises the packaged CLI parser only and leaves native device support open. An incomplete lab attempt records a reached step or timeout and contributes no readback. A local commit alone leaves readback open. Software forwarding covers measured traffic on a virtual link and leaves hardware validation open. A configuration readback may be limited to a database row. A control-plane check may cover just one peer and family. Negative history retains mismatches and rejections even after later trials succeed. Evidence lines point to the original records. A readback from one example and a typed result from another cannot be combined into an end-to-end claim.",
             "",

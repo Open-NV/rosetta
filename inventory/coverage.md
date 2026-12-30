@@ -11,7 +11,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe_sdwan | [271](../fixtures/typed/iosxe_sdwan.json) | [227](../fixtures/research/iosxe_sdwan.json) | 216 | 0 | 95 |
 | nxos | [236](../fixtures/typed/nxos.json) | [401](../fixtures/research/nxos.json) | 374 | 0 | 146 |
 | iosxr | [185](../fixtures/typed/iosxr.json) | [501](../fixtures/research/iosxr.json) | 426 | 52 | 140 |
-| eos | [213](../fixtures/typed/eos.json) | [461](../fixtures/research/eos.json) | 440 | 0 | 156 |
+| eos | [213](../fixtures/typed/eos.json) | [468](../fixtures/research/eos.json) | 447 | 0 | 156 |
 | sonic | [135](../fixtures/typed/sonic.json) | [519](../fixtures/research/sonic.json) | 516 | 0 | 181 |
 | vyos | [249](../fixtures/typed/vyos.json) | [538](../fixtures/research/vyos.json) | 527 | 0 | 172 |
 
@@ -2119,6 +2119,13 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-qos-pfc | lossless-ethernet | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control) |
 | eos-management-vrf-http-api | management-vrf | Typed | [Source](https://anta.arista.com/v1.11.0/getting-started/) |
 | eos-console-ssh-idle-timeout | console-and-vty | Typed | [Source](https://www.arista.com/en/um-eos/eos-connection-management) |
+| eos-custom-role-lab-observer-basic | local-users-and-rbac | Typed | [Source](https://www.arista.com/en/um-eos/eos-user-security#role-based-authorization) |
+| eos-custom-role-lab-observer-insert-15 | local-users-and-rbac | Typed | [Source](https://www.arista.com/en/um-eos/eos-user-security#role-based-authorization) |
+| eos-custom-role-mode-regex | local-users-and-rbac | Typed | [Source](https://www.arista.com/en/um-eos/eos-user-security#role-based-authorization) |
+| eos-custom-role-all-modes | local-users-and-rbac | Typed | [Source](https://www.arista.com/en/um-eos/eos-user-security#role-based-authorization) |
+| eos-aaa-console-local-method-list | aaa-method-lists | Typed | [Source](https://www.arista.com/en/um-eos/eos-user-security#aaa-authentication-login) |
+| eos-aaa-console-named-fallback | aaa-method-lists | Typed | [Source](https://www.arista.com/en/um-eos/eos-user-security#aaa-authentication-login) |
+| eos-aaa-default-five-methods | aaa-method-lists | Typed | [Source](https://www.arista.com/en/um-eos/eos-user-security#aaa-authentication-login) |
 | eos-local-user-role-reference | local-users-and-rbac | Typed | [Source](https://www.arista.com/en/um-eos/eos-user-security) |
 | eos-aaa-local-fallback | aaa-method-lists | Typed | [Source](https://www.arista.com/en/um-eos/eos-user-security) |
 | eos-radius-server-group | radius | Typed | [Source](https://www.arista.com/en/um-eos/eos-user-security) |

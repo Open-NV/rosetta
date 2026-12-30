@@ -1,0 +1,99 @@
+{
+  "plan": "access_review",
+  "candidate_sha256": "2bfe74c2809ed92564266bb09cf843bce9d1747c574d691bd26e761d523f4320",
+  "baseline": {
+    "selected": [
+      "set system config-management commit-revisions '100'"
+    ],
+    "unknown": 0
+  },
+  "phases": {
+    "history": {
+      "set": [
+        "prompt"
+      ],
+      "commit": "prompt",
+      "immediate": {
+        "selected": [
+          "set system config-management commit-revisions '30'"
+        ],
+        "unknown": 0
+      },
+      "repeat": {
+        "selected": [
+          "set system config-management commit-revisions '30'"
+        ],
+        "unknown": 0
+      }
+    },
+    "operator": {
+      "set": [
+        "prompt"
+      ],
+      "commit": "prompt",
+      "immediate": {
+        "selected": [
+          "set system config-management commit-revisions '30'",
+          "set system login operator-group LAB-OPS command-policy allow 'show'"
+        ],
+        "unknown": 0
+      },
+      "repeat": {
+        "selected": [
+          "set system config-management commit-revisions '30'",
+          "set system login operator-group LAB-OPS command-policy allow 'show'"
+        ],
+        "unknown": 0
+      }
+    },
+    "openvpn": {
+      "set": [
+        "prompt",
+        "prompt",
+        "prompt",
+        "prompt",
+        "prompt",
+        "prompt",
+        "prompt",
+        "prompt"
+      ],
+      "commit": "diagnostic",
+      "immediate": {
+        "selected": [
+          "set system config-management commit-revisions '30'",
+          "set system login operator-group LAB-OPS command-policy allow 'show'"
+        ],
+        "unknown": 0
+      },
+      "repeat": {
+        "selected": [
+          "set system config-management commit-revisions '30'",
+          "set system login operator-group LAB-OPS command-policy allow 'show'"
+        ],
+        "unknown": 0
+      }
+    },
+    "wireguard": {
+      "set": [
+        "prompt",
+        "prompt"
+      ],
+      "commit": "diagnostic",
+      "immediate": {
+        "selected": [
+          "set system config-management commit-revisions '30'",
+          "set system login operator-group LAB-OPS command-policy allow 'show'"
+        ],
+        "unknown": 0
+      },
+      "repeat": {
+        "selected": [
+          "set system config-management commit-revisions '30'",
+          "set system login operator-group LAB-OPS command-policy allow 'show'"
+        ],
+        "unknown": 0
+      }
+    }
+  },
+  "monitor": "listening-zero"
+}

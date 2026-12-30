@@ -69,7 +69,7 @@ Rosetta limits file configurations to four file sessions and 100 total source po
 
 ## Managed IOS XE monitoring
 
-The [Manager CLI add-on guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/cc-device-mgmt/ctrl-comp-device-mgmt/cli-add-on-feature-templates.html) requires qualified commands. The [release appendices](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-appendix.html) reviewed here do not establish generic `monitor session` support for managed cEdge. Keep [Cyber Vision monitoring](cybervision.md) and local packet capture separate. Autonomous Catalyst SPAN syntax remains outside the managed parser.
+The [Manager CLI add-on guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/cc-device-mgmt/ctrl-comp-device-mgmt/cli-add-on-feature-templates.html) requires qualified commands. The [release appendices](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-appendix.html) reviewed here do not establish generic `monitor session` support for managed cEdge. The [Cyber Vision workflow](cybervision.md) is a specific managed exception. Manager generates monitoring sessions from selected sources. The [platform table](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/integrations/integrations-guide.pdf#page=11) lists different release floors for rugged routers. Check those separately from local packet capture. Autonomous Catalyst SPAN syntax remains outside the managed parser.
 
 ## XR GRE and EOS CPU sessions
 
