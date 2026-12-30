@@ -1,0 +1,23 @@
+{
+  "platform": "eos",
+  "version": "cEOSarm-lab 4.35.8M",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "docker_image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "trial": 1,
+  "started_utc": "2026-12-30T10:37:12Z",
+  "finished_utc": "2026-12-30T10:38:14Z",
+  "runner_revision": "8561cf0668bd2d89f9439aa2341448701820c374",
+  "runner_sha256": {
+    "lab/eos/run.sh": "89452da6a6cad148629f9d37c6fc06a2938fd9a777c61bf5f86e26073763346c",
+    "lab/eos/bfd/options.py": "ffe0379de088fc398e0cb80d78cd1758b8cd7c717cfd5cf092a229306d013fef",
+    "lab/eos/campaign/run.py": "7e76cacbbf2b9d5e5d29c63b9fd6a4c842273be6cead91f93fd403c5a4bd76f5",
+    "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38"
+  },
+  "removed": true,
+  "exit_code": 0,
+  "status": "observed",
+  "artifact_sha256": {
+    "observations.json": "ed324b27a694c1b14bd314264ba9c04504f395b27af02489bd8a58b2186d0cd3"
+  },
+  "scope": "Scoped, allowlisted help keywords for fixed IPv4 route and BFD commands in a fresh isolated guest. An empty list can result from filtering. Help alone cannot establish command acceptance, readback or operation."
+}

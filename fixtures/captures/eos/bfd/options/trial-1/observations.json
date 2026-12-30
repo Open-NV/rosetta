@@ -1,0 +1,66 @@
+{
+  "exec": {
+    "show bfd": [
+      "ip",
+      "ipv6",
+      "peers"
+    ],
+    "show ip route": [
+      "detail",
+      "interface",
+      "multicast",
+      "next-hop",
+      "static",
+      "vrf"
+    ],
+    "show ip static route": []
+  },
+  "global": {
+    "ip route": [
+      "multicast",
+      "vrf"
+    ],
+    "ip route 198.51.100.0/24 192.0.2.1": [
+      "metric",
+      "name",
+      "resolution",
+      "tag",
+      "track"
+    ],
+    "ip route 198.51.100.0/24 192.0.2.1 1": [
+      "metric",
+      "name",
+      "resolution",
+      "tag",
+      "track"
+    ],
+    "ip route 198.51.100.0/24 192.0.2.1 bfd": [],
+    "ip route 198.51.100.0/24 192.0.2.1 track": [
+      "bfd"
+    ],
+    "ip route static": [],
+    "ip route static bfd": [],
+    "ip static": [],
+    "ip static route": [],
+    "bfd": [],
+    "bfd static": [],
+    "track": [],
+    "track STATIC": [
+      "interface"
+    ],
+    "router general": []
+  },
+  "interface": {
+    "bfd": [
+      "echo",
+      "interval",
+      "static"
+    ],
+    "bfd static": [
+      "multihop",
+      "neighbor"
+    ],
+    "bfd static neighbor": [],
+    "bfd static neighbor 192.0.2.1": []
+  }
+}

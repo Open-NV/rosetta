@@ -38,8 +38,8 @@ CONFIG = {
     "interface Ethernet3": ("no switchport", "ip address 203.0.113.1/24", "no shutdown"),
     "": (
         "ip routing",
-        f"ip route {SINGLE} {PRIMARY}",
-        f"ip route {FLOATING} {PRIMARY}",
+        f"ip route {SINGLE} {PRIMARY} track bfd",
+        f"ip route {FLOATING} {PRIMARY} track bfd",
         f"ip route {FLOATING} {BACKUP} 200",
     ),
 }
@@ -108,24 +108,44 @@ def routes(raw):
     observed = {SINGLE: [], FLOATING: []}
     current = None
     connected = set()
+    header = ""
     for row in raw.splitlines():
         if prefix := re.search(r"\b(?:\d+\.){3}\d+/\d+\b", row):
             current = prefix[0] if prefix[0] in observed else None
+            header = ""
             if current is not None:
                 observed[current].append("unknown")
             if re.match(r"^\s*C\s+", row):
                 connected.add(prefix[0])
-        if current is not None and "via " in row:
-            entry = observed[current]
-            value = "other"
-            if m := re.search(
-                r"\[(1|200)/0\]\s+via (192\.0\.2\.[13]),\s+(?:Ethernet|Et)2\s*$", row
-            ):
-                value = m[2] + "/" + m[1]
-            if entry[-1] == "unknown":
-                entry[-1] = value
-            else:
-                entry.append(value)
+        if current is None:
+            continue
+        if "via " not in row:
+            header += " " + row.strip()
+            continue
+        entry = observed[current]
+        value = "other"
+        # EOS may wrap the next hop onto a continuation line.
+        path = " ".join((header + " " + row).split())
+        header = ""
+        if m := re.fullmatch(
+            r"S\s+"
+            + re.escape(current)
+            + r"\s+\[(1|200)/0\]\s+via (192\.0\.2\.[13]),\s+(?:Ethernet|Et)2",
+            path,
+        ):
+            value = m[2] + "/" + m[1]
+        elif re.fullmatch(r"[S0-9/., \[\]*]+via [0-9.]+, (?:Et|Ethernet)2", path):
+            print("Unclassified lab path", path, flush=True)
+        else:
+            print(
+                "Unexpected lab route format",
+                re.sub(r"[^0-9 ./,\[\]]", "x", path)[:110],
+                flush=True,
+            )
+        if entry[-1] == "unknown":
+            entry[-1] = value
+        else:
+            entry.append(value)
     return {"connected": {"192.0.2.0/29", "203.0.113.0/24"} <= connected, "static": observed}
 
 

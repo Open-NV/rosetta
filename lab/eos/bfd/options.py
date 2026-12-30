@@ -13,7 +13,7 @@ from pathlib import Path
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
-from lab.eos.campaign.run import CampaignCli, CampaignError, verify_owned_container
+from lab.eos.campaign.run import CampaignCli, verify_owned_container
 
 PATH = "ip route 198.51.100.0/24 192.0.2.1"
 GLOBAL = (
