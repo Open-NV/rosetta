@@ -241,3 +241,10 @@ def test_trunk_selector_retains_only_fixed_vlan_scopes():
     ]
     with pytest.raises(ValueError):
         probe.select(line.replace("239", "240") + "\nend", trunk=True)
+
+
+def test_trunk_grouped_vlan_declaration_is_preserved():
+    line = "vlan 231-232,239"
+    assert probe.select(line + "\nend", trunk=True)["selected"] == [
+        {"line": line, "context": "global"}
+    ]

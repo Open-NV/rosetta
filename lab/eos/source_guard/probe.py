@@ -108,7 +108,16 @@ def select(text: str, *, trunk=False) -> dict:
     allowed_globals = {SNOOP, OPTION82, SNOOP_VLAN, BRIDGING, DAI_VLAN, BINDING, "vlan 231"}
     allowed_port = set(PORT_PREREQS) | {IPSG, DAI_TRUST, BINDING}
     if trunk:
-        allowed_globals.update((*TRUNK_VLANS, TRUNK_SNOOP, BYPASS))
+        allowed_globals.update(
+            (
+                *TRUNK_VLANS,
+                "vlan 231-232,239",
+                "vlan 231,232,239",
+                "vlan 231-232",
+                TRUNK_SNOOP,
+                BYPASS,
+            )
+        )
         allowed_port.update((*TRUNK_SETUP[1:], BYPASS))
         for value in ("232", "239", "231-232", "231-232,239"):
             allowed_globals.add(SNOOP_VLAN.replace("231", value))
@@ -398,7 +407,17 @@ def trunk_experiment(cli, report):
             raise CampaignError("Trunk setup was rejected")
     before = report["trunk_baseline"] = _trunk_snapshot(cli)
     required = [{"line": cmd, "context": PORT_MODE} for cmd in TRUNK_SETUP[1:]]
-    required.extend({"line": cmd, "context": GLOBAL} for cmd in ("vlan 231", *TRUNK_VLANS))
+    database = [
+        r for r in before["selected"] if r["context"] == GLOBAL and r["line"].startswith("vlan ")
+    ]
+    if sorted(r["line"] for r in database) not in (
+        ["vlan 231", "vlan 232", "vlan 239"],
+        ["vlan 231-232", "vlan 239"],
+        ["vlan 231-232,239"],
+        ["vlan 231,232,239"],
+    ):
+        raise CampaignError("Trunk VLAN database did not match")
+    required.extend(database)
     if not _same_selected(before["selected"], required):
         raise CampaignError("Trunk setup did not match readback")
     for name, mode, command in TRUNK_CASES:
