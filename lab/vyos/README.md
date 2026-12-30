@@ -4,6 +4,8 @@ This lab boots the official VyOS rolling AMD64 live ISO with `qemu-system-x86_64
 
 The [staged configuration and access trials](commit_review/README.md) compare discard and commit, dual-stack input rules, SNMP metadata, SRv6, role declarations, failed VPN commits and foreground monitor startup.
 
+The [packet capture trial](../../docs/vyos-monitor-traffic.md#test-with-synthetic-traffic) checks foreground and saved filters with synthetic traffic inside the guest.
+
 For Ethernet aggregation, see [802.3ad and a Linux peer](lacp/README.md) and the [active-backup traffic test](failover/README.md). Each runs in a separate boot.
 
 See the [isolated EVPN bond trial](evpnbond/README.md) for the mode, physical member, numeric segment ID, system MAC and designated forwarder preference.

@@ -11,6 +11,34 @@ recommendations for link MTUs. The guest sent no test advertisements to a
 host. Check the actual RA, link capabilities and receiver behavior in a
 separate lab.
 
+## Ping and traceroute on one link
+
+The [SONiC VS tool test](../fixtures/captures/sonic/path-checks/trial-2/provenance.json)
+used the Linux utilities from that same image, with one isolated virtual
+Ethernet link and one directly connected peer. All three pings in each
+address family received replies. The generic `traceroute` executable was
+missing, so the IPv4 [example](../fixtures/operations/sonic.json) and
+`traceroute -6` could not run. The separate `traceroute6` program did
+reach the IPv6 peer in one hop.
+
+| Local interface MTU | IPv4 echo payload | IPv6 echo payload |
+| ---: | ---: | ---: |
+| 1500 | 1472 | 1452 |
+| 1400 | 1372 | 1352 |
+
+Each payload received a reply. Adding one byte caused a local size error
+with the expected MTU for all four cases. [The first test](../fixtures/captures/sonic/path-checks/trial-1/provenance.json)
+could only confirm the IPv4 errors. The updated check recognizes the
+different punctuation in the IPv6 message. These tests measure the local
+interface limit. They leave discovery of a smaller MTU beyond a router open.
+
+Run `python -m lab.sonic.path_checks.run NEW_PRIVATE_DIRECTORY` from
+the repository root with the pinned image loaded and no other lab active.
+The [runner](../lab/sonic/path_checks/run.py) uses half a CPU, 512 MiB
+and no external network. It skips normal SONiC startup and makes no
+CONFIG_DB changes. Expect a partial report and exit code 1 on this build
+because of the missing command. This test cannot establish switch forwarding.
+
 ## Schema review
 
 The pinned community SONiC YANG snapshot at buildimage commit

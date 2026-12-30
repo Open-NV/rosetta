@@ -144,7 +144,7 @@ Example links open the first case in each group. Vector includes independent exp
 | NAT64 and NPTv6 | ? | [caveat 800](#source-800) · [caveat 801](#source-801) | — | — | Stateful/stateless translation, prefix, DNS64 and route interactions |
 | Carrier-grade NAT | ? | — | — | — | Port blocks, deterministic mappings, HA, session logging and scale |
 | Reverse path validation | ? | [caveat 704](#source-704) · [caveat 1081](#source-1081) | — | — | Strict/loose, default exception, VRF and asymmetric path tests |
-| ICMP and path discovery | V | [local-reachability 753](#source-753) · [local-reachability 756](#source-756) · [caveat 861](#source-861) | — | — | Redirects, unreachables, rate limits, fragmentation and PMTUD |
+| ICMP and path discovery | V | [local-reachability 753](#source-753) · [local-reachability 756](#source-756) · [caveat 861](#source-861) · [local-incomplete 1365](#source-1365) · [local-operation 1366](#source-1366) | — | — | Redirects, unreachables, rate limits, fragmentation and PMTUD |
 
 ## Routing
 
@@ -2518,3 +2518,15 @@ Installed SonicYang retained 22 of 24 policies exactly and reported two projecti
 **local-rejection** · [SONiC VS master.1318746-cbd805516 packaged YANG](../../fixtures/captures/sonic/feature-schema/trial-1/observations.json)
 
 The image loader rejected four controls for an unknown owner, invalid readiness flag, overlong name and unmodeled fallback setting. This does not test runtime semantics.
+
+### Source 1365
+
+**local-incomplete** · [SONiC VS master.1318746-cbd805516 path checks trial 1](../../fixtures/captures/sonic/path-checks/trial-1/provenance.json)
+
+The first parser did not recognize the IPv6 local size diagnostic. The generic traceroute executable was absent. See trial 2 for the corrected parser and the separate IPv6 command.
+
+### Source 1366
+
+**local-operation** · [SONiC VS master.1318746-cbd805516 path checks trial 2](../../fixtures/captures/sonic/path-checks/trial-2/provenance.json)
+
+Both ping families reached a directly connected peer. Linux accepted packets of 1500 and 1400 bytes at each matching interface MTU and rejected the next byte locally. Only the separate traceroute6 executable reached the peer. The generic traceroute tool was absent. No transit or path MTU discovery proof.

@@ -196,6 +196,7 @@ def image_evidence(rows):
                 "local-readback",
                 "local-control-plane",
                 "local-reachability",
+                "local-operation",
                 "local-commit",
                 "local-software-forwarding",
                 "local-rejection",

@@ -1,0 +1,74 @@
+{
+  "platform": "vyos",
+  "release": "rolling 2026.12.24-0014",
+  "started_utc": "2026-12-30T17:03:33Z",
+  "finished_utc": "2026-12-30T17:07:37Z",
+  "image": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "probe_sha256": "266a4229172689ea0670d7cb3c777a280efcd9a61f226710bf2eb337da2ec14f",
+  "exit_code": 0,
+  "checks": {
+    "live-a": {
+      "status": "matched",
+      "replies": [
+        3,
+        2
+      ],
+      "captured": 6,
+      "dropped": 0
+    },
+    "live-b": {
+      "status": "matched",
+      "replies": [
+        3,
+        2
+      ],
+      "captured": 4,
+      "dropped": 0
+    },
+    "file-a": {
+      "status": "matched",
+      "replies": [
+        3,
+        2
+      ],
+      "captured": 6,
+      "dropped": 0
+    },
+    "file-b": {
+      "status": "matched",
+      "replies": [
+        3,
+        2
+      ],
+      "captured": 4,
+      "dropped": 0
+    }
+  },
+  "status": "matched",
+  "runner_revision": "c6cc926918b51e677c37c7b4aab24e10fb0900e1",
+  "runner_sha256": {
+    "lab/vyos/Dockerfile": "79ae31e6f32916735b12bc9eb7b90ba1300f4fb9d1f589fab11d69edee76f32d",
+    "lab/vyos/run.sh": "a644efd5ddcaa179aa8cbf61409eff7b060f1967e99ab2ebbf93bda9c6aef136",
+    "lab/vyos/run-container.sh": "ca5cb8ddb492686dc19e16d93d71ac39bcfd5be9a61c0363e0f05260a906a43c",
+    "lab/vyos/run-container.py": "3a76226471d0989b43efd6e4ad8f21bbb999fd05e1f19d29e393130022787552",
+    "lab/vyos/macsec/run.exp": "8fe9715d30fc3c070cb5e50c6340564929da8a7afa33edb68da309105af84554",
+    "lab/vyos/packet_monitor/probe.py": "266a4229172689ea0670d7cb3c777a280efcd9a61f226710bf2eb337da2ec14f",
+    "lab/vyos/packet_monitor/report.py": "ffd0225f01707d405a4335636364b95b437c574b69275975f9bb423227b345fa"
+  },
+  "candidate": "fixtures/supplements/vyos-monitor-traffic.json",
+  "artifact_sha256": {
+    "progress.txt": "d59f90a42539e7cda6e81004193d0454513d7b29ff8f5f892f9b1b3db7fbca61"
+  },
+  "resources": {
+    "cpus": 1,
+    "container_memory_gib": 3,
+    "network": "none",
+    "emulator": "QEMU TCG with two guest-only Ethernet ports"
+  },
+  "host_exit_code": 0,
+  "owned_container_removed": true,
+  "forwarding_tested": false,
+  "persistence_tested": false,
+  "scope": "Synthetic guest peer. Three echo requests from 192.0.2.10 and two from 198.51.100.20 per case. Foreground checks compare counts. For saved captures the guest also checked packet endpoints in both directions, then removed each file. No packet files or packet bytes exported."
+}

@@ -67,3 +67,23 @@ def test_only_disabled_kernel_tunnels_may_coexist_with_loopback():
             guest.check_links([lo, {"ifname": dev, "flags": flags}])
     with pytest.raises(RuntimeError, match="isolation"):
         guest.check_links([])
+
+
+def test_recorded_trials_keep_missing_program_and_tool_results_separate():
+    base = ROOT / "fixtures/captures/sonic/path-checks"
+    early, latest = (
+        json.loads((base / trial / "provenance.json").read_bytes())
+        for trial in ("trial-1", "trial-2")
+    )
+    for data in (early, latest):
+        assert data["image_config_id"] == run.IMAGE
+        assert data["status"] == "partial" and data["host_exit_code"] == 1
+        assert data["network"] == "none" and data["owned_container_removed"]
+        assert not data["config_db_applied"] and not data["transit_forwarding_tested"]
+    expected = dict(run.EXPECTED, trace4="unavailable", trace6="unavailable")
+    assert latest["guest_sha256"] == run.WORKER_SHA
+    assert run.check(latest["observations"]) == "partial"
+    assert latest["observations"] == expected
+    assert expected.pop("traceroute6") == "one-hop"
+    expected.update({"ipv6-1500-1453": "unconfirmed", "ipv6-1400-1353": "unconfirmed"})
+    assert early["observations"] == expected

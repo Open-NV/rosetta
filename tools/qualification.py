@@ -676,6 +676,7 @@ def classify(row, hardware):
             "local-readback",
             "local-control-plane",
             "local-reachability",
+            "local-operation",
             "local-commit",
             "local-software-forwarding",
             "local-mismatch",
@@ -862,6 +863,18 @@ def build(csv_data, operations=None, hints=None):
         [
             "",
             "Missing, native only and typed example partition the working set. The CSV indexes [SONiC PAC setup commands](../docs/sonic-pac.md), [SONiC host files](../docs/sonic-host.md), [IOS XR ZTP host files](../docs/iosxr-host.md), [EOS USB ZTP inputs](../docs/eos-host.md), [VyOS cloud-init](../docs/vyos-cloud.md) and operational commands separately. These do not close a native configuration gap. A typed example requires a primary vector, a strict research fragment or a hardware/controller fragment with a typed round trip. The [platform pages](README.md#platform-and-image-references) count hardware/controller cases separately as plans. Native only includes preserved XR session boundaries. Some cases in a family can remain unsupported even when one is typed.",
+            "",
+            "A `local-operation` observation records a diagnostic command with a measured result. "
+            "Check the linked evidence for the exact operation. A one-time command can work even "
+            "when there is no corresponding saved setting. These observations leave the primary "
+            "example, configuration readback and forwarding counts unchanged.",
+            "",
+            *[
+                f"- [{entry['platform']} · {entry['feature']}](platforms/{entry['platform']}.md) "
+                f"· [source rows {entry['virtual_evidence_lines']}](virtual-evidence.psv)"
+                for entry in rows
+                if "(local-operation)" in entry["image_evidence"]
+            ],
             "",
             "Each unresolved row has a [proposed acceptance check](qualification-targets.psv) and a platform-specific prerequisite in the CSV and explorer. A single-image test checks configuration. A peer test may use a host, protocol implementation or external service alongside one guest. A physical test targets behavior a software image cannot establish. For managed XE, every path also requires a matching Controller and enrolled device. These proposals leave applicability unresolved.",
             "",

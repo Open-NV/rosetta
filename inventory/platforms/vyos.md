@@ -66,7 +66,7 @@ Example links open the first case in each group. Vector includes independent exp
 | NetFlow and IPFIX | V | [local-readback 1102](#source-1102) · [local-readback 1103](#source-1103) | [Path](../schema/search.md#match-vyos-netflow-and-ipfix) | [Strict 39](../../fixtures/research/vyos.json#L647) | Records, exporters, caches, sampling, templates and direction |
 | sFlow | V | [local-readback 529](#source-529) | [Path](../schema/search.md#match-vyos-sflow) | [Strict 2](../../fixtures/research/vyos.json#L1151) | Collectors, polling, agent ID, ingress/egress and sample rates |
 | SPAN and ERSPAN | P | — | [Path](../schema/search.md#match-vyos-span-and-erspan) | [Strict 2](../../fixtures/research/vyos.json#L1039) | Local, remote, tunnel session ID, filtering, truncation and replication |
-| Packet capture | V | [local-incomplete 1225](#source-1225) · [local-syntax 1231](#source-1231) · [local-syntax 1236](#source-1236) | — | — | Embedded capture, direction, circular buffer, ACL and export |
+| Packet capture | V | [local-incomplete 1225](#source-1225) · [local-syntax 1231](#source-1231) · [local-syntax 1236](#source-1236) · [local-operation 1364](#source-1364) | — | — | Embedded capture, direction, circular buffer, ACL and export |
 | Active probes | P | — | [Path](../schema/search.md#match-vyos-active-probes) | [Strict 1](../../fixtures/research/vyos.json#L976) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
 | Counters and thresholds | P | [local-readback 806](#source-806) | — | [Strict 5](../../fixtures/research/vyos.json#L1109) | Counter width, refresh, clear, link transitions, rates and storms |
 | Environmental alarms | ? | — | — | — | Power budget, sensors, fan thresholds and failure notifications |
@@ -1576,3 +1576,9 @@ Adding an explicit passive TLS role to the certificate-only server produced the 
 **local-readback** · [VyOS rolling 2026.12.24-0014 OpenVPN role trial 2](../../fixtures/captures/vyos/vpn-policy/trial-2/provenance.json)
 
 OpenVPN returned the passive role together with a TLS authentication key reference. Removing those two settings restored the original seven public server lines. Temporary keys stayed in the guest. No client session or SSTP test.
+
+### Source 1364
+
+**local-operation** · [VyOS rolling 2026.12.24-0014 packet monitor trial 1](../../fixtures/captures/vyos/packet-monitor/trial-1/provenance.json)
+
+Two foreground filters counted six and four packets during each mixed ICMP test. Both save commands matched those counts and the guest checked the endpoints in both directions. Zero kernel drops. No packet data retained.

@@ -1,0 +1,12 @@
+start 266a4229172689ea0670d7cb3c777a280efcd9a61f226710bf2eb337da2ec14f
+login
+shell
+verified
+started
+ready
+live-a counts 3 2 6 0
+live-b counts 3 2 4 0
+file-a counts 3 2 6 0
+file-b counts 3 2 4 0
+cleaned
+exit 0

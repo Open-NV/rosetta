@@ -84,3 +84,16 @@ def test_both_direction_counts_required(tmp_path, monkeypatch):
     assert not probe.verify_file(1)
     monkeypatch.setattr(probe, "run", lambda *args: b"row\n" * (6 if "src" not in args else 2))
     assert not probe.verify_file(0)
+
+
+def test_saved_trial_replays_without_any_packet_file():
+    folder = ROOT / "fixtures/captures/vyos/packet-monitor/trial-1"
+    assert {path.name for path in folder.iterdir()} == {"progress.txt", "provenance.json"}
+    info = json.loads((folder / "provenance.json").read_bytes())
+    raw = (folder / "progress.txt").read_bytes()
+    assert raw == OK.encode("ascii")
+    assert info["artifact_sha256"] == {"progress.txt": hashlib.sha256(raw).hexdigest()}
+    assert info["host_exit_code"] == 0 and info["owned_container_removed"]
+    assert not info["persistence_tested"] and not info["forwarding_tested"]
+    for key, value in report.decode(raw.decode("ascii"), 0).items():
+        assert info[key] == value
