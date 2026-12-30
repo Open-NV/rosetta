@@ -37,7 +37,23 @@ STEPS = {
     "type-url": (PACKAGE, REPO, "type url " + URL),
     "yum": (PACKAGE, REPO, "type yum url " + URL),
 }
-PATHS = {block[:i] for block in STEPS.values() for i in range(1, len(block) + 1)}
+UPDATES = {
+    "flash-help": STEPS["flash-short"],
+    "format": (PACKAGE, REPO, "type yum"),
+    "endpoint": STEPS["endpoint"],
+    "description": STEPS["description"],
+    "alternate": (PACKAGE, REPO, "url https://repo.example.invalid:8443/eos/staging/"),
+    "label": (PACKAGE, REPO, "description ROSETTA staging"),
+    "reset-label": STEPS["description"],
+    "restored": STEPS["endpoint"],
+}
+PLANS = {"hierarchy": STEPS, "repo-update": UPDATES}
+PATHS = {
+    block[:i]
+    for plan in PLANS.values()
+    for block in plan.values()
+    for i in range(1, len(block) + 1)
+}
 PATHS.update(
     {
         (PACKAGE, REPO, 'description "ROSETTA"'),
@@ -78,8 +94,8 @@ def snapshot(cli):
     return view
 
 
-def step(cli, key, help_data):
-    block = STEPS[key]
+def step(cli, key, help_data, plan):
+    block = PLANS[plan][key]
     cli.command("configure", "global", retries=0)
     prompt = cli.hostname + "(config)#"
     try:
@@ -98,6 +114,30 @@ def step(cli, key, help_data):
             return ["prompt", len(block) - 1]
         if not re.fullmatch(re.escape(cli.hostname) + r"\(config-[A-Za-z0-9_.:-]+\)#", reply):
             raise CampaignError("unexpected mode")
+        if key == "flash-help":
+            help_data["nfs flash:"] = keywords(
+                cli,
+                reply,
+                ("",),
+                TOKENS
+                | {
+                    "export",
+                    "mount-point",
+                    "remote-path",
+                    "host",
+                    "address",
+                    "destination",
+                    "options",
+                    "shutdown",
+                    "version",
+                    "read-only",
+                    "read-write",
+                    "nfs-server",
+                    "directory",
+                    "local-interface",
+                    "share",
+                },
+            )
         if key == "repository":
             help_data[REPO] = keywords(
                 cli, reply, ("", "type", "type yum", "url", "description"), TOKENS
@@ -107,7 +147,8 @@ def step(cli, key, help_data):
         cli.command("end", "exec", retries=0)
 
 
-def run(cid, out):
+def run(cid, out, plan):
+    steps = PLANS[plan]
     if not re.fullmatch("[a-f0-9]{64}", cid) or out.exists():
         raise ValueError("need an immutable container ID and a fresh result path")
     verify_owned_container(cid)
@@ -119,8 +160,8 @@ def run(cid, out):
         if start["paths"] or start["other"]:
             raise CampaignError("existing declarations")
         report["baseline"] = start
-        for key in STEPS:
-            outcome = step(cli, key, report["help"])
+        for key in steps:
+            outcome = step(cli, key, report["help"], plan)
             record = {"steps": [outcome]}
             report["phases"][key] = record
             for read in ("first", "second"):
@@ -137,9 +178,9 @@ def run(cid, out):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
+    if len(sys.argv) not in {3, 4}:
         raise SystemExit(2)
     try:
-        run(sys.argv[1], Path(sys.argv[2]))
+        run(sys.argv[1], Path(sys.argv[2]), sys.argv[3] if len(sys.argv) == 4 else "hierarchy")
     except Exception as exc:
         raise SystemExit("Hierarchy trial incomplete: " + type(exc).__name__) from None

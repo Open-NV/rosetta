@@ -169,3 +169,13 @@ The [recorded results](../../docs/snmp-views.md#what-the-isolated-eos-guest-retu
 Run `bash lab/eos/run.sh source-guard` with a fresh external `ROSETTA_CACHE_DIR` and no other network OS running. The guest has no network attachments. The probe sets up Ethernet1 and VLAN 231, enables snooping with Option 82, switches to bridging and submits the fixed synthetic binding. It checks the DAI VLAN, source guard and trust commands independently. For each accepted change it compares two readbacks, then undoes the changes in reverse order. Switching from bridging to plain snooping restores the prior mode.
 
 The trunk phase starts only after rollback. It checks the precise VLAN database and allowed list before trying direct bridging, filtering, an exemption and a binding over VLANs 231, 232 and 239. An interface exemption is attempted only if the global command is rejected. Guest removal discards the trunk setup. A completed run can contain explicit CLI rejections. Keep the session log private. See [results and limitations](../../docs/static-source-protection.md).
+
+## Local gNMI and declaration checks
+
+Use `bash lab/eos/run.sh telemetry` from the repository root after loading the image. This mode needs Go with the dependencies pinned in [go.mod](telemetry/client/go.mod) and [go.sum](telemetry/client/go.sum). The host builds a static Linux arm64 client before starting a guest. To test the client logic separately, enter `lab/eos/telemetry/client` and run `go test ./...`. On macOS with an older Go linker use `go test -ldflags=-linkmode=external ./...`.
+
+The client subscribes over loopback only. The runner changes and restores a synthetic description via the CLI. A temporary read-only operator credential goes through standard input, stays out of the output files and is removed before teardown. Never expose the plaintext lab listener outside the guest. The client makes no Set requests. A completed run can include failed subscriptions. Inspect [individual results](../../docs/telemetry.md#what-the-switch-reported).
+
+After cleanup, `bash lab/eos/run.sh hierarchy` checks the file and flash targets and whether a named repository opens its own submode. It uses a reserved invalid hostname. It never invokes package installation, file transfer or a guest VM. Both modes save selected configuration paths, command outcomes and counts of unrecognized lines. Check both reads and their parent scopes before accepting a result.
+
+Run `bash lab/eos/run.sh repo-update` separately to try `type yum` on its own and compare the URL and label before and after restoration. The flash target is used only to inspect the available subcommands.
