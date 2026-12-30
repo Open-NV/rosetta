@@ -33,22 +33,30 @@ PLAN = {
     ),
 }
 
-# EOS may render the standard system subtree using its numeric OID. Both
-# spellings represent the exact same selected subtree; other normalization is
-# deliberately treated as unexpected data.
+# Permit equivalent spellings of the three planned subtrees only. Keep
+# the original line in each snapshot. Canonical keys are for comparison.
+SYSTEM = (
+    "system",
+    "1.3.6.1.2.1.1",
+    ".1.3.6.1.2.1.1",
+    "iso.3.6.1.2.1.1",
+    "mib-2.1",
+    "SNMPv2-MIB::system",
+    "iso.org.dod.internet.mgmt.mib-2.system",
+)
+
+
+def variants(command, arc="", aliases=()):
+    server, view, name, _, action = command.split()
+    subtrees = [root + arc for root in SYSTEM] + list(aliases)
+    return tuple(f"{server} {view} {name} {tree} {action}" for tree in subtrees)
+
+
 LINES = {
-    SYS_ROOT: (SYS_ROOT, "snmp-server view LAB-SYS 1.3.6.1.2.1.1 include"),
-    SYS_CHILD: (
-        SYS_CHILD,
-        "snmp-server view LAB-SYS 1.3.6.1.2.1.1.2 exclude",
-        "snmp-server view LAB-SYS sysObjectID exclude",
-    ),
-    OID_ROOT: (OID_ROOT, "snmp-server view LAB-OID system include"),
-    OID_CHILD: (
-        OID_CHILD,
-        "snmp-server view LAB-OID system.5 exclude",
-        "snmp-server view LAB-OID sysName exclude",
-    ),
+    SYS_ROOT: variants(SYS_ROOT),
+    SYS_CHILD: variants(SYS_CHILD, ".2", ("sysObjectID", "SNMPv2-MIB::sysObjectID")),
+    OID_ROOT: variants(OID_ROOT),
+    OID_CHILD: variants(OID_CHILD, ".5", ("sysName", "SNMPv2-MIB::sysName")),
 }
 CANONICAL = {literal: key for key, forms in LINES.items() for literal in forms}
 EXPECTED = {
@@ -70,6 +78,7 @@ def signature() -> str:
 def select(text: str) -> dict:
     """Keep only allowlisted global lines in observed order and spelling."""
     selected: list[str] = []
+    unrecognized = []
     ended = False
     banner = False
     for raw in text.splitlines():
@@ -92,10 +101,28 @@ def select(text: str) -> dict:
         if raw in CANONICAL:
             selected.append(raw)
         elif re.match(r"snmp-server view LAB-(?:SYS|OID)(?:\s|$)", line):
-            raise ValueError("Unexpected LAB view line")
+            if raw != line or len(line.split()) > 12:
+                raise ValueError("Unexpected LAB view scope")
+            # Preserve a bounded syntax classification only for unknown
+            # forms, never the device's arbitrary subtree or adjacent text.
+            tokens = line.split()[3:]
+            unrecognized.append(
+                [
+                    token
+                    if token in ("include", "exclude", "included", "excluded")
+                    else "numeric"
+                    if re.fullmatch(r"[.0-9]+", token)
+                    else "qualified"
+                    if "::" in token
+                    else "other"
+                    for token in tokens
+                ]
+            )
+            if len(unrecognized) > 8:
+                raise ValueError("Unexpected view count")
     if not ended or banner or len(selected) != len({CANONICAL[x] for x in selected}):
         raise ValueError("Unframed or duplicate view configuration")
-    return {"views": selected}
+    return {"views": selected, **({"unknown": unrecognized} if unrecognized else {})}
 
 
 def configure(cli, block: tuple[str, ...]) -> list[str]:
@@ -133,7 +160,8 @@ def observe(cli, expected: frozenset[str], observation: dict) -> None:
         observation[key] = state
         states.append(state)
     observation["matches_expected"] = all(
-        {CANONICAL[line] for line in state["views"]} == expected for state in states
+        "unknown" not in state and {CANONICAL[line] for line in state["views"]} == expected
+        for state in states
     )
     observation["stable"] = states[0] == states[1]
 

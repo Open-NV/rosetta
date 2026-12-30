@@ -38,7 +38,6 @@ def test_projects_only_fixed_view_lines_and_accepts_documented_oid_form():
         "end\nunexpected",
         "   end",
         "   snmp-server view LAB-SYS system include\nend",
-        "snmp-server view LAB-SYS system.3 include\nend",
         "snmp-server view LAB-SYS system include\nsnmp-server view LAB-SYS 1.3.6.1.2.1.1 include\nend",
     ],
 )
@@ -125,3 +124,13 @@ def test_missing_and_normalized_observations_are_distinct(monkeypatch):
     probe.observe(None, probe.EXPECTED["system_include"], seen)
     assert seen["immediate"]["views"] == [probe.LINES[probe.SYS_ROOT][1]]
     assert not seen["stable"] and not seen["matches_expected"]
+
+
+def test_only_recognized_subtrees_leave_the_guest():
+    assert probe.select("snmp-server view LAB-SYS hiddenBranch include\nend") == {
+        "views": [],
+        "unknown": [["other", "include"]],
+    }
+    for text, canonical in probe.CANONICAL.items():
+        assert probe.select(text + "\nend") == {"views": [text]}
+        assert canonical in probe.EXPECTED["oid_exclude"]
