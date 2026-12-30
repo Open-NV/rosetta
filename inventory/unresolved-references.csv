@@ -155,6 +155,7 @@ iosxe,research,iosxe-dot1x-access-port,dot1x-default-authentication,1
 iosxe,research,iosxe-dot1x-radius,aaa-radius-servers,1
 iosxe,research,iosxe-dot1x-radius,aaa-radius-servers,2
 iosxe,research,iosxe-erspan-source,mirror-source-interface,1
+iosxe,research,iosxe-ethernet-wan-evc-qos,ethernet-service-evc,1
 iosxe,research,iosxe-evpn-distributed-anycast-gateway,interface-vrf,1
 iosxe,research,iosxe-evpn-mpls,evpn-peer,1
 iosxe,research,iosxe-explicit-deny-sequence,route-map-prefix-list,1
@@ -800,6 +801,16 @@ eos,research,eos-lacp-minimum-two-routed-bundle,lacp-minimum-members,1
 eos,research,eos-lacp-second-active-member,lacp-port-channel,1
 eos,research,eos-lacp-standalone-priority,lacp-member-channel-group,1
 eos,research,eos-ldp-pseudowire,eos-pseudowire-endpoint,1
+eos,research,eos-macsec-frame-transit-both-port,eos-l2-protocol-external-tcam-profile,1
+eos,research,eos-macsec-frame-transit-both-subinterface,eos-l2-protocol-external-tcam-profile,1
+eos,research,eos-macsec-frame-transit-multiple-protocols,eos-l2-protocol-external-tcam-profile,1
+eos,research,eos-macsec-frame-transit-separate-profiles,eos-l2-protocol-external-tcam-profile,1
+eos,research,eos-macsec-frame-transit-shared-profile,eos-l2-protocol-external-tcam-profile,1
+eos,research,eos-macsec-frame-transit-tagged-port,eos-l2-protocol-external-tcam-profile,1
+eos,research,eos-macsec-frame-transit-tagged-subinterface,eos-l2-protocol-external-tcam-profile,1
+eos,research,eos-macsec-frame-transit-untagged-port,eos-l2-protocol-external-tcam-profile,1
+eos,research,eos-macsec-frame-transit-untagged-subinterface,eos-l2-protocol-external-tcam-profile,1
+eos,research,eos-macsec-frame-transit-vlan-pair,eos-l2-protocol-external-tcam-profile,1
 eos,research,eos-management-vrf-http-api,eos-http-api-vrf,1
 eos,research,eos-mgmt-ssh-access-list,eos-ssh-ipv4-acl,1
 eos,research,eos-mvpn-rsvp-p2mp,eos-mvpn-update-source,1

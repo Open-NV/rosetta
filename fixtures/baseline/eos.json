@@ -10094,6 +10094,441 @@
       }
     }
   },
+  "eos-macsec-frame-transit-both-port": {
+    "native_sha256": "3f7e14fa41d6f1b4bb51c51f09d8df9209a5aa22e7e3d04375fe18ef0626d99f",
+    "statements": 5,
+    "syntax_sha256": "9e201c4d1c6923dfc82890cac53afd156064d2ac9219fddb0b19209d82a00e39",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-l2-forwarding": {
+          "attachment": {
+            "interface": "Ethernet4/1",
+            "profile": "LAB-EDGE"
+          },
+          "forwarding-profile": {
+            "macsec-frame": {
+              "action": "forward",
+              "tagging": "all"
+            },
+            "name": "LAB-EDGE"
+          },
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet4/1"
+              },
+              "name": "Ethernet4/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-macsec-frame-transit-both-subinterface": {
+    "native_sha256": "5b613da4967bb815d7c62c83e77c468da94b340b8ec355056ea3333a68b21457",
+    "statements": 5,
+    "syntax_sha256": "f9125c33b6f37964985f2c456e03eda481c254cbb5c497241564bc4fa38feb5a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-l2-forwarding": {
+          "attachment": {
+            "interface": "Ethernet2/1.202",
+            "profile": "LAB-EDGE"
+          },
+          "forwarding-profile": {
+            "macsec-frame": {
+              "action": "forward",
+              "tagging": "all"
+            },
+            "name": "LAB-EDGE"
+          },
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet2/1.202"
+              },
+              "name": "Ethernet2/1.202"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-macsec-frame-transit-multiple-protocols": {
+    "native_sha256": "a7c06cd26d1d91ac87863681e91d6f6ceb58b4646a3af4c71d4d08adf0e779a2",
+    "statements": 7,
+    "syntax_sha256": "65e983588b0f61b5710e5fb51493ea47ff7ab4754556ace5927e16274393b052",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-l2-forwarding": {
+          "attachment": {
+            "interface": "Ethernet3/1",
+            "profile": "LAB-MIX"
+          },
+          "forwarding-profile": {
+            "companion-frame": [
+              {
+                "action": "forward",
+                "protocol": "isis",
+                "tagging": "all"
+              },
+              {
+                "action": "forward",
+                "protocol": "pause",
+                "tagging": "untagged"
+              }
+            ],
+            "macsec-frame": {
+              "action": "forward",
+              "tagging": "tagged"
+            },
+            "name": "LAB-MIX"
+          },
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet3/1"
+              },
+              "name": "Ethernet3/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-macsec-frame-transit-separate-profiles": {
+    "native_sha256": "c0d889916888b612aeeef3072514d5667c43e4c1d0e7caf35e23f9619a85d556",
+    "statements": 13,
+    "syntax_sha256": "760771df35ec795c6d540993de113318eb4f11e3d44a2d5b45bb5a8883f25eac",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-l2-forwarding": {
+          "profile": "eos",
+          "profile-set": {
+            "attachment": [
+              {
+                "interface": "Ethernet1/2",
+                "profile": "LAB-A"
+              },
+              {
+                "interface": "Ethernet2/1.201",
+                "profile": "LAB-A"
+              },
+              {
+                "interface": "Ethernet2/1.202",
+                "profile": "LAB-B"
+              }
+            ],
+            "forwarding-profile": [
+              {
+                "companion-frame": [
+                  {
+                    "action": "forward",
+                    "protocol": "lacp",
+                    "tagging": "all"
+                  }
+                ],
+                "macsec-frame": {
+                  "action": "forward",
+                  "tagging": "tagged"
+                },
+                "name": "LAB-A"
+              },
+              {
+                "companion-frame": [
+                  {
+                    "action": "forward",
+                    "protocol": "stp",
+                    "tagging": "tagged"
+                  }
+                ],
+                "macsec-frame": {
+                  "action": "forward",
+                  "tagging": "untagged"
+                },
+                "name": "LAB-B"
+              }
+            ]
+          }
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet2/1.201"
+              },
+              "name": "Ethernet2/1.201"
+            },
+            {
+              "config": {
+                "name": "Ethernet2/1.202"
+              },
+              "name": "Ethernet2/1.202"
+            },
+            {
+              "config": {
+                "name": "Ethernet1/2"
+              },
+              "name": "Ethernet1/2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-macsec-frame-transit-shared-profile": {
+    "native_sha256": "5d391321ffb1427fc95513e16a5374aa8eeec4d649f7b0501359a197b883afaf",
+    "statements": 8,
+    "syntax_sha256": "023405dfaf8a3b1da338d7537b75fc97e8b0dfa0f51b7ae9752eb42c467850a1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-l2-forwarding": {
+          "profile": "eos",
+          "profile-set": {
+            "attachment": [
+              {
+                "interface": "Ethernet3/1",
+                "profile": "LAB-ACCESS"
+              },
+              {
+                "interface": "Ethernet3/2",
+                "profile": "LAB-ACCESS"
+              }
+            ],
+            "forwarding-profile": [
+              {
+                "companion-frame": [
+                  {
+                    "action": "forward",
+                    "protocol": "lldp",
+                    "tagging": "untagged"
+                  }
+                ],
+                "macsec-frame": {
+                  "action": "forward",
+                  "tagging": "tagged"
+                },
+                "name": "LAB-ACCESS"
+              }
+            ]
+          }
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet3/1"
+              },
+              "name": "Ethernet3/1"
+            },
+            {
+              "config": {
+                "name": "Ethernet3/2"
+              },
+              "name": "Ethernet3/2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-macsec-frame-transit-tagged-port": {
+    "native_sha256": "2dbc19b6f09ffa4a6983b09b7dbcfd111cc1bc87f5669c29a842cb099d335d32",
+    "statements": 5,
+    "syntax_sha256": "44d62e2df266fc9149b35ff0e58745bb1a95bdac2b94dbea1828150282608cf9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-l2-forwarding": {
+          "attachment": {
+            "interface": "Ethernet4/1",
+            "profile": "LAB-EDGE"
+          },
+          "forwarding-profile": {
+            "macsec-frame": {
+              "action": "forward",
+              "tagging": "tagged"
+            },
+            "name": "LAB-EDGE"
+          },
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet4/1"
+              },
+              "name": "Ethernet4/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-macsec-frame-transit-tagged-subinterface": {
+    "native_sha256": "04d9137160fc800db1b0d8f412c2f5344acbf0e8c1d5b24189edfea3ba304c51",
+    "statements": 5,
+    "syntax_sha256": "1f0e903a653b181adb7e8f44d8d59e364457dc94e7b9964180aaf3844da80ac8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-l2-forwarding": {
+          "attachment": {
+            "interface": "Ethernet2/1.202",
+            "profile": "LAB-EDGE"
+          },
+          "forwarding-profile": {
+            "macsec-frame": {
+              "action": "forward",
+              "tagging": "tagged"
+            },
+            "name": "LAB-EDGE"
+          },
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet2/1.202"
+              },
+              "name": "Ethernet2/1.202"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-macsec-frame-transit-untagged-port": {
+    "native_sha256": "b9a45f9e18b273e46302121a60d06aca82054e5fd81067e70824787f3a4b82d4",
+    "statements": 5,
+    "syntax_sha256": "9fdf52946bf4e9140babc3b6fe8455a5627aaaf765614e1a6930343f46fe277f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-l2-forwarding": {
+          "attachment": {
+            "interface": "Ethernet4/1",
+            "profile": "LAB-EDGE"
+          },
+          "forwarding-profile": {
+            "macsec-frame": {
+              "action": "forward",
+              "tagging": "untagged"
+            },
+            "name": "LAB-EDGE"
+          },
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet4/1"
+              },
+              "name": "Ethernet4/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-macsec-frame-transit-untagged-subinterface": {
+    "native_sha256": "1846304578bdbc9bedb91c1bf4aba7d4b576f1c2322bee6372c96956b47f1f95",
+    "statements": 5,
+    "syntax_sha256": "2238c39dce9e625673d45de0428bbe1ccbd5c0f7473ab03c7f716b4095e8e88d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-l2-forwarding": {
+          "attachment": {
+            "interface": "Ethernet2/1.202",
+            "profile": "LAB-EDGE"
+          },
+          "forwarding-profile": {
+            "macsec-frame": {
+              "action": "forward",
+              "tagging": "untagged"
+            },
+            "name": "LAB-EDGE"
+          },
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet2/1.202"
+              },
+              "name": "Ethernet2/1.202"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-macsec-frame-transit-vlan-pair": {
+    "native_sha256": "52867789970da10b04e20bc75dc5243e3ad5c9266751135b2417cc859e538bd4",
+    "statements": 9,
+    "syntax_sha256": "261b4f65d341f25b7cd3e748a934bce693d171b40203474c3e18fc37263dcc8e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-l2-forwarding": {
+          "profile": "eos",
+          "profile-set": {
+            "attachment": [
+              {
+                "interface": "Ethernet1/2.101",
+                "profile": "LAB-ODD"
+              },
+              {
+                "interface": "Ethernet1/2.102",
+                "profile": "LAB-EVEN"
+              }
+            ],
+            "forwarding-profile": [
+              {
+                "macsec-frame": {
+                  "action": "forward",
+                  "tagging": "tagged"
+                },
+                "name": "LAB-ODD"
+              },
+              {
+                "macsec-frame": {
+                  "action": "forward",
+                  "tagging": "untagged"
+                },
+                "name": "LAB-EVEN"
+              }
+            ]
+          }
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1/2.101"
+              },
+              "name": "Ethernet1/2.101"
+            },
+            {
+              "config": {
+                "name": "Ethernet1/2.102"
+              },
+              "name": "Ethernet1/2.102"
+            }
+          ]
+        }
+      }
+    }
+  },
   "eos-macsec-mka-profile": {
     "native_sha256": "3c9525a23faca423e24964d5e08ac84c79eaa9ee37f0e92f283f0446979938c4",
     "statements": 7,
@@ -13919,6 +14354,310 @@
                   "action": "permit",
                   "match-ipv4-prefix-list": "EOS-RIP-I-OUT",
                   "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-rip-policy-transition-active": {
+    "native_sha256": "8695e1ff33f8381b909870827683fb5d14025148614ba5b72a48aba4d8c87957",
+    "statements": 18,
+    "syntax_sha256": "ee56664b0e34e7aa9a6a55e0ef9c697b03ada7618f8f75715fabd852636ecf06",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.101/30"
+                ],
+                "enabled": true,
+                "name": "Ethernet1",
+                "routed": true
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "eos",
+          "rip-process": [
+            {
+              "deletion-time": 65,
+              "enabled": true,
+              "expiration-time": 45,
+              "family": "ipv4",
+              "id": "default",
+              "redistribute-static-map": "RIP-EXPORT",
+              "rip-network": [
+                {
+                  "address": "192.0.2.100/30"
+                }
+              ],
+              "syntax": "eos",
+              "update-interval": 10,
+              "vrf": "default"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "Null0",
+              "prefix": "203.0.113.0/24"
+            },
+            {
+              "next-hop": "Null0",
+              "prefix": "198.51.100.128/25"
+            },
+            {
+              "next-hop": "Null0",
+              "prefix": "198.18.5.0/24"
+            }
+          ]
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "RIP-EXPORT-24",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "203.0.113.0/24",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "family": "ipv4",
+              "name": "RIP-EXPORT-25",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "198.51.100.128/25",
+                  "sequence": 10
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "RIP-EXPORT",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "RIP-EXPORT-24",
+                  "sequence": 10
+                },
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "RIP-EXPORT-25",
+                  "sequence": 20
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-rip-policy-transition-shutdown": {
+    "native_sha256": "de4c4e831f4b74cd3f68fdcaa41e5f6c151b0cb0914cd5a9ad2f8d3a9a85887f",
+    "statements": 18,
+    "syntax_sha256": "7582e1561e8ac2e9621f65b8b524be301b222efb0a21beba0a7828b5a81f5646",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.101/30"
+                ],
+                "enabled": true,
+                "name": "Ethernet1",
+                "routed": true
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "eos",
+          "rip-process": [
+            {
+              "deletion-time": 65,
+              "enabled": false,
+              "expiration-time": 45,
+              "family": "ipv4",
+              "id": "default",
+              "redistribute-static-map": "RIP-EXPORT",
+              "rip-network": [
+                {
+                  "address": "192.0.2.100/30"
+                }
+              ],
+              "syntax": "eos",
+              "update-interval": 10,
+              "vrf": "default"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "Null0",
+              "prefix": "203.0.113.0/24"
+            },
+            {
+              "next-hop": "Null0",
+              "prefix": "198.51.100.128/25"
+            },
+            {
+              "next-hop": "Null0",
+              "prefix": "198.18.5.0/24"
+            }
+          ]
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "RIP-EXPORT-24",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "203.0.113.0/24",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "family": "ipv4",
+              "name": "RIP-EXPORT-25",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "198.51.100.128/25",
+                  "sequence": 10
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "RIP-EXPORT",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "RIP-EXPORT-24",
+                  "sequence": 10
+                },
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "RIP-EXPORT-25",
+                  "sequence": 20
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-rip-policy-transition-withdrawn": {
+    "native_sha256": "e96f117ca7b4100dd3930907844c857845a54ec700be8cc3e83f337baabb887e",
+    "statements": 16,
+    "syntax_sha256": "8ec9419f126b2750ebbef8d1e5be7bbe29deadc9d8351f8498e99f2ec69cf5c9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.101/30"
+                ],
+                "enabled": true,
+                "name": "Ethernet1",
+                "routed": true
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "eos",
+          "rip-process": [
+            {
+              "deletion-time": 65,
+              "enabled": true,
+              "expiration-time": 45,
+              "family": "ipv4",
+              "id": "default",
+              "redistribute-static-map": "RIP-EXPORT",
+              "rip-network": [
+                {
+                  "address": "192.0.2.100/30"
+                }
+              ],
+              "syntax": "eos",
+              "update-interval": 10,
+              "vrf": "default"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "Null0",
+              "prefix": "198.18.5.0/24"
+            }
+          ]
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "RIP-EXPORT-24",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "203.0.113.0/24",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "family": "ipv4",
+              "name": "RIP-EXPORT-25",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "198.51.100.128/25",
+                  "sequence": 10
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "RIP-EXPORT",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "RIP-EXPORT-24",
+                  "sequence": 10
+                },
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "RIP-EXPORT-25",
+                  "sequence": 20
                 }
               ]
             }

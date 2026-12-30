@@ -183,6 +183,60 @@ leaves remained but the standalone RIP interface statement disappeared.
 The model records that difference. Verify effective interface enablement,
 export and withdrawal before using either configuration on a live link.
 
+## Active static export across an Ethernet handoff
+
+The `rip-policy-transition` inputs keep each intended state separately.
+Compare them with the recorded observations before inferring that an export
+policy works. A readback alone cannot show which routes a peer received.
+
+On cEOSarm-lab 4.35.8M the [first trial](../fixtures/captures/eos/rip-export/trial-1/)
+matched 17 scoped lines but stopped before the peer test. The checker expected
+a literal `static` route type. In a [fresh run](../fixtures/captures/eos/rip-export/trial-2/static-redistribution-export.json)
+both the full IPv4 routing table and the static-only view included all three
+discard routes. The bounded report calls unrecognized protocol labels
+`other`. The same three prefixes matched in both views.
+
+The input has 18 commands. The 17-line selection excludes interface
+`no shutdown` by design and does not establish whether the command was
+printed. Rosetta reports a model difference if that subset is compared with
+the full input. A connected Ethernet1 route and observed packet exchange
+verify the active link independently.
+
+| RIP state | Seconds | Responses received | Reachability |
+| --- | ---: | ---: | --- |
+| Explicit shutdown | 35 | 0 | No advertisements |
+| Explicit no shutdown | 75 | 8 | Both permitted prefixes appeared with finite metrics |
+| Both permitted statics removed | 35 | 4 | Both appeared with metric 16 and neither was reachable |
+
+The excluded 198.18.5.0/24 remained installed and was never seen as reachable.
+The [lab procedure](../lab/eos/rip/README.md#static-export-trial) uses a
+redistribution map. These observations do not resolve the separate interface
+filter discrepancy below. No forwarded packets, authentication, persistence
+or convergence under load were tested.
+
+### VyOS with two installed static routes
+
+[VyOS rolling 2026.12.24-0014](../fixtures/captures/vyos/rip-export/trial-1/trial.json)
+used a dedicated peer on eth0 and a second Ethernet segment on eth2 for
+both static next hops. The guest verified both kernel routes via 192.0.2.14
+before each policy window. It checked removal of the /25 before the last
+observation. All three readbacks compare as equivalent models to the
+intended states, with quoting differences.
+
+| Committed state | Valid responses | Selected lines | Peer observation |
+| --- | ---: | ---: | --- |
+| [Permit /24](../fixtures/captures/vyos/rip-export/trial-1/case-24.set) | 13 | 19 | All 13 carried the /24 and none advertised the /25 as reachable |
+| [Permit /25](../fixtures/captures/vyos/rip-export/trial-1/case-25.set) | 13 | 19 | All 13 carried the /25 and none advertised the /24 as reachable |
+| [Withdraw /25](../fixtures/captures/vyos/rip-export/trial-1/withdrawal.set) | 16 | 18 | All 16 carried metric 16 for the /25 while the /24 remained suppressed |
+
+These cases use an explicit network, send/receive version 2 and a different
+topology from the earlier disabled-interface trial. They establish behavior
+only in these states. The [observer](../lab/vyos/rip_export/) sends full-table
+requests, so the counts include solicited responses and do not measure the
+periodic update interval. The static route in the kernel and received
+advertisements do not establish transit forwarding or a working extranet
+with another vendor.
+
 ## EOS filter qualification warning
 
 In [isolated cEOSarm-lab 4.35.8M trials](../lab/eos/rip/README.md#observed-filter-behavior-on-ceosarm-lab-4358m), global-only filters matched the intended exchange. Ethernet1-specific filters were present in the returned configuration. With competing maps, the observed prefixes followed global policy. With only interface maps, the guest accepted and advertised both test prefixes. Both interface filter setups were repeated on fresh guests. Rosetta reports `eos-rip-interface-filter-lab-mismatch` whenever it sees such an interface binding. Verify enforcement in both directions on the intended EOS release before using these controls on a partner link.

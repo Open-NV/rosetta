@@ -28,6 +28,32 @@ YANG leaf is string-typed. The CLI parser validates numeric ranges before
 creating those values. Percentages and priority levels are likewise range
 checked and rendered in their source platform's syntax.
 
+### Autonomous IOS XE Ethernet service policies
+
+The [IOS XE EVC QoS guide](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-evc.html)
+shows an EFP input policy matching CoS and a short `police 3000` command.
+Rosetta stores the rate in bits per second and leaves burst size and actions
+unspecified. Device checks flag those defaults for target review. An explicit
+policer with conform and exceed actions remains explicit. Neither form
+establishes burst rounding, conformance counters or forwarding behavior.
+
+[Service instances](ios-ethernet-services.md) resolve input and output names
+independently against policy maps. The ingress subset accepts marking and
+policing and rejects queuing actions. Verify egress scheduling and port/EFP
+coexistence against the exact chassis, line card and software train.
+
+Autonomous IOS XE also accepts the explicit `police cir RATE bc BYTES`
+form with conform and exceed actions on the same line or under the policer.
+With an explicit burst the two actions are required. The typed model keeps
+the rate in bits per second and the burst in bytes. When policies are
+rendered together with Ethernet service instances, a single policer with a
+byte burst and exactly those two actions uses the observed nested CIR syntax.
+Standalone policies retain the positional rendering. Verify the spelling and
+action combination for the intended device. The [packet policing guide](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-policing.html)
+and [device results](ios-ethernet-services.md#catalyst-8000v-readbacks)
+describe the tested input variants. A rejected shorthand does not establish
+a minimum supported rate across IOS XE hardware.
+
 ### Interface control traffic on managed IOS XE
 
 The [17.9.1a qualified examples](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-qos-policy.html)

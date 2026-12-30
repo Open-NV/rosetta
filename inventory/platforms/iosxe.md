@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V](https://developer.cisco.com/docs/modeling-labs/cat-8000v/) for routing. Check Catalyst hardware for switching.
 
-Of 210 feature families, **170** have primary examples, **154** have strict offline cases and **59** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 210 feature families, **170** have primary examples, **154** have strict offline cases and **62** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -88,10 +88,10 @@ Example links open the first case in each group. Vector includes independent exp
 | Chassis and stacking | H | [caveat 782](#source-782) | [Path](../schema/search.md#match-iosxe-chassis-and-stacking) | [Plan 5](../../fixtures/hardware/iosxe.json#L39) | Stack member IDs, priorities, virtual chassis, SVL and dual-active detection, VDC, slot power and module provisioning |
 | Link detection | P | — | [Path](../schema/search.md#match-iosxe-link-detection) | [Strict 1](../../fixtures/research/iosxe.json#L647) | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
 | Loopback | V | [local-incomplete 221](#source-221) · [local-incomplete 306](#source-306) · [local-incomplete 370](#source-370) · [local-readback 383](#source-383) · [local-readback 530](#source-530) · [local-readback 591](#source-591) · [local-readback 709](#source-709) · [local-readback 1152](#source-1152) · [local-readback 1193](#source-1193) | [Path](../schema/search.md#match-iosxe-loopback) | [Strict 1](../../fixtures/research/iosxe.json#L962) | Numbered, host routes, secondary addresses, VRF, source use |
-| Ethernet WAN | V | [documented 435](#source-435) · [documented 436](#source-436) · [local-incomplete 497](#source-497) · [local-readback 504](#source-504) · [local-readback 530](#source-530) · [local-readback 591](#source-591) | [Path](../schema/search.md#match-iosxe-ethernet-wan) | [Strict 1](../../fixtures/research/iosxe.json#L1571) · [Inspect 1](../../fixtures/research/iosxe.json#L1578) | Routed and tagged handoffs, /31 and /127 endpoints, service VRFs, MTU, edge policy and link protection |
+| Ethernet WAN | V | [documented 435](#source-435) · [documented 436](#source-436) · [local-incomplete 497](#source-497) · [local-readback 504](#source-504) · [local-readback 530](#source-530) · [local-readback 591](#source-591) · [documented 1257](#source-1257) · [documented 1258](#source-1258) · [local-readback 1267](#source-1267) · [local-readback 1270](#source-1270) | [Path](../schema/search.md#match-iosxe-ethernet-wan) | [Strict 7](../../fixtures/research/iosxe.json#L1571) | Routed and tagged handoffs, /31 and /127 endpoints, service VRFs, MTU, edge policy and link protection |
 | Routed Ethernet | V | [local-readback 504](#source-504) · [local-readback 530](#source-530) · [local-readback 591](#source-591) · [local-readback 602](#source-602) · [local-readback 612](#source-612) · [local-incomplete 613](#source-613) · [local-readback 619](#source-619) · [local-readback 709](#source-709) | — | [Strict 1](../../fixtures/research/iosxe.json#L1067) | No switchport, unnumbered, v4/v6, VRF, secondary address |
 | 802.1Q subinterfaces | T | [vendor-pass 12](#source-12) · [caveat 13](#source-13) · [documented 90](#source-90) | [Path](../schema/search.md#match-iosxe-802-1q-subinterfaces) | [Vector 4](../../fixtures/typed/iosxe.json#L1361) | Native, tagged, VLAN ID, TPID, parent MTU and VRF |
-| QinQ and EVC | P | [documented 91](#source-91) | [Path](../schema/search.md#match-iosxe-qinq-and-evc) | [Vector 1](../../fixtures/typed/iosxe.json#L1449) · [Strict 4](../../fixtures/research/iosxe.json#L1921) | Inner/outer tags, service instance, match ranges, rewrite, bridge domain |
+| QinQ and EVC | P | [documented 91](#source-91) · [documented 1257](#source-1257) · [documented 1258](#source-1258) · [documented 1259](#source-1259) · [local-readback 1267](#source-1267) · [local-readback 1270](#source-1270) | [Path](../schema/search.md#match-iosxe-qinq-and-evc) | [Vector 1](../../fixtures/typed/iosxe.json#L1449) · [Strict 8](../../fixtures/research/iosxe.json#L1921) | Inner/outer tags, service instance, match ranges, rewrite, bridge domain |
 | Port aggregation | P | [documented 958](#source-958) | [Path](../schema/search.md#match-iosxe-port-aggregation) | [Vector 1](../../fixtures/typed/iosxe.json#L2919) · [Strict 1](../../fixtures/research/iosxe.json#L1809) | Static bundle, min-links, fallback, member inheritance, hashing |
 | LACP | P | [documented 958](#source-958) | [Path](../schema/search.md#match-iosxe-lacp) | [Vector 2](../../fixtures/typed/iosxe.json#L2875) · [Strict 11](../../fixtures/research/iosxe.json#L1802) · [Inspect 1](../../fixtures/research/iosxe.json#L59) | Active and passive, member timers, system and port priorities, minimum links and review interval, maximum active members, standby, suspension and fallback |
 
@@ -259,9 +259,9 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Classification | P | — | [Path](../schema/search.md#match-iosxe-classification) | [Strict 2](../../fixtures/research/iosxe.json#L31) | Class maps, match-any/all, ACL, DSCP, CoS, precedence, traffic class and metadata |
+| Classification | P | [local-mismatch 1269](#source-1269) · [local-readback 1270](#source-1270) | [Path](../schema/search.md#match-iosxe-classification) | [Strict 2](../../fixtures/research/iosxe.json#L31) | Class maps, match-any/all, ACL, DSCP, CoS, precedence, traffic class and metadata |
 | Marking and trust | P | — | — | [Strict 1](../../fixtures/research/iosxe.json#L906) | DSCP rewrite, CoS, MPLS EXP, maps, trust boundary and tunnel propagation |
-| Policing | P | — | [Path](../schema/search.md#match-iosxe-policing) | [Strict 1](../../fixtures/research/iosxe.json#L913) | Single/two rate, burst, units, color actions, counters and service hierarchy |
+| Policing | P | [documented 1266](#source-1266) · [local-rejection 1268](#source-1268) · [local-readback 1270](#source-1270) | [Path](../schema/search.md#match-iosxe-policing) | [Strict 10](../../fixtures/research/iosxe.json#L913) | Single/two rate, burst, units, color actions, counters and service hierarchy |
 | Shaping and scheduling | P | — | [Path](../schema/search.md#match-iosxe-shaping-and-scheduling) | [Strict 1](../../fixtures/research/iosxe.json#L920) | Hierarchy, weighted queues, priority, WFQ, rates, attachment and fairness |
 | Buffers and WRED | H | — | [Path](../schema/search.md#match-iosxe-buffers-and-wred) | [Strict 5](../../fixtures/research/iosxe.json#L2075) · [Plan 2](../../fixtures/hardware/iosxe.json#L48) | Pool allocation, headroom, thresholds, ECN, color profiles and microbursts |
 | Lossless Ethernet | H | — | — | [Plan 1](../../fixtures/hardware/iosxe.json#L165) | PFC, watchdog actions and timers, pause, DCBX, ETS, RoCEv2 congestion and packet loss |
@@ -363,7 +363,7 @@ Single-tag and native subinterface forms. Validate parent interface mode and pla
 
 **documented** · [IOS XE 17.x QinQ](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan.pdf#page=58)
 
-One explicit inner tag is modeled. Range selectors, EVC rewrite and wildcard matches need separate support.
+One explicit inner tag is modeled. Range selectors and wildcard matches need separate support. See the EFP evidence for selected rewrite forms.
 
 ### Source 221
 
@@ -1360,3 +1360,51 @@ The IPv6 header returned the parent prompt after 24 earlier prompt matches. No p
 **local-readback** · [Catalyst 8000V 17.18.05 routing trial 2](../../fixtures/captures/iosxe/c8000v-routing/trial-2/provenance.json)
 
 Both reads retained all 31 selected declarations, including distinct path limits, template inheritance and the OSPF export map. Seven recognized spellings differed. No peer, route exchange, default expansion, persistence or forwarding test.
+
+### Source 1257
+
+**documented** · [ASR 900 series 17.x](https://www.cisco.com/c/en/us/td/docs/routers/asr903/software/guide/ce/17x/b-ce-xe-17-1-asr900/m_evc_900.html)
+
+Named EVC registration and association with a service instance. Validate name constraints and release support on the intended port.
+
+### Source 1258
+
+**documented** · [IOS XE 17.x EVC infrastructure](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/application-services/b-application-services/m_ce-ether-vc-infra-xe.html)
+
+Service instance encapsulation and numeric bridge domain on a supported Ethernet interface. Actual tag rewrite and bridging need a packet test.
+
+### Source 1259
+
+**documented** · [IOS XE 17.x EFP policy](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-evc.html)
+
+Input and output service policies are scoped to the service instance. Ingress queuing is excluded. The short police form leaves device defaults unspecified.
+
+### Source 1266
+
+**documented** · [IOS XE 17.x QoS policing](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-policing.html)
+
+Single-rate policing via CIR and BC with explicit conform and exceed actions. Input and output port support and hardware granularity vary. Validate the exact Ethernet service attachment separately.
+
+### Source 1267
+
+**local-readback** · [C8000V 17.18.05 EVC trial 1](../../fixtures/captures/iosxe/c8000v-evc/trial-1/selected.cfg)
+
+Two independent reads confirmed the named EVC, service instance 333, VLAN 10, symmetric translation to 300, bridge domain 1 and input service policy name. No forwarding or enforcement check.
+
+### Source 1268
+
+**local-rejection** · [C8000V 17.18.05 EVC trial 1](../../fixtures/captures/iosxe/c8000v-evc/trial-1/provenance.json)
+
+The police 3000 command was rejected under the class. Both readbacks lacked the action. The reason was not retained and this is not a release-wide claim.
+
+### Source 1269
+
+**local-mismatch** · [C8000V 17.18.05 EVC trial 1](../../fixtures/captures/iosxe/c8000v-evc/trial-1/projection.txt)
+
+The match cos 2 prompt was accepted but both exact-text selections were empty for the child. Whitespace or normalization could explain this. Neither classification nor absence of effective configuration is established.
+
+### Source 1270
+
+**local-readback** · [C8000V 17.18.05 EVC trial 2](../../fixtures/captures/iosxe/c8000v-evc/trial-2/provenance.json)
+
+Two reads confirmed twelve exact settings, CoS 2 with alternate spacing and two baseline lines. Explicit CIR 1000000, BC 32000, transmit and drop actions plus the EFP input policy compare as an equivalent model. No packet or enforcement test.

@@ -3557,3 +3557,37 @@ eos-rip-static-redistribution-rfc5737-25|Redistribution
 vyos-rip-direct-interface-activation|RIP and RIPng
 vyos-rip-static-redistribution-rfc5737-24|Redistribution
 vyos-rip-static-redistribution-rfc5737-25|Redistribution
+iosxe-evc-global-registry|QinQ and EVC
+iosxe-evc-named-ingress|Ethernet WAN
+iosxe-evc-named-egress|QinQ and EVC
+iosxe-evc-explicit-policer|Policing
+iosxe-evc-two-directions|Ethernet WAN
+iosxe-evc-two-handoffs|Ethernet WAN
+iosxe-evc-two-services|QinQ and EVC
+iosxe-evc-egress-unnamed|Ethernet WAN
+iosxe-evc-ingress-unnamed|Ethernet WAN
+iosxe-evc-coexisting-tags|QinQ and EVC
+eos-rip-policy-transition-shutdown|Redistribution
+eos-rip-policy-transition-active|Redistribution
+eos-rip-policy-transition-withdrawn|Redistribution
+vyos-rip-policy-transition-permit-24|Redistribution
+vyos-rip-policy-transition-permit-25|Redistribution
+vyos-rip-policy-transition-withdrawn|Redistribution
+eos-macsec-frame-transit-tagged-port|MACsec forwarding
+eos-macsec-frame-transit-tagged-subinterface|MACsec forwarding
+eos-macsec-frame-transit-untagged-port|MACsec forwarding
+eos-macsec-frame-transit-untagged-subinterface|MACsec forwarding
+eos-macsec-frame-transit-both-port|MACsec forwarding
+eos-macsec-frame-transit-both-subinterface|MACsec forwarding
+eos-macsec-frame-transit-multiple-protocols|MACsec forwarding
+eos-macsec-frame-transit-shared-profile|MACsec forwarding
+eos-macsec-frame-transit-separate-profiles|MACsec forwarding
+eos-macsec-frame-transit-vlan-pair|MACsec forwarding
+iosxe-efp-policer-lab-shorthand|Policing
+iosxe-efp-policer-lab-cir|Policing
+iosxe-efp-policer-inline-cir|Policing
+iosxe-efp-policer-inline-positional|Policing
+iosxe-efp-policer-rate-no-burst|Policing
+iosxe-efp-policer-cos-zero|Policing
+iosxe-efp-policer-cos-seven|Policing
+iosxe-efp-policer-policy-output|Policing

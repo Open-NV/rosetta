@@ -1695,6 +1695,10 @@ module opennv-rosetta {
     }
     container ethernet-services {
       leaf-list no-ipv4-interface { type string; }
+      leaf-list evc {
+        type string { length "1..100"; pattern '[A-Za-z0-9][A-Za-z0-9_.-]*'; }
+        must "../profile = 'iosxe'";
+      }
       presence "Profile-bound Ethernet service instances.";
       leaf profile { type enumeration { enum ios; enum iosxe; } mandatory true; }
       list service-instance {
@@ -1705,13 +1709,33 @@ module opennv-rosetta {
         leaf id { type uint16 { range "1..65535"; } }
         leaf outer-vlan { type uint16 { range "1..4094"; } }
         leaf inner-vlan { type uint16 { range "1..4094"; } must "../outer-vlan"; }
+        leaf evc-name {
+          type string { length "1..100"; pattern '[A-Za-z0-9][A-Za-z0-9_.-]*'; }
+          must "../../profile = 'iosxe'";
+          description "Global EVC reference. External definitions are checked separately.";
+        }
+        leaf policy-input {
+          type string { length "1..64"; pattern '[A-Za-z0-9][A-Za-z0-9_.:/-]*'; }
+          must "../../profile = 'iosxe'";
+          description "Ingress policy map attached to this Ethernet flow point.";
+        }
+        leaf policy-output {
+          type string { length "1..64"; pattern '[A-Za-z0-9][A-Za-z0-9_.:/-]*'; }
+          must "../../profile = 'iosxe'";
+          description "Egress policy map attached to this Ethernet flow point.";
+        }
         leaf rewrite {
-          type enumeration { enum pop-2-symmetric; enum translate-2-to-2-symmetric; }
-          must "../inner-vlan";
+          type enumeration {
+            enum pop-2-symmetric;
+            enum translate-2-to-2-symmetric;
+            enum translate-1-to-1-symmetric;
+          }
+          must "(. = 'translate-1-to-1-symmetric' and ../../profile = 'iosxe' and ../outer-vlan and not(../inner-vlan) and ../rewrite-outer-vlan) or (. != 'translate-1-to-1-symmetric' and ../inner-vlan)";
+          must ". != 'translate-2-to-2-symmetric' or (../rewrite-outer-vlan and ../rewrite-inner-vlan)";
         }
         leaf rewrite-outer-vlan {
           type uint16 { range "1..4094"; }
-          must "../rewrite = 'translate-2-to-2-symmetric'";
+          must "../rewrite = 'translate-2-to-2-symmetric' or ../rewrite = 'translate-1-to-1-symmetric'";
         }
         leaf rewrite-inner-vlan {
           type uint16 { range "1..4094"; }
@@ -5167,18 +5191,56 @@ module opennv-rosetta {
       }
     }
     container eos-l2-forwarding {
-      presence "One EOS L2 protocol forwarding rule and attachment.";
-      leaf profile { type enumeration { enum eos; } mandatory true; }
-      container forwarding-profile {
+      presence "Ethernet frame transit on EOS. This does not configure a MACsec endpoint.";
+      grouping transit-frame {
+        leaf tagging { type enumeration { enum tagged; enum untagged; enum all; } mandatory true; }
+        leaf action { type enumeration { enum forward; } mandatory true; }
+      }
+      grouping transit-profile {
         leaf name { type string { pattern '[A-Za-z][A-Za-z0-9_.-]{0,31}'; } mandatory true; }
-        container macsec-frame {
-          leaf tagging { type enumeration { enum tagged; } mandatory true; }
-          leaf action { type enumeration { enum forward; } mandatory true; }
+        container macsec-frame { uses transit-frame; }
+        list companion-frame {
+          key "protocol";
+          ordered-by user;
+          leaf protocol {
+            type enumeration { enum isis; enum pause; enum lacp; enum lldp; enum stp; }
+          }
+          uses transit-frame;
         }
       }
-      container attachment {
-        leaf interface { type string { pattern 'Ethernet[0-9]+(/[0-9]+){0,2}(\.[0-9]+)?'; } mandatory true; }
-        leaf profile { type leafref { path "../../forwarding-profile/name"; } mandatory true; }
+      grouping transit-interface {
+        leaf interface {
+          type string { pattern 'Ethernet[1-9][0-9]*(/(0|[1-9][0-9]*)){0,2}(\.[1-9][0-9]*)?'; }
+          mandatory true;
+        }
+      }
+      leaf profile { type enumeration { enum eos; } mandatory true; }
+      choice layout {
+        mandatory true;
+        case single {
+          container forwarding-profile { uses transit-profile; }
+          container attachment {
+            uses transit-interface;
+            leaf profile { type leafref { path "../../forwarding-profile/name"; } mandatory true; }
+          }
+        }
+        case multiple {
+          container profile-set {
+            list forwarding-profile {
+              key "name";
+              ordered-by user;
+              min-elements 1;
+              uses transit-profile;
+              must "name = ../attachment/profile";
+            }
+            list attachment {
+              key "interface";
+              min-elements 2;
+              uses transit-interface;
+              leaf profile { type leafref { path "../../forwarding-profile/name"; } mandatory true; }
+            }
+          }
+        }
       }
     }
     container eos-file-systems {

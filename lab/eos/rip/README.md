@@ -83,3 +83,23 @@ append the observed shutdown to that process. The placement inside the
 section is reconstructed. Both model comparisons against the original
 candidates report a difference. Keep the process disabled until actual
 route exchange, filters and withdrawal can be tested in an isolated lab.
+
+## Static export trial
+
+Run `bash lab/eos/run.sh rip-export` with a fresh private
+`ROSETTA_CACHE_DIR`. The runner requires a verified image and refuses to
+reuse an existing lab container. It attaches an isolated peer to Ethernet1,
+enables IPv4 routing if disabled, and applies the
+[fixed policy](export/static-redistribution.cfg). Three installed discard
+routes include a /24 and /25 permitted by exact matches and a third prefix
+excluded by the implicit deny. The peer listens through shutdown, explicit
+enablement and route removal. It checks the expected prefixes and metrics
+only on version 2 responses from the pinned address and UDP port 520.
+No traffic is forwarded.
+
+The [results](../../../docs/rip.md#active-static-export-across-an-ethernet-handoff)
+include an inconclusive first route-table check. Each trial records selected
+lines under their original parents. The interface enable command may be
+omitted from running configuration. The full and filtered RIB checks verify
+the connected Ethernet route and installed static prefixes separately.
+Cleanup removes the test configuration and the launcher removes the guest.

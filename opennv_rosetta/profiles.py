@@ -346,6 +346,8 @@ def validate(device):
                 module.validate(device[key])
                 if key == "sonic-bgp":
                     sonic_bgp.validate_ownership(device)
+    if "ethernet-services" in device and "qos" in device:
+        ethernet_services.validate_policies(device["ethernet-services"], device["qos"])
 
 
 # Definitions for these subtrees have to follow ACLs and precede the port
@@ -382,6 +384,10 @@ EMBEDDED = (
 
 
 def embedded(profile, device):
+    # Define the class and policy maps before the first Ethernet flow point
+    # that references them. Physical attachments keep their own port scope.
+    if profile == "iosxe" and "ethernet-services" in device and "qos" in device:
+        yield qos, device["qos"]
     if profile == "iosxe_sdwan":
         for key in ("qos", "cisco-trustsec"):
             if key in device:
@@ -401,6 +407,8 @@ def render(profile, device, native):
         data = device[key]
         if data["profile"] != profile:
             raise ConfigError("Profile-bound configuration cannot change platforms")
+        if key == "qos" and profile == "iosxe" and "ethernet-services" in device:
+            continue
         if key in {"qos", "cisco-trustsec"} and profile == "iosxe_sdwan":
             continue
         if key == "managed-services":

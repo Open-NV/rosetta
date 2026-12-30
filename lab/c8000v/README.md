@@ -10,6 +10,24 @@ The default local image path is `~/Downloads/c8000v-universalk9_8G_serial.17.18.
 
 The host verifies the local image digest, streams it into the private container storage as a root-owned mode-0400 file, and verifies it again inside the container. QEMU opens the container copy read-only with snapshot mode so guest disk writes go to an ephemeral overlay and are discarded when the runner exits. Only after successful readback does the host copy the sanitized capture out to `~/Library/Caches/opennv-rosetta/c8000v/captures/` with private permissions. A stale capture is removed before every guest run. The host keeps the complete runner log private in the same cache and prints only explicit stage messages. No host file bind mounts are used.
 
+## Ethernet virtual circuits
+
+After building the container, run one phase with an empty private
+`ROSETTA_CACHE_DIR`. Wait for guest removal before using a fresh directory
+for the next phase.
+
+- `bash lab/c8000v/run.sh evc` tests the [short-rate plan](evc.psv).
+- `bash lab/c8000v/run.sh evc-explicit` tests the [explicit plan](evc-explicit.psv)
+  with CIR, a byte burst and nested transmit/drop actions.
+
+The guest checks a full baseline on GigabitEthernet1, refuses a preexisting
+address or service instance and keeps the initial interface state. It skips
+children of a rejected mode and records two independent bounded selections.
+A zero exit means the capture completed. Check each command outcome in the
+[recorded results](../../docs/ios-ethernet-services.md#catalyst-8000v-readbacks).
+The projection retains only fixed command IDs and result codes. Neither
+test saves startup configuration or measures packets or counters.
+
 ## Routing
 
 [Dual-stack BGP and OSPF export](../../docs/iosxe-routing.md) tests 31

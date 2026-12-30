@@ -1,0 +1,55 @@
+{
+  "trial": 1,
+  "platform": "vyos",
+  "image": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "signature_verified": true,
+  "qemu": {
+    "cpu_count": 1,
+    "memory_mib": 2048,
+    "network": "Two isolated Ethernet hubs and one guest namespace"
+  },
+  "docker_image_id": "sha256:e1db5d9e81dc2b8d6d6d4506e293215c8c554f99a01c874b2f5505dd6d746539",
+  "started_utc": "2026-12-30T05:46:56Z",
+  "finished_utc": "2026-12-30T05:53:34Z",
+  "exit_status": 0,
+  "removed": true,
+  "container": {
+    "network": "none",
+    "cpu_limit": 1,
+    "memory_limit_bytes": 3221225472,
+    "mounts": 3
+  },
+  "runner_revision": "0f0b191eec7e6d565fd703685e6573d697b97767",
+  "runner_sha256": {
+    "lab/vyos/run.sh": "6badbf59ac5dd964c7c066871c473ceb6d503d439afe6e81bd5ccbfffd63773a",
+    "lab/vyos/rip_export/Dockerfile": "fe641e371e19a44988f3879fe25ff5f5869a3e820dac590326e213084149e206",
+    "lab/vyos/run-container.sh": "53d8ed3e0de9e78d388c8a0f346865b119b4a2e81bfb2b48ea671c039b1dfb44",
+    "lab/vyos/run-container.py": "ff9a878a6b77af0f7b8d3efb1ec989a68e66b6a5684d6bffd12c4a1441ab77e5",
+    "lab/vyos/macsec/run.exp": "8dfc632c42ffe4150cec76eb7e265af6d3f483a586e3b5e3e198a06c4113db39",
+    "lab/vyos/rip/probe.py": "cfa16861c4f043cb83a26cc6623ad59fd537a39720adae271237a67208c2b86b",
+    "lab/vyos/rip/report.py": "575891ff065a98b6566f1d7573cc576a55c804c739ba094410e7950f34b0a5ad",
+    "lab/vyos/rip/rip_peer.py": "c8bed8e1f96b42daf50cd668bd2ca81fd07d168f4cf8540ec154b5a1182d22d7",
+    "lab/vyos/rip_export/candidate.set": "d6805cc866d42076334aed6f4b7e3d6ad92151d2805a94a968756d47ca3d7b15",
+    "lab/vyos/rip_export/run.tcl": "b2ae80f5a6d5fd78de87664804a87cf44433de44221f3745c5ad6b4bc723a8ae",
+    "lab/vyos/rip_export/bundle.py": "0988d4904fe3c981530d545e672514bbe89d62f8278a4aae0b02e5468449fbce",
+    "lab/vyos/rip_export/probe.py": "12e822a43e0e053cf31d750d0860e7282f057a6f8b2fd441062841b790f3f7fa",
+    "lab/vyos/rip_export/export_peer.py": "e00cf366b615f114218ece7db09d29fce3e2fafdf7c4fcc6181dd48fad582c3c",
+    "lab/vyos/rip_export/report.py": "0a474cb08d049877d42d6be344cca855637f154632d660980d7ca5048005200f"
+  },
+  "command": "bash lab/vyos/run.sh rip-export",
+  "candidate_sha256": {
+    "24": "d6805cc866d42076334aed6f4b7e3d6ad92151d2805a94a968756d47ca3d7b15",
+    "25": "e0d7243a8726f065611aea0581923abd520db4ee5df5cee1b1e52faf31fb8932"
+  },
+  "artifact_sha256": {
+    "trial.json": "4a6005ec77777fbeec8f14d4c199e853130b6c4bae2de0658d9e3a7dbcabff48",
+    "case-24.set": "e6300ff37c12e921e0b1d3e5bfac4af99393f7dc23462e4ab1fb435825cd7fb9",
+    "case-25.set": "1621d1bcc8ea25262a3c99a23289b9343eab481fc5764a8a60f0536c828b7fab",
+    "withdrawal.set": "d0474d08f853ee1355f1a91a75ca5d0ffc547a2d7a5878f8a479395112579c30"
+  },
+  "scope": "Only selected configuration lines are reconstructed in candidate order with observed quoting. The guest checks the via-eth2 kernel routes before each exchange. The policy changes while both static routes are present. The final step removes only the /25. Count completed stages only.",
+  "peer_window_completed": true,
+  "forwarding_tested": false,
+  "startup_saved": false
+}

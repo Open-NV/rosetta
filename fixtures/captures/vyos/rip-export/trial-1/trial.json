@@ -1,0 +1,57 @@
+{
+  "archive_sha256": "09e3af905bc399e1929ec46f9ba9c68815cc8c15d9efebd4a94bd5c2250cf9de",
+  "authentication_tested": false,
+  "candidate_sha256": {
+    "24": "d6805cc866d42076334aed6f4b7e3d6ad92151d2805a94a968756d47ca3d7b15",
+    "25": "e0d7243a8726f065611aea0581923abd520db4ee5df5cee1b1e52faf31fb8932"
+  },
+  "claims": {
+    "both_static_routes_installed_via_eth2_during_both_policy_cases": true,
+    "removed_static_route_withdrawn_by_metric_16": true,
+    "ripv2_export_24_positive_and_reachable_25_denied": true,
+    "ripv2_export_25_positive_and_reachable_24_denied": true
+  },
+  "container": {
+    "cpus": 1,
+    "memory_gib": 3,
+    "network": "none"
+  },
+  "guest": {
+    "emulation": "qemu-system-x86_64 TCG",
+    "memory_mib": 2048,
+    "vcpus": 1
+  },
+  "independent_router_interoperability_tested": false,
+  "last_step": "observed WITHDRAWAL",
+  "observations": {
+    "24": {
+      "negative_absence_updates": 13,
+      "positive_updates": 13,
+      "valid_updates": 13,
+      "withdrawal_poison_updates": 0
+    },
+    "25": {
+      "negative_absence_updates": 13,
+      "positive_updates": 13,
+      "valid_updates": 13,
+      "withdrawal_poison_updates": 0
+    },
+    "WITHDRAWAL": {
+      "negative_absence_updates": 16,
+      "positive_updates": 0,
+      "valid_updates": 16,
+      "withdrawal_poison_updates": 16
+    }
+  },
+  "observed_utc": "2026-12-30T05:53:34.529382+00:00",
+  "packet_forwarding_tested": false,
+  "readback_statements": {
+    "24": 19,
+    "25": 19,
+    "WITHDRAW": 18
+  },
+  "reason": null,
+  "schema": "opennv-vyos-ripv2-static-export-behavior/v1",
+  "status": "pass",
+  "topology": "One VyOS guest; eth0/eth1 RIP observer hub and eth2/eth3 static next-hop hub; peer interfaces isolated in a guest network namespace"
+}

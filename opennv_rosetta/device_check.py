@@ -306,6 +306,23 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
             issues.add("vyos-link-state-export-and-collector-review-required")
     if "ethernet-services" in device:
         issues.add("ethernet-service-classifier-rewrite-and-bridge-review-required")
+        if any(
+            {"policy-input", "policy-output"} & row.keys()
+            for row in device["ethernet-services"]["service-instance"]
+        ):
+            issues.add("iosxe-efp-qos-direction-and-hardware-review-required")
+    if profile == "iosxe":
+        implicit_rates = {
+            action["rate"]
+            for policy in device.get("qos", {}).get("qos-policy-map", [])
+            for policy_class in policy["qos-policy-class"]
+            for action in policy_class["qos-action"]
+            if action["kind"] == "police" and set(action) == {"kind", "rate", "unit"}
+        }
+        if implicit_rates:
+            issues.add("iosxe-police-implicit-action-and-burst-review-required")
+        if "3000" in implicit_rates:
+            issues.add("iosxe-police-3000-c8000v-lab-rejection")
     if profile in {"iosxe", "iosxr", "nxos"}:
         routing = device.get("routing", {})
         bgp = routing.get("bgp", {})

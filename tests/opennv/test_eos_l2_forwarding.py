@@ -52,17 +52,17 @@ def test_documented_ethernet_subinterface_attachment_round_trips():
         # and contained an extra exit before the interface stanza.
         "forwarding profile LAB-MACSEC-FWD\n macsec tagged forward\n exit\n exit\n"
         "interface Ethernet1/1\n l2-protocol forwarding profile LAB-MACSEC-FWD\n",
-        NATIVE.replace("macsec tagged forward", "macsec untagged forward"),
+        NATIVE.replace("macsec tagged forward", "macsec untagged"),
         NATIVE.replace("macsec tagged forward", "macsec all forward"),
         NATIVE.replace(
-            "macsec tagged forward\n", "macsec tagged forward\n      lldp tagged forward\n"
+            "macsec tagged forward\n", "macsec tagged forward\n      macsec untagged forward\n"
         ),
         NATIVE.replace(
             "profile LAB-MACSEC-FWD\n", "profile LAB-MACSEC-FWD\n   forwarding profile OTHER\n"
         ),
         NATIVE.replace("LAB-MACSEC-FWD\n", "OTHER\n", 1),
         NATIVE.replace("interface Ethernet1/1", "interface Port-Channel1"),
-        NATIVE + "interface Ethernet3/1\n   l2-protocol forwarding profile LAB-MACSEC-FWD\n",
+        NATIVE + "interface Ethernet1/1\n   l2-protocol forwarding profile LAB-MACSEC-FWD\n",
     ],
 )
 def test_incomplete_unsupported_or_conflicting_native_forms_fail_closed(text):
@@ -88,7 +88,7 @@ def test_incomplete_unsupported_or_conflicting_native_forms_fail_closed(text):
             **EXPECTED,
             "forwarding-profile": {
                 "name": "LAB-MACSEC-FWD",
-                "macsec-frame": {"tagging": "untagged", "action": "forward"},
+                "macsec-frame": {"tagging": "unknown", "action": "forward"},
             },
         },
         {

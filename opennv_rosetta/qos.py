@@ -140,7 +140,8 @@ def _match(line: str, platform: str) -> dict | None:
         if value not in DSCP_NAMES:
             value = str(_uint(value, 0, 63, label="DSCP value"))
         return {"kind": "dscp", "value": value}
-    m = re.fullmatch(r"match cos ([0-9]+)", line)
+    cos_pattern = r"match cos[ \t]+([0-9]+)" if platform == "iosxe" else r"match cos ([0-9]+)"
+    m = re.fullmatch(cos_pattern, line)
     if m:
         return {"kind": "cos", "value": str(_uint(m[1], 0, 7, label="CoS value"))}
     m = re.fullmatch(r"match qos-group ([0-9]+)", line)
@@ -157,6 +158,31 @@ def _match(line: str, platform: str) -> dict | None:
 
 def _police_action(platform: str, line: str) -> dict | None:
     if platform in {"ios", "iosxe", "iosxe_sdwan"}:
+        if platform == "iosxe" and (m := re.fullmatch(r"police ([0-9]+)", line)):
+            return {
+                "kind": "police",
+                "rate": str(_uint(m[1], 1, 10_000_000_000, label="police rate")),
+                "unit": "bps",
+            }
+        if platform == "iosxe" and (
+            m := re.fullmatch(
+                r"police cir ([0-9]+)(?: bc ([0-9]+))?"
+                r"(?: conform-action (transmit|drop) exceed-action (transmit|drop))?",
+                line,
+            )
+        ):
+            row = {
+                "kind": "police",
+                "rate": str(_uint(m[1], 1, 10_000_000_000, label="police rate")),
+                "unit": "bps",
+            }
+            if m[2]:
+                row["burst"] = _uint(m[2], 1, 4_000_000_000, label="police burst")
+                row["burst-unit"] = "bytes"
+            if m[3]:
+                row["conform"] = m[3]
+                row["exceed"] = m[4]
+            return row
         m = re.fullmatch(
             r"police ([0-9]+)(?: ([0-9]+))?(?: ([0-9]+))? conform-action (transmit|drop) "
             r"exceed-action (transmit|drop)(?: violate-action (transmit|drop))?",
@@ -588,6 +614,27 @@ class Projection:
                 raise ConfigError("NX-OS WRED must be a direct queuing-class action")
 
         if (
+            self.platform == "iosxe"
+            and len(parents) == 3
+            and parents[0].startswith("policy-map ")
+            and re.fullmatch(r"class \S+", parents[1])
+            and re.fullmatch(r"police cir [0-9]+(?: bc [0-9]+)?", parents[2])
+        ):
+            header = _policy_header(self.platform, parents[0])
+            if header is None:
+                raise ConfigError("Unsupported IOS XE policer parent")
+            policy = self._policy(header[1], header[0])
+            row = self._policy_class(policy, _name(parents[1][6:]))
+            action = next((a for a in row["action"] if a["kind"] == "police"), None)
+            subcommand = re.fullmatch(r"(conform|exceed)-action (transmit|drop)", line)
+            if action and subcommand:
+                _put(action, subcommand[1], subcommand[2])
+                return True
+            if line.startswith(("conform-action ", "exceed-action ")):
+                raise ConfigError("Unsupported IOS XE nested policer action")
+            return False
+
+        if (
             len(parents) >= 2
             and parents[0].startswith("policy-map ")
             and parents[-1].startswith("class ")
@@ -613,6 +660,8 @@ class Projection:
             if line.startswith(
                 (
                     "police ",
+                    "conform-action ",
+                    "exceed-action ",
                     "shape ",
                     "set ",
                     "priority ",
@@ -1268,8 +1317,10 @@ def _validate_action(platform: str, action: dict) -> None:
         }
         if action["unit"] not in allowed_units[platform]:
             raise ConfigError("QoS policer unit is not supported by this profile")
-        if platform in {"ios", "iosxe", "iosxe_sdwan"} and not {"conform", "exceed"} <= set(action):
-            raise ConfigError("IOS policer requires conform and exceed actions")
+        if platform in {"ios", "iosxe", "iosxe_sdwan"}:
+            shorthand = platform == "iosxe" and set(action) == {"kind", "rate", "unit"}
+            if not shorthand and not {"conform", "exceed"} <= set(action):
+                raise ConfigError("IOS policer requires conform and exceed actions")
         if platform in {"ios", "iosxe", "iosxe_sdwan"} and any(
             action.get(field) != "bytes"
             for field in ("burst-unit", "excess-burst-unit")
@@ -1294,9 +1345,9 @@ def _validate_action(platform: str, action: dict) -> None:
 
 
 def interface_commands(platform, data):
-    """Attach managed policies to the declared port, preserving each direction."""
-    if platform != "iosxe_sdwan" or data["profile"] != platform:
-        raise ConfigError("Expected managed QoS attachments")
+    """Attach XE policies to the declared port, preserving each direction."""
+    if platform not in {"iosxe", "iosxe_sdwan"} or data["profile"] != platform:
+        raise ConfigError("Expected IOS XE QoS attachments")
     ports = {}
     for row in data["qos-service-policy-binding"]:
         if row["target-kind"] == "control-plane":
@@ -1352,7 +1403,26 @@ def render(platform: str, data: dict, *, include_ports=True) -> str:
             else:
                 lines.append(f"  class {row['name']}")
             for action in row["qos-action"]:
-                lines.extend(_render_action(platform, action))
+                # Embedded autonomous XE policies share ports with Ethernet
+                # service instances. Use the observed one-rate submode for
+                # a complete single policer. Preserve all other renderings.
+                if (
+                    platform == "iosxe"
+                    and not include_ports
+                    and len(row["qos-action"]) == 1
+                    and action["kind"] == "police"
+                    and set(action)
+                    == {"kind", "rate", "unit", "burst", "burst-unit", "conform", "exceed"}
+                ):
+                    lines.extend(
+                        [
+                            f"    police cir {action['rate']} bc {action['burst']}",
+                            f"      conform-action {action['conform']}",
+                            f"      exceed-action {action['exceed']}",
+                        ]
+                    )
+                else:
+                    lines.extend(_render_action(platform, action))
             if platform == "iosxr":
                 lines.append(" end-class")
         if platform == "iosxr":
@@ -1447,6 +1517,8 @@ def _render_action(platform: str, action: dict) -> list[str]:
             f"    shape min {action['rate']} {action['unit']} max {action['maximum-rate']} {action['maximum-unit']}"
         ]
     if platform in {"ios", "iosxe", "iosxe_sdwan"}:
+        if platform == "iosxe" and set(action) == {"kind", "rate", "unit"}:
+            return [f"    police {action['rate']}"]
         args = [action["rate"]]
         if "burst" in action:
             args.append(str(action["burst"]))

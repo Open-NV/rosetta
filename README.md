@@ -65,6 +65,10 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 
 ## Coverage
 
+- [Ethernet RIP export trials](docs/rip.md#active-static-export-across-an-ethernet-handoff) check allowed and excluded routes, policy changes and metric-16 withdrawals on cEOS and VyOS.
+- [IOS XE Ethernet service instances](docs/ios-ethernet-services.md#autonomous-ios-xe-handoffs) keep port and service policies separate. Check [policing defaults](docs/qos.md#autonomous-ios-xe-ethernet-service-policies) on the target.
+- [EOS MACsec frame transit](docs/eos-l2-forwarding.md) covers Ethernet port and subinterface profiles. Verify TCAM resources and packet handling separately from MACsec endpoint security.
+
 - [Ethernet port modes](docs/ethernet-port-modes.md) connects the EOS speed choices and Nexus FEC modes to physical verification steps.
 - [EOS management transport tests](docs/eos-management-transports.md) distinguish stored settings from status reported by the server.
 - [VyOS flow exports and banners](lab/vyos/observability/README.md) and [SONiC advertised MTU](docs/sonic-icmp.md) include isolated readback tests.

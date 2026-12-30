@@ -3785,5 +3785,26 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/protocols/rip.html",
     "native": "set interfaces ethernet eth5 address '192.0.2.17/30'\nset interfaces ethernet eth5 disable\nset protocols rip interface eth5\nset protocols rip interface eth5 send version '2'\nset protocols rip interface eth5 receive version '2'\nset protocols rip redistribute static route-map 'RIP-STATIC-25'\nset protocols static route 198.51.100.128/25 next-hop 192.0.2.18\nset policy prefix-list RIP-STATIC-25 rule 20 action permit\nset policy prefix-list RIP-STATIC-25 rule 20 prefix 198.51.100.128/25\nset policy route-map RIP-STATIC-25 rule 20 action permit\nset policy route-map RIP-STATIC-25 rule 20 match ip address prefix-list RIP-STATIC-25\n",
     "assumption": "The route map permits only 198.51.100.128/25. Check that a different prefix stays out of RIP. The Ethernet interface is administratively down, so the next hop may be unreachable. Export requires explicit review."
+  },
+  {
+    "id": "vyos-rip-policy-transition-permit-24",
+    "feature": "policy-controlled-static-redistribution",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/rip.html",
+    "assumption": "The first policy explicitly denies the /25 while both static routes use the same next hop on a second private Ethernet network.",
+    "native": "set interfaces ethernet eth0 address '192.0.2.1/30'\nset interfaces ethernet eth2 address '192.0.2.13/30'\nset policy prefix-list RIP-STATIC-24 rule 10 action permit\nset policy prefix-list RIP-STATIC-24 rule 10 prefix 203.0.113.0/24\nset policy route-map RIP-STATIC-24 rule 10 action permit\nset policy route-map RIP-STATIC-24 rule 10 match ip address prefix-list RIP-STATIC-24\nset policy prefix-list RIP-DENY rule 20 action permit\nset policy prefix-list RIP-DENY rule 20 prefix 198.51.100.128/25\nset policy route-map RIP-STATIC-24 rule 20 action deny\nset policy route-map RIP-STATIC-24 rule 20 match ip address prefix-list RIP-DENY\nset protocols rip network '192.0.2.0/30'\nset protocols rip interface eth0 send version '2'\nset protocols rip interface eth0 receive version '2'\nset protocols rip redistribute static route-map 'RIP-STATIC-24'\nset protocols rip timers update '5'\nset protocols rip timers timeout '90'\nset protocols rip timers garbage-collection '60'\nset protocols static route 203.0.113.0/24 next-hop 192.0.2.14\nset protocols static route 198.51.100.128/25 next-hop 192.0.2.14\n"
+  },
+  {
+    "id": "vyos-rip-policy-transition-permit-25",
+    "feature": "policy-controlled-static-redistribution",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/rip.html",
+    "assumption": "The replacement policy permits the /25 and explicitly denies the installed /24 on the same two Ethernet networks.",
+    "native": "set interfaces ethernet eth0 address '192.0.2.1/30'\nset interfaces ethernet eth2 address '192.0.2.13/30'\nset policy prefix-list RIP-STATIC-25 rule 20 action permit\nset policy prefix-list RIP-STATIC-25 rule 20 prefix 198.51.100.128/25\nset policy route-map RIP-STATIC-25 rule 20 action permit\nset policy route-map RIP-STATIC-25 rule 20 match ip address prefix-list RIP-STATIC-25\nset policy prefix-list RIP-DENY rule 10 action permit\nset policy prefix-list RIP-DENY rule 10 prefix 203.0.113.0/24\nset policy route-map RIP-STATIC-25 rule 30 action deny\nset policy route-map RIP-STATIC-25 rule 30 match ip address prefix-list RIP-DENY\nset protocols rip network '192.0.2.0/30'\nset protocols rip interface eth0 send version '2'\nset protocols rip interface eth0 receive version '2'\nset protocols rip redistribute static route-map 'RIP-STATIC-25'\nset protocols rip timers update '5'\nset protocols rip timers timeout '90'\nset protocols rip timers garbage-collection '60'\nset protocols static route 198.51.100.128/25 next-hop 192.0.2.14\nset protocols static route 203.0.113.0/24 next-hop 192.0.2.14\n"
+  },
+  {
+    "id": "vyos-rip-policy-transition-withdrawn",
+    "feature": "policy-controlled-static-redistribution",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/rip.html",
+    "assumption": "Keep the second policy and denied /24, removing only the /25. This models the intended committed state. Peer counters are separate evidence.",
+    "native": "set interfaces ethernet eth0 address '192.0.2.1/30'\nset interfaces ethernet eth2 address '192.0.2.13/30'\nset policy prefix-list RIP-STATIC-25 rule 20 action permit\nset policy prefix-list RIP-STATIC-25 rule 20 prefix 198.51.100.128/25\nset policy route-map RIP-STATIC-25 rule 20 action permit\nset policy route-map RIP-STATIC-25 rule 20 match ip address prefix-list RIP-STATIC-25\nset policy prefix-list RIP-DENY rule 10 action permit\nset policy prefix-list RIP-DENY rule 10 prefix 203.0.113.0/24\nset policy route-map RIP-STATIC-25 rule 30 action deny\nset policy route-map RIP-STATIC-25 rule 30 match ip address prefix-list RIP-DENY\nset protocols rip network '192.0.2.0/30'\nset protocols rip interface eth0 send version '2'\nset protocols rip interface eth0 receive version '2'\nset protocols rip redistribute static route-map 'RIP-STATIC-25'\nset protocols rip timers update '5'\nset protocols rip timers timeout '90'\nset protocols rip timers garbage-collection '60'\nset protocols static route 203.0.113.0/24 next-hop 192.0.2.14\n"
   }
 ]

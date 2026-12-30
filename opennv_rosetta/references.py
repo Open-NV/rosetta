@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from ipaddress import IPv4Address, IPv4Interface, ip_interface
 from typing import Any
 
-from . import cisco_provisioning, lacp, sonic, vyos_offload, xr_sid
+from . import cisco_provisioning, eos_l2_forwarding, lacp, sonic, vyos_offload, xr_sid
 from .model import ROOT, ConfigError
 from .model import validate as validate_model
 from .sdwan import is_service_vpn
@@ -146,9 +146,8 @@ def check_references(
         ref("vyos-qos-interface", index, binding["interface"] in interface_names)
     if forwarding := device.get("eos-l2-forwarding"):
         ref("eos-l2-protocol-external-tcam-profile", 1, False)
-        ref(
-            "eos-l2-protocol-interface", 1, forwarding["attachment"]["interface"] in interface_names
-        )
+        for index, attachment in enumerate(eos_l2_forwarding.attachments(forwarding), 1):
+            ref("eos-l2-protocol-interface", index, attachment["interface"] in interface_names)
     events = device.get("event-registration", {})
     for index, _ in enumerate(events.get("eem-policy", []), 1):
         ref("iosxr-eem-external-policy-file", index, False)
@@ -1789,6 +1788,21 @@ def check_references(
     qos_profile = qos.get("profile")
     qos_classes = {row["name"]: row for row in qos.get("qos-class-map", [])}
     qos_policies = {row["name"]: row for row in qos.get("qos-policy-map", [])}
+    services = device.get("ethernet-services", {})
+    evcs = set(services.get("evc", []))
+    for index, service in enumerate(services.get("service-instance", []), start=1):
+        if "evc-name" in service:
+            ref("ethernet-service-evc", index, service["evc-name"] in evcs)
+        for direction in ("input", "output"):
+            if policy_name := service.get("policy-" + direction):
+                policy = qos_policies.get(policy_name)
+                ref(
+                    "ethernet-service-policy-" + direction,
+                    index,
+                    qos_profile == "iosxe"
+                    and policy is not None
+                    and policy["policy-type"] == "class-based",
+                )
     match_position = 0
     for class_map in qos.get("qos-class-map", []):
         for match in class_map.get("qos-match", []):

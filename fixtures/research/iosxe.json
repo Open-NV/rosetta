@@ -3386,5 +3386,131 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-basic-net-0.html",
     "assumption": "Autonomous Catalyst 8000V routing probe input with synthetic addresses and separate IPv4 and IPv6 clients. Verify policy inheritance, OSPF export and each address family independently. The candidate alone establishes no session or routing behavior.",
     "native": "ip prefix-list LAB-IN seq 10 permit 198.51.100.0/24\nroute-map LAB-IN permit 10\n match ip address prefix-list LAB-IN\n!\nrouter ospf 120\n router-id 192.0.2.120\n!\nrouter bgp 64512\n bgp router-id 192.0.2.1\n bgp log-neighbor-changes\n bgp bestpath med missing-as-worst\n template peer-session LAB-EBGP\n  remote-as 64513\n exit-peer-session\n template peer-policy LAB-IN\n  route-map LAB-IN in\n exit-peer-policy\n neighbor 192.0.2.3 inherit peer-session LAB-EBGP\n neighbor 192.0.2.2 remote-as 64512\n neighbor 2001:db8:100::2 remote-as 64512\n address-family ipv4 unicast\n  neighbor 192.0.2.2 activate\n  neighbor 192.0.2.2 route-reflector-client\n  neighbor 192.0.2.2 maximum-prefix 100 80 warning-only\n  neighbor 192.0.2.3 activate\n  neighbor 192.0.2.3 inherit peer-policy LAB-IN\n  bgp additional-paths select best 2\n  redistribute ospf 120 route-map LAB-IN\n exit-address-family\n address-family ipv6 unicast\n  neighbor 2001:db8:100::2 activate\n  neighbor 2001:db8:100::2 route-reflector-client\n  neighbor 2001:db8:100::2 maximum-prefix 200 85 restart 9\n  neighbor 2001:db8:100::2 send-community both\n  bgp additional-paths select best 3\n exit-address-family\n"
+  },
+  {
+    "id": "iosxe-evc-global-registry",
+    "feature": "ethernet-evc",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr903/software/guide/ce/17x/b-ce-xe-17-1-asr900/m_evc_900.html",
+    "assumption": "Two independent global EVC declarations. The ASR 900 guide describes individual named service contexts. Verify naming limits and uniqueness on the target.",
+    "native": "ethernet evc EXTRANET-A\n!\nethernet evc EXTRANET-B\n"
+  },
+  {
+    "id": "iosxe-evc-named-ingress",
+    "feature": "ethernet-evc",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-evc.html",
+    "assumption": "Declare the EVC missing from the original ASR example. Inspect the implied burst and actions on the target. The two-word bridge command is normalized to the hyphenated form.",
+    "native": "ethernet evc evc1\n!\nclass-map match-any WAN-VOICE\n match cos 2\n!\npolicy-map WAN-INGRESS\n class WAN-VOICE\n  police 3000\n!\ninterface GigabitEthernet0/0/1\n no ip address\n no shutdown\n service instance 333 ethernet evc1\n  encapsulation dot1q 10\n  rewrite ingress tag translate 1-to-1 dot1q 300 symmetric\n  bridge domain 1\n  service-policy input WAN-INGRESS\n"
+  },
+  {
+    "id": "iosxe-evc-named-egress",
+    "feature": "ethernet-evc",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-evc.html",
+    "assumption": "An output shaper is attached to the service, with no port-level policy. Check hardware scheduling, actual rate and egress tag restoration.",
+    "native": "policy-map WAN-OUT\n class class-default\n  shape average 10000000\n!\nethernet evc evc1\n!\ninterface GigabitEthernet0/0/1\n no ip address\n no shutdown\n service instance 333 ethernet evc1\n  encapsulation dot1q 10\n  rewrite ingress tag translate 1-to-1 dot1q 300 symmetric\n  bridge-domain 1\n  service-policy output WAN-OUT\n"
+  },
+  {
+    "id": "iosxe-evc-explicit-policer",
+    "feature": "ethernet-evc",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-evc.html",
+    "assumption": "Explicit byte burst and transmit and drop actions must stay distinct from the bare rate. Validate rate granularity and counters before carrying traffic.",
+    "native": "ethernet evc evc1\n!\nclass-map match-any WAN-VOICE\n match cos 2\n!\npolicy-map WAN-INGRESS\n class WAN-VOICE\n  police 8000000 64000 conform-action transmit exceed-action drop\n!\ninterface GigabitEthernet0/0/1\n no ip address\n no shutdown\n service instance 333 ethernet evc1\n  encapsulation dot1q 10\n  rewrite ingress tag translate 1-to-1 dot1q 300 symmetric\n  bridge-domain 1\n  service-policy input WAN-INGRESS\n"
+  },
+  {
+    "id": "iosxe-evc-two-directions",
+    "feature": "ethernet-evc",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-evc.html",
+    "assumption": "Two independent policies on a single EFP. Verify CoS classification before and after rewrite and check input policing separately from output shaping.",
+    "native": "policy-map WAN-OUT\n class class-default\n  shape average 10000000\n!\nethernet evc evc1\n!\nclass-map match-any WAN-VOICE\n match cos 2\n!\npolicy-map WAN-INGRESS\n class WAN-VOICE\n  police 3000\n!\ninterface GigabitEthernet0/0/1\n no ip address\n no shutdown\n service instance 333 ethernet evc1\n  encapsulation dot1q 10\n  rewrite ingress tag translate 1-to-1 dot1q 300 symmetric\n  bridge-domain 1\n  service-policy input WAN-INGRESS\n  service-policy output WAN-OUT\n"
+  },
+  {
+    "id": "iosxe-evc-two-handoffs",
+    "feature": "ethernet-evc",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-evc.html",
+    "assumption": "The same service instance number on two ports belongs to separate EFPs. Test tag translation in each direction and isolation from other bridge domains.",
+    "native": "policy-map WAN-OUT\n class class-default\n  shape average 10000000\n!\nethernet evc evc1\n!\nclass-map match-any WAN-VOICE\n match cos 2\n!\npolicy-map WAN-INGRESS\n class WAN-VOICE\n  police 3000\n!\ninterface GigabitEthernet0/0/1\n no ip address\n no shutdown\n service instance 333 ethernet evc1\n  encapsulation dot1q 10\n  rewrite ingress tag translate 1-to-1 dot1q 300 symmetric\n  bridge-domain 1\n  service-policy input WAN-INGRESS\n  service-policy output WAN-OUT\n!\ninterface GigabitEthernet0/0/2\n no ip address\n no shutdown\n service instance 333 ethernet evc1\n  encapsulation dot1q 300\n  bridge-domain 1\n  service-policy output WAN-OUT\n"
+  },
+  {
+    "id": "iosxe-evc-two-services",
+    "feature": "ethernet-evc",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-evc.html",
+    "assumption": "Two independently classified services share one Ethernet port. Verify which policy each tag hits. Do not assume arbitrary VLAN overlap is supported.",
+    "native": "policy-map WAN-OUT\n class class-default\n  shape average 10000000\n!\nethernet evc evc2\n!\nethernet evc evc1\n!\nclass-map match-any WAN-VOICE\n match cos 2\n!\npolicy-map WAN-INGRESS\n class WAN-VOICE\n  police 3000\n!\ninterface GigabitEthernet0/0/1\n no ip address\n no shutdown\n service instance 333 ethernet evc1\n  encapsulation dot1q 10\n  rewrite ingress tag translate 1-to-1 dot1q 300 symmetric\n  bridge-domain 1\n  service-policy input WAN-INGRESS\n  service-policy output WAN-OUT\n !\n service instance 334 ethernet evc2\n  encapsulation dot1q 20\n  rewrite ingress tag translate 1-to-1 dot1q 400 symmetric\n  bridge-domain 2\n  service-policy output WAN-OUT\n"
+  },
+  {
+    "id": "iosxe-evc-egress-unnamed",
+    "feature": "ethernet-evc",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-evc.html",
+    "assumption": "No explicit global EVC association. Verify whether the target accepts the local service instance and output policy under this encapsulation.",
+    "native": "policy-map WAN-OUT\n class class-default\n  shape average 10000000\n!\ninterface GigabitEthernet0/0/3\n no ip address\n service instance 80 ethernet\n  encapsulation dot1q 80\n  bridge-domain 80\n  service-policy output WAN-OUT\n"
+  },
+  {
+    "id": "iosxe-evc-ingress-unnamed",
+    "feature": "ethernet-evc",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-evc.html",
+    "assumption": "Explicit input policy under an unnamed service. Inspect VLAN and CoS mapping and the platform default burst and policing actions.",
+    "native": "class-map match-any WAN-VOICE\n match cos 2\n!\npolicy-map WAN-INGRESS\n class WAN-VOICE\n  police 1000000\n!\ninterface GigabitEthernet0/0/1\n no ip address\n no shutdown\n service instance 333 ethernet\n  encapsulation dot1q 10\n  rewrite ingress tag translate 1-to-1 dot1q 300 symmetric\n  bridge-domain 1\n  service-policy input WAN-INGRESS\n"
+  },
+  {
+    "id": "iosxe-evc-coexisting-tags",
+    "feature": "ethernet-evc",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-evc.html",
+    "assumption": "Distinct provider tags on a shared port keep a one-to-one rewrite separate from a two-tag attachment. Confirm both classifications and bridge domains on the service platform.",
+    "native": "ethernet evc evc1\n!\nclass-map match-any WAN-VOICE\n match cos 2\n!\npolicy-map WAN-INGRESS\n class WAN-VOICE\n  police 3000\n!\ninterface GigabitEthernet0/0/1\n no ip address\n no shutdown\n service instance 333 ethernet evc1\n  encapsulation dot1q 10\n  rewrite ingress tag translate 1-to-1 dot1q 300 symmetric\n  bridge-domain 1\n  service-policy input WAN-INGRESS\n !\n service instance 335 ethernet\n  encapsulation dot1q 100 second-dot1q 101\n  rewrite ingress tag pop 2 symmetric\n  bridge-domain 101\n"
+  },
+  {
+    "id": "iosxe-efp-policer-lab-shorthand",
+    "feature": "ethernet-evc",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-evc.html",
+    "assumption": "First C8000V EVC trial. The Ethernet service and policy attachment were observed but police 3000 was rejected. Preserve the intended action as a negative device example.",
+    "native": "ethernet evc evc1\nclass-map match-any WAN-VOICE\n match cos 2\npolicy-map WAN-INGRESS\n class WAN-VOICE\n  police 3000\ninterface GigabitEthernet1\n no ip address\n service instance 333 ethernet evc1\n  encapsulation dot1q 10\n  rewrite ingress tag translate 1-to-1 dot1q 300 symmetric\n  bridge-domain 1\n  service-policy input WAN-INGRESS\n"
+  },
+  {
+    "id": "iosxe-efp-policer-lab-cir",
+    "feature": "ethernet-evc",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-policing.html",
+    "assumption": "Separate C8000V candidate with an explicit bit rate, byte burst and two nested actions. Compare the retained policy and selector separately from packet behavior.",
+    "native": "ethernet evc evc1\nclass-map match-any WAN-VOICE\n match cos 2\npolicy-map WAN-INGRESS\n class WAN-VOICE\n  police cir 1000000 bc 32000\n   conform-action transmit\n   exceed-action drop\ninterface GigabitEthernet1\n no ip address\n service instance 333 ethernet evc1\n  encapsulation dot1q 10\n  rewrite ingress tag translate 1-to-1 dot1q 300 symmetric\n  bridge-domain 1\n  service-policy input WAN-INGRESS\n"
+  },
+  {
+    "id": "iosxe-efp-policer-inline-cir",
+    "feature": "ethernet-evc",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-policing.html",
+    "assumption": "Represent the same two actions inline. This tests the parser and does not imply that the device accepts inline and nested spellings interchangeably.",
+    "native": "ethernet evc evc1\nclass-map match-any WAN-VOICE\n match cos 2\npolicy-map WAN-INGRESS\n class WAN-VOICE\n  police cir 1000000 bc 32000 conform-action transmit exceed-action drop\ninterface GigabitEthernet1\n no ip address\n service instance 333 ethernet evc1\n  encapsulation dot1q 10\n  rewrite ingress tag translate 1-to-1 dot1q 300 symmetric\n  bridge-domain 1\n  service-policy input WAN-INGRESS\n"
+  },
+  {
+    "id": "iosxe-efp-policer-inline-positional",
+    "feature": "ethernet-evc",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-policing.html",
+    "assumption": "Use the canonical positional rendering of the explicit policer. Confirm that the target accepts this spelling and check rate quantization.",
+    "native": "ethernet evc evc1\nclass-map match-any WAN-VOICE\n match cos 2\npolicy-map WAN-INGRESS\n class WAN-VOICE\n  police 1000000 32000 conform-action transmit exceed-action drop\ninterface GigabitEthernet1\n no ip address\n service instance 333 ethernet evc1\n  encapsulation dot1q 10\n  rewrite ingress tag translate 1-to-1 dot1q 300 symmetric\n  bridge-domain 1\n  service-policy input WAN-INGRESS\n"
+  },
+  {
+    "id": "iosxe-efp-policer-rate-no-burst",
+    "feature": "ethernet-evc",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-policing.html",
+    "assumption": "Keep the actions explicit but leave the burst to the platform. No implicit byte count can be inferred from the rate.",
+    "native": "ethernet evc evc1\nclass-map match-any WAN-VOICE\n match cos 2\npolicy-map WAN-INGRESS\n class WAN-VOICE\n  police cir 1000000\n   conform-action transmit\n   exceed-action drop\ninterface GigabitEthernet1\n no ip address\n service instance 333 ethernet evc1\n  encapsulation dot1q 10\n  rewrite ingress tag translate 1-to-1 dot1q 300 symmetric\n  bridge-domain 1\n  service-policy input WAN-INGRESS\n"
+  },
+  {
+    "id": "iosxe-efp-policer-cos-zero",
+    "feature": "ethernet-evc",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-policing.html",
+    "assumption": "Select CoS zero and double the burst. Verify that untagged traffic does not enter the class unexpectedly.",
+    "native": "ethernet evc evc1\nclass-map match-any WAN-VOICE\n match cos 0\npolicy-map WAN-INGRESS\n class WAN-VOICE\n  police cir 1000000 bc 64000\n   conform-action transmit\n   exceed-action drop\ninterface GigabitEthernet1\n no ip address\n service instance 333 ethernet evc1\n  encapsulation dot1q 10\n  rewrite ingress tag translate 1-to-1 dot1q 300 symmetric\n  bridge-domain 1\n  service-policy input WAN-INGRESS\n"
+  },
+  {
+    "id": "iosxe-efp-policer-cos-seven",
+    "feature": "ethernet-evc",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-policing.html",
+    "assumption": "Vary internal space before CoS seven at a second rate. Check classification and control traffic treatment before deployment.",
+    "native": "ethernet evc evc1\nclass-map match-any WAN-VOICE\n match cos  7\npolicy-map WAN-INGRESS\n class WAN-VOICE\n  police cir 2000000 bc 32000\n   conform-action transmit\n   exceed-action drop\ninterface GigabitEthernet1\n no ip address\n service instance 333 ethernet evc1\n  encapsulation dot1q 10\n  rewrite ingress tag translate 1-to-1 dot1q 300 symmetric\n  bridge-domain 1\n  service-policy input WAN-INGRESS\n"
+  },
+  {
+    "id": "iosxe-efp-policer-policy-output",
+    "feature": "ethernet-evc",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-policing.html",
+    "assumption": "Use an output attachment with the same class and a new policy name. Direction, hardware resources and egress policing need separate confirmation.",
+    "native": "ethernet evc evc1\nclass-map match-any WAN-VOICE\n match cos 2\npolicy-map LAB-OUT\n class WAN-VOICE\n  police cir 1000000 bc 32000\n   conform-action transmit\n   exceed-action drop\ninterface GigabitEthernet1\n no ip address\n service instance 333 ethernet evc1\n  encapsulation dot1q 10\n  rewrite ingress tag translate 1-to-1 dot1q 300 symmetric\n  bridge-domain 1\n  service-policy output LAB-OUT\n"
   }
 ]

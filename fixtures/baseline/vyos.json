@@ -15149,6 +15149,341 @@
       }
     }
   },
+  "vyos-rip-policy-transition-permit-24": {
+    "native_sha256": "d6805cc866d42076334aed6f4b7e3d6ad92151d2805a94a968756d47ca3d7b15",
+    "statements": 19,
+    "syntax_sha256": "eafaba3f68078e29fc842ec6490aac779685d3b4117c3f2cec084746b18e7d93",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.13/30"
+                ],
+                "name": "eth2"
+              },
+              "name": "eth2"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "vyos",
+          "rip-process": [
+            {
+              "family": "ipv4",
+              "garbage-collection": 60,
+              "id": "default",
+              "redistribute-static-map": "RIP-STATIC-24",
+              "rip-interface": [
+                {
+                  "name": "eth0",
+                  "receive-version": "2",
+                  "send-version": "2"
+                }
+              ],
+              "rip-network": [
+                {
+                  "address": "192.0.2.0/30"
+                }
+              ],
+              "syntax": "set",
+              "timeout": 90,
+              "update": 5,
+              "vrf": "default"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "192.0.2.14",
+              "prefix": "203.0.113.0/24"
+            },
+            {
+              "next-hop": "192.0.2.14",
+              "prefix": "198.51.100.128/25"
+            }
+          ]
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "RIP-STATIC-24",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "203.0.113.0/24",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "family": "ipv4",
+              "name": "RIP-DENY",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "198.51.100.128/25",
+                  "sequence": 20
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "RIP-STATIC-24",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "RIP-STATIC-24",
+                  "sequence": 10
+                },
+                {
+                  "action": "deny",
+                  "match-ipv4-prefix-list": "RIP-DENY",
+                  "sequence": 20
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-rip-policy-transition-permit-25": {
+    "native_sha256": "e0d7243a8726f065611aea0581923abd520db4ee5df5cee1b1e52faf31fb8932",
+    "statements": 19,
+    "syntax_sha256": "ed112ad595c6086ff10ce6c737d70d2db2495a7f38e512fc27ae2f7341855c26",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.13/30"
+                ],
+                "name": "eth2"
+              },
+              "name": "eth2"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "vyos",
+          "rip-process": [
+            {
+              "family": "ipv4",
+              "garbage-collection": 60,
+              "id": "default",
+              "redistribute-static-map": "RIP-STATIC-25",
+              "rip-interface": [
+                {
+                  "name": "eth0",
+                  "receive-version": "2",
+                  "send-version": "2"
+                }
+              ],
+              "rip-network": [
+                {
+                  "address": "192.0.2.0/30"
+                }
+              ],
+              "syntax": "set",
+              "timeout": 90,
+              "update": 5,
+              "vrf": "default"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "192.0.2.14",
+              "prefix": "198.51.100.128/25"
+            },
+            {
+              "next-hop": "192.0.2.14",
+              "prefix": "203.0.113.0/24"
+            }
+          ]
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "RIP-STATIC-25",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "198.51.100.128/25",
+                  "sequence": 20
+                }
+              ]
+            },
+            {
+              "family": "ipv4",
+              "name": "RIP-DENY",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "203.0.113.0/24",
+                  "sequence": 10
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "RIP-STATIC-25",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "RIP-STATIC-25",
+                  "sequence": 20
+                },
+                {
+                  "action": "deny",
+                  "match-ipv4-prefix-list": "RIP-DENY",
+                  "sequence": 30
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-rip-policy-transition-withdrawn": {
+    "native_sha256": "29ceaeabab1c47c97ce137437ecffaac816e15f3cef80471e94d1f6d923fa99f",
+    "statements": 18,
+    "syntax_sha256": "606fda757db1d387c81d1807cc9dc718ee5710a58856b52ef319c7c197bd0f07",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.13/30"
+                ],
+                "name": "eth2"
+              },
+              "name": "eth2"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "vyos",
+          "rip-process": [
+            {
+              "family": "ipv4",
+              "garbage-collection": 60,
+              "id": "default",
+              "redistribute-static-map": "RIP-STATIC-25",
+              "rip-interface": [
+                {
+                  "name": "eth0",
+                  "receive-version": "2",
+                  "send-version": "2"
+                }
+              ],
+              "rip-network": [
+                {
+                  "address": "192.0.2.0/30"
+                }
+              ],
+              "syntax": "set",
+              "timeout": 90,
+              "update": 5,
+              "vrf": "default"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "192.0.2.14",
+              "prefix": "203.0.113.0/24"
+            }
+          ]
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "RIP-STATIC-25",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "198.51.100.128/25",
+                  "sequence": 20
+                }
+              ]
+            },
+            {
+              "family": "ipv4",
+              "name": "RIP-DENY",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "203.0.113.0/24",
+                  "sequence": 10
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "RIP-STATIC-25",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "RIP-STATIC-25",
+                  "sequence": 20
+                },
+                {
+                  "action": "deny",
+                  "match-ipv4-prefix-list": "RIP-DENY",
+                  "sequence": 30
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
   "vyos-rip-static-redistribution-rfc5737-24": {
     "native_sha256": "dc927b5838e6ca57b57ee75fd522784d0b90e0e3febc32c0c67881c884214069",
     "statements": 11,

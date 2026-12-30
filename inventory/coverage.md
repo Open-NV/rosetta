@@ -7,13 +7,13 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
 | ios | [244](../fixtures/typed/ios.json) | [386](../fixtures/research/ios.json) | 374 | 0 | 148 |
-| iosxe | [276](../fixtures/typed/iosxe.json) | [484](../fixtures/research/iosxe.json) | 460 | 0 | 163 |
+| iosxe | [276](../fixtures/typed/iosxe.json) | [502](../fixtures/research/iosxe.json) | 479 | 0 | 164 |
 | iosxe_sdwan | [271](../fixtures/typed/iosxe_sdwan.json) | [232](../fixtures/research/iosxe_sdwan.json) | 221 | 0 | 95 |
 | nxos | [236](../fixtures/typed/nxos.json) | [415](../fixtures/research/nxos.json) | 388 | 0 | 146 |
 | iosxr | [185](../fixtures/typed/iosxr.json) | [510](../fixtures/research/iosxr.json) | 435 | 52 | 140 |
-| eos | [213](../fixtures/typed/eos.json) | [471](../fixtures/research/eos.json) | 450 | 0 | 158 |
+| eos | [213](../fixtures/typed/eos.json) | [484](../fixtures/research/eos.json) | 463 | 0 | 159 |
 | sonic | [135](../fixtures/typed/sonic.json) | [519](../fixtures/research/sonic.json) | 516 | 0 | 181 |
-| vyos | [249](../fixtures/typed/vyos.json) | [541](../fixtures/research/vyos.json) | 530 | 0 | 174 |
+| vyos | [249](../fixtures/typed/vyos.json) | [544](../fixtures/research/vyos.json) | 533 | 0 | 174 |
 
 ## ios
 
@@ -635,7 +635,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-otv-overlay-isis-timers | otv | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/lan-wan/lan-wan/m_wan-otv-confg.html) |
 | iosxe-otv-overlay-vlan-service-instance | otv | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/lan-wan/lan-wan/m_wan-otv-confg.html) |
 | iosxe-ethernet-wan-qinq-routed-handoff | ethernet-wan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/lan-wan/lan-wan/m_lsw-conf-rout-vlan.html) |
-| iosxe-ethernet-wan-evc-qos | ethernet-wan | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-evc.html) |
+| iosxe-ethernet-wan-evc-qos | ethernet-wan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-evc.html) |
 | iosxe-rip-ethernet-extranet | rip-and-ripng | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_pi/command/reference/iri_book/iri_pi1.html) |
 | iosxe-ipoe-dhcp-isg-subscriber | bng-and-service-policies | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/application-services/b-application-services/m_isg-acess-ip-sess-0.html) |
 | iosxe-remote-access-flexvpn-ipv6-ethernet | remote-access | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-flex-serv-0.html) |
@@ -894,6 +894,24 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-bgp-ospf-export-unfiltered | redistribution | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iri-ip-prot-indep-0.html) |
 | iosxe-bgp-two-ospf-export-maps | redistribution | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iri-ip-prot-indep-0.html) |
 | iosxe-bgp-dual-stack-session-policy | templates | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-basic-net-0.html) |
+| iosxe-evc-global-registry | ethernet-evc | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr903/software/guide/ce/17x/b-ce-xe-17-1-asr900/m_evc_900.html) |
+| iosxe-evc-named-ingress | ethernet-evc | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-evc.html) |
+| iosxe-evc-named-egress | ethernet-evc | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-evc.html) |
+| iosxe-evc-explicit-policer | ethernet-evc | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-evc.html) |
+| iosxe-evc-two-directions | ethernet-evc | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-evc.html) |
+| iosxe-evc-two-handoffs | ethernet-evc | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-evc.html) |
+| iosxe-evc-two-services | ethernet-evc | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-evc.html) |
+| iosxe-evc-egress-unnamed | ethernet-evc | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-evc.html) |
+| iosxe-evc-ingress-unnamed | ethernet-evc | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-evc.html) |
+| iosxe-evc-coexisting-tags | ethernet-evc | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-evc.html) |
+| iosxe-efp-policer-lab-shorthand | ethernet-evc | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-evc.html) |
+| iosxe-efp-policer-lab-cir | ethernet-evc | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-policing.html) |
+| iosxe-efp-policer-inline-cir | ethernet-evc | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-policing.html) |
+| iosxe-efp-policer-inline-positional | ethernet-evc | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-policing.html) |
+| iosxe-efp-policer-rate-no-burst | ethernet-evc | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-policing.html) |
+| iosxe-efp-policer-cos-zero | ethernet-evc | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-policing.html) |
+| iosxe-efp-policer-cos-seven | ethernet-evc | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-policing.html) |
+| iosxe-efp-policer-policy-output | ethernet-evc | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-policing.html) |
 
 ## iosxe_sdwan
 
@@ -2542,6 +2560,19 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-rip-network-selected-ethernet-link | rip-interface-activation | Typed | [Source](https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip) |
 | eos-rip-static-redistribution-rfc5737-24 | policy-controlled-static-redistribution | Typed | [Source](https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip) |
 | eos-rip-static-redistribution-rfc5737-25 | policy-controlled-static-redistribution | Typed | [Source](https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip) |
+| eos-rip-policy-transition-shutdown | policy-controlled-static-redistribution | Typed | [Source](https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip) |
+| eos-rip-policy-transition-active | policy-controlled-static-redistribution | Typed | [Source](https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip) |
+| eos-rip-policy-transition-withdrawn | policy-controlled-static-redistribution | Typed | [Source](https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip) |
+| eos-macsec-frame-transit-tagged-port | macsec-frame-transit | Typed | [Source](https://www.arista.com/en/um-eos/eos-layer-2-protocol-forwarding) |
+| eos-macsec-frame-transit-tagged-subinterface | macsec-frame-transit | Typed | [Source](https://www.arista.com/en/um-eos/eos-layer-2-protocol-forwarding) |
+| eos-macsec-frame-transit-untagged-port | macsec-frame-transit | Typed | [Source](https://www.arista.com/en/um-eos/eos-layer-2-protocol-forwarding) |
+| eos-macsec-frame-transit-untagged-subinterface | macsec-frame-transit | Typed | [Source](https://www.arista.com/en/um-eos/eos-layer-2-protocol-forwarding) |
+| eos-macsec-frame-transit-both-port | macsec-frame-transit | Typed | [Source](https://www.arista.com/en/um-eos/eos-layer-2-protocol-forwarding) |
+| eos-macsec-frame-transit-both-subinterface | macsec-frame-transit | Typed | [Source](https://www.arista.com/en/um-eos/eos-layer-2-protocol-forwarding) |
+| eos-macsec-frame-transit-multiple-protocols | macsec-frame-transit | Typed | [Source](https://www.arista.com/en/um-eos/eos-layer-2-protocol-forwarding) |
+| eos-macsec-frame-transit-shared-profile | macsec-frame-transit | Typed | [Source](https://www.arista.com/en/um-eos/eos-layer-2-protocol-forwarding) |
+| eos-macsec-frame-transit-separate-profiles | macsec-frame-transit | Typed | [Source](https://www.arista.com/en/um-eos/eos-layer-2-protocol-forwarding) |
+| eos-macsec-frame-transit-vlan-pair | macsec-frame-transit | Typed | [Source](https://www.arista.com/en/um-eos/eos-layer-2-protocol-forwarding) |
 
 ## sonic
 
@@ -3612,3 +3643,6 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-rip-direct-interface-activation | rip-interface-activation | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/rip.html) |
 | vyos-rip-static-redistribution-rfc5737-24 | policy-controlled-static-redistribution | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/rip.html) |
 | vyos-rip-static-redistribution-rfc5737-25 | policy-controlled-static-redistribution | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/rip.html) |
+| vyos-rip-policy-transition-permit-24 | policy-controlled-static-redistribution | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/rip.html) |
+| vyos-rip-policy-transition-permit-25 | policy-controlled-static-redistribution | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/rip.html) |
+| vyos-rip-policy-transition-withdrawn | policy-controlled-static-redistribution | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/rip.html) |

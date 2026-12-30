@@ -3295,5 +3295,96 @@
     "source": "https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip",
     "native": "ip prefix-list RIP-STATIC-25 seq 20 permit 198.51.100.128/25\nroute-map RIP-STATIC-25 permit 20\n match ip address prefix-list RIP-STATIC-25\nip route 198.51.100.128/25 192.0.2.18\ninterface Ethernet2\n no switchport\n ip address 192.0.2.17/30\n shutdown\nrouter rip\n network 192.0.2.16/30\n redistribute static route-map RIP-STATIC-25\n",
     "assumption": "The route map permits only 198.51.100.128/25. Check that a different prefix stays out of RIP. The Ethernet interface is administratively down, so the next hop may be unreachable. Export requires explicit review."
+  },
+  {
+    "id": "eos-rip-policy-transition-shutdown",
+    "feature": "policy-controlled-static-redistribution",
+    "source": "https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip",
+    "assumption": "The RIPv2 process starts explicitly shut down. Both permitted discard routes and a third excluded route are configured. IP routing is an independent prerequisite for the lab.",
+    "native": "ip prefix-list RIP-EXPORT-24 seq 10 permit 203.0.113.0/24\nip prefix-list RIP-EXPORT-25 seq 10 permit 198.51.100.128/25\nroute-map RIP-EXPORT permit 10\n match ip address prefix-list RIP-EXPORT-24\nroute-map RIP-EXPORT permit 20\n match ip address prefix-list RIP-EXPORT-25\nip route 203.0.113.0/24 Null0\nip route 198.51.100.128/25 Null0\nip route 198.18.5.0/24 Null0\ninterface Ethernet1\n no switchport\n ip address 192.0.2.101/30\n no shutdown\nrouter rip\n network 192.0.2.100/30\n timers 10 45 65\n redistribute static route-map RIP-EXPORT\n shutdown\n"
+  },
+  {
+    "id": "eos-rip-policy-transition-active",
+    "feature": "policy-controlled-static-redistribution",
+    "source": "https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip",
+    "assumption": "The same Ethernet port and two exact prefix permits are retained while the process is enabled. A third installed static route controls for accidental broad export.",
+    "native": "ip prefix-list RIP-EXPORT-24 seq 10 permit 203.0.113.0/24\nip prefix-list RIP-EXPORT-25 seq 10 permit 198.51.100.128/25\nroute-map RIP-EXPORT permit 10\n match ip address prefix-list RIP-EXPORT-24\nroute-map RIP-EXPORT permit 20\n match ip address prefix-list RIP-EXPORT-25\nip route 203.0.113.0/24 Null0\nip route 198.51.100.128/25 Null0\nip route 198.18.5.0/24 Null0\ninterface Ethernet1\n no switchport\n ip address 192.0.2.101/30\n no shutdown\nrouter rip\n network 192.0.2.100/30\n timers 10 45 65\n redistribute static route-map RIP-EXPORT\n no shutdown\n"
+  },
+  {
+    "id": "eos-rip-policy-transition-withdrawn",
+    "feature": "policy-controlled-static-redistribution",
+    "source": "https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip",
+    "assumption": "Remove the two permitted routes and retain the excluded static route. This models the intended state after withdrawal. It does not encode a received poison.",
+    "native": "ip prefix-list RIP-EXPORT-24 seq 10 permit 203.0.113.0/24\nip prefix-list RIP-EXPORT-25 seq 10 permit 198.51.100.128/25\nroute-map RIP-EXPORT permit 10\n match ip address prefix-list RIP-EXPORT-24\nroute-map RIP-EXPORT permit 20\n match ip address prefix-list RIP-EXPORT-25\nip route 198.18.5.0/24 Null0\ninterface Ethernet1\n no switchport\n ip address 192.0.2.101/30\n no shutdown\nrouter rip\n network 192.0.2.100/30\n timers 10 45 65\n redistribute static route-map RIP-EXPORT\n no shutdown\n"
+  },
+  {
+    "id": "eos-macsec-frame-transit-tagged-port",
+    "feature": "macsec-frame-transit",
+    "source": "https://www.arista.com/en/um-eos/eos-layer-2-protocol-forwarding",
+    "assumption": "Use the documented MACsec selector on a synthetic Ethernet port. Assume global l2-protocol context. Verify TCAM and both tagged and untagged packet paths on the target. No endpoint encryption claim.",
+    "native": "l2-protocol\n   forwarding profile LAB-EDGE\n      macsec tagged forward\ninterface Ethernet4/1\n   l2-protocol forwarding profile LAB-EDGE\n"
+  },
+  {
+    "id": "eos-macsec-frame-transit-tagged-subinterface",
+    "feature": "macsec-frame-transit",
+    "source": "https://www.arista.com/en/um-eos/eos-layer-2-protocol-forwarding",
+    "assumption": "Use the documented MACsec selector on a synthetic Ethernet subinterface. Assume global l2-protocol context. Verify TCAM and both tagged and untagged packet paths on the target. No endpoint encryption claim.",
+    "native": "l2-protocol\n   forwarding profile LAB-EDGE\n      macsec tagged forward\ninterface Ethernet2/1.202\n   l2-protocol forwarding profile LAB-EDGE\n"
+  },
+  {
+    "id": "eos-macsec-frame-transit-untagged-port",
+    "feature": "macsec-frame-transit",
+    "source": "https://www.arista.com/en/um-eos/eos-layer-2-protocol-forwarding",
+    "assumption": "Apply the documented untagged option to MACsec by analogy with PAUSE. Assume global l2-protocol context. Verify TCAM and both tagged and untagged packet paths on the target. No endpoint encryption claim.",
+    "native": "l2-protocol\n   forwarding profile LAB-EDGE\n      macsec untagged forward\ninterface Ethernet4/1\n   l2-protocol forwarding profile LAB-EDGE\n"
+  },
+  {
+    "id": "eos-macsec-frame-transit-untagged-subinterface",
+    "feature": "macsec-frame-transit",
+    "source": "https://www.arista.com/en/um-eos/eos-layer-2-protocol-forwarding",
+    "assumption": "Apply the documented untagged option to MACsec by analogy with PAUSE. Assume global l2-protocol context. Verify TCAM and both tagged and untagged packet paths on the target. No endpoint encryption claim.",
+    "native": "l2-protocol\n   forwarding profile LAB-EDGE\n      macsec untagged forward\ninterface Ethernet2/1.202\n   l2-protocol forwarding profile LAB-EDGE\n"
+  },
+  {
+    "id": "eos-macsec-frame-transit-both-port",
+    "feature": "macsec-frame-transit",
+    "source": "https://www.arista.com/en/um-eos/eos-layer-2-protocol-forwarding",
+    "assumption": "Infer an unqualified MACsec rule from the documented IS-IS rule and its two-column readback. Assume global l2-protocol context. Verify TCAM and both tagged and untagged packet paths on the target. No endpoint encryption claim.",
+    "native": "l2-protocol\n   forwarding profile LAB-EDGE\n      macsec forward\ninterface Ethernet4/1\n   l2-protocol forwarding profile LAB-EDGE\n"
+  },
+  {
+    "id": "eos-macsec-frame-transit-both-subinterface",
+    "feature": "macsec-frame-transit",
+    "source": "https://www.arista.com/en/um-eos/eos-layer-2-protocol-forwarding",
+    "assumption": "Infer an unqualified MACsec rule from the documented IS-IS rule and its two-column readback. Assume global l2-protocol context. Verify TCAM and both tagged and untagged packet paths on the target. No endpoint encryption claim.",
+    "native": "l2-protocol\n   forwarding profile LAB-EDGE\n      macsec forward\ninterface Ethernet2/1.202\n   l2-protocol forwarding profile LAB-EDGE\n"
+  },
+  {
+    "id": "eos-macsec-frame-transit-multiple-protocols",
+    "feature": "macsec-frame-transit",
+    "source": "https://www.arista.com/en/um-eos/eos-layer-2-protocol-forwarding",
+    "assumption": "Recreate the documented selector combination on another port. Check the IS-IS snoop action in the TCAM profile. Assume global l2-protocol context. Verify TCAM and both tagged and untagged packet paths on the target. No endpoint encryption claim.",
+    "native": "l2-protocol\n   forwarding profile LAB-MIX\n      isis forward\n      macsec tagged forward\n      pause untagged forward\ninterface Ethernet3/1\n   l2-protocol forwarding profile LAB-MIX\n"
+  },
+  {
+    "id": "eos-macsec-frame-transit-shared-profile",
+    "feature": "macsec-frame-transit",
+    "source": "https://www.arista.com/en/um-eos/eos-layer-2-protocol-forwarding",
+    "assumption": "Apply the selector pattern to LLDP and check that both Ethernet ports have separate bindings. Assume global l2-protocol context. Verify TCAM and both tagged and untagged packet paths on the target. No endpoint encryption claim.",
+    "native": "l2-protocol\n   forwarding profile LAB-ACCESS\n      macsec tagged forward\n      lldp untagged forward\ninterface Ethernet3/1\n   l2-protocol forwarding profile LAB-ACCESS\ninterface Ethernet3/2\n   l2-protocol forwarding profile LAB-ACCESS\n"
+  },
+  {
+    "id": "eos-macsec-frame-transit-separate-profiles",
+    "feature": "macsec-frame-transit",
+    "source": "https://www.arista.com/en/um-eos/eos-layer-2-protocol-forwarding",
+    "assumption": "Infer companion selectors for LACP and STP. Verify two profiles with one shared across a subinterface and front-panel port. Check FAP and core constraints. Assume global l2-protocol context. Verify TCAM and both tagged and untagged packet paths on the target. No endpoint encryption claim.",
+    "native": "l2-protocol\n   forwarding profile LAB-A\n      macsec tagged forward\n      lacp forward\n   forwarding profile LAB-B\n      macsec untagged forward\n      stp tagged forward\ninterface Ethernet2/1.201\n   l2-protocol forwarding profile LAB-A\ninterface Ethernet2/1.202\n   l2-protocol forwarding profile LAB-B\ninterface Ethernet1/2\n   l2-protocol forwarding profile LAB-A\n"
+  },
+  {
+    "id": "eos-macsec-frame-transit-vlan-pair",
+    "feature": "macsec-frame-transit",
+    "source": "https://www.arista.com/en/um-eos/eos-layer-2-protocol-forwarding",
+    "assumption": "Keep adjacent Ethernet subinterfaces independent. Confirm support for the untagged selector and the active PBR and TCAM combination. Assume global l2-protocol context. Verify TCAM and both tagged and untagged packet paths on the target. No endpoint encryption claim.",
+    "native": "l2-protocol\n   forwarding profile LAB-ODD\n      macsec tagged forward\n   forwarding profile LAB-EVEN\n      macsec untagged forward\ninterface Ethernet1/2.101\n   l2-protocol forwarding profile LAB-ODD\ninterface Ethernet1/2.102\n   l2-protocol forwarding profile LAB-EVEN\n"
   }
 ]

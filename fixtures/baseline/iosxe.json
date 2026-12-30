@@ -5535,6 +5535,640 @@
       }
     }
   },
+  "iosxe-efp-policer-cos-seven": {
+    "native_sha256": "052a78a2d9a6265acac4b35c378086c3cec564c293ad3eb63d279658c1c5d0ee",
+    "statements": 15,
+    "syntax_sha256": "842d2596217d1b21649423a401d9191dae11d2bb86b8744d410003174a27ed57",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-services": {
+          "evc": [
+            "evc1"
+          ],
+          "no-ipv4-interface": [
+            "GigabitEthernet1"
+          ],
+          "profile": "iosxe",
+          "service-instance": [
+            {
+              "bridge-domain": 1,
+              "evc-name": "evc1",
+              "id": 333,
+              "interface": "GigabitEthernet1",
+              "outer-vlan": 10,
+              "policy-input": "WAN-INGRESS",
+              "rewrite": "translate-1-to-1-symmetric",
+              "rewrite-outer-vlan": 300
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        },
+        "qos": {
+          "profile": "iosxe",
+          "qos-class-map": [
+            {
+              "map-type": "standard",
+              "match-mode": "match-any",
+              "name": "WAN-VOICE",
+              "qos-match": [
+                {
+                  "kind": "cos",
+                  "value": "7"
+                }
+              ]
+            }
+          ],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "WAN-INGRESS",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "WAN-VOICE",
+                  "qos-action": [
+                    {
+                      "burst": 32000,
+                      "burst-unit": "bytes",
+                      "conform": "transmit",
+                      "exceed": "drop",
+                      "kind": "police",
+                      "rate": "2000000",
+                      "unit": "bps"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "iosxe-efp-policer-cos-zero": {
+    "native_sha256": "76d1f7e21db0aaf4aee1dd383ec4e01cdaa2db7b460f6c34e6885c925c61d28f",
+    "statements": 15,
+    "syntax_sha256": "e83533644125770fb9c2cc2af7baa33b52260252a7ea6fa9868bb9394f4e7caf",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-services": {
+          "evc": [
+            "evc1"
+          ],
+          "no-ipv4-interface": [
+            "GigabitEthernet1"
+          ],
+          "profile": "iosxe",
+          "service-instance": [
+            {
+              "bridge-domain": 1,
+              "evc-name": "evc1",
+              "id": 333,
+              "interface": "GigabitEthernet1",
+              "outer-vlan": 10,
+              "policy-input": "WAN-INGRESS",
+              "rewrite": "translate-1-to-1-symmetric",
+              "rewrite-outer-vlan": 300
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        },
+        "qos": {
+          "profile": "iosxe",
+          "qos-class-map": [
+            {
+              "map-type": "standard",
+              "match-mode": "match-any",
+              "name": "WAN-VOICE",
+              "qos-match": [
+                {
+                  "kind": "cos",
+                  "value": "0"
+                }
+              ]
+            }
+          ],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "WAN-INGRESS",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "WAN-VOICE",
+                  "qos-action": [
+                    {
+                      "burst": 64000,
+                      "burst-unit": "bytes",
+                      "conform": "transmit",
+                      "exceed": "drop",
+                      "kind": "police",
+                      "rate": "1000000",
+                      "unit": "bps"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "iosxe-efp-policer-inline-cir": {
+    "native_sha256": "76374f87076b03dde068a958e64c7e2192e08d9ca2570a459787dbab01355a85",
+    "statements": 13,
+    "syntax_sha256": "bf89e8dbb9477cc5cab6855246e750cd333a4ae2886ad1a4e16d459a980779ed",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-services": {
+          "evc": [
+            "evc1"
+          ],
+          "no-ipv4-interface": [
+            "GigabitEthernet1"
+          ],
+          "profile": "iosxe",
+          "service-instance": [
+            {
+              "bridge-domain": 1,
+              "evc-name": "evc1",
+              "id": 333,
+              "interface": "GigabitEthernet1",
+              "outer-vlan": 10,
+              "policy-input": "WAN-INGRESS",
+              "rewrite": "translate-1-to-1-symmetric",
+              "rewrite-outer-vlan": 300
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        },
+        "qos": {
+          "profile": "iosxe",
+          "qos-class-map": [
+            {
+              "map-type": "standard",
+              "match-mode": "match-any",
+              "name": "WAN-VOICE",
+              "qos-match": [
+                {
+                  "kind": "cos",
+                  "value": "2"
+                }
+              ]
+            }
+          ],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "WAN-INGRESS",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "WAN-VOICE",
+                  "qos-action": [
+                    {
+                      "burst": 32000,
+                      "burst-unit": "bytes",
+                      "conform": "transmit",
+                      "exceed": "drop",
+                      "kind": "police",
+                      "rate": "1000000",
+                      "unit": "bps"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "iosxe-efp-policer-inline-positional": {
+    "native_sha256": "db21606e350769c85ed3e637362a997e893da8b6e9013053983175b509dc9e01",
+    "statements": 13,
+    "syntax_sha256": "56a1af235c4a62f0b1d6a8ae864d07dfe4650485870b4ca13a6edeabdf7cf9fd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-services": {
+          "evc": [
+            "evc1"
+          ],
+          "no-ipv4-interface": [
+            "GigabitEthernet1"
+          ],
+          "profile": "iosxe",
+          "service-instance": [
+            {
+              "bridge-domain": 1,
+              "evc-name": "evc1",
+              "id": 333,
+              "interface": "GigabitEthernet1",
+              "outer-vlan": 10,
+              "policy-input": "WAN-INGRESS",
+              "rewrite": "translate-1-to-1-symmetric",
+              "rewrite-outer-vlan": 300
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        },
+        "qos": {
+          "profile": "iosxe",
+          "qos-class-map": [
+            {
+              "map-type": "standard",
+              "match-mode": "match-any",
+              "name": "WAN-VOICE",
+              "qos-match": [
+                {
+                  "kind": "cos",
+                  "value": "2"
+                }
+              ]
+            }
+          ],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "WAN-INGRESS",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "WAN-VOICE",
+                  "qos-action": [
+                    {
+                      "burst": 32000,
+                      "burst-unit": "bytes",
+                      "conform": "transmit",
+                      "exceed": "drop",
+                      "kind": "police",
+                      "rate": "1000000",
+                      "unit": "bps"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "iosxe-efp-policer-lab-cir": {
+    "native_sha256": "d8fdaac11f542d156b6a04aba2b8c9f635e0033fcd1075370269bc4dd8d5236c",
+    "statements": 15,
+    "syntax_sha256": "a85b45c475969b627ac9757fbac85e2713a293523fef529635448ecd52138627",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-services": {
+          "evc": [
+            "evc1"
+          ],
+          "no-ipv4-interface": [
+            "GigabitEthernet1"
+          ],
+          "profile": "iosxe",
+          "service-instance": [
+            {
+              "bridge-domain": 1,
+              "evc-name": "evc1",
+              "id": 333,
+              "interface": "GigabitEthernet1",
+              "outer-vlan": 10,
+              "policy-input": "WAN-INGRESS",
+              "rewrite": "translate-1-to-1-symmetric",
+              "rewrite-outer-vlan": 300
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        },
+        "qos": {
+          "profile": "iosxe",
+          "qos-class-map": [
+            {
+              "map-type": "standard",
+              "match-mode": "match-any",
+              "name": "WAN-VOICE",
+              "qos-match": [
+                {
+                  "kind": "cos",
+                  "value": "2"
+                }
+              ]
+            }
+          ],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "WAN-INGRESS",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "WAN-VOICE",
+                  "qos-action": [
+                    {
+                      "burst": 32000,
+                      "burst-unit": "bytes",
+                      "conform": "transmit",
+                      "exceed": "drop",
+                      "kind": "police",
+                      "rate": "1000000",
+                      "unit": "bps"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "iosxe-efp-policer-lab-shorthand": {
+    "native_sha256": "423867935348eeebe164c6397c11fe2777a0da71c18e9c72ba639cda70b6d748",
+    "statements": 13,
+    "syntax_sha256": "b8c73b2989c3f636932138cab8c315dc4a2eb8d618714c49330634957ad3c6e3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-services": {
+          "evc": [
+            "evc1"
+          ],
+          "no-ipv4-interface": [
+            "GigabitEthernet1"
+          ],
+          "profile": "iosxe",
+          "service-instance": [
+            {
+              "bridge-domain": 1,
+              "evc-name": "evc1",
+              "id": 333,
+              "interface": "GigabitEthernet1",
+              "outer-vlan": 10,
+              "policy-input": "WAN-INGRESS",
+              "rewrite": "translate-1-to-1-symmetric",
+              "rewrite-outer-vlan": 300
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        },
+        "qos": {
+          "profile": "iosxe",
+          "qos-class-map": [
+            {
+              "map-type": "standard",
+              "match-mode": "match-any",
+              "name": "WAN-VOICE",
+              "qos-match": [
+                {
+                  "kind": "cos",
+                  "value": "2"
+                }
+              ]
+            }
+          ],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "WAN-INGRESS",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "WAN-VOICE",
+                  "qos-action": [
+                    {
+                      "kind": "police",
+                      "rate": "3000",
+                      "unit": "bps"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "iosxe-efp-policer-policy-output": {
+    "native_sha256": "98707f7a77547e1681d3d2fb16e586131e8216222f449762c2366b1a7b8dc83e",
+    "statements": 15,
+    "syntax_sha256": "5f68f47231b4655c09f41fad86cc3877ee1428af33bd7f3b12d5d2681f4ea0d3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-services": {
+          "evc": [
+            "evc1"
+          ],
+          "no-ipv4-interface": [
+            "GigabitEthernet1"
+          ],
+          "profile": "iosxe",
+          "service-instance": [
+            {
+              "bridge-domain": 1,
+              "evc-name": "evc1",
+              "id": 333,
+              "interface": "GigabitEthernet1",
+              "outer-vlan": 10,
+              "policy-output": "LAB-OUT",
+              "rewrite": "translate-1-to-1-symmetric",
+              "rewrite-outer-vlan": 300
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        },
+        "qos": {
+          "profile": "iosxe",
+          "qos-class-map": [
+            {
+              "map-type": "standard",
+              "match-mode": "match-any",
+              "name": "WAN-VOICE",
+              "qos-match": [
+                {
+                  "kind": "cos",
+                  "value": "2"
+                }
+              ]
+            }
+          ],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-OUT",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "WAN-VOICE",
+                  "qos-action": [
+                    {
+                      "burst": 32000,
+                      "burst-unit": "bytes",
+                      "conform": "transmit",
+                      "exceed": "drop",
+                      "kind": "police",
+                      "rate": "1000000",
+                      "unit": "bps"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "iosxe-efp-policer-rate-no-burst": {
+    "native_sha256": "839a1945199ca18a51bd17a056bd76ca768bb5ded7df13301904f57fd9e5311c",
+    "statements": 15,
+    "syntax_sha256": "a91e350de38e6e4073f5f704a435d642557a705607dfd90a003530317453a784",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-services": {
+          "evc": [
+            "evc1"
+          ],
+          "no-ipv4-interface": [
+            "GigabitEthernet1"
+          ],
+          "profile": "iosxe",
+          "service-instance": [
+            {
+              "bridge-domain": 1,
+              "evc-name": "evc1",
+              "id": 333,
+              "interface": "GigabitEthernet1",
+              "outer-vlan": 10,
+              "policy-input": "WAN-INGRESS",
+              "rewrite": "translate-1-to-1-symmetric",
+              "rewrite-outer-vlan": 300
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        },
+        "qos": {
+          "profile": "iosxe",
+          "qos-class-map": [
+            {
+              "map-type": "standard",
+              "match-mode": "match-any",
+              "name": "WAN-VOICE",
+              "qos-match": [
+                {
+                  "kind": "cos",
+                  "value": "2"
+                }
+              ]
+            }
+          ],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "WAN-INGRESS",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "WAN-VOICE",
+                  "qos-action": [
+                    {
+                      "conform": "transmit",
+                      "exceed": "drop",
+                      "kind": "police",
+                      "rate": "1000000",
+                      "unit": "bps"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
   "iosxe-efp-symmetric-102": {
     "native_sha256": "4b48bd304017fda1755d873c095060e09e0a79dc72917a357105ea11570821b5",
     "statements": 5,
@@ -5861,7 +6495,75 @@
     "native_sha256": "18c1aade55250370b89782ede8289b678e61b11586089c1e19f9fbc8267ce7ec",
     "statements": 13,
     "syntax_sha256": "80c97327a6c830896e4e04078616dab1630d08d0a881229d8c37075cfffefa3b",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-services": {
+          "no-ipv4-interface": [
+            "GigabitEthernet0/0/1"
+          ],
+          "profile": "iosxe",
+          "service-instance": [
+            {
+              "bridge-domain": 1,
+              "evc-name": "evc1",
+              "id": 333,
+              "interface": "GigabitEthernet0/0/1",
+              "outer-vlan": 10,
+              "policy-input": "WAN-INGRESS",
+              "rewrite": "translate-1-to-1-symmetric",
+              "rewrite-outer-vlan": 300
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "name": "GigabitEthernet0/0/1"
+              },
+              "name": "GigabitEthernet0/0/1"
+            }
+          ]
+        },
+        "qos": {
+          "profile": "iosxe",
+          "qos-class-map": [
+            {
+              "map-type": "standard",
+              "match-mode": "match-any",
+              "name": "WAN-VOICE",
+              "qos-match": [
+                {
+                  "kind": "cos",
+                  "value": "2"
+                }
+              ]
+            }
+          ],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "WAN-INGRESS",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "WAN-VOICE",
+                  "qos-action": [
+                    {
+                      "kind": "police",
+                      "rate": "3000",
+                      "unit": "bps"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
   },
   "iosxe-ethernet-wan-qinq-routed-handoff": {
     "native_sha256": "d49ec48df57ea1db731cedf765761f72823122bd86f5e3c32c68d37d58ceeca1",
@@ -5894,6 +6596,771 @@
               "name": "GigabitEthernet1/0/0.101"
             }
           ]
+        }
+      }
+    }
+  },
+  "iosxe-evc-coexisting-tags": {
+    "native_sha256": "3ac1f0e6b148eac9bc8b60388fe425b933eaf4119f18926aa3c7b0f3c9bd9b60",
+    "statements": 18,
+    "syntax_sha256": "190aae4247065258b1c2a5a5c7787ae481a8d45ddcd7edd187c72523629793b6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-services": {
+          "evc": [
+            "evc1"
+          ],
+          "no-ipv4-interface": [
+            "GigabitEthernet0/0/1"
+          ],
+          "profile": "iosxe",
+          "service-instance": [
+            {
+              "bridge-domain": 1,
+              "evc-name": "evc1",
+              "id": 333,
+              "interface": "GigabitEthernet0/0/1",
+              "outer-vlan": 10,
+              "policy-input": "WAN-INGRESS",
+              "rewrite": "translate-1-to-1-symmetric",
+              "rewrite-outer-vlan": 300
+            },
+            {
+              "bridge-domain": 101,
+              "id": 335,
+              "inner-vlan": 101,
+              "interface": "GigabitEthernet0/0/1",
+              "outer-vlan": 100,
+              "rewrite": "pop-2-symmetric"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "name": "GigabitEthernet0/0/1"
+              },
+              "name": "GigabitEthernet0/0/1"
+            }
+          ]
+        },
+        "qos": {
+          "profile": "iosxe",
+          "qos-class-map": [
+            {
+              "map-type": "standard",
+              "match-mode": "match-any",
+              "name": "WAN-VOICE",
+              "qos-match": [
+                {
+                  "kind": "cos",
+                  "value": "2"
+                }
+              ]
+            }
+          ],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "WAN-INGRESS",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "WAN-VOICE",
+                  "qos-action": [
+                    {
+                      "kind": "police",
+                      "rate": "3000",
+                      "unit": "bps"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "iosxe-evc-egress-unnamed": {
+    "native_sha256": "bfc04c0c15d3370853e7463593eb11781dfca39436d89575a0b9ce5aabcbfd7a",
+    "statements": 9,
+    "syntax_sha256": "d8fdcb40b83f46c694710953a57a6ba0aaa56a826900f0f420572f19b289e19e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-services": {
+          "no-ipv4-interface": [
+            "GigabitEthernet0/0/3"
+          ],
+          "profile": "iosxe",
+          "service-instance": [
+            {
+              "bridge-domain": 80,
+              "id": 80,
+              "interface": "GigabitEthernet0/0/3",
+              "outer-vlan": 80,
+              "policy-output": "WAN-OUT"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/0/3"
+              },
+              "name": "GigabitEthernet0/0/3"
+            }
+          ]
+        },
+        "qos": {
+          "profile": "iosxe",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "WAN-OUT",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "class-default",
+                  "qos-action": [
+                    {
+                      "kind": "shape-average",
+                      "rate": "10000000",
+                      "unit": "bps"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "iosxe-evc-explicit-policer": {
+    "native_sha256": "7cd49ce26c12216d7d93b268f60a455e39ad83f8132b06d3666be4bb175f9fa4",
+    "statements": 14,
+    "syntax_sha256": "2ee690f9215da9824ab2699e05e74edafe4eebaf85cb575d1fdaf87b708ec4d4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-services": {
+          "evc": [
+            "evc1"
+          ],
+          "no-ipv4-interface": [
+            "GigabitEthernet0/0/1"
+          ],
+          "profile": "iosxe",
+          "service-instance": [
+            {
+              "bridge-domain": 1,
+              "evc-name": "evc1",
+              "id": 333,
+              "interface": "GigabitEthernet0/0/1",
+              "outer-vlan": 10,
+              "policy-input": "WAN-INGRESS",
+              "rewrite": "translate-1-to-1-symmetric",
+              "rewrite-outer-vlan": 300
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "name": "GigabitEthernet0/0/1"
+              },
+              "name": "GigabitEthernet0/0/1"
+            }
+          ]
+        },
+        "qos": {
+          "profile": "iosxe",
+          "qos-class-map": [
+            {
+              "map-type": "standard",
+              "match-mode": "match-any",
+              "name": "WAN-VOICE",
+              "qos-match": [
+                {
+                  "kind": "cos",
+                  "value": "2"
+                }
+              ]
+            }
+          ],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "WAN-INGRESS",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "WAN-VOICE",
+                  "qos-action": [
+                    {
+                      "burst": 64000,
+                      "burst-unit": "bytes",
+                      "conform": "transmit",
+                      "exceed": "drop",
+                      "kind": "police",
+                      "rate": "8000000",
+                      "unit": "bps"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "iosxe-evc-global-registry": {
+    "native_sha256": "569e8be22713dc1b353c2c0dfad43171d48b463d876319f8c1b7a47c2006ffe8",
+    "statements": 2,
+    "syntax_sha256": "6304690775e1a3db53eed433f6b6b65339801b277986078d141ebc54e4c4ceaa",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-services": {
+          "evc": [
+            "EXTRANET-A",
+            "EXTRANET-B"
+          ],
+          "profile": "iosxe",
+          "service-instance": []
+        }
+      }
+    }
+  },
+  "iosxe-evc-ingress-unnamed": {
+    "native_sha256": "c4d2a3817ec162fa5cfd34efb34504f0c710d73dae87555363a6fdce4ec2a4dd",
+    "statements": 13,
+    "syntax_sha256": "faf93121c4bff2260656cd5d08d0c05e136773219578fa57ad726e04760b537f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-services": {
+          "no-ipv4-interface": [
+            "GigabitEthernet0/0/1"
+          ],
+          "profile": "iosxe",
+          "service-instance": [
+            {
+              "bridge-domain": 1,
+              "id": 333,
+              "interface": "GigabitEthernet0/0/1",
+              "outer-vlan": 10,
+              "policy-input": "WAN-INGRESS",
+              "rewrite": "translate-1-to-1-symmetric",
+              "rewrite-outer-vlan": 300
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "name": "GigabitEthernet0/0/1"
+              },
+              "name": "GigabitEthernet0/0/1"
+            }
+          ]
+        },
+        "qos": {
+          "profile": "iosxe",
+          "qos-class-map": [
+            {
+              "map-type": "standard",
+              "match-mode": "match-any",
+              "name": "WAN-VOICE",
+              "qos-match": [
+                {
+                  "kind": "cos",
+                  "value": "2"
+                }
+              ]
+            }
+          ],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "WAN-INGRESS",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "WAN-VOICE",
+                  "qos-action": [
+                    {
+                      "kind": "police",
+                      "rate": "1000000",
+                      "unit": "bps"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "iosxe-evc-named-egress": {
+    "native_sha256": "f0d730c6ecd79a7783e2ecdca68f6fb2685b9277c1edae1dd4f1bc077749033b",
+    "statements": 12,
+    "syntax_sha256": "5d06cc89dc2d35153817864a68846e87ab29ca97dabae2b3a93ee545cf1b9d6d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-services": {
+          "evc": [
+            "evc1"
+          ],
+          "no-ipv4-interface": [
+            "GigabitEthernet0/0/1"
+          ],
+          "profile": "iosxe",
+          "service-instance": [
+            {
+              "bridge-domain": 1,
+              "evc-name": "evc1",
+              "id": 333,
+              "interface": "GigabitEthernet0/0/1",
+              "outer-vlan": 10,
+              "policy-output": "WAN-OUT",
+              "rewrite": "translate-1-to-1-symmetric",
+              "rewrite-outer-vlan": 300
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "name": "GigabitEthernet0/0/1"
+              },
+              "name": "GigabitEthernet0/0/1"
+            }
+          ]
+        },
+        "qos": {
+          "profile": "iosxe",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "WAN-OUT",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "class-default",
+                  "qos-action": [
+                    {
+                      "kind": "shape-average",
+                      "rate": "10000000",
+                      "unit": "bps"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "iosxe-evc-named-ingress": {
+    "native_sha256": "883ca8af5484e8d1f7781091d061b4ceb6fef0d0aaf682ea66877796f79b5d4c",
+    "statements": 14,
+    "syntax_sha256": "ff032c4bb20e639c2cd3419fdeed162f98b5eb4b23e6e7cd9e85eac81bdc2a01",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-services": {
+          "evc": [
+            "evc1"
+          ],
+          "no-ipv4-interface": [
+            "GigabitEthernet0/0/1"
+          ],
+          "profile": "iosxe",
+          "service-instance": [
+            {
+              "bridge-domain": 1,
+              "evc-name": "evc1",
+              "id": 333,
+              "interface": "GigabitEthernet0/0/1",
+              "outer-vlan": 10,
+              "policy-input": "WAN-INGRESS",
+              "rewrite": "translate-1-to-1-symmetric",
+              "rewrite-outer-vlan": 300
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "name": "GigabitEthernet0/0/1"
+              },
+              "name": "GigabitEthernet0/0/1"
+            }
+          ]
+        },
+        "qos": {
+          "profile": "iosxe",
+          "qos-class-map": [
+            {
+              "map-type": "standard",
+              "match-mode": "match-any",
+              "name": "WAN-VOICE",
+              "qos-match": [
+                {
+                  "kind": "cos",
+                  "value": "2"
+                }
+              ]
+            }
+          ],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "WAN-INGRESS",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "WAN-VOICE",
+                  "qos-action": [
+                    {
+                      "kind": "police",
+                      "rate": "3000",
+                      "unit": "bps"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "iosxe-evc-two-directions": {
+    "native_sha256": "005209f4fc0838ace3327a4f7543050a6596137d9125f3da1eec37176fc591ae",
+    "statements": 18,
+    "syntax_sha256": "9eb48b1a0c1ffdb13637b2abcd70a2d89ff8433ee5d52c1cb69242ade0cffa80",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-services": {
+          "evc": [
+            "evc1"
+          ],
+          "no-ipv4-interface": [
+            "GigabitEthernet0/0/1"
+          ],
+          "profile": "iosxe",
+          "service-instance": [
+            {
+              "bridge-domain": 1,
+              "evc-name": "evc1",
+              "id": 333,
+              "interface": "GigabitEthernet0/0/1",
+              "outer-vlan": 10,
+              "policy-input": "WAN-INGRESS",
+              "policy-output": "WAN-OUT",
+              "rewrite": "translate-1-to-1-symmetric",
+              "rewrite-outer-vlan": 300
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "name": "GigabitEthernet0/0/1"
+              },
+              "name": "GigabitEthernet0/0/1"
+            }
+          ]
+        },
+        "qos": {
+          "profile": "iosxe",
+          "qos-class-map": [
+            {
+              "map-type": "standard",
+              "match-mode": "match-any",
+              "name": "WAN-VOICE",
+              "qos-match": [
+                {
+                  "kind": "cos",
+                  "value": "2"
+                }
+              ]
+            }
+          ],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "WAN-OUT",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "class-default",
+                  "qos-action": [
+                    {
+                      "kind": "shape-average",
+                      "rate": "10000000",
+                      "unit": "bps"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "WAN-INGRESS",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "WAN-VOICE",
+                  "qos-action": [
+                    {
+                      "kind": "police",
+                      "rate": "3000",
+                      "unit": "bps"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "iosxe-evc-two-handoffs": {
+    "native_sha256": "12036f3b563415dc7137dc8aa91a5e560fb4a04a2a558399de52b7f7138e4fba",
+    "statements": 25,
+    "syntax_sha256": "17662c22824b4a83084a23a3a470154b58cf878ab26394c8808443219cc9c520",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-services": {
+          "evc": [
+            "evc1"
+          ],
+          "no-ipv4-interface": [
+            "GigabitEthernet0/0/1",
+            "GigabitEthernet0/0/2"
+          ],
+          "profile": "iosxe",
+          "service-instance": [
+            {
+              "bridge-domain": 1,
+              "evc-name": "evc1",
+              "id": 333,
+              "interface": "GigabitEthernet0/0/1",
+              "outer-vlan": 10,
+              "policy-input": "WAN-INGRESS",
+              "policy-output": "WAN-OUT",
+              "rewrite": "translate-1-to-1-symmetric",
+              "rewrite-outer-vlan": 300
+            },
+            {
+              "bridge-domain": 1,
+              "evc-name": "evc1",
+              "id": 333,
+              "interface": "GigabitEthernet0/0/2",
+              "outer-vlan": 300,
+              "policy-output": "WAN-OUT"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "name": "GigabitEthernet0/0/1"
+              },
+              "name": "GigabitEthernet0/0/1"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "name": "GigabitEthernet0/0/2"
+              },
+              "name": "GigabitEthernet0/0/2"
+            }
+          ]
+        },
+        "qos": {
+          "profile": "iosxe",
+          "qos-class-map": [
+            {
+              "map-type": "standard",
+              "match-mode": "match-any",
+              "name": "WAN-VOICE",
+              "qos-match": [
+                {
+                  "kind": "cos",
+                  "value": "2"
+                }
+              ]
+            }
+          ],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "WAN-OUT",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "class-default",
+                  "qos-action": [
+                    {
+                      "kind": "shape-average",
+                      "rate": "10000000",
+                      "unit": "bps"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "WAN-INGRESS",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "WAN-VOICE",
+                  "qos-action": [
+                    {
+                      "kind": "police",
+                      "rate": "3000",
+                      "unit": "bps"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "iosxe-evc-two-services": {
+    "native_sha256": "37500f9a30314bd8516cf78c5ce628e4c3d6f7450611f07cfb046a41fa172c6b",
+    "statements": 24,
+    "syntax_sha256": "07aca989fe0dee4c1251022d847744715d7084616f3de3417ed9b4b96501c27d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-services": {
+          "evc": [
+            "evc1",
+            "evc2"
+          ],
+          "no-ipv4-interface": [
+            "GigabitEthernet0/0/1"
+          ],
+          "profile": "iosxe",
+          "service-instance": [
+            {
+              "bridge-domain": 1,
+              "evc-name": "evc1",
+              "id": 333,
+              "interface": "GigabitEthernet0/0/1",
+              "outer-vlan": 10,
+              "policy-input": "WAN-INGRESS",
+              "policy-output": "WAN-OUT",
+              "rewrite": "translate-1-to-1-symmetric",
+              "rewrite-outer-vlan": 300
+            },
+            {
+              "bridge-domain": 2,
+              "evc-name": "evc2",
+              "id": 334,
+              "interface": "GigabitEthernet0/0/1",
+              "outer-vlan": 20,
+              "policy-output": "WAN-OUT",
+              "rewrite": "translate-1-to-1-symmetric",
+              "rewrite-outer-vlan": 400
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "name": "GigabitEthernet0/0/1"
+              },
+              "name": "GigabitEthernet0/0/1"
+            }
+          ]
+        },
+        "qos": {
+          "profile": "iosxe",
+          "qos-class-map": [
+            {
+              "map-type": "standard",
+              "match-mode": "match-any",
+              "name": "WAN-VOICE",
+              "qos-match": [
+                {
+                  "kind": "cos",
+                  "value": "2"
+                }
+              ]
+            }
+          ],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "WAN-OUT",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "class-default",
+                  "qos-action": [
+                    {
+                      "kind": "shape-average",
+                      "rate": "10000000",
+                      "unit": "bps"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "WAN-INGRESS",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "WAN-VOICE",
+                  "qos-action": [
+                    {
+                      "kind": "police",
+                      "rate": "3000",
+                      "unit": "bps"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
         }
       }
     }
