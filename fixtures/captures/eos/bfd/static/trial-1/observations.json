@@ -1,0 +1,53 @@
+{
+  "worker_sha256": "6b3f0736b7169e4042d568ac672e4d8fa876281f58aef63a1eeac6571b1ad24e",
+  "accepted": [
+    "interface Ethernet2",
+    "no switchport",
+    "ip address 192.0.2.2/29",
+    "bfd interval 500 min-rx 500 multiplier 5",
+    "bfd static neighbor 192.0.2.1",
+    "no shutdown",
+    "exit",
+    "interface Ethernet3",
+    "no switchport",
+    "ip address 203.0.113.1/24",
+    "no shutdown",
+    "exit",
+    "ip routing",
+    "ip route 198.18.5.0/24 192.0.2.1",
+    "ip route 198.51.100.0/24 192.0.2.1",
+    "ip route 198.51.100.0/24 192.0.2.3 200"
+  ],
+  "started": [],
+  "states": {},
+  "complete": false,
+  "initial": {
+    "config": {
+      "lines": [
+        "interface Ethernet2",
+        "   no switchport",
+        "   ip address 192.0.2.2/29",
+        "   bfd interval 500 min-rx 500 multiplier 5",
+        "   bfd static neighbor 192.0.2.1",
+        "interface Ethernet3",
+        "   no switchport",
+        "   ip address 203.0.113.1/24",
+        "ip routing",
+        "ip route 198.18.5.0/24 192.0.2.1",
+        "ip route 198.51.100.0/24 192.0.2.1",
+        "ip route 198.51.100.0/24 192.0.2.3 200"
+      ],
+      "unexpected": 0
+    },
+    "neighbors": [
+      "down"
+    ],
+    "rib": {
+      "connected": true,
+      "static": {
+        "198.18.5.0/24": [],
+        "198.51.100.0/24": []
+      }
+    }
+  }
+}

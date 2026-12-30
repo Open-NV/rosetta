@@ -24,7 +24,8 @@ class BFDState(IntEnum):
     UP = 3
 
 
-@dataclass(frozen=True, slots=True)
+# The isolated cEOS interpreter predates dataclass slots.
+@dataclass(frozen=True)
 class ControlPacket:
     """The fixed 24-byte, unauthenticated BFD Control packet."""
 
