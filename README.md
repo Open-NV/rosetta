@@ -15,22 +15,97 @@ python3 -m venv .venv
 .venv/bin/python -m pip install .
 ```
 
-### Check an Arista EOS configuration
+### 1. Raw configuration → OpenConfig JSON
 
-```sh
-.venv/bin/rosetta audit eos examples/leaf.cfg
+Start with [two Arista EOS commands](examples/eos-system.cfg).
+
+```text
+hostname leaf-01
+ip domain-name lab.example
 ```
 
-Rosetta recognizes all three sections in [leaf.cfg](examples/leaf.cfg). Look for `"accepted_stanzas": 3` in the report.
-
-### Translate a Cisco IOS XE interface to IOS XR
-
 ```sh
-.venv/bin/rosetta parse iosxe examples/iosxe-loopback.cfg > loopback.json
-.venv/bin/rosetta translate iosxr loopback.json
+.venv/bin/rosetta parse eos examples/eos-system.cfg --openconfig > system.json
+cat system.json
 ```
 
-The first command reads the [IOS XE example](examples/iosxe-loopback.cfg) and saves the settings to `loopback.json`. The second prints the IOS XR configuration.
+```json
+{
+  "openconfig-system:system": {
+    "config": {
+      "hostname": "leaf-01",
+      "domain-name": "lab.example"
+    }
+  }
+}
+```
+
+### 2. OpenConfig JSON → raw configuration
+
+Use the `system.json` from step 1 to recreate the EOS commands.
+
+```sh
+.venv/bin/rosetta translate eos system.json --openconfig
+```
+
+```text
+hostname leaf-01
+ip domain-name lab.example
+```
+
+### 3. Cisco IOS XE → OpenConfig JSON → Cisco IOS XR
+
+**Before · [IOS XE](examples/iosxe-loopback.cfg)**
+
+```text
+interface Loopback10
+ description Lab router ID
+ ip address 192.0.2.10 255.255.255.255
+!
+```
+
+```sh
+.venv/bin/rosetta parse iosxe examples/iosxe-loopback.cfg --openconfig > loopback.json
+cat loopback.json
+```
+
+**OpenConfig JSON · identical before and after translation**
+
+```json
+{
+  "openconfig-interfaces:interfaces": {
+    "interface": [{
+      "name": "Loopback10",
+      "config": {
+        "name": "Loopback10",
+        "type": "iana-if-type:softwareLoopback",
+        "description": "Lab router ID"
+      },
+      "subinterfaces": {
+        "subinterface": [{
+          "index": 0,
+          "config": { "index": 0 },
+          "openconfig-if-ip:ipv4": {
+            "addresses": {
+              "address": [{
+                "ip": "192.0.2.10",
+                "config": { "ip": "192.0.2.10", "prefix-length": 32 }
+              }]
+            }
+          }
+        }]
+      }
+    }]
+  }
+}
+```
+
+```sh
+.venv/bin/rosetta translate iosxr loopback.json --openconfig > iosxr.cfg
+cat iosxr.cfg
+```
+
+**After · IOS XR**
 
 ```text
 interface Loopback10
@@ -38,6 +113,21 @@ interface Loopback10
  ipv4 address 192.0.2.10 255.255.255.255
 !
 ```
+
+IOS XR uses `ipv4 address` where IOS XE uses `ip address`. To check that the settings stayed the same, parse the result and compare the JSON. A match produces no output.
+
+```sh
+.venv/bin/rosetta parse iosxr iosxr.cfg --openconfig > iosxr.json
+diff -u loopback.json iosxr.json
+```
+
+The [OpenConfig option](docs/openconfig.md) covers selected system and interface settings. Omit `--openconfig` on both commands to use Rosetta’s broader network model.
+
+## Help test Rosetta on real networks
+
+We’ve developed and tested most feature areas in virtual labs. Real networks have combinations of hardware, software versions and configuration styles we haven’t seen.
+
+**Try Rosetta offline on a copy of a production configuration.** If a setting is missing, changes meaning or works differently on your hardware, [contribute a sanitized example](CONTRIBUTING.md#share-a-production-example). Include the OS version, device model and expected result. Never publish a full production configuration or secrets.
 
 ## Supported operating systems
 

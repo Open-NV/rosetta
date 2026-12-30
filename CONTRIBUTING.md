@@ -2,6 +2,17 @@
 
 NTC's original contribution notes are preserved in [CONTRIBUTING.rst](CONTRIBUTING.rst) for historical context. For this fork use the Python environment in the [README](README.md). Run `make check` and `python -m build` before proposing a change.
 
+## Share a production example
+
+Use a local copy of a configuration that you’re authorized to review. Test it offline. For example, run `.venv/bin/rosetta audit eos local-copy.cfg` from the repository root for Arista EOS. Substitute the [Rosetta name](README.md#supported-operating-systems) for your OS. Keep the original file and report outside the repository.
+
+1. Reduce the example to the few lines that demonstrate the behavior. Keep the command order and indentation. Include related definitions only when needed.
+2. Replace identifiers and addresses consistently. Use example names, documentation addresses such as `192.0.2.10` and `2001:db8::10`, and invented descriptions. Remove credentials, hashes, keys, certificates, tokens, serial numbers, customer names and other private details from input, output, logs and file names.
+3. Run the sanitized example locally to check that it still demonstrates the behavior. Review every file you intend to share and confirm you have permission to publish it.
+4. Open a pull request with the minimal example and the expected result. Include the OS and release, device family, whether the input came from hardware or a virtual lab, what Rosetta produced and how you checked the result. Examples that work are useful too.
+
+A short example is enough to start a review. Maintainers can help turn it into an automated regression test. Keep device images, raw console transcripts and complete production files private.
+
 ## Evidence workflow
 
 1. Add the family and per-platform lab tiers in [features.psv](inventory/features.psv). Unknown is a valid entry. Include the exact release, applicable role and source link in the corresponding platform notes. Keep autonomous XE and cEdge tests separate.

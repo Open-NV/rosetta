@@ -29,6 +29,7 @@ from .macsec_pair import SUPPORTED_PROFILES as MACSEC_PROFILES
 from .macsec_pair import check_macsec_pair
 from .manager import audit_preview
 from .native import decode_json
+from .openconfig import from_openconfig, to_openconfig
 from .operation_audit import KINDS, MAX_INPUT, PROFILES, audit_operation
 from .peer_check import check_pair
 from .sdwan_pair import check_sdwan_pair
@@ -89,6 +90,11 @@ def main():
         if name in {"parse", "translate", "inspect", "audit", "check-device"}:
             cmd.add_argument("platform", choices=PLATFORMS)
         cmd.add_argument("input", type=Path)
+        if name in {"parse", "translate", "validate"}:
+            cmd.add_argument(
+                "--openconfig", action="store_true",
+                help="Use OpenConfig JSON for supported system and interface settings",
+            )
         if name in {"parse", "check-device"}:
             cmd.add_argument(
                 "--mirror-platform",
@@ -539,11 +545,19 @@ def main():
             result = [asdict(s) for s in inspect(args.platform, text).statements]
         elif args.action == "parse":
             result = parse(args.platform, text, mirror_platform=args.mirror_platform)
+            if args.openconfig:
+                result = to_openconfig(result)
         elif args.action == "translate":
-            sys.stdout.write(translate(args.platform, decode_json(text)))
+            data = decode_json(text)
+            if args.openconfig:
+                data = from_openconfig(data)
+            sys.stdout.write(translate(args.platform, data))
             return
         elif args.action == "merge":
             result = merge(decode_json(text), decode_json(args.running.read_text(encoding="utf-8")))
+        elif args.action == "validate" and args.openconfig:
+            result = decode_json(text)
+            from_openconfig(result)
         else:
             result = validate(decode_json(text))
         print(json.dumps(result, indent=2, ensure_ascii=False))

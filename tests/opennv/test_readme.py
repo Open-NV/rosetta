@@ -25,12 +25,51 @@ def test_readme_examples_match_output(tmp_path, monkeypatch, capsys):
         main()
         return capsys.readouterr().out
 
-    report = json.loads(run("audit", "eos", "examples/leaf.cfg"))
-    assert report["accepted"] and report["accepted_stanzas"] == report["stanza_count"] == 3
-    assert "examples/iosxe-loopback.cfg > loopback.json" in text
-    (tmp_path / "loopback.json").write_text(run("parse", "iosxe", "examples/iosxe-loopback.cfg"))
-    expected = re.search(r"```text\n(.*?)```", text, re.S)[1]
-    assert run("translate", "iosxr", "loopback.json").strip() == expected.strip()
+    eos_before, eos_after, xe, xr = re.findall(r"```text\n(.*?)```", text, re.S)
+    system, loopback = [json.loads(s) for s in re.findall(r"```json\n(.*?)```", text, re.S)]
+    assert eos_before == (ROOT / "examples/eos-system.cfg").read_text()
+    assert xe == (ROOT / "examples/iosxe-loopback.cfg").read_text()
+    for source, path, name, expected in [
+        ("eos", "examples/eos-system.cfg", "system.json", system),
+        ("iosxe", "examples/iosxe-loopback.cfg", "loopback.json", loopback),
+    ]:
+        assert f"parse {source} {path} --openconfig > {name}" in text
+        actual = run("parse", source, path, "--openconfig")
+        assert json.loads(actual) == expected
+        (tmp_path / name).write_text(actual)
+
+    assert run("translate", "eos", "system.json", "--openconfig") == eos_before == eos_after
+    translated = run("translate", "iosxr", "loopback.json", "--openconfig")
+    assert translated == xr
+    (tmp_path / "iosxr.cfg").write_text(translated)
+    observed = run("parse", "iosxr", "iosxr.cfg", "--openconfig")
+    assert observed == (tmp_path / "loopback.json").read_text()
+    assert "diff -u loopback.json iosxr.json" in text
+
+
+def test_openconfig_flag_validates_without_changing_default_model(tmp_path, monkeypatch, capsys):
+    from opennv_rosetta import ROOT as DEVICE
+
+    source = str(ROOT / "examples/eos-system.cfg")
+
+    def run(*args):
+        monkeypatch.setattr(sys, "argv", ["rosetta", *args])
+        main()
+        return json.loads(capsys.readouterr().out)
+
+    assert DEVICE in run("parse", "eos", source)
+    raw = run("parse", "eos", source, "--openconfig")
+    path = tmp_path / "system.json"
+    path.write_text(json.dumps(raw))
+    assert run("validate", str(path), "--openconfig") == raw
+    for args in [
+        ("validate", str(path)),
+        ("translate", "eos", str(path)),
+        ("parse", "eos", str(ROOT / "examples/leaf.cfg"), "--openconfig"),
+    ]:
+        with pytest.raises(SystemExit) as exit_status:
+            run(*args)
+        assert exit_status.value.code == 2 and capsys.readouterr().out == ""
 
 
 def test_os_tables_keep_only_supported_examples_and_preserve_prose():
