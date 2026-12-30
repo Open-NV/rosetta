@@ -1,0 +1,13 @@
+unbound|routing||ipv6 unicast-routing
+unbound|deny|ipv6 access-list LAB6|deny udp any host 2001:db8::80 range 5000 5100 sequence 10
+unbound|permit|ipv6 access-list LAB6|permit ipv6 any any sequence 30
+unbound|left|interface GigabitEthernet1|ipv6 address 2001:DB8:1::1/64
+unbound|left-up|interface GigabitEthernet1|no shutdown
+unbound|right|interface GigabitEthernet2|ipv6 address 2001:DB8::1/64
+unbound|right-up|interface GigabitEthernet2|no shutdown
+unbound|source||ipv6 neighbor 2001:DB8:1::10 GigabitEthernet1 0200.0000.0010
+unbound|destination||ipv6 neighbor 2001:DB8::80 GigabitEthernet2 0200.0000.0080
+inbound|attach-left|interface GigabitEthernet1|ipv6 traffic-filter LAB6 in
+outbound|detach-left|interface GigabitEthernet1|no ipv6 traffic-filter LAB6 in
+outbound|attach-right|interface GigabitEthernet2|ipv6 traffic-filter LAB6 out
+restored|detach-right|interface GigabitEthernet2|no ipv6 traffic-filter LAB6 out

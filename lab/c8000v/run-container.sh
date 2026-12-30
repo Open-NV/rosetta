@@ -170,6 +170,16 @@ if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = accounting ]; t
     exit 0
 fi
 
+if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = acl6 ]; then
+    target=/captures/c8000v-acl6.psv
+    test ! -e "$target"
+    echo '0a9b2f239cc28c328af4d0a4483e2de87404a382816c6ffafe60131cbd4e6dc8  /lab/acl6.psv' | sha256sum -c - >/dev/null
+    export ROSETTA_C8000V_SETTLE=1
+    timeout --signal=TERM --kill-after=30s 50m expect -f /lab/run-c8000v.exp "$image" "$target"
+    test -s "$target"
+    exit 0
+fi
+
 if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = probe ]; then
     target=/captures/c8000v-probe.psv
     test ! -e "$target"

@@ -60,7 +60,14 @@ set rip_peer [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C
 set bfd_static [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "bfd-static"}]
 set partner hubport,id=isolated0,hubid=1
 set lan hubport,id=isolated1,hubid=2
-if {$rip_peer || $bfd_static} {
+set acl6 [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "acl6"}]
+set mac0 ""
+set mac1 ""
+if {$acl6} {
+    set mac0 ",mac=52:54:00:12:34:56"
+    set mac1 ",mac=52:54:00:12:34:57"
+}
+if {$rip_peer || $bfd_static || $acl6} {
     set partner socket,id=isolated0,udp=127.0.0.1:21701,localaddr=127.0.0.1:21711
     set lan socket,id=isolated1,udp=127.0.0.1:21702,localaddr=127.0.0.1:21712
 }
@@ -76,9 +83,9 @@ spawn qemu-system-x86_64 \
     -monitor none \
     -no-reboot \
     -netdev $partner \
-    -device virtio-net-pci,netdev=isolated0 \
+    -device virtio-net-pci,netdev=isolated0$mac0 \
     -netdev $lan \
-    -device virtio-net-pci,netdev=isolated1
+    -device virtio-net-pci,netdev=isolated1$mac1
 
 set_stage_timeout "boot" $boot_timeout_seconds "waiting for the privileged IOS XE prompt"
 
@@ -326,12 +333,17 @@ if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) 
     accounting_run
     exit 0
 }
-if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "probe"} {
+if {$acl6 || ([info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "probe")} {
     source [file join [file dirname [info script]] run-c8000v-full-readback.exp]
     source [file join [file dirname [info script]] run-c8000v-eogre.exp]
     source [file join [file dirname [info script]] run-c8000v-handoff.exp]
     source [file join [file dirname [info script]] run-c8000v-probe.exp]
-    probe_run
+    if {$acl6} {
+        source [file join [file dirname [info script]] run-c8000v-acl6.exp]
+        acl6_run
+    } else {
+        probe_run
+    }
     exit 0
 }
 if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "handoff"} {

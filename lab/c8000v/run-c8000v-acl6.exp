@@ -1,0 +1,115 @@
+# Stream full and filtered output separately. Never copy an unknown console line.
+proc acl6_rule {line} {
+    set text [string trimleft $line]
+    regsub -all { +} $text " " text
+    foreach {n rule} {10 {deny udp any host 2001:DB8::80 range 5000 5100} 30 {permit ipv6 any any}} {
+        foreach form [list $rule "$rule sequence $n" "$n $rule" "sequence $n $rule"] {
+            if {[string equal -nocase $text $form]} { return 1 }
+        }
+    }
+    return 0
+}
+
+proc acl6_read {out phase view command} {
+    global timeout terms_prompt_pattern readback_timeout_seconds
+    set_stage_timeout "acl6 read" $readback_timeout_seconds "$phase $view"
+    set selected {}
+    set parent ""
+    set count 0
+    set heads 0
+    set status ok
+    set end 0
+    send -- "$command\r"
+    expect {
+        -nocase -re $terms_prompt_pattern { exit 2 }
+        -re {([^\r\n]*)[\r\n]+} {
+            if {[incr count] > 4096} { exit 1 }
+            if {[catch {full_clean_line $expect_out(1,string)} line] ||
+                [regexp -nocase -- {--more--|press any key|^ *%|^ *banner |unknown command} $line]} {
+                set status invalid
+            } elseif {$line ne "" && $status ne "invalid"} {
+                if {![regexp {^[ \t]} $line]} {
+                    set parent ""
+                    if {$line eq "end"} { set end 1 }
+                    if {($view ne "display" && [regexp {^ipv6 access-list +LAB6$} $line]) ||
+                        ($view eq "display" && $line in {{IPv6 access list LAB6} {IPv6 access-list LAB6}})} {
+                        if {[incr heads] > 1} { set status invalid }
+                        set parent acl
+                        lappend selected "head|$line"
+                    } elseif {$view eq "full" && $line in {{interface GigabitEthernet1} {interface GigabitEthernet2}}} {
+                        set parent [string index $line end]
+                    } elseif {[regexp -nocase {^ipv6 access[- ]list +LAB6\M} $line]} {
+                        set status unknown
+                    }
+                } elseif {$parent eq "acl"} {
+                    set candidate $line
+                    if {$view eq "display"} {
+                        regsub { \([0-9]+ match(es)?\)} $line "" candidate
+                    }
+                    if {[string length $candidate] <= 130 && [acl6_rule $candidate]} {
+                        lappend selected "ace|$candidate"
+                    } else {
+                        set status unknown
+                    }
+                } elseif {$parent in {1 2} && [regexp {^ +ipv6 traffic-filter LAB6 (in|out)$} $line]} {
+                    lappend selected "bind|$parent|$line"
+                }
+            }
+            exp_continue -continue_timer
+        }
+        -re {ROSETTA-C8000V# *$} {
+            if {$view eq "full" && !$end} { set status invalid }
+            if {$status eq "invalid"} { set selected {} }
+            puts $out "read|$phase|$view|$status"
+            foreach item $selected { puts $out $item }
+            flush $out
+            if {$phase eq "before" && ($status ne "ok" || [llength $selected])} {
+                puts stderr "C8000V stage: acl6 preflight failed"
+                exit 1
+            }
+        }
+        timeout { puts stderr "C8000V stage: acl6 timeout $phase $view"; exit 124 }
+        eof { qemu_failure "acl6 read" }
+    }
+}
+
+proc acl6_run {} {
+    global capture
+    set f [open [file join [file dirname [info script]] acl6.psv] r]
+    set rows [split [string trimright [read $f] "\n"] "\n"]
+    close $f
+    if {[llength $rows] != 13} { exit 1 }
+    # The launcher checks the entire file digest before starting QEMU.
+    foreach row $rows {
+        lassign [split $row "|"] phase id parent command
+        if {[llength [split $row "|"]] != 4 || $phase ni {unbound inbound outbound restored} ||
+            ![regexp {^[a-z-]+$} $id] || [info exists seen($id)] ||
+            ![regexp {^[a-zA-Z0-9:. /-]+$} $command] ||
+            $parent ni {{} {interface GigabitEthernet1} {interface GigabitEthernet2} {ipv6 access-list LAB6}}} { exit 1 }
+        set seen($id) 1
+    }
+    set exec {ROSETTA-C8000V# *$}
+    checked_command end $exec "leave acl6 setup"
+    checked_command "terminal length 0" $exec "disable pagination"
+    checked_command "terminal width 200" $exec "avoid line wrapping"
+    eogre_settle 30 acl6
+    set out [open $capture {WRONLY CREAT EXCL} 0600]
+    acl6_read $out before full {show running-config}
+    foreach stage {unbound inbound outbound restored} {
+        probe_apply $out $rows $stage
+        eogre_settle 10 acl6
+        acl6_read $out $stage full {show running-config}
+        acl6_read $out $stage section {show running-config | section ^ipv6 access-list LAB6}
+        acl6_read $out $stage display {show ipv6 access-list LAB6}
+        if {[catch {exec timeout 65 python3 -I /lab/acl6_peer.py $stage} result] ||
+            ![regexp {^traffic\|(unbound|inbound|outbound|restored)\|[01](\|[0-3]){5}\|[01]$} $result] ||
+            [lindex [split $result "|"] 1] ne $stage} {
+            puts $out "traffic|$stage|incomplete"
+        } else {
+            puts $out $result
+        }
+        flush $out
+        puts stderr "C8000V stage: acl6 $stage recorded"
+    }
+    close $out
+}
