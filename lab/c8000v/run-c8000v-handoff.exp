@@ -87,8 +87,11 @@ proc handoff_run {} {
         puts stderr "C8000V stage: handoff $id $result($id)"
     }
     checked_command end $exec_mode "leave handoff"
-    eogre_settle 15 handoff
+    # Keep the original two independent post-change reads. Give startup
+    # work and the serial console time to settle before each comparison.
+    eogre_settle 60 handoff
     set first [fixed_read first handoff {}]
+    eogre_settle 10 handoff
     set second [fixed_read repeat handoff {}]
     set out [open "$capture.part" {WRONLY CREAT EXCL} 0600]
     foreach row $rows {
