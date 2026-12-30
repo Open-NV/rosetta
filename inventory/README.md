@@ -114,7 +114,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Feature | IOS | XE | XE SD-WAN | NX-OS | XR | EOS | SONiC | VyOS | Variations to check |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | VLAN database | V | P | C | V | P | V | V | V | Single, list, range, name, suspension and reserved IDs |
-| Access VLAN | V | P | C | V | P | V | V | V | Untagged PVID, voice, auxiliary, access fallback and default VLAN |
+| Access VLAN | V | P | C | V | P | V | V | V | Untagged PVID, voice VLAN by ID or name, phone tagging, auxiliary, access fallback and default VLAN |
 | Trunk VLANs | V | P | C | V | P | V | V | V | Native, allowed all/none, add/remove/except, disjoint ranges and tagging |
 | SVI and IRB | T | P | C | T | P | V | V | V | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
 | VTP and DTP | V | P | ? | P | ? | - | - | - | Version, domain, pruning, server/client/transparent and negotiation |
@@ -130,7 +130,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | TRILL and FabricPath | - | - | - | H | - | - | - | - | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
 | Storage Ethernet | ? | ? | - | H | ? | ? | ? | - | FCoE, VSAN membership, vFC, FIP snooping and zoning |
 | Port security | T | P | C | T | P | P | P | ? | Learned MAC limits, secure MAC, aging, violation actions and recovery |
-| 802.1X and MAB | P | P | C | P | H | P | P | P | Authenticator, MAC authentication, host mode, order, priority, reauthentication, timeouts, guest VLAN, CoA and fallback ACL |
+| 802.1X and MAB | P | P | C | P | H | P | P | P | Authenticator, MAC authentication, host mode, order, priority, WebAuth fallback, reauthentication, guest and restricted VLANs, critical data and voice, server recovery, violations, CoA and fallback ACL |
 | DHCP snooping | T | P | ? | P | P | P | P | ? | Trust, rate limits, Option 82, bindings and persistence |
 | ARP inspection and IP source guard | V | P | ? | P | P | P | ? | ? | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
 | IPv6 first-hop security | P | P | ? | P | ? | P | ? | P | RA guard, DHCPv6 guard, ND inspection, source guard and device tracking |

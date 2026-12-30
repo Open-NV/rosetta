@@ -100,7 +100,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | VLAN database | P | — | — | [Strict 1](../../fixtures/research/iosxr.json#L1221) | Single, list, range, name, suspension and reserved IDs |
-| Access VLAN | P | [documented 577](#source-577) | [Path](../schema/search.md#match-iosxr-access-vlan) | [Strict 1](../../fixtures/research/iosxr.json#L899) | Untagged PVID, voice, auxiliary, access fallback and default VLAN |
+| Access VLAN | P | [documented 577](#source-577) | [Path](../schema/search.md#match-iosxr-access-vlan) | [Strict 1](../../fixtures/research/iosxr.json#L899) | Untagged PVID, voice VLAN by ID or name, phone tagging, auxiliary, access fallback and default VLAN |
 | Trunk VLANs | P | — | — | [Strict 1](../../fixtures/research/iosxr.json#L906) | Native, allowed all/none, add/remove/except, disjoint ranges and tagging |
 | SVI and IRB | P | — | [Path](../schema/search.md#match-iosxr-svi-and-irb) | [Strict 4](../../fixtures/research/iosxr.json#L913) | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
 | VTP and DTP | ? | — | [Path](../schema/search.md#match-iosxr-vtp-and-dtp) | — | Version, domain, pruning, server/client/transparent and negotiation |
@@ -116,7 +116,7 @@ Example links open the first case in each group. Vector includes independent exp
 | TRILL and FabricPath | - | — | — | — | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
 | Storage Ethernet | ? | — | — | — | FCoE, VSAN membership, vFC, FIP snooping and zoning |
 | Port security | P | — | — | [Plan 3](../../fixtures/hardware/iosxr.json#L174) | Learned MAC limits, secure MAC, aging, violation actions and recovery |
-| 802.1X and MAB | H | — | [Path](../schema/search.md#match-iosxr-802-1x-and-mab) | [Plan 3](../../fixtures/hardware/iosxr.json#L201) | Authenticator, MAC authentication, host mode, order, priority, reauthentication, timeouts, guest VLAN, CoA and fallback ACL |
+| 802.1X and MAB | H | — | [Path](../schema/search.md#match-iosxr-802-1x-and-mab) | [Plan 3](../../fixtures/hardware/iosxr.json#L201) | Authenticator, MAC authentication, host mode, order, priority, WebAuth fallback, reauthentication, guest and restricted VLANs, critical data and voice, server recovery, violations, CoA and fallback ACL |
 | DHCP snooping | P | — | — | [Vector 3](../../fixtures/typed/iosxr.json#L3475) · [Strict 1](../../fixtures/research/iosxr.json#L955) | Trust, rate limits, Option 82, bindings and persistence |
 | ARP inspection and IP source guard | P | — | [Path](../schema/search.md#match-iosxr-arp-inspection-and-ip-source-guard) | [Plan 3](../../fixtures/hardware/iosxr.json#L183) | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
 | IPv6 first-hop security | ? | [caveat 1403](#source-1403) | — | — | RA guard, DHCPv6 guard, ND inspection, source guard and device tracking |

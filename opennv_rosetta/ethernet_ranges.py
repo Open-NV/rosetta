@@ -33,6 +33,7 @@ _CHILD = re.compile(
     r"(?:description .+|(?:no )?shutdown|channel-group [0-9]+ mode (?:active|passive|on)"
     r"|lacp (?:rate|timer) (?:fast|normal)|lacp port-priority [0-9]{1,5}"
     r"|switchport mode (?:access|trunk)|switchport access vlan [0-9]+"
+    r"|switchport voice vlan (?:[1-9][0-9]{0,3}|name [A-Za-z0-9_.:-]{1,128}|dot1p|untagged|none)"
     r"|switchport trunk native vlan [0-9]+|switchport trunk allowed vlan [0-9,-]+)"
 )
 _MAX_SELECTION = 512

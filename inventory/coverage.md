@@ -6,8 +6,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [244](../fixtures/typed/ios.json) | [467](../fixtures/research/ios.json) | 458 | 0 | 154 |
-| iosxe | [280](../fixtures/typed/iosxe.json) | [646](../fixtures/research/iosxe.json) | 623 | 0 | 172 |
+| ios | [244](../fixtures/typed/ios.json) | [492](../fixtures/research/ios.json) | 483 | 0 | 155 |
+| iosxe | [280](../fixtures/typed/iosxe.json) | [673](../fixtures/research/iosxe.json) | 650 | 0 | 173 |
 | iosxe_sdwan | [271](../fixtures/typed/iosxe_sdwan.json) | [264](../fixtures/research/iosxe_sdwan.json) | 254 | 0 | 97 |
 | nxos | [236](../fixtures/typed/nxos.json) | [441](../fixtures/research/nxos.json) | 414 | 0 | 148 |
 | iosxr | [185](../fixtures/typed/iosxr.json) | [524](../fixtures/research/iosxr.json) | 449 | 52 | 140 |
@@ -486,6 +486,31 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-acl-ipv6-icmp6-numeric | acl-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-d2.html) |
 | ios-acl-ipv6-icmp6-messages | acl-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-d2.html) |
 | ios-acl-ipv6-fragment-range | acl-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-d2.html) |
+| ios-campus-phone-tagged | catalyst-voice | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_ez/command/reference/cr2960/cli3.html) |
+| ios-campus-phone-priority | catalyst-voice | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_ez/command/reference/cr2960/cli3.html) |
+| ios-campus-phone-untagged | catalyst-voice | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_ez/command/reference/cr2960/cli3.html) |
+| ios-campus-phone-none | catalyst-voice | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_ez/command/reference/cr2960/cli3.html) |
+| ios-campus-phone-reset | catalyst-voice | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_ez/command/reference/cr2960/cli3.html) |
+| ios-campus-violation-protect | security-dot1x | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/command/reference/cr3750.pdf#page=80) |
+| ios-campus-violation-replace | security-dot1x | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/command/reference/cr3750.pdf#page=80) |
+| ios-campus-violation-restrict | security-dot1x | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/command/reference/cr3750.pdf#page=80) |
+| ios-campus-violation-shutdown | security-dot1x | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/command/reference/cr3750.pdf#page=80) |
+| ios-campus-guest | security-dot1x | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/configuration/guide/b_1522e_2960_2960c_2960s_2960sf_2960p_cg/b_1522e_2960_2960c_2960s_2960sf_2960p_cg_chapter_0110000.html) |
+| ios-campus-restricted | security-dot1x | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/configuration/guide/b_1522e_2960_2960c_2960s_2960sf_2960p_cg/b_1522e_2960_2960c_2960s_2960sf_2960p_cg_chapter_0110000.html) |
+| ios-campus-failure-guest | security-dot1x | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/configuration/guide/b_1522e_2960_2960c_2960s_2960sf_2960p_cg/b_1522e_2960_2960c_2960s_2960sf_2960p_cg_chapter_0110000.html) |
+| ios-campus-inline-0 | security-dot1x | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/command/reference/cr3750.pdf#page=58) |
+| ios-campus-inline-3 | security-dot1x | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/command/reference/cr3750.pdf#page=58) |
+| ios-campus-inline-5 | security-dot1x | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/command/reference/cr3750.pdf#page=58) |
+| ios-campus-next-method | security-dot1x | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/command/reference/cr3750.pdf#page=58) |
+| ios-campus-web-fallback | security-dot1x | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/security/a1/sec-a1-cr-book/sec-cr-a3.html) |
+| ios-campus-web-second | security-dot1x | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/security/a1/sec-a1-cr-book/sec-cr-a3.html) |
+| ios-campus-outage-new | security-dot1x | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/configuration/guide/b_1522e_2960_2960c_2960s_2960sf_2960p_cg/b_1522e_2960_2960c_2960s_2960sf_2960p_cg_chapter_0110000.html) |
+| ios-campus-outage-all | security-dot1x | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/configuration/guide/b_1522e_2960_2960c_2960s_2960sf_2960p_cg/b_1522e_2960_2960c_2960s_2960sf_2960p_cg_chapter_0110000.html) |
+| ios-campus-critical-phone | security-dot1x | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/configuration/guide/b_1522e_2960_2960c_2960s_2960sf_2960p_cg/b_1522e_2960_2960c_2960s_2960sf_2960p_cg_chapter_0110000.html) |
+| ios-campus-voice-reauth | security-dot1x | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/configuration/guide/b_1522e_2960_2960c_2960s_2960sf_2960p_cg/b_1522e_2960_2960c_2960s_2960sf_2960p_cg_chapter_0110000.html) |
+| ios-campus-paired-ports | security-dot1x | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/configuration/guide/b_1522e_2960_2960c_2960s_2960sf_2960p_cg/b_1522e_2960_2960c_2960s_2960sf_2960p_cg_chapter_0110000.html) |
+| ios-campus-clear-actions | security-dot1x | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/command/reference/cr3750.pdf#page=58) |
+| ios-campus-phone-range | catalyst-voice | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_ez/command/reference/cr2960/cli3.html) |
 
 ## iosxe
 
@@ -1137,6 +1162,33 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-motd-short-delimiter | banners | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9600/software/release/17-15/configuration_guide/sys_mgmt/b_1715_sys_mgmt_9600_cg/administering_the_device.html) |
 | iosxe-management-readback-combined | telemetry | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1715/b_1715_programmability_cg/m_1715_prog_ietf_telemetry.html) |
 | iosxe-motd-caret-delimiter | banners | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9600/software/release/17-15/configuration_guide/sys_mgmt/b_1715_sys_mgmt_9600_cg/administering_the_device.html) |
+| iosxe-campus-phone-tagged | catalyst-voice | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/layer_2_3_commands.pdf#page=174) |
+| iosxe-campus-phone-priority | catalyst-voice | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/layer_2_3_commands.pdf#page=174) |
+| iosxe-campus-phone-untagged | catalyst-voice | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/layer_2_3_commands.pdf#page=174) |
+| iosxe-campus-phone-none | catalyst-voice | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/layer_2_3_commands.pdf#page=174) |
+| iosxe-campus-phone-reset | catalyst-voice | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/layer_2_3_commands.pdf#page=174) |
+| iosxe-campus-phone-named | catalyst-voice | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/layer_2_3_commands.pdf#page=174) |
+| iosxe-campus-violation-protect | security-dot1x | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/security_commands.html) |
+| iosxe-campus-violation-replace | security-dot1x | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/security_commands.html) |
+| iosxe-campus-violation-restrict | security-dot1x | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/security_commands.html) |
+| iosxe-campus-violation-shutdown | security-dot1x | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/security_commands.html) |
+| iosxe-campus-guest | security-dot1x | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/sec/b_1715_sec_9300_cg/configuring_ieee_802_1x_port_based_authentication.html) |
+| iosxe-campus-restricted | security-dot1x | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/sec/b_1715_sec_9300_cg/configuring_ieee_802_1x_port_based_authentication.html) |
+| iosxe-campus-failure-guest | security-dot1x | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/sec/b_1715_sec_9300_cg/configuring_ieee_802_1x_port_based_authentication.html) |
+| iosxe-campus-inline-0 | security-dot1x | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst4500/XE3-11-0E/command/reference/xe-311-cmd.pdf#page=64) |
+| iosxe-campus-inline-3 | security-dot1x | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst4500/XE3-11-0E/command/reference/xe-311-cmd.pdf#page=64) |
+| iosxe-campus-inline-5 | security-dot1x | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst4500/XE3-11-0E/command/reference/xe-311-cmd.pdf#page=64) |
+| iosxe-campus-next-method | security-dot1x | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst4500/XE3-11-0E/command/reference/xe-311-cmd.pdf#page=64) |
+| iosxe-campus-web-fallback | security-dot1x | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/sec/b_1715_sec_9300_cg/configuring_ieee_802_1x_port_based_authentication.html) |
+| iosxe-campus-web-second | security-dot1x | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/sec/b_1715_sec_9300_cg/configuring_ieee_802_1x_port_based_authentication.html) |
+| iosxe-campus-outage-new | security-dot1x | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/sec/b_1715_sec_9300_cg/configuring_ieee_802_1x_port_based_authentication.html) |
+| iosxe-campus-outage-all | security-dot1x | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/sec/b_1715_sec_9300_cg/configuring_ieee_802_1x_port_based_authentication.html) |
+| iosxe-campus-critical-phone | security-dot1x | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/sec/b_1715_sec_9300_cg/configuring_ieee_802_1x_port_based_authentication.html) |
+| iosxe-campus-voice-reauth | security-dot1x | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/sec/b_1715_sec_9300_cg/configuring_ieee_802_1x_port_based_authentication.html) |
+| iosxe-campus-paired-ports | security-dot1x | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/sec/b_1715_sec_9300_cg/configuring_ieee_802_1x_port_based_authentication.html) |
+| iosxe-campus-clear-actions | security-dot1x | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst4500/XE3-11-0E/command/reference/xe-311-cmd.pdf#page=64) |
+| iosxe-campus-dormant-voice | security-dot1x | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/sec/b_1715_sec_9300_cg/configuring_ieee_802_1x_port_based_authentication.html) |
+| iosxe-campus-phone-range | catalyst-voice | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/layer_2_3_commands.pdf#page=174) |
 
 ## iosxe_sdwan
 

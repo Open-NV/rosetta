@@ -4054,3 +4054,55 @@ sonic-copp-trap-nat-miss|Control-plane policing
 sonic-copp-trap-igp|Control-plane policing
 sonic-copp-trap-host|Control-plane policing
 sonic-copp-trap-routing-split|Control-plane policing
+ios-campus-phone-tagged|Access VLAN
+ios-campus-phone-priority|Access VLAN
+ios-campus-phone-untagged|Access VLAN
+ios-campus-phone-none|Access VLAN
+ios-campus-phone-reset|Access VLAN
+ios-campus-violation-protect|802.1X and MAB
+ios-campus-violation-replace|802.1X and MAB
+ios-campus-violation-restrict|802.1X and MAB
+ios-campus-violation-shutdown|802.1X and MAB
+ios-campus-guest|802.1X and MAB
+ios-campus-restricted|802.1X and MAB
+ios-campus-failure-guest|802.1X and MAB
+ios-campus-inline-0|802.1X and MAB
+ios-campus-inline-3|802.1X and MAB
+ios-campus-inline-5|802.1X and MAB
+ios-campus-next-method|802.1X and MAB
+ios-campus-web-fallback|802.1X and MAB
+ios-campus-web-second|802.1X and MAB
+ios-campus-outage-new|802.1X and MAB
+ios-campus-outage-all|802.1X and MAB
+ios-campus-critical-phone|802.1X and MAB
+ios-campus-voice-reauth|802.1X and MAB
+ios-campus-paired-ports|802.1X and MAB
+ios-campus-clear-actions|802.1X and MAB
+iosxe-campus-phone-tagged|Access VLAN
+iosxe-campus-phone-priority|Access VLAN
+iosxe-campus-phone-untagged|Access VLAN
+iosxe-campus-phone-none|Access VLAN
+iosxe-campus-phone-reset|Access VLAN
+iosxe-campus-phone-named|Access VLAN
+iosxe-campus-violation-protect|802.1X and MAB
+iosxe-campus-violation-replace|802.1X and MAB
+iosxe-campus-violation-restrict|802.1X and MAB
+iosxe-campus-violation-shutdown|802.1X and MAB
+iosxe-campus-guest|802.1X and MAB
+iosxe-campus-restricted|802.1X and MAB
+iosxe-campus-failure-guest|802.1X and MAB
+iosxe-campus-inline-0|802.1X and MAB
+iosxe-campus-inline-3|802.1X and MAB
+iosxe-campus-inline-5|802.1X and MAB
+iosxe-campus-next-method|802.1X and MAB
+iosxe-campus-web-fallback|802.1X and MAB
+iosxe-campus-web-second|802.1X and MAB
+iosxe-campus-outage-new|802.1X and MAB
+iosxe-campus-outage-all|802.1X and MAB
+iosxe-campus-critical-phone|802.1X and MAB
+iosxe-campus-voice-reauth|802.1X and MAB
+iosxe-campus-paired-ports|802.1X and MAB
+iosxe-campus-clear-actions|802.1X and MAB
+iosxe-campus-dormant-voice|802.1X and MAB
+ios-campus-phone-range|Access VLAN
+iosxe-campus-phone-range|Access VLAN

@@ -19,6 +19,7 @@ from . import (
     bgp_templates,
     bmp,
     campus_switch,
+    catalyst_access,
     dhcp_relay,
     dhcpv6,
     dot1x,
@@ -389,6 +390,8 @@ def _cli(
             lines.append(" switchport dot1q ethertype " + cfg["eos-dot1q-ethertype"])
         if "access-vlan" in cfg:
             lines.append(f" switchport access vlan {cfg['access-vlan']}")
+        if catalyst_access.VOICE in cfg:
+            lines.append(" " + catalyst_access.voice_line(cfg))
         if {"trunk-allowed", "native-vlan", "edge-port"}.intersection(
             cfg
         ) and os not in SWITCHES | {managed_switching.PROFILE}:
@@ -983,6 +986,9 @@ def translate(platform, candidate):
     if vyos_mac_learning.KEY in device and platform != "vyos":
         raise ConfigError("VyOS VPP MAC learning settings require VyOS")
     for port in device.get("interfaces", {}).get("interface", []):
+        phone = port.get("config", {}).get(catalyst_access.VOICE)
+        if phone and phone["profile"] != platform:
+            raise ConfigError("Voice VLAN rendering requires the source Catalyst profile")
         if port.get("config", {}).get("address-client", {}).get("profile", platform) != platform:
             raise ConfigError("DHCP client requires its source profile")
     nxos_fabric.require_profile(platform, device)

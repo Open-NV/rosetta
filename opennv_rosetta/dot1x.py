@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 
+from . import catalyst_access
 from .model import ConfigError
 
 PROFILES = {"ios", "iosxe", "iosxe_sdwan", "nxos", "eos"}
@@ -74,10 +75,14 @@ def _check_methods(methods, field):
     if (
         not isinstance(methods, list)
         or not methods
-        or any(not isinstance(method, str) or method not in {"dot1x", "mab"} for method in methods)
+        or any(
+            not isinstance(method, str) or method not in {"dot1x", "mab", "webauth"}
+            for method in methods
+        )
         or len(methods) != len(set(methods))
+        or "webauth" in methods[:-1]
     ):
-        _fail(f"{field} requires distinct dot1x and MAB entries")
+        _fail(f"{field} requires distinct methods with webauth last")
     return methods
 
 
@@ -111,7 +116,18 @@ def consume(profile, name, command, config):
         _fail("Invalid 802.1X interface command input")
 
     if profile in {"ios", "iosxe"}:
-        if command == "authentication port-control auto":
+        if catalyst_access.voice_command(profile, command, config):
+            return True
+        if command.startswith(
+            (
+                "authentication event ",
+                "authentication violation ",
+                "no authentication event ",
+                "no authentication violation",
+            )
+        ):
+            key, value = catalyst_access.event_command(command)
+        elif command == "authentication port-control auto":
             key, value = "port-control", "auto"
         elif command == "dot1x pae authenticator":
             key, value = "pae", "authenticator"
@@ -238,6 +254,10 @@ def validate(system, interfaces):
         config = entry.get("config", {})
         if not isinstance(config, dict):
             _fail("Invalid interface config for 802.1X validation")
+        if catalyst_access.VOICE in config:
+            source = catalyst_access.validate_voice(config)
+            if not isinstance(name, str) or not _PORTS[source].fullmatch(name):
+                _fail("Voice VLAN requires a physical Catalyst Ethernet port")
         settings = config.get("dot1x")
         if settings is None:
             continue
@@ -273,9 +293,11 @@ def validate(system, interfaces):
             "tx-period",
             "quiet-period",
             "max-reauth-req",
+            *catalyst_access.EVENTS,
         }
         if set(settings) - allowed:
             _fail("Unknown 802.1X interface fields")
+        catalyst_access.validate_events(config, settings)
         port_control = settings.get("port-control")
         pae = settings.get("pae")
         mab = settings.get("mab", False)
@@ -405,6 +427,7 @@ def lines(profile, name, config):
             output.append("authentication order " + " ".join(settings["method-order"]))
         if settings.get("method-priority"):
             output.append("authentication priority " + " ".join(settings["method-priority"]))
+        output.extend(catalyst_access.event_lines(settings))
         if settings.get("authentication-periodic"):
             output.append("authentication periodic")
         if "reauthenticate" in settings:

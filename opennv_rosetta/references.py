@@ -1088,11 +1088,34 @@ def check_references(
     }
     # Wired lists are separate from login/EXEC lists. A named definition alone
     # is not a binding to a switchport. Match only the same profile's default.
+    vlan_names = {}
+    for vlan in device.get("vlans", {}).get("vlan", []):
+        if label := vlan.get("config", {}).get("name"):
+            vlan_names.setdefault(label, []).append(vlan["vlan-id"])
     for index, interface in enumerate(interfaces, 1):
-        auth = interface["config"].get("dot1x")
+        cfg = interface["config"]
+        voice = cfg.get("catalyst-voice-vlan", {})
+        if "vlan-id" in voice:
+            ref("catalyst-voice-vlan", index, voice["vlan-id"] in vlan_ids)
+        if "vlan-name" in voice:
+            ref("catalyst-voice-vlan", index, len(vlan_names.get(voice["vlan-name"], [])) == 1)
+        auth = cfg.get("dot1x")
         if not auth:
             continue
         if auth["profile"] in {"ios", "iosxe"}:
+            for code, vid in (
+                ("dot1x-restricted-vlan", auth.get("failure", {}).get("vlan-id")),
+                ("dot1x-guest-vlan", auth.get("no-response-vlan")),
+                ("dot1x-critical-vlan", auth.get("server-dead", {}).get("vlan-id")),
+            ):
+                if vid is not None:
+                    ref(code, index, vid in vlan_ids)
+            if "server-dead-voice" in auth:
+                ref(
+                    "dot1x-critical-voice-assignment",
+                    index,
+                    "vlan-id" in voice or "vlan-name" in voice,
+                )
             ref(
                 "dot1x-default-authentication",
                 index,

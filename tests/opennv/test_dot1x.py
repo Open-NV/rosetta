@@ -106,7 +106,7 @@ def test_duplicate_global_and_interface_settings_fail_closed():
     [
         ("ios", "authentication port-control force-authorized"),
         ("iosxe", "authentication order dot1x dot1x"),
-        ("iosxe", "authentication order mab webauth"),
+        ("iosxe", "authentication order webauth mab"),
         ("nxos", "dot1x authentication order eap"),
         ("nxos", "dot1x host-mode multi-domain extra"),
         ("eos", "dot1x mac based authentication always extra"),

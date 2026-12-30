@@ -98,8 +98,8 @@ def test_duplicate_interface_settings_are_rejected(command):
     [
         "authentication host-mode multi-auth extra",
         "authentication priority dot1x dot1x",
-        "authentication priority webauth",
-        "authentication order dot1x webauth",
+        "authentication priority webauth mab",
+        "authentication order dot1x webauth dot1x",
         "authentication open",
         "authentication port-control force-authorized",
         "dot1x timeout tx-period 0",

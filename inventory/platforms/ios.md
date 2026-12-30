@@ -101,7 +101,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | VLAN database | V | — | — | [Vector 3](../../fixtures/typed/ios.json#L2261) · [Strict 1](../../fixtures/research/ios.json#L416) | Single, list, range, name, suspension and reserved IDs |
-| Access VLAN | V | [excluded 9](#source-9) | — | [Vector 3](../../fixtures/typed/ios.json#L2280) · [Strict 2](../../fixtures/research/ios.json#L52) | Untagged PVID, voice, auxiliary, access fallback and default VLAN |
+| Access VLAN | V | [excluded 9](#source-9) · [documented 1410](#source-1410) | — | [Vector 3](../../fixtures/typed/ios.json#L2280) · [Strict 8](../../fixtures/research/ios.json#L52) | Untagged PVID, voice VLAN by ID or name, phone tagging, auxiliary, access fallback and default VLAN |
 | Trunk VLANs | V | [excluded 9](#source-9) | — | [Vector 9](../../fixtures/typed/ios.json#L2378) · [Strict 1](../../fixtures/research/ios.json#L423) | Native, allowed all/none, add/remove/except, disjoint ranges and tagging |
 | SVI and IRB | T | [vendor-pass 10](#source-10) | — | [Strict 2](../../fixtures/research/ios.json#L45) | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
 | VTP and DTP | V | — | — | [Strict 7](../../fixtures/research/ios.json#L430) | Version, domain, pruning, server/client/transparent and negotiation |
@@ -117,7 +117,7 @@ Example links open the first case in each group. Vector includes independent exp
 | TRILL and FabricPath | - | — | — | — | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
 | Storage Ethernet | ? | — | — | — | FCoE, VSAN membership, vFC, FIP snooping and zoning |
 | Port security | T | [vendor-pass 10](#source-10) | — | [Strict 1](../../fixtures/research/ios.json#L465) | Learned MAC limits, secure MAC, aging, violation actions and recovery |
-| 802.1X and MAB | P | [documented 953](#source-953) | — | [Vector 3](../../fixtures/typed/ios.json#L3735) · [Strict 8](../../fixtures/research/ios.json#L150) · [Inspect 1](../../fixtures/research/ios.json#L157) | Authenticator, MAC authentication, host mode, order, priority, reauthentication, timeouts, guest VLAN, CoA and fallback ACL |
+| 802.1X and MAB | P | [documented 953](#source-953) · [documented 1409](#source-1409) | — | [Vector 3](../../fixtures/typed/ios.json#L3735) · [Strict 27](../../fixtures/research/ios.json#L150) · [Inspect 1](../../fixtures/research/ios.json#L157) | Authenticator, MAC authentication, host mode, order, priority, WebAuth fallback, reauthentication, guest and restricted VLANs, critical data and voice, server recovery, violations, CoA and fallback ACL |
 | DHCP snooping | T | [vendor-pass 10](#source-10) | — | [Strict 3](../../fixtures/research/ios.json#L472) | Trust, rate limits, Option 82, bindings and persistence |
 | ARP inspection and IP source guard | V | — | — | [Strict 23](../../fixtures/research/ios.json#L479) | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
 | IPv6 first-hop security | P | — | — | [Strict 1](../../fixtures/research/ios.json#L759) | RA guard, DHCPv6 guard, ND inspection, source guard and device tracking |
@@ -533,3 +533,15 @@ Per-port BPDU guard has explicit enable and disable forms. Check role, PortFast 
 **caveat** · [Combined IOS and IOS XE NAT command reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr/command/ipaddr-cr-book/ipaddr-i3.html)
 
 The paired-address pooling and bulk port command history identifies IOS XE releases. Classic IOS support remains unconfirmed.
+
+### Source 1409
+
+**documented** · [Catalyst 3750 IOS 15.0(2)SE Ethernet admission](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/command/reference/cr3750.pdf#page=58)
+
+Authentication failures, guest and critical VLANs, recovery and method selection. Verify release-specific retry limits, phone and RADIUS behavior on an isolated access switch.
+
+### Source 1410
+
+**documented** · [Catalyst 2960 IOS 15.0(2)EZ voice assignment](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_ez/command/reference/cr2960/cli3.html)
+
+Numeric phone VLAN, dot1p, none and untagged plus reset. Verify phone discovery and traffic tagging independently from ordinary access VLAN switching.

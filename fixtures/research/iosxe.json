@@ -4520,5 +4520,194 @@
     "native": "banner motd ^CROSETTA LAB ACCESS^C\n",
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9600/software/release/17-15/configuration_guide/sys_mgmt/b_1715_sys_mgmt_9600_cg/administering_the_device.html",
     "assumption": "Synthetic banner normalized from the XE command with an at-sign delimiter. Only the exact selected message is kept. No user session was opened."
+  },
+  {
+    "id": "iosxe-campus-phone-tagged",
+    "feature": "catalyst-voice",
+    "native": "vlan 110\n name STAFF\n!\nvlan 210\n name PHONES\n!\ninterface GigabitEthernet1/0/14\n switchport mode access\n switchport access vlan 110\n switchport voice vlan 210\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/layer_2_3_commands.pdf#page=174",
+    "assumption": "Tagged phone traffic uses VLAN 210 while the workstation uses VLAN 110. Test VLAN advertisement and both DHCP paths."
+  },
+  {
+    "id": "iosxe-campus-phone-priority",
+    "feature": "catalyst-voice",
+    "native": "vlan 110\n name STAFF\n!\nvlan 210\n name PHONES\n!\ninterface GigabitEthernet1/0/14\n switchport mode access\n switchport access vlan 110\n switchport voice vlan dot1p\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/layer_2_3_commands.pdf#page=174",
+    "assumption": "The phone uses priority tags. Verify that the switch classifies the call into the access VLAN."
+  },
+  {
+    "id": "iosxe-campus-phone-untagged",
+    "feature": "catalyst-voice",
+    "native": "vlan 110\n name STAFF\n!\nvlan 210\n name PHONES\n!\ninterface GigabitEthernet1/0/14\n switchport mode access\n switchport access vlan 110\n switchport voice vlan untagged\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/layer_2_3_commands.pdf#page=174",
+    "assumption": "Expect untagged voice frames. Inspect the endpoint and access VLAN independently."
+  },
+  {
+    "id": "iosxe-campus-phone-none",
+    "feature": "catalyst-voice",
+    "native": "vlan 110\n name STAFF\n!\nvlan 210\n name PHONES\n!\ninterface GigabitEthernet1/0/14\n switchport mode access\n switchport access vlan 110\n switchport voice vlan none\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/layer_2_3_commands.pdf#page=174",
+    "assumption": "Explicitly select no automatic phone VLAN instruction. Compare to an omitted setting on readback."
+  },
+  {
+    "id": "iosxe-campus-phone-reset",
+    "feature": "catalyst-voice",
+    "native": "vlan 110\n name STAFF\n!\nvlan 210\n name PHONES\n!\ninterface GigabitEthernet1/0/14\n switchport mode access\n switchport access vlan 110\n no switchport voice vlan\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/layer_2_3_commands.pdf#page=174",
+    "assumption": "Restore the phone VLAN default. Check for command omission and refresh the endpoint after the change."
+  },
+  {
+    "id": "iosxe-campus-phone-named",
+    "feature": "catalyst-voice",
+    "native": "vlan 110\n name STAFF\n!\nvlan 210\n name PHONES\n!\ninterface GigabitEthernet1/0/14\n switchport mode access\n switchport access vlan 110\n switchport voice vlan name PHONES\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/layer_2_3_commands.pdf#page=174",
+    "assumption": "The named assignment must match exactly one declared VLAN on this Catalyst 9300. Check platform name support."
+  },
+  {
+    "id": "iosxe-campus-violation-protect",
+    "feature": "security-dot1x",
+    "native": "vlan 110\n name STAFF\n!\nvlan 210\n name PHONES\n!\nvlan 710\n name GUEST\n!\nvlan 720\n name RESTRICTED\n!\nvlan 730\n name CRITICAL\n!\naaa new-model\nradius server RAD1\n address ipv4 192.0.2.61 auth-port 1812 acct-port 1813\n!\naaa authentication dot1x default group radius\naaa authorization network default group radius\naaa accounting dot1x default start-stop group radius\ndot1x system-auth-control\ninterface GigabitEthernet1/0/10\n switchport mode access\n switchport access vlan 110\n authentication port-control auto\n dot1x pae authenticator\n mab\n authentication host-mode single-host\n authentication order dot1x mab\n authentication priority dot1x mab\n authentication violation protect\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/security_commands.html",
+    "assumption": "Connect a second test client only in an isolated lab. Observe session replacement, logging, port state and recovery for this mode."
+  },
+  {
+    "id": "iosxe-campus-violation-replace",
+    "feature": "security-dot1x",
+    "native": "vlan 110\n name STAFF\n!\nvlan 210\n name PHONES\n!\nvlan 710\n name GUEST\n!\nvlan 720\n name RESTRICTED\n!\nvlan 730\n name CRITICAL\n!\naaa new-model\nradius server RAD1\n address ipv4 192.0.2.61 auth-port 1812 acct-port 1813\n!\naaa authentication dot1x default group radius\naaa authorization network default group radius\naaa accounting dot1x default start-stop group radius\ndot1x system-auth-control\ninterface GigabitEthernet1/0/10\n switchport mode access\n switchport access vlan 110\n authentication port-control auto\n dot1x pae authenticator\n mab\n authentication host-mode single-host\n authentication order dot1x mab\n authentication priority dot1x mab\n authentication violation replace\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/security_commands.html",
+    "assumption": "Connect a second test client only in an isolated lab. Observe session replacement, logging, port state and recovery for this mode."
+  },
+  {
+    "id": "iosxe-campus-violation-restrict",
+    "feature": "security-dot1x",
+    "native": "vlan 110\n name STAFF\n!\nvlan 210\n name PHONES\n!\nvlan 710\n name GUEST\n!\nvlan 720\n name RESTRICTED\n!\nvlan 730\n name CRITICAL\n!\naaa new-model\nradius server RAD1\n address ipv4 192.0.2.61 auth-port 1812 acct-port 1813\n!\naaa authentication dot1x default group radius\naaa authorization network default group radius\naaa accounting dot1x default start-stop group radius\ndot1x system-auth-control\ninterface GigabitEthernet1/0/10\n switchport mode access\n switchport access vlan 110\n authentication port-control auto\n dot1x pae authenticator\n mab\n authentication host-mode single-host\n authentication order dot1x mab\n authentication priority dot1x mab\n authentication violation restrict\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/security_commands.html",
+    "assumption": "Connect a second test client only in an isolated lab. Observe session replacement, logging, port state and recovery for this mode."
+  },
+  {
+    "id": "iosxe-campus-violation-shutdown",
+    "feature": "security-dot1x",
+    "native": "vlan 110\n name STAFF\n!\nvlan 210\n name PHONES\n!\nvlan 710\n name GUEST\n!\nvlan 720\n name RESTRICTED\n!\nvlan 730\n name CRITICAL\n!\naaa new-model\nradius server RAD1\n address ipv4 192.0.2.61 auth-port 1812 acct-port 1813\n!\naaa authentication dot1x default group radius\naaa authorization network default group radius\naaa accounting dot1x default start-stop group radius\ndot1x system-auth-control\ninterface GigabitEthernet1/0/10\n switchport mode access\n switchport access vlan 110\n authentication port-control auto\n dot1x pae authenticator\n mab\n authentication host-mode single-host\n authentication order dot1x mab\n authentication priority dot1x mab\n authentication violation shutdown\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/security_commands.html",
+    "assumption": "Connect a second test client only in an isolated lab. Observe session replacement, logging, port state and recovery for this mode."
+  },
+  {
+    "id": "iosxe-campus-guest",
+    "feature": "security-dot1x",
+    "native": "vlan 110\n name STAFF\n!\nvlan 210\n name PHONES\n!\nvlan 710\n name GUEST\n!\nvlan 720\n name RESTRICTED\n!\nvlan 730\n name CRITICAL\n!\naaa new-model\nradius server RAD1\n address ipv4 192.0.2.61 auth-port 1812 acct-port 1813\n!\naaa authentication dot1x default group radius\naaa authorization network default group radius\naaa accounting dot1x default start-stop group radius\ndot1x system-auth-control\ninterface GigabitEthernet1/0/10\n switchport mode access\n switchport access vlan 110\n authentication port-control auto\n dot1x pae authenticator\n mab\n authentication host-mode single-host\n authentication order dot1x mab\n authentication priority dot1x mab\n authentication event no-response action authorize vlan 710\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/sec/b_1715_sec_9300_cg/configuring_ieee_802_1x_port_based_authentication.html",
+    "assumption": "A silent supplicant may receive guest access. Test it separately from bad credentials and loss of RADIUS."
+  },
+  {
+    "id": "iosxe-campus-restricted",
+    "feature": "security-dot1x",
+    "native": "vlan 110\n name STAFF\n!\nvlan 210\n name PHONES\n!\nvlan 710\n name GUEST\n!\nvlan 720\n name RESTRICTED\n!\nvlan 730\n name CRITICAL\n!\naaa new-model\nradius server RAD1\n address ipv4 192.0.2.61 auth-port 1812 acct-port 1813\n!\naaa authentication dot1x default group radius\naaa authorization network default group radius\naaa accounting dot1x default start-stop group radius\ndot1x system-auth-control\ninterface GigabitEthernet1/0/10\n switchport mode access\n switchport access vlan 110\n authentication port-control auto\n dot1x pae authenticator\n mab\n authentication host-mode single-host\n authentication order dot1x mab\n authentication priority dot1x mab\n authentication event fail action authorize vlan 720\n authentication event fail retry 2\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/sec/b_1715_sec_9300_cg/configuring_ieee_802_1x_port_based_authentication.html",
+    "assumption": "Use a single host. Test the separate retry statement with a rejected identity in a restricted network."
+  },
+  {
+    "id": "iosxe-campus-failure-guest",
+    "feature": "security-dot1x",
+    "native": "vlan 110\n name STAFF\n!\nvlan 210\n name PHONES\n!\nvlan 710\n name GUEST\n!\nvlan 720\n name RESTRICTED\n!\nvlan 730\n name CRITICAL\n!\naaa new-model\nradius server RAD1\n address ipv4 192.0.2.61 auth-port 1812 acct-port 1813\n!\naaa authentication dot1x default group radius\naaa authorization network default group radius\naaa accounting dot1x default start-stop group radius\ndot1x system-auth-control\ninterface GigabitEthernet1/0/10\n switchport mode access\n switchport access vlan 110\n authentication port-control auto\n dot1x pae authenticator\n mab\n authentication host-mode single-host\n authentication order dot1x mab\n authentication priority dot1x mab\n authentication event fail action authorize vlan 720\n authentication event no-response action authorize vlan 710\n authentication event server dead action authorize vlan 730\n authentication event server alive action reinitialize\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/sec/b_1715_sec_9300_cg/configuring_ieee_802_1x_port_based_authentication.html",
+    "assumption": "Different failure reasons lead to three different VLANs. Confirm isolation and successful normal authorization after server recovery."
+  },
+  {
+    "id": "iosxe-campus-inline-0",
+    "feature": "security-dot1x",
+    "native": "vlan 110\n name STAFF\n!\nvlan 210\n name PHONES\n!\nvlan 710\n name GUEST\n!\nvlan 720\n name RESTRICTED\n!\nvlan 730\n name CRITICAL\n!\naaa new-model\nradius server RAD1\n address ipv4 192.0.2.61 auth-port 1812 acct-port 1813\n!\naaa authentication dot1x default group radius\naaa authorization network default group radius\naaa accounting dot1x default start-stop group radius\ndot1x system-auth-control\ninterface GigabitEthernet1/0/10\n switchport mode access\n switchport access vlan 110\n authentication port-control auto\n dot1x pae authenticator\n mab\n authentication host-mode single-host\n authentication order dot1x mab\n authentication priority dot1x mab\n authentication event fail retry 0 action authorize vlan 720\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst4500/XE3-11-0E/command/reference/xe-311-cmd.pdf#page=64",
+    "assumption": "Inline retry form from the switch command reference. Confirm count support on the exact switch family and release."
+  },
+  {
+    "id": "iosxe-campus-inline-3",
+    "feature": "security-dot1x",
+    "native": "vlan 110\n name STAFF\n!\nvlan 210\n name PHONES\n!\nvlan 710\n name GUEST\n!\nvlan 720\n name RESTRICTED\n!\nvlan 730\n name CRITICAL\n!\naaa new-model\nradius server RAD1\n address ipv4 192.0.2.61 auth-port 1812 acct-port 1813\n!\naaa authentication dot1x default group radius\naaa authorization network default group radius\naaa accounting dot1x default start-stop group radius\ndot1x system-auth-control\ninterface GigabitEthernet1/0/10\n switchport mode access\n switchport access vlan 110\n authentication port-control auto\n dot1x pae authenticator\n mab\n authentication host-mode single-host\n authentication order dot1x mab\n authentication priority dot1x mab\n authentication event fail retry 3 action authorize vlan 720\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst4500/XE3-11-0E/command/reference/xe-311-cmd.pdf#page=64",
+    "assumption": "Inline retry form from the switch command reference. Confirm count support on the exact switch family and release."
+  },
+  {
+    "id": "iosxe-campus-inline-5",
+    "feature": "security-dot1x",
+    "native": "vlan 110\n name STAFF\n!\nvlan 210\n name PHONES\n!\nvlan 710\n name GUEST\n!\nvlan 720\n name RESTRICTED\n!\nvlan 730\n name CRITICAL\n!\naaa new-model\nradius server RAD1\n address ipv4 192.0.2.61 auth-port 1812 acct-port 1813\n!\naaa authentication dot1x default group radius\naaa authorization network default group radius\naaa accounting dot1x default start-stop group radius\ndot1x system-auth-control\ninterface GigabitEthernet1/0/10\n switchport mode access\n switchport access vlan 110\n authentication port-control auto\n dot1x pae authenticator\n mab\n authentication host-mode single-host\n authentication order dot1x mab\n authentication priority dot1x mab\n authentication event fail retry 5 action authorize vlan 720\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst4500/XE3-11-0E/command/reference/xe-311-cmd.pdf#page=64",
+    "assumption": "Inline retry form from the switch command reference. Confirm count support on the exact switch family and release."
+  },
+  {
+    "id": "iosxe-campus-next-method",
+    "feature": "security-dot1x",
+    "native": "vlan 110\n name STAFF\n!\nvlan 210\n name PHONES\n!\nvlan 710\n name GUEST\n!\nvlan 720\n name RESTRICTED\n!\nvlan 730\n name CRITICAL\n!\naaa new-model\nradius server RAD1\n address ipv4 192.0.2.61 auth-port 1812 acct-port 1813\n!\naaa authentication dot1x default group radius\naaa authorization network default group radius\naaa accounting dot1x default start-stop group radius\ndot1x system-auth-control\ninterface GigabitEthernet1/0/10\n switchport mode access\n switchport access vlan 110\n authentication port-control auto\n dot1x pae authenticator\n mab\n authentication host-mode multi-auth\n authentication order mab dot1x\n authentication priority dot1x mab\n authentication event fail action next-method\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst4500/XE3-11-0E/command/reference/xe-311-cmd.pdf#page=64",
+    "assumption": "Try a second configured method following failure. Preserve the independent preference for 802.1X."
+  },
+  {
+    "id": "iosxe-campus-web-fallback",
+    "feature": "security-dot1x",
+    "native": "vlan 110\n name STAFF\n!\nvlan 210\n name PHONES\n!\nvlan 710\n name GUEST\n!\nvlan 720\n name RESTRICTED\n!\nvlan 730\n name CRITICAL\n!\naaa new-model\nradius server RAD1\n address ipv4 192.0.2.61 auth-port 1812 acct-port 1813\n!\naaa authentication dot1x default group radius\naaa authorization network default group radius\naaa accounting dot1x default start-stop group radius\ndot1x system-auth-control\ninterface GigabitEthernet1/0/10\n switchport mode access\n switchport access vlan 110\n authentication port-control auto\n dot1x pae authenticator\n mab\n authentication host-mode single-host\n authentication order mab dot1x webauth\n authentication priority dot1x mab webauth\n authentication event fail action next-method\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/sec/b_1715_sec_9300_cg/configuring_ieee_802_1x_port_based_authentication.html",
+    "assumption": "The final method depends on an existing authorized web portal. Only the execution order and preference are modeled."
+  },
+  {
+    "id": "iosxe-campus-web-second",
+    "feature": "security-dot1x",
+    "native": "vlan 110\n name STAFF\n!\nvlan 210\n name PHONES\n!\nvlan 710\n name GUEST\n!\nvlan 720\n name RESTRICTED\n!\nvlan 730\n name CRITICAL\n!\naaa new-model\nradius server RAD1\n address ipv4 192.0.2.61 auth-port 1812 acct-port 1813\n!\naaa authentication dot1x default group radius\naaa authorization network default group radius\naaa accounting dot1x default start-stop group radius\ndot1x system-auth-control\ninterface GigabitEthernet1/0/10\n switchport mode access\n switchport access vlan 110\n authentication port-control auto\n dot1x pae authenticator\n authentication host-mode single-host\n authentication order dot1x webauth\n authentication priority dot1x webauth\n authentication event fail action next-method\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/sec/b_1715_sec_9300_cg/configuring_ieee_802_1x_port_based_authentication.html",
+    "assumption": "A two-method access port omits MAC bypass. Check the portal policy externally before enabling access."
+  },
+  {
+    "id": "iosxe-campus-outage-new",
+    "feature": "security-dot1x",
+    "native": "vlan 110\n name STAFF\n!\nvlan 210\n name PHONES\n!\nvlan 710\n name GUEST\n!\nvlan 720\n name RESTRICTED\n!\nvlan 730\n name CRITICAL\n!\naaa new-model\nradius server RAD1\n address ipv4 192.0.2.61 auth-port 1812 acct-port 1813\n!\naaa authentication dot1x default group radius\naaa authorization network default group radius\naaa accounting dot1x default start-stop group radius\ndot1x system-auth-control\ninterface GigabitEthernet1/0/10\n switchport mode access\n switchport access vlan 110\n authentication port-control auto\n dot1x pae authenticator\n mab\n authentication host-mode multi-domain\n authentication order dot1x mab\n authentication priority dot1x mab\n authentication event server dead action authorize vlan 730\n authentication event server alive action reinitialize\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/sec/b_1715_sec_9300_cg/configuring_ieee_802_1x_port_based_authentication.html",
+    "assumption": "Authorize using the critical VLAN during an outage. Measure the effects on new and existing hosts separately."
+  },
+  {
+    "id": "iosxe-campus-outage-all",
+    "feature": "security-dot1x",
+    "native": "vlan 110\n name STAFF\n!\nvlan 210\n name PHONES\n!\nvlan 710\n name GUEST\n!\nvlan 720\n name RESTRICTED\n!\nvlan 730\n name CRITICAL\n!\naaa new-model\nradius server RAD1\n address ipv4 192.0.2.61 auth-port 1812 acct-port 1813\n!\naaa authentication dot1x default group radius\naaa authorization network default group radius\naaa accounting dot1x default start-stop group radius\ndot1x system-auth-control\ninterface GigabitEthernet1/0/10\n switchport mode access\n switchport access vlan 110\n authentication port-control auto\n dot1x pae authenticator\n mab\n authentication host-mode multi-auth\n authentication order dot1x mab\n authentication priority dot1x mab\n authentication event server dead action reinitialize vlan 730\n authentication event server alive action reinitialize\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/sec/b_1715_sec_9300_cg/configuring_ieee_802_1x_port_based_authentication.html",
+    "assumption": "Reinitialize existing data sessions on outage. Check address renewal, session impact and reauthentication after recovery."
+  },
+  {
+    "id": "iosxe-campus-critical-phone",
+    "feature": "security-dot1x",
+    "native": "vlan 110\n name STAFF\n!\nvlan 210\n name PHONES\n!\nvlan 710\n name GUEST\n!\nvlan 720\n name RESTRICTED\n!\nvlan 730\n name CRITICAL\n!\naaa new-model\nradius server RAD1\n address ipv4 192.0.2.61 auth-port 1812 acct-port 1813\n!\naaa authentication dot1x default group radius\naaa authorization network default group radius\naaa accounting dot1x default start-stop group radius\ndot1x system-auth-control\ninterface GigabitEthernet1/0/10\n switchport mode access\n switchport access vlan 110\n switchport voice vlan 210\n authentication port-control auto\n dot1x pae authenticator\n mab\n authentication host-mode multi-domain\n authentication order dot1x mab\n authentication priority dot1x mab\n authentication event server dead action authorize vlan 730\n authentication event server dead action authorize voice\n authentication event server alive action reinitialize\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/sec/b_1715_sec_9300_cg/configuring_ieee_802_1x_port_based_authentication.html",
+    "assumption": "A tagged voice device and a data client have separate outage behavior. Check voice service and data isolation."
+  },
+  {
+    "id": "iosxe-campus-voice-reauth",
+    "feature": "security-dot1x",
+    "native": "vlan 110\n name STAFF\n!\nvlan 210\n name PHONES\n!\nvlan 710\n name GUEST\n!\nvlan 720\n name RESTRICTED\n!\nvlan 730\n name CRITICAL\n!\naaa new-model\nradius server RAD1\n address ipv4 192.0.2.61 auth-port 1812 acct-port 1813\n!\naaa authentication dot1x default group radius\naaa authorization network default group radius\naaa accounting dot1x default start-stop group radius\ndot1x system-auth-control\ninterface GigabitEthernet1/0/10\n switchport mode access\n switchport access vlan 110\n switchport voice vlan name PHONES\n authentication port-control auto\n dot1x pae authenticator\n mab\n authentication host-mode multi-auth\n authentication order dot1x mab\n authentication priority dot1x mab\n authentication event server dead action reinitialize vlan 730\n authentication event server dead action authorize voice\n authentication event server alive action reinitialize\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/sec/b_1715_sec_9300_cg/configuring_ieee_802_1x_port_based_authentication.html",
+    "assumption": "Use a dedicated phone VLAN alongside data reinitialization. Confirm which sessions actually move."
+  },
+  {
+    "id": "iosxe-campus-paired-ports",
+    "feature": "security-dot1x",
+    "native": "vlan 110\n name STAFF\n!\nvlan 210\n name PHONES\n!\nvlan 710\n name GUEST\n!\nvlan 720\n name RESTRICTED\n!\nvlan 730\n name CRITICAL\n!\naaa new-model\nradius server RAD1\n address ipv4 192.0.2.61 auth-port 1812 acct-port 1813\n!\naaa authentication dot1x default group radius\naaa authorization network default group radius\naaa accounting dot1x default start-stop group radius\ndot1x system-auth-control\ninterface GigabitEthernet1/0/11\n switchport mode access\n switchport access vlan 110\n authentication port-control auto\n dot1x pae authenticator\n mab\n authentication host-mode single-host\n authentication order dot1x mab\n authentication priority dot1x mab\n authentication event fail action authorize vlan 720\n authentication event no-response action authorize vlan 710\n!\ninterface GigabitEthernet1/0/12\n switchport mode access\n switchport access vlan 110\n switchport voice vlan 210\n authentication port-control auto\n dot1x pae authenticator\n mab\n authentication host-mode multi-domain\n authentication order dot1x mab\n authentication priority dot1x mab\n authentication event server dead action authorize voice\n authentication event server dead action authorize vlan 730\n authentication event server alive action reinitialize\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/sec/b_1715_sec_9300_cg/configuring_ieee_802_1x_port_based_authentication.html",
+    "assumption": "The two access ports use independent admission policies. A phone outage rule must never move to the restricted port."
+  },
+  {
+    "id": "iosxe-campus-clear-actions",
+    "feature": "security-dot1x",
+    "native": "vlan 110\n name STAFF\n!\nvlan 210\n name PHONES\n!\nvlan 710\n name GUEST\n!\nvlan 720\n name RESTRICTED\n!\nvlan 730\n name CRITICAL\n!\naaa new-model\nradius server RAD1\n address ipv4 192.0.2.61 auth-port 1812 acct-port 1813\n!\naaa authentication dot1x default group radius\naaa authorization network default group radius\naaa accounting dot1x default start-stop group radius\ndot1x system-auth-control\ninterface GigabitEthernet1/0/10\n switchport mode access\n switchport access vlan 110\n authentication port-control auto\n dot1x pae authenticator\n mab\n authentication host-mode single-host\n authentication order dot1x mab\n authentication priority dot1x mab\n no authentication event fail\n no authentication event no-response\n no authentication event server dead\n no authentication event server alive\n no authentication violation restrict\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst4500/XE3-11-0E/command/reference/xe-311-cmd.pdf#page=64",
+    "assumption": "These explicit reset requests can disappear after saving. Capture the old policy and verify the effective defaults before restoring it."
+  },
+  {
+    "id": "iosxe-campus-dormant-voice",
+    "feature": "security-dot1x",
+    "native": "vlan 110\n name STAFF\n!\nvlan 210\n name PHONES\n!\nvlan 710\n name GUEST\n!\nvlan 720\n name RESTRICTED\n!\nvlan 730\n name CRITICAL\n!\naaa new-model\nradius server RAD1\n address ipv4 192.0.2.61 auth-port 1812 acct-port 1813\n!\naaa authentication dot1x default group radius\naaa authorization network default group radius\naaa accounting dot1x default start-stop group radius\ndot1x system-auth-control\ninterface GigabitEthernet1/0/10\n switchport mode access\n switchport access vlan 110\n switchport voice vlan 210\n authentication port-control auto\n dot1x pae authenticator\n mab\n authentication host-mode multi-host\n authentication order dot1x mab\n authentication priority dot1x mab\n authentication event server dead action authorize voice\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/sec/b_1715_sec_9300_cg/configuring_ieee_802_1x_port_based_authentication.html",
+    "assumption": "Cisco documents this command as ineffective in multi-host mode. Its presence must not be mistaken for voice availability."
+  },
+  {
+    "id": "iosxe-campus-phone-range",
+    "feature": "catalyst-voice",
+    "native": "vlan 110\n name STAFF\n!\nvlan 210\n name PHONES\n!\ninterface range GigabitEthernet1/0/15 - 18\n switchport mode access\n switchport access vlan 110\n switchport voice vlan name PHONES\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/layer_2_3_commands.pdf#page=174",
+    "assumption": "Four adjacent access ports share one phone VLAN. Check every expanded port before use."
   }
 ]

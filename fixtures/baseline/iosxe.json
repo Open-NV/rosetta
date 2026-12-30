@@ -5281,6 +5281,2926 @@
       }
     }
   },
+  "iosxe-campus-clear-actions": {
+    "native_sha256": "de738534b9d334c113fc6595b4b6da30205845a5ea18ab51114a3eeb98fba060",
+    "statements": 31,
+    "syntax_sha256": "a0dc54c10082e6fe44b10764013d00e2dd715b72b362d4b73658ad7302a09b83",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "enabled": true,
+          "group": [],
+          "method-list": [
+            {
+              "kind": "authentication-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "kind": "authorization-network",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "accounting-mode": "start-stop",
+              "kind": "accounting-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            }
+          ],
+          "server": [
+            {
+              "accounting-port": 1813,
+              "address": "192.0.2.61",
+              "auth-port": 1812,
+              "name": "RAD1",
+              "protocol": "radius"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 110,
+                "dot1x": {
+                  "host-mode": "single-host",
+                  "mab": true,
+                  "method-order": [
+                    "dot1x",
+                    "mab"
+                  ],
+                  "method-priority": [
+                    "dot1x",
+                    "mab"
+                  ],
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "iosxe",
+                  "reset-failure": true,
+                  "reset-no-response": true,
+                  "reset-server-alive": true,
+                  "reset-server-dead": true,
+                  "reset-violation-mode": "restrict"
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/10"
+              },
+              "name": "GigabitEthernet1/0/10"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "iosxe",
+              "system-auth-control": true
+            }
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "STAFF",
+                "vlan-id": 110
+              },
+              "vlan-id": 110
+            },
+            {
+              "config": {
+                "name": "PHONES",
+                "vlan-id": 210
+              },
+              "vlan-id": 210
+            },
+            {
+              "config": {
+                "name": "GUEST",
+                "vlan-id": 710
+              },
+              "vlan-id": 710
+            },
+            {
+              "config": {
+                "name": "RESTRICTED",
+                "vlan-id": 720
+              },
+              "vlan-id": 720
+            },
+            {
+              "config": {
+                "name": "CRITICAL",
+                "vlan-id": 730
+              },
+              "vlan-id": 730
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-campus-critical-phone": {
+    "native_sha256": "83d4459db9b698a69d00424f725767c9fa099f9e45f8e8eacb557d608ff3fd8e",
+    "statements": 30,
+    "syntax_sha256": "c778254ca999224d2481662333da2b04d784487938224892a34f8cfdc9d8dcbb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "enabled": true,
+          "group": [],
+          "method-list": [
+            {
+              "kind": "authentication-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "kind": "authorization-network",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "accounting-mode": "start-stop",
+              "kind": "accounting-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            }
+          ],
+          "server": [
+            {
+              "accounting-port": 1813,
+              "address": "192.0.2.61",
+              "auth-port": 1812,
+              "name": "RAD1",
+              "protocol": "radius"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 110,
+                "catalyst-voice-vlan": {
+                  "profile": "iosxe",
+                  "vlan-id": 210
+                },
+                "dot1x": {
+                  "host-mode": "multi-domain",
+                  "mab": true,
+                  "method-order": [
+                    "dot1x",
+                    "mab"
+                  ],
+                  "method-priority": [
+                    "dot1x",
+                    "mab"
+                  ],
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "iosxe",
+                  "server-alive-reinitialize": true,
+                  "server-dead": {
+                    "action": "authorize",
+                    "vlan-id": 730
+                  },
+                  "server-dead-voice": true
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/10"
+              },
+              "name": "GigabitEthernet1/0/10"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "iosxe",
+              "system-auth-control": true
+            }
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "STAFF",
+                "vlan-id": 110
+              },
+              "vlan-id": 110
+            },
+            {
+              "config": {
+                "name": "PHONES",
+                "vlan-id": 210
+              },
+              "vlan-id": 210
+            },
+            {
+              "config": {
+                "name": "GUEST",
+                "vlan-id": 710
+              },
+              "vlan-id": 710
+            },
+            {
+              "config": {
+                "name": "RESTRICTED",
+                "vlan-id": 720
+              },
+              "vlan-id": 720
+            },
+            {
+              "config": {
+                "name": "CRITICAL",
+                "vlan-id": 730
+              },
+              "vlan-id": 730
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-campus-dormant-voice": {
+    "native_sha256": "973fe043dd2e3cda92d4c6e5aa5db7504e1db35ee3564074ebb5b8abb1df9e75",
+    "statements": 28,
+    "syntax_sha256": "630a217d837ce140975e0e05a84ae26d9b91f05cfcb32485fc8ad2d8b285a3ac",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "enabled": true,
+          "group": [],
+          "method-list": [
+            {
+              "kind": "authentication-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "kind": "authorization-network",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "accounting-mode": "start-stop",
+              "kind": "accounting-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            }
+          ],
+          "server": [
+            {
+              "accounting-port": 1813,
+              "address": "192.0.2.61",
+              "auth-port": 1812,
+              "name": "RAD1",
+              "protocol": "radius"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 110,
+                "catalyst-voice-vlan": {
+                  "profile": "iosxe",
+                  "vlan-id": 210
+                },
+                "dot1x": {
+                  "host-mode": "multi-host",
+                  "mab": true,
+                  "method-order": [
+                    "dot1x",
+                    "mab"
+                  ],
+                  "method-priority": [
+                    "dot1x",
+                    "mab"
+                  ],
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "iosxe",
+                  "server-dead-voice": true
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/10"
+              },
+              "name": "GigabitEthernet1/0/10"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "iosxe",
+              "system-auth-control": true
+            }
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "STAFF",
+                "vlan-id": 110
+              },
+              "vlan-id": 110
+            },
+            {
+              "config": {
+                "name": "PHONES",
+                "vlan-id": 210
+              },
+              "vlan-id": 210
+            },
+            {
+              "config": {
+                "name": "GUEST",
+                "vlan-id": 710
+              },
+              "vlan-id": 710
+            },
+            {
+              "config": {
+                "name": "RESTRICTED",
+                "vlan-id": 720
+              },
+              "vlan-id": 720
+            },
+            {
+              "config": {
+                "name": "CRITICAL",
+                "vlan-id": 730
+              },
+              "vlan-id": 730
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-campus-failure-guest": {
+    "native_sha256": "ac56a730d6eb182e2d0ce1a7b312716230251f25db54dd56157828f9e9a1da60",
+    "statements": 30,
+    "syntax_sha256": "0e21e3d59e87cfe277020defd56deb5cdcce903192e70140d87398753b68bd86",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "enabled": true,
+          "group": [],
+          "method-list": [
+            {
+              "kind": "authentication-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "kind": "authorization-network",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "accounting-mode": "start-stop",
+              "kind": "accounting-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            }
+          ],
+          "server": [
+            {
+              "accounting-port": 1813,
+              "address": "192.0.2.61",
+              "auth-port": 1812,
+              "name": "RAD1",
+              "protocol": "radius"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 110,
+                "dot1x": {
+                  "failure": {
+                    "action": "authorize",
+                    "vlan-id": 720
+                  },
+                  "host-mode": "single-host",
+                  "mab": true,
+                  "method-order": [
+                    "dot1x",
+                    "mab"
+                  ],
+                  "method-priority": [
+                    "dot1x",
+                    "mab"
+                  ],
+                  "no-response-vlan": 710,
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "iosxe",
+                  "server-alive-reinitialize": true,
+                  "server-dead": {
+                    "action": "authorize",
+                    "vlan-id": 730
+                  }
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/10"
+              },
+              "name": "GigabitEthernet1/0/10"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "iosxe",
+              "system-auth-control": true
+            }
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "STAFF",
+                "vlan-id": 110
+              },
+              "vlan-id": 110
+            },
+            {
+              "config": {
+                "name": "PHONES",
+                "vlan-id": 210
+              },
+              "vlan-id": 210
+            },
+            {
+              "config": {
+                "name": "GUEST",
+                "vlan-id": 710
+              },
+              "vlan-id": 710
+            },
+            {
+              "config": {
+                "name": "RESTRICTED",
+                "vlan-id": 720
+              },
+              "vlan-id": 720
+            },
+            {
+              "config": {
+                "name": "CRITICAL",
+                "vlan-id": 730
+              },
+              "vlan-id": 730
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-campus-guest": {
+    "native_sha256": "b2292bcc312fcaa9f38dde7e672e9c18c687f15d2254a768687ca04eeef2ef7e",
+    "statements": 27,
+    "syntax_sha256": "1ac52bcaf455c28a479e73a8d3e3dbac182c70dccfbcce07d49e20b8cbd89f0d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "enabled": true,
+          "group": [],
+          "method-list": [
+            {
+              "kind": "authentication-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "kind": "authorization-network",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "accounting-mode": "start-stop",
+              "kind": "accounting-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            }
+          ],
+          "server": [
+            {
+              "accounting-port": 1813,
+              "address": "192.0.2.61",
+              "auth-port": 1812,
+              "name": "RAD1",
+              "protocol": "radius"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 110,
+                "dot1x": {
+                  "host-mode": "single-host",
+                  "mab": true,
+                  "method-order": [
+                    "dot1x",
+                    "mab"
+                  ],
+                  "method-priority": [
+                    "dot1x",
+                    "mab"
+                  ],
+                  "no-response-vlan": 710,
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "iosxe"
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/10"
+              },
+              "name": "GigabitEthernet1/0/10"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "iosxe",
+              "system-auth-control": true
+            }
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "STAFF",
+                "vlan-id": 110
+              },
+              "vlan-id": 110
+            },
+            {
+              "config": {
+                "name": "PHONES",
+                "vlan-id": 210
+              },
+              "vlan-id": 210
+            },
+            {
+              "config": {
+                "name": "GUEST",
+                "vlan-id": 710
+              },
+              "vlan-id": 710
+            },
+            {
+              "config": {
+                "name": "RESTRICTED",
+                "vlan-id": 720
+              },
+              "vlan-id": 720
+            },
+            {
+              "config": {
+                "name": "CRITICAL",
+                "vlan-id": 730
+              },
+              "vlan-id": 730
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-campus-inline-0": {
+    "native_sha256": "73f3457e688b2cf31a0b636298ccd1d6f2dd47a3471cd70fad737c512bf667b7",
+    "statements": 27,
+    "syntax_sha256": "a59e583bd532252cb00a91074ad141cfcd35678d3c763d7b17020e3d0b5cc3ac",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "enabled": true,
+          "group": [],
+          "method-list": [
+            {
+              "kind": "authentication-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "kind": "authorization-network",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "accounting-mode": "start-stop",
+              "kind": "accounting-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            }
+          ],
+          "server": [
+            {
+              "accounting-port": 1813,
+              "address": "192.0.2.61",
+              "auth-port": 1812,
+              "name": "RAD1",
+              "protocol": "radius"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 110,
+                "dot1x": {
+                  "failure": {
+                    "action": "authorize",
+                    "retry": 0,
+                    "vlan-id": 720
+                  },
+                  "host-mode": "single-host",
+                  "mab": true,
+                  "method-order": [
+                    "dot1x",
+                    "mab"
+                  ],
+                  "method-priority": [
+                    "dot1x",
+                    "mab"
+                  ],
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "iosxe"
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/10"
+              },
+              "name": "GigabitEthernet1/0/10"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "iosxe",
+              "system-auth-control": true
+            }
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "STAFF",
+                "vlan-id": 110
+              },
+              "vlan-id": 110
+            },
+            {
+              "config": {
+                "name": "PHONES",
+                "vlan-id": 210
+              },
+              "vlan-id": 210
+            },
+            {
+              "config": {
+                "name": "GUEST",
+                "vlan-id": 710
+              },
+              "vlan-id": 710
+            },
+            {
+              "config": {
+                "name": "RESTRICTED",
+                "vlan-id": 720
+              },
+              "vlan-id": 720
+            },
+            {
+              "config": {
+                "name": "CRITICAL",
+                "vlan-id": 730
+              },
+              "vlan-id": 730
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-campus-inline-3": {
+    "native_sha256": "b02007469f92d074629854f520271187c7d317da02bb53ed80f626a7a72be069",
+    "statements": 27,
+    "syntax_sha256": "c4bafbf8212cc65ea1aad50068cb32135f511136894a729d9046e1af4a76e9dc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "enabled": true,
+          "group": [],
+          "method-list": [
+            {
+              "kind": "authentication-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "kind": "authorization-network",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "accounting-mode": "start-stop",
+              "kind": "accounting-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            }
+          ],
+          "server": [
+            {
+              "accounting-port": 1813,
+              "address": "192.0.2.61",
+              "auth-port": 1812,
+              "name": "RAD1",
+              "protocol": "radius"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 110,
+                "dot1x": {
+                  "failure": {
+                    "action": "authorize",
+                    "retry": 3,
+                    "vlan-id": 720
+                  },
+                  "host-mode": "single-host",
+                  "mab": true,
+                  "method-order": [
+                    "dot1x",
+                    "mab"
+                  ],
+                  "method-priority": [
+                    "dot1x",
+                    "mab"
+                  ],
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "iosxe"
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/10"
+              },
+              "name": "GigabitEthernet1/0/10"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "iosxe",
+              "system-auth-control": true
+            }
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "STAFF",
+                "vlan-id": 110
+              },
+              "vlan-id": 110
+            },
+            {
+              "config": {
+                "name": "PHONES",
+                "vlan-id": 210
+              },
+              "vlan-id": 210
+            },
+            {
+              "config": {
+                "name": "GUEST",
+                "vlan-id": 710
+              },
+              "vlan-id": 710
+            },
+            {
+              "config": {
+                "name": "RESTRICTED",
+                "vlan-id": 720
+              },
+              "vlan-id": 720
+            },
+            {
+              "config": {
+                "name": "CRITICAL",
+                "vlan-id": 730
+              },
+              "vlan-id": 730
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-campus-inline-5": {
+    "native_sha256": "3da72d19c62cf601dac1d6644635d2951cd9b0a766f9263391e9f9c0c4f793dc",
+    "statements": 27,
+    "syntax_sha256": "1c1ce7f75d205e0372eb77ace47e3dae3ca208d26b4e75f14b0960b48dd052fe",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "enabled": true,
+          "group": [],
+          "method-list": [
+            {
+              "kind": "authentication-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "kind": "authorization-network",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "accounting-mode": "start-stop",
+              "kind": "accounting-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            }
+          ],
+          "server": [
+            {
+              "accounting-port": 1813,
+              "address": "192.0.2.61",
+              "auth-port": 1812,
+              "name": "RAD1",
+              "protocol": "radius"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 110,
+                "dot1x": {
+                  "failure": {
+                    "action": "authorize",
+                    "retry": 5,
+                    "vlan-id": 720
+                  },
+                  "host-mode": "single-host",
+                  "mab": true,
+                  "method-order": [
+                    "dot1x",
+                    "mab"
+                  ],
+                  "method-priority": [
+                    "dot1x",
+                    "mab"
+                  ],
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "iosxe"
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/10"
+              },
+              "name": "GigabitEthernet1/0/10"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "iosxe",
+              "system-auth-control": true
+            }
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "STAFF",
+                "vlan-id": 110
+              },
+              "vlan-id": 110
+            },
+            {
+              "config": {
+                "name": "PHONES",
+                "vlan-id": 210
+              },
+              "vlan-id": 210
+            },
+            {
+              "config": {
+                "name": "GUEST",
+                "vlan-id": 710
+              },
+              "vlan-id": 710
+            },
+            {
+              "config": {
+                "name": "RESTRICTED",
+                "vlan-id": 720
+              },
+              "vlan-id": 720
+            },
+            {
+              "config": {
+                "name": "CRITICAL",
+                "vlan-id": 730
+              },
+              "vlan-id": 730
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-campus-next-method": {
+    "native_sha256": "42e86c2f8dc373292653e5027edd3eb84338e5049542e505ab49f767fe08d9c7",
+    "statements": 27,
+    "syntax_sha256": "88254ad0c088e56e4b05bc337f8532a032c4f4f274e369eb7c8a696508f4b6b7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "enabled": true,
+          "group": [],
+          "method-list": [
+            {
+              "kind": "authentication-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "kind": "authorization-network",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "accounting-mode": "start-stop",
+              "kind": "accounting-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            }
+          ],
+          "server": [
+            {
+              "accounting-port": 1813,
+              "address": "192.0.2.61",
+              "auth-port": 1812,
+              "name": "RAD1",
+              "protocol": "radius"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 110,
+                "dot1x": {
+                  "failure": {
+                    "action": "next-method"
+                  },
+                  "host-mode": "multi-auth",
+                  "mab": true,
+                  "method-order": [
+                    "mab",
+                    "dot1x"
+                  ],
+                  "method-priority": [
+                    "dot1x",
+                    "mab"
+                  ],
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "iosxe"
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/10"
+              },
+              "name": "GigabitEthernet1/0/10"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "iosxe",
+              "system-auth-control": true
+            }
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "STAFF",
+                "vlan-id": 110
+              },
+              "vlan-id": 110
+            },
+            {
+              "config": {
+                "name": "PHONES",
+                "vlan-id": 210
+              },
+              "vlan-id": 210
+            },
+            {
+              "config": {
+                "name": "GUEST",
+                "vlan-id": 710
+              },
+              "vlan-id": 710
+            },
+            {
+              "config": {
+                "name": "RESTRICTED",
+                "vlan-id": 720
+              },
+              "vlan-id": 720
+            },
+            {
+              "config": {
+                "name": "CRITICAL",
+                "vlan-id": 730
+              },
+              "vlan-id": 730
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-campus-outage-all": {
+    "native_sha256": "76afb79490c6c34a4e7fbc112a8efa032bd1ef8ffcb3626ae775c171d3719905",
+    "statements": 28,
+    "syntax_sha256": "ecadacaf9645ad072e8e4eeba91f839d11e318ee5c4d6d1026fb4831c56eaaf6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "enabled": true,
+          "group": [],
+          "method-list": [
+            {
+              "kind": "authentication-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "kind": "authorization-network",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "accounting-mode": "start-stop",
+              "kind": "accounting-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            }
+          ],
+          "server": [
+            {
+              "accounting-port": 1813,
+              "address": "192.0.2.61",
+              "auth-port": 1812,
+              "name": "RAD1",
+              "protocol": "radius"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 110,
+                "dot1x": {
+                  "host-mode": "multi-auth",
+                  "mab": true,
+                  "method-order": [
+                    "dot1x",
+                    "mab"
+                  ],
+                  "method-priority": [
+                    "dot1x",
+                    "mab"
+                  ],
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "iosxe",
+                  "server-alive-reinitialize": true,
+                  "server-dead": {
+                    "action": "reinitialize",
+                    "vlan-id": 730
+                  }
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/10"
+              },
+              "name": "GigabitEthernet1/0/10"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "iosxe",
+              "system-auth-control": true
+            }
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "STAFF",
+                "vlan-id": 110
+              },
+              "vlan-id": 110
+            },
+            {
+              "config": {
+                "name": "PHONES",
+                "vlan-id": 210
+              },
+              "vlan-id": 210
+            },
+            {
+              "config": {
+                "name": "GUEST",
+                "vlan-id": 710
+              },
+              "vlan-id": 710
+            },
+            {
+              "config": {
+                "name": "RESTRICTED",
+                "vlan-id": 720
+              },
+              "vlan-id": 720
+            },
+            {
+              "config": {
+                "name": "CRITICAL",
+                "vlan-id": 730
+              },
+              "vlan-id": 730
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-campus-outage-new": {
+    "native_sha256": "f818035f6161e467ba88ff17b0f10f9c1f9ef2bd77b928935531cb9843a626d4",
+    "statements": 28,
+    "syntax_sha256": "abc11ee9dd78557d440f4f3a68952717408104a777622e32950c946e1dc76212",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "enabled": true,
+          "group": [],
+          "method-list": [
+            {
+              "kind": "authentication-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "kind": "authorization-network",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "accounting-mode": "start-stop",
+              "kind": "accounting-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            }
+          ],
+          "server": [
+            {
+              "accounting-port": 1813,
+              "address": "192.0.2.61",
+              "auth-port": 1812,
+              "name": "RAD1",
+              "protocol": "radius"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 110,
+                "dot1x": {
+                  "host-mode": "multi-domain",
+                  "mab": true,
+                  "method-order": [
+                    "dot1x",
+                    "mab"
+                  ],
+                  "method-priority": [
+                    "dot1x",
+                    "mab"
+                  ],
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "iosxe",
+                  "server-alive-reinitialize": true,
+                  "server-dead": {
+                    "action": "authorize",
+                    "vlan-id": 730
+                  }
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/10"
+              },
+              "name": "GigabitEthernet1/0/10"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "iosxe",
+              "system-auth-control": true
+            }
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "STAFF",
+                "vlan-id": 110
+              },
+              "vlan-id": 110
+            },
+            {
+              "config": {
+                "name": "PHONES",
+                "vlan-id": 210
+              },
+              "vlan-id": 210
+            },
+            {
+              "config": {
+                "name": "GUEST",
+                "vlan-id": 710
+              },
+              "vlan-id": 710
+            },
+            {
+              "config": {
+                "name": "RESTRICTED",
+                "vlan-id": 720
+              },
+              "vlan-id": 720
+            },
+            {
+              "config": {
+                "name": "CRITICAL",
+                "vlan-id": 730
+              },
+              "vlan-id": 730
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-campus-paired-ports": {
+    "native_sha256": "9700e8c5ee14115d1cd34291e3484dec1cfcb47ef4ec8cb6babcdcecfe77f255",
+    "statements": 41,
+    "syntax_sha256": "a3dc651695df9070772aa56b810ac30c4ff4618b7500edb15431beddbccb86cd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "enabled": true,
+          "group": [],
+          "method-list": [
+            {
+              "kind": "authentication-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "kind": "authorization-network",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "accounting-mode": "start-stop",
+              "kind": "accounting-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            }
+          ],
+          "server": [
+            {
+              "accounting-port": 1813,
+              "address": "192.0.2.61",
+              "auth-port": 1812,
+              "name": "RAD1",
+              "protocol": "radius"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 110,
+                "dot1x": {
+                  "failure": {
+                    "action": "authorize",
+                    "vlan-id": 720
+                  },
+                  "host-mode": "single-host",
+                  "mab": true,
+                  "method-order": [
+                    "dot1x",
+                    "mab"
+                  ],
+                  "method-priority": [
+                    "dot1x",
+                    "mab"
+                  ],
+                  "no-response-vlan": 710,
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "iosxe"
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/11"
+              },
+              "name": "GigabitEthernet1/0/11"
+            },
+            {
+              "config": {
+                "access-vlan": 110,
+                "catalyst-voice-vlan": {
+                  "profile": "iosxe",
+                  "vlan-id": 210
+                },
+                "dot1x": {
+                  "host-mode": "multi-domain",
+                  "mab": true,
+                  "method-order": [
+                    "dot1x",
+                    "mab"
+                  ],
+                  "method-priority": [
+                    "dot1x",
+                    "mab"
+                  ],
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "iosxe",
+                  "server-alive-reinitialize": true,
+                  "server-dead": {
+                    "action": "authorize",
+                    "vlan-id": 730
+                  },
+                  "server-dead-voice": true
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/12"
+              },
+              "name": "GigabitEthernet1/0/12"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "iosxe",
+              "system-auth-control": true
+            }
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "STAFF",
+                "vlan-id": 110
+              },
+              "vlan-id": 110
+            },
+            {
+              "config": {
+                "name": "PHONES",
+                "vlan-id": 210
+              },
+              "vlan-id": 210
+            },
+            {
+              "config": {
+                "name": "GUEST",
+                "vlan-id": 710
+              },
+              "vlan-id": 710
+            },
+            {
+              "config": {
+                "name": "RESTRICTED",
+                "vlan-id": 720
+              },
+              "vlan-id": 720
+            },
+            {
+              "config": {
+                "name": "CRITICAL",
+                "vlan-id": 730
+              },
+              "vlan-id": 730
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-campus-phone-named": {
+    "native_sha256": "bf3d8636b84b26adcfa0887d424e7f79a7bf6c156d01040550c1eb004e4f037e",
+    "statements": 8,
+    "syntax_sha256": "53ffac573f63a8500d8ec6e4b93133200d8c3014e1b50fbee5fa42e5d8be6792",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 110,
+                "catalyst-voice-vlan": {
+                  "profile": "iosxe",
+                  "vlan-name": "PHONES"
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/14"
+              },
+              "name": "GigabitEthernet1/0/14"
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "STAFF",
+                "vlan-id": 110
+              },
+              "vlan-id": 110
+            },
+            {
+              "config": {
+                "name": "PHONES",
+                "vlan-id": 210
+              },
+              "vlan-id": 210
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-campus-phone-none": {
+    "native_sha256": "ae2b28005f5b66639f8f111af5611d1170acf7cac7c2b5e9a530bbe3467ad16a",
+    "statements": 8,
+    "syntax_sha256": "44dad3a2a7575d09f4f207b076095a2d342c1b86a52e38d4eba8a633222054ce",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 110,
+                "catalyst-voice-vlan": {
+                  "mode": "none",
+                  "profile": "iosxe"
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/14"
+              },
+              "name": "GigabitEthernet1/0/14"
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "STAFF",
+                "vlan-id": 110
+              },
+              "vlan-id": 110
+            },
+            {
+              "config": {
+                "name": "PHONES",
+                "vlan-id": 210
+              },
+              "vlan-id": 210
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-campus-phone-priority": {
+    "native_sha256": "026af5b045299b5a9b159721dff9886653bebea806bcf195cb4719c846dcccaf",
+    "statements": 8,
+    "syntax_sha256": "f460d3e262a554124d53f9445587840c47c88c228d75a35fd66cdab04ecb9f29",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 110,
+                "catalyst-voice-vlan": {
+                  "mode": "dot1p",
+                  "profile": "iosxe"
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/14"
+              },
+              "name": "GigabitEthernet1/0/14"
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "STAFF",
+                "vlan-id": 110
+              },
+              "vlan-id": 110
+            },
+            {
+              "config": {
+                "name": "PHONES",
+                "vlan-id": 210
+              },
+              "vlan-id": 210
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-campus-phone-range": {
+    "native_sha256": "3b090ca1764a35d73fd8342e6d85bf67ac873da57532010b95823647c6e96242",
+    "statements": 8,
+    "syntax_sha256": "94998038f0566eaf1bf3e63203fe07a9494cfea85762616d5d4638d495ec4250",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 110,
+                "catalyst-voice-vlan": {
+                  "profile": "iosxe",
+                  "vlan-name": "PHONES"
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/15"
+              },
+              "name": "GigabitEthernet1/0/15"
+            },
+            {
+              "config": {
+                "access-vlan": 110,
+                "catalyst-voice-vlan": {
+                  "profile": "iosxe",
+                  "vlan-name": "PHONES"
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/16"
+              },
+              "name": "GigabitEthernet1/0/16"
+            },
+            {
+              "config": {
+                "access-vlan": 110,
+                "catalyst-voice-vlan": {
+                  "profile": "iosxe",
+                  "vlan-name": "PHONES"
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/17"
+              },
+              "name": "GigabitEthernet1/0/17"
+            },
+            {
+              "config": {
+                "access-vlan": 110,
+                "catalyst-voice-vlan": {
+                  "profile": "iosxe",
+                  "vlan-name": "PHONES"
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/18"
+              },
+              "name": "GigabitEthernet1/0/18"
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "STAFF",
+                "vlan-id": 110
+              },
+              "vlan-id": 110
+            },
+            {
+              "config": {
+                "name": "PHONES",
+                "vlan-id": 210
+              },
+              "vlan-id": 210
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-campus-phone-reset": {
+    "native_sha256": "fb3b3680c6348fab124559b51dd6b7a2844b2093aca19f7e34c5ea03efbbcec1",
+    "statements": 8,
+    "syntax_sha256": "0c4f88171f43c0bf53bb90517439240759f526703b75c89beb904dceca5b33f6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 110,
+                "catalyst-voice-vlan": {
+                  "mode": "reset",
+                  "profile": "iosxe"
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/14"
+              },
+              "name": "GigabitEthernet1/0/14"
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "STAFF",
+                "vlan-id": 110
+              },
+              "vlan-id": 110
+            },
+            {
+              "config": {
+                "name": "PHONES",
+                "vlan-id": 210
+              },
+              "vlan-id": 210
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-campus-phone-tagged": {
+    "native_sha256": "8df50228e317bdfa664e4f9cfdd8c0a4eb239e540756b45c7a5cbee347cd891a",
+    "statements": 8,
+    "syntax_sha256": "93388484a9a3066ee25e6851003741515ea33cab051c40fc71aa83bfad234196",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 110,
+                "catalyst-voice-vlan": {
+                  "profile": "iosxe",
+                  "vlan-id": 210
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/14"
+              },
+              "name": "GigabitEthernet1/0/14"
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "STAFF",
+                "vlan-id": 110
+              },
+              "vlan-id": 110
+            },
+            {
+              "config": {
+                "name": "PHONES",
+                "vlan-id": 210
+              },
+              "vlan-id": 210
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-campus-phone-untagged": {
+    "native_sha256": "e84302ef1296e1227c16e48406f706bc724dfe4a30dfb9e3a6cffa0c12920f92",
+    "statements": 8,
+    "syntax_sha256": "fffdee5a14fc9c1f4f61b4f395da25c8fc8c639883538ff4d73584f552746e54",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 110,
+                "catalyst-voice-vlan": {
+                  "mode": "untagged",
+                  "profile": "iosxe"
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/14"
+              },
+              "name": "GigabitEthernet1/0/14"
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "STAFF",
+                "vlan-id": 110
+              },
+              "vlan-id": 110
+            },
+            {
+              "config": {
+                "name": "PHONES",
+                "vlan-id": 210
+              },
+              "vlan-id": 210
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-campus-restricted": {
+    "native_sha256": "5a1a539aa1c143d3896a7facd92f66d7431a11d41efc5fa7ff6b6522de6d0df1",
+    "statements": 28,
+    "syntax_sha256": "b07bd5fe07d92f69da98bc7e86c5a13004e0a8a3b77ea38b776645896257a533",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "enabled": true,
+          "group": [],
+          "method-list": [
+            {
+              "kind": "authentication-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "kind": "authorization-network",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "accounting-mode": "start-stop",
+              "kind": "accounting-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            }
+          ],
+          "server": [
+            {
+              "accounting-port": 1813,
+              "address": "192.0.2.61",
+              "auth-port": 1812,
+              "name": "RAD1",
+              "protocol": "radius"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 110,
+                "dot1x": {
+                  "failure": {
+                    "action": "authorize",
+                    "vlan-id": 720
+                  },
+                  "failure-retry": 2,
+                  "host-mode": "single-host",
+                  "mab": true,
+                  "method-order": [
+                    "dot1x",
+                    "mab"
+                  ],
+                  "method-priority": [
+                    "dot1x",
+                    "mab"
+                  ],
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "iosxe"
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/10"
+              },
+              "name": "GigabitEthernet1/0/10"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "iosxe",
+              "system-auth-control": true
+            }
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "STAFF",
+                "vlan-id": 110
+              },
+              "vlan-id": 110
+            },
+            {
+              "config": {
+                "name": "PHONES",
+                "vlan-id": 210
+              },
+              "vlan-id": 210
+            },
+            {
+              "config": {
+                "name": "GUEST",
+                "vlan-id": 710
+              },
+              "vlan-id": 710
+            },
+            {
+              "config": {
+                "name": "RESTRICTED",
+                "vlan-id": 720
+              },
+              "vlan-id": 720
+            },
+            {
+              "config": {
+                "name": "CRITICAL",
+                "vlan-id": 730
+              },
+              "vlan-id": 730
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-campus-violation-protect": {
+    "native_sha256": "9425ff1cdd98b72cd559c334eab4f48a40959438db998cf99c7fd0b1e0952478",
+    "statements": 27,
+    "syntax_sha256": "c6f859ad397d1c0e0aafd21a702e09e596421d5c2c8aedf81b9263deb194ef32",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "enabled": true,
+          "group": [],
+          "method-list": [
+            {
+              "kind": "authentication-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "kind": "authorization-network",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "accounting-mode": "start-stop",
+              "kind": "accounting-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            }
+          ],
+          "server": [
+            {
+              "accounting-port": 1813,
+              "address": "192.0.2.61",
+              "auth-port": 1812,
+              "name": "RAD1",
+              "protocol": "radius"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 110,
+                "dot1x": {
+                  "host-mode": "single-host",
+                  "mab": true,
+                  "method-order": [
+                    "dot1x",
+                    "mab"
+                  ],
+                  "method-priority": [
+                    "dot1x",
+                    "mab"
+                  ],
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "iosxe",
+                  "violation": "protect"
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/10"
+              },
+              "name": "GigabitEthernet1/0/10"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "iosxe",
+              "system-auth-control": true
+            }
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "STAFF",
+                "vlan-id": 110
+              },
+              "vlan-id": 110
+            },
+            {
+              "config": {
+                "name": "PHONES",
+                "vlan-id": 210
+              },
+              "vlan-id": 210
+            },
+            {
+              "config": {
+                "name": "GUEST",
+                "vlan-id": 710
+              },
+              "vlan-id": 710
+            },
+            {
+              "config": {
+                "name": "RESTRICTED",
+                "vlan-id": 720
+              },
+              "vlan-id": 720
+            },
+            {
+              "config": {
+                "name": "CRITICAL",
+                "vlan-id": 730
+              },
+              "vlan-id": 730
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-campus-violation-replace": {
+    "native_sha256": "0d89431704d411e293a4d05bb4ec3687646a8bd145e4cadc46fb0b4d8df995d1",
+    "statements": 27,
+    "syntax_sha256": "0f636ab45d8a9ae8ca363f01348a37a4c64a16768cfdc0e093870862ebc28ed0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "enabled": true,
+          "group": [],
+          "method-list": [
+            {
+              "kind": "authentication-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "kind": "authorization-network",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "accounting-mode": "start-stop",
+              "kind": "accounting-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            }
+          ],
+          "server": [
+            {
+              "accounting-port": 1813,
+              "address": "192.0.2.61",
+              "auth-port": 1812,
+              "name": "RAD1",
+              "protocol": "radius"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 110,
+                "dot1x": {
+                  "host-mode": "single-host",
+                  "mab": true,
+                  "method-order": [
+                    "dot1x",
+                    "mab"
+                  ],
+                  "method-priority": [
+                    "dot1x",
+                    "mab"
+                  ],
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "iosxe",
+                  "violation": "replace"
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/10"
+              },
+              "name": "GigabitEthernet1/0/10"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "iosxe",
+              "system-auth-control": true
+            }
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "STAFF",
+                "vlan-id": 110
+              },
+              "vlan-id": 110
+            },
+            {
+              "config": {
+                "name": "PHONES",
+                "vlan-id": 210
+              },
+              "vlan-id": 210
+            },
+            {
+              "config": {
+                "name": "GUEST",
+                "vlan-id": 710
+              },
+              "vlan-id": 710
+            },
+            {
+              "config": {
+                "name": "RESTRICTED",
+                "vlan-id": 720
+              },
+              "vlan-id": 720
+            },
+            {
+              "config": {
+                "name": "CRITICAL",
+                "vlan-id": 730
+              },
+              "vlan-id": 730
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-campus-violation-restrict": {
+    "native_sha256": "64bd8013489838787ca726b277202d3bc8a141fc0656141dbc1f5f5e41251cec",
+    "statements": 27,
+    "syntax_sha256": "e8cfe5d262afce56d6753872fa0765355b83ba7e02235eb775e16b43dc2be0bd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "enabled": true,
+          "group": [],
+          "method-list": [
+            {
+              "kind": "authentication-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "kind": "authorization-network",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "accounting-mode": "start-stop",
+              "kind": "accounting-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            }
+          ],
+          "server": [
+            {
+              "accounting-port": 1813,
+              "address": "192.0.2.61",
+              "auth-port": 1812,
+              "name": "RAD1",
+              "protocol": "radius"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 110,
+                "dot1x": {
+                  "host-mode": "single-host",
+                  "mab": true,
+                  "method-order": [
+                    "dot1x",
+                    "mab"
+                  ],
+                  "method-priority": [
+                    "dot1x",
+                    "mab"
+                  ],
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "iosxe",
+                  "violation": "restrict"
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/10"
+              },
+              "name": "GigabitEthernet1/0/10"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "iosxe",
+              "system-auth-control": true
+            }
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "STAFF",
+                "vlan-id": 110
+              },
+              "vlan-id": 110
+            },
+            {
+              "config": {
+                "name": "PHONES",
+                "vlan-id": 210
+              },
+              "vlan-id": 210
+            },
+            {
+              "config": {
+                "name": "GUEST",
+                "vlan-id": 710
+              },
+              "vlan-id": 710
+            },
+            {
+              "config": {
+                "name": "RESTRICTED",
+                "vlan-id": 720
+              },
+              "vlan-id": 720
+            },
+            {
+              "config": {
+                "name": "CRITICAL",
+                "vlan-id": 730
+              },
+              "vlan-id": 730
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-campus-violation-shutdown": {
+    "native_sha256": "f7d1708093ed119509491c48869fda925b7d922b809e5fdd42477bda6e7f7a80",
+    "statements": 27,
+    "syntax_sha256": "9f6ee6dc5e45541dbedc465fb212c249b1b131878cd21410866227eea54d4c86",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "enabled": true,
+          "group": [],
+          "method-list": [
+            {
+              "kind": "authentication-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "kind": "authorization-network",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "accounting-mode": "start-stop",
+              "kind": "accounting-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            }
+          ],
+          "server": [
+            {
+              "accounting-port": 1813,
+              "address": "192.0.2.61",
+              "auth-port": 1812,
+              "name": "RAD1",
+              "protocol": "radius"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 110,
+                "dot1x": {
+                  "host-mode": "single-host",
+                  "mab": true,
+                  "method-order": [
+                    "dot1x",
+                    "mab"
+                  ],
+                  "method-priority": [
+                    "dot1x",
+                    "mab"
+                  ],
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "iosxe",
+                  "violation": "shutdown"
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/10"
+              },
+              "name": "GigabitEthernet1/0/10"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "iosxe",
+              "system-auth-control": true
+            }
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "STAFF",
+                "vlan-id": 110
+              },
+              "vlan-id": 110
+            },
+            {
+              "config": {
+                "name": "PHONES",
+                "vlan-id": 210
+              },
+              "vlan-id": 210
+            },
+            {
+              "config": {
+                "name": "GUEST",
+                "vlan-id": 710
+              },
+              "vlan-id": 710
+            },
+            {
+              "config": {
+                "name": "RESTRICTED",
+                "vlan-id": 720
+              },
+              "vlan-id": 720
+            },
+            {
+              "config": {
+                "name": "CRITICAL",
+                "vlan-id": 730
+              },
+              "vlan-id": 730
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-campus-voice-reauth": {
+    "native_sha256": "7b9dabd26613c673dd980cba97ba67155213a4d481a3b6a6c94d6b90f3b7ac73",
+    "statements": 30,
+    "syntax_sha256": "28584de1a5d2c83a812cb640f883d973fdc5db42c89c40452b79ea9c72478ceb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "enabled": true,
+          "group": [],
+          "method-list": [
+            {
+              "kind": "authentication-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "kind": "authorization-network",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "accounting-mode": "start-stop",
+              "kind": "accounting-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            }
+          ],
+          "server": [
+            {
+              "accounting-port": 1813,
+              "address": "192.0.2.61",
+              "auth-port": 1812,
+              "name": "RAD1",
+              "protocol": "radius"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 110,
+                "catalyst-voice-vlan": {
+                  "profile": "iosxe",
+                  "vlan-name": "PHONES"
+                },
+                "dot1x": {
+                  "host-mode": "multi-auth",
+                  "mab": true,
+                  "method-order": [
+                    "dot1x",
+                    "mab"
+                  ],
+                  "method-priority": [
+                    "dot1x",
+                    "mab"
+                  ],
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "iosxe",
+                  "server-alive-reinitialize": true,
+                  "server-dead": {
+                    "action": "reinitialize",
+                    "vlan-id": 730
+                  },
+                  "server-dead-voice": true
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/10"
+              },
+              "name": "GigabitEthernet1/0/10"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "iosxe",
+              "system-auth-control": true
+            }
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "STAFF",
+                "vlan-id": 110
+              },
+              "vlan-id": 110
+            },
+            {
+              "config": {
+                "name": "PHONES",
+                "vlan-id": 210
+              },
+              "vlan-id": 210
+            },
+            {
+              "config": {
+                "name": "GUEST",
+                "vlan-id": 710
+              },
+              "vlan-id": 710
+            },
+            {
+              "config": {
+                "name": "RESTRICTED",
+                "vlan-id": 720
+              },
+              "vlan-id": 720
+            },
+            {
+              "config": {
+                "name": "CRITICAL",
+                "vlan-id": 730
+              },
+              "vlan-id": 730
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-campus-web-fallback": {
+    "native_sha256": "dcaf108543141ea84d6e1eb03566d923383196b73bda41f3e728e7dd8b3fe3bc",
+    "statements": 27,
+    "syntax_sha256": "15e9962a75126c04a4f804d0b7f26235b5f36a9a9532c2f05e2e3feee6563e6e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "enabled": true,
+          "group": [],
+          "method-list": [
+            {
+              "kind": "authentication-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "kind": "authorization-network",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "accounting-mode": "start-stop",
+              "kind": "accounting-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            }
+          ],
+          "server": [
+            {
+              "accounting-port": 1813,
+              "address": "192.0.2.61",
+              "auth-port": 1812,
+              "name": "RAD1",
+              "protocol": "radius"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 110,
+                "dot1x": {
+                  "failure": {
+                    "action": "next-method"
+                  },
+                  "host-mode": "single-host",
+                  "mab": true,
+                  "method-order": [
+                    "mab",
+                    "dot1x",
+                    "webauth"
+                  ],
+                  "method-priority": [
+                    "dot1x",
+                    "mab",
+                    "webauth"
+                  ],
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "iosxe"
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/10"
+              },
+              "name": "GigabitEthernet1/0/10"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "iosxe",
+              "system-auth-control": true
+            }
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "STAFF",
+                "vlan-id": 110
+              },
+              "vlan-id": 110
+            },
+            {
+              "config": {
+                "name": "PHONES",
+                "vlan-id": 210
+              },
+              "vlan-id": 210
+            },
+            {
+              "config": {
+                "name": "GUEST",
+                "vlan-id": 710
+              },
+              "vlan-id": 710
+            },
+            {
+              "config": {
+                "name": "RESTRICTED",
+                "vlan-id": 720
+              },
+              "vlan-id": 720
+            },
+            {
+              "config": {
+                "name": "CRITICAL",
+                "vlan-id": 730
+              },
+              "vlan-id": 730
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-campus-web-second": {
+    "native_sha256": "a9f2cc92f6eda53585cddadf3d6e5143b19f7f4019e69b74521972c0e2d108c8",
+    "statements": 26,
+    "syntax_sha256": "c21530a3e0ee48ad382677ae87a48733c56aa00d4c97201a96af28b05a7c452e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "enabled": true,
+          "group": [],
+          "method-list": [
+            {
+              "kind": "authentication-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "kind": "authorization-network",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "accounting-mode": "start-stop",
+              "kind": "accounting-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            }
+          ],
+          "server": [
+            {
+              "accounting-port": 1813,
+              "address": "192.0.2.61",
+              "auth-port": 1812,
+              "name": "RAD1",
+              "protocol": "radius"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 110,
+                "dot1x": {
+                  "failure": {
+                    "action": "next-method"
+                  },
+                  "host-mode": "single-host",
+                  "method-order": [
+                    "dot1x",
+                    "webauth"
+                  ],
+                  "method-priority": [
+                    "dot1x",
+                    "webauth"
+                  ],
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "iosxe"
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/10"
+              },
+              "name": "GigabitEthernet1/0/10"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "iosxe",
+              "system-auth-control": true
+            }
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "STAFF",
+                "vlan-id": 110
+              },
+              "vlan-id": 110
+            },
+            {
+              "config": {
+                "name": "PHONES",
+                "vlan-id": 210
+              },
+              "vlan-id": 210
+            },
+            {
+              "config": {
+                "name": "GUEST",
+                "vlan-id": 710
+              },
+              "vlan-id": 710
+            },
+            {
+              "config": {
+                "name": "RESTRICTED",
+                "vlan-id": 720
+              },
+              "vlan-id": 720
+            },
+            {
+              "config": {
+                "name": "CRITICAL",
+                "vlan-id": 730
+              },
+              "vlan-id": 730
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-cdp-suppression": {
     "native_sha256": "a7f8052fb17683ecef1b02e83e23d957bb3e8548fbbcafb1b74f7d43818aa3f3",
     "statements": 3,

@@ -195,6 +195,7 @@ def validate(candidate):
             raise ConfigError("NX-API HTTPS port requires the NX-API feature")
     from . import (
         address_client,
+        catalyst_access,
         dot1x,
         eos_tracking,
         ethernet,
@@ -354,6 +355,7 @@ def validate(candidate):
     nat64_checks.validate_device(device)
     profiles.zones.validate_interfaces(device)
     dot1x.validate(system, device.get("interfaces", {}).get("interface", []))
+    catalyst_access.validate_device(device)
     lacp.validate_device(system, device.get("interfaces", {}).get("interface", []))
     xr_services.validate_cfm(
         device.get("interfaces", {}).get("interface", []),
@@ -636,6 +638,7 @@ def validate(candidate):
             or {
                 "mode",
                 "access-vlan",
+                "catalyst-voice-vlan",
                 "native-vlan",
                 "trunk-allowed",
                 "edge-port",
@@ -1300,6 +1303,7 @@ def merge(candidate, running):
                 "port-security",
                 "xr-efp",
                 "dot1x",
+                "catalyst-voice-vlan",
                 "vyos-bridge",
                 "vyos-ethernet-tunnel",
                 "vyos-anycast",

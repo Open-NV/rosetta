@@ -7874,13 +7874,77 @@ module opennv-rosetta {
             }
             leaf-list method-order {
               ordered-by user;
-              type enumeration { enum dot1x; enum mab; }
+              type enumeration { enum dot1x; enum mab; enum webauth; }
+              must ". != 'webauth' or ../profile = 'ios' or ../profile = 'iosxe'";
             }
             leaf-list method-priority {
               when "../profile = 'ios' or ../profile = 'iosxe'";
               ordered-by user;
-              type enumeration { enum dot1x; enum mab; }
+              type enumeration { enum dot1x; enum mab; enum webauth; }
               description "Authentication Manager priority list, independently ordered from method-order.";
+            }
+            container failure {
+              when "../profile = 'ios' or ../profile = 'iosxe'";
+              presence "Action following a failed authentication attempt.";
+              leaf action { type enumeration { enum authorize; enum next-method; } mandatory true; }
+              leaf retry { type uint8 { range "0..5"; } }
+              leaf vlan-id { when "../action = 'authorize'"; type uint16 { range "1..4094"; } mandatory true; }
+              must "action != 'authorize' or not(../host-mode) or ../host-mode = 'single-host'";
+            }
+            leaf reset-failure {
+              when "../profile = 'ios' or ../profile = 'iosxe'";
+              type boolean; must ". = 'true' and not(../failure or ../failure-retry)";
+            }
+            leaf reset-no-response {
+              when "../profile = 'ios' or ../profile = 'iosxe'";
+              type boolean; must ". = 'true' and not(../no-response-vlan)";
+            }
+            leaf reset-server-dead {
+              when "../profile = 'ios' or ../profile = 'iosxe'";
+              type boolean; must ". = 'true' and not(../server-dead or ../server-dead-voice)";
+            }
+            leaf reset-server-alive {
+              when "../profile = 'ios' or ../profile = 'iosxe'";
+              type boolean; must ". = 'true' and not(../server-alive-reinitialize)";
+            }
+            leaf reset-violation-mode {
+              when "../profile = 'ios' or ../profile = 'iosxe'";
+              type enumeration { enum protect; enum replace; enum restrict; enum shutdown; }
+              must "not(../violation or ../reset-violation)";
+            }
+            leaf reset-violation {
+              when "../profile = 'ios' or ../profile = 'iosxe'";
+              type boolean; must ". = 'true' and not(../violation)";
+            }
+            leaf failure-retry {
+              when "../profile = 'ios' or ../profile = 'iosxe'";
+              type uint8 { range "0..5"; }
+              must "not(../failure/retry)";
+              description "Standalone retry command, separate from an inline retry count.";
+            }
+            leaf no-response-vlan {
+              when "../profile = 'ios' or ../profile = 'iosxe'";
+              type uint16 { range "1..4094"; }
+            }
+            container server-dead {
+              when "../profile = 'ios' or ../profile = 'iosxe'";
+              presence "Data session action during an AAA outage.";
+              leaf action { type enumeration { enum authorize; enum reinitialize; } mandatory true; }
+              leaf vlan-id { type uint16 { range "1..4094"; } }
+              must "../profile = 'iosxe' or action = 'authorize' or vlan-id";
+            }
+            leaf server-dead-voice {
+              when "../profile = 'ios' or ../profile = 'iosxe'";
+              type boolean;
+              must ". = 'true'";
+            }
+            leaf server-alive-reinitialize {
+              when "../profile = 'ios' or ../profile = 'iosxe'";
+              type boolean; must ". = 'true'";
+            }
+            leaf violation {
+              when "../profile = 'ios' or ../profile = 'iosxe'";
+              type enumeration { enum protect; enum replace; enum restrict; enum shutdown; }
             }
             leaf authentication-periodic {
               when "../profile != 'nxos'";
@@ -8734,6 +8798,19 @@ module opennv-rosetta {
             must "port-priority or lacp-period-short";
           }
           leaf access-vlan { type uint16 { range "1..4094"; } }
+          container catalyst-voice-vlan {
+            presence "Explicit Catalyst phone VLAN assignment or reset.";
+            leaf profile { type enumeration { enum ios; enum iosxe; } mandatory true; }
+            choice assignment {
+              mandatory true;
+              leaf vlan-id { type uint16 { range "1..4094"; } }
+              leaf vlan-name {
+                type string { length "1..128"; pattern '[A-Za-z0-9_.:-]+'; }
+                must "../profile = 'iosxe'";
+              }
+              leaf mode { type enumeration { enum dot1p; enum none; enum untagged; enum reset; } }
+            }
+          }
           leaf mode { type enumeration { enum access; enum trunk; enum dot1q-tunnel; } }
           list vlan-mapping {
             key "customer-vlan";

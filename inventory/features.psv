@@ -54,7 +54,7 @@ Interfaces|QinQ and EVC|Inner/outer tags, service instance, match ranges, rewrit
 Interfaces|Port aggregation|Static bundle, min-links, fallback, member inheritance, hashing|T|P|C|T|V|V|V|V
 Interfaces|LACP|Active and passive, member timers, system and port priorities, minimum links and review interval, maximum active members, standby, suspension and fallback|V|P|C|V|V|V|V|V
 Switching|VLAN database|Single, list, range, name, suspension and reserved IDs|V|P|C|V|P|V|V|V
-Switching|Access VLAN|Untagged PVID, voice, auxiliary, access fallback and default VLAN|V|P|C|V|P|V|V|V
+Switching|Access VLAN|Untagged PVID, voice VLAN by ID or name, phone tagging, auxiliary, access fallback and default VLAN|V|P|C|V|P|V|V|V
 Switching|Trunk VLANs|Native, allowed all/none, add/remove/except, disjoint ranges and tagging|V|P|C|V|P|V|V|V
 Switching|SVI and IRB|Autostate, bridge virtual interface, VLAN interface, anycast and VRF|T|P|C|T|P|V|V|V
 Switching|VTP and DTP|Version, domain, pruning, server/client/transparent and negotiation|V|P|?|P|?|-|-|-
@@ -70,7 +70,7 @@ Switching|Fabric extenders|FEX IDs, pinning, parent fabric, host ports, dual hom
 Switching|TRILL and FabricPath|Switch IDs, IS-IS fabric, edge ports and multi-destination trees|-|-|-|H|-|-|-|-
 Switching|Storage Ethernet|FCoE, VSAN membership, vFC, FIP snooping and zoning|?|?|-|H|?|?|?|-
 Switching|Port security|Learned MAC limits, secure MAC, aging, violation actions and recovery|T|P|C|T|P|P|P|?
-Switching|802.1X and MAB|Authenticator, MAC authentication, host mode, order, priority, reauthentication, timeouts, guest VLAN, CoA and fallback ACL|P|P|C|P|H|P|P|P
+Switching|802.1X and MAB|Authenticator, MAC authentication, host mode, order, priority, WebAuth fallback, reauthentication, guest and restricted VLANs, critical data and voice, server recovery, violations, CoA and fallback ACL|P|P|C|P|H|P|P|P
 Switching|DHCP snooping|Trust, rate limits, Option 82, bindings and persistence|T|P|?|P|P|P|P|?
 Switching|ARP inspection and IP source guard|Trust, ARP ACL, validation modes, static/dynamic bindings and logging|V|P|?|P|P|P|?|?
 Switching|IPv6 first-hop security|RA guard, DHCPv6 guard, ND inspection, source guard and device tracking|P|P|?|P|?|P|?|P

@@ -100,7 +100,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | VLAN database | P | — | [Path](../schema/search.md#match-iosxe-vlan-database) | [Vector 3](../../fixtures/typed/iosxe.json#L2623) · [Strict 1](../../fixtures/research/iosxe.json#L52) | Single, list, range, name, suspension and reserved IDs |
-| Access VLAN | P | — | [Path](../schema/search.md#match-iosxe-access-vlan) | [Vector 3](../../fixtures/typed/iosxe.json#L2642) | Untagged PVID, voice, auxiliary, access fallback and default VLAN |
+| Access VLAN | P | [documented 1411](#source-1411) | [Path](../schema/search.md#match-iosxe-access-vlan) | [Vector 3](../../fixtures/typed/iosxe.json#L2642) · [Strict 7](../../fixtures/research/iosxe.json#L4525) | Untagged PVID, voice VLAN by ID or name, phone tagging, auxiliary, access fallback and default VLAN |
 | Trunk VLANs | P | — | [Path](../schema/search.md#match-iosxe-trunk-vlans) | [Vector 9](../../fixtures/typed/iosxe.json#L2740) · [Strict 1](../../fixtures/research/iosxe.json#L1816) | Native, allowed all/none, add/remove/except, disjoint ranges and tagging |
 | SVI and IRB | P | — | [Path](../schema/search.md#match-iosxe-svi-and-irb) | [Strict 1](../../fixtures/research/iosxe.json#L164) | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
 | VTP and DTP | P | — | [Path](../schema/search.md#match-iosxe-vtp-and-dtp) | [Strict 8](../../fixtures/research/iosxe.json#L528) | Version, domain, pruning, server/client/transparent and negotiation |
@@ -116,7 +116,7 @@ Example links open the first case in each group. Vector includes independent exp
 | TRILL and FabricPath | - | — | — | — | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
 | Storage Ethernet | ? | — | — | — | FCoE, VSAN membership, vFC, FIP snooping and zoning |
 | Port security | P | — | [Path](../schema/search.md#match-iosxe-port-security) | [Strict 1](../../fixtures/research/iosxe.json#L570) | Learned MAC limits, secure MAC, aging, violation actions and recovery |
-| 802.1X and MAB | P | [documented 954](#source-954) · [caveat 955](#source-955) | [Path](../schema/search.md#match-iosxe-802-1x-and-mab) | [Vector 3](../../fixtures/typed/iosxe.json#L4172) · [Strict 13](../../fixtures/research/iosxe.json#L108) · [Inspect 2](../../fixtures/research/iosxe.json#L115) | Authenticator, MAC authentication, host mode, order, priority, reauthentication, timeouts, guest VLAN, CoA and fallback ACL |
+| 802.1X and MAB | P | [documented 954](#source-954) · [caveat 955](#source-955) · [documented 1412](#source-1412) · [caveat 1413](#source-1413) · [caveat 1414](#source-1414) | [Path](../schema/search.md#match-iosxe-802-1x-and-mab) | [Vector 3](../../fixtures/typed/iosxe.json#L4172) · [Strict 33](../../fixtures/research/iosxe.json#L108) · [Inspect 2](../../fixtures/research/iosxe.json#L115) | Authenticator, MAC authentication, host mode, order, priority, WebAuth fallback, reauthentication, guest and restricted VLANs, critical data and voice, server recovery, violations, CoA and fallback ACL |
 | DHCP snooping | P | — | [Path](../schema/search.md#match-iosxe-dhcp-snooping) | [Strict 2](../../fixtures/research/iosxe.json#L1480) · [Inspect 2](../../fixtures/research/iosxe.json#L136) | Trust, rate limits, Option 82, bindings and persistence |
 | ARP inspection and IP source guard | P | — | [Path](../schema/search.md#match-iosxe-arp-inspection-and-ip-source-guard) | [Strict 22](../../fixtures/research/iosxe.json#L1487) · [Inspect 1](../../fixtures/research/iosxe.json#L591) | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
 | IPv6 first-hop security | P | — | — | [Strict 2](../../fixtures/research/iosxe.json#L598) | RA guard, DHCPv6 guard, ND inspection, source guard and device tracking |
@@ -1690,3 +1690,27 @@ The interface, IPv4 host filter, buffer and cleanup returned to EXEC without a r
 **documented** · [IOS XE carrier-grade NAT port blocks](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/xe-3s/nat-xe-3s-book/iadnat-bpa.html)
 
 Bulk allocation, paired address limits and a version 9 collector. Verify forwarding hardware, capacity, pool restrictions and logging independently.
+
+### Source 1411
+
+**documented** · [Catalyst 9300 IOS XE 17.15 phone VLAN](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/layer_2_3_commands.pdf#page=174)
+
+Phone VLAN number or name, priority tag, none, untagged and reset. Verify actual advertisement, voice and data traffic and port security capacity on a Catalyst.
+
+### Source 1412
+
+**documented** · [Catalyst 9300 IOS XE 17.15 Authentication Manager](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/sec/b_1715_sec_9300_cg/configuring_ieee_802_1x_port_based_authentication.html)
+
+Separate failed authentication, no response, RADIUS loss and recovery. Critical voice authorization has no effect in single-host or multi-host mode. Verify with clients on hardware.
+
+### Source 1413
+
+**caveat** · [Catalyst 4500 IOS XE 3.11.xE switch reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst4500/XE3-11-0E/command/reference/xe-311-cmd.pdf#page=64)
+
+Inline retry accepts 0 through 5 in this reference. The Catalyst 9300 guide shows a separate retry line. Test the exact command style against the target release.
+
+### Source 1414
+
+**caveat** · [Catalyst 9300 IOS XE 17.18 policy controls](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/1718-ibns-commands.html)
+
+Interface authentication events do not represent an IBNS subscriber control policy. Check the active policy mode before conversion or deployment.

@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from . import (
     acl,
     bgp_paths,
+    catalyst_access,
     cisco_licensing,
     control_plane_rates,
     ios_instant_access,
@@ -416,6 +417,7 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         issues.add("mpls-pseudowire-peer-and-l2vpn-service-impact-review-required")
     port_configs = [row["config"] for row in device.get("interfaces", {}).get("interface", [])]
     for port in port_configs:
+        issues.update(catalyst_access.issues(port))
         nd = port.get("neighbor-discovery", {})
         if "xr-solicited-ra" in nd or "xr-unsolicited-ra-disabled" in nd:
             issues.add("iosxr-ra-platform-and-host-discovery-review-required")
