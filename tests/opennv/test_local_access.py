@@ -23,7 +23,14 @@ CASES = [
 @pytest.mark.parametrize("profile,case", CASES, ids=[c["id"] for _, c in CASES])
 def test_local_access_is_profile_specific(profile, case):
     data = parse(profile, case["native"])
-    assert data[ROOT]["local-access"]["profile"] == profile
+    if case["id"].startswith("eos-custom-role-"):
+        # A standalone role supplies ordered rules without any assigned account.
+        assert profile == "eos"
+        assert set(data[ROOT]) == {"eos-roles"}
+        assert data[ROOT]["eos-roles"]["profile"] == profile
+        assert all(role["rule"] for role in data[ROOT]["eos-roles"]["role"])
+    else:
+        assert data[ROOT]["local-access"]["profile"] == profile
     assert check_references(data) == ()
     native = translate(profile, data)
     assert merge(data, data) == parse(profile, native) == data
@@ -113,3 +120,27 @@ def test_unsupported_account_leaves_cannot_be_smuggled_into_a_model():
     data[ROOT]["local-access"]["account-privilege"][0]["password"] = "OMITTED"
     with pytest.raises(ConfigError):
         translate("iosxe", data)
+
+
+@pytest.mark.parametrize("role_first", [True, False])
+def test_eos_assignment_resolves_by_exact_role_name_without_clearing_access_review(role_first):
+    from opennv_rosetta.device_check import check_device
+
+    accounts = (
+        "username lab-first privilege 1 role network-admin\n"
+        "username lab-second privilege 5 role LAB-OBSERVER\n"
+        "username lab-third privilege 1 role network-operator\n"
+    )
+    role = "role LAB-OBSERVER\n   10 permit mode exec command show clock\n"
+    text = role + accounts if role_first else accounts + role
+    candidate = parse("eos", text)
+    assert check_references(candidate) == ()
+    assert parse("eos", translate("eos", candidate)) == candidate
+    assert set(check_device("eos", text).candidate.issues) == {
+        "eos-custom-role-assignment-and-command-authorization-review-required",
+        "incomplete-account-metadata",
+    }
+    for unresolved in (accounts, accounts + role.replace("LAB-OBSERVER", "lab-observer")):
+        issues = check_references(parse("eos", unresolved))
+        assert [(issue.code, issue.item) for issue in issues] == [("eos-account-role", 2)]
+        assert "lab-second" not in repr(issues) and "LAB-OBSERVER" not in repr(issues)

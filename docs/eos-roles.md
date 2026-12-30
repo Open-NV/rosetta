@@ -17,6 +17,16 @@ The device review flag `eos-custom-role-assignment-and-command-authorization-rev
 
 Arista documents custom roles as ordered permit/deny rules with sequence values 1–256, common modes `exec`, `config`, and `config-all`, and regex-based command expressions. Exiting role configuration mode saves changes to running-config. The `abort` command discards pending edits. See [EOS 4.37.1F User Security: Role-Based Authorization](https://www.arista.com/en/um-eos/eos-user-security#role-based-authorization).
 
+## Account references
+
+The separate account metadata profile can refer to one of the built-in roles
+`network-admin` and `network-operator` or an explicitly declared custom role.
+The closed-world reference check reports `eos-account-role` and the account
+position if a definition is missing. The check works in either declaration
+order and requires the name to match exactly. A resolved reference leaves the
+account and authorization review flags in place. The model does not provide
+credentials, infer the default role or establish actual access.
+
 ## What the guest returned
 
 Two disposable cEOSarm-lab 4.35.8M boots produced identical scoped observations in

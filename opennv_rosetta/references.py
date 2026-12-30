@@ -766,6 +766,11 @@ def check_references(
             )
 
     access = device.get("local-access", {})
+    if access.get("profile") == "eos":
+        roles = {"network-admin", "network-operator"}
+        roles.update(row["name"] for row in device.get("eos-roles", {}).get("role", []))
+        for index, account in enumerate(access.get("account-privilege", []), 1):
+            ref("eos-account-role", index, account["role"] in roles)
     groups = {r["name"] for r in access.get("operator-group", [])}
     for index, user in enumerate(access.get("operator-membership", []), 1):
         ref("operator-group", index, set(user["group"]) <= groups)
