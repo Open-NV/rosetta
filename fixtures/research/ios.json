@@ -3152,7 +3152,7 @@
   {
     "id": "ios-stack-members-ws-c3750x-24p",
     "feature": "stack-members",
-    "source": "https://community.cisco.com/t5/switching/ntp-config-on-ws3750-x/m-p/5356650",
+    "source": "https://www.cisco.com/c/dam/en/us/td/docs/solutions/Enterprise/Borderless_Networks/Smart_Business_Architecture/February2012/SBA_Mid_BN_FoundationConfigurationFilesGuide-February2012.pdf#page=35",
     "assumption": "Catalyst 3750-X IOS 15.2(4)E. Only the model spelling is taken from the example. Confirm exact product ID, software and license compatibility. A reserved slot may be empty.",
     "native": "switch 2 provision ws-c3750x-24p\n"
   },
@@ -3215,7 +3215,7 @@
   {
     "id": "ios-stack-members-access-boundary",
     "feature": "stack-members",
-    "source": "https://community.cisco.com/t5/switching/ntp-config-on-ws3750-x/m-p/5356650",
+    "source": "https://www.cisco.com/c/dam/en/us/td/docs/solutions/Enterprise/Borderless_Networks/Smart_Business_Architecture/February2012/SBA_Mid_BN_FoundationConfigurationFilesGuide-February2012.pdf#page=35",
     "assumption": "Catalyst 3750-X IOS 15.2(4)E. The final copper port of this provisioned model uses the highest slot. No member discovery is implied.",
     "native": "switch 9 provision ws-c3750x-24p\nvlan 231\n!\ninterface GigabitEthernet9/0/24\n switchport\n switchport mode access\n switchport access vlan 231\n!\n"
   },

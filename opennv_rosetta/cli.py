@@ -20,6 +20,7 @@ from . import (
     translate,
     validate,
 )
+from .audit import audit
 from .cybervision import check_cybervision
 from .ethernet_pair import check_ethernet_pair
 from .extranet import check_extranet
@@ -200,13 +201,13 @@ def main():
     args = cli.parse_args()
     try:
         if args.action == "audit-stack-priority":
-            from .stack_audit import audit, read
+            from . import stack_audit
 
-            result = audit(
+            result = stack_audit.audit(
                 args.platform,
                 args.family,
-                read(args.input),
-                read(args.readback) if args.readback else None,
+                stack_audit.read(args.input),
+                stack_audit.read(args.readback) if args.readback else None,
             )
             print(json.dumps(result, indent=2))
             if result["comparison"] == "different":

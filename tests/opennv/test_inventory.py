@@ -47,7 +47,16 @@ def test_research_regression(platform, case):
             case["source"]
             == "https://netascode.cisco.com/docs/data_models/iosxr/interface/loopback/"
         )
-    if source.hostname == "community.cisco.com":
+    if source.hostname == "community.cisco.com" and case["id"] == "iosxe-stack-members-c9300-48t":
+        assert platform == "iosxe" and case["feature"] == "stack-members"
+        assert case["source"] == (
+            "https://community.cisco.com/t5/switching/"
+            "9300-48t-stack-conversion-questions/m-p/5366694"
+        )
+        # The posted example supports the model spelling only.
+        assert "Only the model spelling" in case["assumption"]
+        assert case["native"] == "switch 7 provision c9300-48t\n"
+    elif source.hostname == "community.cisco.com":
         assert platform == "ios" and case["id"] == "ios-static-group-pair"
         assert "Community Catalyst 3550" in case["assumption"]
         assert case["source"] == (
