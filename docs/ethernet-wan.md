@@ -122,6 +122,8 @@ rosetta check-device eos docs/examples/extranet-eos/eos-tagged-vrf.cfg
 
 The first command checks the agreement and passes. The second flags the need to verify routing and filter behavior. In [a separate cEOS trial](../fixtures/captures/eos/rip-tagged/), both ports reported up in the correct VRF while IPv4 forwarding was disabled. Before enabling a partner exchange, check that each intended port forwards IPv4, the connected prefixes appear in the named table and the default table has no unintended routes. Then test permitted routes, excluded routes and withdrawals with a peer.
 
+Use [the EOS routing table check](eos-vrf.md) to compare the intended port assignments with saved membership and connected routes. A working ping can conceal a port that stayed in the default table.
+
 ### Peer timers
 
 The checker compares both directions. Each receiving router needs a route timeout of at least three of its partner's periodic update intervals. A five-second timeout can expire before a neighbor sends its next 30-second update. Rosetta flags the receiving side and reports any unequal update or timeout values for review. Two identical but unsafe configurations also fail. This is an offline agreement check. It cannot establish convergence, timer jitter or tolerance to packet loss.

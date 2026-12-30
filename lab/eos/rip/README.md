@@ -15,7 +15,7 @@ The exercise measures one IPv4 control-plane exchange in the default VRF. It doe
 
 ## Tagged WAN and VRF checks
 
-The [tagged-link results and commands](../../../fixtures/captures/eos/rip-tagged/) cover VLAN separation, RIPv2 policy, withdrawal, restoration and the named VRF forwarding issue. The private virtual Ethernet endpoints run inside one isolated guest.
+The [tagged-link results and commands](../../../fixtures/captures/eos/rip-tagged/) cover VLAN separation, RIPv2 policy, withdrawal, restoration and the named VRF forwarding issue. The private virtual Ethernet endpoints run inside one isolated guest. Use `rip-tagged-transition` to move both ports without RIP and check restoration. [Replay the observed routing tables](../../../docs/eos-vrf.md) offline.
 
 ## Global filters and interface overrides
 

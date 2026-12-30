@@ -1,0 +1,290 @@
+{
+  "worker_sha256": "801be0a461d90c3f28d36929045d147f885ef15ccaf39cb4bc7cdfd92a25d427",
+  "applied": [
+    "ip routing",
+    "interface Ethernet2",
+    "no shutdown",
+    "no switchport",
+    "exit",
+    "interface Ethernet2.17",
+    "encapsulation dot1q vlan 410",
+    "ip address 192.0.2.2/24",
+    "exit",
+    "interface Ethernet3",
+    "no shutdown",
+    "no switchport",
+    "ip address 203.0.113.1/24",
+    "exit",
+    "vrf instance PARTNER",
+    "exit",
+    "ip routing vrf PARTNER",
+    "interface Ethernet2.17",
+    "shutdown",
+    "vrf PARTNER",
+    "ip address 192.0.2.2/24",
+    "no shutdown",
+    "exit",
+    "interface Ethernet3",
+    "shutdown",
+    "vrf PARTNER",
+    "ip address 203.0.113.1/24",
+    "no shutdown",
+    "exit",
+    "interface Ethernet2.17",
+    "shutdown",
+    "no vrf PARTNER",
+    "ip address 192.0.2.2/24",
+    "no shutdown",
+    "exit",
+    "interface Ethernet3",
+    "shutdown",
+    "no vrf PARTNER",
+    "ip address 203.0.113.1/24",
+    "no shutdown",
+    "exit"
+  ],
+  "phases": [
+    {
+      "stage": "baseline",
+      "applied_through": 17,
+      "samples": [
+        {
+          "default": [
+            "192.0.2.0/24",
+            "203.0.113.0/24"
+          ],
+          "PARTNER": []
+        }
+      ],
+      "interfaces": {
+        "Ethernet2.17": {
+          "up": true,
+          "address_matches": true,
+          "partner": false,
+          "ipv4_forwarding": "enabled"
+        },
+        "Ethernet3": {
+          "up": true,
+          "address_matches": true,
+          "partner": false,
+          "ipv4_forwarding": "enabled"
+        }
+      },
+      "readback": {
+        "lines": [
+          "vrf instance PARTNER",
+          "interface Ethernet2",
+          " no switchport",
+          "interface Ethernet2.17",
+          " encapsulation dot1q vlan 410",
+          " ip address 192.0.2.2/24",
+          "interface Ethernet3",
+          " no switchport",
+          " ip address 203.0.113.1/24",
+          "ip routing",
+          "ip routing vrf PARTNER"
+        ],
+        "unmatched": 0
+      },
+      "guest": {
+        "partner_namespace": true,
+        "partner_addresses": [],
+        "diagnostics": [
+          "%PROCMGR-3-PROCESS_DELAYRESTART"
+        ]
+      },
+      "traffic": {
+        "connected": 5,
+        "permit": 0,
+        "deny": 0,
+        "reverse": 5,
+        "exports": 0,
+        "requests": 0,
+        "unexpected_udp520": 0,
+        "wrong_vlan": 0,
+        "wrong_l2": 0,
+        "duplicates": 0,
+        "updates": 0,
+        "sent": 5
+      },
+      "matched": true
+    },
+    {
+      "stage": "move",
+      "applied_through": 29,
+      "samples": [
+        {
+          "default": [
+            "192.0.2.0/24",
+            "203.0.113.0/24"
+          ],
+          "PARTNER": []
+        },
+        {
+          "default": [
+            "192.0.2.0/24",
+            "203.0.113.0/24"
+          ],
+          "PARTNER": []
+        },
+        {
+          "default": [
+            "192.0.2.0/24",
+            "203.0.113.0/24"
+          ],
+          "PARTNER": []
+        },
+        {
+          "default": [
+            "192.0.2.0/24",
+            "203.0.113.0/24"
+          ],
+          "PARTNER": []
+        },
+        {
+          "default": [
+            "192.0.2.0/24",
+            "203.0.113.0/24"
+          ],
+          "PARTNER": []
+        },
+        {
+          "default": [
+            "192.0.2.0/24",
+            "203.0.113.0/24"
+          ],
+          "PARTNER": []
+        }
+      ],
+      "interfaces": {
+        "Ethernet2.17": {
+          "up": true,
+          "address_matches": true,
+          "partner": true,
+          "ipv4_forwarding": "enabled"
+        },
+        "Ethernet3": {
+          "up": true,
+          "address_matches": true,
+          "partner": true,
+          "ipv4_forwarding": "enabled"
+        }
+      },
+      "readback": {
+        "lines": [
+          "vrf instance PARTNER",
+          "interface Ethernet2",
+          " no switchport",
+          "interface Ethernet2.17",
+          " encapsulation dot1q vlan 410",
+          " vrf PARTNER",
+          " ip address 192.0.2.2/24",
+          "interface Ethernet3",
+          " no switchport",
+          " vrf PARTNER",
+          " ip address 203.0.113.1/24",
+          "ip routing",
+          "ip routing vrf PARTNER"
+        ],
+        "unmatched": 0
+      },
+      "guest": {
+        "partner_namespace": true,
+        "partner_addresses": [],
+        "diagnostics": [
+          "%PROCMGR-3-PROCESS_DELAYRESTART"
+        ]
+      },
+      "traffic": {
+        "connected": 5,
+        "permit": 0,
+        "deny": 0,
+        "reverse": 5,
+        "exports": 0,
+        "requests": 0,
+        "unexpected_udp520": 0,
+        "wrong_vlan": 0,
+        "wrong_l2": 0,
+        "duplicates": 0,
+        "updates": 0,
+        "sent": 5
+      },
+      "matched": false
+    },
+    {
+      "stage": "restore",
+      "applied_through": 41,
+      "samples": [
+        {
+          "default": [
+            "192.0.2.0/24",
+            "203.0.113.0/24"
+          ],
+          "PARTNER": []
+        }
+      ],
+      "interfaces": {
+        "Ethernet2.17": {
+          "up": true,
+          "address_matches": true,
+          "partner": false,
+          "ipv4_forwarding": "enabled"
+        },
+        "Ethernet3": {
+          "up": true,
+          "address_matches": true,
+          "partner": false,
+          "ipv4_forwarding": "enabled"
+        }
+      },
+      "readback": {
+        "lines": [
+          "vrf instance PARTNER",
+          "interface Ethernet2",
+          " no switchport",
+          "interface Ethernet2.17",
+          " encapsulation dot1q vlan 410",
+          " ip address 192.0.2.2/24",
+          "interface Ethernet3",
+          " no switchport",
+          " ip address 203.0.113.1/24",
+          "ip routing",
+          "ip routing vrf PARTNER"
+        ],
+        "unmatched": 0
+      },
+      "guest": {
+        "partner_namespace": true,
+        "partner_addresses": [],
+        "diagnostics": [
+          "%PROCMGR-3-PROCESS_DELAYRESTART"
+        ]
+      },
+      "traffic": {
+        "connected": 5,
+        "permit": 0,
+        "deny": 0,
+        "reverse": 5,
+        "exports": 0,
+        "requests": 0,
+        "unexpected_udp520": 0,
+        "wrong_vlan": 0,
+        "wrong_l2": 0,
+        "duplicates": 0,
+        "updates": 0,
+        "sent": 5
+      },
+      "matched": true
+    }
+  ],
+  "network": "none",
+  "release": "4.35.8M",
+  "complete": true,
+  "arfa_configured": false,
+  "initial_routes": [
+    [
+      "192.0.2.0/24",
+      "203.0.113.0/24"
+    ]
+  ]
+}

@@ -1,6 +1,6 @@
 # Tagged RIPv2 on cEOSarm-lab 4.35.8M
 
-**The default routing table forwarded traffic as expected. The named routing table did not.** All four runs used a fresh, isolated cEOS container. No other network OS ran at the same time. A Python test peer and a LAN endpoint used private virtual Ethernet links inside each container.
+**The default routing table forwarded traffic as expected. The named routing table did not.** Each of the first four runs used a fresh, isolated cEOS container. No other network OS ran at the same time. A Python test peer and a LAN endpoint used private virtual Ethernet links inside each container.
 
 The [configuration](../../../../lab/eos/rip/tagged/candidate.cfg) uses local unit 17 on **VLAN 410**. The partner on Ethernet2.17 offers two routes together. The inbound route map permits only `198.51.100.0/24`. The LAN on Ethernet3 is `203.0.113.0/24`. The outbound route map permits only that LAN. These are synthetic test networks. Both links participate in RIP in this isolated traffic experiment. For a real extranet, see the [narrower agreement checks](../../../../docs/ethernet-wan.md#eos-host-advertisements).
 
@@ -33,9 +33,25 @@ The worker checks the Ethernet addresses, wire tag, one-hop TTL change, IP heade
 
 **Separate syntax check.** Only after the last withdrawal, EOS accepted and returned `distribute-list in route-map PARTNER-IN Ethernet2.17`. The forwarding counts apply to process-wide maps. Test per-interface filters independently before relying on them.
 
+## Moving working ports
+
+Two additional tests removed RIP entirely. Each used one fresh cEOSarm-lab 4.35.8M container. Both ports started in the default table. We shut each port, changed its VRF, reapplied its address and brought it back up. We reversed those steps to return to the default table.
+
+| Stage | Configuration and interface details | Where both routes appeared | Probes received in each trial |
+|---|---|---|---|
+| Before | Default | Default | 5 each way |
+| Move | PARTNER | Default | 5 each way |
+| Restore | Default | Default | 5 each way |
+
+[Trial 5](trial-5.json) found the same mismatch in six checks. [Trial 6](trial-6.json) repeated it across 15 checks over 49 seconds. Both interfaces reported IPv4 forwarding enabled. The summary of IPv4 members still listed both in the default table. The successful probes establish connectivity between the endpoints. They cannot identify the routing table used or establish isolation between networks.
+
+The trial 6 driver was interrupted at startup and resumed in the same isolated guest before the baseline measurement. Its [agent counters](trial-6-agent.json) came from a separate read-only check during the move. The switch reported three terminations of the Ira process and a delayed restart. Four agent logs contained an assertion during network namespace setup. This makes the guest environment a concern. The observations do not isolate a root cause or establish behavior on physical EOS. Raw process logs stay private.
+
+[Replay the configuration and routing checks](../../../../docs/eos-vrf.md) without Docker. The [transition runner](../../../../lab/eos/rip/tagged/transition.py) now includes process counters in each stage and rejects a run if the agent fails. A completed observation can contain a failed stage. Inspect `matched` separately from `complete`.
+
 ## Repeat the checks
 
-Run the [offline replay](../../../../tests/opennv/test_eos_rip_tagged.py) with `python -m pytest -q tests/opennv/test_eos_rip_tagged.py`. It needs no NOS image.
+Run the [offline replay](../../../../tests/opennv/test_eos_rip_tagged.py) with `python -m pytest -q tests/opennv/test_eos_rip_tagged.py tests/opennv/test_eos_vrf.py tests/opennv/test_eos_vrf_transition.py`. It needs no NOS image.
 
 For a fresh run, follow the [cEOS lab prerequisites](../../../../lab/eos/README.md). Each command checks the archive, uses one CPU and 3 GiB with Docker networking disabled, and removes only its own guest on exit. Supply a fresh external cache for each run. Inspect the selected observations even on a nonzero exit. The named VRF trials intentionally fail when connected routes are missing.
 
@@ -43,6 +59,7 @@ For a fresh run, follow the [cEOS lab prerequisites](../../../../lab/eos/README.
 ROSETTA_CACHE_DIR="$(mktemp -d)" bash lab/eos/run.sh rip-tagged-global
 ROSETTA_CACHE_DIR="$(mktemp -d)" bash lab/eos/run.sh rip-tagged
 ROSETTA_CACHE_DIR="$(mktemp -d)" bash lab/eos/run.sh rip-tagged-staged
+ROSETTA_CACHE_DIR="$(mktemp -d)" bash lab/eos/run.sh rip-tagged-transition
 ```
 
 [Runner](../../../../lab/eos/rip/tagged/run.py) · [Peer](../../../../lab/eos/rip/tagged/worker.py) · [Arista Ethernet subinterfaces](https://www.arista.com/en/um-eos/eos-ethernet-ports) · [Arista RIP configuration](https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip) · [RIPv2 route metrics](https://www.rfc-editor.org/rfc/rfc2453.html)

@@ -161,7 +161,7 @@ The [default process, override and passive examples](../fixtures/research/iosxr.
 
 In the [isolated tagged-link trials](../fixtures/captures/eos/rip-tagged/), the default table passed all seven forwarding checks. Changing only the VLAN on an update or withdrawal from 410 to the local subinterface number 17 had no effect on the selected route. Three attempts with a named VRF stopped before route exchange. `check-device` now flags `eos-rip-vrf-route-readiness-review-required` for explicitly enabled RIP in a named EOS VRF, including when a saved configuration matches exactly.
 
-The [agreement checker](ethernet-wan.md#named-routing-tables-on-eos) can verify the VRF name and membership offline. A matching agreement alone cannot establish operational readiness.
+The [agreement checker](ethernet-wan.md#named-routing-tables-on-eos) can verify the VRF name and membership offline. A matching agreement alone cannot establish operational readiness. [Compare the saved routing tables](eos-vrf.md) before exchanging routes. Two follow-up tests without RIP passed traffic while the connected routes remained in the default table.
 
 ## EOS Ethernet partner filters
 

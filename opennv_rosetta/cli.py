@@ -22,6 +22,7 @@ from . import (
 )
 from .audit import audit
 from .cybervision import check_cybervision
+from .eos_vrf import check_eos_vrf
 from .ethernet_pair import check_ethernet_pair
 from .extranet import check_extranet
 from .fleet import check_fleet
@@ -147,6 +148,12 @@ def main():
     pair.add_argument(
         "--topology", type=Path, help="Expected managed XE RII and tracker mappings in JSON"
     )
+    eos_vrf = commands.add_parser(
+        "check-eos-vrf", help="Compare EOS IPv4 links with saved membership and route tables"
+    )
+    eos_vrf.add_argument("input", type=Path, metavar="config")
+    eos_vrf.add_argument("membership", type=Path, help="show vrf | json")
+    eos_vrf.add_argument("routing", type=Path, help="show ip route vrf all | json")
     exchange = commands.add_parser(
         "check-extranet",
         help="Compare two Ethernet RIP configurations with an independent agreement",
@@ -480,6 +487,14 @@ def main():
             if not report["schema-form"]:
                 raise SystemExit(1)
             return
+        if args.action == "check-eos-vrf":
+            result = check_eos_vrf(
+                text, args.membership.read_bytes().decode(), args.routing.read_bytes().decode()
+            )
+            print(json.dumps(asdict(result), indent=2))
+            if result.issues:
+                raise SystemExit(1)
+            return
         if args.action == "check-extranet":
             result = check_extranet(
                 args.agreement.read_bytes().decode(), text, args.peer.read_bytes().decode()
@@ -631,6 +646,7 @@ def main():
             "check-device",
             "check-pair",
             "check-extranet",
+            "check-eos-vrf",
             "check-macsec-pair",
             "check-sdwan-pair",
             "check-vpn-pair",

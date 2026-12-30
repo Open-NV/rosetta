@@ -1,0 +1,29 @@
+{
+  "vrfs": {
+    "default": {
+      "interfacesV4": [
+        "Ethernet2.17",
+        "Ethernet3"
+      ],
+      "protocols": {
+        "ipv4": {
+          "supported": true,
+          "protocolState": "up",
+          "routingState": "up"
+        }
+      },
+      "vrfState": "up"
+    },
+    "PARTNER": {
+      "interfacesV4": [],
+      "protocols": {
+        "ipv4": {
+          "supported": true,
+          "protocolState": "up",
+          "routingState": "up"
+        }
+      },
+      "vrfState": "up"
+    }
+  }
+}
