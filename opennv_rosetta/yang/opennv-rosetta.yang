@@ -35,7 +35,9 @@ module opennv-rosetta {
        neighbor activation and community export. Preserve IOS XE zone
        firewall match ordering, access lists, nested classes and drop logging.
        Distinguish autonomous IOS XE IKEv2 local and remote identities
-       and global and per-profile dead peer detection.";
+       and global and per-profile dead peer detection.
+       Keep the EOS native provider independent of gRPC transports.
+       Preserve nested EOS repository definitions and explicit YUM type.";
   }
   revision 2026-12-29 {
     description
@@ -2018,7 +2020,12 @@ module opennv-rosetta {
       container eos-gnmi {
         presence "Arista EOS gNMI management API";
         must "../profile = 'eos' and ../eos-gnmi-enabled = 'true'";
-        must "enabled or transport or grpc-transport";
+        must "enabled or transport or grpc-transport or provider-eos-native";
+        leaf provider-eos-native {
+          type boolean;
+          must ". = 'true'";
+          description "Explicit API-level provider eos-native. Absence leaves the provider unspecified.";
+        }
         leaf enabled {
           type boolean;
           must ". = 'true'";
@@ -10867,13 +10874,24 @@ module opennv-rosetta {
       leaf profile { type enumeration { enum eos; } mandatory true; }
       list repository {
         key name;
+        ordered-by user;
+        must "syntax or url";
+        must "not(../repository[syntax] and ../repository[not(syntax)])";
+        leaf syntax {
+          type enumeration { enum nested; }
+          description "Repository submode. Omission retains the single global command.";
+        }
+        leaf type {
+          type enumeration { enum yum; }
+          must "../syntax = 'nested'";
+          description "Explicit repository type. Omitted defaults are not inferred.";
+        }
         leaf name { type string { pattern '[A-Za-z0-9][A-Za-z0-9_.-]{0,63}'; } }
         leaf url {
           type string {
             length "9..2048";
             pattern 'https://[A-Za-z0-9][A-Za-z0-9.-]*(:[0-9]{1,5})?(/[A-Za-z0-9._~/-]*)?';
           }
-          mandatory true;
           must "not(contains(., '/..'))";
         }
         leaf description { type string { length "1..240"; } }

@@ -22,7 +22,21 @@ NX-OS 10.7 has separate gNMI dial-in agent features and dial-out telemetry confi
 
 ## EOS
 
-EOS gNMI configuration includes the API enable command and optional `transport grpc default` setting. This configures the gNMI API transport. It does not define a telemetry path or subscription. Authentication, provider choice, TLS trust, and model support are outside this projection. [Arista EOS Session Management Commands](https://www.arista.com/en/um-eos/eos-session-management-commands)
+Rosetta keeps the gNMI API settings separate from each named gRPC listener. A transport can specify a port, VRF, IPv4 access list, SSL profile, request authorization and administrative state. An explicit `provider eos-native` applies to the API. An omitted provider is left unspecified. The older API-level `no shutdown` example returned a diagnostic on this build. A transport-level `no shutdown` is a different command.
+
+The [Arista provider guide](https://aristanetworks.github.io/openmgmt/configuration/openconfig/) explains how to choose between OpenConfig and EOS native paths. Use separate requests for the two origins. The CLI command uses a hyphen in `eos-native` and the native request origin uses an underscore in `eos_native`. Check access, TLS and the requested paths before deploying a listener.
+
+### What the switch reported
+
+On cEOSarm 4.35.8M a local [gNMI client](../lab/eos/telemetry/client/main.go) watched the description on Loopback110. The [saved configuration](../fixtures/captures/eos/telemetry/provider.cfg) includes a named listener on port 16030 and the explicit provider. Two reads confirmed the setting at each step. The service reported disabled on the first provider read and enabled on the second.
+
+| Check | Observed result |
+|---|---|
+| OpenConfig `config/description`, ON_CHANGE | One connection reported `ROSETTA-INITIAL`, then `ROSETTA-CHANGED`, then the original value after rollback. |
+| OpenConfig `state/description`, ON_CHANGE | Synchronization failed the client's initial value check. |
+| OpenConfig `config/description`, SAMPLE | The client received the initial value. It did not confirm two later timestamps within 85 seconds at a requested five-second interval. |
+
+These are [results for one local client](../fixtures/captures/eos/telemetry/observations.json) following the [gNMI subscription protocol](https://www.openconfig.net/docs/gnmi/gnmi-specification/). The switch was isolated from the network. It used a temporary operator account and a cleartext listener for this test only. Remote access, TLS, native data paths and traffic forwarding remain unverified. [Reproduction steps](../lab/eos/README.md)
 
 The parser rejects duplicate or unsupported fields, unsafe path strings, unresolved group references, cross-profile rendering, and malformed numeric values. These typed checks validate configuration shape and renderer preservation. They do not establish that a device image implements a particular YANG path or that a streaming session can be established.
 

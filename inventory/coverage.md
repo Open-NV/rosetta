@@ -11,7 +11,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe_sdwan | [271](../fixtures/typed/iosxe_sdwan.json) | [264](../fixtures/research/iosxe_sdwan.json) | 254 | 0 | 97 |
 | nxos | [236](../fixtures/typed/nxos.json) | [441](../fixtures/research/nxos.json) | 414 | 0 | 148 |
 | iosxr | [185](../fixtures/typed/iosxr.json) | [517](../fixtures/research/iosxr.json) | 442 | 52 | 140 |
-| eos | [213](../fixtures/typed/eos.json) | [539](../fixtures/research/eos.json) | 518 | 0 | 163 |
+| eos | [213](../fixtures/typed/eos.json) | [558](../fixtures/research/eos.json) | 537 | 0 | 163 |
 | sonic | [135](../fixtures/typed/sonic.json) | [555](../fixtures/research/sonic.json) | 552 | 0 | 182 |
 | vyos | [258](../fixtures/typed/vyos.json) | [584](../fixtures/research/vyos.json) | 573 | 0 | 174 |
 
@@ -2892,6 +2892,25 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-dhcp-snooping-bridging-inspection | dhcp-snooping-bridging | Typed | [Source](https://www.arista.com/en/um-eos/eos-ipv4) |
 | eos-acl-ipv6-icmp6-neighbors | acl-ipv6 | Typed | [Source](https://www.arista.com/en/support/advisories-notices/security-advisory/1356-security-advisory-22?format=pdf&tmpl=component#page=3) |
 | eos-acl-ipv6-icmp6-host | acl-ipv6 | Typed | [Source](https://www.arista.com/en/support/advisories-notices/security-advisory/1356-security-advisory-22?format=pdf&tmpl=component#page=3) |
+| eos-telemetry-default-native | telemetry | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/openconfig/) |
+| eos-telemetry-provider-only | telemetry | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/openconfig/) |
+| eos-telemetry-named-port | telemetry | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/openconfig/) |
+| eos-telemetry-tls-authorized | telemetry | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/openconfig/) |
+| eos-telemetry-dual-native | telemetry | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/openconfig/) |
+| eos-telemetry-transport-resume | telemetry | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/openconfig/) |
+| eos-telemetry-capture-initial | telemetry | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/openconfig/) |
+| eos-telemetry-capture-provider | telemetry | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/openconfig/) |
+| eos-telemetry-capture-changed | telemetry | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/openconfig/) |
+| eos-nfs-flash-scope | file-services | Typed | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
+| eos-extension-submode-repository | eos-extensions | Typed | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
+| eos-extension-submode-description | eos-extensions | Typed | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
+| eos-extension-submode-endpoint | eos-extensions | Typed | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
+| eos-extension-yum-format | eos-extensions | Typed | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
+| eos-extension-yum-endpoint | eos-extensions | Typed | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
+| eos-extension-yum-description | eos-extensions | Typed | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
+| eos-extension-yum-alternate | eos-extensions | Typed | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
+| eos-extension-yum-label | eos-extensions | Typed | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
+| eos-extension-two-named | eos-extensions | Typed | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
 
 ## sonic
 

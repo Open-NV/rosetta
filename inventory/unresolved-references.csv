@@ -924,6 +924,8 @@ eos,research,eos-mgmt-ssh-access-list,eos-ssh-ipv4-acl,1
 eos,research,eos-mvpn-rsvp-p2mp,eos-mvpn-update-source,1
 eos,research,eos-mvpn-rsvp-p2mp,eos-mvpn-vrf,1
 eos,research,eos-netconf-vrf-context,netconf-ssh-vrf,1
+eos,research,eos-nfs-flash-scope,eos-nfs-flash-directory,1
+eos,research,eos-nfs-flash-scope,eos-nfs-flash-external-export,1
 eos,research,eos-radius-dual-vrf-identity,aaa-eos-host-vrf,1
 eos,research,eos-radius-dual-vrf-identity,aaa-eos-host-vrf,2
 eos,research,eos-restconf-external-acl,eos-restconf-standard-acl,1
@@ -939,6 +941,10 @@ eos,research,eos-system-domain-resolver,resolver-vrf,1
 eos,research,eos-system-domain-resolver,resolver-vrf,2
 eos,research,eos-tacacs-group-order-vrf,aaa-eos-host-vrf,1
 eos,research,eos-tacacs-group-order-vrf,aaa-eos-host-vrf,2
+eos,research,eos-telemetry-dual-native,eos-gnmi-ssl-profile,2
+eos,research,eos-telemetry-tls-authorized,eos-gnmi-ssl-profile,1
+eos,research,eos-telemetry-tls-authorized,eos-gnmi-standard-acl,1
+eos,research,eos-telemetry-tls-authorized,eos-gnmi-vrf,1
 eos,research,eos-tracking-object-line-protocol,eos-track-interface,1
 eos,research,eos-v4-local-preference,route-map-prefix-list,1
 eos,research,eos-v6-add-community,route-map-prefix-list,1

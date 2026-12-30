@@ -4,7 +4,7 @@
 
 Lab target — [cEOS-lab](https://www.arista.com/en/support/software-download) ARM on Apple Silicon.
 
-Of 210 feature families, **154** have primary examples, **138** have strict offline cases and **115** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 210 feature families, **154** have primary examples, **138** have strict offline cases and **118** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -38,7 +38,7 @@ Example links open the first case in each group. Vector includes independent exp
 | TACACS+ | V | [local-readback 776](#source-776) | [Path](../schema/search.md#match-eos-tacacs) | [Strict 4](../../fixtures/research/eos.json#L710) | Endpoints, VRFs, ordered groups, deadtime and command authorization |
 | SSH | V | [local-rejection 623](#source-623) · [local-readback 624](#source-624) | [Path](../schema/search.md#match-eos-ssh) | [Strict 2](../../fixtures/research/eos.json#L717) | Version, client source interface and VRF, source filtering, authentication and idle timeouts, host key references and algorithms |
 | TLS and trust | P | [local-incomplete 593](#source-593) · [local-incomplete 601](#source-601) | — | [Strict 1](../../fixtures/research/eos.json#L1102) | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
-| File services | V | [local-rejection 1220](#source-1220) · [local-rejection 1224](#source-1224) | — | [Vector 3](../../fixtures/typed/eos.json#L5148) · [Strict 1](../../fixtures/research/eos.json#L1228) | SCP, SFTP and TFTP source, VRF and permissions |
+| File services | V | [local-rejection 1220](#source-1220) · [local-rejection 1224](#source-1224) · [local-rejection 1387](#source-1387) · [local-readback 1388](#source-1388) · [local-rejection 1389](#source-1389) | — | [Vector 3](../../fixtures/typed/eos.json#L5148) · [Strict 2](../../fixtures/research/eos.json#L1228) | SCP, SFTP and TFTP source, VRF and permissions |
 | Redundancy | H | — | — | [Plan 8](../../fixtures/hardware/eos.json#L111) | Standby supervisor, SSO, NSF, BGP NSR, switchover, redundant power feeds and managed application HA |
 | Boot and upgrade | P | — | — | [Strict 5](../../fixtures/research/eos.json#L1242) | Image variables, install/boot modes, rollback, ISSU, warm restart |
 | Configuration transactions | V | [local-readback 1121](#source-1121) · [local-readback 1122](#source-1122) | — | [Inspect 1](../../fixtures/research/eos.json#L724) | Archive, checkpoint, rollback, commit confirmed and persistence |
@@ -52,9 +52,9 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | NETCONF | V | [local-readback 1097](#source-1097) · [local-rejection 1100](#source-1100) | — | [Strict 7](../../fixtures/research/eos.json#L731) | Capabilities, candidate, edit-config, locks, error handling and rollback |
 | RESTCONF | V | [local-readback 1097](#source-1097) · [local-readback 1099](#source-1099) · [local-rejection 1100](#source-1100) | — | [Strict 10](../../fixtures/research/eos.json#L738) · [Inspect 1](../../fixtures/research/eos.json#L1046) | Data paths, media types, PATCH, DELETE and errors |
-| gNMI and OpenConfig | V | [local-readback 1097](#source-1097) · [local-rejection 1098](#source-1098) · [local-readback 1099](#source-1099) | — | [Strict 22](../../fixtures/research/eos.json#L549) | Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE |
+| gNMI and OpenConfig | V | [local-readback 1097](#source-1097) · [local-rejection 1098](#source-1098) · [local-readback 1099](#source-1099) · [local-readback 1386](#source-1386) | — | [Strict 22](../../fixtures/research/eos.json#L549) | Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE |
 | Vendor APIs | V | [local-readback 624](#source-624) | — | [Strict 1](../../fixtures/research/eos.json#L542) | NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework |
-| Telemetry | V | [local-rejection 1098](#source-1098) | — | [Strict 1](../../fixtures/research/eos.json#L556) | Dial-in/out, subscriptions, sensor paths, encoding, TLS, sample intervals |
+| Telemetry | V | [local-rejection 1098](#source-1098) · [local-readback 1386](#source-1386) | — | [Strict 10](../../fixtures/research/eos.json#L556) | Dial-in/out, subscriptions, sensor paths, encoding, TLS, sample intervals |
 
 ## Visibility
 
@@ -298,7 +298,7 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | NX-OS feature activation | - | — | — | — | Feature dependencies, licensing, feature-set, VDC scope and removal ordering |
 | IOS XR hierarchy | - | — | — | — | Admin versus XR, interface preconfigure, bundles, groups, inherit and commit model |
-| EOS extensions | V | [local-rejection 1109](#source-1109) · [local-rejection 1110](#source-1110) | — | [Vector 2](../../fixtures/typed/eos.json#L4397) · [Strict 2](../../fixtures/research/eos.json#L1382) | Daemon config, aliases, extensions, management API transport and config sessions |
+| EOS extensions | V | [local-rejection 1109](#source-1109) · [local-rejection 1110](#source-1110) · [local-readback 1390](#source-1390) · [local-rejection 1391](#source-1391) · [local-readback 1392](#source-1392) | — | [Vector 2](../../fixtures/typed/eos.json#L4397) · [Strict 11](../../fixtures/research/eos.json#L1382) | Daemon config, aliases, extensions, management API transport and config sessions |
 | SONiC persistence | - | — | — | — | CONFIG_DB saved versus running, incremental patch, defaults, FRR split versus unified |
 | SONiC ASIC namespaces | - | — | — | — | Front-end/back-end ASIC, VOQ, fabric, per-namespace config and synchronization |
 | VyOS configuration tree | - | — | — | — | Set/delete, show commands, config.boot, groups, commit-confirm and rollback |
@@ -2253,3 +2253,45 @@ Using the same commands, five lists matched. Two abbreviated neighbor message na
 **local-readback** · [cEOSarm-lab 4.35.8M ICMPv6 trial 3](../../fixtures/captures/eos/icmp6/trial-3/observations.json)
 
 All six selected lists matched in order. Eight numeric selectors returned named messages, including neighbor-solicitation and neighbor-advertisement. Explicit type 2 code 0 remained numeric. Unbound, no hardware or traffic test.
+
+### Source 1386
+
+**local-readback** · [cEOSarm 4.35.8M local description stream](../../fixtures/captures/eos/telemetry/provenance.json)
+
+Two reads per step confirmed the port, native provider and description change and restoration. One OpenConfig config/description ON_CHANGE stream returned all three values. The state path failed the sync check and periodic samples did not meet the deadline. Local client only.
+
+### Source 1387
+
+**local-rejection** · [cEOSarm 4.35.8M bare NFS crash target](../../fixtures/captures/eos/telemetry/provenance.json)
+
+The documented nfs crash: example without a directory returned a diagnostic in file management mode. Both reads lacked the target. No file transfers.
+
+### Source 1388
+
+**local-readback** · [cEOSarm 4.35.8M flash declaration](../../fixtures/captures/eos/hierarchy/provenance.json)
+
+The short nfs flash: form entered a submode and appeared on both reads. No destination was supplied. No mount or file transfer checked.
+
+### Source 1389
+
+**local-rejection** · [cEOSarm 4.35.8M file and flash targets](../../fixtures/captures/eos/hierarchy/provenance.json)
+
+Both file: forms and the inline flash: directory produced diagnostics without a retained target. The subsequent bare flash: command was evaluated separately.
+
+### Source 1390
+
+**local-readback** · [cEOSarm 4.35.8M named repository submode](../../fixtures/captures/eos/hierarchy/provenance.json)
+
+Two reads confirmed the named repository under management package. Its description and HTTPS URL persisted as separate child commands. No connection to the endpoint or installation was attempted.
+
+### Source 1391
+
+**local-rejection** · [cEOSarm 4.35.8M combined type and repository URL](../../fixtures/captures/eos/hierarchy/provenance.json)
+
+Combining type and URL on one submode line returned diagnostics for both variants. The existing standalone URL remained unchanged. No package operations.
+
+### Source 1392
+
+**local-readback** · [cEOSarm 4.35.8M nested repository changes](../../fixtures/captures/eos/repo-update/provenance.json)
+
+Two reads per change retained type yum separately from the URL and label. The alternate HTTPS port and multiword label were visible until restored. No package retrieval or activation.

@@ -1,0 +1,388 @@
+{
+  "plan_sha256": "8ca123c707b320ac7136b37561b39c65c9d380d15700bb24cdd9ba265a48bd0f",
+  "phases": {
+    "files": {
+      "steps": [
+        [
+          "diagnostic",
+          1
+        ]
+      ],
+      "first": {
+        "paths": [],
+        "other": 0,
+        "service": {
+          "enabled": "unknown",
+          "servers": []
+        }
+      },
+      "second": {
+        "paths": [],
+        "other": 0,
+        "service": {
+          "enabled": "unknown",
+          "servers": []
+        }
+      }
+    },
+    "initial": {
+      "steps": [
+        [
+          "prompt",
+          1
+        ],
+        [
+          "prompt",
+          2
+        ]
+      ],
+      "first": {
+        "paths": [
+          [
+            "management api gnmi"
+          ],
+          [
+            "management api gnmi",
+            "transport grpc LABSTREAM"
+          ],
+          [
+            "management api gnmi",
+            "transport grpc LABSTREAM",
+            "port 16030"
+          ],
+          [
+            "interface Loopback110"
+          ],
+          [
+            "interface Loopback110",
+            "description ROSETTA-INITIAL"
+          ]
+        ],
+        "other": 0,
+        "service": {
+          "enabled": "no",
+          "servers": []
+        }
+      },
+      "second": {
+        "paths": [
+          [
+            "management api gnmi"
+          ],
+          [
+            "management api gnmi",
+            "transport grpc LABSTREAM"
+          ],
+          [
+            "management api gnmi",
+            "transport grpc LABSTREAM",
+            "port 16030"
+          ],
+          [
+            "interface Loopback110"
+          ],
+          [
+            "interface Loopback110",
+            "description ROSETTA-INITIAL"
+          ]
+        ],
+        "other": 0,
+        "service": {
+          "enabled": "no",
+          "servers": []
+        }
+      }
+    },
+    "provider": {
+      "steps": [
+        [
+          "prompt",
+          1
+        ]
+      ],
+      "first": {
+        "paths": [
+          [
+            "management api gnmi"
+          ],
+          [
+            "management api gnmi",
+            "transport grpc LABSTREAM"
+          ],
+          [
+            "management api gnmi",
+            "transport grpc LABSTREAM",
+            "port 16030"
+          ],
+          [
+            "management api gnmi",
+            "provider eos-native"
+          ],
+          [
+            "interface Loopback110"
+          ],
+          [
+            "interface Loopback110",
+            "description ROSETTA-INITIAL"
+          ]
+        ],
+        "other": 0,
+        "service": {
+          "enabled": "no",
+          "servers": []
+        }
+      },
+      "second": {
+        "paths": [
+          [
+            "management api gnmi"
+          ],
+          [
+            "management api gnmi",
+            "transport grpc LABSTREAM"
+          ],
+          [
+            "management api gnmi",
+            "transport grpc LABSTREAM",
+            "port 16030"
+          ],
+          [
+            "management api gnmi",
+            "provider eos-native"
+          ],
+          [
+            "interface Loopback110"
+          ],
+          [
+            "interface Loopback110",
+            "description ROSETTA-INITIAL"
+          ]
+        ],
+        "other": 0,
+        "service": {
+          "enabled": "yes",
+          "servers": [
+            [
+              16030,
+              "default"
+            ]
+          ]
+        }
+      }
+    },
+    "changed": {
+      "steps": [
+        [
+          "prompt",
+          1
+        ]
+      ],
+      "first": {
+        "paths": [
+          [
+            "management api gnmi"
+          ],
+          [
+            "management api gnmi",
+            "transport grpc LABSTREAM"
+          ],
+          [
+            "management api gnmi",
+            "transport grpc LABSTREAM",
+            "port 16030"
+          ],
+          [
+            "management api gnmi",
+            "provider eos-native"
+          ],
+          [
+            "interface Loopback110"
+          ],
+          [
+            "interface Loopback110",
+            "description ROSETTA-CHANGED"
+          ]
+        ],
+        "other": 0,
+        "service": {
+          "enabled": "yes",
+          "servers": [
+            [
+              16030,
+              "default"
+            ]
+          ]
+        }
+      },
+      "second": {
+        "paths": [
+          [
+            "management api gnmi"
+          ],
+          [
+            "management api gnmi",
+            "transport grpc LABSTREAM"
+          ],
+          [
+            "management api gnmi",
+            "transport grpc LABSTREAM",
+            "port 16030"
+          ],
+          [
+            "management api gnmi",
+            "provider eos-native"
+          ],
+          [
+            "interface Loopback110"
+          ],
+          [
+            "interface Loopback110",
+            "description ROSETTA-CHANGED"
+          ]
+        ],
+        "other": 0,
+        "service": {
+          "enabled": "yes",
+          "servers": [
+            [
+              16030,
+              "default"
+            ]
+          ]
+        }
+      }
+    },
+    "restored": {
+      "steps": [
+        [
+          "prompt",
+          1
+        ]
+      ],
+      "first": {
+        "paths": [
+          [
+            "management api gnmi"
+          ],
+          [
+            "management api gnmi",
+            "transport grpc LABSTREAM"
+          ],
+          [
+            "management api gnmi",
+            "transport grpc LABSTREAM",
+            "port 16030"
+          ],
+          [
+            "management api gnmi",
+            "provider eos-native"
+          ],
+          [
+            "interface Loopback110"
+          ],
+          [
+            "interface Loopback110",
+            "description ROSETTA-INITIAL"
+          ]
+        ],
+        "other": 0,
+        "service": {
+          "enabled": "yes",
+          "servers": [
+            [
+              16030,
+              "default"
+            ]
+          ]
+        }
+      },
+      "second": {
+        "paths": [
+          [
+            "management api gnmi"
+          ],
+          [
+            "management api gnmi",
+            "transport grpc LABSTREAM"
+          ],
+          [
+            "management api gnmi",
+            "transport grpc LABSTREAM",
+            "port 16030"
+          ],
+          [
+            "management api gnmi",
+            "provider eos-native"
+          ],
+          [
+            "interface Loopback110"
+          ],
+          [
+            "interface Loopback110",
+            "description ROSETTA-INITIAL"
+          ]
+        ],
+        "other": 0,
+        "service": {
+          "enabled": "yes",
+          "servers": [
+            [
+              16030,
+              "default"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "streams": [
+    {
+      "branch": "state",
+      "mode": "change",
+      "events": [
+        "invalid-sync"
+      ]
+    },
+    {
+      "branch": "config",
+      "mode": "change",
+      "events": [
+        "initial",
+        "changed",
+        "restored"
+      ]
+    },
+    {
+      "branch": "config",
+      "mode": "sample",
+      "events": [
+        "initial",
+        "DeadlineExceeded"
+      ]
+    }
+  ],
+  "complete": true,
+  "baseline": {
+    "paths": [],
+    "other": 0
+  },
+  "help": {
+    "management file-systems": {
+      "nfs": [
+        "file:",
+        "flash:"
+      ],
+      "nfs crash:": []
+    },
+    "management package": {
+      "repository": [
+        "WORD"
+      ],
+      "repository LAB-EXT": [
+        "<cr>"
+      ],
+      "repository LAB-EXT type": []
+    }
+  },
+  "account_removed": true
+}

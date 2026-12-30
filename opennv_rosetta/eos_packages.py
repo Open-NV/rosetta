@@ -81,18 +81,26 @@ def validate(data):
     if not isinstance(repositories, list):
         _fail("EOS repositories must be a list")
     seen_repos = set()
+    forms = set()
     for row in repositories:
         if (
             not isinstance(row, dict)
-            or set(row) - {"name", "url", "description"}
-            or not {"name", "url"} <= set(row)
+            or set(row) - {"name", "url", "description", "syntax", "type"}
+            or "name" not in row
+            or ("syntax" in row and row["syntax"] != "nested")
+            or ("type" in row and row["type"] != "yum")
+            or ("syntax" not in row and ("url" not in row or "type" in row))
         ):
             _fail("Invalid EOS repository record")
         name = _name(row["name"])
         if name in seen_repos:
             _fail("Duplicate EOS package repository")
         seen_repos.add(name)
-        _url(row["url"])
+        forms.add(row.get("syntax"))
+        if len(forms) > 1:
+            _fail("Do not mix global and nested repository declarations")
+        if "url" in row:
+            _url(row["url"])
         if "description" in row and (
             not isinstance(row["description"], str)
             or not 1 <= len(row["description"]) <= 240
@@ -139,13 +147,44 @@ class Projection:
         self.platform = platform
         self.repositories = []
         self._repository_names = set()
+        self.nested = False
         self.machines = {}
 
     def consume(self, stmt) -> bool:
         if self.platform != "eos":
             return False
         line, parents = stmt.command, stmt.parents
+        if parents and parents[0] == "management package":
+            if not self.nested:
+                _fail("Missing package configuration header")
+            if len(parents) == 1:
+                match = re.fullmatch(r"repository (\S+)", line)
+                if not match:
+                    _fail("Expected a named package repository")
+                name = _name(match[1])
+                if name in self._repository_names:
+                    _fail("Duplicate EOS package repository")
+                self._repository_names.add(name)
+                self.repositories.append({"name": name, "syntax": "nested"})
+                return True
+            if (
+                len(parents) != 2
+                or not self.repositories
+                or parents[1] != "repository " + self.repositories[-1]["name"]
+            ):
+                _fail("Missing or invalid repository parent")
+            row = self.repositories[-1]
+            key, _, value = line.partition(" ")
+            if key not in {"description", "url", "type"} or key in row or not value:
+                _fail("Duplicate or unsupported EOS package repository setting")
+            row[key] = value
+            return True
         if not parents:
+            if line == "management package":
+                if self.nested or self.repositories:
+                    _fail("Repeated or mixed package configuration")
+                self.nested = True
+                return True
             if line.startswith(
                 ("management package repository", "no management package repository")
             ):
@@ -153,7 +192,7 @@ class Projection:
                     r'management package repository (\S+)(?: description "([^"\r\n]{1,240})")? type url (\S+)',
                     line,
                 )
-                if not match:
+                if not match or self.nested:
                     _fail("Unsupported or destructive EOS package repository command")
                 name, description, url = match.groups()
                 name = _name(name)
@@ -204,6 +243,8 @@ class Projection:
         return False
 
     def data(self):
+        if self.nested and not self.repositories:
+            _fail("Expected at least one named repository")
         if not self.repositories and not self.machines:
             return None
         data = {"profile": "eos"}
@@ -221,6 +262,14 @@ def render(profile: str, data: dict) -> str:
     validate(data)
     lines = []
     for row in data.get("repository", []):
+        if row.get("syntax") == "nested":
+            if not lines:
+                lines.append("management package")
+            lines.append(f"   repository {row['name']}")
+            for key in ("type", "url", "description"):
+                if key in row:
+                    lines.append(f"      {key} {row[key]}")
+            continue
         description = f' description "{row["description"]}"' if "description" in row else ""
         lines.append(
             f"management package repository {row['name']}{description} type url {row['url']}"

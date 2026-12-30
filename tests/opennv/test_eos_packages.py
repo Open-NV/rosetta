@@ -6,8 +6,10 @@ from pathlib import Path
 import pytest
 
 from opennv_rosetta import ConfigError
+from opennv_rosetta.device_check import check_device
 from opennv_rosetta.eos_packages import Projection, render, validate
 from opennv_rosetta.native import inspect
+from opennv_rosetta.parsers import parse
 
 ROOT = Path(__file__).parents[2]
 
@@ -53,6 +55,48 @@ virtual-machine LAB-MONITOR
     assert render("eos", data) == text
 
 
+def test_nested_yum_repository_projects_with_nested_syntax():
+    text = """management package
+   repository LAB-EXT
+      url https://repo.example.invalid/eos/
+      description ROSETTA staging
+      type yum
+"""
+    data, residual = project(text)
+    assert residual == []
+    assert data["repository"] == [
+        {
+            "syntax": "nested",
+            "type": "yum",
+            "name": "LAB-EXT",
+            "url": "https://repo.example.invalid/eos/",
+            "description": "ROSETTA staging",
+        }
+    ]
+
+
+def test_nested_named_repository_stub_without_url_is_consumed_and_flagged():
+    text = "management package\n   repository LAB-EXT\n      type yum\n"
+    data, residual = project(text)
+    assert residual == []
+    assert data["repository"] == [{"syntax": "nested", "type": "yum", "name": "LAB-EXT"}]
+    assert "eos-extension-repository-url-unspecified" in check_device("eos", text).candidate.issues
+
+
+def test_multiple_nested_repository_names_project_in_order():
+    text = """management package
+   repository LAB-ONE
+      url https://repo.example.invalid/one/
+      type yum
+   repository LAB-TWO
+      url https://repo.example.invalid/two/
+      type yum
+"""
+    data, residual = project(text)
+    assert residual == []
+    assert [row["name"] for row in data["repository"]] == ["LAB-ONE", "LAB-TWO"]
+
+
 def test_empty_projection_is_none():
     projection = Projection("eos")
     assert projection.data() is None
@@ -87,6 +131,25 @@ def test_unsafe_repository_urls_reject(url):
 def test_unsupported_repository_forms_reject(line):
     with pytest.raises(ConfigError):
         project(line + "\n")
+
+
+@pytest.mark.parametrize(
+    "native",
+    [
+        "management package\n   repository LAB\n      url https://repo.example.invalid/\n      type yum\n"
+        "management package repository GLOBAL type url https://repo.example.invalid/global/\n",
+        "management package\n   repository LAB\n      url https://repo.example.invalid/one/\n      type yum\n"
+        "management package\n   repository LAB\n      url https://repo.example.invalid/two/\n      type yum\n",
+        "management package\n   repository LAB\n      url https://repo.example.invalid/\n      type rpm\n",
+        "management package\n   repository LAB\n      url https://repo.example.invalid/\n      type yum\n         description too-deep\n",
+        "management package\n   repository LAB\n      url http://repo.example.invalid/\n      type yum\n",
+        "management package\n   repository LAB\n      url https://user:pass@repo.example.invalid/\n      type yum\n",
+        "management package\n   repository LAB\n      url https://repo.example.invalid/?token=secret\n      type yum\n",
+    ],
+)
+def test_nested_repository_invalid_forms_reject_through_public_parse(native):
+    with pytest.raises(ConfigError):
+        parse("eos", native)
 
 
 @pytest.mark.parametrize(

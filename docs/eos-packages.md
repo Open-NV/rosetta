@@ -1,7 +1,8 @@
 # EOS package repositories and KVM declarations
 
-Rosetta parses and renders two EOS configuration forms.
+Rosetta reads and writes repository declarations and inactive virtual machine definitions.
 
+- A nested `management package` section with a named repository and optional separate type, HTTPS URL and description.
 - `management package repository NAME [description "..."] type url URL`, modeled as a remote extension-repository declaration.
 - `virtual-machine NAME` with `disk-image PATH image-format qcow2` and `memory-size BYTES`, modeled as an unactivated KVM declaration.
 
@@ -26,7 +27,23 @@ configuration only and does not start a guest.
 - [Arista EOS 4.37.1F Session Management Commands](https://www.arista.com/en/um-eos/eos-session-management-commands) documents the package repository command, optional description, URL type, and remote repository purpose.
 - [Arista EOS 4.37.1F Command-Line Interface: KVM](https://www.arista.com/en/um-eos/eos-command-line-interface-cli) documents virtual-machine configuration, disk image, image format, memory size, and separate `enable` command. Platform availability and resources remain release and hardware dependent.
 
-## cEOSarm 4.35.8M rejection
+## Repository settings the virtual switch retained
+
+On cEOSarm 4.35.8M the repository name opened another command level. These lines come from the [saved configuration](../fixtures/captures/eos/repo-update/description.cfg).
+
+```text
+management package
+   repository LAB-EXT
+      type yum
+      url https://repo.example.invalid/eos/extensions/
+      description ROSETTA
+```
+
+The [first submode trial](../fixtures/captures/eos/hierarchy/observations.json) retained just the name, then the description, then the address. Combining the type and address on one line returned a diagnostic. In a [fresh guest](../fixtures/captures/eos/repo-update/observations.json), `type yum` worked as a separate line. A replacement address with port 8443 and a two-word label both appeared in two successive reads. Restoring them brought back the original declaration.
+
+Rosetta preserves this layout as `syntax: nested`. It keeps an absent type unspecified. A repository without a URL triggers a review warning. A single input can contain multiple named repositories in the same section. The parser rejects repeated names, mixed global and nested syntax, and duplicate or misplaced fields. These trials did not fetch, install or activate software. The reserved domain is deliberately unusable. See the [isolated lab instructions](../lab/eos/README.md).
+
+## Global command and combined forms rejected on cEOSarm 4.35.8M
 
 The [first trial](../fixtures/captures/eos/declarations/observations.json)
 returned diagnostics for one global command and two package subcommands.

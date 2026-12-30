@@ -1,0 +1,415 @@
+{
+  "help": {
+    "management file-systems": {
+      "nfs file:": [
+        "<cr>"
+      ],
+      "nfs flash:": [
+        "<cr>"
+      ],
+      "nfs file: /exports/files": []
+    },
+    "repository LAB-EXT": {
+      "": [
+        "description",
+        "type",
+        "url"
+      ],
+      "type": [
+        "yum"
+      ],
+      "type yum": [
+        "<cr>"
+      ],
+      "url": [],
+      "description": []
+    }
+  },
+  "phases": {
+    "file": {
+      "steps": [
+        [
+          "diagnostic",
+          1
+        ]
+      ],
+      "first": {
+        "paths": [],
+        "other": 0
+      },
+      "second": {
+        "paths": [],
+        "other": 0
+      }
+    },
+    "file-short": {
+      "steps": [
+        [
+          "diagnostic",
+          1
+        ]
+      ],
+      "first": {
+        "paths": [],
+        "other": 0
+      },
+      "second": {
+        "paths": [],
+        "other": 0
+      }
+    },
+    "flash": {
+      "steps": [
+        [
+          "diagnostic",
+          1
+        ]
+      ],
+      "first": {
+        "paths": [],
+        "other": 0
+      },
+      "second": {
+        "paths": [],
+        "other": 0
+      }
+    },
+    "flash-short": {
+      "steps": [
+        [
+          "mode",
+          1
+        ]
+      ],
+      "first": {
+        "paths": [
+          [
+            "management file-systems"
+          ],
+          [
+            "management file-systems",
+            "nfs flash:"
+          ]
+        ],
+        "other": 0
+      },
+      "second": {
+        "paths": [
+          [
+            "management file-systems"
+          ],
+          [
+            "management file-systems",
+            "nfs flash:"
+          ]
+        ],
+        "other": 0
+      }
+    },
+    "repository": {
+      "steps": [
+        [
+          "mode",
+          1
+        ]
+      ],
+      "first": {
+        "paths": [
+          [
+            "management file-systems"
+          ],
+          [
+            "management file-systems",
+            "nfs flash:"
+          ],
+          [
+            "management package"
+          ],
+          [
+            "management package",
+            "repository LAB-EXT"
+          ]
+        ],
+        "other": 0
+      },
+      "second": {
+        "paths": [
+          [
+            "management file-systems"
+          ],
+          [
+            "management file-systems",
+            "nfs flash:"
+          ],
+          [
+            "management package"
+          ],
+          [
+            "management package",
+            "repository LAB-EXT"
+          ]
+        ],
+        "other": 0
+      }
+    },
+    "description": {
+      "steps": [
+        [
+          "prompt",
+          2
+        ]
+      ],
+      "first": {
+        "paths": [
+          [
+            "management file-systems"
+          ],
+          [
+            "management file-systems",
+            "nfs flash:"
+          ],
+          [
+            "management package"
+          ],
+          [
+            "management package",
+            "repository LAB-EXT"
+          ],
+          [
+            "management package",
+            "repository LAB-EXT",
+            "description ROSETTA"
+          ]
+        ],
+        "other": 0
+      },
+      "second": {
+        "paths": [
+          [
+            "management file-systems"
+          ],
+          [
+            "management file-systems",
+            "nfs flash:"
+          ],
+          [
+            "management package"
+          ],
+          [
+            "management package",
+            "repository LAB-EXT"
+          ],
+          [
+            "management package",
+            "repository LAB-EXT",
+            "description ROSETTA"
+          ]
+        ],
+        "other": 0
+      }
+    },
+    "endpoint": {
+      "steps": [
+        [
+          "prompt",
+          2
+        ]
+      ],
+      "first": {
+        "paths": [
+          [
+            "management file-systems"
+          ],
+          [
+            "management file-systems",
+            "nfs flash:"
+          ],
+          [
+            "management package"
+          ],
+          [
+            "management package",
+            "repository LAB-EXT"
+          ],
+          [
+            "management package",
+            "repository LAB-EXT",
+            "url https://repo.example.invalid/eos/extensions/"
+          ],
+          [
+            "management package",
+            "repository LAB-EXT",
+            "description ROSETTA"
+          ]
+        ],
+        "other": 0
+      },
+      "second": {
+        "paths": [
+          [
+            "management file-systems"
+          ],
+          [
+            "management file-systems",
+            "nfs flash:"
+          ],
+          [
+            "management package"
+          ],
+          [
+            "management package",
+            "repository LAB-EXT"
+          ],
+          [
+            "management package",
+            "repository LAB-EXT",
+            "url https://repo.example.invalid/eos/extensions/"
+          ],
+          [
+            "management package",
+            "repository LAB-EXT",
+            "description ROSETTA"
+          ]
+        ],
+        "other": 0
+      }
+    },
+    "type-url": {
+      "steps": [
+        [
+          "diagnostic",
+          2
+        ]
+      ],
+      "first": {
+        "paths": [
+          [
+            "management file-systems"
+          ],
+          [
+            "management file-systems",
+            "nfs flash:"
+          ],
+          [
+            "management package"
+          ],
+          [
+            "management package",
+            "repository LAB-EXT"
+          ],
+          [
+            "management package",
+            "repository LAB-EXT",
+            "url https://repo.example.invalid/eos/extensions/"
+          ],
+          [
+            "management package",
+            "repository LAB-EXT",
+            "description ROSETTA"
+          ]
+        ],
+        "other": 0
+      },
+      "second": {
+        "paths": [
+          [
+            "management file-systems"
+          ],
+          [
+            "management file-systems",
+            "nfs flash:"
+          ],
+          [
+            "management package"
+          ],
+          [
+            "management package",
+            "repository LAB-EXT"
+          ],
+          [
+            "management package",
+            "repository LAB-EXT",
+            "url https://repo.example.invalid/eos/extensions/"
+          ],
+          [
+            "management package",
+            "repository LAB-EXT",
+            "description ROSETTA"
+          ]
+        ],
+        "other": 0
+      }
+    },
+    "yum": {
+      "steps": [
+        [
+          "diagnostic",
+          2
+        ]
+      ],
+      "first": {
+        "paths": [
+          [
+            "management file-systems"
+          ],
+          [
+            "management file-systems",
+            "nfs flash:"
+          ],
+          [
+            "management package"
+          ],
+          [
+            "management package",
+            "repository LAB-EXT"
+          ],
+          [
+            "management package",
+            "repository LAB-EXT",
+            "url https://repo.example.invalid/eos/extensions/"
+          ],
+          [
+            "management package",
+            "repository LAB-EXT",
+            "description ROSETTA"
+          ]
+        ],
+        "other": 0
+      },
+      "second": {
+        "paths": [
+          [
+            "management file-systems"
+          ],
+          [
+            "management file-systems",
+            "nfs flash:"
+          ],
+          [
+            "management package"
+          ],
+          [
+            "management package",
+            "repository LAB-EXT"
+          ],
+          [
+            "management package",
+            "repository LAB-EXT",
+            "url https://repo.example.invalid/eos/extensions/"
+          ],
+          [
+            "management package",
+            "repository LAB-EXT",
+            "description ROSETTA"
+          ]
+        ],
+        "other": 0
+      }
+    }
+  },
+  "baseline": {
+    "paths": [],
+    "other": 0
+  },
+  "complete": true
+}

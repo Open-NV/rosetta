@@ -1,0 +1,41 @@
+{
+  "flash-help": [
+    "management file-systems",
+    "nfs flash:"
+  ],
+  "format": [
+    "management package",
+    "repository LAB-EXT",
+    "type yum"
+  ],
+  "endpoint": [
+    "management package",
+    "repository LAB-EXT",
+    "url https://repo.example.invalid/eos/extensions/"
+  ],
+  "description": [
+    "management package",
+    "repository LAB-EXT",
+    "description ROSETTA"
+  ],
+  "alternate": [
+    "management package",
+    "repository LAB-EXT",
+    "url https://repo.example.invalid:8443/eos/staging/"
+  ],
+  "label": [
+    "management package",
+    "repository LAB-EXT",
+    "description ROSETTA staging"
+  ],
+  "reset-label": [
+    "management package",
+    "repository LAB-EXT",
+    "description ROSETTA"
+  ],
+  "restored": [
+    "management package",
+    "repository LAB-EXT",
+    "url https://repo.example.invalid/eos/extensions/"
+  ]
+}

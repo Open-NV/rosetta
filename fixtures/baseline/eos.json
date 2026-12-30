@@ -6264,6 +6264,191 @@
       }
     }
   },
+  "eos-extension-submode-description": {
+    "native_sha256": "da02d723b39ba5c5d0ec07003c49914c0a61671c2f3a2a0aac76ac3d1ed0da27",
+    "statements": 3,
+    "syntax_sha256": "c168f1bf0b0ea377d77a476032ad52639fabc48ccc4b3fa40d4a65667446a69c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-packages": {
+          "profile": "eos",
+          "repository": [
+            {
+              "description": "ROSETTA",
+              "name": "LAB-EXT",
+              "syntax": "nested"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-extension-submode-endpoint": {
+    "native_sha256": "49cd3d60f35e3ba65b4b2ee603fc69e5936f0648aaf128ee82fa89cdd1693798",
+    "statements": 4,
+    "syntax_sha256": "730da2a7f318e2181a22e0db22036713b5a58412d0a6d26637445427034d386f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-packages": {
+          "profile": "eos",
+          "repository": [
+            {
+              "description": "ROSETTA",
+              "name": "LAB-EXT",
+              "syntax": "nested",
+              "url": "https://repo.example.invalid/eos/extensions/"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-extension-submode-repository": {
+    "native_sha256": "fc66b3f2ccb8dc1879f411edc927308ec1e083edd0f12baef680464e93e6664a",
+    "statements": 2,
+    "syntax_sha256": "cfa6851b3555bb7c585524c2b7ff47fb6bd02f68c45952576a0f4a8c0682ea39",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-packages": {
+          "profile": "eos",
+          "repository": [
+            {
+              "name": "LAB-EXT",
+              "syntax": "nested"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-extension-two-named": {
+    "native_sha256": "a009c0c96ecc9f18256b7585cdc103049083ff0f375dfdbaef62781c48ffab0c",
+    "statements": 7,
+    "syntax_sha256": "d07e77353979a5567ec8740274789b087ef1b07c62eab3ec306231d626074b99",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-packages": {
+          "profile": "eos",
+          "repository": [
+            {
+              "name": "PRODUCTION",
+              "syntax": "nested",
+              "type": "yum",
+              "url": "https://repo.example.invalid/eos/extensions/"
+            },
+            {
+              "description": "ROSETTA staging",
+              "name": "STAGING",
+              "syntax": "nested",
+              "url": "https://repo.example.invalid:8443/eos/staging/"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-extension-yum-alternate": {
+    "native_sha256": "fe2628825dafb00ed6e671011bf0886b3a27c33ec78fc29a115214ce114336ae",
+    "statements": 5,
+    "syntax_sha256": "f23e5f2a12256576a51eda0009cf2dc3f21aa07124f350e93f4ed2ce4532e69f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-packages": {
+          "profile": "eos",
+          "repository": [
+            {
+              "description": "ROSETTA",
+              "name": "LAB-EXT",
+              "syntax": "nested",
+              "type": "yum",
+              "url": "https://repo.example.invalid:8443/eos/staging/"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-extension-yum-description": {
+    "native_sha256": "683d9ad7a7d74f5ba5f4ba8aac29969bde772a4bebbd899aef60d2bf1644e02d",
+    "statements": 5,
+    "syntax_sha256": "8c8074393804eca2b43b2499a1ab7c9dfa401c46ee49676c18bce2ab38a4e9dd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-packages": {
+          "profile": "eos",
+          "repository": [
+            {
+              "description": "ROSETTA",
+              "name": "LAB-EXT",
+              "syntax": "nested",
+              "type": "yum",
+              "url": "https://repo.example.invalid/eos/extensions/"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-extension-yum-endpoint": {
+    "native_sha256": "257af148e8e470ed333d42673c9be556a9af7bc28e20504a3339ad3d4cddf09a",
+    "statements": 4,
+    "syntax_sha256": "3b7ebaabe0703949164d594d8a43765a527740535e479ad14c7aad2514007018",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-packages": {
+          "profile": "eos",
+          "repository": [
+            {
+              "name": "LAB-EXT",
+              "syntax": "nested",
+              "type": "yum",
+              "url": "https://repo.example.invalid/eos/extensions/"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-extension-yum-format": {
+    "native_sha256": "523b5a8b8a9d9a72fe3b24b9c0c155ed24941b6fb35054066a67599d509275ef",
+    "statements": 3,
+    "syntax_sha256": "1fa13bee0a53c98b3ca990efbab89d7c92f508feb42b9e2e8ca516beaa385383",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-packages": {
+          "profile": "eos",
+          "repository": [
+            {
+              "name": "LAB-EXT",
+              "syntax": "nested",
+              "type": "yum"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-extension-yum-label": {
+    "native_sha256": "eaeac76c814e02e36445e7fbd15db74b7c441985de596b61abd708e625c2ab26",
+    "statements": 5,
+    "syntax_sha256": "cfe0872e4c83bd4bd8cf209cfbae5b8ff6d28cf8d57a678e1153a288b0640bdd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-packages": {
+          "profile": "eos",
+          "repository": [
+            {
+              "description": "ROSETTA staging",
+              "name": "LAB-EXT",
+              "syntax": "nested",
+              "type": "yum",
+              "url": "https://repo.example.invalid:8443/eos/staging/"
+            }
+          ]
+        }
+      }
+    }
+  },
   "eos-file-systems-crash-nfs": {
     "native_sha256": "61bc5819251dfb2e0c1a9bedeaa023227f9352d8ed6d2769ef7f5cc5ec0e64f5",
     "statements": 2,
@@ -12663,6 +12848,23 @@
       }
     }
   },
+  "eos-nfs-flash-scope": {
+    "native_sha256": "ddea7da2dd2748ed4035480ad2cf60218d564283e42478372a9e2b3baf1bb3a6",
+    "statements": 2,
+    "syntax_sha256": "97c72f560ddb6eab76e153c6210ca29a92d4b54d4641893574d236942badce03",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-file-systems": {
+          "nfs": {
+            "flash": {
+              "directory-reference": "unresolved"
+            }
+          },
+          "profile": "eos"
+        }
+      }
+    }
+  },
   "eos-ntp": {
     "native_sha256": "e1ef9a9d7fcc2e9b9aa2462a64bfe454bf104ec81645ca14c282ea8c681417d0",
     "statements": 2,
@@ -18961,6 +19163,235 @@
               "protocol": "tacacs-plus"
             }
           ]
+        }
+      }
+    }
+  },
+  "eos-telemetry-capture-changed": {
+    "native_sha256": "d51fb844546a39c1ba596791b4127e95d740d3b7b037f94a681b4f129c9b3d15",
+    "statements": 6,
+    "syntax_sha256": "1682319742df3a9553de41215bbbe273b708672285cd81687dec3c6fc1d6eead",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "ROSETTA-CHANGED",
+                "name": "Loopback110"
+              },
+              "name": "Loopback110"
+            }
+          ]
+        },
+        "telemetry": {
+          "eos-gnmi": {
+            "grpc-transport": [
+              {
+                "name": "LABSTREAM",
+                "port": 16030
+              }
+            ],
+            "provider-eos-native": true
+          },
+          "eos-gnmi-enabled": true,
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-telemetry-capture-initial": {
+    "native_sha256": "5f97d0d00d596eb4cf1b3b7a4acd9997aae0850872e98bf779e4272db08861a4",
+    "statements": 5,
+    "syntax_sha256": "df2d09bc0addbb4e001a98a3afad1b56609eb9629b41659cfa9430d8e6cef9b5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "ROSETTA-INITIAL",
+                "name": "Loopback110"
+              },
+              "name": "Loopback110"
+            }
+          ]
+        },
+        "telemetry": {
+          "eos-gnmi": {
+            "grpc-transport": [
+              {
+                "name": "LABSTREAM",
+                "port": 16030
+              }
+            ]
+          },
+          "eos-gnmi-enabled": true,
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-telemetry-capture-provider": {
+    "native_sha256": "cbbdcaa75324758e9ccc3613f86ddc4b989b00b8defb45021b069afaeef5248e",
+    "statements": 6,
+    "syntax_sha256": "9aaa356f17af26422b78ce9a5379cf1f3439ab478df0e1a50613343f590ff243",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "ROSETTA-INITIAL",
+                "name": "Loopback110"
+              },
+              "name": "Loopback110"
+            }
+          ]
+        },
+        "telemetry": {
+          "eos-gnmi": {
+            "grpc-transport": [
+              {
+                "name": "LABSTREAM",
+                "port": 16030
+              }
+            ],
+            "provider-eos-native": true
+          },
+          "eos-gnmi-enabled": true,
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-telemetry-default-native": {
+    "native_sha256": "2385ec62c6cddc49aacca4a56280fd032f4d80b251ac5fb16d258bd667a56c6d",
+    "statements": 3,
+    "syntax_sha256": "6d71ab8423ce11ff83861112fee9d7f08f06e4090d181d4782fce7324c261588",
+    "typed": {
+      "opennv-rosetta:device": {
+        "telemetry": {
+          "eos-gnmi": {
+            "provider-eos-native": true,
+            "transport": "grpc-default"
+          },
+          "eos-gnmi-enabled": true,
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-telemetry-dual-native": {
+    "native_sha256": "6c1e5dd216b5868a292a544b23d11865c22d735260ca8f925eee91589d2a032c",
+    "statements": 8,
+    "syntax_sha256": "9ff2eb9c5f18146d0fba738e93712b17135ac19da556fe4b439e2a3cbf4a43ae",
+    "typed": {
+      "opennv-rosetta:device": {
+        "telemetry": {
+          "eos-gnmi": {
+            "grpc-transport": [
+              {
+                "name": "OLD",
+                "port": 16032,
+                "shutdown": true
+              },
+              {
+                "name": "NEW",
+                "port": 16033,
+                "ssl-profile": "LAB-TLS"
+              }
+            ],
+            "provider-eos-native": true
+          },
+          "eos-gnmi-enabled": true,
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-telemetry-named-port": {
+    "native_sha256": "14f755163a0e89a45de7f82a700c4207966c9a94f3bc5b83b41b94f5850db9ab",
+    "statements": 3,
+    "syntax_sha256": "251b291eb732f8c94d7fe83801365423e02ad8f2cdf2c1570d629b94516e3436",
+    "typed": {
+      "opennv-rosetta:device": {
+        "telemetry": {
+          "eos-gnmi": {
+            "grpc-transport": [
+              {
+                "name": "LABSTREAM",
+                "port": 16030
+              }
+            ]
+          },
+          "eos-gnmi-enabled": true,
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-telemetry-provider-only": {
+    "native_sha256": "a08374ee886a2e5bd677ad3b42526165e111cd571e0557179ca39d11ed835db9",
+    "statements": 2,
+    "syntax_sha256": "5e079f44ea00b827fc6591048b3c417c6d11779f8cd4811da72a71648e6ffc4f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "telemetry": {
+          "eos-gnmi": {
+            "provider-eos-native": true
+          },
+          "eos-gnmi-enabled": true,
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-telemetry-tls-authorized": {
+    "native_sha256": "6d6c0807d44c631433975f5039b870188055a39ab3659c1dc16e39461822d94e",
+    "statements": 8,
+    "syntax_sha256": "5b763fc83e1c9685ecc9862ec8961f67d5c23bb0b38ebca1a1ddc6a3c155bd39",
+    "typed": {
+      "opennv-rosetta:device": {
+        "telemetry": {
+          "eos-gnmi": {
+            "grpc-transport": [
+              {
+                "authorization-requests": true,
+                "ip-access-group": "COLLECTORS",
+                "name": "OPERATIONS",
+                "port": 16031,
+                "ssl-profile": "LAB-TLS",
+                "vrf": "OPS"
+              }
+            ],
+            "provider-eos-native": true
+          },
+          "eos-gnmi-enabled": true,
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-telemetry-transport-resume": {
+    "native_sha256": "d589e6df73beaeea07b4c24b11953cc29e8435a43c6a77e4e1976002d334044b",
+    "statements": 5,
+    "syntax_sha256": "043ebeea7212c3317bc13b8055ed86bebc2ed3df9368e5040d8cb05254c8c5e7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "telemetry": {
+          "eos-gnmi": {
+            "grpc-transport": [
+              {
+                "name": "LABSTREAM",
+                "port": 16030,
+                "shutdown": false
+              }
+            ],
+            "provider-eos-native": true
+          },
+          "eos-gnmi-enabled": true,
+          "profile": "eos"
         }
       }
     }

@@ -1,0 +1,42 @@
+{
+  "file": [
+    "management file-systems",
+    "nfs file: /exports/files"
+  ],
+  "file-short": [
+    "management file-systems",
+    "nfs file:"
+  ],
+  "flash": [
+    "management file-systems",
+    "nfs flash: /exports/flash"
+  ],
+  "flash-short": [
+    "management file-systems",
+    "nfs flash:"
+  ],
+  "repository": [
+    "management package",
+    "repository LAB-EXT"
+  ],
+  "description": [
+    "management package",
+    "repository LAB-EXT",
+    "description ROSETTA"
+  ],
+  "endpoint": [
+    "management package",
+    "repository LAB-EXT",
+    "url https://repo.example.invalid/eos/extensions/"
+  ],
+  "type-url": [
+    "management package",
+    "repository LAB-EXT",
+    "type url https://repo.example.invalid/eos/extensions/"
+  ],
+  "yum": [
+    "management package",
+    "repository LAB-EXT",
+    "type yum url https://repo.example.invalid/eos/extensions/"
+  ]
+}

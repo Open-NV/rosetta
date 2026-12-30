@@ -3986,3 +3986,22 @@ iosxe-ikev2-identity-address-v4|IPsec and IKE
 iosxe-ikev2-identity-address-v6|IPsec and IKE
 iosxe-ikev2-identity-certificate-dn|IPsec and IKE
 iosxe-ikev2-dpd-overrides|IPsec and IKE
+eos-telemetry-default-native|Telemetry
+eos-telemetry-provider-only|Telemetry
+eos-telemetry-named-port|Telemetry
+eos-telemetry-tls-authorized|Telemetry
+eos-telemetry-dual-native|Telemetry
+eos-telemetry-transport-resume|Telemetry
+eos-telemetry-capture-initial|Telemetry
+eos-telemetry-capture-provider|Telemetry
+eos-telemetry-capture-changed|Telemetry
+eos-nfs-flash-scope|File services
+eos-extension-submode-repository|EOS extensions
+eos-extension-submode-description|EOS extensions
+eos-extension-submode-endpoint|EOS extensions
+eos-extension-yum-format|EOS extensions
+eos-extension-yum-endpoint|EOS extensions
+eos-extension-yum-description|EOS extensions
+eos-extension-yum-alternate|EOS extensions
+eos-extension-yum-label|EOS extensions
+eos-extension-two-named|EOS extensions

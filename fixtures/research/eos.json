@@ -3771,5 +3771,138 @@
     "source": "https://www.arista.com/en/support/advisories-notices/security-advisory/1356-security-advisory-22?format=pdf&tmpl=component#page=3",
     "assumption": "EOS explicit ICMPv6 message numbers with documentation addresses. Verify each type independently from implicit policies or control-plane filters.",
     "native": "ipv6 access-list EDGE-TEST\n 10 permit icmpv6 any host 2001:db8:10::1 2\n 20 deny icmpv6 host 2001:db8:10::80 any 128\n 30 permit icmpv6 any any 129\n"
+  },
+  {
+    "id": "eos-telemetry-default-native",
+    "feature": "telemetry",
+    "native": "management api gnmi\n   transport grpc default\n   provider eos-native\n",
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/openconfig/",
+    "assumption": "An explicit native provider applies to the API. A client still chooses the origin for each request. No API-level no shutdown is implied."
+  },
+  {
+    "id": "eos-telemetry-provider-only",
+    "feature": "telemetry",
+    "native": "management api gnmi\n   provider eos-native\n",
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/openconfig/",
+    "assumption": "Partial API fragment with an existing listener managed separately. The provider alone makes no claim that a connection is possible."
+  },
+  {
+    "id": "eos-telemetry-named-port",
+    "feature": "telemetry",
+    "native": "management api gnmi\n   transport grpc LABSTREAM\n      port 16030\n",
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/openconfig/",
+    "assumption": "A named listener with no explicit provider. Limit cleartext examples to a disposable, isolated lab."
+  },
+  {
+    "id": "eos-telemetry-tls-authorized",
+    "feature": "telemetry",
+    "native": "management api gnmi\n   provider eos-native\n   transport grpc OPERATIONS\n      ssl profile LAB-TLS\n      port 16031\n      vrf OPS\n      ip access-group COLLECTORS\n      authorization requests\n",
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/openconfig/",
+    "assumption": "Synthetic combination. Supply the VRF, standard ACL, trust material and authorization policy separately. The reference alone does not authenticate a client."
+  },
+  {
+    "id": "eos-telemetry-dual-native",
+    "feature": "telemetry",
+    "native": "management api gnmi\n   transport grpc OLD\n      shutdown\n      port 16032\n   transport grpc NEW\n      port 16033\n      ssl profile LAB-TLS\n   provider eos-native\n",
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/openconfig/",
+    "assumption": "Proposed listener migration. The old transport is explicitly disabled. The provider applies to the API and the TLS profile applies only to NEW."
+  },
+  {
+    "id": "eos-telemetry-transport-resume",
+    "feature": "telemetry",
+    "native": "management api gnmi\n   transport grpc LABSTREAM\n      no shutdown\n      port 16030\n   provider eos-native\n",
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/openconfig/",
+    "assumption": "An explicit transport-level resume can disappear from normalized output. Confirm effective service and client access separately."
+  },
+  {
+    "id": "eos-telemetry-capture-initial",
+    "feature": "telemetry",
+    "native": "management api gnmi\n   transport grpc LABSTREAM\n      port 16030\ninterface Loopback110\n   description ROSETTA-INITIAL\n",
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/openconfig/",
+    "assumption": "Observed twice on cEOSarm 4.35.8M in fixtures/captures/eos/telemetry/initial.cfg. The local client saw a description change and restoration on the OpenConfig config path. The native path origin and external access remain untested."
+  },
+  {
+    "id": "eos-telemetry-capture-provider",
+    "feature": "telemetry",
+    "native": "management api gnmi\n   transport grpc LABSTREAM\n      port 16030\n   provider eos-native\ninterface Loopback110\n   description ROSETTA-INITIAL\n",
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/openconfig/",
+    "assumption": "Observed twice on cEOSarm 4.35.8M in fixtures/captures/eos/telemetry/provider.cfg. The local client saw a description change and restoration on the OpenConfig config path. The native path origin and external access remain untested."
+  },
+  {
+    "id": "eos-telemetry-capture-changed",
+    "feature": "telemetry",
+    "native": "management api gnmi\n   transport grpc LABSTREAM\n      port 16030\n   provider eos-native\ninterface Loopback110\n   description ROSETTA-CHANGED\n",
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/openconfig/",
+    "assumption": "Observed twice on cEOSarm 4.35.8M in fixtures/captures/eos/telemetry/changed.cfg. The local client saw a description change and restoration on the OpenConfig config path. The native path origin and external access remain untested."
+  },
+  {
+    "id": "eos-nfs-flash-scope",
+    "feature": "file-services",
+    "native": "management file-systems\n   nfs flash:\n",
+    "source": "https://www.arista.com/en/um-eos/eos-session-management-commands",
+    "assumption": "Bare flash: entered a submode and persisted on cEOSarm 4.35.8M. No directory was recorded. A retained heading cannot establish a working NFS mount."
+  },
+  {
+    "id": "eos-extension-submode-repository",
+    "feature": "eos-extensions",
+    "native": "management package\n   repository LAB-EXT\n",
+    "source": "https://www.arista.com/en/um-eos/eos-session-management-commands",
+    "assumption": "Repository scope extracted from fixtures/captures/eos/hierarchy/repository.cfg on cEOSarm 4.35.8M. Children are independent commands. Omitted settings stay unspecified. No packages or remote endpoints were accessed."
+  },
+  {
+    "id": "eos-extension-submode-description",
+    "feature": "eos-extensions",
+    "native": "management package\n   repository LAB-EXT\n      description ROSETTA\n",
+    "source": "https://www.arista.com/en/um-eos/eos-session-management-commands",
+    "assumption": "Repository scope extracted from fixtures/captures/eos/hierarchy/description.cfg on cEOSarm 4.35.8M. Children are independent commands. Omitted settings stay unspecified. No packages or remote endpoints were accessed."
+  },
+  {
+    "id": "eos-extension-submode-endpoint",
+    "feature": "eos-extensions",
+    "native": "management package\n   repository LAB-EXT\n      url https://repo.example.invalid/eos/extensions/\n      description ROSETTA\n",
+    "source": "https://www.arista.com/en/um-eos/eos-session-management-commands",
+    "assumption": "Repository scope extracted from fixtures/captures/eos/hierarchy/endpoint.cfg on cEOSarm 4.35.8M. Children are independent commands. Omitted settings stay unspecified. No packages or remote endpoints were accessed."
+  },
+  {
+    "id": "eos-extension-yum-format",
+    "feature": "eos-extensions",
+    "native": "management package\n   repository LAB-EXT\n      type yum\n",
+    "source": "https://www.arista.com/en/um-eos/eos-session-management-commands",
+    "assumption": "Repository section from fixtures/captures/eos/repo-update/format.cfg on cEOSarm 4.35.8M. Explicit type yum and the endpoint are separate commands. The URL and label were later restored. No trust or installation checks."
+  },
+  {
+    "id": "eos-extension-yum-endpoint",
+    "feature": "eos-extensions",
+    "native": "management package\n   repository LAB-EXT\n      type yum\n      url https://repo.example.invalid/eos/extensions/\n",
+    "source": "https://www.arista.com/en/um-eos/eos-session-management-commands",
+    "assumption": "Repository section from fixtures/captures/eos/repo-update/endpoint.cfg on cEOSarm 4.35.8M. Explicit type yum and the endpoint are separate commands. The URL and label were later restored. No trust or installation checks."
+  },
+  {
+    "id": "eos-extension-yum-description",
+    "feature": "eos-extensions",
+    "native": "management package\n   repository LAB-EXT\n      type yum\n      url https://repo.example.invalid/eos/extensions/\n      description ROSETTA\n",
+    "source": "https://www.arista.com/en/um-eos/eos-session-management-commands",
+    "assumption": "Repository section from fixtures/captures/eos/repo-update/description.cfg on cEOSarm 4.35.8M. Explicit type yum and the endpoint are separate commands. The URL and label were later restored. No trust or installation checks."
+  },
+  {
+    "id": "eos-extension-yum-alternate",
+    "feature": "eos-extensions",
+    "native": "management package\n   repository LAB-EXT\n      type yum\n      url https://repo.example.invalid:8443/eos/staging/\n      description ROSETTA\n",
+    "source": "https://www.arista.com/en/um-eos/eos-session-management-commands",
+    "assumption": "Repository section from fixtures/captures/eos/repo-update/alternate.cfg on cEOSarm 4.35.8M. Explicit type yum and the endpoint are separate commands. The URL and label were later restored. No trust or installation checks."
+  },
+  {
+    "id": "eos-extension-yum-label",
+    "feature": "eos-extensions",
+    "native": "management package\n   repository LAB-EXT\n      type yum\n      url https://repo.example.invalid:8443/eos/staging/\n      description ROSETTA staging\n",
+    "source": "https://www.arista.com/en/um-eos/eos-session-management-commands",
+    "assumption": "Repository section from fixtures/captures/eos/repo-update/label.cfg on cEOSarm 4.35.8M. Explicit type yum and the endpoint are separate commands. The URL and label were later restored. No trust or installation checks."
+  },
+  {
+    "id": "eos-extension-two-named",
+    "feature": "eos-extensions",
+    "native": "management package\n   repository PRODUCTION\n      type yum\n      url https://repo.example.invalid/eos/extensions/\n   repository STAGING\n      url https://repo.example.invalid:8443/eos/staging/\n      description ROSETTA staging\n",
+    "source": "https://www.arista.com/en/um-eos/eos-session-management-commands",
+    "assumption": "Synthetic combination of two named scopes based on the single-repository cEOSarm readbacks. No evidence of successful contact with either endpoint. The second omits the type."
   }
 ]

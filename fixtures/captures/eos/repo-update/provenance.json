@@ -1,0 +1,33 @@
+{
+  "platform": "eos",
+  "image": "cEOSarm-lab-4.35.8M",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "local_image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "runner_revision": "11049b312536e0e293942b2bf04678d40fb733e6",
+  "runner_sha256": {
+    "lab/eos/run.sh": "aeaec6a17c87d7f15af951fa005e6836c7bfc3c944381efe04b7dec51932246a",
+    "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+    "lab/eos/campaign/run.py": "318d7be6008482bde718d105c4a8cbab09d28cd06cf412e6229673c1b2436329",
+    "lab/eos/apis/probe.py": "feaabd9d8d4095427d90a760f20123ced240d8c4244ff62b48019fbc74b2e675",
+    "lab/eos/telemetry/probe.py": "cb6d4022bee3f41519ed8f0d270f331903d28bb8b7c4d76e8cfee069095a41d9",
+    "lab/eos/declarations/hierarchy.py": "c14b522f74072c380d911a6a8d782bbd94bf20dbfd6d3bdb45498ebd5b04ba4e"
+  },
+  "artifact_sha256": {
+    "alternate.cfg": "4190ed6277cc465b1ff71f89630cc154b391e21c1f591e250de99521bcbf1452",
+    "commands.json": "aa381c04166d089e7b41d45be982a00a093c486d86438965eb2df374740867bb",
+    "description.cfg": "99165240a2d50c513cd0d635ec87f20d36d78b2b4855c0ad528bcaa6b0d5090f",
+    "endpoint.cfg": "a6eed23c72be09eff5fcc78d13e7cca6b21312fba0a84b8ab434fa8e4c87866f",
+    "flash-help.cfg": "ddea7da2dd2748ed4035480ad2cf60218d564283e42478372a9e2b3baf1bb3a6",
+    "format.cfg": "959606e8696fae7485ffb0f971a5e59aa7bfccbb6ad673b73114dec2f9ca30ad",
+    "label.cfg": "4e0a5a5e24c237f37591db5ca905b21eb25d99768fa7f53225bd6aa04384cf04",
+    "observations.json": "6c00a856a7d3486febd0266720cb17fd418adf7a2d3527f64e001d8d02c654a6",
+    "reset-label.cfg": "4190ed6277cc465b1ff71f89630cc154b391e21c1f591e250de99521bcbf1452",
+    "restored.cfg": "99165240a2d50c513cd0d635ec87f20d36d78b2b4855c0ad528bcaa6b0d5090f"
+  },
+  "started_utc": "2026-12-30T19:23:02Z",
+  "finished_utc": "2026-12-30T19:24:38Z",
+  "command": "bash lab/eos/run.sh repo-update",
+  "scope": "One isolated guest. Changed only a synthetic repository declaration. Checked the flash scope and its help keywords without providing an NFS destination. Two filtered reads per step.",
+  "results": "The explicit type yum line persisted independently of the URL. The switch retained the replacement URL with port and the longer label. Resetting both restored the original declaration byte for byte.",
+  "limitations": "No NFS server, file transfer, package download, trust, repository availability or package activation test. The endpoint uses a reserved invalid domain. No data exchange with another system."
+}

@@ -1,0 +1,37 @@
+{
+  "initial": [
+    [
+      "interface Loopback110",
+      "description ROSETTA-INITIAL"
+    ],
+    [
+      "management api gnmi",
+      "transport grpc LABSTREAM",
+      "port 16030"
+    ]
+  ],
+  "provider": [
+    [
+      "management api gnmi",
+      "provider eos-native"
+    ]
+  ],
+  "changed": [
+    [
+      "interface Loopback110",
+      "description ROSETTA-CHANGED"
+    ]
+  ],
+  "restored": [
+    [
+      "interface Loopback110",
+      "description ROSETTA-INITIAL"
+    ]
+  ],
+  "files": [
+    [
+      "management file-systems",
+      "nfs crash:"
+    ]
+  ]
+}

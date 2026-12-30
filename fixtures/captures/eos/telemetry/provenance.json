@@ -1,0 +1,32 @@
+{
+  "platform": "eos",
+  "image": "cEOSarm-lab-4.35.8M",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "local_image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "runner_revision": "57a4255a414a143e6e59dfd417c571065598d6da",
+  "runner_sha256": {
+    "lab/eos/run.sh": "1f72e40da8928b95a2a2b919e91f881357135a85d2c3275e4c143109b852ae8d",
+    "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+    "lab/eos/campaign/run.py": "318d7be6008482bde718d105c4a8cbab09d28cd06cf412e6229673c1b2436329",
+    "lab/eos/apis/probe.py": "feaabd9d8d4095427d90a760f20123ced240d8c4244ff62b48019fbc74b2e675",
+    "lab/eos/telemetry/probe.py": "5a0250218ca7424cdf7a300bca390da028f211784248cda76c595b4d778e7e7c",
+    "lab/eos/telemetry/client/main.go": "27e7618dbee3f3c051e503202e2572a4fef55b6f13536db26cb574930c3f7268",
+    "lab/eos/telemetry/client/go.mod": "a620e992a50480e149744cab3535bfadb032d948cc6f8285d31b246d6495ad1d",
+    "lab/eos/telemetry/client/go.sum": "d492d919728b50371c9c41d98a47bd70cc1a382f9a1b8c881fdb46db5d88079b"
+  },
+  "artifact_sha256": {
+    "changed.cfg": "d51fb844546a39c1ba596791b4127e95d740d3b7b037f94a681b4f129c9b3d15",
+    "commands.json": "e7688733a8731e7d9295475bae883f0384c32ad48ca0fcf948f0339f51f120ab",
+    "initial.cfg": "5f97d0d00d596eb4cf1b3b7a4acd9997aae0850872e98bf779e4272db08861a4",
+    "observations.json": "9c252ff7e35493ce50434c24974f6e14b035515a3eb3f7f0becb7d4d5f66cc78",
+    "provider.cfg": "cbbdcaa75324758e9ccc3613f86ddc4b989b00b8defb45021b069afaeef5248e",
+    "restored.cfg": "cbbdcaa75324758e9ccc3613f86ddc4b989b00b8defb45021b069afaeef5248e"
+  },
+  "started_utc": "2026-12-30T19:16:25Z",
+  "finished_utc": "2026-12-30T19:19:37Z",
+  "command": "bash lab/eos/run.sh telemetry",
+  "scope": "One isolated switch on one CPU. Allowlisted CLI paths read twice per step. Read-only local gNMI Subscribe to the OpenConfig description of Loopback110 with a temporary operator. The client sent no configuration. Removed the account and guest after the trial.",
+  "results": "Both reads retained the named transport, port and later the native provider. The config/description ON_CHANGE stream synchronized with the initial text, reported the changed text and reported the original again after CLI rollback. The bare nfs crash: command returned a diagnostic.",
+  "limitations": "The state/description trial failed the initial synchronization check. A five-second SAMPLE request received the initial value but did not satisfy the two further distinct sample timestamps criterion within 85 seconds. No test of native paths, remote access, TLS, traffic forwarding or file transfer. Help tokens alone do not establish support.",
+  "client_sha256": "2c7a699d8ef9d8f3d73c1cddba75120d10861230c1de161b73b399ec97926af6"
+}

@@ -502,7 +502,10 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
     if packages := device.get("eos-packages"):
         if packages.get("repository"):
             issues.add("eos-extension-repository-source-trust-review-required")
-            issues.add("eos-extension-repository-ceos-4-35-8m-syntax-review-required")
+            if any("syntax" not in row for row in packages["repository"]):
+                issues.add("eos-extension-repository-ceos-4-35-8m-syntax-review-required")
+            if any("url" not in row for row in packages["repository"]):
+                issues.add("eos-extension-repository-url-unspecified")
         if packages.get("virtual-machine"):
             issues.add("eos-kvm-platform-image-and-capacity-review-required")
     if "flexvpn" in device:
@@ -994,6 +997,8 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         issues.add("telemetry-transport-authentication-and-access-review-required")
         if profile == "eos" and telemetry.get("eos-gnmi", {}).get("enabled"):
             issues.add("eos-gnmi-api-no-shutdown-release-review-required")
+        if profile == "eos" and telemetry.get("eos-gnmi", {}).get("provider-eos-native"):
+            issues.add("eos-gnmi-native-origin-review-required")
         if profile == "iosxr" and (agent := telemetry.get("gnmi")):
             issues.add("iosxr-grpc-certificate-trust-and-authorization-review-required")
             if not agent.get("port"):

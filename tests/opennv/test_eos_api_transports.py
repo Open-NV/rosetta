@@ -177,3 +177,56 @@ def test_reject_unknown_or_ambiguous_settings(header, bad):
 def test_untrusted_direct_models_fail_closed(bad):
     with pytest.raises(ConfigError):
         validate({"profile": "eos", "eos-gnmi-enabled": True, "eos-gnmi": bad})
+
+
+@pytest.mark.parametrize(
+    "transports",
+    [
+        "",
+        "   transport grpc default\n",
+        "   transport grpc RPC\n",
+        "   transport grpc default\n   transport grpc RPC\n",
+    ],
+)
+def test_eos_native_provider_is_an_independent_gnmi_api_setting(transports):
+    native = G + "   provider eos-native\n" + transports
+    model = parse("eos", native)
+    api = model[ROOT]["telemetry"]["eos-gnmi"]
+    assert api["provider-eos-native"] is True
+    assert parse("eos", translate("eos", model)) == model
+    assert "eos-gnmi-native-origin-review-required" in check_device("eos", native).candidate.issues
+
+
+def test_eos_native_provider_normalizes_after_transport_input():
+    native = G + "   transport grpc RPC\n   provider eos-native\n"
+    model = parse("eos", native)
+    assert model[ROOT]["telemetry"]["eos-gnmi"]["provider-eos-native"] is True
+    assert translate("eos", model) == native
+    assert parse("eos", G + "   provider eos-native\n" + T) == model
+    assert parse("eos", G + T) != model
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        G + "   provider eos-native\n   provider eos-native\n",
+        G + "   provider unknown\n",
+        G + T + "      provider eos-native\n",
+        R + "   provider eos-native\n",
+    ],
+)
+def test_reject_duplicate_unsupported_or_misplaced_native_provider(bad):
+    with pytest.raises(ConfigError):
+        parse("eos", bad)
+
+
+@pytest.mark.parametrize("value", [False, 1])
+def test_untrusted_native_provider_values_fail_closed(value):
+    with pytest.raises(ConfigError):
+        validate(
+            {
+                "profile": "eos",
+                "eos-gnmi-enabled": True,
+                "eos-gnmi": {"provider-eos-native": value},
+            }
+        )

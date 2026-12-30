@@ -362,6 +362,9 @@ class Projection:
                     if line == "no shutdown":
                         _put(gnmi, "enabled", True)
                         return True
+                    if line == "provider eos-native":
+                        _put(gnmi, "provider-eos-native", True)
+                        return True
                     if line.startswith("transport grpc "):
                         _new(gnmi.setdefault("grpc-transport", []), "name", _name(line[15:]))
                         return True
@@ -668,7 +671,8 @@ def validate(data):
             or not isinstance(gnmi, dict)
             or not gnmi
             or ("enabled" in gnmi and gnmi["enabled"] is not True)
-            or set(gnmi) - {"enabled", "transport", "grpc-transport"}
+            or ("provider-eos-native" in gnmi and gnmi["provider-eos-native"] is not True)
+            or set(gnmi) - {"enabled", "transport", "grpc-transport", "provider-eos-native"}
         ):
             _fail()
         if "transport" in gnmi and (
@@ -816,6 +820,8 @@ def render(profile, data):
                     out.append(f"      {prefix}{row[key]}\n")
             if row.get("authorization-requests"):
                 out.append("      authorization requests\n")
+        if data["eos-gnmi"].get("provider-eos-native"):
+            out.append("   provider eos-native\n")
         if data["eos-gnmi"].get("enabled"):
             out.append("   no shutdown\n")
     return "".join(out)

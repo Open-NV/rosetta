@@ -1,0 +1,31 @@
+{
+  "platform": "eos",
+  "image": "cEOSarm-lab-4.35.8M",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "local_image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "runner_revision": "dc7a48ebb716835e3b38a9ed128bb702ab279199",
+  "runner_sha256": {
+    "lab/eos/run.sh": "afe00f6ff5f39e6f2443fd72e6eb75d60a464f8a646e2c25db1aaaa9c4aa7539",
+    "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+    "lab/eos/campaign/run.py": "318d7be6008482bde718d105c4a8cbab09d28cd06cf412e6229673c1b2436329",
+    "lab/eos/apis/probe.py": "feaabd9d8d4095427d90a760f20123ced240d8c4244ff62b48019fbc74b2e675",
+    "lab/eos/telemetry/probe.py": "cb6d4022bee3f41519ed8f0d270f331903d28bb8b7c4d76e8cfee069095a41d9",
+    "lab/eos/declarations/hierarchy.py": "bfbc8ec3e7191ee2b7ddd3315dba7e271f079983b4a548608fb8025d943b7234"
+  },
+  "artifact_sha256": {
+    "commands.json": "acbb2d84c6409a17c1e88c8e03f704cf4f03c697666135df2892014a932ffd12",
+    "description.cfg": "b817a38adcc5800f7676d6a1bace703acf581a7988ba8a8b2d26b69fc72e3f90",
+    "endpoint.cfg": "979e5adf53d865e79a9a71cbaf2d9cf8c78afa851a24059716bf5c736dfee911",
+    "flash-short.cfg": "ddea7da2dd2748ed4035480ad2cf60218d564283e42478372a9e2b3baf1bb3a6",
+    "observations.json": "632cbdf853f0dbdc505553c639801dc8d505c41d764fbee049283afece17487f",
+    "repository.cfg": "4df2cc16420fdbd63a243362c65ec96024938a4b02f0bccbf2fec7628fe0a20a",
+    "type-url.cfg": "979e5adf53d865e79a9a71cbaf2d9cf8c78afa851a24059716bf5c736dfee911",
+    "yum.cfg": "979e5adf53d865e79a9a71cbaf2d9cf8c78afa851a24059716bf5c736dfee911"
+  },
+  "started_utc": "2026-12-30T19:20:49Z",
+  "finished_utc": "2026-12-30T19:22:31Z",
+  "command": "bash lab/eos/run.sh hierarchy",
+  "scope": "One isolated cEOSarm guest. Checked only file and flash target declarations and subcommands in one repository scope. The HTTPS URL uses a reserved invalid domain. Each step has two filtered reads.",
+  "results": "Both reads retained the short nfs flash: declaration, then the named repository, its description and the separate URL command. Explicit file and flash directories and the short file: form returned diagnostics. Combined type and URL commands returned diagnostics and left the earlier URL intact.",
+  "limitations": "The flash target has no destination. No NFS mount, file movement, repository access, package installation, trust validation or extension activation was tested."
+}

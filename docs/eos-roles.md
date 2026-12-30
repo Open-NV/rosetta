@@ -41,7 +41,7 @@ image identity, runner revision, input hashes, resources and UTC window.
 | Define | All three rules above appeared in order. |
 | Insert | Adding just `15 permit mode exec command show version` placed it after 10 and before 20. |
 | Login lists | `aaa authentication login console local` appeared. The switch returned a prompt for `aaa authentication login default local` and omitted it in the output. Arista documents local as the default. |
-| File systems | The [explicit crash directory](eos-file-systems.md#local-diagnostic) returned a diagnostic. The role and console list remained visible. |
+| File systems | The [explicit crash directory](eos-file-systems.md#what-persisted-on-ceosarm-4358m) returned a diagnostic. The role and console list remained visible. |
 | Remove | Both reads returned to the empty selection. |
 
 This covers configuration visibility only. No one logged in or exercised the

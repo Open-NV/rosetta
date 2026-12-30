@@ -31,12 +31,13 @@ The `directory-reference` marker is exactly `unresolved`. A resolved path is car
 
 Arista EOS 4.37.1F User Manual, [Session Management Commands: management file-systems](https://www.arista.com/en/um-eos/eos-session-management-commands#management-file-systems). The manual identifies NFS and the `crash:`, `file:`, and `flash:` directory targets, and includes the incomplete `nfs crash:` example.
 
-## Local diagnostic
+## What persisted on cEOSarm 4.35.8M
 
-On cEOSarm-lab 4.35.8M, the switch accepted entry into file management mode.
-The child command `nfs crash: /exports/crash` returned a diagnostic and the
-requested line was absent on both reads in [two fresh guests](eos-roles.md#what-the-guest-returned).
-This limits the evidence for the explicit path example on that build. The
-probe did not test the bare fragment from the manual, a server-qualified
-directory, other targets, a mount or a file write. Keep these assumptions
-under review even when the typed configuration round-trips.
+| Target tried under `management file-systems` | Result |
+|---|---|
+| `nfs crash: /exports/crash` | A diagnostic and no saved line in [two guests](eos-roles.md#what-the-guest-returned). |
+| `nfs crash:` | The [short example from the manual](../fixtures/captures/eos/telemetry/observations.json) also produced a diagnostic. |
+| `nfs file: /exports/files`, `nfs file:` and `nfs flash: /exports/flash` | Each produced a diagnostic and no saved target in the [target comparison](../fixtures/captures/eos/hierarchy/observations.json). |
+| `nfs flash:` | Opened a new command level. Both reads included the [bare declaration](../fixtures/captures/eos/hierarchy/flash-short.cfg). |
+
+A [second guest](../fixtures/captures/eos/repo-update/observations.json) retained the same flash declaration. The help output included `remote` and `options`. Neither was configured. The directory remains unresolved. No server, export, mount, file read or write was tested. Treat the explicit directory examples as documentation-based inputs on this release.
