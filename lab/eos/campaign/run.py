@@ -404,6 +404,12 @@ MODES = {
     "isis": r"\(config-router-isis(?:-EOS-ISIS-LAB)?\)#",
     "isis-af": r"\(config-router-isis-af(?:-ipv4(?:-unicast)?)?\)#",
     "ipv6-pfx": r"\(config-ipv6-pfx(?:-[^)]*)?\)#",
+    "acl6-neighbors": r"\(config-ipv6-acl-EDGE-DISCOVERY\)#",
+    "acl6-host": r"\(config-ipv6-acl-EDGE-TEST\)#",
+    "acl6-range": r"\(config-ipv6-acl-EDGE-RANGE\)#",
+    "acl6-code": r"\(config-ipv6-acl-EDGE-CODE\)#",
+    "acl6-names": r"\(config-ipv6-acl-EDGE-NAMES\)#",
+    "acl6-size": r"\(config-ipv6-acl-EDGE-SIZE\)#",
     "std-acl-plan": r"\(config-std-acl-EOS-PLAN-STD-ACL\)#",
     "acl4": r"\(config-acl-CAMPAIGN-ACL4\)#",
     "acl4-routing": r"\(config-acl-EOS-NAT44-SOURCES\)#",
@@ -607,6 +613,8 @@ def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str
         manifest_path = SWITCH_CASE_SET_PATH.with_name(case_set_id.removeprefix("eos-") + ".json")
     elif case_set_id == "eos-ethernet-policy-v1":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("ethernet-policy-v1.json")
+    elif case_set_id == "eos-icmp6-v1":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("icmp6-v1.json")
     elif case_set_id == "eos-standard-acl-v1":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("standard-acl-v1.json")
     elif case_set_id == "eos-access-edge-v1":
@@ -1173,6 +1181,7 @@ def run_campaign(
             "eos-lacp-minimum-v1",
             "eos-isis-mt-v1",
             "eos-ethernet-policy-v1",
+            "eos-icmp6-v1",
             "eos-standard-acl-v1",
             "eos-access-edge-v1",
             "eos-ethernet-policy-v4",

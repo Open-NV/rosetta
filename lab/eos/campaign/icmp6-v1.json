@@ -1,0 +1,192 @@
+{
+  "case_set_id": "eos-icmp6-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "ipv6 access-list EDGE-DISCOVERY",
+    "ipv6 access-list EDGE-TEST",
+    "ipv6 access-list EDGE-RANGE",
+    "ipv6 access-list EDGE-CODE",
+    "ipv6 access-list EDGE-NAMES",
+    "ipv6 access-list EDGE-SIZE"
+  ],
+  "cases": [
+    {
+      "id": "neighbors",
+      "source": "https://www.arista.com/en/support/advisories-notices/security-advisory/1356-security-advisory-22?format=pdf&tmpl=component#page=3",
+      "assumption": "EOS named ACL using numeric ICMPv6 message types. This is an original example of the syntax in Arista's advisory. Confirm device spelling, scope and platform behavior.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ipv6 access-list EDGE-DISCOVERY",
+          "mode": "acl6-neighbors"
+        },
+        {
+          "command": "10 permit icmpv6 fe80::/10 host ff02::1 134",
+          "mode": "acl6-neighbors"
+        },
+        {
+          "command": "20 permit icmpv6 any host ff02::2 133",
+          "mode": "acl6-neighbors"
+        },
+        {
+          "command": "30 permit icmpv6 any any 135",
+          "mode": "acl6-neighbors"
+        },
+        {
+          "command": "40 permit icmpv6 any any 136",
+          "mode": "acl6-neighbors"
+        }
+      ],
+      "expected": [
+        "ipv6 access-list EDGE-DISCOVERY",
+        " 10 permit icmpv6 fe80::/10 host ff02::1 134",
+        " 20 permit icmpv6 any host ff02::2 133",
+        " 30 permit icmpv6 any any 135",
+        " 40 permit icmpv6 any any 136"
+      ]
+    },
+    {
+      "id": "host",
+      "source": "https://www.arista.com/en/support/advisories-notices/security-advisory/1356-security-advisory-22?format=pdf&tmpl=component#page=3",
+      "assumption": "EOS explicit ICMPv6 message numbers with documentation addresses. Verify each type independently from implicit policies or control-plane filters.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ipv6 access-list EDGE-TEST",
+          "mode": "acl6-host"
+        },
+        {
+          "command": "10 permit icmpv6 any host 2001:db8:10::1 2",
+          "mode": "acl6-host"
+        },
+        {
+          "command": "20 deny icmpv6 host 2001:db8:10::80 any 128",
+          "mode": "acl6-host"
+        },
+        {
+          "command": "30 permit icmpv6 any any 129",
+          "mode": "acl6-host"
+        }
+      ],
+      "expected": [
+        "ipv6 access-list EDGE-TEST",
+        " 10 permit icmpv6 any host 2001:db8:10::1 2",
+        " 20 deny icmpv6 host 2001:db8:10::80 any 128",
+        " 30 permit icmpv6 any any 129"
+      ]
+    },
+    {
+      "id": "range",
+      "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
+      "assumption": "Test the same port bounds as the IOS XE example under EOS sequence syntax without binding the list.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ipv6 access-list EDGE-RANGE",
+          "mode": "acl6-range"
+        },
+        {
+          "command": "10 deny udp any host 2001:db8::80 range 5000 5100",
+          "mode": "acl6-range"
+        },
+        {
+          "command": "30 permit ipv6 any any",
+          "mode": "acl6-range"
+        }
+      ],
+      "expected": [
+        "ipv6 access-list EDGE-RANGE",
+        " 10 deny udp any host 2001:db8::80 range 5000 5100",
+        " 30 permit ipv6 any any"
+      ]
+    },
+    {
+      "id": "code",
+      "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
+      "assumption": "An explicit code following the type is an unconfirmed syntax hypothesis. Check it separately from type-only entries.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ipv6 access-list EDGE-CODE",
+          "mode": "acl6-code"
+        },
+        {
+          "command": "10 permit icmpv6 any any 1 4",
+          "mode": "acl6-code"
+        },
+        {
+          "command": "20 permit icmpv6 any any 2 0",
+          "mode": "acl6-code"
+        }
+      ],
+      "expected": [
+        "ipv6 access-list EDGE-CODE",
+        " 10 permit icmpv6 any any 1 4",
+        " 20 permit icmpv6 any any 2 0"
+      ]
+    },
+    {
+      "id": "names",
+      "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
+      "assumption": "Probe the named alternatives to numeric types 133 and 134. The exact message spelling is a hypothesis.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ipv6 access-list EDGE-NAMES",
+          "mode": "acl6-names"
+        },
+        {
+          "command": "10 permit icmpv6 any any router-solicitation",
+          "mode": "acl6-names"
+        },
+        {
+          "command": "20 permit icmpv6 any any router-advertisement",
+          "mode": "acl6-names"
+        }
+      ],
+      "expected": [
+        "ipv6 access-list EDGE-NAMES",
+        " 10 permit icmpv6 any any router-solicitation",
+        " 20 permit icmpv6 any any router-advertisement"
+      ]
+    },
+    {
+      "id": "size",
+      "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
+      "assumption": "Probe a named alternative to type 2. Neither its spelling nor an automatic rewrite is assumed.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ipv6 access-list EDGE-SIZE",
+          "mode": "acl6-size"
+        },
+        {
+          "command": "10 permit icmpv6 any any packet-too-big",
+          "mode": "acl6-size"
+        }
+      ],
+      "expected": [
+        "ipv6 access-list EDGE-SIZE",
+        " 10 permit icmpv6 any any packet-too-big"
+      ]
+    }
+  ]
+}
