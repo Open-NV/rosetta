@@ -1,0 +1,395 @@
+{
+  "case_set_id": "eos-ethernet-limits-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "link tracking group ROSETTA",
+    "link-debounce time ",
+    "errdisable flap-setting cause link-flap",
+    "errdisable recovery cause link-flap",
+    "errdisable recovery interval ",
+    "mtu 9000",
+    "mtu 9214",
+    "mtu 9216",
+    "mtu 1492"
+  ],
+  "cases": [
+    {
+      "id": "routed-mtu-9000",
+      "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+      "assumption": "Explicit routed jumbo IP MTU on the first detached Ethernet link. Check configuration, not packet size.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "no switchport",
+          "mode": "interface"
+        },
+        {
+          "command": "mtu 9000",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   mtu 9000"
+      ]
+    },
+    {
+      "id": "routed-mtu-9214",
+      "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+      "assumption": "Upper bound in the EOS data transfer manual. Check this image before relying on the limit.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet2",
+          "mode": "interface"
+        },
+        {
+          "command": "no switchport",
+          "mode": "interface"
+        },
+        {
+          "command": "mtu 9214",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet2",
+        "   no switchport",
+        "   mtu 9214"
+      ]
+    },
+    {
+      "id": "routed-mtu-9216",
+      "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+      "assumption": "Negative control above the documented maximum. A different vendor permits this value. Do not silently shrink or substitute it.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet3",
+          "mode": "interface"
+        },
+        {
+          "command": "no switchport",
+          "mode": "interface"
+        },
+        {
+          "command": "mtu 9216",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet3",
+        "   no switchport",
+        "   mtu 9216"
+      ]
+    },
+    {
+      "id": "routed-mtu-1500",
+      "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+      "assumption": "Explicit default on an independent routed port. A missing command is not evidence that the requested default is active.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet4",
+          "mode": "interface"
+        },
+        {
+          "command": "no switchport",
+          "mode": "interface"
+        },
+        {
+          "command": "mtu 1500",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet4",
+        "   no switchport",
+        "   mtu 1500"
+      ]
+    },
+    {
+      "id": "routed-mtu-1492",
+      "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+      "assumption": "An explicit smaller IP MTU after the default-value test. There are no tagged or non-Ethernet links in this setup.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet4",
+          "mode": "interface"
+        },
+        {
+          "command": "no switchport",
+          "mode": "interface"
+        },
+        {
+          "command": "mtu 1492",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet4",
+        "   no switchport",
+        "   mtu 1492"
+      ]
+    },
+    {
+      "id": "link-debounce-symmetric",
+      "source": "https://www.arista.com/en/um-eos/eos-ethernet-ports",
+      "assumption": "Measure only the configured link timer spelling. No carrier event is generated. Each setting is read before trying the next case.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet5",
+          "mode": "interface"
+        },
+        {
+          "command": "link-debounce time 10000",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet5",
+        "   link-debounce time 10000"
+      ]
+    },
+    {
+      "id": "link-debounce-down-only",
+      "source": "https://www.arista.com/en/um-eos/eos-ethernet-ports",
+      "assumption": "Measure only the configured link timer spelling. No carrier event is generated. Each setting is read before trying the next case.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet6",
+          "mode": "interface"
+        },
+        {
+          "command": "link-debounce time 0 12500",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet6",
+        "   link-debounce time 0 12500"
+      ]
+    },
+    {
+      "id": "link-debounce-asymmetric",
+      "source": "https://www.arista.com/en/um-eos/eos-ethernet-ports",
+      "assumption": "Measure only the configured link timer spelling. No carrier event is generated. Each setting is read before trying the next case.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet7",
+          "mode": "interface"
+        },
+        {
+          "command": "link-debounce time 2300 900",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet7",
+        "   link-debounce time 2300 900"
+      ]
+    },
+    {
+      "id": "link-debounce-up-only",
+      "source": "https://www.arista.com/en/um-eos/eos-ethernet-ports",
+      "assumption": "Measure only the configured link timer spelling. No carrier event is generated. Each setting is read before trying the next case.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet5",
+          "mode": "interface"
+        },
+        {
+          "command": "link-debounce time 30000 0",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet5",
+        "   link-debounce time 30000 0"
+      ]
+    },
+    {
+      "id": "flap-window",
+      "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+      "assumption": "The global flap count is measured over seconds. No port is driven into error-disabled state.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "errdisable flap-setting cause link-flap max-flaps 15 time 30",
+          "mode": "global"
+        }
+      ],
+      "expected": [
+        "errdisable flap-setting cause link-flap max-flaps 15 time 30"
+      ]
+    },
+    {
+      "id": "recovery-flap",
+      "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+      "assumption": "Explicit recovery enablement for link flaps. A recovery interval by itself does not enable this cause.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "errdisable recovery cause link-flap",
+          "mode": "global"
+        }
+      ],
+      "expected": [
+        "errdisable recovery cause link-flap"
+      ]
+    },
+    {
+      "id": "recovery-interval",
+      "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+      "assumption": "Global timer applies to enabled causes. Check whether cEOS retains it independently.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "errdisable recovery interval 600",
+          "mode": "global"
+        }
+      ],
+      "expected": [
+        "errdisable recovery interval 600"
+      ]
+    },
+    {
+      "id": "tracking-threshold",
+      "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+      "assumption": "Require two upstream links. Only detached virtual Ethernet ports participate. Check the saved threshold before defining members.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "link tracking group ROSETTA",
+          "mode": "tracking-limits"
+        },
+        {
+          "command": "links minimum 2",
+          "mode": "tracking-limits"
+        }
+      ],
+      "expected": [
+        "link tracking group ROSETTA",
+        "   links minimum 2"
+      ]
+    },
+    {
+      "id": "tracked-ethernet5",
+      "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+      "assumption": "Only verify configured group membership. Loss of carrier and downstream shutdown need a separate hardware test.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet5",
+          "mode": "interface"
+        },
+        {
+          "command": "link tracking group ROSETTA upstream",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet5",
+        "   link tracking group ROSETTA upstream"
+      ]
+    },
+    {
+      "id": "tracked-ethernet6",
+      "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+      "assumption": "Only verify configured group membership. Loss of carrier and downstream shutdown need a separate hardware test.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet6",
+          "mode": "interface"
+        },
+        {
+          "command": "link tracking group ROSETTA upstream",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet6",
+        "   link tracking group ROSETTA upstream"
+      ]
+    },
+    {
+      "id": "tracked-ethernet7",
+      "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+      "assumption": "Only verify configured group membership. Loss of carrier and downstream shutdown need a separate hardware test.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet7",
+          "mode": "interface"
+        },
+        {
+          "command": "link tracking group ROSETTA downstream",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet7",
+        "   link tracking group ROSETTA downstream"
+      ]
+    }
+  ]
+}

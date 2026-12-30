@@ -390,6 +390,7 @@ MODES = {
     "patch-lab": r"\(config-patch-LABPATCH\)#",
     "mpls-ldp": r"\(config-mpls-ldp\)#",
     "global": r"\(config\)#",
+    "tracking-limits": r"\(config-link-state-ROSETTA\)#",
     "tx-queue-3": r"\(config-if-Et1-(?:txq|tx-queue)-?3\)#",
     "tx-queue-4": r"\(config-if-Et1-(?:txq|tx-queue)-?4\)#",
     "tx-queue": r"\(config-if-Et1-txq-[0-7]\)#",
@@ -650,6 +651,8 @@ def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str
         manifest_path = SWITCH_CASE_SET_PATH.with_name("icmp6-v1.json")
     elif case_set_id == "eos-standard-acl-v1":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("standard-acl-v1.json")
+    elif case_set_id == "eos-ethernet-limits-v1":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("ethernet-limits-v1.json")
     elif case_set_id == "eos-access-edge-v1":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("access-edge-v1.json")
     elif case_set_id == "eos-ethernet-policy-v4":
@@ -1219,6 +1222,7 @@ def run_campaign(
             "eos-icmp6-v3",
             "eos-standard-acl-v1",
             "eos-access-edge-v1",
+            "eos-ethernet-limits-v1",
             "eos-ethernet-policy-v4",
             "eos-ethernet-policy-v3",
             "eos-ethernet-policy-v2",
