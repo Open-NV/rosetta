@@ -31,7 +31,7 @@ COPY aaa.cfg aaa-new-model.cfg run-c8000v-aaa.exp replay_aaa.py /lab/
 COPY run-c8000v-full-readback.exp /lab/run-c8000v-full-readback.exp
 COPY fabric.cfg fabric-nve-probe.cfg run-c8000v-fabric.exp /lab/
 COPY te.psv run-c8000v-te.exp /lab/
-COPY transport.psv routing.psv run-c8000v-routing.exp /lab/
+COPY security.psv transport.psv routing.psv run-c8000v-routing.exp /lab/
 COPY evc.psv evc-explicit.psv run-c8000v-evc.exp /lab/
 COPY bfd.cfg run-c8000v-bfd.exp /lab/
 COPY bfd-static.cfg run-c8000v-bfd-static.exp /lab/

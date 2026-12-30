@@ -32,15 +32,19 @@ proc te_line {raw} {
     if {$kind($id) eq "mode"} { lappend route_path $id }
 }
 
-proc routing_plan {source {max_depth 2}} {
-    global lookup kind ancestors cmds
+proc routing_plan {source {max_depth 2} {security 0}} {
+    global lookup kind ancestors cmds requires
     set ids {}
     set f [open $source r]
     set lines [split [string trimright [read $f] "\n"] "\n"]
     close $f
     foreach row $lines {
-        if {[llength [split $row "|"]] != 5} { error "routing column count" }
-        lassign [split $row "|"] id parent type cmd alias
+        if {[llength [split $row "|"]] != 5 + $security} { error "routing column count" }
+        lassign [split $row "|"] id parent type cmd alias dependencies
+        foreach prerequisite $dependencies {
+            if {$prerequisite ni $ids} { error "invalid command dependency" }
+        }
+        set requires($id) $dependencies
         if {![regexp {^[a-z][a-z0-9-]*$} $id] || [info exists kind($id)] ||
             $type ni {mode leaf} || ![regexp {^[a-zA-Z0-9:. /-]+$} $cmd] ||
             [string trim $cmd] ne $cmd || [info exists lookup($parent|$cmd)]} {
@@ -70,7 +74,7 @@ proc routing_plan {source {max_depth 2}} {
 
 proc routing_mode {id mode} {
     global cmds
-    set child {ROSETTA-C8000V\(config[-a-zA-Z0-9_]+\)# *$}
+    set child {ROSETTA-C8000V\(config[-a-zA-Z0-9_]*\)# *$}
     lassign [handoff_command $cmds($id) $id $mode $child] status prompt
     if {$status ne "accepted"} { return [list $status $mode] }
     if {[regexp $mode $prompt]} {
@@ -92,10 +96,51 @@ proc routing_match {selection id} {
     return absent
 }
 
+# Pass only two fixed columns per package row across the guest boundary.
+# Never store version text, account identifiers, serials or license details.
+proc security_packages {} {
+    global timeout terms_prompt_pattern readback_timeout_seconds
+    set_stage_timeout "technology packages" $readback_timeout_seconds "filtered version"
+    set bad 0
+    set found {}
+    send -- "show version | include Smart License\r"
+    expect {
+        -nocase -re $terms_prompt_pattern { exit 2 }
+        -re {([^\r\n]*)[\r\n]+} {
+            set line [string trim $expect_out(1,string)]
+            if {[regexp -nocase {^Smart License +([a-z]+) +([a-z-]+) +([a-z-]+)$} $line -> type current next]} {
+                set type [string tolower $type]
+                if {$type in {perpetual subscription}} {
+                    if {[dict exists $found $type]} { set bad 1 }
+                    set pair {}
+                    foreach token [list $current $next] {
+                        set name [string tolower $token]
+                        if {![regexp {^(none|not-configured|-|(dna|network)-(essentials|advantage|premier))$} $name]} {
+                            set name unknown
+                        }
+                        lappend pair $name
+                    }
+                    dict set found $type $pair
+                }
+            }
+            if {[regexp {^%|--More--} $line]} { set bad 1 }
+            exp_continue -continue_timer
+        }
+        -re {^ROSETTA-C8000V# *$} { }
+        timeout { puts stderr "C8000V stage: package read timed out"; exit 124 }
+        eof { qemu_failure "package read" }
+    }
+    if {$bad || ![dict exists $found perpetual] || ![dict exists $found subscription]} {
+        return {unknown unknown unknown unknown}
+    }
+    return [concat [dict get $found perpetual] [dict get $found subscription]]
+}
+
 proc routing_run {{plan routing}} {
-    global capture te_allow kind ancestors cmds
-    if {$plan ni {routing transport}} { error "unknown routing plan" }
-    set ids [routing_plan [file join [file dirname [info script]] "$plan.psv"]]
+    global capture te_allow kind ancestors cmds requires
+    if {$plan ni {routing transport security}} { error "unknown routing plan" }
+    set security [expr {$plan eq "security"}]
+    set ids [routing_plan [file join [file dirname [info script]] "$plan.psv"] 2 $security]
     set transport [expr {$plan eq "transport"}]
     foreach port {GigabitEthernet1 GigabitEthernet2} { set te_allow(|interface\ $port) 1 }
     set exec {ROSETTA-C8000V# *$}
@@ -104,9 +149,19 @@ proc routing_run {{plan routing}} {
     checked_command "terminal length 0" $exec "disable pagination"
     checked_command "terminal width 200" $exec "avoid line wrapping"
     eogre_settle 30 routing
+    if {$security} {
+        set packages [security_packages]
+        if {$packages ne [security_packages]} {
+            set packages {unstable unstable unstable unstable}
+        }
+    }
     set base [fixed_read baseline routing {}]
     if {"routing-scope" in $base} { error "existing route policy or BGP process" }
     foreach id $ids {
+        if {$security && $id in {lan wan}} {
+            if {[routing_match $base $id] ne "input"} { error "missing security port" }
+            continue
+        }
         if {$transport && $id in {wan cef mpls-core ldp-proto ipv6}} { continue }
         if {[routing_match $base $id] ne "absent"} { error "existing routing declaration" }
     }
@@ -117,6 +172,15 @@ proc routing_run {{plan routing}} {
         set blocked 0
         foreach ancestor $ancestors($id) {
             if {$state($ancestor) ne "accepted"} { set blocked 1; break }
+        }
+        if {!$blocked} {
+            foreach prerequisite $requires($id) {
+                if {$state($prerequisite) ne "accepted"} {
+                    set diagnostic($id) dependency
+                    set blocked 1
+                    break
+                }
+            }
         }
         if {$blocked} {
             puts stderr "C8000V stage: routing $id skipped"
@@ -147,10 +211,11 @@ proc routing_run {{plan routing}} {
     eogre_settle 10 routing
     set second [fixed_read repeat routing {}]
     set output [open "$capture.part" {WRONLY CREAT EXCL} 0600]
+    if {$security} { puts $output [join [linsert $packages 0 packages] "|"] }
     foreach id $ids {
         set row [list $id $state($id) [routing_match $base $id] \
             [routing_match $first $id] [routing_match $second $id]]
-        if {$transport} { lappend row $diagnostic($id) }
+        if {$transport || $security} { lappend row $diagnostic($id) }
         puts $output [join $row "|"]
     }
     close $output

@@ -21,6 +21,11 @@ if transport:
              "vrf-v6":"vrf-def-af", "bmp":"router-bmpsrvr", "vpn4":"router-af",
              "vpn6":"router-af", "ls":"router-af"}
     base.append("ip cef")
+security = os.environ["ROSETTA_C8000V_READBACK"] == "security"
+if security:
+    names = {"lan":"if","wan":"if","policy":"pmap","web-rule":"pmap-c",
+             "dns-rule":"pmap-c","streams-rule":"pmap-c","default-rule":"pmap-c"}
+packages = 0
 shown = {}
 depths = {"-": -1}
 parent = "-"
@@ -44,6 +49,17 @@ while True:
     elif cmd in {"terminal length 0", "terminal width 200", "end"}:
         state = "ROSETTA-C8000V#"
         parent = "-"
+    elif cmd == "show version | include Smart License":
+        assert security and state == "ROSETTA-C8000V#"
+        packages += 1
+        print("SERIAL-DO-NOT-EXPORT")
+        print("Smart License  Perpetual   network-advantage   network-essentials")
+        if scenario == "unknown":
+            print("Smart License  Subscription private-account token")
+        elif scenario == "unstable" and packages == 2:
+            print("Smart License  Subscription none none")
+        else:
+            print("Smart License  Subscription dna-advantage dna-essentials")
     elif cmd == "show running-config":
         reads += 1
         print("Current configuration : 4096 bytes")
@@ -70,7 +86,12 @@ while True:
             print(line)
         print("end")
     else:
-        key, ctx, kind, _, alias = next(r for r in rows if (parent, cmd) == (r[1],r[3]))
+        key, ctx, kind, _, alias, *dependencies = next(r for r in rows if (parent, cmd) == (r[1],r[3]))
+        if security and scenario == "blocked":
+            if key in {"inside","web","proposal","transform","ike-profile"}:
+                print("% Invalid input detected")
+                continue
+            assert key not in {"web-rule","pair","lan-zone","wan-zone","bind","ike-select","profile-transform"}
         if key == "ipv6" and scenario == "no-transition":
             print("% Family unavailable")
             continue
@@ -204,3 +225,36 @@ def test_transport(tmp_path, scenario):
             path.write_text(original.replace(old, new, 1))
             with pytest.raises(ValueError):
                 routing.replay(path, transport=True)
+
+
+@pytest.mark.parametrize("scenario", ["ok", "blocked", "unknown", "unstable", "baseline"])
+def test_security_console(tmp_path, scenario):
+    result, path = run_console(tmp_path, scenario, routing.PLAN.with_name("security.psv"))
+    if scenario == "baseline":
+        assert result.returncode and not path.exists()
+        return
+    assert result.returncode == 0, result.stderr
+    text = path.read_text()
+    for private in ("SERIAL-DO-NOT-EXPORT", "private-account", "token", "NEVER-EXPORT"):
+        assert private not in text + result.stdout + result.stderr
+    header, *rows = text.splitlines()
+    assert len(rows) == 42
+    if scenario == "unstable":
+        assert header == "packages|unstable|unstable|unstable|unstable"
+    elif scenario == "unknown":
+        assert header.endswith("|unknown|unknown")
+    else:
+        assert (
+            header == "packages|network-advantage|network-essentials|dna-advantage|dna-essentials"
+        )
+    assert "lan|accepted|input|input|input|none" in rows
+    if scenario == "blocked":
+        assert "proposal|rejected|absent|absent|absent|invalid" in rows
+        assert "cipher|skipped|absent|absent|absent|parent" in rows
+        for key in ("web-rule", "lan-zone", "wan-zone", "bind", "ike-select", "profile-transform"):
+            assert key + "|skipped|absent|absent|absent|dependency" in rows
+    else:
+        assert "default-rule|accepted|absent|alias|alias|none" in rows
+        assert "default-action|accepted|absent|input|input|none" in rows
+        assert "streams-action|accepted|absent|input|input|none" in rows
+        assert "lan-zone|accepted|absent|input|input|none" in rows

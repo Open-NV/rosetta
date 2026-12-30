@@ -25,6 +25,7 @@ Commands:
   urpf     check fixed isolated dual-stack strict/loose uRPF command forms
   mpls     check isolated Ethernet /31 uRPF and MPLS/LDP configuration
   fabric   verify BGP EVPN first, then probe IOS XE NVE/VNI syntax
+  security check the reported boot packages and isolated firewall, IKE and IPsec settings
   transport check MPLS prerequisites, VPN targets, BMP and link-state export
   routing  compare nested BGP, templates, both address families and filtered OSPF export
   evc-explicit  test a named EVC with explicit CIR, burst and nested actions
@@ -194,9 +195,9 @@ start_container() {
     readback_env=(-e ROSETTA_C8000V_READBACK=mpls)
   elif [[ "$readback_mode" == 'fabric' ]]; then
     readback_env=(-e ROSETTA_C8000V_READBACK=fabric)
-  elif [[ "$readback_mode" == 'transport' ]]; then
-    readback_env=(-e ROSETTA_C8000V_READBACK=transport)
-    test ! -e "$CAPTURE_DIR/c8000v-transport.psv" || { echo 'Use a fresh cache for transport.' >&2; exit 1; }
+  elif [[ "$readback_mode" == 'transport' || "$readback_mode" == 'security' ]]; then
+    readback_env=(-e "ROSETTA_C8000V_READBACK=$readback_mode")
+    test ! -e "$CAPTURE_DIR/c8000v-$readback_mode.psv" || { echo 'Use a fresh cache for this experiment.' >&2; exit 1; }
   elif [[ "$readback_mode" == 'routing' ]]; then
     readback_env=(-e ROSETTA_C8000V_READBACK=routing)
     test ! -e "$CAPTURE_DIR/c8000v-routing.psv" || { echo 'Use a fresh cache for routing.' >&2; exit 1; }
@@ -326,10 +327,10 @@ PY
     python3 -I "$SCRIPT_DIR/rip_peer.py" --verify "$observations"
     return $?
   fi
-  if [[ "$readback_mode" == 'transport' ]]; then
+  if [[ "$readback_mode" == 'transport' || "$readback_mode" == 'security' ]]; then
     [[ "$start_status" == 0 ]] || return "$start_status"
-    local selected="$CAPTURE_DIR/c8000v-transport.psv"
-    docker cp "$OWNED_CID:/captures/c8000v-transport.psv" "$selected" >/dev/null || return 1
+    local selected="$CAPTURE_DIR/c8000v-$readback_mode.psv"
+    docker cp "$OWNED_CID:/captures/c8000v-$readback_mode.psv" "$selected" >/dev/null || return 1
     chmod 600 "$selected"
     test -s "$selected" || return 1
     return 0
@@ -637,7 +638,7 @@ case "$command_name" in
   ethernet) start_container ethernet ;;
   urpf) start_container urpf ;;
   fabric) start_container fabric ;;
-  transport) start_container transport ;;
+  transport|security) start_container "$command_name" ;;
   routing) start_container routing ;;
   evc|evc-explicit) start_container "$command_name" ;;
   bfd-static) start_container bfd-static ;;

@@ -1,0 +1,42 @@
+inside|-|mode|zone security INSIDE||
+outside|-|mode|zone security OUTSIDE||
+web|-|mode|class-map type inspect match-any LAB-WEB||
+http|web|leaf|match protocol http||
+dns|-|mode|class-map type inspect match-any LAB-DNS||
+dns-match|dns|leaf|match protocol dns||
+streams|-|mode|class-map type inspect match-any LAB-STREAMS||
+tcp|streams|leaf|match protocol tcp||
+udp|streams|leaf|match protocol udp||
+policy|-|mode|policy-map type inspect LAB-POLICY||
+web-rule|policy|mode|class type inspect LAB-WEB||web http
+web-action|web-rule|leaf|inspect||
+dns-rule|policy|mode|class type inspect LAB-DNS||dns dns-match
+dns-action|dns-rule|leaf|pass||
+streams-rule|policy|mode|class type inspect LAB-STREAMS||streams tcp udp
+streams-action|streams-rule|leaf|drop log||
+default-rule|policy|mode|class class-default|class type inspect class-default|
+default-action|default-rule|leaf|drop log||
+pair|-|mode|zone-pair security LAB-FORWARD source INSIDE destination OUTSIDE||inside outside
+attachment|pair|leaf|service-policy type inspect LAB-POLICY||web-action dns-action streams-action default-action
+lan|-|mode|interface GigabitEthernet1||
+lan-zone|lan|leaf|zone-member security INSIDE||inside attachment
+wan|-|mode|interface GigabitEthernet2||
+wan-zone|wan|leaf|zone-member security OUTSIDE||outside attachment
+proposal|-|mode|crypto ikev2 proposal LAB-IKE-VERIFY||
+cipher|proposal|leaf|encryption aes-cbc-256||
+integrity|proposal|leaf|integrity sha256||
+group|proposal|leaf|group 14||
+ike-policy|-|mode|crypto ikev2 policy LAB-POLICY||
+ike-select|ike-policy|leaf|proposal LAB-IKE-VERIFY||cipher integrity group
+ike-profile|-|mode|crypto ikev2 profile LAB-REMOTE||
+remote|ike-profile|leaf|match identity remote address 198.51.100.2 255.255.255.255||
+auth-local|ike-profile|leaf|authentication local pre-share||
+auth-remote|ike-profile|leaf|authentication remote pre-share||
+lifetime|ike-profile|leaf|lifetime 3600||
+transform|-|mode|crypto ipsec transform-set LAB-ESP esp-aes 256 esp-sha256-hmac||
+transform-mode|transform|leaf|mode tunnel||
+profile|-|mode|crypto ipsec profile LAB-IPSEC||
+profile-transform|profile|leaf|set transform-set LAB-ESP||transform
+pfs|profile|leaf|set pfs group14||
+sa|profile|leaf|set security-association lifetime seconds 7200||
+bind|profile|leaf|set ikev2-profile LAB-REMOTE||remote auth-local auth-remote
