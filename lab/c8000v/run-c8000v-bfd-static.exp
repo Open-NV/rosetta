@@ -1,0 +1,90 @@
+# Input file and image hashes are checked before QEMU starts. Collect only
+# presence and known interface spelling, never the serial output.
+proc bfd_static_code {keys selected} {
+    set result 0
+    set i 0
+    foreach key $keys {
+        incr i
+        if {$key in $selected} {
+            if {$result} { puts stderr "C8000V stage: duplicate BFD path alias"; exit 1 }
+            set result $i
+        }
+    }
+    return $result
+}
+
+proc bfd_static_run {} {
+    global capture te_allow
+    set f [open [file join [file dirname [info script]] bfd-static.cfg] r]
+    set lines [split [string trimright [read $f] "\n"] "\n"]
+    close $f
+    set parent ""
+    set keys {}
+    set headers {}
+    foreach line $lines {
+        if {$line eq "!"} { set parent ""; continue }
+        set command [string trim $line]
+        set aliases [list "$parent|$command"]
+        if {[string match "ip route *" $line]} {
+            lappend aliases "|[string map {GigabitEthernet1 {GigabitEthernet 1}} $line]"
+        }
+        lappend keys $aliases
+        if {[string match "interface *" $line]} {
+            lappend headers $line
+            set parent $line
+        }
+    }
+    foreach header $headers { lappend keys [list "$header|shutdown"] }
+    if {[llength $keys] != 16} { exit 1 }
+    foreach aliases $keys {
+        foreach key $aliases {
+            if {[info exists te_allow($key)]} { exit 1 }
+            set te_allow($key) 1
+        }
+    }
+    set exec_mode {ROSETTA-C8000V# *$}
+    set config_mode {ROSETTA-C8000V\(config\)# *$}
+    set port_mode {ROSETTA-C8000V\(config-if\)# *$}
+    checked_command end $exec_mode "leave BFD path setup"
+    checked_command "terminal length 0" $exec_mode "disable pagination for BFD path"
+    checked_command "terminal width 200" $exec_mode "avoid BFD path wrapping"
+    eogre_settle 20 BFD
+    set baseline [fixed_read baseline BFD {GigabitEthernet1 GigabitEthernet2}]
+    checked_command "configure terminal" $config_mode "start BFD path"
+    set mode $config_mode
+    set n 0
+    foreach line $lines {
+        if {$line eq "!"} {
+            checked_command exit $config_mode "finish BFD port"
+            set mode $config_mode
+            continue
+        }
+        incr n
+        set expected $mode
+        if {[string match "interface *" $line]} { set expected $port_mode }
+        lassign [handoff_command [string trim $line] "path-$n" $mode $expected] status prompt
+        puts stderr "C8000V stage: BFD path command $n $status"
+        if {$status ne "accepted"} { exit 1 }
+        set mode $expected
+    }
+    checked_command end $exec_mode "leave BFD path configuration"
+    eogre_settle 30 BFD
+    set first [fixed_read first BFD {GigabitEthernet1 GigabitEthernet2}]
+    eogre_settle 10 BFD
+    set second [fixed_read repeat BFD {GigabitEthernet1 GigabitEthernet2}]
+    set fd [open "$capture.part" {WRONLY CREAT EXCL} 0600]
+    puts $fd "ROSETTA-C8000V BFD path v1"
+    set i 0
+    foreach aliases $keys {
+        incr i
+        puts $fd "$i|[bfd_static_code $aliases $baseline]|[bfd_static_code $aliases $first]|[bfd_static_code $aliases $second]"
+    }
+    close $fd
+    file rename "$capture.part" $capture
+    puts stderr "C8000V stage: BFD path projection complete"
+    if {[catch {exec timeout 330 python3 -E -s -m lab.c8000v.bfd_path >&@ stderr}]} {
+        puts stderr "C8000V stage: BFD peer experiment incomplete or mismatched"
+        exit 1
+    }
+    puts stderr "C8000V stage: BFD peer experiment matched"
+}

@@ -57,9 +57,10 @@ proc set_stage_timeout {stage maximum_seconds description} {
 
 puts stderr "C8000V stage: starting QEMU TCG with the read-only disk"
 set rip_peer [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "rip-peer"}]
+set bfd_static [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "bfd-static"}]
 set partner hubport,id=isolated0,hubid=1
 set lan hubport,id=isolated1,hubid=2
-if {$rip_peer} {
+if {$rip_peer || $bfd_static} {
     set partner socket,id=isolated0,udp=127.0.0.1:21701,localaddr=127.0.0.1:21711
     set lan socket,id=isolated1,udp=127.0.0.1:21702,localaddr=127.0.0.1:21712
 }
@@ -292,6 +293,14 @@ if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) 
     source [file join [file dirname [info script]] run-c8000v-routing.exp]
     source [file join [file dirname [info script]] run-c8000v-evc.exp]
     evc_run $env(ROSETTA_C8000V_READBACK)
+    exit 0
+}
+if {$bfd_static} {
+    source [file join [file dirname [info script]] run-c8000v-te.exp]
+    source [file join [file dirname [info script]] run-c8000v-eogre.exp]
+    source [file join [file dirname [info script]] run-c8000v-handoff.exp]
+    source [file join [file dirname [info script]] run-c8000v-bfd-static.exp]
+    bfd_static_run
     exit 0
 }
 if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "bfd"} {

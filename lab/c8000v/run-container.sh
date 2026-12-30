@@ -127,6 +127,19 @@ if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = evc-explicit ];
     exit 0
 fi
 
+if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = bfd-static ]; then
+    target=/captures/bfd-path.txt
+    test ! -e "$target"
+    test ! -e /captures/bfd-path.json
+    echo '59973ad4c603a05d31b65566459b52346cbe8b47ba440013b68b92160060a75d  /lab/bfd-static.cfg' | sha256sum -c - >/dev/null
+    export ROSETTA_C8000V_SETTLE=1
+    cd /peer
+    timeout --signal=TERM --kill-after=30s 50m expect -f /lab/run-c8000v.exp "$image" "$target"
+    test -s "$target"
+    test -s /captures/bfd-path.json
+    exit 0
+fi
+
 if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = bfd ]; then
     target=/captures/c8000v-bfd.psv
     test ! -e "$target"

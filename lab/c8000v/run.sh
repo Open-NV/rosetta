@@ -28,6 +28,7 @@ Commands:
   routing  compare nested BGP, templates, both address families and filtered OSPF export
   evc-explicit  test a named EVC with explicit CIR, burst and nested actions
   evc      probe isolated EVC declaration, policy policing and EFP attachment syntax
+  bfd-static  interrupt an isolated BFD peer while testing primary and backup forwarding
   bfd      compare two autonomous Ethernet BFD timer and echo settings
   handoff  compare the isolated Ethernet handoff plan to baseline and two full reads
   eogre    check six fixed Ethernet over GRE fragments and two independent reads
@@ -194,6 +195,12 @@ start_container() {
   elif [[ "$readback_mode" == 'evc' || "$readback_mode" == 'evc-explicit' ]]; then
     readback_env=(-e "ROSETTA_C8000V_READBACK=$readback_mode")
     test ! -e "$CAPTURE_DIR/c8000v-$readback_mode.psv" || { echo 'Use a fresh cache for EVC.' >&2; exit 1; }
+  elif [[ "$readback_mode" == 'bfd-static' ]]; then
+    readback_env=(-e ROSETTA_C8000V_READBACK=bfd-static)
+    test ! -e "$CAPTURE_DIR/bfd-path.txt" && test ! -e "$CAPTURE_DIR/bfd-path.json" || {
+      echo 'Use a fresh cache for bfd-static.' >&2
+      exit 1
+    }
   elif [[ "$readback_mode" == 'bfd' ]]; then
     readback_env=(-e ROSETTA_C8000V_READBACK=bfd)
     test ! -e "$CAPTURE_DIR/c8000v-bfd.psv" || { echo 'Use a fresh cache for bfd.' >&2; exit 1; }
@@ -313,6 +320,19 @@ PY
     docker cp "$OWNED_CID:/captures/c8000v-$readback_mode.psv" "$selected" >/dev/null || return 1
     chmod 600 "$selected"
     python3 "$SCRIPT_DIR/replay_evc.py" "$selected" "$readback_mode"
+    return $?
+  fi
+  if [[ "$readback_mode" == 'bfd-static' ]]; then
+    local path_artifact
+    for path_artifact in bfd-path.txt bfd-path.json; do
+      if docker cp "$OWNED_CID:/captures/$path_artifact" "$CAPTURE_DIR/$path_artifact" >/dev/null 2>&1; then
+        chmod 600 "$CAPTURE_DIR/$path_artifact"
+      elif [[ "$start_status" == 0 ]]; then
+        return 1
+      fi
+    done
+    [[ "$start_status" == 0 ]] || return "$start_status"
+    PYTHONPATH="$SCRIPT_DIR/../.." python3 -m lab.c8000v.replay_bfd_path "$CAPTURE_DIR"
     return $?
   fi
   if [[ "$readback_mode" == 'bfd' ]]; then
@@ -559,6 +579,7 @@ case "$command_name" in
   fabric) start_container fabric ;;
   routing) start_container routing ;;
   evc|evc-explicit) start_container "$command_name" ;;
+  bfd-static) start_container bfd-static ;;
   bfd) start_container bfd ;;
   handoff) start_container handoff ;;
   eogre) start_container eogre ;;
