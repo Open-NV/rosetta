@@ -53,3 +53,14 @@ def test_result_parser(monkeypatch, output, kind, code, outcome):
         guest, "execute", lambda args: SimpleNamespace(stdout=output, returncode=code)
     )
     assert guest.evaluate(guest.TRACE if kind == "trace" else guest.PING, kind, 1500) == outcome
+
+
+def test_only_disabled_kernel_tunnels_may_coexist_with_loopback():
+    lo = {"ifname": "lo", "flags": ["UP"]}
+    guest.check_links([lo])
+    guest.check_links([lo, {"ifname": "gre0", "flags": []}])
+    for dev, flags in (("gre0", ["UP"]), ("eth0", []), ("eth0", ["UP"])):
+        with pytest.raises(RuntimeError, match="isolation"):
+            guest.check_links([lo, {"ifname": dev, "flags": flags}])
+    with pytest.raises(RuntimeError, match="isolation"):
+        guest.check_links([])

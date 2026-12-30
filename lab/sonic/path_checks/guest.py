@@ -103,9 +103,26 @@ def measure():
     return results
 
 
-def trial():
-    if any(row["ifname"] != "lo" for row in json.loads(check("ip", "-j", "link", "show"))):
+def check_links(links):
+    # Docker Desktop exposes these disabled kernel tunnel devices even on network none.
+    tunnels = {
+        "tunl0",
+        "gre0",
+        "gretap0",
+        "erspan0",
+        "ip_vti0",
+        "ip6_vti0",
+        "sit0",
+        "ip6tnl0",
+        "ip6gre0",
+    }
+    active = {row["ifname"] for row in links if "UP" in row["flags"]}
+    if active != {"lo"} or any(row["ifname"] not in tunnels | {"lo"} for row in links):
         raise RuntimeError("isolation")
+
+
+def trial():
+    check_links(json.loads(check("ip", "-j", "link", "show")))
     for flag in ("-4", "-6"):
         if json.loads(check("ip", flag, "-j", "route", "show", "default")):
             raise RuntimeError("route")

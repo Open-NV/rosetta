@@ -12,7 +12,7 @@ from lab.sonic.rip.probe import IMAGE, PIN, require
 
 LABEL = "opennv.rosetta.sonic.path"
 WORKER = Path(__file__).with_name("guest.py")
-WORKER_SHA = "e20be4a15018bcd6c7b4422f3bd9ca236a76ddc32d2807ff4c0da5db149ac91b"
+WORKER_SHA = "e17f2cf05f2c33afefabc169a7f83a7b0993fdc455b2a47b846d32aed8e6b059"
 EXPECTED = {
     "ping4": "replies-3",
     "ping6": "replies-3",
