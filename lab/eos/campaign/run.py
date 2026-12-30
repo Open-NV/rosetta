@@ -492,6 +492,29 @@ def validate_cases(cases: list[dict[str, Any]] = CASES) -> None:
 
 
 def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str, ...]]:
+    if case_set_id == "eos-icmp6-v2":
+        # Submit the original numeric rules. The literal check in v1 is kept
+        # for replay. This comparison independently looks for named messages.
+        _, cases, markers = get_case_set("eos-icmp6-v1")
+        labels = {
+            "134": "router-advertisement",
+            "133": "router-solicitation",
+            "135": "nd-ns",
+            "136": "nd-na",
+            "2": "packet-too-big",
+            "128": "echo-request",
+            "129": "echo-reply",
+            "1 4": "port-unreachable",
+        }
+        for case in cases:
+            if case["id"] not in {"neighbors", "host", "code"}:
+                continue
+            for i, line in enumerate(case["expected"][1:], 1):
+                suffix = next((s for s in labels if line.endswith(" " + s)), None)
+                if suffix:
+                    case["expected"][i] = line.removesuffix(suffix) + labels[suffix]
+        validate_cases(cases)
+        return case_set_id, cases, markers
     if case_set_id == "eos-rip-partner-c-v1":
         # Same exact interface bindings as B, with both global maps removed.
         _, cases, markers = get_case_set("eos-rip-partner-b-v1")
@@ -1182,6 +1205,7 @@ def run_campaign(
             "eos-isis-mt-v1",
             "eos-ethernet-policy-v1",
             "eos-icmp6-v1",
+            "eos-icmp6-v2",
             "eos-standard-acl-v1",
             "eos-access-edge-v1",
             "eos-ethernet-policy-v4",
