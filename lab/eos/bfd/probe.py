@@ -1,0 +1,294 @@
+"""Static IPv4 BFD over two isolated cEOS Ethernet links."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+
+from lab.c8000v.bfd_path import PLAN, TALLIES, verify
+from lab.eos.campaign.run import CampaignCli, CampaignError, StepError, verify_owned_container
+
+LAB = Path(__file__).resolve().parents[2]
+MODULES = {
+    "rip_peer": LAB / "c8000v/rip_peer.py",
+    "bfd_wire": LAB / "c8000v/bfd_wire.py",
+    "bfd_path": LAB / "c8000v/bfd_path.py",
+    "ethernet": Path(__file__).with_name("ethernet.py"),
+}
+PRIMARY = "192.0.2.1"
+BACKUP = "192.0.2.3"
+SINGLE = "198.18.5.0/24"
+FLOATING = "198.51.100.0/24"
+CONFIG = {
+    "interface Ethernet2": (
+        "no switchport",
+        "ip address 192.0.2.2/29",
+        "bfd interval 500 min-rx 500 multiplier 5",
+        f"bfd static neighbor {PRIMARY}",
+        "no shutdown",
+    ),
+    "interface Ethernet3": ("no switchport", "ip address 203.0.113.1/24", "no shutdown"),
+    "": (
+        "ip routing",
+        f"ip route {SINGLE} {PRIMARY}",
+        f"ip route {FLOATING} {PRIMARY}",
+        f"ip route {FLOATING} {BACKUP} 200",
+    ),
+}
+STABLE = tuple(name for name, (_, _, stable) in PLAN.items() if stable)
+FAILURES = {
+    "socket-error",
+    "wrong-guest",
+    "wrong-private-link",
+    "arp-timeout",
+    "control-envelope",
+    "control-payload",
+    "unexpected-control-state",
+    "session-mismatch",
+    "gateway-changed",
+    "control-port",
+    "echo-sender",
+    "unexpected-return",
+    "unexpected-egress",
+    "unexpected-next-hop",
+    "local-expiry",
+    "incomplete-path-series",
+    "inconsistent-path-counts",
+    "inconsistent-return-counts",
+    "lost-connected-control",
+    "missing-primary-path",
+    "missing-backup-or-withdrawal",
+    "missing-router-down",
+}
+
+
+def commands():
+    for parent, lines in CONFIG.items():
+        if parent:
+            yield "interface", parent
+        for line in lines:
+            yield "interface" if parent else "global", line
+        if parent:
+            yield "global", "exit"
+
+
+def project(raw):
+    """Keep exact plan lines under their expected parent. Count unrecognized changes."""
+    parent = ""
+    selected = []
+    other = 0
+    for row in raw.splitlines():
+        value = row.strip()
+        if not value:
+            continue
+        if not row[0].isspace():
+            parent = value if value in CONFIG else ""
+            if parent or value in CONFIG[""]:
+                selected.append(value)
+            elif value.startswith("ip route "):
+                other += 1
+        elif parent:
+            if value in CONFIG[parent]:
+                selected.append("   " + value)
+            else:
+                other += 1
+    return {"lines": selected, "unexpected": other}
+
+
+def routes(raw):
+    """Inspect the whole IPv4 table, including any second path or unexpected distance."""
+    observed = {SINGLE: [], FLOATING: []}
+    current = None
+    connected = set()
+    for row in raw.splitlines():
+        if prefix := re.search(r"\b(?:\d+\.){3}\d+/\d+\b", row):
+            current = prefix[0] if prefix[0] in observed else None
+            if current is not None:
+                observed[current].append("unknown")
+            if re.match(r"^\s*C\s+", row):
+                connected.add(prefix[0])
+        if current is not None and "via " in row:
+            entry = observed[current]
+            value = "other"
+            if m := re.search(
+                r"\[(1|200)/0\]\s+via (192\.0\.2\.[13]),\s+(?:Ethernet|Et)2\s*$", row
+            ):
+                value = m[2] + "/" + m[1]
+            if entry[-1] == "unknown":
+                entry[-1] = value
+            else:
+                entry.append(value)
+    return {"connected": {"192.0.2.0/29", "203.0.113.0/24"} <= connected, "static": observed}
+
+
+def neighbors(raw):
+    states = []
+    for line in raw.splitlines():
+        if re.match(r"^\s*192\.0\.2\.1\s+", line):
+            tail = line.split()[-1].lower()
+            states.append(tail if tail in ("up", "down", "init") else "other")
+    return states
+
+
+def worker_source():
+    # Keep imports relative, avoid the command-line length limit, and leave no guest files.
+    prelude = """import sys, types
+pkg = types.ModuleType("lab_bfd")
+pkg.__path__ = []
+sys.modules[pkg.__name__] = pkg
+def load(name, source):
+    module = types.ModuleType("lab_bfd." + name)
+    module.__package__ = "lab_bfd"
+    sys.modules[module.__name__] = module
+    exec(compile(source, name + ".py", "exec"), module.__dict__)
+"""
+    modules = "".join(f"load({name!r}, {path.read_bytes()!r})\n" for name, path in MODULES.items())
+    return (prelude + modules + 'sys.modules["lab_bfd.ethernet"].measure()\n').encode("ascii")
+
+
+def bounded(result):
+    if not isinstance(result, dict) or set(result) != {"status", "series"}:
+        raise CampaignError("missing packet observations")
+    series = result["series"]
+    if (
+        result["status"] not in FAILURES | {"passed"}
+        or not isinstance(series, dict)
+        or list(series) != list(PLAN)[: len(series)]
+        or any(
+            not isinstance(row, dict)
+            or set(row) != set(TALLIES)
+            or any(type(v) is not int or not 0 <= v <= 4096 for v in row.values())
+            for row in series.values()
+        )
+    ):
+        raise CampaignError("unrecognized packet result")
+    return result
+
+
+def sample(cli):
+    return {
+        "config": project(cli.command("show running-config", "exec", retries=0)),
+        "neighbors": neighbors(cli.command("show bfd peers", "exec", retries=0)),
+        "rib": routes(cli.command("show ip route", "exec", retries=0)),
+    }
+
+
+def measure(cli, cid, source, report):
+    verify_owned_container(cid)
+    with subprocess.Popen(
+        ["docker", "exec", "-i", cid, "python3", "-"],
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+    ) as child:
+        try:
+            child.stdin.write(source)
+            child.stdin.close()
+            for name in PLAN:
+                raw = child.stdout.readline(16385)
+                if raw != f"phase {name}\n".encode():
+                    break
+                report["started"].append(name)
+                if name in STABLE:
+                    time.sleep(3)
+                    first = sample(cli)
+                    time.sleep(2)
+                    report["states"][name] = [first, sample(cli)]
+            else:
+                raw = child.stdout.readline(16385)
+            if child.wait(timeout=8) != 0 or not raw or len(raw) > 16384 or child.stdout.read(1):
+                raise CampaignError("incomplete peer output")
+            report["packets"] = bounded(json.loads(raw))
+        finally:
+            if child.poll() is None:
+                child.kill()
+
+
+def validate(report):
+    if report["started"] != list(PLAN) or list(report["states"]) != list(STABLE):
+        raise CampaignError("missing phase")
+    if report["accepted"] != [line for _, line in commands()] or "rejected" in report:
+        raise CampaignError("incomplete configuration")
+    packets = bounded(report["packets"])
+    if packets["status"] != "passed":
+        raise CampaignError("failed packet check")
+    verify(packets["series"])
+    expected = (
+        [p for p in CONFIG if p]
+        + list(CONFIG[""])
+        + ["   " + cmd for p, lines in CONFIG.items() if p for cmd in lines if cmd != "no shutdown"]
+    )
+    for name, reads in report["states"].items():
+        if len(reads) != 2 or reads[0] != reads[1]:
+            raise CampaignError("unstable readback")
+        state = reads[0]
+        view = state["config"]
+        if (
+            sorted(expected) != sorted(view["lines"])
+            or project("\n".join(view["lines"])) != view
+            or view["unexpected"]
+        ):
+            raise CampaignError("running configuration mismatch")
+        up = PLAN[name][2] == "up"
+        main = [PRIMARY + "/1"]
+        if state["neighbors"] != [PLAN[name][2]] or state["rib"] != {
+            "connected": True,
+            "static": {SINGLE: main if up else [], FLOATING: main if up else [BACKUP + "/200"]},
+        }:
+            raise CampaignError("control-plane mismatch")
+
+
+def run(cid, output):
+    if not re.fullmatch(r"[0-9a-f]{64}", cid) or output.exists():
+        raise ValueError("expected immutable guest ID and new report path")
+    verify_owned_container(cid)
+    source = worker_source()
+    report = {
+        "worker_sha256": hashlib.sha256(source).hexdigest(),
+        "accepted": [],
+        "started": [],
+        "states": {},
+        "complete": False,
+    }
+    cli = CampaignCli(cid, time.monotonic() + 440)
+    try:
+        cli.command("terminal length 0", "exec")
+        original = project(cli.command("show running-config", "exec"))
+        if original["unexpected"] or any(
+            not line.startswith("interface ") for line in original["lines"]
+        ):
+            raise CampaignError("preflight conflict")
+        cli.command("configure", "global")
+        try:
+            for mode, line in commands():
+                try:
+                    cli.command(line, mode)
+                except StepError as exc:
+                    report["rejected"] = [line, exc.category, exc.reason]
+                    raise
+                report["accepted"].append(line)
+        finally:
+            cli.command("end", "exec")
+        time.sleep(6)
+        report["initial"] = sample(cli)
+        measure(cli, cid, source, report)
+        validate(report)
+        report["complete"] = True
+    finally:
+        cli.close()
+        with output.open("x", encoding="ascii") as stream:
+            json.dump(report, stream, indent=2)
+            stream.write("\n")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 3:
+        raise SystemExit(2)
+    run(sys.argv[1], Path(sys.argv[2]))

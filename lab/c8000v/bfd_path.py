@@ -207,13 +207,25 @@ def load_report(path):
 
 class Relay(Endpoints):
     def __init__(self, stack):
-        super().__init__(stack)
+        self.open_links(stack)
         self.alternate = None
         self.pending_replies = {}
         self.session = None
         self.next_tx = self.expires = float("inf")
         self.interval = 1.0
         self.rng = random.Random(8240)
+
+    def open_links(self, stack):
+        super().__init__(stack)
+
+    def gateway_pair_allowed(self):
+        return self.routers[0] != self.routers[1]
+
+    def save_progress(self, report):
+        OUTPUT.write_text(json.dumps(report, indent=2) + "\n")
+
+    def stage(self, name):
+        print("C8000V stage: static BFD " + name, flush=True)
 
     def send_control(self, payload, row):
         self.senders[PARTNER].send(control_frame(payload, self.routers[PARTNER]))
@@ -318,14 +330,14 @@ class Relay(Endpoints):
                 break
         if (
             not all(self.routers)
-            or self.routers[0] == self.routers[1]
+            or not self.gateway_pair_allowed()
             or self.alternate != self.routers[0]
         ):
             raise ValueError("arp-timeout")
         report = {}
         serial = 0
         for name, (rounds, active, _) in PLAN.items():
-            print("C8000V stage: static BFD " + name, flush=True)
+            self.stage(name)
             if active and self.session is None:
                 self.session = BFDPeer(DISC)
                 self.next_tx = 0.0
@@ -341,7 +353,7 @@ class Relay(Endpoints):
                     self.senders[LAN].send(self.routers[LAN] + MAC[LAN] + IPV4 + echo(dst, serial))
                 row["sent"] += 1
                 self.listen(1, row)
-                OUTPUT.write_text(json.dumps(report, indent=2) + "\n")
+                self.save_progress(report)
         verify(report)
 
 
