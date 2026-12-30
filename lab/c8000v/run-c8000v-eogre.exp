@@ -50,34 +50,19 @@ proc eogre_scan {step} {
     set te_end 0
     set te_banner ""
     set te_parent ""
-    set started 0
-    set preamble 0
     set invalid ""
     set_stage_timeout "EoGRE readback" $readback_timeout_seconds $step
-    send -- "show running-config | section ^interface\r"
+    send -- "show running-config\r"
     expect {
         -nocase -re $terms_prompt_pattern { exit 2 }
         -re {([^\r\n]*)[\r\n]+} {
-            # Never combine separate responses. Only interface sections can
-            # provide evidence. Two pre-existing Ethernet ports anchor a read.
+            # This is a full response. Require hostname, both pre-existing
+            # ports and the end marker. Never combine separate responses.
             if {$invalid ne ""} { exp_continue -continue_timer }
             regsub -all {\x1b\[[0-9;]*m} $expect_out(1,string) "" line
             if {[regexp -nocase -- {--more--|% *(invalid input|incomplete command|ambiguous command|error)|press any key} $line]} {
-                puts stderr "C8000V stage: EoGRE section query failed"
+                puts stderr "C8000V stage: EoGRE query failed"
                 exit 1
-            }
-            if {!$started && [regexp {^interface [A-Za-z]} $line]} { set started 1 }
-            if {!$started} {
-                incr preamble
-                if {$preamble > 32} {
-                    set invalid oversized-preamble
-                    exp_continue -continue_timer
-                }
-                if {[regexp -nocase {^(hostname|banner|end|interface)([ \t]|$)} [string trim $line]]} {
-                    puts stderr "C8000V stage: EoGRE unexpected configuration before interface"
-                    exit 1
-                }
-                exp_continue -continue_timer
             }
             if {[string trimright $line] eq " tunnel source 2001:DB8:1::18"} {
                 set line " tunnel source 2001:db8:1::18"
@@ -93,13 +78,18 @@ proc eogre_scan {step} {
         }
         -re {^(\x1b\[[0-9;]*m)*ROSETTA-C8000V#[ \t]*(\x1b\[[0-9;]*m)*$} {
             if {$invalid eq ""} {
-                if {!$started || $te_end || $te_banner ne ""} { set invalid incomplete }
+                if {!$te_end || $te_banner ne "" || ![info exists te_seen(|hostname\ ROSETTA-C8000V)]} {
+                    set invalid incomplete
+                }
                 foreach port {GigabitEthernet1 GigabitEthernet2} {
                     if {![info exists te_seen(|interface\ $port)]} { set invalid anchor }
                 }
                 if {![string match "baseline-*" $step]} {
                     foreach port {Loopback2 Loopback10 Loopback18 Tunnel120 Tunnel125 Tunnel126 Tunnel128 Tunnel133 Tunnel135} {
-                        if {![info exists te_seen(|interface\ $port)]} { set invalid parent }
+                        if {![info exists te_seen(|interface\ $port)]} {
+                            puts stderr "C8000V stage: EoGRE $step missing $port"
+                            set invalid parent
+                        }
                     }
                 }
             }
@@ -149,10 +139,9 @@ proc eogre_run {} {
     checked_command "terminal length 0" $exec_mode "disable pagination"
     checked_command "terminal width 200" $exec_mode "avoid line wrapping"
     eogre_settle 30
-    unset te_allow(|hostname\ ROSETTA-C8000V)
     set te_allow(|interface\ GigabitEthernet1) 1
     set te_allow(|interface\ GigabitEthernet2) 1
-    if {[llength [eogre_read baseline]] != 2} {
+    if {[llength [eogre_read baseline]] != 3} {
         puts stderr "C8000V stage: EoGRE target already present"
         exit 1
     }

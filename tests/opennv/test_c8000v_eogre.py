@@ -33,14 +33,17 @@ while True:
         parent=command
         state="(config-if)"
         config[parent]=[]
-    elif command=="show running-config | section ^interface":
+    elif command=="show running-config":
         read+=1
-        if scenario=="repaint": print("\x1b[2Kconsole repaint")
-        if scenario=="prefix":print("hostname BAD")
-        if scenario=="noisy" or (scenario=="burst" and read==1):
-            for i in range(45):print("startup notice")
+        if scenario=="repaint":print("Building configuration...")
+        print("Current configuration : 4096 bytes")
+        if scenario=="prefix":print("hostname ROSETTA-C8000V")
         if scenario=="reject-show":print("% Invalid input detected at marker")
         if scenario=="nested":print("interface GigabitEthernet1")
+        if scenario!="no-hostname":print("hostname ROSETTA-C8000V")
+        if scenario=="noisy" or (scenario=="burst" and read==1):
+            for i in range(45):print("\x08startup notice")
+        print("banner motd ^C\ninterface Tunnel120\n tunnel vlan 120\n^C")
         print("interface GigabitEthernet1")
         if scenario=="initial-control" and read==1:print("\x08bad serial fragment")
         if scenario=="control":print("\x08bad serial fragment")
@@ -51,6 +54,7 @@ while True:
         if scenario!="incomplete" or read<3:print("interface GigabitEthernet2")
         if scenario=="dirty" and read==1: print("interface Tunnel120")
         for p,rows in config.items():
+            if scenario=="no-parent" and p=="interface Tunnel125":continue
             print(p)
             if p=="interface Tunnel120" and scenario=="wrong":print("interface Tunnel999")
             for row in rows:
@@ -59,6 +63,7 @@ while True:
                     if scenario=="duplicate": print(" "+row)
                 print(" "+row.replace("2001:db8:", "2001:DB8:"))
 
+        if scenario!="no-end":print("end")
     elif parent:
         if command=="tunnel vlan 120" and scenario in ("reject","error","drift"):
             print("% Invalid input detected at marker" if scenario!="error" else "% Cannot configure this feature")
@@ -83,6 +88,9 @@ while True:
         "drift",
         "nested",
         "prefix",
+        "no-end",
+        "no-hostname",
+        "no-parent",
         "reject-show",
         "retry",
         "repaint",
@@ -118,6 +126,9 @@ def test_eogre_console(tmp_path, scenario):
         "drift",
         "nested",
         "prefix",
+        "no-end",
+        "no-hostname",
+        "no-parent",
         "control",
         "noisy",
         "reject-show",
