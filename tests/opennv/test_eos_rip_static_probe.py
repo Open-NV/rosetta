@@ -230,3 +230,27 @@ def test_only_routing_readiness_can_retry(monkeypatch):
             {"index": 0, "status": "unavailable_command", "unavailable_retries": expected}
         ]
         assert pauses == [15] * expected
+
+
+def test_additional_rip_shutdown_is_observed_separately(tmp_path):
+    class DefaultShutdown(FakeCli):
+        def command(self, command, mode):
+            reply = super().command(command, mode)
+            if command == "show running-config" and "\nrouter rip\n" in reply:
+                return reply + "\n   shutdown\n"
+            return reply
+
+    status, report = run_probe(
+        "owned-cid",
+        tmp_path / "default.json",
+        session_factory=lambda _: DefaultShutdown(),
+        ownership_check=lambda _: None,
+    )
+    assert status == 0 and len(report["candidate_cases"]) == 2
+    for row in report["candidate_cases"]:
+        assert row["readback"]["status"] == "matched-with-rip-shutdown"
+        assert row["readback"]["additional_settings"] == [
+            {"scope": "router", "command": "shutdown"}
+        ]
+        assert row["readback"]["extra_count"] == 1
+        assert row["cleanup_verified"]

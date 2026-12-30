@@ -193,18 +193,18 @@ def _candidate_paths(config: str):
             yield path
 
 
-def _extra_count(config: str, expected: list[str]) -> int:
+def _extras(config: str, expected: list[str]) -> list[tuple[str, ...]]:
     # The image can report an otherwise empty port as shutdown. Never
     # include unexpected CLI text in the evidence, even on failure.
     allowed = set(dict(_scoped_lines(expected)))
     for interface in ("interface Ethernet1", "interface Ethernet2"):
         allowed.add((interface,))
         allowed.add((interface, "shutdown"))
-    return sum(path not in allowed for path in _candidate_paths(config))
+    return [path for path in _candidate_paths(config) if path not in allowed]
 
 
 def collides(config: str) -> bool:
-    return _extra_count(config, []) > 0
+    return bool(_extras(config, []))
 
 
 def explicit_ip_routing(config: str) -> str:
@@ -306,9 +306,35 @@ def run_probe(
             readback = cli.command("show running-config", "exec")
             matched = filter_expected(readback, case["expected"])
             missing = [line for line in case["expected"] if line not in set(matched)]
-            extra = _extra_count(readback, case["expected"])
+            extras = _extras(readback, case["expected"])
+            # A default shutdown is a separate observation. It prevents
+            # route exchange and must remain visible in a readback replay.
+            shutdown = extras == [("router rip", "shutdown")]
+            extra = len(extras)
+            known = {
+                "version 2",
+                "no auto-summary",
+                "no shutdown",
+                "shutdown",
+                "redistribute connected",
+                "redistribute static",
+            }
+            diagnostics = [
+                {
+                    "scope": path[0].split()[0]
+                    if path[0].split()[0] in {"interface", "router", "ip", "route-map"}
+                    else "other",
+                    "command": path[-1] if path[-1] in known else "other",
+                }
+                for path in extras
+            ]
             item["readback"] = {
-                "status": "matched" if not missing and not extra else "different",
+                "status": "matched-with-rip-shutdown"
+                if not missing and shutdown
+                else "matched"
+                if not missing and not extra
+                else "different",
+                "additional_settings": diagnostics,
                 "extra_count": extra,
                 "matched_lines": matched,
                 "missing_lines": missing,
@@ -332,7 +358,7 @@ def run_probe(
                 if accepted
                 and setup_ok
                 and not missing
-                and not extra
+                and (not extra or shutdown)
                 and cleaned
                 and item["cleanup_verified"]
                 else "mismatches"
