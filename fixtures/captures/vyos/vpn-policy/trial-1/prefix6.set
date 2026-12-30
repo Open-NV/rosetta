@@ -1,0 +1,2 @@
+set vpn ipsec remote-access pool CLIENT-6 name-server '2001:db8::53'
+set vpn ipsec remote-access pool CLIENT-6 prefix '2001:db8:100::/64'

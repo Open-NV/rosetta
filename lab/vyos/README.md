@@ -95,6 +95,7 @@ The [BGP peer group and redistribution trial](../../docs/vyos-bgp-redistribution
 [Bridge VLANs](bridgevlans/README.md) covers one native member and one tagged trunk, two routed VLAN interfaces, STP, MTU and an administratively disabled second bridge. This is a separate run from the EVPN bond trial.
 
 - [BGP peer controls](README-bgp.md) checks 15 commands against a committed dual-stack configuration.
+- [VPN settings](vpn_policy/) covers disabled WireGuard, OpenVPN with temporary credentials and standalone IPsec remote-access pools.
 - [MACsec configuration changes](macsec_policy/) reads the public settings after changes to priority, addressing, description, MTU and replay window, then checks restoration.
 - [MACsec software traffic](macsec/) verifies the MKA channel and encrypted traffic counters with one namespace peer. This phase has no raw console capture.
 - [NAT44 forwarding](nat44/) checks masquerade, a neighboring address outside the source match and destination port translation across two private LANs.

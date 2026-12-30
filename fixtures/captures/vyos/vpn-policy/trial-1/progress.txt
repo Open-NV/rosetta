@@ -1,0 +1,17 @@
+start b0a32a88ef2c3619ee4066f7d110ade41ddf2330577af3ba1cfc6872500af13a
+login
+shell
+verified
+started
+baseline
+wg match 0:32,1:0
+peer match 0:32,1:0,3:128,4:128,2:32
+open match 2:32,0:32,1:32,3:64,4:64,6:64,5:64
+role missing
+push match 2:32,0:32,1:32,8:64,7:0,3:64,4:64,6:64,5:64
+prefix4 match 1:128,0:128
+prefix6 match 1:128,0:128
+range4 match 0:256,1:256
+range6 match 0:256,1:256
+complete
+exit 0

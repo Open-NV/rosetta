@@ -27,6 +27,8 @@ VECTOR_FEATURE = {
     "metrack": "Endpoint tracking",
     "mebgp": "Redistribution",
     "webproxy": "Threat and content policy",
+    "openvpn": "OpenVPN and SSTP",
+    "wireguard": "WireGuard",
     "x509vpn": "Remote access",
     "provision": "Zero-touch provisioning",
     "hostapp": "Application hosting",

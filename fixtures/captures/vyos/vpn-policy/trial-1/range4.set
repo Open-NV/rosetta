@@ -1,0 +1,2 @@
+set vpn ipsec remote-access pool RANGE-4 range start '203.0.113.10'
+set vpn ipsec remote-access pool RANGE-4 range stop '203.0.113.40'

@@ -1,0 +1,5 @@
+set interfaces wireguard wg23 address '198.51.100.23/32'
+set interfaces wireguard wg23 disable
+set interfaces wireguard wg23 peer LAB allowed-ips '192.0.2.0/25'
+set interfaces wireguard wg23 peer LAB allowed-ips '2001:db8:23::/64'
+set interfaces wireguard wg23 port '51823'

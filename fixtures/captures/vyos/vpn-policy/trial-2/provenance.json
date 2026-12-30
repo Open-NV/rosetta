@@ -1,0 +1,48 @@
+{
+  "platform": "vyos",
+  "release": "rolling 2026.12.24-0014",
+  "started_utc": "2026-12-30T16:53:42Z",
+  "finished_utc": "2026-12-30T16:58:39Z",
+  "iso": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "minisign_verified": true,
+  "probe_sha256": "7f101e764d6ca05b03a56848e1b02642d645997847ed3f896dde970878908497",
+  "exit_code": 0,
+  "stages": {
+    "open": "matched",
+    "role": "denied",
+    "withauth": "matched",
+    "restored": "matched"
+  },
+  "status": "matched",
+  "runner_revision": "36240e6fd36faf33b8d89c34f400e199c3abaf3f",
+  "runner_sha256": {
+    "lab/vyos/Dockerfile": "79ae31e6f32916735b12bc9eb7b90ba1300f4fb9d1f589fab11d69edee76f32d",
+    "lab/vyos/run.sh": "ae9aaf204df4bc251daa72601f2c192ba4f362e0f7f45d15459fcefab5a801f3",
+    "lab/vyos/run-container.sh": "2a3e4ca258a2fae4f99b2085121ca727695922b05c2883bacf4fb2b323fdeaca",
+    "lab/vyos/run-container.py": "e0dd9007c0ac9490eea58d844f0a4a1f6fa0be0319b93c450e725961757050d5",
+    "lab/vyos/macsec/run.exp": "da3102051723fdc5ed99544d74bd17917fa1e3fabcaf677f355141b208d430d5",
+    "lab/vyos/vpn_policy/probe.py": "7f101e764d6ca05b03a56848e1b02642d645997847ed3f896dde970878908497",
+    "lab/vyos/vpn_policy/report.py": "0756a020cb95d64b60c78555aeb8904b31bf0526f1cce69ca1d11cdae66ec0a9"
+  },
+  "candidate": "lab/vyos/vpn_policy/probe.py",
+  "artifact_sha256": {
+    "open.set": "f6f91629d6fd2f695ef6f54681d16e3aebdba2a954c49dd47ca2ce6b286f8478",
+    "role.set": "f6f91629d6fd2f695ef6f54681d16e3aebdba2a954c49dd47ca2ce6b286f8478",
+    "withauth.set": "9732e6654d3df6b5ed0332f76f6938e3aad8362a8227e7a098aea65ad164ade8",
+    "restored.set": "f6f91629d6fd2f695ef6f54681d16e3aebdba2a954c49dd47ca2ce6b286f8478",
+    "progress.txt": "a24965ab14e6e8f3ae9528bd3aa93afdc51876c0f62a2f24f5948fd1f8040a7f"
+  },
+  "resources": {
+    "cpus": 1,
+    "container_memory_gib": 3,
+    "network": "none",
+    "emulator": "QEMU TCG with two guest-only Ethernet ports"
+  },
+  "host_exit_code": 0,
+  "owned_container_removed": true,
+  "peer_tested": false,
+  "forwarding_tested": false,
+  "persistence_tested": false,
+  "scope": "Separate OpenVPN server test with credentials created inside one live guest. An explicit passive role without an authentication key produced the expected CLI diagnostic and left the seven selected lines unchanged. Adding an authentication key reference and role together returned all nine lines. Removing both restored the original selection. No keys exported, remote clients, traffic, SSTP or persistence tested."
+}

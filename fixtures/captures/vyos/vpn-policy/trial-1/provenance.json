@@ -1,0 +1,57 @@
+{
+  "platform": "vyos",
+  "release": "rolling 2026.12.24-0014",
+  "started_utc": "2026-12-30T16:45:17Z",
+  "finished_utc": "2026-12-30T16:51:29Z",
+  "iso": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "minisign_verified": true,
+  "probe_sha256": "b0a32a88ef2c3619ee4066f7d110ade41ddf2330577af3ba1cfc6872500af13a",
+  "exit_code": 0,
+  "stages": {
+    "wg": "matched",
+    "peer": "matched",
+    "open": "matched",
+    "role": "missing",
+    "push": "matched",
+    "prefix4": "matched",
+    "prefix6": "matched",
+    "range4": "matched",
+    "range6": "matched"
+  },
+  "status": "partial",
+  "runner_revision": "d8d1288e8e1f4e00686470945a818a9eaf6e2472",
+  "runner_sha256": {
+    "lab/vyos/Dockerfile": "79ae31e6f32916735b12bc9eb7b90ba1300f4fb9d1f589fab11d69edee76f32d",
+    "lab/vyos/run.sh": "8a04005b352dae467ed4cf8d3832613ded77ec56dafceb7de7c00186130566f7",
+    "lab/vyos/run-container.sh": "278be4af45c7d61901281c015fa62a77fe69a9d3cc4e2d2b0d3286830ec0ba93",
+    "lab/vyos/run-container.py": "2988aa3b032f0f594704896c2eaed140445c4bcbdd7c74de9a89b66600c50203",
+    "lab/vyos/macsec/run.exp": "618a498d55f0edc78f82facef496c76677a59fb67274dc37f7866d5c3a7416fb",
+    "lab/vyos/vpn_policy/probe.py": "b0a32a88ef2c3619ee4066f7d110ade41ddf2330577af3ba1cfc6872500af13a",
+    "lab/vyos/vpn_policy/report.py": "0c7090f4fef6bc56c85115450728ec16a013f4a341fa00689fee5d7235c120cd"
+  },
+  "candidate": "lab/vyos/vpn_policy/probe.py",
+  "artifact_sha256": {
+    "wg.set": "fed6ede7ad42c584f3179331cd5338ae12640ffe96c7ab1f1138b591e75ab769",
+    "peer.set": "968c61708279b5bd6223a462ef77b6725da8d939e07879bfdb85ee47f70a3ef0",
+    "open.set": "f6f91629d6fd2f695ef6f54681d16e3aebdba2a954c49dd47ca2ce6b286f8478",
+    "push.set": "50b6b1d26e8bcbeea36f9633ef6e31e367011f71b448c27b2fb25f394b1d5508",
+    "prefix4.set": "d4c81dbb63eaae6db3e5f25695b7a302fa3df74f4f58ce7ed0084f83e7f321a0",
+    "prefix6.set": "e5aa868d002ee654342674d6b68270c9b4a362029d386829f685494f06ce166c",
+    "range4.set": "4154dc567ada458edbfa78a7d2b3bd32933fb2375a79ad4c6de5a2ebfef72349",
+    "range6.set": "a661c3aaffa04c778aa4b925099ccb98eb6a97fa1eca6bea55ab23128ac584c2",
+    "progress.txt": "3ae6f7f8828deedb8cf3bb5f1bf31a6ed9e105b5fd75541b58ee7fb0e0b9311f"
+  },
+  "resources": {
+    "cpus": 1,
+    "container_memory_gib": 3,
+    "network": "none",
+    "emulator": "QEMU TCG with two guest-only Ethernet ports"
+  },
+  "host_exit_code": 1,
+  "owned_container_removed": true,
+  "peer_tested": false,
+  "forwarding_tested": false,
+  "persistence_tested": false,
+  "scope": "One live guest. Eight selections matched in order with original quote placement. Both WireGuard views omit all key values and keep the interface disabled. The OpenVPN server matched before and after a separate role test whose selection was incomplete. The probe did not retain which lines were missing. Four IPsec pool definitions were independent of a remote-access connection. Guest completed with code 0 and the host marked the partial trial with code 1."
+}

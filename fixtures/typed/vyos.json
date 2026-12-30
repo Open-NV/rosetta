@@ -4846,6 +4846,217 @@
     }
   },
   {
+    "id": "wireguard-disabled",
+    "native": "set interfaces wireguard wg23 address 198.51.100.23/32\nset interfaces wireguard wg23 disable\nset interfaces wireguard wg23 private-key '${LAB_WG_PRIVATE_KEY}'\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-wireguard": {
+          "profile": "vyos",
+          "interface": [
+            {
+              "name": "wg23",
+              "address": [
+                "198.51.100.23/32"
+              ],
+              "disable": true,
+              "private-key-reference": "LAB_WG_PRIVATE_KEY"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "wireguard-disabled-dual-peer",
+    "native": "set interfaces wireguard wg23 address 198.51.100.23/32\nset interfaces wireguard wg23 disable\nset interfaces wireguard wg23 private-key '${LAB_WG_PRIVATE_KEY}'\nset interfaces wireguard wg23 port 51823\nset interfaces wireguard wg23 peer LAB allowed-ips 192.0.2.0/25\nset interfaces wireguard wg23 peer LAB allowed-ips 2001:db8:23::/64\nset interfaces wireguard wg23 peer LAB public-key '${LAB_WG_PEER_PUBLIC_KEY}'\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-wireguard": {
+          "profile": "vyos",
+          "interface": [
+            {
+              "name": "wg23",
+              "address": [
+                "198.51.100.23/32"
+              ],
+              "disable": true,
+              "private-key-reference": "LAB_WG_PRIVATE_KEY",
+              "port": 51823,
+              "wireguard-peer": [
+                {
+                  "name": "LAB",
+                  "allowed-ips": [
+                    "192.0.2.0/25",
+                    "2001:db8:23::/64"
+                  ],
+                  "public-key-reference": "LAB_WG_PEER_PUBLIC_KEY"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "openvpn-server-certificate",
+    "native": "set interfaces openvpn vtun20 mode server\nset interfaces openvpn vtun20 protocol udp\nset interfaces openvpn vtun20 local-port 1194\nset interfaces openvpn vtun20 server subnet 10.23.0.0/24\nset interfaces openvpn vtun20 server topology subnet\nset interfaces openvpn vtun20 tls certificate lab-server-cert\nset interfaces openvpn vtun20 tls ca-certificate lab-ca\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-openvpn": {
+          "profile": "vyos",
+          "interface": [
+            {
+              "name": "vtun20",
+              "mode": "server",
+              "protocol": "udp",
+              "local-port": 1194,
+              "server-subnet": [
+                "10.23.0.0/24"
+              ],
+              "server-topology": "subnet",
+              "tls": {
+                "certificate": "lab-server-cert",
+                "ca-certificate": [
+                  "lab-ca"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "openvpn-server-push",
+    "native": "set interfaces openvpn vtun20 mode server\nset interfaces openvpn vtun20 protocol udp\nset interfaces openvpn vtun20 local-port 1194\nset interfaces openvpn vtun20 server subnet 10.23.0.0/24\nset interfaces openvpn vtun20 server topology subnet\nset interfaces openvpn vtun20 tls certificate lab-server-cert\nset interfaces openvpn vtun20 tls ca-certificate lab-ca\nset interfaces openvpn vtun20 server push-route 10.24.0.0/16\nset interfaces openvpn vtun20 server max-connections 8\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-openvpn": {
+          "profile": "vyos",
+          "interface": [
+            {
+              "name": "vtun20",
+              "mode": "server",
+              "protocol": "udp",
+              "local-port": 1194,
+              "server-subnet": [
+                "10.23.0.0/24"
+              ],
+              "server-topology": "subnet",
+              "tls": {
+                "certificate": "lab-server-cert",
+                "ca-certificate": [
+                  "lab-ca"
+                ]
+              },
+              "server-push-route": [
+                "10.24.0.0/16"
+              ],
+              "server-max-connections": 8
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "openvpn-server-role-auth",
+    "native": "set interfaces openvpn vtun20 mode server\nset interfaces openvpn vtun20 protocol udp\nset interfaces openvpn vtun20 local-port 1194\nset interfaces openvpn vtun20 server subnet 10.23.0.0/24\nset interfaces openvpn vtun20 server topology subnet\nset interfaces openvpn vtun20 tls certificate lab-server-cert\nset interfaces openvpn vtun20 tls ca-certificate lab-ca\nset interfaces openvpn vtun20 tls role passive\nset interfaces openvpn vtun20 tls auth-key lab-control\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-openvpn": {
+          "profile": "vyos",
+          "interface": [
+            {
+              "name": "vtun20",
+              "mode": "server",
+              "protocol": "udp",
+              "local-port": 1194,
+              "server-subnet": [
+                "10.23.0.0/24"
+              ],
+              "server-topology": "subnet",
+              "tls": {
+                "certificate": "lab-server-cert",
+                "ca-certificate": [
+                  "lab-ca"
+                ],
+                "role": "passive",
+                "auth-key": "lab-control"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "x509vpn-range-ipv4",
+    "native": "set vpn ipsec remote-access pool RANGE-4 range stop '203.0.113.40'\nset vpn ipsec remote-access pool RANGE-4 range start '203.0.113.10'\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-edge-services": {
+          "profile": "vyos",
+          "ipsec-remote-access": {
+            "pool": [
+              {
+                "name": "RANGE-4",
+                "family": "ipv4",
+                "start": "203.0.113.10",
+                "stop": "203.0.113.40"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "x509vpn-range-ipv6",
+    "native": "set vpn ipsec remote-access pool RANGE-6 range stop '2001:db8:200::40'\nset vpn ipsec remote-access pool RANGE-6 range start '2001:db8:200::10'\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-edge-services": {
+          "profile": "vyos",
+          "ipsec-remote-access": {
+            "pool": [
+              {
+                "name": "RANGE-6",
+                "family": "ipv6",
+                "start": "2001:db8:200::10",
+                "stop": "2001:db8:200::40"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "x509vpn-pool-ipv4",
+    "native": "set vpn ipsec remote-access pool CLIENT-4 prefix '198.51.100.0/25'\nset vpn ipsec remote-access pool CLIENT-4 name-server '192.0.2.53'\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-edge-services": {
+          "profile": "vyos",
+          "ipsec-remote-access": {
+            "pool": [
+              {
+                "name": "CLIENT-4",
+                "family": "ipv4",
+                "prefix": "198.51.100.0/25",
+                "name-server": [
+                  "192.0.2.53"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
     "id": "x509vpn-ipv4",
     "native": "set vpn ipsec remote-access pool CLIENT-4 prefix '198.51.100.0/25'\nset vpn ipsec remote-access pool CLIENT-4 name-server '192.0.2.53'\nset vpn ipsec remote-access connection SITE authentication client-mode 'x509'\nset vpn ipsec remote-access connection SITE authentication local-id 'vpn.example.invalid'\nset vpn ipsec remote-access connection SITE authentication server-mode 'x509'\nset vpn ipsec remote-access connection SITE authentication x509 ca-certificate 'lab-root'\nset vpn ipsec remote-access connection SITE authentication x509 certificate 'lab-endpoint'\nset vpn ipsec remote-access connection SITE esp-group 'REMOTE-ESP'\nset vpn ipsec remote-access connection SITE ike-group 'REMOTE-IKE'\nset vpn ipsec remote-access connection SITE local-address '192.0.2.10'\nset vpn ipsec remote-access connection SITE pool 'CLIENT-4'\n",
     "expected": {
@@ -4878,6 +5089,29 @@
                 "ike-group": "REMOTE-IKE",
                 "pool": [
                   "CLIENT-4"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "x509vpn-pool-ipv6",
+    "native": "set vpn ipsec remote-access pool CLIENT-6 prefix '2001:db8:100::/64'\nset vpn ipsec remote-access pool CLIENT-6 name-server '2001:db8::53'\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-edge-services": {
+          "profile": "vyos",
+          "ipsec-remote-access": {
+            "pool": [
+              {
+                "name": "CLIENT-6",
+                "family": "ipv6",
+                "prefix": "2001:db8:100::/64",
+                "name-server": [
+                  "2001:db8::53"
                 ]
               }
             ]

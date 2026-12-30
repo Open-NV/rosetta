@@ -62,6 +62,8 @@ The runner discarded the candidate after each commit diagnostic. Only
 the outcome category is retained. The [operator definition](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/system_login.xml.in)
 and live readback say nothing about effective authorization for a user.
 
+A [follow-up with temporary credentials](../vpn_policy/README.md) reproduced the WireGuard address and disabled state, then isolated the OpenVPN role restriction. The results above describe the original attempt.
+
 ## Reproduction
 
 Install Rosetta and build the local helper with

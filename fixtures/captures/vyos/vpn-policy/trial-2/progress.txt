@@ -1,0 +1,12 @@
+start 7f101e764d6ca05b03a56848e1b02642d645997847ed3f896dde970878908497
+login
+shell
+verified
+started
+baseline
+open match 2:32,0:32,1:32,3:64,4:64,6:64,5:64
+role denied 2:32,0:32,1:32,3:64,4:64,6:64,5:64
+withauth match 2:32,0:32,1:32,3:64,4:64,8:64,6:64,5:64,7:64
+restored match 2:32,0:32,1:32,3:64,4:64,6:64,5:64
+complete
+exit 0

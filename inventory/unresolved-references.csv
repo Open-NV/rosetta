@@ -1147,6 +1147,16 @@ vyos,typed,ipoe-local-multi-range,vyos-ipoe-interface,1
 vyos,typed,ipoe-local-dynamic-prefix,vyos-ipoe-interface,1
 vyos,typed,webproxy-listener-3128,vyos-webproxy-local-address,1
 vyos,typed,webproxy-listener-8080,vyos-webproxy-local-address,1
+vyos,typed,wireguard-disabled,vyos-wireguard-external-private-key,1
+vyos,typed,wireguard-disabled-dual-peer,vyos-wireguard-external-peer-key,1
+vyos,typed,wireguard-disabled-dual-peer,vyos-wireguard-external-private-key,1
+vyos,typed,openvpn-server-certificate,vyos-openvpn-external-ca-certificate,1
+vyos,typed,openvpn-server-certificate,vyos-openvpn-external-certificate,1
+vyos,typed,openvpn-server-push,vyos-openvpn-external-ca-certificate,1
+vyos,typed,openvpn-server-push,vyos-openvpn-external-certificate,1
+vyos,typed,openvpn-server-role-auth,vyos-openvpn-external-auth-key,1
+vyos,typed,openvpn-server-role-auth,vyos-openvpn-external-ca-certificate,1
+vyos,typed,openvpn-server-role-auth,vyos-openvpn-external-certificate,1
 vyos,typed,x509vpn-ipv4,vyos-remote-access-esp-group,1
 vyos,typed,x509vpn-ipv4,vyos-remote-access-external-ca,1
 vyos,typed,x509vpn-ipv4,vyos-remote-access-external-certificate,1

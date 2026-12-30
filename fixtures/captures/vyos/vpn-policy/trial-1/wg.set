@@ -1,0 +1,2 @@
+set interfaces wireguard wg23 address '198.51.100.23/32'
+set interfaces wireguard wg23 disable

@@ -33,6 +33,14 @@ The [VyOS interface guide](https://docs.vyos.io/en/rolling/configuration/interfa
 
 [Tests](../tests/opennv/test_vyos_openvpn.py) check the native leaves, per-family pool limits, tunnel address families, invalid endpoint roles and cross-profile refusal. Missing or unsupported fields can keep a fragment from being a complete working configuration. Resolve PKI objects and policy separately. Raw private keys, passwords and arbitrary options are outside the projection. A syntactically accepted algorithm is never a recommendation.
 
+## Standalone IPsec remote-access pools
+
+The [VyOS pool guide](https://docs.vyos.io/en/rolling/configuration/vpn/ipsec/remoteaccess_ipsec.html#address-pools) defines prefix and explicit range allocation. Rosetta accepts either a prefix or both range endpoints, in either input order. It checks address families, rejects overlaps and preserves per-pool DNS servers. An isolated pool can be reviewed on its own. A pool alone does not establish a working connection.
+
+## Live configuration results
+
+The [two isolated VPN trials](../lab/vyos/vpn_policy/README.md) recorded WireGuard, OpenVPN and IPsec pool settings on rolling 2026.12.24-0014. On the tested OpenVPN server, an explicit passive role required a TLS authentication key reference. Rosetta retains the original input for review and reports the unsupported combination. See the [saved comparison](../tests/opennv/test_vyos_vpn_policy_observations.py) for positive and negative cases.
+
 ## Evidence still needed
 
 Qualify both endpoint releases on an isolated Ethernet underlay with independently provisioned disposable identities. Verify authorization and route selection for allowed and denied prefixes in both directions, then test MTU, peer loss, recovery and persistence. Keep configuration readback, authentication, route installation and packet delivery as separate observations.

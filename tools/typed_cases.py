@@ -2197,6 +2197,89 @@ def access_service_vectors(platform, case):
                 "\n".join(lines),
                 **{"vyos-edge-services": {"profile": "vyos", "webproxy": proxy}},
             )
+        for with_peer in (False, True):
+            interface = {
+                "name": "wg23",
+                "address": ["198.51.100.23/32"],
+                "disable": True,
+                "private-key-reference": "LAB_WG_PRIVATE_KEY",
+            }
+            commands = [
+                "address 198.51.100.23/32",
+                "disable",
+                "private-key '${LAB_WG_PRIVATE_KEY}'",
+            ]
+            if with_peer:
+                interface["port"] = 51823
+                interface["wireguard-peer"] = [
+                    {
+                        "name": "LAB",
+                        "allowed-ips": ["192.0.2.0/25", "2001:db8:23::/64"],
+                        "public-key-reference": "LAB_WG_PEER_PUBLIC_KEY",
+                    }
+                ]
+                commands.extend(
+                    [
+                        "port 51823",
+                        "peer LAB allowed-ips 192.0.2.0/25",
+                        "peer LAB allowed-ips 2001:db8:23::/64",
+                        "peer LAB public-key '${LAB_WG_PEER_PUBLIC_KEY}'",
+                    ]
+                )
+            yield case(
+                "wireguard-disabled-dual-peer" if with_peer else "wireguard-disabled",
+                "\n".join("set interfaces wireguard wg23 " + part for part in commands),
+                **{"vyos-wireguard": {"profile": platform, "interface": [interface]}},
+            )
+        for variant in ("certificate", "push", "role-auth"):
+            interface = {
+                "name": "vtun20",
+                "mode": "server",
+                "protocol": "udp",
+                "local-port": 1194,
+                "server-subnet": ["10.23.0.0/24"],
+                "server-topology": "subnet",
+                "tls": {"certificate": "lab-server-cert", "ca-certificate": ["lab-ca"]},
+            }
+            commands = [
+                "mode server",
+                "protocol udp",
+                "local-port 1194",
+                "server subnet 10.23.0.0/24",
+                "server topology subnet",
+                "tls certificate lab-server-cert",
+                "tls ca-certificate lab-ca",
+            ]
+            if variant == "push":
+                interface.update(
+                    {"server-push-route": ["10.24.0.0/16"], "server-max-connections": 8}
+                )
+                commands.extend(["server push-route 10.24.0.0/16", "server max-connections 8"])
+            elif variant == "role-auth":
+                interface["tls"].update({"role": "passive", "auth-key": "lab-control"})
+                commands.extend(["tls role passive", "tls auth-key lab-control"])
+            yield case(
+                f"openvpn-server-{variant}",
+                "\n".join("set interfaces openvpn vtun20 " + part for part in commands),
+                **{"vyos-openvpn": {"profile": platform, "interface": [interface]}},
+            )
+        for version, start, stop in (
+            (4, "203.0.113.10", "203.0.113.40"),
+            (6, "2001:db8:200::10", "2001:db8:200::40"),
+        ):
+            label = f"RANGE-{version}"
+            path = f"set vpn ipsec remote-access pool {label} range"
+            pool = {"name": label, "family": f"ipv{version}", "start": start, "stop": stop}
+            yield case(
+                f"x509vpn-range-ipv{version}",
+                f"{path} stop '{stop}'\n{path} start '{start}'",
+                **{
+                    "vyos-edge-services": {
+                        "profile": platform,
+                        "ipsec-remote-access": {"pool": [pool]},
+                    }
+                },
+            )
         for version, prefix, server in (
             (4, "198.51.100.0/25", "192.0.2.53"),
             (6, "2001:db8:100::/64", "2001:db8::53"),
@@ -2241,6 +2324,16 @@ def access_service_vectors(platform, case):
                     }
                 ],
             }
+            yield case(
+                f"x509vpn-pool-ipv{version}",
+                "\n".join(lines[:2]),
+                **{
+                    "vyos-edge-services": {
+                        "profile": platform,
+                        "ipsec-remote-access": {"pool": data["pool"]},
+                    }
+                },
+            )
             yield case(
                 f"x509vpn-ipv{version}",
                 "\n".join(lines),
