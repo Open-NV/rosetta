@@ -3679,3 +3679,43 @@ eos-bfd-static-distance-request|BFD
 eos-bfd-static-tracked-readback|BFD
 eos-bfd-static-auto-readback|BFD
 eos-bfd-static-distance-readback|BFD
+vyos-bfd-static-ethernet-request|BFD
+vyos-bfd-static-ethernet-readback|BFD
+vyos-static-paths-dual-stack-request|Static routes
+vyos-static-paths-dual-stack-readback|Static routes
+vyos-static-ipv4-bare-bfd|Static routes
+vyos-static-ipv4-explicit-limits|Static routes
+vyos-static-ipv4-disabled-primary|Static routes
+vyos-static-ipv4-equal-distance|Static routes
+vyos-static-ipv4-same-port-backup|Static routes
+vyos-static-ipv4-dual-monitored|Static routes
+vyos-static-ipv4-multihop-profile|Static routes
+vyos-static-ipv4-multihop-implicit-timers|Static routes
+vyos-static-ipv4-discard-fallback|Static routes
+vyos-static-ipv4-disabled-silent-drop|Static routes
+vyos-static-ipv4-interface-only|Static routes
+vyos-static-ipv4-disabled-interface|Static routes
+vyos-static-ipv4-two-ports|Static routes
+vyos-static-ipv4-lookup-default|Static routes
+vyos-static-ipv4-lookup-other-vrf|Static routes
+vyos-static-ipv4-interface-lookup-default|Static routes
+vyos-static-ipv4-table-isolation|Static routes
+vyos-static-ipv4-tracked-vrf|Static routes
+vyos-static-ipv6-bare-bfd|Static routes
+vyos-static-ipv6-explicit-limits|Static routes
+vyos-static-ipv6-disabled-primary|Static routes
+vyos-static-ipv6-equal-distance|Static routes
+vyos-static-ipv6-same-port-backup|Static routes
+vyos-static-ipv6-dual-monitored|Static routes
+vyos-static-ipv6-multihop-profile|Static routes
+vyos-static-ipv6-multihop-implicit-timers|Static routes
+vyos-static-ipv6-discard-fallback|Static routes
+vyos-static-ipv6-disabled-silent-drop|Static routes
+vyos-static-ipv6-interface-only|Static routes
+vyos-static-ipv6-disabled-interface|Static routes
+vyos-static-ipv6-two-ports|Static routes
+vyos-static-ipv6-lookup-default|Static routes
+vyos-static-ipv6-lookup-other-vrf|Static routes
+vyos-static-ipv6-interface-lookup-default|Static routes
+vyos-static-ipv6-table-isolation|Static routes
+vyos-static-ipv6-tracked-vrf|Static routes

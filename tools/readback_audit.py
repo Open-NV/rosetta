@@ -76,6 +76,13 @@ def compare_records(root=ROOT):
             candidate.read_text(encoding="utf-8"),
             observed.read_text(encoding="utf-8"),
         )
+    # Both scoped reads bracket the same commit, including a real peer interruption.
+    bfd = archive / "vyos/bfd-static/trial-1"
+    if bfd.is_dir():
+        candidate = (root / "lab/vyos/bfd_static/candidate.set").read_text(encoding="ascii")
+        for name in ("readback-1.set", "readback-2.set"):
+            observed = bfd / name
+            yield _compare(root, observed, "vyos", candidate, observed.read_text(encoding="ascii"))
     # Each commit in the signed ISO trials has its own complete input.
     for phase, modes in (
         ("urpf", ("strict", "loose", "disable", "strict")),

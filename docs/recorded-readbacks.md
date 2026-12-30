@@ -91,6 +91,8 @@ For each eligible pair, the comparison requires both typed inputs to round-trip.
 
 The [exception ledger](../inventory/readback-exceptions.psv) records each known difference or unavailable comparison with a specific reason. The test checks both directions. Investigate a changed result and update the ledger only with evidence. Never change a historical readback to make the comparison pass.
 
+The [VyOS static BFD trial](../lab/vyos/bfd_static/README.md) pairs the same eight-command candidate with two reads bracketing expiry and recovery. Each read retains the observed ordering and quotes. The separate [dual-stack trial](../fixtures/captures/vyos/staticpaths/) compares 31 scoped statements in candidate order. All three reads match the requested models and retain deployment review flags.
+
 The [VyOS bridge lab](../lab/vyos/bridgevlans/README.md) preserves the device's reordered and quoted commands alongside the ten inputs. The [SONiC Ethernet campaign](sonic-ethernet-variants.md) preserves 22 supplied and retrieved field sets, including multihop eBGP and priority-tagged membership. Neither trial exercised forwarding.
 
 ## SONiC release boundaries

@@ -1,0 +1,55 @@
+{
+  "guest_version": "VyOS 2026.12.24-0014-rolling",
+  "phase": "staticpaths",
+  "prerequisites": [
+    "eth0"
+  ],
+  "iso_filename": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_url": "https://github.com/vyos/vyos-nightly-build/releases/download/2026.12.24-0014-rolling/vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "minisign_verified": true,
+  "capture_time_utc": "2026-12-30T11:53:09.821279+00:00",
+  "guest_type": "VyOS rolling live ISO under qemu-system-x86_64 TCG",
+  "guest_resources": {
+    "vcpus": 1,
+    "memory_mib": 2048
+  },
+  "container_limits": {
+    "memory_gib": 3,
+    "cpus": 1,
+    "network": "none"
+  },
+  "qemu_network": "internal hub only; no host uplink",
+  "persistence": "Live ISO only; configuration was not installed or saved across reboot",
+  "commit_readback_confirmed": true,
+  "readback_command": "show configuration commands",
+  "readback_statement_count": 31,
+  "candidate_statement_count": 31,
+  "known_default_omissions": [],
+  "raw_transcript_removed_after_sanitization": true,
+  "readback_scope": "Dual-stack Ethernet, static paths, BFD profile and GREEN table. Scoped lines in candidate order.",
+  "bare_ethernet_parent_replaced_by_addresses": true,
+  "forwarding_asserted": false,
+  "bfd_session_state_asserted": false,
+  "trial": 1,
+  "started_utc": "2026-12-30T11:48:28Z",
+  "finished_utc": "2026-12-30T11:53:09Z",
+  "removed": true,
+  "runner_revision": "ddbf6c4b8e4eb94abfd98c1fbf0b61df1b21e875",
+  "runner_sha256": {
+    "lab/vyos/Dockerfile": "79ae31e6f32916735b12bc9eb7b90ba1300f4fb9d1f589fab11d69edee76f32d",
+    "lab/vyos/run.sh": "95a675db50950639630b05e0db35d8ab570186125d0707e619f9ab46a5440563",
+    "lab/vyos/run-container.py": "56c6d3d510397abad2a0ed85bf132bb222d15f919519267d0eef63091592f190",
+    "lab/vyos/run-container.sh": "f3ec3b1842cb937444d7969a0fd4fff200584db694a08ae7f82ac130240a71ff",
+    "lab/vyos/run-vyos-config.exp": "ac86c6c0d6e147c2b4c16d623a32383e9b266234f45f84ad0ea5841da434a478",
+    "lab/vyos/validate-extra.py": "f0f3934714789756881e0792928563a9d733f22ebcce235ddda118211836ae48",
+    "lab/vyos/sanitize-config-capture.py": "5baa4a7cdaa45b49e59e3c79490cac08b983fd94faba643ff764b92ad049ab3a",
+    "lab/vyos/staticpaths/candidate.set": "ebf8ce624fa89ce2f04dbd239ba9af1d9b1433e8a3b39df43634ff29e036c754"
+  },
+  "artifact_sha256": {
+    "candidate.set": "ebf8ce624fa89ce2f04dbd239ba9af1d9b1433e8a3b39df43634ff29e036c754",
+    "running-readback.set": "f4703887ec442acf7bac17c70cbd9eb00a451c3bbd4c9ad9fe0e69211c24e02b",
+    "vyos-iso-verification.txt": "19947ddfabeae7e09fa86113ac553e08e4c4980d7f46d344934133cd1a3910e1",
+    "vyos-iso.sha256": "18411282db887495127c1820d27e61032d068cfdcafad7b6313c45addbd19cc3"
+  }
+}

@@ -28,6 +28,11 @@ def test_all_archived_pairs_match_or_have_explicit_exceptions():
     for row in rows:
         if row.comparison in {"identical", "equivalent-model"}:
             assert row.candidate_round_trip and row.observed_round_trip, row.record
+    bfd = [r for r in rows if "/vyos/bfd-static/" in r.record]
+    assert len(bfd) == 2 and bfd[0].observed_sha256 == bfd[1].observed_sha256
+    paths = [r for r in rows if "/vyos/staticpaths/" in r.record]
+    assert len(paths) == 1
+    assert all(r.comparison == "equivalent-model" and not r.offline_pass for r in bfd + paths)
     transit = [r for r in rows if "/vyos/urpf/" in r.record]
     assert len(transit) == 4 and all(r.comparison == "equivalent-model" for r in transit)
     assert transit[0].observed_sha256 == transit[-1].observed_sha256

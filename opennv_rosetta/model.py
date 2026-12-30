@@ -762,6 +762,12 @@ def validate(candidate):
             row["vrf"] != "management" or ip_network(prefix).version != 4 or hop == "Null0"
         ):
             raise ConfigError("NX-OS scoped routes are limited to IPv4 management VRF")
+    if routing.get("vyos-interface-route") or any(
+        r["next-hop"] in vyos_static.DISCARD
+        for kind in ("static-route", "vrf-static-route")
+        for r in routing.get(kind, [])
+    ):
+        vyos_static.validate_mix(routing, device.get("vyos-segment", {}))
     sonic_routes.validate(routing)
     xr_gateway.validate(routing.get("xr-gateway", []))
     v3_processes = {row["id"]: row for row in routing.get("ospfv3-process", [])}

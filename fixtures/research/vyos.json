@@ -3806,5 +3806,285 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/protocols/rip.html",
     "assumption": "Keep the second policy and denied /24, removing only the /25. This models the intended committed state. Peer counters are separate evidence.",
     "native": "set interfaces ethernet eth0 address '192.0.2.1/30'\nset interfaces ethernet eth2 address '192.0.2.13/30'\nset policy prefix-list RIP-STATIC-25 rule 20 action permit\nset policy prefix-list RIP-STATIC-25 rule 20 prefix 198.51.100.128/25\nset policy route-map RIP-STATIC-25 rule 20 action permit\nset policy route-map RIP-STATIC-25 rule 20 match ip address prefix-list RIP-STATIC-25\nset policy prefix-list RIP-DENY rule 10 action permit\nset policy prefix-list RIP-DENY rule 10 prefix 203.0.113.0/24\nset policy route-map RIP-STATIC-25 rule 30 action deny\nset policy route-map RIP-STATIC-25 rule 30 match ip address prefix-list RIP-DENY\nset protocols rip network '192.0.2.0/30'\nset protocols rip interface eth0 send version '2'\nset protocols rip interface eth0 receive version '2'\nset protocols rip redistribute static route-map 'RIP-STATIC-25'\nset protocols rip timers update '5'\nset protocols rip timers timeout '90'\nset protocols rip timers garbage-collection '60'\nset protocols static route 203.0.113.0/24 next-hop 192.0.2.14\n"
+  },
+  {
+    "id": "vyos-bfd-static-ethernet-request",
+    "feature": "bfd",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/static.html",
+    "assumption": "Trial 1 on the signed rolling guest used two Ethernet links and one named BFD profile for both primary routes. A second IP gateway at distance 200 was configured for only one destination.",
+    "native": "set interfaces ethernet eth0 address 192.0.2.2/29\nset interfaces ethernet eth1 address 203.0.113.1/24\nset protocols bfd profile LAB-DIRECT interval transmit 500\nset protocols bfd profile LAB-DIRECT interval receive 500\nset protocols bfd profile LAB-DIRECT interval multiplier 5\nset protocols static route 198.18.5.0/24 next-hop 192.0.2.1 bfd profile LAB-DIRECT\nset protocols static route 198.51.100.0/24 next-hop 192.0.2.1 bfd profile LAB-DIRECT\nset protocols static route 198.51.100.0/24 next-hop 192.0.2.3 distance 200\n"
+  },
+  {
+    "id": "vyos-bfd-static-ethernet-readback",
+    "feature": "bfd",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/static.html",
+    "assumption": "The two scoped trial 1 reads agreed across BFD expiry and restart. Keep the quoted values and native profile timer order. The guest data plane does not establish hardware failover timing.",
+    "native": "set interfaces ethernet eth0 address '192.0.2.2/29'\nset interfaces ethernet eth1 address '203.0.113.1/24'\nset protocols bfd profile LAB-DIRECT interval multiplier '5'\nset protocols bfd profile LAB-DIRECT interval receive '500'\nset protocols bfd profile LAB-DIRECT interval transmit '500'\nset protocols static route 198.18.5.0/24 next-hop 192.0.2.1 bfd profile 'LAB-DIRECT'\nset protocols static route 198.51.100.0/24 next-hop 192.0.2.1 bfd profile 'LAB-DIRECT'\nset protocols static route 198.51.100.0/24 next-hop 192.0.2.3 distance '200'\n"
+  },
+  {
+    "id": "vyos-static-paths-dual-stack-request",
+    "feature": "static-route",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/static.html",
+    "assumption": "Isolated dual-stack campaign request. Includes explicit and disabled paths, IPv6 multihop BFD, a lookup in the default table from GREEN and four discard settings. The request alone establishes no commit or forwarding result.",
+    "native": "set interfaces ethernet eth0 address 192.0.2.2/29\nset interfaces ethernet eth0 address 2001:db8:1::2/64\nset protocols bfd profile LAB-REMOTE interval receive 500\nset protocols bfd profile LAB-REMOTE interval transmit 500\nset protocols bfd profile LAB-REMOTE interval multiplier 5\nset protocols static route 198.18.0.0/24 next-hop 192.0.2.1 bfd\nset protocols static route 198.18.0.0/24 next-hop 192.0.2.1 interface eth0\nset protocols static route 198.18.0.0/24 next-hop 192.0.2.1 distance 20\nset protocols static route 198.18.0.0/24 next-hop 192.0.2.3 distance 220\nset protocols static route 198.18.1.0/24 blackhole tag 701\nset protocols static route 198.18.1.0/24 blackhole distance 250\nset protocols static route 198.18.2.0/24 reject disable\nset protocols static route 198.18.2.0/24 reject tag 702\nset protocols static route 198.18.3.0/24 interface eth0 distance 98\nset protocols static route 198.18.4.0/24 next-hop 192.0.2.4 disable\nset protocols static route 198.18.4.0/24 next-hop 192.0.2.4 distance 42\nset protocols static route 198.18.5.0/24 next-hop 192.0.2.5 distance 255\nset protocols static route6 2001:db8:10::/64 next-hop 2001:db8:1::1 bfd profile LAB-REMOTE\nset protocols static route6 2001:db8:10::/64 next-hop 2001:db8:1::1 bfd multi-hop source-address 2001:db8:1::2\nset protocols static route6 2001:db8:10::/64 next-hop 2001:db8:1::3 distance 150\nset protocols static route6 2001:db8:11::/64 reject distance 77\nset protocols static route6 2001:db8:11::/64 reject tag 703\nset protocols static route6 2001:db8:12::/64 interface eth0 disable\nset protocols static route6 2001:db8:12::/64 interface eth0 distance 99\nset vrf name GREEN table 1001\nset vrf name GREEN protocols static route 198.18.1.0/24 reject distance 51\nset vrf name GREEN protocols static route 198.18.1.0/24 reject tag 704\nset vrf name GREEN protocols static route6 2001:db8:11::/64 blackhole distance 201\nset vrf name GREEN protocols static route6 2001:db8:11::/64 blackhole tag 705\nset vrf name GREEN protocols static route 198.18.4.0/24 next-hop 192.0.2.1 vrf default\nset vrf name GREEN protocols static route 198.18.4.0/24 next-hop 192.0.2.1 distance 45\n"
+  },
+  {
+    "id": "vyos-static-paths-dual-stack-readback",
+    "feature": "static-route",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/static.html",
+    "assumption": "The signed rolling guest retained all 31 allowlisted commands after commit. Lines follow the request order and preserve returned quotes. No traffic, remote session state or persistence was measured in this trial.",
+    "native": "set interfaces ethernet eth0 address '192.0.2.2/29'\nset interfaces ethernet eth0 address '2001:db8:1::2/64'\nset protocols bfd profile LAB-REMOTE interval receive '500'\nset protocols bfd profile LAB-REMOTE interval transmit '500'\nset protocols bfd profile LAB-REMOTE interval multiplier '5'\nset protocols static route 198.18.0.0/24 next-hop 192.0.2.1 bfd\nset protocols static route 198.18.0.0/24 next-hop 192.0.2.1 interface 'eth0'\nset protocols static route 198.18.0.0/24 next-hop 192.0.2.1 distance '20'\nset protocols static route 198.18.0.0/24 next-hop 192.0.2.3 distance '220'\nset protocols static route 198.18.1.0/24 blackhole tag '701'\nset protocols static route 198.18.1.0/24 blackhole distance '250'\nset protocols static route 198.18.2.0/24 reject disable\nset protocols static route 198.18.2.0/24 reject tag '702'\nset protocols static route 198.18.3.0/24 interface eth0 distance '98'\nset protocols static route 198.18.4.0/24 next-hop 192.0.2.4 disable\nset protocols static route 198.18.4.0/24 next-hop 192.0.2.4 distance '42'\nset protocols static route 198.18.5.0/24 next-hop 192.0.2.5 distance '255'\nset protocols static route6 2001:db8:10::/64 next-hop 2001:db8:1::1 bfd profile 'LAB-REMOTE'\nset protocols static route6 2001:db8:10::/64 next-hop 2001:db8:1::1 bfd multi-hop source-address '2001:db8:1::2'\nset protocols static route6 2001:db8:10::/64 next-hop 2001:db8:1::3 distance '150'\nset protocols static route6 2001:db8:11::/64 reject distance '77'\nset protocols static route6 2001:db8:11::/64 reject tag '703'\nset protocols static route6 2001:db8:12::/64 interface eth0 disable\nset protocols static route6 2001:db8:12::/64 interface eth0 distance '99'\nset vrf name GREEN table '1001'\nset vrf name GREEN protocols static route 198.18.1.0/24 reject distance '51'\nset vrf name GREEN protocols static route 198.18.1.0/24 reject tag '704'\nset vrf name GREEN protocols static route6 2001:db8:11::/64 blackhole distance '201'\nset vrf name GREEN protocols static route6 2001:db8:11::/64 blackhole tag '705'\nset vrf name GREEN protocols static route 198.18.4.0/24 next-hop 192.0.2.1 vrf 'default'\nset vrf name GREEN protocols static route 198.18.4.0/24 next-hop 192.0.2.1 distance '45'\n"
+  },
+  {
+    "id": "vyos-static-ipv4-bare-bfd",
+    "feature": "static-route",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/static.html",
+    "assumption": "Bare activation requests a route client without supplying peer timers. Verify reachability, timers and session state separately.",
+    "native": "set protocols static route 198.51.100.0/24 next-hop 192.0.2.1 bfd\n"
+  },
+  {
+    "id": "vyos-static-ipv4-explicit-limits",
+    "feature": "static-route",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/static.html",
+    "assumption": "Preserve both explicit boundaries. The documented next-hop distance of 255 disables forwarding. It is distinct from a missing distance.",
+    "native": "set protocols static route 198.51.100.0/24 next-hop 192.0.2.1 distance 1\nset protocols static route 198.51.100.0/24 next-hop 192.0.2.3 distance 255\n"
+  },
+  {
+    "id": "vyos-static-ipv4-disabled-primary",
+    "feature": "static-route",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/static.html",
+    "assumption": "Keep the primary path configuration while administratively disabled. Do not move its distance to the active path.",
+    "native": "set protocols static route 198.51.100.0/24 next-hop 192.0.2.1 disable\nset protocols static route 198.51.100.0/24 next-hop 192.0.2.1 distance 55\nset protocols static route 198.51.100.0/24 next-hop 192.0.2.3 distance 105\n"
+  },
+  {
+    "id": "vyos-static-ipv4-equal-distance",
+    "feature": "static-route",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/static.html",
+    "assumption": "Two gateways share one explicit distance. Equal cost in configuration does not prove installed paths, hashing or load sharing.",
+    "native": "set protocols static route 198.51.100.0/24 next-hop 192.0.2.1 distance 10\nset protocols static route 198.51.100.0/24 next-hop 192.0.2.3 distance 10\n"
+  },
+  {
+    "id": "vyos-static-ipv4-same-port-backup",
+    "feature": "static-route",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/static.html",
+    "assumption": "Two gateways use the same Ethernet segment. Only the second is floating. Shared physical failures need a separate topology test.",
+    "native": "set interfaces ethernet eth0 address 192.0.2.2/29\nset protocols static route 198.51.100.0/24 next-hop 192.0.2.1 interface eth0\nset protocols static route 198.51.100.0/24 next-hop 192.0.2.1 distance 10\nset protocols static route 198.51.100.0/24 next-hop 192.0.2.3 interface eth0\nset protocols static route 198.51.100.0/24 next-hop 192.0.2.3 distance 210\n"
+  },
+  {
+    "id": "vyos-static-ipv4-dual-monitored",
+    "feature": "static-route",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/static.html",
+    "assumption": "The same profile applies to two different next hops. Validate each session and the behavior when the backup is down.",
+    "native": "set interfaces ethernet eth0 address 192.0.2.2/29\nset protocols bfd profile WAN interval receive 400\nset protocols bfd profile WAN interval transmit 300\nset protocols bfd profile WAN interval multiplier 5\nset protocols static route 198.51.100.0/24 next-hop 192.0.2.1 bfd profile WAN\nset protocols static route 198.51.100.0/24 next-hop 192.0.2.3 bfd profile WAN\nset protocols static route 198.51.100.0/24 next-hop 192.0.2.3 distance 200\n"
+  },
+  {
+    "id": "vyos-static-ipv4-multihop-profile",
+    "feature": "static-route",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/static.html",
+    "assumption": "The profile and multi-hop source are siblings under one client. The local source exists, but peer configuration and recursive reachability require separate review.",
+    "native": "set interfaces ethernet eth0 address 192.0.2.2/29\nset protocols bfd profile WAN interval receive 400\nset protocols bfd profile WAN interval transmit 300\nset protocols bfd profile WAN interval multiplier 5\nset protocols static route 198.51.100.0/24 next-hop 192.0.2.1 bfd multi-hop source-address 192.0.2.2\nset protocols static route 198.51.100.0/24 next-hop 192.0.2.1 bfd profile WAN\n"
+  },
+  {
+    "id": "vyos-static-ipv4-multihop-implicit-timers",
+    "feature": "static-route",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/static.html",
+    "assumption": "Explicit local source without a named profile. No timer values or session establishment are inferred.",
+    "native": "set interfaces ethernet eth0 address 192.0.2.2/29\nset protocols static route 198.51.100.0/24 next-hop 192.0.2.1 bfd multi-hop source-address 192.0.2.2\n"
+  },
+  {
+    "id": "vyos-static-ipv4-discard-fallback",
+    "feature": "static-route",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/src/conf_mode/protocols_static.py",
+    "assumption": "Use different distances for an IP path and a backup silent discard. Retain the largest unsigned route tag without converting it to a metric.",
+    "native": "set protocols static route 198.51.100.0/24 next-hop 192.0.2.1 distance 5\nset protocols static route 198.51.100.0/24 blackhole distance 240\nset protocols static route 198.51.100.0/24 blackhole tag 4294967295\n"
+  },
+  {
+    "id": "vyos-static-ipv4-disabled-silent-drop",
+    "feature": "static-route",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/src/conf_mode/protocols_static.py",
+    "assumption": "Keep one disabled silent discard distinct from the enabled ICMP reject. The pinned validator excludes disabled paths from active conflicts.",
+    "native": "set protocols static route 198.51.100.0/24 reject distance 250\nset protocols static route 198.51.100.0/24 reject tag 1\nset protocols static route 198.51.100.0/24 blackhole disable\n"
+  },
+  {
+    "id": "vyos-static-ipv4-interface-only",
+    "feature": "static-route",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/static.html",
+    "assumption": "Interface-only route on Ethernet requires on-link resolution. No address gateway or neighbor discovery success is implied.",
+    "native": "set interfaces ethernet eth0 address 192.0.2.2/29\nset protocols static route 198.51.100.0/24 interface eth0\n"
+  },
+  {
+    "id": "vyos-static-ipv4-disabled-interface",
+    "feature": "static-route",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/src/conf_mode/protocols_static.py",
+    "assumption": "Equal distances can be retained when the interface path is disabled. Removing disable without changing distance conflicts with the reject.",
+    "native": "set interfaces ethernet eth0 address 192.0.2.2/29\nset protocols static route 198.51.100.0/24 interface eth0 disable\nset protocols static route 198.51.100.0/24 interface eth0 distance 120\nset protocols static route 198.51.100.0/24 reject distance 120\n"
+  },
+  {
+    "id": "vyos-static-ipv4-two-ports",
+    "feature": "static-route",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/static.html",
+    "assumption": "Two independent exit interfaces at different distances. Confirm ARP or neighbor discovery and table membership per interface.",
+    "native": "set interfaces ethernet eth0 address 192.0.2.2/29\nset interfaces ethernet eth1 description BACKUP\nset protocols static route 198.51.100.0/24 interface eth0 distance 112\nset protocols static route 198.51.100.0/24 interface eth1 distance 212\n"
+  },
+  {
+    "id": "vyos-static-ipv4-lookup-default",
+    "feature": "static-route",
+    "source": "https://docs.vyos.io/en/rolling/configuration/vrf/",
+    "assumption": "A GREEN destination uses the default table for next-hop resolution. Confirm the intended route leak and reverse path.",
+    "native": "set interfaces ethernet eth0 address 192.0.2.2/29\nset vrf name GREEN table 1001\nset vrf name GREEN protocols static route 198.51.100.0/24 next-hop 192.0.2.1 vrf default\nset vrf name GREEN protocols static route 198.51.100.0/24 next-hop 192.0.2.1 distance 210\n"
+  },
+  {
+    "id": "vyos-static-ipv4-lookup-other-vrf",
+    "feature": "static-route",
+    "source": "https://docs.vyos.io/en/rolling/configuration/vrf/",
+    "assumption": "GREEN contains the route while RED resolves the gateway. Both tables are declared. Interface binding, leak policy and reachability still require review.",
+    "native": "set vrf name RED table 1002\nset vrf name GREEN table 1001\nset vrf name GREEN protocols static route 198.51.100.0/24 next-hop 192.0.2.1 vrf RED\nset vrf name GREEN protocols static route 198.51.100.0/24 next-hop 192.0.2.1 distance 92\n"
+  },
+  {
+    "id": "vyos-static-ipv4-interface-lookup-default",
+    "feature": "static-route",
+    "source": "https://docs.vyos.io/en/rolling/configuration/vrf/",
+    "assumption": "A scoped interface-only route requests the global lookup table. Verify on-link behavior and intentional cross-table connectivity.",
+    "native": "set interfaces ethernet eth0 address 192.0.2.2/29\nset vrf name GREEN table 1001\nset vrf name GREEN protocols static route 198.51.100.0/24 interface eth0 vrf default\nset vrf name GREEN protocols static route 198.51.100.0/24 interface eth0 distance 91\n"
+  },
+  {
+    "id": "vyos-static-ipv4-table-isolation",
+    "feature": "static-route",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/src/conf_mode/protocols_static.py",
+    "assumption": "Equal distances for different discard actions in two different tables must remain separate. Review the chosen ICMP behavior independently for each.",
+    "native": "set protocols static route 198.51.100.0/24 blackhole distance 90\nset vrf name GREEN table 1001\nset vrf name GREEN protocols static route 198.51.100.0/24 reject tag 190\nset vrf name GREEN protocols static route 198.51.100.0/24 reject distance 90\n"
+  },
+  {
+    "id": "vyos-static-ipv4-tracked-vrf",
+    "feature": "static-route",
+    "source": "https://docs.vyos.io/en/rolling/configuration/vrf/",
+    "assumption": "Scoped BFD client with a named profile and a floating backup. Confirm whether this build resolves the global profile inside the tenant table.",
+    "native": "set protocols bfd profile WAN interval receive 400\nset protocols bfd profile WAN interval transmit 300\nset protocols bfd profile WAN interval multiplier 5\nset vrf name GREEN table 1001\nset vrf name GREEN protocols static route 198.51.100.0/24 next-hop 192.0.2.1 bfd profile WAN\nset vrf name GREEN protocols static route 198.51.100.0/24 next-hop 192.0.2.1 distance 12\nset vrf name GREEN protocols static route 198.51.100.0/24 next-hop 192.0.2.3 distance 210\n"
+  },
+  {
+    "id": "vyos-static-ipv6-bare-bfd",
+    "feature": "static-route",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/static.html",
+    "assumption": "Bare activation requests a route client without supplying peer timers. Verify reachability, timers and session state separately.",
+    "native": "set protocols static route6 2001:db8:21::/64 next-hop 2001:db8:1::1 bfd\n"
+  },
+  {
+    "id": "vyos-static-ipv6-explicit-limits",
+    "feature": "static-route",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/static.html",
+    "assumption": "Preserve both explicit boundaries. The documented next-hop distance of 255 disables forwarding. It is distinct from a missing distance.",
+    "native": "set protocols static route6 2001:db8:21::/64 next-hop 2001:db8:1::1 distance 1\nset protocols static route6 2001:db8:21::/64 next-hop 2001:db8:1::3 distance 255\n"
+  },
+  {
+    "id": "vyos-static-ipv6-disabled-primary",
+    "feature": "static-route",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/static.html",
+    "assumption": "Keep the primary path configuration while administratively disabled. Do not move its distance to the active path.",
+    "native": "set protocols static route6 2001:db8:21::/64 next-hop 2001:db8:1::1 disable\nset protocols static route6 2001:db8:21::/64 next-hop 2001:db8:1::1 distance 55\nset protocols static route6 2001:db8:21::/64 next-hop 2001:db8:1::3 distance 105\n"
+  },
+  {
+    "id": "vyos-static-ipv6-equal-distance",
+    "feature": "static-route",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/static.html",
+    "assumption": "Two gateways share one explicit distance. Equal cost in configuration does not prove installed paths, hashing or load sharing.",
+    "native": "set protocols static route6 2001:db8:21::/64 next-hop 2001:db8:1::1 distance 10\nset protocols static route6 2001:db8:21::/64 next-hop 2001:db8:1::3 distance 10\n"
+  },
+  {
+    "id": "vyos-static-ipv6-same-port-backup",
+    "feature": "static-route",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/static.html",
+    "assumption": "Two gateways use the same Ethernet segment. Only the second is floating. Shared physical failures need a separate topology test.",
+    "native": "set interfaces ethernet eth0 address 2001:db8:1::2/64\nset protocols static route6 2001:db8:21::/64 next-hop 2001:db8:1::1 interface eth0\nset protocols static route6 2001:db8:21::/64 next-hop 2001:db8:1::1 distance 10\nset protocols static route6 2001:db8:21::/64 next-hop 2001:db8:1::3 interface eth0\nset protocols static route6 2001:db8:21::/64 next-hop 2001:db8:1::3 distance 210\n"
+  },
+  {
+    "id": "vyos-static-ipv6-dual-monitored",
+    "feature": "static-route",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/static.html",
+    "assumption": "The same profile applies to two different next hops. Validate each session and the behavior when the backup is down.",
+    "native": "set interfaces ethernet eth0 address 2001:db8:1::2/64\nset protocols bfd profile WAN interval receive 400\nset protocols bfd profile WAN interval transmit 300\nset protocols bfd profile WAN interval multiplier 5\nset protocols static route6 2001:db8:21::/64 next-hop 2001:db8:1::1 bfd profile WAN\nset protocols static route6 2001:db8:21::/64 next-hop 2001:db8:1::3 bfd profile WAN\nset protocols static route6 2001:db8:21::/64 next-hop 2001:db8:1::3 distance 200\n"
+  },
+  {
+    "id": "vyos-static-ipv6-multihop-profile",
+    "feature": "static-route",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/static.html",
+    "assumption": "The profile and multi-hop source are siblings under one client. The local source exists, but peer configuration and recursive reachability require separate review.",
+    "native": "set interfaces ethernet eth0 address 2001:db8:1::2/64\nset protocols bfd profile WAN interval receive 400\nset protocols bfd profile WAN interval transmit 300\nset protocols bfd profile WAN interval multiplier 5\nset protocols static route6 2001:db8:21::/64 next-hop 2001:db8:1::1 bfd multi-hop source-address 2001:db8:1::2\nset protocols static route6 2001:db8:21::/64 next-hop 2001:db8:1::1 bfd profile WAN\n"
+  },
+  {
+    "id": "vyos-static-ipv6-multihop-implicit-timers",
+    "feature": "static-route",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/static.html",
+    "assumption": "Explicit local source without a named profile. No timer values or session establishment are inferred.",
+    "native": "set interfaces ethernet eth0 address 2001:db8:1::2/64\nset protocols static route6 2001:db8:21::/64 next-hop 2001:db8:1::1 bfd multi-hop source-address 2001:db8:1::2\n"
+  },
+  {
+    "id": "vyos-static-ipv6-discard-fallback",
+    "feature": "static-route",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/src/conf_mode/protocols_static.py",
+    "assumption": "Use different distances for an IP path and a backup silent discard. Retain the largest unsigned route tag without converting it to a metric.",
+    "native": "set protocols static route6 2001:db8:21::/64 next-hop 2001:db8:1::1 distance 5\nset protocols static route6 2001:db8:21::/64 blackhole distance 240\nset protocols static route6 2001:db8:21::/64 blackhole tag 4294967295\n"
+  },
+  {
+    "id": "vyos-static-ipv6-disabled-silent-drop",
+    "feature": "static-route",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/src/conf_mode/protocols_static.py",
+    "assumption": "Keep one disabled silent discard distinct from the enabled ICMP reject. The pinned validator excludes disabled paths from active conflicts.",
+    "native": "set protocols static route6 2001:db8:21::/64 reject distance 250\nset protocols static route6 2001:db8:21::/64 reject tag 1\nset protocols static route6 2001:db8:21::/64 blackhole disable\n"
+  },
+  {
+    "id": "vyos-static-ipv6-interface-only",
+    "feature": "static-route",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/static.html",
+    "assumption": "Interface-only route on Ethernet requires on-link resolution. No address gateway or neighbor discovery success is implied.",
+    "native": "set interfaces ethernet eth0 address 2001:db8:1::2/64\nset protocols static route6 2001:db8:21::/64 interface eth0\n"
+  },
+  {
+    "id": "vyos-static-ipv6-disabled-interface",
+    "feature": "static-route",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/src/conf_mode/protocols_static.py",
+    "assumption": "Equal distances can be retained when the interface path is disabled. Removing disable without changing distance conflicts with the reject.",
+    "native": "set interfaces ethernet eth0 address 2001:db8:1::2/64\nset protocols static route6 2001:db8:21::/64 interface eth0 disable\nset protocols static route6 2001:db8:21::/64 interface eth0 distance 120\nset protocols static route6 2001:db8:21::/64 reject distance 120\n"
+  },
+  {
+    "id": "vyos-static-ipv6-two-ports",
+    "feature": "static-route",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/static.html",
+    "assumption": "Two independent exit interfaces at different distances. Confirm ARP or neighbor discovery and table membership per interface.",
+    "native": "set interfaces ethernet eth0 address 2001:db8:1::2/64\nset interfaces ethernet eth1 description BACKUP\nset protocols static route6 2001:db8:21::/64 interface eth0 distance 112\nset protocols static route6 2001:db8:21::/64 interface eth1 distance 212\n"
+  },
+  {
+    "id": "vyos-static-ipv6-lookup-default",
+    "feature": "static-route",
+    "source": "https://docs.vyos.io/en/rolling/configuration/vrf/",
+    "assumption": "A GREEN destination uses the default table for next-hop resolution. Confirm the intended route leak and reverse path.",
+    "native": "set interfaces ethernet eth0 address 2001:db8:1::2/64\nset vrf name GREEN table 1001\nset vrf name GREEN protocols static route6 2001:db8:21::/64 next-hop 2001:db8:1::1 vrf default\nset vrf name GREEN protocols static route6 2001:db8:21::/64 next-hop 2001:db8:1::1 distance 210\n"
+  },
+  {
+    "id": "vyos-static-ipv6-lookup-other-vrf",
+    "feature": "static-route",
+    "source": "https://docs.vyos.io/en/rolling/configuration/vrf/",
+    "assumption": "GREEN contains the route while RED resolves the gateway. Both tables are declared. Interface binding, leak policy and reachability still require review.",
+    "native": "set vrf name RED table 1002\nset vrf name GREEN table 1001\nset vrf name GREEN protocols static route6 2001:db8:21::/64 next-hop 2001:db8:1::1 vrf RED\nset vrf name GREEN protocols static route6 2001:db8:21::/64 next-hop 2001:db8:1::1 distance 92\n"
+  },
+  {
+    "id": "vyos-static-ipv6-interface-lookup-default",
+    "feature": "static-route",
+    "source": "https://docs.vyos.io/en/rolling/configuration/vrf/",
+    "assumption": "A scoped interface-only route requests the global lookup table. Verify on-link behavior and intentional cross-table connectivity.",
+    "native": "set interfaces ethernet eth0 address 2001:db8:1::2/64\nset vrf name GREEN table 1001\nset vrf name GREEN protocols static route6 2001:db8:21::/64 interface eth0 vrf default\nset vrf name GREEN protocols static route6 2001:db8:21::/64 interface eth0 distance 91\n"
+  },
+  {
+    "id": "vyos-static-ipv6-table-isolation",
+    "feature": "static-route",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/src/conf_mode/protocols_static.py",
+    "assumption": "Equal distances for different discard actions in two different tables must remain separate. Review the chosen ICMP behavior independently for each.",
+    "native": "set protocols static route6 2001:db8:21::/64 blackhole distance 90\nset vrf name GREEN table 1001\nset vrf name GREEN protocols static route6 2001:db8:21::/64 reject tag 190\nset vrf name GREEN protocols static route6 2001:db8:21::/64 reject distance 90\n"
+  },
+  {
+    "id": "vyos-static-ipv6-tracked-vrf",
+    "feature": "static-route",
+    "source": "https://docs.vyos.io/en/rolling/configuration/vrf/",
+    "assumption": "Scoped BFD client with a named profile and a floating backup. Confirm whether this build resolves the global profile inside the tenant table.",
+    "native": "set protocols bfd profile WAN interval receive 400\nset protocols bfd profile WAN interval transmit 300\nset protocols bfd profile WAN interval multiplier 5\nset vrf name GREEN table 1001\nset vrf name GREEN protocols static route6 2001:db8:21::/64 next-hop 2001:db8:1::1 bfd profile WAN\nset vrf name GREEN protocols static route6 2001:db8:21::/64 next-hop 2001:db8:1::1 distance 12\nset vrf name GREEN protocols static route6 2001:db8:21::/64 next-hop 2001:db8:1::3 distance 210\n"
   }
 ]

@@ -104,7 +104,14 @@ def test_largecomm_mode_is_wired_to_isolated_config_runner():
     sanitizer = (ROOT / "lab/vyos/sanitize-config-capture.py").read_text(encoding="utf-8")
     assert "lab/vyos/largecomm/candidate.set" in run
     assert "vyos-largecomm" in run
-    assert "aflimits|largecomm|webproxy" in container
+    phases = [
+        line.split(")", 1)[0].strip().split("|")
+        for line in container.splitlines()
+        if "|largecomm|" in line
+    ]
+    assert len(phases) == 1 and {"aflimits", "largecomm", "webproxy", "staticpaths"} <= set(
+        phases[0]
+    )
     assert '"largecomm"' in runner
     assert '"largecomm/candidate.set"' in runner
     registrations = [
@@ -135,7 +142,9 @@ def test_rejected_candidate_is_preserved_and_now_fails_preflight():
     assert attempt["commit_confirmed"] is attempt["readback_confirmed"] is False
     assert attempt["candidate_statement_count"] == len(original.splitlines()) == 16
     assert not (failed / "running-readback.set").exists()
+    # Immutable digests from this trial revision, also checked by tools/runner_history.py.
     archived = {
+        "lab/vyos/sanitize-config-capture.py": "ce436358834ddb8f0129abea69ff267e304472c818ecdd19c2283e238a3d1218",
         "lab/vyos/run.sh": "c1eb6b92fc69251c6d0c770505046c4e4bc9690fb5f0508b184af4e553d7ee01",
         "lab/vyos/run-container.sh": "3616c700b3f48bf1713b1ec7d04828d032a06ac0a8327bbf3d4e1844cb988c9d",
         "lab/vyos/run-container.py": "ed46703ccc711a1960a19f86ecfca141f044c2b870e85e6d4f20cfb4ed668fdf",

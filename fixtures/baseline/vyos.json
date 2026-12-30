@@ -878,6 +878,154 @@
       }
     }
   },
+  "vyos-bfd-static-ethernet-readback": {
+    "native_sha256": "6548d6dba17999d2e7f0e1c969c46ab7b67b97cca89359afebd1576d307039cf",
+    "statements": 8,
+    "syntax_sha256": "0d50590ec5381b51d9ebd31366749677306b636533ae66f286ab5467a5396ee3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/29"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            },
+            {
+              "config": {
+                "address": [
+                  "203.0.113.1/24"
+                ],
+                "name": "eth1"
+              },
+              "name": "eth1"
+            }
+          ]
+        },
+        "routing": {
+          "bfd": {
+            "setting": [
+              {
+                "id": "profile-LAB-DIRECT",
+                "kind": "named-profile",
+                "multiplier": 5,
+                "name": "LAB-DIRECT",
+                "profile": "vyos",
+                "receive-interval-ms": 500,
+                "transmit-interval-ms": 500
+              }
+            ]
+          },
+          "static-route": [
+            {
+              "next-hop": "192.0.2.1",
+              "prefix": "198.18.5.0/24",
+              "profile": "vyos",
+              "vyos-options": {
+                "bfd": {
+                  "profile-name": "LAB-DIRECT"
+                }
+              }
+            },
+            {
+              "next-hop": "192.0.2.1",
+              "prefix": "198.51.100.0/24",
+              "profile": "vyos",
+              "vyos-options": {
+                "bfd": {
+                  "profile-name": "LAB-DIRECT"
+                }
+              }
+            },
+            {
+              "distance": 200,
+              "next-hop": "192.0.2.3",
+              "prefix": "198.51.100.0/24",
+              "profile": "vyos"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-bfd-static-ethernet-request": {
+    "native_sha256": "46a683e161db77634b36f42d8c22305f97ff92f2274e899210dbe487f009d990",
+    "statements": 8,
+    "syntax_sha256": "93e4311a30ea463890939b4cb51f59efd4518811d169866ea64d97f9e5fc662b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/29"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            },
+            {
+              "config": {
+                "address": [
+                  "203.0.113.1/24"
+                ],
+                "name": "eth1"
+              },
+              "name": "eth1"
+            }
+          ]
+        },
+        "routing": {
+          "bfd": {
+            "setting": [
+              {
+                "id": "profile-LAB-DIRECT",
+                "kind": "named-profile",
+                "multiplier": 5,
+                "name": "LAB-DIRECT",
+                "profile": "vyos",
+                "receive-interval-ms": 500,
+                "transmit-interval-ms": 500
+              }
+            ]
+          },
+          "static-route": [
+            {
+              "next-hop": "192.0.2.1",
+              "prefix": "198.18.5.0/24",
+              "profile": "vyos",
+              "vyos-options": {
+                "bfd": {
+                  "profile-name": "LAB-DIRECT"
+                }
+              }
+            },
+            {
+              "next-hop": "192.0.2.1",
+              "prefix": "198.51.100.0/24",
+              "profile": "vyos",
+              "vyos-options": {
+                "bfd": {
+                  "profile-name": "LAB-DIRECT"
+                }
+              }
+            },
+            {
+              "distance": 200,
+              "next-hop": "192.0.2.3",
+              "prefix": "198.51.100.0/24",
+              "profile": "vyos"
+            }
+          ]
+        }
+      }
+    }
+  },
   "vyos-bgp-bmp-monitor-target": {
     "native_sha256": "10897b7c9e7b09f235fd6c956880f75b2e8ce91352fa85ad64f39a524c73f688",
     "statements": 4,
@@ -16321,6 +16469,1740 @@
               "192.0.2.1"
             ]
           }
+        }
+      }
+    }
+  },
+  "vyos-static-ipv4-bare-bfd": {
+    "native_sha256": "36ad4bd7fbed4ace63c33ef02c739ed9d880fe03269e5943c5cd68f225a37f27",
+    "statements": 1,
+    "syntax_sha256": "7a2ff4d5a19bac198bcf3a7128c96a526dff3119628e6eb5a397abd6430febcf",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "192.0.2.1",
+              "prefix": "198.51.100.0/24",
+              "profile": "vyos",
+              "vyos-options": {
+                "bfd": {}
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-static-ipv4-disabled-interface": {
+    "native_sha256": "62142791db2de69fbfc22974d9cd83f77752cc7720b96d8da7443fe8ba3115fe",
+    "statements": 4,
+    "syntax_sha256": "7f62988fe2a7f13cd1a75028a4596b27583ebcf3fea1a799510e31641443e91e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/29"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "distance": 120,
+              "next-hop": "reject",
+              "prefix": "198.51.100.0/24",
+              "profile": "vyos"
+            }
+          ],
+          "vyos-interface-route": [
+            {
+              "disabled": true,
+              "distance": 120,
+              "interface": "eth0",
+              "prefix": "198.51.100.0/24",
+              "table": "default"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-static-ipv4-disabled-primary": {
+    "native_sha256": "eb6718d6bf6773cf36c5b30cc17b2984d9c0f37ee09d24f674c7514e7eacc6b3",
+    "statements": 3,
+    "syntax_sha256": "0705444b08b525e57b45efc1cc358e3a635e0d0326921a52b37ce90e8cbaf72e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "distance": 55,
+              "next-hop": "192.0.2.1",
+              "prefix": "198.51.100.0/24",
+              "profile": "vyos",
+              "vyos-options": {
+                "disabled": true
+              }
+            },
+            {
+              "distance": 105,
+              "next-hop": "192.0.2.3",
+              "prefix": "198.51.100.0/24",
+              "profile": "vyos"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-static-ipv4-disabled-silent-drop": {
+    "native_sha256": "b1eb4a261e2baf57ef0fed13d015c2cb6e61dc9b36f24b0c8400f389cc502be1",
+    "statements": 3,
+    "syntax_sha256": "aa2af54efcadf1f228ca06b9e9e2369a1473d9d65dbd2df81ad1ead4a75a2377",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "distance": 250,
+              "next-hop": "reject",
+              "prefix": "198.51.100.0/24",
+              "profile": "vyos",
+              "vyos-options": {
+                "tag": 1
+              }
+            },
+            {
+              "next-hop": "blackhole",
+              "prefix": "198.51.100.0/24",
+              "profile": "vyos",
+              "vyos-options": {
+                "disabled": true
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-static-ipv4-discard-fallback": {
+    "native_sha256": "c5ac981b10acd81309d03e0601003cfa24afc13a5102a9c642f5d7d99efa5b13",
+    "statements": 3,
+    "syntax_sha256": "93ba3f1d6228036bb205d378dac9040113dc9398cd3222d14c3d384c32c84b8e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "distance": 5,
+              "next-hop": "192.0.2.1",
+              "prefix": "198.51.100.0/24",
+              "profile": "vyos"
+            },
+            {
+              "distance": 240,
+              "next-hop": "blackhole",
+              "prefix": "198.51.100.0/24",
+              "profile": "vyos",
+              "vyos-options": {
+                "tag": 4294967295
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-static-ipv4-dual-monitored": {
+    "native_sha256": "a5497a404fbb41898df7bb016d02d86577b9bd43f651cbe1b719e40bf7797659",
+    "statements": 7,
+    "syntax_sha256": "6e697bbff1a99e6f433a8b52f3234f0b2253e5bf3945355bf1545b350a061e5d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/29"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "routing": {
+          "bfd": {
+            "setting": [
+              {
+                "id": "profile-WAN",
+                "kind": "named-profile",
+                "multiplier": 5,
+                "name": "WAN",
+                "profile": "vyos",
+                "receive-interval-ms": 400,
+                "transmit-interval-ms": 300
+              }
+            ]
+          },
+          "static-route": [
+            {
+              "next-hop": "192.0.2.1",
+              "prefix": "198.51.100.0/24",
+              "profile": "vyos",
+              "vyos-options": {
+                "bfd": {
+                  "profile-name": "WAN"
+                }
+              }
+            },
+            {
+              "distance": 200,
+              "next-hop": "192.0.2.3",
+              "prefix": "198.51.100.0/24",
+              "profile": "vyos",
+              "vyos-options": {
+                "bfd": {
+                  "profile-name": "WAN"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-static-ipv4-equal-distance": {
+    "native_sha256": "65ea9a62b3740def9d1fe5cc0d38e3144e017ba54a6f97870b97801807ba4d5e",
+    "statements": 2,
+    "syntax_sha256": "0811c709f3e88b5a4889948bbc643ab8fd73386f837581842deab82c7278e931",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "distance": 10,
+              "next-hop": "192.0.2.1",
+              "prefix": "198.51.100.0/24",
+              "profile": "vyos"
+            },
+            {
+              "distance": 10,
+              "next-hop": "192.0.2.3",
+              "prefix": "198.51.100.0/24",
+              "profile": "vyos"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-static-ipv4-explicit-limits": {
+    "native_sha256": "b7d332d55d58f551322206661af74a3633317281406c49411893366dce360f73",
+    "statements": 2,
+    "syntax_sha256": "d6fafcec0626ddc8a2d3668669fc3ac0e56fe99367e7c75598aa196d46727f5f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "distance": 1,
+              "next-hop": "192.0.2.1",
+              "prefix": "198.51.100.0/24",
+              "profile": "vyos"
+            },
+            {
+              "distance": 255,
+              "next-hop": "192.0.2.3",
+              "prefix": "198.51.100.0/24",
+              "profile": "vyos"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-static-ipv4-interface-lookup-default": {
+    "native_sha256": "1e96862dcf49050d921c6808c83f7164daaf768e8ba80210eef0b0f1c98620a9",
+    "statements": 4,
+    "syntax_sha256": "a0baa67244714a45770832445bd88d25178a658890c14ccf765d0490c60bb8f6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/29"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "GREEN",
+                "table": 1001
+              },
+              "name": "GREEN"
+            }
+          ]
+        },
+        "routing": {
+          "vyos-interface-route": [
+            {
+              "distance": 91,
+              "interface": "eth0",
+              "next-hop-vrf": "default",
+              "prefix": "198.51.100.0/24",
+              "table": "GREEN"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-static-ipv4-interface-only": {
+    "native_sha256": "fab3ecf3c42d47c92f1027c12c61ad5233e760384b9713a090c017fbc0242c79",
+    "statements": 2,
+    "syntax_sha256": "e344e846aeae11e448c390410170795248cfc2ea876f53cd605aa580d66deb8f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/29"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "routing": {
+          "vyos-interface-route": [
+            {
+              "interface": "eth0",
+              "prefix": "198.51.100.0/24",
+              "table": "default"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-static-ipv4-lookup-default": {
+    "native_sha256": "c9f20e6c611b33a6a7367ecf66894f6d900d7150c60cdc66d8268410ce5fc8db",
+    "statements": 4,
+    "syntax_sha256": "a08a6c429d85b1bb8921dc228037a23e6c080d5d3cdd0858667a0e1c448b844e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/29"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "GREEN",
+                "table": 1001
+              },
+              "name": "GREEN"
+            }
+          ]
+        },
+        "routing": {
+          "vrf-static-route": [
+            {
+              "distance": 210,
+              "next-hop": "192.0.2.1",
+              "prefix": "198.51.100.0/24",
+              "profile": "vyos",
+              "vrf": "GREEN",
+              "vyos-options": {
+                "next-hop-vrf": "default"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-static-ipv4-lookup-other-vrf": {
+    "native_sha256": "14c40081d40dea1e8cd15c431bf8e892b1d4adda6c58248c6c66fee167bf7ba0",
+    "statements": 4,
+    "syntax_sha256": "9990770a5b386bab01cddc1ef401bf781031ed2a6bb9711bde1feaf24fbb2645",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "RED",
+                "table": 1002
+              },
+              "name": "RED"
+            },
+            {
+              "config": {
+                "name": "GREEN",
+                "table": 1001
+              },
+              "name": "GREEN"
+            }
+          ]
+        },
+        "routing": {
+          "vrf-static-route": [
+            {
+              "distance": 92,
+              "next-hop": "192.0.2.1",
+              "prefix": "198.51.100.0/24",
+              "profile": "vyos",
+              "vrf": "GREEN",
+              "vyos-options": {
+                "next-hop-vrf": "RED"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-static-ipv4-multihop-implicit-timers": {
+    "native_sha256": "359c8c9fffc29cfdefa94e69856e772bd1dc8d42f9ab53545cfbc20a0d80da59",
+    "statements": 2,
+    "syntax_sha256": "7ceb51e698efbc1a86a144e89461910aa59f42a9037635a28c1d02e05bd62381",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/29"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "192.0.2.1",
+              "prefix": "198.51.100.0/24",
+              "profile": "vyos",
+              "vyos-options": {
+                "bfd": {
+                  "multi-hop-source": "192.0.2.2"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-static-ipv4-multihop-profile": {
+    "native_sha256": "7ac2c26addd92c19409e3a1f10ceb6d4e3f4880e6d65a8e632f40a8ccfe53e37",
+    "statements": 6,
+    "syntax_sha256": "1d6f3bde410331091b8d3abfc248864d0916841cf2f49050a52b9c44ba6d0448",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/29"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "routing": {
+          "bfd": {
+            "setting": [
+              {
+                "id": "profile-WAN",
+                "kind": "named-profile",
+                "multiplier": 5,
+                "name": "WAN",
+                "profile": "vyos",
+                "receive-interval-ms": 400,
+                "transmit-interval-ms": 300
+              }
+            ]
+          },
+          "static-route": [
+            {
+              "next-hop": "192.0.2.1",
+              "prefix": "198.51.100.0/24",
+              "profile": "vyos",
+              "vyos-options": {
+                "bfd": {
+                  "multi-hop-source": "192.0.2.2",
+                  "profile-name": "WAN"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-static-ipv4-same-port-backup": {
+    "native_sha256": "b426f9d55883e5a1a9a0786b183ef72ab05fdefef6196a1b6fb90961eb34e671",
+    "statements": 5,
+    "syntax_sha256": "a24f3ac463ddb712cdb226209c52348cad8befe076fe93ee0f05447317b2761f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/29"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "distance": 10,
+              "next-hop": "192.0.2.1",
+              "prefix": "198.51.100.0/24",
+              "profile": "vyos",
+              "vyos-options": {
+                "interface": "eth0"
+              }
+            },
+            {
+              "distance": 210,
+              "next-hop": "192.0.2.3",
+              "prefix": "198.51.100.0/24",
+              "profile": "vyos",
+              "vyos-options": {
+                "interface": "eth0"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-static-ipv4-table-isolation": {
+    "native_sha256": "9b8060d1e254eb5785d8bbcb7a934e97e97e36ea8141def2644e2c5c8a0af4e3",
+    "statements": 4,
+    "syntax_sha256": "c1df6833ce4fcc174d35cda4e1d6aba1909020ffef015f0d7ac3c003255c6cac",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "GREEN",
+                "table": 1001
+              },
+              "name": "GREEN"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "distance": 90,
+              "next-hop": "blackhole",
+              "prefix": "198.51.100.0/24",
+              "profile": "vyos"
+            }
+          ],
+          "vrf-static-route": [
+            {
+              "distance": 90,
+              "next-hop": "reject",
+              "prefix": "198.51.100.0/24",
+              "profile": "vyos",
+              "vrf": "GREEN",
+              "vyos-options": {
+                "tag": 190
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-static-ipv4-tracked-vrf": {
+    "native_sha256": "b97a8cafe10ddf649e31b2014f63a1935f65de45dafcd1bfc34bec0cc5d44466",
+    "statements": 7,
+    "syntax_sha256": "62a18373a52cbad7049df1635b2a4096a8c7c5366c3173c2e4ad45fde946f810",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "GREEN",
+                "table": 1001
+              },
+              "name": "GREEN"
+            }
+          ]
+        },
+        "routing": {
+          "bfd": {
+            "setting": [
+              {
+                "id": "profile-WAN",
+                "kind": "named-profile",
+                "multiplier": 5,
+                "name": "WAN",
+                "profile": "vyos",
+                "receive-interval-ms": 400,
+                "transmit-interval-ms": 300
+              }
+            ]
+          },
+          "vrf-static-route": [
+            {
+              "distance": 12,
+              "next-hop": "192.0.2.1",
+              "prefix": "198.51.100.0/24",
+              "profile": "vyos",
+              "vrf": "GREEN",
+              "vyos-options": {
+                "bfd": {
+                  "profile-name": "WAN"
+                }
+              }
+            },
+            {
+              "distance": 210,
+              "next-hop": "192.0.2.3",
+              "prefix": "198.51.100.0/24",
+              "profile": "vyos",
+              "vrf": "GREEN"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-static-ipv4-two-ports": {
+    "native_sha256": "c452e359f5550b89dd91da0317e4c2a3326ed730f236657206f5e78a16fc66ba",
+    "statements": 4,
+    "syntax_sha256": "57d24e23da9dd9c91d29a6d8a2b696d14b780d78276783101dbc49970bb4c5a9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/29"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            },
+            {
+              "config": {
+                "description": "BACKUP",
+                "name": "eth1"
+              },
+              "name": "eth1"
+            }
+          ]
+        },
+        "routing": {
+          "vyos-interface-route": [
+            {
+              "distance": 112,
+              "interface": "eth0",
+              "prefix": "198.51.100.0/24",
+              "table": "default"
+            },
+            {
+              "distance": 212,
+              "interface": "eth1",
+              "prefix": "198.51.100.0/24",
+              "table": "default"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-static-ipv6-bare-bfd": {
+    "native_sha256": "d694e9066a56bda829bcb5fece050f5c2c18ea3a8147c76393de15c695b332d6",
+    "statements": 1,
+    "syntax_sha256": "e068a35b9180d120cbec005476a1560f3c7a70f3193db48cfa1e47a1cf190525",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "2001:db8:1::1",
+              "prefix": "2001:db8:21::/64",
+              "profile": "vyos",
+              "vyos-options": {
+                "bfd": {}
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-static-ipv6-disabled-interface": {
+    "native_sha256": "47f80c3a32c4105f23bc7d7571274f24df245fa27c9eafc659fe60f5f0a00df2",
+    "statements": 4,
+    "syntax_sha256": "b3487097a93bb491ca4d5e974271b74a54f01b1d463117397447f3590015c197",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::2/64"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "distance": 120,
+              "next-hop": "reject",
+              "prefix": "2001:db8:21::/64",
+              "profile": "vyos"
+            }
+          ],
+          "vyos-interface-route": [
+            {
+              "disabled": true,
+              "distance": 120,
+              "interface": "eth0",
+              "prefix": "2001:db8:21::/64",
+              "table": "default"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-static-ipv6-disabled-primary": {
+    "native_sha256": "5ccc063d681c62353783d6c859cfd81a070367fc2386b5b865511db22955f9bf",
+    "statements": 3,
+    "syntax_sha256": "97a4deddc092a73535958b002be8c18671fc063359fd9c6ab52da98588cf3d74",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "distance": 55,
+              "next-hop": "2001:db8:1::1",
+              "prefix": "2001:db8:21::/64",
+              "profile": "vyos",
+              "vyos-options": {
+                "disabled": true
+              }
+            },
+            {
+              "distance": 105,
+              "next-hop": "2001:db8:1::3",
+              "prefix": "2001:db8:21::/64",
+              "profile": "vyos"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-static-ipv6-disabled-silent-drop": {
+    "native_sha256": "9bcbf0a09164ad753266e9cef839a780ca4fb20195eb2dbcb0f5ad614f432548",
+    "statements": 3,
+    "syntax_sha256": "7ead97f3d0f2f4a8e6ff608a0e666d85dcee3826f71f380dbe5cb5fa16fa2334",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "distance": 250,
+              "next-hop": "reject",
+              "prefix": "2001:db8:21::/64",
+              "profile": "vyos",
+              "vyos-options": {
+                "tag": 1
+              }
+            },
+            {
+              "next-hop": "blackhole",
+              "prefix": "2001:db8:21::/64",
+              "profile": "vyos",
+              "vyos-options": {
+                "disabled": true
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-static-ipv6-discard-fallback": {
+    "native_sha256": "37a0a49f4c3c68aea63d53feb5b7bde8408745032feb4686740d4c785fb4fa5e",
+    "statements": 3,
+    "syntax_sha256": "7458a3e81632b80bddaa48b5fe44a95439c4e55e04fd8bdc4d6bd6686eacb3d0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "distance": 5,
+              "next-hop": "2001:db8:1::1",
+              "prefix": "2001:db8:21::/64",
+              "profile": "vyos"
+            },
+            {
+              "distance": 240,
+              "next-hop": "blackhole",
+              "prefix": "2001:db8:21::/64",
+              "profile": "vyos",
+              "vyos-options": {
+                "tag": 4294967295
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-static-ipv6-dual-monitored": {
+    "native_sha256": "1759703af2bb6764a4a386d458330aa434555979d91787e3fea799b58903aaf3",
+    "statements": 7,
+    "syntax_sha256": "6ff55a4f5f65d96f9fce84ce5898e3f58b797bb8b95e91bfc34ac1aa08bff997",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::2/64"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "routing": {
+          "bfd": {
+            "setting": [
+              {
+                "id": "profile-WAN",
+                "kind": "named-profile",
+                "multiplier": 5,
+                "name": "WAN",
+                "profile": "vyos",
+                "receive-interval-ms": 400,
+                "transmit-interval-ms": 300
+              }
+            ]
+          },
+          "static-route": [
+            {
+              "next-hop": "2001:db8:1::1",
+              "prefix": "2001:db8:21::/64",
+              "profile": "vyos",
+              "vyos-options": {
+                "bfd": {
+                  "profile-name": "WAN"
+                }
+              }
+            },
+            {
+              "distance": 200,
+              "next-hop": "2001:db8:1::3",
+              "prefix": "2001:db8:21::/64",
+              "profile": "vyos",
+              "vyos-options": {
+                "bfd": {
+                  "profile-name": "WAN"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-static-ipv6-equal-distance": {
+    "native_sha256": "2a218e5cd3bdd26d7fb55fff2a556201423a905402bf6b9acef1c391ed581302",
+    "statements": 2,
+    "syntax_sha256": "f13676322df8b8c2207ed0f317609da77aedfce6b9d316b2d8a3c28b10cac92e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "distance": 10,
+              "next-hop": "2001:db8:1::1",
+              "prefix": "2001:db8:21::/64",
+              "profile": "vyos"
+            },
+            {
+              "distance": 10,
+              "next-hop": "2001:db8:1::3",
+              "prefix": "2001:db8:21::/64",
+              "profile": "vyos"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-static-ipv6-explicit-limits": {
+    "native_sha256": "8df72fda3c09ca2ca0b90fd50db2ccbf8bb3205d9b03a204b4090b71a2fa144f",
+    "statements": 2,
+    "syntax_sha256": "6c785fd4f638eed6582465e727a56fed0b9c1d38de3c88cae1b58abe6fea74e9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "distance": 1,
+              "next-hop": "2001:db8:1::1",
+              "prefix": "2001:db8:21::/64",
+              "profile": "vyos"
+            },
+            {
+              "distance": 255,
+              "next-hop": "2001:db8:1::3",
+              "prefix": "2001:db8:21::/64",
+              "profile": "vyos"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-static-ipv6-interface-lookup-default": {
+    "native_sha256": "93166bcb61ffb103c404703c555486c6223436790f56881081b7ea9d9fb4b99a",
+    "statements": 4,
+    "syntax_sha256": "abfe7ea370e6a5ef8cce8b5dfdf12ef660178795677d14d6e10c2f87cdd0b0ca",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::2/64"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "GREEN",
+                "table": 1001
+              },
+              "name": "GREEN"
+            }
+          ]
+        },
+        "routing": {
+          "vyos-interface-route": [
+            {
+              "distance": 91,
+              "interface": "eth0",
+              "next-hop-vrf": "default",
+              "prefix": "2001:db8:21::/64",
+              "table": "GREEN"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-static-ipv6-interface-only": {
+    "native_sha256": "d9445d8c8d4df4fddcc442a90a61e22dd4a90a0fc8c169615975129029a666fb",
+    "statements": 2,
+    "syntax_sha256": "857d2ddd725212fd1cb462d34653a6d47560d793f0ce0139e2cc928945cfe239",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::2/64"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "routing": {
+          "vyos-interface-route": [
+            {
+              "interface": "eth0",
+              "prefix": "2001:db8:21::/64",
+              "table": "default"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-static-ipv6-lookup-default": {
+    "native_sha256": "3350ad283984a2b71aea7a6794aa5a93516054333e4772f22bcb47e8242b7641",
+    "statements": 4,
+    "syntax_sha256": "078c614a69b1416224dd9f20f7c3c517a3f09df0012d2d3a3fd7ff097f08a1d3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::2/64"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "GREEN",
+                "table": 1001
+              },
+              "name": "GREEN"
+            }
+          ]
+        },
+        "routing": {
+          "vrf-static-route": [
+            {
+              "distance": 210,
+              "next-hop": "2001:db8:1::1",
+              "prefix": "2001:db8:21::/64",
+              "profile": "vyos",
+              "vrf": "GREEN",
+              "vyos-options": {
+                "next-hop-vrf": "default"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-static-ipv6-lookup-other-vrf": {
+    "native_sha256": "0b57c08efb81202ac3d412bc76e5adea90aacf8d241067af3f62801b3ba14dfb",
+    "statements": 4,
+    "syntax_sha256": "512a0e845d0cf509835e4fc9d90db05a5846df80fb34a7a317401d8f9ab169db",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "RED",
+                "table": 1002
+              },
+              "name": "RED"
+            },
+            {
+              "config": {
+                "name": "GREEN",
+                "table": 1001
+              },
+              "name": "GREEN"
+            }
+          ]
+        },
+        "routing": {
+          "vrf-static-route": [
+            {
+              "distance": 92,
+              "next-hop": "2001:db8:1::1",
+              "prefix": "2001:db8:21::/64",
+              "profile": "vyos",
+              "vrf": "GREEN",
+              "vyos-options": {
+                "next-hop-vrf": "RED"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-static-ipv6-multihop-implicit-timers": {
+    "native_sha256": "206b1f8f8d72dc8961d581ae07b1da7e2e2aa76cf8a2d9f3b999e774afcbc5a1",
+    "statements": 2,
+    "syntax_sha256": "afecfc95269bc60c939c1868cf81323ae042086cfaee214762aa9ce8b344afdd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::2/64"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "2001:db8:1::1",
+              "prefix": "2001:db8:21::/64",
+              "profile": "vyos",
+              "vyos-options": {
+                "bfd": {
+                  "multi-hop-source": "2001:db8:1::2"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-static-ipv6-multihop-profile": {
+    "native_sha256": "151703e441c8158f6513d3cc75505d21283c465ad05465834153a50eb8cd14e3",
+    "statements": 6,
+    "syntax_sha256": "5d67016eb9d969703b0210918009c2592862c90502c2a641460328a0eb9d5ddb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::2/64"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "routing": {
+          "bfd": {
+            "setting": [
+              {
+                "id": "profile-WAN",
+                "kind": "named-profile",
+                "multiplier": 5,
+                "name": "WAN",
+                "profile": "vyos",
+                "receive-interval-ms": 400,
+                "transmit-interval-ms": 300
+              }
+            ]
+          },
+          "static-route": [
+            {
+              "next-hop": "2001:db8:1::1",
+              "prefix": "2001:db8:21::/64",
+              "profile": "vyos",
+              "vyos-options": {
+                "bfd": {
+                  "multi-hop-source": "2001:db8:1::2",
+                  "profile-name": "WAN"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-static-ipv6-same-port-backup": {
+    "native_sha256": "4af79e4cfc54a2f7a7cd56f6b186a80e891ad3d171c7ce5cc34f90e7e869282a",
+    "statements": 5,
+    "syntax_sha256": "a18b03cf9094a057b4e3a6fa8d467d6f4340d624acf092b927f14281428c7206",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::2/64"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "distance": 10,
+              "next-hop": "2001:db8:1::1",
+              "prefix": "2001:db8:21::/64",
+              "profile": "vyos",
+              "vyos-options": {
+                "interface": "eth0"
+              }
+            },
+            {
+              "distance": 210,
+              "next-hop": "2001:db8:1::3",
+              "prefix": "2001:db8:21::/64",
+              "profile": "vyos",
+              "vyos-options": {
+                "interface": "eth0"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-static-ipv6-table-isolation": {
+    "native_sha256": "81dd78e847ebe96efd7c07db4cacbdcedc82ac5bd84d3e40571c1bfe43871995",
+    "statements": 4,
+    "syntax_sha256": "f68b8192116349a99af19287323504120a5e01cc5e0f68badb5d914e7865da2f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "GREEN",
+                "table": 1001
+              },
+              "name": "GREEN"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "distance": 90,
+              "next-hop": "blackhole",
+              "prefix": "2001:db8:21::/64",
+              "profile": "vyos"
+            }
+          ],
+          "vrf-static-route": [
+            {
+              "distance": 90,
+              "next-hop": "reject",
+              "prefix": "2001:db8:21::/64",
+              "profile": "vyos",
+              "vrf": "GREEN",
+              "vyos-options": {
+                "tag": 190
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-static-ipv6-tracked-vrf": {
+    "native_sha256": "00943d4320d5a6386a4a499e7967debea37cd1cc55c95bf12e8881f791e8384c",
+    "statements": 7,
+    "syntax_sha256": "4ac7a57d5af5e5d038d7bcee28e41de4f276ff905a0085a167417a5cbae7e5ba",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "GREEN",
+                "table": 1001
+              },
+              "name": "GREEN"
+            }
+          ]
+        },
+        "routing": {
+          "bfd": {
+            "setting": [
+              {
+                "id": "profile-WAN",
+                "kind": "named-profile",
+                "multiplier": 5,
+                "name": "WAN",
+                "profile": "vyos",
+                "receive-interval-ms": 400,
+                "transmit-interval-ms": 300
+              }
+            ]
+          },
+          "vrf-static-route": [
+            {
+              "distance": 12,
+              "next-hop": "2001:db8:1::1",
+              "prefix": "2001:db8:21::/64",
+              "profile": "vyos",
+              "vrf": "GREEN",
+              "vyos-options": {
+                "bfd": {
+                  "profile-name": "WAN"
+                }
+              }
+            },
+            {
+              "distance": 210,
+              "next-hop": "2001:db8:1::3",
+              "prefix": "2001:db8:21::/64",
+              "profile": "vyos",
+              "vrf": "GREEN"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-static-ipv6-two-ports": {
+    "native_sha256": "c8cc167572d700030abfe6b6fcaad82a497504e7a1cc568d28ad6e29ff102a51",
+    "statements": 4,
+    "syntax_sha256": "9ce4bcc03f1405286bae21496a0e6782c42eaefb41bb63c3b15bf7bebd913da2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::2/64"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            },
+            {
+              "config": {
+                "description": "BACKUP",
+                "name": "eth1"
+              },
+              "name": "eth1"
+            }
+          ]
+        },
+        "routing": {
+          "vyos-interface-route": [
+            {
+              "distance": 112,
+              "interface": "eth0",
+              "prefix": "2001:db8:21::/64",
+              "table": "default"
+            },
+            {
+              "distance": 212,
+              "interface": "eth1",
+              "prefix": "2001:db8:21::/64",
+              "table": "default"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-static-paths-dual-stack-readback": {
+    "native_sha256": "f4703887ec442acf7bac17c70cbd9eb00a451c3bbd4c9ad9fe0e69211c24e02b",
+    "statements": 31,
+    "syntax_sha256": "fe9312d653eb095d87ba28e465d76245fe229c45454f173bce95dc550349b20d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/29",
+                  "2001:db8:1::2/64"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "GREEN",
+                "table": 1001
+              },
+              "name": "GREEN"
+            }
+          ]
+        },
+        "routing": {
+          "bfd": {
+            "setting": [
+              {
+                "id": "profile-LAB-REMOTE",
+                "kind": "named-profile",
+                "multiplier": 5,
+                "name": "LAB-REMOTE",
+                "profile": "vyos",
+                "receive-interval-ms": 500,
+                "transmit-interval-ms": 500
+              }
+            ]
+          },
+          "static-route": [
+            {
+              "distance": 20,
+              "next-hop": "192.0.2.1",
+              "prefix": "198.18.0.0/24",
+              "profile": "vyos",
+              "vyos-options": {
+                "bfd": {},
+                "interface": "eth0"
+              }
+            },
+            {
+              "distance": 220,
+              "next-hop": "192.0.2.3",
+              "prefix": "198.18.0.0/24",
+              "profile": "vyos"
+            },
+            {
+              "distance": 250,
+              "next-hop": "blackhole",
+              "prefix": "198.18.1.0/24",
+              "profile": "vyos",
+              "vyos-options": {
+                "tag": 701
+              }
+            },
+            {
+              "next-hop": "reject",
+              "prefix": "198.18.2.0/24",
+              "profile": "vyos",
+              "vyos-options": {
+                "disabled": true,
+                "tag": 702
+              }
+            },
+            {
+              "distance": 42,
+              "next-hop": "192.0.2.4",
+              "prefix": "198.18.4.0/24",
+              "profile": "vyos",
+              "vyos-options": {
+                "disabled": true
+              }
+            },
+            {
+              "distance": 255,
+              "next-hop": "192.0.2.5",
+              "prefix": "198.18.5.0/24",
+              "profile": "vyos"
+            },
+            {
+              "next-hop": "2001:db8:1::1",
+              "prefix": "2001:db8:10::/64",
+              "profile": "vyos",
+              "vyos-options": {
+                "bfd": {
+                  "multi-hop-source": "2001:db8:1::2",
+                  "profile-name": "LAB-REMOTE"
+                }
+              }
+            },
+            {
+              "distance": 150,
+              "next-hop": "2001:db8:1::3",
+              "prefix": "2001:db8:10::/64",
+              "profile": "vyos"
+            },
+            {
+              "distance": 77,
+              "next-hop": "reject",
+              "prefix": "2001:db8:11::/64",
+              "profile": "vyos",
+              "vyos-options": {
+                "tag": 703
+              }
+            }
+          ],
+          "vrf-static-route": [
+            {
+              "distance": 51,
+              "next-hop": "reject",
+              "prefix": "198.18.1.0/24",
+              "profile": "vyos",
+              "vrf": "GREEN",
+              "vyos-options": {
+                "tag": 704
+              }
+            },
+            {
+              "distance": 201,
+              "next-hop": "blackhole",
+              "prefix": "2001:db8:11::/64",
+              "profile": "vyos",
+              "vrf": "GREEN",
+              "vyos-options": {
+                "tag": 705
+              }
+            },
+            {
+              "distance": 45,
+              "next-hop": "192.0.2.1",
+              "prefix": "198.18.4.0/24",
+              "profile": "vyos",
+              "vrf": "GREEN",
+              "vyos-options": {
+                "next-hop-vrf": "default"
+              }
+            }
+          ],
+          "vyos-interface-route": [
+            {
+              "distance": 98,
+              "interface": "eth0",
+              "prefix": "198.18.3.0/24",
+              "table": "default"
+            },
+            {
+              "disabled": true,
+              "distance": 99,
+              "interface": "eth0",
+              "prefix": "2001:db8:12::/64",
+              "table": "default"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-static-paths-dual-stack-request": {
+    "native_sha256": "ebf8ce624fa89ce2f04dbd239ba9af1d9b1433e8a3b39df43634ff29e036c754",
+    "statements": 31,
+    "syntax_sha256": "e79351fa01d13f302578e24d47fdab74d6c23e8b2f03da8ca92091f6a375c361",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/29",
+                  "2001:db8:1::2/64"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "GREEN",
+                "table": 1001
+              },
+              "name": "GREEN"
+            }
+          ]
+        },
+        "routing": {
+          "bfd": {
+            "setting": [
+              {
+                "id": "profile-LAB-REMOTE",
+                "kind": "named-profile",
+                "multiplier": 5,
+                "name": "LAB-REMOTE",
+                "profile": "vyos",
+                "receive-interval-ms": 500,
+                "transmit-interval-ms": 500
+              }
+            ]
+          },
+          "static-route": [
+            {
+              "distance": 20,
+              "next-hop": "192.0.2.1",
+              "prefix": "198.18.0.0/24",
+              "profile": "vyos",
+              "vyos-options": {
+                "bfd": {},
+                "interface": "eth0"
+              }
+            },
+            {
+              "distance": 220,
+              "next-hop": "192.0.2.3",
+              "prefix": "198.18.0.0/24",
+              "profile": "vyos"
+            },
+            {
+              "distance": 250,
+              "next-hop": "blackhole",
+              "prefix": "198.18.1.0/24",
+              "profile": "vyos",
+              "vyos-options": {
+                "tag": 701
+              }
+            },
+            {
+              "next-hop": "reject",
+              "prefix": "198.18.2.0/24",
+              "profile": "vyos",
+              "vyos-options": {
+                "disabled": true,
+                "tag": 702
+              }
+            },
+            {
+              "distance": 42,
+              "next-hop": "192.0.2.4",
+              "prefix": "198.18.4.0/24",
+              "profile": "vyos",
+              "vyos-options": {
+                "disabled": true
+              }
+            },
+            {
+              "distance": 255,
+              "next-hop": "192.0.2.5",
+              "prefix": "198.18.5.0/24",
+              "profile": "vyos"
+            },
+            {
+              "next-hop": "2001:db8:1::1",
+              "prefix": "2001:db8:10::/64",
+              "profile": "vyos",
+              "vyos-options": {
+                "bfd": {
+                  "multi-hop-source": "2001:db8:1::2",
+                  "profile-name": "LAB-REMOTE"
+                }
+              }
+            },
+            {
+              "distance": 150,
+              "next-hop": "2001:db8:1::3",
+              "prefix": "2001:db8:10::/64",
+              "profile": "vyos"
+            },
+            {
+              "distance": 77,
+              "next-hop": "reject",
+              "prefix": "2001:db8:11::/64",
+              "profile": "vyos",
+              "vyos-options": {
+                "tag": 703
+              }
+            }
+          ],
+          "vrf-static-route": [
+            {
+              "distance": 51,
+              "next-hop": "reject",
+              "prefix": "198.18.1.0/24",
+              "profile": "vyos",
+              "vrf": "GREEN",
+              "vyos-options": {
+                "tag": 704
+              }
+            },
+            {
+              "distance": 201,
+              "next-hop": "blackhole",
+              "prefix": "2001:db8:11::/64",
+              "profile": "vyos",
+              "vrf": "GREEN",
+              "vyos-options": {
+                "tag": 705
+              }
+            },
+            {
+              "distance": 45,
+              "next-hop": "192.0.2.1",
+              "prefix": "198.18.4.0/24",
+              "profile": "vyos",
+              "vrf": "GREEN",
+              "vyos-options": {
+                "next-hop-vrf": "default"
+              }
+            }
+          ],
+          "vyos-interface-route": [
+            {
+              "distance": 98,
+              "interface": "eth0",
+              "prefix": "198.18.3.0/24",
+              "table": "default"
+            },
+            {
+              "disabled": true,
+              "distance": 99,
+              "interface": "eth0",
+              "prefix": "2001:db8:12::/64",
+              "table": "default"
+            }
+          ]
         }
       }
     }

@@ -75,6 +75,8 @@ runner checks, including the VyOS detached signature.
 
 ## Confirmed local observations
 
+The [VyOS static BFD lab](vyos/bfd_static/README.md) records the configuration, FRR and kernel decisions, and Ethernet replies during withdrawal and recovery. The independent dual-stack guest checks scoped configuration readback. Both guests ran serially with one virtual CPU each.
+
 The [large-community experiments](../docs/bgp-large-communities.md) separate
 Catalyst policy readback, SONiC database and parser results, a VyOS value
 rejection followed by a successful commit, and cEOS configuration checks

@@ -13,7 +13,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr | [185](../fixtures/typed/iosxr.json) | [515](../fixtures/research/iosxr.json) | 440 | 52 | 140 |
 | eos | [213](../fixtures/typed/eos.json) | [505](../fixtures/research/eos.json) | 484 | 0 | 159 |
 | sonic | [135](../fixtures/typed/sonic.json) | [531](../fixtures/research/sonic.json) | 528 | 0 | 181 |
-| vyos | [249](../fixtures/typed/vyos.json) | [544](../fixtures/research/vyos.json) | 533 | 0 | 174 |
+| vyos | [249](../fixtures/typed/vyos.json) | [584](../fixtures/research/vyos.json) | 573 | 0 | 174 |
 
 ## ios
 
@@ -3734,3 +3734,43 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-rip-policy-transition-permit-24 | policy-controlled-static-redistribution | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/rip.html) |
 | vyos-rip-policy-transition-permit-25 | policy-controlled-static-redistribution | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/rip.html) |
 | vyos-rip-policy-transition-withdrawn | policy-controlled-static-redistribution | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/rip.html) |
+| vyos-bfd-static-ethernet-request | bfd | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/static.html) |
+| vyos-bfd-static-ethernet-readback | bfd | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/static.html) |
+| vyos-static-paths-dual-stack-request | static-route | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/static.html) |
+| vyos-static-paths-dual-stack-readback | static-route | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/static.html) |
+| vyos-static-ipv4-bare-bfd | static-route | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/static.html) |
+| vyos-static-ipv4-explicit-limits | static-route | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/static.html) |
+| vyos-static-ipv4-disabled-primary | static-route | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/static.html) |
+| vyos-static-ipv4-equal-distance | static-route | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/static.html) |
+| vyos-static-ipv4-same-port-backup | static-route | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/static.html) |
+| vyos-static-ipv4-dual-monitored | static-route | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/static.html) |
+| vyos-static-ipv4-multihop-profile | static-route | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/static.html) |
+| vyos-static-ipv4-multihop-implicit-timers | static-route | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/static.html) |
+| vyos-static-ipv4-discard-fallback | static-route | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/src/conf_mode/protocols_static.py) |
+| vyos-static-ipv4-disabled-silent-drop | static-route | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/src/conf_mode/protocols_static.py) |
+| vyos-static-ipv4-interface-only | static-route | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/static.html) |
+| vyos-static-ipv4-disabled-interface | static-route | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/src/conf_mode/protocols_static.py) |
+| vyos-static-ipv4-two-ports | static-route | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/static.html) |
+| vyos-static-ipv4-lookup-default | static-route | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/vrf/) |
+| vyos-static-ipv4-lookup-other-vrf | static-route | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/vrf/) |
+| vyos-static-ipv4-interface-lookup-default | static-route | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/vrf/) |
+| vyos-static-ipv4-table-isolation | static-route | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/src/conf_mode/protocols_static.py) |
+| vyos-static-ipv4-tracked-vrf | static-route | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/vrf/) |
+| vyos-static-ipv6-bare-bfd | static-route | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/static.html) |
+| vyos-static-ipv6-explicit-limits | static-route | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/static.html) |
+| vyos-static-ipv6-disabled-primary | static-route | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/static.html) |
+| vyos-static-ipv6-equal-distance | static-route | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/static.html) |
+| vyos-static-ipv6-same-port-backup | static-route | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/static.html) |
+| vyos-static-ipv6-dual-monitored | static-route | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/static.html) |
+| vyos-static-ipv6-multihop-profile | static-route | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/static.html) |
+| vyos-static-ipv6-multihop-implicit-timers | static-route | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/static.html) |
+| vyos-static-ipv6-discard-fallback | static-route | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/src/conf_mode/protocols_static.py) |
+| vyos-static-ipv6-disabled-silent-drop | static-route | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/src/conf_mode/protocols_static.py) |
+| vyos-static-ipv6-interface-only | static-route | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/static.html) |
+| vyos-static-ipv6-disabled-interface | static-route | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/src/conf_mode/protocols_static.py) |
+| vyos-static-ipv6-two-ports | static-route | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/static.html) |
+| vyos-static-ipv6-lookup-default | static-route | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/vrf/) |
+| vyos-static-ipv6-lookup-other-vrf | static-route | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/vrf/) |
+| vyos-static-ipv6-interface-lookup-default | static-route | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/vrf/) |
+| vyos-static-ipv6-table-isolation | static-route | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/src/conf_mode/protocols_static.py) |
+| vyos-static-ipv6-tracked-vrf | static-route | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/vrf/) |

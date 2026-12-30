@@ -11,7 +11,7 @@ session. A protocol binding supplies no implicit timer values.
 | EOS | Interface timers with `min-rx`, IPv4 static Ethernet peers and per-route `track bfd` | 50–60000 ms, multiplier 3–50 |
 | Autonomous IOS XE | OSPFv2 `bfd all-interfaces`, Ethernet timers and echo state, single-hop IPv4 static neighbors | One matching OSPF process in the default VRF. Interface profile range 50–999 ms and multiplier 3–50 |
 | IOS XR | Bundle IETF mode, per-family destinations, intervals, multipliers and fast detection | Explicit mode and address families. Use `parse_xr_session` for an example ending in `commit`. |
-| VyOS | Named profiles and peer sessions | 10–60000 ms, multiplier 2–255. Peer options include source, VRF, profile, echo, passive, shutdown and multihop. |
+| VyOS | Named profiles, peer sessions and static IPv4 or IPv6 route clients | 10–60000 ms, multiplier 2–255. Peer options include source, VRF, profile, echo, passive, shutdown and multihop. |
 
 On VyOS, multihop and IPv6 peers require explicit source addresses.
 Link-local IPv6 peers also require a source interface. The
@@ -316,3 +316,55 @@ when Up and the distance 200 backup when Down. Forwarding again matched
 the table. All these experiments used a shared gateway segment on one
 virtual switch. Two independent uplinks, ECMP, VRFs, multihop BFD,
 hardware offload and physical failure remain separate qualification work.
+
+## VyOS route clients and floating paths
+
+A route can activate BFD without a separate peer stanza. A named profile
+alone supplies timers. The [eight-command input](../lab/vyos/bfd_static/candidate.set)
+ties two primary next hops to one profile and gives just one destination
+a floating alternative. The [Ethernet experiment](../lab/vyos/bfd_static/README.md)
+verified loss and recovery on a signed VyOS rolling guest.
+
+For an IPv4 or IPv6 address path, `routing/static-route` keeps the prefix
+and next hop as keys. A tenant route also keys on its destination VRF in
+`vrf-static-route`. The lookup VRF lives in `vyos-options/next-hop-vrf`.
+This distinction matters when the route belongs to GREEN and the gateway
+is resolved in the default table. An exit port on an IP path remains
+separate from a `vyos-interface-route`, keyed by table, prefix and port.
+
+| Native suffix | Model value | Operator check |
+|---|---|---|
+| `bfd` | Empty presence container at `vyos-options/bfd` | Session and effective timers |
+| `bfd profile WAN` | `bfd/profile-name` | Named profile and its scope |
+| `bfd multi-hop source-address ADDRESS` | `bfd/multi-hop-source` | Local source, matching address family and peer path |
+| `distance N` | Per-path `distance` | Preferred path and fallback. A next-hop distance of 255 disables forwarding |
+| `disable` | Explicit `disabled` flag | Keep sibling settings for later activation |
+| `blackhole` or `reject` with `tag N` | Distinct discard action and 32-bit tag | Silent drop or ICMP response and any redistribution policy |
+
+Each option has its own complete `set` line. Rendering never invents
+a parent command, default timer or default distance. The generic IP path
+without options remains portable. Explicit VyOS path settings require a
+VyOS target. A keyed merge can change the backup distance without
+touching the primary. Replacing existing BFD settings requires a separate
+review. Omission does not remove a configured leaf.
+
+The [rolling guide](https://docs.vyos.io/en/rolling/configuration/protocols/static.html)
+documents the path types, distance semantics, BFD and tags. See also the
+[VRF guide](https://docs.vyos.io/en/rolling/configuration/vrf/), the pinned
+[IPv4](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/include/static/static-route.xml.i)
+and [IPv6](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/include/static/static-route6.xml.i)
+definitions, and the [commit checks](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/src/conf_mode/protocols_static.py#L70-L138).
+For each table and prefix the model rejects simultaneous active blackhole
+and reject paths. An active discard also conflicts with an active IP or
+interface path at the same distance. The comparison uses 1 for an omitted
+distance. Explicitly disabled paths are excluded.
+
+The [dual-stack input](../lab/vyos/staticpaths/candidate.set) and
+[scoped readback](../fixtures/captures/vyos/staticpaths/running-readback.set)
+cover 31 statements. This verifies that the guest retained an IPv6
+multihop source, a default-table lookup from GREEN, interface paths,
+disabled settings, and tagged discards. Verify the actual ingress and
+return paths, neighbor resolution, and isolation between tenants before
+using those settings. IPv6 BFD negotiation and forwarding were outside
+that run. DHCP-derived next hops and arbitrary numbered policy tables
+are outside this static path model.

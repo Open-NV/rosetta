@@ -6,7 +6,30 @@ import re
 
 from .model import ConfigError, ip
 
-_NAME = re.compile(r"[A-Za-z][A-Za-z0-9_-]{0,31}")
+_NAME = re.compile(r"[A-Za-z][A-Za-z0-9_-]{0,14}")
+_RESERVED = (
+    "bond",
+    "br",
+    "dum",
+    "eth",
+    "lan",
+    "eno",
+    "ens",
+    "enp",
+    "enx",
+    "gnv",
+    "ipoe",
+    "l2tp",
+    "vtun",
+    "ppp",
+    "peth",
+    "tun",
+    "vti",
+    "vxlan",
+    "wg",
+    "wlan",
+    "wwan",
+)
 # VyOS interface families supported here: Ethernet and its VLAN units, plus
 # the logical interfaces used by the current profile model.
 _INTERFACE = re.compile(
@@ -19,8 +42,13 @@ def _fail(message="Invalid or unsupported VyOS interface static route"):
     raise ConfigError(message)
 
 
-def _name(value, what):
-    if not isinstance(value, str) or not _NAME.fullmatch(value):
+def check_vrf_name(value, what):
+    if (
+        not isinstance(value, str)
+        or not _NAME.fullmatch(value)
+        or value == "lo"
+        or value.startswith(_RESERVED)
+    ):
         _fail(f"Invalid VyOS route {what}")
 
 
@@ -37,7 +65,7 @@ def check_interface(value):
 def _table(vrf):
     if vrf is None:
         return "default"
-    _name(vrf, "VRF name")
+    check_vrf_name(vrf, "VRF name")
     if vrf == "default":
         _fail("Explicit default VRF cannot be represented bijectively")
     return vrf
@@ -50,7 +78,7 @@ def _check_row(row):
         _fail()
     table = row["table"]
     if table != "default":
-        _name(table, "VRF name")
+        check_vrf_name(table, "VRF name")
     if not isinstance(row["prefix"], str):
         _fail()
     family = 6 if ":" in row["prefix"] else 4
@@ -63,7 +91,7 @@ def _check_row(row):
     if "distance" in row and (type(row["distance"]) is not int or not 1 <= row["distance"] <= 255):
         _fail("VyOS route distance is outside 1..255")
     if "next-hop-vrf" in row:
-        _name(row["next-hop-vrf"], "next-hop VRF name")
+        check_vrf_name(row["next-hop-vrf"], "next-hop VRF name")
 
 
 class Projection:
@@ -89,7 +117,7 @@ class Projection:
             case ["distance", raw] if re.fullmatch(r"[1-9][0-9]{0,2}", raw) and int(raw) <= 255:
                 leaf, value = "distance", int(raw)
             case ["vrf", name]:
-                _name(name, "next-hop VRF name")
+                check_vrf_name(name, "next-hop VRF name")
                 leaf, value = "next-hop-vrf", name
             case _:
                 _fail("Unsupported VyOS interface route option")

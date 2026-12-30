@@ -131,7 +131,7 @@ Example links open the first case in each group. Vector includes independent exp
 | IPv6 addressing | V | [local-readback 22](#source-22) · [local-readback 208](#source-208) · [local-readback 314](#source-314) · [local-readback 379](#source-379) · [local-readback 484](#source-484) · [local-readback 534](#source-534) · [local-readback 625](#source-625) · [local-readback 644](#source-644) · [local-readback 668](#source-668) · [local-software-forwarding 669](#source-669) · [local-readback 761](#source-761) · [local-readback 931](#source-931) | — | [Vector 2](../../fixtures/typed/vyos.json#L1420) | Link-local, global, /127, /128, EUI-64, SLAAC and DAD |
 | Neighbor discovery | V | [local-readback 625](#source-625) · [local-readback 626](#source-626) | [Path](../schema/search.md#match-vyos-neighbor-discovery) | [Strict 1](../../fixtures/research/vyos.json#L920) | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
 | PREF64 router advertisements | V | [documented 1042](#source-1042) · [local-incomplete 1045](#source-1045) · [local-readback 1046](#source-1046) · [local-control-plane 1047](#source-1047) | [Path](../schema/search.md#match-vyos-pref64-router-advertisements) | [Strict 5](../../fixtures/research/vyos.json#L3167) | RFC 8781 lengths, lifetime, same-link replacement or coexistence and client reception |
-| VRF and route leaking | V | [documented 220](#source-220) · [local-readback 625](#source-625) | [Path](../schema/search.md#match-vyos-vrf-and-route-leaking) | [Vector 2](../../fixtures/typed/vyos.json#L1462) · [Strict 1](../../fixtures/research/vyos.json#L31) | RD, import/export RTs, address families, shared services, default VRF |
+| VRF and route leaking | V | [documented 220](#source-220) · [local-readback 625](#source-625) · [local-readback 1327](#source-1327) | [Path](../schema/search.md#match-vyos-vrf-and-route-leaking) | [Vector 2](../../fixtures/typed/vyos.json#L1462) · [Strict 1](../../fixtures/research/vyos.json#L31) | RD, import/export RTs, address families, shared services, default VRF |
 | DHCP server | V | [local-readback 574](#source-574) · [local-readback 582](#source-582) · [local-control-plane 583](#source-583) | [Path](../schema/search.md#match-vyos-dhcp-server) | [Vector 1](../../fixtures/typed/vyos.json#L2063) · [Strict 6](../../fixtures/research/vyos.json#L80) | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
 | DHCP relay | V | [local-readback 928](#source-928) · [local-readback 931](#source-931) · [local-incomplete 937](#source-937) · [local-readback 938](#source-938) · [local-control-plane 939](#source-939) · [local-readback 940](#source-940) · [local-control-plane 941](#source-941) | [Path](../schema/search.md#match-vyos-dhcp-relay) | [Vector 1](../../fixtures/typed/vyos.json#L1853) · [Strict 11](../../fixtures/research/vyos.json#L143) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
 | DHCPv6 | V | [local-readback 931](#source-931) | [Path](../schema/search.md#match-vyos-dhcpv6) | [Strict 13](../../fixtures/research/vyos.json#L150) | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
@@ -150,10 +150,10 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Static routes | V | [local-readback 22](#source-22) · [documented 66](#source-66) · [local-readback 208](#source-208) · [local-readback 625](#source-625) · [local-readback 626](#source-626) · [local-control-plane 627](#source-627) · [local-readback 1255](#source-1255) · [local-readback 1264](#source-1264) | [Path](../schema/search.md#match-vyos-static-routes) | [Vector 8](../../fixtures/typed/vyos.json#L1500) · [Strict 1](../../fixtures/research/vyos.json#L38) | v4/v6, default, recursive, discard, distance, tag, name, numeric and BFD tracking, floating routes and VRF |
+| Static routes | V | [local-readback 22](#source-22) · [documented 66](#source-66) · [local-readback 208](#source-208) · [local-readback 625](#source-625) · [local-readback 626](#source-626) · [local-control-plane 627](#source-627) · [local-readback 1255](#source-1255) · [local-readback 1264](#source-1264) · [local-readback 1324](#source-1324) · [local-control-plane 1325](#source-1325) · [local-software-forwarding 1326](#source-1326) · [local-readback 1327](#source-1327) | [Path](../schema/search.md#match-vyos-static-routes) | [Vector 8](../../fixtures/typed/vyos.json#L1500) · [Strict 39](../../fixtures/research/vyos.json#L38) | v4/v6, default, recursive, discard, distance, tag, name, numeric and BFD tracking, floating routes and VRF |
 | Policy-based routing | V | [local-readback 534](#source-534) | [Path](../schema/search.md#match-vyos-policy-based-routing) | [Vector 6](../../fixtures/typed/vyos.json#L2261) · [Strict 6](../../fixtures/research/vyos.json#L1452) · [Inspect 1](../../fixtures/research/vyos.json#L192) | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | P | — | [Path](../schema/search.md#match-vyos-ecmp-and-hashing) | [Strict 1](../../fixtures/research/vyos.json#L808) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
-| BFD | V | [local-rejection 377](#source-377) · [local-readback 379](#source-379) | [Path](../schema/search.md#match-vyos-bfd) | [Strict 1](../../fixtures/research/vyos.json#L115) | Single/multihop, echo, timers, demand mode, bundle members, per-family destinations, profiles, protocol binding, tracked static route withdrawal and recovery |
+| BFD | V | [local-rejection 377](#source-377) · [local-readback 379](#source-379) · [local-readback 1324](#source-1324) · [local-control-plane 1325](#source-1325) · [local-software-forwarding 1326](#source-1326) · [local-readback 1327](#source-1327) | [Path](../schema/search.md#match-vyos-bfd) | [Strict 3](../../fixtures/research/vyos.json#L115) | Single/multihop, echo, timers, demand mode, bundle members, per-family destinations, profiles, protocol binding, tracked static route withdrawal and recovery |
 | RIP and RIPng | V | [local-readback 415](#source-415) · [local-readback 484](#source-484) · [local-incomplete 594](#source-594) · [local-readback 597](#source-597) · [local-control-plane 598](#source-598) · [local-readback 604](#source-604) · [local-control-plane 605](#source-605) · [local-readback 774](#source-774) · [local-control-plane 775](#source-775) · [local-incomplete 1254](#source-1254) · [local-readback 1255](#source-1255) · [local-mismatch 1256](#source-1256) · [local-readback 1264](#source-1264) · [local-control-plane 1265](#source-1265) | [Path](../schema/search.md#match-vyos-rip-and-ripng) | [Vector 2](../../fixtures/typed/vyos.json#L4302) · [Strict 2](../../fixtures/research/vyos.json#L479) | Versions, default origination, authentication, passive interfaces, partner prefix filters, directional route maps and policies by process and port, offsets, timers and, on managed IOS XE cEdge only, RIPng service VPNs and summaries |
 | EIGRP | - | — | — | — | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
 | OSPFv2 | V | [local-readback 208](#source-208) · [local-readback 615](#source-615) | [Path](../schema/search.md#match-vyos-ospfv2) | [Vector 6](../../fixtures/typed/vyos.json#L439) · [Strict 1](../../fixtures/research/vyos.json#L45) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
@@ -1510,3 +1510,27 @@ Three sequential commits retained 19, 19 and 18 selected commands. Reconstructed
 **local-control-plane** · [VyOS rolling 2026.12.24-0014 active static export](../../fixtures/captures/vyos/rip-export/trial-1/trial.json)
 
 Two permitted route selections had 13 of 13 updates each and no complementary reachable route while both static next hops were installed. All 16 responses after removal carried the /25 at metric 16. No forwarding test.
+
+### Source 1324
+
+**local-readback** · [VyOS rolling 2026.12.24-0014 static BFD settings](../../fixtures/captures/vyos/bfd-static/trial-1/provenance.json)
+
+The signed guest committed eight Ethernet, BFD and route statements. Two scoped reads agreed across expiry and recovery, including the single untracked alternate at distance 200.
+
+### Source 1325
+
+**local-control-plane** · [VyOS rolling 2026.12.24-0014 static BFD selection](../../fixtures/captures/vyos/bfd-static/trial-1/observations.json)
+
+Two samples per stable stage agreed on FRR peer state, selected distance and Linux routes. Two primaries appeared on negotiation, withdrew on silence and returned on recovery. Only the second prefix had a backup.
+
+### Source 1326
+
+**local-software-forwarding** · [VyOS rolling 2026.12.24-0014 static BFD forwarding](../../fixtures/captures/vyos/bfd-static/trial-1/observations.json)
+
+Interruption affected only peer BFD messages. In the withdrawn stage all 16 floating probes returned via the backup and no single-path probe exited. Both destinations returned all 16 via the primary after recovery.
+
+### Source 1327
+
+**local-readback** · [VyOS rolling 2026.12.24-0014 dual-stack static paths](../../fixtures/captures/vyos/staticpaths/provenance.json)
+
+The second isolated guest retained all 31 statements, including IPv6 multihop BFD, an explicit default-table lookup from GREEN, two interface-only paths, disabled settings and tagged discards. No peer or forwarding check ran in this phase.

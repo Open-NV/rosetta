@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 from ipaddress import ip_address, ip_network
 
 from .model import ConfigError, ip
-from .vyos_interface_route import check_interface
+from .vyos_interface_route import check_interface, check_vrf_name
 
 DISCARD = {"blackhole", "reject"}
 NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}")
@@ -92,6 +92,10 @@ class Projection:
 def validate(row):
     hop = row["next-hop"]
     discard = hop in DISCARD
+    if "vrf" in row:
+        check_vrf_name(row["vrf"], "destination VRF")
+        if row["vrf"] == "default":
+            raise ConfigError("Use global routing syntax for the default table")
     if (
         row.get("profile") != "vyos"
         or hop == "Null0"
@@ -102,7 +106,7 @@ def validate(row):
     if "distance" in row and (type(row["distance"]) is not int or not 1 <= row["distance"] <= 255):
         raise ConfigError("Invalid VyOS static distance")
     options = row.get("vyos-options", {})
-    if "vyos-options" in row and not options:
+    if not isinstance(options, dict) or ("vyos-options" in row and not options):
         raise ConfigError("Empty VyOS route options")
     if "disabled" in options and options["disabled"] is not True:
         raise ConfigError("VyOS disable is an explicit flag")
@@ -117,9 +121,11 @@ def validate(row):
         raise ConfigError("Invalid next-hop settings")
     if "interface" in options:
         check_interface(options["interface"])
-    if "next-hop-vrf" in options and not NAME.fullmatch(options["next-hop-vrf"]):
-        raise ConfigError("Invalid VyOS lookup VRF")
+    if "next-hop-vrf" in options:
+        check_vrf_name(options["next-hop-vrf"], "next-hop VRF")
     bfd = options.get("bfd", {})
+    if not isinstance(bfd, dict) or bfd.keys() - {"profile-name", "multi-hop-source"}:
+        raise ConfigError("Unexpected static BFD options")
     if "profile-name" in bfd and not NAME.fullmatch(bfd["profile-name"]):
         raise ConfigError("Invalid VyOS static BFD profile")
     family = ip_network(row["prefix"]).version
@@ -135,7 +141,45 @@ def validate(row):
                 raise ConfigError("Expected a canonical unicast address for static BFD")
 
 
+def validate_mix(routing, segments):
+    """Apply the pinned VyOS staticd conflict checks per active table and prefix."""
+    discards = {}
+    forwards = set()
+    for kind in ("static-route", "vrf-static-route", "vyos-interface-route"):
+        for row in routing.get(kind, []):
+            port = kind == "vyos-interface-route"
+            options = row if port else row.get("vyos-options", {})
+            if options.get("disabled"):
+                continue
+            table = row["table"] if port else row.get("vrf", "default")
+            key = (table, row["prefix"])
+            # Compare the effective distance, but never write a default to the model.
+            distance = row.get("distance", 1)
+            if row.get("next-hop") in DISCARD:
+                if key in discards:
+                    raise ConfigError("Blackhole and reject cannot both be active for one prefix")
+                discards[key] = distance
+            elif port or row.get("profile") in {None, "vyos"}:
+                forwards.add((key, distance))
+    for path in segments.get("srv6-static-route", []):
+        key = ("default", path["destination"])
+        # SRv6 settings and ordinary path options may address the same CLI node.
+        # Its distance or disable flag still belongs to that one path.
+        kind = "static-route" if path["via-kind"] == "next-hop" else "vyos-interface-route"
+        if not any(
+            r["prefix"] == path["destination"]
+            and r.get("table", "default") == "default"
+            and r[path["via-kind"]] == path["via"]
+            for r in routing.get(kind, [])
+        ):
+            forwards.add((key, 1))
+    if forwards.intersection(discards.items()):
+        raise ConfigError("VyOS discard and forwarding paths need different distances")
+
+
 def lines(row):
+    if row.get("profile") == "vyos" or "vyos-options" in row:
+        validate(row)
     table = f"vrf name {row['vrf']} " if "vrf" in row else ""
     kind = "route6" if ":" in row["prefix"] else "route"
     hop = row["next-hop"]
