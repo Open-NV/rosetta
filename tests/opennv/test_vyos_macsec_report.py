@@ -305,3 +305,23 @@ def test_role_probe_filters_the_private_console(tmp_path):
         "\n".join(lines + ["exit 0"]),
         "vpn-role",
     )
+
+
+def test_packet_monitor_console_discards_unrelated_output(tmp_path):
+    lines = [
+        "ready",
+        "live-a counts 3 2 6 0",
+        "live-b counts 3 2 4 0",
+        "file-a counts 3 2 6 0",
+        "file-b counts 3 2 4 0",
+        "cleaned",
+    ]
+    markers = ["MONITOR " + line for line in lines]
+    markers.insert(1, "MONITOR live-a PRIVATE-CANARY")
+    _fake_terminal(
+        tmp_path,
+        "\n".join(markers + ["ROSETTA_EXIT 0"]),
+        0,
+        "\n".join(lines + ["exit 0"]),
+        "packet-monitor",
+    )

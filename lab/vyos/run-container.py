@@ -51,6 +51,7 @@ def main() -> int:
         "relaydual",
         "bgpedge",
         "macsec",
+        "packet-monitor",
         "vpn-policy",
         "vpn-role",
         "macsec-policy",
@@ -201,6 +202,8 @@ def main() -> int:
     phase_args = [] if phase == "basic" else [phase]
     if phase == "ethernet-tunnels":
         guest_probe = "ethernet_tunnels"
+    if phase == "packet-monitor":
+        guest_probe = "packet_monitor"
     if phase in {"vpn-policy", "vpn-role"}:
         guest_probe = "vpn_policy"
     if phase == "macsec-policy":
