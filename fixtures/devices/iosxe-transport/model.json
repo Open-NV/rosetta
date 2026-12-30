@@ -1,0 +1,205 @@
+{
+  "opennv-rosetta:device": {
+    "interfaces": {
+      "interface": [
+        {
+          "config": {
+            "address": [
+              "198.51.100.102/32"
+            ],
+            "enabled": true,
+            "name": "Loopback102"
+          },
+          "name": "Loopback102"
+        },
+        {
+          "config": {
+            "address": [
+              "192.0.2.1/24"
+            ],
+            "enabled": true,
+            "name": "GigabitEthernet1"
+          },
+          "name": "GigabitEthernet1"
+        }
+      ]
+    },
+    "mpls": {
+      "cef-enabled": true,
+      "forwarding": true,
+      "interface": [
+        {
+          "mpls-forwarding": true,
+          "name": "GigabitEthernet1"
+        }
+      ],
+      "label-protocol": "ldp",
+      "profile": "iosxe",
+      "router-id": "Loopback102",
+      "router-id-force": true
+    },
+    "network-instances": {
+      "network-instance": [
+        {
+          "config": {
+            "address-family": [
+              "ipv4",
+              "ipv6"
+            ],
+            "name": "PARTNER",
+            "route-distinguisher": "64512:21",
+            "vpn-targets": {
+              "profile": "iosxe",
+              "target-set": [
+                {
+                  "direction": "export",
+                  "family": "ipv4",
+                  "value": [
+                    "64512:120"
+                  ]
+                },
+                {
+                  "direction": "import",
+                  "family": "ipv4",
+                  "value": [
+                    "64512:121"
+                  ]
+                },
+                {
+                  "direction": "export",
+                  "family": "ipv6",
+                  "value": [
+                    "64512:220"
+                  ]
+                },
+                {
+                  "direction": "import",
+                  "family": "ipv6",
+                  "value": [
+                    "64512:221"
+                  ]
+                }
+              ]
+            }
+          },
+          "name": "PARTNER"
+        }
+      ]
+    },
+    "routing": {
+      "bgp": {
+        "afi-safi": [
+          {
+            "iosxe-explicit-unicast": true,
+            "name": "vpnv4-unicast",
+            "peer": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "activate": true,
+                  "send-community": "extended"
+                }
+              }
+            ],
+            "profile": "iosxe"
+          },
+          {
+            "iosxe-explicit-unicast": true,
+            "name": "vpnv6-unicast",
+            "peer": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "activate": true,
+                  "send-community": "extended"
+                }
+              }
+            ],
+            "profile": "iosxe"
+          },
+          {
+            "name": "link-state-link-state",
+            "peer": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "activate": true
+                }
+              }
+            ],
+            "profile": "iosxe"
+          }
+        ],
+        "config": {
+          "local-as": 64512,
+          "router-id": "198.51.100.102"
+        },
+        "neighbor": [
+          {
+            "address": "192.0.2.2",
+            "config": {
+              "remote-as": 64512
+            }
+          }
+        ]
+      },
+      "bmp": {
+        "bmp-target": [
+          {
+            "activate": true,
+            "address": "192.0.2.50",
+            "failure-retry-delay": 40,
+            "flapping-delay": 120,
+            "initial-delay": 20,
+            "name": "1",
+            "port": 5000,
+            "stats-reporting-period": 30
+          }
+        ],
+        "monitored-peer": [
+          {
+            "address": "192.0.2.2",
+            "target": "1"
+          }
+        ],
+        "profile": "iosxe",
+        "refresh-delay": 30
+      },
+      "isis-process": [
+        {
+          "id": "LAB-CORE",
+          "iosxe-bgp-ls": {
+            "level": "level-1"
+          },
+          "level": "level-1",
+          "metric-style": "wide",
+          "net": [
+            "49.0001.0000.0000.0102.00"
+          ],
+          "profile": "iosxe"
+        }
+      ],
+      "ospfv2-process": [
+        {
+          "id": "120",
+          "iosxe-bgp-ls": {
+            "instance-id": 33,
+            "throttle": 6
+          },
+          "network-match": [
+            {
+              "area": 0,
+              "prefix": "198.51.100.102/32"
+            }
+          ],
+          "router-id": "198.51.100.102"
+        }
+      ]
+    },
+    "system": {
+      "config": {
+        "ipv6-unicast-routing": true
+      }
+    }
+  }
+}

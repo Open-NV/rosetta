@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 
 from .bgp import (
-    XR_VPN_FAMILIES,
+    VPN_FAMILIES,
     render_peer_families,
     session_lines,
     session_options,
@@ -150,10 +150,10 @@ def lines(row):
 def review(device, issues):
     """Surface missing declarations without inferring policy, labels or reachability."""
     bgp = device.get("routing", {}).get("bgp", {})
-    provider = {r["name"] for r in bgp.get("afi-safi", [])} & XR_VPN_FAMILIES
+    provider = {r["name"] for r in bgp.get("afi-safi", [])} & VPN_FAMILIES
     active = {
         af["name"] for peer in bgp.get("neighbor", []) for af in peer.get("neighbor-afi-safi", [])
-    } & XR_VPN_FAMILIES
+    } & VPN_FAMILIES
     if provider or active:
         issues.add("iosxr-vpn-provider-peering-and-label-review-required")
     if active - provider:

@@ -95,7 +95,7 @@ from . import (
 )
 from .bgp import (
     PEER_ACTIVATION,
-    XR_VPN_FAMILIES,
+    VPN_FAMILIES,
     network_line,
     process_lines,
     render_families,
@@ -558,7 +558,7 @@ def _cli(
         nested = {r["address"]: r for r in fabric.get("evpn-peer", [])} if os in evpn.NESTED else {}
         if os in evpn.NESTED:
             lines.extend(evpn.global_lines(os, fabric))
-        provider = any(f["name"] in XR_VPN_FAMILIES for f in bgp.get("afi-safi", []))
+        provider = xr and any(f["name"] in VPN_FAMILIES for f in bgp.get("afi-safi", []))
         if provider:
             lines.extend(render_families(os, bgp))
         lines.extend(vpn.bgp_lines(os, bgp))
@@ -1007,15 +1007,23 @@ def translate(platform, candidate):
         raise ConfigError("VyOS QinQ interface hierarchy requires the VyOS profile")
     bgp = device.get("routing", {}).get("bgp", {})
     if platform != "iosxr" and (
-        any(af["name"] in XR_VPN_FAMILIES for af in bgp.get("afi-safi", []))
+        any(
+            af["name"] in VPN_FAMILIES and af.get("profile") != "iosxe"
+            for af in bgp.get("afi-safi", [])
+        )
         or any(
-            af["name"] in XR_VPN_FAMILIES
+            af["name"] in VPN_FAMILIES
             for peer in bgp.get("neighbor", [])
             for af in peer.get("neighbor-afi-safi", [])
         )
         or any(row["profile"] == "iosxr" for row in bgp.get("vpn-instance", []))
     ):
         raise ConfigError("IOS XR provider and customer VPN settings require IOS XR")
+    if platform != "iosxe" and any(
+        af["name"] in VPN_FAMILIES and af.get("profile") == "iosxe"
+        for af in bgp.get("afi-safi", [])
+    ):
+        raise ConfigError("IOS XE provider VPN settings require autonomous IOS XE")
     if "eos-vpls" in bgp and platform != "eos":
         raise ConfigError("BGP VPLS address family requires an EOS target")
     if "iosxr-nsr-disabled" in bgp.get("config", {}) and platform != "iosxr":

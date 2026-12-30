@@ -172,6 +172,21 @@ class Projection:
             if command == "metric-style wide" and self.profile in {"ios", "iosxe"}:
                 _put(process, "metric-style", "wide")
                 return True
+            if self.profile == "iosxe" and (
+                export := re.fullmatch(
+                    r"distribute link-state(?: (level-1)| instance-id ([0-9]{1,10})| throttle ([0-9]{1,2}))?",
+                    command,
+                )
+            ):
+                settings = {}
+                if export[1]:
+                    settings["level"] = export[1]
+                elif export[2]:
+                    settings["instance-id"] = int(export[2])
+                elif export[3]:
+                    settings["throttle"] = int(export[3])
+                _put(process, "iosxe-bgp-ls", settings)
+                return True
             passive_logical = self.profile == "eos" and re.fullmatch(
                 r"passive (loopback|port-channel|vlan) ?([0-9]{1,5})",
                 command,
@@ -597,6 +612,17 @@ def settings(profile: str, processes: list[dict], *, xr_sr=()) -> list[str]:
             out.append(f"{indent}is-type {native_level}")
         if profile in {"ios", "iosxe"} and process.get("metric-style") == "wide":
             out.append(f"{indent}metric-style wide")
+        if "iosxe-bgp-ls" in process:
+            if profile != "iosxe":
+                raise ConfigError("IS-IS topology export requires autonomous IOS XE")
+            cfg = process["iosxe-bgp-ls"]
+            suffix = ""
+            if "level" in cfg:
+                suffix = " " + cfg["level"]
+            elif cfg:
+                key, value = next(iter(cfg.items()))
+                suffix = f" {key} {value}"
+            out.append(f"{indent}distribute link-state{suffix}")
         if profile == "eos":
             out.extend(eos_segment.isis_lines(process))
         if profile in {"nxos", "eos"} and process.get("overload-mode"):
@@ -738,6 +764,12 @@ def validate(processes: list[dict], *, nxos_feature: bool = False) -> None:
             profile != "vyos" or process["vyos-distribute-link-state"] is not True
         ):
             raise ConfigError("Expected a VyOS IS-IS distribution flag")
+        if "iosxe-bgp-ls" in process:
+            cfg = process["iosxe-bgp-ls"]
+            if profile != "iosxe" or len(cfg) > 1:
+                raise ConfigError("Expected one IOS XE IS-IS topology export selector at most")
+            if "level" in cfg and process.get("level") == "level-2-only":
+                raise ConfigError("Cannot export level 1 from a level 2 only IS-IS process")
         redistribution.validate(process, isis=True)
         eos_segment.validate_isis(process)
         if profile != processes[0]["profile"]:

@@ -1,0 +1,118 @@
+{
+  "platform": "iosxe",
+  "release": "17.18.5",
+  "image": "c8000v-universalk9_8G_serial.17.18.05.qcow2",
+  "image_sha512": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "source": "https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5",
+  "emulator": "QEMU x86_64 TCG, snapshot disk, isolated NICs",
+  "resources": {
+    "cpus": 1,
+    "container_memory_gib": 6,
+    "network": "none",
+    "host_mounts": false
+  },
+  "trial": 1,
+  "candidate": "lab/c8000v/transport.psv",
+  "started_utc": "2026-12-30T18:15:59Z",
+  "finished_utc": "2026-12-30T18:38:49Z",
+  "runner_revision": "d968756da683080c7c550b875d039dbf9a45ff5c",
+  "runner_sha256": {
+    "lab/c8000v/Dockerfile": "18c725dbf35511951f6ffb0da182a66866bedb23a02860e84bee7d4326e980c1",
+    "lab/c8000v/run.sh": "b4dc282e63803b0f691fcb3490fd8a02567e88fb0bc285b576d3856a7010b875",
+    "lab/c8000v/run-container.sh": "21ca8f89a0307251f3048403f3c911d7208e96cded77fb2e29866dfb2d229334",
+    "lab/c8000v/run-c8000v.exp": "a406523b95a43ecb48943a1d1eeb58ab8bd95c8598a7cd63e999166391a8ad20",
+    "lab/c8000v/run-c8000v-te.exp": "27b8fe8ba94e2405d3fdbac509cd9752f6da143a61fbb9687e4bc0c49f57c777",
+    "lab/c8000v/run-c8000v-eogre.exp": "db0b150bb067b627289a9920b441265f240ebf02f6e376ef1a2beee6ed15b36b",
+    "lab/c8000v/run-c8000v-handoff.exp": "a182ad16974a5085713a9adf684e89e1579cd9820d96c46fa1d696cddef9c15a",
+    "lab/c8000v/run-c8000v-routing.exp": "58b80eec48e17dbd406d9de1f86fe9c95e6d1f3321a643eea24baa036170b753",
+    "lab/c8000v/replay_routing.py": "4cfc2ff21cf12cba661863172768fc95451b63c7a78e82e0962f4b027a8d482a",
+    "lab/c8000v/transport.psv": "013b482b39f6fbc2b353a50dff794c74cb5135cadedd4cceb95057da0fb02f12"
+  },
+  "status": "projection-complete",
+  "exit_code": 0,
+  "selected_lines": {
+    "baseline": {
+      "attempt": 1,
+      "count_including_anchors_and_scope_marker": 4
+    },
+    "first": {
+      "attempt": 1,
+      "count_including_anchors_and_scope_marker": 25
+    },
+    "repeat": {
+      "attempt": 1,
+      "count_including_anchors_and_scope_marker": 27
+    }
+  },
+  "command_results": {
+    "confirmed": 20,
+    "counts": {
+      "input": 20,
+      "preexisting": 1,
+      "rejected": 13,
+      "skipped": 11,
+      "unobserved": 2,
+      "unstable": 2
+    },
+    "by_id": {
+      "loop": "input",
+      "loop-ip": "input",
+      "loop-on": "unobserved",
+      "ipv6": "input",
+      "cef": "rejected",
+      "mpls-core": "rejected",
+      "ldp-proto": "rejected",
+      "wan": "preexisting",
+      "wan-ip": "input",
+      "wan-on": "unobserved",
+      "wan-labels": "rejected",
+      "ldp-id": "rejected",
+      "vrf": "input",
+      "vrf-rd": "input",
+      "vrf-v4": "input",
+      "v4-export": "input",
+      "v4-import": "input",
+      "vrf-v6": "input",
+      "v6-export": "input",
+      "v6-import": "input",
+      "bgp": "input",
+      "bgp-id": "input",
+      "peer": "input",
+      "bmp-refresh": "rejected",
+      "bmp": "rejected",
+      "bmp-host": "skipped",
+      "bmp-stats": "skipped",
+      "bmp-start": "skipped",
+      "bmp-retry": "skipped",
+      "bmp-flap": "skipped",
+      "bmp-on": "skipped",
+      "monitor": "rejected",
+      "vpn4": "rejected",
+      "vpn4-peer": "skipped",
+      "vpn4-rt": "skipped",
+      "vpn6": "rejected",
+      "vpn6-peer": "skipped",
+      "vpn6-rt": "skipped",
+      "ls": "rejected",
+      "ls-peer": "skipped",
+      "ospf": "input",
+      "ospf-id": "input",
+      "ospf-loop": "input",
+      "ospf-export": "rejected",
+      "isis": "input",
+      "net": "input",
+      "isis-type": "unstable",
+      "isis-metric": "unstable",
+      "isis-export": "rejected"
+    }
+  },
+  "artifact_sha256": {
+    "projection.txt": "001b7ccd74b77fd23beb42abb22b5eacfa99b91749d596024e156c636212fb5e",
+    "selected.cfg": "749650eda5aa67f014ba5b3ecdf0308580423739cf0892dec7143dea61c7a77b"
+  },
+  "forwarding_tested": false,
+  "managed_tested": false,
+  "persistence_tested": false,
+  "peer_tested": false,
+  "scope": "Only new commands found in their expected sections on both reads count. The preexisting Ethernet header provides context. The selected file follows plan order with generated section delimiters. An absent line alone does not show a rejected command. No peers, monitoring collector, traffic, restart or managed workflow were tested."
+}

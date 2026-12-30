@@ -10884,6 +10884,98 @@
       }
     }
   },
+  "iosxe-isis-link-state-area": {
+    "native_sha256": "351d14af7dd036f58006e6c6dc5ceade6b379bd406436c63ada7566f1fec40df",
+    "statements": 5,
+    "syntax_sha256": "8fb372e0a4f66d25c61b2c1e99b1b311a8103f5d5d961381b767e618d7bfc2a3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "isis-process": [
+            {
+              "id": "LAB-CORE",
+              "iosxe-bgp-ls": {
+                "level": "level-1"
+              },
+              "level": "level-1",
+              "metric-style": "wide",
+              "net": [
+                "49.0001.0000.0000.0102.00"
+              ],
+              "profile": "iosxe"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-isis-link-state-default": {
+    "native_sha256": "62dcab36737f18a618daa02b737ea098c566b4e18ce17ee5020a3550fbbdd9d7",
+    "statements": 3,
+    "syntax_sha256": "44bef363c9b261f72b64fe394db8076022d738e0bbf6a1ca1e468c132a6f308e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "isis-process": [
+            {
+              "id": "LAB-CORE",
+              "iosxe-bgp-ls": {},
+              "net": [
+                "49.0001.0000.0000.0102.00"
+              ],
+              "profile": "iosxe"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-isis-link-state-delay": {
+    "native_sha256": "7ac3e2cd0307e530d7f87bde63867e6e524cb4e1d9a896122223df5193f36a1b",
+    "statements": 3,
+    "syntax_sha256": "fb4ad17071fdf356f9d683785daece3538878805150aa29b3cf0882209bc67a3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "isis-process": [
+            {
+              "id": "LAB-CORE",
+              "iosxe-bgp-ls": {
+                "throttle": 10
+              },
+              "net": [
+                "49.0001.0000.0000.0102.00"
+              ],
+              "profile": "iosxe"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-isis-link-state-instance": {
+    "native_sha256": "f9da76a2bdd98f7518649810342da235df654c99b3ddedc87ac54a07acc6af47",
+    "statements": 3,
+    "syntax_sha256": "d6999a7e72d38111ff6ffdff76c12418788bcad28cce0fc8ce39ca253774c891",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "isis-process": [
+            {
+              "id": "LAB-CORE",
+              "iosxe-bgp-ls": {
+                "instance-id": 34
+              },
+              "net": [
+                "49.0001.0000.0000.0102.00"
+              ],
+              "profile": "iosxe"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-l2-dai-boundary": {
     "native_sha256": "1cb45505ca86fe2ebb8b41eee230b136223b03a7eb3e4d26c2ea86ba5df2d3d0",
     "statements": 14,
@@ -21277,6 +21369,423 @@
       }
     }
   },
+  "iosxe-vpnv4-peer-activated": {
+    "native_sha256": "274e64e507b24af860526cd91e6a709ed4f4420b6b0df02d00dcc83d74ccf99b",
+    "statements": 5,
+    "syntax_sha256": "a83da170b321528fdffec4d20d6a3817d63ffc48bce488e5c0e93e5e616b1712",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "vpnv4-unicast",
+                "peer": [
+                  {
+                    "address": "192.0.2.2",
+                    "config": {
+                      "activate": true
+                    }
+                  }
+                ],
+                "profile": "iosxe"
+              }
+            ],
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64512
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-vpnv4-peer-explicit": {
+    "native_sha256": "a92c450c8003d6788518b85c072f4653207b605f5637f90ea32285d6d690c259",
+    "statements": 6,
+    "syntax_sha256": "917efb845aa1a51b8286cf6a1457972e263492e440ee8085af515ee66f9f0e37",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "iosxe-explicit-unicast": true,
+                "name": "vpnv4-unicast",
+                "peer": [
+                  {
+                    "address": "192.0.2.2",
+                    "config": {
+                      "activate": true,
+                      "send-community": "both"
+                    }
+                  }
+                ],
+                "profile": "iosxe"
+              }
+            ],
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64512
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-vpnv4-peer-extended": {
+    "native_sha256": "b468534b6935a4d6cd77b23edd9ddf151cadff2a76228457910afb2031e8d93e",
+    "statements": 6,
+    "syntax_sha256": "24f7a1971f3385540561074725ed96fa97f25a97752d7e9fea7ca129349e3d0b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "vpnv4-unicast",
+                "peer": [
+                  {
+                    "address": "192.0.2.2",
+                    "config": {
+                      "activate": true,
+                      "send-community": "extended"
+                    }
+                  }
+                ],
+                "profile": "iosxe"
+              }
+            ],
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64512
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-vpnv4-vpnv6-independent": {
+    "native_sha256": "48d758e691e119d67f45c7c6cae0c9b31fc612dff1132a1838b21f8478d5b76e",
+    "statements": 10,
+    "syntax_sha256": "c5796ce9da64956000460428799f5218fc31ce094fb794eb27d9dc90035cb7a2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "iosxe-explicit-unicast": true,
+                "name": "vpnv4-unicast",
+                "peer": [
+                  {
+                    "address": "192.0.2.2",
+                    "config": {
+                      "activate": true,
+                      "send-community": "extended"
+                    }
+                  }
+                ],
+                "profile": "iosxe"
+              },
+              {
+                "name": "vpnv6-unicast",
+                "peer": [
+                  {
+                    "address": "192.0.2.2",
+                    "config": {
+                      "activate": true,
+                      "send-community": "both"
+                    }
+                  }
+                ],
+                "profile": "iosxe"
+              }
+            ],
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64512
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-vpnv6-multiple-neighbors": {
+    "native_sha256": "edce95b526c88d3acb427c22d0c5d134cff10f3a3b40cd81e2e8d101b50251ff",
+    "statements": 9,
+    "syntax_sha256": "1402b09189228e4875e50061df24e887ddcb62e4dc1d84189454a520639cc759",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "vpnv6-unicast",
+                "peer": [
+                  {
+                    "address": "192.0.2.2",
+                    "config": {
+                      "activate": true,
+                      "send-community": "extended"
+                    }
+                  },
+                  {
+                    "address": "2001:db8:1::2",
+                    "config": {
+                      "activate": true,
+                      "send-community": "both"
+                    }
+                  }
+                ],
+                "profile": "iosxe"
+              }
+            ],
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64512
+                }
+              },
+              {
+                "address": "2001:db8:1::2",
+                "config": {
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-vpnv6-peer-activated": {
+    "native_sha256": "25b744a929b03b04b8ae558c81fb9add1c4aa38d592560cea35d84e910727e78",
+    "statements": 5,
+    "syntax_sha256": "979926e830b5cea402b5a32124228a468201fb8ba33c0270f8cc1fbd287c7276",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "vpnv6-unicast",
+                "peer": [
+                  {
+                    "address": "192.0.2.2",
+                    "config": {
+                      "activate": true
+                    }
+                  }
+                ],
+                "profile": "iosxe"
+              }
+            ],
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64512
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-vpnv6-peer-explicit": {
+    "native_sha256": "5da7a1d3747673ea47cb5d43c387137a580e0c224bd2fe3d151ad3c00f311f2f",
+    "statements": 6,
+    "syntax_sha256": "a1ee91823266a67fc5f541558b6c88e276acca8c9417e03fe1f7a83d2736f751",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "iosxe-explicit-unicast": true,
+                "name": "vpnv6-unicast",
+                "peer": [
+                  {
+                    "address": "192.0.2.2",
+                    "config": {
+                      "activate": true,
+                      "send-community": "both"
+                    }
+                  }
+                ],
+                "profile": "iosxe"
+              }
+            ],
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64512
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-vpnv6-peer-extended": {
+    "native_sha256": "14e0b126eedea3e25d1c09baeb09b9d6d1db9d4e81277bf06a55bbe072d5ba29",
+    "statements": 6,
+    "syntax_sha256": "d4a22d129a21f50b6f21aa412baeeb8b0c71282cd584b67ceb054c6578abd465",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "vpnv6-unicast",
+                "peer": [
+                  {
+                    "address": "192.0.2.2",
+                    "config": {
+                      "activate": true,
+                      "send-community": "extended"
+                    }
+                  }
+                ],
+                "profile": "iosxe"
+              }
+            ],
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64512
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-vpnv6-peer-implicit": {
+    "native_sha256": "1131b4ddb5f0dbdd03a02bba7657e5ad9784a73a54f0c3bcf0d3e741ca26036b",
+    "statements": 6,
+    "syntax_sha256": "3b466777785c2e425f4f836477ccfe2c08499df17b182ca4ea51f0849104c3e7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "vpnv6-unicast",
+                "peer": [
+                  {
+                    "address": "192.0.2.2",
+                    "config": {
+                      "activate": true,
+                      "send-community": "bare"
+                    }
+                  }
+                ],
+                "profile": "iosxe"
+              }
+            ],
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64512
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-vpnv6-peer-standard": {
+    "native_sha256": "034b208d872adfd52b0672241a759ae93cf2442d2bbb21de7a6d83bd176640ec",
+    "statements": 6,
+    "syntax_sha256": "8406215d99fdd01124f26f7042a1053def8b86a6ef99c17982feee5b0e8fef72",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "vpnv6-unicast",
+                "peer": [
+                  {
+                    "address": "192.0.2.2",
+                    "config": {
+                      "activate": true,
+                      "send-community": "standard"
+                    }
+                  }
+                ],
+                "profile": "iosxe"
+              }
+            ],
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64512
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "iosxe-vpws-port-mode-mpls": {
     "native_sha256": "8903506b70735e0fe632f452286c186ea74d4ac0e2a1b73a21420402f81f6e5b",
     "statements": 3,
@@ -21389,6 +21898,90 @@
                 "vrf": "LAB-RED"
               },
               "name": "GigabitEthernet0/0/0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-vrf-ipv4-unicast": {
+    "native_sha256": "1afc4f9ea3797c8d48bfd956c61d09ccc04bad1b92192a27d51233d685f7c8d3",
+    "statements": 6,
+    "syntax_sha256": "3439c201c91a74ec1c9bb7a115e2954d5a5089325cf939f4c7f343a629df5a81",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "PARTNER",
+                "route-distinguisher": "64512:21",
+                "vpn-targets": {
+                  "profile": "iosxe",
+                  "target-set": [
+                    {
+                      "direction": "export",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:42"
+                      ]
+                    },
+                    {
+                      "direction": "import",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:43"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "PARTNER"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-vrf-ipv6-unicast": {
+    "native_sha256": "a8ac3a6e357314b8f99be24d9f13c4b3c7b6217ed3dd30b2f3d6dffe09f9a0a7",
+    "statements": 6,
+    "syntax_sha256": "8515502fa736c09a503bd60b78425972b2017b7a03a0018b5704fb696858eeae",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv6"
+                ],
+                "name": "PARTNER",
+                "route-distinguisher": "64512:21",
+                "vpn-targets": {
+                  "profile": "iosxe",
+                  "target-set": [
+                    {
+                      "direction": "export",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:62"
+                      ]
+                    },
+                    {
+                      "direction": "import",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:63"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "PARTNER"
             }
           ]
         }

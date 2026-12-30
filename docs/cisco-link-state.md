@@ -16,6 +16,18 @@ router bgp 64512
  exit-address-family
 ```
 
+For [IS-IS topology export](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_segment-routing-bgp-ls.html), keep the setting in the IS-IS process. The model accepts the bare command, a level 1 selector, an instance ID from 32 through 4294967294 or a delay of 5 to 20 seconds. It rejects a level 1 export from a level 2 only process. Combined IS-IS selectors still need examples. OSPF keeps its own timer range and supports a combined instance and delay.
+
+```text
+router isis LAB-CORE
+ net 49.0001.0000.0000.0102.00
+ is-type level-1
+ metric-style wide
+ distribute link-state level-1
+```
+
+See the [standalone IOS XE experiment](iosxe-transport.md) for the device checks.
+
 ### IOS XR
 
 ```text

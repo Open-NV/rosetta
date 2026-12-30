@@ -154,6 +154,12 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
             acl.compare_ipv6_messages(
                 intent[ROOT].get("access-lists", {}).get("cli-acl", {}).values()
             )
+        if profile == "iosxe":
+            # The VPN family name already specifies unicast. Keep explicit
+            # spelling in the model and omit it only from device comparison.
+            families = intent[ROOT].get("routing", {}).get("bgp", {}).get("afi-safi", {})
+            for family in families.values():
+                family.pop("iosxe-explicit-unicast", None)
         if profile == "sonic":
             # A CONFIG_DB object has no member ordering contract. Compare the
             # validated canonical renderings, retaining array order and types.
@@ -337,8 +343,8 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         issues.add("isis-adjacency-and-transit-impact-review-required")
     if "flowspec" in device:
         issues.add("flowspec-validation-actions-and-capacity-review-required")
-    if profile == "ios" and "bmp" in device.get("routing", {}):
-        issues.add("ios-bmp-collector-session-and-export-review-required")
+    if profile in {"ios", "iosxe"} and "bmp" in device.get("routing", {}):
+        issues.add(f"{profile}-bmp-collector-session-and-export-review-required")
     if profile == "eos" and "bmp" in device.get("routing", {}):
         issues.add("eos-bmp-station-connectivity-and-export-review-required")
     if "xr-te" in device:
@@ -376,7 +382,11 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         routing = device.get("routing", {})
         bgp = routing.get("bgp", {})
         if (
-            any("iosxe-bgp-ls" in proc for proc in routing.get("ospfv2-process", []))
+            any(
+                "iosxe-bgp-ls" in proc
+                for kind in ("ospfv2-process", "isis-process")
+                for proc in routing.get(kind, [])
+            )
             or any(af["name"].startswith("link-state") for af in bgp.get("afi-safi", []))
             or any(
                 af["name"].startswith("link-state")
@@ -671,6 +681,18 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         from .xr_l3vpn import review as review_xr_vpn
 
         review_xr_vpn(device, issues)
+    if profile == "iosxe":
+        from .bgp import VPN_FAMILIES
+
+        for family in device.get("routing", {}).get("bgp", {}).get("afi-safi", []):
+            if family["name"] not in VPN_FAMILIES:
+                continue
+            issues.add("iosxe-vpn-provider-peering-and-label-review-required")
+            active = [p["config"] for p in family.get("peer", []) if p["config"].get("activate")]
+            if not active:
+                issues.add("iosxe-vpn-provider-active-peer-unconfirmed")
+            if any(cfg.get("send-community") not in {"both", "extended"} for cfg in active):
+                issues.add("iosxe-vpn-provider-route-target-export-unconfirmed")
     if (
         "vyos-vpn" in device
         or device.get("routing", {}).get("bgp", {}).get("vpn-instance")

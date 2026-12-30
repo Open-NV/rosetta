@@ -126,3 +126,75 @@ def test_link_state_only_accepts_explicitly_modeled_fields():
         validate(model)
     with pytest.raises(ConfigError):
         parse("iosxe", XE.replace("  neighbor 192.0.2.2 activate", "  network 2001:db8::/64"))
+
+
+IS_BASE = "router isis EDGE\n net 49.0001.0000.0000.0102.00\n"
+
+
+@pytest.mark.parametrize(
+    "tail,expected",
+    [
+        ("", {}),
+        (" level-1", {"level": "level-1"}),
+        (" instance-id 32", {"instance-id": 32}),
+        (" instance-id 4294967294", {"instance-id": 4294967294}),
+        (" throttle 5", {"throttle": 5}),
+        (" throttle 20", {"throttle": 20}),
+    ],
+)
+def test_isis_export_scope(tail, expected):
+    from opennv_rosetta import check_device
+
+    source = IS_BASE + " distribute link-state" + tail + "\n"
+    model = parse("iosxe", source + XE)
+    routing = model[ROOT]["routing"]
+    assert routing["isis-process"][0]["iosxe-bgp-ls"] == expected
+    assert routing["ospfv2-process"][0]["iosxe-bgp-ls"] == {"instance-id": 33, "throttle": 6}
+    assert parse("iosxe", translate("iosxe", model)) == model
+    assert (
+        "bgp-link-state-export-and-collector-review-required"
+        in check_device("iosxe", source).candidate.issues
+    )
+    with pytest.raises(ConfigError):
+        translate("ios", model)
+
+
+@pytest.mark.parametrize(
+    "tail",
+    [
+        "instance-id 31",
+        "instance-id 4294967295",
+        "throttle 4",
+        "throttle 21",
+        "instance-id 32 throttle 6",
+        "throttle 10\n distribute link-state",
+        "level-2",
+    ],
+)
+def test_isis_export_has_its_own_bounds(tail):
+    with pytest.raises(ConfigError):
+        parse("iosxe", IS_BASE + " distribute link-state " + tail + "\n")
+
+
+def test_isis_export_invalid_edits():
+    from opennv_rosetta import validate
+
+    model = parse("iosxe", IS_BASE + " distribute link-state level-1\n")
+    proc = model[ROOT]["routing"]["isis-process"][0]
+    proc["level"] = "level-2-only"
+    with pytest.raises(ConfigError):
+        validate(model)
+    del proc["level"]
+    proc["iosxe-bgp-ls"]["instance-id"] = 32
+    with pytest.raises(ConfigError):
+        validate(model)
+    proc["iosxe-bgp-ls"] = {}
+    proc["profile"] = "ios"
+    with pytest.raises(ConfigError):
+        validate(model)
+
+
+@pytest.mark.parametrize("platform", ["ios", "iosxe_sdwan", "iosxr", "nxos", "eos"])
+def test_isis_export_is_autonomous_xe_only(platform):
+    with pytest.raises(ConfigError):
+        parse(platform, IS_BASE + " distribute link-state\n")

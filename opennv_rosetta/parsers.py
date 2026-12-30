@@ -89,7 +89,7 @@ from . import (
 )
 from .bgp import (
     PEER_ACTIVATION,
-    XR_VPN_FAMILIES,
+    VPN_FAMILIES,
     family_header,
     network_prefix,
     parse_process_setting,
@@ -224,8 +224,23 @@ class Projection:
 
     def bgp_af(self, name, line):
         af = self.family(name)
-        if name == "link-state" or name in XR_VPN_FAMILIES:
+        if name == "link-state":
             return False
+        if name in VPN_FAMILIES:
+            if self.platform != "iosxe" or not (
+                m := re.fullmatch(
+                    r"neighbor (\S+) (activate|send-community(?: (both|extended|standard))?)",
+                    line,
+                )
+            ):
+                return False
+            addr = ip(m[1])
+            peer = af.setdefault("peer", {}).setdefault(addr, {"address": addr, "config": {}})
+            key = m[2].split()[0]
+            if key in peer["config"]:
+                raise ConfigError("Duplicate IOS XE provider VPN peer setting")
+            peer["config"][key] = True if key == "activate" else m[3] or "bare"
+            return True
         if name == "link-state-link-state":
             if not re.fullmatch(r"neighbor (\S+) activate", line):
                 return False
@@ -373,7 +388,7 @@ class Projection:
     def peer_family(self, profile, address, name, line=None):
         address = ip(address)
         key = (profile, address, name)
-        if name in XR_VPN_FAMILIES and line is None and key in self.peer_families:
+        if name in VPN_FAMILIES and line is None and key in self.peer_families:
             raise ConfigError("Duplicate IOS XR VPN peer activation")
         if name in {"link-state-link-state", "link-state"} and (
             key in self.peer_families or line is not None
@@ -410,7 +425,7 @@ class Projection:
             kind = "route-map-"
         if not match:
             return False
-        if name in XR_VPN_FAMILIES and kind + match[2] in row["config"]:
+        if name in VPN_FAMILIES and kind + match[2] in row["config"]:
             raise ConfigError("Duplicate IOS XR VPN policy direction")
         assign(row["config"], kind + match[2], match[1])
         return True
@@ -1090,11 +1105,12 @@ class Projection:
             if os == "ios" and (m := re.fullmatch(r"mdt default (\S+)", line)):
                 assign(cfg, "ios-mdt-default", ip(m[1], family=4))
                 return True
-            if os in {"iosxe", "iosxe_sdwan"}:
-                if line in {"address-family ipv4", "address-family ipv6"}:
-                    self.open_family = s.parents
-                    append(cfg, "address-family", line.split()[1])
-                    return True
+            if (os == "iosxe" and vpn.XE_VRF_FAMILY.fullmatch(line)) or (
+                os == "iosxe_sdwan" and line in {"address-family ipv4", "address-family ipv6"}
+            ):
+                self.open_family = s.parents
+                append(cfg, "address-family", line.split()[1])
+                return True
             return False
         if len(s.parents) == 1 and parent.startswith("interface "):
             header = parent[10:].removesuffix(" l2transport") if xr else parent[10:]
@@ -1437,10 +1453,12 @@ class Projection:
                     if af in {"link-state", "link-state-link-state"} and af in self.families:
                         raise ConfigError("Duplicate global BGP Link-State family")
                     self.open_family = s.parents
-                    if af in XR_VPN_FAMILIES and af in self.families:
-                        raise ConfigError("Duplicate IOS XR provider VPN family")
+                    if af in VPN_FAMILIES and af in self.families:
+                        raise ConfigError("Duplicate provider VPN family")
                     row = self.family(af)
-                    if af in {"link-state", "link-state-link-state"} or af in XR_VPN_FAMILIES:
+                    if af in VPN_FAMILIES and os == "iosxe" and line.endswith(" unicast"):
+                        row["iosxe-explicit-unicast"] = True
+                    if af in {"link-state", "link-state-link-state"} or af in VPN_FAMILIES:
                         row["profile"] = os
                     return True
                 if bgp_paths.process_cli(self.bgp, os, line):

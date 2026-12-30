@@ -4114,5 +4114,117 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-d2.html",
     "assumption": "Standalone IOS XE command reference only. The noninitial fragment rule is separate from the UDP destination range. Test fragment handling, logs and hardware limits on the target.",
     "native": "ipv6 access-list EDGE-PORTS\n deny udp any host 2001:db8::80 fragments log-input sequence 5\n deny udp any host 2001:db8::80 range 5000 5100 sequence 10\n deny ipv6 2001:db8:2::/64 any fragments sequence 20\n"
+  },
+  {
+    "id": "iosxe-isis-link-state-default",
+    "feature": "link-state",
+    "native": "router isis LAB-CORE\n net 49.0001.0000.0000.0102.00\n distribute link-state\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_segment-routing-bgp-ls.html",
+    "assumption": "Do not insert an instance number or queue timer when the source leaves both implicit. Collector operation remains unverified."
+  },
+  {
+    "id": "iosxe-isis-link-state-area",
+    "feature": "link-state",
+    "native": "router isis LAB-CORE\n net 49.0001.0000.0000.0102.00\n is-type level-1\n metric-style wide\n distribute link-state level-1\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_segment-routing-bgp-ls.html",
+    "assumption": "Keep the explicit level selector even when the process only runs level 1. Collector operation remains unverified."
+  },
+  {
+    "id": "iosxe-isis-link-state-instance",
+    "feature": "link-state",
+    "native": "router isis LAB-CORE\n net 49.0001.0000.0000.0102.00\n distribute link-state instance-id 34\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_segment-routing-bgp-ls.html",
+    "assumption": "Use a distinct topology instance and leave the timer implicit. Collector operation remains unverified."
+  },
+  {
+    "id": "iosxe-isis-link-state-delay",
+    "feature": "link-state",
+    "native": "router isis LAB-CORE\n net 49.0001.0000.0000.0102.00\n distribute link-state throttle 10\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_segment-routing-bgp-ls.html",
+    "assumption": "Treat the delay as seconds. Use the IS-IS range rather than the OSPF range. Collector operation remains unverified."
+  },
+  {
+    "id": "iosxe-vpnv4-peer-extended",
+    "feature": "l3vpn",
+    "native": "router bgp 64512\n neighbor 192.0.2.2 remote-as 64512\n address-family vpnv4\n  neighbor 192.0.2.2 activate\n  neighbor 192.0.2.2 send-community extended\n exit-address-family\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/xe-17/mp-l3-vpns-xe-17-book/mpls-virtual-private-networks.html",
+    "assumption": "Keep the extended community selector on the provider peer. No peer session or label exchange was measured."
+  },
+  {
+    "id": "iosxe-vpnv4-peer-explicit",
+    "feature": "l3vpn",
+    "native": "router bgp 64512\n neighbor 192.0.2.2 remote-as 64512\n address-family vpnv4 unicast\n  neighbor 192.0.2.2 activate\n  neighbor 192.0.2.2 send-community both\n exit-address-family\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/xe-17/mp-l3-vpns-xe-17-book/mpls-virtual-private-networks.html",
+    "assumption": "Retain the unicast keyword and the explicit both selector. No peer session or label exchange was measured."
+  },
+  {
+    "id": "iosxe-vpnv4-peer-activated",
+    "feature": "l3vpn",
+    "native": "router bgp 64512\n neighbor 192.0.2.2 remote-as 64512\n address-family vpnv4\n  neighbor 192.0.2.2 activate\n exit-address-family\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/xe-17/mp-l3-vpns-xe-17-book/mpls-virtual-private-networks.html",
+    "assumption": "Leave community export unspecified. Check effective route target policy on both sides. No peer session or label exchange was measured."
+  },
+  {
+    "id": "iosxe-vpnv6-peer-extended",
+    "feature": "l3vpn",
+    "native": "router bgp 64512\n neighbor 192.0.2.2 remote-as 64512\n address-family vpnv6\n  neighbor 192.0.2.2 activate\n  neighbor 192.0.2.2 send-community extended\n exit-address-family\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/xe-17/mp-l3-vpns-xe-17-book/ipv6-vpn-over-mpls.html",
+    "assumption": "Keep the extended community selector on the provider peer. No peer session or label exchange was measured."
+  },
+  {
+    "id": "iosxe-vpnv6-peer-explicit",
+    "feature": "l3vpn",
+    "native": "router bgp 64512\n neighbor 192.0.2.2 remote-as 64512\n address-family vpnv6 unicast\n  neighbor 192.0.2.2 activate\n  neighbor 192.0.2.2 send-community both\n exit-address-family\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/xe-17/mp-l3-vpns-xe-17-book/ipv6-vpn-over-mpls.html",
+    "assumption": "Retain the unicast keyword and the explicit both selector. No peer session or label exchange was measured."
+  },
+  {
+    "id": "iosxe-vpnv6-peer-activated",
+    "feature": "l3vpn",
+    "native": "router bgp 64512\n neighbor 192.0.2.2 remote-as 64512\n address-family vpnv6\n  neighbor 192.0.2.2 activate\n exit-address-family\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/xe-17/mp-l3-vpns-xe-17-book/ipv6-vpn-over-mpls.html",
+    "assumption": "Leave community export unspecified. Check effective route target policy on both sides. No peer session or label exchange was measured."
+  },
+  {
+    "id": "iosxe-vpnv6-peer-implicit",
+    "feature": "l3vpn",
+    "native": "router bgp 64512\n neighbor 192.0.2.2 remote-as 64512\n address-family vpnv6\n  neighbor 192.0.2.2 activate\n  neighbor 192.0.2.2 send-community\n exit-address-family\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/xe-17/mp-l3-vpns-xe-17-book/ipv6-vpn-over-mpls.html",
+    "assumption": "Keep the original selector. Do not assume that route targets reach this neighbor."
+  },
+  {
+    "id": "iosxe-vpnv6-peer-standard",
+    "feature": "l3vpn",
+    "native": "router bgp 64512\n neighbor 192.0.2.2 remote-as 64512\n address-family vpnv6\n  neighbor 192.0.2.2 activate\n  neighbor 192.0.2.2 send-community standard\n exit-address-family\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/xe-17/mp-l3-vpns-xe-17-book/ipv6-vpn-over-mpls.html",
+    "assumption": "Keep the original selector. Do not assume that route targets reach this neighbor."
+  },
+  {
+    "id": "iosxe-vpnv4-vpnv6-independent",
+    "feature": "l3vpn",
+    "native": "router bgp 64512\n neighbor 192.0.2.2 remote-as 64512\n address-family vpnv4 unicast\n  neighbor 192.0.2.2 activate\n  neighbor 192.0.2.2 send-community extended\n exit-address-family\n address-family vpnv6\n  neighbor 192.0.2.2 activate\n  neighbor 192.0.2.2 send-community both\n exit-address-family\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/xe-17/mp-l3-vpns-xe-17-book/ipv6-vpn-over-mpls.html",
+    "assumption": "An IPv4 peer can carry two VPN address families. The second family has its own export policy."
+  },
+  {
+    "id": "iosxe-vpnv6-multiple-neighbors",
+    "feature": "l3vpn",
+    "native": "router bgp 64512\n neighbor 192.0.2.2 remote-as 64512\n neighbor 2001:db8:1::2 remote-as 64513\n address-family vpnv6\n  neighbor 192.0.2.2 activate\n  neighbor 192.0.2.2 send-community extended\n  neighbor 2001:db8:1::2 activate\n  neighbor 2001:db8:1::2 send-community both\n exit-address-family\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/xe-17/mp-l3-vpns-xe-17-book/ipv6-vpn-over-mpls.html",
+    "assumption": "Keep IPv4 and IPv6 peer addresses separate within one family. Confirm each neighbor independently."
+  },
+  {
+    "id": "iosxe-vrf-ipv4-unicast",
+    "feature": "l3vpn",
+    "native": "vrf definition PARTNER\n rd 64512:21\n address-family ipv4 unicast\n  route-target export 64512:42\n  route-target import 64512:43\n exit-address-family\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-event-vpn-import-0.html",
+    "assumption": "Accept the optional unicast keyword and retain the import and export direction under this VRF family. Check forwarding separately."
+  },
+  {
+    "id": "iosxe-vrf-ipv6-unicast",
+    "feature": "l3vpn",
+    "native": "vrf definition PARTNER\n rd 64512:21\n address-family ipv6 unicast\n  route-target export 64512:62\n  route-target import 64512:63\n exit-address-family\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irs-ipv6-multi-process-support.pdf#page=3",
+    "assumption": "Accept the optional unicast keyword and retain the import and export direction under this VRF family. Check forwarding separately."
   }
 ]

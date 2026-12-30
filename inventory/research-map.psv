@@ -3954,3 +3954,19 @@ nxos-acl-ipv6-icmp6-neighbors|IPv6 ACLs
 nxos-acl-ipv6-fragment-range|IPv6 ACLs
 eos-acl-ipv6-icmp6-neighbors|IPv6 ACLs
 eos-acl-ipv6-icmp6-host|IPv6 ACLs
+iosxe-isis-link-state-default|Link state
+iosxe-isis-link-state-area|Link state
+iosxe-isis-link-state-instance|Link state
+iosxe-isis-link-state-delay|Link state
+iosxe-vpnv4-peer-extended|L3VPN
+iosxe-vpnv4-peer-explicit|L3VPN
+iosxe-vpnv4-peer-activated|L3VPN
+iosxe-vpnv6-peer-extended|L3VPN
+iosxe-vpnv6-peer-explicit|L3VPN
+iosxe-vpnv6-peer-activated|L3VPN
+iosxe-vpnv6-peer-implicit|L3VPN
+iosxe-vpnv6-peer-standard|L3VPN
+iosxe-vpnv4-vpnv6-independent|L3VPN
+iosxe-vpnv6-multiple-neighbors|L3VPN
+iosxe-vrf-ipv4-unicast|L3VPN
+iosxe-vrf-ipv6-unicast|L3VPN

@@ -66,6 +66,19 @@ input command and one optional readback spelling. Only the fourth field is
 sent as a setting. The [replay](replay_routing.py) checks the plan digest and
 observation order and withholds credit for incomplete or unstable results.
 
+## Routing over Ethernet
+
+The [routing experiment](../../docs/iosxe-transport.md) uses [a fixed plan](transport.psv). Start with the licensed image, no active network OS and a fresh external cache. Run from the repository root.
+
+```sh
+export ROSETTA_CACHE_DIR="$(mktemp -d)"
+bash lab/c8000v/run.sh build
+bash lab/c8000v/run.sh transport
+python3 -c 'from lab.c8000v.routing_report import summary; import sys; print(summary(sys.argv[1], transport=True))' "$ROSETTA_CACHE_DIR/captures/c8000v-transport.psv"
+```
+
+Each row records the command ID, prompt result, baseline, two readings and a fixed diagnostic category. The existing Ethernet header provides context only. The replay rejects mismatched parents and unexpected preexisting settings. Raw console output stays out of the capture.
+
 ## Ethernet handoff
 
 The [handoff guide](../../docs/iosxe-handoff.md) maps the [fixed candidate](handoff.psv) to the [combined parser input](../../fixtures/devices/iosxe-handoff/candidate.cfg). Run `bash lab/c8000v/run.sh build` after a runner change. With a local licensed disk, an empty external `ROSETTA_CACHE_DIR` and no other network OS active, run `bash lab/c8000v/run.sh handoff` from the repository root. This uses the same single guest and private NICs as the tunnel experiment. The runner checks the plan hash before QEMU starts.

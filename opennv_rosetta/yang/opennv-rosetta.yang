@@ -29,7 +29,10 @@ module opennv-rosetta {
        Model explicit SSH authentication timeouts on autonomous IOS XE.
        Allow separate VyOS IPsec pools with prefix or inclusive range allocation.
        Retain numeric ICMPv6 selectors, fragment selection and input
-       logging where the source CLI supports them.";
+       logging where the source CLI supports them.
+       Keep IS-IS topology export settings separate from OSPF on
+       autonomous IOS XE. Retain IOS XE provider VPN address families,
+       neighbor activation and community export.";
   }
   revision 2026-12-29 {
     description
@@ -9829,6 +9832,21 @@ module opennv-rosetta {
         description "Profile-bound native IS-IS subset; NET contents are validated by opennv_rosetta.isis.";
         leaf id { type identifier; }
         leaf profile { type cli-profile; mandatory true; }
+        container iosxe-bgp-ls {
+          presence "Export IS-IS topology to BGP-LS on autonomous IOS XE.";
+          must "../profile = 'iosxe'";
+          description
+            "An empty container retains the bare command. Only one optional
+             selector is supported for IS-IS on this profile.";
+          choice selector {
+            leaf level {
+              type enumeration { enum level-1; }
+              must "not(../../level = 'level-2-only')";
+            }
+            leaf instance-id { type uint32 { range "32..4294967294"; } }
+            leaf throttle { type uint8 { range "5..20"; } units seconds; }
+          }
+        }
         leaf vyos-distribute-link-state {
           type boolean;
           must "../profile = 'vyos' and . = 'true'";
@@ -10351,7 +10369,13 @@ module opennv-rosetta {
             leaf selection-policy { type identifier; must "../profile='iosxr'"; }
           }
           leaf name { type enumeration { enum ipv4-unicast; enum ipv6-unicast; enum link-state-link-state; enum link-state; enum vpnv4-unicast; enum vpnv6-unicast; } }
-          must "not(name='vpnv4-unicast' or name='vpnv6-unicast') or profile='iosxr'";
+          must "not(name='vpnv4-unicast' or name='vpnv6-unicast') or profile='iosxr' or profile='iosxe'";
+          leaf iosxe-explicit-unicast {
+            type boolean;
+            must ".='true' and ../profile='iosxe' and
+                  (../name='vpnv4-unicast' or ../name='vpnv6-unicast')";
+            description "Preserve the optional unicast keyword on an IOS XE VPN family.";
+          }
           leaf profile { type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; enum iosxr; enum nxos; enum vyos; } }
           leaf-list network { type prefix; ordered-by user; }
           list eos-network-policy {

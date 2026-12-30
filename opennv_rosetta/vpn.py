@@ -51,6 +51,9 @@ def add_stitching(config, family, direction, value):
     stitched.append({"family": family, "direction": direction, "value": [value]})
 
 
+XE_VRF_FAMILY = re.compile(r"address-family (ipv4|ipv6)(?: unicast)?")
+
+
 def consume_vrf(platform, config, parents, line):
     """Consume family-specific rows below an already declared VRF."""
     if (
@@ -89,8 +92,11 @@ def consume_vrf(platform, config, parents, line):
         return True
     if len(parents) < 2:
         return False
-    expression = r"address-family (ipv4|ipv6)" + ("" if platform == "iosxe" else " unicast")
-    af = re.fullmatch(expression, parents[1])
+    af = (
+        XE_VRF_FAMILY.fullmatch(parents[1])
+        if platform == "iosxe"
+        else re.fullmatch(r"address-family (ipv4|ipv6) unicast", parents[1])
+    )
     if not af:
         return False
     require(af[1] in config.get("address-family", []))

@@ -9,7 +9,7 @@ from .model import ConfigError, ip, text_value
 IOS = {"ios", "iosxe", "iosxe_sdwan"}
 PEER_ACTIVATION = IOS | {"eos"}
 VRF_AFI_PROFILES = {"ios", "iosxe", "iosxe_sdwan"}
-XR_VPN_FAMILIES = {"vpnv4-unicast", "vpnv6-unicast"}
+VPN_FAMILIES = {"vpnv4-unicast", "vpnv6-unicast"}
 
 
 def parse_process_setting(platform, command):
@@ -119,9 +119,11 @@ def validate_session(peer, local_as):
 
 
 def family_header(platform, command):
-    if platform == "iosxr" and (
-        match := re.fullmatch(r"address-family (vpnv[46]) unicast", command)
+    if platform in {"iosxr", "iosxe"} and (
+        match := re.fullmatch(r"address-family (vpnv[46])( unicast)?", command)
     ):
+        if platform == "iosxr" and not match[2]:
+            return None
         return match[1] + "-unicast"
     if platform == "nxos" and command == "address-family link-state":
         return "link-state"
@@ -170,10 +172,25 @@ def render_families(platform, bgp):
         origination = {row["prefix"]: row["route-map"] for row in af.get("eos-network-policy", [])}
         if origination and platform != "eos":
             raise ConfigError("Per-network policy requires EOS")
-        if name in XR_VPN_FAMILIES:
-            if platform != "iosxr" or af.get("profile") != "iosxr":
-                raise ConfigError("Provider VPN families require IOS XR")
-            lines.extend([" address-family " + name.replace("-", " "), " !"])
+        if name in VPN_FAMILIES:
+            if platform == "iosxr" and af.get("profile") == "iosxr":
+                lines.extend([" address-family " + name.replace("-", " "), " !"])
+                continue
+            if platform != "iosxe" or af.get("profile") != "iosxe":
+                raise ConfigError("Provider VPN family requires its original Cisco profile")
+            header = (
+                name.replace("-", " ") if af.get("iosxe-explicit-unicast") else name.split("-")[0]
+            )
+            lines.append(" address-family " + header)
+            for peer in af.get("peer", []):
+                prefix = f"  neighbor {peer['address']} "
+                cfg = peer["config"]
+                if cfg.get("activate"):
+                    lines.append(prefix + "activate")
+                if selector := cfg.get("send-community"):
+                    suffix = "" if selector == "bare" else " " + selector
+                    lines.append(prefix + "send-community" + suffix)
+            lines.append(" exit-address-family")
             continue
         if name == "link-state":
             if platform != "nxos" or af.get("profile") != "nxos":
@@ -326,7 +343,7 @@ def validate_bgp(bgp):
                 raise ConfigError("Duplicate BGP neighbor address family")
             families.add(key)
             cfg = row["config"]
-            if row["name"] in XR_VPN_FAMILIES and (
+            if row["name"] in VPN_FAMILIES and (
                 row["profile"] != "iosxr"
                 or set(cfg) - {"activate", "route-policy-in", "route-policy-out"}
             ):
@@ -369,9 +386,26 @@ def validate_bgp(bgp):
         if ip(prefix, "network", 4) != prefix:
             raise ConfigError("Implicit BGP networks must be canonical IPv4 prefixes")
     for family in bgp.get("afi-safi", []):
-        if family["name"] in XR_VPN_FAMILIES:
-            if family != {"name": family["name"], "profile": "iosxr"}:
-                raise ConfigError("IOS XR provider VPN family only supports activation")
+        if family["name"] in VPN_FAMILIES:
+            if family == {"name": family["name"], "profile": "iosxr"}:
+                continue
+            if family.get("profile") != "iosxe" or set(family) - {
+                "name",
+                "profile",
+                "iosxe-explicit-unicast",
+                "peer",
+            }:
+                raise ConfigError("Unexpected provider VPN family settings")
+            for peer in family.get("peer", []):
+                cfg = peer.get("config", {})
+                if (
+                    peer["address"] not in neighbors
+                    or (peer["address"], family["name"]) in nested_families
+                    or not cfg
+                    or set(cfg) - {"activate", "send-community"}
+                    or cfg.get("activate", True) is not True
+                ):
+                    raise ConfigError("Invalid IOS XE provider VPN peer settings")
             continue
         if family["name"] == "link-state":
             if family != {"name": "link-state", "profile": "nxos"}:

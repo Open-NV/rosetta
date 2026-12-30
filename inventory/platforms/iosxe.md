@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V](https://developer.cisco.com/docs/modeling-labs/cat-8000v/) for routing. Check Catalyst hardware for switching.
 
-Of 210 feature families, **170** have primary examples, **155** have strict offline cases and **73** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 210 feature families, **170** have primary examples, **155** have strict offline cases and **74** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -160,7 +160,7 @@ Example links open the first case in each group. Vector includes independent exp
 | OSPFv3 | V | [local-incomplete 762](#source-762) · [local-readback 764](#source-764) | [Path](../schema/search.md#match-iosxe-ospfv3) | [Vector 5](../../fixtures/typed/iosxe.json#L684) · [Strict 8](../../fixtures/research/iosxe.json#L710) | IPv4 and IPv6 families, instances, areas, link cost, network type, timers, priority, inheritance, passive, MTU, BFD and IPsec authentication |
 | OSPF areas | V | [local-readback 1169](#source-1169) · [local-mismatch 1170](#source-1170) · [local-readback 1208](#source-1208) · [local-mismatch 1209](#source-1209) | [Path](../schema/search.md#match-iosxe-ospf-areas) | [Strict 4](../../fixtures/research/iosxe.json#L1081) | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
 | OSPF convergence | V | [local-readback 1171](#source-1171) · [local-readback 1210](#source-1210) | — | [Vector 3](../../fixtures/typed/iosxe.json#L5981) · [Strict 1](../../fixtures/research/iosxe.json#L185) | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
-| IS-IS | V | [local-mismatch 1175](#source-1175) · [local-readback 1214](#source-1214) | [Path](../schema/search.md#match-iosxe-is-is) | [Strict 1](../../fixtures/research/iosxe.json#L717) | NET, levels, topology, circuit type, wide metrics, authentication and overload |
+| IS-IS | V | [local-mismatch 1175](#source-1175) · [local-readback 1214](#source-1214) · [local-mismatch 1383](#source-1383) | [Path](../schema/search.md#match-iosxe-is-is) | [Strict 1](../../fixtures/research/iosxe.json#L717) | NET, levels, topology, circuit type, wide metrics, authentication and overload |
 | IGP fast reroute | P | [local-incomplete 708](#source-708) · [local-rejection 710](#source-710) | [Path](../schema/search.md#match-iosxe-igp-fast-reroute) | [Strict 3](../../fixtures/research/iosxe.json#L724) | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
 | Redistribution | V | [caveat 990](#source-990) · [local-mismatch 1173](#source-1173) · [local-mismatch 1212](#source-1212) · [local-readback 1248](#source-1248) | [Path](../schema/search.md#match-iosxe-redistribution) | [Vector 4](../../fixtures/typed/iosxe.json#L3609) · [Strict 7](../../fixtures/research/iosxe.json#L731) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
 | Prefix sets | V | [local-readback 504](#source-504) · [local-readback 997](#source-997) · [local-readback 1271](#source-1271) | [Path](../schema/search.md#match-iosxe-prefix-sets) | [Vector 7](../../fixtures/typed/iosxe.json#L1142) · [Strict 4](../../fixtures/research/iosxe.json#L213) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
@@ -186,9 +186,9 @@ Example links open the first case in each group. Vector includes independent exp
 | Path selection | V | [local-readback 1248](#source-1248) | [Path](../schema/search.md#match-iosxe-path-selection) | [Strict 14](../../fixtures/research/iosxe.json#L1123) | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
 | Route reflection | V | [local-readback 1248](#source-1248) | [Path](../schema/search.md#match-iosxe-route-reflection) | [Strict 4](../../fixtures/research/iosxe.json#L745) | Client, cluster ID, advertise additional paths, route server and next hop |
 | RPKI | P | [local-incomplete 603](#source-603) · [local-incomplete 613](#source-613) · [local-mismatch 618](#source-618) · [local-readback 619](#source-619) | [Path](../schema/search.md#match-iosxe-rpki) | [Vector 1](../../fixtures/typed/iosxe.json#L3659) · [Strict 3](../../fixtures/research/iosxe.json#L752) | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
-| BGP monitoring | V | — | [Path](../schema/search.md#match-iosxe-bgp-monitoring) | [Strict 2](../../fixtures/research/iosxe.json#L1214) | BMP targets, pre/post policy, initial dump, VRF and timestamps |
+| BGP monitoring | V | [local-rejection 1381](#source-1381) | [Path](../schema/search.md#match-iosxe-bgp-monitoring) | [Strict 2](../../fixtures/research/iosxe.json#L1214) | BMP targets, pre/post policy, initial dump, VRF and timestamps |
 | FlowSpec | P | — | [Path](../schema/search.md#match-iosxe-flowspec) | [Strict 2](../../fixtures/research/iosxe.json#L759) | Match components, address families, validation, actions and TCAM distribution |
-| Link state | V | [local-rejection 1174](#source-1174) · [local-rejection 1213](#source-1213) | — | [Strict 6](../../fixtures/research/iosxe.json#L1144) | BGP-LS, topology export, traffic engineering attributes and policy |
+| Link state | V | [local-rejection 1174](#source-1174) · [local-rejection 1213](#source-1213) · [local-rejection 1382](#source-1382) | — | [Strict 10](../../fixtures/research/iosxe.json#L1144) | BGP-LS, topology export, traffic engineering attributes and policy |
 
 ## Multicast
 
@@ -204,12 +204,12 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| MPLS forwarding | P | [local-rejection 531](#source-531) | [Path](../schema/search.md#match-iosxe-mpls-forwarding) | [Strict 1](../../fixtures/research/iosxe.json#L801) | Label range, MTU, TTL, explicit/implicit null and forwarding state |
-| LDP | V | [local-rejection 524](#source-524) · [local-rejection 531](#source-531) | [Path](../schema/search.md#match-iosxe-ldp) | [Strict 1](../../fixtures/research/iosxe.json#L808) | Router ID, discovery, sessions, targeted peers, sync, label policy and timers |
+| MPLS forwarding | P | [local-rejection 531](#source-531) · [local-rejection 1379](#source-1379) | [Path](../schema/search.md#match-iosxe-mpls-forwarding) | [Strict 1](../../fixtures/research/iosxe.json#L801) | Label range, MTU, TTL, explicit/implicit null and forwarding state |
+| LDP | V | [local-rejection 524](#source-524) · [local-rejection 531](#source-531) · [local-rejection 1380](#source-1380) | [Path](../schema/search.md#match-iosxe-ldp) | [Strict 1](../../fixtures/research/iosxe.json#L808) | Router ID, discovery, sessions, targeted peers, sync, label policy and timers |
 | RSVP-TE | P | [local-incomplete 708](#source-708) · [local-readback 709](#source-709) · [local-rejection 710](#source-710) | [Path](../schema/search.md#match-iosxe-rsvp-te) | [Strict 5](../../fixtures/research/iosxe.json#L815) | Affinity, FRR, tunnel paths, bandwidth, preemption, admission and priorities |
 | L2VPN | P | — | [Path](../schema/search.md#match-iosxe-l2vpn) | [Strict 3](../../fixtures/research/iosxe.json#L822) | xconnect, pseudowire class, control word, redundancy and VPWS |
 | VPLS | P | — | — | [Strict 2](../../fixtures/research/iosxe.json#L1914) · [Inspect 1](../../fixtures/research/iosxe.json#L829) | VFI, autodiscovery, split horizon, mesh and bridge-domain signaling |
-| L3VPN | V | — | [Path](../schema/search.md#match-iosxe-l3vpn) | [Vector 4](../../fixtures/typed/iosxe.json#L3709) · [Strict 6](../../fixtures/research/iosxe.json#L1648) · [Inspect 1](../../fixtures/research/iosxe.json#L836) | VRF label policy, RD/RT, MP-BGP, CE routing and VPN import/export |
+| L3VPN | V | [local-readback 1377](#source-1377) · [local-rejection 1378](#source-1378) | [Path](../schema/search.md#match-iosxe-l3vpn) | [Vector 4](../../fixtures/typed/iosxe.json#L3709) · [Strict 18](../../fixtures/research/iosxe.json#L1648) · [Inspect 1](../../fixtures/research/iosxe.json#L836) | VRF label policy, RD/RT, MP-BGP, CE routing and VPN import/export |
 | SR-MPLS | P | [local-incomplete 708](#source-708) · [local-rejection 710](#source-710) | [Path](../schema/search.md#match-iosxe-sr-mpls) | [Strict 4](../../fixtures/research/iosxe.json#L1970) · [Inspect 1](../../fixtures/research/iosxe.json#L843) | SRGB, local block, prefix/adjacency SID, IGP, mapping and MSD |
 | SRv6 | P | [documented 864](#source-864) | [Path](../schema/search.md#match-iosxe-srv6) | [Vector 3](../../fixtures/typed/iosxe.json#L4454) · [Strict 1](../../fixtures/research/iosxe.json#L2677) · [Inspect 1](../../fixtures/research/iosxe.json#L857) | Locator, micro-SID, endpoint behaviors, encapsulation, VPN service and MTU |
 | SR policy and PCEP | P | [local-incomplete 708](#source-708) · [local-rejection 710](#source-710) | [Path](../schema/search.md#match-iosxe-sr-policy-and-pcep) | [Strict 3](../../fixtures/research/iosxe.json#L850) | Color, binding SID, preference, segment lists, dynamic path and failover |
@@ -1582,3 +1582,45 @@ One unbound IPv6 UDP deny using fragments together with log-input was rejected. 
 **local-mismatch** · [Catalyst 8000V 17.18.05 IPv6 filters trial 2](../../fixtures/captures/iosxe/c8000v-acl6/trial-2/provenance.json)
 
 The first LAB6 filtered read was empty. Only five EDGE-MSG entries were selected in the full read and ten in the filtered read. Neither included the accepted numeric type 2 without a code after the named rule. No missing statements inferred.
+
+### Source 1377
+
+**local-readback** · [Catalyst 8000V 17.18.05 transport trial 1](../../fixtures/captures/iosxe/c8000v-transport/trial-1/provenance.json)
+
+Both reads retained the PARTNER VRF, RD 64512:21 and separate import and export targets under IPv4 and IPv6. The provider BGP headers were rejected. No route exchange or forwarding.
+
+### Source 1378
+
+**local-rejection** · [Catalyst 8000V 17.18.05 transport trial 1](../../fixtures/captures/iosxe/c8000v-transport/trial-1/provenance.json)
+
+Both address-family vpnv4 unicast and address-family vpnv6 unicast were rejected with invalid input. Four child commands were skipped. This does not rule out other spellings, packages or releases.
+
+### Source 1379
+
+**local-rejection** · [Catalyst 8000V 17.18.05 transport trial 1](../../fixtures/captures/iosxe/c8000v-transport/trial-1/provenance.json)
+
+The CLI marked ip cef incomplete, and rejected global and port mpls ip. The Ethernet address was present twice. No labeled packets were sent.
+
+### Source 1380
+
+**local-rejection** · [Catalyst 8000V 17.18.05 transport trial 1](../../fixtures/captures/iosxe/c8000v-transport/trial-1/provenance.json)
+
+The guest rejected mpls label protocol ldp and mpls ldp router-id Loopback102 force. Both reads included the loopback address. No peer was connected.
+
+### Source 1381
+
+**local-rejection** · [Catalyst 8000V 17.18.05 transport trial 1](../../fixtures/captures/iosxe/c8000v-transport/trial-1/provenance.json)
+
+The router rejected bmp initial-refresh, bmp server 1 and neighbor bmp-activate in the BGP process. Six subordinate commands were skipped. No collector was attached.
+
+### Source 1382
+
+**local-rejection** · [Catalyst 8000V 17.18.05 transport trial 1](../../fixtures/captures/iosxe/c8000v-transport/trial-1/provenance.json)
+
+BGP address-family link-state link-state, OSPF distribute link-state instance-id 33 throttle 6 and IS-IS distribute link-state level-1 were rejected here. The neighbor activation was skipped.
+
+### Source 1383
+
+**local-mismatch** · [Catalyst 8000V 17.18.05 transport trial 1](../../fixtures/captures/iosxe/c8000v-transport/trial-1/provenance.json)
+
+The process and NET appeared twice. The first read omitted is-type level-1 and metric-style wide. Both appeared on the second read only, so neither was credited.
