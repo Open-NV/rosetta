@@ -10,6 +10,15 @@ Containerlab documents launching cEOS with `/sbin/init` and the following enviro
 
 The cEOS guide says releases from 4.32.0F determine cgroup v1 versus v2 automatically, so 4.35.8M is within that documented range. The initial systemd and agent startup hit child-process permission errors. The isolated runner then added `SYS_NICE` and `SYS_RESOURCE`, after which the CLI became available. Docker Desktop or another runtime may still restrict nested systemd and cgroup operations. If init cannot initialize within this boundary, the runner stops and preserves private diagnostics. No host cgroup namespace, host socket or privileged retry is used.
 
+## Ethernet limits and packet sizes
+
+Start with the [saved results and offline checks](../../docs/eos-ethernet-limits.md). A live repeat requires the licensed image described above, a new private cache for each run and no other active network guest.
+
+1. Run `bash lab/eos/run.sh campaign-ethernet-limits` to check [16 fixed inputs](campaign/ethernet-limits-v1.json). The first trial exited with a mismatch because the device did not retain the single-value debounce spelling. Inspect the saved report before retrying.
+2. After the first guest has stopped, run `bash lab/eos/run.sh mtu-path`. The [probe](mtu/probe.py) checks running configuration and operational IP MTU at four stages. The [worker](mtu/worker.py) checks the two private Ethernet pairs, learns their gateway MACs and sends only fixed synthetic packets. The Linux veth pairs start at 9600 so a 1500-byte host limit does not mask the test. Only selected settings and counters are saved in `captures/mtu-path/observations.json` in the private cache.
+
+A completed packet run means the measurements finished. Review the results against the expected forwarding and ICMP counts before accepting a new observation.
+
 ## Synthetic CLI readback
 
 The baseline runner starts an interactive `Cli -p 15` session through a PTY and checks the prompt after each command. The verified candidate applies a synthetic hostname, loopback address, and NTP server from the documentation range. It reads back `show running-config`. The assertion checks actual output after removing command echo. Readback retains EOS line order and hierarchy indentation. Candidate input and matched running-config lines are stored separately. The candidate includes `no shutdown`, which EOS omitted from running-config output. A separate capture records the actual rejection of `router bgp 64512` on this cEOS 4.35.8M guest as unavailable on the hardware platform. Only relevant synthetic lines are captured. With Docker's `none` network, external peer services remain unreachable. The checks cover CLI acceptance and configuration readback. A separate peer mode checks one protocol session. The configuration is not saved and disappears when the container is removed.

@@ -11,6 +11,7 @@ from . import (
     catalyst_access,
     cisco_licensing,
     control_plane_rates,
+    ethernet,
     ios_instant_access,
     iox,
     managed_policy,
@@ -156,6 +157,13 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
             acl.compare_ipv6_messages(
                 intent[ROOT].get("access-lists", {}).get("cli-acl", {}).values()
             )
+        if profile == "eos":
+            # cEOS reports a single link delay as equal up/down values.
+            # Preserve the exact source spelling for native rendering.
+            for row in intent[ROOT].get("interfaces", {}).get("interface", {}).values():
+                timer = row["config"].get("ethernet", {}).get("link-debounce")
+                if timer:
+                    timer.setdefault("down", timer["up"])
         if profile == "iosxe":
             # The VPN family name already specifies unicast. Keep explicit
             # spelling in the model and omit it only from device comparison.
@@ -1266,6 +1274,8 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         )
         if any(not name.isascii() or not name.isalnum() for name in objects):
             issues.add("eos-track-name-punctuation-rejected-on-ceos")
+    if profile == "eos":
+        issues.update(ethernet.eos_review(system, device.get("interfaces", {}).get("interface", [])))
     if (
         "ethernet" in system
         or "eos-track" in system

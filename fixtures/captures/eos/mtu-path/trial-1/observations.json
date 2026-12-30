@@ -1,0 +1,407 @@
+{
+  "worker_sha256": "c3bbfed03ba0cc2d36b82add70d723a9b2ca731f6e98b1052be9a95b044be2d3",
+  "stages": [
+    {
+      "phase": "initial",
+      "accepted": [
+        "ip routing",
+        "interface Ethernet1",
+        "link-debounce time 10000",
+        "exit",
+        "interface Ethernet2",
+        "no switchport",
+        "mtu 9216",
+        "ip address 192.0.2.2/24",
+        "no shutdown",
+        "exit",
+        "interface Ethernet3",
+        "no switchport",
+        "mtu 9216",
+        "ip address 203.0.113.1/24",
+        "no shutdown",
+        "exit"
+      ],
+      "readback": [
+        "interface Ethernet1",
+        " link-debounce time 10000 10000",
+        "interface Ethernet2",
+        " mtu 9216",
+        " no switchport",
+        " ip address 192.0.2.2/24",
+        "interface Ethernet3",
+        " mtu 9216",
+        " no switchport",
+        " ip address 203.0.113.1/24",
+        "ip routing"
+      ],
+      "operational_mtu": [
+        9214,
+        9214
+      ],
+      "traffic": {
+        "status": "measured",
+        "errors": [],
+        "sizes": [
+          {
+            "bytes": 128,
+            "sent": 3,
+            "forwarded": 3,
+            "mtu_feedback": []
+          },
+          {
+            "bytes": 1492,
+            "sent": 3,
+            "forwarded": 3,
+            "mtu_feedback": []
+          },
+          {
+            "bytes": 1493,
+            "sent": 3,
+            "forwarded": 3,
+            "mtu_feedback": []
+          },
+          {
+            "bytes": 1500,
+            "sent": 3,
+            "forwarded": 3,
+            "mtu_feedback": []
+          },
+          {
+            "bytes": 1501,
+            "sent": 3,
+            "forwarded": 3,
+            "mtu_feedback": []
+          },
+          {
+            "bytes": 9000,
+            "sent": 3,
+            "forwarded": 3,
+            "mtu_feedback": []
+          },
+          {
+            "bytes": 9001,
+            "sent": 3,
+            "forwarded": 3,
+            "mtu_feedback": []
+          },
+          {
+            "bytes": 9214,
+            "sent": 3,
+            "forwarded": 3,
+            "mtu_feedback": []
+          },
+          {
+            "bytes": 9216,
+            "sent": 3,
+            "forwarded": 0,
+            "mtu_feedback": [
+              9214,
+              9214,
+              9214
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "phase": "reduced",
+      "accepted": [
+        "interface Ethernet3",
+        "mtu 1492",
+        "exit"
+      ],
+      "readback": [
+        "interface Ethernet1",
+        " link-debounce time 10000 10000",
+        "interface Ethernet2",
+        " mtu 9216",
+        " no switchport",
+        " ip address 192.0.2.2/24",
+        "interface Ethernet3",
+        " mtu 1492",
+        " no switchport",
+        " ip address 203.0.113.1/24",
+        "ip routing"
+      ],
+      "operational_mtu": [
+        9214,
+        1492
+      ],
+      "traffic": {
+        "status": "measured",
+        "errors": [],
+        "sizes": [
+          {
+            "bytes": 128,
+            "sent": 3,
+            "forwarded": 3,
+            "mtu_feedback": []
+          },
+          {
+            "bytes": 1492,
+            "sent": 3,
+            "forwarded": 3,
+            "mtu_feedback": []
+          },
+          {
+            "bytes": 1493,
+            "sent": 3,
+            "forwarded": 0,
+            "mtu_feedback": [
+              1492,
+              1492,
+              1492
+            ]
+          },
+          {
+            "bytes": 1500,
+            "sent": 3,
+            "forwarded": 0,
+            "mtu_feedback": [
+              1492,
+              1492,
+              1492
+            ]
+          },
+          {
+            "bytes": 1501,
+            "sent": 3,
+            "forwarded": 0,
+            "mtu_feedback": [
+              1492,
+              1492,
+              1492
+            ]
+          },
+          {
+            "bytes": 9000,
+            "sent": 3,
+            "forwarded": 0,
+            "mtu_feedback": [
+              1492,
+              1492,
+              1492
+            ]
+          },
+          {
+            "bytes": 9001,
+            "sent": 3,
+            "forwarded": 0,
+            "mtu_feedback": [
+              1492,
+              1492,
+              1492
+            ]
+          },
+          {
+            "bytes": 9214,
+            "sent": 3,
+            "forwarded": 0,
+            "mtu_feedback": [
+              1492,
+              1492,
+              1492
+            ]
+          },
+          {
+            "bytes": 9216,
+            "sent": 3,
+            "forwarded": 0,
+            "mtu_feedback": [
+              1492,
+              1492,
+              1492
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "phase": "jumbo",
+      "accepted": [
+        "interface Ethernet3",
+        "mtu 9000",
+        "exit"
+      ],
+      "readback": [
+        "interface Ethernet1",
+        " link-debounce time 10000 10000",
+        "interface Ethernet2",
+        " mtu 9216",
+        " no switchport",
+        " ip address 192.0.2.2/24",
+        "interface Ethernet3",
+        " mtu 9000",
+        " no switchport",
+        " ip address 203.0.113.1/24",
+        "ip routing"
+      ],
+      "operational_mtu": [
+        9214,
+        9000
+      ],
+      "traffic": {
+        "status": "measured",
+        "errors": [],
+        "sizes": [
+          {
+            "bytes": 128,
+            "sent": 3,
+            "forwarded": 3,
+            "mtu_feedback": []
+          },
+          {
+            "bytes": 1492,
+            "sent": 3,
+            "forwarded": 3,
+            "mtu_feedback": []
+          },
+          {
+            "bytes": 1493,
+            "sent": 3,
+            "forwarded": 3,
+            "mtu_feedback": []
+          },
+          {
+            "bytes": 1500,
+            "sent": 3,
+            "forwarded": 3,
+            "mtu_feedback": []
+          },
+          {
+            "bytes": 1501,
+            "sent": 3,
+            "forwarded": 3,
+            "mtu_feedback": []
+          },
+          {
+            "bytes": 9000,
+            "sent": 3,
+            "forwarded": 3,
+            "mtu_feedback": []
+          },
+          {
+            "bytes": 9001,
+            "sent": 3,
+            "forwarded": 0,
+            "mtu_feedback": [
+              9000,
+              9000,
+              9000
+            ]
+          },
+          {
+            "bytes": 9214,
+            "sent": 3,
+            "forwarded": 0,
+            "mtu_feedback": [
+              9000,
+              9000,
+              9000
+            ]
+          },
+          {
+            "bytes": 9216,
+            "sent": 3,
+            "forwarded": 0,
+            "mtu_feedback": [
+              9000,
+              9000,
+              9000
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "phase": "restored",
+      "accepted": [
+        "interface Ethernet3",
+        "mtu 9216",
+        "exit"
+      ],
+      "readback": [
+        "interface Ethernet1",
+        " link-debounce time 10000 10000",
+        "interface Ethernet2",
+        " mtu 9216",
+        " no switchport",
+        " ip address 192.0.2.2/24",
+        "interface Ethernet3",
+        " mtu 9216",
+        " no switchport",
+        " ip address 203.0.113.1/24",
+        "ip routing"
+      ],
+      "operational_mtu": [
+        9214,
+        9214
+      ],
+      "traffic": {
+        "status": "measured",
+        "errors": [],
+        "sizes": [
+          {
+            "bytes": 128,
+            "sent": 3,
+            "forwarded": 3,
+            "mtu_feedback": []
+          },
+          {
+            "bytes": 1492,
+            "sent": 3,
+            "forwarded": 3,
+            "mtu_feedback": []
+          },
+          {
+            "bytes": 1493,
+            "sent": 3,
+            "forwarded": 3,
+            "mtu_feedback": []
+          },
+          {
+            "bytes": 1500,
+            "sent": 3,
+            "forwarded": 3,
+            "mtu_feedback": []
+          },
+          {
+            "bytes": 1501,
+            "sent": 3,
+            "forwarded": 3,
+            "mtu_feedback": []
+          },
+          {
+            "bytes": 9000,
+            "sent": 3,
+            "forwarded": 3,
+            "mtu_feedback": []
+          },
+          {
+            "bytes": 9001,
+            "sent": 3,
+            "forwarded": 3,
+            "mtu_feedback": []
+          },
+          {
+            "bytes": 9214,
+            "sent": 3,
+            "forwarded": 3,
+            "mtu_feedback": []
+          },
+          {
+            "bytes": 9216,
+            "sent": 3,
+            "forwarded": 0,
+            "mtu_feedback": [
+              9214,
+              9214,
+              9214
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "complete": true
+}

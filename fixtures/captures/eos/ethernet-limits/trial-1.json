@@ -1,0 +1,734 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-ethernet-limits-v1",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "routed-mtu-9000",
+      "expected_readback": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   mtu 9000"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "no switchport",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "mtu 9000",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet1",
+        "   mtu 9000",
+        "   no switchport"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "routed-mtu-9214",
+      "expected_readback": [
+        "interface Ethernet2",
+        "   no switchport",
+        "   mtu 9214"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet2",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "no switchport",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "mtu 9214",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet2",
+        "   mtu 9214",
+        "   no switchport"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "routed-mtu-9216",
+      "expected_readback": [
+        "interface Ethernet3",
+        "   no switchport",
+        "   mtu 9216"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet3",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "no switchport",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "mtu 9216",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet3",
+        "   mtu 9216",
+        "   no switchport"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "routed-mtu-1500",
+      "expected_readback": [
+        "interface Ethernet4",
+        "   no switchport",
+        "   mtu 1500"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet4",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "no switchport",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "mtu 1500",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet4",
+        "   mtu 1500",
+        "   no switchport"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "routed-mtu-1492",
+      "expected_readback": [
+        "interface Ethernet4",
+        "   no switchport",
+        "   mtu 1492"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet4",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "no switchport",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "mtu 1492",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet4",
+        "   mtu 1492",
+        "   no switchport"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "link-debounce-symmetric",
+      "expected_readback": [
+        "interface Ethernet5",
+        "   link-debounce time 10000"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet5",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "link-debounce time 10000",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet5"
+      ],
+      "missing": [
+        "   link-debounce time 10000"
+      ],
+      "status": "readback_mismatch"
+    },
+    {
+      "id": "link-debounce-down-only",
+      "expected_readback": [
+        "interface Ethernet6",
+        "   link-debounce time 0 12500"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet6",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "link-debounce time 0 12500",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet6",
+        "   link-debounce time 0 12500"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "link-debounce-asymmetric",
+      "expected_readback": [
+        "interface Ethernet7",
+        "   link-debounce time 2300 900"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet7",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "link-debounce time 2300 900",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet7",
+        "   link-debounce time 2300 900"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "link-debounce-up-only",
+      "expected_readback": [
+        "interface Ethernet5",
+        "   link-debounce time 30000 0"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet5",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "link-debounce time 30000 0",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet5",
+        "   link-debounce time 30000 0"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "flap-window",
+      "expected_readback": [
+        "errdisable flap-setting cause link-flap max-flaps 15 time 30"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "errdisable flap-setting cause link-flap max-flaps 15 time 30",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "errdisable flap-setting cause link-flap max-flaps 15 time 30"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "recovery-flap",
+      "expected_readback": [
+        "errdisable recovery cause link-flap"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "errdisable recovery cause link-flap",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "errdisable recovery cause link-flap"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "recovery-interval",
+      "expected_readback": [
+        "errdisable recovery interval 600"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "errdisable recovery interval 600",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "errdisable recovery interval 600"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "tracking-threshold",
+      "expected_readback": [
+        "link tracking group ROSETTA",
+        "   links minimum 2"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "link tracking group ROSETTA",
+          "mode": "tracking-limits",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "links minimum 2",
+          "mode": "tracking-limits",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "link tracking group ROSETTA",
+        "   links minimum 2"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "tracked-ethernet5",
+      "expected_readback": [
+        "interface Ethernet5",
+        "   link tracking group ROSETTA upstream"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet5",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "link tracking group ROSETTA upstream",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet5",
+        "   link tracking group ROSETTA upstream"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "tracked-ethernet6",
+      "expected_readback": [
+        "interface Ethernet6",
+        "   link tracking group ROSETTA upstream"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet6",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "link tracking group ROSETTA upstream",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet6",
+        "   link tracking group ROSETTA upstream"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "tracked-ethernet7",
+      "expected_readback": [
+        "interface Ethernet7",
+        "   link tracking group ROSETTA downstream"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet7",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "link tracking group ROSETTA downstream",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet7",
+        "   link tracking group ROSETTA downstream"
+      ],
+      "missing": [],
+      "status": "passed"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "mismatches",
+  "captured_utc": "2026-12-30T21:53:11.689587+00:00"
+}

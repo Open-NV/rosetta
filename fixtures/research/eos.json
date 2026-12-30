@@ -3904,5 +3904,110 @@
     "native": "management package\n   repository PRODUCTION\n      type yum\n      url https://repo.example.invalid/eos/extensions/\n   repository STAGING\n      url https://repo.example.invalid:8443/eos/staging/\n      description ROSETTA staging\n",
     "source": "https://www.arista.com/en/um-eos/eos-session-management-commands",
     "assumption": "Synthetic combination of two named scopes based on the single-repository cEOSarm readbacks. No evidence of successful contact with either endpoint. The second omits the type."
+  },
+  {
+    "id": "eos-ethernet-routed-mtu-9000",
+    "feature": "frame-size",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "cEOS-lab 4.35.8M Ethernet limits trial 1 readback. Jumbo IP MTU. Verify the complete path and peer MTUs.",
+    "native": "interface Ethernet1\n   mtu 9000\n   no switchport\n"
+  },
+  {
+    "id": "eos-ethernet-routed-mtu-9214",
+    "feature": "frame-size",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "cEOS-lab 4.35.8M Ethernet limits trial 1 readback. The documented L3 maximum.",
+    "native": "interface Ethernet2\n   mtu 9214\n   no switchport\n"
+  },
+  {
+    "id": "eos-ethernet-routed-mtu-9216",
+    "feature": "frame-size",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "cEOS-lab 4.35.8M Ethernet limits trial 1 readback. The guest stored this value above the documented limit. Check platform and forwarding before use.",
+    "native": "interface Ethernet3\n   mtu 9216\n   no switchport\n"
+  },
+  {
+    "id": "eos-ethernet-routed-mtu-1500",
+    "feature": "frame-size",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "cEOS-lab 4.35.8M Ethernet limits trial 1 readback. The guest kept an explicit default.",
+    "native": "interface Ethernet4\n   mtu 1500\n   no switchport\n"
+  },
+  {
+    "id": "eos-ethernet-routed-mtu-1492",
+    "feature": "frame-size",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "cEOS-lab 4.35.8M Ethernet limits trial 1 readback. The second setting on this port replaced 1500.",
+    "native": "interface Ethernet4\n   mtu 1492\n   no switchport\n"
+  },
+  {
+    "id": "eos-ethernet-small-dual-stack",
+    "feature": "frame-size",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "Check IPv6 activation at the minimum size and route advertisements before adopting this setting. Review only.",
+    "native": "interface Ethernet2\n no switchport\n mtu 1280\n ip address 192.0.2.1/24\n ipv6 address 2001:db8:1::1/64\n"
+  },
+  {
+    "id": "eos-ethernet-switched-mtu",
+    "feature": "frame-size",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "An IP MTU line on a switchport does not establish the Layer 2 frame limit. Check port mode, command acceptance and effective size separately.",
+    "native": "interface Ethernet2\n switchport\n switchport mode access\n mtu 9000\n"
+  },
+  {
+    "id": "eos-ethernet-link-directions",
+    "feature": "link-detection",
+    "source": "https://www.arista.com/en/um-eos/eos-ethernet-ports",
+    "assumption": "Three distinct delay settings from the same 4.35.8M guest. The last setting on Ethernet5 superseded its original request. Time actual transitions independently.",
+    "native": "interface Ethernet5\n   link-debounce time 30000 0\ninterface Ethernet6\n   link-debounce time 0 12500\ninterface Ethernet7\n   link-debounce time 2300 900\n"
+  },
+  {
+    "id": "eos-ethernet-link-pair-debounce",
+    "feature": "link-detection",
+    "source": "https://www.arista.com/en/um-eos/eos-ethernet-ports",
+    "assumption": "Both values are explicit. Check local normalization and default suppression. A readback need not preserve the entered spelling.",
+    "native": "interface Ethernet5\n link-debounce time 2500 2500\ninterface Ethernet6\n link-debounce time 0 0\n"
+  },
+  {
+    "id": "eos-ethernet-flap-recovery",
+    "feature": "link-detection",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "The three commands were confirmed individually in the virtual switch. The interval is shared with all enabled recovery causes. A controlled physical fault test is outstanding.",
+    "native": "errdisable flap-setting cause link-flap max-flaps 15 time 30\nerrdisable recovery cause link-flap\nerrdisable recovery interval 600\n"
+  },
+  {
+    "id": "eos-ethernet-flap-manual",
+    "feature": "link-detection",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "Lower boundary and an explicit manual recovery request. Confirm desired downtime and the operator recovery process.",
+    "native": "errdisable flap-setting cause link-flap max-flaps 1 time 1\nno errdisable recovery cause link-flap\n"
+  },
+  {
+    "id": "eos-ethernet-flap-upper",
+    "feature": "link-detection",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "Upper documented timer and count bounds. A recovery interval alone does not enable automatic recovery for any particular cause.",
+    "native": "errdisable flap-setting cause link-flap max-flaps 100 time 1800\nerrdisable recovery interval 86400\n"
+  },
+  {
+    "id": "eos-ethernet-tracked-minimum",
+    "feature": "link-detection",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "Four individually confirmed pieces of one group on cEOS 4.35.8M. Confirm both upstreams have carrier and measure downstream behavior after either link fails.",
+    "native": "link tracking group ROSETTA\n   links minimum 2\ninterface Ethernet5\n   link tracking group ROSETTA upstream\ninterface Ethernet6\n   link tracking group ROSETTA upstream\ninterface Ethernet7\n   link tracking group ROSETTA downstream\n"
+  },
+  {
+    "id": "eos-ethernet-tracked-shortfall",
+    "feature": "link-detection",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "Negative topology example. The supplied ports cannot satisfy the configured upstream minimum. Add the missing interface or review the threshold.",
+    "native": "link tracking group ROSETTA\n   links minimum 2\ninterface Ethernet5\n   link tracking group ROSETTA upstream\ninterface Ethernet7\n   link tracking group ROSETTA downstream\n"
+  },
+  {
+    "id": "eos-ethernet-tracked-independent",
+    "feature": "link-detection",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "Two groups with separate minimums. Compare membership and each independent failure domain before using in production.",
+    "native": "link tracking group EAST\n links minimum 1\n!\nlink tracking group WEST\n links minimum 2\n!\ninterface Ethernet1\n link tracking group EAST upstream\ninterface Ethernet2\n link tracking group EAST downstream\ninterface Ethernet3\n link tracking group WEST upstream\ninterface Ethernet4\n link tracking group WEST upstream\ninterface Ethernet5\n link tracking group WEST downstream\n"
   }
 ]

@@ -108,6 +108,7 @@ VECTOR_FEATURE = {
     "description": "Ethernet identity",
     "enabled": "Administrative state",
     "mtu": "Frame size",
+    "linkstate": "Link detection",
     "speed": "Port speed and duplex",
     "fec": "Optics and PHY",
     "lanes": "Breakout and lanes",

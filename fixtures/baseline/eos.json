@@ -5915,6 +5915,515 @@
       }
     }
   },
+  "eos-ethernet-flap-manual": {
+    "native_sha256": "ebabb54a821d322678de4e880d1bfc431ab2fecf58662d39a34eef1b29e8cea2",
+    "statements": 2,
+    "syntax_sha256": "09b8a692029ed078d54730c9fb8e70898e1264f732e33811c852bc92b7967f20",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ethernet": {
+              "link-flap": {
+                "max-flaps": 1,
+                "window": 1
+              },
+              "link-flap-recovery": false,
+              "profile": "eos"
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-ethernet-flap-recovery": {
+    "native_sha256": "df385620173ffdfb479c93df6ee5dd86221cd2df626bc45849c0d152e83d93e6",
+    "statements": 3,
+    "syntax_sha256": "cf91645223fae3a02da5fdfc6181026992a0c4a38f49c3adbf95ee43ef3cb5f1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ethernet": {
+              "link-flap": {
+                "max-flaps": 15,
+                "window": 30
+              },
+              "link-flap-recovery": true,
+              "profile": "eos",
+              "recovery-interval": 600
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-ethernet-flap-upper": {
+    "native_sha256": "9d0a3626570968167214cade9b776f81aeb72963f607a9a6ea9d2a706d98bcdf",
+    "statements": 2,
+    "syntax_sha256": "186da2e836bfd84a37b8069c934d71abe7484db80d291f08459ae314293d9c90",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ethernet": {
+              "link-flap": {
+                "max-flaps": 100,
+                "window": 1800
+              },
+              "profile": "eos",
+              "recovery-interval": 86400
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-ethernet-link-directions": {
+    "native_sha256": "45f0a5e18fa609f837fad39ec0d69027760f753188ce49921fec5924e1616a8d",
+    "statements": 6,
+    "syntax_sha256": "99523e26986e42f3768dd5e58ff08246d883469fe9edf3575ae0e37bf302507f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "link-debounce": {
+                    "down": 0,
+                    "up": 30000
+                  },
+                  "profile": "eos"
+                },
+                "name": "Ethernet5"
+              },
+              "name": "Ethernet5"
+            },
+            {
+              "config": {
+                "ethernet": {
+                  "link-debounce": {
+                    "down": 12500,
+                    "up": 0
+                  },
+                  "profile": "eos"
+                },
+                "name": "Ethernet6"
+              },
+              "name": "Ethernet6"
+            },
+            {
+              "config": {
+                "ethernet": {
+                  "link-debounce": {
+                    "down": 900,
+                    "up": 2300
+                  },
+                  "profile": "eos"
+                },
+                "name": "Ethernet7"
+              },
+              "name": "Ethernet7"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-ethernet-link-pair-debounce": {
+    "native_sha256": "e0952b98c6d5211b812219270e8e1714ce07e546ba289c7974ad1a92116d061d",
+    "statements": 4,
+    "syntax_sha256": "9a23a20abec6a40caa89e15f12f1f371d2d8438f49e74944e3dd44170e254409",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "link-debounce": {
+                    "down": 2500,
+                    "up": 2500
+                  },
+                  "profile": "eos"
+                },
+                "name": "Ethernet5"
+              },
+              "name": "Ethernet5"
+            },
+            {
+              "config": {
+                "ethernet": {
+                  "link-debounce": {
+                    "down": 0,
+                    "up": 0
+                  },
+                  "profile": "eos"
+                },
+                "name": "Ethernet6"
+              },
+              "name": "Ethernet6"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-ethernet-routed-mtu-1492": {
+    "native_sha256": "56d8fe83001e3955e56c69de9eaa59c662953dbf747d578965b5c31b521ca377",
+    "statements": 3,
+    "syntax_sha256": "71696707a7205d0e61069beeebc37dce5ff2d8e31b7b3a32e82aa879b067eba0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mtu": 1492,
+                "name": "Ethernet4",
+                "routed": true
+              },
+              "name": "Ethernet4"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-ethernet-routed-mtu-1500": {
+    "native_sha256": "db47a8eefc398c6f71586751c6d15708a5e9b1d012be8719055a7cc5d2ec8bfc",
+    "statements": 3,
+    "syntax_sha256": "6f7da99f0d3334cac3822473cc43d4c0ea50845dd3f92ad26a487b70b5a9655b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mtu": 1500,
+                "name": "Ethernet4",
+                "routed": true
+              },
+              "name": "Ethernet4"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-ethernet-routed-mtu-9000": {
+    "native_sha256": "a3f1947e1474af7a3bd1060690fffb8c49c491cfe155b1e3275351b17e5885d7",
+    "statements": 3,
+    "syntax_sha256": "730435376667926c570d1eed7d70231db84e914591400baeacebbd79e24466f0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mtu": 9000,
+                "name": "Ethernet1",
+                "routed": true
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-ethernet-routed-mtu-9214": {
+    "native_sha256": "e738906dc3bf63b2bf6be681dd283a8f2c166dcdc675318d29124b9cab24765a",
+    "statements": 3,
+    "syntax_sha256": "d4a4a529c31af485584d3462aa3c8f3eed3f0cb9b937e859b6bef818793b8ac3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mtu": 9214,
+                "name": "Ethernet2",
+                "routed": true
+              },
+              "name": "Ethernet2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-ethernet-routed-mtu-9216": {
+    "native_sha256": "ec2936c774eb666919b0bc6ecbcd25d45caadf3f188594ba166d923962d87cd8",
+    "statements": 3,
+    "syntax_sha256": "3aaed0b00d35d65c876cd8583ee8b495d1a9e4966d4a94d367974d127c2b5b7b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mtu": 9216,
+                "name": "Ethernet3",
+                "routed": true
+              },
+              "name": "Ethernet3"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-ethernet-small-dual-stack": {
+    "native_sha256": "58f2c5d1e838415278cdf81113c3138807ab0db14f72567ab55874938be52642",
+    "statements": 5,
+    "syntax_sha256": "918ee049e2188922a6134731c03661dee518c274644124666f13646ad66b0765",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24",
+                  "2001:db8:1::1/64"
+                ],
+                "mtu": 1280,
+                "name": "Ethernet2",
+                "routed": true
+              },
+              "name": "Ethernet2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-ethernet-switched-mtu": {
+    "native_sha256": "7b35d9c6acb860adc12ba3215d2c32d7dc41e487a2dcde9b2a3e05e63dd42ef0",
+    "statements": 4,
+    "syntax_sha256": "97adb6116846dffba23644102d48effa18be6c0a2ff274ec0179298787937813",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "access",
+                "mtu": 9000,
+                "name": "Ethernet2",
+                "routed": false
+              },
+              "name": "Ethernet2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-ethernet-tracked-independent": {
+    "native_sha256": "1209283c902c5115cf92a8f282a997af7098a5fd27369fe6f136d1747888d29f",
+    "statements": 14,
+    "syntax_sha256": "0f5c4c07a33fcdec4fcf9b37c7aef6980f15096b22aa12ce1368cab53377603f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "profile": "eos",
+                  "tracking-group": "EAST",
+                  "tracking-role": "upstream"
+                },
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            },
+            {
+              "config": {
+                "ethernet": {
+                  "profile": "eos",
+                  "tracking-group": "EAST",
+                  "tracking-role": "downstream"
+                },
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "ethernet": {
+                  "profile": "eos",
+                  "tracking-group": "WEST",
+                  "tracking-role": "upstream"
+                },
+                "name": "Ethernet3"
+              },
+              "name": "Ethernet3"
+            },
+            {
+              "config": {
+                "ethernet": {
+                  "profile": "eos",
+                  "tracking-group": "WEST",
+                  "tracking-role": "upstream"
+                },
+                "name": "Ethernet4"
+              },
+              "name": "Ethernet4"
+            },
+            {
+              "config": {
+                "ethernet": {
+                  "profile": "eos",
+                  "tracking-group": "WEST",
+                  "tracking-role": "downstream"
+                },
+                "name": "Ethernet5"
+              },
+              "name": "Ethernet5"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ethernet": {
+              "profile": "eos",
+              "tracking-group": [
+                "EAST",
+                "WEST"
+              ],
+              "tracking-threshold": [
+                {
+                  "minimum-links": 1,
+                  "name": "EAST"
+                },
+                {
+                  "minimum-links": 2,
+                  "name": "WEST"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-ethernet-tracked-minimum": {
+    "native_sha256": "9e56dda587220dd2fa393d30ef2bd831d498e299871e61b90a18871a7816423c",
+    "statements": 8,
+    "syntax_sha256": "71f6b4f9d42f139be5ae8dd0310e5c0b17dc6ea130c4f02e5c09dfbdeabe6338",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "profile": "eos",
+                  "tracking-group": "ROSETTA",
+                  "tracking-role": "upstream"
+                },
+                "name": "Ethernet5"
+              },
+              "name": "Ethernet5"
+            },
+            {
+              "config": {
+                "ethernet": {
+                  "profile": "eos",
+                  "tracking-group": "ROSETTA",
+                  "tracking-role": "upstream"
+                },
+                "name": "Ethernet6"
+              },
+              "name": "Ethernet6"
+            },
+            {
+              "config": {
+                "ethernet": {
+                  "profile": "eos",
+                  "tracking-group": "ROSETTA",
+                  "tracking-role": "downstream"
+                },
+                "name": "Ethernet7"
+              },
+              "name": "Ethernet7"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ethernet": {
+              "profile": "eos",
+              "tracking-group": [
+                "ROSETTA"
+              ],
+              "tracking-threshold": [
+                {
+                  "minimum-links": 2,
+                  "name": "ROSETTA"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-ethernet-tracked-shortfall": {
+    "native_sha256": "470b310ef1d1867ea33e6f1b713a18d3f0489f3d362714cf9caadbfc6a6bc1ee",
+    "statements": 6,
+    "syntax_sha256": "e623b88ff44e5354858000370bae92cd86ba232a4212a6e2c5a70727c4d1e535",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "profile": "eos",
+                  "tracking-group": "ROSETTA",
+                  "tracking-role": "upstream"
+                },
+                "name": "Ethernet5"
+              },
+              "name": "Ethernet5"
+            },
+            {
+              "config": {
+                "ethernet": {
+                  "profile": "eos",
+                  "tracking-group": "ROSETTA",
+                  "tracking-role": "downstream"
+                },
+                "name": "Ethernet7"
+              },
+              "name": "Ethernet7"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ethernet": {
+              "profile": "eos",
+              "tracking-group": [
+                "ROSETTA"
+              ],
+              "tracking-threshold": [
+                {
+                  "minimum-links": 2,
+                  "name": "ROSETTA"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
   "eos-event-handler-echo-onboot": {
     "native_sha256": "52ec18483b43585d097e6424eaec8d24d9343c122d3dabca066bc6dceae93bc4",
     "statements": 3,

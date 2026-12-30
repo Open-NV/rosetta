@@ -8,7 +8,8 @@ module opennv-rosetta {
      identify resources. Omitted configuration is unspecified.";
   revision 2026-12-30 {
     description
-      "Record managed SIG routes and weighted backup tunnel pairs.
+      "Represent EOS Ethernet debounce, tracking thresholds and link flap recovery.
+       Record managed SIG routes and weighted backup tunnel pairs.
        Model weighted and dual SD-WAN transport encapsulations on
        managed IOS XE. Preserve single unweighted encapsulation.
        Distinguish NCS 6000 single, double and wildcard tag selectors on
@@ -7014,6 +7015,23 @@ module opennv-rosetta {
           leaf dom-interval-s { type uint16 { range "30..3600"; } units seconds; }
           leaf udld-message-time-s { type uint8 { range "1..90"; } units seconds; }
           leaf-list tracking-group { type identifier; ordered-by user; }
+          list tracking-threshold {
+            key name;
+            leaf name { type leafref { path "../../tracking-group"; } }
+            leaf minimum-links { type uint32 { range "1..100000"; } mandatory true; }
+            description "Explicit count of upstream links required by this EOS tracking group.";
+          }
+          container link-flap {
+            presence "Explicit EOS link flap limit.";
+            leaf max-flaps { type uint8 { range "1..100"; } mandatory true; }
+            leaf window { type uint16 { range "1..1800"; } units seconds; mandatory true; }
+          }
+          leaf link-flap-recovery { type boolean; }
+          leaf recovery-interval {
+            type uint32 { range "30..86400"; }
+            units seconds;
+            description "Applies to all enabled error recovery causes.";
+          }
           container fast-linkup {
             presence "SONiC SWITCH_FAST_LINKUP global controls.";
             leaf polling-time { type uint16; }
@@ -8315,6 +8333,15 @@ module opennv-rosetta {
             leaf udld { type enumeration { enum normal; enum aggressive; enum disabled; } }
             leaf tracking-group { type identifier; }
             leaf tracking-role { type enumeration { enum upstream; enum downstream; } }
+            container link-debounce {
+              presence "Configured delay before reporting an EOS Ethernet link transition.";
+              leaf up { type uint16 { range "0..30000"; } units milliseconds; mandatory true; }
+              leaf down {
+                type uint16 { range "0..30000"; }
+                units milliseconds;
+                description "The one-value command uses the up delay in both directions.";
+              }
+            }
             leaf carrier-up-ms { type uint32 { range "0..2147483647"; } units milliseconds; }
             leaf carrier-down-ms { type uint32 { range "0..2147483647"; } units milliseconds; }
           }

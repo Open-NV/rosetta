@@ -1110,6 +1110,7 @@ KEYS = {
     "ra-binding": ("interface",),
     "address-locking": ("interface",),
     "device-tracking-policy": ("name",),
+    "tracking-threshold": ("name",),
     "gateway-group": ("protocol", "group-id", "family"),
     "bridge-member": ("interface",),
     "bridge-vif": ("vlan-id",),

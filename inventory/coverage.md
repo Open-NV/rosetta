@@ -11,7 +11,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe_sdwan | [278](../fixtures/typed/iosxe_sdwan.json) | [275](../fixtures/research/iosxe_sdwan.json) | 265 | 0 | 98 |
 | nxos | [236](../fixtures/typed/nxos.json) | [441](../fixtures/research/nxos.json) | 414 | 0 | 148 |
 | iosxr | [185](../fixtures/typed/iosxr.json) | [524](../fixtures/research/iosxr.json) | 449 | 52 | 140 |
-| eos | [213](../fixtures/typed/eos.json) | [558](../fixtures/research/eos.json) | 537 | 0 | 163 |
+| eos | [227](../fixtures/typed/eos.json) | [573](../fixtures/research/eos.json) | 552 | 0 | 164 |
 | sonic | [135](../fixtures/typed/sonic.json) | [571](../fixtures/research/sonic.json) | 568 | 0 | 183 |
 | vyos | [258](../fixtures/typed/vyos.json) | [584](../fixtures/research/vyos.json) | 573 | 0 | 174 |
 
@@ -3019,6 +3019,21 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-extension-yum-alternate | eos-extensions | Typed | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
 | eos-extension-yum-label | eos-extensions | Typed | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
 | eos-extension-two-named | eos-extensions | Typed | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
+| eos-ethernet-routed-mtu-9000 | frame-size | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-ethernet-routed-mtu-9214 | frame-size | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-ethernet-routed-mtu-9216 | frame-size | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-ethernet-routed-mtu-1500 | frame-size | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-ethernet-routed-mtu-1492 | frame-size | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-ethernet-small-dual-stack | frame-size | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-ethernet-switched-mtu | frame-size | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-ethernet-link-directions | link-detection | Typed | [Source](https://www.arista.com/en/um-eos/eos-ethernet-ports) |
+| eos-ethernet-link-pair-debounce | link-detection | Typed | [Source](https://www.arista.com/en/um-eos/eos-ethernet-ports) |
+| eos-ethernet-flap-recovery | link-detection | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-ethernet-flap-manual | link-detection | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-ethernet-flap-upper | link-detection | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-ethernet-tracked-minimum | link-detection | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-ethernet-tracked-shortfall | link-detection | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-ethernet-tracked-independent | link-detection | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
 
 ## sonic
 

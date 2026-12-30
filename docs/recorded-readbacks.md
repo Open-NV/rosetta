@@ -119,6 +119,8 @@ The [routed Ethernet and VPNv4 trial](eos-routed-vrf.md) matched both
 fragments. Their typed models matched even though the device reordered
 commands. The two VRFs are distinct.
 
+The [Ethernet limits trial](eos-ethernet-limits.md) matched 15 of 16 settings verbatim. The second guest returned a single debounce value as two equal delays. Its 108 packet checks are separate from the configuration totals below.
+
 The [campaign audit](../tools/eos_campaign_audit.py) reads a separate archive of scoped cEOS trials. It rechecks the selected output against the recorded expectation. The reports contain only the allowlisted statements. A matching selection cannot establish the content of the rest of a running configuration. Trials can repeat statements or exercise the same feature as the CLI file pairs above. Keep the two result sets separate.
 
 ```sh
@@ -132,12 +134,12 @@ The [per-trial ledger](../inventory/eos-campaigns.psv) pins each report digest, 
 
 | Recorded result | Checks | What to investigate |
 |---|---:|---|
-| Selected lines matched | 531 | Confirm dependencies and behavior before using any setting. |
+| Selected lines matched | 560 | Confirm dependencies and behavior before using any setting. |
 | CLI rejected a command | 59 | Check image, interface type, mode and release prerequisites. |
 | Unexpected prompt | 45 | Verify the runner recognized the right mode before interpreting acceptance. |
-| Expected lines missing after accepted commands | 45 | Inspect scope, defaults, syntax normalization and active state. |
+| Expected lines missing after accepted commands | 50 | Inspect scope, defaults, syntax normalization and active state. |
 
-The second comparison covers 531 matches. Of those, 385 were identical, 109 had equivalent typed models and 37 lacked a complete standalone comparison. Of the matched cases, 264 passed all offline checks. The results cover 680 attempts in 118 reports, including repeat attempts.
+The second comparison covers 560 matches. Of those, 409 were identical, 114 had equivalent typed models and 37 lacked a complete standalone comparison. Of the matched cases, 282 passed all offline checks. The results cover 714 attempts in 122 reports, including repeat attempts.
 
 Each of the six [IS-IS passive trials](../lab/eos/isis/passive/README.md) contributes two initial CLI cases. The peer observation files record subsequent adjacency changes and point back to the corresponding baseline digest. [Peer replay](../tests/opennv/test_eos_isis_passive_capture.py) checks those transitions separately. An initial match can coexist with a later recovery failure.
 

@@ -4,6 +4,8 @@ Rosetta targets Ethernet for both LAN and WAN connections. A carrier handoff may
 
 The typed parser rejects recognized non-Ethernet data interfaces and unmodeled negotiation or encapsulation commands. The raw inspector can preserve an unfamiliar configuration for review. Imported IANA definitions, original NTC files and pinned vendor extracts retain the source vocabulary. A term in those files says nothing about platform support. [Scope regression tests](../tests/opennv/test_ethernet_wan.py) check the active inventory and fixture collections.
 
+The [Arista Ethernet tests](eos-ethernet-limits.md) compare the configured and effective IP MTU, including packet delivery and rollback. They also cover link delays and minimum upstream counts.
+
 ## Handoff cases
 
 The [matrix](../inventory/matrix.csv) lists each example under **Ethernet WAN** with its evidence and lab requirements. A successful typed roundtrip means the modeled settings survive parsing and rendering. Check service readiness separately.

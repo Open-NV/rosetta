@@ -1,0 +1,30 @@
+{
+  "platform": "eos",
+  "version": "cEOSarm-lab 4.35.8M",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "docker_image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "trial": 1,
+  "container": {
+    "cpus": 1,
+    "memory_gib": 3,
+    "network": "none",
+    "host_mounts": false
+  },
+  "removed": true,
+  "started_utc": "2026-12-30T21:55:36Z",
+  "finished_utc": "2026-12-30T21:57:12Z",
+  "exit_code": 0,
+  "artifact_sha256": {
+    "observations.json": "7c3dbbc6749e84ba653ecee513530144c67e2dfc13109212ae98b191bee1dcaa"
+  },
+  "runner_sha256": {
+    "lab/eos/run.sh": "0c846adb038f19020d7badd4b2a89e79fa574ba12887d163a2d82724f8e90ec0",
+    "lab/eos/mtu/probe.py": "571971fef5f185537a4553952fad8f9583d8a410c7d0be1e41fc19b55c9de4ca",
+    "lab/eos/mtu/worker.py": "8fc51359fb4310d835ad9984a74ef2b6d163984b994a5036080725bf517f7bae",
+    "lab/c8000v/rip_peer.py": "572a9cf3042158fb67b57e985491b496f85bb1e12f69ca11c06279bd5a9e4f3d",
+    "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+    "lab/eos/campaign/run.py": "fadec5abbdaf642fbe7754071723a1426746d6fead3b90061bbe109b3d9d8429"
+  },
+  "scope": "A fresh guest with two private Ethernet veth pairs. Three fixed IPv4 DF probes per length at each stage. The requested 9216 and observed 9214 are intentionally distinct.",
+  "runner_revision": "683bf130ced27fa8cc083dff4b23885cbf28b9fa"
+}

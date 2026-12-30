@@ -1,0 +1,27 @@
+{
+  "platform": "eos",
+  "version": "cEOSarm-lab 4.35.8M",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "docker_image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "trial": 1,
+  "container": {
+    "cpus": 1,
+    "memory_gib": 3,
+    "network": "none",
+    "host_mounts": false
+  },
+  "removed": true,
+  "started_utc": "2026-12-30T21:51:59Z",
+  "finished_utc": "2026-12-30T21:53:13Z",
+  "exit_code": 1,
+  "artifact_sha256": {
+    "trial-1.json": "5f48c8e40a827241b3c49b2e17e43a7f8ec2cf66c5ab66c600bdd745c159da96"
+  },
+  "runner_sha256": {
+    "lab/eos/campaign/ethernet-limits-v1.json": "224ae6c00be7c5aa1e3917665e7ca46cce537308fb4678d17a5263b18a495468",
+    "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+    "lab/eos/campaign/run.py": "fadec5abbdaf642fbe7754071723a1426746d6fead3b90061bbe109b3d9d8429"
+  },
+  "scope": "Sixteen scoped CLI checks in one guest. The symmetric link-debounce command did not return verbatim. No forwarding test in this run.",
+  "runner_revision": "683bf130ced27fa8cc083dff4b23885cbf28b9fa"
+}

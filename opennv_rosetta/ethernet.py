@@ -1,6 +1,7 @@
 """Explicit Ethernet port controls. Physical capability remains a separate lab check."""
 
 import re
+from collections import Counter
 
 from .model import ConfigError
 
@@ -74,6 +75,15 @@ def global_command(profile, stmt, system):
             _require(settings.get("dom-interval-s") == 0)
             settings["dom-interval-s"] = int(m[1])
             return True
+    if profile == "eos" and len(stmt.parents) == 1:
+        parent = re.fullmatch(rf"link tracking group ({GROUP})", stmt.parents[0])
+        if parent and (m := re.fullmatch(r"links minimum ([1-9][0-9]{0,5})", cmd)):
+            settings = system.get("ethernet", {})
+            _require(parent[1] in settings.get("tracking-group", []))
+            settings.setdefault("tracking-threshold", []).append(
+                {"name": parent[1], "minimum-links": int(m[1])}
+            )
+            return True
     if stmt.parents:
         return False
     if profile in IOS and cmd == "transceiver type all":
@@ -85,6 +95,28 @@ def global_command(profile, stmt, system):
     elif profile == "eos" and (m := re.fullmatch(rf"link tracking group ({GROUP})", cmd)):
         settings = system.setdefault("ethernet", {"profile": profile})
         settings.setdefault("tracking-group", []).append(m[1])
+    elif profile == "eos" and (
+        m := re.fullmatch(
+            r"errdisable flap-setting cause link-flap max-flaps ([1-9][0-9]{0,2}) time ([1-9][0-9]{0,3})",
+            cmd,
+        )
+    ):
+        _add(
+            system.setdefault("ethernet", {"profile": profile}),
+            {"link-flap": {"max-flaps": int(m[1]), "window": int(m[2])}},
+        )
+    elif profile == "eos" and cmd in {
+        "errdisable recovery cause link-flap",
+        "no errdisable recovery cause link-flap",
+    }:
+        _add(
+            system.setdefault("ethernet", {"profile": profile}),
+            {"link-flap-recovery": not cmd.startswith("no ")},
+        )
+    elif profile == "eos" and (
+        m := re.fullmatch(r"errdisable recovery interval ([1-9][0-9]{0,4})", cmd)
+    ):
+        _add(system.setdefault("ethernet", {"profile": profile}), {"recovery-interval": int(m[1])})
     else:
         return False
     return True
@@ -109,8 +141,20 @@ def global_lines(system):
     result = []
     if "udld-message-time-s" in settings:
         result.append(f"udld message time {settings['udld-message-time-s']}")
+    thresholds = {r["name"]: r["minimum-links"] for r in settings.get("tracking-threshold", [])}
     for group in settings.get("tracking-group", []):
         result.append("link tracking group " + group)
+        if group in thresholds:
+            result.extend([f" links minimum {thresholds[group]}", "!"])
+    if flap := settings.get("link-flap"):
+        result.append(
+            f"errdisable flap-setting cause link-flap max-flaps {flap['max-flaps']} time {flap['window']}"
+        )
+    if "link-flap-recovery" in settings:
+        prefix = "" if settings["link-flap-recovery"] else "no "
+        result.append(prefix + "errdisable recovery cause link-flap")
+    if "recovery-interval" in settings:
+        result.append(f"errdisable recovery interval {settings['recovery-interval']}")
     if "dom-interval-s" in settings:
         result.extend(
             ["transceiver type all", f" monitoring interval {settings['dom-interval-s']}", "!"]
@@ -179,6 +223,13 @@ def _decode(profile, cmd):
             if m[1]:
                 result["autonegotiation"] = m[1] == "auto"
             return result
+        if m := re.fullmatch(
+            r"link-debounce time (0|[1-9][0-9]{0,4})(?: (0|[1-9][0-9]{0,4}))?", cmd
+        ):
+            timer = {"up": int(m[1])}
+            if m[2] is not None:
+                timer["down"] = int(m[2])
+            return {"link-debounce": timer}
         if m := re.fullmatch(rf"link tracking group ({GROUP}) (upstream|downstream)", cmd):
             return {"tracking-group": m[1], "tracking-role": m[2]}
     if profile == "nxos":
@@ -320,6 +371,10 @@ def lines(settings):
             else "udld port"
             + {"normal": "", "disabled": " disable", "aggressive": " aggressive"}[settings["udld"]]
         )
+    if timer := settings.get("link-debounce"):
+        _require("up" in timer)
+        suffix = f" {timer['down']}" if "down" in timer else ""
+        output.append(f"link-debounce time {timer['up']}{suffix}")
     if "tracking-group" in settings:
         output.append(
             f"link tracking group {settings['tracking-group']} {settings.get('tracking-role', '')}"
@@ -345,7 +400,13 @@ def _validate_globals(settings):
         "ios": {"dom-interval-s"},
         "iosxe": {"dom-interval-s", "udld-message-time-s"},
         "sonic": {"fast-linkup"},
-        "eos": {"tracking-group"},
+        "eos": {
+            "tracking-group",
+            "tracking-threshold",
+            "link-flap",
+            "link-flap-recovery",
+            "recovery-interval",
+        },
     }
     _require(len(settings) > 1 and (settings.keys() - {"profile"}) <= allowed.get(profile, set()))
     if "dom-interval-s" in settings:
@@ -353,6 +414,11 @@ def _validate_globals(settings):
         _require(low <= settings["dom-interval-s"] <= high)
     if "fast-linkup" in settings:
         _require(settings["fast-linkup"])
+    if "tracking-threshold" in settings:
+        declared = settings.get("tracking-group", [])
+        keys = [r["name"] for r in settings["tracking-threshold"]]
+        selected = set(keys)
+        _require(keys and keys == [name for name in declared if name in selected])
     if "tracking-group" in settings:
         _require(
             settings["tracking-group"]
@@ -418,6 +484,47 @@ def validate(system, interfaces):
             _require(consume(profile, name, line, rebuilt))
         _require(rebuilt.get("ethernet") == settings)
     _require(len(profiles) <= 1)
+
+
+def eos_review(system, ports):
+    """Keep entered values intact and call out platform and topology assumptions."""
+    issues = set()
+    settings = system.get("ethernet", {})
+    if "recovery-interval" in settings:
+        issues.add("eos-global-errdisable-recovery-interval-review-required")
+    if settings.get("link-flap-recovery"):
+        issues.add("eos-link-flap-auto-recovery-review-required")
+    upstream = Counter()
+    downstream = set()
+    for row in ports:
+        cfg = row["config"]
+        port = cfg.get("ethernet", {})
+        if "tracking-group" in port:
+            group = port["tracking-group"]
+            if port["tracking-role"] == "upstream":
+                upstream[group] += 1
+            else:
+                downstream.add(group)
+        if "mtu" in cfg:
+            # cEOS 4.35.8M retains 9216, above the manual's documented IP limit.
+            if cfg["mtu"] > 9214:
+                issues.add("eos-ip-mtu-above-documented-limit")
+            if cfg["mtu"] <= 1280 and (
+                any(":" in addr for addr in cfg.get("address", [])) or "neighbor-discovery" in cfg
+            ):
+                issues.add("eos-ipv6-mtu-activation-review-required")
+            if (
+                cfg.get("routed") is False
+                or {"mode", "access-vlan", "trunk-allowed", "native-vlan"} & cfg.keys()
+            ):
+                issues.add("eos-ip-mtu-on-switched-port-review-required")
+    minimum = {r["name"]: r["minimum-links"] for r in settings.get("tracking-threshold", [])}
+    for group in settings.get("tracking-group", []):
+        if upstream[group] < minimum.get(group, 1):
+            issues.add("eos-tracking-insufficient-upstreams")
+        if group not in downstream:
+            issues.add("eos-tracking-no-downstream")
+    return issues
 
 
 def require_profile(platform, system, interfaces):

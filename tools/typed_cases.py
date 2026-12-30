@@ -4662,7 +4662,54 @@ def vectors(platform):
                     }
                 },
             )
-    for mtu in (1500, 9000, 9216):
+    if platform == "eos":
+        for up, down, native in [
+            (10000, None, "10000"),
+            (10000, 10000, "10000 10000"),
+            (0, 12500, "0 12500"),
+            (30000, 0, "30000 0"),
+            (2300, 900, "2300 900"),
+        ]:
+            timer = {"up": up}
+            if down is not None:
+                timer["down"] = down
+            yield iface(
+                "linkstate-debounce-" + native.replace(" ", "-"),
+                "link-debounce time " + native,
+                None,
+                None,
+                ethernet={"profile": "eos", "link-debounce": timer},
+            )
+        for name, native, values in [
+            (
+                "flap-limit",
+                "errdisable flap-setting cause link-flap max-flaps 15 time 30",
+                {"link-flap": {"max-flaps": 15, "window": 30}},
+            ),
+            ("flap-recovery", "errdisable recovery cause link-flap", {"link-flap-recovery": True}),
+            (
+                "flap-manual",
+                "no errdisable recovery cause link-flap",
+                {"link-flap-recovery": False},
+            ),
+            ("recovery-timer", "errdisable recovery interval 600", {"recovery-interval": 600}),
+            (
+                "tracking-minimum",
+                "link tracking group ROSETTA\n links minimum 2\n!",
+                {
+                    "tracking-group": ["ROSETTA"],
+                    "tracking-threshold": [{"name": "ROSETTA", "minimum-links": 2}],
+                },
+            ),
+        ]:
+            yield case(
+                "linkstate-" + name,
+                native,
+                system={"config": {"ethernet": {"profile": platform, **values}}},
+            )
+    for mtu in (
+        (68, 1280, 1492, 1500, 9000, 9214, 9216) if platform == "eos" else (1500, 9000, 9216)
+    ):
         yield iface(
             "mtu-" + str(mtu),
             f"mtu {mtu}",

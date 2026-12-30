@@ -4129,3 +4129,18 @@ iosxe-sdwan-sig-ha-backup-weight|Cloud and security integration
 iosxe-sdwan-sig-ha-weighted-pairs|Cloud and security integration
 iosxe-sdwan-sig-route-global-ha|Cloud and security integration
 iosxe-sdwan-sig-regional-branch|Cloud and security integration
+eos-ethernet-routed-mtu-9000|Frame size
+eos-ethernet-routed-mtu-9214|Frame size
+eos-ethernet-routed-mtu-9216|Frame size
+eos-ethernet-routed-mtu-1500|Frame size
+eos-ethernet-routed-mtu-1492|Frame size
+eos-ethernet-small-dual-stack|Frame size
+eos-ethernet-switched-mtu|Frame size
+eos-ethernet-link-directions|Link detection
+eos-ethernet-link-pair-debounce|Link detection
+eos-ethernet-flap-recovery|Link detection
+eos-ethernet-flap-manual|Link detection
+eos-ethernet-flap-upper|Link detection
+eos-ethernet-tracked-minimum|Link detection
+eos-ethernet-tracked-shortfall|Link detection
+eos-ethernet-tracked-independent|Link detection

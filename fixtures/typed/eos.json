@@ -1520,6 +1520,278 @@
     }
   },
   {
+    "id": "linkstate-debounce-10000",
+    "native": "interface Ethernet1\n link-debounce time 10000\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1",
+              "config": {
+                "name": "Ethernet1",
+                "ethernet": {
+                  "profile": "eos",
+                  "link-debounce": {
+                    "up": 10000
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "linkstate-debounce-10000-10000",
+    "native": "interface Ethernet1\n link-debounce time 10000 10000\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1",
+              "config": {
+                "name": "Ethernet1",
+                "ethernet": {
+                  "profile": "eos",
+                  "link-debounce": {
+                    "up": 10000,
+                    "down": 10000
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "linkstate-debounce-0-12500",
+    "native": "interface Ethernet1\n link-debounce time 0 12500\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1",
+              "config": {
+                "name": "Ethernet1",
+                "ethernet": {
+                  "profile": "eos",
+                  "link-debounce": {
+                    "up": 0,
+                    "down": 12500
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "linkstate-debounce-30000-0",
+    "native": "interface Ethernet1\n link-debounce time 30000 0\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1",
+              "config": {
+                "name": "Ethernet1",
+                "ethernet": {
+                  "profile": "eos",
+                  "link-debounce": {
+                    "up": 30000,
+                    "down": 0
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "linkstate-debounce-2300-900",
+    "native": "interface Ethernet1\n link-debounce time 2300 900\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1",
+              "config": {
+                "name": "Ethernet1",
+                "ethernet": {
+                  "profile": "eos",
+                  "link-debounce": {
+                    "up": 2300,
+                    "down": 900
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "linkstate-flap-limit",
+    "native": "errdisable flap-setting cause link-flap max-flaps 15 time 30\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ethernet": {
+              "profile": "eos",
+              "link-flap": {
+                "max-flaps": 15,
+                "window": 30
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "linkstate-flap-recovery",
+    "native": "errdisable recovery cause link-flap\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ethernet": {
+              "profile": "eos",
+              "link-flap-recovery": true
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "linkstate-flap-manual",
+    "native": "no errdisable recovery cause link-flap\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ethernet": {
+              "profile": "eos",
+              "link-flap-recovery": false
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "linkstate-recovery-timer",
+    "native": "errdisable recovery interval 600\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ethernet": {
+              "profile": "eos",
+              "recovery-interval": 600
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "linkstate-tracking-minimum",
+    "native": "link tracking group ROSETTA\n links minimum 2\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ethernet": {
+              "profile": "eos",
+              "tracking-group": [
+                "ROSETTA"
+              ],
+              "tracking-threshold": [
+                {
+                  "name": "ROSETTA",
+                  "minimum-links": 2
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "mtu-68",
+    "native": "interface Ethernet1\n mtu 68\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1",
+              "config": {
+                "name": "Ethernet1",
+                "mtu": 68
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "mtu-1280",
+    "native": "interface Ethernet1\n mtu 1280\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1",
+              "config": {
+                "name": "Ethernet1",
+                "mtu": 1280
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "mtu-1492",
+    "native": "interface Ethernet1\n mtu 1492\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1",
+              "config": {
+                "name": "Ethernet1",
+                "mtu": 1492
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "mtu-1500",
     "native": "interface Ethernet1\n mtu 1500\n!\n",
     "expected": {
@@ -1550,6 +1822,25 @@
               "config": {
                 "name": "Ethernet1",
                 "mtu": 9000
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "mtu-9214",
+    "native": "interface Ethernet1\n mtu 9214\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1",
+              "config": {
+                "name": "Ethernet1",
+                "mtu": 9214
               }
             }
           ]
