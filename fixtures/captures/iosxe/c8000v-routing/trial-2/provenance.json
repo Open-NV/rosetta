@@ -1,0 +1,96 @@
+{
+  "platform": "iosxe",
+  "release": "17.18.5",
+  "image": "c8000v-universalk9_8G_serial.17.18.05.qcow2",
+  "image_sha512": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "source": "https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5",
+  "emulator": "QEMU x86_64 TCG, snapshot disk, isolated NICs",
+  "resources": {
+    "cpus": 1,
+    "container_memory_gib": 6,
+    "network": "none",
+    "host_mounts": false
+  },
+  "trial": 2,
+  "candidate": "lab/c8000v/routing.psv",
+  "started_utc": "2026-12-30T04:29:47Z",
+  "finished_utc": "2026-12-30T04:53:35Z",
+  "runner_revision": "d3fc87346bc5e1a4b00c680747dd95811fbb8e4c",
+  "runner_sha256": {
+    "lab/c8000v/Dockerfile": "d8cf47416564754407dcc941073ea943c7a0086da72bfa24b700b7f29fed754a",
+    "lab/c8000v/run.sh": "e4ba678d26f5d1b6af6fa97225aad873e0efea0025b9b83b5d888ff3dea1ade5",
+    "lab/c8000v/run-container.sh": "940bab8b097b70568e3e3430720cf1f06ca744e49c88bad4ba71a659a2c02358",
+    "lab/c8000v/run-c8000v.exp": "981c433504c3c68ce238babd5a8b7f62f3f9deccfb1f9124e98dfca7a07db5f5",
+    "lab/c8000v/run-c8000v-te.exp": "27b8fe8ba94e2405d3fdbac509cd9752f6da143a61fbb9687e4bc0c49f57c777",
+    "lab/c8000v/run-c8000v-eogre.exp": "db0b150bb067b627289a9920b441265f240ebf02f6e376ef1a2beee6ed15b36b",
+    "lab/c8000v/run-c8000v-handoff.exp": "cd263d92276057ecca2f168a61513b087a24724c5b8e9ff6fe3d3c751e3de63a",
+    "lab/c8000v/run-c8000v-routing.exp": "f1da4b3bcf0e1e138276d6016aae5c0b0200ab42d3081734272033b05fbf2195",
+    "lab/c8000v/replay_routing.py": "f5fcaf04da9ddaa97797cd1fa4a3d1e1eec188566a7da0d3ac7f300a9fa80b1b",
+    "lab/c8000v/routing.psv": "fcb741f2c7c1104bdb8dbbd5d7c8ecc4511423ccb731e538264a78c10619b7a1"
+  },
+  "status": "projection-complete",
+  "exit_code": 0,
+  "selected_lines": {
+    "baseline": {
+      "attempt": 1,
+      "count_including_anchors_and_scope_marker": 3
+    },
+    "first": {
+      "attempt": 1,
+      "count_including_anchors_and_scope_marker": 35
+    },
+    "repeat": {
+      "attempt": 1,
+      "count_including_anchors_and_scope_marker": 35
+    }
+  },
+  "command_results": {
+    "confirmed": 31,
+    "counts": {
+      "alias": 7,
+      "input": 24
+    },
+    "by_id": {
+      "v6-routing": "input",
+      "filter": "input",
+      "policy": "input",
+      "match": "input",
+      "ospf": "input",
+      "ospf-id": "input",
+      "bgp": "input",
+      "bgp-id": "input",
+      "logs": "input",
+      "med": "input",
+      "session": "input",
+      "as": "input",
+      "peer-policy": "input",
+      "inbound": "input",
+      "inherit": "input",
+      "client": "input",
+      "client6": "alias",
+      "ipv4": "alias",
+      "activate": "input",
+      "reflect": "input",
+      "limit": "input",
+      "external": "input",
+      "policy-link": "input",
+      "paths": "input",
+      "export": "input",
+      "ipv6": "alias",
+      "activate6": "alias",
+      "reflect6": "alias",
+      "limit6": "alias",
+      "community6": "alias",
+      "paths6": "input"
+    }
+  },
+  "artifact_sha256": {
+    "projection.txt": "1041ddb7e5cd81b1c14e1c920516d0492755fe4a76023593445d5e9d11a0debc",
+    "selected.cfg": "9632fba92e90f74e66350a55613fb9509d234cfa1131ca733cab595afa010b6e"
+  },
+  "forwarding_tested": false,
+  "managed_tested": false,
+  "persistence_tested": false,
+  "peer_tested": false,
+  "scope": "Only pinned declarations at the expected nesting depth and with confirmed parents count. Two independent full reads must agree after a clean baseline. The selected file follows plan order with generated section delimiters. Prompt classification recognizes a bounded set of diagnostics. No route exchange, traffic, persistence or Manager operation was measured."
+}

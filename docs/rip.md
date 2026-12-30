@@ -115,9 +115,13 @@ Native CONFIG_DB support for RIP remains unresolved for the selected distributio
 `master.1318746-cbd805516`. Their packaged settings were off. The bundled
 CLI recognized ten RIPv2 and RIPng examples and rejected four negative
 controls. `local-syntax` in the inventory records only this observation.
-In the [two direct FRR trials](../lab/sonic/rip/partner/) the selected IPv4
+In the [first two direct FRR trials](../lab/sonic/rip/partner/) the selected IPv4
 and IPv6 prefixes changed as expected with the partner policy. Both learned
-routes disappeared on withdrawal in each trial. Only the bundled routing
+routes disappeared on withdrawal in each trial. [Five follow-up trials](../fixtures/captures/sonic/rip/partner/provenance.json)
+varied the IPv4 and IPv6 policies independently and exercised passive mode
+on either family or both. The passive families still learned permitted
+routes. The peer did not see the corresponding test prefixes as reachable
+during the observation windows. Only the bundled routing
 processes were exercised. Normal SONiC startup, CONFIG_DB management,
 persistence and forwarding remain open.
 
@@ -166,6 +170,18 @@ cover IPv4 static redistribution with an explicit route map on these
 profiles. RIPng, unfiltered imports and other route sources stay outside
 this new subset. A named policy still requires export review. This setting
 does not replace an outbound interface filter.
+
+The [isolated cEOS results](../lab/eos/rip/README.md#static-redistribution-readbacks)
+show why the RIP process needs its own check. Both readbacks contain a
+process shutdown that the inputs omitted. Rosetta reports a model
+difference and flags static export without explicit process enablement.
+An explicit enablement still requires export review.
+
+On [VyOS rolling](../lab/vyos/rip_static/README.md#what-the-guest-retained),
+each of two commits retained ten of eleven input statements. Both version
+leaves remained but the standalone RIP interface statement disappeared.
+The model records that difference. Verify effective interface enablement,
+export and withdrawal before using either configuration on a live link.
 
 ## EOS filter qualification warning
 

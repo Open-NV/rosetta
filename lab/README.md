@@ -171,11 +171,13 @@ Run a single command on an idle lab host. Wait for cleanup of `opennv-rosetta-la
 | `lab/vyos/run.sh pbr` | [VyOS policy readback](../fixtures/captures/vyos/pbr/) matched 12 committed IPv4 and IPv6 statements. No table creation or traffic. |
 | `lab/eos/run.sh campaign-access` | [cEOS access](../fixtures/captures/eos/access/) retained sFlow, a MAC ACL and its binding, and global 802.1X. Two access-mode projections were incomplete. |
 | `lab/vyos/run.sh access` | [VyOS bridge access](../fixtures/captures/vyos/access/) retained 14 interface, bridge, MAC filtering and sampling statements. |
+| `lab/eos/run.sh rip-static` | [Both RIPv2 candidates](eos/rip/README.md#static-redistribution-readbacks) retained all settings plus a process shutdown. Both original models differ from the projected readbacks. |
 | `lab/eos/run.sh campaign-wan` | [cEOS Ethernet and RIP](../fixtures/captures/eos/wan/) matched all four cases. |
 | `lab/sonic/run.sh campaign lab/sonic/campaign-wan-6.json` | [SONiC WAN handoffs](../fixtures/captures/sonic/campaigns/sonic-wan-6/) matched all six CONFIG_DB cases. |
 | `lab/vyos/run.sh failover` | [VyOS active-backup](vyos/failover/) switched to the other member. All three pings succeeded at each of three checkpoints on a guest-only link. |
 | `lab/vyos/run.sh lacp` | [VyOS 802.3ad](vyos/lacp/) returned 30 of 30 replies over five checkpoints, including each surviving Ethernet member and both restorations. |
 | `lab/vyos/run.sh bond` | [Two-port VyOS bond](vyos/bond/) matched all seven committed commands. No failover or recovery was attempted. |
+| `lab/vyos/run.sh rip-static` | [Two successive RIP policies](vyos/rip_static/README.md) each retained ten leaf commands. The standalone interface command was absent from both readbacks. |
 | `lab/vyos/run.sh wan` | [VyOS WAN and RIP](../fixtures/captures/vyos/wan/) matched 11 committed statements across Ethernet, VLAN 410, IPv4 RIP and RIPng. |
 | `lab/vyos/run.sh discovery` | [VyOS rolling](../fixtures/captures/vyos/discovery/) matched 11 Ethernet, LLDP, CDP and PIMv6 statements after commit. |
 | `lab/vyos/run.sh multicast` | [VyOS rolling](../fixtures/captures/vyos/multicast/) compared initial and final configuration around a commit for both address families and IPv4 RIP. The original timer failure is retained separately. |

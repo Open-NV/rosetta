@@ -1,0 +1,10 @@
+set interfaces ethernet eth5 address '192.0.2.17/30'
+set interfaces ethernet eth5 disable
+set protocols rip interface eth5 send version '2'
+set protocols rip interface eth5 receive version '2'
+set protocols rip redistribute static route-map 'RIP-STATIC-25'
+set protocols static route 198.51.100.128/25 next-hop 192.0.2.18
+set policy prefix-list RIP-STATIC-25 rule 20 action 'permit'
+set policy prefix-list RIP-STATIC-25 rule 20 prefix '198.51.100.128/25'
+set policy route-map RIP-STATIC-25 rule 20 action 'permit'
+set policy route-map RIP-STATIC-25 rule 20 match ip address prefix-list 'RIP-STATIC-25'

@@ -1,0 +1,10 @@
+set interfaces ethernet eth4 address '192.0.2.13/30'
+set interfaces ethernet eth4 disable
+set protocols rip interface eth4 send version '2'
+set protocols rip interface eth4 receive version '2'
+set protocols rip redistribute static route-map 'RIP-STATIC-24'
+set protocols static route 203.0.113.0/24 next-hop 192.0.2.14
+set policy prefix-list RIP-STATIC-24 rule 10 action 'permit'
+set policy prefix-list RIP-STATIC-24 rule 10 prefix '203.0.113.0/24'
+set policy route-map RIP-STATIC-24 rule 10 action 'permit'
+set policy route-map RIP-STATIC-24 rule 10 match ip address prefix-list 'RIP-STATIC-24'

@@ -90,3 +90,17 @@ def test_unresolved_map_and_cross_profile_models_fail_closed():
     process["family"] = "ipv6"
     with pytest.raises(ConfigError):
         validate(wrong_family)
+
+
+@pytest.mark.parametrize(
+    "suffix,review", [("", True), (" shutdown\n", True), (" no shutdown\n", False)]
+)
+def test_process_state_survives_independently_of_interface_shutdown(suffix, review):
+    candidate = EOS + suffix
+    result = check_device("eos", candidate)
+    assert result.candidate.round_trip
+    assert (
+        "eos-rip-static-export-process-enable-review-required" in result.candidate.issues
+    ) == review
+    assert "redistribution-route-export-review-required" in result.candidate.issues
+    assert not result.passed_offline_checks

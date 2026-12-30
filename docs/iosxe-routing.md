@@ -78,3 +78,29 @@ Cisco's IOS XE 17.x guides describe [BGP templates](https://www.cisco.com/c/en/u
 [redistribution with route maps](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iri-ip-prot-indep-0.html).
 The [research inventory](../fixtures/research/iosxe.json) identifies the
 assumptions for each independent variation.
+
+## What the isolated Catalyst returned
+
+The [first attempt](../fixtures/captures/iosxe/c8000v-routing/trial-1/provenance.json)
+stopped when the IPv6 family command returned the parent prompt. None of
+the 24 previous prompt matches counts as a successful readback. The
+[initial input](../fixtures/devices/iosxe-routing/initial.cfg) did not
+include global IPv6 unicast routing.
+
+The [second attempt](../fixtures/captures/iosxe/c8000v-routing/trial-2/provenance.json)
+enabled IPv6 unicast routing before the routing processes on a fresh
+Catalyst 8000V 17.18.05. This run entered the IPv6 family. The pair of
+attempts does not isolate the cause of the first failure.
+
+After a clean baseline, both reads contained all 31 selected declarations
+in the expected contexts. The [projection](../fixtures/captures/iosxe/c8000v-routing/trial-2/projection.txt)
+records 24 literal matches and seven allowed spelling changes. IOS XE
+omitted the unicast qualifier in two address family headers and used
+uppercase IPv6 text in five neighbor commands. The [selected configuration](../fixtures/captures/iosxe/c8000v-routing/trial-2/selected.cfg)
+uses the plan order and generated section endings. It parses to the same
+model as the input. The [replay tests](../tests/opennv/test_c8000v_routing_observations.py)
+check the saved results without an image. Review flags still apply.
+
+This trial verified selection counts only. It did not exercise the distinct
+peer advertisement and capability combinations in the offline matrix,
+negotiate a session, inject OSPF routes or save startup configuration.

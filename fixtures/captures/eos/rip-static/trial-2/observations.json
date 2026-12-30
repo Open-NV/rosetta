@@ -1,0 +1,75 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "serial_cli_only": true,
+  "raw_cli_output_retained": false,
+  "traffic_generated": false,
+  "candidate_cases": [
+    {
+      "id": "eos-rip-static-redistribution-rfc5737-24",
+      "candidate_sha256": "5786204df6a5656e9b85c06c8839282a7eeae2f289e59c2bbec9f4302631ddd0",
+      "expected_readback": [
+        "ip prefix-list RIP-STATIC-24 seq 10 permit 203.0.113.0/24",
+        "route-map RIP-STATIC-24 permit 10",
+        " match ip address prefix-list RIP-STATIC-24",
+        "ip route 203.0.113.0/24 192.0.2.14",
+        "interface Ethernet1",
+        " no switchport",
+        " ip address 192.0.2.13/30",
+        " shutdown",
+        "router rip",
+        " network 192.0.2.12/30",
+        " redistribute static route-map RIP-STATIC-24"
+      ],
+      "baseline": {
+        "status": "clear",
+        "matched_candidate_lines": []
+      },
+      "commands": [],
+      "routing_setup": [
+        {
+          "index": 0,
+          "status": "unavailable_command",
+          "unavailable_retries": 6
+        }
+      ],
+      "readback": {
+        "status": "different",
+        "extra_count": 0,
+        "matched_lines": [
+          "interface Ethernet1"
+        ],
+        "missing_lines": [
+          "ip prefix-list RIP-STATIC-24 seq 10 permit 203.0.113.0/24",
+          "route-map RIP-STATIC-24 permit 10",
+          " match ip address prefix-list RIP-STATIC-24",
+          "ip route 203.0.113.0/24 192.0.2.14",
+          " no switchport",
+          " ip address 192.0.2.13/30",
+          " shutdown",
+          "router rip",
+          " network 192.0.2.12/30",
+          " redistribute static route-map RIP-STATIC-24"
+        ]
+      },
+      "cleanup": [
+        {
+          "index": 0,
+          "status": "unavailable_command",
+          "unavailable_retries": 0
+        },
+        {
+          "index": 0,
+          "status": "accepted",
+          "unavailable_retries": 0
+        }
+      ],
+      "ip_routing_after_cleanup": "no ip routing",
+      "cleanup_verified": true,
+      "status": "mismatches"
+    }
+  ],
+  "ip_routing_initial": "no ip routing",
+  "overall_status": "mismatches",
+  "captured_utc": "2026-12-30T04:56:56.293239+00:00"
+}

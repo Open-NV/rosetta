@@ -1,0 +1,38 @@
+{
+  "trial": 4,
+  "platform": "eos",
+  "version": "cEOSarm-lab 4.35.8M",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "docker_image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "started_utc": "2026-12-30T04:58:35Z",
+  "finished_utc": "2026-12-30T04:59:39Z",
+  "exit_status": 0,
+  "removed": true,
+  "container": {
+    "network": "none",
+    "cpu_limit": 1,
+    "memory_limit_bytes": 3221225472,
+    "mounts": 0
+  },
+  "runner_revision": "b2faf81016e72c5ae8c9f5b4c12fda08b38b37db",
+  "runner_sha256": {
+    "lab/eos/run.sh": "668f254b1b5354ba16b53d7067cc9c88461fe2ac0b3abed641d71f4e13d91c0c",
+    "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+    "lab/eos/campaign/run.py": "7e76cacbbf2b9d5e5d29c63b9fd6a4c842273be6cead91f93fd403c5a4bd76f5",
+    "lab/eos/rip/static_probe.py": "7e3238e431b7f7d40181bda9c1d6fa9d19257c83ced7af8beb10d571314556ef"
+  },
+  "command": "bash lab/eos/run.sh rip-static",
+  "candidate_sha256": {
+    "eos-rip-static-redistribution-rfc5737-24": "5786204df6a5656e9b85c06c8839282a7eeae2f289e59c2bbec9f4302631ddd0",
+    "eos-rip-static-redistribution-rfc5737-25": "f147ae23718c38f9fad9b6b9a213bd5c858c131063637ad5ed5ffb01998a6a09"
+  },
+  "artifact_sha256": {
+    "observations.json": "c77b2868154a888970c55f9647fff9e3983b4c2ec117a70e23dfd03efe3c4d18",
+    "selected-24.cfg": "885ca7701ce367a178e49344fc382cd4ac870e5ecd0753686be32a0bd0b7a239",
+    "selected-25.cfg": "db3ca47e0b27c03b70352317e018c91074d7d7d1d0a6abff115a0f5daf5c02be"
+  },
+  "scope": "Each selected line must match under its parent. A failed command or differing readback stops the next case. Cleanup is scoped to the synthetic candidates. No route exchange or traffic was measured. Both projections retain the additional process shutdown as a final child of router rip. The relative position of that extra command is reconstructed. The original candidates omitted this setting, so their full models differ.",
+  "route_export_tested": false,
+  "forwarding_tested": false,
+  "startup_saved": false
+}

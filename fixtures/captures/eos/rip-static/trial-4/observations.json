@@ -1,0 +1,320 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "serial_cli_only": true,
+  "raw_cli_output_retained": false,
+  "traffic_generated": false,
+  "candidate_cases": [
+    {
+      "id": "eos-rip-static-redistribution-rfc5737-24",
+      "candidate_sha256": "5786204df6a5656e9b85c06c8839282a7eeae2f289e59c2bbec9f4302631ddd0",
+      "expected_readback": [
+        "ip prefix-list RIP-STATIC-24 seq 10 permit 203.0.113.0/24",
+        "route-map RIP-STATIC-24 permit 10",
+        " match ip address prefix-list RIP-STATIC-24",
+        "ip route 203.0.113.0/24 192.0.2.14",
+        "interface Ethernet1",
+        " no switchport",
+        " ip address 192.0.2.13/30",
+        " shutdown",
+        "router rip",
+        " network 192.0.2.12/30",
+        " redistribute static route-map RIP-STATIC-24"
+      ],
+      "baseline": {
+        "status": "clear",
+        "matched_candidate_lines": []
+      },
+      "commands": [
+        {
+          "index": 0,
+          "status": "accepted",
+          "unavailable_retries": 0
+        },
+        {
+          "index": 1,
+          "status": "accepted",
+          "unavailable_retries": 0
+        },
+        {
+          "index": 2,
+          "status": "accepted",
+          "unavailable_retries": 0
+        },
+        {
+          "index": 3,
+          "status": "accepted",
+          "unavailable_retries": 0
+        },
+        {
+          "index": 4,
+          "status": "accepted",
+          "unavailable_retries": 0
+        },
+        {
+          "index": 5,
+          "status": "accepted",
+          "unavailable_retries": 0
+        },
+        {
+          "index": 6,
+          "status": "accepted",
+          "unavailable_retries": 0
+        },
+        {
+          "index": 7,
+          "status": "accepted",
+          "unavailable_retries": 0
+        },
+        {
+          "index": 8,
+          "status": "accepted",
+          "unavailable_retries": 0
+        },
+        {
+          "index": 9,
+          "status": "accepted",
+          "unavailable_retries": 0
+        },
+        {
+          "index": 10,
+          "status": "accepted",
+          "unavailable_retries": 0
+        },
+        {
+          "index": 11,
+          "status": "accepted",
+          "unavailable_retries": 0
+        },
+        {
+          "index": 12,
+          "status": "accepted",
+          "unavailable_retries": 0
+        }
+      ],
+      "routing_setup": [
+        {
+          "index": 0,
+          "status": "accepted",
+          "unavailable_retries": 0
+        }
+      ],
+      "readback": {
+        "status": "matched-with-rip-shutdown",
+        "additional_settings": [
+          {
+            "scope": "router",
+            "command": "shutdown"
+          }
+        ],
+        "extra_count": 1,
+        "matched_lines": [
+          "interface Ethernet1",
+          " shutdown",
+          " no switchport",
+          " ip address 192.0.2.13/30",
+          "ip prefix-list RIP-STATIC-24 seq 10 permit 203.0.113.0/24",
+          "ip route 203.0.113.0/24 192.0.2.14",
+          "route-map RIP-STATIC-24 permit 10",
+          " match ip address prefix-list RIP-STATIC-24",
+          "router rip",
+          " network 192.0.2.12/30",
+          " redistribute static route-map RIP-STATIC-24"
+        ],
+        "missing_lines": []
+      },
+      "cleanup": [
+        {
+          "index": 0,
+          "status": "accepted",
+          "unavailable_retries": 0
+        },
+        {
+          "index": 1,
+          "status": "accepted",
+          "unavailable_retries": 0
+        },
+        {
+          "index": 2,
+          "status": "accepted",
+          "unavailable_retries": 0
+        },
+        {
+          "index": 3,
+          "status": "accepted",
+          "unavailable_retries": 0
+        },
+        {
+          "index": 4,
+          "status": "accepted",
+          "unavailable_retries": 0
+        },
+        {
+          "index": 0,
+          "status": "accepted",
+          "unavailable_retries": 0
+        }
+      ],
+      "ip_routing_after_cleanup": "no ip routing",
+      "cleanup_verified": true,
+      "status": "passed"
+    },
+    {
+      "id": "eos-rip-static-redistribution-rfc5737-25",
+      "candidate_sha256": "f147ae23718c38f9fad9b6b9a213bd5c858c131063637ad5ed5ffb01998a6a09",
+      "expected_readback": [
+        "ip prefix-list RIP-STATIC-25 seq 20 permit 198.51.100.128/25",
+        "route-map RIP-STATIC-25 permit 20",
+        " match ip address prefix-list RIP-STATIC-25",
+        "ip route 198.51.100.128/25 192.0.2.18",
+        "interface Ethernet2",
+        " no switchport",
+        " ip address 192.0.2.17/30",
+        " shutdown",
+        "router rip",
+        " network 192.0.2.16/30",
+        " redistribute static route-map RIP-STATIC-25"
+      ],
+      "baseline": {
+        "status": "clear",
+        "matched_candidate_lines": []
+      },
+      "commands": [
+        {
+          "index": 0,
+          "status": "accepted",
+          "unavailable_retries": 0
+        },
+        {
+          "index": 1,
+          "status": "accepted",
+          "unavailable_retries": 0
+        },
+        {
+          "index": 2,
+          "status": "accepted",
+          "unavailable_retries": 0
+        },
+        {
+          "index": 3,
+          "status": "accepted",
+          "unavailable_retries": 0
+        },
+        {
+          "index": 4,
+          "status": "accepted",
+          "unavailable_retries": 0
+        },
+        {
+          "index": 5,
+          "status": "accepted",
+          "unavailable_retries": 0
+        },
+        {
+          "index": 6,
+          "status": "accepted",
+          "unavailable_retries": 0
+        },
+        {
+          "index": 7,
+          "status": "accepted",
+          "unavailable_retries": 0
+        },
+        {
+          "index": 8,
+          "status": "accepted",
+          "unavailable_retries": 0
+        },
+        {
+          "index": 9,
+          "status": "accepted",
+          "unavailable_retries": 0
+        },
+        {
+          "index": 10,
+          "status": "accepted",
+          "unavailable_retries": 0
+        },
+        {
+          "index": 11,
+          "status": "accepted",
+          "unavailable_retries": 0
+        },
+        {
+          "index": 12,
+          "status": "accepted",
+          "unavailable_retries": 0
+        }
+      ],
+      "routing_setup": [
+        {
+          "index": 0,
+          "status": "accepted",
+          "unavailable_retries": 0
+        }
+      ],
+      "readback": {
+        "status": "matched-with-rip-shutdown",
+        "additional_settings": [
+          {
+            "scope": "router",
+            "command": "shutdown"
+          }
+        ],
+        "extra_count": 1,
+        "matched_lines": [
+          "interface Ethernet2",
+          " shutdown",
+          " no switchport",
+          " ip address 192.0.2.17/30",
+          "ip prefix-list RIP-STATIC-25 seq 20 permit 198.51.100.128/25",
+          "ip route 198.51.100.128/25 192.0.2.18",
+          "route-map RIP-STATIC-25 permit 20",
+          " match ip address prefix-list RIP-STATIC-25",
+          "router rip",
+          " network 192.0.2.16/30",
+          " redistribute static route-map RIP-STATIC-25"
+        ],
+        "missing_lines": []
+      },
+      "cleanup": [
+        {
+          "index": 0,
+          "status": "accepted",
+          "unavailable_retries": 0
+        },
+        {
+          "index": 1,
+          "status": "accepted",
+          "unavailable_retries": 0
+        },
+        {
+          "index": 2,
+          "status": "accepted",
+          "unavailable_retries": 0
+        },
+        {
+          "index": 3,
+          "status": "accepted",
+          "unavailable_retries": 0
+        },
+        {
+          "index": 4,
+          "status": "accepted",
+          "unavailable_retries": 0
+        },
+        {
+          "index": 0,
+          "status": "accepted",
+          "unavailable_retries": 0
+        }
+      ],
+      "ip_routing_after_cleanup": "no ip routing",
+      "cleanup_verified": true,
+      "status": "passed"
+    }
+  ],
+  "ip_routing_initial": "no ip routing",
+  "overall_status": "passed",
+  "captured_utc": "2026-12-30T04:59:38.779417+00:00"
+}

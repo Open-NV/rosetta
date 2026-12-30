@@ -1,0 +1,30 @@
+{
+  "archive_sha256": "77d8a4f096327293c45ca1737f45db0d471d5a6cb4c3f78d0e60da8ed9e98eae",
+  "candidate_sha256": {
+    "vyos-rip-static-redistribution-rfc5737-24": "dc927b5838e6ca57b57ee75fd522784d0b90e0e3febc32c0c67881c884214069",
+    "vyos-rip-static-redistribution-rfc5737-25": "ab0ca102ed477f44c213f7e9e107a8560c8767ed73cc320e6e84efa22f9004e2"
+  },
+  "commits_confirmed": 0,
+  "container": {
+    "cpus": 1,
+    "memory_gib": 3,
+    "network": "none"
+  },
+  "fixture_cases": [
+    "vyos-rip-static-redistribution-rfc5737-24",
+    "vyos-rip-static-redistribution-rfc5737-25"
+  ],
+  "guest": {
+    "emulation": "qemu-system-x86_64 TCG",
+    "memory_mib": 2048,
+    "vcpus": 1
+  },
+  "last_step": "started",
+  "observations": {},
+  "observed_utc": "2026-12-30T05:04:35.017326+00:00",
+  "readback_statements": 0,
+  "reason": "readback",
+  "schema": "opennv-vyos-ripv2-static-route-map/v1",
+  "status": "fail",
+  "topology": "One VyOS guest with six isolated Ethernet ports and an administratively disabled test interface in each case"
+}

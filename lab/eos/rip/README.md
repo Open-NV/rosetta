@@ -58,3 +58,28 @@ second /32 in two updates separated by at least five seconds. Withdrawal
 restored the original table. This result shows that reversing the global
 permits changes the exchange on this build. The interface-specific failures
 in B and C remain open. There was no forwarding or IPv6 test.
+
+## Static redistribution readbacks
+
+Run `bash lab/eos/run.sh rip-static` from the repository root in the
+development environment with no other lab active. This test creates two
+internal Ethernet links without external connectivity. It uses the same
+TUN device as the other routing trials. It sends the two [pinned
+candidates](../../../fixtures/research/eos.json) sequentially with
+a baseline check and scoped cleanup before continuing. No peer is started.
+
+| Attempt | Result on cEOSarm-lab 4.35.8M |
+| --- | --- |
+| [1](../../../fixtures/captures/eos/rip-static/trial-1/observations.json) | Routing setup failed before any candidate command. The specific diagnostic was unavailable. |
+| [2](../../../fixtures/captures/eos/rip-static/trial-2/observations.json) | The CLI reported the routing setup command unavailable even after six bounded retries. Both initial runs omitted the TUN device. |
+| [3](../../../fixtures/captures/eos/rip-static/trial-3/observations.json) | With the routing device present, the /24 case retained every requested line and one unknown extra. The check stopped after cleanup. This record cannot identify the extra. |
+| [4](../../../fixtures/captures/eos/rip-static/trial-4/observations.json) | Both checks observed all requested settings and one additional process shutdown. The test restored the initial global routing setting and verified removal of the policy before proceeding. |
+
+The successful readback check recognizes only the exact additional
+`router rip` → `shutdown` path. Other extra commands in the selected scopes
+stop the trial. The [projected /24](../../../fixtures/captures/eos/rip-static/trial-4/selected-24.cfg)
+and [projected /25](../../../fixtures/captures/eos/rip-static/trial-4/selected-25.cfg)
+append the observed shutdown to that process. The placement inside the
+section is reconstructed. Both model comparisons against the original
+candidates report a difference. Keep the process disabled until actual
+route exchange, filters and withdrawal can be tested in an isolated lab.

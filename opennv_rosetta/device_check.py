@@ -1287,6 +1287,14 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
     ):
         issues.add("managed-ripng-release-vpn-and-policy-review-required")
     for process in rip.get("rip-process", []):
+        if (
+            profile == "eos"
+            and "redistribute-static-map" in process
+            and process.get("enabled") is not True
+        ):
+            # The isolated cEOS readback included process shutdown even
+            # when the input only shut the Ethernet interface.
+            issues.add("eos-rip-static-export-process-enable-review-required")
         if process.keys() & {"redistribute-static-map", "redistribute-direct-map"}:
             issues.add("redistribution-route-export-review-required")
         if any(
