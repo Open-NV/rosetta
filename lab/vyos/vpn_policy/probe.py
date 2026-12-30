@@ -6,6 +6,7 @@ import json
 import os
 import shlex
 import subprocess
+import sys
 from pathlib import Path
 
 WG = "set interfaces wireguard wg23 "
@@ -37,22 +38,28 @@ GROUPS = {
         ("RANGE-6 range start 2001:db8:200::10", "RANGE-6 range stop 2001:db8:200::40"),
     ),
 }
-DEPENDS = {"peer": "wg", "role": "open", "push": "open"}
+ROLE_PLAN = ("open", "role", "withauth", "restored")
+SELECTIONS = {
+    **GROUPS,
+    "withauth": (OV, SERVER + ("tls role passive", "tls auth-key lab-control")),
+    "restored": (OV, SERVER),
+}
+DEPENDS = {"peer": "wg", "role": "open", "push": "open", "withauth": "open", "restored": "withauth"}
 LAUNCH = ["sudo", "-n", "-u", "vyos", "-g", "vyattacfg", "/bin/vbash", "-s"]
 INIT = ["unset HISTFILE", "set +o history", "source /opt/vyatta/etc/functions/script-template"]
 
 
 def public(stage):
-    prefix, options = GROUPS[stage]
+    prefix, options = SELECTIONS[stage]
     return [prefix + option for option in options]
 
 
 def select(stage, lines):
     expected = {tuple(line.split()): i for i, line in enumerate(public(stage))}
-    prefix = GROUPS[stage][0]
+    prefix = SELECTIONS[stage][0]
     scope = tuple(prefix.split())
     if prefix == POOL:
-        scope += (GROUPS[stage][1][0].split()[0],)
+        scope += (SELECTIONS[stage][1][0].split()[0],)
     result = {}
     for line in lines:
         if not line.startswith(("set interfaces wireguard ", "set interfaces openvpn ", POOL)):
@@ -173,6 +180,21 @@ def credentials():
 def setup(stage):
     if stage == "open":
         return credentials()
+    if stage == "withauth":
+        encoded = run(["openvpn", "--genkey", "secret", "/dev/stdout"]).decode("ascii")
+        key = "".join(line for line in encoded.splitlines() if line and line[0] not in "#-")
+        if len(key) != 512 or len(bytes.fromhex(key)) != 256:
+            raise ValueError("key")
+        return [
+            "set pki openvpn shared-secret lab-control key " + key,
+            "set pki openvpn shared-secret lab-control version 1",
+        ]
+    if stage == "restored":
+        return [
+            "delete interfaces openvpn vtun20 tls role",
+            "delete interfaces openvpn vtun20 tls auth-key",
+            "delete pki openvpn shared-secret lab-control",
+        ]
     if stage in {"wg", "peer"}:
         data = run(["wg", "genkey"])
         command = "private-key "
@@ -193,7 +215,7 @@ def snapshot():
     return lines
 
 
-def exercise(stage, *, remove_role=False):
+def exercise(stage, *, remove_role=False, compare_role=False):
     step = "setup"
     try:
         commands = setup(stage)
@@ -215,22 +237,27 @@ def exercise(stage, *, remove_role=False):
         status = shell(lines).splitlines()
         if "SET_OK" not in status:
             return step
-        if "COMMIT_OK" not in status or "COMMIT_FAILED" in status:
-            if stage == "role" and any(
-                'Cannot specify "tls role" in client-server mode' in line for line in status
-            ):
-                return "role-rejected"
-            return "commit"
+        rejected = stage == "role" and any(
+            'Cannot specify "tls role" in client-server mode' in line for line in status
+        )
+        failed = "COMMIT_OK" not in status or "COMMIT_FAILED" in status
+        if not compare_role and (failed or rejected):
+            return "role-rejected" if rejected else "commit"
         step = "read"
         observed = select(stage, snapshot())
-        if len(observed) != len(public(stage)):
+        outcome = "match"
+        if compare_role and set(observed) == set(range(len(SERVER))):
+            outcome = "denied" if rejected else "unchanged"
+        elif failed or rejected:
+            return "commit"
+        elif len(observed) != len(public(stage)):
             return "missing"
-        return "match " + ",".join(f"{i}:{mask}" for i, mask in observed.items())
+        return outcome + " " + ",".join(f"{i}:{mask}" for i, mask in observed.items())
     except Exception:
         return step
 
 
-def main():
+def main(*, role_only=False):
     print("\nROSETTA_STARTED", flush=True)
     try:
         isolation()
@@ -248,11 +275,15 @@ def main():
         return 1
     print("VPN_RESULT baseline", flush=True)
     matched = set()
-    for stage in GROUPS:
+    for stage in ROLE_PLAN if role_only else GROUPS:
         if stage in DEPENDS and DEPENDS[stage] not in matched:
             outcome = "skipped"
         else:
-            outcome = exercise(stage, remove_role=stage == "push" and "role" in matched)
+            outcome = exercise(
+                stage,
+                remove_role=stage == "push" and "role" in matched,
+                compare_role=role_only and stage == "role",
+            )
         if outcome.startswith("match "):
             matched.add(stage)
         print(f"VPN_RESULT {stage} {outcome}", flush=True)
@@ -261,4 +292,4 @@ def main():
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(main(role_only=sys.argv[1:] == ["vpn-role"]))

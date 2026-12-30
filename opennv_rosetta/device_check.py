@@ -501,6 +501,8 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
                 "ca-certificate" in tls or "peer-fingerprint" in tls
             ):
                 issues.add("vyos-openvpn-trust-or-identity-unconfirmed")
+            if link["mode"] in {"client", "server"} and "role" in tls and "auth-key" not in tls:
+                issues.add("vyos-openvpn-tls-role-without-auth-key-in-client-server-mode")
             if {"auth-key", "crypt-key"} <= tls.keys():
                 issues.add("vyos-openvpn-control-channel-options-review-required")
             if link.get("hash") in {"md5", "sha1"} or tls.get("tls-version-min") in {"1.0", "1.1"}:
@@ -909,7 +911,9 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
             issues.add("vyos-webproxy-listener-acl-and-content-review-required")
         if remote := edge.get("ipsec-remote-access"):
             issues.add("vyos-remote-access-pki-policy-and-routing-review-required")
-            if any("client-mode" not in row for row in remote["connection"]):
+            if not remote.get("connection"):
+                issues.add("vyos-remote-access-pool-only")
+            elif any("client-mode" not in row for row in remote["connection"]):
                 issues.add("vyos-remote-access-client-authentication-unspecified")
     if ipsec := device.get("vyos-ipsec"):
         issues.update(vyos_ipsec.issues(ipsec, device))

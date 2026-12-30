@@ -3,7 +3,7 @@
 log_user 0
 set timeout 720
 lassign $argv iso work disk size sha phase
-if {$phase ni {{} bridgepolicy bridgeaging urpf observability ipfix rpfpolicy ethernet-tunnels vrrp macsec vpn-policy macsec-policy macsec-recovery qos qinq forwarding nat44 gre failover lacp vxlan dhcp-lease dns-probe pref64 pref64-wire rip rip-guard rip-static rip-export bfd-static relayprobe relayguard}} { exit 2 }
+if {$phase ni {{} bridgepolicy bridgeaging urpf observability ipfix rpfpolicy ethernet-tunnels vrrp macsec vpn-policy vpn-role macsec-policy macsec-recovery qos qinq forwarding nat44 gre failover lacp vxlan dhcp-lease dns-probe pref64 pref64-wire rip rip-guard rip-static rip-export bfd-static relayprobe relayguard}} { exit 2 }
 if {![regexp {^[1-9][0-9]{1,5}$} $size] || ![regexp {^[a-f0-9]{64}$} $sha]} {
     exit 2
 }
@@ -106,6 +106,8 @@ puts $out "verified"
 # fixed markers is exported, including on script or interpreter failure.
 if {$phase eq "bfd-static"} {
     send -s -- {timeout 560 python3 -I /run/rosetta.py 2>/dev/null; printf '\nROSETTA_EXIT %s\n' "$?"}
+} elseif {$phase eq "vpn-role"} {
+    send -s -- {timeout 320 python3 -I /run/rosetta.py vpn-role 2>/dev/null; printf '\nROSETTA_EXIT %s\n' "$?"}
 } elseif {$phase in {vpn-policy macsec-policy relayprobe relayguard lacp pref64 pref64-wire urpf bridgeaging observability ipfix rpfpolicy bridgepolicy rip-static rip-export}} {
     send -s -- {timeout 320 python3 -I /run/rosetta.py 2>/dev/null; printf '\nROSETTA_EXIT %s\n' "$?"}
 } else {
@@ -123,10 +125,10 @@ expect {
     eof { exit 1 }
 }
 set timeout 360
-if {$phase eq "vpn-policy"} {
+if {$phase in {vpn-policy vpn-role}} {
     set markers 0
     expect {
-        -re {(^|\n)VPN_RESULT (baseline|baseline-failed|complete|(?:wg|peer|open|role|push|prefix[46]|range[46]) (?:role-rejected|setup|configure|commit|read|missing|skipped|match [0-9:,]{1,64}))\r*\n} {
+        -re {(^|\n)VPN_RESULT (baseline|baseline-failed|complete|(?:wg|peer|open|role|withauth|restored|push|prefix[46]|range[46]) (?:role-rejected|setup|configure|commit|read|missing|skipped|(?:match|unchanged|denied) [0-9:,]{1,64}))\r*\n} {
             if {[incr markers] > 11} { exit 1 }
             puts $out $expect_out(2,string)
             exp_continue -continue_timer

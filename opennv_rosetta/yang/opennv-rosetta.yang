@@ -26,7 +26,8 @@ module opennv-rosetta {
        protected trunk scopes and explicit IP source guard exclusions.
        Preserve SONiC FEATURE startup policy, scope and ownership.
        Preserve Cisco and EOS SNMP view subtree selection and exclusions.
-       Model explicit SSH authentication timeouts on autonomous IOS XE.";
+       Model explicit SSH authentication timeouts on autonomous IOS XE.
+       Allow separate VyOS IPsec pools with prefix or inclusive range allocation.";
   }
   revision 2026-12-29 {
     description
@@ -10637,17 +10638,25 @@ module opennv-rosetta {
         leaf-list reply-block-mime { type string { length "3..127"; } ordered-by user; }
       }
       container ipsec-remote-access {
-        presence "Certificate-based IKEv2 access service.";
+        presence "IPsec pools and optional certificate-based IKEv2 connections.";
         list pool {
           min-elements 1;
           key name;
           leaf name { type string { length "1..64"; } }
           leaf family { type enumeration { enum ipv4; enum ipv6; } mandatory true; }
-          leaf prefix { type prefix; mandatory true; }
+          choice allocation {
+            mandatory true;
+            case prefix-allocation {
+              leaf prefix { type prefix; }
+            }
+            case range-allocation {
+              leaf start { type ip-literal; mandatory true; }
+              leaf stop { type ip-literal; mandatory true; }
+            }
+          }
           leaf-list name-server { type ip-literal; ordered-by user; }
         }
         list connection {
-          min-elements 1;
           key name;
           leaf name { type string { length "1..64"; } }
           leaf local-address { type ip-literal; mandatory true; }

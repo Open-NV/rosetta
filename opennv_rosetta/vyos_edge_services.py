@@ -49,6 +49,13 @@ def _prefix(value):
     return parsed
 
 
+def _pool_range(start, stop):
+    first, last = _ip(start), _ip(stop)
+    if first.version != last.version or int(first) > int(last):
+        _fail("VyOS remote-access pool range must be ordered and use one address family")
+    return first, last
+
+
 def _port(value):
     if type(value) is not int or not 1 <= value <= 65535:
         _fail("VyOS webproxy port must be from 1 through 65535")
@@ -128,12 +135,20 @@ class Projection:
             if len(tail) >= 3 and tail[0] == "pool":
                 name = _name(tail[1], "remote-access pool name")
                 if tail[2] == "prefix" and len(tail) == 4:
-                    if name in self.pools and "prefix" in self.pools[name]:
-                        _fail("Duplicate VyOS remote-access pool prefix")
                     row = self.pools.setdefault(name, {"name": name})
+                    if "prefix" in row or "start" in row or "stop" in row:
+                        _fail("Duplicate or mixed VyOS remote-access pool allocation")
                     prefix = _prefix(tail[3])
                     row["family"] = "ipv4" if prefix.version == 4 else "ipv6"
                     row["prefix"] = str(prefix)
+                    return True
+                if tail[2] == "range" and len(tail) == 5 and tail[3] in {"start", "stop"}:
+                    row = self.pools.setdefault(name, {"name": name})
+                    if "prefix" in row or tail[3] in row:
+                        _fail("Duplicate or mixed VyOS remote-access pool allocation")
+                    address = _ip(tail[4])
+                    row[tail[3]] = str(address)
+                    row.setdefault("family", f"ipv{address.version}")
                     return True
                 if tail[2] == "name-server" and len(tail) == 4:
                     row = self.pools.setdefault(name, {"name": name})
@@ -206,10 +221,10 @@ class Projection:
         ):
             result["webproxy"] = self.proxy
         if self.pools or self.connections:
-            result["ipsec-remote-access"] = {
-                "pool": list(self.pools.values()),
-                "connection": list(self.connections.values()),
-            }
+            remote = {"pool": list(self.pools.values())}
+            if self.connections:
+                remote["connection"] = list(self.connections.values())
+            result["ipsec-remote-access"] = remote
         return result if len(result) > 1 else None
 
 
@@ -258,28 +273,37 @@ def validate(data):
             _fail("Invalid or duplicate VyOS webproxy MIME type")
     if "ipsec-remote-access" in data:
         remote = data["ipsec-remote-access"]
-        if not isinstance(remote, dict) or set(remote) != {"pool", "connection"}:
+        if not isinstance(remote, dict) or set(remote) - {"pool", "connection"}:
             _fail("Unsupported VyOS remote-access model fields")
-        if not isinstance(remote["pool"], list) or not isinstance(remote["connection"], list):
-            _fail("VyOS remote-access pools and connections must be lists")
-        if not remote["pool"] or not remote["connection"]:
-            _fail("Remote-access pool and connection are required")
+        if not isinstance(remote.get("pool"), list) or not remote["pool"]:
+            _fail("At least one VyOS remote-access pool is required")
+        if not isinstance(remote.get("connection", []), list):
+            _fail("VyOS remote-access connections must be a list")
         pools = {}
         networks = {4: [], 6: []}
         for row in remote["pool"]:
             if (
                 not isinstance(row, dict)
-                or set(row) - {"name", "family", "prefix", "name-server"}
-                or not {"name", "family", "prefix"} <= set(row)
+                or set(row) - {"name", "family", "prefix", "start", "stop", "name-server"}
+                or not {"name", "family"} <= set(row)
+                or set(row) & {"prefix", "start", "stop"} not in ({"prefix"}, {"start", "stop"})
             ):
                 _fail("Invalid VyOS remote-access pool")
             name = _name(row["name"], "remote-access pool name")
-            prefix = _prefix(row["prefix"])
-            family = "ipv4" if prefix.version == 4 else "ipv6"
+            if "prefix" in row:
+                prefix = _prefix(row["prefix"])
+                family_num = prefix.version
+                networks[family_num].append(
+                    (int(prefix.network_address), int(prefix.broadcast_address), name)
+                )
+            else:
+                first, last = _pool_range(row["start"], row["stop"])
+                family_num = first.version
+                networks[family_num].append((int(first), int(last), name))
+            family = "ipv4" if family_num == 4 else "ipv6"
             if name in pools or row["family"] != family:
                 _fail("Duplicate or wrong-family VyOS remote-access pool")
             pools[name] = family
-            networks[prefix.version].append(prefix)
             servers = row.get("name-server", [])
             if not isinstance(servers, list) or any(
                 not isinstance(server, str) for server in servers
@@ -288,13 +312,13 @@ def validate(data):
             if len(servers) != len(set(servers)):
                 _fail("Invalid or duplicate VyOS remote-access pool name servers")
             for server in servers:
-                _ip(server, prefix.version)
+                _ip(server, family_num)
         for family_networks in networks.values():
             family_networks.sort()
-            if any(a.overlaps(b) for a, b in zip(family_networks, family_networks[1:])):
+            if any(a[1] >= b[0] for a, b in zip(family_networks, family_networks[1:])):
                 _fail("Overlapping remote-access address pools")
         connections = set()
-        for row in remote["connection"]:
+        for row in remote.get("connection", []):
             required = {
                 "name",
                 "local-address",
@@ -379,14 +403,22 @@ def render(profile, data):
     remote = data.get("ipsec-remote-access")
     if remote:
         for row in remote["pool"]:
-            lines.append(
-                f"set vpn ipsec remote-access pool {row['name']} prefix '{row['prefix']}'\n"
-            )
+            if "prefix" in row:
+                lines.append(
+                    f"set vpn ipsec remote-access pool {row['name']} prefix '{row['prefix']}'\n"
+                )
+            else:
+                lines.append(
+                    f"set vpn ipsec remote-access pool {row['name']} range start '{row['start']}'\n"
+                )
+                lines.append(
+                    f"set vpn ipsec remote-access pool {row['name']} range stop '{row['stop']}'\n"
+                )
             for server in row.get("name-server", []):
                 lines.append(
                     f"set vpn ipsec remote-access pool {row['name']} name-server '{server}'\n"
                 )
-        for row in remote["connection"]:
+        for row in remote.get("connection", []):
             base = f"set vpn ipsec remote-access connection {row['name']}"
             lines.extend(
                 [

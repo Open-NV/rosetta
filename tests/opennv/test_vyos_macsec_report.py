@@ -285,3 +285,23 @@ def test_trial_nine_has_bidirectional_software_counter_evidence():
         START.replace(SHA, record["probe_sha256"]) + line, record["probe_sha256"], 0
     )
     assert decoded == {k: v for k, v in record.items() if k != "capture_time_utc"}
+
+
+def test_role_probe_filters_the_private_console(tmp_path):
+    lines = [
+        "baseline",
+        "open match 1:0",
+        "role unchanged 1:0",
+        "withauth match 1:0",
+        "restored match 1:0",
+        "complete",
+    ]
+    response = ["VPN_RESULT " + line for line in lines]
+    response.insert(1, "VPN_RESULT withauth PRIVATE-CANARY")
+    _fake_terminal(
+        tmp_path,
+        "\n".join(response + ["ROSETTA_EXIT 0"]),
+        0,
+        "\n".join(lines + ["exit 0"]),
+        "vpn-role",
+    )

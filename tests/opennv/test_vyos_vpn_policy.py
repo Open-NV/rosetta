@@ -110,3 +110,75 @@ def test_out_of_scope_rows_and_absent_keys():
     assert probe.select("peer", [probe.WG + "peer LAB public-key X"]) == {}
     with pytest.raises(ValueError):
         report.reconstruct("wg", "0:0,1:512")
+
+
+@pytest.mark.parametrize("mode", ["server", "client"])
+@pytest.mark.parametrize("auth", [True, False])
+def test_explicit_tls_role_requires_separate_auth_key_in_client_server_mode(mode, auth):
+    from opennv_rosetta import check_device
+
+    commands = [
+        "mode " + mode,
+        "protocol udp",
+        "tls role passive",
+        "tls certificate LAB",
+        "tls ca-certificate CA",
+    ]
+    if auth:
+        commands.append("tls auth-key LAB-AUTH")
+    source = "\n".join(probe.OV + word for word in commands) + "\n"
+    review = check_device("vyos", source, readback=source)
+    issue = "vyos-openvpn-tls-role-without-auth-key-in-client-server-mode"
+    assert (issue in review.candidate.issues) == (not auth)
+    assert not review.passed_offline_checks
+
+
+@pytest.mark.parametrize("diagnostic,expected", [(True, "denied"), (False, "unchanged")])
+def test_compare_role_rechecks_server_even_if_commit_returns_success(
+    monkeypatch, capsys, diagnostic, expected
+):
+    monkeypatch.setattr(probe, "isolation", lambda: None)
+    monkeypatch.setattr(probe, "setup", lambda stage: [])
+    current = None
+
+    def shell(lines):
+        nonlocal current
+        if lines == ["run show configuration commands"]:
+            return "set system host-name lab\n" + (
+                "\n".join(probe.public(current)) if current else ""
+            )
+        text = "\n".join(lines)
+        if current is None:
+            current = "open"
+        elif "auth-key lab-control" in text:
+            current = "withauth"
+        elif current == "withauth":
+            current = "restored"
+        elif diagnostic:
+            return 'SET_OK\nCannot specify "tls role" in client-server mode\nCOMMIT_OK\n'
+        return "SET_OK\nCOMMIT_OK\n"
+
+    monkeypatch.setattr(probe, "shell", shell)
+    assert probe.main(role_only=True) == 0
+    markers = capsys.readouterr().out.strip().splitlines()[1:]
+    progress = (
+        START
+        + "".join(marker.removeprefix("VPN_RESULT ") + "\n" for marker in markers)
+        + "exit 0\n"
+    )
+    info, files = report.decode(progress, 0, role_only=True)
+    assert info["status"] == "matched"
+    assert info["stages"]["role"] == expected
+    assert files["open.set"] == files["role.set"] == files["restored.set"]
+    assert "tls auth-key lab-control" in files["withauth.set"]
+    with pytest.raises(ValueError):
+        report.decode(progress, 0)
+
+
+def test_reference_to_temporary_auth_key_never_includes_key_value(monkeypatch):
+    monkeypatch.setattr(probe, "run", lambda args: b"# header\n" + b"ab" * 256 + b"\n")
+    assert len(probe.setup("withauth")) == 2
+    assert all("ab" * 64 not in line for line in probe.public("withauth"))
+    monkeypatch.setattr(probe, "run", lambda args: b"invalid")
+    with pytest.raises(ValueError):
+        probe.setup("withauth")

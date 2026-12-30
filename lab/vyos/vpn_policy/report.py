@@ -39,23 +39,34 @@ def reconstruct(stage, payload):
     return "\n".join(lines) + "\n"
 
 
-def decode(progress, code):
+FIRST_PROBE = "b0a32a88ef2c3619ee4066f7d110ade41ddf2330577af3ba1cfc6872500af13a"
+
+
+def decode(progress, code, *, role_only=False, archived=False):
     require(type(code) is int and code == 0 and len(progress) < 2048 and progress.isascii())
     rows = progress.splitlines()
     require(progress == "\n".join(rows) + "\n")
-    digest = hashlib.sha256(Path(probe.__file__).read_bytes()).hexdigest()
+    require(not (archived and role_only))
+    digest = (
+        FIRST_PROBE if archived else hashlib.sha256(Path(probe.__file__).read_bytes()).hexdigest()
+    )
+    plan = probe.ROLE_PLAN if role_only else probe.GROUPS
     require(rows[:6] == ["start " + digest, "login", "shell", "verified", "started", "baseline"])
-    require(rows[-2:] == ["complete", "exit 0"] and len(rows) == len(probe.GROUPS) + 8)
+    require(rows[-2:] == ["complete", "exit 0"] and len(rows) == len(plan) + 8)
     stages = {}
     files = {}
-    for stage, row in zip(probe.GROUPS, rows[6:-2], strict=True):
+    for stage, row in zip(plan, rows[6:-2], strict=True):
         require(row.startswith(stage + " "))
         outcome = row[len(stage) + 1 :]
         previous = probe.DEPENDS.get(stage)
         if previous and stages[previous] != "matched":
             require(outcome == "skipped")
         elif outcome == "role-rejected":
-            require(stage == "role")
+            require(stage == "role" and not role_only)
+        elif outcome.startswith(("unchanged ", "denied ")):
+            require(stage == "role" and role_only)
+            outcome, payload = outcome.split(" ", 1)
+            files["role.set"] = reconstruct("open", payload)
         elif outcome.startswith("match "):
             files[stage + ".set"] = reconstruct(stage, outcome[6:])
             outcome = "matched"
@@ -78,7 +89,7 @@ def decode(progress, code):
 def main():
     scratch, dest = map(Path, sys.argv[1:3])
     progress = (scratch / "progress").read_text("ascii")
-    info, files = decode(progress, int(sys.argv[3]))
+    info, files = decode(progress, int(sys.argv[3]), role_only=sys.argv[4:] == ["vpn-role"])
     files["progress.txt"] = progress
     files["result.json"] = json.dumps(info, indent=2) + "\n"
     for name, body in files.items():

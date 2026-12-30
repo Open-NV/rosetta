@@ -282,6 +282,9 @@ case "${1:-basic}" in
         "$launcher_python" "$rosetta_root/lab/vyos/pref64/validate.py" "$rosetta_root/lab/vyos/pref64/candidate.set"
         capture_dir="$rosetta_root/.lab-cache/vyos-pref64-wire/$(date -u +%Y%m%dT%H%M%SZ)-$$"
         umask 077 ;;
+    vpn-role)
+        capture_dir="$rosetta_root/.lab-cache/vyos-vpn-role/$(date -u +%Y%m%dT%H%M%SZ)-$$"
+        umask 077 ;;
     vpn-policy)
         capture_dir="$rosetta_root/.lab-cache/vyos-vpn-policy/$(date -u +%Y%m%dT%H%M%SZ)-$$"
         umask 077 ;;
@@ -345,7 +348,7 @@ case "${1:-basic}" in
         capture_dir="$rosetta_root/.lab-cache/vyos-gre/$(date -u +%Y%m%dT%H%M%SZ)-$$"
         umask 077 ;;
     basic) ;;
-    *) echo "Usage: run.sh [basic|webproxy|ipoe|extra|policy|ospfv3|bgpcontrols|aflimits|staticpaths|largecomm|updates|reststrict|restauth|containerlog|containeridle|containerbridge|ntpptp|offload|transit|v3links|aaa|aaa-radius|monitoring|conntrack|rings|segment|igp|multicast|discovery|wan|links|bond|evpnbond|bridgevlans|relayedge|relaydual|bgpedge|failover|lacp|qos|qos-ethernet|qinq|ethernet-tunnels|vrrp|urpf|observability|ipfix|rpfpolicy|bridgeaging|bridgepolicy|forwarding|nat44|macsec|vpn-policy|macsec-policy|macsec-recovery|gre|vxlan|access|pbr|metric|fabric|edge-services|mgmt|nat64|cgnat|filter|ipsec|bgppolicy|dhcp-rpki|relayguard|relayprobe|dhcp-lease|dns-probe|pref64|pref64-wire|rip|rip-tagged|rip-guard|rip-static|rip-export|bfd-static]" >&2; exit 1 ;;
+    *) echo "Usage: run.sh [basic|webproxy|ipoe|extra|policy|ospfv3|bgpcontrols|aflimits|staticpaths|largecomm|updates|reststrict|restauth|containerlog|containeridle|containerbridge|ntpptp|offload|transit|v3links|aaa|aaa-radius|monitoring|conntrack|rings|segment|igp|multicast|discovery|wan|links|bond|evpnbond|bridgevlans|relayedge|relaydual|bgpedge|failover|lacp|qos|qos-ethernet|qinq|ethernet-tunnels|vrrp|urpf|observability|ipfix|rpfpolicy|bridgeaging|bridgepolicy|forwarding|nat44|macsec|vpn-policy|vpn-role|macsec-policy|macsec-recovery|gre|vxlan|access|pbr|metric|fabric|edge-services|mgmt|nat64|cgnat|filter|ipsec|bgppolicy|dhcp-rpki|relayguard|relayprobe|dhcp-lease|dns-probe|pref64|pref64-wire|rip|rip-tagged|rip-guard|rip-static|rip-export|bfd-static]" >&2; exit 1 ;;
 esac
 image_name=opennv-rosetta-vyos-lab:local
 container_name=opennv-rosetta-lab

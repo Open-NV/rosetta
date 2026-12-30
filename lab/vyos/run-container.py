@@ -52,6 +52,7 @@ def main() -> int:
         "bgpedge",
         "macsec",
         "vpn-policy",
+        "vpn-role",
         "macsec-policy",
         "macsec-recovery",
         "qos",
@@ -200,7 +201,7 @@ def main() -> int:
     phase_args = [] if phase == "basic" else [phase]
     if phase == "ethernet-tunnels":
         guest_probe = "ethernet_tunnels"
-    if phase == "vpn-policy":
+    if phase in {"vpn-policy", "vpn-role"}:
         guest_probe = "vpn_policy"
     if phase == "macsec-policy":
         guest_probe = "macsec_policy"
@@ -574,7 +575,7 @@ def main() -> int:
                     str(scratch_dir),
                     str(capture_dir),
                     str(return_code),
-                    *([phase] if phase in {"ipfix", "qos-ethernet"} else []),
+                    *([phase] if phase in {"ipfix", "qos-ethernet", "vpn-role"} else []),
                 ],
                 check=False,
             )
