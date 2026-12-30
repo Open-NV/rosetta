@@ -69,7 +69,24 @@ def reports():
         if not isinstance(doc, dict) or "cases" not in doc:
             continue
         record = path.relative_to(EOS).as_posix()
-        _require(doc["network_mode"] == "none" and doc["raw_cli_output_retained"] is False, record)
+        if path.match("isis/passive/trial-*/observations.json"):
+            # Peer transitions reference a campaign baseline but are not CLI cases.
+            # The capture tests replay each peer's state machine separately.
+            baseline = path.with_name("baseline.json").read_bytes()
+            _require(
+                doc.get("case_set_id") == "eos-isis-passive-peer-v1"
+                and doc.get("network_mode") == "none"
+                and doc.get("raw_cli_retained") is False
+                and doc.get("data_forwarding_asserted") is False
+                and doc.get("source_case_set_id") == json.loads(baseline)["case_set_id"]
+                and doc.get("config_sha256") == hashlib.sha256(baseline).hexdigest(),
+                record,
+            )
+            continue
+        _require(
+            doc.get("network_mode") == "none" and doc.get("raw_cli_output_retained") is False,
+            record,
+        )
         cases = doc["cases"]
         _require(cases and len(cases) == len({c["id"] for c in cases}), record)
         if record in HISTORY:

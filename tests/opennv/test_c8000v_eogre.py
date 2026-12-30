@@ -181,7 +181,7 @@ def test_replay_rejects_unexpected_records(change):
 
 
 def test_settle_drains_a_burst_before_the_query(tmp_path):
-    # Exercise the real wait with a one-second window and a local pseudo-TTY.
+    # Exercise the real wait on a local pseudo-TTY with the complete burst queued.
     script = tmp_path / "settle.exp"
     script.write_text(r"""
 log_user 0
@@ -198,14 +198,22 @@ proc checked_command {command prompt what} {
     }
 }
 source [lindex $argv 0]
-spawn sh -c {i=1; while [ $i -lt 55 ];do echo notice; i=$((i+1));done; read line; printf 'ROSETTA-C8000V#'; sleep 1}
-eogre_settle 1
+spawn sh -c {i=1; while [ $i -lt 54 ];do echo notice; i=$((i+1));done; echo final-notice; read line; printf 'ROSETTA-C8000V#'; sleep 1}
+# Start the timer only when the complete burst is buffered. Leave it in
+# Expect's input for the real settle routine, even on a busy builder.
+set timeout 4
+expect {
+    -notransfer -re {final-notice\r*\n} {}
+    timeout { exit 6 }
+    eof { exit 7 }
+}
+eogre_settle 2
 """)
     result = subprocess.run(
         ["expect", "-f", str(script), str(D / "run-c8000v-eogre.exp")],
         capture_output=True,
         text=True,
-        timeout=6,
+        timeout=12,
     )
     assert result.returncode == 0, result.stderr
     assert "exec" in result.stdout

@@ -46,6 +46,12 @@ gtsm/trial-1.json|ba99454aab51fbdeb4fa02769b21172d2411c694dbadf09359bcb2f154670d
 interconnect/trial-1.json|864c2ee222c8f79c1b1af1529dbf3815010f8fb64a13a27b8750514f77a9493a|current-plan|0|0|1|0|0|0|0|0|0|
 interconnect/trial-2.json|2cff288324e96639975a5f5f3a8a40da8d3b15c1af51aa4b2f8003ddb46d7d67|current-plan|0|0|0|1|0|0|0|0|0|
 interconnect/trial-3.json|a3dab9471e0e8a6f15d6ad9c30ae578b4371add697f1f32e5ae9b65894ecc0f2|current-plan|0|0|0|1|0|0|0|0|0|
+isis/passive/trial-1/baseline.json|58251ebf88d01762061b619bcc989fd979193a6e9d4ab76115744c0f59955cbb|current-plan|2|0|0|0|1|0|0|1|1|isis-peer-link
+isis/passive/trial-2/baseline.json|0807c8b5323c1badce387c1713c498a2aceeca8efd585feb37e6012c70e4bad0|current-plan|2|0|0|0|1|0|0|1|1|isis-peer-link
+isis/passive/trial-3/baseline.json|40f5403cb5199746f03c4f92c604c381ef4cd5881b1d3cf7b782a2affa5fb518|current-plan|2|0|0|0|1|0|0|1|1|isis-peer-link
+isis/passive/trial-4/baseline.json|84661d39aaa35c72f7a97a652052d64afcf7dd880d27caf740bc6143c3be3bf2|current-plan|2|0|0|0|1|0|0|1|1|isis-peer-link
+isis/passive/trial-5/baseline.json|08ff2cef61bf7f7ecff82711ce202e86b628008226b66ed143583ea44f305c2f|current-plan|2|0|0|0|1|0|0|1|1|isis-peer-link
+isis/passive/trial-6/baseline.json|b8efda52cd49b0074367c828c9d63eda35ac13369820f1723add4e0f02d34ca6|current-plan|2|0|0|0|1|0|0|1|1|isis-peer-link
 isis/trial-1.json|1aa382ed07ddb9e9decc823a0ae95d0281334a22596cdfbd235446655b5d18e5|current-plan|2|0|0|0|1|0|0|1|1|isis-peer-link
 isis/trial-2.json|85ff6862143cef6ab5642271e655a6cf41d70d7774e65ffe6d9e769bd6142727|current-plan|2|0|0|0|1|0|0|1|1|isis-peer-link
 isis-mt/trial-1.json|35d39ea1cad84326e79b7363fa3aef0920d80f9514d61b71dc6c1211a90f974a|current-plan|5|0|0|0|1|0|0|4|1|isis-mt-ipv6 isis-mt-ethernet-1 isis-mt-ethernet-2 isis-mt-ethernet-3

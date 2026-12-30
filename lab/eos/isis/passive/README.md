@@ -40,8 +40,9 @@ synchronization, route installation, forwarding or persistence.
 
 The [captures](../../../../fixtures/captures/eos/isis/passive/) include the
 baseline commands and their selected readback, a restricted observation
-file and a record of the exact runner and image. These repetitions of an
-existing baseline are excluded from the separate campaign count.
+file and a record of the exact runner and image. The [campaign ledger](../../../../inventory/eos-campaigns.psv)
+counts the two baseline CLI cases from each guest. Peer transitions are
+checked separately, including incomplete and mismatched outcomes.
 
 | Run | Observation |
 | --- | --- |

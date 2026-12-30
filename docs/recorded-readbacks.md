@@ -107,12 +107,14 @@ The [per-trial ledger](../inventory/eos-campaigns.psv) pins each report digest, 
 
 | Recorded result | Checks | What to investigate |
 |---|---:|---|
-| Selected lines matched | 519 | Confirm dependencies and behavior before using any setting. |
+| Selected lines matched | 531 | Confirm dependencies and behavior before using any setting. |
 | CLI rejected a command | 59 | Check image, interface type, mode and release prerequisites. |
 | Unexpected prompt | 45 | Verify the runner recognized the right mode before interpreting acceptance. |
 | Expected lines missing after accepted commands | 45 | Inspect scope, defaults, syntax normalization and active state. |
 
-The second comparison covers 519 matches. Of those, 379 were identical, 109 had equivalent typed models and 31 lacked a complete standalone comparison. Of the matched cases, 258 passed all offline checks. The results cover 668 attempts in 112 reports, including repeat attempts.
+The second comparison covers 531 matches. Of those, 385 were identical, 109 had equivalent typed models and 37 lacked a complete standalone comparison. Of the matched cases, 264 passed all offline checks. The results cover 680 attempts in 118 reports, including repeat attempts.
+
+Each of the six [IS-IS passive trials](../lab/eos/isis/passive/README.md) contributes two initial CLI cases. The peer observation files record subsequent adjacency changes and point back to the corresponding baseline digest. [Peer replay](../tests/opennv/test_eos_isis_passive_capture.py) checks those transitions separately. An initial match can coexist with a later recovery failure.
 
 All seven valid [PREF64 prefixes](../fixtures/captures/eos/pref64/trial-1.json) matched on separate SVIs. The switch rejected the /72 control. In both [same-SVI checks](../fixtures/captures/eos/pref64-multi/trial-1.json) only the last prefix remained. This checks the active configuration only. See the [packet and translation checks](pref64.md) for the remaining work.
 

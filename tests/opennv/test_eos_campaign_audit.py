@@ -37,6 +37,30 @@ def test_captured_reports_are_complete_and_replayable():
             assert not {"commands", "expected_readback", "readback"}.intersection(case)
 
 
+def test_passive_trials_count_only_the_two_initial_cli_cases_per_guest():
+    baselines = {r["record"]: r for r in reports() if r["record"].startswith("isis/passive/")}
+    assert set(baselines) == {f"isis/passive/trial-{n}/baseline.json" for n in range(1, 7)}
+    for record in baselines.values():
+        assert record["plan_check"] == "current-plan"
+        assert [c["status"] for c in record["cases"]] == ["passed", "passed"]
+
+
+@pytest.mark.parametrize("attribute", ["config_sha256", "case_set_id", "raw_cli_retained"])
+def test_peer_files_cannot_mask_a_changed_or_unrelated_baseline(tmp_path, monkeypatch, attribute):
+    from tools import eos_campaign_audit
+
+    rel = "isis/passive/trial-1"
+    source, target = EOS / rel, tmp_path / rel
+    target.mkdir(parents=True)
+    (target / "baseline.json").write_bytes((source / "baseline.json").read_bytes())
+    peer = json.loads((source / "observations.json").read_bytes())
+    del peer[attribute]
+    (target / "observations.json").write_text(json.dumps(peer))
+    monkeypatch.setattr(eos_campaign_audit, "EOS", tmp_path)
+    with pytest.raises(ValueError, match="Inconsistent cEOS evidence"):
+        list(reports())
+
+
 def historical_case(status):
     trial = json.loads((EOS / "campaign/trial-1.json").read_bytes())
     return next(c for c in trial["cases"] if c["status"] == status)
