@@ -109,6 +109,25 @@ def test_guest_selects_policy_markers_only(tmp_path, passed):
     _fake_terminal(tmp_path, "\n".join(console), code, expected, "macsec-policy")
 
 
+def test_vpn_policy_console_only_selects_known_outcomes(tmp_path):
+    lines = [
+        "baseline",
+        "wg match 1:0,0:32",
+        "open match 0:32,1:32",
+        "role role-rejected",
+        "complete",
+    ]
+    response = ["VPN_RESULT " + line for line in lines]
+    response.insert(1, "VPN_RESULT peer PRIVATE-CANARY")
+    _fake_terminal(
+        tmp_path,
+        "\n".join(response + ["ROSETTA_EXIT 0"]),
+        0,
+        "\n".join(lines + ["exit 0"]),
+        "vpn-policy",
+    )
+
+
 def _fake_terminal(tmp_path, status, code, tail, *phases):
     fake = tmp_path / "qemu-system-x86_64"
     fake.write_text(

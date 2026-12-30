@@ -51,6 +51,7 @@ def main() -> int:
         "relaydual",
         "bgpedge",
         "macsec",
+        "vpn-policy",
         "macsec-policy",
         "macsec-recovery",
         "qos",
@@ -199,6 +200,8 @@ def main() -> int:
     phase_args = [] if phase == "basic" else [phase]
     if phase == "ethernet-tunnels":
         guest_probe = "ethernet_tunnels"
+    if phase == "vpn-policy":
+        guest_probe = "vpn_policy"
     if phase == "macsec-policy":
         guest_probe = "macsec_policy"
     if phase == "macsec-recovery":
