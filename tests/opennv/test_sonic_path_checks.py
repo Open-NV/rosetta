@@ -45,6 +45,9 @@ def test_closed_results():
         (" 1  * * *", "trace", 0, "unconfirmed"),
         ("ping: local error: message too long, mtu=1500", "oversize", 1, "local-mtu-limit"),
         ("ping: local error: message too long, mtu=1400", "oversize", 1, "unconfirmed"),
+        ("ping: local error: message too long, mtu: 1500", "oversize", 1, "local-mtu-limit"),
+        ("ping: local error: message too long, mtu: 15001", "oversize", 1, "unconfirmed"),
+        ("remote error: message too long, mtu=1500", "oversize", 1, "unconfirmed"),
         ("Permission denied", "oversize", 1, "unconfirmed"),
     ],
 )

@@ -42,7 +42,7 @@ def evaluate(args, kind, mtu=None):
     if kind == "oversize":
         if (
             result.returncode
-            and re.search(rf"(?i)message too long, mtu={mtu}\b", output)
+            and re.search(rf"(?i)local error: message too long, mtu(?:=|: ){mtu}\b", output)
             and "bytes from" not in output
         ):
             return "local-mtu-limit"
@@ -75,6 +75,8 @@ def measure():
         results[f"ping{family}"] = evaluate(args, "ping")
         args = TRACE if family == 4 else ("traceroute", "-6", "-n", "-m", "5", dst)
         results[f"trace{family}"] = evaluate(args, "trace")
+    # Some images ship a dedicated IPv6 executable only. Keep both outcomes.
+    results["traceroute6"] = evaluate(("traceroute6", "-n", "-m", "5", ENDPOINTS[6][0]), "trace")
     for mtu in MTUS:
         check("ip", "link", "set", "Ethernet0", "mtu", str(mtu))
         (link,) = json.loads(check("ip", "-j", "link", "show", "dev", "Ethernet0"))

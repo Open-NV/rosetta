@@ -12,12 +12,13 @@ from lab.sonic.rip.probe import IMAGE, PIN, require
 
 LABEL = "opennv.rosetta.sonic.path"
 WORKER = Path(__file__).with_name("guest.py")
-WORKER_SHA = "e17f2cf05f2c33afefabc169a7f83a7b0993fdc455b2a47b846d32aed8e6b059"
+WORKER_SHA = "3e54422b55c618cc65a5065514bb31e2a64b79297635a8b427bc2aca90dc74b7"
 EXPECTED = {
     "ping4": "replies-3",
     "ping6": "replies-3",
     "trace4": "one-hop",
     "trace6": "one-hop",
+    "traceroute6": "one-hop",
     "ipv4-1500-1472": "replies-1",
     "ipv4-1500-1473": "local-mtu-limit",
     "ipv6-1500-1452": "replies-1",
