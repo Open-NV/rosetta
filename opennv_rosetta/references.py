@@ -266,6 +266,10 @@ def check_references(
         if proc.get("profile") in {"nxos", "eos"}:
             for interface in proc.get("interface", []):
                 ref("isis-interface", index, interface["name"].casefold() in cli_interfaces)
+                for level in ("level-1", "level-2"):
+                    if "hello-auth-key-chain-" + level in interface:
+                        # Keychain definition and key material are outside this candidate.
+                        ref("isis-external-hello-key-chain", index, False)
                 if "multi-topology-family" in interface or "ipv6-metric" in interface:
                     versions = {
                         ip_interface(value).version
@@ -928,6 +932,8 @@ def check_references(
             for direction in ("in", "out"):
                 if name := peer.get(f"{kind}-{direction}"):
                     ref("evpn-" + kind, index, name in definitions)
+    # A process in a service VRF cannot supply the global BGP table.
+    global_ospf = {row["id"] for row in routing.get("ospfv2-process", []) if "vrf" not in row}
     for index, family in enumerate(bgp.get("afi-safi", []), start=1):
         for position, binding in enumerate(family.get("eos-network-policy", []), start=1):
             ref("bgp-network-route-map", position, binding["route-map"] in route_maps)
@@ -939,6 +945,16 @@ def check_references(
             ref("bgp-add-path-policy", index, selection in route_policies)
         if "redistribute-omp-route-map" in family:
             ref("bgp-route-map", index, family["redistribute-omp-route-map"] in route_maps)
+        for position, source in enumerate(family.get("redistribute-ospf", []), start=1):
+            ref(
+                "bgp-ospf-redistribution-process",
+                position,
+                str(source["process-id"]) in global_ospf,
+            )
+            if "route-map" in source:
+                ref("bgp-route-map", position, source["route-map"] in route_maps)
+            if "route-policy" in source:
+                ref("bgp-route-policy", position, source["route-policy"] in route_policies)
         if family.get("profile") == "vyos":
             for source in ("connected", "static"):
                 field = "redistribute-" + source + "-route-map"

@@ -1,4 +1,4 @@
-# Two partner policies on Ethernet
+# Ethernet partner filters and passive interfaces
 
 These trials check whether a change to a partner permit list changes the routes
 learned and advertised by FRR 10.7.1 packaged in SONiC VS
@@ -50,6 +50,37 @@ Reviewed references include [FRR RIP](https://docs.frrouting.org/en/latest/ripd.
 [RFC 2080](https://www.rfc-editor.org/rfc/rfc2080.html).
 The peer implements only this fixed exchange. It is not an independent
 router implementation or a general protocol conformance test.
+
+## Asymmetric filters and passive peer links
+
+Five additional [recorded trials](../../../../fixtures/captures/sonic/rip/partner/provenance.json)
+used the same image and a fresh, isolated guest for each configuration.
+The crossover cases explicitly deny one candidate before permitting its
+alternative. The import and export choices differ in both families.
+The passive cases keep A's filters and change only the family or families
+where Ethernet0 is passive. Ethernet4 stays passive throughout.
+
+| Candidate | Learned from peer | Reachable routes observed by peer | Result |
+| --- | --- | --- | --- |
+| [Cross A](partner-cross-a.cfg) | 192.0.2.0/24 and 2001:db8:11::/64 | 198.19.0.0/24 and 2001:db8:2::/64 | [Matched](../../../../fixtures/captures/sonic/rip/partner/partner-cross-a.json) |
+| [Cross B](partner-cross-b.cfg) | 198.18.0.0/24 and 2001:db8:1::/64 | 198.51.100.0/24 and 2001:db8:22::/64 | [Matched](../../../../fixtures/captures/sonic/rip/partner/partner-cross-b.json) |
+| [IPv4 passive](partner-passive4.cfg) | 192.0.2.0/24 and 2001:db8:1::/64 | 2001:db8:2::/64 | [Matched](../../../../fixtures/captures/sonic/rip/partner/partner-passive4.json) |
+| [IPv6 passive](partner-passive6.cfg) | 192.0.2.0/24 and 2001:db8:1::/64 | 198.51.100.0/24 | [Matched](../../../../fixtures/captures/sonic/rip/partner/partner-passive6.json) |
+| [Both passive](partner-passive-both.cfg) | 192.0.2.0/24 and 2001:db8:1::/64 | Neither test prefix | [Matched](../../../../fixtures/captures/sonic/rip/partner/partner-passive-both.json) |
+
+All five started and ended with no routes from the offered set. The peer
+sent metric 16 to withdraw them. The packet observations count reachable
+prefixes during an 11-second announcement window and check for unexpected
+exports for four more seconds during withdrawal. They cannot establish
+that a passive interface never sends any packet. No explicit unicast
+neighbor was configured. FRR documents passive behavior for
+[RIPv2](https://docs.frrouting.org/en/latest/ripd.html) and
+[RIPng](https://docs.frrouting.org/en/latest/ripngd.html).
+
+To repeat just one case after checking the isolation requirements below,
+use `python -m lab.sonic.rip.partner.run --variant passive4`. Replace
+`passive4` with `passive6`, `passive-both`, `cross-a` or `cross-b`.
+The default invocation still runs A and B serially.
 
 ## Reproduce
 

@@ -1,5 +1,8 @@
 # Isolated image qualification
 
+The [Catalyst routing trial](../docs/iosxe-routing.md) checks template
+inheritance, both unicast families, prefix limits and redistribution.
+
 [Route metric checks](../docs/route-metrics.md) cover the [Catalyst dual-stack policy](c8000v/README.md#dual-stack-policy-readback), [EOS configuration](eos/campaign/README.md#unattached-route-metrics) and [peer checks](eos/policy/README.md#exported-med-after-continuation), [SONiC declared policy sets](sonic/README.md#route-map-med-and-policy-actions) and [VyOS numeric and RTT operands](vyos/metric/README.md).
 
 Run [SONiC fabric](sonic/README.md#priority-maps-scheduling-and-vxlan), [SONiC CONFIG_DB](sonic/README.md#ethernet-and-multihop-ebgp), [VyOS bridge VLAN](vyos/bridgevlans/README.md) and [cEOS interface and SNMP](../docs/eos-access-edge.md) trials separately. Confirm that the previous guest has exited and been removed before starting another.

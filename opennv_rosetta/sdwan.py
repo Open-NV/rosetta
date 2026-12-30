@@ -1,6 +1,7 @@
 """Controller-managed IOS XE candidate fragments. No controller operations."""
 
 import re
+from decimal import Decimal
 
 from . import managed_policy, sdwan_bfd
 from .model import ConfigError, ip
@@ -46,6 +47,20 @@ def option_lines(cfg, numbers, switches=()):
 
 
 def system_option(cfg, line):
+    if line.startswith("gps-location "):
+        # The two coordinates may arrive together in either order, or on
+        # separate system lines. YANG requires the pair in the final model.
+        fields = line.split(" ")[1:]
+        if len(fields) not in (2, 4):
+            raise ConfigError("Expected a managed location coordinate or pair")
+        location = cfg.setdefault("gps-location", {})
+        for name, value in zip(fields[::2], fields[1::2], strict=True):
+            if name not in {"latitude", "longitude"} or not re.fullmatch(
+                r"[+-]?(?:0|[1-9][0-9]{0,2})(?:\.[0-9]{1,6})?", value
+            ):
+                raise ConfigError("Invalid managed location coordinate")
+            set_once(location, name, canonical_decimal(value))
+        return True
     if m := re.fullmatch(
         r"controller-group-list ((?:0|[1-9][0-9]{0,9})(?: (?:0|[1-9][0-9]{0,9}))*)", line
     ):
@@ -54,10 +69,25 @@ def system_option(cfg, line):
     return parse_option(cfg, line, SYSTEM_NUMBERS, ("port-hop",))
 
 
+def canonical_decimal(value):
+    number = Decimal(value).quantize(Decimal("0.000001"))
+    if number == 0:
+        return "0.0"
+    rendered = str(number).rstrip("0")
+    return rendered + "0" if rendered.endswith(".") else rendered
+
+
 def system_lines(cfg):
     yield from option_lines(cfg, SYSTEM_NUMBERS, ("port-hop",))
     if groups := cfg.get("controller-group-list"):
         yield "controller-group-list " + " ".join(str(value) for value in groups)
+    if location := cfg.get("gps-location"):
+        yield (
+            "gps-location latitude "
+            + str(location["latitude"])
+            + " longitude "
+            + str(location["longitude"])
+        )
 
 
 def is_service_vpn(value):

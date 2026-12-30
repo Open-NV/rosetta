@@ -15073,6 +15073,48 @@
       }
     }
   },
+  "vyos-rip-direct-interface-activation": {
+    "native_sha256": "769022b479e322d5fca9e149e2ea466cbb5ce1c0ba724103f1c511f81b05676c",
+    "statements": 5,
+    "syntax_sha256": "f79bcecaca94b1ffefc84c024d14521069adaa5b21e1523f90c913965f40236b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.13/30"
+                ],
+                "enabled": false,
+                "name": "eth4"
+              },
+              "name": "eth4"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "vyos",
+          "rip-process": [
+            {
+              "family": "ipv4",
+              "id": "default",
+              "rip-interface": [
+                {
+                  "enabled": true,
+                  "name": "eth4",
+                  "receive-version": "2",
+                  "send-version": "2"
+                }
+              ],
+              "syntax": "set",
+              "vrf": "default"
+            }
+          ]
+        }
+      }
+    }
+  },
   "vyos-rip-network-auth-and-timers": {
     "native_sha256": "80b1d7ea53f4a7a76c7b96e01beb336bb8ede4bc76908e4ef3df5df076731fd9",
     "statements": 5,
@@ -15101,6 +15143,162 @@
               "syntax": "set",
               "timeout": 180,
               "vrf": "default"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-rip-static-redistribution-rfc5737-24": {
+    "native_sha256": "dc927b5838e6ca57b57ee75fd522784d0b90e0e3febc32c0c67881c884214069",
+    "statements": 11,
+    "syntax_sha256": "18ce0f1100026fe9cc8360f7774d13b70ccbafb854b7b7236add8662e5ebff1e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.13/30"
+                ],
+                "enabled": false,
+                "name": "eth4"
+              },
+              "name": "eth4"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "vyos",
+          "rip-process": [
+            {
+              "family": "ipv4",
+              "id": "default",
+              "redistribute-static-map": "RIP-STATIC-24",
+              "rip-interface": [
+                {
+                  "enabled": true,
+                  "name": "eth4",
+                  "receive-version": "2",
+                  "send-version": "2"
+                }
+              ],
+              "syntax": "set",
+              "vrf": "default"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "192.0.2.14",
+              "prefix": "203.0.113.0/24"
+            }
+          ]
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "RIP-STATIC-24",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "203.0.113.0/24",
+                  "sequence": 10
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "RIP-STATIC-24",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "RIP-STATIC-24",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-rip-static-redistribution-rfc5737-25": {
+    "native_sha256": "ab0ca102ed477f44c213f7e9e107a8560c8767ed73cc320e6e84efa22f9004e2",
+    "statements": 11,
+    "syntax_sha256": "d9f3985a8574a7efce9bd8e850eecb315c2f71ff8390f19ef52b846aa21fa528",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.17/30"
+                ],
+                "enabled": false,
+                "name": "eth5"
+              },
+              "name": "eth5"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "vyos",
+          "rip-process": [
+            {
+              "family": "ipv4",
+              "id": "default",
+              "redistribute-static-map": "RIP-STATIC-25",
+              "rip-interface": [
+                {
+                  "enabled": true,
+                  "name": "eth5",
+                  "receive-version": "2",
+                  "send-version": "2"
+                }
+              ],
+              "syntax": "set",
+              "vrf": "default"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "192.0.2.18",
+              "prefix": "198.51.100.128/25"
+            }
+          ]
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "RIP-STATIC-25",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "198.51.100.128/25",
+                  "sequence": 20
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "RIP-STATIC-25",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "RIP-STATIC-25",
+                  "sequence": 20
+                }
+              ]
             }
           ]
         }

@@ -3274,5 +3274,26 @@
     "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
     "assumption": "Selected cEOSarm 4.35.8M FDB trial 2 lines, phase mixed. No active bundle members. Mapped group commands did not appear in this selection. Check the actual port state separately.",
     "native": "no logging event link-status global\nvlan 314-315\ninterface Port-Channel21\n   switchport trunk allowed vlan 314-315\n   switchport mode trunk\ninterface Port-Channel22\n   switchport trunk allowed vlan 314-315\n   switchport mode trunk\ninterface Ethernet2\n   switchport access vlan 314\ninterface Ethernet3\n   switchport access vlan 314\ninterface Ethernet4\n   switchport access vlan 314\ninterface Ethernet5\n   switchport access vlan 314\ninterface Ethernet6\n   switchport access vlan 315\ninterface Ethernet7\n   no logging event link-status\nmac address-table static 0200.0000.0314 vlan 314 interface Ethernet5\nmac address-table static 0300.0000.0314 vlan 314 interface Et3-5\n"
+  },
+  {
+    "id": "eos-rip-network-selected-ethernet-link",
+    "feature": "rip-interface-activation",
+    "source": "https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip",
+    "native": "ip routing\ninterface Ethernet12\n no switchport\n ip address 192.0.2.14/30\n shutdown\nrouter rip\n network 192.0.2.12/30\n no shutdown\n",
+    "assumption": "Synthetic routed Ethernet link remains administratively shut. EOS uses the RIP network selector to select interfaces by address. No route redistribution, neighbor exchange, or export outcome is asserted."
+  },
+  {
+    "id": "eos-rip-static-redistribution-rfc5737-24",
+    "feature": "policy-controlled-static-redistribution",
+    "source": "https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip",
+    "native": "ip prefix-list RIP-STATIC-24 seq 10 permit 203.0.113.0/24\nroute-map RIP-STATIC-24 permit 10\n match ip address prefix-list RIP-STATIC-24\nip route 203.0.113.0/24 192.0.2.14\ninterface Ethernet1\n no switchport\n ip address 192.0.2.13/30\n shutdown\nrouter rip\n network 192.0.2.12/30\n redistribute static route-map RIP-STATIC-24\n",
+    "assumption": "The route map permits only 203.0.113.0/24. Check that a different prefix stays out of RIP. The Ethernet interface is administratively down, so the next hop may be unreachable. Export requires explicit review."
+  },
+  {
+    "id": "eos-rip-static-redistribution-rfc5737-25",
+    "feature": "policy-controlled-static-redistribution",
+    "source": "https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip",
+    "native": "ip prefix-list RIP-STATIC-25 seq 20 permit 198.51.100.128/25\nroute-map RIP-STATIC-25 permit 20\n match ip address prefix-list RIP-STATIC-25\nip route 198.51.100.128/25 192.0.2.18\ninterface Ethernet2\n no switchport\n ip address 192.0.2.17/30\n shutdown\nrouter rip\n network 192.0.2.16/30\n redistribute static route-map RIP-STATIC-25\n",
+    "assumption": "The route map permits only 198.51.100.128/25. Check that a different prefix stays out of RIP. The Ethernet interface is administratively down, so the next hop may be unreachable. Export requires explicit review."
   }
 ]

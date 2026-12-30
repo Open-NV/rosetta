@@ -1,5 +1,22 @@
 # BGP prefix limits and route reflection
 
+Six [IOS XR inputs](../fixtures/research/iosxr.json) combine prefix limits
+with inbound and outbound route policies. Look for the IDs beginning with
+`iosxr-bgp-rr-` and `iosxr-bgp-ebgp-`. They include two address families
+on one peer and one family per client. An explicit limit belongs to the
+neighbor family. Confirm that the warning or restart action, import
+prefix lengths and export filter all apply to that family. Use the
+[NCS 5500 BGP guide](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/710x/b-bgp-cg-ncs5500-710x/implementing-bgp.html)
+and the release-matched command reference before a lab commit.
+
+The [IOS XR routing policy guide](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs560/routing/710x/configuration/guide/b-routing-cg-710x-ncs560.pdf#page=197)
+shows the global IPv4 BGP redistribution attachment. Rosetta keeps the XR
+OSPF process name and route policy distinct from the numeric process and
+route map used in [autonomous XE](iosxe-routing.md). The [export tests](../tests/opennv/test_ospf_bgp_export.py)
+check missing references, malformed bindings, cross-profile translation
+and the review flag for unfiltered export. Inspect permitted prefix lengths
+and loop prevention even when both references resolve.
+
 See [large-community policy and export controls](bgp-large-communities.md) for native lists, XR matching and release-specific neighbor settings.
 
 The typed model retains a neighbor's native command scope. A `peer-controls` container can occur on the global neighbor, on an address-family peer, on a VRF-specific neighbor or under a neighbor's own address family. It includes a platform profile. The renderer checks this profile before emitting native commands. Missing options remain unspecified. Use explicit autonomous and controller-managed XE profiles.

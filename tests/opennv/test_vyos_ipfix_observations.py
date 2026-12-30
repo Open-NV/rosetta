@@ -14,6 +14,8 @@ ROOT = Path(__file__).resolve().parents[2]
 RECORDS = ROOT / "fixtures/captures/vyos/ipfix"
 # Shared launchers evolve. Pin their exact bytes at the recorded revision.
 HISTORICAL = {
+    "lab/vyos/run-container.sh": "420b6242db5eb15bd20e9dcb53f0c407dece3ba7e884d9386626f0634353da27",
+    "lab/vyos/macsec/run.exp": "ffe20d6c770b0733ae188bb5eaa20dc98d04c7b246eb6692d13bcfe74125c6a6",
     "lab/vyos/run.sh": "2258a8018e275d940bb12831e012c2911c9cc8eb836b0e4bc826ece331f4b86e",
     "lab/vyos/run-container.py": "783a4bcefd280f214b7c50e18ab6069343ddf92eb4e079c9b7e5c56497f72b73",
 }

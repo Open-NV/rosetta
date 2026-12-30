@@ -290,7 +290,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Service insertion | C | [documented 195](#source-195) | — | [Vector 1](../../fixtures/typed/iosxe_sdwan.json#L4729) · [Plan 19](../../fixtures/hardware/iosxe_sdwan.json#L219) | Service chains, service transport pairs, control-plane learning and health checks |
 | Endpoint tracking | C | [documented 202](#source-202) | — | [Vector 8](../../fixtures/typed/iosxe_sdwan.json#L1244) · [Plan 2](../../fixtures/hardware/iosxe_sdwan.json#L201) | Named endpoint-tracker IP, DNS or API target, SLA parameters, Boolean lists and state changes. Autonomous object tracking is under Active probes |
 | Underlay transport limits | C | [documented 189](#source-189) | — | [Vector 17](../../fixtures/typed/iosxe_sdwan.json#L712) · [Plan 2](../../fixtures/hardware/iosxe_sdwan.json#L156) | Per-tunnel controller limits, port hopping, low-bandwidth and last resort circuit behavior |
-| Device identity and location | C | [documented 200](#source-200) | — | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L1080) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L129) | Organization, site, system IP, overlay identity, geography and controller group assignment |
+| Device identity and location | C | [documented 200](#source-200) | — | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L1080) · [Strict 5](../../fixtures/research/iosxe_sdwan.json#L1592) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L129) | Organization, site, system IP, overlay identity, geography and controller group assignment |
 
 ## Platform
 

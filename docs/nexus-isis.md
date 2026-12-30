@@ -10,6 +10,34 @@ The typed NX-OS process subset accepts `maximum-paths` from 1 through 64; Cisco 
 
 The [EOS IS-IS guide](https://www.arista.com/en/um-eos/eos-is-is) documents process address families, passive Ethernet interfaces, metrics and overload settings. Both profiles model manual overload and an explicit startup interval. NX-OS accepts 5 through 86400 seconds in this profile. For EOS the model uses positive 32-bit seconds. Confirm the permitted range on the release in use.
 
+## Nexus Ethernet adjacencies
+
+The [NX-OS research cases](../fixtures/research/nxos.json) use the 10.7
+guide above. Apply these settings to an Ethernet interface after its
+IS-IS activation. The [variation tests](../tests/opennv/test_nxos_isis_variations.py)
+check the boundaries and scope. These are offline models without a local
+Nexus adjacency or traffic result.
+
+| Interface command | Value | Scope |
+| --- | --- | --- |
+| `isis hello-interval` | 1–65535 seconds | Common or per level |
+| `isis hello-multiplier` | 3–1000 | Common or per level |
+| `isis csnp-interval` | 1–65535 seconds | Common or per level |
+| `isis lsp-interval` | 10–65535 milliseconds | Interface |
+| `isis hello-padding` | Full MTU padding | Interface |
+| `no isis hello-padding` | Transient padding | Interface |
+
+Keep the common value and overrides as separate leaves. A duplicate at the
+same level is an error. Check actual hold times, flooding and MTU behavior
+with a peer. Extreme timer values are test inputs.
+
+The Hello authentication example binds an authentication type and a named
+keychain to the same level. It contains no keys. The 10.7 guide shows
+a shorter keychain example than its syntax table. Rosetta uses the
+level-qualified form in the [command reference](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/command-reference/config/b_n9k_config_commands_1051/m_i_cmds.html).
+The keychain remains an unresolved external dependency. These interface
+checks say nothing about router-level LSP authentication.
+
 ## What cEOS stored
 
 [Trial 5](../fixtures/captures/eos/flowspec/trial-5.json) on cEOSarm-lab 4.35.8M matched the NET, IPv4 and IPv6 families, the 90-second startup timer, and an enabled, passive Ethernet1 with metric 45. The process accepted `passive ethernet 2`, but that line was absent under the router. [Trial 6](../fixtures/captures/eos/flowspec/trial-6.json) confirmed the same input appears as `isis passive` under Ethernet2.

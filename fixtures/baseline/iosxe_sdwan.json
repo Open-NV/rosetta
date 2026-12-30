@@ -2419,6 +2419,93 @@
       }
     }
   },
+  "iosxe-sdwan-gps-inclusive-minimum": {
+    "native_sha256": "bd8417e64a977ae93c6edfcd95053517ea568ce54d2c293e9acf312b00269dae",
+    "statements": 2,
+    "syntax_sha256": "6cd769a8406658e30c624eb86994878c6862b3fd8d997150361c16ee348e4298",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "config": {
+            "gps-location": {
+              "latitude": "-90.0",
+              "longitude": "-180.0"
+            }
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-gps-longitude-first": {
+    "native_sha256": "66774252380509d05aa848f9418e643e2707df1a670f653642acd1c64e5762f6",
+    "statements": 2,
+    "syntax_sha256": "e0f3c42ac6b00e6e144d7580087a06f5fb09516df7bbd335e6df2879c6cb6335",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "config": {
+            "gps-location": {
+              "latitude": "-0.000001",
+              "longitude": "0.000001"
+            }
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-gps-separate-lines": {
+    "native_sha256": "e61aeb4a0ef8a4a125119abd95e965f69a71cc9a9dee89875d0c6ced2ddf8e7a",
+    "statements": 3,
+    "syntax_sha256": "fa5104a9c7928841af3807d2c120a0a76ba72886a6eab9330a87994c16ef8663",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "config": {
+            "gps-location": {
+              "latitude": "0.5",
+              "longitude": "-0.25"
+            }
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-gps-site-identity": {
+    "native_sha256": "32fc5c9ef2e99603bb7852b635e2b796a1f57fac40f4fa2a9bd28fbfe223042e",
+    "statements": 4,
+    "syntax_sha256": "ffbab370aae2f511da0c5028e88ec27b422bd762d9b4024d7ca7061051435736",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "config": {
+            "gps-location": {
+              "latitude": "0.60006",
+              "longitude": "0.700007"
+            },
+            "site-id": 24,
+            "system-ip": "192.0.2.24"
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-gps-southern-western": {
+    "native_sha256": "dcbb94cbb594ca50b2e1219c28d5fb6b769259b18bc54bad69dd5799856b4240",
+    "statements": 2,
+    "syntax_sha256": "3ddb3b7254036a54365fe0f3b33b1040810a73217cba23ae634d8b94eb2b4263",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "config": {
+            "gps-location": {
+              "latitude": "-0.987654",
+              "longitude": "-0.00123"
+            }
+          }
+        }
+      }
+    }
+  },
   "iosxe-sdwan-gre-service": {
     "native_sha256": "55c9dc2a6cdab9c3f035d9c89db547b863345bb346161ee4fe8d290a9559a619",
     "statements": 6,

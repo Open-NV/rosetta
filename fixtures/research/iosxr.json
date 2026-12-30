@@ -3505,5 +3505,68 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/asr9000/app-hosting/b-application-hosting-configuration-guide-asr9000/access-the-networking-stack.html",
     "assumption": "ASR 9000 hosted Linux applications, default IPv4 VRF. Synthetic variations of the running configuration hierarchy. Test only disposable listeners and compare traffic on listed and unlisted ports. Other services and transit forwarding are outside this check.",
     "native": "linux networking\n vrf default\n  address-family ipv4\n   protection\n    protocol tcp local-port 40001 default-action deny\n     permit interface HundredGigE0/0/0/25\n     permit interface HundredGigE0/0/0/26\n     !\n    protocol tcp local-port 40002 default-action deny\n     permit interface HundredGigE0/0/0/26\n     !\n    protocol udp local-port 40003 default-action deny\n     permit interface HundredGigE0/0/0/25\n     !\n    !\n   !\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-bgp-rr-ipv4-prefix-warning-rpl",
+    "feature": "route-reflection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/710x/b-bgp-cg-ncs5500-710x/implementing-bgp.html",
+    "assumption": "IOS XR NCS 5500 7.10.x IPv4 unicast iBGP route-reflector client. The inbound and outbound route policies each admit only the documented test ranges within the explicit prefix-length limits. A 90 percent threshold with warning-only logs an over-limit condition while keeping the session up. Select limits from the peer contract. The input stops before commit.",
+    "native": "prefix-set LAB-RR20-IPV4-IN-PFX\n 198.51.100.0/24 le 32\nend-set\nprefix-set LAB-RR20-IPV4-OUT-PFX\n 203.0.113.0/24\nend-set\nroute-policy LAB-RR20-IPV4-IN\n if destination in LAB-RR20-IPV4-IN-PFX then\n  pass\n else\n  drop\n endif\nend-policy\nroute-policy LAB-RR20-IPV4-OUT\n if destination in LAB-RR20-IPV4-OUT-PFX then\n  pass\n else\n  drop\n endif\nend-policy\nrouter bgp 64512\n bgp router-id 192.0.2.1\n neighbor 192.0.2.20\n  remote-as 64512\n  address-family ipv4 unicast\n   route-policy LAB-RR20-IPV4-IN in\n   route-policy LAB-RR20-IPV4-OUT out\n   maximum-prefix 2500 90 warning-only\n   route-reflector-client\n"
+  },
+  {
+    "id": "iosxr-bgp-rr-ipv6-prefix-restart-rpl",
+    "feature": "route-reflection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html",
+    "assumption": "IOS XR NCS 5500 7.10.x IPv6 unicast iBGP route-reflector client with separate inbound and outbound RPLs. The 20-minute restart applies after exceeding the per-neighbor AF cap and terminating the session. Verify all advertised and received route populations before use. The input stops before commit.",
+    "native": "prefix-set LAB-RR21-IPV6-IN-PFX\n 2001:db8:120::/48 le 64\nend-set\nprefix-set LAB-RR21-IPV6-OUT-PFX\n 2001:db8:220::/48\nend-set\nroute-policy LAB-RR21-IPV6-IN\n if destination in LAB-RR21-IPV6-IN-PFX then\n  pass\n else\n  drop\n endif\nend-policy\nroute-policy LAB-RR21-IPV6-OUT\n if destination in LAB-RR21-IPV6-OUT-PFX then\n  pass\n else\n  drop\n endif\nend-policy\nrouter bgp 64512\n bgp router-id 192.0.2.1\n neighbor 2001:db8:120::20\n  remote-as 64512\n  address-family ipv6 unicast\n   route-policy LAB-RR21-IPV6-IN in\n   route-policy LAB-RR21-IPV6-OUT out\n   maximum-prefix 9000 80 restart 20\n   route-reflector-client\n"
+  },
+  {
+    "id": "iosxr-bgp-rr-dual-stack-distinct-af-guards",
+    "feature": "route-reflection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/710x/b-bgp-cg-ncs5500-710x/implementing-bgp.html",
+    "assumption": "IOS XR NCS 5500 7.10.x dual-stack iBGP client under one neighbor, with independent IPv4 and IPv6 prefix caps and AF-specific import/export route policies. IPv4 warns only at 90 percent and the IPv6 cap requests a session restart. Verify the impact on both families on this release. The two AFs intentionally use separate RPLs and limits. The input stops before commit.",
+    "native": "prefix-set LAB-RR22-IPV4-IN-PFX\n 198.51.100.0/24 le 32\nend-set\nprefix-set LAB-RR22-IPV4-OUT-PFX\n 203.0.113.0/24\nend-set\nroute-policy LAB-RR22-IPV4-IN\n if destination in LAB-RR22-IPV4-IN-PFX then\n  pass\n else\n  drop\n endif\nend-policy\nroute-policy LAB-RR22-IPV4-OUT\n if destination in LAB-RR22-IPV4-OUT-PFX then\n  pass\n else\n  drop\n endif\nend-policy\nprefix-set LAB-RR22-IPV6-IN-PFX\n 2001:db8:122::/48 le 64\nend-set\nprefix-set LAB-RR22-IPV6-OUT-PFX\n 2001:db8:222::/48\nend-set\nroute-policy LAB-RR22-IPV6-IN\n if destination in LAB-RR22-IPV6-IN-PFX then\n  pass\n else\n  drop\n endif\nend-policy\nroute-policy LAB-RR22-IPV6-OUT\n if destination in LAB-RR22-IPV6-OUT-PFX then\n  pass\n else\n  drop\n endif\nend-policy\nrouter bgp 64512\n bgp router-id 192.0.2.1\n neighbor 192.0.2.22\n  remote-as 64512\n  address-family ipv4 unicast\n   route-policy LAB-RR22-IPV4-IN in\n   route-policy LAB-RR22-IPV4-OUT out\n   maximum-prefix 2500 90 warning-only\n   route-reflector-client\n  address-family ipv6 unicast\n   route-policy LAB-RR22-IPV6-IN in\n   route-policy LAB-RR22-IPV6-OUT out\n   maximum-prefix 9000 80 restart 20\n   route-reflector-client\n"
+  },
+  {
+    "id": "iosxr-bgp-ebgp-ipv4-warning-rpl-boundaries",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html",
+    "assumption": "IOS XR NCS 5500 7.10.x IPv4 unicast eBGP peer with explicit import and export RPLs. Warning-only reports a 90 percent threshold while maintaining the session. Inspect the prefix-length bounds of each import and export policy. Confirm route limits and the intended export set with the peer owner. The input stops before commit.",
+    "native": "prefix-set LAB-EBGP40-IPV4-IN-PFX\n 198.51.100.0/24 le 32\nend-set\nprefix-set LAB-EBGP40-IPV4-OUT-PFX\n 203.0.113.0/24\nend-set\nroute-policy LAB-EBGP40-IPV4-IN\n if destination in LAB-EBGP40-IPV4-IN-PFX then\n  pass\n else\n  drop\n endif\nend-policy\nroute-policy LAB-EBGP40-IPV4-OUT\n if destination in LAB-EBGP40-IPV4-OUT-PFX then\n  pass\n else\n  drop\n endif\nend-policy\nrouter bgp 64512\n bgp router-id 192.0.2.1\n neighbor 192.0.2.40\n  remote-as 64540\n  address-family ipv4 unicast\n   route-policy LAB-EBGP40-IPV4-IN in\n   route-policy LAB-EBGP40-IPV4-OUT out\n   maximum-prefix 4000 90 warning-only\n"
+  },
+  {
+    "id": "iosxr-bgp-ebgp-ipv6-restart-rpl-boundaries",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html",
+    "assumption": "IOS XR NCS 5500 7.10.x IPv6 unicast eBGP peer with independent import/export RPL boundaries and a 20-minute automatic restart after an exceeded maximum-prefix limit. RPLs are synthetic and do not imply an approved route inventory. Confirm the negotiated AF and cap with the peer owner. The input stops before commit.",
+    "native": "prefix-set LAB-EBGP41-IPV6-IN-PFX\n 2001:db8:141::/48 le 64\nend-set\nprefix-set LAB-EBGP41-IPV6-OUT-PFX\n 2001:db8:241::/48\nend-set\nroute-policy LAB-EBGP41-IPV6-IN\n if destination in LAB-EBGP41-IPV6-IN-PFX then\n  pass\n else\n  drop\n endif\nend-policy\nroute-policy LAB-EBGP41-IPV6-OUT\n if destination in LAB-EBGP41-IPV6-OUT-PFX then\n  pass\n else\n  drop\n endif\nend-policy\nrouter bgp 64512\n bgp router-id 192.0.2.1\n neighbor 2001:db8:141::41\n  remote-as 64641\n  address-family ipv6 unicast\n   route-policy LAB-EBGP41-IPV6-IN in\n   route-policy LAB-EBGP41-IPV6-OUT out\n   maximum-prefix 12000 80 restart 20\n"
+  },
+  {
+    "id": "iosxr-bgp-two-rr-clients-family-specific-guards",
+    "feature": "route-reflection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/710x/b-bgp-cg-ncs5500-710x/implementing-bgp.html",
+    "assumption": "IOS XR NCS 5500 7.10.x route reflector with two separate iBGP clients. The IPv4-only client has its own import/export RPLs and warning-only cap. The IPv6-only client has distinct RPLs and a restart cap. Both neighbors use the local AS. Use only on a planned RR and verify cluster topology, route populations and policies. The input stops before commit.",
+    "native": "prefix-set LAB-RR50-IPV4-IN-PFX\n 198.51.100.0/24 le 32\nend-set\nprefix-set LAB-RR50-IPV4-OUT-PFX\n 203.0.113.0/24\nend-set\nroute-policy LAB-RR50-IPV4-IN\n if destination in LAB-RR50-IPV4-IN-PFX then\n  pass\n else\n  drop\n endif\nend-policy\nroute-policy LAB-RR50-IPV4-OUT\n if destination in LAB-RR50-IPV4-OUT-PFX then\n  pass\n else\n  drop\n endif\nend-policy\nprefix-set LAB-RR51-IPV6-IN-PFX\n 2001:db8:151::/48 le 64\nend-set\nprefix-set LAB-RR51-IPV6-OUT-PFX\n 2001:db8:251::/48\nend-set\nroute-policy LAB-RR51-IPV6-IN\n if destination in LAB-RR51-IPV6-IN-PFX then\n  pass\n else\n  drop\n endif\nend-policy\nroute-policy LAB-RR51-IPV6-OUT\n if destination in LAB-RR51-IPV6-OUT-PFX then\n  pass\n else\n  drop\n endif\nend-policy\nrouter bgp 64512\n bgp router-id 192.0.2.1\n neighbor 192.0.2.50\n  remote-as 64512\n  address-family ipv4 unicast\n   route-policy LAB-RR50-IPV4-IN in\n   route-policy LAB-RR50-IPV4-OUT out\n   maximum-prefix 3000 90 warning-only\n   route-reflector-client\n neighbor 2001:db8:151::51\n  remote-as 64512\n  address-family ipv6 unicast\n   route-policy LAB-RR51-IPV6-IN in\n   route-policy LAB-RR51-IPV6-OUT out\n   maximum-prefix 10000 80 restart 30\n   route-reflector-client\n"
+  },
+  {
+    "id": "iosxr-bgp-global-ospf-export-route-policy",
+    "feature": "redistribution",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs560/routing/710x/configuration/guide/b-routing-cg-710x-ncs560.pdf#page=197",
+    "assumption": "IOS XR NCS 560 7.10.x global IPv4 unicast. Route policy permits 198.51.100.0/24 and more-specific prefixes up to /32. Inspect the allowed lengths, loop prevention and withdrawals. This input has no peer or commit boundary.",
+    "native": "prefix-set LAB-XR-OSPF-PFX\n 198.51.100.0/24 le 32\nend-set\nroute-policy LAB-XR-OSPF-OUT\n if destination in LAB-XR-OSPF-PFX then\n  pass\n else\n  drop\n endif\nend-policy\nrouter ospf 12\nrouter bgp 64512\n bgp router-id 192.0.2.1\n address-family ipv4 unicast\n  redistribute ospf 12 route-policy LAB-XR-OSPF-OUT\n"
+  },
+  {
+    "id": "iosxr-bgp-ospf-named-exact-export",
+    "feature": "redistribution",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs560/routing/710x/configuration/guide/b-routing-cg-710x-ncs560.pdf#page=197",
+    "assumption": "IOS XR NCS 560 7.10.x. A named OSPF process supplies routes to a policy constrained to one exact /24. Verify process naming on the target and that the policy denies longer prefixes.",
+    "native": "prefix-set LAB-XR-OSPF-PFX\n 198.51.100.0/24\nend-set\nroute-policy LAB-XR-OSPF-OUT\n if destination in LAB-XR-OSPF-PFX then\n  pass\n else\n  drop\n endif\nend-policy\nrouter ospf PARTNER-A\nrouter bgp 64512\n bgp router-id 192.0.2.1\n address-family ipv4 unicast\n  redistribute ospf PARTNER-A route-policy LAB-XR-OSPF-OUT\n"
+  },
+  {
+    "id": "iosxr-bgp-ospf-unfiltered-export-review",
+    "feature": "redistribution",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs560/routing/710x/configuration/guide/b-routing-cg-710x-ncs560.pdf#page=197",
+    "assumption": "Deliberately remove the policy from the NCS 560 redistribution example. Keep the unfiltered export review flag and verify release requirements. Never apply this negative control to a router.",
+    "native": "router ospf 12\nrouter bgp 64512\n address-family ipv4 unicast\n  redistribute ospf 12\n"
   }
 ]

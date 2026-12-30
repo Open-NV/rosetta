@@ -3764,5 +3764,26 @@
     "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/qos.xml.in",
     "assumption": "Pinned Fair Queue allows queue-limit 1 through 127 and hash-interval 0 through 2147483647. This example uses the upper queue limit and an ordinary perturbation interval; it remains separate from CAKE because both bind egress on eth1.",
     "native": "set qos policy fair-queue LAB-FAIR queue-limit 127\nset qos policy fair-queue LAB-FAIR hash-interval 10\nset qos interface eth1 egress LAB-FAIR\n"
+  },
+  {
+    "id": "vyos-rip-direct-interface-activation",
+    "feature": "rip-interface-activation",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/rip.html",
+    "native": "set interfaces ethernet eth4 address '192.0.2.13/30'\nset interfaces ethernet eth4 disable\nset protocols rip interface eth4\nset protocols rip interface eth4 send version '2'\nset protocols rip interface eth4 receive version '2'\n",
+    "assumption": "Synthetic direct-interface RIP selection with explicit RIPv2 send and receive. Ethernet is administratively disabled, so this offline candidate asserts neither a live RIP session nor route advertisement. No route redistribution is included."
+  },
+  {
+    "id": "vyos-rip-static-redistribution-rfc5737-24",
+    "feature": "policy-controlled-static-redistribution",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/rip.html",
+    "native": "set interfaces ethernet eth4 address '192.0.2.13/30'\nset interfaces ethernet eth4 disable\nset protocols rip interface eth4\nset protocols rip interface eth4 send version '2'\nset protocols rip interface eth4 receive version '2'\nset protocols rip redistribute static route-map 'RIP-STATIC-24'\nset protocols static route 203.0.113.0/24 next-hop 192.0.2.14\nset policy prefix-list RIP-STATIC-24 rule 10 action permit\nset policy prefix-list RIP-STATIC-24 rule 10 prefix 203.0.113.0/24\nset policy route-map RIP-STATIC-24 rule 10 action permit\nset policy route-map RIP-STATIC-24 rule 10 match ip address prefix-list RIP-STATIC-24\n",
+    "assumption": "The route map permits only 203.0.113.0/24. Check that a different prefix stays out of RIP. The Ethernet interface is administratively down, so the next hop may be unreachable. Export requires explicit review."
+  },
+  {
+    "id": "vyos-rip-static-redistribution-rfc5737-25",
+    "feature": "policy-controlled-static-redistribution",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/rip.html",
+    "native": "set interfaces ethernet eth5 address '192.0.2.17/30'\nset interfaces ethernet eth5 disable\nset protocols rip interface eth5\nset protocols rip interface eth5 send version '2'\nset protocols rip interface eth5 receive version '2'\nset protocols rip redistribute static route-map 'RIP-STATIC-25'\nset protocols static route 198.51.100.128/25 next-hop 192.0.2.18\nset policy prefix-list RIP-STATIC-25 rule 20 action permit\nset policy prefix-list RIP-STATIC-25 rule 20 prefix 198.51.100.128/25\nset policy route-map RIP-STATIC-25 rule 20 action permit\nset policy route-map RIP-STATIC-25 rule 20 match ip address prefix-list RIP-STATIC-25\n",
+    "assumption": "The route map permits only 198.51.100.128/25. Check that a different prefix stays out of RIP. The Ethernet interface is administratively down, so the next hop may be unreachable. Export requires explicit review."
   }
 ]

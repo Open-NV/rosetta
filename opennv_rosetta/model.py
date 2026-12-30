@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 from copy import deepcopy
+from decimal import DecimalException
 from functools import lru_cache
 from ipaddress import ip_address, ip_interface, ip_network
 from pathlib import Path
@@ -151,7 +152,15 @@ def validate(candidate):
         node = datamodel().from_raw(deepcopy(candidate))
         node.validate(ctype=ContentType.config)
         raw = node.raw_value()
-    except (YangsonException, TypeError, AttributeError, KeyError, ValueError, IndexError):
+    except (
+        YangsonException,
+        DecimalException,
+        TypeError,
+        AttributeError,
+        KeyError,
+        ValueError,
+        IndexError,
+    ):
         raise ConfigError("Invalid opennv-rosetta YANG data") from None
     if raw != candidate:
         raise ConfigError("Candidate changed during YANG decoding")

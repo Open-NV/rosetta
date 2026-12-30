@@ -243,6 +243,35 @@ class Projection:
             if m:
                 af["redistribute-omp-route-map"] = m[1]
             return True
+        if m := re.fullmatch(
+            r"redistribute ospf ([A-Za-z0-9][A-Za-z0-9_.:/-]{0,127})(?: (route-map|route-policy) ([A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}))?",
+            line,
+        ):
+            if name != "ipv4-unicast" or self.platform not in {"iosxe", "iosxr"}:
+                raise ConfigError(
+                    "OSPF redistribution is supported only in autonomous IOS XE or IOS XR IPv4 BGP"
+                )
+            if self.platform == "iosxe":
+                if not re.fullmatch(r"[1-9][0-9]{0,4}", m[1]) or int(m[1]) > 65535:
+                    raise ConfigError("Invalid OSPF redistribution process ID")
+                if m[2] not in (None, "route-map"):
+                    raise ConfigError("IOS XE OSPF BGP redistribution requires a route-map")
+                process_id = int(m[1])
+                policy_key = "route-map"
+            else:
+                if m[2] not in (None, "route-policy"):
+                    raise ConfigError("IOS XR OSPF BGP redistribution requires a route-policy")
+                process_id = m[1]
+                policy_key = "route-policy"
+            rows = af.setdefault("redistribute-ospf", [])
+            if any(row["process-id"] == process_id for row in rows):
+                raise ConfigError("Duplicate OSPF BGP redistribution source")
+            af["profile"] = self.platform
+            row = {"process-id": process_id}
+            if m[3]:
+                row[policy_key] = m[3]
+            rows.append(row)
+            return True
         if (
             self.platform == "eos"
             and name in bgp_controls.FAMILIES
@@ -250,6 +279,16 @@ class Projection:
             and bgp_controls.group_name(group[1])
         ):
             append(af, "eos-activate-peer-group", group[1])
+            return True
+        if (
+            self.platform == "iosxe"
+            and name in bgp_controls.FAMILIES
+            and (m := re.fullmatch(r"neighbor (\S+) ((?:advertise )?additional-paths .+)", line))
+        ):
+            addr = ip(m[1])
+            af["profile"] = self.platform
+            peer = af.setdefault("peer", {}).setdefault(addr, {"address": addr, "config": {}})
+            bgp_paths.peer_cli(peer["config"], m[2])
             return True
         if self.platform == "iosxe" and (
             m := re.fullmatch(r"neighbor (\S+) inherit peer-policy (\S+)", line)

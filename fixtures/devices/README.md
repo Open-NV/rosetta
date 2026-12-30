@@ -1,5 +1,9 @@
 # Combined device configurations
 
+The [dual-stack Catalyst case](iosxe-routing/candidate.cfg) ties a synthetic
+BGP and OSPF configuration to a [fixed lab plan](../../docs/iosxe-routing.md)
+and [expected typed model](iosxe-routing/model.json).
+
 These are synthetic offline inputs. Each profile combines a named device, resolver, time source, SNMP metadata, a dual-stack routed uplink, a static route, a BGP instance and neighbor timers. They exercise interaction between stanzas. Device defaults, credentials, dependencies and active policies are intentionally incomplete. Do not deploy these files or treat them as readbacks.
 
 | File | Additional context and limits |

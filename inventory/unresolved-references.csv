@@ -202,6 +202,7 @@ iosxe,research,iosxe-relay6-link-local,dhcpv6-outgoing-interface,1
 iosxe,research,iosxe-rip-conditional-default,rip-default-route-map,1
 iosxe,research,iosxe-rip-partner-key-reference,rip-external-key-chain,1
 iosxe,research,iosxe-route-map-local-pref,route-map-prefix-list,1
+iosxe,research,iosxe-route-redistribution,bgp-ospf-redistribution-process,1
 iosxe,research,iosxe-rsvp-te-tunnel,ios-te-rsvp-activation,1
 iosxe,research,iosxe-rsvp-te-tunnel,ios-te-unnumbered-source,1
 iosxe,research,iosxe-span-local,mirror-destination-interface,1
@@ -473,6 +474,7 @@ nxos,research,nxos-fabric-system-eight-queues,qos-service-policy,1
 nxos,research,nxos-igmp-snooping-vlan,snooping-vlan,1
 nxos,research,nxos-ipv4-rip-redistribute-connected,rip-nxos-feature,1
 nxos,research,nxos-ipv4-rip-redistribute-connected,rip-route-map,1
+nxos,research,nxos-isis-interface-hello-auth-reference,isis-external-hello-key-chain,1
 nxos,research,nxos-l2vpn-vpws-access-circuit,nx-l2vpn-evc-feature,1
 nxos,research,nxos-l2vpn-vpws-access-circuit,nx-l2vpn-feature,1
 nxos,research,nxos-l2vpn-vpws-access-circuit,nx-l2vpn-mpls-feature-set,1

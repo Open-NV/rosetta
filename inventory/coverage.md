@@ -7,13 +7,13 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
 | ios | [244](../fixtures/typed/ios.json) | [386](../fixtures/research/ios.json) | 374 | 0 | 148 |
-| iosxe | [276](../fixtures/typed/iosxe.json) | [469](../fixtures/research/iosxe.json) | 444 | 0 | 163 |
-| iosxe_sdwan | [271](../fixtures/typed/iosxe_sdwan.json) | [227](../fixtures/research/iosxe_sdwan.json) | 216 | 0 | 95 |
-| nxos | [236](../fixtures/typed/nxos.json) | [401](../fixtures/research/nxos.json) | 374 | 0 | 146 |
-| iosxr | [185](../fixtures/typed/iosxr.json) | [501](../fixtures/research/iosxr.json) | 426 | 52 | 140 |
-| eos | [213](../fixtures/typed/eos.json) | [468](../fixtures/research/eos.json) | 447 | 0 | 156 |
+| iosxe | [276](../fixtures/typed/iosxe.json) | [484](../fixtures/research/iosxe.json) | 460 | 0 | 163 |
+| iosxe_sdwan | [271](../fixtures/typed/iosxe_sdwan.json) | [232](../fixtures/research/iosxe_sdwan.json) | 221 | 0 | 95 |
+| nxos | [236](../fixtures/typed/nxos.json) | [415](../fixtures/research/nxos.json) | 388 | 0 | 146 |
+| iosxr | [185](../fixtures/typed/iosxr.json) | [510](../fixtures/research/iosxr.json) | 435 | 52 | 140 |
+| eos | [213](../fixtures/typed/eos.json) | [471](../fixtures/research/eos.json) | 450 | 0 | 158 |
 | sonic | [135](../fixtures/typed/sonic.json) | [519](../fixtures/research/sonic.json) | 516 | 0 | 181 |
-| vyos | [249](../fixtures/typed/vyos.json) | [538](../fixtures/research/vyos.json) | 527 | 0 | 172 |
+| vyos | [249](../fixtures/typed/vyos.json) | [541](../fixtures/research/vyos.json) | 530 | 0 | 174 |
 
 ## ios
 
@@ -514,7 +514,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-ospfv3 | ospfv3 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.html) |
 | iosxe-isis | is-is | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.html) |
 | iosxe-igp-frr | igp-fast-reroute | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.html) |
-| iosxe-route-redistribution | redistribution | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.html) |
+| iosxe-route-redistribution | redistribution | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.html) |
 | iosxe-bgp-prefix-limit | prefix-limits | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-basic-net-0.html) |
 | iosxe-bgp-route-reflector | route-reflection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-basic-net-0.html) |
 | iosxe-rpki-cache | rpki | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-origin-as-0.pdf#page=5) |
@@ -879,6 +879,21 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-asr1000-dci-identical-value | dc-interconnect | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/application-services/b-application-services/m-evpn-vxlan-l3.html) |
 | iosxe-asr1000-dci-asymmetric | dc-interconnect | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/application-services/b-application-services/m-evpn-vxlan-l3.html) |
 | iosxe-asr1000-dci-multiple-imports | dc-interconnect | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/application-services/b-application-services/m-evpn-vxlan-l3.html) |
+| iosxe-bgp-add-paths-ipv6-best-two | path-selection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-additional-paths.html) |
+| iosxe-bgp-add-paths-ipv6-receive-only | path-selection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-additional-paths.html) |
+| iosxe-bgp-add-paths-ipv6-send-group-best | path-selection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-additional-paths.html) |
+| iosxe-bgp-add-paths-ipv6-send-receive-best-three | path-selection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-additional-paths.html) |
+| iosxe-bgp-add-paths-ipv6-all-per-peer | path-selection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-additional-paths.html) |
+| iosxe-bgp-add-paths-ipv4-export-subset | path-selection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-additional-paths.html) |
+| iosxe-bgp-add-paths-ipv4-peer-receive | path-selection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-additional-paths.html) |
+| iosxe-bgp-add-paths-ipv4-multiple-methods | path-selection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-additional-paths.html) |
+| iosxe-bgp-add-paths-ipv4-reflector | path-selection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-additional-paths.html) |
+| iosxe-bgp-ipv6-reflector-prefix-restart | route-reflection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-int-features-0.html) |
+| iosxe-ospf-filter-static-export | redistribution | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.pdf#page=2757) |
+| iosxe-bgp-filtered-ospf-export | redistribution | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iri-ip-prot-indep-0.html) |
+| iosxe-bgp-ospf-export-unfiltered | redistribution | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iri-ip-prot-indep-0.html) |
+| iosxe-bgp-two-ospf-export-maps | redistribution | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iri-ip-prot-indep-0.html) |
+| iosxe-bgp-dual-stack-session-policy | templates | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-basic-net-0.html) |
 
 ## iosxe_sdwan
 
@@ -1111,6 +1126,11 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-bgp-vpn-restart-without-threshold | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html) |
 | iosxe-sdwan-bgp-vpn-explicit-default | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html) |
 | iosxe-sdwan-bgp-group-threshold-and-restart | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html) |
+| iosxe-sdwan-gps-southern-western | sdwan-system | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html) |
+| iosxe-sdwan-gps-inclusive-minimum | sdwan-system | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html) |
+| iosxe-sdwan-gps-longitude-first | sdwan-system | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html) |
+| iosxe-sdwan-gps-separate-lines | sdwan-system | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html) |
+| iosxe-sdwan-gps-site-identity | sdwan-system | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html) |
 
 ## nxos
 
@@ -1517,6 +1537,20 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-logging-server-local-facility | syslog | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/troubleshooting/cisco-n9000-series-nx-os-troubleshooting-guide-release-10-7-x/troubleshooting-fundamentals-and-methodology/symptoms.html) |
 | nxos-logging-server-vrf-facility-order | syslog | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/107X/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-107x/m-configuring-system-message-logging-10x.html) |
 | nxos-static-nexus-short-mac | bridging-and-fdb | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-layer-2-switching.html) |
+| nxos-isis-hello-interval-both-levels | is-is | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html) |
+| nxos-isis-hello-interval-level-1 | is-is | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html) |
+| nxos-isis-hello-interval-level-2 | is-is | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html) |
+| nxos-isis-hello-interval-level-overrides | is-is | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html) |
+| nxos-isis-hello-multiplier-both-levels | is-is | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html) |
+| nxos-isis-hello-multiplier-level-1 | is-is | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html) |
+| nxos-isis-hello-multiplier-level-2 | is-is | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html) |
+| nxos-isis-hello-timers-dual-level | is-is | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html) |
+| nxos-isis-hello-padding-transient | is-is | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html) |
+| nxos-isis-hello-padding-explicit | is-is | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html) |
+| nxos-isis-interface-hello-auth-reference | is-is | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html) |
+| nxos-isis-csnp-interval-common | is-is | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html) |
+| nxos-isis-csnp-interval-level-2 | is-is | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html) |
+| nxos-isis-lsp-interval-ms | is-is | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html) |
 
 ## iosxr
 
@@ -2023,6 +2057,15 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-linux-protection-last-port | application-hosting | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/asr9000/app-hosting/b-application-hosting-configuration-guide-asr9000/access-the-networking-stack.html) |
 | iosxr-linux-protection-multiple-interfaces | application-hosting | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/asr9000/app-hosting/b-application-hosting-configuration-guide-asr9000/access-the-networking-stack.html) |
 | iosxr-linux-protection-multiple-ports | application-hosting | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/asr9000/app-hosting/b-application-hosting-configuration-guide-asr9000/access-the-networking-stack.html) |
+| iosxr-bgp-rr-ipv4-prefix-warning-rpl | route-reflection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/710x/b-bgp-cg-ncs5500-710x/implementing-bgp.html) |
+| iosxr-bgp-rr-ipv6-prefix-restart-rpl | route-reflection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html) |
+| iosxr-bgp-rr-dual-stack-distinct-af-guards | route-reflection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/710x/b-bgp-cg-ncs5500-710x/implementing-bgp.html) |
+| iosxr-bgp-ebgp-ipv4-warning-rpl-boundaries | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html) |
+| iosxr-bgp-ebgp-ipv6-restart-rpl-boundaries | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html) |
+| iosxr-bgp-two-rr-clients-family-specific-guards | route-reflection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/710x/b-bgp-cg-ncs5500-710x/implementing-bgp.html) |
+| iosxr-bgp-global-ospf-export-route-policy | redistribution | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs560/routing/710x/configuration/guide/b-routing-cg-710x-ncs560.pdf#page=197) |
+| iosxr-bgp-ospf-named-exact-export | redistribution | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs560/routing/710x/configuration/guide/b-routing-cg-710x-ncs560.pdf#page=197) |
+| iosxr-bgp-ospf-unfiltered-export-review | redistribution | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs560/routing/710x/configuration/guide/b-routing-cg-710x-ncs560.pdf#page=197) |
 
 ## eos
 
@@ -2496,6 +2539,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-group-readback-combined | bridging-and-fdb | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
 | eos-group-readback-separated | bridging-and-fdb | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
 | eos-group-readback-mixed | bridging-and-fdb | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-rip-network-selected-ethernet-link | rip-interface-activation | Typed | [Source](https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip) |
+| eos-rip-static-redistribution-rfc5737-24 | policy-controlled-static-redistribution | Typed | [Source](https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip) |
+| eos-rip-static-redistribution-rfc5737-25 | policy-controlled-static-redistribution | Typed | [Source](https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip) |
 
 ## sonic
 
@@ -3563,3 +3609,6 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-qos-priority-ethernet-and-dscp-match | classification | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/include/qos/class-match.xml.i) |
 | vyos-qos-cake-integer-rtt-and-options | shaping-and-scheduling | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/qos.xml.in) |
 | vyos-qos-fair-queue-pinned-boundaries | shaping-and-scheduling | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/qos.xml.in) |
+| vyos-rip-direct-interface-activation | rip-interface-activation | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/rip.html) |
+| vyos-rip-static-redistribution-rfc5737-24 | policy-controlled-static-redistribution | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/rip.html) |
+| vyos-rip-static-redistribution-rfc5737-25 | policy-controlled-static-redistribution | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/rip.html) |

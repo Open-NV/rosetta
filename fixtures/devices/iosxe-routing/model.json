@@ -1,0 +1,159 @@
+{
+  "opennv-rosetta:device": {
+    "routing": {
+      "bgp": {
+        "afi-safi": [
+          {
+            "name": "ipv4-unicast",
+            "path-selection": {
+              "profile": "iosxe",
+              "select-best": 2
+            },
+            "peer": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "activate": true,
+                  "peer-controls": {
+                    "maximum-prefix": 100,
+                    "profile": "iosxe",
+                    "route-reflector-client": true,
+                    "threshold-percent": 80,
+                    "warning-only": true
+                  }
+                }
+              },
+              {
+                "address": "192.0.2.3",
+                "config": {
+                  "activate": true,
+                  "inherit-policy": "LAB-IN"
+                }
+              }
+            ],
+            "profile": "iosxe",
+            "redistribute-ospf": [
+              {
+                "process-id": 120,
+                "route-map": "LAB-IN"
+              }
+            ]
+          },
+          {
+            "name": "ipv6-unicast",
+            "path-selection": {
+              "profile": "iosxe",
+              "select-best": 3
+            },
+            "peer": [
+              {
+                "address": "2001:db8:100::2",
+                "config": {
+                  "activate": true,
+                  "peer-controls": {
+                    "maximum-prefix": 200,
+                    "profile": "iosxe",
+                    "restart-minutes": 9,
+                    "route-reflector-client": true,
+                    "threshold-percent": 85
+                  },
+                  "send-community": "both"
+                }
+              }
+            ],
+            "profile": "iosxe"
+          }
+        ],
+        "config": {
+          "local-as": 64512,
+          "log-neighbor-changes": true,
+          "path-selection": {
+            "missing-med-worst": true,
+            "profile": "iosxe"
+          },
+          "router-id": "192.0.2.1"
+        },
+        "neighbor": [
+          {
+            "address": "192.0.2.3",
+            "config": {
+              "inherit-session": {
+                "kind": "peer-session",
+                "name": "LAB-EBGP"
+              }
+            }
+          },
+          {
+            "address": "192.0.2.2",
+            "config": {
+              "remote-as": 64512
+            }
+          },
+          {
+            "address": "2001:db8:100::2",
+            "config": {
+              "remote-as": 64512
+            }
+          }
+        ],
+        "peer-templates": {
+          "definition": [
+            {
+              "config": {
+                "remote-as": 64513
+              },
+              "kind": "peer-session",
+              "name": "LAB-EBGP"
+            },
+            {
+              "config": {
+                "route-map-in": "LAB-IN"
+              },
+              "kind": "peer-policy",
+              "name": "LAB-IN"
+            }
+          ],
+          "profile": "iosxe"
+        }
+      },
+      "ospfv2-process": [
+        {
+          "id": "120",
+          "router-id": "192.0.2.120"
+        }
+      ]
+    },
+    "routing-policy": {
+      "prefix-list": [
+        {
+          "family": "ipv4",
+          "name": "LAB-IN",
+          "rule": [
+            {
+              "action": "permit",
+              "prefix": "198.51.100.0/24",
+              "sequence": 10
+            }
+          ]
+        }
+      ],
+      "route-map": [
+        {
+          "name": "LAB-IN",
+          "statement": [
+            {
+              "action": "permit",
+              "match-ipv4-prefix-list": "LAB-IN",
+              "sequence": 10
+            }
+          ]
+        }
+      ]
+    },
+    "system": {
+      "config": {
+        "ipv6-unicast-routing": true
+      }
+    }
+  }
+}

@@ -1301,6 +1301,156 @@
       }
     }
   },
+  "iosxr-bgp-ebgp-ipv4-warning-rpl-boundaries": {
+    "native_sha256": "9704ec1f737e7c20592aac4b66a7517e732a55ddea4c29a57c3355ff4172c9e6",
+    "statements": 28,
+    "syntax_sha256": "b5b81ec8c77be13b8b688c643127c269b89e85fec0a928fe318c84c7125e1353",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.40",
+                "config": {
+                  "remote-as": 64540
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "maximum-prefix": 4000,
+                        "profile": "iosxr",
+                        "threshold-percent": 90,
+                        "warning-only": true
+                      },
+                      "route-policy-in": "LAB-EBGP40-IPV4-IN",
+                      "route-policy-out": "LAB-EBGP40-IPV4-OUT"
+                    },
+                    "name": "ipv4-unicast",
+                    "profile": "iosxr"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "routing-policy": {
+          "prefix-set": [
+            {
+              "name": "LAB-EBGP40-IPV4-IN-PFX",
+              "prefix-entry": [
+                {
+                  "le": 32,
+                  "position": 1,
+                  "prefix": "198.51.100.0/24"
+                }
+              ]
+            },
+            {
+              "name": "LAB-EBGP40-IPV4-OUT-PFX",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "203.0.113.0/24"
+                }
+              ]
+            }
+          ],
+          "route-policy": [
+            {
+              "name": "LAB-EBGP40-IPV4-IN",
+              "prefix-set-ref": "LAB-EBGP40-IPV4-IN-PFX"
+            },
+            {
+              "name": "LAB-EBGP40-IPV4-OUT",
+              "prefix-set-ref": "LAB-EBGP40-IPV4-OUT-PFX"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-bgp-ebgp-ipv6-restart-rpl-boundaries": {
+    "native_sha256": "1456e40613384ca11bf7f45ebad46f1fbf636ba7019ee69975fa0b47b2eeaf61",
+    "statements": 28,
+    "syntax_sha256": "c06f817fa77d2e27f138b40acea0c7e211dac6049beefd3fee1c4cd5905b7f6f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "neighbor": [
+              {
+                "address": "2001:db8:141::41",
+                "config": {
+                  "remote-as": 64641
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "maximum-prefix": 12000,
+                        "profile": "iosxr",
+                        "restart-minutes": 20,
+                        "threshold-percent": 80
+                      },
+                      "route-policy-in": "LAB-EBGP41-IPV6-IN",
+                      "route-policy-out": "LAB-EBGP41-IPV6-OUT"
+                    },
+                    "name": "ipv6-unicast",
+                    "profile": "iosxr"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "routing-policy": {
+          "prefix-set": [
+            {
+              "name": "LAB-EBGP41-IPV6-IN-PFX",
+              "prefix-entry": [
+                {
+                  "le": 64,
+                  "position": 1,
+                  "prefix": "2001:db8:141::/48"
+                }
+              ]
+            },
+            {
+              "name": "LAB-EBGP41-IPV6-OUT-PFX",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "2001:db8:241::/48"
+                }
+              ]
+            }
+          ],
+          "route-policy": [
+            {
+              "name": "LAB-EBGP41-IPV6-IN",
+              "prefix-set-ref": "LAB-EBGP41-IPV6-IN-PFX"
+            },
+            {
+              "name": "LAB-EBGP41-IPV6-OUT",
+              "prefix-set-ref": "LAB-EBGP41-IPV6-OUT-PFX"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxr-bgp-flowspec-af": {
     "native_sha256": "38c776464f7428b6d340ba0c8a2ad5af45f8ddf294aaaa5cfb148682d5fa21ea",
     "statements": 5,
@@ -1334,6 +1484,60 @@
               }
             ]
           }
+        }
+      }
+    }
+  },
+  "iosxr-bgp-global-ospf-export-route-policy": {
+    "native_sha256": "bce1705f3709a662c97577225c38917b4267689d77ea64340c8bffdc861b5c99",
+    "statements": 15,
+    "syntax_sha256": "34a0a197425ce379b302e475d54c3a89a5395c04de4f31c90ebd2be9118994e7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "profile": "iosxr",
+                "redistribute-ospf": [
+                  {
+                    "process-id": "12",
+                    "route-policy": "LAB-XR-OSPF-OUT"
+                  }
+                ]
+              }
+            ],
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            }
+          },
+          "ospfv2-process": [
+            {
+              "id": "12"
+            }
+          ]
+        },
+        "routing-policy": {
+          "prefix-set": [
+            {
+              "name": "LAB-XR-OSPF-PFX",
+              "prefix-entry": [
+                {
+                  "le": 32,
+                  "position": 1,
+                  "prefix": "198.51.100.0/24"
+                }
+              ]
+            }
+          ],
+          "route-policy": [
+            {
+              "name": "LAB-XR-OSPF-OUT",
+              "prefix-set-ref": "LAB-XR-OSPF-PFX"
+            }
+          ]
         }
       }
     }
@@ -1762,6 +1966,91 @@
       }
     }
   },
+  "iosxr-bgp-ospf-named-exact-export": {
+    "native_sha256": "01d1f245fbae4431a77b0bc46e176a2b515817c2c053ef58f62564d37e1b4398",
+    "statements": 15,
+    "syntax_sha256": "18e876ef6c4f3dfa4fbcbf86188ac474894f24c101547818c54beb764d550e54",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "profile": "iosxr",
+                "redistribute-ospf": [
+                  {
+                    "process-id": "PARTNER-A",
+                    "route-policy": "LAB-XR-OSPF-OUT"
+                  }
+                ]
+              }
+            ],
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            }
+          },
+          "ospfv2-process": [
+            {
+              "id": "PARTNER-A"
+            }
+          ]
+        },
+        "routing-policy": {
+          "prefix-set": [
+            {
+              "name": "LAB-XR-OSPF-PFX",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "198.51.100.0/24"
+                }
+              ]
+            }
+          ],
+          "route-policy": [
+            {
+              "name": "LAB-XR-OSPF-OUT",
+              "prefix-set-ref": "LAB-XR-OSPF-PFX"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-bgp-ospf-unfiltered-export-review": {
+    "native_sha256": "c7b6f11ed3c6f2819932ee7034c3a56619cfa3ea3ef122954d6ea23288a626bb",
+    "statements": 4,
+    "syntax_sha256": "5ddbd958c61559bfad1922228ffbb1d5cd1f2e2a00e48497ccd9c3ae1b5de09a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "profile": "iosxr",
+                "redistribute-ospf": [
+                  {
+                    "process-id": "12"
+                  }
+                ]
+              }
+            ],
+            "config": {
+              "local-as": 64512
+            }
+          },
+          "ospfv2-process": [
+            {
+              "id": "12"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxr-bgp-process-graceful-restart": {
     "native_sha256": "b9c0f8a499bf9fcedc6814fd49488643946871268bee85d3afcc88ac7faccbac",
     "statements": 11,
@@ -1929,6 +2218,125 @@
       }
     }
   },
+  "iosxr-bgp-rr-dual-stack-distinct-af-guards": {
+    "native_sha256": "3ecfc759026bec0010ec15a27c2be43a920c8b31fa5d583eb46e21c22408b410",
+    "statements": 54,
+    "syntax_sha256": "049c20b73e6aa2a4726f10cf632332e2c9aebb9f758f649bba421eee07f16c30",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.22",
+                "config": {
+                  "remote-as": 64512
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "maximum-prefix": 2500,
+                        "profile": "iosxr",
+                        "route-reflector-client": true,
+                        "threshold-percent": 90,
+                        "warning-only": true
+                      },
+                      "route-policy-in": "LAB-RR22-IPV4-IN",
+                      "route-policy-out": "LAB-RR22-IPV4-OUT"
+                    },
+                    "name": "ipv4-unicast",
+                    "profile": "iosxr"
+                  },
+                  {
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "maximum-prefix": 9000,
+                        "profile": "iosxr",
+                        "restart-minutes": 20,
+                        "route-reflector-client": true,
+                        "threshold-percent": 80
+                      },
+                      "route-policy-in": "LAB-RR22-IPV6-IN",
+                      "route-policy-out": "LAB-RR22-IPV6-OUT"
+                    },
+                    "name": "ipv6-unicast",
+                    "profile": "iosxr"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "routing-policy": {
+          "prefix-set": [
+            {
+              "name": "LAB-RR22-IPV4-IN-PFX",
+              "prefix-entry": [
+                {
+                  "le": 32,
+                  "position": 1,
+                  "prefix": "198.51.100.0/24"
+                }
+              ]
+            },
+            {
+              "name": "LAB-RR22-IPV4-OUT-PFX",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "203.0.113.0/24"
+                }
+              ]
+            },
+            {
+              "name": "LAB-RR22-IPV6-IN-PFX",
+              "prefix-entry": [
+                {
+                  "le": 64,
+                  "position": 1,
+                  "prefix": "2001:db8:122::/48"
+                }
+              ]
+            },
+            {
+              "name": "LAB-RR22-IPV6-OUT-PFX",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "2001:db8:222::/48"
+                }
+              ]
+            }
+          ],
+          "route-policy": [
+            {
+              "name": "LAB-RR22-IPV4-IN",
+              "prefix-set-ref": "LAB-RR22-IPV4-IN-PFX"
+            },
+            {
+              "name": "LAB-RR22-IPV4-OUT",
+              "prefix-set-ref": "LAB-RR22-IPV4-OUT-PFX"
+            },
+            {
+              "name": "LAB-RR22-IPV6-IN",
+              "prefix-set-ref": "LAB-RR22-IPV6-IN-PFX"
+            },
+            {
+              "name": "LAB-RR22-IPV6-OUT",
+              "prefix-set-ref": "LAB-RR22-IPV6-OUT-PFX"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxr-bgp-rr-ipv4-client": {
     "native_sha256": "518f6f7155eb71a153e0622a6e855947a55911f15581f07da39c2da3efd19498",
     "statements": 5,
@@ -1962,6 +2370,158 @@
               }
             ]
           }
+        }
+      }
+    }
+  },
+  "iosxr-bgp-rr-ipv4-prefix-warning-rpl": {
+    "native_sha256": "b5ffc313176eb1ad913274c976ee4ae9b2598326b994a168803b7c050b178d86",
+    "statements": 29,
+    "syntax_sha256": "47a9215b470aaeabe2b43d123199388d6436a4622880fb0cb8cfa76b6cc0552d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.20",
+                "config": {
+                  "remote-as": 64512
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "maximum-prefix": 2500,
+                        "profile": "iosxr",
+                        "route-reflector-client": true,
+                        "threshold-percent": 90,
+                        "warning-only": true
+                      },
+                      "route-policy-in": "LAB-RR20-IPV4-IN",
+                      "route-policy-out": "LAB-RR20-IPV4-OUT"
+                    },
+                    "name": "ipv4-unicast",
+                    "profile": "iosxr"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "routing-policy": {
+          "prefix-set": [
+            {
+              "name": "LAB-RR20-IPV4-IN-PFX",
+              "prefix-entry": [
+                {
+                  "le": 32,
+                  "position": 1,
+                  "prefix": "198.51.100.0/24"
+                }
+              ]
+            },
+            {
+              "name": "LAB-RR20-IPV4-OUT-PFX",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "203.0.113.0/24"
+                }
+              ]
+            }
+          ],
+          "route-policy": [
+            {
+              "name": "LAB-RR20-IPV4-IN",
+              "prefix-set-ref": "LAB-RR20-IPV4-IN-PFX"
+            },
+            {
+              "name": "LAB-RR20-IPV4-OUT",
+              "prefix-set-ref": "LAB-RR20-IPV4-OUT-PFX"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-bgp-rr-ipv6-prefix-restart-rpl": {
+    "native_sha256": "6ebb93e7ad09d3dc38d6342099263974747a6530f31aba1b74a1b60278fbfd66",
+    "statements": 29,
+    "syntax_sha256": "69ed0dfedb2be736c5ebbe67f0276083178b072c91bade4314afaa15ee010004",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "neighbor": [
+              {
+                "address": "2001:db8:120::20",
+                "config": {
+                  "remote-as": 64512
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "maximum-prefix": 9000,
+                        "profile": "iosxr",
+                        "restart-minutes": 20,
+                        "route-reflector-client": true,
+                        "threshold-percent": 80
+                      },
+                      "route-policy-in": "LAB-RR21-IPV6-IN",
+                      "route-policy-out": "LAB-RR21-IPV6-OUT"
+                    },
+                    "name": "ipv6-unicast",
+                    "profile": "iosxr"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "routing-policy": {
+          "prefix-set": [
+            {
+              "name": "LAB-RR21-IPV6-IN-PFX",
+              "prefix-entry": [
+                {
+                  "le": 64,
+                  "position": 1,
+                  "prefix": "2001:db8:120::/48"
+                }
+              ]
+            },
+            {
+              "name": "LAB-RR21-IPV6-OUT-PFX",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "2001:db8:220::/48"
+                }
+              ]
+            }
+          ],
+          "route-policy": [
+            {
+              "name": "LAB-RR21-IPV6-IN",
+              "prefix-set-ref": "LAB-RR21-IPV6-IN-PFX"
+            },
+            {
+              "name": "LAB-RR21-IPV6-OUT",
+              "prefix-set-ref": "LAB-RR21-IPV6-OUT-PFX"
+            }
+          ]
         }
       }
     }
@@ -2040,6 +2600,133 @@
               }
             ]
           }
+        }
+      }
+    }
+  },
+  "iosxr-bgp-two-rr-clients-family-specific-guards": {
+    "native_sha256": "a4ba8026e0c01af439b20d7997a2fafbf3c9948e2a71d33f345f17625f51d393",
+    "statements": 56,
+    "syntax_sha256": "7555e03a9040c779e2f725fdd6c5f58001c8727dc511721c83c02b2720739cca",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.50",
+                "config": {
+                  "remote-as": 64512
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "maximum-prefix": 3000,
+                        "profile": "iosxr",
+                        "route-reflector-client": true,
+                        "threshold-percent": 90,
+                        "warning-only": true
+                      },
+                      "route-policy-in": "LAB-RR50-IPV4-IN",
+                      "route-policy-out": "LAB-RR50-IPV4-OUT"
+                    },
+                    "name": "ipv4-unicast",
+                    "profile": "iosxr"
+                  }
+                ]
+              },
+              {
+                "address": "2001:db8:151::51",
+                "config": {
+                  "remote-as": 64512
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "maximum-prefix": 10000,
+                        "profile": "iosxr",
+                        "restart-minutes": 30,
+                        "route-reflector-client": true,
+                        "threshold-percent": 80
+                      },
+                      "route-policy-in": "LAB-RR51-IPV6-IN",
+                      "route-policy-out": "LAB-RR51-IPV6-OUT"
+                    },
+                    "name": "ipv6-unicast",
+                    "profile": "iosxr"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "routing-policy": {
+          "prefix-set": [
+            {
+              "name": "LAB-RR50-IPV4-IN-PFX",
+              "prefix-entry": [
+                {
+                  "le": 32,
+                  "position": 1,
+                  "prefix": "198.51.100.0/24"
+                }
+              ]
+            },
+            {
+              "name": "LAB-RR50-IPV4-OUT-PFX",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "203.0.113.0/24"
+                }
+              ]
+            },
+            {
+              "name": "LAB-RR51-IPV6-IN-PFX",
+              "prefix-entry": [
+                {
+                  "le": 64,
+                  "position": 1,
+                  "prefix": "2001:db8:151::/48"
+                }
+              ]
+            },
+            {
+              "name": "LAB-RR51-IPV6-OUT-PFX",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "2001:db8:251::/48"
+                }
+              ]
+            }
+          ],
+          "route-policy": [
+            {
+              "name": "LAB-RR50-IPV4-IN",
+              "prefix-set-ref": "LAB-RR50-IPV4-IN-PFX"
+            },
+            {
+              "name": "LAB-RR50-IPV4-OUT",
+              "prefix-set-ref": "LAB-RR50-IPV4-OUT-PFX"
+            },
+            {
+              "name": "LAB-RR51-IPV6-IN",
+              "prefix-set-ref": "LAB-RR51-IPV6-IN-PFX"
+            },
+            {
+              "name": "LAB-RR51-IPV6-OUT",
+              "prefix-set-ref": "LAB-RR51-IPV6-OUT-PFX"
+            }
+          ]
         }
       }
     }

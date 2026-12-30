@@ -154,7 +154,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Policy-based routing | P | [caveat 561](#source-561) · [local-syntax 565](#source-565) | — | — | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | P | [local-readback 242](#source-242) · [local-readback 631](#source-631) | [Path](../schema/search.md#match-sonic-ecmp-and-hashing) | [Strict 5](../../fixtures/research/sonic.json#L493) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
 | BFD | P | [local-readback 310](#source-310) · [local-mismatch 409](#source-409) · [local-readback 632](#source-632) · [local-readback 948](#source-948) · [caveat 1032](#source-1032) | [Path](../schema/search.md#match-sonic-bfd) | [Strict 7](../../fixtures/research/sonic.json#L913) | Single/multihop, echo, timers, demand mode, bundle members, per-family destinations, profiles and protocol binding |
-| RIP and RIPng | ? | [caveat 485](#source-485) · [local-syntax 542](#source-542) · [local-readback 744](#source-744) · [local-control-plane 745](#source-745) · [local-readback 746](#source-746) · [local-control-plane 747](#source-747) · [caveat 1032](#source-1032) | — | — | Versions, default origination, authentication, passive interfaces, partner prefix filters, directional route maps and policies by process and port, offsets, timers and, on managed IOS XE cEdge only, RIPng service VPNs and summaries |
+| RIP and RIPng | ? | [caveat 485](#source-485) · [local-syntax 542](#source-542) · [local-readback 744](#source-744) · [local-control-plane 745](#source-745) · [local-readback 746](#source-746) · [local-control-plane 747](#source-747) · [caveat 1032](#source-1032) · [local-readback 1237](#source-1237) · [local-control-plane 1238](#source-1238) · [local-readback 1239](#source-1239) · [local-control-plane 1240](#source-1240) · [local-readback 1241](#source-1241) · [local-control-plane 1242](#source-1242) · [local-readback 1243](#source-1243) · [local-control-plane 1244](#source-1244) · [local-readback 1245](#source-1245) · [local-control-plane 1246](#source-1246) | — | — | Versions, default origination, authentication, passive interfaces, partner prefix filters, directional route maps and policies by process and port, offsets, timers and, on managed IOS XE cEdge only, RIPng service VPNs and summaries |
 | EIGRP | ? | — | — | — | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
 | OSPFv2 | V | [local-readback 315](#source-315) · [local-readback 316](#source-316) · [local-readback 317](#source-317) · [local-readback 322](#source-322) · [local-readback 323](#source-323) · [local-readback 332](#source-332) · [local-readback 333](#source-333) · [local-mismatch 341](#source-341) · [local-readback 401](#source-401) · [local-readback 402](#source-402) · [local-readback 403](#source-403) · [local-readback 404](#source-404) · [local-readback 405](#source-405) · [local-readback 406](#source-406) · [local-readback 407](#source-407) · [local-readback 408](#source-408) · [local-mismatch 410](#source-410) | — | [Strict 15](../../fixtures/research/sonic.json#L1011) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
 | OSPFv3 | P | [caveat 561](#source-561) · [local-syntax 565](#source-565) · [local-syntax 748](#source-748) · [local-incomplete 750](#source-750) · [local-readback 751](#source-751) · [local-control-plane 752](#source-752) · [local-reachability 753](#source-753) | — | — | IPv4 and IPv6 families, instances, areas, link cost, network type, timers, priority, inheritance, passive, MTU, BFD and IPsec authentication |
@@ -2344,3 +2344,63 @@ IPv4 and stateful DHCPv6 use distribution CLI commands for global and VLAN setti
 **documented** · [Dell Enterprise SONiC](https://www.dell.com/support/kbdoc/en-us/000218723/dell-networking-sonic-dynamic-host-configuration-protocol-dhcp-snooping)
 
 Dell documents global enablement, per-VLAN settings and trusted server interfaces. Confirm the release-specific control-plane policy and stateful server prerequisites on the exact PowerSwitch.
+
+### Source 1237
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 direct packaged FRR 10.7.1 cross-a](../../fixtures/captures/sonic/rip/partner/partner-cross-a.json)
+
+Both daemon sections and filters matched before and after the exchange. Normal startup and CONFIG_DB are untested.
+
+### Source 1238
+
+**local-control-plane** · [SONiC VS master.1318746-cbd805516 direct packaged FRR 10.7.1 cross-a](../../fixtures/captures/sonic/rip/partner/partner-cross-a.json)
+
+IPv4 import A and export B, IPv6 import B and export A. The two permitted learned routes disappeared after withdrawal. No transit forwarding measurement.
+
+### Source 1239
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 direct packaged FRR 10.7.1 cross-b](../../fixtures/captures/sonic/rip/partner/partner-cross-b.json)
+
+Both daemon sections and filters matched before and after the exchange. Normal startup and CONFIG_DB are untested.
+
+### Source 1240
+
+**local-control-plane** · [SONiC VS master.1318746-cbd805516 direct packaged FRR 10.7.1 cross-b](../../fixtures/captures/sonic/rip/partner/partner-cross-b.json)
+
+IPv4 import B and export A, IPv6 import A and export B. The two permitted learned routes disappeared after withdrawal. No transit forwarding measurement.
+
+### Source 1241
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 direct packaged FRR 10.7.1 passive4](../../fixtures/captures/sonic/rip/partner/partner-passive4.json)
+
+Both daemon sections and filters matched before and after the exchange. Normal startup and CONFIG_DB are untested.
+
+### Source 1242
+
+**local-control-plane** · [SONiC VS master.1318746-cbd805516 direct packaged FRR 10.7.1 passive4](../../fixtures/captures/sonic/rip/partner/partner-passive4.json)
+
+Both families learned permitted routes. Only the IPv6 test prefix was observed as reachable by the peer. Withdrawal cleared the learned set. No transit forwarding measurement.
+
+### Source 1243
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 direct packaged FRR 10.7.1 passive6](../../fixtures/captures/sonic/rip/partner/partner-passive6.json)
+
+Both daemon sections and filters matched before and after the exchange. Normal startup and CONFIG_DB are untested.
+
+### Source 1244
+
+**local-control-plane** · [SONiC VS master.1318746-cbd805516 direct packaged FRR 10.7.1 passive6](../../fixtures/captures/sonic/rip/partner/partner-passive6.json)
+
+Both families learned permitted routes. Only the IPv4 test prefix was observed as reachable by the peer. Withdrawal cleared the learned set. No transit forwarding measurement.
+
+### Source 1245
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 direct packaged FRR 10.7.1 passive-both](../../fixtures/captures/sonic/rip/partner/partner-passive-both.json)
+
+Both daemon sections and filters matched before and after the exchange. Normal startup and CONFIG_DB are untested.
+
+### Source 1246
+
+**local-control-plane** · [SONiC VS master.1318746-cbd805516 direct packaged FRR 10.7.1 passive-both](../../fixtures/captures/sonic/rip/partner/partner-passive-both.json)
+
+Both families learned permitted routes. The peer observed neither test prefix as reachable during the announcement window. Withdrawal cleared the learned set. No transit forwarding measurement.

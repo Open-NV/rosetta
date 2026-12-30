@@ -88,7 +88,7 @@ def test_global_med_knobs_have_independent_truth_values(profile):
         ("iosxe", AF + "  bgp additional-paths select best 1"),
         ("iosxe", AF + "  bgp additional-paths select best 4"),
         ("iosxe", AF + "  bgp additional-paths select best 2\n  bgp additional-paths select all"),
-        ("iosxe", ROUTER + " address-family ipv6 unicast\n  bgp additional-paths select all"),
+        ("iosxe", ROUTER + " address-family ipv6 unicast\n  bgp additional-paths select all all"),
         ("iosxe", ROUTER + " bgp additional-paths select best 2"),
         ("iosxe_sdwan", AF + "  bgp additional-paths select best 2"),
         ("iosxe_sdwan", AF + "  bgp deterministic-med"),

@@ -4067,7 +4067,18 @@
     "native_sha256": "37dd9eccfbb36b1e82f64296c0a026d9e93cf011dc106324ece7c2732c605efa",
     "statements": 2,
     "syntax_sha256": "35e9a54c5a5879ac1f6fab77fe0eaff356175c2cb26609ec87647a7fb1625606",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "config": {
+            "gps-location": {
+              "latitude": "0.125",
+              "longitude": "-0.125"
+            }
+          }
+        }
+      }
+    }
   },
   "iosxe-sdwan-system-preview": {
     "native_sha256": "c846e12a0dcd562a9a764902cf8333efd3dc08edf2dc949d2516d570d87c2bb5",

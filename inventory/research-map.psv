@@ -3508,3 +3508,52 @@ eos-custom-role-all-modes|Local users and RBAC
 eos-aaa-console-local-method-list|AAA method lists
 eos-aaa-console-named-fallback|AAA method lists
 eos-aaa-default-five-methods|AAA method lists
+iosxe-bgp-add-paths-ipv6-best-two|Path selection
+iosxe-bgp-add-paths-ipv6-receive-only|Path selection
+iosxe-bgp-add-paths-ipv6-send-group-best|Path selection
+iosxe-bgp-add-paths-ipv6-send-receive-best-three|Path selection
+iosxe-bgp-add-paths-ipv6-all-per-peer|Path selection
+iosxe-bgp-add-paths-ipv4-export-subset|Path selection
+iosxe-bgp-add-paths-ipv4-peer-receive|Path selection
+iosxe-bgp-add-paths-ipv4-multiple-methods|Path selection
+iosxe-bgp-add-paths-ipv4-reflector|Path selection
+iosxe-bgp-ipv6-reflector-prefix-restart|Route reflection
+iosxe-ospf-filter-static-export|Redistribution
+iosxe-bgp-filtered-ospf-export|Redistribution
+iosxe-bgp-ospf-export-unfiltered|Redistribution
+iosxe-bgp-two-ospf-export-maps|Redistribution
+iosxe-bgp-dual-stack-session-policy|Templates
+iosxe-sdwan-gps-southern-western|Device identity and location
+iosxe-sdwan-gps-inclusive-minimum|Device identity and location
+iosxe-sdwan-gps-longitude-first|Device identity and location
+iosxe-sdwan-gps-separate-lines|Device identity and location
+iosxe-sdwan-gps-site-identity|Device identity and location
+nxos-isis-hello-interval-both-levels|IS-IS
+nxos-isis-hello-interval-level-1|IS-IS
+nxos-isis-hello-interval-level-2|IS-IS
+nxos-isis-hello-interval-level-overrides|IS-IS
+nxos-isis-hello-multiplier-both-levels|IS-IS
+nxos-isis-hello-multiplier-level-1|IS-IS
+nxos-isis-hello-multiplier-level-2|IS-IS
+nxos-isis-hello-timers-dual-level|IS-IS
+nxos-isis-hello-padding-transient|IS-IS
+nxos-isis-hello-padding-explicit|IS-IS
+nxos-isis-interface-hello-auth-reference|IS-IS
+nxos-isis-csnp-interval-common|IS-IS
+nxos-isis-csnp-interval-level-2|IS-IS
+nxos-isis-lsp-interval-ms|IS-IS
+iosxr-bgp-rr-ipv4-prefix-warning-rpl|Route reflection
+iosxr-bgp-rr-ipv6-prefix-restart-rpl|Route reflection
+iosxr-bgp-rr-dual-stack-distinct-af-guards|Route reflection
+iosxr-bgp-ebgp-ipv4-warning-rpl-boundaries|Prefix limits
+iosxr-bgp-ebgp-ipv6-restart-rpl-boundaries|Prefix limits
+iosxr-bgp-two-rr-clients-family-specific-guards|Route reflection
+iosxr-bgp-global-ospf-export-route-policy|Redistribution
+iosxr-bgp-ospf-named-exact-export|Redistribution
+iosxr-bgp-ospf-unfiltered-export-review|Redistribution
+eos-rip-network-selected-ethernet-link|RIP and RIPng
+eos-rip-static-redistribution-rfc5737-24|Redistribution
+eos-rip-static-redistribution-rfc5737-25|Redistribution
+vyos-rip-direct-interface-activation|RIP and RIPng
+vyos-rip-static-redistribution-rfc5737-24|Redistribution
+vyos-rip-static-redistribution-rfc5737-25|Redistribution

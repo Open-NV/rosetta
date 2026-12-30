@@ -23,6 +23,14 @@ The [dual-stack example](../lab/sonic/rip/dual-stack-partner.cfg) uses the same 
 
 Unsupported commands raise an error. Examples include authentication, route maps, redistribution, VRFs, more-specific prefix modifiers and per-interface version overrides.
 
+## Filter direction and passive Ethernet
+
+The [partner trials](../lab/sonic/rip/partner/README.md#asymmetric-filters-and-passive-peer-links)
+vary import and export independently and make Ethernet0 passive in IPv4,
+IPv6 or both. The [regression tests](../tests/opennv/test_sonic_partner_directions.py)
+reject a swapped route set, a single unexpected prefix and incomplete
+observations. They replay sanitized readbacks without starting a guest.
+
 ## Evidence boundary
 
 The [regression tests](../tests/opennv/test_frr_rip.py) compare all [14 cases](../lab/sonic/rip/cases.json) with the [SONiC VS syntax results](../fixtures/captures/sonic/rip/vtysh.json). The packaged FRR shell accepted five IPv4 and five IPv6 fragments and rejected two malformed tails and two zero update timers. Those checks used Ethernet0 and Ethernet4. The combined partner example is an offline variation.

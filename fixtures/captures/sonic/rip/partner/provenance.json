@@ -1,0 +1,55 @@
+{
+  "platform": "sonic",
+  "scope": "Only the listed direct packaged FRR trials use this manifest. Each guest was removed before the next start. No native SONiC integration, service persistence or packet forwarding was tested.",
+  "runner_revision": "19e329fc253aace49d9227b12ec35595ea68de2e",
+  "runner_sha256": {
+    "lab/sonic/frr_lab.py": "a9d4ed41369d6419e8d34a2660a0323d2741ab807e454ed08692463f8d2b79c3",
+    "lab/sonic/rip/probe.py": "bf4cf83b6d06492b7ae1f6e59301332eba643f8acf4cc97c0208bfde9469592e",
+    "lab/sonic/rip/partner/run.py": "b4f6e50203741677f9099d2f51dbafbb1b2f9c0d23ff4228744e431ce8f7a379",
+    "lab/sonic/rip/partner/guest.py": "2df05d7807143d839d39677e2c216e1680d3fb0d93b2f8fa62df601d6ff53e93",
+    "lab/sonic/rip/partner/peer.py": "6e81f2ca7e012f7a502619a9ad7973d4a2035349d7909b7fc44413adc8232267",
+    "lab/sonic/rip/partner/partner-cross-a.cfg": "d22a7cb8f3c4dcd4a6a010d8ad239f7f6371705f839f625d0c732bf19a1a127b",
+    "lab/sonic/rip/partner/partner-cross-b.cfg": "62455b9df606b84b8a5f442a505e719a9603d4577c9ed90d89a1cb1f8b2276aa",
+    "lab/sonic/rip/partner/partner-passive4.cfg": "f9381ae178aa9731ae45b10af40cd9a0fc67d8b63a27ff79319b9d3263835794",
+    "lab/sonic/rip/partner/partner-passive6.cfg": "a97a4bf0e3f1457f54deb893d5a6140cc07fa018472b2dcda43f140a0c1d55d6",
+    "lab/sonic/rip/partner/partner-passive-both.cfg": "2ac78a411b7a89aad93b86c5cbf9618ba3cc9d6de033b6e2b359f60e65435c7c"
+  },
+  "parser_sha256": "ce76222a57bc63a321d94d02b61b16e64febe9c5ea442fd943541ac703de9698",
+  "trials": [
+    {
+      "variant": "cross-a",
+      "started_utc": "2026-12-30T04:27:33Z",
+      "finished_utc": "2026-12-30T04:27:59Z",
+      "config_sha256": "e7de92008838f68b3122f10025f5887e5b056f6b9ec2b9ad0decd6a3217103df",
+      "record_sha256": "89c47ca27ee29ea4040aaa275b4024a0c36d91469c413d32056701aad155ea28"
+    },
+    {
+      "variant": "cross-b",
+      "started_utc": "2026-12-30T04:27:59Z",
+      "finished_utc": "2026-12-30T04:28:24Z",
+      "config_sha256": "5c675d9584038f84d613addd283c984f8cb905736570d10dde53442378ec56ad",
+      "record_sha256": "e9a3cf22c0f8587b0ef0c4851d27f6c7c06bbbc24702dadbead826d51e8cfaa6"
+    },
+    {
+      "variant": "passive4",
+      "started_utc": "2026-12-30T04:28:24Z",
+      "finished_utc": "2026-12-30T04:28:49Z",
+      "config_sha256": "2f03ae44e65be5ed4b22ce599e1027a00260de8fc0a85f26d9dafda97f453b1e",
+      "record_sha256": "54ac58be206b8c0ef0203df4e245619a560289690e8936eaa701040c43609531"
+    },
+    {
+      "variant": "passive6",
+      "started_utc": "2026-12-30T04:28:49Z",
+      "finished_utc": "2026-12-30T04:29:14Z",
+      "config_sha256": "d902b414d05dce1da00f83d195063dff021850de8015b020d3d9c53358bd714d",
+      "record_sha256": "1a34c8acb27c6bbb699b74c6a4eb06d3f6e8f4a7de29025e37052cff7c324e3a"
+    },
+    {
+      "variant": "passive-both",
+      "started_utc": "2026-12-30T04:29:14Z",
+      "finished_utc": "2026-12-30T04:29:39Z",
+      "config_sha256": "3972b8f67f058e4df1da2338b697af045363cddc87db1e1059bac437c8599463",
+      "record_sha256": "5349e2e738880899d05639cd52b90332d5b22e9ef235eda8e2b6208713c171fb"
+    }
+  ]
+}

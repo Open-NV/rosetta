@@ -220,6 +220,7 @@ def render_families(platform, bgp):
             lines.extend(bgp_controls.lines(platform, cfg, neighbor + " "))
             if cfg.get("activate"):
                 lines.append(neighbor + " activate")
+            lines.extend(bgp_paths.peer_lines(cfg, neighbor))
             if "inherit-policy" in cfg:
                 lines.append(neighbor + " inherit peer-policy " + cfg["inherit-policy"])
             if selector := cfg.get("send-community"):
@@ -239,6 +240,12 @@ def render_families(platform, bgp):
             command = "  redistribute omp"
             if route_map := af.get("redistribute-omp-route-map"):
                 command += " route-map " + route_map
+            lines.append(command)
+        for source in af.get("redistribute-ospf", []):
+            command = f"  redistribute ospf {source['process-id']}"
+            for policy in ("route-map", "route-policy"):
+                if name := source.get(policy):
+                    command += f" {policy} {name}"
             lines.append(command)
         if platform in IOS:
             lines.append(" exit-address-family")
@@ -396,11 +403,50 @@ def validate_bgp(bgp):
                 raise ConfigError("OMP redistribution is supported only in cEdge IPv4 BGP")
             if family.get("redistribute-omp-route-map") and not family.get("redistribute-omp"):
                 raise ConfigError("OMP route-map requires OMP redistribution")
+        if "redistribute-ospf" in family:
+            profile = family.get("profile")
+            if profile not in {"iosxe", "iosxr"} or family["name"] != "ipv4-unicast":
+                raise ConfigError(
+                    "OSPF redistribution is supported only in autonomous IOS XE or IOS XR IPv4 BGP"
+                )
+            if not isinstance(family["redistribute-ospf"], list) or not family["redistribute-ospf"]:
+                raise ConfigError("OSPF BGP redistribution requires at least one source")
+            seen_processes = set()
+            for source in family["redistribute-ospf"]:
+                policy_key = "route-map" if profile == "iosxe" else "route-policy"
+                if not isinstance(source, dict) or source.keys() - {"process-id", policy_key}:
+                    raise ConfigError("Invalid OSPF BGP redistribution source")
+                process_id = source.get("process-id")
+                if profile == "iosxe":
+                    if type(process_id) is not int or not 1 <= process_id <= 65535:
+                        raise ConfigError("Invalid OSPF redistribution process ID")
+                elif not isinstance(process_id, str) or not re.fullmatch(
+                    r"[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}", process_id
+                ):
+                    raise ConfigError("Invalid IOS XR OSPF redistribution process name")
+                if process_id in seen_processes:
+                    raise ConfigError("Duplicate OSPF BGP redistribution source")
+                seen_processes.add(process_id)
+                if policy_key in source:
+                    policy_name = source[policy_key]
+                    if not isinstance(policy_name, str) or not re.fullmatch(
+                        r"[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}", policy_name
+                    ):
+                        raise ConfigError("Invalid OSPF BGP redistribution policy name")
         version = 4 if family["name"] == "ipv4-unicast" else 6
         for prefix in family.get("network", []):
             if ip(prefix, "network", version) != prefix:
                 raise ConfigError("Invalid BGP address-family prefix")
         for peer in family.get("peer", []):
+            if "iosxe-add-paths" in peer.get("config", {}):
+                controls = peer["config"]["iosxe-add-paths"]
+                if (
+                    family.get("profile") != "iosxe"
+                    or family["name"] not in bgp_controls.FAMILIES
+                    or not controls
+                    or any(v is not True for key, v in controls.items() if key != "advertise-best")
+                ):
+                    raise ConfigError("Expected explicit autonomous XE neighbor Add-Path controls")
             if selector := peer.get("config", {}).get("send-community"):
                 profile = family.get("profile")
                 if family["name"] not in bgp_controls.FAMILIES or (

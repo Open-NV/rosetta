@@ -74,3 +74,43 @@ def test_verification_failure_keeps_only_masks(tmp_path, monkeypatch):
         "phase": "verification",
         "masks": {k: result[k] for k in run.MASKS},
     }
+
+
+def test_five_partner_trials_are_replayable_and_serial():
+    import datetime as dt
+    from hashlib import sha256
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[2] / "fixtures/captures/sonic/rip/partner"
+    details = json.loads((root / "provenance.json").read_bytes())
+    assert details["runner_revision"] == "19e329fc253aace49d9227b12ec35595ea68de2e"
+    rows = details["trials"]
+    assert [row["variant"] for row in rows] == [v for v, _, _ in CASES]
+    previous = None
+    for row in rows:
+        name = row["variant"]
+        start = dt.datetime.fromisoformat(row["started_utc"])
+        finish = dt.datetime.fromisoformat(row["finished_utc"])
+        assert previous is None or previous <= start
+        previous = finish
+        path = root / f"partner-{name}"
+        payload = path.with_suffix(".json").read_bytes()
+        cli = path.with_suffix(".cfg").read_bytes()
+        assert sha256(payload).hexdigest() == row["record_sha256"]
+        assert sha256(cli).hexdigest() == row["config_sha256"]
+        record = json.loads(payload)
+        when = dt.datetime.fromisoformat(record.pop("captured_utc"))
+        assert start <= when < finish + dt.timedelta(seconds=1)
+        # Decode the stored prefixes independently for import and export.
+        result = {"phase": "complete", "scoped_config": cli.decode("ascii")}
+        for field in run.MASKS:
+            nets = guest.LAN if field in {"exported", "during_withdrawal"} else guest.NETS
+            result[field] = sum(1 << nets.index(p) for p in record[field])
+        assert run.check(name, result) == record
+        assert not record["remaining"] and not record["before"]
+        assert not record["config_db_applied"] and not record["forwarding_tested"]
+        assert not record["normal_startup"] and not record["packaged_rip_enabled"]
+        with pytest.raises(ValueError):
+            run.check(
+                name, {**result, "installed": result["exported"], "exported": result["installed"]}
+            )

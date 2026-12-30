@@ -30,7 +30,7 @@ PROCESS = {
     "sonic": set(SONIC_FIELDS.values()),
 }
 FAMILY = {
-    "iosxe": {"select-best", "select-all"},
+    "iosxe": {"select-best", "select-all", "select-group-best", "send", "receive"},
     "iosxr": {"send", "receive", "selection-policy"},
     "nxos": {"maximum-ebgp", "maximum-ibgp"},
     "vyos": {"maximum-ebgp", "maximum-ibgp"},
@@ -59,14 +59,69 @@ def process_cli(target, profile, command):
     return False
 
 
+def _methods(text, prefix):
+    # Examples use both "all best 3 group-best" and "best 3 group-best all".
+    if not re.fullmatch(
+        r"(?:all|group-best|best [23])(?: (?:all|group-best|best [23])){0,2}", text
+    ):
+        raise ConfigError("Invalid Add-Path selection method")
+    methods = {}
+    for entry in re.findall(r"all|group-best|best [23]", text):
+        method, _, count = entry.partition(" ")
+        key = prefix + method
+        if key in methods:
+            raise ConfigError("Duplicate Add-Path selection method")
+        methods[key] = int(count) if count else True
+    return methods
+
+
+def peer_cli(config, command):
+    current = config.setdefault("iosxe-add-paths", {})
+    if match := re.fullmatch(r"additional-paths (send(?: receive)?|receive)", command):
+        if {"send", "receive"} & current.keys():
+            raise ConfigError("Multiple neighbor Add-Path capability declarations")
+        current.update(dict.fromkeys(match[1].split(), True))
+    elif command.startswith("advertise additional-paths "):
+        if any(key.startswith("advertise-") for key in current):
+            raise ConfigError("Multiple neighbor Add-Path advertisements")
+        current.update(_methods(command.removeprefix("advertise additional-paths "), "advertise-"))
+    else:
+        raise ConfigError("Invalid neighbor Add-Path declaration")
+
+
+def peer_lines(config, neighbor):
+    controls = config.get("iosxe-add-paths", {})
+    roles = [role for role in ("send", "receive") if controls.get(role)]
+    if roles:
+        yield neighbor + " additional-paths " + " ".join(roles)
+    methods = []
+    if "advertise-best" in controls:
+        methods.append(f"best {controls['advertise-best']}")
+    if controls.get("advertise-group-best"):
+        methods.append("group-best")
+    if controls.get("advertise-all"):
+        methods.append("all")
+    if methods:
+        yield neighbor + " advertise additional-paths " + " ".join(methods)
+
+
 def family_cli(target, profile, command):
     if profile == "nxos" and (m := re.fullmatch(r"maximum-paths (ibgp )?([0-9]+)", command)):
         return _add(target, profile, **{"maximum-ibgp" if m[1] else "maximum-ebgp": decimal(m[2])})
     if profile == "iosxe":
-        if command == "bgp additional-paths select all":
-            return _add(target, profile, **{"select-all": True})
-        if m := re.fullmatch(r"bgp additional-paths select best ([23])", command):
-            return _add(target, profile, **{"select-best": int(m[1])})
+        current = target.get("path-selection", {})
+        if m := re.fullmatch(r"bgp additional-paths (send(?: receive)?|receive)", command):
+            if {"send", "receive"} & current.keys():
+                raise ConfigError("Multiple Add-Path capability declarations")
+            return _add(target, profile, **dict.fromkeys(m[1].split(), True))
+        if command.startswith("bgp additional-paths select "):
+            if any(key.startswith("select-") for key in current):
+                raise ConfigError("Multiple Add-Path selection declarations")
+            return _add(
+                target,
+                profile,
+                **_methods(command.removeprefix("bgp additional-paths select "), "select-"),
+            )
     if profile == "iosxr":
         if m := re.fullmatch(r"additional-paths (send|receive)", command):
             return _add(target, profile, **{m[1]: True})
@@ -122,15 +177,55 @@ def family_lines(row, profile):
                 yield f"set protocols bgp address-family {row['name']} maximum-paths {kind} {count}"
             else:
                 yield f"  maximum-paths {'ibgp ' if kind == 'ibgp' else ''}{count}"
-    if "select-best" in controls:
-        yield f"  bgp additional-paths select best {controls['select-best']}"
-    if controls.get("select-all"):
-        yield "  bgp additional-paths select all"
-    for role in ("send", "receive"):
-        if controls.get(role):
+    roles = [role for role in ("send", "receive") if controls.get(role)]
+    if profile == "iosxe":
+        if roles:
+            yield "  bgp additional-paths " + " ".join(roles)
+        methods = []
+        if controls.get("select-all"):
+            methods.append("all")
+        if "select-best" in controls:
+            methods.append(f"best {controls['select-best']}")
+        if controls.get("select-group-best"):
+            methods.append("group-best")
+        if methods:
+            yield "  bgp additional-paths select " + " ".join(methods)
+    else:
+        for role in roles:
             yield "  additional-paths " + role
     if "selection-policy" in controls:
         yield "  additional-paths selection route-policy " + controls["selection-policy"]
+
+
+def iosxe_add_path_review(af):
+    """Check explicit settings within one unicast family, before negotiation."""
+    issues = set()
+    controls = af.get("path-selection", {})
+    family_roles = {"send", "receive"} & controls.keys()
+    general = "iosxe-add-path-negotiation-and-advertisement-review-required"
+    if family_roles:
+        issues.add(general)
+    for peer in af.get("peer", []):
+        policy = peer.get("config", {}).get("iosxe-add-paths", {})
+        if not policy:
+            continue
+        issues.add(general)
+        roles = {"send", "receive"} & policy.keys()
+        if family_roles and roles and roles != family_roles:
+            issues.add("iosxe-add-path-peer-capability-override")
+        if not any(key.startswith("advertise-") for key in policy):
+            continue
+        if "send" not in (roles or family_roles):
+            issues.add("iosxe-add-path-advertisement-without-explicit-send")
+        # On XE "all" identifies unique next hops. It does not imply the
+        # separately selected best N or group-best sets.
+        if (
+            policy.get("advertise-best", 0) > controls.get("select-best", 0)
+            or (policy.get("advertise-group-best") and not controls.get("select-group-best"))
+            or (policy.get("advertise-all") and not controls.get("select-all"))
+        ):
+            issues.add("iosxe-add-path-advertisement-outside-selection")
+    return issues
 
 
 def validate(bgp):
@@ -150,10 +245,15 @@ def validate(bgp):
             raise ConfigError("EOS maximum paths must fit the configured ECMP limit")
         if profile == "nxos" and any(item[key] > 8 for key in leaves):
             raise ConfigError("NX-OS lab profile covers a maximum of eight paths")
-        if "select-best" in item and "select-all" in item:
-            raise ConfigError("Choose only one Add-Path selection strategy")
-        if profile == "iosxe" and parent.get("name") not in (None, "ipv4-unicast"):
-            raise ConfigError("Only IPv4 Add-Path selection is modeled in this IOS XE profile")
+        if (
+            profile == "iosxe"
+            and scopes is FAMILY
+            and (
+                parent.get("name") not in {"ipv4-unicast", "ipv6-unicast"}
+                or parent.get("profile", profile) != profile
+            )
+        ):
+            raise ConfigError("IOS XE Add-Path controls require a native unicast address family")
 
     check(bgp.get("config", {}), PROCESS)
     for row in bgp.get("afi-safi", []):

@@ -115,6 +115,11 @@ FRR_EXAMPLES = {
         "lab/sonic/rip/dual-stack-partner.cfg",
         "lab/sonic/rip/partner/partner-a.cfg",
         "lab/sonic/rip/partner/partner-b.cfg",
+        "lab/sonic/rip/partner/partner-cross-a.cfg",
+        "lab/sonic/rip/partner/partner-cross-b.cfg",
+        "lab/sonic/rip/partner/partner-passive4.cfg",
+        "lab/sonic/rip/partner/partner-passive6.cfg",
+        "lab/sonic/rip/partner/partner-passive-both.cfg",
     ),
     "Policy-based routing": ("lab/sonic/split/cases.json",),
     **{

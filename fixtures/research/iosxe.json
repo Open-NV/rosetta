@@ -3281,5 +3281,110 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/application-services/b-application-services/m-evpn-vxlan-l3.html",
     "assumption": "Autonomous ASR1000 IOS XE 17.x. Synthetic IPv4 VRF fragment. Verify both target domains and route direction against the border design. This omits the NVE, bridge domain, peers, labels and forwarding state.",
     "native": "vrf definition DC-BLUE\n rd 64512:300\n address-family ipv4\n  route-target import 64512:351 stitching\n  route-target import 64512:352 stitching\n  route-target export 64512:353 stitching\n exit-address-family\n!\n"
+  },
+  {
+    "id": "iosxe-bgp-add-paths-ipv6-best-two",
+    "feature": "path-selection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-additional-paths.html",
+    "assumption": "Autonomous IOS XE 17.x. IPv6 unicast selection with no send or receive declaration. Confirm selected path count separately from negotiated capability.",
+    "native": "router bgp 64512\n neighbor 2001:db8:21::2 remote-as 64513\n address-family ipv6 unicast\n  neighbor 2001:db8:21::2 activate\n  bgp additional-paths select best 2\n exit-address-family\n"
+  },
+  {
+    "id": "iosxe-bgp-add-paths-ipv6-receive-only",
+    "feature": "path-selection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-additional-paths.html",
+    "assumption": "Autonomous IOS XE 17.x. The family can receive extra paths from capable peers. Verify a matching sender and compare received paths to the active route.",
+    "native": "router bgp 64512\n neighbor 2001:db8:21::2 remote-as 64512\n address-family ipv6 unicast\n  neighbor 2001:db8:21::2 activate\n  bgp additional-paths receive\n exit-address-family\n"
+  },
+  {
+    "id": "iosxe-bgp-add-paths-ipv6-send-group-best",
+    "feature": "path-selection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-additional-paths.html",
+    "assumption": "Autonomous IOS XE 17.x. Select by AS group and request advertisement to one internal peer. Confirm eligible groups, the peer capability and outbound filtering.",
+    "native": "router bgp 64512\n neighbor 2001:db8:21::2 remote-as 64512\n address-family ipv6 unicast\n  neighbor 2001:db8:21::2 activate\n  bgp additional-paths send\n  bgp additional-paths select group-best\n  neighbor 2001:db8:21::2 advertise additional-paths group-best\n exit-address-family\n"
+  },
+  {
+    "id": "iosxe-bgp-add-paths-ipv6-send-receive-best-three",
+    "feature": "path-selection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-additional-paths.html",
+    "assumption": "Autonomous IOS XE 17.x. The AF can select three paths while this router offers the peer two. Inspect both directions and next-hop reachability independently.",
+    "native": "router bgp 64512\n neighbor 2001:db8:21::2 remote-as 64512\n address-family ipv6 unicast\n  neighbor 2001:db8:21::2 activate\n  bgp additional-paths send receive\n  bgp additional-paths select best 3\n  neighbor 2001:db8:21::2 advertise additional-paths best 2\n exit-address-family\n"
+  },
+  {
+    "id": "iosxe-bgp-add-paths-ipv6-all-per-peer",
+    "feature": "path-selection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-additional-paths.html",
+    "assumption": "Autonomous IOS XE 17.x. Peer-specific bidirectional capability with unique next-hop selection. Check advertised paths and peer memory headroom.",
+    "native": "router bgp 64512\n neighbor 2001:db8:21::2 remote-as 64513\n address-family ipv6 unicast\n  neighbor 2001:db8:21::2 activate\n  bgp additional-paths select all\n  neighbor 2001:db8:21::2 additional-paths send receive\n  neighbor 2001:db8:21::2 advertise additional-paths all\n exit-address-family\n"
+  },
+  {
+    "id": "iosxe-bgp-add-paths-ipv4-export-subset",
+    "feature": "path-selection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-additional-paths.html",
+    "assumption": "Autonomous IOS XE 17.x. Combined selection under the AF and best two for this peer. Confirm peer scope and the distinct limits on the target release.",
+    "native": "router bgp 64512\n neighbor 192.0.2.22 remote-as 64512\n address-family ipv4 unicast\n  neighbor 192.0.2.22 activate\n  bgp additional-paths send receive\n  bgp additional-paths select all best 3 group-best\n  neighbor 192.0.2.22 advertise additional-paths best 2\n exit-address-family\n"
+  },
+  {
+    "id": "iosxe-bgp-add-paths-ipv4-peer-receive",
+    "feature": "path-selection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-additional-paths.html",
+    "assumption": "Autonomous IOS XE 17.x. Receive capability is limited to a single peer. Inspect effective AF defaults and ensure the peer is sending additional paths.",
+    "native": "router bgp 64512\n neighbor 192.0.2.22 remote-as 64512\n address-family ipv4 unicast\n  neighbor 192.0.2.22 activate\n  neighbor 192.0.2.22 additional-paths receive\n exit-address-family\n"
+  },
+  {
+    "id": "iosxe-bgp-add-paths-ipv4-multiple-methods",
+    "feature": "path-selection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-additional-paths.html",
+    "assumption": "Autonomous IOS XE 17.x. The single combined declaration exercises alternate input order. Verify canonical running syntax, advertising policy and memory impact.",
+    "native": "router bgp 64512\n neighbor 192.0.2.22 remote-as 64513\n address-family ipv4 unicast\n  neighbor 192.0.2.22 activate\n  neighbor 192.0.2.22 additional-paths send\n  bgp additional-paths select best 3 group-best all\n  neighbor 192.0.2.22 advertise additional-paths best 3 group-best all\n exit-address-family\n"
+  },
+  {
+    "id": "iosxe-bgp-add-paths-ipv4-reflector",
+    "feature": "path-selection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-additional-paths.html",
+    "assumption": "Autonomous IOS XE 17.x. A route reflector sends to one client. Verify client role, next-hop resolution, loop prevention and path diversity before enabling it.",
+    "native": "router bgp 64512\n neighbor 192.0.2.22 remote-as 64512\n address-family ipv4 unicast\n  neighbor 192.0.2.22 activate\n  neighbor 192.0.2.22 route-reflector-client\n  bgp additional-paths select best 2\n  neighbor 192.0.2.22 additional-paths send\n  neighbor 192.0.2.22 advertise additional-paths best 2\n exit-address-family\n"
+  },
+  {
+    "id": "iosxe-bgp-ipv6-reflector-prefix-restart",
+    "feature": "route-reflection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-int-features-0.html",
+    "assumption": "Autonomous IOS XE IPv6 iBGP. Confirm the reflector relationship and the interaction of warning and restart thresholds with peer recovery.",
+    "native": "router bgp 64512\n neighbor 2001:db8:100::2 remote-as 64512\n address-family ipv6 unicast\n  neighbor 2001:db8:100::2 activate\n  neighbor 2001:db8:100::2 route-reflector-client\n  neighbor 2001:db8:100::2 maximum-prefix 200 85 restart 9\n  neighbor 2001:db8:100::2 send-community both\n exit-address-family\n"
+  },
+  {
+    "id": "iosxe-ospf-filter-static-export",
+    "feature": "redistribution",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.pdf#page=2757",
+    "assumption": "Autonomous IOS XE. Include only static routes matching the prefix list in OSPF. Confirm advertisement and withdrawal with an OSPF neighbor.",
+    "native": "ip prefix-list LAB-REDIST seq 10 permit 192.0.2.0/24\nroute-map LAB-REDIST permit 10\n match ip address prefix-list LAB-REDIST\nrouter ospf 100\n redistribute static route-map LAB-REDIST subnets\n"
+  },
+  {
+    "id": "iosxe-bgp-filtered-ospf-export",
+    "feature": "redistribution",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iri-ip-prot-indep-0.html",
+    "assumption": "Autonomous IOS XE 17.x. A single OSPF source and permit list constrain the intended prefix. Verify route type, route provenance and withdrawals.",
+    "native": "ip prefix-list LAB-REDIST seq 10 permit 192.0.2.0/24\nroute-map LAB-REDIST permit 10\n match ip address prefix-list LAB-REDIST\nrouter ospf 120\n router-id 192.0.2.120\n network 192.0.2.0 0.0.0.255 area 0\nrouter bgp 64512\n address-family ipv4 unicast\n  redistribute ospf 120 route-map LAB-REDIST\n"
+  },
+  {
+    "id": "iosxe-bgp-ospf-export-unfiltered",
+    "feature": "redistribution",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iri-ip-prot-indep-0.html",
+    "assumption": "Deliberately omit the route map to exercise both review checks. Never deploy this synthetic example as an export policy.",
+    "native": "router ospf 120\n router-id 192.0.2.120\nrouter bgp 64512\n address-family ipv4\n  redistribute ospf 120\n exit-address-family\n"
+  },
+  {
+    "id": "iosxe-bgp-two-ospf-export-maps",
+    "feature": "redistribution",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iri-ip-prot-indep-0.html",
+    "assumption": "Two OSPF sources with independent permit lists. Confirm both process bindings, loop prevention and route-map ordering. Multiple sources need release-specific verification.",
+    "native": "ip prefix-list EXTRANET-A seq 10 permit 192.0.2.0/24\nip prefix-list EXTRANET-B seq 10 permit 198.51.100.0/24\nroute-map RED-A permit 10\n match ip address prefix-list EXTRANET-A\nroute-map RED-B permit 10\n match ip address prefix-list EXTRANET-B\nrouter ospf 101\n router-id 192.0.2.101\nrouter ospf 102\n router-id 192.0.2.102\nrouter bgp 64512\n address-family ipv4 unicast\n  redistribute ospf 102 route-map RED-B\n  redistribute ospf 101 route-map RED-A\n exit-address-family\n"
+  },
+  {
+    "id": "iosxe-bgp-dual-stack-session-policy",
+    "feature": "templates",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-basic-net-0.html",
+    "assumption": "Autonomous Catalyst 8000V routing probe input with synthetic addresses and separate IPv4 and IPv6 clients. Verify policy inheritance, OSPF export and each address family independently. The candidate alone establishes no session or routing behavior.",
+    "native": "ip prefix-list LAB-IN seq 10 permit 198.51.100.0/24\nroute-map LAB-IN permit 10\n match ip address prefix-list LAB-IN\n!\nrouter ospf 120\n router-id 192.0.2.120\n!\nrouter bgp 64512\n bgp router-id 192.0.2.1\n bgp log-neighbor-changes\n bgp bestpath med missing-as-worst\n template peer-session LAB-EBGP\n  remote-as 64513\n exit-peer-session\n template peer-policy LAB-IN\n  route-map LAB-IN in\n exit-peer-policy\n neighbor 192.0.2.3 inherit peer-session LAB-EBGP\n neighbor 192.0.2.2 remote-as 64512\n neighbor 2001:db8:100::2 remote-as 64512\n address-family ipv4 unicast\n  neighbor 192.0.2.2 activate\n  neighbor 192.0.2.2 route-reflector-client\n  neighbor 192.0.2.2 maximum-prefix 100 80 warning-only\n  neighbor 192.0.2.3 activate\n  neighbor 192.0.2.3 inherit peer-policy LAB-IN\n  bgp additional-paths select best 2\n  redistribute ospf 120 route-map LAB-IN\n exit-address-family\n address-family ipv6 unicast\n  neighbor 2001:db8:100::2 activate\n  neighbor 2001:db8:100::2 route-reflector-client\n  neighbor 2001:db8:100::2 maximum-prefix 200 85 restart 9\n  neighbor 2001:db8:100::2 send-community both\n  bgp additional-paths select best 3\n exit-address-family\n"
   }
 ]

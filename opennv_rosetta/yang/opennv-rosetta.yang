@@ -4074,8 +4074,15 @@ module opennv-rosetta {
         leaf auto-summary { type boolean; }
         leaf distance { type uint8 { range "1..255"; } }
         leaf maximum-paths { type uint8 { range "1..64"; } }
-        leaf redistribute-static-map { type identifier; }
-        leaf redistribute-direct-map { type identifier; }
+        leaf redistribute-static-map {
+          type identifier;
+          must "(../syntax = 'nxos' and ../../profile = 'nxos') or (../syntax = 'eos' and ../family = 'ipv4' and ../../profile = 'eos') or (../syntax = 'set' and ../family = 'ipv4' and ../../profile = 'vyos')";
+          description "Policy-controlled static route redistribution; supported only where documented for this profile and address family.";
+        }
+        leaf redistribute-direct-map {
+          type identifier;
+          must "../syntax = 'nxos' and ../../profile = 'nxos'";
+        }
         leaf update {
           type uint32 { range "5..2147483647"; }
           units seconds;
@@ -9516,9 +9523,110 @@ module opennv-rosetta {
           leaf circuit-type {
             type enumeration { enum level-1; enum level-1-2; enum level-2-only; }
           }
-          leaf metric { type uint32 { range "1..16777215"; } }
-          leaf metric-level-1 { type uint32 { range "1..16777215"; } }
-          leaf metric-level-2 { type uint32 { range "1..16777215"; } }
+          leaf metric {
+            type uint32 { range "1..16777215"; }
+            must "../../profile != 'nxos' or . <= 16777214";
+          }
+          leaf metric-level-1 {
+            type uint32 { range "1..16777215"; }
+            must "../../profile != 'nxos' or . <= 16777214";
+          }
+          leaf metric-level-2 {
+            type uint32 { range "1..16777215"; }
+            must "../../profile != 'nxos' or . <= 16777214";
+          }
+          leaf hello-interval {
+            type uint16 { range "1..65535"; }
+            must "../../profile = 'nxos' and ../enabled = 'true'";
+            description "NX-OS interface IS-IS hello interval in seconds, applying to both levels unless overridden.";
+          }
+          leaf hello-interval-level-1 {
+            type uint16 { range "1..65535"; }
+            must "../../profile = 'nxos' and ../enabled = 'true'";
+            description "NX-OS interface IS-IS level-1 hello interval in seconds.";
+          }
+          leaf hello-interval-level-2 {
+            type uint16 { range "1..65535"; }
+            must "../../profile = 'nxos' and ../enabled = 'true'";
+            description "NX-OS interface IS-IS level-2 hello interval in seconds.";
+          }
+          leaf csnp-interval {
+            type uint16 { range "1..65535"; }
+            must "../../profile = 'nxos' and ../enabled = 'true'";
+            description "NX-OS interface IS-IS CSNP interval in seconds, applying to both levels unless overridden.";
+          }
+          leaf csnp-interval-level-1 {
+            type uint16 { range "1..65535"; }
+            must "../../profile = 'nxos' and ../enabled = 'true'";
+            description "NX-OS level-1 interface IS-IS CSNP interval in seconds.";
+          }
+          leaf csnp-interval-level-2 {
+            type uint16 { range "1..65535"; }
+            must "../../profile = 'nxos' and ../enabled = 'true'";
+            description "NX-OS level-2 interface IS-IS CSNP interval in seconds.";
+          }
+          leaf lsp-interval {
+            type uint16 { range "10..65535"; }
+            must "../../profile = 'nxos' and ../enabled = 'true'";
+            units milliseconds;
+            description "NX-OS interface IS-IS LSP flooding interval in milliseconds.";
+          }
+          leaf hello-multiplier {
+            type uint16 { range "3..1000"; }
+            must "../../profile = 'nxos' and ../enabled = 'true'";
+            description "NX-OS interface IS-IS hello multiplier, applying to both levels unless overridden.";
+          }
+          leaf hello-multiplier-level-1 {
+            type uint16 { range "3..1000"; }
+            must "../../profile = 'nxos' and ../enabled = 'true'";
+            description "NX-OS interface IS-IS level-1 hello multiplier.";
+          }
+          leaf hello-multiplier-level-2 {
+            type uint16 { range "3..1000"; }
+            must "../../profile = 'nxos' and ../enabled = 'true'";
+            description "NX-OS interface IS-IS level-2 hello multiplier.";
+          }
+          leaf hello-padding {
+            type boolean;
+            must "../../profile = 'nxos' and ../enabled = 'true'";
+            description "NX-OS interface IS-IS hello padding; false selects transient padding.";
+          }
+          leaf hello-auth-type-level-1 {
+            type enumeration { enum cleartext; enum md5; }
+            must "../../profile = 'nxos' and ../enabled = 'true'";
+            must "../hello-auth-key-chain-level-1";
+            description "NX-OS level-1 IS-IS Hello authentication type.";
+          }
+          leaf hello-auth-type-level-2 {
+            type enumeration { enum cleartext; enum md5; }
+            must "../../profile = 'nxos' and ../enabled = 'true'";
+            must "../hello-auth-key-chain-level-2";
+            description "NX-OS level-2 IS-IS Hello authentication type.";
+          }
+          leaf hello-auth-key-chain-level-1 {
+            type identifier;
+            must "../../profile = 'nxos' and ../enabled = 'true'";
+            must "../hello-auth-type-level-1";
+            description "External NX-OS key-chain reference for level-1 IS-IS Hello authentication; key material is not modeled.";
+          }
+          leaf hello-auth-key-chain-level-2 {
+            type identifier;
+            must "../../profile = 'nxos' and ../enabled = 'true'";
+            must "../hello-auth-type-level-2";
+            description "External NX-OS key-chain reference for level-2 IS-IS Hello authentication; key material is not modeled.";
+          }
+          leaf hello-auth-check-level-1 {
+            type boolean;
+            must "../../profile = 'nxos' and ../enabled = 'true'";
+            must "../hello-auth-type-level-1 and ../hello-auth-key-chain-level-1";
+            description "Enable level-1 IS-IS Hello authentication checking on the interface.";
+          }
+          leaf hello-auth-check-level-2 {
+            type boolean;
+            must "../../profile = 'nxos' and ../enabled = 'true'";
+            must "../hello-auth-type-level-2 and ../hello-auth-key-chain-level-2";
+            description "Enable level-2 IS-IS Hello authentication checking on the interface.";
+          }
           leaf network-type { type enumeration { enum point-to-point; } }
           leaf passive { type boolean; }
           leaf passive-level {
@@ -9822,11 +9930,23 @@ module opennv-rosetta {
             leaf profile { type cli-profile; mandatory true; }
             leaf maximum-ebgp { type uint16 { range "1..256"; } }
             leaf maximum-ibgp { type uint16 { range "1..256"; } }
-            leaf select-best { type uint8 { range "2..3"; } }
-            leaf select-all { type boolean; }
-            leaf send { type boolean; }
-            leaf receive { type boolean; }
-            leaf selection-policy { type identifier; }
+            leaf select-best {
+              type uint8 { range "2..3"; }
+              must "../profile='iosxe'";
+            }
+            must "profile != 'iosxe' or ((../name='ipv4-unicast' or ../name='ipv6-unicast') and (not(../profile) or ../profile='iosxe'))";
+            leaf select-all {
+              type boolean;
+              must ". = 'true' and ../profile='iosxe'";
+            }
+            leaf select-group-best {
+              type boolean;
+              must ". = 'true' and ../profile='iosxe'";
+              description "Calculate a group best path independently of sending it.";
+            }
+            leaf send { type boolean; must ". = 'true' and (../profile='iosxe' or ../profile='iosxr')"; }
+            leaf receive { type boolean; must ". = 'true' and (../profile='iosxe' or ../profile='iosxr')"; }
+            leaf selection-policy { type identifier; must "../profile='iosxr'"; }
           }
           leaf name { type enumeration { enum ipv4-unicast; enum ipv6-unicast; enum link-state-link-state; enum link-state; enum vpnv4-unicast; enum vpnv6-unicast; } }
           must "not(name='vpnv4-unicast' or name='vpnv6-unicast') or profile='iosxr'";
@@ -9843,6 +9963,31 @@ module opennv-rosetta {
           }
           leaf redistribute-omp { type boolean; }
           leaf redistribute-omp-route-map { type identifier; }
+          list redistribute-ospf {
+            key "process-id";
+            ordered-by user;
+            must "../name='ipv4-unicast' and (../profile='iosxe' or ../profile='iosxr')";
+            description
+              "IPv4 BGP redistribution from one explicitly identified OSPFv2
+               process. IOS XE uses a numeric process ID and route map.
+               IOS XR uses a process name and route policy. Route export
+               always requires review.";
+            leaf process-id {
+              type union {
+                type uint16 { range "1..65535"; }
+                type identifier;
+              }
+              must "../../profile != 'iosxe' or (re-match(string(.), '[1-9][0-9]{0,4}') and number(.) <= 65535)";
+            }
+            leaf route-map {
+              type identifier;
+              must "../../profile='iosxe'";
+            }
+            leaf route-policy {
+              type identifier;
+              must "../../profile='iosxr'";
+            }
+          }
           leaf redistribute-connected {
             type boolean;
             must ". = 'true' and ../name = 'ipv4-unicast' and ../profile = 'vyos'";
@@ -9885,6 +10030,16 @@ module opennv-rosetta {
                 description
                   "Autonomous XE neighbor export selector. Preserve implicit and
                    explicit spelling. Managed XE permits only qualified both.";
+              }
+              container iosxe-add-paths {
+                presence "Per-neighbor capabilities or advertisement methods.";
+                must "../../../profile='iosxe' and (../../../name='ipv4-unicast' or ../../../name='ipv6-unicast')";
+                must "send or receive or advertise-best or advertise-group-best or advertise-all";
+                leaf send { type boolean; must ".='true'"; }
+                leaf receive { type boolean; must ".='true'"; }
+                leaf advertise-best { type uint8 { range "2..3"; } }
+                leaf advertise-group-best { type boolean; must ".='true'"; }
+                leaf advertise-all { type boolean; must ".='true'"; }
               }
               leaf inherit-policy { type identifier; }
               uses bgp-peer-controls;
@@ -10643,6 +10798,17 @@ module opennv-rosetta {
         leaf port-hop { type boolean; }
         leaf-list controller-group-list { type uint32; ordered-by user; }
         leaf organization-name { type string { length "1..128"; } }
+        container gps-location {
+          presence "Explicit managed-device GPS coordinates.";
+          leaf latitude {
+            type decimal64 { fraction-digits 6; range "-90..90"; }
+            mandatory true;
+          }
+          leaf longitude {
+            type decimal64 { fraction-digits 6; range "-180..180"; }
+            mandatory true;
+          }
+        }
       }
     }
   }

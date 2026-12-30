@@ -16,6 +16,21 @@ model, release pair and attachment history with any future sanitized trial.
 | MPLS forwarding | Manager | [CSC-CE](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/csc.html) requires an eligible edge and provider BGP peer. See [label checks](mpls.md#managed-ios-xe-carrier-attachment). |
 | L3VPN | Manager | [Service-side BGP MPLS](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/vManage-Help/xe-17-vedge-20/b-vmanage-help/m-help-configuration.html) covers Option B, with global VRF carrier interfaces and IPv4 eBGP route-target restrictions. Verify both directions and isolate route leaks. |
 
+## Device location
+
+The [qualified system command reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html)
+documents static coordinates in decimal degrees. The [managed test cases](../tests/opennv/test_iosxe_sdwan_gps_location.py)
+cover either field order, separate lines, six fractional digits and both
+geographic limits. The renderer normalizes trailing zeros. A sign change
+must remain visible. The model requires a complete pair and rejects
+duplicates, automatic detection, geofence and notification options.
+
+The [source configurations](../fixtures/research/iosxe_sdwan.json) use
+synthetic coordinates. Keep real site locations private. The model always
+requests privacy and Manager review, even after an equivalent round trip.
+Confirm the source template, preview, attachment and device readback on a
+matching Manager and edge pair.
+
 ## What still needs a managed edge test
 
 The following questions remain open in the [managed profile](../inventory/platforms/iosxe_sdwan.md). A feature can be available in autonomous IOS XE or on a separate Ethernet switch. To resolve a managed case, record the cEdge model, installed modules, IOS XE and Manager releases, configuration group or template, generated preview and scoped post-deployment readback. Keep credentials, keys and raw exports out of the repository.

@@ -2805,5 +2805,103 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-layer-2-switching.html",
     "assumption": "Nexus 9000 shorthand hexadecimal groups expand to four digits each. Check static FDB support and vPC consistency.",
     "native": "vlan 314\ninterface Ethernet1/2\n switchport\n switchport mode access\n switchport access vlan 314\n!\nmac address-table static 1.1.1 vlan 314 interface ethernet 1/2\n"
+  },
+  {
+    "id": "nxos-isis-hello-interval-both-levels",
+    "feature": "is-is",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html",
+    "assumption": "Nexus 9000 NX-OS 10.7(x), physical Ethernet1/31, IPv4 IS-IS. The unqualified interface interval applies to both configured levels. Verify hold times with the peer.",
+    "native": "feature isis\nrouter isis FABRIC\n net 49.0001.0000.0000.0002.00\n is-type level-1-2\n address-family ipv4 unicast\ninterface Ethernet1/31\n ip router isis FABRIC\n isis hello-interval 10\n"
+  },
+  {
+    "id": "nxos-isis-hello-interval-level-1",
+    "feature": "is-is",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html",
+    "assumption": "Nexus 9000 NX-OS 10.7(x), physical Ethernet1/32. Explicit level-1 timer requires an IS-IS instance that operates at level 1 and verification of peer hold times.",
+    "native": "feature isis\nrouter isis FABRIC\n net 49.0001.0000.0000.0002.00\n is-type level-1-2\n address-family ipv4 unicast\ninterface Ethernet1/32\n ip router isis FABRIC\n isis hello-interval 5 level-1\n"
+  },
+  {
+    "id": "nxos-isis-hello-interval-level-2",
+    "feature": "is-is",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html",
+    "assumption": "Nexus 9000 NX-OS 10.7(x), physical Ethernet1/33. Boundary value is within the documented 1..65535 seconds. Confirm a very long interval is intentional and verify the advertised hold time.",
+    "native": "feature isis\nrouter isis FABRIC\n net 49.0001.0000.0000.0002.00\n is-type level-2\n address-family ipv4 unicast\ninterface Ethernet1/33\n ip router isis FABRIC\n isis hello-interval 65535 level-2\n"
+  },
+  {
+    "id": "nxos-isis-hello-interval-level-overrides",
+    "feature": "is-is",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html",
+    "assumption": "Nexus 9000 NX-OS 10.7(x), physical Ethernet1/34. Level-specific values intentionally refine the unqualified value. Verify release readback and neighbor timer compatibility.",
+    "native": "feature isis\nrouter isis FABRIC\n net 49.0001.0000.0000.0002.00\n is-type level-1-2\n address-family ipv4 unicast\ninterface Ethernet1/34\n ip router isis FABRIC\n isis hello-interval 10\n isis hello-interval 5 level-2\n"
+  },
+  {
+    "id": "nxos-isis-hello-multiplier-both-levels",
+    "feature": "is-is",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html",
+    "assumption": "Nexus 9000 NX-OS 10.7(x), physical Ethernet1/35. The unqualified multiplier applies to both configured levels and should be selected with the peer's interval and failure-detection target in mind.",
+    "native": "feature isis\nrouter isis FABRIC\n net 49.0001.0000.0000.0002.00\n is-type level-1-2\n address-family ipv4 unicast\ninterface Ethernet1/35\n ip router isis FABRIC\n isis hello-multiplier 3\n"
+  },
+  {
+    "id": "nxos-isis-hello-multiplier-level-1",
+    "feature": "is-is",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html",
+    "assumption": "Nexus 9000 NX-OS 10.7(x), physical Ethernet1/36. The documented lower bound is 3. Tune both ends consistently for the desired hold time.",
+    "native": "feature isis\nrouter isis FABRIC\n net 49.0001.0000.0000.0002.00\n is-type level-1-2\n address-family ipv4 unicast\ninterface Ethernet1/36\n ip router isis FABRIC\n isis hello-multiplier 3 level-1\n"
+  },
+  {
+    "id": "nxos-isis-hello-multiplier-level-2",
+    "feature": "is-is",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html",
+    "assumption": "Nexus 9000 NX-OS 10.7(x), physical Ethernet1/37. Documented upper bound 1000. Verify the resulting failure detection time and peer compatibility before use.",
+    "native": "feature isis\nrouter isis FABRIC\n net 49.0001.0000.0000.0002.00\n is-type level-2\n address-family ipv4 unicast\ninterface Ethernet1/37\n ip router isis FABRIC\n isis hello-multiplier 1000 level-2\n"
+  },
+  {
+    "id": "nxos-isis-hello-timers-dual-level",
+    "feature": "is-is",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html",
+    "assumption": "Nexus 9000 NX-OS 10.7(x), physical Ethernet1/38 with both IPv4 IS-IS levels. Level-2 overrides the common defaults independently for interval and multiplier. Validate peer hold times and interface support on the exact hardware/release.",
+    "native": "feature isis\nrouter isis FABRIC\n net 49.0001.0000.0000.0002.00\n is-type level-1-2\n address-family ipv4 unicast\ninterface Ethernet1/38\n ip router isis FABRIC\n isis hello-interval 10\n isis hello-interval 5 level-2\n isis hello-multiplier 3\n isis hello-multiplier 5 level-2\n"
+  },
+  {
+    "id": "nxos-isis-hello-padding-transient",
+    "feature": "is-is",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html",
+    "assumption": "Nexus 9000 NX-OS 10.7(x), physical Ethernet1/39. Cisco documents padding enabled by default and `no isis hello-padding` selects transient padding. Verify peer MTU and adjacency behavior before deployment.",
+    "native": "feature isis\nrouter isis FABRIC\n net 49.0001.0000.0000.0002.00\n is-type level-2\n address-family ipv4 unicast\ninterface Ethernet1/39\n ip router isis FABRIC\n no isis hello-padding\n"
+  },
+  {
+    "id": "nxos-isis-hello-padding-explicit",
+    "feature": "is-is",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html",
+    "assumption": "Nexus 9000 NX-OS 10.7(x), physical Ethernet1/40. Explicitly retains full-MTU padded Hello packets, the documented default. Confirm peer MTU compatibility.",
+    "native": "feature isis\nrouter isis FABRIC\n net 49.0001.0000.0000.0002.00\n is-type level-2\n address-family ipv4 unicast\ninterface Ethernet1/40\n ip router isis FABRIC\n isis hello-padding\n"
+  },
+  {
+    "id": "nxos-isis-interface-hello-auth-reference",
+    "feature": "is-is",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html",
+    "assumption": "Nexus 9000 NX-OS 10.7(x), physical Ethernet1/41. ISIS-KEY-L2 is only a synthetic keychain name. Create and review the actual global keychain and matching peer configuration separately. This candidate contains no key material and intentionally remains unresolved for authentication review.",
+    "native": "feature isis\nrouter isis FABRIC\n net 49.0001.0000.0000.0002.00\n is-type level-2\n address-family ipv4 unicast\ninterface Ethernet1/41\n ip router isis FABRIC\n isis authentication-type md5 level-2\n isis authentication key-chain ISIS-KEY-L2 level-2\n isis authentication-check level-2\n"
+  },
+  {
+    "id": "nxos-isis-csnp-interval-common",
+    "feature": "is-is",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html",
+    "assumption": "Nexus 9000 NX-OS 10.7(x), physical Ethernet1/42. CSNP interval is seconds (1..65535). Coordinate level scope with the adjacent IS-IS peer.",
+    "native": "feature isis\nrouter isis FABRIC\n net 49.0001.0000.0000.0002.00\n is-type level-1-2\n address-family ipv4 unicast\ninterface Ethernet1/42\n ip router isis FABRIC\n isis csnp-interval 20\n"
+  },
+  {
+    "id": "nxos-isis-csnp-interval-level-2",
+    "feature": "is-is",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html",
+    "assumption": "Nexus 9000 NX-OS 10.7(x), physical Ethernet1/43. Level-2 CSNP interval is expressed in seconds. Confirm the link participates at level 2 and matches peer tuning.",
+    "native": "feature isis\nrouter isis FABRIC\n net 49.0001.0000.0000.0002.00\n is-type level-2\n address-family ipv4 unicast\ninterface Ethernet1/43\n ip router isis FABRIC\n isis csnp-interval 30 level-2\n"
+  },
+  {
+    "id": "nxos-isis-lsp-interval-ms",
+    "feature": "is-is",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html",
+    "assumption": "Nexus 9000 NX-OS 10.7(x), physical Ethernet1/44. LSP flooding interval is milliseconds (10..65535). Verify behavior with the selected LSP lifetime and network scale.",
+    "native": "feature isis\nrouter isis FABRIC\n net 49.0001.0000.0000.0002.00\n is-type level-2\n address-family ipv4 unicast\ninterface Ethernet1/44\n ip router isis FABRIC\n isis lsp-interval 33\n"
   }
 ]

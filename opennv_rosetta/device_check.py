@@ -6,6 +6,7 @@ import json
 from dataclasses import dataclass
 
 from . import (
+    bgp_paths,
     cisco_licensing,
     control_plane_rates,
     ios_instant_access,
@@ -184,6 +185,9 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
             for af in global_bgp.get("afi-safi", [])
         ):
             issues.add("vyos-bgp-redistribution-policy-review-required")
+    if profile == "iosxe":
+        for family in global_bgp.get("afi-safi", []):
+            issues.update(bgp_paths.iosxe_add_path_review(family))
     if "process-tuning" in global_bgp.get("config", {}):
         issues.add("bgp-global-session-timers-and-restart-review-required")
         if profile == "iosxe_sdwan":
@@ -198,6 +202,19 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
             issues.add("nxos-isis-ecmp-hardware-limit-review-required")
         if process.keys() & {"nxos-overload-wait-for-bgp-as", "nxos-overload-suppress"}:
             issues.add("nxos-isis-overload-recovery-and-leaks-review-required")
+        if process.get("profile") == "nxos" and any(
+            link.keys()
+            & {
+                "hello-auth-type-level-1",
+                "hello-auth-type-level-2",
+                "hello-auth-key-chain-level-1",
+                "hello-auth-key-chain-level-2",
+                "hello-auth-check-level-1",
+                "hello-auth-check-level-2",
+            }
+            for link in process.get("interface", [])
+        ):
+            issues.add("nxos-isis-hello-authentication-keychain-review-required")
         if process.get("profile") == "eos" and any(
             port.get("network-type") == "point-to-point" for port in process.get("interface", [])
         ):
@@ -907,6 +924,8 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
             issues.update(managed_policy.review(local))
             issues.add("managed-release-template-ownership-and-rollback-review-required")
         wan = device.get("sd-wan", {})
+        if "gps-location" in wan.get("config", {}):
+            issues.add("sdwan-location-privacy-and-manager-preview-review-required")
         if wan.keys() & {"bfd-app-route", "bfd-enhanced-app-route", "bfd-sla-dampening"}:
             issues.add("sdwan-app-route-release-and-peer-review-required")
             issues.add("managed-release-template-ownership-and-rollback-review-required")
@@ -1257,6 +1276,11 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
                 issues.add("redistribution-route-export-review-required")
                 if not row.keys() & {"route-map", "route-policy"}:
                     issues.add("unfiltered-redistribution-review-required")
+    for family in device.get("routing", {}).get("bgp", {}).get("afi-safi", []):
+        for source in family.get("redistribute-ospf", []):
+            issues.add("redistribution-route-export-review-required")
+            if not source.keys() & {"route-map", "route-policy"}:
+                issues.add("unfiltered-redistribution-review-required")
     rip = device.get("rip", {})
     if rip.get("profile") == "iosxe_sdwan" and (
         "ripng-vrf-mode" in rip or any(p["family"] == "ipv6" for p in rip.get("rip-process", []))

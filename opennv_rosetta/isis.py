@@ -336,6 +336,18 @@ class Projection:
         """Parse supported global interface-mode activation and attributes."""
         if self.profile not in {"ios", "iosxe", "nxos", "eos"}:
             return False
+
+        def active_link():
+            return next(
+                (
+                    row
+                    for process in self.processes.values()
+                    for row in process.get("interface", [])
+                    if row["name"] == interface
+                ),
+                None,
+            )
+
         activation = (
             re.fullmatch(r"isis enable (\S+)", line)
             if self.profile == "eos"
@@ -422,6 +434,69 @@ class Projection:
                         "level-2-only" if passive[1] == "level-2" else passive[1],
                     )
                     return True
+        if self.profile == "nxos" and (
+            hello := re.fullmatch(
+                r"isis hello-(interval|multiplier) ([0-9]{1,5})(?: (level-1|level-2))?", line
+            )
+        ):
+            kind, raw_value, level = hello.groups()
+            value = int(raw_value)
+            minimum, maximum = (1, 65535) if kind == "interval" else (3, 1000)
+            if not minimum <= value <= maximum:
+                raise ConfigError(f"NX-OS IS-IS hello {kind} outside range {minimum}..{maximum}")
+            key = f"hello-{kind}" + (f"-{level}" if level else "")
+            if row := active_link():
+                _put(row, key, value)
+                return True
+        if self.profile == "nxos" and (
+            csnp := re.fullmatch(r"isis csnp-interval ([0-9]{1,5})(?: (level-1|level-2))?", line)
+        ):
+            value = int(csnp[1])
+            if not 1 <= value <= 65535:
+                raise ConfigError("NX-OS IS-IS CSNP interval outside range 1..65535")
+            key = "csnp-interval" + (f"-{csnp[2]}" if csnp[2] else "")
+            if row := active_link():
+                _put(row, key, value)
+                return True
+        if self.profile == "nxos" and (
+            lsp := re.fullmatch(r"isis lsp-interval ([0-9]{1,5})", line)
+        ):
+            value = int(lsp[1])
+            if not 10 <= value <= 65535:
+                raise ConfigError("NX-OS IS-IS LSP interval outside range 10..65535")
+            if row := active_link():
+                _put(row, "lsp-interval", value)
+                return True
+        if self.profile == "nxos" and line in {"isis hello-padding", "no isis hello-padding"}:
+            if row := active_link():
+                _put(row, "hello-padding", line == "isis hello-padding")
+                return True
+        if self.profile == "nxos" and (
+            auth_type := re.fullmatch(
+                r"isis authentication-type (cleartext|md5) (level-1|level-2)", line
+            )
+        ):
+            key = "hello-auth-type-" + auth_type[2]
+            if row := active_link():
+                _put(row, key, auth_type[1])
+                return True
+        if self.profile == "nxos" and (
+            auth_chain := re.fullmatch(
+                r"isis authentication key-chain ([A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}) (level-1|level-2)",
+                line,
+            )
+        ):
+            key = "hello-auth-key-chain-" + auth_chain[2]
+            if row := active_link():
+                _put(row, key, auth_chain[1])
+                return True
+        if self.profile == "nxos" and (
+            auth_check := re.fullmatch(r"isis authentication-check (level-1|level-2)", line)
+        ):
+            key = "hello-auth-check-" + auth_check[1]
+            if row := active_link():
+                _put(row, key, True)
+                return True
         if self.profile == "eos" and line == "isis passive":
             _put(self.passive_ports, interface, None)
             return True
@@ -617,6 +692,31 @@ def attachments(profile, processes):
             ):
                 if key in row:
                     out.append(f" isis metric {row[key]}{suffix}")
+            for kind in ("interval", "multiplier"):
+                for level in (None, "level-1", "level-2"):
+                    key = f"hello-{kind}" + (f"-{level}" if level else "")
+                    if key in row:
+                        suffix = f" {level}" if level else ""
+                        out.append(f" isis hello-{kind} {row[key]}{suffix}")
+            for level in (None, "level-1", "level-2"):
+                key = "csnp-interval" + (f"-{level}" if level else "")
+                if key in row:
+                    suffix = f" {level}" if level else ""
+                    out.append(f" isis csnp-interval {row[key]}{suffix}")
+            if "lsp-interval" in row:
+                out.append(f" isis lsp-interval {row['lsp-interval']}")
+            if "hello-padding" in row:
+                out.append(
+                    " isis hello-padding" if row["hello-padding"] else " no isis hello-padding"
+                )
+            for level in ("level-1", "level-2"):
+                if key := row.get("hello-auth-type-" + level):
+                    out.append(f" isis authentication-type {key} {level}")
+                if key := row.get("hello-auth-key-chain-" + level):
+                    out.append(f" isis authentication key-chain {key} {level}")
+            for level in ("level-1", "level-2"):
+                if row.get("hello-auth-check-" + level) is True:
+                    out.append(f" isis authentication-check {level}")
             if profile == "eos" and "ipv6-metric" in row:
                 out.append(f" isis ipv6 metric {row['ipv6-metric']}")
     return result
@@ -805,6 +905,60 @@ def validate(processes: list[dict], *, nxos_feature: bool = False) -> None:
                     and row[metric_key] > 63
                 ):
                     raise ConfigError("IOS IS-IS metric above narrow range requires wide style")
+            for kind, minimum, maximum in (("interval", 1, 65535), ("multiplier", 3, 1000)):
+                for level in (None, "level-1", "level-2"):
+                    key = f"hello-{kind}" + (f"-{level}" if level else "")
+                    if key in row and (
+                        profile != "nxos"
+                        or isinstance(row[key], bool)
+                        or not isinstance(row[key], int)
+                        or not minimum <= row[key] <= maximum
+                    ):
+                        raise ConfigError(f"Invalid NX-OS IS-IS hello {kind}")
+            for level in (None, "level-1", "level-2"):
+                key = "csnp-interval" + (f"-{level}" if level else "")
+                if key in row and (
+                    profile != "nxos"
+                    or isinstance(row[key], bool)
+                    or not isinstance(row[key], int)
+                    or not 1 <= row[key] <= 65535
+                ):
+                    raise ConfigError("Invalid NX-OS IS-IS CSNP interval")
+            if "lsp-interval" in row and (
+                profile != "nxos"
+                or isinstance(row["lsp-interval"], bool)
+                or not isinstance(row["lsp-interval"], int)
+                or not 10 <= row["lsp-interval"] <= 65535
+            ):
+                raise ConfigError("Invalid NX-OS IS-IS LSP interval")
+            if "hello-padding" in row and (
+                profile != "nxos" or not isinstance(row["hello-padding"], bool)
+            ):
+                raise ConfigError("Invalid NX-OS IS-IS hello padding setting")
+            for level in ("level-1", "level-2"):
+                auth_type_key = "hello-auth-type-" + level
+                auth_chain_key = "hello-auth-key-chain-" + level
+                check_key = "hello-auth-check-" + level
+                if (auth_type_key in row) != (auth_chain_key in row):
+                    raise ConfigError(
+                        "NX-OS IS-IS Hello authentication type and keychain must be configured together"
+                    )
+                if auth_type_key in row and (
+                    profile != "nxos" or row[auth_type_key] not in {"cleartext", "md5"}
+                ):
+                    raise ConfigError("Invalid NX-OS IS-IS Hello authentication type")
+                if auth_chain_key in row and (
+                    profile != "nxos"
+                    or not isinstance(row[auth_chain_key], str)
+                    or not ID_RE.fullmatch(row[auth_chain_key])
+                ):
+                    raise ConfigError("Invalid NX-OS IS-IS Hello authentication keychain")
+                if check_key in row and (profile != "nxos" or row[check_key] is not True):
+                    raise ConfigError("Invalid NX-OS IS-IS Hello authentication check")
+                if check_key in row and (auth_type_key not in row or auth_chain_key not in row):
+                    raise ConfigError(
+                        "NX-OS IS-IS Hello authentication-check requires type and keychain"
+                    )
             if "network-type" in row and (
                 row["network-type"] != "point-to-point"
                 or profile not in {"iosxr", "vyos", "nxos", "eos"}

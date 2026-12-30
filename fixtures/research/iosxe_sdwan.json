@@ -1587,5 +1587,40 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html",
     "assumption": "Assume a pre-existing named group and members in the correct Manager template. Group membership, precedence and push validation require a controller.",
     "native": "router bgp 64512\n address-family ipv4 unicast\n  neighbor LAB-EDGE maximum-prefix 800 95 restart 3\n exit-address-family\n"
+  },
+  {
+    "id": "iosxe-sdwan-gps-southern-western",
+    "feature": "sdwan-system",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html",
+    "assumption": "Managed IOS XE 17.2.1v or later, synthetic coordinates only. Retain both signs and canonicalize the trailing zero. Compare Manager preview and device readback. No geofence is requested.",
+    "native": "system\n gps-location latitude -0.987654 longitude -0.001230\n"
+  },
+  {
+    "id": "iosxe-sdwan-gps-inclusive-minimum",
+    "feature": "sdwan-system",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html",
+    "assumption": "Managed IOS XE 17.2.1v or later, synthetic coordinates only. Exercise both lower bounds and integer formatting. Compare Manager preview and device readback. No geofence is requested.",
+    "native": "system\n gps-location latitude -90.000000 longitude -180.000000\n"
+  },
+  {
+    "id": "iosxe-sdwan-gps-longitude-first",
+    "feature": "sdwan-system",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html",
+    "assumption": "Managed IOS XE 17.2.1v or later, synthetic coordinates only. Exercise the reverse parameter order and the smallest supported decimal step. Compare Manager preview and device readback. No geofence is requested.",
+    "native": "system\n gps-location longitude 0.000001 latitude -0.000001\n"
+  },
+  {
+    "id": "iosxe-sdwan-gps-separate-lines",
+    "feature": "sdwan-system",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html",
+    "assumption": "Managed IOS XE 17.2.1v or later, synthetic coordinates only. Join separate coordinate lines only within the same system configuration. Compare Manager preview and device readback. No geofence is requested.",
+    "native": "system\n gps-location longitude -0.250000\n gps-location latitude 0.500000\n"
+  },
+  {
+    "id": "iosxe-sdwan-gps-site-identity",
+    "feature": "sdwan-system",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html",
+    "assumption": "Managed IOS XE 17.2.1v or later, synthetic coordinates only. Keep site identity separate from location, routing and tunnel settings. Compare Manager preview and device readback. No geofence is requested.",
+    "native": "system\n system-ip 192.0.2.24\n site-id 24\n gps-location latitude 0.600060 longitude 0.700007\n"
   }
 ]

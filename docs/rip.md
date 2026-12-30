@@ -149,6 +149,24 @@ The [partner candidate](../lab/vyos/rip/candidate.set) uses exact prefixes with 
 
 The [passive interface trial](../lab/vyos/rip_guard/) first proved that both passive LANs accepted updates. With explicit import denies installed on both, neither route was present in twelve samples per port. The independent partner exchange still passed.
 
+## Static routes into RIP on Ethernet
+
+The [EOS](../fixtures/research/eos.json) and [VyOS](../fixtures/research/vyos.json)
+cases whose IDs contain `rip-static-redistribution` keep the exact prefix,
+static next hop and redistribution route map together. The /24 and /25 cases
+use separate Ethernet interfaces. Each interface is disabled to make the
+test independent of actual route installation. On a lab device, also check
+the next hop, test an unmatched static prefix, observe the peer and withdraw
+the selected route.
+
+The [Arista command guide](https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip)
+and [VyOS rolling guide](https://docs.vyos.io/en/rolling/configuration/protocols/rip.html)
+describe several route sources. The [model tests](../tests/opennv/test_rip_static_redistribution.py)
+cover IPv4 static redistribution with an explicit route map on these
+profiles. RIPng, unfiltered imports and other route sources stay outside
+this new subset. A named policy still requires export review. This setting
+does not replace an outbound interface filter.
+
 ## EOS filter qualification warning
 
 In [isolated cEOSarm-lab 4.35.8M trials](../lab/eos/rip/README.md#observed-filter-behavior-on-ceosarm-lab-4358m), global-only filters matched the intended exchange. Ethernet1-specific filters were present in the returned configuration. With competing maps, the observed prefixes followed global policy. With only interface maps, the guest accepted and advertised both test prefixes. Both interface filter setups were repeated on fresh guests. Rosetta reports `eos-rip-interface-filter-lab-mismatch` whenever it sees such an interface binding. Verify enforcement in both directions on the intended EOS release before using these controls on a partner link.

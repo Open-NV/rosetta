@@ -13742,6 +13742,52 @@
       }
     }
   },
+  "eos-rip-network-selected-ethernet-link": {
+    "native_sha256": "3da25e7fd4d3d2bbd080fe9b2817e3a5568210fe40abda31578929daf5e1955d",
+    "statements": 8,
+    "syntax_sha256": "3922ecaabcd109be6b67fea3ceee51f569211946ee39b9fe03737be2277ad8e6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.14/30"
+                ],
+                "enabled": false,
+                "name": "Ethernet12",
+                "routed": true
+              },
+              "name": "Ethernet12"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "eos",
+          "rip-process": [
+            {
+              "enabled": true,
+              "family": "ipv4",
+              "id": "default",
+              "rip-network": [
+                {
+                  "address": "192.0.2.12/30"
+                }
+              ],
+              "syntax": "eos",
+              "vrf": "default"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ipv4-routing": true
+          }
+        }
+      }
+    }
+  },
   "eos-rip-per-interface-precedence": {
     "native_sha256": "f552c746d3b3481e1160d3cc44178de7fd04702d70d92066b39c304b6a2db5e8",
     "statements": 22,
@@ -13873,6 +13919,158 @@
                   "action": "permit",
                   "match-ipv4-prefix-list": "EOS-RIP-I-OUT",
                   "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-rip-static-redistribution-rfc5737-24": {
+    "native_sha256": "5786204df6a5656e9b85c06c8839282a7eeae2f289e59c2bbec9f4302631ddd0",
+    "statements": 11,
+    "syntax_sha256": "343d8a6b1242f0b9738979e1beda334f171c9568f56785942181002ba99f7973",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.13/30"
+                ],
+                "enabled": false,
+                "name": "Ethernet1",
+                "routed": true
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "eos",
+          "rip-process": [
+            {
+              "family": "ipv4",
+              "id": "default",
+              "redistribute-static-map": "RIP-STATIC-24",
+              "rip-network": [
+                {
+                  "address": "192.0.2.12/30"
+                }
+              ],
+              "syntax": "eos",
+              "vrf": "default"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "192.0.2.14",
+              "prefix": "203.0.113.0/24"
+            }
+          ]
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "RIP-STATIC-24",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "203.0.113.0/24",
+                  "sequence": 10
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "RIP-STATIC-24",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "RIP-STATIC-24",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-rip-static-redistribution-rfc5737-25": {
+    "native_sha256": "f147ae23718c38f9fad9b6b9a213bd5c858c131063637ad5ed5ffb01998a6a09",
+    "statements": 11,
+    "syntax_sha256": "7014c0d560c9faf8eea25bbf037abd767b3225714d915df33736bab41e0cf380",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.17/30"
+                ],
+                "enabled": false,
+                "name": "Ethernet2",
+                "routed": true
+              },
+              "name": "Ethernet2"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "eos",
+          "rip-process": [
+            {
+              "family": "ipv4",
+              "id": "default",
+              "redistribute-static-map": "RIP-STATIC-25",
+              "rip-network": [
+                {
+                  "address": "192.0.2.16/30"
+                }
+              ],
+              "syntax": "eos",
+              "vrf": "default"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "192.0.2.18",
+              "prefix": "198.51.100.128/25"
+            }
+          ]
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "RIP-STATIC-25",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "198.51.100.128/25",
+                  "sequence": 20
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "RIP-STATIC-25",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "RIP-STATIC-25",
+                  "sequence": 20
                 }
               ]
             }

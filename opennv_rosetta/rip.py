@@ -510,6 +510,9 @@ class Projection:
         if len(tail) != 1:
             return False
         cmd = tail[0]
+        if m := re.fullmatch(r"redistribute static route-map (\S+)", cmd):
+            _put(row, "redistribute-static-map", _name(m[1]))
+            return True
         if m := re.fullmatch(r"network ([0-9.]+/\d{1,2})", cmd):
             # EOS documents interface-address prefixes such as 10.168.1.1/24.
             # RIP uses the containing network, so canonicalize host bits here.
@@ -557,6 +560,18 @@ class Projection:
         family = "ipv4" if proto == "rip" else "ipv6"
         row = self._get("default", family, syntax="set")
         rest = fields[3:]
+        if (
+            family == "ipv4"
+            and len(rest) == 4
+            and rest[:3]
+            == (
+                "redistribute",
+                "static",
+                "route-map",
+            )
+        ):
+            _put(row, "redistribute-static-map", _name(rest[3]))
+            return True
         if len(rest) == 2 and rest[0] == "network":
             if family == "ipv4":
                 _network(row, rest[1], cidr=True)
@@ -953,8 +968,16 @@ def validate(data):
             if syntax != "nxos":
                 _fail("Unsupported RIP address-family setting")
         for key in ("redistribute-static-map", "redistribute-direct-map"):
+            allowed_static = syntax == "nxos" or (
+                family == "ipv4"
+                and (
+                    (syntax == "eos" and profile == "eos")
+                    or (syntax == "set" and profile == "vyos")
+                )
+            )
+            allowed = allowed_static if key == "redistribute-static-map" else syntax == "nxos"
             if key in row and (
-                syntax != "nxos" or not isinstance(row[key], str) or not _IDENT.fullmatch(row[key])
+                not allowed or not isinstance(row[key], str) or not _IDENT.fullmatch(row[key])
             ):
                 _fail("Unsupported RIP redistribution")
         if ("timeout" in row or "garbage-collection" in row) and syntax != "set":
@@ -999,6 +1022,10 @@ def render(platform, data):
             for key in ("update", "timeout", "garbage-collection"):
                 if key in row:
                     lines.append(f"set protocols {proto} timers {key} '{row[key]}'")
+            if "redistribute-static-map" in row:
+                lines.append(
+                    f"set protocols rip redistribute static route-map '{row['redistribute-static-map']}'"
+                )
             continue
         if syntax == "classic":
             lines.append("router rip")
@@ -1140,6 +1167,8 @@ def render(platform, data):
             )
             if "enabled" in row:
                 lines.append("   no shutdown" if row["enabled"] else "   shutdown")
+            if "redistribute-static-map" in row:
+                lines.append(f"   redistribute static route-map {row['redistribute-static-map']}")
             for net in row.get("rip-network", []):
                 lines.append(f"   network {net['address']}")
             if all(key in row for key in ("update-interval", "expiration-time", "deletion-time")):
