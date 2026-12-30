@@ -52,7 +52,7 @@ Use the Rosetta name as the OS argument in each command.
 | Cisco NX-OS | `nxos` | 160 |
 | Cisco IOS XR | `iosxr` | 153 |
 | Arista EOS | `eos` | 153 |
-| SONiC | `sonic` | 120 |
+| SONiC | `sonic` | 121 |
 | VyOS | `vyos` | 144 |
 
 ## Supported features by operating system
@@ -226,7 +226,7 @@ Open a table to see what Rosetta can read and write for that OS. Each entry has 
 | Visibility | Syslog · SNMP · sFlow · SPAN and ERSPAN · Packet capture · Active probes · Counters and thresholds · Environmental alarms |
 | Interfaces | Ethernet identity · Administrative state · Frame size · Port speed and duplex · Optics and PHY · Breakout and lanes · Chassis and stacking · Link detection · Loopback · Ethernet WAN · Routed Ethernet · 802.1Q subinterfaces · Port aggregation · LACP |
 | Switching | VLAN database · Access VLAN · Trunk VLANs · SVI and IRB · Bridging and FDB · STP · STP edge protection · Storm control · LLDP · Multichassis aggregation · Port security · 802.1X and MAB |
-| IP | IPv4 addressing · IPv6 addressing · Neighbor discovery · VRF and route leaking · DHCP server · DHCP relay · DHCPv6 · FHRP VRRP · Anycast gateway · NAT44 |
+| IP | IPv4 addressing · IPv6 addressing · Neighbor discovery · VRF and route leaking · DHCP server · DHCP relay · DHCPv6 · FHRP VRRP · Anycast gateway · NAT44 · MTU and TTL exception rates |
 | Routing | Static routes · ECMP and hashing · BFD · OSPFv2 · OSPF areas · OSPF convergence · Redistribution · Prefix sets · Community sets · BGP large communities · AS path lists · Route maps |
 | BGP | Instance and AS · Neighbors · Templates · Address families · Session protection · Timers and restart · Policy attachment · Prefix limits · Origination · Path selection · Route reflection · BGP monitoring |
 | Multicast | IGMP and MLD · PIM |

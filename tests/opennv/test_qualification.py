@@ -374,13 +374,27 @@ def test_operational_and_manager_context_keep_their_own_evidence_scope():
     assert "local-rejection" in index["eos", "File services"]["local_observations"].split()
 
 
-def test_diagnostic_results_leave_saved_settings_open():
+def test_diagnostic_results_and_packet_exception_configuration_are_independent():
     with (BASE / "inventory/gaps.csv").open() as stream:
         by_key = {(r["platform"], r["feature"]): r for r in csv.DictReader(stream)}
-    for key in (("sonic", "ICMP and path discovery"), ("vyos", "Packet capture")):
-        row = by_key[key]
-        observations = row["local_observations"].split()
-        assert "local-operation" in observations
-        assert {"local-readback", "local-software-forwarding"}.isdisjoint(observations)
-        assert row["primary_case"] == "missing"
-        assert {"example", "readback"} <= set(row["open_checks"].split(" / "))
+    monitor = by_key["vyos", "Packet capture"]
+    observations = monitor["local_observations"].split()
+    assert "local-operation" in observations
+    assert {"local-readback", "local-software-forwarding"}.isdisjoint(observations)
+    assert monitor["primary_case"] == "missing"
+    assert {"example", "readback"} <= set(monitor["open_checks"].split(" / "))
+
+    path = by_key["sonic", "ICMP and path discovery"]
+    assert path["primary_case"] == "typed fragment"
+    observations = path["local_observations"].split()
+    assert {"local-operation", "local-readback"} <= set(observations)
+    assert "local-software-forwarding" not in observations
+    assert "deployment qualification" in path["open_checks"]
+    # Only actual exception settings qualify as configuration here.
+    sources = (BASE / "inventory/virtual-evidence.psv").read_text().splitlines()
+    readbacks = [
+        sources[int(i) - 1]
+        for i in path["evidence_lines"].split()
+        if "|local-readback|" in sources[int(i) - 1]
+    ]
+    assert any("sonic-copp-traps-16/manifest.json" in row for row in readbacks)

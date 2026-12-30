@@ -1,0 +1,37 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign/v1",
+  "campaign_id": "sonic-copp-traps-16",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "source_fixture_ids": [
+    "sonic-copp-trap-mtu",
+    "sonic-copp-trap-ttl",
+    "sonic-copp-trap-path-shared",
+    "sonic-copp-trap-path-split",
+    "sonic-copp-trap-bgp-dual",
+    "sonic-copp-trap-dhcp-dual",
+    "sonic-copp-trap-address-resolution",
+    "sonic-copp-trap-multicast",
+    "sonic-copp-trap-lacp-lldp",
+    "sonic-copp-trap-bfd",
+    "sonic-copp-trap-eapol",
+    "sonic-copp-trap-sampling",
+    "sonic-copp-trap-nat-miss",
+    "sonic-copp-trap-igp",
+    "sonic-copp-trap-host",
+    "sonic-copp-trap-routing-split"
+  ],
+  "excluded": [
+    "MACsec fixtures"
+  ],
+  "limits": {
+    "container_name": "opennv-rosetta-lab",
+    "network": "none",
+    "cpus": 1,
+    "memory_bytes": 3221225472,
+    "host_mounts": false,
+    "privileged": false
+  }
+}

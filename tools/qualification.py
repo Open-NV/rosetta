@@ -536,8 +536,9 @@ LAB_OBJECTIVES = {
         "IPv6 reachability, path MTU and recovery after a link interruption"
     ),
     ("sonic", "ICMP and path discovery"): (
-        "On the target image, check IPv4 and IPv6 ping and trace behavior, source selection, "
-        "hop limits, filtering and actual packet responses"
+        "Check IPv4 and IPv6 ping and trace behavior, source selection, hop limits and filtering. "
+        "Verify the MTU and TTL traps and rate limits on hardware, then measure actual ICMP responses "
+        "through a routed link with a lower path MTU"
     ),
     ("sonic", "BGP large communities"): (
         "Compare neighbor-family send_community in CONFIG_DB with FRR state and a peer UPDATE. "

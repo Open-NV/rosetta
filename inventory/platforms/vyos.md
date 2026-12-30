@@ -144,7 +144,7 @@ Example links open the first case in each group. Vector includes independent exp
 | NAT64 and NPTv6 | V | [local-readback 628](#source-628) | [Path](../schema/search.md#match-vyos-nat64-and-nptv6) | [Strict 1](../../fixtures/research/vyos.json#L787) | Stateful/stateless translation, prefix, DNS64 and route interactions |
 | Carrier-grade NAT | P | [local-readback 629](#source-629) | [Path](../schema/search.md#match-vyos-carrier-grade-nat) | [Strict 1](../../fixtures/research/vyos.json#L934) | Paired-address pooling, port blocks, deterministic mappings, HA, session logging and scale |
 | Reverse path validation | V | [local-readback 516](#source-516) · [local-readback 1076](#source-1076) · [local-software-forwarding 1077](#source-1077) · [caveat 1078](#source-1078) · [local-readback 1089](#source-1089) · [local-software-forwarding 1090](#source-1090) | — | [Vector 27](../../fixtures/typed/vyos.json#L5875) · [Strict 17](../../fixtures/research/vyos.json#L780) | Strict/loose, default exception, VRF and asymmetric path tests |
-| ICMP and path discovery | V | [local-readback 630](#source-630) | — | [Strict 1](../../fixtures/research/vyos.json#L801) | Redirects, unreachables, rate limits, fragmentation and PMTUD |
+| ICMP and path discovery | V | [local-readback 630](#source-630) | — | [Strict 1](../../fixtures/research/vyos.json#L801) | Redirects, unreachables, rate limits, fragmentation and PMTUD. SONiC CONFIG_DB examples cover MTU and TTL exception rates only. |
 
 ## Routing
 

@@ -274,7 +274,7 @@ Review [tracked static routes on IOS and IOS XE](tracked-static-routes.md), [man
 - [SONiC static routes](sonic-routes.md) covers positional next hops, empty ECMP slots, VRF lookups, tags, distances, BFD and advertisement flags. The [24 saved readbacks](../fixtures/captures/sonic/campaigns/sonic-linked-24/manifest.json) include routes with their interface and VRF definitions, DHCP relay and port QoS.
 - [Ethernet fabric qualification](fabric.md) covers EVPN neighbor families, Ethernet segments, VXLAN mappings, anycast gateways and guest readbacks.
 - [SONiC BGP](sonic-bgp.md) covers scoped sessions, peer groups, policy declarations, origination, listen ranges and reference checks.
-- [SONiC operational controls](sonic-operational-controls.md) covers policing groups, route thresholds, warm restart, provisioning mode and SRv6 locators.
+- [SONiC operational controls](sonic-operational-controls.md) covers packet traps, policing groups, route thresholds, warm restart, provisioning mode and SRv6 locators.
 - [Cisco and EOS IPsec policy](ipsec-policy.md) and [VyOS VPNs](vyos-ipsec.md) cover selected IKEv2 proposals, policy references, selectors and tunnel configuration without key material.
 - [SONiC VXLAN and EVPN](sonic-vxlan.md) covers tunnel, VLAN, VNI, NVO and VRF mapping.
 - [SONiC path checker](sonic-paths.md) compares CONFIG_DB table and field names with a pinned model extract.

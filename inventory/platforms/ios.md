@@ -145,7 +145,7 @@ Example links open the first case in each group. Vector includes independent exp
 | NAT64 and NPTv6 | P | [caveat 792](#source-792) | — | [Strict 11](../../fixtures/research/ios.json#L976) | Stateful/stateless translation, prefix, DNS64 and route interactions |
 | Carrier-grade NAT | ? | [caveat 1405](#source-1405) | — | — | Paired-address pooling, port blocks, deterministic mappings, HA, session logging and scale |
 | Reverse path validation | V | — | — | [Vector 17](../../fixtures/typed/ios.json#L4746) · [Strict 18](../../fixtures/research/ios.json#L766) | Strict/loose, default exception, VRF and asymmetric path tests |
-| ICMP and path discovery | V | [vendor-pass 7](#source-7) | — | [Vector 14](../../fixtures/typed/ios.json#L3464) · [Strict 3](../../fixtures/research/ios.json#L983) | Redirects, unreachables, rate limits, fragmentation and PMTUD |
+| ICMP and path discovery | V | [vendor-pass 7](#source-7) | — | [Vector 14](../../fixtures/typed/ios.json#L3464) · [Strict 3](../../fixtures/research/ios.json#L983) | Redirects, unreachables, rate limits, fragmentation and PMTUD. SONiC CONFIG_DB examples cover MTU and TTL exception rates only. |
 
 ## Routing
 

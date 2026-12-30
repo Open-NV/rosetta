@@ -145,7 +145,7 @@ Example links open the first case in each group. Vector includes independent exp
 | NAT64 and NPTv6 | ? | [caveat 796](#source-796) · [caveat 797](#source-797) | — | — | Stateful/stateless translation, prefix, DNS64 and route interactions |
 | Carrier-grade NAT | ? | — | — | — | Paired-address pooling, port blocks, deterministic mappings, HA, session logging and scale |
 | Reverse path validation | P | — | [Path](../schema/search.md#match-nxos-reverse-path-validation) | [Vector 6](../../fixtures/typed/nxos.json#L4865) · [Strict 1](../../fixtures/research/nxos.json#L1060) | Strict/loose, default exception, VRF and asymmetric path tests |
-| ICMP and path discovery | V | — | — | [Vector 9](../../fixtures/typed/nxos.json#L3562) · [Strict 3](../../fixtures/research/nxos.json#L1368) | Redirects, unreachables, rate limits, fragmentation and PMTUD |
+| ICMP and path discovery | V | — | — | [Vector 9](../../fixtures/typed/nxos.json#L3562) · [Strict 3](../../fixtures/research/nxos.json#L1368) | Redirects, unreachables, rate limits, fragmentation and PMTUD. SONiC CONFIG_DB examples cover MTU and TTL exception rates only. |
 
 ## Routing
 

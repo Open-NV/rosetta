@@ -4,7 +4,7 @@
 
 Lab target — [SONiC VS](https://github.com/sonic-net/sonic-buildimage/blob/master/platform/vs/README.vsdocker.md) CONFIG_DB and software paths.
 
-Of 210 feature families, **120** have primary examples, **118** have strict offline cases and **119** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 210 feature families, **121** have primary examples, **119** have strict offline cases and **120** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -144,7 +144,7 @@ Example links open the first case in each group. Vector includes independent exp
 | NAT64 and NPTv6 | ? | [caveat 800](#source-800) · [caveat 801](#source-801) | — | — | Stateful/stateless translation, prefix, DNS64 and route interactions |
 | Carrier-grade NAT | ? | — | — | — | Paired-address pooling, port blocks, deterministic mappings, HA, session logging and scale |
 | Reverse path validation | ? | [caveat 704](#source-704) · [caveat 1081](#source-1081) | — | — | Strict/loose, default exception, VRF and asymmetric path tests |
-| ICMP and path discovery | V | [local-reachability 753](#source-753) · [local-reachability 756](#source-756) · [caveat 861](#source-861) · [local-incomplete 1365](#source-1365) · [local-operation 1366](#source-1366) | — | — | Redirects, unreachables, rate limits, fragmentation and PMTUD |
+| ICMP and path discovery | V | [local-reachability 753](#source-753) · [local-reachability 756](#source-756) · [caveat 861](#source-861) · [local-incomplete 1365](#source-1365) · [local-operation 1366](#source-1366) · [local-readback 1406](#source-1406) · [local-syntax 1407](#source-1407) | — | [Strict 4](../../fixtures/research/sonic.json#L3888) | Redirects, unreachables, rate limits, fragmentation and PMTUD. SONiC CONFIG_DB examples cover MTU and TTL exception rates only. |
 
 ## Routing
 
@@ -238,7 +238,7 @@ Example links open the first case in each group. Vector includes independent exp
 | IPv6 ACLs | V | [local-readback 39](#source-39) · [local-readback 80](#source-80) · [local-readback 81](#source-81) | — | [Strict 3](../../fixtures/research/sonic.json#L122) | Prefix, extension headers, ND/ICMPv6, ports, fragments and direction |
 | MAC ACLs | P | [caveat 502](#source-502) | — | [Strict 2](../../fixtures/research/sonic.json#L1690) | EtherType, VLAN, masks, port/VLAN ACLs, statistics and hardware resources |
 | ACL bindings | P | [local-readback 343](#source-343) | — | [Strict 1](../../fixtures/research/sonic.json#L1193) | Routed, bridged, management, control plane, ingress/egress and detach order |
-| Control-plane policing | P | [local-readback 282](#source-282) · [local-readback 293](#source-293) · [local-readback 634](#source-634) | [Path](../schema/search.md#match-sonic-control-plane-policing) | [Strict 4](../../fixtures/research/sonic.json#L773) | Class maps, system policies, ACL match, exception rates and punt paths |
+| Control-plane policing | P | [local-readback 282](#source-282) · [local-readback 293](#source-293) · [local-readback 634](#source-634) · [local-readback 1406](#source-1406) · [local-syntax 1407](#source-1407) · [local-rejection 1408](#source-1408) | [Path](../schema/search.md#match-sonic-control-plane-policing) | [Strict 16](../../fixtures/research/sonic.json#L773) | Class maps, system policies, ACL match, exception rates and punt paths |
 | Firewall | ? | — | — | — | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |
 | Threat and content policy | - | — | — | — | IDS/IPS, URL filtering, app classification, update feeds and inspection |
 | MACsec policy | P | [local-readback 378](#source-378) · [caveat 1294](#source-1294) | [Path](../schema/search.md#match-sonic-macsec-policy) | [Vector 1](../../fixtures/typed/sonic.json#L3) · [Strict 7](../../fixtures/research/sonic.json#L87) | MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay |
@@ -2530,3 +2530,21 @@ The first parser did not recognize the IPv6 local size diagnostic. The generic t
 **local-operation** · [SONiC VS master.1318746-cbd805516 path checks trial 2](../../fixtures/captures/sonic/path-checks/trial-2/provenance.json)
 
 Both ping families reached a directly connected peer. Linux accepted packets of 1500 and 1400 bytes at each matching interface MTU and rejected the next byte locally. Only the separate traceroute6 executable reached the peer. The generic traceroute tool was absent. No transit or path MTU discovery proof.
+
+### Source 1406
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-copp-traps-16/manifest.json)
+
+Sixteen matching CONFIG_DB reads. Four configure rates for routed MTU or TTL exceptions. No evidence of generated ICMP, actual rate limiting, trap activation or persistence.
+
+### Source 1407
+
+**local-syntax** · [SONiC VS master.1318746-cbd805516 packaged YANG](../../fixtures/captures/sonic/copp-schema/trial-1/observations.json)
+
+Fifteen of sixteen examples passed the installed validator, including all four MTU or TTL examples. A fabricated trap ID also passed because the schema treats IDs as text.
+
+### Source 1408
+
+**local-rejection** · [SONiC VS master.1318746-cbd805516 packaged YANG](../../fixtures/captures/sonic/copp-schema/trial-2/observations.json)
+
+Both trials rejected the short ip2me policer that CONFIG_DB stored. Explicit nonzero rate and burst together passed the second trial. Adding just a queue or rate did not help.

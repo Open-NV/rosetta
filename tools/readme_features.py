@@ -14,7 +14,10 @@ NAMES = {
     "vyos": "VyOS",
 }
 # Some inventory rows group several protocols. Name just the part represented here.
-FEATURE_NAMES = {("nxos", "GENEVE and GRETAP"): "GENEVE hardware setting"}
+FEATURE_NAMES = {
+    ("nxos", "GENEVE and GRETAP"): "GENEVE hardware setting",
+    ("sonic", "ICMP and path discovery"): "MTU and TTL exception rates",
+}
 START = "<!-- BEGIN OS TABLES -->"
 END = "<!-- END OS TABLES -->"
 

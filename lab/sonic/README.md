@@ -2,6 +2,18 @@
 
 This runner tests synthetic CONFIG_DB fixtures against the official SONiC VS image. The archive is cached outside the repository at `~/Library/Caches/opennv-rosetta/docker-sonic-vs.gz`. Its SHA-256 is checked before inspection and load.
 
+## Packet exceptions
+
+The [fixed set of 16 cases](campaign-copp-traps-16.json) covers packet selection, meter rates, color actions and CPU queues. The [recorded results](../../docs/sonic-operational-controls.md#what-the-virtual-switch-accepted) distinguish storage from validation. The two checks run sequentially. Start with the matching cached image and a fresh campaign output directory.
+
+```sh
+bash lab/sonic/run.sh campaign lab/sonic/campaign-copp-traps-16.json
+python3 lab/sonic/compare_campaign.py lab/sonic/campaign-copp-traps-16.json
+python3 -m lab.sonic.copp_schema
+```
+
+The first command applies only the 16 examples to a disposable CONFIG_DB instance. The second compares sanitized values to the archived files. Confirm cleanup before the third command, which starts the read-only validator without networking. Its JSON includes those 16 examples, seven controls and nine variations on the original missing-rate case. The last 16 inputs never enter CONFIG_DB.
+
 ## PortChannel minimums and tagged routing
 
 The [four-case plan](campaign-lacp-4.json) checks declared membership and a route over a tagged PortChannel. See [per-case results and remaining checks](../../docs/sonic-routes.md#portchannel-member-readbacks). Run only when all other network guests are stopped. Start with the verified cache and an unused campaign directory. Export a replay outside the recorded captures.

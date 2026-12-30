@@ -143,7 +143,7 @@ Example links open the first case in each group. Vector includes independent exp
 | NAT64 and NPTv6 | ? | [caveat 798](#source-798) · [caveat 799](#source-799) | — | — | Stateful/stateless translation, prefix, DNS64 and route interactions |
 | Carrier-grade NAT | ? | — | — | — | Paired-address pooling, port blocks, deterministic mappings, HA, session logging and scale |
 | Reverse path validation | P | [local-rejection 511](#source-511) · [local-rejection 520](#source-520) | — | [Vector 6](../../fixtures/typed/eos.json#L5002) · [Strict 1](../../fixtures/research/eos.json#L850) | Strict/loose, default exception, VRF and asymmetric path tests |
-| ICMP and path discovery | V | [local-readback 532](#source-532) · [local-readback 535](#source-535) · [local-readback 537](#source-537) · [local-readback 539](#source-539) · [local-readback 540](#source-540) | — | [Vector 1](../../fixtures/typed/eos.json#L3804) · [Strict 1](../../fixtures/research/eos.json#L1165) | Redirects, unreachables, rate limits, fragmentation and PMTUD |
+| ICMP and path discovery | V | [local-readback 532](#source-532) · [local-readback 535](#source-535) · [local-readback 537](#source-537) · [local-readback 539](#source-539) · [local-readback 540](#source-540) | — | [Vector 1](../../fixtures/typed/eos.json#L3804) · [Strict 1](../../fixtures/research/eos.json#L1165) | Redirects, unreachables, rate limits, fragmentation and PMTUD. SONiC CONFIG_DB examples cover MTU and TTL exception rates only. |
 
 ## Routing
 

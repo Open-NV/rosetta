@@ -12,7 +12,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos | [236](../fixtures/typed/nxos.json) | [441](../fixtures/research/nxos.json) | 414 | 0 | 148 |
 | iosxr | [185](../fixtures/typed/iosxr.json) | [524](../fixtures/research/iosxr.json) | 449 | 52 | 140 |
 | eos | [213](../fixtures/typed/eos.json) | [558](../fixtures/research/eos.json) | 537 | 0 | 163 |
-| sonic | [135](../fixtures/typed/sonic.json) | [555](../fixtures/research/sonic.json) | 552 | 0 | 182 |
+| sonic | [135](../fixtures/typed/sonic.json) | [571](../fixtures/research/sonic.json) | 568 | 0 | 183 |
 | vyos | [258](../fixtures/typed/vyos.json) | [584](../fixtures/research/vyos.json) | 573 | 0 | 174 |
 
 ## ios
@@ -3504,6 +3504,22 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-feature-manifest | application-hosting | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-config-engine/config_samples.py) |
 | sonic-feature-all-fields | application-hosting | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-feature.yang) |
 | sonic-feature-multiple | application-hosting | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/kubernetes/Kubernetes-support.md) |
+| sonic-copp-trap-mtu | copp-trap | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-copp.yang) |
+| sonic-copp-trap-ttl | copp-trap | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-copp.yang) |
+| sonic-copp-trap-path-shared | copp-trap | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-copp.yang) |
+| sonic-copp-trap-path-split | copp-trap | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-copp.yang) |
+| sonic-copp-trap-bgp-dual | copp-trap | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-copp.yang) |
+| sonic-copp-trap-dhcp-dual | copp-trap | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-copp.yang) |
+| sonic-copp-trap-address-resolution | copp-trap | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-copp.yang) |
+| sonic-copp-trap-multicast | copp-trap | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-copp.yang) |
+| sonic-copp-trap-lacp-lldp | copp-trap | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-copp.yang) |
+| sonic-copp-trap-bfd | copp-trap | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-copp.yang) |
+| sonic-copp-trap-eapol | copp-trap | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-copp.yang) |
+| sonic-copp-trap-sampling | copp-trap | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-copp.yang) |
+| sonic-copp-trap-nat-miss | copp-trap | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-copp.yang) |
+| sonic-copp-trap-igp | copp-trap | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-copp.yang) |
+| sonic-copp-trap-host | copp-trap | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-copp.yang) |
+| sonic-copp-trap-routing-split | copp-trap | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-copp.yang) |
 
 ## vyos
 

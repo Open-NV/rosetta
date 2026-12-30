@@ -3883,5 +3883,117 @@
     "source": "https://github.com/sonic-net/SONiC/blob/master/doc/kubernetes/Kubernetes-support.md",
     "assumption": "Keep independent local and external ownership and dissimilar policies on two packages. Fictional service names exercise CONFIG_DB only. Package installation, dependencies and runtime behavior remain unverified.",
     "native": "{\n  \"FEATURE\": {\n    \"labext-one\": {\n      \"set_owner\": \"local\",\n      \"state\": \"enabled\",\n      \"delayed\": \"false\"\n    },\n    \"labext-two\": {\n      \"set_owner\": \"kube\",\n      \"state\": \"disabled\",\n      \"delayed\": \"true\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-copp-trap-mtu",
+    "feature": "copp-trap",
+    "native": "{\n  \"COPP_GROUP\": {\n    \"LAB_CPU\": {\n      \"meter_type\": \"packets\",\n      \"mode\": \"sr_tcm\",\n      \"trap_action\": \"trap\",\n      \"queue\": \"4\",\n      \"cir\": \"600\",\n      \"cbs\": \"600\",\n      \"red_action\": \"drop\"\n    }\n  },\n  \"COPP_TRAP\": {\n    \"mtu\": {\n      \"trap_ids\": \"l3_mtu_error\",\n      \"trap_group\": \"LAB_CPU\",\n      \"always_enabled\": \"true\"\n    }\n  }\n}\n",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-copp.yang",
+    "assumption": "Meter packets exceeding the routed interface MTU. The trap alone cannot establish an ICMP reply. Verify SWSS activation and hardware queues before use."
+  },
+  {
+    "id": "sonic-copp-trap-ttl",
+    "feature": "copp-trap",
+    "native": "{\n  \"COPP_GROUP\": {\n    \"LAB_CPU\": {\n      \"meter_type\": \"packets\",\n      \"mode\": \"sr_tcm\",\n      \"trap_action\": \"trap\",\n      \"queue\": \"3\",\n      \"cir\": \"600\",\n      \"cbs\": \"600\",\n      \"red_action\": \"drop\",\n      \"trap_priority\": \"1\"\n    }\n  },\n  \"COPP_TRAP\": {\n    \"ttl\": {\n      \"trap_ids\": \"ttl_error\",\n      \"trap_group\": \"LAB_CPU\",\n      \"always_enabled\": \"true\"\n    }\n  }\n}\n",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-copp.yang",
+    "assumption": "Bind the low TTL exception. Check for an existing default trap and verify time exceeded messages separately. Verify SWSS activation and hardware queues before use."
+  },
+  {
+    "id": "sonic-copp-trap-path-shared",
+    "feature": "copp-trap",
+    "native": "{\n  \"COPP_GROUP\": {\n    \"LAB_CPU\": {\n      \"meter_type\": \"packets\",\n      \"mode\": \"tr_tcm\",\n      \"trap_action\": \"trap\",\n      \"queue\": \"4\",\n      \"cir\": \"240\",\n      \"cbs\": \"300\",\n      \"red_action\": \"drop\",\n      \"pir\": \"480\",\n      \"pbs\": \"600\",\n      \"color\": \"blind\",\n      \"green_action\": \"forward\",\n      \"yellow_action\": \"forward\"\n    }\n  },\n  \"COPP_TRAP\": {\n    \"path_errors\": {\n      \"trap_ids\": \"l3_mtu_error,ttl_error\",\n      \"trap_group\": \"LAB_CPU\",\n      \"always_enabled\": \"true\"\n    }\n  }\n}\n",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-copp.yang",
+    "assumption": "Both path exceptions share a two-rate policer. No forwarding or path MTU response is inferred. Verify SWSS activation and hardware queues before use."
+  },
+  {
+    "id": "sonic-copp-trap-path-split",
+    "feature": "copp-trap",
+    "native": "{\n  \"COPP_GROUP\": {\n    \"LAB_SIZE\": {\n      \"meter_type\": \"packets\",\n      \"mode\": \"sr_tcm\",\n      \"trap_action\": \"trap\",\n      \"queue\": \"2\",\n      \"cir\": \"600\",\n      \"cbs\": \"600\",\n      \"red_action\": \"drop\"\n    },\n    \"LAB_TIME\": {\n      \"meter_type\": \"packets\",\n      \"mode\": \"sr_tcm\",\n      \"trap_action\": \"trap\",\n      \"queue\": \"3\",\n      \"cir\": \"300\",\n      \"cbs\": \"450\",\n      \"red_action\": \"drop\"\n    }\n  },\n  \"COPP_TRAP\": {\n    \"ttl\": {\n      \"trap_ids\": \"ttl_error\",\n      \"trap_group\": \"LAB_TIME\",\n      \"always_enabled\": \"true\"\n    },\n    \"mtu\": {\n      \"trap_ids\": \"l3_mtu_error\",\n      \"trap_group\": \"LAB_SIZE\",\n      \"always_enabled\": \"true\"\n    }\n  }\n}\n",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-copp.yang",
+    "assumption": "Isolate MTU and TTL exceptions on separate queues. Check capacity and exception counters independently. Verify SWSS activation and hardware queues before use."
+  },
+  {
+    "id": "sonic-copp-trap-bgp-dual",
+    "feature": "copp-trap",
+    "native": "{\n  \"COPP_GROUP\": {\n    \"LAB_CPU\": {\n      \"meter_type\": \"packets\",\n      \"mode\": \"sr_tcm\",\n      \"trap_action\": \"trap\",\n      \"queue\": \"4\",\n      \"cir\": \"600\",\n      \"cbs\": \"600\",\n      \"red_action\": \"drop\"\n    }\n  },\n  \"COPP_TRAP\": {\n    \"bgp\": {\n      \"trap_ids\": \"bgp,bgpv6\",\n      \"trap_group\": \"LAB_CPU\"\n    }\n  }\n}\n",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-copp.yang",
+    "assumption": "Omitted activation follows the feature. Preserve both address families independently of routing configuration. Verify SWSS activation and hardware queues before use."
+  },
+  {
+    "id": "sonic-copp-trap-dhcp-dual",
+    "feature": "copp-trap",
+    "native": "{\n  \"COPP_GROUP\": {\n    \"LAB_CPU\": {\n      \"meter_type\": \"packets\",\n      \"mode\": \"sr_tcm\",\n      \"trap_action\": \"trap\",\n      \"queue\": \"4\",\n      \"cir\": \"600\",\n      \"cbs\": \"600\",\n      \"red_action\": \"drop\"\n    }\n  },\n  \"COPP_TRAP\": {\n    \"dhcp\": {\n      \"trap_ids\": \"dhcp,dhcpv6\",\n      \"trap_group\": \"LAB_CPU\",\n      \"always_enabled\": \"false\"\n    }\n  }\n}\n",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-copp.yang",
+    "assumption": "Explicit false can still install traps when the DHCP feature runs. Verify SWSS activation and hardware queues before use."
+  },
+  {
+    "id": "sonic-copp-trap-address-resolution",
+    "feature": "copp-trap",
+    "native": "{\n  \"COPP_GROUP\": {\n    \"LAB_CPU\": {\n      \"meter_type\": \"packets\",\n      \"mode\": \"sr_tcm\",\n      \"trap_action\": \"trap\",\n      \"queue\": \"4\",\n      \"cir\": \"600\",\n      \"cbs\": \"600\",\n      \"red_action\": \"drop\"\n    }\n  },\n  \"COPP_TRAP\": {\n    \"arp\": {\n      \"trap_ids\": \"arp_req,arp_resp,neigh_discovery\",\n      \"trap_group\": \"LAB_CPU\",\n      \"always_enabled\": \"true\"\n    }\n  }\n}\n",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-copp.yang",
+    "assumption": "The three identifiers share one group. Verify both IPv4 resolution and IPv6 neighbor discovery. Verify SWSS activation and hardware queues before use."
+  },
+  {
+    "id": "sonic-copp-trap-multicast",
+    "feature": "copp-trap",
+    "native": "{\n  \"COPP_GROUP\": {\n    \"LAB_CPU\": {\n      \"meter_type\": \"packets\",\n      \"mode\": \"tr_tcm\",\n      \"trap_action\": \"trap\",\n      \"queue\": \"4\",\n      \"cir\": \"240\",\n      \"cbs\": \"300\",\n      \"red_action\": \"drop\",\n      \"pir\": \"480\",\n      \"pbs\": \"600\",\n      \"color\": \"blind\",\n      \"green_action\": \"forward\",\n      \"yellow_action\": \"forward\"\n    }\n  },\n  \"COPP_TRAP\": {\n    \"igmp\": {\n      \"trap_ids\": \"igmp_query,igmp_leave,igmp_v1_report,igmp_v2_report,igmp_v3_report\",\n      \"trap_group\": \"LAB_CPU\"\n    },\n    \"mld\": {\n      \"trap_ids\": \"mld_v1_v2,mld_v1_report,mld_v1_done,mld_v2_report\",\n      \"trap_group\": \"LAB_CPU\"\n    }\n  }\n}\n",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-copp.yang",
+    "assumption": "IPv4 and IPv6 membership reports use one meter. Verify overload isolation under a controlled traffic mix. Verify SWSS activation and hardware queues before use."
+  },
+  {
+    "id": "sonic-copp-trap-lacp-lldp",
+    "feature": "copp-trap",
+    "native": "{\n  \"COPP_GROUP\": {\n    \"LAB_CPU\": {\n      \"meter_type\": \"packets\",\n      \"mode\": \"sr_tcm\",\n      \"trap_action\": \"trap\",\n      \"queue\": \"4\",\n      \"cir\": \"600\",\n      \"cbs\": \"600\",\n      \"red_action\": \"drop\",\n      \"color\": \"aware\",\n      \"pbs\": \"1200\",\n      \"yellow_action\": \"drop\"\n    }\n  },\n  \"COPP_TRAP\": {\n    \"lacp\": {\n      \"trap_ids\": \"lacp\",\n      \"trap_group\": \"LAB_CPU\",\n      \"always_enabled\": \"true\"\n    },\n    \"lldp\": {\n      \"trap_ids\": \"lldp\",\n      \"trap_group\": \"LAB_CPU\"\n    }\n  }\n}\n",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-copp.yang",
+    "assumption": "A single rate meter with an excess burst budget serves two link protocols. Check LACP timers. Verify SWSS activation and hardware queues before use."
+  },
+  {
+    "id": "sonic-copp-trap-bfd",
+    "feature": "copp-trap",
+    "native": "{\n  \"COPP_GROUP\": {\n    \"LAB_CPU\": {\n      \"meter_type\": \"packets\",\n      \"mode\": \"sr_tcm\",\n      \"trap_action\": \"trap\",\n      \"queue\": \"5\",\n      \"cir\": \"1000\",\n      \"cbs\": \"2000\",\n      \"red_action\": \"drop\",\n      \"trap_priority\": \"5\"\n    }\n  },\n  \"COPP_TRAP\": {\n    \"bfd\": {\n      \"trap_ids\": \"bfd,bfdv6\",\n      \"trap_group\": \"LAB_CPU\"\n    }\n  }\n}\n",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-copp.yang",
+    "assumption": "Keep ordinary BFD separate from micro BFD. No particular session capacity is assumed. Verify SWSS activation and hardware queues before use."
+  },
+  {
+    "id": "sonic-copp-trap-eapol",
+    "feature": "copp-trap",
+    "native": "{\n  \"COPP_GROUP\": {\n    \"LAB_CPU\": {\n      \"meter_type\": \"packets\",\n      \"mode\": \"sr_tcm\",\n      \"trap_action\": \"trap\",\n      \"queue\": \"4\",\n      \"cir\": \"600\",\n      \"cbs\": \"600\",\n      \"red_action\": \"drop\"\n    }\n  },\n  \"COPP_TRAP\": {\n    \"eapol\": {\n      \"trap_ids\": \"eapol\",\n      \"trap_group\": \"LAB_CPU\",\n      \"always_enabled\": \"false\"\n    }\n  }\n}\n",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-copp.yang",
+    "assumption": "Feature-dependent EAPOL exception. Confirm the authentication process and port roles. Verify SWSS activation and hardware queues before use."
+  },
+  {
+    "id": "sonic-copp-trap-sampling",
+    "feature": "copp-trap",
+    "native": "{\n  \"COPP_TRAP\": {\n    \"sample_packet\": {\n      \"trap_ids\": \"sample_packet\"\n    }\n  }\n}\n",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-copp.yang",
+    "assumption": "The trap entry omits its group. Compare this sample-packet form to the installed template before assuming a destination. Verify SWSS activation and hardware queues before use."
+  },
+  {
+    "id": "sonic-copp-trap-nat-miss",
+    "feature": "copp-trap",
+    "native": "{\n  \"COPP_GROUP\": {\n    \"LAB_CPU\": {\n      \"meter_type\": \"packets\",\n      \"mode\": \"sr_tcm\",\n      \"trap_action\": \"trap\",\n      \"queue\": \"4\",\n      \"cir\": \"600\",\n      \"cbs\": \"600\",\n      \"red_action\": \"drop\"\n    }\n  },\n  \"COPP_TRAP\": {\n    \"nat\": {\n      \"trap_ids\": \"src_nat_miss,dest_nat_miss\",\n      \"trap_group\": \"LAB_CPU\"\n    }\n  }\n}\n",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-copp.yang",
+    "assumption": "Trap source and destination misses without defining a NAT rule or enabling the NAT feature. Verify SWSS activation and hardware queues before use."
+  },
+  {
+    "id": "sonic-copp-trap-igp",
+    "feature": "copp-trap",
+    "native": "{\n  \"COPP_GROUP\": {\n    \"LAB_CPU\": {\n      \"meter_type\": \"bytes\",\n      \"mode\": \"sr_tcm\",\n      \"trap_action\": \"trap\",\n      \"queue\": \"4\",\n      \"cir\": \"64000\",\n      \"cbs\": \"128000\",\n      \"red_action\": \"drop\"\n    }\n  },\n  \"COPP_TRAP\": {\n    \"ospf\": {\n      \"trap_ids\": \"ospf,ospfv6\",\n      \"trap_group\": \"LAB_CPU\"\n    },\n    \"isis\": {\n      \"trap_ids\": \"isis\",\n      \"trap_group\": \"LAB_CPU\"\n    }\n  }\n}\n",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-copp.yang",
+    "assumption": "One byte meter covers OSPF and IS-IS traps. Routing daemons and protocol configurations remain independent. Verify SWSS activation and hardware queues before use."
+  },
+  {
+    "id": "sonic-copp-trap-host",
+    "feature": "copp-trap",
+    "native": "{\n  \"COPP_GROUP\": {\n    \"LAB_CPU\": {\n      \"meter_type\": \"packets\",\n      \"mode\": \"sr_tcm\",\n      \"trap_action\": \"trap\"\n    }\n  },\n  \"COPP_TRAP\": {\n    \"ip2me\": {\n      \"trap_ids\": \"ip2me\",\n      \"trap_group\": \"LAB_CPU\",\n      \"always_enabled\": \"true\"\n    }\n  }\n}\n",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-copp.yang",
+    "assumption": "Local destination packets without explicit rates or queue. Do not infer the CPU budget. Verify SWSS activation and hardware queues before use."
+  },
+  {
+    "id": "sonic-copp-trap-routing-split",
+    "feature": "copp-trap",
+    "native": "{\n  \"COPP_GROUP\": {\n    \"LAB_NEIGHBOR\": {\n      \"meter_type\": \"packets\",\n      \"mode\": \"sr_tcm\",\n      \"trap_action\": \"trap\",\n      \"queue\": \"4\",\n      \"cir\": \"600\",\n      \"cbs\": \"600\",\n      \"red_action\": \"drop\"\n    },\n    \"LAB_BGP\": {\n      \"meter_type\": \"packets\",\n      \"mode\": \"tr_tcm\",\n      \"trap_action\": \"trap\",\n      \"queue\": \"4\",\n      \"cir\": \"240\",\n      \"cbs\": \"300\",\n      \"red_action\": \"drop\",\n      \"pir\": \"480\",\n      \"pbs\": \"600\",\n      \"color\": \"blind\",\n      \"green_action\": \"forward\",\n      \"yellow_action\": \"forward\"\n    }\n  },\n  \"COPP_TRAP\": {\n    \"bgp\": {\n      \"trap_ids\": \"bgpv6,bgp\",\n      \"trap_group\": \"LAB_BGP\"\n    },\n    \"neighbor_miss\": {\n      \"trap_ids\": \"neighbor_miss\",\n      \"trap_group\": \"LAB_NEIGHBOR\",\n      \"always_enabled\": \"true\"\n    }\n  }\n}\n",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-copp.yang",
+    "assumption": "Separate always-on neighbor misses from feature-driven BGP. Preserve identifier order within each trap list. Verify SWSS activation and hardware queues before use."
   }
 ]

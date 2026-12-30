@@ -100,6 +100,11 @@ def check_references(
             ref("eos-ipsec-external-authentication-material", index, False)
     interfaces = device.get("interfaces", {}).get("interface", [])
     interface_names = {row["name"] for row in interfaces}
+    controls = device.get("sonic-non-bgp-ops", {})
+    groups = {row["name"] for row in controls.get("copp-group", [])}
+    for index, row in enumerate(controls.get("copp-trap", []), 1):
+        if "trap-group" in row:
+            ref("sonic-copp-trap-group", index, row["trap-group"] in groups)
     for index, row in enumerate(device.get("sonic-pfc-watchdog", {}).get("row", []), 1):
         if row["interface"] != "GLOBAL":
             ref("sonic-pfc-watchdog-port", index, row["interface"] in interface_names)

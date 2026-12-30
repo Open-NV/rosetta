@@ -936,6 +936,7 @@ KEYS = {
     "sequenced-prefix": ("sequence-number",),
     "unsequenced-prefix": ("ip-prefix", "masklength-range"),
     "copp-group": ("name",),
+    "copp-trap": ("name",),
     "warm-restart-module": ("module",),
     "srv6-locator": ("name",),
     "crm-threshold": ("resource",),

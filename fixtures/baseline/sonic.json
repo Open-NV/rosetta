@@ -3237,6 +3237,619 @@
       }
     }
   },
+  "sonic-copp-trap-address-resolution": {
+    "native_sha256": "e3c3bb1b62140d6233d3cbdb559315b2c8cf77e721c95dbb5c9fa8002e1893d5",
+    "statements": 2,
+    "syntax_sha256": "f3b94a65033f2a9ee419d69f7242864486084166c5300103f336c5baf2738b9c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "copp-group": [
+            {
+              "cbs": "600",
+              "cir": "600",
+              "meter-type": "packets",
+              "mode": "sr_tcm",
+              "name": "LAB_CPU",
+              "queue": 4,
+              "red-action": "drop",
+              "trap-action": "trap"
+            }
+          ],
+          "copp-trap": [
+            {
+              "always-enabled": true,
+              "name": "arp",
+              "trap-group": "LAB_CPU",
+              "trap-id": [
+                "arp_req",
+                "arp_resp",
+                "neigh_discovery"
+              ]
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-copp-trap-bfd": {
+    "native_sha256": "2b9c9dffdd780d89263371b89fd5b49e6a36a2a2a4c3d092c6b6f75af3e26985",
+    "statements": 2,
+    "syntax_sha256": "f8b916ef9af334ffb8f32bb38dcb396ddfea739ecba5d215efa1577f4e8f1044",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "copp-group": [
+            {
+              "cbs": "2000",
+              "cir": "1000",
+              "meter-type": "packets",
+              "mode": "sr_tcm",
+              "name": "LAB_CPU",
+              "queue": 5,
+              "red-action": "drop",
+              "trap-action": "trap",
+              "trap-priority": 5
+            }
+          ],
+          "copp-trap": [
+            {
+              "name": "bfd",
+              "trap-group": "LAB_CPU",
+              "trap-id": [
+                "bfd",
+                "bfdv6"
+              ]
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-copp-trap-bgp-dual": {
+    "native_sha256": "ee57689c5a716032ed26142e11a58b8ddbd54705cdd3958e5845b49b0089ad22",
+    "statements": 2,
+    "syntax_sha256": "02f3f0ccab474e8fe29b7b5dcc30760ebb716e82fce20f19b387ad109487c181",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "copp-group": [
+            {
+              "cbs": "600",
+              "cir": "600",
+              "meter-type": "packets",
+              "mode": "sr_tcm",
+              "name": "LAB_CPU",
+              "queue": 4,
+              "red-action": "drop",
+              "trap-action": "trap"
+            }
+          ],
+          "copp-trap": [
+            {
+              "name": "bgp",
+              "trap-group": "LAB_CPU",
+              "trap-id": [
+                "bgp",
+                "bgpv6"
+              ]
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-copp-trap-dhcp-dual": {
+    "native_sha256": "f03ca416b0eb47b42225998f288b80f73916017cc22a22ee905c2dea94bd72cc",
+    "statements": 2,
+    "syntax_sha256": "58fbabfb9160cf0c5235802a313708f4cb94c3cf9ffe463fdd4ac6aebd2b86dc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "copp-group": [
+            {
+              "cbs": "600",
+              "cir": "600",
+              "meter-type": "packets",
+              "mode": "sr_tcm",
+              "name": "LAB_CPU",
+              "queue": 4,
+              "red-action": "drop",
+              "trap-action": "trap"
+            }
+          ],
+          "copp-trap": [
+            {
+              "always-enabled": false,
+              "name": "dhcp",
+              "trap-group": "LAB_CPU",
+              "trap-id": [
+                "dhcp",
+                "dhcpv6"
+              ]
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-copp-trap-eapol": {
+    "native_sha256": "200663064140561c639de2f2f8af4d709a24cf403d9c0151ccbeed934854977f",
+    "statements": 2,
+    "syntax_sha256": "87d9b61c49b7838fe36ff81040e4afc862cc8fc0623b98f48b832e7c80e60e30",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "copp-group": [
+            {
+              "cbs": "600",
+              "cir": "600",
+              "meter-type": "packets",
+              "mode": "sr_tcm",
+              "name": "LAB_CPU",
+              "queue": 4,
+              "red-action": "drop",
+              "trap-action": "trap"
+            }
+          ],
+          "copp-trap": [
+            {
+              "always-enabled": false,
+              "name": "eapol",
+              "trap-group": "LAB_CPU",
+              "trap-id": [
+                "eapol"
+              ]
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-copp-trap-host": {
+    "native_sha256": "c8dc49f29e853e1187f4ba9e01b396a52541dec9922bcdf3b0a41adfa519eb56",
+    "statements": 2,
+    "syntax_sha256": "76de11dd712b95332202e9fb63ab40e1d08d501d0a71a796fb109098134186f3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "copp-group": [
+            {
+              "meter-type": "packets",
+              "mode": "sr_tcm",
+              "name": "LAB_CPU",
+              "trap-action": "trap"
+            }
+          ],
+          "copp-trap": [
+            {
+              "always-enabled": true,
+              "name": "ip2me",
+              "trap-group": "LAB_CPU",
+              "trap-id": [
+                "ip2me"
+              ]
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-copp-trap-igp": {
+    "native_sha256": "5a8f54c9c4074dbc0035ab48c8ede6c7ea007c149c772929343f58c25ad10078",
+    "statements": 3,
+    "syntax_sha256": "fa8403897d157fd96c9bba972c86b25e9b32862063e3f30ab8398da048142367",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "copp-group": [
+            {
+              "cbs": "128000",
+              "cir": "64000",
+              "meter-type": "bytes",
+              "mode": "sr_tcm",
+              "name": "LAB_CPU",
+              "queue": 4,
+              "red-action": "drop",
+              "trap-action": "trap"
+            }
+          ],
+          "copp-trap": [
+            {
+              "name": "ospf",
+              "trap-group": "LAB_CPU",
+              "trap-id": [
+                "ospf",
+                "ospfv6"
+              ]
+            },
+            {
+              "name": "isis",
+              "trap-group": "LAB_CPU",
+              "trap-id": [
+                "isis"
+              ]
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-copp-trap-lacp-lldp": {
+    "native_sha256": "b80e11feda471bcfd321c4e78dc5f2a6f08c919333df6e94cecef3646fda40a3",
+    "statements": 3,
+    "syntax_sha256": "2bd84180d72d1190a4afdb7950723ee0e7b1702cb3f6990dc40bae4de7014eb0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "copp-group": [
+            {
+              "cbs": "600",
+              "cir": "600",
+              "color": "aware",
+              "meter-type": "packets",
+              "mode": "sr_tcm",
+              "name": "LAB_CPU",
+              "pbs": "1200",
+              "queue": 4,
+              "red-action": "drop",
+              "trap-action": "trap",
+              "yellow-action": "drop"
+            }
+          ],
+          "copp-trap": [
+            {
+              "always-enabled": true,
+              "name": "lacp",
+              "trap-group": "LAB_CPU",
+              "trap-id": [
+                "lacp"
+              ]
+            },
+            {
+              "name": "lldp",
+              "trap-group": "LAB_CPU",
+              "trap-id": [
+                "lldp"
+              ]
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-copp-trap-mtu": {
+    "native_sha256": "d9110d72ad572d9d818e84ad07f02edace33fafe9f95f357abc5083219af98ec",
+    "statements": 2,
+    "syntax_sha256": "f5b31e907db558bea39377d4d2088d5c48902f8e244120706fc2e36ccd2e7d40",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "copp-group": [
+            {
+              "cbs": "600",
+              "cir": "600",
+              "meter-type": "packets",
+              "mode": "sr_tcm",
+              "name": "LAB_CPU",
+              "queue": 4,
+              "red-action": "drop",
+              "trap-action": "trap"
+            }
+          ],
+          "copp-trap": [
+            {
+              "always-enabled": true,
+              "name": "mtu",
+              "trap-group": "LAB_CPU",
+              "trap-id": [
+                "l3_mtu_error"
+              ]
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-copp-trap-multicast": {
+    "native_sha256": "8958120baeff80d90d832ca8d6c41dee78bd71d6b23b694188ed74a85cb3efca",
+    "statements": 3,
+    "syntax_sha256": "a28a33dd5fd34a4c23ac5b2eadf6ab4f04a911a8662476cb374da55dc5702e00",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "copp-group": [
+            {
+              "cbs": "300",
+              "cir": "240",
+              "color": "blind",
+              "green-action": "forward",
+              "meter-type": "packets",
+              "mode": "tr_tcm",
+              "name": "LAB_CPU",
+              "pbs": "600",
+              "pir": "480",
+              "queue": 4,
+              "red-action": "drop",
+              "trap-action": "trap",
+              "yellow-action": "forward"
+            }
+          ],
+          "copp-trap": [
+            {
+              "name": "igmp",
+              "trap-group": "LAB_CPU",
+              "trap-id": [
+                "igmp_query",
+                "igmp_leave",
+                "igmp_v1_report",
+                "igmp_v2_report",
+                "igmp_v3_report"
+              ]
+            },
+            {
+              "name": "mld",
+              "trap-group": "LAB_CPU",
+              "trap-id": [
+                "mld_v1_v2",
+                "mld_v1_report",
+                "mld_v1_done",
+                "mld_v2_report"
+              ]
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-copp-trap-nat-miss": {
+    "native_sha256": "3db839d880f7d3f2876fa1090792ddb681d7fa1475cf5cf7a9d9c2f00d7faa4a",
+    "statements": 2,
+    "syntax_sha256": "5c6c2ef2401b4c5af81ae15cfb03cead60f89913997ca3256e1989fb91a61f25",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "copp-group": [
+            {
+              "cbs": "600",
+              "cir": "600",
+              "meter-type": "packets",
+              "mode": "sr_tcm",
+              "name": "LAB_CPU",
+              "queue": 4,
+              "red-action": "drop",
+              "trap-action": "trap"
+            }
+          ],
+          "copp-trap": [
+            {
+              "name": "nat",
+              "trap-group": "LAB_CPU",
+              "trap-id": [
+                "src_nat_miss",
+                "dest_nat_miss"
+              ]
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-copp-trap-path-shared": {
+    "native_sha256": "ecc9e359ff9974cf40ec0e7aca9888d106f8bf5a8a50722b14fda057a7d48373",
+    "statements": 2,
+    "syntax_sha256": "644bbd91751a8cfb5cfb1416167db90e65d5722ec3f3ea333a0fdd3583e93682",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "copp-group": [
+            {
+              "cbs": "300",
+              "cir": "240",
+              "color": "blind",
+              "green-action": "forward",
+              "meter-type": "packets",
+              "mode": "tr_tcm",
+              "name": "LAB_CPU",
+              "pbs": "600",
+              "pir": "480",
+              "queue": 4,
+              "red-action": "drop",
+              "trap-action": "trap",
+              "yellow-action": "forward"
+            }
+          ],
+          "copp-trap": [
+            {
+              "always-enabled": true,
+              "name": "path_errors",
+              "trap-group": "LAB_CPU",
+              "trap-id": [
+                "l3_mtu_error",
+                "ttl_error"
+              ]
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-copp-trap-path-split": {
+    "native_sha256": "ec10aa3987bccf9242f777c6fd868916e14fed10f5c90d845eb91d4d379b1ae5",
+    "statements": 4,
+    "syntax_sha256": "10538ef4383bf7fc11915ec7008d2cfbc84737a0e1834c179a25fe9a31d37f5d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "copp-group": [
+            {
+              "cbs": "600",
+              "cir": "600",
+              "meter-type": "packets",
+              "mode": "sr_tcm",
+              "name": "LAB_SIZE",
+              "queue": 2,
+              "red-action": "drop",
+              "trap-action": "trap"
+            },
+            {
+              "cbs": "450",
+              "cir": "300",
+              "meter-type": "packets",
+              "mode": "sr_tcm",
+              "name": "LAB_TIME",
+              "queue": 3,
+              "red-action": "drop",
+              "trap-action": "trap"
+            }
+          ],
+          "copp-trap": [
+            {
+              "always-enabled": true,
+              "name": "ttl",
+              "trap-group": "LAB_TIME",
+              "trap-id": [
+                "ttl_error"
+              ]
+            },
+            {
+              "always-enabled": true,
+              "name": "mtu",
+              "trap-group": "LAB_SIZE",
+              "trap-id": [
+                "l3_mtu_error"
+              ]
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-copp-trap-routing-split": {
+    "native_sha256": "7e2de62b2d080efc29ff208646967e01f60829b5dd0553b9b885bb67928ae0b0",
+    "statements": 4,
+    "syntax_sha256": "9593911413aa9b8a59f4dee6c36c9019e42961f0bd1ab324dd8882bab1f97943",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "copp-group": [
+            {
+              "cbs": "600",
+              "cir": "600",
+              "meter-type": "packets",
+              "mode": "sr_tcm",
+              "name": "LAB_NEIGHBOR",
+              "queue": 4,
+              "red-action": "drop",
+              "trap-action": "trap"
+            },
+            {
+              "cbs": "300",
+              "cir": "240",
+              "color": "blind",
+              "green-action": "forward",
+              "meter-type": "packets",
+              "mode": "tr_tcm",
+              "name": "LAB_BGP",
+              "pbs": "600",
+              "pir": "480",
+              "queue": 4,
+              "red-action": "drop",
+              "trap-action": "trap",
+              "yellow-action": "forward"
+            }
+          ],
+          "copp-trap": [
+            {
+              "name": "bgp",
+              "trap-group": "LAB_BGP",
+              "trap-id": [
+                "bgpv6",
+                "bgp"
+              ]
+            },
+            {
+              "always-enabled": true,
+              "name": "neighbor_miss",
+              "trap-group": "LAB_NEIGHBOR",
+              "trap-id": [
+                "neighbor_miss"
+              ]
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-copp-trap-sampling": {
+    "native_sha256": "bde9061aa380620771aa2a9fc816d830963c2d1524eb2d2518b58a77ae88a901",
+    "statements": 1,
+    "syntax_sha256": "cd8955d0070f4ac06176d89eb542244ce92d93e582c9871a880f85e11c2d042a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "copp-trap": [
+            {
+              "name": "sample_packet",
+              "trap-id": [
+                "sample_packet"
+              ]
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-copp-trap-ttl": {
+    "native_sha256": "abdb6cf3fee3c144cfc58a02cb3dd9bfc07e430b541bc25cd9a0bfde6a77addd",
+    "statements": 2,
+    "syntax_sha256": "bb2574bdec7f14607e9687cedec1b9317b2246c886b83f3bd92feb2e8aca3e65",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "copp-group": [
+            {
+              "cbs": "600",
+              "cir": "600",
+              "meter-type": "packets",
+              "mode": "sr_tcm",
+              "name": "LAB_CPU",
+              "queue": 3,
+              "red-action": "drop",
+              "trap-action": "trap",
+              "trap-priority": 1
+            }
+          ],
+          "copp-trap": [
+            {
+              "always-enabled": true,
+              "name": "ttl",
+              "trap-group": "LAB_CPU",
+              "trap-id": [
+                "ttl_error"
+              ]
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
   "sonic-crm-acl-entry-tcam-thresholds": {
     "native_sha256": "f04228ce349bc667add7fcdc661278c5fa50ad3e8703ceec0848f2ab45b3578e",
     "statements": 1,

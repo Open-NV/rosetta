@@ -4038,3 +4038,19 @@ iosxr-c8k-ra-only-unicast|Neighbor discovery
 iosxr-c8k-ra-silent|Neighbor discovery
 iosxr-c8k-ra-interval|Neighbor discovery
 iosxr-c8k-ra-two-ports|Neighbor discovery
+sonic-copp-trap-mtu|ICMP and path discovery
+sonic-copp-trap-ttl|ICMP and path discovery
+sonic-copp-trap-path-shared|ICMP and path discovery
+sonic-copp-trap-path-split|ICMP and path discovery
+sonic-copp-trap-bgp-dual|Control-plane policing
+sonic-copp-trap-dhcp-dual|Control-plane policing
+sonic-copp-trap-address-resolution|Control-plane policing
+sonic-copp-trap-multicast|Control-plane policing
+sonic-copp-trap-lacp-lldp|Control-plane policing
+sonic-copp-trap-bfd|Control-plane policing
+sonic-copp-trap-eapol|Control-plane policing
+sonic-copp-trap-sampling|Control-plane policing
+sonic-copp-trap-nat-miss|Control-plane policing
+sonic-copp-trap-igp|Control-plane policing
+sonic-copp-trap-host|Control-plane policing
+sonic-copp-trap-routing-split|Control-plane policing

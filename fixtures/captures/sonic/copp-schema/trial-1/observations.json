@@ -1,0 +1,28 @@
+{
+  "model_sha256": "f25eee5f88bf18068309cffcf74597dba21d72d626527b7d254813f4c77a9781",
+  "results": {
+    "control-bad-activation": "rejected-during-load",
+    "control-color": "rejected-during-load",
+    "control-missing-id": "rejected-during-load",
+    "control-orphan": "rejected-during-load",
+    "control-peak-burst": "rejected-during-load",
+    "control-peak-rate": "rejected-during-load",
+    "control-unknown-id": "accepted",
+    "sonic-copp-trap-address-resolution": "accepted",
+    "sonic-copp-trap-bfd": "accepted",
+    "sonic-copp-trap-bgp-dual": "accepted",
+    "sonic-copp-trap-dhcp-dual": "accepted",
+    "sonic-copp-trap-eapol": "accepted",
+    "sonic-copp-trap-host": "rejected-during-load",
+    "sonic-copp-trap-igp": "accepted",
+    "sonic-copp-trap-lacp-lldp": "accepted",
+    "sonic-copp-trap-mtu": "accepted",
+    "sonic-copp-trap-multicast": "accepted",
+    "sonic-copp-trap-nat-miss": "accepted",
+    "sonic-copp-trap-path-shared": "accepted",
+    "sonic-copp-trap-path-split": "accepted",
+    "sonic-copp-trap-routing-split": "accepted",
+    "sonic-copp-trap-sampling": "accepted",
+    "sonic-copp-trap-ttl": "accepted"
+  }
+}

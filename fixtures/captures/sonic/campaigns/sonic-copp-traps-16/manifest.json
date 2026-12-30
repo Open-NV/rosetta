@@ -1,0 +1,92 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-copp-traps-16",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 16,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "sonic-copp-trap-mtu",
+      "status": "passed",
+      "input_sha256": "d9110d72ad572d9d818e84ad07f02edace33fafe9f95f357abc5083219af98ec"
+    },
+    {
+      "case_id": "sonic-copp-trap-ttl",
+      "status": "passed",
+      "input_sha256": "abdb6cf3fee3c144cfc58a02cb3dd9bfc07e430b541bc25cd9a0bfde6a77addd"
+    },
+    {
+      "case_id": "sonic-copp-trap-path-shared",
+      "status": "passed",
+      "input_sha256": "ecc9e359ff9974cf40ec0e7aca9888d106f8bf5a8a50722b14fda057a7d48373"
+    },
+    {
+      "case_id": "sonic-copp-trap-path-split",
+      "status": "passed",
+      "input_sha256": "ec10aa3987bccf9242f777c6fd868916e14fed10f5c90d845eb91d4d379b1ae5"
+    },
+    {
+      "case_id": "sonic-copp-trap-bgp-dual",
+      "status": "passed",
+      "input_sha256": "ee57689c5a716032ed26142e11a58b8ddbd54705cdd3958e5845b49b0089ad22"
+    },
+    {
+      "case_id": "sonic-copp-trap-dhcp-dual",
+      "status": "passed",
+      "input_sha256": "f03ca416b0eb47b42225998f288b80f73916017cc22a22ee905c2dea94bd72cc"
+    },
+    {
+      "case_id": "sonic-copp-trap-address-resolution",
+      "status": "passed",
+      "input_sha256": "e3c3bb1b62140d6233d3cbdb559315b2c8cf77e721c95dbb5c9fa8002e1893d5"
+    },
+    {
+      "case_id": "sonic-copp-trap-multicast",
+      "status": "passed",
+      "input_sha256": "8958120baeff80d90d832ca8d6c41dee78bd71d6b23b694188ed74a85cb3efca"
+    },
+    {
+      "case_id": "sonic-copp-trap-lacp-lldp",
+      "status": "passed",
+      "input_sha256": "b80e11feda471bcfd321c4e78dc5f2a6f08c919333df6e94cecef3646fda40a3"
+    },
+    {
+      "case_id": "sonic-copp-trap-bfd",
+      "status": "passed",
+      "input_sha256": "2b9c9dffdd780d89263371b89fd5b49e6a36a2a2a4c3d092c6b6f75af3e26985"
+    },
+    {
+      "case_id": "sonic-copp-trap-eapol",
+      "status": "passed",
+      "input_sha256": "200663064140561c639de2f2f8af4d709a24cf403d9c0151ccbeed934854977f"
+    },
+    {
+      "case_id": "sonic-copp-trap-sampling",
+      "status": "passed",
+      "input_sha256": "bde9061aa380620771aa2a9fc816d830963c2d1524eb2d2518b58a77ae88a901"
+    },
+    {
+      "case_id": "sonic-copp-trap-nat-miss",
+      "status": "passed",
+      "input_sha256": "3db839d880f7d3f2876fa1090792ddb681d7fa1475cf5cf7a9d9c2f00d7faa4a"
+    },
+    {
+      "case_id": "sonic-copp-trap-igp",
+      "status": "passed",
+      "input_sha256": "5a8f54c9c4074dbc0035ab48c8ede6c7ea007c149c772929343f58c25ad10078"
+    },
+    {
+      "case_id": "sonic-copp-trap-host",
+      "status": "passed",
+      "input_sha256": "c8dc49f29e853e1187f4ba9e01b396a52541dec9922bcdf3b0a41adfa519eb56"
+    },
+    {
+      "case_id": "sonic-copp-trap-routing-split",
+      "status": "passed",
+      "input_sha256": "7e2de62b2d080efc29ff208646967e01f60829b5dd0553b9b885bb67928ae0b0"
+    }
+  ]
+}

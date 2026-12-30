@@ -158,7 +158,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | NAT64 and NPTv6 | P | P | C | ? | P | ? | ? | V | Stateful/stateless translation, prefix, DNS64 and route interactions |
 | Carrier-grade NAT | ? | H | ? | ? | H | ? | ? | P | Paired-address pooling, port blocks, deterministic mappings, HA, session logging and scale |
 | Reverse path validation | V | V | C | P | V | P | ? | V | Strict/loose, default exception, VRF and asymmetric path tests |
-| ICMP and path discovery | V | V | C | V | V | V | V | V | Redirects, unreachables, rate limits, fragmentation and PMTUD |
+| ICMP and path discovery | V | V | C | V | V | V | V | V | Redirects, unreachables, rate limits, fragmentation and PMTUD. SONiC CONFIG_DB examples cover MTU and TTL exception rates only. |
 
 ## Routing
 

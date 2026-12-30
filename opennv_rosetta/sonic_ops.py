@@ -6,7 +6,19 @@ import re
 from .model import ConfigError
 
 PROFILES = {"sonic"}
-TABLES = {"COPP_GROUP", "CRM", "WARM_RESTART", "ZTP", "SRV6_MY_LOCATORS"}
+TABLES = {"COPP_TRAP", "COPP_GROUP", "CRM", "WARM_RESTART", "ZTP", "SRV6_MY_LOCATORS"}
+# SWSS host interface trap names. Hardware and feature availability vary.
+TRAP_IDS = frozenset(
+    """
+stp lacp eapol lldp pvrst igmp_query igmp_leave igmp_v1_report igmp_v2_report
+igmp_v3_report sample_packet arp_req arp_resp dhcp ospf pim vrrp bgp dhcpv6
+ospfv6 isis vrrpv6 bgpv6 neigh_discovery mld_v1_v2 mld_v1_report mld_v1_done
+mld_v2_report ip2me ssh snmp l3_mtu_error ttl_error udld bfd bfdv6
+src_nat_miss dest_nat_miss ldp bfd_micro bfdv6_micro neighbor_miss
+""".split()
+)
+POLICER_ACTIONS = ("drop", "forward", "copy", "copy_cancel", "trap", "log", "deny", "transit")
+POLICER_FIELDS = ("color", "green_action", "yellow_action", "red_action")
 # Native field, model leaf and inclusive upper bound for each timer.
 WARM_TIMERS = {
     "bgp": ("bgp_timer", "timer", 3600),
@@ -89,9 +101,57 @@ def _empty(data, names):
     return all(not data.get(name) for name in names)
 
 
+def _trap_rows(traps):
+    if not isinstance(traps, dict) or not traps:
+        _fail()
+    for name, fields in traps.items():
+        if (
+            not isinstance(fields, dict)
+            or set(fields) - {"trap_ids", "trap_group", "always_enabled"}
+            or not isinstance(fields.get("trap_ids"), str)
+        ):
+            _fail()
+        row = {"name": name, "trap-id": fields["trap_ids"].split(",")}
+        if "trap_group" in fields:
+            row["trap-group"] = fields["trap_group"]
+        if "always_enabled" in fields:
+            row["always-enabled"] = _bool(fields["always_enabled"])
+        yield row
+
+
+def _check_traps(rows):
+    if not isinstance(rows, list) or not rows:
+        _fail()
+    names, assigned = set(), set()
+    for row in rows:
+        if (
+            not isinstance(row, dict)
+            or set(row) - {"name", "trap-id", "trap-group", "always-enabled"}
+            or not {"name", "trap-id"} <= set(row)
+            or not isinstance(row["trap-id"], list)
+            or not row["trap-id"]
+            or type(row.get("always-enabled", False)) is not bool
+        ):
+            _fail()
+        for key in ("name", "trap-group"):
+            if key in row and (
+                not isinstance(row[key], str) or not re.fullmatch(r"[A-Za-z0-9_.:-]+", row[key])
+            ):
+                _fail()
+        if row["name"] in names:
+            _fail()
+        names.add(row["name"])
+        for trap in row["trap-id"]:
+            if not isinstance(trap, str) or trap not in TRAP_IDS or trap in assigned:
+                _fail()
+            assigned.add(trap)
+
+
 def parse(tables):
     data = {"profile": "sonic"}
 
+    if "COPP_TRAP" in tables:
+        data["copp-trap"] = list(_trap_rows(tables["COPP_TRAP"]))
     copp = tables.get("COPP_GROUP", {})
     if copp:
         data["copp-group"] = []
@@ -102,7 +162,9 @@ def parse(tables):
                 "meter_type",
                 "mode",
                 "queue",
-                "red_action",
+                "pir",
+                "pbs",
+                *POLICER_FIELDS,
                 "trap_action",
                 "trap_priority",
             }
@@ -122,20 +184,15 @@ def parse(tables):
                 "mode": fields["mode"],
                 "trap-action": fields["trap_action"],
             }
-            for native, model, maximum in (
-                ("queue", "queue", 4294967295),
-                ("trap_priority", "trap-priority", 4294967295),
-                ("cir", "cir", 18446744073709551615),
-                ("cbs", "cbs", 18446744073709551615),
-            ):
-                if native in fields:
-                    row[model] = (
-                        _u64(fields[native])
-                        if native in {"cir", "cbs"}
-                        else _decode_uint(fields[native], maximum)
-                    )
-            if "red_action" in fields:
-                row["red-action"] = fields["red_action"]
+            for key in ("queue", "trap_priority"):
+                if key in fields:
+                    row[key.replace("_", "-")] = _decode_uint(fields[key], 4294967295)
+            for key in ("cir", "cbs", "pir", "pbs"):
+                if key in fields:
+                    row[key] = _u64(fields[key])
+            for key in POLICER_FIELDS:
+                if key in fields:
+                    row[key.replace("_", "-")] = fields[key]
             if "cbs" in row and (
                 "cir" not in row or int(row["cir"]) == 0 or int(row["cbs"]) < int(row["cir"])
             ):
@@ -274,6 +331,7 @@ def validate(data):
         - {
             "profile",
             "copp-group",
+            "copp-trap",
             "crm-polling-interval",
             "crm-route",
             "crm-threshold",
@@ -284,8 +342,10 @@ def validate(data):
         or len(data) == 1
     ):
         _fail()
+    if "copp-trap" in data:
+        _check_traps(data["copp-trap"])
     copp = data.get("copp-group", [])
-    if not isinstance(copp, list):
+    if not isinstance(copp, list) or ("copp-group" in data and not copp):
         _fail()
     names = set()
     for row in copp:
@@ -299,6 +359,11 @@ def validate(data):
                 "queue",
                 "trap-priority",
                 "trap-action",
+                "pir",
+                "pbs",
+                "color",
+                "green-action",
+                "yellow-action",
                 "red-action",
                 "cir",
                 "cbs",
@@ -310,28 +375,38 @@ def validate(data):
         if not isinstance(row["name"], str) or not row["name"] or row["name"] in names:
             _fail()
         names.add(row["name"])
-        if row["meter-type"] not in {"packets", "bytes"} or row["mode"] not in {
+        if row["meter-type"] not in ("packets", "bytes") or row["mode"] not in (
             "sr_tcm",
             "tr_tcm",
             "storm",
-        }:
+        ):
             _fail()
-        if row["trap-action"] not in {"drop", "trap"} or row.get("red-action", "forward") not in {
-            "drop",
-            "trap",
-            "forward",
-        }:
+        if (
+            any(
+                row[k] not in POLICER_ACTIONS
+                for k in ("trap-action", "green-action", "yellow-action", "red-action")
+                if k in row
+            )
+            or row.get("color", "blind") not in ("aware", "blind")
+            or (row["mode"] == "storm" and ("yellow-action" in row or "pbs" in row))
+        ):
             _fail()
         for key, maximum in (("queue", 4294967295), ("trap-priority", 4294967295)):
             if key in row and (type(row[key]) is not int or not 0 <= row[key] <= maximum):
                 _fail()
-        for key in ("cir", "cbs"):
+        for key in ("cir", "cbs", "pir", "pbs"):
             if key in row and (
                 not isinstance(row[key], str)
                 or not re.fullmatch(r"0|[1-9][0-9]{0,19}", row[key])
                 or int(row[key]) > 18446744073709551615
             ):
                 _fail()
+        if "pir" in row and (
+            row["mode"] != "tr_tcm" or not 0 < int(row.get("cir", 0)) <= int(row["pir"])
+        ):
+            _fail()
+        if "pbs" in row and int(row["pbs"]) < int(row.get("cbs", 0)):
+            _fail()
         mismatch = "legacy-cbs-cir-schema-mismatch" in row
         if mismatch and (
             row["legacy-cbs-cir-schema-mismatch"] is not True
@@ -514,17 +589,22 @@ def config_db(data):
                 "mode": row["mode"],
                 "trap_action": row["trap-action"],
             }
-            for model, native in (
-                ("queue", "queue"),
-                ("trap-priority", "trap_priority"),
-                ("cir", "cir"),
-                ("cbs", "cbs"),
-                ("red-action", "red_action"),
-            ):
+            for native in ("queue", "trap_priority", "cir", "cbs", "pir", "pbs", *POLICER_FIELDS):
+                model = native.replace("_", "-")
                 if model in row:
                     fields[native] = str(row[model])
             rows[row["name"]] = fields
         out["COPP_GROUP"] = rows
+    if "copp-trap" in data:
+        traps = {}
+        for row in data["copp-trap"]:
+            fields = {"trap_ids": ",".join(row["trap-id"])}
+            if "trap-group" in row:
+                fields["trap_group"] = row["trap-group"]
+            if "always-enabled" in row:
+                fields["always_enabled"] = _encode_bool(row["always-enabled"])
+            traps[row["name"]] = fields
+        out["COPP_TRAP"] = traps
     if (crm := data.get("crm-route")) is not None:
         fields = {}
         for model, native in (
@@ -591,8 +671,14 @@ def config_db(data):
 
 def issues(data):
     result = set()
+    if data.get("copp-trap"):
+        result.add("sonic-copp-trap-activation-and-forwarding-review-required")
+        if any("trap-group" not in row for row in data["copp-trap"]):
+            result.add("sonic-copp-trap-group-unspecified")
     if data.get("copp-group"):
         result.add("sonic-copp-policer-hardware-and-trap-mapping-review-required")
+        if any("cir" not in row or "cbs" not in row for row in data["copp-group"]):
+            result.add("sonic-copp-incomplete-rate-and-burst-vs-schema-review-required")
         if any(row.get("legacy-cbs-cir-schema-mismatch") for row in data["copp-group"]):
             result.add("sonic-copp-cbs-cir-pinned-yang-mismatch")
     if data.keys() & {"crm-route", "crm-threshold", "crm-polling-interval"}:
