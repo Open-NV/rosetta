@@ -99,8 +99,9 @@ def signature():
     return hashlib.sha256(json.dumps(STEPS, separators=(",", ":")).encode("ascii")).hexdigest()
 
 
-def project(text):
+def project(text, paths=PATHS):
     """Accept only complete, properly nested, allowlisted running configuration lines."""
+    roots = {p[0] for p in paths}
     seen, chain = [], []
     banner = end = False
     unrecognized = 0
@@ -125,10 +126,10 @@ def project(text):
             if depth and not chain:
                 continue
             chain.append((depth, line))
-            if chain[0][1] not in {API, INTF, FILES}:
+            if chain[0][1] not in roots:
                 continue
             path = tuple(c[1] for c in chain)
-            if path not in PATHS or depth != 3 * (len(path) - 1):
+            if path not in paths or depth != 3 * (len(path) - 1):
                 unrecognized += 1
                 continue
             if path in seen:
@@ -139,12 +140,12 @@ def project(text):
     return {"paths": [list(p) for p in seen], "other": unrecognized}
 
 
-def checked_lines(read):
+def checked_lines(read, paths=PATHS):
     lines, stack = [], []
     seen = set()
     for raw in read["paths"]:
         path = tuple(raw)
-        if path not in PATHS or path in seen or tuple(stack[: len(path) - 1]) != path[:-1]:
+        if path not in paths or path in seen or tuple(stack[: len(path) - 1]) != path[:-1]:
             raise ValueError("missing scope, unknown or duplicate selection")
         seen.add(path)
         stack = list(path)
@@ -203,26 +204,30 @@ def help_keywords(cli, section):
         prompt = enter(cli, section, cli.hostname + "(config)#")
         if not prompt:
             return {"mode": "diagnostic"}
-        result = {}
-        for prefix in HELP[section]:
-            fd = cli.pty.master
-            os.write(fd, (prefix + " ?").encode("ascii"))
-            buf = bytearray()
-            until = time.monotonic() + 5
-            while time.monotonic() < until and len(buf) < 65536:
-                if not select.select([fd], [], [], 0.6 if buf else 2)[0]:
-                    break
-                buf.extend(os.read(fd, 8192))
-            os.write(fd, b"\x15\n")
-            if cli.pty.wait_prompt(10)[0] != prompt:
-                raise CampaignError("scope changed while checking options")
-            lines = buf.decode("ascii", "replace").replace("\r", "").splitlines()
-            result[prefix] = sorted(
-                {s.split()[0] for s in lines if s[:1].isspace() and s.split()} & WORDS
-            )
-        return result
+        return keywords(cli, prompt, HELP[section], WORDS)
     finally:
         cli.command("end", "exec", retries=0)
+
+
+def keywords(cli, prompt, prefixes, words):
+    result = {}
+    for prefix in prefixes:
+        fd = cli.pty.master
+        os.write(fd, (prefix + " ?" if prefix else "?").encode("ascii"))
+        buf = bytearray()
+        until = time.monotonic() + 5
+        while time.monotonic() < until and len(buf) < 65536:
+            if not select.select([fd], [], [], 0.6 if buf else 2)[0]:
+                break
+            buf.extend(os.read(fd, 8192))
+        os.write(fd, b"\x15\n")
+        if cli.pty.wait_prompt(10)[0] != prompt:
+            raise CampaignError("scope changed while checking options")
+        lines = buf.decode("ascii", "replace").replace("\r", "").splitlines()
+        result[prefix] = sorted(
+            {s.split()[0] for s in lines if s[:1].isspace() and s.split()} & words
+        )
+    return result
 
 
 def account(cli, secret=None):
