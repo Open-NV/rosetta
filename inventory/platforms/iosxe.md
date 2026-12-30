@@ -239,11 +239,11 @@ Example links open the first case in each group. Vector includes independent exp
 | MAC ACLs | P | — | [Path](../schema/search.md#match-iosxe-mac-acls) | [Vector 2](../../fixtures/typed/iosxe.json#L4260) · [Strict 1](../../fixtures/research/iosxe.json#L605) | EtherType, VLAN, masks, port/VLAN ACLs, statistics and hardware resources |
 | ACL bindings | P | — | [Path](../schema/search.md#match-iosxe-acl-bindings) | [Vector 4](../../fixtures/typed/iosxe.json#L148) · [Strict 1](../../fixtures/research/iosxe.json#L927) | Routed, bridged, management, control plane, ingress/egress and detach order |
 | Control-plane policing | P | — | [Path](../schema/search.md#match-iosxe-control-plane-policing) | [Strict 1](../../fixtures/research/iosxe.json#L612) | Class maps, system policies, ACL match, exception rates and punt paths |
-| Firewall | V | — | [Path](../schema/search.md#match-iosxe-firewall) | [Strict 6](../../fixtures/research/iosxe.json#L423) · [Inspect 1](../../fixtures/research/iosxe.json#L430) | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |
+| Firewall | V | [local-rejection 1384](#source-1384) | [Path](../schema/search.md#match-iosxe-firewall) | [Strict 14](../../fixtures/research/iosxe.json#L423) · [Inspect 1](../../fixtures/research/iosxe.json#L430) | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |
 | Threat and content policy | P | — | — | [Vector 8](../../fixtures/typed/iosxe.json#L4809) · [Strict 1](../../fixtures/research/iosxe.json#L1270) | IDS/IPS, URL filtering, app classification, update feeds and inspection |
 | MACsec policy | P | — | [Path](../schema/search.md#match-iosxe-macsec-policy) | [Vector 11](../../fixtures/typed/iosxe.json#L397) · [Strict 2](../../fixtures/research/iosxe.json#L199) · [Inspect 1](../../fixtures/research/iosxe.json#L66) | MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay |
 | MACsec forwarding | H | — | — | [Plan 4](../../fixtures/hardware/iosxe.json#L57) | Endpoint key rollover, peer fallback, encrypted packet counters, replay drops, line rate and separate tagged frame transit |
-| IPsec and IKE | V | [local-rejection 638](#source-638) | [Path](../schema/search.md#match-iosxe-ipsec-and-ike) | [Strict 2](../../fixtures/research/iosxe.json#L437) | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD, rekey and OSPFv3 transport protection where applicable |
+| IPsec and IKE | V | [local-rejection 638](#source-638) · [local-rejection 1385](#source-1385) | [Path](../schema/search.md#match-iosxe-ipsec-and-ike) | [Strict 10](../../fixtures/research/iosxe.json#L437) | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD, rekey and OSPFv3 transport protection where applicable |
 | Remote access | P | [local-rejection 883](#source-883) | — | [Vector 4](../../fixtures/typed/iosxe.json#L4937) · [Strict 1](../../fixtures/research/iosxe.json#L1396) · [Inspect 1](../../fixtures/research/iosxe.json#L1599) | IKEv2, TLS VPNs, user pools, split routing, accounting and policy |
 | WireGuard | - | — | — | — | Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive |
 | OpenVPN and SSTP | - | — | — | — | Client/server, pool, PKI references, transport and tunnel options |
@@ -1624,3 +1624,15 @@ BGP address-family link-state link-state, OSPF distribute link-state instance-id
 **local-mismatch** · [Catalyst 8000V 17.18.05 transport trial 1](../../fixtures/captures/iosxe/c8000v-transport/trial-1/provenance.json)
 
 The process and NET appeared twice. The first read omitted is-type level-1 and metric-style wide. Both appeared on the second read only, so neither was credited.
+
+### Source 1384
+
+**local-rejection** · [Catalyst 8000V 17.18.05 security trial 1](../../fixtures/captures/iosxe/c8000v-security/trial-1/provenance.json)
+
+The CLI rejected both security zones, all three inspection class definitions and the inspection policy. Dependent zone pair and Ethernet assignments were skipped. No traffic was tested.
+
+### Source 1385
+
+**local-rejection** · [Catalyst 8000V 17.18.05 security trial 1](../../fixtures/captures/iosxe/c8000v-security/trial-1/provenance.json)
+
+All five section headers for the IKEv2 proposal, policy and profile, the IPsec transform and the IPsec profile returned invalid input. The filtered version check did not identify the active packages. No authentication or tunnel test.

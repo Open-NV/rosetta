@@ -66,6 +66,19 @@ input command and one optional readback spelling. Only the fourth field is
 sent as a setting. The [replay](replay_routing.py) checks the plan digest and
 observation order and withholds credit for incomplete or unstable results.
 
+## Firewall and VPN settings
+
+Use a licensed disk in an isolated lab. Start from the repository root with no other network OS active.
+
+```sh
+export ROSETTA_CACHE_DIR="$(mktemp -d)"
+bash lab/c8000v/run.sh build
+bash lab/c8000v/run.sh security
+python3 -m lab.c8000v.security_report "$ROSETTA_CACHE_DIR/captures/c8000v-security.psv"
+```
+
+The [experiment](../../docs/iosxe-security.md) combines firewall and VPN checks on one router. The [plan](security.psv) adds a sixth column for settings that must have succeeded before a command can be submitted. A blank column means no extra dependency. The parent still has to succeed. The [replay](security_report.py) rejects inconsistent skips and unrecognized package labels. Package columns in the first capture row are perpetual current, perpetual next, subscription current and subscription next. The remaining rows have the [routing experiment](#routing-over-ethernet) format.
+
 ## Routing over Ethernet
 
 The [routing experiment](../../docs/iosxe-transport.md) uses [a fixed plan](transport.psv). Start with the licensed image, no active network OS and a fresh external cache. Run from the repository root.

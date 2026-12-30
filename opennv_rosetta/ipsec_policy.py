@@ -137,10 +137,42 @@ def _ike_policy(profile, row):
         _check(ip(row["match-local-address"]) == row["match-local-address"])
 
 
+def _dns_name(value):
+    _check(isinstance(value, str) and 1 <= len(value) <= 253)
+    _check(
+        all(
+            re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?", label)
+            for label in value.split(".")
+        )
+    )
+    return value
+
+
+def _dpd(profile, row):
+    _check(
+        profile == "iosxe" and isinstance(row, dict) and set(row) == {"interval", "retry", "mode"}
+    )
+    _bound(row["interval"], 10, 3600)
+    _bound(row["retry"], 2, 60)
+    _check(row["mode"] in ("periodic", "on-demand"))
+
+
+def _read_dpd(words):
+    _check(len(words) == 3)
+    return {"interval": _number(words[0]), "retry": _number(words[1]), "mode": words[2]}
+
+
+def _write_dpd(row):
+    return f"dpd {row['interval']} {row['retry']} {row['mode']}"
+
+
 def _identity(profile, row):
     kind = row.get("kind")
-    _check(kind in {"ipv4", "any", "certificate"})
-    if kind == "any":
+    _check(kind in {"ipv4", "any", "certificate", "fqdn", "fqdn-domain"})
+    if kind in {"fqdn", "fqdn-domain"}:
+        _check(profile == "iosxe" and set(row) == {"kind", "fqdn"})
+        _dns_name(row["fqdn"])
+    elif kind == "any":
         _check(set(row) == {"kind"})
     elif kind == "certificate":
         _check(profile in AUTONOMOUS and set(row) == {"kind", "name"})
@@ -161,6 +193,8 @@ def _ike_profile(profile, row):
         {
             "name",
             "remote-identity",
+            "local-identity",
+            "dpd",
             "authentication-local",
             "authentication-remote",
             "keyring-local",
@@ -171,6 +205,17 @@ def _ike_profile(profile, row):
     )
     if "remote-identity" in row:
         _identity(profile, row["remote-identity"])
+    if "local-identity" in row:
+        local = row["local-identity"]
+        _check(profile == "iosxe" and isinstance(local, dict) and len(local) == 1)
+        if "fqdn" in local:
+            _dns_name(local["fqdn"])
+        elif "address" in local:
+            _check(ip(local["address"]) == local["address"])
+        else:
+            _check(local.get("dn") is True)
+    if "dpd" in row:
+        _dpd(profile, row["dpd"])
     for key in ("authentication-local", "authentication-remote"):
         _optional(row, key, AUTH)
     if "keyring-local" in row:
@@ -264,7 +309,9 @@ def validate(data):
     _check(isinstance(data, dict) and data.get("profile") in PROFILES and len(data) > 1)
     profile = data["profile"]
     permitted = EOS_LISTS | {"key-length-aligned"} if profile == "eos" else CISCO_LISTS
-    _check(data.keys() <= permitted | {"profile"})
+    if "dpd" in data:
+        _dpd(profile, data["dpd"])
+    _check(data.keys() <= permitted | {"profile", "dpd"})
     if "key-length-aligned" in data:
         _check(data["key-length-aligned"] is True)
     for key in data.keys() & (CISCO_LISTS | EOS_LISTS):
@@ -345,6 +392,9 @@ class Projection:
         if self.profile == "eos":
             return self._eos(stmt)
         if not stmt.parents:
+            if self.profile == "iosxe" and stmt.command.startswith("crypto ikev2 dpd "):
+                _put(self.config, "dpd", _read_dpd(stmt.command.split()[3:]))
+                return True
             return self._header(stmt.command, HEADERS)
         found = self._lookup(stmt.parents[0], HEADERS)
         if found is None:
@@ -394,6 +444,18 @@ class Projection:
                 _put(row, "lifetime", _number(value))
             case ["match", "fvrf", name]:
                 _put(row, "match-fvrf", _name(name))
+            case ["dpd", *timers] if self.profile == "iosxe":
+                _put(row, "dpd", _read_dpd(timers))
+            case ["identity", "local", "address", value] if self.profile == "iosxe":
+                _put(row, "local-identity", {"address": ip(value)})
+            case ["identity", "local", "fqdn", value] if self.profile == "iosxe":
+                _put(row, "local-identity", {"fqdn": _dns_name(value)})
+            case ["identity", "local", "dn"] if self.profile == "iosxe":
+                _put(row, "local-identity", {"dn": True})
+            case ["match", "identity", "remote", "fqdn", *parts] if self.profile == "iosxe":
+                _check(len(parts) == 1 or (len(parts) == 2 and parts[0] == "domain"))
+                kind = "fqdn" if len(parts) == 1 else "fqdn-domain"
+                _put(row, "remote-identity", {"kind": kind, "fqdn": _dns_name(parts[-1])})
             case ["match", "identity", "remote", "any"]:
                 _put(row, "remote-identity", {"kind": "any"})
             case ["match", "identity", "remote", "address", value, *rest]:
@@ -484,6 +546,9 @@ class Projection:
 
 
 def _identity_line(identity):
+    if identity["kind"] in {"fqdn", "fqdn-domain"}:
+        prefix = "domain " if identity["kind"] == "fqdn-domain" else ""
+        return "match identity remote fqdn " + prefix + identity["fqdn"]
     if identity["kind"] == "certificate":
         return "match certificate " + identity["name"]
     if identity["kind"] == "any":
@@ -502,6 +567,8 @@ def _lines(row, fields):
 
 
 def _cisco_lines(data):
+    if "dpd" in data:
+        yield "crypto ikev2 " + _write_dpd(data["dpd"])
     for row in data.get("ike-proposal", []):
         yield "crypto ikev2 proposal " + row["name"]
         for key in ("encryption", "integrity", "prf", "group"):
@@ -518,6 +585,11 @@ def _cisco_lines(data):
         yield "crypto ikev2 profile " + row["name"]
         if "remote-identity" in row:
             yield " " + _identity_line(row["remote-identity"])
+        if "local-identity" in row:
+            kind, value = next(iter(row["local-identity"].items()))
+            yield " identity local " + kind + ("" if kind == "dn" else " " + value)
+        if "dpd" in row:
+            yield " " + _write_dpd(row["dpd"])
         yield from _lines(
             row,
             [
@@ -603,6 +675,13 @@ def render(profile, data):
 
 def issues(data):
     flags = {"ipsec-ike-peer-authentication-and-tunnel-review-required"}
+    if "dpd" in data or any("dpd" in row for row in data.get("ike-profile", [])):
+        flags.add("iosxe-ikev2-dead-peer-timers-and-failover-review-required")
+    if any(
+        row.get("remote-identity", {}).get("kind") == "fqdn-domain"
+        for row in data.get("ike-profile", [])
+    ):
+        flags.add("iosxe-ikev2-remote-domain-scope-review-required")
     if data["profile"] == "iosxe_sdwan":
         flags.add("sdwan-ipsec-manager-preview-and-overlay-separation-review-required")
     if data.get("key-length-aligned"):

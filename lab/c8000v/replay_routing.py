@@ -28,21 +28,31 @@ def plan(*, transport=False):
 
 def replay(path, *, transport=False):
     data = Path(path).read_bytes()
-    steps = plan(transport=transport)
+    return replay_rows(data, plan(transport=transport), transport=transport)
+
+
+def replay_rows(data, steps, *, transport=False, security=False):
+    """Validate a complete projection from one of the pinned scoped plans."""
+    ports = {"lan", "wan"} if security else {"wan"} if transport else set()
     if not data.endswith(b"\n") or data.count(b"\n") != len(steps):
         raise ValueError("incomplete routing capture")
     seen = {}
     outcomes = {}
     for step, line in zip(steps, data[:-1].decode("ascii").split("\n"), strict=True):
-        name, parent, _, command, alias = step
+        name, parent, _, command, alias, *links = step
         key, status, base, first, second, *diagnostics = line.split("|")
-        if transport:
-            if len(diagnostics) != 1 or diagnostics[0] not in DIAGNOSTICS.get(status, ()):
-                raise ValueError("invalid transport diagnostic")
+        blocked = parent != "-" and seen[parent][0] != "accepted"
+        missing = security and any(seen[dep][0] != "accepted" for dep in links[0].split())
+        if transport or security:
+            expected = DIAGNOSTICS.get(status, ())
+            if security and status == "skipped" and missing and not blocked:
+                expected = {"dependency"}
+            if len(diagnostics) != 1 or diagnostics[0] not in expected:
+                raise ValueError("invalid command diagnostic")
         elif diagnostics:
             raise ValueError("unexpected routing diagnostic")
         allowed = {"absent"}
-        if transport and name == "wan":
+        if name in ports:
             allowed = {"input"}
         elif transport and name in {"cef", "mpls-core", "ldp-proto", "ipv6"}:
             allowed.add("input")
@@ -56,8 +66,7 @@ def replay(path, *, transport=False):
             or not {first, second} <= valid
         ):
             raise ValueError("invalid routing observation")
-        blocked = parent != "-" and seen[parent][0] != "accepted"
-        if blocked != (status == "skipped"):
+        if (blocked or missing) != (status == "skipped"):
             raise ValueError("inconsistent command context")
         if parent != "-":
             for present, ancestor in zip((first, second), seen[parent][1:], strict=True):
@@ -75,7 +84,7 @@ def replay(path, *, transport=False):
         elif (
             parent != "-"
             and outcomes[parent]["observed"] is None
-            and not (transport and parent == "wan" and outcomes[parent]["grade"] == "preexisting")
+            and not (parent in ports and outcomes[parent]["grade"] == "preexisting")
         ):
             grade = "unconfirmed-context"
         else:
@@ -84,7 +93,7 @@ def replay(path, *, transport=False):
             "grade": grade,
             "observed": {"input": command, "alias": alias}.get(grade),
         }
-        if transport:
+        if transport or security:
             outcomes[name]["diagnostic"] = diagnostics[0]
     return outcomes
 

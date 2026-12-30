@@ -1,0 +1,154 @@
+{
+  "opennv-rosetta:device": {
+    "cisco-zones": {
+      "inspect-class": [
+        {
+          "match": "any",
+          "name": "LAB-WEB",
+          "protocol": [
+            "http"
+          ]
+        },
+        {
+          "match": "any",
+          "name": "LAB-DNS",
+          "protocol": [
+            "dns"
+          ]
+        },
+        {
+          "match": "any",
+          "name": "LAB-STREAMS",
+          "protocol": [
+            "tcp",
+            "udp"
+          ]
+        }
+      ],
+      "inspect-policy": [
+        {
+          "inspect-rule": [
+            {
+              "action": "inspect",
+              "class": "LAB-WEB"
+            },
+            {
+              "action": "pass",
+              "class": "LAB-DNS"
+            },
+            {
+              "action": "drop",
+              "class": "LAB-STREAMS",
+              "log": true
+            },
+            {
+              "action": "drop",
+              "class": "class-default",
+              "log": true
+            }
+          ],
+          "name": "LAB-POLICY"
+        }
+      ],
+      "profile": "iosxe",
+      "zone": [
+        {
+          "name": "INSIDE"
+        },
+        {
+          "name": "OUTSIDE"
+        }
+      ],
+      "zone-pair": [
+        {
+          "destination": "OUTSIDE",
+          "name": "LAB-FORWARD",
+          "policy": "LAB-POLICY",
+          "source": "INSIDE"
+        }
+      ]
+    },
+    "interfaces": {
+      "interface": [
+        {
+          "config": {
+            "name": "GigabitEthernet1",
+            "zone-member": {
+              "profile": "iosxe",
+              "zone": "INSIDE"
+            }
+          },
+          "name": "GigabitEthernet1"
+        },
+        {
+          "config": {
+            "name": "GigabitEthernet2",
+            "zone-member": {
+              "profile": "iosxe",
+              "zone": "OUTSIDE"
+            }
+          },
+          "name": "GigabitEthernet2"
+        }
+      ]
+    },
+    "ipsec": {
+      "ike-policy": [
+        {
+          "name": "LAB-POLICY",
+          "proposal": [
+            "LAB-IKE-VERIFY"
+          ]
+        }
+      ],
+      "ike-profile": [
+        {
+          "authentication-local": "pre-share",
+          "authentication-remote": "pre-share",
+          "lifetime": 3600,
+          "name": "LAB-REMOTE",
+          "remote-identity": {
+            "address": "198.51.100.2",
+            "kind": "ipv4",
+            "mask": "255.255.255.255"
+          }
+        }
+      ],
+      "ike-proposal": [
+        {
+          "encryption": [
+            "aes-cbc-256"
+          ],
+          "group": [
+            14
+          ],
+          "integrity": [
+            "sha256"
+          ],
+          "name": "LAB-IKE-VERIFY"
+        }
+      ],
+      "ipsec-profile": [
+        {
+          "ike-profile": "LAB-REMOTE",
+          "name": "LAB-IPSEC",
+          "pfs-group": 14,
+          "sa-seconds": 7200,
+          "transform": [
+            "LAB-ESP"
+          ]
+        }
+      ],
+      "profile": "iosxe",
+      "transform-set": [
+        {
+          "encryption": "esp-aes",
+          "integrity": "esp-sha256-hmac",
+          "key-bits": 256,
+          "mode": "tunnel",
+          "name": "LAB-ESP"
+        }
+      ]
+    }
+  }
+}

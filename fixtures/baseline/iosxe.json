@@ -10331,6 +10331,239 @@
       }
     }
   },
+  "iosxe-ikev2-dpd-global-on-demand": {
+    "native_sha256": "12e61f2a634c5f6198e299ee47a3a55edec0132fec08704387275d5836756c94",
+    "statements": 1,
+    "syntax_sha256": "fc4e43a37683514dc8c73095b02416f5bdfc7e46beded7f48d6a297629acf3da",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ipsec": {
+          "dpd": {
+            "interval": 3600,
+            "mode": "on-demand",
+            "retry": 60
+          },
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-ikev2-dpd-global-periodic": {
+    "native_sha256": "9d219625fec684d572b0e86e9d91dc636d4a9ab5c0cf4b6a852fc3b288ddbddf",
+    "statements": 1,
+    "syntax_sha256": "52b3f10242c4c8cd1e0ea806452e04fb70cb62630bf89e641b284de08d36f2f6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ipsec": {
+          "dpd": {
+            "interval": 10,
+            "mode": "periodic",
+            "retry": 2
+          },
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-ikev2-dpd-overrides": {
+    "native_sha256": "f3a4024a7884517f83f9c5f5c33c9835de84ef11937e8a6b507375049fab8a97",
+    "statements": 7,
+    "syntax_sha256": "4b263c7178ec801578322241dbc4faa87d0da4c6ea768c650e27bbb32efd5f9b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ipsec": {
+          "dpd": {
+            "interval": 30,
+            "mode": "on-demand",
+            "retry": 6
+          },
+          "ike-profile": [
+            {
+              "dpd": {
+                "interval": 20,
+                "mode": "periodic",
+                "retry": 5
+              },
+              "name": "LAB-GATEWAY",
+              "remote-identity": {
+                "fqdn": "branch.lab.example",
+                "kind": "fqdn"
+              }
+            },
+            {
+              "dpd": {
+                "interval": 60,
+                "mode": "on-demand",
+                "retry": 10
+              },
+              "name": "LAB-SECOND",
+              "remote-identity": {
+                "fqdn": "backup.lab.example",
+                "kind": "fqdn"
+              }
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-ikev2-identity-address-v4": {
+    "native_sha256": "4724dd0c2577703de9d0d1268a5516559c95b2b47d09909772cc8573076b4ecf",
+    "statements": 6,
+    "syntax_sha256": "47df2b73767ed7a262ad762f50b37d2282b0065b9c91041c334d792c555c7af1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ipsec": {
+          "ike-profile": [
+            {
+              "authentication-local": "rsa-sig",
+              "authentication-remote": "rsa-sig",
+              "dpd": {
+                "interval": 30,
+                "mode": "on-demand",
+                "retry": 6
+              },
+              "local-identity": {
+                "address": "192.0.2.1"
+              },
+              "name": "LAB-GATEWAY",
+              "remote-identity": {
+                "address": "198.51.100.1",
+                "kind": "ipv4",
+                "mask": "255.255.255.255"
+              }
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-ikev2-identity-address-v6": {
+    "native_sha256": "ee052a864497b532fd6538000c1b94df91b620178170c9a03fceaba4e2ac1c3b",
+    "statements": 6,
+    "syntax_sha256": "91b01d043248fe2075db300142b346b06d3d5343849c43622da1e7f6b375b5b0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ipsec": {
+          "ike-profile": [
+            {
+              "authentication-local": "rsa-sig",
+              "authentication-remote": "rsa-sig",
+              "dpd": {
+                "interval": 30,
+                "mode": "on-demand",
+                "retry": 6
+              },
+              "local-identity": {
+                "address": "2001:db8:10::1"
+              },
+              "name": "LAB-GATEWAY",
+              "remote-identity": {
+                "fqdn": "partner.lab.example",
+                "kind": "fqdn"
+              }
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-ikev2-identity-certificate-dn": {
+    "native_sha256": "d55c15a4722b8eec439ed1feef6870084744cfaba3dda3e907941bce3e67a8e5",
+    "statements": 6,
+    "syntax_sha256": "3d721d3c114fc745d6eb6258eb7f8e05f3201b10deccfb0121cebe9227185b3e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ipsec": {
+          "ike-profile": [
+            {
+              "authentication-local": "rsa-sig",
+              "authentication-remote": "rsa-sig",
+              "dpd": {
+                "interval": 30,
+                "mode": "on-demand",
+                "retry": 6
+              },
+              "local-identity": {
+                "dn": true
+              },
+              "name": "LAB-GATEWAY",
+              "remote-identity": {
+                "fqdn": "partner.lab.example",
+                "kind": "fqdn"
+              }
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-ikev2-identity-domain": {
+    "native_sha256": "b93cd09263bfd6146309480e4d66c4b3c75adc23e25cae2671d75fe7bac31a81",
+    "statements": 6,
+    "syntax_sha256": "6b3b05027b0cafc7fede5ae1bf886de1e5d850d1b01f6b1be94f98bd7cf1c45f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ipsec": {
+          "ike-profile": [
+            {
+              "authentication-local": "rsa-sig",
+              "authentication-remote": "rsa-sig",
+              "dpd": {
+                "interval": 30,
+                "mode": "on-demand",
+                "retry": 6
+              },
+              "local-identity": {
+                "fqdn": "edge.lab.example"
+              },
+              "name": "LAB-GATEWAY",
+              "remote-identity": {
+                "fqdn": "lab.example",
+                "kind": "fqdn-domain"
+              }
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-ikev2-identity-host": {
+    "native_sha256": "a66782f334474173c76ed1586c3e9b765069972bd2c22ded4a887daee02e7a18",
+    "statements": 6,
+    "syntax_sha256": "f5b734e745bb3d1346f05adecdc80a7b447cdb6f807207efcb331edd3e4707a7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ipsec": {
+          "ike-profile": [
+            {
+              "authentication-local": "rsa-sig",
+              "authentication-remote": "rsa-sig",
+              "dpd": {
+                "interval": 30,
+                "mode": "on-demand",
+                "retry": 6
+              },
+              "local-identity": {
+                "fqdn": "edge.lab.example"
+              },
+              "name": "LAB-GATEWAY",
+              "remote-identity": {
+                "fqdn": "partner.lab.example",
+                "kind": "fqdn"
+              }
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
   "iosxe-ikev2-policy-independent": {
     "native_sha256": "637e48327fd5998405d43d40d805cd2fcf3aa12ac936b25e6b64a1bf49240b32",
     "statements": 6,
@@ -23310,6 +23543,280 @@
       }
     }
   },
+  "iosxe-zbf-acl-first": {
+    "native_sha256": "4baa45aeef43861ae3fdf393e304e938026c9b2686329ba043fdc99ee3b2f1f2",
+    "statements": 18,
+    "syntax_sha256": "0952e55ea53832770e21256e6fd366725be272dabcc2f7d813545ed9ba407743",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "host": "198.51.100.20"
+                  },
+                  "destination-port": {
+                    "first": 443,
+                    "operator": "eq"
+                  },
+                  "position": 1,
+                  "protocol": "tcp",
+                  "sequence": 10,
+                  "source": {
+                    "address": "192.0.2.0",
+                    "wildcard": "0.0.0.255"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-PARTNER",
+              "platform": "iosxe",
+              "type": "extended"
+            }
+          ]
+        },
+        "cisco-zones": {
+          "inspect-class": [
+            {
+              "match": "all",
+              "match-entry": [
+                {
+                  "acl-name": "LAB-PARTNER",
+                  "position": 1
+                },
+                {
+                  "position": 2,
+                  "protocol": "tcp"
+                }
+              ],
+              "name": "LAB-ALLOW"
+            }
+          ],
+          "inspect-policy": [
+            {
+              "inspect-rule": [
+                {
+                  "action": "inspect",
+                  "class": "LAB-ALLOW"
+                },
+                {
+                  "action": "drop",
+                  "class": "class-default",
+                  "log": true
+                }
+              ],
+              "name": "LAB-OUT"
+            }
+          ],
+          "profile": "iosxe",
+          "zone": [
+            {
+              "name": "OFFICE"
+            },
+            {
+              "name": "EXTRANET"
+            }
+          ],
+          "zone-pair": [
+            {
+              "destination": "EXTRANET",
+              "name": "LAB-FORWARD",
+              "policy": "LAB-OUT",
+              "source": "OFFICE"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet1",
+                "zone-member": {
+                  "profile": "iosxe",
+                  "zone": "OFFICE"
+                }
+              },
+              "name": "GigabitEthernet1"
+            },
+            {
+              "config": {
+                "name": "GigabitEthernet2",
+                "zone-member": {
+                  "profile": "iosxe",
+                  "zone": "EXTRANET"
+                }
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-zbf-class-default-log": {
+    "native_sha256": "ec7e5ed9d2e2b906bb8b2075f9a3ca830ce73f5526e20bf0bbb29a781191bee3",
+    "statements": 3,
+    "syntax_sha256": "b28018a5960bf4cfa9042ac066fbdc9ee6d83ad5231b3c446ba603eb81e41063",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-zones": {
+          "inspect-policy": [
+            {
+              "inspect-rule": [
+                {
+                  "action": "drop",
+                  "class": "class-default",
+                  "log": true
+                }
+              ],
+              "name": "LAB-DEFAULT"
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-zbf-either-acl": {
+    "native_sha256": "54c329961e311ab391ca3db05bf092d7e0b4c0eaab637ae43e6e6b924221d3f1",
+    "statements": 19,
+    "syntax_sha256": "59bce5f1b4ce90870b2316ec34b79db467d8e3e7de7e4257ca1f4130a0b958c4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "host": "198.51.100.20"
+                  },
+                  "destination-port": {
+                    "first": 443,
+                    "operator": "eq"
+                  },
+                  "position": 1,
+                  "protocol": "tcp",
+                  "sequence": 10,
+                  "source": {
+                    "address": "192.0.2.0",
+                    "wildcard": "0.0.0.255"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-PARTNER",
+              "platform": "iosxe",
+              "type": "extended"
+            },
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "destination-port": {
+                    "first": 53,
+                    "operator": "eq"
+                  },
+                  "position": 1,
+                  "protocol": "udp",
+                  "source": {
+                    "host": "192.0.2.55"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "101",
+              "numbered": true,
+              "platform": "iosxe",
+              "type": "extended"
+            }
+          ]
+        },
+        "cisco-zones": {
+          "inspect-class": [
+            {
+              "match": "any",
+              "match-entry": [
+                {
+                  "acl-number": 101,
+                  "position": 1
+                },
+                {
+                  "acl-name": "LAB-PARTNER",
+                  "position": 2
+                }
+              ],
+              "name": "LAB-ALLOW"
+            }
+          ],
+          "inspect-policy": [
+            {
+              "inspect-rule": [
+                {
+                  "action": "inspect",
+                  "class": "LAB-ALLOW"
+                },
+                {
+                  "action": "drop",
+                  "class": "class-default",
+                  "log": true
+                }
+              ],
+              "name": "LAB-OUT"
+            }
+          ],
+          "profile": "iosxe",
+          "zone": [
+            {
+              "name": "OFFICE"
+            },
+            {
+              "name": "EXTRANET"
+            }
+          ],
+          "zone-pair": [
+            {
+              "destination": "EXTRANET",
+              "name": "LAB-FORWARD",
+              "policy": "LAB-OUT",
+              "source": "OFFICE"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet1",
+                "zone-member": {
+                  "profile": "iosxe",
+                  "zone": "OFFICE"
+                }
+              },
+              "name": "GigabitEthernet1"
+            },
+            {
+              "config": {
+                "name": "GigabitEthernet2",
+                "zone-member": {
+                  "profile": "iosxe",
+                  "zone": "EXTRANET"
+                }
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-zbf-ethernet-membership": {
     "native_sha256": "156a81a31390ea4433819e040edb2244c3bb6923e1a7e154866e2ab40516075b",
     "statements": 15,
@@ -23377,6 +23884,389 @@
                 "zone-member": {
                   "profile": "iosxe",
                   "zone": "OUTSIDE"
+                }
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-zbf-log-specific": {
+    "native_sha256": "2e3456ad6094d239410563839254239770d13217bacb83f075f465766ef1560d",
+    "statements": 7,
+    "syntax_sha256": "19cb027be2c96a5a6310f1c0f4b1c947a5d5893c396ce15ce8546931320c1b84",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-zones": {
+          "inspect-class": [
+            {
+              "match": "all",
+              "name": "LAB-ALLOW",
+              "protocol": [
+                "tcp"
+              ]
+            }
+          ],
+          "inspect-policy": [
+            {
+              "inspect-rule": [
+                {
+                  "action": "drop",
+                  "class": "LAB-ALLOW",
+                  "log": true
+                },
+                {
+                  "action": "drop",
+                  "class": "class-default"
+                }
+              ],
+              "name": "LAB-OUT"
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-zbf-nested": {
+    "native_sha256": "c880b512ea23899084b663e57bd181168922f6b29e96bb003e2b5edea9065620",
+    "statements": 21,
+    "syntax_sha256": "223b56fc1b34863ba0933f3ceee93c3b6b0e408709680da18bd2e415802b2514",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "host": "198.51.100.20"
+                  },
+                  "destination-port": {
+                    "first": 443,
+                    "operator": "eq"
+                  },
+                  "position": 1,
+                  "protocol": "tcp",
+                  "sequence": 10,
+                  "source": {
+                    "address": "192.0.2.0",
+                    "wildcard": "0.0.0.255"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-PARTNER",
+              "platform": "iosxe",
+              "type": "extended"
+            }
+          ]
+        },
+        "cisco-zones": {
+          "inspect-class": [
+            {
+              "match": "any",
+              "name": "LAB-PORTS",
+              "protocol": [
+                "tcp",
+                "udp"
+              ]
+            },
+            {
+              "match": "all",
+              "match-entry": [
+                {
+                  "acl-name": "LAB-PARTNER",
+                  "position": 1
+                },
+                {
+                  "class-map": "LAB-PORTS",
+                  "position": 2
+                }
+              ],
+              "name": "LAB-ALLOW"
+            }
+          ],
+          "inspect-policy": [
+            {
+              "inspect-rule": [
+                {
+                  "action": "inspect",
+                  "class": "LAB-ALLOW"
+                },
+                {
+                  "action": "drop",
+                  "class": "class-default",
+                  "log": true
+                }
+              ],
+              "name": "LAB-OUT"
+            }
+          ],
+          "profile": "iosxe",
+          "zone": [
+            {
+              "name": "OFFICE"
+            },
+            {
+              "name": "EXTRANET"
+            }
+          ],
+          "zone-pair": [
+            {
+              "destination": "EXTRANET",
+              "name": "LAB-FORWARD",
+              "policy": "LAB-OUT",
+              "source": "OFFICE"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet1",
+                "zone-member": {
+                  "profile": "iosxe",
+                  "zone": "OFFICE"
+                }
+              },
+              "name": "GigabitEthernet1"
+            },
+            {
+              "config": {
+                "name": "GigabitEthernet2",
+                "zone-member": {
+                  "profile": "iosxe",
+                  "zone": "EXTRANET"
+                }
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-zbf-numeric": {
+    "native_sha256": "c017bec4a55654ad3ffa2cb953ebae45f1ca1dc015e663f2e64ccced447e6157",
+    "statements": 17,
+    "syntax_sha256": "948e731c8193f48d365cb59ea6295924fadb1dcf28e890ea565f17431093bb99",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "destination-port": {
+                    "first": 53,
+                    "operator": "eq"
+                  },
+                  "position": 1,
+                  "protocol": "udp",
+                  "source": {
+                    "host": "192.0.2.55"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "101",
+              "numbered": true,
+              "platform": "iosxe",
+              "type": "extended"
+            }
+          ]
+        },
+        "cisco-zones": {
+          "inspect-class": [
+            {
+              "match": "all",
+              "match-entry": [
+                {
+                  "acl-number": 101,
+                  "position": 1
+                },
+                {
+                  "position": 2,
+                  "protocol": "udp"
+                }
+              ],
+              "name": "LAB-ALLOW"
+            }
+          ],
+          "inspect-policy": [
+            {
+              "inspect-rule": [
+                {
+                  "action": "inspect",
+                  "class": "LAB-ALLOW"
+                },
+                {
+                  "action": "drop",
+                  "class": "class-default",
+                  "log": true
+                }
+              ],
+              "name": "LAB-OUT"
+            }
+          ],
+          "profile": "iosxe",
+          "zone": [
+            {
+              "name": "OFFICE"
+            },
+            {
+              "name": "EXTRANET"
+            }
+          ],
+          "zone-pair": [
+            {
+              "destination": "EXTRANET",
+              "name": "LAB-FORWARD",
+              "policy": "LAB-OUT",
+              "source": "OFFICE"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet1",
+                "zone-member": {
+                  "profile": "iosxe",
+                  "zone": "OFFICE"
+                }
+              },
+              "name": "GigabitEthernet1"
+            },
+            {
+              "config": {
+                "name": "GigabitEthernet2",
+                "zone-member": {
+                  "profile": "iosxe",
+                  "zone": "EXTRANET"
+                }
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-zbf-protocol-first": {
+    "native_sha256": "845c730a315c40e91dd507560fbb66d4adc16dca7f69796885e1574c0b6a6a48",
+    "statements": 18,
+    "syntax_sha256": "e655520e57658b43cd828f88d5c24a5db640bad567ad532deda8ec5ac2d949f5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "host": "198.51.100.20"
+                  },
+                  "destination-port": {
+                    "first": 443,
+                    "operator": "eq"
+                  },
+                  "position": 1,
+                  "protocol": "tcp",
+                  "sequence": 10,
+                  "source": {
+                    "address": "192.0.2.0",
+                    "wildcard": "0.0.0.255"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-PARTNER",
+              "platform": "iosxe",
+              "type": "extended"
+            }
+          ]
+        },
+        "cisco-zones": {
+          "inspect-class": [
+            {
+              "match": "all",
+              "match-entry": [
+                {
+                  "position": 1,
+                  "protocol": "tcp"
+                },
+                {
+                  "acl-name": "LAB-PARTNER",
+                  "position": 2
+                }
+              ],
+              "name": "LAB-ALLOW"
+            }
+          ],
+          "inspect-policy": [
+            {
+              "inspect-rule": [
+                {
+                  "action": "inspect",
+                  "class": "LAB-ALLOW"
+                },
+                {
+                  "action": "drop",
+                  "class": "class-default",
+                  "log": true
+                }
+              ],
+              "name": "LAB-OUT"
+            }
+          ],
+          "profile": "iosxe",
+          "zone": [
+            {
+              "name": "OFFICE"
+            },
+            {
+              "name": "EXTRANET"
+            }
+          ],
+          "zone-pair": [
+            {
+              "destination": "EXTRANET",
+              "name": "LAB-FORWARD",
+              "policy": "LAB-OUT",
+              "source": "OFFICE"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet1",
+                "zone-member": {
+                  "profile": "iosxe",
+                  "zone": "OFFICE"
+                }
+              },
+              "name": "GigabitEthernet1"
+            },
+            {
+              "config": {
+                "name": "GigabitEthernet2",
+                "zone-member": {
+                  "profile": "iosxe",
+                  "zone": "EXTRANET"
                 }
               },
               "name": "GigabitEthernet2"
@@ -23464,6 +24354,43 @@
               "name": "GigabitEthernet2.220"
             }
           ]
+        }
+      }
+    }
+  },
+  "iosxe-zbf-typed-default": {
+    "native_sha256": "e5fe6eba495c42c5a3861a0c08342e1dc3765cd8dfa707a5eb67e7f589b27c33",
+    "statements": 7,
+    "syntax_sha256": "24915b9de8b806ab0e582e3c701a057163ffe6cb17c712cacddb72db54715b1f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-zones": {
+          "inspect-class": [
+            {
+              "match": "all",
+              "name": "LAB-ALLOW",
+              "protocol": [
+                "tcp"
+              ]
+            }
+          ],
+          "inspect-policy": [
+            {
+              "inspect-rule": [
+                {
+                  "action": "inspect",
+                  "class": "LAB-ALLOW"
+                },
+                {
+                  "action": "drop",
+                  "class": "class-default",
+                  "log": true
+                }
+              ],
+              "name": "LAB-OUT"
+            }
+          ],
+          "profile": "iosxe"
         }
       }
     }

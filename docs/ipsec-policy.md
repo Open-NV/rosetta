@@ -6,6 +6,20 @@ It preserves the native profile for rendering and checks references to
 other modeled policy objects. A typed policy is an intentionally bounded
 configuration fragment; it cannot itself establish a VPN.
 
+## Identity and dead peer detection on autonomous IOS XE
+
+The [IOS XE 17 IKEv2 guide](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-ikev2-flex.html) distinguishes the local identity from the selector used to accept a remote identity. Rosetta keeps an exact DNS name separate from a domain selector. A domain can match more peers. It requires additional review. The local identity can also be an IPv4 address, an IPv6 address or the certificate distinguished name. The examples contain no authentication material.
+
+```text
+crypto ikev2 dpd 30 6 on-demand
+crypto ikev2 profile LAB-GATEWAY
+ match identity remote fqdn domain partner.example
+ identity local fqdn branch.example
+ dpd 20 5 periodic
+```
+
+The first timer belongs to the router and the second to the profile. The [IOS XE 17.18.1 model](https://github.com/YangModels/yang/blob/main/vendor/cisco/xe/17181/Cisco-IOS-XE-crypto.yang#L3424-L3447) specifies 10 through 3600 seconds for the interval and 2 through 60 seconds for the retry timer. Rosetta preserves whether the router checks periodically or on demand. These are documentation examples. The [combined lab plan](iosxe-security.md) checks profile availability separately and cannot establish peer failure timing.
+
 ## Cisco IOS and IOS XE
 
 The Cisco policy model supports selected IKEv2 proposals, ordered policy

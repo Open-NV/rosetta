@@ -646,6 +646,17 @@ def check_references(
         (row["platform"], row["family"], row["name"]): row
         for row in device.get("access-lists", {}).get("cli-acl", [])
     }
+    match_index = 0
+    for cls in zones.get("inspect-class", []):
+        for entry in cls.get("match-entry", []):
+            if "acl-name" in entry or "acl-number" in entry:
+                match_index += 1
+                name = entry.get("acl-name") or str(entry["acl-number"])
+                ref(
+                    "zone-firewall-ipv4-acl",
+                    match_index,
+                    (zones["profile"], "ipv4", name) in acl_definitions,
+                )
     for index, interface in enumerate(interfaces, 1):
         source = interface.get("config", {}).get("urpf", {})
         for family in ("ipv4", "ipv6"):

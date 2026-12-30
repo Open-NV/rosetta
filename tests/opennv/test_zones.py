@@ -100,9 +100,13 @@ def test_bad_references_duplicates_and_managed_scope_rejected():
         )
 
 
-def test_non_protocol_classification_and_parameterized_actions_are_not_silently_lost():
+def test_named_acl_is_retained_and_unsupported_parameters_still_rejected():
+    text = "class-map type inspect match-all C\n match access-group name WEB\n"
+    parsed = project("iosxe", text)
+    assert parsed["inspect-class"][0]["match-entry"] == [{"position": 1, "acl-name": "WEB"}]
+    assert render("iosxe", parsed) == text
     with pytest.raises(ConfigError):
-        project("iosxe", "class-map type inspect match-all C\n match access-group name WEB\n")
+        project("iosxe", text.replace("name WEB", "name WEB extra"))
     with pytest.raises(ConfigError):
         project(
             "iosxe",

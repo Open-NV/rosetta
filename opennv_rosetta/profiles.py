@@ -450,8 +450,7 @@ def render(profile, device, native):
             native += children
             continue
         if key == "cisco-zones":
-            # Declare named security zones and policies before attaching ports.
-            native = module.render(profile, data) + native
+            # Already emitted after ACLs and before port membership in render._cli.
             continue
         if key == "stack-members" or (key == "chassis-control" and profile == "iosxe"):
             native = module.render(profile, data) + native

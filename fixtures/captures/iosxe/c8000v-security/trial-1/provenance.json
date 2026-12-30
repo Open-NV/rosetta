@@ -1,0 +1,114 @@
+{
+  "platform": "iosxe",
+  "release": "17.18.5",
+  "image": "c8000v-universalk9_8G_serial.17.18.05.qcow2",
+  "image_sha512": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "source": "https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5",
+  "emulator": "QEMU x86_64 TCG, snapshot disk, isolated NICs",
+  "resources": {
+    "cpus": 1,
+    "container_memory_gib": 6,
+    "network": "none",
+    "host_mounts": false
+  },
+  "trial": 1,
+  "candidate": "lab/c8000v/security.psv",
+  "started_utc": "2026-12-30T18:43:16Z",
+  "finished_utc": "2026-12-30T19:10:15Z",
+  "runner_revision": "ac0406cdf8e23bd7e391e58293783d84643b753a",
+  "runner_sha256": {
+    "lab/c8000v/Dockerfile": "0cc37096de2db96a92005940cabff4812040fb8b9fc2003ac9d5d310071fa5d9",
+    "lab/c8000v/run.sh": "863d400e2963aa56c8e5795647f26d3f6cfa3b68e1c3b1815a79a9b0caf3a085",
+    "lab/c8000v/run-container.sh": "4bf238251e4cbecda12b815de45a51c51242fc21024691db2c41bd090f2db582",
+    "lab/c8000v/run-c8000v.exp": "79d32cf57f473863268c10187011a189c7caeb9746963a4b63f487416dff7863",
+    "lab/c8000v/run-c8000v-te.exp": "27b8fe8ba94e2405d3fdbac509cd9752f6da143a61fbb9687e4bc0c49f57c777",
+    "lab/c8000v/run-c8000v-eogre.exp": "db0b150bb067b627289a9920b441265f240ebf02f6e376ef1a2beee6ed15b36b",
+    "lab/c8000v/run-c8000v-handoff.exp": "a182ad16974a5085713a9adf684e89e1579cd9820d96c46fa1d696cddef9c15a",
+    "lab/c8000v/run-c8000v-routing.exp": "e5a11bf32c53bcee09253334709490ec6cbfd1c417a4cf044f108ed7bced4e7f",
+    "lab/c8000v/security.psv": "ba5b438865403eb416d6805d6a5672eed1b9fd510c536835303f3c16deb5666b"
+  },
+  "status": "projection-complete",
+  "exit_code": 0,
+  "selected_lines": {
+    "baseline": {
+      "attempt": 1,
+      "count_including_anchors_and_scope_marker": 5
+    },
+    "first": {
+      "attempt": 1,
+      "count_including_anchors_and_scope_marker": 5
+    },
+    "repeat": {
+      "attempt": 1,
+      "count_including_anchors_and_scope_marker": 5
+    }
+  },
+  "command_results": {
+    "perpetual": {
+      "current": "unknown",
+      "next": "unknown"
+    },
+    "subscription": {
+      "current": "unknown",
+      "next": "unknown"
+    },
+    "confirmed": 0,
+    "counts": {
+      "preexisting": 2,
+      "rejected": 11,
+      "skipped": 29
+    },
+    "by_id": {
+      "inside": "rejected",
+      "outside": "rejected",
+      "web": "rejected",
+      "http": "skipped",
+      "dns": "rejected",
+      "dns-match": "skipped",
+      "streams": "rejected",
+      "tcp": "skipped",
+      "udp": "skipped",
+      "policy": "rejected",
+      "web-rule": "skipped",
+      "web-action": "skipped",
+      "dns-rule": "skipped",
+      "dns-action": "skipped",
+      "streams-rule": "skipped",
+      "streams-action": "skipped",
+      "default-rule": "skipped",
+      "default-action": "skipped",
+      "pair": "skipped",
+      "attachment": "skipped",
+      "lan": "preexisting",
+      "lan-zone": "skipped",
+      "wan": "preexisting",
+      "wan-zone": "skipped",
+      "proposal": "rejected",
+      "cipher": "skipped",
+      "integrity": "skipped",
+      "group": "skipped",
+      "ike-policy": "rejected",
+      "ike-select": "skipped",
+      "ike-profile": "rejected",
+      "remote": "skipped",
+      "auth-local": "skipped",
+      "auth-remote": "skipped",
+      "lifetime": "skipped",
+      "transform": "rejected",
+      "transform-mode": "skipped",
+      "profile": "rejected",
+      "profile-transform": "skipped",
+      "pfs": "skipped",
+      "sa": "skipped",
+      "bind": "skipped"
+    }
+  },
+  "artifact_sha256": {
+    "projection.txt": "96710a8c49ffc6365375a0433f1517ce462d7b1d081ef6804b6a218faaf8cd44"
+  },
+  "forwarding_tested": false,
+  "managed_tested": false,
+  "persistence_tested": false,
+  "peer_tested": false,
+  "scope": "Both Ethernet port headers were present before the test. The software rejected all eleven firewall and VPN commands that opened new sections. No new setting was confirmed, so there is no selected configuration. The filtered version check yielded no usable package labels. No raw device or account data was saved. No license change, credentials, peer session or traffic test."
+}

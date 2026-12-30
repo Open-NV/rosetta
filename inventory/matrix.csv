@@ -368,11 +368,11 @@ iosxe,Security,IPv6 ACLs,V,Catalyst 8000V 17.18.05 Ethernet handoff trial 1 (loc
 iosxe,Security,MAC ACLs,P,,,macacl-deny macacl-permit,iosxe-mac-acl,,,
 iosxe,Security,ACL bindings,P,,,aclbind-ipv4-in aclbind-ipv4-out aclbind-ipv6-in aclbind-ipv6-out,iosxe-acl-binding,,,
 iosxe,Security,Control-plane policing,P,,,,iosxe-copp-class-police,,,
-iosxe,Security,Firewall,V,,,,iosxe-17-zbf-class-default-pass iosxe-17-zbf-http-inspect-default-drop iosxe-17-zbf-self-zone-pass iosxe-firewall-zone-pair iosxe-zbf-ethernet-membership iosxe-zbf-tagged-membership,,iosxe-firewall-zone-self,
+iosxe,Security,Firewall,V,Catalyst 8000V 17.18.05 security trial 1 (local-rejection),1384,,iosxe-17-zbf-class-default-pass iosxe-17-zbf-http-inspect-default-drop iosxe-17-zbf-self-zone-pass iosxe-firewall-zone-pair iosxe-zbf-acl-first iosxe-zbf-class-default-log iosxe-zbf-either-acl iosxe-zbf-ethernet-membership iosxe-zbf-log-specific iosxe-zbf-nested iosxe-zbf-numeric iosxe-zbf-protocol-first iosxe-zbf-tagged-membership iosxe-zbf-typed-default,,iosxe-firewall-zone-self,
 iosxe,Security,Threat and content policy,P,,,nbar-disable nbar-enable utd-detection-balanced utd-detection-connectivity utd-detection-security utd-protection-balanced utd-protection-connectivity utd-protection-security,iosxe-ips-protection-security,,,
 iosxe,Security,MACsec policy,P,,,macsec-access-control macsec-binding macsec-fallback macsec-must-secure macsec-policy-gcm-aes-128 macsec-policy-gcm-aes-256 macsec-policy-gcm-aes-xpn-128 macsec-policy-gcm-aes-xpn-256 macsec-policy-priority-0 macsec-policy-priority-16 macsec-policy-priority-255,iosxe-macsec-physical-link iosxe-macsec-should-secure,,iosxe-macsec-policy,
 iosxe,Security,MACsec forwarding,H,,,,,,,iosxe-macsec-fallback-a iosxe-macsec-fallback-b iosxe-macsec-link-a iosxe-macsec-link-b
-iosxe,Security,IPsec and IKE,V,Catalyst 8000V 17.18.5 trial 15 (local-rejection),638,,iosxe-ikev2-policy-independent iosxe-ipsec-ikev2-profile,,,
+iosxe,Security,IPsec and IKE,V,Catalyst 8000V 17.18.5 trial 15 (local-rejection) / Catalyst 8000V 17.18.05 security trial 1 (local-rejection),638 1385,,iosxe-ikev2-dpd-global-on-demand iosxe-ikev2-dpd-global-periodic iosxe-ikev2-dpd-overrides iosxe-ikev2-identity-address-v4 iosxe-ikev2-identity-address-v6 iosxe-ikev2-identity-certificate-dn iosxe-ikev2-identity-domain iosxe-ikev2-identity-host iosxe-ikev2-policy-independent iosxe-ipsec-ikev2-profile,,,
 iosxe,Security,Remote access,P,Catalyst 8000V 17.18.5 dual-stack FlexVPN pool trial 1 (local-rejection),883,flexpool-dual flexpool-ipv4 flexpool-ipv6-host flexpool-split,iosxe-flexvpn-authorization-pool,,iosxe-remote-access-flexvpn-ipv6-ethernet,
 iosxe,Security,WireGuard,-,,,,,,,
 iosxe,Security,OpenVPN and SSTP,-,,,,,,,

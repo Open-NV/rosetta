@@ -7,7 +7,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
 | ios | [244](../fixtures/typed/ios.json) | [467](../fixtures/research/ios.json) | 458 | 0 | 154 |
-| iosxe | [280](../fixtures/typed/iosxe.json) | [604](../fixtures/research/iosxe.json) | 581 | 0 | 172 |
+| iosxe | [280](../fixtures/typed/iosxe.json) | [620](../fixtures/research/iosxe.json) | 597 | 0 | 172 |
 | iosxe_sdwan | [271](../fixtures/typed/iosxe_sdwan.json) | [264](../fixtures/research/iosxe_sdwan.json) | 254 | 0 | 97 |
 | nxos | [236](../fixtures/typed/nxos.json) | [441](../fixtures/research/nxos.json) | 414 | 0 | 148 |
 | iosxr | [185](../fixtures/typed/iosxr.json) | [517](../fixtures/research/iosxr.json) | 442 | 52 | 140 |
@@ -1095,6 +1095,22 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-vpnv6-multiple-neighbors | l3vpn | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/xe-17/mp-l3-vpns-xe-17-book/ipv6-vpn-over-mpls.html) |
 | iosxe-vrf-ipv4-unicast | l3vpn | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-event-vpn-import-0.html) |
 | iosxe-vrf-ipv6-unicast | l3vpn | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irs-ipv6-multi-process-support.pdf#page=3) |
+| iosxe-zbf-acl-first | firewall | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-zone-pol-fw-xe.html) |
+| iosxe-zbf-protocol-first | firewall | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-zone-pol-fw-xe.html) |
+| iosxe-zbf-numeric | firewall | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-zone-pol-fw-xe.html) |
+| iosxe-zbf-nested | firewall | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-zone-pol-fw-xe.html) |
+| iosxe-zbf-either-acl | firewall | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-zone-pol-fw-xe.html) |
+| iosxe-zbf-log-specific | firewall | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-zone-pol-fw-xe.html) |
+| iosxe-zbf-typed-default | firewall | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-zone-pol-fw-xe.html) |
+| iosxe-zbf-class-default-log | firewall | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-zone-pol-fw-xe.html) |
+| iosxe-ikev2-dpd-global-periodic | ipsec-and-ike | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-ikev2-flex.html) |
+| iosxe-ikev2-dpd-global-on-demand | ipsec-and-ike | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-ikev2-flex.html) |
+| iosxe-ikev2-identity-host | ipsec-and-ike | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-ikev2-flex.html) |
+| iosxe-ikev2-identity-domain | ipsec-and-ike | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-ikev2-flex.html) |
+| iosxe-ikev2-identity-address-v4 | ipsec-and-ike | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-ikev2-flex.html) |
+| iosxe-ikev2-identity-address-v6 | ipsec-and-ike | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-ikev2-flex.html) |
+| iosxe-ikev2-identity-certificate-dn | ipsec-and-ike | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-ikev2-flex.html) |
+| iosxe-ikev2-dpd-overrides | ipsec-and-ike | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-ikev2-flex.html) |
 
 ## iosxe_sdwan
 

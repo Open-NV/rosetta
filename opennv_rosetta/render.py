@@ -92,6 +92,7 @@ from . import (
     xr_gateway,
     xr_services,
     xr_sid,
+    zones,
 )
 from .bgp import (
     PEER_ACTIVATION,
@@ -136,6 +137,7 @@ def _cli(
     managed_ip=None,
     inspection=None,
     flow_settings=None,
+    firewall=None,
 ):
     wan = overlay.get("config", {})
     lines = []
@@ -205,6 +207,9 @@ def _cli(
     lines.extend(eos_tracking.lines(system))
     lines.extend(fhrp.global_lines(os, system))
     lines.extend(acl.render(os, lists))
+    if firewall:
+        # Firewall classes can refer to ACLs and must precede port membership.
+        lines.extend(zones.render(os, firewall).splitlines())
     embedded_ports = {}
     embedded_vlans = {}
     embedded_bgp = []
@@ -1258,6 +1263,7 @@ def translate(platform, candidate):
             managed_ip=device.get(managed_lan.KEY),
             inspection=device.get("arp-inspection"),
             flow_settings=device.get("flowspec"),
+            firewall=device.get("cisco-zones"),
             xr_sr=xr_sid.scoped_commands(device.get("xr-segment")),
             xr_repairs={
                 (row["process"], row["area"], row["interface"])

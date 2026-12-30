@@ -4226,5 +4226,117 @@
     "native": "vrf definition PARTNER\n rd 64512:21\n address-family ipv6 unicast\n  route-target export 64512:62\n  route-target import 64512:63\n exit-address-family\n",
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irs-ipv6-multi-process-support.pdf#page=3",
     "assumption": "Accept the optional unicast keyword and retain the import and export direction under this VRF family. Check forwarding separately."
+  },
+  {
+    "id": "iosxe-zbf-acl-first",
+    "feature": "firewall",
+    "native": "zone security OFFICE\nzone security EXTRANET\nip access-list extended LAB-PARTNER\n 10 permit tcp 192.0.2.0 0.0.0.255 host 198.51.100.20 eq 443\nclass-map type inspect match-all LAB-ALLOW\n match access-group name LAB-PARTNER\n match protocol tcp\npolicy-map type inspect LAB-OUT\n class type inspect LAB-ALLOW\n  inspect\n class class-default\n  drop log\nzone-pair security LAB-FORWARD source OFFICE destination EXTRANET\n service-policy type inspect LAB-OUT\ninterface GigabitEthernet1\n zone-member security OFFICE\ninterface GigabitEthernet2\n zone-member security EXTRANET\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-zone-pol-fw-xe.html",
+    "assumption": "Require both the named list and TCP. The ACL match comes first. This documentation example has no traffic evidence."
+  },
+  {
+    "id": "iosxe-zbf-protocol-first",
+    "feature": "firewall",
+    "native": "zone security OFFICE\nzone security EXTRANET\nip access-list extended LAB-PARTNER\n 10 permit tcp 192.0.2.0 0.0.0.255 host 198.51.100.20 eq 443\nclass-map type inspect match-all LAB-ALLOW\n match protocol tcp\n match access-group name LAB-PARTNER\npolicy-map type inspect LAB-OUT\n class type inspect LAB-ALLOW\n  inspect\n class class-default\n  drop log\nzone-pair security LAB-FORWARD source OFFICE destination EXTRANET\n service-policy type inspect LAB-OUT\ninterface GigabitEthernet1\n zone-member security OFFICE\ninterface GigabitEthernet2\n zone-member security EXTRANET\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-zone-pol-fw-xe.html",
+    "assumption": "Keep the TCP match ahead of the named ACL in this variant. This documentation example has no traffic evidence."
+  },
+  {
+    "id": "iosxe-zbf-numeric",
+    "feature": "firewall",
+    "native": "zone security OFFICE\nzone security EXTRANET\naccess-list 101 permit udp host 192.0.2.55 any eq 53\nclass-map type inspect match-all LAB-ALLOW\n match access-group 101\n match protocol udp\npolicy-map type inspect LAB-OUT\n class type inspect LAB-ALLOW\n  inspect\n class class-default\n  drop log\nzone-pair security LAB-FORWARD source OFFICE destination EXTRANET\n service-policy type inspect LAB-OUT\ninterface GigabitEthernet1\n zone-member security OFFICE\ninterface GigabitEthernet2\n zone-member security EXTRANET\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-zone-pol-fw-xe.html",
+    "assumption": "Retain the numbered ACL reference and UDP restriction. Verify the list in the same IPv4 context. This documentation example has no traffic evidence."
+  },
+  {
+    "id": "iosxe-zbf-nested",
+    "feature": "firewall",
+    "native": "zone security OFFICE\nzone security EXTRANET\nip access-list extended LAB-PARTNER\n 10 permit tcp 192.0.2.0 0.0.0.255 host 198.51.100.20 eq 443\nclass-map type inspect match-any LAB-PORTS\n match protocol tcp\n match protocol udp\nclass-map type inspect match-all LAB-ALLOW\n match access-group name LAB-PARTNER\n match class-map LAB-PORTS\npolicy-map type inspect LAB-OUT\n class type inspect LAB-ALLOW\n  inspect\n class class-default\n  drop log\nzone-pair security LAB-FORWARD source OFFICE destination EXTRANET\n service-policy type inspect LAB-OUT\ninterface GigabitEthernet1\n zone-member security OFFICE\ninterface GigabitEthernet2\n zone-member security EXTRANET\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-zone-pol-fw-xe.html",
+    "assumption": "Match the address list and a separately declared protocol class. Verify nested class support on the target. This documentation example has no traffic evidence."
+  },
+  {
+    "id": "iosxe-zbf-either-acl",
+    "feature": "firewall",
+    "native": "zone security OFFICE\nzone security EXTRANET\nip access-list extended LAB-PARTNER\n 10 permit tcp 192.0.2.0 0.0.0.255 host 198.51.100.20 eq 443\naccess-list 101 permit udp host 192.0.2.55 any eq 53\nclass-map type inspect match-any LAB-ALLOW\n match access-group 101\n match access-group name LAB-PARTNER\npolicy-map type inspect LAB-OUT\n class type inspect LAB-ALLOW\n  inspect\n class class-default\n  drop log\nzone-pair security LAB-FORWARD source OFFICE destination EXTRANET\n service-policy type inspect LAB-OUT\ninterface GigabitEthernet1\n zone-member security OFFICE\ninterface GigabitEthernet2\n zone-member security EXTRANET\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-zone-pol-fw-xe.html",
+    "assumption": "Either ACL can select traffic. Review ordering and direction before enabling inspection. This documentation example has no traffic evidence."
+  },
+  {
+    "id": "iosxe-zbf-log-specific",
+    "feature": "firewall",
+    "native": "class-map type inspect match-all LAB-ALLOW\n match protocol tcp\npolicy-map type inspect LAB-OUT\n class type inspect LAB-ALLOW\n  drop log\n class class-default\n  drop\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-zone-pol-fw-xe.html",
+    "assumption": "Keep logging on the explicit drop and leave it off the default drop. Verify log volume separately."
+  },
+  {
+    "id": "iosxe-zbf-typed-default",
+    "feature": "firewall",
+    "native": "class-map type inspect match-all LAB-ALLOW\n match protocol tcp\npolicy-map type inspect LAB-OUT\n class type inspect LAB-ALLOW\n  inspect\n class type inspect class-default\n  drop log\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-zone-pol-fw-xe.html",
+    "assumption": "Accept the alternative default class spelling in Cisco examples. Retain the logged drop."
+  },
+  {
+    "id": "iosxe-zbf-class-default-log",
+    "feature": "firewall",
+    "native": "policy-map type inspect LAB-DEFAULT\n class class-default\n  drop log\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-zone-pol-fw-xe.html",
+    "assumption": "Only unmatched traffic uses this logging rule. Confirm the target image supports logging under the default class."
+  },
+  {
+    "id": "iosxe-ikev2-dpd-global-periodic",
+    "feature": "ipsec-and-ike",
+    "native": "crypto ikev2 dpd 10 2 periodic\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-ikev2-flex.html",
+    "assumption": "Check the published IOS XE timer bounds separately from any actual peer timeout. No remote session was established."
+  },
+  {
+    "id": "iosxe-ikev2-dpd-global-on-demand",
+    "feature": "ipsec-and-ike",
+    "native": "crypto ikev2 dpd 3600 60 on-demand\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-ikev2-flex.html",
+    "assumption": "Check the published IOS XE timer bounds separately from any actual peer timeout. No remote session was established."
+  },
+  {
+    "id": "iosxe-ikev2-identity-host",
+    "feature": "ipsec-and-ike",
+    "native": "crypto ikev2 profile LAB-GATEWAY\n match identity remote fqdn partner.lab.example\n identity local fqdn edge.lab.example\n authentication local rsa-sig\n authentication remote rsa-sig\n dpd 30 6 on-demand\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-ikev2-flex.html",
+    "assumption": "Use distinct local and exact remote names. Verify the authentication material separately. No keys are included."
+  },
+  {
+    "id": "iosxe-ikev2-identity-domain",
+    "feature": "ipsec-and-ike",
+    "native": "crypto ikev2 profile LAB-GATEWAY\n match identity remote fqdn domain lab.example\n identity local fqdn edge.lab.example\n authentication local rsa-sig\n authentication remote rsa-sig\n dpd 30 6 on-demand\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-ikev2-flex.html",
+    "assumption": "The domain matches a broader set of peers than a single hostname. Review the scope. Verify the authentication material separately. No keys are included."
+  },
+  {
+    "id": "iosxe-ikev2-identity-address-v4",
+    "feature": "ipsec-and-ike",
+    "native": "crypto ikev2 profile LAB-GATEWAY\n match identity remote address 198.51.100.1 255.255.255.255\n identity local address 192.0.2.1\n authentication local rsa-sig\n authentication remote rsa-sig\n dpd 30 6 on-demand\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-ikev2-flex.html",
+    "assumption": "The local IPv4 identity is distinct from the peer selector. Verify the authentication material separately. No keys are included."
+  },
+  {
+    "id": "iosxe-ikev2-identity-address-v6",
+    "feature": "ipsec-and-ike",
+    "native": "crypto ikev2 profile LAB-GATEWAY\n match identity remote fqdn partner.lab.example\n identity local address 2001:db8:10::1\n authentication local rsa-sig\n authentication remote rsa-sig\n dpd 30 6 on-demand\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-ikev2-flex.html",
+    "assumption": "A local IPv6 address is the identity. It does not demonstrate transport reachability. Verify the authentication material separately. No keys are included."
+  },
+  {
+    "id": "iosxe-ikev2-identity-certificate-dn",
+    "feature": "ipsec-and-ike",
+    "native": "crypto ikev2 profile LAB-GATEWAY\n match identity remote fqdn partner.lab.example\n identity local dn\n authentication local rsa-sig\n authentication remote rsa-sig\n dpd 30 6 on-demand\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-ikev2-flex.html",
+    "assumption": "A certificate distinguished name requires separately provisioned credentials. Verify the authentication material separately. No keys are included."
+  },
+  {
+    "id": "iosxe-ikev2-dpd-overrides",
+    "feature": "ipsec-and-ike",
+    "native": "crypto ikev2 dpd 30 6 on-demand\ncrypto ikev2 profile LAB-GATEWAY\n match identity remote fqdn branch.lab.example\n dpd 20 5 periodic\ncrypto ikev2 profile LAB-SECOND\n match identity remote fqdn backup.lab.example\n dpd 60 10 on-demand\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-ikev2-flex.html",
+    "assumption": "Separate global dead peer detection from a periodic profile override. Confirm effective timers on both peers."
   }
 ]

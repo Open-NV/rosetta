@@ -32,7 +32,10 @@ module opennv-rosetta {
        logging where the source CLI supports them.
        Keep IS-IS topology export settings separate from OSPF on
        autonomous IOS XE. Retain IOS XE provider VPN address families,
-       neighbor activation and community export.";
+       neighbor activation and community export. Preserve IOS XE zone
+       firewall match ordering, access lists, nested classes and drop logging.
+       Distinguish autonomous IOS XE IKEv2 local and remote identities
+       and global and per-profile dead peer detection.";
   }
   revision 2026-12-29 {
     description
@@ -3976,10 +3979,21 @@ module opennv-rosetta {
         }
       }
     }
+    grouping iosxe-dpd {
+      leaf interval { type uint16 { range "10..3600"; } units seconds; mandatory true; }
+      leaf retry { type uint8 { range "2..60"; } units seconds; mandatory true; }
+      leaf mode { type enumeration { enum periodic; enum on-demand; } mandatory true; }
+    }
+
     container ipsec {
       presence "Profile-scoped, non-secret IKE and IPsec policy definitions.";
       leaf profile { type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; enum eos; } mandatory true; }
-      must "ike-proposal or ike-policy or ike-profile or transform-set or ipsec-profile or key-length-aligned or eos-ike-policy or eos-sa-policy or eos-ipsec-profile";
+      must "ike-proposal or ike-policy or ike-profile or transform-set or ipsec-profile or key-length-aligned or eos-ike-policy or eos-sa-policy or eos-ipsec-profile or dpd";
+      container dpd {
+        presence "Global IOS XE IKEv2 dead peer detection.";
+        must "../profile='iosxe'";
+        uses iosxe-dpd;
+      }
       list ike-proposal {
         key name;
         leaf name { type identifier; }
@@ -4000,10 +4014,29 @@ module opennv-rosetta {
         leaf name { type identifier; }
         container remote-identity {
           presence "Explicit remote identity selector.";
-          leaf kind { type enumeration { enum ipv4; enum any; enum certificate; } mandatory true; }
+          leaf kind { type enumeration { enum ipv4; enum any; enum certificate; enum fqdn; enum fqdn-domain; } mandatory true; }
+          leaf fqdn {
+            type string { length "1..253"; }
+            must "../../../profile='iosxe' and (../kind='fqdn' or ../kind='fqdn-domain')";
+          }
           leaf address { type ip-literal; }
           leaf mask { type ip-literal; }
           leaf name { type identifier; }
+        }
+        container local-identity {
+          presence "Explicit local IKEv2 identity.";
+          must "../../profile='iosxe'";
+          choice identity {
+            mandatory true;
+            leaf address { type ip-literal; }
+            leaf fqdn { type string { length "1..253"; } }
+            leaf dn { type boolean; must ".='true'"; }
+          }
+        }
+        container dpd {
+          presence "Dead peer detection scoped to this IKEv2 profile.";
+          must "../../profile='iosxe'";
+          uses iosxe-dpd;
         }
         leaf authentication-local { type enumeration { enum pre-share; enum rsa-sig; enum ecdsa-sig; } }
         leaf authentication-remote { type enumeration { enum pre-share; enum rsa-sig; enum ecdsa-sig; } }
@@ -8764,7 +8797,26 @@ module opennv-rosetta {
         ordered-by user;
         leaf name { type string; }
         leaf match { type enumeration { enum all; enum any; } mandatory true; }
-        leaf-list protocol { type identifier; min-elements 1; ordered-by user; }
+        must "(protocol and not(match-entry)) or (match-entry and not(protocol))";
+        leaf-list protocol { type identifier; ordered-by user; }
+        list match-entry {
+          key position;
+          ordered-by user;
+          must "../../profile = 'iosxe'";
+          description
+            "Ordered criteria when a class references an ACL or another
+             class. Protocol-only classes use the protocol leaf-list.";
+          leaf position { type uint16 { range "1..65535"; } }
+          choice criterion {
+            mandatory true;
+            leaf protocol { type identifier; }
+            leaf acl-number {
+              type uint16 { range "1..199 | 1300..2699"; }
+            }
+            leaf acl-name { type identifier; }
+            leaf class-map { type identifier; }
+          }
+        }
       }
       list inspect-policy {
         key name;
@@ -8776,6 +8828,11 @@ module opennv-rosetta {
           ordered-by user;
           leaf class { type string; mandatory true; }
           leaf action { type enumeration { enum inspect; enum pass; enum drop; } mandatory true; }
+          leaf log {
+            type boolean;
+            must ".='true' and ../action='drop' and ../../../profile='iosxe'";
+            description "Explicit logging of packets dropped by this rule.";
+          }
         }
       }
       list zone-pair {

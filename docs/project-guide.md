@@ -119,6 +119,7 @@ Review [tracked static routes on IOS and IOS XE](tracked-static-routes.md), [man
 - [SONiC management](sonic-management.md) and [switching](sonic-switching.md) cover CONFIG_DB management services, STP, MCLAG, FDB synchronization and fine-grained ECMP.
 - [VyOS management routing](vyos-management.md) covers SSH binding, dual-stack VRF routes, forwarding and IPv6 discovery settings.
 - [Fleet comparison](fleet.md) checks pairs of complete configurations serially and reports drift and missing coverage.
+- [Standalone IOS XE security test](iosxe-security.md) checks firewall direction, drop logging and VPN profile dependencies on one isolated router.
 - [Standalone IOS XE routing over Ethernet](iosxe-transport.md) checks how the router keeps VPN routes, monitoring settings and topology export separate.
 - [Autonomous IOS XE Ethernet handoff](iosxe-handoff.md) combines 54 settings, including first-hop redundancy, multicast, OSPF, policy routing and multipoint GRE. The regression tests change 45 values and remove each setting in turn.
 - [IOS XE Ethernet over GRE](iosxe-eogre.md) covers 16 independent autonomous tunnel examples with explicit transport, source, key and VLAN.

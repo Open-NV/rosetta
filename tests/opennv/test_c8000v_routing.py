@@ -6,6 +6,7 @@ import subprocess
 import pytest
 
 from lab.c8000v import replay_routing as routing
+from lab.c8000v import security_report
 
 STUB = r"""#!/usr/bin/env python3
 import os
@@ -235,6 +236,14 @@ def test_security_console(tmp_path, scenario):
         return
     assert result.returncode == 0, result.stderr
     text = path.read_text()
+    packages, observed = security_report.replay(path)
+    assert len(packages) == 4
+    assert observed["wan"]["grade"] == observed["lan"]["grade"] == "preexisting"
+    summary = security_report.summary(path)
+    assert summary["confirmed"] == sum(bool(row["observed"]) for row in observed.values())
+    if scenario == "ok":
+        assert summary["confirmed"] == 40
+        assert "  drop log" in security_report.selected(path)
     for private in ("SERIAL-DO-NOT-EXPORT", "private-account", "token", "NEVER-EXPORT"):
         assert private not in text + result.stdout + result.stderr
     header, *rows = text.splitlines()
@@ -258,3 +267,19 @@ def test_security_console(tmp_path, scenario):
         assert "default-action|accepted|absent|input|input|none" in rows
         assert "streams-action|accepted|absent|input|input|none" in rows
         assert "lan-zone|accepted|absent|input|input|none" in rows
+    for old, new in [
+        ("packages|", "account|"),
+        ("packages|" + packages[0], "packages|private-id"),
+        ("lan|accepted|input", "lan|accepted|absent"),
+        ("wan|accepted|input", "wan|skipped|input"),
+        ("|none", "|invalid"),
+        ("|accepted", "|bogus"),
+    ]:
+        assert old in text
+        path.write_text(text.replace(old, new, 1))
+        with pytest.raises(ValueError):
+            security_report.replay(path)
+    if scenario == "blocked":
+        path.write_text(text.replace("|dependency", "|parent", 1))
+        with pytest.raises(ValueError):
+            security_report.replay(path)

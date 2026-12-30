@@ -3970,3 +3970,19 @@ iosxe-vpnv4-vpnv6-independent|L3VPN
 iosxe-vpnv6-multiple-neighbors|L3VPN
 iosxe-vrf-ipv4-unicast|L3VPN
 iosxe-vrf-ipv6-unicast|L3VPN
+iosxe-zbf-acl-first|Firewall
+iosxe-zbf-protocol-first|Firewall
+iosxe-zbf-numeric|Firewall
+iosxe-zbf-nested|Firewall
+iosxe-zbf-either-acl|Firewall
+iosxe-zbf-log-specific|Firewall
+iosxe-zbf-typed-default|Firewall
+iosxe-zbf-class-default-log|Firewall
+iosxe-ikev2-dpd-global-periodic|IPsec and IKE
+iosxe-ikev2-dpd-global-on-demand|IPsec and IKE
+iosxe-ikev2-identity-host|IPsec and IKE
+iosxe-ikev2-identity-domain|IPsec and IKE
+iosxe-ikev2-identity-address-v4|IPsec and IKE
+iosxe-ikev2-identity-address-v6|IPsec and IKE
+iosxe-ikev2-identity-certificate-dn|IPsec and IKE
+iosxe-ikev2-dpd-overrides|IPsec and IKE

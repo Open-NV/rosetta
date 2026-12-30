@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 
+from .acl import number_class
 from .model import ConfigError
 from .sdwan import is_service_vpn
 
@@ -50,6 +51,74 @@ def _name(value):
     return value
 
 
+def _add_match(row, profile, line):
+    # Keep the existing protocol-only representation until a different
+    # criterion appears. A mixed list preserves the order of all matches.
+    if m := re.fullmatch(r"match protocol ([a-z0-9-]+)", line):
+        _need(_supported(profile, m[1]), "Unsupported inspect protocol")
+        if "protocol" in row:
+            row["protocol"].append(m[1])
+            return
+        criterion = {"protocol": m[1]}
+    elif profile == "iosxe" and (m := re.fullmatch(r"match access-group name (\S+)", line)):
+        criterion = {"acl-name": _name(m[1])}
+    elif profile == "iosxe" and (m := re.fullmatch(r"match access-group ([1-9][0-9]{0,3})", line)):
+        criterion = {"acl-number": int(m[1])}
+    elif profile == "iosxe" and (m := re.fullmatch(r"match class-map (\S+)", line)):
+        criterion = {"class-map": _name(m[1])}
+    else:
+        raise ConfigError("Unsupported firewall class criterion")
+    if "protocol" in row:
+        row["match-entry"] = [
+            {"position": index, "protocol": token}
+            for index, token in enumerate(row.pop("protocol"), 1)
+        ]
+    entries = row["match-entry"]
+    entries.append({"position": len(entries) + 1, **criterion})
+
+
+def _class_protocols(profile, row, previous):
+    """Validate each match and propagate nested application restrictions."""
+    if "protocol" in row:
+        _need(set(row) == {"name", "match", "protocol"})
+        tokens = row["protocol"]
+        _need(isinstance(tokens, list) and tokens)
+        _need(all(isinstance(p, str) and _supported(profile, p) for p in tokens))
+        _need(len(tokens) == len(set(tokens)), "Duplicate protocol match")
+        return set(tokens)
+    _need(profile == "iosxe" and set(row) == {"name", "match", "match-entry"})
+    entries = row["match-entry"]
+    _need(isinstance(entries, list) and entries)
+    seen, protocols = set(), set()
+    for index, entry in enumerate(entries, 1):
+        _need(
+            isinstance(entry, dict)
+            and len(entry) == 2
+            and type(entry.get("position")) is int
+            and entry["position"] == index,
+            "Expected consecutive firewall match positions",
+        )
+        key = next(k for k in entry if k != "position")
+        value = entry[key]
+        if key == "protocol":
+            _need(isinstance(value, str) and _supported(profile, value))
+            protocols.add(value)
+        elif key == "acl-name":
+            _name(value)
+        elif key == "acl-number":
+            _need(type(value) is int)
+            number_class(str(value))
+        elif key == "class-map":
+            _need(_name(value) in previous, "Nested firewall class must already be declared")
+            protocols.update(previous[value])
+        else:
+            raise ConfigError("Unknown firewall match")
+        _need((key, value) not in seen, "Duplicate firewall match")
+        seen.add((key, value))
+    _need(any(key != "protocol" for key, _ in seen), "Use protocol for protocol-only matches")
+    return protocols
+
+
 def validate(data):
     _need(
         isinstance(data, dict)
@@ -79,18 +148,10 @@ def validate(data):
     _need(isinstance(classes, list))
     class_map = {}
     for row in classes:
-        _need(isinstance(row, dict) and set(row) == {"name", "match", "protocol"})
+        _need(isinstance(row, dict) and "name" in row and row.get("match") in ("all", "any"))
         name = _name(row["name"])
         _need(name.lower() != "class-default" and name not in class_map)
-        _need(
-            row["match"] in {"all", "any"} and isinstance(row["protocol"], list) and row["protocol"]
-        )
-        _need(
-            all(isinstance(p, str) and _supported(profile, p) for p in row["protocol"]),
-            "Unsupported inspect protocol",
-        )
-        _need(len(row["protocol"]) == len(set(row["protocol"])), "Duplicate protocol match")
-        class_map[name] = row
+        class_map[name] = _class_protocols(profile, row, class_map)
     policies = data.get("inspect-policy", [])
     _need(isinstance(policies, list))
     policy_map = {}
@@ -102,7 +163,15 @@ def validate(data):
         )
         seen, default_seen = set(), False
         for rule in row["inspect-rule"]:
-            _need(isinstance(rule, dict) and set(rule) == {"class", "action"})
+            _need(
+                isinstance(rule, dict)
+                and set(rule) in ({"class", "action"}, {"class", "action", "log"})
+            )
+            if "log" in rule:
+                _need(
+                    profile == "iosxe" and rule["action"] == "drop" and rule["log"] is True,
+                    "Logged drops require an IOS XE drop action",
+                )
             cls, action = rule["class"], rule["action"]
             _need(isinstance(cls, str) and action in {"inspect", "pass", "drop"})
             is_default = cls == "class-default"
@@ -128,9 +197,8 @@ def validate(data):
         _need(src != dst and pol in policy_map, "Invalid zone pair or policy reference")
         if "self" in (src, dst):
             for rule in policy_map[pol]["inspect-rule"]:
-                definition = class_map.get(rule["class"], {})
                 _need(
-                    "https" not in definition.get("protocol", []),
+                    "https" not in class_map.get(rule["class"], set()),
                     "Application-aware HTTPS matches are outside self-zone scope",
                 )
         _need(
@@ -204,27 +272,34 @@ class Projection:
             _need(managed and len(p) == 1 and m and "vpn" not in zone, "Invalid zone VPN")
             zone["vpn"] = int(m[1])
         elif p[0] in self._classes:
-            m = re.fullmatch(r"match protocol ([a-z0-9-]+)", c)
-            _need(
-                len(p) == 1 and m and _supported(self.profile, m[1]), "Unsupported inspect protocol"
-            )
-            self._classes[p[0]]["protocol"].append(m[1])
+            _need(len(p) == 1)
+            _add_match(self._classes[p[0]], self.profile, c)
         elif p[0] in self._policies:
             rules = self._policies[p[0]]["inspect-rule"]
+            defaults = {"class class-default"}
+            if self.profile == "iosxe":
+                defaults.add("class type inspect class-default")
             if len(p) == 1:
-                m = re.fullmatch(r"class type inspect (\S+)", c)
-                _need(c == "class class-default" or (m and m[1].lower() != "class-default"))
-                rules.append({"class": _name(m[1]) if m else "class-default"})
+                if c in defaults:
+                    rules.append({"class": "class-default"})
+                else:
+                    m = re.fullmatch(r"class type inspect (\S+)", c)
+                    _need(m and m[1].lower() != "class-default")
+                    rules.append({"class": _name(m[1])})
             else:
-                _need(len(p) == 2 and rules and c in {"inspect", "pass", "drop"})
+                _need(len(p) == 2 and rules)
                 rule = rules[-1]
                 expected = (
-                    "class class-default"
+                    defaults
                     if rule["class"] == "class-default"
-                    else "class type inspect " + rule["class"]
+                    else {"class type inspect " + rule["class"]}
                 )
-                _need(p[1] == expected and "action" not in rule)
-                rule["action"] = c
+                _need(p[1] in expected and "action" not in rule)
+                if self.profile == "iosxe" and c == "drop log":
+                    rule.update(action="drop", log=True)
+                else:
+                    _need(c in {"inspect", "pass", "drop"})
+                    rule["action"] = c
         elif p[0] in self._pairs:
             row = self._pairs[p[0]]
             m = re.fullmatch(r"service-policy type inspect (\S+)", c)
@@ -260,8 +335,18 @@ def render(profile, data):
             lines.append(f" vpn {z['vpn']}\n")
     for row in data.get("inspect-class", []):
         lines.append(f"class-map type inspect match-{row['match']} {row['name']}\n")
-        for proto in row["protocol"]:
+        for proto in row.get("protocol", []):
             lines.append(f" match protocol {proto}\n")
+        for criterion in row.get("match-entry", []):
+            for key, label in (
+                ("acl-name", "access-group name"),
+                ("acl-number", "access-group"),
+                ("class-map", "class-map"),
+                ("protocol", "protocol"),
+            ):
+                if key in criterion:
+                    lines.append(f" match {label} {criterion[key]}\n")
+                    break
     for row in data.get("inspect-policy", []):
         lines.append(f"policy-map type inspect {row['name']}\n")
         for rule in row["inspect-rule"]:
@@ -271,7 +356,8 @@ def render(profile, data):
                 else f" class type inspect {rule['class']}"
             )
             lines.append(prefix + "\n")
-            lines.append(f"  {rule['action']}\n")
+            suffix = " log" if rule.get("log") else ""
+            lines.append(f"  {rule['action']}{suffix}\n")
     for row in data.get("zone-pair", []):
         lines.append(
             f"zone-pair security {row['name']} source {row['source']} destination {row['destination']}\n"
