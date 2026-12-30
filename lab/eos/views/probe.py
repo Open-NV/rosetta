@@ -31,6 +31,8 @@ PLAN = {
         "no snmp-server view LAB-SYS system",
         "no snmp-server view LAB-OID 1.3.6.1.2.1.1",
     ),
+    "readback_spelling": (SYS_ROOT + "d", SYS_CHILD + "d"),
+    "final_cleanup": ("no snmp-server view LAB-SYS system.2", "no snmp-server view LAB-SYS system"),
 }
 
 # Permit equivalent spellings of the three planned subtrees only. Keep
@@ -49,7 +51,11 @@ SYSTEM = (
 def variants(command, arc="", aliases=()):
     server, view, name, _, action = command.split()
     subtrees = [root + arc for root in SYSTEM] + list(aliases)
-    return tuple(f"{server} {view} {name} {tree} {action}" for tree in subtrees)
+    return tuple(
+        f"{server} {view} {name} {tree} {spelling}"
+        for spelling in (action, action + "d")
+        for tree in subtrees
+    )
 
 
 LINES = {
@@ -67,6 +73,8 @@ EXPECTED = {
     "oid_exclude": frozenset({SYS_ROOT, SYS_CHILD, OID_ROOT, OID_CHILD}),
     "oid_restore": frozenset({SYS_ROOT, SYS_CHILD, OID_ROOT}),
     "cleanup": frozenset(),
+    "readback_spelling": frozenset({SYS_ROOT, SYS_CHILD}),
+    "final_cleanup": frozenset(),
 }
 
 

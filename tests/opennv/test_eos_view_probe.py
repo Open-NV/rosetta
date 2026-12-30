@@ -89,6 +89,7 @@ def test_experiment_reads_twice_each_phase_and_cleans_up(monkeypatch):
         [],
         [],
     ]
+    states.extend([[probe.SYS_ROOT + "d", probe.SYS_CHILD + "d"]] * 2 + [[], []])
     commands = []
 
     def command(line, *args, **kwargs):
@@ -104,7 +105,7 @@ def test_experiment_reads_twice_each_phase_and_cleans_up(monkeypatch):
     assert report["complete"]
     assert all(item["stable"] and item["matches_expected"] for item in report["phases"].values())
     assert all("immediate" in phase and "repeat" in phase for phase in report["phases"].values())
-    assert len([line for line in commands if line == "show running-config"]) == 13
+    assert len([line for line in commands if line == "show running-config"]) == 17
 
 
 def test_plan_has_no_community_user_host_or_active_probe_commands():
