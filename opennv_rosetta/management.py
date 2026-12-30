@@ -316,6 +316,8 @@ def cli(platform, cfg, line):
             store(cfg, "nxos-ssh-source-interface", m[1])
     elif line == SSH.get(platform):
         store(cfg, "ssh-version", 2)
+    elif platform == "iosxe" and (m := re.fullmatch(r"ip ssh time-out ([1-9][0-9]{0,2})", line)):
+        store(cfg, "iosxe-ssh-timeout-seconds", decimal(m[1], 120))
     elif platform == "iosxe_sdwan" and (
         m := re.fullmatch(r"memory free low-watermark processor ([0-9]+)", line)
     ):
@@ -546,6 +548,10 @@ def lines(platform, cfg):
         if platform not in SSH:
             raise ConfigError("No SSH version mapping")
         out.append(SSH[platform])
+    if "iosxe-ssh-timeout-seconds" in cfg:
+        if platform != "iosxe":
+            raise ConfigError("SSH authentication timeout requires autonomous IOS XE")
+        out.append(f"ip ssh time-out {cfg['iosxe-ssh-timeout-seconds']}")
     if "ssh-port" in cfg and vy:
         out.append(f"set service ssh port {cfg['ssh-port']}")
     if "sdwan-low-watermark" in cfg:

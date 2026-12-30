@@ -1963,6 +1963,58 @@
     }
   },
   {
+    "id": "ssh-timeout-1",
+    "native": "ip ssh time-out 1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "iosxe-ssh-timeout-seconds": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "ssh-timeout-45",
+    "native": "ip ssh time-out 45\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "iosxe-ssh-timeout-seconds": 45
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "ssh-timeout-60",
+    "native": "ip ssh time-out 60\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "iosxe-ssh-timeout-seconds": 60
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "ssh-timeout-120",
+    "native": "ip ssh time-out 120\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "iosxe-ssh-timeout-seconds": 120
+          }
+        }
+      }
+    }
+  },
+  {
     "id": "log-notifications",
     "native": "logging trap notifications\n",
     "expected": {

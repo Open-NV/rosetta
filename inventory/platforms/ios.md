@@ -38,7 +38,7 @@ Example links open the first case in each group. Vector includes independent exp
 | AAA method lists | V | [documented 2](#source-2) · [documented 953](#source-953) | — | [Strict 24](../../fixtures/research/ios.json#L920) | Login, exec, commands, accounting, named/default and fallback |
 | RADIUS | V | [documented 2](#source-2) | — | [Strict 5](../../fixtures/research/ios.json#L1907) · [Inspect 1](../../fixtures/research/ios.json#L143) | Servers, groups, ports, retransmit, source, VRF and failover |
 | TACACS+ | V | [documented 2](#source-2) | — | [Strict 3](../../fixtures/research/ios.json#L927) | Endpoints, VRFs, ordered groups, deadtime and command authorization |
-| SSH | V | [documented 2](#source-2) | — | [Vector 1](../../fixtures/typed/ios.json#L1707) · [Strict 1](../../fixtures/research/ios.json#L353) | Version, client source interface and VRF, source filtering, idle timeout, host key references and algorithms |
+| SSH | V | [documented 2](#source-2) | — | [Vector 1](../../fixtures/typed/ios.json#L1707) · [Strict 1](../../fixtures/research/ios.json#L353) | Version, client source interface and VRF, source filtering, authentication and idle timeouts, host key references and algorithms |
 | TLS and trust | P | — | — | [Strict 1](../../fixtures/research/ios.json#L934) | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
 | File services | V | — | — | [Strict 2](../../fixtures/research/ios.json#L1123) | SCP, SFTP and TFTP source, VRF and permissions |
 | Redundancy | H | — | — | [Plan 1](../../fixtures/hardware/ios.json#L138) | Standby supervisor, SSO, NSF, BGP NSR, switchover, redundant power feeds and managed application HA |

@@ -1,0 +1,45 @@
+{
+  "platform": "iosxe",
+  "release": "17.18.5",
+  "image": "c8000v-universalk9_8G_serial.17.18.05.qcow2",
+  "image_sha512": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "source": "https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5",
+  "emulator": "QEMU x86_64 TCG, snapshot disk, isolated NICs",
+  "resources": {
+    "cpus": 1,
+    "container_memory_gib": 6,
+    "network": "none",
+    "host_mounts": false
+  },
+  "candidate": "lab/c8000v/probe.psv",
+  "started_utc": "2026-12-30T16:05:16Z",
+  "finished_utc": "2026-12-30T16:27:57Z",
+  "runner_revision": "66828e996b54707d32c1572e16e3fa1f1ca7c928",
+  "runner_sha256": {
+    "lab/c8000v/Dockerfile": "2ff21314eb362496950486f00b8b79298c48232c15af1081dfcdc5a70cbdb043",
+    "lab/c8000v/run.sh": "f5e62e16c6f51f8738887ee7617d1c0ddd9e1214ca2ccc4456a364d336c4a5de",
+    "lab/c8000v/run-container.sh": "4cd4a382995318131fa0de2c561096ce697f2ebf9580449393c2dcc72e5961ed",
+    "lab/c8000v/run-c8000v.exp": "48508df4cacf7ad951bdfe70f0e60d001d58ade1cc4a338aa6c8f90c1ba242f6",
+    "lab/c8000v/run-c8000v-full-readback.exp": "888cad6570635f1a6e673f390fb298da81f7f6b2bb55e538a65307613ee3b54a",
+    "lab/c8000v/run-c8000v-eogre.exp": "db0b150bb067b627289a9920b441265f240ebf02f6e376ef1a2beee6ed15b36b",
+    "lab/c8000v/run-c8000v-handoff.exp": "cd263d92276057ecca2f168a61513b087a24724c5b8e9ff6fe3d3c751e3de63a",
+    "lab/c8000v/run-c8000v-probe.exp": "637be65c5387093ed6fe28c6dca786f8f0c9fea53fc4bd65119eeacd5167d36d",
+    "lab/c8000v/probe.psv": "432cd7455e9ae2d7f276c6a8e74d8384712669827e17325ab8f09f6077de8917"
+  },
+  "artifact_sha256": {
+    "projection.txt": "2e202f71c21a58b5bd2e907991142b41241cc62ab5d892f4c8ebf811be53de14",
+    "apply.cfg": "ef8a67975ce62d8f3c5be15ac910324ca748bc9c0d8e0b9e107748d410ad3f55",
+    "change.cfg": "eb1b1871c6361175b58234a3ddfdfb4bc99253fad92088868851624155c1365d",
+    "acl-display.txt": "2abaacf3da932880f269ed7ad1c38013ae607ec12fbf8f7cc506b4b9e50141e2"
+  },
+  "status": "projection-complete",
+  "exit_code": 0,
+  "owned_container_removed": true,
+  "command_count": 21,
+  "query_count": 34,
+  "forwarding_tested": false,
+  "managed_tested": false,
+  "persistence_tested": false,
+  "peer_tested": false,
+  "scope": "One disposable autonomous guest. apply.cfg and change.cfg contain only fixed ordinary running configuration selections present in both reads of the same stage, in first-read order with separators. Default-inclusive settings and ACL display results are separate. Unselected, missing or intermittent text cannot establish absence. No keys, login, ACL traffic, peer election, reachability or reboot tested."
+}

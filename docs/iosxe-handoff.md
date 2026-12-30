@@ -91,3 +91,30 @@ python -m lab.c8000v.handoff_report "$base/trial-1/projection.txt" --compare "$b
 ```
 
 The comparison uses outcome categories. A setting marked `changed` in both trials may have appeared on different reads. Inspect the presence bits in the [first](../fixtures/captures/iosxe/c8000v-handoff/trial-1/projection.txt) and [second](../fixtures/captures/iosxe/c8000v-handoff/trial-2/projection.txt) records to check direction.
+
+## Focused comparison on standalone IOS XE
+
+The [third guest](../fixtures/captures/iosxe/c8000v-probe/trial-1/provenance.json) answered a smaller question. When the full configuration omitted an expected line, could we see it by asking the router about that setting directly?
+
+The [commands](../lab/c8000v/probe.psv) ran in one disposable Catalyst 8000V 17.18.05 guest. We sampled the initial configuration, applied settings, read them twice, changed five settings and read twice more. All 21 commands returned to the expected prompt without a recognized error. That alone does not establish that they took effect.
+
+| Setting | What the router returned | What remains open |
+|---|---|---|
+| SSH | The ordinary configuration showed a 45-second authentication timeout twice, then 60 seconds twice. The view including defaults showed SSH version 2 even before the change. | We cannot attribute version 2 to the command. No keys, login or session expiry tested. |
+| IPv4 routing | The view including defaults contained `ip routing` on all four later reads. The ordinary view never showed it. | No proof of a transition or of packet forwarding. |
+| Ethernet port | GigabitEthernet1 showed `shutdown` initially and twice at the end. Neither intermediate read selected that line. | Missing text alone cannot establish link state. |
+| IPv6 router advertisements | Interval and lifetime changed from `120 40` and 600 to `150 50` and 601 on GigabitEthernet1. Both reads agreed at each stage. | No advertisements captured. |
+| VRRP | All four interface reads contained group 1 and virtual address 192.0.2.1. | No election or failover test. |
+| Management VRF | GigabitEthernet2 returned the Mgmt-vrf binding and 198.51.100.10/24 in both stages. | This is an ordinary virtual Ethernet port. Dedicated management hardware and reachability need separate checks. |
+| Console | IOS XE shortened `line console 0` to `line con 0`. Only one read showed 15 minutes 30 seconds. Both final reads showed 5 minutes 30 seconds. Rosetta now reads either header on standalone IOS XE. | No remote terminal or timer expiry test. |
+| IPv6 access list | The [access-list display](../fixtures/captures/iosxe/c8000v-probe/trial-1/acl-display.txt) returned the two rules in order on all four checks. The filtered running configuration never returned a matching pair. | Keep the running configuration discrepancy open. Neither interface attachment nor traffic filtering was tested. |
+
+Read the [initial selections](../fixtures/captures/iosxe/c8000v-probe/trial-1/apply.cfg) and [later selections](../fixtures/captures/iosxe/c8000v-probe/trial-1/change.cfg) as fragments. Each retains ordinary configuration lines seen twice in its own stage. The [complete set of selected observations](../fixtures/captures/iosxe/c8000v-probe/trial-1/projection.txt) keeps each query separate. An `ok` query reached the expected prompt without a detected error. It can still be missing lines.
+
+Cisco's [IOS XE 17.x SSH guide](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-secure-shell-v2-0.html) explains the authentication timeout. The [17.18.1 IP model](https://github.com/YangModels/yang/blob/main/vendor/cisco/xe/17181/Cisco-IOS-XE-ip.yang#L4854-L4869) defines 1 through 120 seconds and lists defaults of 120 seconds and version 2. Rosetta preserves an explicit timeout and leaves omitted values unspecified. The 1- and 120-second configuration examples were tested offline. The guest showed 120 as its initial default.
+
+Run the [offline comparison](../tests/opennv/test_c8000v_probe_observations.py) without Docker.
+
+```sh
+python -m pytest -q tests/opennv/test_c8000v_probe_observations.py
+```

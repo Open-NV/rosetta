@@ -27,7 +27,7 @@ def _line_name(profile, header):
     if profile == "iosxe_sdwan":
         return {"line console 0": "console:0", "line vty 0 4": "vty:0-4"}.get(header)
     if profile in {"ios", "iosxe"}:
-        if match := re.fullmatch(r"line console 0", header):
+        if header == "line console 0" or (profile == "iosxe" and header == "line con 0"):
             return "console:0"
         if match := re.fullmatch(r"line vty ([0-9]{1,2}) ([0-9]{1,2})", header):
             start, end = int(match[1]), int(match[2])

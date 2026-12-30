@@ -51,7 +51,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | AAA method lists | V | V | C | V | V | V | P | P | Login, exec, commands, accounting, named/default and fallback |
 | RADIUS | V | V | C | V | V | V | V | V | Servers, groups, ports, retransmit, source, VRF and failover |
 | TACACS+ | V | V | C | V | V | V | V | P | Endpoints, VRFs, ordered groups, deadtime and command authorization |
-| SSH | V | V | C | V | V | V | V | V | Version, client source interface and VRF, source filtering, idle timeout, host key references and algorithms |
+| SSH | V | V | C | V | V | V | V | V | Version, client source interface and VRF, source filtering, authentication and idle timeouts, host key references and algorithms |
 | TLS and trust | P | P | C | P | P | P | P | P | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
 | File services | V | V | C | V | V | V | ? | P | SCP, SFTP and TFTP source, VRF and permissions |
 | Redundancy | H | H | H | H | H | H | H | - | Standby supervisor, SSO, NSF, BGP NSR, switchover, redundant power feeds and managed application HA |

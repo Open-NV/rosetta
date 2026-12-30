@@ -1,0 +1,3 @@
+IPv6 access list LAB6
+    deny udp any host 2001:DB8::80 range 5000 5100 sequence 10
+    permit ipv6 any any sequence 30

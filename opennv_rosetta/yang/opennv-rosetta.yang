@@ -25,7 +25,8 @@ module opennv-rosetta {
        Add Ethernet static IP source bindings, Catalyst ARP ACLs,
        protected trunk scopes and explicit IP source guard exclusions.
        Preserve SONiC FEATURE startup policy, scope and ownership.
-       Preserve Cisco and EOS SNMP view subtree selection and exclusions.";
+       Preserve Cisco and EOS SNMP view subtree selection and exclusions.
+       Model explicit SSH authentication timeouts on autonomous IOS XE.";
   }
   revision 2026-12-29 {
     description
@@ -6979,6 +6980,15 @@ module opennv-rosetta {
         leaf snmp-contact { type string { length "1..240"; } }
         leaf snmp-location { type string { length "1..240"; } }
         leaf ssh-version { type uint8 { range "2"; } }
+        leaf iosxe-ssh-timeout-seconds {
+          type uint8 { range "1..120"; }
+          units "seconds";
+          description
+            "Explicit SSH authentication timeout on autonomous IOS XE.
+             Omission leaves the timer unspecified, including on releases
+             that suppress the default in the running configuration.";
+          reference "Cisco-IOS-XE-ip, IOS XE 17.18.1, ip ssh time-out";
+        }
         leaf nxos-ssh-source-interface {
           type identifier;
           description "SSH client source when the command omits VRF.";

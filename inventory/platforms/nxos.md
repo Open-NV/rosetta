@@ -38,7 +38,7 @@ Example links open the first case in each group. Vector includes independent exp
 | AAA method lists | V | — | — | [Strict 1](../../fixtures/research/nxos.json#L717) | Login, exec, commands, accounting, named/default and fallback |
 | RADIUS | V | — | — | [Strict 1](../../fixtures/research/nxos.json#L724) | Servers, groups, ports, retransmit, source, VRF and failover |
 | TACACS+ | V | [documented 16](#source-16) | — | [Strict 5](../../fixtures/research/nxos.json#L731) | Endpoints, VRFs, ordered groups, deadtime and command authorization |
-| SSH | V | — | [Path](../schema/search.md#match-nxos-ssh) | [Strict 4](../../fixtures/research/nxos.json#L738) | Version, client source interface and VRF, source filtering, idle timeout, host key references and algorithms |
+| SSH | V | — | [Path](../schema/search.md#match-nxos-ssh) | [Strict 4](../../fixtures/research/nxos.json#L738) | Version, client source interface and VRF, source filtering, authentication and idle timeouts, host key references and algorithms |
 | TLS and trust | P | — | [Path](../schema/search.md#match-nxos-tls-and-trust) | [Strict 2](../../fixtures/research/nxos.json#L1277) | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
 | File services | V | — | — | [Strict 1](../../fixtures/research/nxos.json#L745) | SCP, SFTP and TFTP source, VRF and permissions |
 | Redundancy | H | — | — | [Plan 4](../../fixtures/hardware/nxos.json#L111) | Standby supervisor, SSO, NSF, BGP NSR, switchover, redundant power feeds and managed application HA |

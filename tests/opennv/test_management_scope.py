@@ -205,3 +205,36 @@ def test_references_resolve_only_after_assembly(platform, case_id, issue, comple
     assembled = merge(fragment, parse(platform, complement))
     assert not check_references(assembled)
     assert parse(platform, translate(platform, assembled)) == assembled
+
+
+@pytest.mark.parametrize("seconds", [1, 45, 60, 120])
+def test_iosxe_ssh_authentication_timer_is_independent_of_version(seconds):
+    command = f"ip ssh time-out {seconds}\n"
+    doc = parse("iosxe", command)
+    assert doc[ROOT]["system"]["config"] == {"iosxe-ssh-timeout-seconds": seconds}
+    assert translate("iosxe", doc) == command
+    combined = parse("iosxe", command + "ip ssh version 2\n")
+    assert translate("iosxe", combined) == "ip ssh version 2\n" + command
+    assert parse("iosxe", translate("iosxe", combined)) == combined
+
+
+@pytest.mark.parametrize(
+    "suffix", ["0", "-1", "01", "121", "true", "1.0", "45 2", "45\nip ssh time-out 60"]
+)
+def test_iosxe_ssh_invalid_timeout(suffix):
+    with pytest.raises(ConfigError):
+        parse("iosxe", f"ip ssh time-out {suffix}\n")
+
+
+@pytest.mark.parametrize("value", [0, 121, True, "45"])
+def test_iosxe_ssh_invalid_model(value):
+    with pytest.raises(ConfigError):
+        validate({ROOT: {"system": {"config": {"iosxe-ssh-timeout-seconds": value}}}})
+
+
+@pytest.mark.parametrize(
+    "platform", ["ios", "iosxe_sdwan", "iosxr", "nxos", "eos", "sonic", "vyos"]
+)
+def test_iosxe_timer_does_not_silently_transfer_to_another_os(platform):
+    with pytest.raises(ConfigError):
+        translate(platform, parse("iosxe", "ip ssh time-out 45\n"))

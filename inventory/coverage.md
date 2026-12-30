@@ -7,7 +7,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
 | ios | [244](../fixtures/typed/ios.json) | [462](../fixtures/research/ios.json) | 453 | 0 | 154 |
-| iosxe | [276](../fixtures/typed/iosxe.json) | [583](../fixtures/research/iosxe.json) | 560 | 0 | 172 |
+| iosxe | [280](../fixtures/typed/iosxe.json) | [583](../fixtures/research/iosxe.json) | 560 | 0 | 172 |
 | iosxe_sdwan | [271](../fixtures/typed/iosxe_sdwan.json) | [264](../fixtures/research/iosxe_sdwan.json) | 254 | 0 | 97 |
 | nxos | [236](../fixtures/typed/nxos.json) | [438](../fixtures/research/nxos.json) | 411 | 0 | 148 |
 | iosxr | [185](../fixtures/typed/iosxr.json) | [515](../fixtures/research/iosxr.json) | 440 | 52 | 140 |

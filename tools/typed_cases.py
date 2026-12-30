@@ -4446,6 +4446,13 @@ def vectors(platform):
                 "ssh server v2" if xr else "ip ssh version 2",
                 system={"config": {"ssh-version": 2}},
             )
+    if platform == "iosxe":
+        for seconds in (1, 45, 60, 120):
+            yield case(
+                f"ssh-timeout-{seconds}",
+                f"ip ssh time-out {seconds}",
+                system={"config": {"iosxe-ssh-timeout-seconds": seconds}},
+            )
     if ios:
         for level in ("notifications", "informational", "errors"):
             yield case(

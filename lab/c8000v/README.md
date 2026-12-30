@@ -70,6 +70,10 @@ The reader selects only known lines at global or one-level scope. It anchors eac
 
 The only exported projection has columns `id|prompt outcome|baseline|first|repeat`. A selected line must be absent in the baseline and present in both later reads to receive credit. Exact spelling matters. Defaults, aliases, asynchronous output and a different heading can all cause a miss. Review [the replay logic](replay_handoff.py) and the per-setting outcomes before drawing conclusions. The plan observes no external link, packet delivery, neighbor or persistence behavior.
 
+### Focused comparison
+
+The optional `probe` mode runs the [fixed changes](probe.psv) in a single fresh guest. Use the same image verification and build steps as for the handoff. Choose a new private cache with `ROSETTA_CACHE_DIR` and run `bash lab/c8000v/run.sh probe`. The runner copies only a fixed selection of lines and command outcomes to `captures/c8000v-probe.psv`. Its ordinary configuration, defaults and access-list display are separate views. See the [comparison and offline replay](../../docs/iosxe-handoff.md#focused-comparison-on-standalone-ios-xe) before considering another boot.
+
 ## Ethernet over GRE
 
 The [EoGRE experiment](../../docs/iosxe-eogre.md) has a separate fixed command plan for six synthetic tunnels. It checks the target interfaces are absent before applying the plan. Two complete scans select exact child commands under the expected parent after a settling period. A command can return a prompt without appearing in either scan. Probe acceptance, exact readback and actual forwarding remain separate observations.

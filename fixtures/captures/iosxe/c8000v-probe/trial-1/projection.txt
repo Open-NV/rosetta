@@ -1,0 +1,121 @@
+read|before|normal|ok
+read|before|defaults|ok
+seen|before|defaults||ip ssh time-out 120
+seen|before|defaults||ip ssh version 2
+read|before|port1|ok
+seen|before|port1|interface GigabitEthernet1| shutdown
+read|before|port2|ok
+read|before|console|ok
+read|before|acl|ok
+cmd|ssh|accepted
+cmd|ssh-timeout|accepted
+cmd|routing4|accepted
+cmd|routing6|accepted
+cmd|ext6|accepted
+cmd|other6|accepted
+cmd|port4|accepted
+cmd|port6|accepted
+cmd|nd-interval|accepted
+cmd|nd-life|accepted
+cmd|vrrp|accepted
+cmd|up|accepted
+cmd|mgmt-af|accepted
+cmd|mgmt-bind|accepted
+cmd|mgmt-ip|accepted
+cmd|console|accepted
+read|apply-1|normal|ok
+seen|apply-1|normal||ipv6 unicast-routing
+seen|apply-1|normal||ip ssh time-out 45
+read|apply-1|defaults|ok
+seen|apply-1|defaults||ip routing
+seen|apply-1|defaults||ipv6 unicast-routing
+seen|apply-1|defaults||ip ssh time-out 45
+seen|apply-1|defaults||ip ssh version 2
+read|apply-1|port1|ok
+seen|apply-1|port1|interface GigabitEthernet1| ip address 192.0.2.2 255.255.255.0
+seen|apply-1|port1|interface GigabitEthernet1| ipv6 address 2001:DB8:30::2/64
+seen|apply-1|port1|interface GigabitEthernet1| ipv6 nd ra lifetime 600
+seen|apply-1|port1|interface GigabitEthernet1| ipv6 nd ra interval 120 40
+seen|apply-1|port1|interface GigabitEthernet1| vrrp 1 ip 192.0.2.1
+read|apply-1|port2|ok
+seen|apply-1|port2|interface GigabitEthernet2| vrf forwarding Mgmt-vrf
+seen|apply-1|port2|interface GigabitEthernet2| ip address 198.51.100.10 255.255.255.0
+read|apply-1|console|ok
+read|apply-1|acl|ok
+read|apply-1|acl-display|ok
+seen|apply-1|acl-display|IPv6 access list LAB6|    deny udp any host 2001:DB8::80 range 5000 5100 sequence 10
+seen|apply-1|acl-display|IPv6 access list LAB6|    permit ipv6 any any sequence 30
+read|apply-2|normal|ok
+seen|apply-2|normal||ip ssh time-out 45
+read|apply-2|defaults|ok
+seen|apply-2|defaults||ip routing
+seen|apply-2|defaults||ipv6 unicast-routing
+seen|apply-2|defaults||ip ssh time-out 45
+seen|apply-2|defaults||ip ssh version 2
+read|apply-2|port1|ok
+seen|apply-2|port1|interface GigabitEthernet1| ip address 192.0.2.2 255.255.255.0
+seen|apply-2|port1|interface GigabitEthernet1| ipv6 address 2001:DB8:30::2/64
+seen|apply-2|port1|interface GigabitEthernet1| ipv6 nd ra lifetime 600
+seen|apply-2|port1|interface GigabitEthernet1| ipv6 nd ra interval 120 40
+seen|apply-2|port1|interface GigabitEthernet1| vrrp 1 ip 192.0.2.1
+read|apply-2|port2|ok
+seen|apply-2|port2|interface GigabitEthernet2| vrf forwarding Mgmt-vrf
+seen|apply-2|port2|interface GigabitEthernet2| ip address 198.51.100.10 255.255.255.0
+read|apply-2|console|ok
+seen|apply-2|console|line con 0| exec-timeout 15 30
+read|apply-2|acl|ok
+read|apply-2|acl-display|ok
+seen|apply-2|acl-display|IPv6 access list LAB6|    deny udp any host 2001:DB8::80 range 5000 5100 sequence 10
+seen|apply-2|acl-display|IPv6 access list LAB6|    permit ipv6 any any sequence 30
+cmd|ssh-change|accepted
+cmd|nd-change|accepted
+cmd|life-change|accepted
+cmd|down|accepted
+cmd|console-change|accepted
+read|change-1|normal|ok
+seen|change-1|normal||ip ssh time-out 60
+read|change-1|defaults|ok
+seen|change-1|defaults||ip routing
+seen|change-1|defaults||ipv6 unicast-routing
+seen|change-1|defaults||ip ssh time-out 60
+seen|change-1|defaults||ip ssh version 2
+read|change-1|port1|ok
+seen|change-1|port1|interface GigabitEthernet1| ip address 192.0.2.2 255.255.255.0
+seen|change-1|port1|interface GigabitEthernet1| shutdown
+seen|change-1|port1|interface GigabitEthernet1| ipv6 address 2001:DB8:30::2/64
+seen|change-1|port1|interface GigabitEthernet1| ipv6 nd ra lifetime 601
+seen|change-1|port1|interface GigabitEthernet1| ipv6 nd ra interval 150 50
+seen|change-1|port1|interface GigabitEthernet1| vrrp 1 ip 192.0.2.1
+read|change-1|port2|ok
+seen|change-1|port2|interface GigabitEthernet2| vrf forwarding Mgmt-vrf
+seen|change-1|port2|interface GigabitEthernet2| ip address 198.51.100.10 255.255.255.0
+read|change-1|console|ok
+seen|change-1|console|line con 0| exec-timeout 5 30
+read|change-1|acl|ok
+read|change-1|acl-display|ok
+seen|change-1|acl-display|IPv6 access list LAB6|    deny udp any host 2001:DB8::80 range 5000 5100 sequence 10
+seen|change-1|acl-display|IPv6 access list LAB6|    permit ipv6 any any sequence 30
+read|change-2|normal|ok
+seen|change-2|normal||ipv6 unicast-routing
+seen|change-2|normal||ip ssh time-out 60
+read|change-2|defaults|ok
+seen|change-2|defaults||ip routing
+seen|change-2|defaults||ipv6 unicast-routing
+seen|change-2|defaults||ip ssh time-out 60
+seen|change-2|defaults||ip ssh version 2
+read|change-2|port1|ok
+seen|change-2|port1|interface GigabitEthernet1| ip address 192.0.2.2 255.255.255.0
+seen|change-2|port1|interface GigabitEthernet1| shutdown
+seen|change-2|port1|interface GigabitEthernet1| ipv6 address 2001:DB8:30::2/64
+seen|change-2|port1|interface GigabitEthernet1| ipv6 nd ra lifetime 601
+seen|change-2|port1|interface GigabitEthernet1| ipv6 nd ra interval 150 50
+seen|change-2|port1|interface GigabitEthernet1| vrrp 1 ip 192.0.2.1
+read|change-2|port2|ok
+seen|change-2|port2|interface GigabitEthernet2| vrf forwarding Mgmt-vrf
+seen|change-2|port2|interface GigabitEthernet2| ip address 198.51.100.10 255.255.255.0
+read|change-2|console|ok
+seen|change-2|console|line con 0| exec-timeout 5 30
+read|change-2|acl|ok
+read|change-2|acl-display|ok
+seen|change-2|acl-display|IPv6 access list LAB6|    deny udp any host 2001:DB8::80 range 5000 5100 sequence 10
+seen|change-2|acl-display|IPv6 access list LAB6|    permit ipv6 any any sequence 30

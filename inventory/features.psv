@@ -11,7 +11,7 @@ System|Local users and RBAC|Privilege, groups, command roles, password reference
 System|AAA method lists|Login, exec, commands, accounting, named/default and fallback|V|V|C|V|V|V|P|P
 System|RADIUS|Servers, groups, ports, retransmit, source, VRF and failover|V|V|C|V|V|V|V|V
 System|TACACS+|Endpoints, VRFs, ordered groups, deadtime and command authorization|V|V|C|V|V|V|V|P
-System|SSH|Version, client source interface and VRF, source filtering, idle timeout, host key references and algorithms|V|V|C|V|V|V|V|V
+System|SSH|Version, client source interface and VRF, source filtering, authentication and idle timeouts, host key references and algorithms|V|V|C|V|V|V|V|V
 System|TLS and trust|Trustpoint, enrollment, CA chain, expiry and rotation without key material|P|P|C|P|P|P|P|P
 System|File services|SCP, SFTP and TFTP source, VRF and permissions|V|V|C|V|V|V|?|P
 System|Redundancy|Standby supervisor, SSO, NSF, BGP NSR, switchover, redundant power feeds and managed application HA|H|H|H|H|H|H|H|-
