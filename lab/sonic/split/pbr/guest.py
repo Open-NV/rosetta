@@ -55,6 +55,43 @@ WITHDRAW = """interface Ethernet0
 """
 
 
+ERRORS = (
+    "unknown command",
+    "configuration failed",
+    "failed to connect",
+    "timeout",
+    "aborted",
+    "invalid input",
+    "error",
+    "warning",
+    "rejected",
+    "locked",
+    "not running",
+    "processing failure",
+    "none",
+)
+
+
+def diagnosis(exc, children):
+    category = "other"
+    output = ""
+    if isinstance(exc, subprocess.CalledProcessError):
+        category = "nonzero"
+        output = ((exc.stdout or "") + (exc.stderr or "")).lower()
+    elif isinstance(exc, subprocess.TimeoutExpired):
+        category = "timeout"
+    elif isinstance(exc, OSError):
+        category = "system"
+    elif isinstance(exc, ValueError):
+        category = "validation"
+        output = str(exc).lower()
+    return {
+        "category": category,
+        "marker": next((key for key in ERRORS[:-1] if key in output), "none"),
+        "frr_exited": [proc.poll() is not None for proc in children[-3:]],
+    }
+
+
 def require(ok):
     if not ok:
         raise ValueError("unexpected isolated PBR state")
@@ -68,12 +105,11 @@ def command(argv, *, check=True, timeout=6):
 
 def run(argv):
     result = command(argv)
-    require(
-        not re.search(
-            r"(?im)(^\s*%|unknown command|processing failure|invalid input|^\s*error)",
-            result.stdout + "\n" + result.stderr,
-        )
-    )
+    if re.search(
+        r"(?im)(^\s*%|unknown command|processing failure|invalid input|^\s*error)",
+        result.stdout + "\n" + result.stderr,
+    ):
+        raise subprocess.CalledProcessError(result.returncode, argv, result.stdout, result.stderr)
     return result.stdout
 
 
@@ -395,8 +431,10 @@ if __name__ == "__main__":
     lab = Lab()
     try:
         output = lab.measure()
-    except Exception:
+    except Exception as exc:
         output = {"phase": "failed", "step": lab.step if lab.step in STEPS else "preflight"}
+        if lab.step == "policy-withdraw":
+            output["diagnosis"] = diagnosis(exc, lab.children)
     finally:
         lab.close()
     print(json.dumps(output))

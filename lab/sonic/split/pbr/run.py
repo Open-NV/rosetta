@@ -15,7 +15,7 @@ from lab.sonic.split.pbr import guest
 from opennv_rosetta.frr_split import parse_frr_split, render_frr_split
 
 LABEL = "opennv.rosetta.sonic.pbr"
-WORKER_SHA = "f8ed928e3e320e375d8fb8f9846066da205d6fd8a0e63263ac3d5d3a2e313240"
+WORKER_SHA = "709e438c4f75caab65d4c2b286b601ac3bb50dd2291141be73b9e00129752b5a"
 BASE = Path(__file__).resolve().parent
 
 
@@ -69,8 +69,25 @@ def check(raw):
     require(type(raw) is dict)
     result = raw.copy()
     if result.get("phase") == "failed":
+        if "diagnosis" in result:
+            fields = result.pop("diagnosis")
+            require(
+                result.get("step") == "policy-withdraw"
+                and type(fields) is dict
+                and set(fields) == {"category", "marker", "frr_exited"}
+            )
+            require(
+                fields["category"] in ("nonzero", "timeout", "system", "validation", "other")
+                and fields["marker"] in guest.ERRORS
+            )
+            exited = fields["frr_exited"]
+            require(
+                type(exited) is list
+                and len(exited) == 3
+                and all(type(flag) is bool for flag in exited)
+            )
         require(set(result) == {"phase", "step"} and result["step"] in guest.STEPS)
-        return result
+        return raw
     attached = result.pop("attached")
     detached = result.pop("detached")
     require(json.dumps(result, sort_keys=True) == json.dumps(expected(), sort_keys=True))
