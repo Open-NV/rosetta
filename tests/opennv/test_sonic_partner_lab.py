@@ -235,3 +235,21 @@ def test_trial_two_never_starts_after_trial_one_fails(tmp_path, monkeypatch):
     assert json.loads((tmp_path / "test/partner-a.failed.json").read_text()) == {
         "phase": "announce"
     }
+
+
+def test_forwarding_sysctls_are_specific_to_the_pbr_trial():
+    args = run.inputs("a")
+    row = container(args, "worker")
+    with pytest.raises(ValueError):
+        frr_lab.verify(row, args, pbr=True)
+    row["HostConfig"]["Sysctls"] = {
+        "net.ipv4.ip_forward": "1",
+        "net.ipv4.conf.default.rp_filter": "0",
+        "net.ipv4.conf.all.rp_filter": "0",
+    }
+    frr_lab.verify(row, args, pbr=True)
+    with pytest.raises(ValueError):
+        frr_lab.verify(row, args)
+    row["HostConfig"]["Sysctls"]["net.ipv4.ip_forward"] = "0"
+    with pytest.raises(ValueError):
+        frr_lab.verify(row, args, pbr=True)

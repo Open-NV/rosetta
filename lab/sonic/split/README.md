@@ -8,7 +8,7 @@ FRR syntax references are [OSPFv3](https://github.com/FRRouting/frr/blob/master/
 
 The [separate OSPFv3 and IS-IS pair trials](interior/) load four fixed
 candidates into directly started daemons and exercise route loss and
-recovery. The PBR examples here remain syntax checks.
+recovery. The PBR examples here remain syntax checks. The [separate forwarding trial](pbr/) uses a source match and a control over two possible next hops.
 
 ## Offline tests
 

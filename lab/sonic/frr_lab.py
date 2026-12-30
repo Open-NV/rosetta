@@ -29,7 +29,16 @@ def owned(cid, owner, label):
     return row
 
 
-def verify(row, args):
+# Scoped to Docker's isolated network namespace. Only the PBR trial
+# needs a forwarding hop between the synthetic source and two next hops.
+PBR_SYSCTLS = {
+    "net.ipv4.ip_forward": "1",
+    "net.ipv4.conf.all.rp_filter": "0",
+    "net.ipv4.conf.default.rp_filter": "0",
+}
+
+
+def verify(row, args, *, pbr=False):
     host, config = row["HostConfig"], row["Config"]
     require(row["State"]["Status"] == "created" and row["Image"] == IMAGE)
     require(
@@ -45,6 +54,7 @@ def verify(row, args):
     require(
         not host["Binds"] and not row["Mounts"] and not host["Devices"] and not host["PortBindings"]
     )
+    require((host.get("Sysctls") or {}) == (PBR_SYSCTLS if pbr else {}))
     require(host["ReadonlyRootfs"] and not host["Privileged"] and host["Tmpfs"] == TMPFS)
     require(host["SecurityOpt"] == ["no-new-privileges"] and host["CapDrop"] == ["ALL"])
     require({cap.removeprefix("CAP_") for cap in host["CapAdd"]} == set(CAPS))
@@ -53,10 +63,13 @@ def verify(row, args):
     require(host["Memory"] == host["MemorySwap"] == 512 * 1024**2)
 
 
-def execute(args, label, *, timeout=85):
+def execute(args, label, *, timeout=85, pbr=False):
     require(not docker("ps", "--all", "--filter", "name=^/" + NAME + "$", "--format", "{{.ID}}"))
     owner = uuid.uuid4().hex
     options = []
+    if pbr:
+        for setting, value in PBR_SYSCTLS.items():
+            options += ["--sysctl", setting + "=" + value]
     for cap in CAPS:
         options += ["--cap-add", cap]
     for path, flags in TMPFS.items():
@@ -100,7 +113,7 @@ def execute(args, label, *, timeout=85):
     )
     require(re.fullmatch("[a-f0-9]{64}", cid))
     try:
-        verify(owned(cid, owner, label), args)
+        verify(owned(cid, owner, label), args, pbr=pbr)
         raw = docker("start", "--attach", cid, timeout=timeout)
         state = owned(cid, owner, label)["State"]
         require(state["Status"] == "exited" and state["ExitCode"] == 0 and not state["OOMKilled"])
