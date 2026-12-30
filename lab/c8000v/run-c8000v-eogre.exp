@@ -23,40 +23,74 @@ proc eogre_command {command id} {
     return $result
 }
 
-proc eogre_read {step} {
+proc eogre_scan {step} {
     global timeout terms_prompt_pattern readback_timeout_seconds
     global te_allow te_seen te_end te_banner te_parent
     array unset te_seen
     set te_end 0
     set te_banner ""
     set te_parent ""
+    set started 0
+    set preamble 0
+    set invalid ""
     set_stage_timeout "EoGRE readback" $readback_timeout_seconds $step
     send -- "show running-config\r"
     expect {
         -nocase -re $terms_prompt_pattern { exit 2 }
         -re {([^\r\n]*)[\r\n]+} {
-            # IOS XE can render hexadecimal digits in IPv6 literals in capitals.
-            set line $expect_out(1,string)
+            # Never carry a partial selection into a new read. Drain the
+            # response to the known EXEC prompt before repeating a query.
+            if {$invalid ne ""} { exp_continue -continue_timer }
+            regsub -all {\x1b\[[0-9;]*m} $expect_out(1,string) "" line
+            if {[regexp {^Current configuration[ \t]*:[ \t]+[0-9]+ bytes[ \t]*$} $line]} {
+                if {$started} { puts stderr "C8000V stage: EoGRE nested frame"; exit 1 }
+                set started 1
+                exp_continue -continue_timer
+            }
+            if {!$started} {
+                incr preamble
+                if {$preamble > 32 || [regexp -nocase {^(interface|hostname|banner|end)([ \t]|$)|--more--|% *(invalid input|error)|press any key} [string trim $line]]} {
+                    puts stderr "C8000V stage: EoGRE unexpected preamble"
+                    exit 1
+                }
+                exp_continue -continue_timer
+            }
             if {[string trimright $line] eq " tunnel source 2001:DB8:1::18"} {
                 set line " tunnel source 2001:db8:1::18"
             }
-            if {[catch {te_line $line}]} {
-                puts stderr "C8000V stage: EoGRE $step malformed readback"
-                exit 1
+            if {[catch {te_line $line} reason]} {
+                switch -- $reason {
+                    "control sequence" { set invalid control }
+                    "data after end" { set invalid trailer }
+                    default { puts stderr "C8000V stage: EoGRE invalid response or duplicate"; exit 1 }
+                }
             }
             exp_continue -continue_timer
         }
         -re {^(\x1b\[[0-9;]*m)*ROSETTA-C8000V#[ \t]*(\x1b\[[0-9;]*m)*$} {
-            if {!$te_end || $te_banner ne "" || ![info exists te_seen(|hostname\ ROSETTA-C8000V)]} {
-                puts stderr "C8000V stage: EoGRE $step incomplete frame"
-                exit 1
+            if {$invalid eq "" && (!$started || !$te_end || $te_banner ne "" || ![info exists te_seen(|hostname\ ROSETTA-C8000V)])} {
+                set invalid incomplete
             }
         }
         timeout { puts stderr "C8000V stage: EoGRE $step readback timeout"; exit 124 }
         eof { qemu_failure "EoGRE readback" }
     }
+    if {$invalid ne ""} {
+        puts stderr "C8000V stage: EoGRE $step discarded $invalid frame"
+        return {}
+    }
     puts stderr "C8000V stage: EoGRE $step selected [array size te_seen] lines"
     return [array names te_seen]
+}
+
+proc eogre_read {step} {
+    for {set i 1} {$i <= 3} {incr i} {
+        set selected [eogre_scan "$step-$i"]
+        if {[llength $selected]} { return $selected }
+        if {[info exists ::env(ROSETTA_C8000V_SETTLE)] && $::env(ROSETTA_C8000V_SETTLE) eq "1"} { after 3000 }
+    }
+    puts stderr "C8000V stage: EoGRE $step no complete frame"
+    exit 1
 }
 
 proc eogre_run {} {
@@ -82,6 +116,7 @@ proc eogre_run {} {
     checked_command end $exec_mode "leave EoGRE setup"
     checked_command "terminal length 0" $exec_mode "disable pagination"
     checked_command "terminal width 200" $exec_mode "avoid line wrapping"
+    if {[info exists ::env(ROSETTA_C8000V_SETTLE)] && $::env(ROSETTA_C8000V_SETTLE) eq "1"} { after 30000 }
     if {[llength [eogre_read baseline]] != 1} {
         puts stderr "C8000V stage: EoGRE target already present"
         exit 1

@@ -35,8 +35,19 @@ while True:
         config[parent]=[]
     elif command=="show running-config":
         read+=1
+        if scenario=="repaint": print("\x1b[2Kconsole repaint")
         print("Building configuration...")
+        if scenario=="prefix":print("interface Tunnel120")
+
         print("Current configuration : 1200 bytes")
+        if scenario=="nested":print("Current configuration : 1200 bytes")
+        if scenario=="initial-control" and read==1:print("\x08bad serial fragment")
+        if scenario=="control":print("\x08bad serial fragment")
+        if scenario=="retry" and read==2:
+            print("hostname ROSETTA-C8000V")
+            print("interface Tunnel120")
+            print(" tunnel vlan 120")
+            continue
         print("hostname ROSETTA-C8000V")
         print("banner motd ^C\ninterface Tunnel120\n tunnel vlan 120\n^C")
         if scenario=="dirty" and read==1: print("interface Tunnel120")
@@ -47,7 +58,7 @@ while True:
                     if scenario=="missing" or (scenario=="changed" and read==3):continue
                     if scenario=="duplicate": print(" "+row)
                 print(" "+row.replace("2001:db8:", "2001:DB8:"))
-        if scenario!="incomplete" or read!=3: print("end")
+        if scenario!="incomplete" or read<3: print("end")
     elif parent:
         if command=="tunnel vlan 120" and scenario in ("reject","error","drift"):
             print("% Invalid input detected at marker" if scenario!="error" else "% Cannot configure this feature")
@@ -70,6 +81,12 @@ while True:
         "dirty",
         "incomplete",
         "drift",
+        "nested",
+        "prefix",
+        "retry",
+        "repaint",
+        "initial-control",
+        "control",
     ],
 )
 def test_eogre_console(tmp_path, scenario):
@@ -91,10 +108,14 @@ def test_eogre_console(tmp_path, scenario):
         timeout=15,
     )
     assert "banner motd" not in result.stdout + result.stderr
-    if scenario in {"duplicate", "dirty", "incomplete", "drift"}:
+    if scenario in {"duplicate", "dirty", "incomplete", "drift", "nested", "prefix", "control"}:
         assert result.returncode != 0 and not path.exists()
         return
     assert result.returncode == 0, result.stderr
+    if scenario in {"initial-control", "retry"}:
+        assert result.stderr.count("discarded") == 1
+    if scenario in {"initial-control", "retry", "repaint"}:
+        scenario = "pass"
     report = lab.replay(path.read_bytes())
     rows = report["by_parent"]["interface Tunnel120"]
     assert rows["t120-vlan"] == {"pass": "matched", "reject": "rejected", "wrong": "missing"}.get(
