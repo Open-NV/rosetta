@@ -33,7 +33,7 @@
   "exit_code": 0,
   "status": "observed",
   "artifact_sha256": {
-    "projection.psv": "1f0d641f321c6896e9cd96b1c85f852f101f28201853ff7e99425731aba5c476"
+    "projection.txt": "1f0d641f321c6896e9cd96b1c85f852f101f28201853ff7e99425731aba5c476"
   },
   "outcomes": {
     "gi1-header": "observed-stable",

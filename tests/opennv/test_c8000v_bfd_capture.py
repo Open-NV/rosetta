@@ -14,7 +14,7 @@ def test_bfd_trial_one():
     raw = (TRIAL / "provenance.json").read_bytes()
     assert (
         hashlib.sha256(raw).hexdigest()
-        == "acf7d2d771cf758e49208098b91e632c5da8f8ff90a6b0e9e046014abaebd6a9"
+        == "73d8c42145723c04e6cff63f408207f8286ae44ddfc24c369a2f4fef64553177"
     )
     meta = json.loads(raw)
     assert meta["exit_code"] == 0 and meta["status"] == "observed"
@@ -23,8 +23,8 @@ def test_bfd_trial_one():
         hashlib.sha256(replay_bfd.SOURCE.read_bytes()).hexdigest()
         == meta["runner_sha256"][meta["candidate"]]
     )
-    capture = (TRIAL / "projection.psv").read_bytes()
-    assert {"projection.psv": hashlib.sha256(capture).hexdigest()} == meta["artifact_sha256"]
+    capture = (TRIAL / "projection.txt").read_bytes()
+    assert {"projection.txt": hashlib.sha256(capture).hexdigest()} == meta["artifact_sha256"]
     outcomes, statuses = replay_bfd.verify(capture)
     assert outcomes == meta["outcomes"]
     assert set(statuses.values()) == {"accepted"}
@@ -37,7 +37,7 @@ def test_bfd_trial_one():
 
 def selected(column):
     """Reconstruct only positively observed lines in their original port context."""
-    capture = (TRIAL / "projection.psv").read_bytes()
+    capture = (TRIAL / "projection.txt").read_bytes()
     replay_bfd.verify(capture)
     output = []
     for row, (key, parent, command) in zip(

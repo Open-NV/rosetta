@@ -75,7 +75,7 @@ do not support a classic IOS BFD qualification on that image.
 
 A single isolated 17.18.5 guest accepted all ten lines selected from the
 [Ethernet probe](../lab/c8000v/bfd.cfg), including two existing interface
-headers. The [three snapshots](../fixtures/captures/iosxe/c8000v-bfd/trial-1/projection.psv)
+headers. The [three snapshots](../fixtures/captures/iosxe/c8000v-bfd/trial-1/projection.txt)
 record exact matches for each allowed command in its original context.
 The baseline contained the headers alone among the selected lines.
 Both later reads contained both IPv4 addresses and both redirect controls.
