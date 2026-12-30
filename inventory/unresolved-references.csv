@@ -664,6 +664,8 @@ nxos,research,nxos-v6-add-community,route-map-prefix-list,1
 nxos,research,nxos-vxlan-nve,nve-bgp-evpn,1
 nxos,research,nxos-vxlan-nve,nve-source-interface,1
 nxos,research,nxos-vxlan-nve,nve-vlan-mapping,1
+nxos,hardware,nxos-geneve-analytics-off,nxos-geneve-analytics-feature,1
+nxos,hardware,nxos-geneve-analytics-on,nxos-geneve-analytics-feature,1
 nxos,hardware,nxos-n7k-rsvp-te-dynamic-tunnel,nx-te-routed-ethernet,1
 nxos,hardware,nxos-n7k-rsvp-te-dynamic-tunnel,nx-te-router-id-loopback,1
 nxos,hardware,nxos-n7k-rsvp-te-dynamic-tunnel,nx-te-unnumbered-loopback,1

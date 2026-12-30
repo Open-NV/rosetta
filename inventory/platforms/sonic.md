@@ -129,7 +129,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Global IPv6 unicast routing | ? | [caveat 861](#source-861) | — | — | Independent activation, route removal, resource template and router advertisements |
 | IPv4 addressing | V | [local-readback 920](#source-920) | — | [Vector 3](../../fixtures/typed/sonic.json#L1395) · [Strict 4](../../fixtures/research/sonic.json#L2810) | Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission |
 | IPv6 addressing | V | [local-readback 36](#source-36) · [local-readback 920](#source-920) | — | [Vector 2](../../fixtures/typed/sonic.json#L1458) · [Strict 1](../../fixtures/research/sonic.json#L101) | Link-local, global, /127, /128, EUI-64, SLAAC and DAD |
-| Neighbor discovery | V | [local-readback 237](#source-237) · [local-readback 631](#source-631) · [local-readback 1093](#source-1093) · [local-readback 1101](#source-1101) | [Path](../schema/search.md#match-sonic-neighbor-discovery) | [Vector 12](../../fixtures/typed/sonic.json#L2239) · [Strict 24](../../fixtures/research/sonic.json#L458) | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
+| Neighbor discovery | V | [local-readback 237](#source-237) · [local-readback 631](#source-631) · [local-readback 1093](#source-1093) · [local-readback 1101](#source-1101) | [Path](../schema/search.md#match-sonic-neighbor-discovery) | [Vector 12](../../fixtures/typed/sonic.json#L2239) · [Strict 24](../../fixtures/research/sonic.json#L458) | Static ARP/ND, proxy ARP, timeouts, RA intervals, solicited and unsolicited RA controls, flags and prefix lifetimes |
 | PREF64 router advertisements | ? | — | — | — | RFC 8781 lengths, lifetime, same-link replacement or coexistence and client reception |
 | VRF and route leaking | V | [local-readback 32](#source-32) · [local-readback 310](#source-310) · [local-mismatch 342](#source-342) · [local-mismatch 410](#source-410) · [local-readback 632](#source-632) · [local-readback 634](#source-634) · [local-readback 948](#source-948) | [Path](../schema/search.md#match-sonic-vrf-and-route-leaking) | [Vector 5](../../fixtures/typed/sonic.json#L236) · [Strict 15](../../fixtures/research/sonic.json#L66) | RD, import/export RTs, address families, shared services, default VRF |
 | DHCP server | P | [local-readback 269](#source-269) · [local-readback 270](#source-270) · [local-readback 271](#source-271) · [local-readback 272](#source-272) · [local-readback 273](#source-273) · [local-readback 567](#source-567) · [local-readback 568](#source-568) · [local-readback 569](#source-569) · [local-readback 570](#source-570) · [local-readback 571](#source-571) · [local-readback 572](#source-572) · [documented 576](#source-576) | [Path](../schema/search.md#match-sonic-dhcp-server) | [Vector 7](../../fixtures/typed/sonic.json#L2090) · [Strict 11](../../fixtures/research/sonic.json#L682) | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
@@ -142,7 +142,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Anycast gateway | P | [local-readback 239](#source-239) · [local-readback 553](#source-553) | — | [Strict 2](../../fixtures/research/sonic.json#L472) | VARP, distributed gateway, virtual MAC, local route and peer synchronization |
 | NAT44 | P | [local-readback 240](#source-240) · [local-readback 241](#source-241) · [local-readback 371](#source-371) · [local-readback 372](#source-372) · [local-readback 373](#source-373) · [local-readback 374](#source-374) | [Path](../schema/search.md#match-sonic-nat44) | [Strict 6](../../fixtures/research/sonic.json#L479) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
 | NAT64 and NPTv6 | ? | [caveat 800](#source-800) · [caveat 801](#source-801) | — | — | Stateful/stateless translation, prefix, DNS64 and route interactions |
-| Carrier-grade NAT | ? | — | — | — | Port blocks, deterministic mappings, HA, session logging and scale |
+| Carrier-grade NAT | ? | — | — | — | Paired-address pooling, port blocks, deterministic mappings, HA, session logging and scale |
 | Reverse path validation | ? | [caveat 704](#source-704) · [caveat 1081](#source-1081) | — | — | Strict/loose, default exception, VRF and asymmetric path tests |
 | ICMP and path discovery | V | [local-reachability 753](#source-753) · [local-reachability 756](#source-756) · [caveat 861](#source-861) · [local-incomplete 1365](#source-1365) · [local-operation 1366](#source-1366) | — | — | Redirects, unreachables, rate limits, fragmentation and PMTUD |
 
@@ -227,7 +227,7 @@ Example links open the first case in each group. Vector includes independent exp
 | DC interconnect | ? | — | — | — | Multisite, border gateway, split horizon, VNI translation and storm control |
 | LISP and fabric access | - | — | — | — | EID, RLOC, map resolver/server, instance IDs and policy groups |
 | OTV | - | — | — | — | Join interface, internal VLAN, adjacency server and AED election |
-| GENEVE and GRETAP | ? | [caveat 707](#source-707) | — | — | Encapsulation, bridge membership, UDP, learning, MTU and mappings |
+| GENEVE and GRETAP | ? | [caveat 707](#source-707) | — | — | Encapsulation, bridge membership, UDP, learning, MTU and mappings. NX-OS covers only the GENEVE hardware setting at global and analytics scope. |
 
 ## Security
 

@@ -792,6 +792,308 @@
       }
     }
   },
+  "iosxe-cgn-bpa-defaults": {
+    "native_sha256": "255fde71f4ede1b1b085c7e3488a635bd054c63d41dfcbccb23ee04241157012",
+    "statements": 1,
+    "syntax_sha256": "fceedadb419b08897cad4ef4933f8bd8b0a833a60969604eb93e8e6d1d247a62",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ios-cgn": {
+          "paired-address-pooling": {
+            "bulk-port-allocation": {},
+            "enabled": true
+          },
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-cgn-bpa-limit-1000": {
+    "native_sha256": "b25a429ed61673f5de9d5c941562896d52893b684ab11736a0eae69aeb555221",
+    "statements": 2,
+    "syntax_sha256": "0eee271318d46f0b134674bb8c783d75b642c273e7ef7d0b1a81b054d46674ab",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ios-cgn": {
+          "mode": "cgn",
+          "paired-address-pooling": {
+            "bulk-port-allocation": {
+              "set-size": 64,
+              "step-size": 8
+            },
+            "enabled": true,
+            "limit": 1000
+          },
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-cgn-bpa-limit-120": {
+    "native_sha256": "d0982c694cf537870a93d724b5cfca0cb5af306005ea307bf7199cff7203e06b",
+    "statements": 2,
+    "syntax_sha256": "220f85605bbeaad5aae4c03f5cbbee80ba92859d70d2b93482e37547e3dd1ca0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ios-cgn": {
+          "mode": "cgn",
+          "paired-address-pooling": {
+            "bulk-port-allocation": {
+              "set-size": 512,
+              "step-size": 8
+            },
+            "enabled": true,
+            "limit": 120
+          },
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-cgn-bpa-limit-250": {
+    "native_sha256": "264ace46f4d07f80c654e05f4d44df03f34f50b989dfd3ea64e1692024abe42a",
+    "statements": 2,
+    "syntax_sha256": "002949fe80e18061c3fd659e51026460d3c3dde5e55df3c20d1d7f566db1169c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ios-cgn": {
+          "mode": "cgn",
+          "paired-address-pooling": {
+            "bulk-port-allocation": {
+              "set-size": 256,
+              "step-size": 4
+            },
+            "enabled": true,
+            "limit": 250
+          },
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-cgn-bpa-limit-30": {
+    "native_sha256": "bb22f57c96e6e142db715b634670d0c172bde6931f383dfa0e85243585691d8f",
+    "statements": 2,
+    "syntax_sha256": "ecff577ff2f0284f86e285e17017597201bff7064726508d0a3a753d6c2754e4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ios-cgn": {
+          "mode": "cgn",
+          "paired-address-pooling": {
+            "bulk-port-allocation": {
+              "set-size": 2048,
+              "step-size": 2
+            },
+            "enabled": true,
+            "limit": 30
+          },
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-cgn-bpa-limit-500": {
+    "native_sha256": "a99ee01566dc1170747b8e964d1692d52c0da8b3d0b479d7134eaf97d6b48940",
+    "statements": 2,
+    "syntax_sha256": "f93f710bd10bcd31300df86434264cf5bcda9500eecc9da42f156e73f81037c1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ios-cgn": {
+          "mode": "cgn",
+          "paired-address-pooling": {
+            "bulk-port-allocation": {
+              "set-size": 128,
+              "step-size": 8
+            },
+            "enabled": true,
+            "limit": 500
+          },
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-cgn-bpa-limit-60": {
+    "native_sha256": "e1c8848a2eaf5f44ab9dcb10a63609a3c2bf00c9aa236c1e2c71bbbaab8bd24f",
+    "statements": 2,
+    "syntax_sha256": "d563a678cfecfa3ca231fd76d6c48aca9590b44de778781c200a71366b6f4559",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ios-cgn": {
+          "mode": "cgn",
+          "paired-address-pooling": {
+            "bulk-port-allocation": {
+              "set-size": 1024,
+              "step-size": 4
+            },
+            "enabled": true,
+            "limit": 60
+          },
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-cgn-bpa-pool-export": {
+    "native_sha256": "dc5af011edb8b48a682ad9646612368cd9192e1845eeed5d273d6cbf6ff4451d",
+    "statements": 12,
+    "syntax_sha256": "fa2ed2871961852b14b3a203d396d6ad44862debae59faef88513930f57622ce",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "position": 1,
+                  "source": {
+                    "address": "192.0.2.0",
+                    "wildcard": "0.0.0.255"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "10",
+              "numbered": true,
+              "platform": "iosxe",
+              "type": "standard"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "GigabitEthernet0/0/0",
+                "nat44-role": {
+                  "profile": "iosxe",
+                  "side": "inside"
+                }
+              },
+              "name": "GigabitEthernet0/0/0"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "name": "GigabitEthernet0/0/1",
+                "nat44-role": {
+                  "profile": "iosxe",
+                  "side": "outside"
+                }
+              },
+              "name": "GigabitEthernet0/0/1"
+            }
+          ]
+        },
+        "ios-cgn": {
+          "flow-export": {
+            "address": "192.0.2.90",
+            "port": 2055
+          },
+          "mode": "cgn",
+          "paired-address-pooling": {
+            "bulk-port-allocation": {
+              "set-size": 512,
+              "step-size": 8
+            },
+            "enabled": true,
+            "limit": 120
+          },
+          "profile": "iosxe"
+        },
+        "nat44": {
+          "address-pool": [
+            {
+              "first": "198.51.100.100",
+              "last": "198.51.100.103",
+              "name": "LAB-PUBLIC",
+              "prefix-length": 24
+            }
+          ],
+          "dynamic-mapping": [
+            {
+              "access-list": "10",
+              "pool": "LAB-PUBLIC",
+              "position": 1
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-cgn-bpa-single": {
+    "native_sha256": "5fe882096daa4b06943c4645919e8d4f93a2ae8374c310d032bbe88ac9bc7b2b",
+    "statements": 2,
+    "syntax_sha256": "848bfab83b0acacc4d999aa3a00850361f13fecc1b771df44f79a459ef3546da",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ios-cgn": {
+          "mode": "cgn",
+          "paired-address-pooling": {
+            "bulk-port-allocation": {
+              "single-set": true,
+              "step-size": 1
+            },
+            "enabled": true
+          },
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-cgn-pap-limit-only": {
+    "native_sha256": "9da57de404ff85e9d05166eb1bffa7c024d55f84d9256591c774784972e84f5c",
+    "statements": 1,
+    "syntax_sha256": "6de4602a07d0876ff6340968f36762ba9854c8045f764fe54577158485ce357c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ios-cgn": {
+          "paired-address-pooling": {
+            "enabled": true,
+            "limit": 60
+          },
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-cgn-pap-off": {
+    "native_sha256": "7a83f4333bf9587ab99bf2353ad3e80e9f3d6f7d8f816d5c59381afd7701ab75",
+    "statements": 1,
+    "syntax_sha256": "d64fa28315f8b7af3891be0d070240cc27dc0b14e0c6bb140244dd90cca55c6b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ios-cgn": {
+          "paired-address-pooling": {
+            "enabled": false
+          },
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-cgn-pap-on": {
+    "native_sha256": "a4e1121b4f9a9d6f87df9c73cfb4cdb8351eef2964dca2977c27a6871450d612",
+    "statements": 1,
+    "syntax_sha256": "27fbfcaee54d404e0d8b7e67ef067894eae015e768c4d646d4c2f860ec41e912",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ios-cgn": {
+          "paired-address-pooling": {
+            "enabled": true
+          },
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
   "iosxe-cnim-8t-storm-broadcast": {
     "native_sha256": "86240ca4e58df4f03696c5975a98f02dbbaa900870f7a2821256b3c3a9f88006",
     "statements": 3,

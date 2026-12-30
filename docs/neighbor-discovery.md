@@ -34,3 +34,19 @@ default route and retains any independently valid on-link prefixes.
 Check the resulting configuration and host recovery after rollback.
 The [offline tests](../tests/opennv/test_neighbor_discovery.py) compare
 syntax and timer constraints only.
+
+## IOS XR router advertisements on Cisco 8000
+
+The [Cisco 8000 guide](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-stack-traffic-control-and-address-management/ipv6-neighbor-discovery.html) documents separate controls for periodic advertisements and replies to hosts beginning with IOS XR 25.4.1. Rosetta keeps them on the individual interface.
+
+```text
+interface FourHundredGigE0/0/0/1
+ ipv6 address 2001:db8:1::1/64
+ ipv6 nd unsolicited-ra disable
+ ipv6 nd solicited-ra unicast
+!
+```
+
+This example stops periodic advertisements and requests unicast responses to eligible solicitations. The setting `xr-unsolicited-ra-disabled` records the first command. The field `xr-solicited-ra` records either `unicast` or `disable`. Omission leaves each option unspecified. Disabling both on one interface produces an extra warning because hosts may lose their default router.
+
+These commands affect what the router sends. They provide no evidence of protection against incoming rogue advertisements. The [examples](../fixtures/research/iosxr.json) exclude older command spellings and subscriber templates. Check platform support, active gateway role and reply destination on an isolated Ethernet link. Capture periodic traffic and host requests separately, including recovery after rollback. The [offline tests](../tests/opennv/test_xr_ra_response.py) cannot confirm packet delivery.

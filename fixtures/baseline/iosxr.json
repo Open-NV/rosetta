@@ -3787,6 +3787,196 @@
       }
     }
   },
+  "iosxr-c8k-ra-interval": {
+    "native_sha256": "18c83a1fc9c79dbf5c3b4fa0d7fcc721e7484ab4d95ad9ddd918e45663feeb46",
+    "statements": 4,
+    "syntax_sha256": "366738790ba608da1d8adc33b31c15184cad9e1f6e1822a8f0f6c108716796d0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::1/64"
+                ],
+                "name": "FourHundredGigE0/0/0/1",
+                "neighbor-discovery": {
+                  "max-interval-s": 300,
+                  "xr-solicited-ra": "unicast"
+                }
+              },
+              "name": "FourHundredGigE0/0/0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-c8k-ra-no-periodic": {
+    "native_sha256": "1b2d2555b59fdcca10614cf657f379c482589d1e27a9f79304fe12f2eff41bea",
+    "statements": 3,
+    "syntax_sha256": "b8b4c983d4ba6200f612e214c93aed1ebc0d51120f361a58baba8c37d8527861",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::1/64"
+                ],
+                "name": "FourHundredGigE0/0/0/1",
+                "neighbor-discovery": {
+                  "xr-unsolicited-ra-disabled": true
+                }
+              },
+              "name": "FourHundredGigE0/0/0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-c8k-ra-no-replies": {
+    "native_sha256": "3fac51d4014352f0f248dabb940b00f6076ee0138d40fc8dbadedcf658bb0f6b",
+    "statements": 3,
+    "syntax_sha256": "6e3fb14e2799855aa998bca946a6d910bbcb180fa45058f220a9f36c2e2ac18a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::1/64"
+                ],
+                "name": "FourHundredGigE0/0/0/1",
+                "neighbor-discovery": {
+                  "xr-solicited-ra": "disable"
+                }
+              },
+              "name": "FourHundredGigE0/0/0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-c8k-ra-only-unicast": {
+    "native_sha256": "e72b5233e9a358d09874fc78ddf8907e0af43649d1dba7d3dcf9a77a84e45a28",
+    "statements": 4,
+    "syntax_sha256": "510b0df8dbd363bcbd2465d48fcaa5daf09f860a17fa057f1a1840d8211f9c37",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::1/64"
+                ],
+                "name": "FourHundredGigE0/0/0/1",
+                "neighbor-discovery": {
+                  "xr-solicited-ra": "unicast",
+                  "xr-unsolicited-ra-disabled": true
+                }
+              },
+              "name": "FourHundredGigE0/0/0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-c8k-ra-silent": {
+    "native_sha256": "54ccfeeaa7023c081bddd956f8a1c6a13b9826feb826206f25b685cb417ea902",
+    "statements": 4,
+    "syntax_sha256": "ab7646079ac4fb00e6f3c0240141ddc19c6e4b764d01e653937eb0b9fae9ca4b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::1/64"
+                ],
+                "name": "FourHundredGigE0/0/0/1",
+                "neighbor-discovery": {
+                  "xr-solicited-ra": "disable",
+                  "xr-unsolicited-ra-disabled": true
+                }
+              },
+              "name": "FourHundredGigE0/0/0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-c8k-ra-two-ports": {
+    "native_sha256": "0d351711eb6ff4d7afe5e93dd9c1b5c4e6a538604a607a5f4370116f1ce1ba71",
+    "statements": 6,
+    "syntax_sha256": "ee2b29b0d7e893722a1dcd01a9ae088722a41dfab91bfda5ca4c95fc1251f645",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::1/64"
+                ],
+                "name": "FourHundredGigE0/0/0/1",
+                "neighbor-discovery": {
+                  "xr-unsolicited-ra-disabled": true
+                }
+              },
+              "name": "FourHundredGigE0/0/0/1"
+            },
+            {
+              "config": {
+                "address": [
+                  "2001:db8:2::1/64"
+                ],
+                "name": "FourHundredGigE0/0/0/2",
+                "neighbor-discovery": {
+                  "xr-solicited-ra": "disable"
+                }
+              },
+              "name": "FourHundredGigE0/0/0/2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-c8k-ra-unicast": {
+    "native_sha256": "86f6ecd5399e6da3ffe24094811f3b16faa46c8dbaf15629c16413f891a388e6",
+    "statements": 3,
+    "syntax_sha256": "8d71d06a864518fb1025d6e3d37076c8384855f0431217c1377d4d9602e62b20",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::1/64"
+                ],
+                "name": "FourHundredGigE0/0/0/1",
+                "neighbor-discovery": {
+                  "xr-solicited-ra": "unicast"
+                }
+              },
+              "name": "FourHundredGigE0/0/0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxr-cdp-globally-off": {
     "native_sha256": "92f3b7cc6cde887c956533e8bfc0ba45673bbb1003b4e6f1fbfecd088704ab8d",
     "statements": 1,

@@ -39,7 +39,11 @@ module opennv-rosetta {
        Keep the EOS native provider independent of gRPC transports.
        Preserve nested EOS repository definitions and explicit YUM type.
        Retain manual event registration and DNS server state on standalone
-       IOS XE. Separate the gNxI process, listeners and named receivers.";
+       IOS XE. Separate the gNxI process, listeners and named receivers.
+       Preserve NX-OS GENEVE hardware command scope and IOS XR
+       solicited and periodic router advertisement controls.
+       Model IOS XE paired-address pooling, bulk port allocation and
+       the IPv4 version 9 UDP NAT log destination.";
   }
   revision 2026-12-29 {
     description
@@ -5123,6 +5127,13 @@ module opennv-rosetta {
       }
     }
 
+    container nxos-geneve {
+      presence "Explicit GENEVE hardware configuration, separate from tunnel endpoints.";
+      must "global-enabled or analytics-enabled";
+      leaf profile { type enumeration { enum nxos; } mandatory true; }
+      leaf global-enabled { type boolean; }
+      leaf analytics-enabled { type boolean; }
+    }
     container nxos-otv {
       presence "Nexus 7000 OTV site and overlay configuration.";
       leaf profile { type enumeration { enum nxos; } mandatory true; }
@@ -6990,7 +7001,7 @@ module opennv-rosetta {
             enum pim; enum msdp; enum rip; enum mvpn; enum "mpls l3vpn";
             enum vpc; enum interface-vlan; enum dhcp; enum macsec; enum nat; enum otv; enum lisp;
             enum hsrp; enum vrrpv3; enum glbp; enum vtp;
-            enum telemetry; enum nxapi; enum lldp; enum bfd; enum tunnel; enum udld; enum port-security; enum pbr; enum poe; enum scp-server; enum "tacacs+";
+            enum telemetry; enum analytics; enum nxapi; enum lldp; enum bfd; enum tunnel; enum udld; enum port-security; enum pbr; enum poe; enum scp-server; enum "tacacs+";
           }
           ordered-by user;
           description "Explicit NX-OS feature activation in dependency order.";
@@ -7972,6 +7983,15 @@ module opennv-rosetta {
           container neighbor-discovery {
             description "Explicit interface options. No assumed timer defaults.";
             reference "RFC 4861 section 6.2.1";
+            leaf xr-unsolicited-ra-disabled {
+              type boolean;
+              must ". = 'true'";
+              description "Explicit suppression of unsolicited router advertisements in IOS XR.";
+            }
+            leaf xr-solicited-ra {
+              type enumeration { enum disable; enum unicast; }
+              description "Local response behavior for an IPv6 router solicitation in IOS XR.";
+            }
             leaf pref64 {
               type prefix;
               description "A single explicit PREF64 advertisement on an eligible interface.";
@@ -9279,8 +9299,31 @@ module opennv-rosetta {
       }
     }
     container ios-cgn {
-      presence "Explicit global IOS XE NAT operating mode.";
-      leaf mode { type enumeration { enum cgn; enum default; } mandatory true; }
+      presence "Explicit global IOS XE NAT settings.";
+      must "mode or paired-address-pooling or flow-export";
+      leaf mode { type enumeration { enum cgn; enum default; } }
+      container paired-address-pooling {
+        presence "Explicit paired-address pooling state.";
+        must "enabled = 'true' or not(limit or bulk-port-allocation)";
+        leaf enabled { type boolean; mandatory true; }
+        leaf limit { type uint16 { range "30 | 60 | 120 | 250 | 500 | 1000"; } }
+        container bulk-port-allocation {
+          presence "Allocate port blocks. No omitted size or step is inferred.";
+          must "not(../../mode = 'default')";
+          leaf set-size { type uint16 { range "64 | 128 | 256 | 512 | 1024 | 2048"; } }
+          leaf step-size {
+            type uint8 { range "1 | 2 | 4 | 8"; }
+            must "not(../../limit = 30) or . <= 2";
+            must "not(../../limit = 60 or ../../limit = 250) or . <= 4";
+          }
+          leaf single-set { type boolean; must ". = 'true'"; }
+        }
+      }
+      container flow-export {
+        presence "Single UDP destination for NAT translation logging in version 9 format.";
+        leaf address { type ip-literal; mandatory true; }
+        leaf port { type uint16 { range "1..65535"; } mandatory true; }
+      }
       leaf profile {
         type enumeration { enum iosxe; }
         mandatory true;

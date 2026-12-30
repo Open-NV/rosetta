@@ -4031,3 +4031,10 @@ iosxe-scp-explicit-disable|File services
 iosxe-motd-short-delimiter|Banners
 iosxe-management-readback-combined|Telemetry
 iosxe-motd-caret-delimiter|Banners
+iosxr-c8k-ra-no-periodic|Neighbor discovery
+iosxr-c8k-ra-no-replies|Neighbor discovery
+iosxr-c8k-ra-unicast|Neighbor discovery
+iosxr-c8k-ra-only-unicast|Neighbor discovery
+iosxr-c8k-ra-silent|Neighbor discovery
+iosxr-c8k-ra-interval|Neighbor discovery
+iosxr-c8k-ra-two-ports|Neighbor discovery

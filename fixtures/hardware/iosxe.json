@@ -448,5 +448,113 @@
     "native": "interface Vlan876\n ipv6 nd ra nat64-prefix 2001:db8::/32",
     "scope": "Catalyst 9600, IOS XE 17.11.1, eligible routed Ethernet port or SVI",
     "verification": "Check that the running interface retains 2001:db8::/32. Capture an ICMPv6 RA on an isolated client and verify option 38, prefix length, value and scaled lifetime. Verify translation separately."
+  },
+  {
+    "id": "iosxe-cgn-pap-on",
+    "feature": "Carrier-grade NAT",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr/command/ipaddr-cr-book/ipaddr-i3.html",
+    "assumption": "Pair each subscriber with a public address. No explicit subscriber limit or port block is supplied.",
+    "native": "ip nat settings pap",
+    "scope": "Autonomous Cisco IOS XE on ASR 1000, verify release and forwarding hardware",
+    "verification": "In a disposable lab compare the saved pooling setting and subscriber translations before and after the change. Check for cleared sessions."
+  },
+  {
+    "id": "iosxe-cgn-pap-off",
+    "feature": "Carrier-grade NAT",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr/command/ipaddr-cr-book/ipaddr-i3.html",
+    "assumption": "Explicitly remove address pairing. A change can invalidate existing NAT sessions.",
+    "native": "no ip nat settings pap",
+    "scope": "Autonomous Cisco IOS XE on ASR 1000, verify release and forwarding hardware",
+    "verification": "In a disposable lab compare the saved pooling setting and subscriber translations before and after the change. Check for cleared sessions."
+  },
+  {
+    "id": "iosxe-cgn-pap-limit-only",
+    "feature": "Carrier-grade NAT",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr/command/ipaddr-cr-book/ipaddr-i3.html",
+    "assumption": "Apply a subscriber limit without selecting bulk port allocation.",
+    "native": "ip nat settings pap limit 60",
+    "scope": "Autonomous Cisco IOS XE on ASR 1000, verify release and forwarding hardware",
+    "verification": "In a disposable lab compare the saved pooling setting and subscriber translations before and after the change. Check for cleared sessions."
+  },
+  {
+    "id": "iosxe-cgn-bpa-defaults",
+    "feature": "Carrier-grade NAT",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/xe-3s/nat-xe-3s-book/iadnat-bpa.html",
+    "assumption": "Request port blocks with no explicit sizing. The mode is unknown in this excerpt.",
+    "native": "ip nat settings pap bpa",
+    "scope": "Autonomous Cisco IOS XE on ASR 1000, verify release and forwarding hardware",
+    "verification": "Verify CGN mode first, then record assigned blocks and effective defaults on the exact release."
+  },
+  {
+    "id": "iosxe-cgn-bpa-single",
+    "feature": "Carrier-grade NAT",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/xe-3s/nat-xe-3s-book/iadnat-bpa.html",
+    "assumption": "Request a single block per subscriber. Keep block size implicit and choose contiguous ports.",
+    "native": "ip nat settings mode cgn\nip nat settings pap bpa step-size 1 single-set",
+    "scope": "Autonomous Cisco IOS XE on ASR 1000, verify release and forwarding hardware",
+    "verification": "Exercise a second allocation after exhaustion and verify that no additional set is allocated to the same subscriber."
+  },
+  {
+    "id": "iosxe-cgn-bpa-limit-30",
+    "feature": "Carrier-grade NAT",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/xe-3s/nat-xe-3s-book/iadnat-bpa.html",
+    "assumption": "Explicit limit, size and step exercise the documented range. Capacity depends on reserved ports and the platform.",
+    "native": "ip nat settings mode cgn\nip nat settings pap limit 30 bpa set-size 2048 step-size 2",
+    "scope": "Autonomous Cisco IOS XE on ASR 1000, verify release and forwarding hardware",
+    "verification": "Compare subscriber count, block size and spacing to the observed external port assignments. Verify exhaustion handling in isolation."
+  },
+  {
+    "id": "iosxe-cgn-bpa-limit-60",
+    "feature": "Carrier-grade NAT",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/xe-3s/nat-xe-3s-book/iadnat-bpa.html",
+    "assumption": "Explicit limit, size and step exercise the documented range. Capacity depends on reserved ports and the platform.",
+    "native": "ip nat settings mode cgn\nip nat settings pap limit 60 bpa set-size 1024 step-size 4",
+    "scope": "Autonomous Cisco IOS XE on ASR 1000, verify release and forwarding hardware",
+    "verification": "Compare subscriber count, block size and spacing to the observed external port assignments. Verify exhaustion handling in isolation."
+  },
+  {
+    "id": "iosxe-cgn-bpa-limit-120",
+    "feature": "Carrier-grade NAT",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/xe-3s/nat-xe-3s-book/iadnat-bpa.html",
+    "assumption": "Explicit limit, size and step exercise the documented range. Capacity depends on reserved ports and the platform.",
+    "native": "ip nat settings mode cgn\nip nat settings pap limit 120 bpa set-size 512 step-size 8",
+    "scope": "Autonomous Cisco IOS XE on ASR 1000, verify release and forwarding hardware",
+    "verification": "Compare subscriber count, block size and spacing to the observed external port assignments. Verify exhaustion handling in isolation."
+  },
+  {
+    "id": "iosxe-cgn-bpa-limit-250",
+    "feature": "Carrier-grade NAT",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/xe-3s/nat-xe-3s-book/iadnat-bpa.html",
+    "assumption": "Explicit limit, size and step exercise the documented range. Capacity depends on reserved ports and the platform.",
+    "native": "ip nat settings mode cgn\nip nat settings pap limit 250 bpa set-size 256 step-size 4",
+    "scope": "Autonomous Cisco IOS XE on ASR 1000, verify release and forwarding hardware",
+    "verification": "Compare subscriber count, block size and spacing to the observed external port assignments. Verify exhaustion handling in isolation."
+  },
+  {
+    "id": "iosxe-cgn-bpa-limit-500",
+    "feature": "Carrier-grade NAT",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/xe-3s/nat-xe-3s-book/iadnat-bpa.html",
+    "assumption": "Explicit limit, size and step exercise the documented range. Capacity depends on reserved ports and the platform.",
+    "native": "ip nat settings mode cgn\nip nat settings pap limit 500 bpa set-size 128 step-size 8",
+    "scope": "Autonomous Cisco IOS XE on ASR 1000, verify release and forwarding hardware",
+    "verification": "Compare subscriber count, block size and spacing to the observed external port assignments. Verify exhaustion handling in isolation."
+  },
+  {
+    "id": "iosxe-cgn-bpa-limit-1000",
+    "feature": "Carrier-grade NAT",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/xe-3s/nat-xe-3s-book/iadnat-bpa.html",
+    "assumption": "Explicit limit, size and step exercise the documented range. Capacity depends on reserved ports and the platform.",
+    "native": "ip nat settings mode cgn\nip nat settings pap limit 1000 bpa set-size 64 step-size 8",
+    "scope": "Autonomous Cisco IOS XE on ASR 1000, verify release and forwarding hardware",
+    "verification": "Compare subscriber count, block size and spacing to the observed external port assignments. Verify exhaustion handling in isolation."
+  },
+  {
+    "id": "iosxe-cgn-bpa-pool-export",
+    "feature": "Carrier-grade NAT",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/xe-3s/nat-xe-3s-book/iadnat-bpa.html",
+    "assumption": "Synthetic subscriber ACL, public pool and version 9 collector. The collector and test clients must be isolated.",
+    "native": "ip nat settings mode cgn\nip nat settings pap limit 120 bpa set-size 512 step-size 8\nip nat log translations flow-export v9 udp destination 192.0.2.90 2055\ninterface GigabitEthernet0/0/0\n ip address 192.0.2.1 255.255.255.0\n ip nat inside\n!\ninterface GigabitEthernet0/0/1\n ip address 198.51.100.1 255.255.255.0\n ip nat outside\n!\naccess-list 10 permit 192.0.2.0 0.0.0.255\nip nat pool LAB-PUBLIC 198.51.100.100 198.51.100.103 prefix-length 24\nip nat inside source list 10 pool LAB-PUBLIC\n",
+    "scope": "Autonomous Cisco IOS XE on ASR 1000, verify release and forwarding hardware",
+    "verification": "Check both interface roles and the pool match. Compare port block allocation and release with version 9 events at the collector."
   }
 ]

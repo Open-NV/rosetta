@@ -1,14 +1,12 @@
 # OpenNV Rosetta
 
-Rosetta reads network configuration files, checks which settings it understands, and translates supported settings between network operating systems. For example, you can turn a Cisco IOS XE interface configuration into IOS XR commands.
+Rosetta checks network configuration files and translates supported settings between operating systems. The commands below work offline and leave your devices unchanged.
 
-**Pre-alpha.** Rosetta works offline. It writes configuration text and leaves your devices unchanged. Review the output and test it in a lab before deploying it.
+**Pre-alpha.** Review the output and test it in a lab before deploying it.
 
 OpenNV Rosetta is a fork of [NTC Rosetta](https://github.com/networktocode/ntc-rosetta) by **Network to Code**. [Credits](NOTICE) · [Apache 2.0 license](LICENSE)
 
-## Try it offline
-
-Install from source with Python 3.11 or newer.
+## Try it with Python 3.11 or newer
 
 ```sh
 git clone https://github.com/Open-NV/rosetta.git
@@ -17,31 +15,22 @@ python3 -m venv .venv
 .venv/bin/python -m pip install .
 ```
 
-### Check a configuration
+### Check an Arista EOS configuration
 
 ```sh
 .venv/bin/rosetta audit eos examples/leaf.cfg
 ```
 
-The report shows which sections Rosetta understands. All three sections in the [Arista EOS example](examples/leaf.cfg) are recognized.
+Rosetta recognizes all three sections in [leaf.cfg](examples/leaf.cfg). Look for `"accepted_stanzas": 3` in the report.
 
-### Translate an interface
+### Translate a Cisco IOS XE interface to IOS XR
 
-Run this example with `.venv/bin/python` to convert an IOS XE loopback interface to IOS XR.
-
-```python
-from opennv_rosetta import parse, translate
-
-config = """interface Loopback10
- description Lab router ID
- ip address 192.0.2.10 255.255.255.255
-!
-"""
-model = parse("iosxe", config)
-print(translate("iosxr", model))
+```sh
+.venv/bin/rosetta parse iosxe examples/iosxe-loopback.cfg > loopback.json
+.venv/bin/rosetta translate iosxr loopback.json
 ```
 
-Rosetta writes the address using IOS XR syntax.
+The first command reads the [IOS XE example](examples/iosxe-loopback.cfg) and saves the settings to `loopback.json`. The second prints the IOS XR configuration.
 
 ```text
 interface Loopback10
@@ -52,7 +41,7 @@ interface Loopback10
 
 ## Supported operating systems
 
-Use the name in the second column with the command line or Python. Cisco IOS XE has separate options for standalone and SD-WAN managed devices.
+Use the Rosetta name as the OS argument in each command.
 
 <!-- BEGIN OS TABLES -->
 | Operating system | Rosetta name | Features with examples |
@@ -60,7 +49,7 @@ Use the name in the second column with the command line or Python. Cisco IOS XE 
 | Cisco IOS | `ios` | 152 |
 | Cisco IOS XE (standalone) | `iosxe` | 169 |
 | Cisco IOS XE (SD-WAN managed) | `iosxe_sdwan` | 140 |
-| Cisco NX-OS | `nxos` | 159 |
+| Cisco NX-OS | `nxos` | 160 |
 | Cisco IOS XR | `iosxr` | 153 |
 | Arista EOS | `eos` | 153 |
 | SONiC | `sonic` | 120 |
@@ -68,7 +57,7 @@ Use the name in the second column with the command line or Python. Cisco IOS XE 
 
 ## Supported features by operating system
 
-Open a table to see which features Rosetta can read and write. Each has at least one tested configuration example. Some settings work only on their original system. Device testing varies by feature and software version.
+Open a table to see what Rosetta can read and write for that OS. Each entry has at least one example that passes offline tests. Other options, translation to another OS and behavior on a device may still need testing.
 
 <details>
 <summary><strong>Cisco IOS</strong></summary>
@@ -163,7 +152,7 @@ Open a table to see which features Rosetta can read and write. Each has at least
 | BGP | Instance and AS · Neighbors · Templates · Address families · Session protection · Timers and restart · Policy attachment · Prefix limits · Origination · Path selection · Route reflection · RPKI · BGP monitoring · Link state |
 | Multicast | IGMP and MLD · Snooping · PIM · MSDP and anycast RP · VPN multicast |
 | Transport | MPLS forwarding · LDP · RSVP-TE · L2VPN · VPLS · L3VPN · SR-MPLS · SRv6 · SR policy and PCEP · Ethernet OAM |
-| Overlay | GRE and IP tunnels · VXLAN · EVPN · EVPN multihoming · DC interconnect · LISP and fabric access · OTV |
+| Overlay | GRE and IP tunnels · VXLAN · EVPN · EVPN multihoming · DC interconnect · LISP and fabric access · OTV · GENEVE hardware setting |
 | Security | Standard IPv4 ACLs · Extended IPv4 ACLs · IPv6 ACLs · MAC ACLs · ACL bindings · Control-plane policing · MACsec policy · MACsec forwarding · IPsec and IKE · TrustSec |
 | QoS | Classification · Marking and trust · Policing · Shaping and scheduling · Buffers and WRED · Lossless Ethernet · TCAM and hardware profiles |
 | Platform | NX-OS feature activation |
@@ -283,4 +272,4 @@ Open a table to see which features Rosetta can read and write. Each has at least
 
 ## Documentation
 
-[Usage and API guide](docs/project-guide.md) · [Configuration examples](fixtures/devices/) · [Device test results](inventory/qualification.md) · [Lab setup](lab/README.md) · [Contributing](CONTRIBUTING.md)
+[Python example](docs/project-guide.md#translate-with-python) · [Usage and API guide](docs/project-guide.md) · [Configuration examples](fixtures/devices/) · [Device test results](inventory/qualification.md) · [Lab setup](lab/README.md) · [Contributing](CONTRIBUTING.md)

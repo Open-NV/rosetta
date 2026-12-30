@@ -556,5 +556,59 @@
     "native": "interface Ethernet1/49\n fec rs-fec\n",
     "scope": "Cisco Nexus N9K-C93180YC-FX, 100G-capable QSFP28 uplink Ethernet1/49, NX-OS 10.7(x), with a 100G optic/cable and peer supporting Clause 91 RS-FEC.",
     "verification": "show interface fec reports administrative and operational mode. Verify Ethernet1/49 is in the intended 100G mode and both ends agree on Clause 91 FEC."
+  },
+  {
+    "id": "nxos-geneve-global-on",
+    "feature": "GENEVE and GRETAP",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_g_cmds.html",
+    "assumption": "The global setting controls a hardware bit. It does not define a GENEVE tunnel or GRETAP interface.",
+    "native": "geneve enable",
+    "scope": "Cisco Nexus 9000 NX-OS 10.6(x), GENEVE hardware setting only",
+    "verification": "Check command availability on the target ASIC and compare global running configuration with the observed packet handling."
+  },
+  {
+    "id": "nxos-geneve-analytics-on",
+    "feature": "GENEVE and GRETAP",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_g_cmds.html",
+    "assumption": "This fragment assumes the analytics feature was enabled separately. Preserve the parent context.",
+    "native": "analytics\n geneve enable",
+    "scope": "Cisco Nexus 9000 NX-OS 10.6(x), GENEVE hardware setting only",
+    "verification": "Inspect analytics state and read back the nested setting. Record whether a negation disappears when it selects a default."
+  },
+  {
+    "id": "nxos-geneve-feature-analytics-on",
+    "feature": "GENEVE and GRETAP",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_g_cmds.html",
+    "assumption": "The analytics prerequisite is explicit. A saved setting alone cannot confirm GENEVE packet processing.",
+    "native": "feature analytics\nanalytics\n geneve enable",
+    "scope": "Cisco Nexus 9000 NX-OS 10.6(x), GENEVE hardware setting only",
+    "verification": "Confirm the platform supports analytics, check the saved scope and compare counters with known GENEVE traffic."
+  },
+  {
+    "id": "nxos-geneve-global-off",
+    "feature": "GENEVE and GRETAP",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_g_cmds.html",
+    "assumption": "The global setting controls a hardware bit. It does not define a GENEVE tunnel or GRETAP interface.",
+    "native": "no geneve enable",
+    "scope": "Cisco Nexus 9000 NX-OS 10.6(x), GENEVE hardware setting only",
+    "verification": "Check command availability on the target ASIC and compare global running configuration with the observed packet handling."
+  },
+  {
+    "id": "nxos-geneve-analytics-off",
+    "feature": "GENEVE and GRETAP",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_g_cmds.html",
+    "assumption": "This fragment assumes the analytics feature was enabled separately. Preserve the parent context.",
+    "native": "analytics\n no geneve enable",
+    "scope": "Cisco Nexus 9000 NX-OS 10.6(x), GENEVE hardware setting only",
+    "verification": "Inspect analytics state and read back the nested setting. Record whether a negation disappears when it selects a default."
+  },
+  {
+    "id": "nxos-geneve-feature-analytics-off",
+    "feature": "GENEVE and GRETAP",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_g_cmds.html",
+    "assumption": "The analytics prerequisite is explicit. A saved setting alone cannot confirm GENEVE packet processing.",
+    "native": "feature analytics\nanalytics\n no geneve enable",
+    "scope": "Cisco Nexus 9000 NX-OS 10.6(x), GENEVE hardware setting only",
+    "verification": "Confirm the platform supports analytics, check the saved scope and compare counters with known GENEVE traffic."
   }
 ]

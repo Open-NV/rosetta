@@ -103,7 +103,7 @@ Review [tracked static routes on IOS and IOS XE](tracked-static-routes.md), [man
 - [Configuration variations by platform](../inventory/case-review.md) separates stable round trips, unresolved references, manual reviews and examples requiring a separate parser. [Filter the individual results](../inventory/case-review.csv) by platform, feature or case ID.
 - [Compare the stored lab inputs and readbacks](recorded-readbacks.md) and review [known differences](../inventory/readback-exceptions.psv) or [cEOS trial outcomes](../inventory/eos-campaigns.psv).
 - [Feature inventory and lab requirements](../inventory/README.md) compares IOS, autonomous IOS XE, managed Catalyst SD-WAN IOS XE, Nexus NX-OS, IOS XR, Arista EOS, community SONiC and VyOS.
-- [IOS XR subscriber templates](xr-ipoe.md), [ASR 9000 slice administration](xr-slice.md) [Nexus 7000 OTV](nxos-otv.md) and [LISP ingress roles](lisp-itr.md) spell out hardware dependencies and traffic risks.
+- [IOS XR subscriber templates](xr-ipoe.md), [ASR 9000 slice administration](xr-slice.md), [Nexus GENEVE hardware setting](nxos-geneve.md), [Nexus 7000 OTV](nxos-otv.md) and [LISP ingress roles](lisp-itr.md) spell out hardware dependencies and traffic risks.
 - [Autonomous IOS XE OTV](iosxe-otv.md) includes two-site and redundant-server checks. [Nexus fabric extenders](nxos-fex.md) covers parent-specific activation and physical qualification.
 - [WireGuard and OpenVPN](vyos-vpn-templates.md) covers VyOS Ethernet underlays, peer checks and external credentials. [NTP over PTP](../lab/vyos/ntpptp/) keeps encapsulated time service separate from native PTP.
 - [VyOS Ethernet offload](vyos-offload.md) compares committed settings with the driver's effective flags. [Ethernet supplicant references](vyos-ethernet-eapol.md) covers certificate and trust-chain dependencies.
@@ -213,7 +213,7 @@ Review [tracked static routes on IOS and IOS XE](tracked-static-routes.md), [man
 - [IPv6 eBGP on EOS](../lab/eos/ipv6/README.md) checks permitted and denied prefixes in both directions and explicit withdrawals. [VyOS BGP policy](vyos-bgp-policy.md) covers family-specific filters and session settings.
 - The [VyOS forwarding test](../lab/vyos/forwarding/README.md) checks UDP filtering, established replies and DSCP rewriting over two isolated Ethernet segments.
 - [DHCP snooping and ARP inspection](l2-protection.md) covers VLAN scope and trusted uplinks. See [static client protection](static-source-protection.md) for bindings, ARP filters, guarded trunks and cEOS readbacks.
-- [IOS XE global SRv6 locators](iosxe-srv6.md) and [NAT operating mode](ios-cgn.md) identify settings that require platform and forwarding checks.
+- [IOS XE global SRv6 locators](iosxe-srv6.md) and [NAT mode, port blocks and logging](ios-cgn.md) identify settings that require platform and forwarding checks.
 - [Managed BGP group limits](managed-bgp-limits.md) keeps limits on an existing group separate from peer membership and inheritance.
 - [IPv4 BGP neighbor policy](bgp-session-policy.md) covers conditional defaults, inbound update retention and TTL security.
 - [BGP path selection](bgp-paths.md) covers MED, weight, multipath limits and Add-Path controls.
@@ -239,7 +239,7 @@ Review [tracked static routes on IOS and IOS XE](tracked-static-routes.md), [man
 - [IS-IS](isis.md) covers NETs, native levels, interface membership and metrics across six profiles.
 - [EIGRP profiles](eigrp.md) cover Cisco process, family, VRF, interface and topology forms.
 - [OSPFv3 for IPv6](ospfv3.md) covers process and interface syntax on seven profiles, including timer overrides, DR priority and IOS XR inheritance.
-- [IPv6 neighbor discovery](neighbor-discovery.md) covers router lifetimes, advertisement intervals, flags and timer units.
+- [IPv6 neighbor discovery](neighbor-discovery.md) covers router lifetimes, advertisement intervals, IOS XR replies, flags and timer units.
 - [GRE and NVGRE](gre-tunnels.md) cover native encapsulation, outer endpoints, identifiers and VLAN mappings.
 - [Routing policy](routing-policy.md) describes prefix lists, [route-map continuation](routing-policy.md#route-map-continuation), XR prefix sets and managed policy objects.
 - [Voice and SIP](voice.md) covers dial peers, ranked codec classes and profile-specific SIP targets.
@@ -332,7 +332,9 @@ verifies that identical prefixes on different partner links remain distinct.
 
 Open `inventory/explorer.html` in your browser. This local report works offline. Combine platform and lab evidence filters with offline checks. Search by feature, case ID, review code or missing dependency. The mixed filter finds families with both typed and untyped variations. The typed, native-only and missing filters cover the working set in the [qualification report](../inventory/qualification.md). Open a row to see the test objective, open checks, examples, related files and sources. Run `make explorer` again after updating cases.
 
-This example translates a small routed interface between CLI dialects. The interface name is carried across verbatim. Check the target port map before use.
+### Translate with Python
+
+This example translates the [sample IOS XE loopback](../examples/iosxe-loopback.cfg) into IOS XR syntax. The interface name is carried across verbatim. Check the target port map before use.
 
 ```python
 from opennv_rosetta import parse, translate

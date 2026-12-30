@@ -10,7 +10,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe | [280](../fixtures/typed/iosxe.json) | [646](../fixtures/research/iosxe.json) | 623 | 0 | 172 |
 | iosxe_sdwan | [271](../fixtures/typed/iosxe_sdwan.json) | [264](../fixtures/research/iosxe_sdwan.json) | 254 | 0 | 97 |
 | nxos | [236](../fixtures/typed/nxos.json) | [441](../fixtures/research/nxos.json) | 414 | 0 | 148 |
-| iosxr | [185](../fixtures/typed/iosxr.json) | [517](../fixtures/research/iosxr.json) | 442 | 52 | 140 |
+| iosxr | [185](../fixtures/typed/iosxr.json) | [524](../fixtures/research/iosxr.json) | 449 | 52 | 140 |
 | eos | [213](../fixtures/typed/eos.json) | [558](../fixtures/research/eos.json) | 537 | 0 | 163 |
 | sonic | [135](../fixtures/typed/sonic.json) | [555](../fixtures/research/sonic.json) | 552 | 0 | 182 |
 | vyos | [258](../fixtures/typed/vyos.json) | [584](../fixtures/research/vyos.json) | 573 | 0 | 174 |
@@ -2374,6 +2374,13 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-ncs6k-l2-ac-double-boundary | interfaces-vlan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ncs6000/software/ncs6k-r7-0/interfaces/configuration/guide/b-interfaces-hardware-component-cg-ncs6000-70x.pdf#page=128) |
 | iosxr-acl-ipv6-icmp6-numeric | acl-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/ip-addresses/command/reference/b-ip-addresses-cr-asr9000/b-ipaddr-cr-asr9k_chapter_01.html) |
 | iosxr-acl-ipv6-fragment-range | acl-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/ip-addresses/command/reference/b-ip-addresses-cr-asr9000/b-ipaddr-cr-asr9k_chapter_01.html) |
+| iosxr-c8k-ra-no-periodic | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-stack-traffic-control-and-address-management/ipv6-neighbor-discovery.html) |
+| iosxr-c8k-ra-no-replies | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-stack-traffic-control-and-address-management/ipv6-neighbor-discovery.html) |
+| iosxr-c8k-ra-unicast | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-stack-traffic-control-and-address-management/ipv6-neighbor-discovery.html) |
+| iosxr-c8k-ra-only-unicast | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-stack-traffic-control-and-address-management/ipv6-neighbor-discovery.html) |
+| iosxr-c8k-ra-silent | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-stack-traffic-control-and-address-management/ipv6-neighbor-discovery.html) |
+| iosxr-c8k-ra-interval | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-stack-traffic-control-and-address-management/ipv6-neighbor-discovery.html) |
+| iosxr-c8k-ra-two-ports | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-stack-traffic-control-and-address-management/ipv6-neighbor-discovery.html) |
 
 ## eos
 

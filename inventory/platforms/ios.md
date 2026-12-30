@@ -130,7 +130,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Global IPv6 unicast routing | V | [documented 57](#source-57) | — | [Vector 2](../../fixtures/typed/ios.json#L1111) | Independent activation, route removal, resource template and router advertisements |
 | IPv4 addressing | V | — | — | [Vector 3](../../fixtures/typed/ios.json#L2011) · [Strict 2](../../fixtures/research/ios.json#L2313) | Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission |
 | IPv6 addressing | V | [documented 3](#source-3) | — | [Vector 2](../../fixtures/typed/ios.json#L2074) · [Strict 1](../../fixtures/research/ios.json#L101) | Link-local, global, /127, /128, EUI-64, SLAAC and DAD |
-| Neighbor discovery | V | — | — | [Strict 6](../../fixtures/research/ios.json#L1081) | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
+| Neighbor discovery | V | — | — | [Strict 6](../../fixtures/research/ios.json#L1081) | Static ARP/ND, proxy ARP, timeouts, RA intervals, solicited and unsolicited RA controls, flags and prefix lifetimes |
 | PREF64 router advertisements | ? | — | — | — | RFC 8781 lengths, lifetime, same-link replacement or coexistence and client reception |
 | VRF and route leaking | V | [documented 4](#source-4) | — | [Vector 5](../../fixtures/typed/ios.json#L2116) · [Strict 1](../../fixtures/research/ios.json#L829) | RD, import/export RTs, address families, shared services, default VRF |
 | DHCP server | T | [vendor-pass 7](#source-7) | — | [Vector 1](../../fixtures/typed/ios.json#L3358) · [Strict 5](../../fixtures/research/ios.json#L66) | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
@@ -143,7 +143,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Anycast gateway | ? | — | — | — | VARP, distributed gateway, virtual MAC, local route and peer synchronization |
 | NAT44 | T | [vendor-pass 7](#source-7) | — | [Strict 4](../../fixtures/research/ios.json#L717) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
 | NAT64 and NPTv6 | P | [caveat 792](#source-792) | — | [Strict 11](../../fixtures/research/ios.json#L976) | Stateful/stateless translation, prefix, DNS64 and route interactions |
-| Carrier-grade NAT | ? | — | — | — | Port blocks, deterministic mappings, HA, session logging and scale |
+| Carrier-grade NAT | ? | [caveat 1405](#source-1405) | — | — | Paired-address pooling, port blocks, deterministic mappings, HA, session logging and scale |
 | Reverse path validation | V | — | — | [Vector 17](../../fixtures/typed/ios.json#L4746) · [Strict 18](../../fixtures/research/ios.json#L766) | Strict/loose, default exception, VRF and asymmetric path tests |
 | ICMP and path discovery | V | [vendor-pass 7](#source-7) | — | [Vector 14](../../fixtures/typed/ios.json#L3464) · [Strict 3](../../fixtures/research/ios.json#L983) | Redirects, unreachables, rate limits, fragmentation and PMTUD |
 
@@ -228,7 +228,7 @@ Example links open the first case in each group. Vector includes independent exp
 | DC interconnect | ? | — | — | — | Multisite, border gateway, split horizon, VNI translation and storm control |
 | LISP and fabric access | P | [caveat 6](#source-6) | — | [Vector 2](../../fixtures/typed/ios.json#L4114) · [Strict 8](../../fixtures/research/ios.json#L1158) | EID, RLOC, map resolver/server, instance IDs and policy groups |
 | OTV | X | [excluded 8](#source-8) · [caveat 933](#source-933) | — | [Plan 1](../../fixtures/hardware/ios.json#L120) | Join interface, internal VLAN, adjacency server and AED election |
-| GENEVE and GRETAP | ? | — | — | — | Encapsulation, bridge membership, UDP, learning, MTU and mappings |
+| GENEVE and GRETAP | ? | — | — | — | Encapsulation, bridge membership, UDP, learning, MTU and mappings. NX-OS covers only the GENEVE hardware setting at global and analytics scope. |
 
 ## Security
 
@@ -527,3 +527,9 @@ The reverse adapter combines SFP+ ports into a 40G interface on eligible C6800 c
 **documented** · [Catalyst 2960 IOS 15.0(1)SE](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_1_se/command/reference/cr_2960/cli3.html)
 
 Per-port BPDU guard has explicit enable and disable forms. Check role, PortFast and recovery independently. No IOSvL2 credit.
+
+### Source 1405
+
+**caveat** · [Combined IOS and IOS XE NAT command reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr/command/ipaddr-cr-book/ipaddr-i3.html)
+
+The paired-address pooling and bulk port command history identifies IOS XE releases. Classic IOS support remains unconfirmed.

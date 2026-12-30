@@ -724,6 +724,8 @@ def check_references(
     for index, row in enumerate(managed_nat.get("nat64-mapping", []), 1):
         ref("managed-nat64-ipv6-list", index, ("iosxe_sdwan", "ipv6", row["list"]) in acl_rows)
     nxos_features = set(device.get("system", {}).get("config", {}).get("nxos-feature", []))
+    if "analytics-enabled" in device.get("nxos-geneve", {}):
+        ref("nxos-geneve-analytics-feature", 1, "analytics" in nxos_features)
     if device.get("lisp-itr", {}).get("profile") == "nxos":
         ref("nxos-lisp-feature", 1, "lisp" in nxos_features)
     if otv := device.get("nxos-otv"):

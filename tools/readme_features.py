@@ -13,6 +13,8 @@ NAMES = {
     "sonic": "SONiC",
     "vyos": "VyOS",
 }
+# Some inventory rows group several protocols. Name just the part represented here.
+FEATURE_NAMES = {("nxos", "GENEVE and GRETAP"): "GENEVE hardware setting"}
 START = "<!-- BEGIN OS TABLES -->"
 END = "<!-- END OS TABLES -->"
 
@@ -28,7 +30,8 @@ def readme_tables(markdown, gaps):
         if row["primary_case"] != "typed fragment" or row["lab_plan"] in {"-", "N"}:
             continue
         groups = by_system[row["platform"]]
-        groups.setdefault(row["domain"], []).append(row["feature"])
+        label = FEATURE_NAMES.get((row["platform"], row["feature"]), row["feature"])
+        groups.setdefault(row["domain"], []).append(label)
 
     lines = [
         "| Operating system | Rosetta name | Features with examples |",
@@ -42,7 +45,7 @@ def readme_tables(markdown, gaps):
             "",
             "## Supported features by operating system",
             "",
-            "Open a table to see which features Rosetta can read and write. Each has at least one tested configuration example. Some settings work only on their original system. Device testing varies by feature and software version.",
+            "Open a table to see what Rosetta can read and write for that OS. Each entry has at least one example that passes offline tests. Other options, translation to another OS and behavior on a device may still need testing.",
             "",
         ]
     )

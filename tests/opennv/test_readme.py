@@ -1,25 +1,36 @@
 """Check the public quick start and keep unsupported items out of the OS tables."""
 
+import json
 import re
+import sys
 from pathlib import Path
 
 import pytest
 
-from opennv_rosetta import PLATFORMS, parse, translate
-from opennv_rosetta.audit import audit
+from opennv_rosetta import PLATFORMS
+from opennv_rosetta.cli import main
 from tools.readme_features import END, NAMES, START, readme_tables
 
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def test_readme_examples_match_output():
+def test_readme_examples_match_output(tmp_path, monkeypatch, capsys):
     text = (ROOT / "README.md").read_text()
-    assert ".venv/bin/rosetta audit eos examples/leaf.cfg" in text
-    report = audit("eos", (ROOT / "examples/leaf.cfg").read_text())
-    assert report.accepted and report.accepted_stanzas == report.stanza_count == 3
-    source = re.search(r'config = """(.*?)"""', text, re.S)[1]
+    monkeypatch.chdir(tmp_path)
+
+    def run(*args):
+        assert ".venv/bin/rosetta " + " ".join(args) in text
+        paths = [str(ROOT / a) if a.startswith("examples/") else a for a in args]
+        monkeypatch.setattr(sys, "argv", ["rosetta", *paths])
+        main()
+        return capsys.readouterr().out
+
+    report = json.loads(run("audit", "eos", "examples/leaf.cfg"))
+    assert report["accepted"] and report["accepted_stanzas"] == report["stanza_count"] == 3
+    assert "examples/iosxe-loopback.cfg > loopback.json" in text
+    (tmp_path / "loopback.json").write_text(run("parse", "iosxe", "examples/iosxe-loopback.cfg"))
     expected = re.search(r"```text\n(.*?)```", text, re.S)[1]
-    assert translate("iosxr", parse("iosxe", source)).strip() == expected.strip()
+    assert run("translate", "iosxr", "loopback.json").strip() == expected.strip()
 
 
 def test_os_tables_keep_only_supported_examples_and_preserve_prose():
@@ -43,3 +54,15 @@ iosxe,Services,Excluded,typed fragment,-
     assert readme_tables(page, inventory) == page
     with pytest.raises(ValueError):
         readme_tables(template.replace(END, ""), inventory)
+
+
+def test_nxos_geneve_label_only_describes_the_hardware_control():
+    inventory = """platform,domain,feature,primary_case,lab_plan
+nxos,Overlay,GENEVE and GRETAP,typed fragment,H
+vyos,Overlay,GENEVE and GRETAP,typed fragment,V
+"""
+    page = readme_tables(START + END, inventory)
+    assert "| Cisco NX-OS | `nxos` | 1 |" in page
+    nexus = page.split("<strong>Cisco NX-OS</strong>")[1].split("</details>")[0]
+    assert "GENEVE hardware setting" in nexus and "GRETAP" not in nexus
+    assert "GENEVE and GRETAP" in page.split("<strong>VyOS</strong>")[1]

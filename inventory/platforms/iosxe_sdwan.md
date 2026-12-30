@@ -128,7 +128,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Global IPv6 unicast routing | C | [documented 185](#source-185) · [documented 859](#source-859) | [Path](../schema/search.md#match-iosxe_sdwan-global-ipv6-unicast-routing) | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L5694) · [Strict 2](../../fixtures/research/iosxe_sdwan.json#L1200) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L480) | Independent activation, route removal, resource template and router advertisements |
 | IPv4 addressing | C | [documented 147](#source-147) | [Path](../schema/search.md#match-iosxe_sdwan-ipv4-addressing) | [Vector 3](../../fixtures/typed/iosxe_sdwan.json#L3605) · [Strict 2](../../fixtures/research/iosxe_sdwan.json#L1536) | Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission |
 | IPv6 addressing | C | — | [Path](../schema/search.md#match-iosxe_sdwan-ipv6-addressing) | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L3668) | Link-local, global, /127, /128, EUI-64, SLAAC and DAD |
-| Neighbor discovery | C | [documented 154](#source-154) | [Path](../schema/search.md#match-iosxe_sdwan-neighbor-discovery) | [Strict 4](../../fixtures/research/iosxe_sdwan.json#L1291) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L462) | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
+| Neighbor discovery | C | [documented 154](#source-154) | [Path](../schema/search.md#match-iosxe_sdwan-neighbor-discovery) | [Strict 4](../../fixtures/research/iosxe_sdwan.json#L1291) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L462) | Static ARP/ND, proxy ARP, timeouts, RA intervals, solicited and unsolicited RA controls, flags and prefix lifetimes |
 | PREF64 router advertisements | ? | — | — | — | RFC 8781 lengths, lifetime, same-link replacement or coexistence and client reception |
 | VRF and route leaking | C | [documented 205](#source-205) | [Path](../schema/search.md#match-iosxe_sdwan-vrf-and-route-leaking) | [Vector 5](../../fixtures/typed/iosxe_sdwan.json#L3710) | RD, import/export RTs, address families, shared services, default VRF |
 | DHCP server | C | [documented 152](#source-152) | [Path](../schema/search.md#match-iosxe_sdwan-dhcp-server) | [Vector 1](../../fixtures/typed/iosxe_sdwan.json#L4237) · [Strict 4](../../fixtures/research/iosxe_sdwan.json#L528) | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
@@ -141,7 +141,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Anycast gateway | ? | — | — | — | VARP, distributed gateway, virtual MAC, local route and peer synchronization |
 | NAT44 | C | — | [Path](../schema/search.md#match-iosxe_sdwan-nat44) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L122) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
 | NAT64 and NPTv6 | C | [documented 652](#source-652) · [documented 657](#source-657) | [Path](../schema/search.md#match-iosxe_sdwan-nat64-and-nptv6) | [Strict 9](../../fixtures/research/iosxe_sdwan.json#L1067) | Stateful/stateless translation, prefix, DNS64 and route interactions |
-| Carrier-grade NAT | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-carrier-grade-nat) | — | Port blocks, deterministic mappings, HA, session logging and scale |
+| Carrier-grade NAT | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-carrier-grade-nat) | — | Paired-address pooling, port blocks, deterministic mappings, HA, session logging and scale |
 | Reverse path validation | C | [caveat 513](#source-513) | [Path](../schema/search.md#match-iosxe_sdwan-reverse-path-validation) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L1053) | Strict/loose, default exception, VRF and asymmetric path tests |
 | ICMP and path discovery | C | [documented 155](#source-155) | [Path](../schema/search.md#match-iosxe_sdwan-icmp-and-path-discovery) | [Vector 4](../../fixtures/typed/iosxe_sdwan.json#L4259) · [Strict 2](../../fixtures/research/iosxe_sdwan.json#L1494) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L345) | Redirects, unreachables, rate limits, fragmentation and PMTUD |
 
@@ -226,7 +226,7 @@ Example links open the first case in each group. Vector includes independent exp
 | DC interconnect | ? | — | — | — | Multisite, border gateway, split horizon, VNI translation and storm control |
 | LISP and fabric access | C | — | [Path](../schema/search.md#match-iosxe_sdwan-lisp-and-fabric-access) | [Strict 2](../../fixtures/research/iosxe_sdwan.json#L913) | EID, RLOC, map resolver/server, instance IDs and policy groups |
 | OTV | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-otv) | — | Join interface, internal VLAN, adjacency server and AED election |
-| GENEVE and GRETAP | ? | — | — | — | Encapsulation, bridge membership, UDP, learning, MTU and mappings |
+| GENEVE and GRETAP | ? | — | — | — | Encapsulation, bridge membership, UDP, learning, MTU and mappings. NX-OS covers only the GENEVE hardware setting at global and analytics scope. |
 
 ## Security
 

@@ -197,8 +197,17 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
             issues.add("nxos-system-qos-disruption-review-required")
     if "iosxe-srv6" in device:
         issues.add("iosxe-srv6-locator-platform-and-forwarding-review-required")
-    if "ios-cgn" in device:
-        issues.add("iosxe-cgn-mode-transition-and-outside-mapping-review-required")
+    if cgn := device.get("ios-cgn"):
+        if "mode" in cgn:
+            issues.add("iosxe-cgn-mode-transition-and-outside-mapping-review-required")
+        if pap := cgn.get("paired-address-pooling"):
+            issues.add("iosxe-paired-address-pooling-session-reset-review-required")
+            if "bulk-port-allocation" in pap:
+                issues.add("iosxe-bulk-port-allocation-capacity-and-mapping-review-required")
+                if "mode" not in cgn:
+                    issues.add("iosxe-bulk-port-allocation-cgn-mode-unspecified")
+        if "flow-export" in cgn:
+            issues.add("iosxe-nat-logging-destination-and-data-review-required")
     global_bgp = device.get("routing", {}).get("bgp", {})
     if profile in {"ios", "iosxe", "iosxe_sdwan"}:
         _tracking_review(profile, device, issues)
@@ -399,11 +408,19 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         issues.add("iosxr-ncs540-management-ipsec-peer-identity-and-policy-review-required")
     if "xr-ipoe" in device:
         issues.add("iosxr-ipoe-access-policy-dhcp-and-aaa-review-required")
+    if "nxos-geneve" in device:
+        issues.add("nxos-geneve-hardware-and-command-scope-review-required")
     if "nxos-otv" in device:
         issues.add("nxos-otv-n7k-license-site-igmpv3-and-multicast-review-required")
     if "cisco-l2vpn" in device:
         issues.add("mpls-pseudowire-peer-and-l2vpn-service-impact-review-required")
     port_configs = [row["config"] for row in device.get("interfaces", {}).get("interface", [])]
+    for port in port_configs:
+        nd = port.get("neighbor-discovery", {})
+        if "xr-solicited-ra" in nd or "xr-unsolicited-ra-disabled" in nd:
+            issues.add("iosxr-ra-platform-and-host-discovery-review-required")
+        if nd.get("xr-unsolicited-ra-disabled") and nd.get("xr-solicited-ra") == "disable":
+            issues.add("iosxr-all-router-advertisements-disabled")
     if profile == "eos":
         routing = device.get("routing", {})
         peers = {

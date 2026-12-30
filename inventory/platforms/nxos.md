@@ -4,16 +4,16 @@
 
 Lab target — [Nexus 9000v](https://developer.cisco.com/docs/modeling-labs/nx-os-9000/), CML 9500v test subset.
 
-Of 210 feature families, **160** have primary examples, **144** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 210 feature families, **161** have primary examples, **144** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
 | T | 9 | Cisco reports a passing CML test for a subset. See the image-specific references below. |
 | V | 73 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
 | P | 55 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
-| H | 22 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
+| H | 23 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
 | X | 2 | Documented limitation of the selected virtual image. This says nothing about all physical SKUs. |
-| ? | 14 | Unresolved applicability or lab path. Do not assume support. |
+| ? | 13 | Unresolved applicability or lab path. Do not assume support. |
 | - | 35 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
@@ -130,7 +130,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Global IPv6 unicast routing | ? | [caveat 857](#source-857) | — | — | Independent activation, route removal, resource template and router advertisements |
 | IPv4 addressing | V | — | — | [Vector 3](../../fixtures/typed/nxos.json#L1838) · [Strict 3](../../fixtures/research/nxos.json#L2362) | Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission |
 | IPv6 addressing | V | — | — | [Vector 2](../../fixtures/typed/nxos.json#L1901) · [Strict 1](../../fixtures/research/nxos.json#L857) | Link-local, global, /127, /128, EUI-64, SLAAC and DAD |
-| Neighbor discovery | V | — | — | [Strict 4](../../fixtures/research/nxos.json#L1249) | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
+| Neighbor discovery | V | — | — | [Strict 4](../../fixtures/research/nxos.json#L1249) | Static ARP/ND, proxy ARP, timeouts, RA intervals, solicited and unsolicited RA controls, flags and prefix lifetimes |
 | PREF64 router advertisements | ? | — | — | — | RFC 8781 lengths, lifetime, same-link replacement or coexistence and client reception |
 | VRF and route leaking | V | — | [Path](../schema/search.md#match-nxos-vrf-and-route-leaking) | [Vector 5](../../fixtures/typed/nxos.json#L1943) · [Strict 1](../../fixtures/research/nxos.json#L199) | RD, import/export RTs, address families, shared services, default VRF |
 | DHCP server | X | [excluded 15](#source-15) · [caveat 491](#source-491) · [caveat 636](#source-636) · [caveat 843](#source-843) | — | — | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
@@ -143,7 +143,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Anycast gateway | V | — | — | [Strict 1](../../fixtures/research/nxos.json#L1669) · [Inspect 1](../../fixtures/research/nxos.json#L1319) | VARP, distributed gateway, virtual MAC, local route and peer synchronization |
 | NAT44 | P | — | — | [Strict 3](../../fixtures/research/nxos.json#L871) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
 | NAT64 and NPTv6 | ? | [caveat 796](#source-796) · [caveat 797](#source-797) | — | — | Stateful/stateless translation, prefix, DNS64 and route interactions |
-| Carrier-grade NAT | ? | — | — | — | Port blocks, deterministic mappings, HA, session logging and scale |
+| Carrier-grade NAT | ? | — | — | — | Paired-address pooling, port blocks, deterministic mappings, HA, session logging and scale |
 | Reverse path validation | P | — | [Path](../schema/search.md#match-nxos-reverse-path-validation) | [Vector 6](../../fixtures/typed/nxos.json#L4865) · [Strict 1](../../fixtures/research/nxos.json#L1060) | Strict/loose, default exception, VRF and asymmetric path tests |
 | ICMP and path discovery | V | — | — | [Vector 9](../../fixtures/typed/nxos.json#L3562) · [Strict 3](../../fixtures/research/nxos.json#L1368) | Redirects, unreachables, rate limits, fragmentation and PMTUD |
 
@@ -228,7 +228,7 @@ Example links open the first case in each group. Vector includes independent exp
 | DC interconnect | P | — | — | [Vector 2](../../fixtures/typed/nxos.json#L4244) · [Strict 2](../../fixtures/research/nxos.json#L2334) · [Inspect 1](../../fixtures/research/nxos.json#L556) | Multisite, border gateway, split horizon, VNI translation and storm control |
 | LISP and fabric access | H | [documented 881](#source-881) | — | [Vector 4](../../fixtures/typed/nxos.json#L4059) · [Plan 3](../../fixtures/hardware/nxos.json#L489) | EID, RLOC, map resolver/server, instance IDs and policy groups |
 | OTV | P | — | — | [Vector 2](../../fixtures/typed/nxos.json#L5119) · [Strict 3](../../fixtures/research/nxos.json#L1354) | Join interface, internal VLAN, adjacency server and AED election |
-| GENEVE and GRETAP | ? | — | — | — | Encapsulation, bridge membership, UDP, learning, MTU and mappings |
+| GENEVE and GRETAP | H | [documented 1401](#source-1401) | — | [Plan 6](../../fixtures/hardware/nxos.json#L561) | Encapsulation, bridge membership, UDP, learning, MTU and mappings. NX-OS covers only the GENEVE hardware setting at global and analytics scope. |
 
 ## Security
 
@@ -551,3 +551,9 @@ Named sequenced lists and route maps. EVPN requires 10.6(2)F or later. Check rel
 **caveat** · [Nexus 9000 10.6(x) OSPFv3 over Ethernet](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-ospfv3-93x.html)
 
 Cisco documents OSPFv3 transport protection with feature ospfv3 and feature imp. Key-chain references require separate provisioning from 10.4(1)F. Confirm platform eligibility and matching peers. The Lite exclusion applies to the image. Generic site-to-site IKE remains unqualified.
+
+### Source 1401
+
+**documented** · [Nexus 9000 NX-OS 10.6(x) GENEVE hardware bit](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_g_cmds.html)
+
+Global and analytics enable or disable setting only. Check the ASIC on a physical switch. No GRETAP or tunnel endpoint claim.

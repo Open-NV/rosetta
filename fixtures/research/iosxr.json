@@ -3617,5 +3617,54 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/ip-addresses/command/reference/b-ip-addresses-cr-asr9000/b-ipaddr-cr-asr9k_chapter_01.html",
     "assumption": "ASR 9000 IOS XR fragment and transport selectors appear on separate entries. Candidate configuration only. Check hardware action and commit on a test router.",
     "native": "ipv6 access-list EDGE-DATAGRAMS\n 10 deny udp any host 2001:db8::80 fragments log\n 20 deny udp any host 2001:db8::80 range 5000 5100\n 30 permit ipv6 any any\n"
+  },
+  {
+    "id": "iosxr-c8k-ra-no-periodic",
+    "feature": "neighbor-discovery",
+    "native": "interface FourHundredGigE0/0/0/1\n ipv6 address 2001:db8:1::1/64\n ipv6 nd unsolicited-ra disable\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-stack-traffic-control-and-address-management/ipv6-neighbor-discovery.html",
+    "assumption": "Cisco 8000 IOS XR 25.4.1 interface example. Suppress regular advertisements. Check replies to solicitations separately."
+  },
+  {
+    "id": "iosxr-c8k-ra-no-replies",
+    "feature": "neighbor-discovery",
+    "native": "interface FourHundredGigE0/0/0/1\n ipv6 address 2001:db8:1::1/64\n ipv6 nd solicited-ra disable\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-stack-traffic-control-and-address-management/ipv6-neighbor-discovery.html",
+    "assumption": "Cisco 8000 IOS XR 25.4.1 interface example. Block replies to host requests but leave the periodic setting unspecified."
+  },
+  {
+    "id": "iosxr-c8k-ra-unicast",
+    "feature": "neighbor-discovery",
+    "native": "interface FourHundredGigE0/0/0/1\n ipv6 address 2001:db8:1::1/64\n ipv6 nd solicited-ra unicast\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-stack-traffic-control-and-address-management/ipv6-neighbor-discovery.html",
+    "assumption": "Cisco 8000 IOS XR 25.4.1 interface example. Request unicast replies to eligible solicitations. Capture responses with a known host source address."
+  },
+  {
+    "id": "iosxr-c8k-ra-only-unicast",
+    "feature": "neighbor-discovery",
+    "native": "interface FourHundredGigE0/0/0/1\n ipv6 address 2001:db8:1::1/64\n ipv6 nd unsolicited-ra disable\n ipv6 nd solicited-ra unicast\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-stack-traffic-control-and-address-management/ipv6-neighbor-discovery.html",
+    "assumption": "Cisco 8000 IOS XR 25.4.1 interface example. Disable periodic messages and request unicast replies. Verify host discovery and renewal."
+  },
+  {
+    "id": "iosxr-c8k-ra-silent",
+    "feature": "neighbor-discovery",
+    "native": "interface FourHundredGigE0/0/0/1\n ipv6 address 2001:db8:1::1/64\n ipv6 nd unsolicited-ra disable\n ipv6 nd solicited-ra disable\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-stack-traffic-control-and-address-management/ipv6-neighbor-discovery.html",
+    "assumption": "Cisco 8000 IOS XR 25.4.1 interface example. Explicitly disable both types of router advertisement on this link. Hosts may lose their default route."
+  },
+  {
+    "id": "iosxr-c8k-ra-interval",
+    "feature": "neighbor-discovery",
+    "native": "interface FourHundredGigE0/0/0/1\n ipv6 address 2001:db8:1::1/64\n ipv6 nd ra-interval 300\n ipv6 nd solicited-ra unicast\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-stack-traffic-control-and-address-management/ipv6-neighbor-discovery.html",
+    "assumption": "Cisco 8000 IOS XR 25.4.1 interface example. Keep periodic advertisements with a configured interval and unicast responses. Check both on the wire."
+  },
+  {
+    "id": "iosxr-c8k-ra-two-ports",
+    "feature": "neighbor-discovery",
+    "native": "interface FourHundredGigE0/0/0/1\n ipv6 address 2001:db8:1::1/64\n ipv6 nd unsolicited-ra disable\n!\ninterface FourHundredGigE0/0/0/2\n ipv6 address 2001:db8:2::1/64\n ipv6 nd solicited-ra disable\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-stack-traffic-control-and-address-management/ipv6-neighbor-discovery.html",
+    "assumption": "Cisco 8000 IOS XR 25.4.1 interface example. The two links suppress different messages. Neither disables all advertisements."
   }
 ]

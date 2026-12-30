@@ -78,7 +78,7 @@ IP|Global IPv4 routing|Enable, disable, omission, default VRF, route retention a
 IP|Global IPv6 unicast routing|Independent activation, route removal, resource template and router advertisements|V|V|C|?|?|V|?|P
 IP|IPv4 addressing|Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission|V|V|C|V|V|V|V|V
 IP|IPv6 addressing|Link-local, global, /127, /128, EUI-64, SLAAC and DAD|V|V|C|V|V|V|V|V
-IP|Neighbor discovery|Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes|V|V|C|V|V|V|V|V
+IP|Neighbor discovery|Static ARP/ND, proxy ARP, timeouts, RA intervals, solicited and unsolicited RA controls, flags and prefix lifetimes|V|V|C|V|V|V|V|V
 IP|PREF64 router advertisements|RFC 8781 lengths, lifetime, same-link replacement or coexistence and client reception|?|H|?|?|?|V|?|V
 IP|VRF and route leaking|RD, import/export RTs, address families, shared services, default VRF|V|V|C|V|V|V|V|V
 IP|DHCP server|Pools, exclusions, leases, relay classes, reservations, options and conflicts|T|T|C|X|P|P|P|V
@@ -91,7 +91,7 @@ IP|FHRP GLBP|Weighting, forwarder preempt, load balancing, timers and tracking|P
 IP|Anycast gateway|VARP, distributed gateway, virtual MAC, local route and peer synchronization|?|P|?|V|V|V|P|P
 IP|NAT44|Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload|T|T|C|P|P|P|P|V
 IP|NAT64 and NPTv6|Stateful/stateless translation, prefix, DNS64 and route interactions|P|P|C|?|P|?|?|V
-IP|Carrier-grade NAT|Port blocks, deterministic mappings, HA, session logging and scale|?|H|?|?|H|?|?|P
+IP|Carrier-grade NAT|Paired-address pooling, port blocks, deterministic mappings, HA, session logging and scale|?|H|?|?|H|?|?|P
 IP|Reverse path validation|Strict/loose, default exception, VRF and asymmetric path tests|V|V|C|P|V|P|?|V
 IP|ICMP and path discovery|Redirects, unreachables, rate limits, fragmentation and PMTUD|V|V|C|V|V|V|V|V
 Routing|Static routes|v4/v6, default, recursive, discard, distance, tag, name, numeric and BFD tracking, floating routes and VRF|V|V|C|V|V|V|V|V
@@ -151,7 +151,7 @@ Overlay|EVPN multihoming|ESI, DF election, aliasing, mass withdrawal and split h
 Overlay|DC interconnect|Multisite, border gateway, split horizon, VNI translation and storm control|?|P|?|P|P|P|?|?
 Overlay|LISP and fabric access|EID, RLOC, map resolver/server, instance IDs and policy groups|P|P|C|H|?|?|-|-
 Overlay|OTV|Join interface, internal VLAN, adjacency server and AED election|X|P|?|P|-|-|-|-
-Overlay|GENEVE and GRETAP|Encapsulation, bridge membership, UDP, learning, MTU and mappings|?|?|?|?|?|?|?|V
+Overlay|GENEVE and GRETAP|Encapsulation, bridge membership, UDP, learning, MTU and mappings. NX-OS covers only the GENEVE hardware setting at global and analytics scope.|?|?|?|H|?|?|?|V
 Security|Standard IPv4 ACLs|Numbered, named, wildcard, host, remark, sequence and ordered actions|V|V|C|V|V|V|V|V
 Security|Extended IPv4 ACLs|Protocols, object groups, ranges, fragments, flags, logging and time windows|V|V|C|V|V|V|V|V
 Security|IPv6 ACLs|Prefix, extension headers, ND/ICMPv6, ports, fragments and direction|V|V|C|V|V|V|V|V

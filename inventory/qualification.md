@@ -11,12 +11,12 @@ Each count is a platform and feature pair. The working set excludes only the N a
 | [ios](platforms/ios.md) | 176 | 22 | 22 | 2 | 152 | 0 | 0 | 0 | 0 |
 | [iosxe](platforms/iosxe.md) | 179 | 8 | 9 | 1 | 169 | 80 | 4 | 5 | 39 |
 | [iosxe_sdwan](platforms/iosxe_sdwan.md) | 196 | 44 | 51 | 5 | 140 | 0 | 0 | 0 | 0 |
-| [nxos](platforms/nxos.md) | 175 | 14 | 15 | 1 | 159 | 0 | 0 | 0 | 0 |
+| [nxos](platforms/nxos.md) | 175 | 13 | 14 | 1 | 160 | 0 | 0 | 0 | 0 |
 | [iosxr](platforms/iosxr.md) | 173 | 16 | 18 | 2 | 153 | 0 | 0 | 0 | 0 |
 | [eos](platforms/eos.md) | 172 | 16 | 18 | 1 | 153 | 118 | 18 | 9 | 61 |
 | [sonic](platforms/sonic.md) | 169 | 42 | 49 | 0 | 120 | 119 | 4 | 1 | 13 |
 | [vyos](platforms/vyos.md) | 161 | 15 | 17 | 0 | 144 | 122 | 15 | 20 | 14 |
-| Total | 1401 | 177 | 199 | 12 | 1190 | 439 | 41 | 35 | 127 |
+| Total | 1401 | 176 | 198 | 12 | 1191 | 439 | 41 | 35 | 127 |
 
 Missing, native only and typed example partition the working set. The CSV indexes [SONiC PAC setup commands](../docs/sonic-pac.md), [SONiC host files](../docs/sonic-host.md), [IOS XR ZTP host files](../docs/iosxr-host.md), [EOS USB ZTP inputs](../docs/eos-host.md), [VyOS cloud-init](../docs/vyos-cloud.md) and operational commands separately. These do not close a native configuration gap. A typed example requires a primary vector, a strict research fragment or a hardware/controller fragment with a typed round trip. The [platform pages](README.md#platform-and-image-references) count hardware/controller cases separately as plans. Native only includes preserved XR session boundaries. Some cases in a family can remain unsupported even when one is typed.
 

@@ -59,6 +59,7 @@ from . import (
     multichassis,
     nx_te,
     nxos_fex,
+    nxos_geneve,
     nxos_l2vpn,
     nxos_otv,
     nxos_segment,
@@ -244,6 +245,7 @@ FEATURES = {
     "vyos-ipsec": vyos_ipsec,
     "nxos-fex": nxos_fex,
     "ios-instant-access": ios_instant_access,
+    "nxos-geneve": nxos_geneve,
     "nxos-otv": nxos_otv,
     "xe-otv": xe_otv,
     "vyos-eapol": vyos_eapol,
@@ -300,6 +302,10 @@ def validate(device):
         raise ConfigError("EOS interconnect requires exclusive ownership of the BGP stanza")
     for key, module in FEATURES.items():
         if key in device:
+            if key == "ios-cgn":
+                ios_cgn.validate(device[key])
+                ios_cgn.validate_mappings(device[key], device.get("nat44", {}))
+                continue
             if key == "flowspec":
                 module.validate_device(device[key], device)
                 continue
@@ -527,8 +533,8 @@ def render(profile, device, native):
                     raise ConfigError("Duplicate SONiC table in profile renderers")
                 tables[table] = rows
             native = json.dumps(tables, indent=2, ensure_ascii=False) + "\n"
-        elif key in {"mac-acl", "sflow", "xr-iccp"} and profile != "vyos":
-            # Definitions must exist before the referring interface commands.
+        elif key in {"mac-acl", "sflow", "xr-iccp", "ios-cgn"} and profile != "vyos":
+            # Definitions and the NAT mode precede referring interfaces and mappings.
             native = module.render(profile, data) + native
         elif key == "mpls" and profile in {"ios", "iosxe", "iosxe_sdwan"}:
             # Enable CEF and forwarding before attachments. Router ID selection

@@ -143,7 +143,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Global IPv6 unicast routing | V | V | C | ? | ? | V | ? | P | Independent activation, route removal, resource template and router advertisements |
 | IPv4 addressing | V | V | C | V | V | V | V | V | Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission |
 | IPv6 addressing | V | V | C | V | V | V | V | V | Link-local, global, /127, /128, EUI-64, SLAAC and DAD |
-| Neighbor discovery | V | V | C | V | V | V | V | V | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
+| Neighbor discovery | V | V | C | V | V | V | V | V | Static ARP/ND, proxy ARP, timeouts, RA intervals, solicited and unsolicited RA controls, flags and prefix lifetimes |
 | PREF64 router advertisements | ? | H | ? | ? | ? | V | ? | V | RFC 8781 lengths, lifetime, same-link replacement or coexistence and client reception |
 | VRF and route leaking | V | V | C | V | V | V | V | V | RD, import/export RTs, address families, shared services, default VRF |
 | DHCP server | T | T | C | X | P | P | P | V | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
@@ -156,7 +156,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Anycast gateway | ? | P | ? | V | V | V | P | P | VARP, distributed gateway, virtual MAC, local route and peer synchronization |
 | NAT44 | T | T | C | P | P | P | P | V | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
 | NAT64 and NPTv6 | P | P | C | ? | P | ? | ? | V | Stateful/stateless translation, prefix, DNS64 and route interactions |
-| Carrier-grade NAT | ? | H | ? | ? | H | ? | ? | P | Port blocks, deterministic mappings, HA, session logging and scale |
+| Carrier-grade NAT | ? | H | ? | ? | H | ? | ? | P | Paired-address pooling, port blocks, deterministic mappings, HA, session logging and scale |
 | Reverse path validation | V | V | C | P | V | P | ? | V | Strict/loose, default exception, VRF and asymmetric path tests |
 | ICMP and path discovery | V | V | C | V | V | V | V | V | Redirects, unreachables, rate limits, fragmentation and PMTUD |
 
@@ -241,7 +241,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | DC interconnect | ? | P | ? | P | P | P | ? | ? | Multisite, border gateway, split horizon, VNI translation and storm control |
 | LISP and fabric access | P | P | C | H | ? | ? | - | - | EID, RLOC, map resolver/server, instance IDs and policy groups |
 | OTV | X | P | ? | P | - | - | - | - | Join interface, internal VLAN, adjacency server and AED election |
-| GENEVE and GRETAP | ? | ? | ? | ? | ? | ? | ? | V | Encapsulation, bridge membership, UDP, learning, MTU and mappings |
+| GENEVE and GRETAP | ? | ? | ? | H | ? | ? | ? | V | Encapsulation, bridge membership, UDP, learning, MTU and mappings. NX-OS covers only the GENEVE hardware setting at global and analytics scope. |
 
 ## Security
 

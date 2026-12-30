@@ -984,6 +984,102 @@ Release notes document the command. This interface choice and RFC 8781 prefix ar
 
 **Verification required**  Check that the running interface retains 2001:db8::/32. Capture an ICMPv6 RA on an isolated client and verify option 38, prefix length, value and scaled lifetime. Verify translation separately.
 
+### iosxe-cgn-pap-on
+
+**Carrier-grade NAT** · Autonomous Cisco IOS XE on ASR 1000, verify release and forwarding hardware · [Reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr/command/ipaddr-cr-book/ipaddr-i3.html)
+
+Pair each subscriber with a public address. No explicit subscriber limit or port block is supplied.
+
+**Verification required**  In a disposable lab compare the saved pooling setting and subscriber translations before and after the change. Check for cleared sessions.
+
+### iosxe-cgn-pap-off
+
+**Carrier-grade NAT** · Autonomous Cisco IOS XE on ASR 1000, verify release and forwarding hardware · [Reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr/command/ipaddr-cr-book/ipaddr-i3.html)
+
+Explicitly remove address pairing. A change can invalidate existing NAT sessions.
+
+**Verification required**  In a disposable lab compare the saved pooling setting and subscriber translations before and after the change. Check for cleared sessions.
+
+### iosxe-cgn-pap-limit-only
+
+**Carrier-grade NAT** · Autonomous Cisco IOS XE on ASR 1000, verify release and forwarding hardware · [Reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr/command/ipaddr-cr-book/ipaddr-i3.html)
+
+Apply a subscriber limit without selecting bulk port allocation.
+
+**Verification required**  In a disposable lab compare the saved pooling setting and subscriber translations before and after the change. Check for cleared sessions.
+
+### iosxe-cgn-bpa-defaults
+
+**Carrier-grade NAT** · Autonomous Cisco IOS XE on ASR 1000, verify release and forwarding hardware · [Reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/xe-3s/nat-xe-3s-book/iadnat-bpa.html)
+
+Request port blocks with no explicit sizing. The mode is unknown in this excerpt.
+
+**Verification required**  Verify CGN mode first, then record assigned blocks and effective defaults on the exact release.
+
+### iosxe-cgn-bpa-single
+
+**Carrier-grade NAT** · Autonomous Cisco IOS XE on ASR 1000, verify release and forwarding hardware · [Reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/xe-3s/nat-xe-3s-book/iadnat-bpa.html)
+
+Request a single block per subscriber. Keep block size implicit and choose contiguous ports.
+
+**Verification required**  Exercise a second allocation after exhaustion and verify that no additional set is allocated to the same subscriber.
+
+### iosxe-cgn-bpa-limit-30
+
+**Carrier-grade NAT** · Autonomous Cisco IOS XE on ASR 1000, verify release and forwarding hardware · [Reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/xe-3s/nat-xe-3s-book/iadnat-bpa.html)
+
+Explicit limit, size and step exercise the documented range. Capacity depends on reserved ports and the platform.
+
+**Verification required**  Compare subscriber count, block size and spacing to the observed external port assignments. Verify exhaustion handling in isolation.
+
+### iosxe-cgn-bpa-limit-60
+
+**Carrier-grade NAT** · Autonomous Cisco IOS XE on ASR 1000, verify release and forwarding hardware · [Reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/xe-3s/nat-xe-3s-book/iadnat-bpa.html)
+
+Explicit limit, size and step exercise the documented range. Capacity depends on reserved ports and the platform.
+
+**Verification required**  Compare subscriber count, block size and spacing to the observed external port assignments. Verify exhaustion handling in isolation.
+
+### iosxe-cgn-bpa-limit-120
+
+**Carrier-grade NAT** · Autonomous Cisco IOS XE on ASR 1000, verify release and forwarding hardware · [Reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/xe-3s/nat-xe-3s-book/iadnat-bpa.html)
+
+Explicit limit, size and step exercise the documented range. Capacity depends on reserved ports and the platform.
+
+**Verification required**  Compare subscriber count, block size and spacing to the observed external port assignments. Verify exhaustion handling in isolation.
+
+### iosxe-cgn-bpa-limit-250
+
+**Carrier-grade NAT** · Autonomous Cisco IOS XE on ASR 1000, verify release and forwarding hardware · [Reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/xe-3s/nat-xe-3s-book/iadnat-bpa.html)
+
+Explicit limit, size and step exercise the documented range. Capacity depends on reserved ports and the platform.
+
+**Verification required**  Compare subscriber count, block size and spacing to the observed external port assignments. Verify exhaustion handling in isolation.
+
+### iosxe-cgn-bpa-limit-500
+
+**Carrier-grade NAT** · Autonomous Cisco IOS XE on ASR 1000, verify release and forwarding hardware · [Reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/xe-3s/nat-xe-3s-book/iadnat-bpa.html)
+
+Explicit limit, size and step exercise the documented range. Capacity depends on reserved ports and the platform.
+
+**Verification required**  Compare subscriber count, block size and spacing to the observed external port assignments. Verify exhaustion handling in isolation.
+
+### iosxe-cgn-bpa-limit-1000
+
+**Carrier-grade NAT** · Autonomous Cisco IOS XE on ASR 1000, verify release and forwarding hardware · [Reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/xe-3s/nat-xe-3s-book/iadnat-bpa.html)
+
+Explicit limit, size and step exercise the documented range. Capacity depends on reserved ports and the platform.
+
+**Verification required**  Compare subscriber count, block size and spacing to the observed external port assignments. Verify exhaustion handling in isolation.
+
+### iosxe-cgn-bpa-pool-export
+
+**Carrier-grade NAT** · Autonomous Cisco IOS XE on ASR 1000, verify release and forwarding hardware · [Reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/xe-3s/nat-xe-3s-book/iadnat-bpa.html)
+
+Synthetic subscriber ACL, public pool and version 9 collector. The collector and test clients must be isolated.
+
+**Verification required**  Check both interface roles and the pool match. Compare port block allocation and release with version 9 events at the collector.
+
 ## [iosxe_sdwan](../fixtures/hardware/iosxe_sdwan.json)
 
 ### iosxe-sdwan-c8200-system-identity
@@ -2867,6 +2963,54 @@ RS-FEC Consortium 1.6 is an explicit `fec` CLI option and the guide identifies i
 The NX-OS 10.7(x) FEC CLI help describes `rs-fec` as Clause 91 for 100G (and Consortium 1.5 for 25/50G). This candidate selects the 100G meaning so it does not conflate this command with `rs-cons16` or `rs-ieee`.
 
 **Verification required**  show interface fec reports administrative and operational mode. Verify Ethernet1/49 is in the intended 100G mode and both ends agree on Clause 91 FEC.
+
+### nxos-geneve-global-on
+
+**GENEVE and GRETAP** · Cisco Nexus 9000 NX-OS 10.6(x), GENEVE hardware setting only · [Reference](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_g_cmds.html)
+
+The global setting controls a hardware bit. It does not define a GENEVE tunnel or GRETAP interface.
+
+**Verification required**  Check command availability on the target ASIC and compare global running configuration with the observed packet handling.
+
+### nxos-geneve-analytics-on
+
+**GENEVE and GRETAP** · Cisco Nexus 9000 NX-OS 10.6(x), GENEVE hardware setting only · [Reference](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_g_cmds.html)
+
+This fragment assumes the analytics feature was enabled separately. Preserve the parent context.
+
+**Verification required**  Inspect analytics state and read back the nested setting. Record whether a negation disappears when it selects a default.
+
+### nxos-geneve-feature-analytics-on
+
+**GENEVE and GRETAP** · Cisco Nexus 9000 NX-OS 10.6(x), GENEVE hardware setting only · [Reference](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_g_cmds.html)
+
+The analytics prerequisite is explicit. A saved setting alone cannot confirm GENEVE packet processing.
+
+**Verification required**  Confirm the platform supports analytics, check the saved scope and compare counters with known GENEVE traffic.
+
+### nxos-geneve-global-off
+
+**GENEVE and GRETAP** · Cisco Nexus 9000 NX-OS 10.6(x), GENEVE hardware setting only · [Reference](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_g_cmds.html)
+
+The global setting controls a hardware bit. It does not define a GENEVE tunnel or GRETAP interface.
+
+**Verification required**  Check command availability on the target ASIC and compare global running configuration with the observed packet handling.
+
+### nxos-geneve-analytics-off
+
+**GENEVE and GRETAP** · Cisco Nexus 9000 NX-OS 10.6(x), GENEVE hardware setting only · [Reference](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_g_cmds.html)
+
+This fragment assumes the analytics feature was enabled separately. Preserve the parent context.
+
+**Verification required**  Inspect analytics state and read back the nested setting. Record whether a negation disappears when it selects a default.
+
+### nxos-geneve-feature-analytics-off
+
+**GENEVE and GRETAP** · Cisco Nexus 9000 NX-OS 10.6(x), GENEVE hardware setting only · [Reference](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_g_cmds.html)
+
+The analytics prerequisite is explicit. A saved setting alone cannot confirm GENEVE packet processing.
+
+**Verification required**  Confirm the platform supports analytics, check the saved scope and compare counters with known GENEVE traffic.
 
 ## [iosxr](../fixtures/hardware/iosxr.json)
 

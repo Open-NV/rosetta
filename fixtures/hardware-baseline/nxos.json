@@ -389,6 +389,98 @@
       }
     }
   },
+  "nxos-geneve-analytics-off": {
+    "native_sha256": "c5daeefd83555dd542506623c0e502380ef84d80be7d2937a3edb9ec8f190008",
+    "statements": 2,
+    "syntax_sha256": "e93bdac9aecbe43d781521eb0df9b0d7b0bede0f4b23463096305eb1099eebc1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "nxos-geneve": {
+          "analytics-enabled": false,
+          "profile": "nxos"
+        }
+      }
+    }
+  },
+  "nxos-geneve-analytics-on": {
+    "native_sha256": "cae3d14e366782abe1c203e51dae4b5b4085a6f970f67d128377806299617b01",
+    "statements": 2,
+    "syntax_sha256": "fb0483eb4fa235b956094ea88bc88e4ae0223e5bad644887e1d63ff34557d01a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "nxos-geneve": {
+          "analytics-enabled": true,
+          "profile": "nxos"
+        }
+      }
+    }
+  },
+  "nxos-geneve-feature-analytics-off": {
+    "native_sha256": "4c076fd278815d79b74469488e196e0624040f010d04b078d0e342dacbcd60c0",
+    "statements": 3,
+    "syntax_sha256": "625cb77ee7fa7dd77ea774b3a5f35784e1bd94ff092428cf19d33d179d6e6b09",
+    "typed": {
+      "opennv-rosetta:device": {
+        "nxos-geneve": {
+          "analytics-enabled": false,
+          "profile": "nxos"
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "analytics"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-geneve-feature-analytics-on": {
+    "native_sha256": "c532ed6f6a54ef86455806c776118ed7ea2e53437baefd61983a4bd341106fc4",
+    "statements": 3,
+    "syntax_sha256": "367a02f8ef01db1d389945678cd847f130dc2cc8cbe4a3f9c387294801a2f4e4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "nxos-geneve": {
+          "analytics-enabled": true,
+          "profile": "nxos"
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "analytics"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-geneve-global-off": {
+    "native_sha256": "11f96eb1d7dfb5de8df684ff05e1efd71e31ddaeb3c1eec511fc990086c4787e",
+    "statements": 1,
+    "syntax_sha256": "b19c623caeea51f24c449a16c43f5b9697f489c3eb6a49e519ff281d9ec83a4d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "nxos-geneve": {
+          "global-enabled": false,
+          "profile": "nxos"
+        }
+      }
+    }
+  },
+  "nxos-geneve-global-on": {
+    "native_sha256": "334a01070dc8449822f70872ae2893353921d6dd8781b7d3c6fbb8e90d8b0b7f",
+    "statements": 1,
+    "syntax_sha256": "0ccfcf7dd766f477d985e97887fa5d26783107da85ea2cc99cd320a1689e5bf9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "nxos-geneve": {
+          "global-enabled": true,
+          "profile": "nxos"
+        }
+      }
+    }
+  },
   "nxos-macsec-link-a": {
     "native_sha256": "d51921ee1cbc41f3ef80fd0cfaa6dfe0d5053a81ce911d870a75dcbab80e4c53",
     "statements": 8,
