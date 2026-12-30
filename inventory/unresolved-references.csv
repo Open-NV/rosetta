@@ -836,6 +836,7 @@ iosxr,hardware,iosxr-8000-mstp-edge-bpduguard-root,xr-mstp-interface,1
 iosxr,hardware,iosxr-8000-mstp-ethernet-region,xr-mstp-interface,1
 iosxr,hardware,iosxr-asr9k-hardware-cgnat-nat44-vrf-map,nat-inside-vrf,1
 iosxr,hardware,iosxr-asr9k-hardware-cgnat-nat44-vrf-map,nat-outside-vrf,1
+iosxr,hardware,iosxr-l2-binding-fragment,interface-acl,1
 eos,typed,aclbind-ipv4-in,interface-acl,1
 eos,typed,aclbind-ipv4-out,interface-acl,1
 eos,typed,aclbind-ipv6-in,interface-acl,1

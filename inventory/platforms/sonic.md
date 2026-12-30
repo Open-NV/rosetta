@@ -119,7 +119,7 @@ Example links open the first case in each group. Vector includes independent exp
 | 802.1X and MAB | P | [local-mismatch 399](#source-399) · [local-readback 400](#source-400) | — | [Strict 4](../../fixtures/research/sonic.json#L1340) | Authenticator, MAC authentication, host mode, order, priority, WebAuth fallback, reauthentication, guest and restricted VLANs, critical data and voice, server recovery, violations, CoA and fallback ACL |
 | DHCP snooping | P | [caveat 496](#source-496) · [caveat 1082](#source-1082) · [documented 1128](#source-1128) · [documented 1129](#source-1129) | — | — | Trust, rate limits, Option 82, bindings and persistence |
 | ARP inspection and IP source guard | ? | [caveat 704](#source-704) | — | — | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
-| IPv6 first-hop security | ? | — | — | — | RA guard, DHCPv6 guard, ND inspection, source guard and device tracking |
+| IPv6 first-hop security | ? | — | — | — | RA guard, inbound router advertisement filters, DHCPv6 guard, ND inspection, source guard and device tracking |
 
 ## IP
 

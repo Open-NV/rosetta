@@ -1118,6 +1118,11 @@ class Projection:
             if interface_name not in self.interfaces:
                 return False
             cfg = self.interfaces[interface_name]
+            if xr and line == "l2transport" and xr_services.BRIDGE_PORT.fullmatch(interface_name):
+                if "xr-l2transport" in cfg:
+                    raise ConfigError("Duplicate IOS XR Layer 2 transport declaration")
+                cfg["xr-l2transport"] = True
+                return True
             if "xr-efp" in cfg and xr_services.consume(cfg, line):
                 return True
             if (

@@ -4,15 +4,15 @@
 
 Lab target — [IOS XRv 9000](https://developer.cisco.com/docs/modeling-labs/2-9/ios-xrv-9000/) or separately licensed XRd.
 
-Of 210 feature families, **156** have primary examples, **134** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 210 feature families, **157** have primary examples, **134** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
 | T | 2 | Cisco reports a passing CML test for a subset. See the image-specific references below. |
 | V | 86 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
 | P | 51 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
-| H | 18 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
-| ? | 16 | Unresolved applicability or lab path. Do not assume support. |
+| H | 19 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
+| ? | 15 | Unresolved applicability or lab path. Do not assume support. |
 | - | 37 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
@@ -119,7 +119,7 @@ Example links open the first case in each group. Vector includes independent exp
 | 802.1X and MAB | H | — | [Path](../schema/search.md#match-iosxr-802-1x-and-mab) | [Plan 3](../../fixtures/hardware/iosxr.json#L201) | Authenticator, MAC authentication, host mode, order, priority, WebAuth fallback, reauthentication, guest and restricted VLANs, critical data and voice, server recovery, violations, CoA and fallback ACL |
 | DHCP snooping | P | — | — | [Vector 3](../../fixtures/typed/iosxr.json#L3475) · [Strict 1](../../fixtures/research/iosxr.json#L955) | Trust, rate limits, Option 82, bindings and persistence |
 | ARP inspection and IP source guard | P | — | [Path](../schema/search.md#match-iosxr-arp-inspection-and-ip-source-guard) | [Plan 3](../../fixtures/hardware/iosxr.json#L183) | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
-| IPv6 first-hop security | ? | [caveat 1403](#source-1403) | — | — | RA guard, DHCPv6 guard, ND inspection, source guard and device tracking |
+| IPv6 first-hop security | H | [caveat 1403](#source-1403) · [documented 1419](#source-1419) · [caveat 1420](#source-1420) · [caveat 1421](#source-1421) | — | [Plan 15](../../fixtures/hardware/iosxr.json#L768) | RA guard, inbound router advertisement filters, DHCPv6 guard, ND inspection, source guard and device tracking |
 
 ## IP
 
@@ -234,10 +234,10 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Standard IPv4 ACLs | V | — | — | [Strict 2](../../fixtures/research/iosxr.json#L269) | Numbered, named, wildcard, host, remark, sequence and ordered actions |
-| Extended IPv4 ACLs | V | — | — | [Vector 4](../../fixtures/typed/iosxr.json#L3) · [Strict 3](../../fixtures/research/iosxr.json#L283) · [Candidate 1](../../fixtures/research/iosxr.json#L45) | Protocols, object groups, ranges, fragments, flags, logging and time windows |
-| IPv6 ACLs | V | — | [Path](../schema/search.md#match-iosxr-ipv6-acls) | [Vector 4](../../fixtures/typed/iosxr.json#L200) · [Strict 4](../../fixtures/research/iosxr.json#L304) | Prefix, extension headers, ND/ICMPv6, ports, fragments and direction |
-| MAC ACLs | P | — | — | [Vector 2](../../fixtures/typed/iosxr.json#L2938) · [Strict 2](../../fixtures/research/iosxr.json#L1410) · [Inspect 1](../../fixtures/research/iosxr.json#L1123) | EtherType, VLAN, masks, port/VLAN ACLs, statistics and hardware resources |
-| ACL bindings | P | — | — | [Vector 4](../../fixtures/typed/iosxr.json#L148) | Routed, bridged, management, control plane, ingress/egress and detach order |
+| Extended IPv4 ACLs | V | [documented 1419](#source-1419) | — | [Vector 4](../../fixtures/typed/iosxr.json#L3) · [Strict 3](../../fixtures/research/iosxr.json#L283) · [Candidate 1](../../fixtures/research/iosxr.json#L45) | Protocols, object groups, ranges, fragments, flags, logging and time windows |
+| IPv6 ACLs | V | [documented 1419](#source-1419) | [Path](../schema/search.md#match-iosxr-ipv6-acls) | [Vector 4](../../fixtures/typed/iosxr.json#L200) · [Strict 4](../../fixtures/research/iosxr.json#L304) | Prefix, extension headers, ND/ICMPv6, ports, fragments and direction |
+| MAC ACLs | P | [documented 1419](#source-1419) · [caveat 1420](#source-1420) | — | [Vector 2](../../fixtures/typed/iosxr.json#L2938) · [Strict 2](../../fixtures/research/iosxr.json#L1410) · [Inspect 1](../../fixtures/research/iosxr.json#L1123) · [Plan 6](../../fixtures/hardware/iosxr.json#L1038) | EtherType, VLAN, masks, port/VLAN ACLs, statistics and hardware resources |
+| ACL bindings | P | [documented 1419](#source-1419) · [caveat 1420](#source-1420) · [caveat 1421](#source-1421) | — | [Vector 4](../../fixtures/typed/iosxr.json#L148) · [Plan 15](../../fixtures/hardware/iosxr.json#L903) | Routed, bridged, management, control plane, ingress/egress and detach order |
 | Control-plane policing | P | — | — | [Vector 1](../../fixtures/typed/iosxr.json#L3357) · [Strict 5](../../fixtures/research/iosxr.json#L1130) | Class maps, system policies, ACL match, exception rates and punt paths |
 | Firewall | ? | — | — | — | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |
 | Threat and content policy | - | — | — | — | IDS/IPS, URL filtering, app classification, update feeds and inspection |
@@ -265,7 +265,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Shaping and scheduling | P | [documented 865](#source-865) | [Path](../schema/search.md#match-iosxr-shaping-and-scheduling) | [Vector 1](../../fixtures/typed/iosxr.json#L3098) · [Strict 2](../../fixtures/research/iosxr.json#L766) | Hierarchy, weighted queues, priority, WFQ, rates, attachment and fairness |
 | Buffers and WRED | H | — | [Path](../schema/search.md#match-iosxr-buffers-and-wred) | [Strict 12](../../fixtures/research/iosxr.json#L2089) · [Plan 1](../../fixtures/hardware/iosxr.json#L93) | Pool allocation, headroom, thresholds, ECN, color profiles and microbursts |
 | Lossless Ethernet | H | — | [Path](../schema/search.md#match-iosxr-lossless-ethernet) | [Plan 2](../../fixtures/hardware/iosxr.json#L30) | PFC, watchdog actions and timers, pause, DCBX, ETS, RoCEv2 congestion and packet loss |
-| TCAM and hardware profiles | H | [caveat 812](#source-812) | [Path](../schema/search.md#match-iosxr-tcam-and-hardware-profiles) | [Plan 2](../../fixtures/hardware/iosxr.json#L102) | Region carving, ACL slices, scale templates, NPU limits, reload and exhaustion |
+| TCAM and hardware profiles | H | [caveat 812](#source-812) · [caveat 1421](#source-1421) | [Path](../schema/search.md#match-iosxr-tcam-and-hardware-profiles) | [Plan 4](../../fixtures/hardware/iosxr.json#L102) | Region carving, ACL slices, scale templates, NPU limits, reload and exhaustion |
 
 ## SD-WAN
 
@@ -568,3 +568,21 @@ Chassis wattage, feed redundancy, fabric monitoring and node shutdown require co
 **caveat** · [Cisco 8200 and 8800 Q200 processors](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/77x/b-interfaces-config-guide-cisco8k-r77x/m-managing-router-hardware-8k.html)
 
 Fixed and modular profiles have different scopes. High mode is unavailable on some line cards. Activation requires a router or card restart on matching hardware.
+
+### Source 1419
+
+**documented** · [Cisco 8000 XR Layer 2 access lists](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html)
+
+Ingress IPv6 advertisement filtering with an IP ACL on physical and bundle main ports, starting on select systems in 24.2.11. Coexistence with IPv4 and Ethernet filters is hardware dependent.
+
+### Source 1420
+
+**caveat** · [Cisco 8000 XR 26.4.1 egress filters](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html)
+
+Egress filters need compatible hardware and release. An outgoing advertisement filter does not protect the ingress port. No dedicated RA Guard policy or DHCPv6 guard inference.
+
+### Source 1421
+
+**caveat** · [Cisco 8000 ACL permit statistics](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/b-ip-addresses-cr-8k/access-list-commands.pdf#page=30)
+
+Permit statistics can require a restart and conflict with bridged IP filters. Check additional FlowSpec and MPLS counter limits on the target processor.

@@ -1,4 +1,4 @@
-"""Profile-bound Ethernet MAC ACL definitions and optional ingress bindings."""
+"""Profile-bound Ethernet MAC ACL definitions and interface bindings."""
 
 from __future__ import annotations
 
@@ -6,6 +6,7 @@ import re
 
 from .model import ConfigError
 from .native import Statement
+from .xr_interfaces import BUNDLE, ETHERNET, normalize_name
 
 PROFILES = {"ios", "iosxe", "nxos", "eos", "iosxr"}
 _NAME = re.compile(r"[A-Za-z][A-Za-z0-9_.-]{0,31}")
@@ -16,6 +17,13 @@ _ETHERNET = re.compile(
     r"Gi|Fa|Te|Twe|Fo|Hu|Eth|Et)[0-9]+(?:/[0-9]+){0,4}|"
     r"(?:Port-channel|port-channel|Po)[0-9]+)"
 )
+
+
+def _valid_interface(profile, name):
+    return isinstance(name, str) and (
+        _ETHERNET.fullmatch(name)
+        or (profile == "iosxr" and re.fullmatch(rf"(?:{ETHERNET}|{BUNDLE})", name))
+    )
 
 
 def _fail(message="Unsupported Ethernet MAC ACL configuration"):
@@ -210,19 +218,19 @@ def validate(data):
         interface = row["interface"]
         acl = row["access-list"]
         direction = row["direction"]
-        if not isinstance(interface, str) or not _ETHERNET.fullmatch(interface):
+        if not _valid_interface(profile, interface):
             _fail("MAC ACL bindings require an Ethernet interface or port channel")
         if not isinstance(acl, str) or acl not in {row["name"] for row in normalized}:
             _fail("MAC ACL binding references an undefined list")
-        if direction != "in":
-            _fail("Only ingress MAC ACL bindings are modeled")
+        if direction != "in" and not (profile == "iosxr" and direction == "out"):
+            _fail("Unsupported MAC ACL direction")
         if profile == "nxos" and not re.fullmatch(
             r"(?i)(?:Ethernet[0-9]+/[0-9]+(?:/[0-9]+)?|port-channel[0-9]+)", interface
         ):
             _fail("Use a full NX-OS Ethernet or port-channel identifier")
-        key = interface.casefold()
+        key = (interface.casefold(), direction)
         if key in binding_keys:
-            _fail("Only one MAC ACL binding per interface is modeled")
+            _fail("Duplicate MAC ACL binding for interface and direction")
         binding_keys.add(key)
         bindings_checked.append(
             {"interface": interface, "access-list": acl, "direction": direction}
@@ -279,7 +287,9 @@ class Projection:
             if self.profile == "nxos":
                 match = re.fullmatch(r"mac port access-group (\S+) in", line)
             elif self.profile == "iosxr":
-                match = re.fullmatch(r"ethernet-services access-group (\S+) ingress", line)
+                match = re.fullmatch(r"ethernet-services access-group (\S+) (ingress|egress)", line)
+                if match:
+                    interface = normalize_name(interface.removesuffix(" l2transport"))
             else:
                 match = re.fullmatch(r"mac access-group (\S+) in", line)
             if not match:
@@ -292,8 +302,13 @@ class Projection:
                 ):
                     _fail("Unsupported or malformed MAC ACL interface binding")
                 return False
-            binding = {"interface": interface, "access-list": match[1], "direction": "in"}
-            if any(row["interface"].casefold() == interface.casefold() for row in self._bindings):
+            direction = "out" if self.profile == "iosxr" and match[2] == "egress" else "in"
+            binding = {"interface": interface, "access-list": match[1], "direction": direction}
+            if any(
+                row["interface"].casefold() == interface.casefold()
+                and row["direction"] == direction
+                for row in self._bindings
+            ):
                 _fail("Duplicate MAC ACL binding on interface")
             self._bindings.append(binding)
             return True
@@ -362,7 +377,7 @@ def interface_lines(profile, name, data):
     checked = validate(data)
     if profile != checked["profile"]:
         _fail("MAC ACL interface rendering requires the source profile")
-    if not isinstance(name, str) or not _ETHERNET.fullmatch(name):
+    if not _valid_interface(profile, name):
         _fail("MAC ACL interface rendering requires an Ethernet interface")
     matches = [
         row
@@ -374,7 +389,8 @@ def interface_lines(profile, name, data):
         if profile == "nxos":
             lines.append(f"mac port access-group {row['access-list']} in\n")
         elif profile == "iosxr":
-            lines.append(f"ethernet-services access-group {row['access-list']} ingress\n")
+            direction = "ingress" if row["direction"] == "in" else "egress"
+            lines.append(f"ethernet-services access-group {row['access-list']} {direction}\n")
         else:
             lines.append(f"mac access-group {row['access-list']} in\n")
     return lines

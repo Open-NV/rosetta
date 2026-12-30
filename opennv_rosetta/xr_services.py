@@ -79,7 +79,7 @@ def lines(efp):
     return result
 
 
-def validate_cfm(rows, oam, services=None, storms=None, snooping=None):
+def validate_cfm(rows, oam, services=None, storms=None, snooping=None, mac_acl=None):
     local = {item["name"] for item in oam.get("oam-port", []) if oam.get("profile") == "iosxr"}
     bound = {
         item["interface"]
@@ -108,19 +108,31 @@ def validate_cfm(rows, oam, services=None, storms=None, snooping=None):
                 name = item["interface"]
                 require(services_by_port.get(name, key) == key)
                 bound.add(name)
+    mac_ports = {
+        row["interface"]
+        for row in (mac_acl or {}).get("mac-binding", [])
+        if mac_acl["profile"] == "iosxr"
+    }
+    bound.update(mac_ports)
     physical = set()
     parents = {row["name"].rsplit(".", 1)[0] for row in rows if "." in row["name"]}
     for row in rows:
         name, cfg = row["name"], row["config"]
         if "xr-l2transport" in cfg:
             require(BRIDGE_PORT.fullmatch(name) and cfg["xr-l2transport"] is True)
-            allowed = {"name", "xr-l2transport", "description", "mtu", "enabled"}
+            allowed = {"name", "xr-l2transport", "description", "mtu", "enabled", "access-group"}
+            if groups := cfg.get("access-group"):
+                require(all(group["platform"] == "iosxr" for group in groups))
+                bound.add(name)
             if name.startswith("Bundle-Ether"):
                 allowed.add("iosxr-bundle")
             require(not set(cfg) - allowed)
             require(name not in parents)
             physical.add(name)
     require(local <= physical <= local | bound)
+    for binding in (mac_acl or {}).get("mac-binding", []):
+        if binding["direction"] == "out":
+            require(binding["interface"] in physical)
 
 
 def validate_routed_pairs(device):

@@ -118,7 +118,7 @@ Example links open the first case in each group. Vector includes independent exp
 | 802.1X and MAB | C | [documented 191](#source-191) | [Path](../schema/search.md#match-iosxe_sdwan-802-1x-and-mab) | [Vector 1](../../fixtures/typed/iosxe_sdwan.json#L4316) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L577) | Authenticator, MAC authentication, host mode, order, priority, WebAuth fallback, reauthentication, guest and restricted VLANs, critical data and voice, server recovery, violations, CoA and fallback ACL |
 | DHCP snooping | ? | [caveat 1297](#source-1297) | [Path](../schema/search.md#match-iosxe_sdwan-dhcp-snooping) | — | Trust, rate limits, Option 82, bindings and persistence |
 | ARP inspection and IP source guard | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-arp-inspection-and-ip-source-guard) | — | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
-| IPv6 first-hop security | ? | — | — | — | RA guard, DHCPv6 guard, ND inspection, source guard and device tracking |
+| IPv6 first-hop security | ? | — | — | — | RA guard, inbound router advertisement filters, DHCPv6 guard, ND inspection, source guard and device tracking |
 
 ## IP
 

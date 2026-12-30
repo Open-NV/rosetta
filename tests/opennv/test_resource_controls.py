@@ -19,6 +19,8 @@ HANDLERS = (
     "hardware access-list tcam region ",
     "hardware tcam\n",
     "hardware capacity alert table ",
+    "hw-module profile stats acl-permit",
+    "no hw-module profile stats acl-permit",
     "hw-module profile route scale lpm ",
     "hw-module profile tcam format access-list ",
     "set system conntrack table-size ",

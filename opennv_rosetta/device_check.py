@@ -1382,6 +1382,8 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
             issues.add("xr-attachment-binding-and-filter-review-required")
     if any("xr-outer-tag" in cfg.get("dot1q", {}) for cfg in port_configs):
         issues.add("xr-routed-qinq-platform-and-tag-review-required")
+    if profile == "iosxr":
+        issues.update(acl.xr_layer2_review(device, port_configs))
     if "xr-services" in device or any("xr-efp" in cfg for cfg in port_configs):
         issues.add("xr-ethernet-service-and-peer-review-required")
     if any(cfg.get("xr-efp", {}).get("ncs6k-dot1q-vlan") for cfg in port_configs):

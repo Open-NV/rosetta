@@ -120,7 +120,7 @@ Example links open the first case in each group. Vector includes independent exp
 | 802.1X and MAB | P | — | [Path](../schema/search.md#match-nxos-802-1x-and-mab) | [Vector 1](../../fixtures/typed/nxos.json#L3784) · [Strict 1](../../fixtures/research/nxos.json#L1613) · [Inspect 2](../../fixtures/research/nxos.json#L87) | Authenticator, MAC authentication, host mode, order, priority, WebAuth fallback, reauthentication, guest and restricted VLANs, critical data and voice, server recovery, violations, CoA and fallback ACL |
 | DHCP snooping | P | — | — | [Strict 6](../../fixtures/research/nxos.json#L619) · [Inspect 1](../../fixtures/research/nxos.json#L73) | Trust, rate limits, Option 82, bindings and persistence |
 | ARP inspection and IP source guard | P | — | — | [Strict 18](../../fixtures/research/nxos.json#L1543) · [Inspect 1](../../fixtures/research/nxos.json#L626) | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
-| IPv6 first-hop security | P | — | — | [Strict 1](../../fixtures/research/nxos.json#L633) | RA guard, DHCPv6 guard, ND inspection, source guard and device tracking |
+| IPv6 first-hop security | P | — | — | [Strict 1](../../fixtures/research/nxos.json#L633) | RA guard, inbound router advertisement filters, DHCPv6 guard, ND inspection, source guard and device tracking |
 
 ## IP
 

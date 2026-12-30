@@ -118,7 +118,7 @@ Example links open the first case in each group. Vector includes independent exp
 | 802.1X and MAB | P | [local-readback 527](#source-527) · [local-mismatch 528](#source-528) · [local-readback 956](#source-956) | — | [Vector 1](../../fixtures/typed/eos.json#L3914) · [Strict 10](../../fixtures/research/eos.json#L801) | Authenticator, MAC authentication, host mode, order, priority, WebAuth fallback, reauthentication, guest and restricted VLANs, critical data and voice, server recovery, violations, CoA and fallback ACL |
 | DHCP snooping | P | [local-mismatch 392](#source-392) · [local-readback 395](#source-395) · [local-mismatch 1341](#source-1341) · [local-readback 1343](#source-1343) · [local-readback 1346](#source-1346) | — | [Strict 8](../../fixtures/research/eos.json#L808) | Trust, rate limits, Option 82, bindings and persistence |
 | ARP inspection and IP source guard | P | [local-rejection 393](#source-393) · [local-incomplete 1342](#source-1342) · [local-readback 1343](#source-1343) · [local-rejection 1344](#source-1344) · [local-rejection 1347](#source-1347) · [local-readback 1348](#source-1348) | — | [Strict 21](../../fixtures/research/eos.json#L1284) · [Inspect 1](../../fixtures/research/eos.json#L815) | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
-| IPv6 first-hop security | P | — | — | [Strict 1](../../fixtures/research/eos.json#L1158) | RA guard, DHCPv6 guard, ND inspection, source guard and device tracking |
+| IPv6 first-hop security | P | — | — | [Strict 1](../../fixtures/research/eos.json#L1158) | RA guard, inbound router advertisement filters, DHCPv6 guard, ND inspection, source guard and device tracking |
 
 ## IP
 

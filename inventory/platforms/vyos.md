@@ -119,7 +119,7 @@ Example links open the first case in each group. Vector includes independent exp
 | 802.1X and MAB | P | [documented 829](#source-829) | — | [Strict 8](../../fixtures/research/vyos.json#L1060) | Authenticator, MAC authentication, host mode, order, priority, WebAuth fallback, reauthentication, guest and restricted VLANs, critical data and voice, server recovery, violations, CoA and fallback ACL |
 | DHCP snooping | ? | [caveat 1080](#source-1080) | — | — | Trust, rate limits, Option 82, bindings and persistence |
 | ARP inspection and IP source guard | ? | [caveat 1080](#source-1080) | — | — | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
-| IPv6 first-hop security | P | — | — | [Strict 1](../../fixtures/research/vyos.json#L1214) | RA guard, DHCPv6 guard, ND inspection, source guard and device tracking |
+| IPv6 first-hop security | P | — | — | [Strict 1](../../fixtures/research/vyos.json#L1214) | RA guard, inbound router advertisement filters, DHCPv6 guard, ND inspection, source guard and device tracking |
 
 ## IP
 

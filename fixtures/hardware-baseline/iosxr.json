@@ -301,6 +301,32 @@
       }
     }
   },
+  "iosxr-acl-stats-disabled": {
+    "native_sha256": "8dd6b4eba811e2a2f84b5ff84fa8a7879a1a32c1c42d759dd53ef92da5e56eb0",
+    "statements": 1,
+    "syntax_sha256": "0b855747ab79c412fa1727e6570bb300a117809312c6d73978abd283bee544c2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "resource-controls": {
+          "acl-permit-statistics": false,
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-acl-stats-enabled": {
+    "native_sha256": "37dd6ce495406870064d2c535e32fbaec887fb1ac404487396e26b8f12276148",
+    "statements": 1,
+    "syntax_sha256": "ef3976c02b0867ad10f955c2fafc5906313b1f69fa6d21b104c69ad7fd67b6ef",
+    "typed": {
+      "opennv-rosetta:device": {
+        "resource-controls": {
+          "acl-permit-statistics": true,
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
   "iosxr-asr9k-admin-different-cards": {
     "native_sha256": "ff2ad18198df2495963aa43d6522c97f115774259413437576a2a040922bd0a3",
     "statements": 2,
@@ -1262,6 +1288,2682 @@
             }
           ],
           "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-l2-binding-fragment": {
+    "native_sha256": "cfe6c52ea500d55b934c8a57ac8295d828e12f28270276eec809441e47e04d96",
+    "statements": 3,
+    "syntax_sha256": "1cbfca9c3617e329cb226a78bfed1787d1e63f3ca9e964488e3cf58bda1a4ed3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "in",
+                    "family": "ipv6",
+                    "name": "EDGE",
+                    "platform": "iosxr"
+                  }
+                ],
+                "name": "HundredGigE0/0/0/23",
+                "xr-l2transport": true
+              },
+              "name": "HundredGigE0/0/0/23"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-l2-bundle-mixed-directions": {
+    "native_sha256": "4609779bc2915f16eade720f049ff608b7e62faacb209293fabd5c554522c138",
+    "statements": 10,
+    "syntax_sha256": "68a71ea389033d4c80c25ea8e2b405a7862b72a3b84f7f94d4c52fd850d8f085",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "destination-port": {
+                    "first": 443,
+                    "operator": "eq"
+                  },
+                  "position": 1,
+                  "protocol": "tcp",
+                  "sequence": 10,
+                  "source": {
+                    "host": "192.0.2.100"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 2,
+                  "protocol": "ipv4",
+                  "sequence": 90,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "EDGE4",
+              "platform": "iosxr",
+              "type": "extended"
+            },
+            {
+              "access-entry": [
+                {
+                  "action": "deny",
+                  "destination": {
+                    "host": "2001:db8::2"
+                  },
+                  "position": 1,
+                  "protocol": "udp",
+                  "sequence": 10,
+                  "source": {
+                    "host": "2001:db8::1"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "host": "2001:db8::2"
+                  },
+                  "icmp-type": "destination-unreachable",
+                  "position": 2,
+                  "protocol": "icmpv6",
+                  "sequence": 20,
+                  "source": {
+                    "host": "2001:db8::1"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 3,
+                  "protocol": "ipv6",
+                  "sequence": 90,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "EDGE",
+              "platform": "iosxr",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "in",
+                    "family": "ipv4",
+                    "name": "EDGE4",
+                    "platform": "iosxr"
+                  },
+                  {
+                    "direction": "out",
+                    "family": "ipv6",
+                    "name": "EDGE",
+                    "platform": "iosxr"
+                  }
+                ],
+                "name": "Bundle-Ether120",
+                "xr-l2transport": true
+              },
+              "name": "Bundle-Ether120"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-l2-ipv4-bundle-egress": {
+    "native_sha256": "0872c8b289282ccd7578991e38423c4360ed424688b5db38002319b4079cd66f",
+    "statements": 5,
+    "syntax_sha256": "1d05847c5aacb86b9af4c00e36e7dd7b673bd14984d11edab93a1c76668d0d1b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "destination-port": {
+                    "first": 443,
+                    "operator": "eq"
+                  },
+                  "position": 1,
+                  "protocol": "tcp",
+                  "sequence": 10,
+                  "source": {
+                    "host": "192.0.2.100"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 2,
+                  "protocol": "ipv4",
+                  "sequence": 90,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "EDGE4",
+              "platform": "iosxr",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "out",
+                    "family": "ipv4",
+                    "name": "EDGE4",
+                    "platform": "iosxr"
+                  }
+                ],
+                "name": "Bundle-Ether120",
+                "xr-l2transport": true
+              },
+              "name": "Bundle-Ether120"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-l2-ipv4-bundle-ingress": {
+    "native_sha256": "80bb84d3c8b90479b678713b45e3ce552b5e7dfbd5cfa2c93b2c5c35255cf3fd",
+    "statements": 5,
+    "syntax_sha256": "8144cefae41102612bd2fb0b679471d85f1b46cc64d6e8a628b209b795dc388d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "destination-port": {
+                    "first": 443,
+                    "operator": "eq"
+                  },
+                  "position": 1,
+                  "protocol": "tcp",
+                  "sequence": 10,
+                  "source": {
+                    "host": "192.0.2.100"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 2,
+                  "protocol": "ipv4",
+                  "sequence": 90,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "EDGE4",
+              "platform": "iosxr",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "in",
+                    "family": "ipv4",
+                    "name": "EDGE4",
+                    "platform": "iosxr"
+                  }
+                ],
+                "name": "Bundle-Ether120",
+                "xr-l2transport": true
+              },
+              "name": "Bundle-Ether120"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-l2-ipv4-bundle-paired": {
+    "native_sha256": "75a30e2adf71426b695ad0e0ebf4d3be2f9426afe3d2e8689ccea8b78a17320c",
+    "statements": 6,
+    "syntax_sha256": "0e7ce4561d72f068226a839b756a070057a1ff09a4dc0d9ef746da56c7582c71",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "destination-port": {
+                    "first": 443,
+                    "operator": "eq"
+                  },
+                  "position": 1,
+                  "protocol": "tcp",
+                  "sequence": 10,
+                  "source": {
+                    "host": "192.0.2.100"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 2,
+                  "protocol": "ipv4",
+                  "sequence": 90,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "EDGE4",
+              "platform": "iosxr",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "in",
+                    "family": "ipv4",
+                    "name": "EDGE4",
+                    "platform": "iosxr"
+                  },
+                  {
+                    "direction": "out",
+                    "family": "ipv4",
+                    "name": "EDGE4",
+                    "platform": "iosxr"
+                  }
+                ],
+                "name": "Bundle-Ether120",
+                "xr-l2transport": true
+              },
+              "name": "Bundle-Ether120"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-l2-ipv4-physical-egress": {
+    "native_sha256": "1083ab25e107ddf2be979548f847d5fd109e83f5c3126b85f75de0f28240a203",
+    "statements": 5,
+    "syntax_sha256": "5940f0cdbf09484ffff0445681ac7735d308be412ff2e01b4cb236b5be6e50e4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "destination-port": {
+                    "first": 443,
+                    "operator": "eq"
+                  },
+                  "position": 1,
+                  "protocol": "tcp",
+                  "sequence": 10,
+                  "source": {
+                    "host": "192.0.2.100"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 2,
+                  "protocol": "ipv4",
+                  "sequence": 90,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "EDGE4",
+              "platform": "iosxr",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "out",
+                    "family": "ipv4",
+                    "name": "EDGE4",
+                    "platform": "iosxr"
+                  }
+                ],
+                "name": "HundredGigE0/0/0/23",
+                "xr-l2transport": true
+              },
+              "name": "HundredGigE0/0/0/23"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-l2-ipv4-physical-ingress": {
+    "native_sha256": "c7f8d7510010d7e8b5a962a3cfb026efaee572f2b1c172d2112ec8d64791ee77",
+    "statements": 5,
+    "syntax_sha256": "a5312d4aa8a164b47f48a67e27c6ebf84f1607221a73c6b0a2219293b0a6eab2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "destination-port": {
+                    "first": 443,
+                    "operator": "eq"
+                  },
+                  "position": 1,
+                  "protocol": "tcp",
+                  "sequence": 10,
+                  "source": {
+                    "host": "192.0.2.100"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 2,
+                  "protocol": "ipv4",
+                  "sequence": 90,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "EDGE4",
+              "platform": "iosxr",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "in",
+                    "family": "ipv4",
+                    "name": "EDGE4",
+                    "platform": "iosxr"
+                  }
+                ],
+                "name": "HundredGigE0/0/0/23",
+                "xr-l2transport": true
+              },
+              "name": "HundredGigE0/0/0/23"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-l2-ipv4-physical-paired": {
+    "native_sha256": "1f900e2d80b39ce5a9fafa99b2f40c007feaf6abb13236261d04e2ac2be69da3",
+    "statements": 6,
+    "syntax_sha256": "9daeae9f472e01ce794568cf50a0a9cf153992c12c6ebf749f2f2db1587ac1a5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "destination-port": {
+                    "first": 443,
+                    "operator": "eq"
+                  },
+                  "position": 1,
+                  "protocol": "tcp",
+                  "sequence": 10,
+                  "source": {
+                    "host": "192.0.2.100"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 2,
+                  "protocol": "ipv4",
+                  "sequence": 90,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "EDGE4",
+              "platform": "iosxr",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "in",
+                    "family": "ipv4",
+                    "name": "EDGE4",
+                    "platform": "iosxr"
+                  },
+                  {
+                    "direction": "out",
+                    "family": "ipv4",
+                    "name": "EDGE4",
+                    "platform": "iosxr"
+                  }
+                ],
+                "name": "HundredGigE0/0/0/23",
+                "xr-l2transport": true
+              },
+              "name": "HundredGigE0/0/0/23"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-l2-ipv6-bundle-egress": {
+    "native_sha256": "6c9da1cd437227fc83b9863f51de0c2aebd4f7d5b0be57f9a3f954d090fab158",
+    "statements": 6,
+    "syntax_sha256": "058d467552cf02c7a20bcb4a2f8cb585bb8a063c3bdeb48ae56ee3fff2ee1506",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "deny",
+                  "destination": {
+                    "host": "2001:db8::2"
+                  },
+                  "position": 1,
+                  "protocol": "udp",
+                  "sequence": 10,
+                  "source": {
+                    "host": "2001:db8::1"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "host": "2001:db8::2"
+                  },
+                  "icmp-type": "destination-unreachable",
+                  "position": 2,
+                  "protocol": "icmpv6",
+                  "sequence": 20,
+                  "source": {
+                    "host": "2001:db8::1"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 3,
+                  "protocol": "ipv6",
+                  "sequence": 90,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "EDGE",
+              "platform": "iosxr",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "out",
+                    "family": "ipv6",
+                    "name": "EDGE",
+                    "platform": "iosxr"
+                  }
+                ],
+                "name": "Bundle-Ether120",
+                "xr-l2transport": true
+              },
+              "name": "Bundle-Ether120"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-l2-ipv6-bundle-ingress": {
+    "native_sha256": "262df205e915194b74ccf7498e16f44dc8b179b24d2f3cd0cfc1bc2cc843611e",
+    "statements": 6,
+    "syntax_sha256": "d15e4e6ed9cadee2c4c4dac2416c1a43c5ba9bb98e0276a9bb0391716bc1e30b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "deny",
+                  "destination": {
+                    "host": "2001:db8::2"
+                  },
+                  "position": 1,
+                  "protocol": "udp",
+                  "sequence": 10,
+                  "source": {
+                    "host": "2001:db8::1"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "host": "2001:db8::2"
+                  },
+                  "icmp-type": "destination-unreachable",
+                  "position": 2,
+                  "protocol": "icmpv6",
+                  "sequence": 20,
+                  "source": {
+                    "host": "2001:db8::1"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 3,
+                  "protocol": "ipv6",
+                  "sequence": 90,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "EDGE",
+              "platform": "iosxr",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "in",
+                    "family": "ipv6",
+                    "name": "EDGE",
+                    "platform": "iosxr"
+                  }
+                ],
+                "name": "Bundle-Ether120",
+                "xr-l2transport": true
+              },
+              "name": "Bundle-Ether120"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-l2-ipv6-bundle-paired": {
+    "native_sha256": "b988e8d971729de30585ee979935cab3c6ad7f14d572cb2bab0fdb3bfddddbe1",
+    "statements": 7,
+    "syntax_sha256": "6c35bfb0e99eb8833167d0719062a3111605473a5fdae5cf55af937a253cc3ef",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "deny",
+                  "destination": {
+                    "host": "2001:db8::2"
+                  },
+                  "position": 1,
+                  "protocol": "udp",
+                  "sequence": 10,
+                  "source": {
+                    "host": "2001:db8::1"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "host": "2001:db8::2"
+                  },
+                  "icmp-type": "destination-unreachable",
+                  "position": 2,
+                  "protocol": "icmpv6",
+                  "sequence": 20,
+                  "source": {
+                    "host": "2001:db8::1"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 3,
+                  "protocol": "ipv6",
+                  "sequence": 90,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "EDGE",
+              "platform": "iosxr",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "in",
+                    "family": "ipv6",
+                    "name": "EDGE",
+                    "platform": "iosxr"
+                  },
+                  {
+                    "direction": "out",
+                    "family": "ipv6",
+                    "name": "EDGE",
+                    "platform": "iosxr"
+                  }
+                ],
+                "name": "Bundle-Ether120",
+                "xr-l2transport": true
+              },
+              "name": "Bundle-Ether120"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-l2-ipv6-physical-egress": {
+    "native_sha256": "4ca03c2cdab209f64999fe806f53a6cfb27b4c943b8134fc974c1d3e78b35a21",
+    "statements": 6,
+    "syntax_sha256": "54e30122bdbad87fe78cbdcb89cb38e66eb2c80001b5339d17087f4c255b3f8f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "deny",
+                  "destination": {
+                    "host": "2001:db8::2"
+                  },
+                  "position": 1,
+                  "protocol": "udp",
+                  "sequence": 10,
+                  "source": {
+                    "host": "2001:db8::1"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "host": "2001:db8::2"
+                  },
+                  "icmp-type": "destination-unreachable",
+                  "position": 2,
+                  "protocol": "icmpv6",
+                  "sequence": 20,
+                  "source": {
+                    "host": "2001:db8::1"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 3,
+                  "protocol": "ipv6",
+                  "sequence": 90,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "EDGE",
+              "platform": "iosxr",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "out",
+                    "family": "ipv6",
+                    "name": "EDGE",
+                    "platform": "iosxr"
+                  }
+                ],
+                "name": "HundredGigE0/0/0/23",
+                "xr-l2transport": true
+              },
+              "name": "HundredGigE0/0/0/23"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-l2-ipv6-physical-ingress": {
+    "native_sha256": "6bb05bbb3f4ae27750f74ffc4c983d4ed8e0d09ca13d265a40762299bcf0714d",
+    "statements": 6,
+    "syntax_sha256": "f30c67725513fad73b818a55a367c395e297770c35af729fe8594b85a33f17cc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "deny",
+                  "destination": {
+                    "host": "2001:db8::2"
+                  },
+                  "position": 1,
+                  "protocol": "udp",
+                  "sequence": 10,
+                  "source": {
+                    "host": "2001:db8::1"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "host": "2001:db8::2"
+                  },
+                  "icmp-type": "destination-unreachable",
+                  "position": 2,
+                  "protocol": "icmpv6",
+                  "sequence": 20,
+                  "source": {
+                    "host": "2001:db8::1"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 3,
+                  "protocol": "ipv6",
+                  "sequence": 90,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "EDGE",
+              "platform": "iosxr",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "in",
+                    "family": "ipv6",
+                    "name": "EDGE",
+                    "platform": "iosxr"
+                  }
+                ],
+                "name": "HundredGigE0/0/0/23",
+                "xr-l2transport": true
+              },
+              "name": "HundredGigE0/0/0/23"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-l2-ipv6-physical-paired": {
+    "native_sha256": "3cfc4627ed0189618bfa22ea1f511222b7b96a4a7e3681ab367bfb5a658e3291",
+    "statements": 7,
+    "syntax_sha256": "f79fda3fc7ee26abd8c1eee9a2262bc38fd85fd7c4765afb143f8d0d4f68035b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "deny",
+                  "destination": {
+                    "host": "2001:db8::2"
+                  },
+                  "position": 1,
+                  "protocol": "udp",
+                  "sequence": 10,
+                  "source": {
+                    "host": "2001:db8::1"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "host": "2001:db8::2"
+                  },
+                  "icmp-type": "destination-unreachable",
+                  "position": 2,
+                  "protocol": "icmpv6",
+                  "sequence": 20,
+                  "source": {
+                    "host": "2001:db8::1"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 3,
+                  "protocol": "ipv6",
+                  "sequence": 90,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "EDGE",
+              "platform": "iosxr",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "in",
+                    "family": "ipv6",
+                    "name": "EDGE",
+                    "platform": "iosxr"
+                  },
+                  {
+                    "direction": "out",
+                    "family": "ipv6",
+                    "name": "EDGE",
+                    "platform": "iosxr"
+                  }
+                ],
+                "name": "HundredGigE0/0/0/23",
+                "xr-l2transport": true
+              },
+              "name": "HundredGigE0/0/0/23"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-l2-mac-bundle-both": {
+    "native_sha256": "e936907151667dd61dc36d820f3315b5aaf1010884e05ec51a162063f11df77e",
+    "statements": 7,
+    "syntax_sha256": "612fa4f8b6de29482fac5448b56998e85080e218f7d0db81a7cd38f927b98fdd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Bundle-Ether120",
+                "xr-l2transport": true
+              },
+              "name": "Bundle-Ether120"
+            }
+          ]
+        },
+        "mac-acl": {
+          "access-list": [
+            {
+              "mac-rule": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "address": "0200.0000.0002",
+                    "kind": "host"
+                  },
+                  "ethertype": 2048,
+                  "position": 1,
+                  "sequence": 10,
+                  "source": {
+                    "address": "0200.0000.0001",
+                    "kind": "host"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "address": "0200.0000.0002",
+                    "kind": "host"
+                  },
+                  "position": 2,
+                  "sequence": 20,
+                  "source": {
+                    "address": "0200.0000.0001",
+                    "kind": "host"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "kind": "any"
+                  },
+                  "position": 3,
+                  "sequence": 90,
+                  "source": {
+                    "kind": "any"
+                  }
+                }
+              ],
+              "name": "LOCAL"
+            }
+          ],
+          "mac-binding": [
+            {
+              "access-list": "LOCAL",
+              "direction": "in",
+              "interface": "Bundle-Ether120"
+            },
+            {
+              "access-list": "LOCAL",
+              "direction": "out",
+              "interface": "Bundle-Ether120"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-l2-mac-bundle-egress": {
+    "native_sha256": "cc2ce84378c46fbf6a46e8a39e9595577de9ad3864c0749c166699760f09e7d7",
+    "statements": 6,
+    "syntax_sha256": "1ec5836badbf055a5760937cedc61e53f8f15d2992035900a7e661fb7f35bd07",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Bundle-Ether120",
+                "xr-l2transport": true
+              },
+              "name": "Bundle-Ether120"
+            }
+          ]
+        },
+        "mac-acl": {
+          "access-list": [
+            {
+              "mac-rule": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "address": "0200.0000.0002",
+                    "kind": "host"
+                  },
+                  "ethertype": 2048,
+                  "position": 1,
+                  "sequence": 10,
+                  "source": {
+                    "address": "0200.0000.0001",
+                    "kind": "host"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "address": "0200.0000.0002",
+                    "kind": "host"
+                  },
+                  "position": 2,
+                  "sequence": 20,
+                  "source": {
+                    "address": "0200.0000.0001",
+                    "kind": "host"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "kind": "any"
+                  },
+                  "position": 3,
+                  "sequence": 90,
+                  "source": {
+                    "kind": "any"
+                  }
+                }
+              ],
+              "name": "LOCAL"
+            }
+          ],
+          "mac-binding": [
+            {
+              "access-list": "LOCAL",
+              "direction": "out",
+              "interface": "Bundle-Ether120"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-l2-mac-bundle-ingress": {
+    "native_sha256": "76347addeae569bf81edcc8960e784a05cf105efaf53dc91d9e0fff1e0d93122",
+    "statements": 6,
+    "syntax_sha256": "bc28d45a2c3d8bf4b2c689a14bbc2992ba630e3f78e517f2817b51e2884d7856",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Bundle-Ether120",
+                "xr-l2transport": true
+              },
+              "name": "Bundle-Ether120"
+            }
+          ]
+        },
+        "mac-acl": {
+          "access-list": [
+            {
+              "mac-rule": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "address": "0200.0000.0002",
+                    "kind": "host"
+                  },
+                  "ethertype": 2048,
+                  "position": 1,
+                  "sequence": 10,
+                  "source": {
+                    "address": "0200.0000.0001",
+                    "kind": "host"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "address": "0200.0000.0002",
+                    "kind": "host"
+                  },
+                  "position": 2,
+                  "sequence": 20,
+                  "source": {
+                    "address": "0200.0000.0001",
+                    "kind": "host"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "kind": "any"
+                  },
+                  "position": 3,
+                  "sequence": 90,
+                  "source": {
+                    "kind": "any"
+                  }
+                }
+              ],
+              "name": "LOCAL"
+            }
+          ],
+          "mac-binding": [
+            {
+              "access-list": "LOCAL",
+              "direction": "in",
+              "interface": "Bundle-Ether120"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-l2-mac-port-both": {
+    "native_sha256": "2558b869865fbd972f3adf82e1d1b04eb9a2ad22e3adf041c577538b071d63b7",
+    "statements": 7,
+    "syntax_sha256": "d37853debc6f60dc1299167b6a455a9407041f183ae68590a9d8981458185a82",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "HundredGigE0/0/0/23",
+                "xr-l2transport": true
+              },
+              "name": "HundredGigE0/0/0/23"
+            }
+          ]
+        },
+        "mac-acl": {
+          "access-list": [
+            {
+              "mac-rule": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "address": "0200.0000.0002",
+                    "kind": "host"
+                  },
+                  "ethertype": 2048,
+                  "position": 1,
+                  "sequence": 10,
+                  "source": {
+                    "address": "0200.0000.0001",
+                    "kind": "host"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "address": "0200.0000.0002",
+                    "kind": "host"
+                  },
+                  "position": 2,
+                  "sequence": 20,
+                  "source": {
+                    "address": "0200.0000.0001",
+                    "kind": "host"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "kind": "any"
+                  },
+                  "position": 3,
+                  "sequence": 90,
+                  "source": {
+                    "kind": "any"
+                  }
+                }
+              ],
+              "name": "LOCAL"
+            }
+          ],
+          "mac-binding": [
+            {
+              "access-list": "LOCAL",
+              "direction": "in",
+              "interface": "HundredGigE0/0/0/23"
+            },
+            {
+              "access-list": "LOCAL",
+              "direction": "out",
+              "interface": "HundredGigE0/0/0/23"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-l2-mac-port-egress": {
+    "native_sha256": "702f503a4aa362bf57d9b1ab39656b3a44e514f755f6306ddb1de9e1c4d6eee7",
+    "statements": 6,
+    "syntax_sha256": "cb9e145682fff855e8f788732511fb4858781d6980e483e6d4fb7e4bd27b3239",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "HundredGigE0/0/0/23",
+                "xr-l2transport": true
+              },
+              "name": "HundredGigE0/0/0/23"
+            }
+          ]
+        },
+        "mac-acl": {
+          "access-list": [
+            {
+              "mac-rule": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "address": "0200.0000.0002",
+                    "kind": "host"
+                  },
+                  "ethertype": 2048,
+                  "position": 1,
+                  "sequence": 10,
+                  "source": {
+                    "address": "0200.0000.0001",
+                    "kind": "host"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "address": "0200.0000.0002",
+                    "kind": "host"
+                  },
+                  "position": 2,
+                  "sequence": 20,
+                  "source": {
+                    "address": "0200.0000.0001",
+                    "kind": "host"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "kind": "any"
+                  },
+                  "position": 3,
+                  "sequence": 90,
+                  "source": {
+                    "kind": "any"
+                  }
+                }
+              ],
+              "name": "LOCAL"
+            }
+          ],
+          "mac-binding": [
+            {
+              "access-list": "LOCAL",
+              "direction": "out",
+              "interface": "HundredGigE0/0/0/23"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-l2-mac-port-ingress": {
+    "native_sha256": "66cdb8d3f2d805994407481b56ae4cfb90ec3310ed7779b18d94fdc525a82452",
+    "statements": 6,
+    "syntax_sha256": "1f45dfe81de42c1794bfd64f7ab6f563c769afb7c7d9278aa65fa5f9f13cb9e6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "HundredGigE0/0/0/23",
+                "xr-l2transport": true
+              },
+              "name": "HundredGigE0/0/0/23"
+            }
+          ]
+        },
+        "mac-acl": {
+          "access-list": [
+            {
+              "mac-rule": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "address": "0200.0000.0002",
+                    "kind": "host"
+                  },
+                  "ethertype": 2048,
+                  "position": 1,
+                  "sequence": 10,
+                  "source": {
+                    "address": "0200.0000.0001",
+                    "kind": "host"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "address": "0200.0000.0002",
+                    "kind": "host"
+                  },
+                  "position": 2,
+                  "sequence": 20,
+                  "source": {
+                    "address": "0200.0000.0001",
+                    "kind": "host"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "kind": "any"
+                  },
+                  "position": 3,
+                  "sequence": 90,
+                  "source": {
+                    "kind": "any"
+                  }
+                }
+              ],
+              "name": "LOCAL"
+            }
+          ],
+          "mac-binding": [
+            {
+              "access-list": "LOCAL",
+              "direction": "in",
+              "interface": "HundredGigE0/0/0/23"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-l2-ra-access-port": {
+    "native_sha256": "cd1c6fb627764195869136d2c8d7eef4ea0e1fde026119868eb5f8557fc54d21",
+    "statements": 5,
+    "syntax_sha256": "498a66f9b545b697eaac8b77c6113243000da51ce05f0da2ecdb474b9641958a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "icmp-type": "router-advertisement",
+                  "position": 1,
+                  "protocol": "icmpv6",
+                  "sequence": 30,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 2,
+                  "protocol": "ipv6",
+                  "sequence": 90,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "EDGE",
+              "platform": "iosxr",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "in",
+                    "family": "ipv6",
+                    "name": "EDGE",
+                    "platform": "iosxr"
+                  }
+                ],
+                "name": "HundredGigE0/0/0/23",
+                "xr-l2transport": true
+              },
+              "name": "HundredGigE0/0/0/23"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-l2-ra-bundle": {
+    "native_sha256": "a0e8790b65e0d6bc4c7d1d8001240c36c165744faa5e9995be9da5bbea3f2d36",
+    "statements": 5,
+    "syntax_sha256": "3a4d0a9daf6dc62480e709f12eba7e384d56bffeedbf54ef93f3955cd4fc3e5d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "icmp-type": "router-advertisement",
+                  "position": 1,
+                  "protocol": "icmpv6",
+                  "sequence": 30,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 2,
+                  "protocol": "ipv6",
+                  "sequence": 90,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "EDGE",
+              "platform": "iosxr",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "in",
+                    "family": "ipv6",
+                    "name": "EDGE",
+                    "platform": "iosxr"
+                  }
+                ],
+                "name": "Bundle-Ether120",
+                "xr-l2transport": true
+              },
+              "name": "Bundle-Ether120"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-l2-ra-combined-port": {
+    "native_sha256": "686f180f1a287a0786ba2fcca9e7fe8ec5bbdab5068c5e2b10b88152d53e3a38",
+    "statements": 15,
+    "syntax_sha256": "b9f8453a502017858f638df522f04734a863de69a0f01d0d2d1e2c90721443b6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "destination-port": {
+                    "first": 443,
+                    "operator": "eq"
+                  },
+                  "position": 1,
+                  "protocol": "tcp",
+                  "sequence": 10,
+                  "source": {
+                    "host": "192.0.2.100"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 2,
+                  "protocol": "ipv4",
+                  "sequence": 90,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "EDGE4",
+              "platform": "iosxr",
+              "type": "extended"
+            },
+            {
+              "access-entry": [
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "icmp-type": "router-advertisement",
+                  "position": 1,
+                  "protocol": "icmpv6",
+                  "sequence": 30,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 2,
+                  "protocol": "ipv6",
+                  "sequence": 90,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "EDGE",
+              "platform": "iosxr",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "in",
+                    "family": "ipv4",
+                    "name": "EDGE4",
+                    "platform": "iosxr"
+                  },
+                  {
+                    "direction": "in",
+                    "family": "ipv6",
+                    "name": "EDGE",
+                    "platform": "iosxr"
+                  }
+                ],
+                "name": "HundredGigE0/0/0/23",
+                "xr-l2transport": true
+              },
+              "name": "HundredGigE0/0/0/23"
+            }
+          ]
+        },
+        "mac-acl": {
+          "access-list": [
+            {
+              "mac-rule": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "address": "0200.0000.0002",
+                    "kind": "host"
+                  },
+                  "ethertype": 2048,
+                  "position": 1,
+                  "sequence": 10,
+                  "source": {
+                    "address": "0200.0000.0001",
+                    "kind": "host"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "address": "0200.0000.0002",
+                    "kind": "host"
+                  },
+                  "position": 2,
+                  "sequence": 20,
+                  "source": {
+                    "address": "0200.0000.0001",
+                    "kind": "host"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "kind": "any"
+                  },
+                  "position": 3,
+                  "sequence": 90,
+                  "source": {
+                    "kind": "any"
+                  }
+                }
+              ],
+              "name": "LOCAL"
+            }
+          ],
+          "mac-binding": [
+            {
+              "access-list": "LOCAL",
+              "direction": "in",
+              "interface": "HundredGigE0/0/0/23"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-l2-ra-deny-only": {
+    "native_sha256": "d96e07ad6cb38cd2f329041ae3bbac6daca4ea44fe9738cde63f453cbaadaf59",
+    "statements": 4,
+    "syntax_sha256": "e95bf98eac25bd552536678a5c6f3188d82d2df2594dd1fbe4bc2df136c045b9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "icmp-type": "router-advertisement",
+                  "position": 1,
+                  "protocol": "icmpv6",
+                  "sequence": 30,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "EDGE",
+              "platform": "iosxr",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "in",
+                    "family": "ipv6",
+                    "name": "EDGE",
+                    "platform": "iosxr"
+                  }
+                ],
+                "name": "HundredGigE0/0/0/23",
+                "xr-l2transport": true
+              },
+              "name": "HundredGigE0/0/0/23"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-l2-ra-destination": {
+    "native_sha256": "3b6fb93aedd3583f5e0fe9f3fbcbb3f896d02e8f2006b390820685a2ab7e1265",
+    "statements": 5,
+    "syntax_sha256": "8ca2005a0d1848bbd643848a85098b9720f1a84e7941aa826fb5564c15ec028a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "deny",
+                  "destination": {
+                    "host": "ff02::1"
+                  },
+                  "icmp-type": "router-advertisement",
+                  "position": 1,
+                  "protocol": "icmpv6",
+                  "sequence": 30,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 2,
+                  "protocol": "ipv6",
+                  "sequence": 90,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "EDGE",
+              "platform": "iosxr",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "in",
+                    "family": "ipv6",
+                    "name": "EDGE",
+                    "platform": "iosxr"
+                  }
+                ],
+                "name": "HundredGigE0/0/0/23",
+                "xr-l2transport": true
+              },
+              "name": "HundredGigE0/0/0/23"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-l2-ra-early-icmp": {
+    "native_sha256": "a26c1b9abc061171c3be8076f629b4ecb7e349b1aab447a26ca0f5c728fef959",
+    "statements": 6,
+    "syntax_sha256": "2efa0a6a1aec6a977b8aad8c459a4861872293681667e1aa57ca9d9db12e4db0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "icmp-type": "router-advertisement",
+                  "position": 1,
+                  "protocol": "icmpv6",
+                  "sequence": 10,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "icmp-type": "router-advertisement",
+                  "position": 2,
+                  "protocol": "icmpv6",
+                  "sequence": 30,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 3,
+                  "protocol": "ipv6",
+                  "sequence": 90,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "EDGE",
+              "platform": "iosxr",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "in",
+                    "family": "ipv6",
+                    "name": "EDGE",
+                    "platform": "iosxr"
+                  }
+                ],
+                "name": "Bundle-Ether120",
+                "xr-l2transport": true
+              },
+              "name": "Bundle-Ether120"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-l2-ra-early-permit": {
+    "native_sha256": "6711fdd9a58e9190cf8002203a739a5d1083625badd2ed824e6da995171f9f2c",
+    "statements": 5,
+    "syntax_sha256": "cd249138990c149954943c8fbc973d00e66cdb7e1ae5dd6495a1845597428fb6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 1,
+                  "protocol": "ipv6",
+                  "sequence": 10,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "icmp-type": "router-advertisement",
+                  "position": 2,
+                  "protocol": "icmpv6",
+                  "sequence": 30,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "EDGE",
+              "platform": "iosxr",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "in",
+                    "family": "ipv6",
+                    "name": "EDGE",
+                    "platform": "iosxr"
+                  }
+                ],
+                "name": "HundredGigE0/0/0/23",
+                "xr-l2transport": true
+              },
+              "name": "HundredGigE0/0/0/23"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-l2-ra-egress-only": {
+    "native_sha256": "f0054ea39addf8f6aabd12699243a3bbc99a1a072c06213f86b5dc39a189bc2a",
+    "statements": 5,
+    "syntax_sha256": "e9b5132500b040c08cf56f48e7319333f71c8be44f678112ab53e3b54763f536",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "icmp-type": "router-advertisement",
+                  "position": 1,
+                  "protocol": "icmpv6",
+                  "sequence": 30,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 2,
+                  "protocol": "ipv6",
+                  "sequence": 90,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "EDGE",
+              "platform": "iosxr",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "out",
+                    "family": "ipv6",
+                    "name": "EDGE",
+                    "platform": "iosxr"
+                  }
+                ],
+                "name": "Bundle-Ether120",
+                "xr-l2transport": true
+              },
+              "name": "Bundle-Ether120"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-l2-ra-running-view": {
+    "native_sha256": "b27b6532c475f10c5e2164f2361f25e39b761dcc80b660b34e673afbaaf6e11a",
+    "statements": 6,
+    "syntax_sha256": "4d823f64e84d58290b185ff90ea9dbd0506995bc4f8a7aea7944ed6c58f09611",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "icmp-type": "router-advertisement",
+                  "position": 1,
+                  "protocol": "icmpv6",
+                  "sequence": 30,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 2,
+                  "protocol": "ipv6",
+                  "sequence": 90,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "EDGE",
+              "platform": "iosxr",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "in",
+                    "family": "ipv6",
+                    "name": "EDGE",
+                    "platform": "iosxr"
+                  }
+                ],
+                "name": "HundredGigE0/0/0/23",
+                "xr-l2transport": true
+              },
+              "name": "HundredGigE0/0/0/23"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-l2-ra-shared": {
+    "native_sha256": "8e7fc78eddbcd331fc95fec3533c205c5d07beafc8ec620e6f97d713f1edcc75",
+    "statements": 7,
+    "syntax_sha256": "ea78aa0dc1d3f8e77f2088895461b9aa444cead3512e08009c62546c8f96fa16",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "icmp-type": "router-advertisement",
+                  "position": 1,
+                  "protocol": "icmpv6",
+                  "sequence": 30,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 2,
+                  "protocol": "ipv6",
+                  "sequence": 90,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "EDGE",
+              "platform": "iosxr",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "in",
+                    "family": "ipv6",
+                    "name": "EDGE",
+                    "platform": "iosxr"
+                  }
+                ],
+                "name": "HundredGigE0/0/0/23",
+                "xr-l2transport": true
+              },
+              "name": "HundredGigE0/0/0/23"
+            },
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "in",
+                    "family": "ipv6",
+                    "name": "EDGE",
+                    "platform": "iosxr"
+                  }
+                ],
+                "name": "Bundle-Ether120",
+                "xr-l2transport": true
+              },
+              "name": "Bundle-Ether120"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-l2-ra-source-prefix": {
+    "native_sha256": "3deb33c313bf97771911bf3a39d33807b362a230d3f39285c4dede5d994fe86d",
+    "statements": 5,
+    "syntax_sha256": "0bc7da45a586a1ee57a4d28b62b089fd2eb3969305799604c0c46cc816de67f8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "icmp-type": "router-advertisement",
+                  "position": 1,
+                  "protocol": "icmpv6",
+                  "sequence": 30,
+                  "source": {
+                    "prefix": "fe80::/10"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 2,
+                  "protocol": "ipv6",
+                  "sequence": 90,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "EDGE",
+              "platform": "iosxr",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "in",
+                    "family": "ipv6",
+                    "name": "EDGE",
+                    "platform": "iosxr"
+                  }
+                ],
+                "name": "HundredGigE0/0/0/23",
+                "xr-l2transport": true
+              },
+              "name": "HundredGigE0/0/0/23"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-l2-ra-stats-conflict": {
+    "native_sha256": "8ffb0e04686932954c97d38ed4f633274883a2a62fee4aeed02bc5a27e73f3f0",
+    "statements": 6,
+    "syntax_sha256": "22e33d968bd7d34bbc6ca496494fe5b90803e26010f2c385921287d293b96f88",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "icmp-type": "router-advertisement",
+                  "position": 1,
+                  "protocol": "icmpv6",
+                  "sequence": 30,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 2,
+                  "protocol": "ipv6",
+                  "sequence": 90,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "EDGE",
+              "platform": "iosxr",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "in",
+                    "family": "ipv6",
+                    "name": "EDGE",
+                    "platform": "iosxr"
+                  }
+                ],
+                "name": "HundredGigE0/0/0/23",
+                "xr-l2transport": true
+              },
+              "name": "HundredGigE0/0/0/23"
+            }
+          ]
+        },
+        "resource-controls": {
+          "acl-permit-statistics": true,
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-l2-ra-stats-disabled": {
+    "native_sha256": "1c468992ca09e994bb739537b2a1a84a12bef5f3be33fc4fb1858302cff2afa3",
+    "statements": 6,
+    "syntax_sha256": "2a4f94a75b316cc3c8a256712eee94a3f3fd84a478875d82348a8ca938e32257",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "icmp-type": "router-advertisement",
+                  "position": 1,
+                  "protocol": "icmpv6",
+                  "sequence": 30,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 2,
+                  "protocol": "ipv6",
+                  "sequence": 90,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "EDGE",
+              "platform": "iosxr",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "in",
+                    "family": "ipv6",
+                    "name": "EDGE",
+                    "platform": "iosxr"
+                  }
+                ],
+                "name": "HundredGigE0/0/0/23",
+                "xr-l2transport": true
+              },
+              "name": "HundredGigE0/0/0/23"
+            }
+          ]
+        },
+        "resource-controls": {
+          "acl-permit-statistics": false,
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-l2-ra-trusted-source": {
+    "native_sha256": "91d8d435e7f02972c5c48cb09a5da31f2abea3379c590ea82a5c8f0cfa97caad",
+    "statements": 6,
+    "syntax_sha256": "92d938ecd058dd99fc1ccf39779fc7e16531aa4ca454cb73f525380ce85e9cfe",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "icmp-type": "router-advertisement",
+                  "position": 1,
+                  "protocol": "icmpv6",
+                  "sequence": 10,
+                  "source": {
+                    "host": "fe80::1"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "icmp-type": "router-advertisement",
+                  "position": 2,
+                  "protocol": "icmpv6",
+                  "sequence": 30,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 3,
+                  "protocol": "ipv6",
+                  "sequence": 90,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "EDGE",
+              "platform": "iosxr",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "in",
+                    "family": "ipv6",
+                    "name": "EDGE",
+                    "platform": "iosxr"
+                  }
+                ],
+                "name": "HundredGigE0/0/0/23",
+                "xr-l2transport": true
+              },
+              "name": "HundredGigE0/0/0/23"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-l2-ra-type-and-code": {
+    "native_sha256": "312622701d04b7782a39a2e1ee30d103a03be6ca0491467f61d1f208ff73fae4",
+    "statements": 5,
+    "syntax_sha256": "7d4be78599bb0eb42379722ea88d799c69806a142487b4126d20eddd6e2202a9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "icmp-code": 0,
+                  "icmp-type-number": 134,
+                  "position": 1,
+                  "protocol": "icmp",
+                  "sequence": 30,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 2,
+                  "protocol": "ipv6",
+                  "sequence": 90,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "EDGE",
+              "platform": "iosxr",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "in",
+                    "family": "ipv6",
+                    "name": "EDGE",
+                    "platform": "iosxr"
+                  }
+                ],
+                "name": "Bundle-Ether120",
+                "xr-l2transport": true
+              },
+              "name": "Bundle-Ether120"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-l2-ra-type-number": {
+    "native_sha256": "0a321dbaedc13f7fb623651f1521acaaba0bd1122a6956cd3ccd6fec1735bba1",
+    "statements": 5,
+    "syntax_sha256": "2cf2c8492edb68a6731507eebce3e1175802ffa118f8542a9e614827b24d20ac",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "icmp-type-number": 134,
+                  "position": 1,
+                  "protocol": "icmp",
+                  "sequence": 30,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 2,
+                  "protocol": "ipv6",
+                  "sequence": 90,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "EDGE",
+              "platform": "iosxr",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "in",
+                    "family": "ipv6",
+                    "name": "EDGE",
+                    "platform": "iosxr"
+                  }
+                ],
+                "name": "HundredGigE0/0/0/23",
+                "xr-l2transport": true
+              },
+              "name": "HundredGigE0/0/0/23"
+            }
+          ]
         }
       }
     }

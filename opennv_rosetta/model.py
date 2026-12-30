@@ -363,6 +363,7 @@ def validate(candidate):
         device.get("xr-services", {}),
         device.get("xr-storm", {}),
         device.get("xr-snoop", {}),
+        device.get("mac-acl", {}),
     )
     xr_services.validate_interfaces(
         device.get("interfaces", {}).get("interface", []), device.get("xr-services", {})
@@ -1060,7 +1061,7 @@ KEYS = {
     "table": ("name",),
     "mac-entry": ("name",),
     "mac-rule": ("position",),
-    "mac-binding": ("interface",),
+    "mac-binding": ("interface", "direction"),
     "collector": ("id",),
     "eos-collector": ("address",),
     "sonic-collector": ("name",),

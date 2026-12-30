@@ -190,7 +190,7 @@ def ace(platform, group, line):
             raise ConfigError("Wrong ACL protocol family")
         if proto in {"ip", "ipv4"} and (proto == "ipv4") != (platform == "iosxr"):
             raise ConfigError("Wrong target IPv4 protocol spelling")
-        if proto == "icmpv6" and platform != "eos":
+        if proto == "icmpv6" and platform not in {"eos", "iosxr"}:
             raise ConfigError("Unsupported ICMPv6 spelling for this target")
         entry["protocol"] = proto
     entry["source"] = address(words, family, platform)
@@ -205,7 +205,12 @@ def ace(platform, group, line):
     xr6 = family == 6 and platform == "iosxr"
     nx6 = family == 6 and platform == "nxos"
     eos6 = family == 6 and platform == "eos" and proto == "icmpv6"
-    if words and (eos6 or (proto == "icmp" and (ios6 or xr6 or nx6))):
+    if xr6 and proto == "icmpv6":
+        # Keep the 8000 spelling distinct from the numeric XR "icmp" form.
+        if not words or words[0] not in {"router-advertisement", "destination-unreachable"}:
+            raise ConfigError("Unsupported IOS XR ICMPv6 message")
+        entry["icmp-type"] = pop(words)
+    elif words and (eos6 or (proto == "icmp" and (ios6 or xr6 or nx6))):
         if words[0].isdigit():
             entry["icmp-type-number"] = decimal(pop(words), 255)
             if words and words[0].isdigit():
@@ -487,3 +492,70 @@ def attachments(platform, cfg):
             direction = {"in": "ingress", "out": "egress"}[direction]
         lines.append(f" {bind_cmd(platform, group['family'])} {group['name']} {direction}")
     return lines
+
+
+def _xr_ra_review(entries):
+    """Check ordering and scope without simulating an ASIC or deciding trust."""
+    issues = set()
+    blanket_permit = False
+    has_filter = False
+    permits_other_ipv6 = False
+    for entry in entries:
+        if "action" not in entry:
+            continue
+        protocol = entry["protocol"]
+        all_addresses = entry["source"].get("any") and entry["destination"].get("any")
+        unrestricted = all_addresses and not entry.keys() & {"dscp", "fragments", "icmp-code"}
+        ra = (
+            entry.get("icmp-type") == "router-advertisement" or entry.get("icmp-type-number") == 134
+        )
+        if entry["action"] == "permit":
+            if unrestricted and protocol == "ipv6":
+                permits_other_ipv6 = True
+            if unrestricted and (
+                protocol == "ipv6"
+                or ra
+                or (
+                    protocol in {"icmp", "icmpv6"}
+                    and not entry.keys() & {"icmp-type", "icmp-type-number"}
+                )
+            ):
+                blanket_permit = True
+        elif ra:
+            has_filter = True
+            issues.add("xr-l2-ra-filter-review-required")
+            if blanket_permit:
+                issues.add("xr-l2-ra-deny-shadowed-by-permit")
+            if not unrestricted:
+                issues.add("xr-l2-ra-filter-limited-match-review-required")
+    if has_filter and not permits_other_ipv6:
+        issues.add("xr-l2-ra-other-ipv6-traffic-review-required")
+    return issues
+
+
+def xr_layer2_review(device, ports):
+    """Only inspect the ACLs bound to explicitly bridged main interfaces."""
+    issues = set()
+    attached = [
+        group
+        for port in ports
+        if port.get("xr-l2transport")
+        for group in port.get("access-group", [])
+    ]
+    mac = device.get("mac-acl", {}).get("mac-binding", [])
+    if any(binding["direction"] == "out" for binding in attached + mac):
+        issues.add("xr-l2-egress-acl-release-review-required")
+    if not attached:
+        return issues
+    issues.add("xr-l2-ip-acl-hardware-review-required")
+    if device.get("resource-controls", {}).get("acl-permit-statistics"):
+        issues.add("xr-l2-ip-acl-permit-statistics-conflict")
+    inbound = {
+        group["name"]
+        for group in attached
+        if group["family"] == "ipv6" and group["direction"] == "in"
+    }
+    for group in device.get("access-lists", {}).get("cli-acl", []):
+        if group["family"] == "ipv6" and group["name"] in inbound:
+            issues.update(_xr_ra_review(group["access-entry"]))
+    return issues

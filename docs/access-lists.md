@@ -16,6 +16,8 @@ The CLI tree uses family and name as keys, a rule position for order and an opti
 
 ## IPv6 control messages and fragments
 
+On supported Cisco 8000 systems, see [IOS XR filters on bridged Ethernet ports](ipv6-first-hop-security.md#ios-xr-filters-on-bridged-ethernet-ports). Rosetta preserves the documented `icmpv6` messages `router-advertisement` and `destination-unreachable` separately from the numeric `icmp` examples. The checker does not assume the router rewrites one spelling to another.
+
 A router can allow ping and still block the messages a host needs to learn
 that its packets are too large. Preserve the exact selector. A number, a
 number followed by a code and a name can express different conditions.

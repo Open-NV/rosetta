@@ -763,5 +763,347 @@
     "native": "hw-module fabric-fec-monitor disable",
     "scope": "Cisco 8000 modular hardware on a release supporting the named XR global setting. Power feeds and module inventory must match the lab.",
     "verification": "Check monitoring and alarm state and confirm port error correction settings are unchanged."
+  },
+  {
+    "id": "iosxr-l2-ra-access-port",
+    "feature": "IPv6 first-hop security",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html",
+    "assumption": "A host-facing Layer 2 port filters inbound router advertisements and explicitly permits other IPv6 traffic.",
+    "native": "ipv6 access-list EDGE\n 30 deny icmpv6 any any router-advertisement\n 90 permit ipv6 any any\n!\ninterface HundredGigE0/0/0/23 l2transport\n ipv6 access-group EDGE ingress",
+    "scope": "Cisco 8000 main Ethernet and bundle Layer 2 ports on a compatible line card and release. Check filter order, hardware programming and permit statistics separately.",
+    "verification": "Send authorized lab advertisements and normal neighbor discovery from a test host. Check drops, permitted traffic and counters."
+  },
+  {
+    "id": "iosxr-l2-ra-running-view",
+    "feature": "IPv6 first-hop security",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html",
+    "assumption": "The running view has a separate Layer 2 transport line and a spaced Ethernet name. It describes the same ingress attachment.",
+    "native": "ipv6 access-list EDGE\n 30 deny icmpv6 any any router-advertisement\n 90 permit ipv6 any any\n!\ninterface HundredGigE 0/0/0/23\n l2transport\n !\n ipv6 access-group EDGE ingress",
+    "scope": "Cisco 8000 main Ethernet and bundle Layer 2 ports on a compatible line card and release. Check filter order, hardware programming and permit statistics separately.",
+    "verification": "Compare the canonical interface identity, Layer 2 mode and ingress binding with the compact form."
+  },
+  {
+    "id": "iosxr-l2-ra-bundle",
+    "feature": "IPv6 first-hop security",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html",
+    "assumption": "The bundle is the policy target. The configuration says nothing about individual member ports.",
+    "native": "ipv6 access-list EDGE\n 30 deny icmpv6 any any router-advertisement\n 90 permit ipv6 any any\n!\ninterface Bundle-Ether120 l2transport\n ipv6 access-group EDGE ingress",
+    "scope": "Cisco 8000 main Ethernet and bundle Layer 2 ports on a compatible line card and release. Check filter order, hardware programming and permit statistics separately.",
+    "verification": "Exercise each active member, check hardware locations and confirm attachment after a member changes state."
+  },
+  {
+    "id": "iosxr-l2-ra-shared",
+    "feature": "IPv6 first-hop security",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html",
+    "assumption": "Two distinct bridge attachments share one IPv6 filter. The physical port is outside the bundle.",
+    "native": "ipv6 access-list EDGE\n 30 deny icmpv6 any any router-advertisement\n 90 permit ipv6 any any\n!\ninterface HundredGigE0/0/0/23 l2transport\n ipv6 access-group EDGE ingress\n!\ninterface Bundle-Ether120 l2transport\n ipv6 access-group EDGE ingress",
+    "scope": "Cisco 8000 main Ethernet and bundle Layer 2 ports on a compatible line card and release. Check filter order, hardware programming and permit statistics separately.",
+    "verification": "Confirm the effective list on both targets and verify removal from one leaves the other protected."
+  },
+  {
+    "id": "iosxr-l2-ra-trusted-source",
+    "feature": "IPv6 first-hop security",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html",
+    "assumption": "An earlier source exception permits one link-local address. The address alone cannot authenticate a router.",
+    "native": "ipv6 access-list EDGE\n 10 permit icmpv6 host fe80::1 any router-advertisement\n 30 deny icmpv6 any any router-advertisement\n 90 permit ipv6 any any\n!\ninterface HundredGigE0/0/0/23 l2transport\n ipv6 access-group EDGE ingress",
+    "scope": "Cisco 8000 main Ethernet and bundle Layer 2 ports on a compatible line card and release. Check filter order, hardware programming and permit statistics separately.",
+    "verification": "Review whether the exception is appropriate. Test both source addresses in isolation and verify the intended entry counters."
+  },
+  {
+    "id": "iosxr-l2-ra-source-prefix",
+    "feature": "IPv6 first-hop security",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html",
+    "assumption": "The deny selects only link-local sources. Other IPv6 sources fall through to the later permit.",
+    "native": "ipv6 access-list EDGE\n 30 deny icmpv6 fe80::/10 any router-advertisement\n 90 permit ipv6 any any\n!\ninterface HundredGigE0/0/0/23 l2transport\n ipv6 access-group EDGE ingress",
+    "scope": "Cisco 8000 main Ethernet and bundle Layer 2 ports on a compatible line card and release. Check filter order, hardware programming and permit statistics separately.",
+    "verification": "Test the prefix boundary and inspect whether other sources match the subsequent permit."
+  },
+  {
+    "id": "iosxr-l2-ra-destination",
+    "feature": "IPv6 first-hop security",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html",
+    "assumption": "The multicast match leaves unicast advertisements outside this deny.",
+    "native": "ipv6 access-list EDGE\n 30 deny icmpv6 any host ff02::1 router-advertisement\n 90 permit ipv6 any any\n!\ninterface HundredGigE0/0/0/23 l2transport\n ipv6 access-group EDGE ingress",
+    "scope": "Cisco 8000 main Ethernet and bundle Layer 2 ports on a compatible line card and release. Check filter order, hardware programming and permit statistics separately.",
+    "verification": "Check multicast and unicast advertisements independently and record which rule counts each packet."
+  },
+  {
+    "id": "iosxr-l2-ra-type-number",
+    "feature": "IPv6 first-hop security",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html",
+    "assumption": "This variant combines the numeric XR IPv6 ACL form with a bridged port. Verify spelling on the target release.",
+    "native": "ipv6 access-list EDGE\n 30 deny icmp any any 134\n 90 permit ipv6 any any\n!\ninterface HundredGigE0/0/0/23 l2transport\n ipv6 access-group EDGE ingress",
+    "scope": "Cisco 8000 main Ethernet and bundle Layer 2 ports on a compatible line card and release. Check filter order, hardware programming and permit statistics separately.",
+    "verification": "Check candidate acceptance and read back the actual protocol and message spelling before testing type 134."
+  },
+  {
+    "id": "iosxr-l2-ra-type-and-code",
+    "feature": "IPv6 first-hop security",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html",
+    "assumption": "An explicit type and code narrows the match compared with a type-only filter. This is a proposed XR variant.",
+    "native": "ipv6 access-list EDGE\n 30 deny icmp any any 134 0\n 90 permit ipv6 any any\n!\ninterface Bundle-Ether120 l2transport\n ipv6 access-group EDGE ingress",
+    "scope": "Cisco 8000 main Ethernet and bundle Layer 2 ports on a compatible line card and release. Check filter order, hardware programming and permit statistics separately.",
+    "verification": "Verify the committed type and code and compare matching and nonmatching code values on test traffic."
+  },
+  {
+    "id": "iosxr-l2-ra-deny-only",
+    "feature": "IPv6 first-hop security",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html",
+    "assumption": "The excerpt contains no general IPv6 permit. Treat implicit behavior and the risk of blocking other packets as unresolved.",
+    "native": "ipv6 access-list EDGE\n 30 deny icmpv6 any any router-advertisement\n!\ninterface HundredGigE0/0/0/23 l2transport\n ipv6 access-group EDGE ingress",
+    "scope": "Cisco 8000 main Ethernet and bundle Layer 2 ports on a compatible line card and release. Check filter order, hardware programming and permit statistics separately.",
+    "verification": "Check ordinary IPv6 traffic, neighbor discovery and any implicit rules in addition to the targeted advertisements."
+  },
+  {
+    "id": "iosxr-l2-ra-early-permit",
+    "feature": "IPv6 first-hop security",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html",
+    "assumption": "Negative control. An unconditional earlier permit leaves the later deny unreachable.",
+    "native": "ipv6 access-list EDGE\n 10 permit ipv6 any any\n 30 deny icmpv6 any any router-advertisement\n!\ninterface HundredGigE0/0/0/23 l2transport\n ipv6 access-group EDGE ingress",
+    "scope": "Cisco 8000 main Ethernet and bundle Layer 2 ports on a compatible line card and release. Check filter order, hardware programming and permit statistics separately.",
+    "verification": "Confirm Rosetta flags rule order. In an isolated test compare the counters with the corrected policy."
+  },
+  {
+    "id": "iosxr-l2-ra-early-icmp",
+    "feature": "IPv6 first-hop security",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html",
+    "assumption": "Negative control. An earlier permit allows all router advertisements before the deny.",
+    "native": "ipv6 access-list EDGE\n 10 permit icmpv6 any any router-advertisement\n 30 deny icmpv6 any any router-advertisement\n 90 permit ipv6 any any\n!\ninterface Bundle-Ether120 l2transport\n ipv6 access-group EDGE ingress",
+    "scope": "Cisco 8000 main Ethernet and bundle Layer 2 ports on a compatible line card and release. Check filter order, hardware programming and permit statistics separately.",
+    "verification": "Review rule sequence and verify that an earlier matching permit defeats the intended denial."
+  },
+  {
+    "id": "iosxr-l2-ra-combined-port",
+    "feature": "IPv6 first-hop security",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html",
+    "assumption": "Ethernet, IPv4 and IPv6 lists can coexist on a physical main port. Each family has its own policy.",
+    "native": "ipv4 access-list EDGE4\n 10 deny tcp host 192.0.2.100 any eq 443\n 90 permit ipv4 any any\n!\nipv6 access-list EDGE\n 30 deny icmpv6 any any router-advertisement\n 90 permit ipv6 any any\n!\nethernet-services access-list LOCAL\n 10 permit host 0200.0000.0001 host 0200.0000.0002 0800\n 20 permit host 0200.0000.0001 host 0200.0000.0002\n 90 deny any any\n!\ninterface HundredGigE 0/0/0/23\n l2transport\n !\n ethernet-services access-group LOCAL ingress\n ipv4 access-group EDGE4 ingress\n ipv6 access-group EDGE ingress",
+    "scope": "Cisco 8000 main Ethernet and bundle Layer 2 ports on a compatible line card and release. Check filter order, hardware programming and permit statistics separately.",
+    "verification": "Check the three bindings and include Ethernet frames that pass the MAC filter when verifying the IPv6 ACL."
+  },
+  {
+    "id": "iosxr-l2-ra-stats-conflict",
+    "feature": "IPv6 first-hop security",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html",
+    "assumption": "Negative control. Hardware collection of permit statistics conflicts with Layer 2 IP filtering on the documented platform.",
+    "native": "ipv6 access-list EDGE\n 30 deny icmpv6 any any router-advertisement\n 90 permit ipv6 any any\n!\ninterface HundredGigE0/0/0/23 l2transport\n ipv6 access-group EDGE ingress\n!\nhw-module profile stats acl-permit",
+    "scope": "Cisco 8000 main Ethernet and bundle Layer 2 ports on a compatible line card and release. Check filter order, hardware programming and permit statistics separately.",
+    "verification": "Confirm the conflicting profile is flagged offline. Do not attempt to apply this combination to a live router."
+  },
+  {
+    "id": "iosxr-l2-ra-stats-disabled",
+    "feature": "IPv6 first-hop security",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html",
+    "assumption": "An explicit removal of the permit statistics profile describes intent only. A reload may still be pending.",
+    "native": "ipv6 access-list EDGE\n 30 deny icmpv6 any any router-advertisement\n 90 permit ipv6 any any\n!\ninterface HundredGigE0/0/0/23 l2transport\n ipv6 access-group EDGE ingress\n!\nno hw-module profile stats acl-permit",
+    "scope": "Cisco 8000 main Ethernet and bundle Layer 2 ports on a compatible line card and release. Check filter order, hardware programming and permit statistics separately.",
+    "verification": "Inspect the active hardware profile and confirm the required reload in an isolated maintenance window before testing."
+  },
+  {
+    "id": "iosxr-l2-ipv4-physical-ingress",
+    "feature": "ACL bindings",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html",
+    "assumption": "The IPV4 list applies to the physical main interface. The ingress attachment is independent of the other IP family.",
+    "native": "ipv4 access-list EDGE4\n 10 deny tcp host 192.0.2.100 any eq 443\n 90 permit ipv4 any any\n!\ninterface HundredGigE0/0/0/23 l2transport\n ipv4 access-group EDGE4 ingress",
+    "scope": "Cisco 8000 full Ethernet or bundle Layer 2 interface with compatible processor and software. Egress requires applicable 26.4.1 or later support.",
+    "verification": "Confirm the active hardware list in each specified direction. Test both matching and permitted traffic through the bridge."
+  },
+  {
+    "id": "iosxr-l2-ipv4-physical-egress",
+    "feature": "ACL bindings",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html",
+    "assumption": "The IPV4 list applies to the physical main interface. The egress attachment is independent of the other IP family.",
+    "native": "ipv4 access-list EDGE4\n 10 deny tcp host 192.0.2.100 any eq 443\n 90 permit ipv4 any any\n!\ninterface HundredGigE0/0/0/23 l2transport\n ipv4 access-group EDGE4 egress",
+    "scope": "Cisco 8000 full Ethernet or bundle Layer 2 interface with compatible processor and software. Egress requires applicable 26.4.1 or later support.",
+    "verification": "Confirm the active hardware list in each specified direction. Test both matching and permitted traffic through the bridge."
+  },
+  {
+    "id": "iosxr-l2-ipv4-physical-paired",
+    "feature": "ACL bindings",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html",
+    "assumption": "The IPV4 list applies to the physical main interface. The paired attachment is independent of the other IP family.",
+    "native": "ipv4 access-list EDGE4\n 10 deny tcp host 192.0.2.100 any eq 443\n 90 permit ipv4 any any\n!\ninterface HundredGigE0/0/0/23 l2transport\n ipv4 access-group EDGE4 ingress\n ipv4 access-group EDGE4 egress",
+    "scope": "Cisco 8000 full Ethernet or bundle Layer 2 interface with compatible processor and software. Egress requires applicable 26.4.1 or later support.",
+    "verification": "Confirm the active hardware list in each specified direction. Test both matching and permitted traffic through the bridge."
+  },
+  {
+    "id": "iosxr-l2-ipv4-bundle-ingress",
+    "feature": "ACL bindings",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html",
+    "assumption": "The IPV4 list applies to the bundle main interface. The ingress attachment is independent of the other IP family.",
+    "native": "ipv4 access-list EDGE4\n 10 deny tcp host 192.0.2.100 any eq 443\n 90 permit ipv4 any any\n!\ninterface Bundle-Ether120 l2transport\n ipv4 access-group EDGE4 ingress",
+    "scope": "Cisco 8000 full Ethernet or bundle Layer 2 interface with compatible processor and software. Egress requires applicable 26.4.1 or later support.",
+    "verification": "Confirm the active hardware list in each specified direction. Test both matching and permitted traffic through the bridge."
+  },
+  {
+    "id": "iosxr-l2-ipv4-bundle-egress",
+    "feature": "ACL bindings",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html",
+    "assumption": "The IPV4 list applies to the bundle main interface. The egress attachment is independent of the other IP family.",
+    "native": "ipv4 access-list EDGE4\n 10 deny tcp host 192.0.2.100 any eq 443\n 90 permit ipv4 any any\n!\ninterface Bundle-Ether120 l2transport\n ipv4 access-group EDGE4 egress",
+    "scope": "Cisco 8000 full Ethernet or bundle Layer 2 interface with compatible processor and software. Egress requires applicable 26.4.1 or later support.",
+    "verification": "Confirm the active hardware list in each specified direction. Test both matching and permitted traffic through the bridge."
+  },
+  {
+    "id": "iosxr-l2-ipv4-bundle-paired",
+    "feature": "ACL bindings",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html",
+    "assumption": "The IPV4 list applies to the bundle main interface. The paired attachment is independent of the other IP family.",
+    "native": "ipv4 access-list EDGE4\n 10 deny tcp host 192.0.2.100 any eq 443\n 90 permit ipv4 any any\n!\ninterface Bundle-Ether120 l2transport\n ipv4 access-group EDGE4 ingress\n ipv4 access-group EDGE4 egress",
+    "scope": "Cisco 8000 full Ethernet or bundle Layer 2 interface with compatible processor and software. Egress requires applicable 26.4.1 or later support.",
+    "verification": "Confirm the active hardware list in each specified direction. Test both matching and permitted traffic through the bridge."
+  },
+  {
+    "id": "iosxr-l2-ipv6-physical-ingress",
+    "feature": "ACL bindings",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html",
+    "assumption": "The IPV6 list applies to the physical main interface. The ingress attachment is independent of the other IP family.",
+    "native": "ipv6 access-list EDGE\n 10 deny udp host 2001:db8::1 host 2001:db8::2\n 20 permit icmpv6 host 2001:db8::1 host 2001:db8::2 destination-unreachable\n 90 permit ipv6 any any\n!\ninterface HundredGigE0/0/0/23 l2transport\n ipv6 access-group EDGE ingress",
+    "scope": "Cisco 8000 full Ethernet or bundle Layer 2 interface with compatible processor and software. Egress requires applicable 26.4.1 or later support.",
+    "verification": "Confirm the active hardware list in each specified direction. Test both matching and permitted traffic through the bridge."
+  },
+  {
+    "id": "iosxr-l2-ipv6-physical-egress",
+    "feature": "ACL bindings",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html",
+    "assumption": "The IPV6 list applies to the physical main interface. The egress attachment is independent of the other IP family.",
+    "native": "ipv6 access-list EDGE\n 10 deny udp host 2001:db8::1 host 2001:db8::2\n 20 permit icmpv6 host 2001:db8::1 host 2001:db8::2 destination-unreachable\n 90 permit ipv6 any any\n!\ninterface HundredGigE0/0/0/23 l2transport\n ipv6 access-group EDGE egress",
+    "scope": "Cisco 8000 full Ethernet or bundle Layer 2 interface with compatible processor and software. Egress requires applicable 26.4.1 or later support.",
+    "verification": "Confirm the active hardware list in each specified direction. Test both matching and permitted traffic through the bridge."
+  },
+  {
+    "id": "iosxr-l2-ipv6-physical-paired",
+    "feature": "ACL bindings",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html",
+    "assumption": "The IPV6 list applies to the physical main interface. The paired attachment is independent of the other IP family.",
+    "native": "ipv6 access-list EDGE\n 10 deny udp host 2001:db8::1 host 2001:db8::2\n 20 permit icmpv6 host 2001:db8::1 host 2001:db8::2 destination-unreachable\n 90 permit ipv6 any any\n!\ninterface HundredGigE0/0/0/23 l2transport\n ipv6 access-group EDGE ingress\n ipv6 access-group EDGE egress",
+    "scope": "Cisco 8000 full Ethernet or bundle Layer 2 interface with compatible processor and software. Egress requires applicable 26.4.1 or later support.",
+    "verification": "Confirm the active hardware list in each specified direction. Test both matching and permitted traffic through the bridge."
+  },
+  {
+    "id": "iosxr-l2-ipv6-bundle-ingress",
+    "feature": "ACL bindings",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html",
+    "assumption": "The IPV6 list applies to the bundle main interface. The ingress attachment is independent of the other IP family.",
+    "native": "ipv6 access-list EDGE\n 10 deny udp host 2001:db8::1 host 2001:db8::2\n 20 permit icmpv6 host 2001:db8::1 host 2001:db8::2 destination-unreachable\n 90 permit ipv6 any any\n!\ninterface Bundle-Ether120 l2transport\n ipv6 access-group EDGE ingress",
+    "scope": "Cisco 8000 full Ethernet or bundle Layer 2 interface with compatible processor and software. Egress requires applicable 26.4.1 or later support.",
+    "verification": "Confirm the active hardware list in each specified direction. Test both matching and permitted traffic through the bridge."
+  },
+  {
+    "id": "iosxr-l2-ipv6-bundle-egress",
+    "feature": "ACL bindings",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html",
+    "assumption": "The IPV6 list applies to the bundle main interface. The egress attachment is independent of the other IP family.",
+    "native": "ipv6 access-list EDGE\n 10 deny udp host 2001:db8::1 host 2001:db8::2\n 20 permit icmpv6 host 2001:db8::1 host 2001:db8::2 destination-unreachable\n 90 permit ipv6 any any\n!\ninterface Bundle-Ether120 l2transport\n ipv6 access-group EDGE egress",
+    "scope": "Cisco 8000 full Ethernet or bundle Layer 2 interface with compatible processor and software. Egress requires applicable 26.4.1 or later support.",
+    "verification": "Confirm the active hardware list in each specified direction. Test both matching and permitted traffic through the bridge."
+  },
+  {
+    "id": "iosxr-l2-ipv6-bundle-paired",
+    "feature": "ACL bindings",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html",
+    "assumption": "The IPV6 list applies to the bundle main interface. The paired attachment is independent of the other IP family.",
+    "native": "ipv6 access-list EDGE\n 10 deny udp host 2001:db8::1 host 2001:db8::2\n 20 permit icmpv6 host 2001:db8::1 host 2001:db8::2 destination-unreachable\n 90 permit ipv6 any any\n!\ninterface Bundle-Ether120 l2transport\n ipv6 access-group EDGE ingress\n ipv6 access-group EDGE egress",
+    "scope": "Cisco 8000 full Ethernet or bundle Layer 2 interface with compatible processor and software. Egress requires applicable 26.4.1 or later support.",
+    "verification": "Confirm the active hardware list in each specified direction. Test both matching and permitted traffic through the bridge."
+  },
+  {
+    "id": "iosxr-l2-bundle-mixed-directions",
+    "feature": "ACL bindings",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html",
+    "assumption": "IPv4 applies on entry and IPv6 on exit. Only platforms supporting egress ACLs can realize this combination.",
+    "native": "ipv4 access-list EDGE4\n 10 deny tcp host 192.0.2.100 any eq 443\n 90 permit ipv4 any any\n!\nipv6 access-list EDGE\n 10 deny udp host 2001:db8::1 host 2001:db8::2\n 20 permit icmpv6 host 2001:db8::1 host 2001:db8::2 destination-unreachable\n 90 permit ipv6 any any\n!\ninterface Bundle-Ether120 l2transport\n ipv4 access-group EDGE4 ingress\n ipv6 access-group EDGE egress",
+    "scope": "Cisco 8000 full Ethernet or bundle Layer 2 interface with compatible processor and software. Egress requires applicable 26.4.1 or later support.",
+    "verification": "Check each family in both directions. The reverse direction must be measured separately."
+  },
+  {
+    "id": "iosxr-l2-ra-egress-only",
+    "feature": "ACL bindings",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html",
+    "assumption": "The advertisement rule is attached only on exit. This example cannot establish ingress protection from a host.",
+    "native": "ipv6 access-list EDGE\n 30 deny icmpv6 any any router-advertisement\n 90 permit ipv6 any any\n!\ninterface Bundle-Ether120 l2transport\n ipv6 access-group EDGE egress",
+    "scope": "Cisco 8000 full Ethernet or bundle Layer 2 interface with compatible processor and software. Egress requires applicable 26.4.1 or later support.",
+    "verification": "Verify the outgoing path and confirm inbound router advertisements are outside this attachment."
+  },
+  {
+    "id": "iosxr-l2-binding-fragment",
+    "feature": "ACL bindings",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html",
+    "assumption": "The interface excerpt lacks an IPv6 ACL definition. A complete device check must report a missing reference.",
+    "native": "interface HundredGigE 0/0/0/23\n l2transport\n !\n ipv6 access-group EDGE ingress",
+    "scope": "Cisco 8000 full Ethernet or bundle Layer 2 interface with compatible processor and software. Egress requires applicable 26.4.1 or later support.",
+    "verification": "Retrieve the full IPv6 ACL and verify the referenced list and its order before assessing protection."
+  },
+  {
+    "id": "iosxr-l2-mac-port-ingress",
+    "feature": "MAC ACLs",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html",
+    "assumption": "The port carries an explicit ingress Ethernet binding. The specific EtherType precedes a broader host-pair rule.",
+    "native": "ethernet-services access-list LOCAL\n 10 permit host 0200.0000.0001 host 0200.0000.0002 0800\n 20 permit host 0200.0000.0001 host 0200.0000.0002\n 90 deny any any\n!\ninterface HundredGigE0/0/0/23 l2transport\n ethernet-services access-group LOCAL ingress",
+    "scope": "Cisco 8000 Layer 2 main port, on a qualified processor and release. Egress MAC filtering requires compatible 26.4.1 or later hardware.",
+    "verification": "Read back bindings and verify host-pair counters for IPv4 and other EtherTypes in both directions."
+  },
+  {
+    "id": "iosxr-l2-mac-port-egress",
+    "feature": "MAC ACLs",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html",
+    "assumption": "The port carries an explicit egress Ethernet binding. The specific EtherType precedes a broader host-pair rule.",
+    "native": "ethernet-services access-list LOCAL\n 10 permit host 0200.0000.0001 host 0200.0000.0002 0800\n 20 permit host 0200.0000.0001 host 0200.0000.0002\n 90 deny any any\n!\ninterface HundredGigE0/0/0/23 l2transport\n ethernet-services access-group LOCAL egress",
+    "scope": "Cisco 8000 Layer 2 main port, on a qualified processor and release. Egress MAC filtering requires compatible 26.4.1 or later hardware.",
+    "verification": "Read back bindings and verify host-pair counters for IPv4 and other EtherTypes in both directions."
+  },
+  {
+    "id": "iosxr-l2-mac-port-both",
+    "feature": "MAC ACLs",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html",
+    "assumption": "The port carries an explicit both Ethernet binding. The specific EtherType precedes a broader host-pair rule.",
+    "native": "ethernet-services access-list LOCAL\n 10 permit host 0200.0000.0001 host 0200.0000.0002 0800\n 20 permit host 0200.0000.0001 host 0200.0000.0002\n 90 deny any any\n!\ninterface HundredGigE0/0/0/23 l2transport\n ethernet-services access-group LOCAL ingress\n ethernet-services access-group LOCAL egress",
+    "scope": "Cisco 8000 Layer 2 main port, on a qualified processor and release. Egress MAC filtering requires compatible 26.4.1 or later hardware.",
+    "verification": "Read back bindings and verify host-pair counters for IPv4 and other EtherTypes in both directions."
+  },
+  {
+    "id": "iosxr-l2-mac-bundle-ingress",
+    "feature": "MAC ACLs",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html",
+    "assumption": "The bundle carries an explicit ingress Ethernet binding. The specific EtherType precedes a broader host-pair rule.",
+    "native": "ethernet-services access-list LOCAL\n 10 permit host 0200.0000.0001 host 0200.0000.0002 0800\n 20 permit host 0200.0000.0001 host 0200.0000.0002\n 90 deny any any\n!\ninterface Bundle-Ether120 l2transport\n ethernet-services access-group LOCAL ingress",
+    "scope": "Cisco 8000 Layer 2 main port, on a qualified processor and release. Egress MAC filtering requires compatible 26.4.1 or later hardware.",
+    "verification": "Read back bindings and verify host-pair counters for IPv4 and other EtherTypes in both directions."
+  },
+  {
+    "id": "iosxr-l2-mac-bundle-egress",
+    "feature": "MAC ACLs",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html",
+    "assumption": "The bundle carries an explicit egress Ethernet binding. The specific EtherType precedes a broader host-pair rule.",
+    "native": "ethernet-services access-list LOCAL\n 10 permit host 0200.0000.0001 host 0200.0000.0002 0800\n 20 permit host 0200.0000.0001 host 0200.0000.0002\n 90 deny any any\n!\ninterface Bundle-Ether120 l2transport\n ethernet-services access-group LOCAL egress",
+    "scope": "Cisco 8000 Layer 2 main port, on a qualified processor and release. Egress MAC filtering requires compatible 26.4.1 or later hardware.",
+    "verification": "Read back bindings and verify host-pair counters for IPv4 and other EtherTypes in both directions."
+  },
+  {
+    "id": "iosxr-l2-mac-bundle-both",
+    "feature": "MAC ACLs",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html",
+    "assumption": "The bundle carries an explicit both Ethernet binding. The specific EtherType precedes a broader host-pair rule.",
+    "native": "ethernet-services access-list LOCAL\n 10 permit host 0200.0000.0001 host 0200.0000.0002 0800\n 20 permit host 0200.0000.0001 host 0200.0000.0002\n 90 deny any any\n!\ninterface Bundle-Ether120 l2transport\n ethernet-services access-group LOCAL ingress\n ethernet-services access-group LOCAL egress",
+    "scope": "Cisco 8000 Layer 2 main port, on a qualified processor and release. Egress MAC filtering requires compatible 26.4.1 or later hardware.",
+    "verification": "Read back bindings and verify host-pair counters for IPv4 and other EtherTypes in both directions."
+  },
+  {
+    "id": "iosxr-acl-stats-enabled",
+    "feature": "TCAM and hardware profiles",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/b-ip-addresses-cr-8k/access-list-commands.pdf#page=30",
+    "assumption": "Permit counters are requested. The profile may interfere with other hardware accounting features.",
+    "native": "hw-module profile stats acl-permit",
+    "scope": "Cisco 8000 global ACL permit statistics selection on supported XR software. Hardware activation can require a card or router reload.",
+    "verification": "Inspect the active profile and supported counters including the documented FlowSpec and MPLS limitations."
+  },
+  {
+    "id": "iosxr-acl-stats-disabled",
+    "feature": "TCAM and hardware profiles",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/b-ip-addresses-cr-8k/access-list-commands.pdf#page=30",
+    "assumption": "The explicit removal command differs from an omitted hardware profile.",
+    "native": "no hw-module profile stats acl-permit",
+    "scope": "Cisco 8000 global ACL permit statistics selection on supported XR software. Hardware activation can require a card or router reload.",
+    "verification": "Check the active hardware state and verify any card or router restart requirement before attaching a bridge filter."
   }
 ]

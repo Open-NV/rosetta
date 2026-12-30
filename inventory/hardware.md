@@ -3694,6 +3694,310 @@ Disabling fabric error monitoring is distinct from configuring Ethernet port for
 
 **Verification required**  Check monitoring and alarm state and confirm port error correction settings are unchanged.
 
+### iosxr-l2-ra-access-port
+
+**IPv6 first-hop security** · Cisco 8000 main Ethernet and bundle Layer 2 ports on a compatible line card and release. Check filter order, hardware programming and permit statistics separately. · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html)
+
+A host-facing Layer 2 port filters inbound router advertisements and explicitly permits other IPv6 traffic.
+
+**Verification required**  Send authorized lab advertisements and normal neighbor discovery from a test host. Check drops, permitted traffic and counters.
+
+### iosxr-l2-ra-running-view
+
+**IPv6 first-hop security** · Cisco 8000 main Ethernet and bundle Layer 2 ports on a compatible line card and release. Check filter order, hardware programming and permit statistics separately. · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html)
+
+The running view has a separate Layer 2 transport line and a spaced Ethernet name. It describes the same ingress attachment.
+
+**Verification required**  Compare the canonical interface identity, Layer 2 mode and ingress binding with the compact form.
+
+### iosxr-l2-ra-bundle
+
+**IPv6 first-hop security** · Cisco 8000 main Ethernet and bundle Layer 2 ports on a compatible line card and release. Check filter order, hardware programming and permit statistics separately. · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html)
+
+The bundle is the policy target. The configuration says nothing about individual member ports.
+
+**Verification required**  Exercise each active member, check hardware locations and confirm attachment after a member changes state.
+
+### iosxr-l2-ra-shared
+
+**IPv6 first-hop security** · Cisco 8000 main Ethernet and bundle Layer 2 ports on a compatible line card and release. Check filter order, hardware programming and permit statistics separately. · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html)
+
+Two distinct bridge attachments share one IPv6 filter. The physical port is outside the bundle.
+
+**Verification required**  Confirm the effective list on both targets and verify removal from one leaves the other protected.
+
+### iosxr-l2-ra-trusted-source
+
+**IPv6 first-hop security** · Cisco 8000 main Ethernet and bundle Layer 2 ports on a compatible line card and release. Check filter order, hardware programming and permit statistics separately. · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html)
+
+An earlier source exception permits one link-local address. The address alone cannot authenticate a router.
+
+**Verification required**  Review whether the exception is appropriate. Test both source addresses in isolation and verify the intended entry counters.
+
+### iosxr-l2-ra-source-prefix
+
+**IPv6 first-hop security** · Cisco 8000 main Ethernet and bundle Layer 2 ports on a compatible line card and release. Check filter order, hardware programming and permit statistics separately. · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html)
+
+The deny selects only link-local sources. Other IPv6 sources fall through to the later permit.
+
+**Verification required**  Test the prefix boundary and inspect whether other sources match the subsequent permit.
+
+### iosxr-l2-ra-destination
+
+**IPv6 first-hop security** · Cisco 8000 main Ethernet and bundle Layer 2 ports on a compatible line card and release. Check filter order, hardware programming and permit statistics separately. · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html)
+
+The multicast match leaves unicast advertisements outside this deny.
+
+**Verification required**  Check multicast and unicast advertisements independently and record which rule counts each packet.
+
+### iosxr-l2-ra-type-number
+
+**IPv6 first-hop security** · Cisco 8000 main Ethernet and bundle Layer 2 ports on a compatible line card and release. Check filter order, hardware programming and permit statistics separately. · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html)
+
+This variant combines the numeric XR IPv6 ACL form with a bridged port. Verify spelling on the target release.
+
+**Verification required**  Check candidate acceptance and read back the actual protocol and message spelling before testing type 134.
+
+### iosxr-l2-ra-type-and-code
+
+**IPv6 first-hop security** · Cisco 8000 main Ethernet and bundle Layer 2 ports on a compatible line card and release. Check filter order, hardware programming and permit statistics separately. · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html)
+
+An explicit type and code narrows the match compared with a type-only filter. This is a proposed XR variant.
+
+**Verification required**  Verify the committed type and code and compare matching and nonmatching code values on test traffic.
+
+### iosxr-l2-ra-deny-only
+
+**IPv6 first-hop security** · Cisco 8000 main Ethernet and bundle Layer 2 ports on a compatible line card and release. Check filter order, hardware programming and permit statistics separately. · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html)
+
+The excerpt contains no general IPv6 permit. Treat implicit behavior and the risk of blocking other packets as unresolved.
+
+**Verification required**  Check ordinary IPv6 traffic, neighbor discovery and any implicit rules in addition to the targeted advertisements.
+
+### iosxr-l2-ra-early-permit
+
+**IPv6 first-hop security** · Cisco 8000 main Ethernet and bundle Layer 2 ports on a compatible line card and release. Check filter order, hardware programming and permit statistics separately. · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html)
+
+Negative control. An unconditional earlier permit leaves the later deny unreachable.
+
+**Verification required**  Confirm Rosetta flags rule order. In an isolated test compare the counters with the corrected policy.
+
+### iosxr-l2-ra-early-icmp
+
+**IPv6 first-hop security** · Cisco 8000 main Ethernet and bundle Layer 2 ports on a compatible line card and release. Check filter order, hardware programming and permit statistics separately. · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html)
+
+Negative control. An earlier permit allows all router advertisements before the deny.
+
+**Verification required**  Review rule sequence and verify that an earlier matching permit defeats the intended denial.
+
+### iosxr-l2-ra-combined-port
+
+**IPv6 first-hop security** · Cisco 8000 main Ethernet and bundle Layer 2 ports on a compatible line card and release. Check filter order, hardware programming and permit statistics separately. · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html)
+
+Ethernet, IPv4 and IPv6 lists can coexist on a physical main port. Each family has its own policy.
+
+**Verification required**  Check the three bindings and include Ethernet frames that pass the MAC filter when verifying the IPv6 ACL.
+
+### iosxr-l2-ra-stats-conflict
+
+**IPv6 first-hop security** · Cisco 8000 main Ethernet and bundle Layer 2 ports on a compatible line card and release. Check filter order, hardware programming and permit statistics separately. · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html)
+
+Negative control. Hardware collection of permit statistics conflicts with Layer 2 IP filtering on the documented platform.
+
+**Verification required**  Confirm the conflicting profile is flagged offline. Do not attempt to apply this combination to a live router.
+
+### iosxr-l2-ra-stats-disabled
+
+**IPv6 first-hop security** · Cisco 8000 main Ethernet and bundle Layer 2 ports on a compatible line card and release. Check filter order, hardware programming and permit statistics separately. · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html)
+
+An explicit removal of the permit statistics profile describes intent only. A reload may still be pending.
+
+**Verification required**  Inspect the active hardware profile and confirm the required reload in an isolated maintenance window before testing.
+
+### iosxr-l2-ipv4-physical-ingress
+
+**ACL bindings** · Cisco 8000 full Ethernet or bundle Layer 2 interface with compatible processor and software. Egress requires applicable 26.4.1 or later support. · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html)
+
+The IPV4 list applies to the physical main interface. The ingress attachment is independent of the other IP family.
+
+**Verification required**  Confirm the active hardware list in each specified direction. Test both matching and permitted traffic through the bridge.
+
+### iosxr-l2-ipv4-physical-egress
+
+**ACL bindings** · Cisco 8000 full Ethernet or bundle Layer 2 interface with compatible processor and software. Egress requires applicable 26.4.1 or later support. · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html)
+
+The IPV4 list applies to the physical main interface. The egress attachment is independent of the other IP family.
+
+**Verification required**  Confirm the active hardware list in each specified direction. Test both matching and permitted traffic through the bridge.
+
+### iosxr-l2-ipv4-physical-paired
+
+**ACL bindings** · Cisco 8000 full Ethernet or bundle Layer 2 interface with compatible processor and software. Egress requires applicable 26.4.1 or later support. · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html)
+
+The IPV4 list applies to the physical main interface. The paired attachment is independent of the other IP family.
+
+**Verification required**  Confirm the active hardware list in each specified direction. Test both matching and permitted traffic through the bridge.
+
+### iosxr-l2-ipv4-bundle-ingress
+
+**ACL bindings** · Cisco 8000 full Ethernet or bundle Layer 2 interface with compatible processor and software. Egress requires applicable 26.4.1 or later support. · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html)
+
+The IPV4 list applies to the bundle main interface. The ingress attachment is independent of the other IP family.
+
+**Verification required**  Confirm the active hardware list in each specified direction. Test both matching and permitted traffic through the bridge.
+
+### iosxr-l2-ipv4-bundle-egress
+
+**ACL bindings** · Cisco 8000 full Ethernet or bundle Layer 2 interface with compatible processor and software. Egress requires applicable 26.4.1 or later support. · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html)
+
+The IPV4 list applies to the bundle main interface. The egress attachment is independent of the other IP family.
+
+**Verification required**  Confirm the active hardware list in each specified direction. Test both matching and permitted traffic through the bridge.
+
+### iosxr-l2-ipv4-bundle-paired
+
+**ACL bindings** · Cisco 8000 full Ethernet or bundle Layer 2 interface with compatible processor and software. Egress requires applicable 26.4.1 or later support. · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html)
+
+The IPV4 list applies to the bundle main interface. The paired attachment is independent of the other IP family.
+
+**Verification required**  Confirm the active hardware list in each specified direction. Test both matching and permitted traffic through the bridge.
+
+### iosxr-l2-ipv6-physical-ingress
+
+**ACL bindings** · Cisco 8000 full Ethernet or bundle Layer 2 interface with compatible processor and software. Egress requires applicable 26.4.1 or later support. · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html)
+
+The IPV6 list applies to the physical main interface. The ingress attachment is independent of the other IP family.
+
+**Verification required**  Confirm the active hardware list in each specified direction. Test both matching and permitted traffic through the bridge.
+
+### iosxr-l2-ipv6-physical-egress
+
+**ACL bindings** · Cisco 8000 full Ethernet or bundle Layer 2 interface with compatible processor and software. Egress requires applicable 26.4.1 or later support. · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html)
+
+The IPV6 list applies to the physical main interface. The egress attachment is independent of the other IP family.
+
+**Verification required**  Confirm the active hardware list in each specified direction. Test both matching and permitted traffic through the bridge.
+
+### iosxr-l2-ipv6-physical-paired
+
+**ACL bindings** · Cisco 8000 full Ethernet or bundle Layer 2 interface with compatible processor and software. Egress requires applicable 26.4.1 or later support. · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html)
+
+The IPV6 list applies to the physical main interface. The paired attachment is independent of the other IP family.
+
+**Verification required**  Confirm the active hardware list in each specified direction. Test both matching and permitted traffic through the bridge.
+
+### iosxr-l2-ipv6-bundle-ingress
+
+**ACL bindings** · Cisco 8000 full Ethernet or bundle Layer 2 interface with compatible processor and software. Egress requires applicable 26.4.1 or later support. · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html)
+
+The IPV6 list applies to the bundle main interface. The ingress attachment is independent of the other IP family.
+
+**Verification required**  Confirm the active hardware list in each specified direction. Test both matching and permitted traffic through the bridge.
+
+### iosxr-l2-ipv6-bundle-egress
+
+**ACL bindings** · Cisco 8000 full Ethernet or bundle Layer 2 interface with compatible processor and software. Egress requires applicable 26.4.1 or later support. · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html)
+
+The IPV6 list applies to the bundle main interface. The egress attachment is independent of the other IP family.
+
+**Verification required**  Confirm the active hardware list in each specified direction. Test both matching and permitted traffic through the bridge.
+
+### iosxr-l2-ipv6-bundle-paired
+
+**ACL bindings** · Cisco 8000 full Ethernet or bundle Layer 2 interface with compatible processor and software. Egress requires applicable 26.4.1 or later support. · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html)
+
+The IPV6 list applies to the bundle main interface. The paired attachment is independent of the other IP family.
+
+**Verification required**  Confirm the active hardware list in each specified direction. Test both matching and permitted traffic through the bridge.
+
+### iosxr-l2-bundle-mixed-directions
+
+**ACL bindings** · Cisco 8000 full Ethernet or bundle Layer 2 interface with compatible processor and software. Egress requires applicable 26.4.1 or later support. · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html)
+
+IPv4 applies on entry and IPv6 on exit. Only platforms supporting egress ACLs can realize this combination.
+
+**Verification required**  Check each family in both directions. The reverse direction must be measured separately.
+
+### iosxr-l2-ra-egress-only
+
+**ACL bindings** · Cisco 8000 full Ethernet or bundle Layer 2 interface with compatible processor and software. Egress requires applicable 26.4.1 or later support. · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html)
+
+The advertisement rule is attached only on exit. This example cannot establish ingress protection from a host.
+
+**Verification required**  Verify the outgoing path and confirm inbound router advertisements are outside this attachment.
+
+### iosxr-l2-binding-fragment
+
+**ACL bindings** · Cisco 8000 full Ethernet or bundle Layer 2 interface with compatible processor and software. Egress requires applicable 26.4.1 or later support. · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html)
+
+The interface excerpt lacks an IPv6 ACL definition. A complete device check must report a missing reference.
+
+**Verification required**  Retrieve the full IPv6 ACL and verify the referenced list and its order before assessing protection.
+
+### iosxr-l2-mac-port-ingress
+
+**MAC ACLs** · Cisco 8000 Layer 2 main port, on a qualified processor and release. Egress MAC filtering requires compatible 26.4.1 or later hardware. · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html)
+
+The port carries an explicit ingress Ethernet binding. The specific EtherType precedes a broader host-pair rule.
+
+**Verification required**  Read back bindings and verify host-pair counters for IPv4 and other EtherTypes in both directions.
+
+### iosxr-l2-mac-port-egress
+
+**MAC ACLs** · Cisco 8000 Layer 2 main port, on a qualified processor and release. Egress MAC filtering requires compatible 26.4.1 or later hardware. · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html)
+
+The port carries an explicit egress Ethernet binding. The specific EtherType precedes a broader host-pair rule.
+
+**Verification required**  Read back bindings and verify host-pair counters for IPv4 and other EtherTypes in both directions.
+
+### iosxr-l2-mac-port-both
+
+**MAC ACLs** · Cisco 8000 Layer 2 main port, on a qualified processor and release. Egress MAC filtering requires compatible 26.4.1 or later hardware. · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html)
+
+The port carries an explicit both Ethernet binding. The specific EtherType precedes a broader host-pair rule.
+
+**Verification required**  Read back bindings and verify host-pair counters for IPv4 and other EtherTypes in both directions.
+
+### iosxr-l2-mac-bundle-ingress
+
+**MAC ACLs** · Cisco 8000 Layer 2 main port, on a qualified processor and release. Egress MAC filtering requires compatible 26.4.1 or later hardware. · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html)
+
+The bundle carries an explicit ingress Ethernet binding. The specific EtherType precedes a broader host-pair rule.
+
+**Verification required**  Read back bindings and verify host-pair counters for IPv4 and other EtherTypes in both directions.
+
+### iosxr-l2-mac-bundle-egress
+
+**MAC ACLs** · Cisco 8000 Layer 2 main port, on a qualified processor and release. Egress MAC filtering requires compatible 26.4.1 or later hardware. · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html)
+
+The bundle carries an explicit egress Ethernet binding. The specific EtherType precedes a broader host-pair rule.
+
+**Verification required**  Read back bindings and verify host-pair counters for IPv4 and other EtherTypes in both directions.
+
+### iosxr-l2-mac-bundle-both
+
+**MAC ACLs** · Cisco 8000 Layer 2 main port, on a qualified processor and release. Egress MAC filtering requires compatible 26.4.1 or later hardware. · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html)
+
+The bundle carries an explicit both Ethernet binding. The specific EtherType precedes a broader host-pair rule.
+
+**Verification required**  Read back bindings and verify host-pair counters for IPv4 and other EtherTypes in both directions.
+
+### iosxr-acl-stats-enabled
+
+**TCAM and hardware profiles** · Cisco 8000 global ACL permit statistics selection on supported XR software. Hardware activation can require a card or router reload. · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/b-ip-addresses-cr-8k/access-list-commands.pdf#page=30)
+
+Permit counters are requested. The profile may interfere with other hardware accounting features.
+
+**Verification required**  Inspect the active profile and supported counters including the documented FlowSpec and MPLS limitations.
+
+### iosxr-acl-stats-disabled
+
+**TCAM and hardware profiles** · Cisco 8000 global ACL permit statistics selection on supported XR software. Hardware activation can require a card or router reload. · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/b-ip-addresses-cr-8k/access-list-commands.pdf#page=30)
+
+The explicit removal command differs from an omitted hardware profile.
+
+**Verification required**  Check the active hardware state and verify any card or router restart requirement before attaching a bridge filter.
+
 ## [eos](../fixtures/hardware/eos.json)
 
 ### eos-7050-ptp-boundary-clock

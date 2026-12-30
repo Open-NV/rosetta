@@ -1069,10 +1069,13 @@ module opennv-rosetta {
         }
       }
       list mac-binding {
-        key "interface";
+        key "interface direction";
         leaf interface { type string; }
         leaf access-list { type string; mandatory true; }
-        leaf direction { type enumeration { enum in; } mandatory true; }
+        leaf direction {
+          type enumeration { enum in; enum out; }
+          must ". = 'in' or ../../profile = 'iosxr'";
+        }
       }
     }
     container sflow {
@@ -8045,7 +8048,7 @@ module opennv-rosetta {
           leaf xr-l2transport {
             type boolean;
             must ". = 'true'";
-            description "IOS XR full Ethernet port or bundle Layer 2 transport for an explicitly modeled service or CFM endpoint.";
+            description "IOS XR full Ethernet port or bundle Layer 2 transport for an explicitly modeled service, ACL attachment or CFM endpoint.";
           }
           container xr-efp {
             presence "IOS XR l2transport Ethernet flow point.";
@@ -9234,6 +9237,12 @@ module opennv-rosetta {
           mandatory true;
           description "Logical entries before slice-width accounting.";
         }
+      }
+      leaf acl-permit-statistics {
+        when "../profile = 'iosxr'";
+        type boolean;
+        must "not(../acl-format)";
+        description "Explicit Cisco 8000 ACL permit counter hardware profile. Check line card or chassis reload requirements.";
       }
       choice xr-target {
         when "profile = 'iosxr'";

@@ -913,7 +913,7 @@ iosxr,Switching,Port security,P,,,,,,,iosxr-asr9k-port-mac-limit iosxr-asr9k-por
 iosxr,Switching,802.1X and MAB,H,,,,,,,iosxr-8000-mab-multi-auth iosxr-8000-mab-single-host iosxr-8000-mab-single-host-reauth
 iosxr,Switching,DHCP snooping,P,,,dhcptrust-domains-1-ports-0 dhcptrust-domains-1-ports-2 dhcptrust-domains-2-ports-4,iosxr-dhcp-snooping-bridge-domain,,,
 iosxr,Switching,ARP inspection and IP source guard,P,,,,,,,iosxr-asr9k-dai-ipsg iosxr-asr9k-dai-ipsg-arp-only iosxr-asr9k-dai-ipsg-source-only
-iosxr,Switching,IPv6 first-hop security,?,Cisco 8000 IOS XR local router advertisement controls (caveat),1403,,,,,
+iosxr,Switching,IPv6 first-hop security,H,Cisco 8000 IOS XR local router advertisement controls (caveat) / Cisco 8000 XR Layer 2 access lists (documented) / Cisco 8000 XR 26.4.1 egress filters (caveat) / Cisco 8000 ACL permit statistics (caveat),1403 1419 1420 1421,,,,,iosxr-l2-ra-access-port iosxr-l2-ra-bundle iosxr-l2-ra-combined-port iosxr-l2-ra-deny-only iosxr-l2-ra-destination iosxr-l2-ra-early-icmp iosxr-l2-ra-early-permit iosxr-l2-ra-running-view iosxr-l2-ra-shared iosxr-l2-ra-source-prefix iosxr-l2-ra-stats-conflict iosxr-l2-ra-stats-disabled iosxr-l2-ra-trusted-source iosxr-l2-ra-type-and-code iosxr-l2-ra-type-number
 iosxr,IP,Global IPv4 routing,?,IOS XR NCS 540 (caveat) / NCS 540 IOS XR 7.7 (caveat),648 858,,,,,
 iosxr,IP,Global IPv6 unicast routing,?,IOS XR NCS 540 (caveat) / NCS 540 IOS XR 7.7 (caveat),648 858,,,,,
 iosxr,IP,IPv4 addressing,V,,,address-24 address-31 address-32,iosxr-address-client-v4-bvi iosxr-address-client-v4-management,iosxr-interface-ipv4,,
@@ -993,10 +993,10 @@ iosxr,Overlay,LISP and fabric access,?,,,,,,,
 iosxr,Overlay,OTV,-,,,,,,,
 iosxr,Overlay,GENEVE and GRETAP,?,,,,,,,
 iosxr,Security,Standard IPv4 ACLs,V,,,,iosxr-acl-standard-numbered-order iosxr-acl-standard-source-wildcard,,,
-iosxr,Security,Extended IPv4 ACLs,V,,,acl4-transport-0 acl4-transport-1 acl4-transport-2 acl4-transport-3,iosxr-acl-extended-icmp-dscp iosxr-acl-extended-tcp-port iosxr-acl-extended-udp-range,iosxr-acl-definition,,
-iosxr,Security,IPv6 ACLs,V,,,acl6-transport-0 acl6-transport-1 acl6-transport-2 acl6-transport-3,iosxr-acl-ipv6-fragment-range iosxr-acl-ipv6-icmp6-numeric iosxr-acl-ipv6-prefix-deny iosxr-acl-ipv6-tcp-service,,,
-iosxr,Security,MAC ACLs,P,,,macacl-deny macacl-permit,iosxr-ethernet-services-ingress iosxr-ethernet-services-ipv4-ethertype,,iosxr-mac-acl-interface,
-iosxr,Security,ACL bindings,P,,,aclbind-ipv4-in aclbind-ipv4-out aclbind-ipv6-in aclbind-ipv6-out,,,,
+iosxr,Security,Extended IPv4 ACLs,V,Cisco 8000 XR Layer 2 access lists (documented),1419,acl4-transport-0 acl4-transport-1 acl4-transport-2 acl4-transport-3,iosxr-acl-extended-icmp-dscp iosxr-acl-extended-tcp-port iosxr-acl-extended-udp-range,iosxr-acl-definition,,
+iosxr,Security,IPv6 ACLs,V,Cisco 8000 XR Layer 2 access lists (documented),1419,acl6-transport-0 acl6-transport-1 acl6-transport-2 acl6-transport-3,iosxr-acl-ipv6-fragment-range iosxr-acl-ipv6-icmp6-numeric iosxr-acl-ipv6-prefix-deny iosxr-acl-ipv6-tcp-service,,,
+iosxr,Security,MAC ACLs,P,Cisco 8000 XR Layer 2 access lists (documented) / Cisco 8000 XR 26.4.1 egress filters (caveat),1419 1420,macacl-deny macacl-permit,iosxr-ethernet-services-ingress iosxr-ethernet-services-ipv4-ethertype,,iosxr-mac-acl-interface,iosxr-l2-mac-bundle-both iosxr-l2-mac-bundle-egress iosxr-l2-mac-bundle-ingress iosxr-l2-mac-port-both iosxr-l2-mac-port-egress iosxr-l2-mac-port-ingress
+iosxr,Security,ACL bindings,P,Cisco 8000 XR Layer 2 access lists (documented) / Cisco 8000 XR 26.4.1 egress filters (caveat) / Cisco 8000 ACL permit statistics (caveat),1419 1420 1421,aclbind-ipv4-in aclbind-ipv4-out aclbind-ipv6-in aclbind-ipv6-out,,,,iosxr-l2-binding-fragment iosxr-l2-bundle-mixed-directions iosxr-l2-ipv4-bundle-egress iosxr-l2-ipv4-bundle-ingress iosxr-l2-ipv4-bundle-paired iosxr-l2-ipv4-physical-egress iosxr-l2-ipv4-physical-ingress iosxr-l2-ipv4-physical-paired iosxr-l2-ipv6-bundle-egress iosxr-l2-ipv6-bundle-ingress iosxr-l2-ipv6-bundle-paired iosxr-l2-ipv6-physical-egress iosxr-l2-ipv6-physical-ingress iosxr-l2-ipv6-physical-paired iosxr-l2-ra-egress-only
 iosxr,Security,Control-plane policing,P,,,punt-node-ospf,iosxr-lpts-bgp iosxr-lpts-combined iosxr-lpts-control-plane-flow iosxr-lpts-node iosxr-lpts-override,,,
 iosxr,Security,Firewall,?,,,,,,,
 iosxr,Security,Threat and content policy,-,,,,,,,
@@ -1014,7 +1014,7 @@ iosxr,QoS,Policing,P,NCS 5500 IOS XR 7.10.x (documented),865,policing-xr-ingress
 iosxr,QoS,Shaping and scheduling,P,NCS 5500 IOS XR 7.10.x (documented),865,shaping-xr-percent,iosxr-qos-egress-percent-shaping iosxr-qos-egress-shape-policy-map,,,
 iosxr,QoS,Buffers and WRED,H,,,,iosxr-wred-default-units iosxr-wred-dscp-af11 iosxr-wred-dscp-byte-thresholds iosxr-wred-dscp-default iosxr-wred-dscp-ef iosxr-wred-dscp-high-mark iosxr-wred-gigabytes iosxr-wred-kilobytes iosxr-wred-megabytes iosxr-wred-microseconds iosxr-wred-milliseconds iosxr-wred-three-dscp-values,,,iosxr-asr9k-dscp-thresholds
 iosxr,QoS,Lossless Ethernet,H,,,,,,,iosxr-cisco8000-pfc iosxr-ncs5500-pfc-100g-interface
-iosxr,QoS,TCAM and hardware profiles,H,NCS 5500 ACL user-defined keys (caveat),812,,,,,iosxr-ncs5500-tcam-ipv4-qualifiers iosxr-resources-ipv6-common
+iosxr,QoS,TCAM and hardware profiles,H,NCS 5500 ACL user-defined keys (caveat) / Cisco 8000 ACL permit statistics (caveat),812 1421,,,,,iosxr-acl-stats-disabled iosxr-acl-stats-enabled iosxr-ncs5500-tcam-ipv4-qualifiers iosxr-resources-ipv6-common
 iosxr,SD-WAN,Mode and onboarding,-,,,,,,,
 iosxr,SD-WAN,Controller connections,-,,,,,,,
 iosxr,SD-WAN,Transport VPN,-,,,,,,,

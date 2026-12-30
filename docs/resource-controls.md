@@ -62,6 +62,8 @@ and slot with CPU0. Review 8000 full-scale support by hardware revision
 and software release, particularly for 8700 K100. Exclude unsupported
 devices such as the 8010 from a route-scale trial.
 
+For Cisco 8000, the [permit statistics profile](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/b-ip-addresses-cr-8k/access-list-commands.pdf#page=30) can require a restart and affect FlowSpec drop counters on Q100 and Q200 systems or MPLS accounting. Rosetta preserves both `hw-module profile stats acl-permit` and its explicit `no` form. The checker flags the [conflict with bridged IP filters](ipv6-first-hop-security.md#what-to-check). No profile change or restart is executed.
+
 The [isolated VyOS trial](../lab/vyos/README.md#connection-tracking-sizes)
 on 2026.12.24-0014 rolling reproduced a 196,608 entry limit, 49,152 hash buckets
 and 3,072 expectation entries as stored configuration. The trial did not

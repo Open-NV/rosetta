@@ -130,7 +130,7 @@ Review [tracked static routes on IOS and IOS XE](tracked-static-routes.md), [man
 - [NETCONF and management APIs](netconf.md) distinguish service configuration, transport bindings and accounting policies.
 - [Standalone IOS XE management checks](iosxe-management.md) show which settings the virtual router kept, which commands it rejected and why packet capture remains unconfirmed.
 - [Telemetry and gNMI](telemetry.md) covers subscription and service settings across autonomous IOS XE, IOS XR, NX-OS and EOS. See the [Arista change and rollback test](telemetry.md#what-the-switch-reported) for live client results.
-- [IPv6 first-hop security](ipv6-first-hop-security.md) covers Cisco RA Guard and EOS IPv6 address locking on Ethernet ports.
+- [IPv6 first-hop security](ipv6-first-hop-security.md) covers Cisco RA Guard, IOS XR advertisement filtering and EOS IPv6 address locking on Ethernet ports.
 - [Managed Ethernet L2VPN](sdwan-coverage.md#ethernet-l2vpn) covers point-to-point and multipoint services, tagged bridge membership and packet handling.
 - [Manager Cyber Vision](cybervision.md) checks documented SD-WAN Ethernet monitoring profiles and device-specific variables.
 - [Traffic mirroring](mirroring.md) covers selected SPAN, ERSPAN and VyOS port bindings. [TLS and trust profiles](trust-profiles.md) cover declarative settings and certificate review checks.

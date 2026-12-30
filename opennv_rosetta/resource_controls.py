@@ -42,7 +42,7 @@ FIELDS = {
     "iosxe_sdwan": {"qfp-monitor-load"},
     "nxos": {"routing-template", "egress-region"},
     "eos": {"tcam-copy", "capacity-alert"},
-    "iosxr": {"lpm-mode", "acl-format"},
+    "iosxr": {"lpm-mode", "acl-format", "acl-permit-statistics"},
     "vyos": set(SIZES),
 }
 PROFILES = set(FIELDS)
@@ -102,8 +102,10 @@ def validate(data):
         # Other existing or mandatory allocations can further reduce capacity.
         _require(physical_entries(data.get("egress-region", [])) <= 768)
     elif profile == "iosxr":
-        # Do not mix an 8000 route-scale profile with an NCS 5500 ACL key.
-        _require(len(keys) == 1)
+        # The NCS 5500 key format belongs to a different hardware family.
+        _require("acl-format" not in keys or len(keys) == 1)
+        if "acl-permit-statistics" in keys:
+            _require(type(data["acl-permit-statistics"]) is bool)
         if "lpm-mode" in keys:
             _choice(data["lpm-mode"], XR_SCALE)
         for row in _rows(
@@ -175,6 +177,11 @@ class Projection:
             self.config.setdefault("egress-region", []).append(
                 {"region": m[1], "entries": int(m[2])}
             )
+        elif p == "iosxr" and s in {
+            "hw-module profile stats acl-permit",
+            "no hw-module profile stats acl-permit",
+        }:
+            self._put("acl-permit-statistics", not s.startswith("no "))
         elif p == "iosxr" and s.startswith("hw-module profile route scale lpm "):
             self._put("lpm-mode", s.removeprefix("hw-module profile route scale lpm "))
         elif p == "iosxr" and (
@@ -228,6 +235,9 @@ def render(profile, data):
         for r in data.get("egress-region", []):
             lines.append(f"hardware access-list tcam region {r['region']} {r['entries']}")
     elif profile == "iosxr":
+        if "acl-permit-statistics" in data:
+            prefix = "" if data["acl-permit-statistics"] else "no "
+            lines.append(prefix + "hw-module profile stats acl-permit")
         if "lpm-mode" in data:
             lines.append("hw-module profile route scale lpm " + data["lpm-mode"])
         for r in data.get("acl-format", []):
