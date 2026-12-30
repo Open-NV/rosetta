@@ -24,6 +24,7 @@ Commands:
   urpf     check fixed isolated dual-stack strict/loose uRPF command forms
   mpls     check isolated Ethernet /31 uRPF and MPLS/LDP configuration
   fabric   verify BGP EVPN first, then probe IOS XE NVE/VNI syntax
+  routing  compare nested BGP, templates, both address families and filtered OSPF export
   handoff  compare the isolated Ethernet handoff plan to baseline and two full reads
   eogre    check six fixed Ethernet over GRE fragments and two independent reads
   te       probe Ethernet RSVP, OSPF repairs and segment routing in one disposable boot
@@ -175,6 +176,9 @@ start_container() {
     readback_env=(-e ROSETTA_C8000V_READBACK=mpls)
   elif [[ "$readback_mode" == 'fabric' ]]; then
     readback_env=(-e ROSETTA_C8000V_READBACK=fabric)
+  elif [[ "$readback_mode" == 'routing' ]]; then
+    readback_env=(-e ROSETTA_C8000V_READBACK=routing)
+    test ! -e "$CAPTURE_DIR/c8000v-routing.psv" || { echo 'Use a fresh cache for routing.' >&2; exit 1; }
   elif [[ "$readback_mode" == 'handoff' ]]; then
     readback_env=(-e ROSETTA_C8000V_READBACK=handoff)
     test ! -e "$CAPTURE_DIR/c8000v-handoff.psv" || { echo 'Use a fresh cache for handoff.' >&2; exit 1; }
@@ -265,6 +269,14 @@ PY
     start_status=0
   else
     start_status=$?
+  fi
+  if [[ "$readback_mode" == 'routing' ]]; then
+    [[ "$start_status" == 0 ]] || return "$start_status"
+    local selected="$CAPTURE_DIR/c8000v-routing.psv"
+    docker cp "$OWNED_CID:/captures/c8000v-routing.psv" "$selected" >/dev/null || return 1
+    chmod 600 "$selected"
+    python3 "$SCRIPT_DIR/replay_routing.py" "$selected"
+    return $?
   fi
   if [[ "$readback_mode" == 'handoff' ]]; then
     [[ "$start_status" == 0 ]] || return "$start_status"
@@ -500,6 +512,7 @@ case "$command_name" in
   ethernet) start_container ethernet ;;
   urpf) start_container urpf ;;
   fabric) start_container fabric ;;
+  routing) start_container routing ;;
   handoff) start_container handoff ;;
   eogre) start_container eogre ;;
   te) start_container te ;;

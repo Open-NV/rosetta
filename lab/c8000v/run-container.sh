@@ -98,6 +98,16 @@ if [ "${ROSETTA_C8000V_READBACK:-scoped}" = aaa ]; then
 fi
 rm -f /captures/c8000v-fabric-bgp-checkpoint.txt /captures/c8000v-fabric-base.txt
 
+if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = routing ]; then
+    target=/captures/c8000v-routing.psv
+    test ! -e "$target"
+    echo 'e10d62de1325b5d4e2f981cb2db6d83f3f187891ebde79760627b1ae8c9c8bea  /lab/routing.psv' | sha256sum -c - >/dev/null
+    export ROSETTA_C8000V_SETTLE=1
+    timeout --signal=TERM --kill-after=30s 50m expect -f /lab/run-c8000v.exp "$image" "$target"
+    test -s "$target"
+    exit 0
+fi
+
 if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = handoff ]; then
     target=/captures/c8000v-handoff.psv
     test ! -e "$target"

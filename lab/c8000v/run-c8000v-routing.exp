@@ -1,0 +1,146 @@
+# Nested IOS XE routing sections. The container pins the plan before boot.
+# Keep the existing full-response integrity checks and add a scoped projection.
+rename te_line routing_base_line
+proc te_line {raw} {
+    global te_banner te_end te_seen route_path lookup kind
+    set hidden [expr {$te_banner ne "" || $te_end}]
+    routing_base_line $raw
+    if {$hidden || $te_banner ne "" || $te_end} { set route_path {}; return }
+    regsub -all {\x1b\[[0-9;]*m} $raw "" raw
+    set line [string trimright $raw]
+    if {$line eq ""} { return }
+    if {![regexp {^( *)([^ \t].*)$} $line -> pad cmd]} { set route_path {}; return }
+    set depth [string length $pad]
+    # Only exact ancestors at the expected indentation may supply a child.
+    if {$depth == 0} {
+        set route_path {}
+        if {[regexp {^(router bgp |router ospf 120($| )|route-map LAB-|ip prefix-list LAB-)} $cmd]} {
+            set te_seen(routing-scope) 1
+        }
+        set parent -
+    } else {
+        set route_path [lrange $route_path 0 [expr {$depth-1}]]
+        if {[llength $route_path] != $depth} { return }
+        set parent [lindex $route_path end]
+    }
+    if {![info exists lookup($parent|$cmd)]} { return }
+    lassign $lookup($parent|$cmd) id match
+    if {[info exists te_seen(input:$id)] || [info exists te_seen(alias:$id)]} {
+        error "duplicate routing setting"
+    }
+    set te_seen($match:$id) 1
+    if {$kind($id) eq "mode"} { lappend route_path $id }
+}
+
+proc routing_plan {source} {
+    global lookup kind ancestors cmds
+    set ids {}
+    set f [open $source r]
+    set lines [split [string trimright [read $f] "\n"] "\n"]
+    close $f
+    foreach row $lines {
+        if {[llength [split $row "|"]] != 5} { error "routing column count" }
+        lassign [split $row "|"] id parent type cmd alias
+        if {![regexp {^[a-z][a-z0-9-]*$} $id] || [info exists kind($id)] ||
+            $type ni {mode leaf} || ![regexp {^[a-zA-Z0-9:. /-]+$} $cmd] ||
+            [string trim $cmd] ne $cmd || [info exists lookup($parent|$cmd)]} {
+            error "invalid routing step"
+        }
+        if {$parent eq "-"} {
+            set ancestors($id) {}
+        } else {
+            if {![info exists kind($parent)] || $kind($parent) ne "mode"} { error "invalid routing parent" }
+            set ancestors($id) [concat $ancestors($parent) $parent]
+        }
+        if {[llength $ancestors($id)] > 2} { error "routing nesting limit" }
+        set kind($id) $type
+        set cmds($id) $cmd
+        set lookup($parent|$cmd) [list $id input]
+        if {$alias ne ""} {
+            if {![regexp {^[a-zA-Z0-9:. /-]+$} $alias] || [info exists lookup($parent|$alias)]} {
+                error "ambiguous routing alias"
+            }
+            set lookup($parent|$alias) [list $id alias]
+        }
+        lappend ids $id
+    }
+    if {![llength $ids]} { error "empty routing plan" }
+    return $ids
+}
+
+proc routing_mode {id mode} {
+    global cmds
+    set child {ROSETTA-C8000V\(config[-a-zA-Z0-9_]+\)# *$}
+    lassign [handoff_command $cmds($id) $id $mode $child] status prompt
+    if {$status ne "accepted"} { return [list $status $mode] }
+    if {[regexp $mode $prompt]} { error "routing header did not enter a submode" }
+    set after [string map [list "(" "\\(" ")" "\\)"] $prompt]
+    append after { *$}
+    return [list $status $after]
+}
+
+proc routing_match {selection id} {
+    foreach token {input alias} {
+        if {"$token:$id" in $selection} { return $token }
+    }
+    return absent
+}
+
+proc routing_run {} {
+    global capture te_allow kind ancestors cmds
+    set ids [routing_plan [file join [file dirname [info script]] routing.psv]]
+    foreach port {GigabitEthernet1 GigabitEthernet2} { set te_allow(|interface\ $port) 1 }
+    set exec {ROSETTA-C8000V# *$}
+    set global_prompt {ROSETTA-C8000V\(config\)# *$}
+    checked_command end $exec "leave routing setup"
+    checked_command "terminal length 0" $exec "disable pagination"
+    checked_command "terminal width 200" $exec "avoid line wrapping"
+    eogre_settle 30 routing
+    set base [fixed_read baseline routing {}]
+    if {"routing-scope" in $base} { error "existing route policy or BGP process" }
+    foreach id $ids {
+        if {[routing_match $base $id] ne "absent"} { error "existing routing declaration" }
+    }
+    set path "__exec__"
+    foreach id $ids {
+        set state($id) skipped
+        set blocked 0
+        foreach ancestor $ancestors($id) {
+            if {$state($ancestor) ne "accepted"} { set blocked 1; break }
+        }
+        if {$blocked} {
+            puts stderr "C8000V stage: routing $id skipped"
+            continue
+        }
+        if {$path ne $ancestors($id)} {
+            if {$path ne "__exec__"} { checked_command end $exec "leave routing context" }
+            checked_command "configure terminal" $global_prompt "enter routing"
+            set mode $global_prompt
+            foreach ancestor $ancestors($id) {
+                lassign [routing_mode $ancestor $mode] status mode
+                if {$status ne "accepted"} { error "routing context could not be reentered" }
+            }
+            set path $ancestors($id)
+        }
+        if {$kind($id) eq "mode"} {
+            lassign [routing_mode $id $mode] state($id) mode
+            if {$state($id) eq "accepted"} { lappend path $id }
+        } else {
+            set state($id) [lindex [handoff_command $cmds($id) $id $mode $mode] 0]
+        }
+        puts stderr "C8000V stage: routing $id $state($id)"
+    }
+    checked_command end $exec "close routing declarations"
+    eogre_settle 60 routing
+    set first [fixed_read first routing {}]
+    eogre_settle 10 routing
+    set second [fixed_read repeat routing {}]
+    set output [open "$capture.part" {WRONLY CREAT EXCL} 0600]
+    foreach id $ids {
+        puts $output [join [list $id $state($id) [routing_match $base $id] \
+            [routing_match $first $id] [routing_match $second $id]] "|"]
+    }
+    close $output
+    file rename "$capture.part" $capture
+    puts stderr "C8000V stage: routing projection complete"
+}
