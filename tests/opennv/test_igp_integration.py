@@ -45,7 +45,20 @@ def test_bfd_documentation_vectors(profile, case):
     rendered = translate(profile, data)
     assert "commit" not in rendered
     assert parse(profile, rendered) == data
-    assert data[ROOT]["routing"]["bfd"]["setting"][0]["profile"] == profile
+    routing = data[ROOT]["routing"]
+    if case["id"] == "eos-bfd-static-tracked-two-links":
+        # Route clients can request BFD without a manual neighbor or timers.
+        assert profile == "eos" and "bfd" not in routing
+        assert len(routing["static-route"]) == 2
+        assert all(
+            path["profile"] == profile and path["track-bfd"] is True
+            for path in routing["static-route"]
+        )
+        assert "bfd static neighbor" not in rendered and rendered.count(" track bfd") == 2
+    else:
+        assert routing["bfd"]["setting"] and all(
+            setting["profile"] == profile for setting in routing["bfd"]["setting"]
+        )
     if profile == "vyos":
         require_valid(rendered)
     for target in set(PLATFORMS) - {profile}:

@@ -35,6 +35,8 @@ def test_research_regression(platform, case):
         "developer.cisco.com",
         "netascode.cisco.com",
         "anta.arista.com",
+        "arista.my.site.com",
+        "solidbe.nl",
         "community.cisco.com",
         "www.findbugzero.com",
     }
@@ -52,6 +54,39 @@ def test_research_regression(platform, case):
             "https://community.cisco.com/t5/other-network-architecture-subjects/"
             "3550-switch-multicast/m-p/304394/highlight/true"
         )
+    if source.hostname == "arista.my.site.com":
+        assert platform == "eos" and case["feature"] == "bfd"
+        assert case["id"] in {
+            "eos-bfd-static-ethernet-request",
+            "eos-bfd-static-ethernet-readback",
+            "eos-bfd-static-no-interval",
+            "eos-bfd-static-shared-link",
+            "eos-bfd-static-independent-links",
+        }
+        assert (
+            case["source"]
+            == "https://arista.my.site.com/AristaCommunity/s/topic/0TO2I000000DaZjWAK/bfd"
+        )
+        assert "bfd static neighbor " in case["native"] and " track bfd" not in case["native"]
+    if source.hostname == "solidbe.nl":
+        # A secondary worked example supplies the syntax lead. The scoped
+        # configuration and packet records are separate local evidence.
+        assert platform == "eos" and case["id"] in {
+            "eos-bfd-static-tracked-request",
+            "eos-bfd-static-tracked-readback",
+            "eos-bfd-static-partial-tracking",
+            "eos-bfd-static-tracked-two-links",
+            "eos-bfd-static-auto-request",
+            "eos-bfd-static-auto-readback",
+            "eos-bfd-static-distance-request",
+            "eos-bfd-static-distance-readback",
+            "eos-static-distance-ecmp-tracked",
+        }
+        assert case["source"] == (
+            "https://solidbe.nl/blog/techtalk/"
+            "dynamisch-routeren-zonder-dynamische-protocollen-ospf-of-bgp/"
+        )
+        assert " track bfd" in case["native"]
     if source.hostname == "anta.arista.com":
         assert platform == "eos" and case["id"] == "eos-management-vrf-http-api"
         assert case["source"] == "https://anta.arista.com/v1.11.0/getting-started/"
