@@ -311,6 +311,14 @@ if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) 
     bfd_run
     exit 0
 }
+if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "accounting"} {
+    source [file join [file dirname [info script]] run-c8000v-te.exp]
+    source [file join [file dirname [info script]] run-c8000v-eogre.exp]
+    source [file join [file dirname [info script]] run-c8000v-handoff.exp]
+    source [file join [file dirname [info script]] run-c8000v-accounting.exp]
+    accounting_run
+    exit 0
+}
 if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "handoff"} {
     source [file join [file dirname [info script]] run-c8000v-te.exp]
     source [file join [file dirname [info script]] run-c8000v-eogre.exp]

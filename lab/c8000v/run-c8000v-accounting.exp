@@ -1,0 +1,51 @@
+# Probe independent, unattached lists and scoped accounting in a disposable
+# guest. Only status categories and exact matches may leave the console.
+proc accounting_run {} {
+    global capture te_allow
+    set path [file join [file dirname [info script]] accounting.cfg]
+    set fd [open $path r]
+    set commands [split [string trimright [read $fd] "\n"] "\n"]
+    close $fd
+    if {[llength $commands] != 19 || [lindex $commands 0] ne "aaa new-model"} { exit 1 }
+    foreach cmd $commands {
+        if {![regexp {^aaa (new-model|(authentication login|authorization (exec|commands (0|1|5|15))) LAB-[A-Z]+ group tacacs\+( (local|if-authenticated))?|accounting (exec|connection|network|system|commands (0|1|5|15)) (default|LAB-[A-Z]+) (start-stop|stop-only)( broadcast)?( group (tacacs\+|radius)){1,2})$} $cmd] ||
+            [info exists te_allow(|$cmd)]} { exit 1 }
+        set te_allow(|$cmd) 1
+    }
+    set te_allow(|interface\ GigabitEthernet1) 1
+    set te_allow(|interface\ GigabitEthernet2) 1
+    set exec_mode {ROSETTA-C8000V# *$}
+    set config_mode {ROSETTA-C8000V\(config\)# *$}
+    checked_command end $exec_mode "leave accounting setup"
+    checked_command "terminal length 0" $exec_mode "disable pagination"
+    checked_command "terminal width 200" $exec_mode "avoid wrapped accounting lists"
+    eogre_settle 30 accounting
+    set ports {GigabitEthernet1 GigabitEthernet2}
+    set baseline [fixed_read baseline accounting $ports]
+    if {[llength $baseline] != 3} { exit 1 }
+    checked_command "configure terminal" $config_mode "enter disposable global scope"
+    set index 0
+    foreach cmd $commands {
+        incr index
+        set answer [handoff_command $cmd "accounting-$index" $config_mode $config_mode]
+        set result($index) [lindex $answer 0]
+        puts stderr "C8000V stage: accounting step $index $result($index)"
+        if {$index == 1 && $result(1) ne "accepted"} { exit 1 }
+    }
+    checked_command end $exec_mode "leave accounting configuration"
+    eogre_settle 45 accounting
+    set first [fixed_read first accounting $ports]
+    eogre_settle 10 accounting
+    set second [fixed_read repeat accounting $ports]
+    set fd [open "$capture.part" {WRONLY CREAT EXCL} 0600]
+    puts $fd "ROSETTA-C8000V accounting v1"
+    set index 0
+    foreach cmd $commands {
+        incr index
+        set key "|$cmd"
+        puts $fd "$index|$result($index)|[expr {$key in $baseline}]|[expr {$key in $first}]|[expr {$key in $second}]"
+    }
+    close $fd
+    file rename "$capture.part" $capture
+    puts stderr "C8000V stage: accounting projection complete"
+}

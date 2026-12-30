@@ -47,6 +47,7 @@ Commands:
   track    read back unscheduled IP SLA, track object and static routes
   nat64-numbered  test the same plan with an explicitly numbered IPv6 permit entry
   nat64    probe two isolated Ethernet attachments, scoped NAT64 mappings and a pool variant
+  accounting   test fixed AAA lists and compare two scoped readbacks
   aaa      probe isolated TACACS+/RADIUS named endpoints and ordered groups
   aaa-enabled   repeat the same probe with aaa new-model in the disposable guest
   status   inspect only the recorded container after ownership checks
@@ -204,6 +205,9 @@ start_container() {
   elif [[ "$readback_mode" == 'bfd' ]]; then
     readback_env=(-e ROSETTA_C8000V_READBACK=bfd)
     test ! -e "$CAPTURE_DIR/c8000v-bfd.psv" || { echo 'Use a fresh cache for bfd.' >&2; exit 1; }
+  elif [[ "$readback_mode" == 'accounting' ]]; then
+    readback_env=(-e ROSETTA_C8000V_READBACK=accounting)
+    test ! -e "$CAPTURE_DIR/c8000v-accounting.psv" || { echo 'Use a fresh cache for accounting.' >&2; exit 1; }
   elif [[ "$readback_mode" == 'handoff' ]]; then
     readback_env=(-e ROSETTA_C8000V_READBACK=handoff)
     test ! -e "$CAPTURE_DIR/c8000v-handoff.psv" || { echo 'Use a fresh cache for handoff.' >&2; exit 1; }
@@ -341,6 +345,14 @@ PY
     docker cp "$OWNED_CID:/captures/c8000v-bfd.psv" "$selected" >/dev/null || return 1
     chmod 600 "$selected"
     PYTHONPATH="$SCRIPT_DIR/../.." python3 -m lab.c8000v.replay_bfd "$selected"
+    return $?
+  fi
+  if [[ "$readback_mode" == 'accounting' ]]; then
+    [[ "$start_status" == 0 ]] || return "$start_status"
+    local selected="$CAPTURE_DIR/c8000v-accounting.psv"
+    docker cp "$OWNED_CID:/captures/c8000v-accounting.psv" "$selected" >/dev/null || return 1
+    chmod 600 "$selected"
+    python3 -I "$SCRIPT_DIR/replay_accounting.py" "$selected"
     return $?
   fi
   if [[ "$readback_mode" == 'handoff' ]]; then
@@ -581,6 +593,7 @@ case "$command_name" in
   evc|evc-explicit) start_container "$command_name" ;;
   bfd-static) start_container bfd-static ;;
   bfd) start_container bfd ;;
+  accounting) start_container accounting ;;
   handoff) start_container handoff ;;
   eogre) start_container eogre ;;
   te) start_container te ;;
