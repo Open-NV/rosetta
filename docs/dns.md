@@ -1,6 +1,8 @@
 # DNS service settings
 
-This adapter handles DNS settings that are distinct from the existing management resolver projection. The shared management projection owns `ip name-server`, EOS VRF name servers, and VyOS system resolver entries. This adapter owns IOS lookup and local DNS service toggles, EOS proxy state, IOS XE static `ip host` mappings, and VyOS DNS forwarding service settings.
+This adapter handles DNS settings that are distinct from the existing management resolver projection. The shared management projection owns `ip name-server`, EOS VRF name servers, and VyOS system resolver entries. This adapter owns lookup and local DNS service settings on IOS and autonomous IOS XE, EOS proxy state, IOS XE static `ip host` mappings and VyOS DNS forwarding service settings.
+
+On autonomous IOS XE, `ip dns server` and `no ip dns server` set the local service state. A configured upstream name server or static host entry alone leaves that state unspecified. Confirm which clients may send queries before enabling the service.
 
 The IOS XE static mapping subset accepts one IPv4 or IPv6 address per hostname. It does not model DNS views, domain search lists, spoofing, or service access controls. EOS proxy enablement is a service exposure decision and requires separate reachability and access-control review.
 

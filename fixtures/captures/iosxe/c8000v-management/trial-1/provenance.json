@@ -1,0 +1,133 @@
+{
+  "platform": "iosxe",
+  "release": "17.18.5",
+  "image": "c8000v-universalk9_8G_serial.17.18.05.qcow2",
+  "image_sha512": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "source": "https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5",
+  "emulator": "QEMU x86_64 TCG, snapshot disk, isolated NICs",
+  "resources": {
+    "cpus": 1,
+    "container_memory_gib": 6,
+    "network": "none",
+    "host_mounts": false
+  },
+  "trial": 1,
+  "candidate": "lab/c8000v/management.psv",
+  "command": "bash lab/c8000v/run.sh management",
+  "started_utc": "2026-12-30T19:30:40Z",
+  "finished_utc": "2026-12-30T19:51:22Z",
+  "runner_revision": "ce57a983e3e9877ae4bdf7100c705e5eb65fff60",
+  "runner_sha256": {
+    "lab/c8000v/Dockerfile": "d9665e242e16aaf8238e8806f75295e66f8d11dd461e9e41728ebeea941c11ab",
+    "lab/c8000v/run.sh": "994725f4f003e42dad860bccdd5cad2b1fe55c30a3b063e49ebc05cf2c131728",
+    "lab/c8000v/run-container.sh": "07cafac1305b1c30a025df98a64b4e15798478d147ad1976c5baccb479980467",
+    "lab/c8000v/run-c8000v.exp": "f2a8fc45672df7aa9c21ee750309994d56b56408aceb3be158afa50771a445fd",
+    "lab/c8000v/run-c8000v-te.exp": "27b8fe8ba94e2405d3fdbac509cd9752f6da143a61fbb9687e4bc0c49f57c777",
+    "lab/c8000v/run-c8000v-eogre.exp": "db0b150bb067b627289a9920b441265f240ebf02f6e376ef1a2beee6ed15b36b",
+    "lab/c8000v/run-c8000v-handoff.exp": "a182ad16974a5085713a9adf684e89e1579cd9820d96c46fa1d696cddef9c15a",
+    "lab/c8000v/run-c8000v-routing.exp": "dbdd36dc8d6525dc8f576cdf6f2394dc473ff9d3e187d5f8468277d09aa2fa85",
+    "lab/c8000v/run-c8000v-management.exp": "45a52d25c9dc80edc81647cc8e6822afebebfa9f56725aa87ce71e3473a6681c",
+    "lab/c8000v/management.psv": "437d2577adf5cb1cf61074eba83c9e77e08703704d5d44da3e6af0144b98b233"
+  },
+  "status": "projection-complete",
+  "exit_code": 0,
+  "selected_lines": {
+    "baseline": {
+      "attempt": 1,
+      "count_including_anchors_and_scope_marker": 3
+    },
+    "first": {
+      "attempt": 1,
+      "count_including_anchors_and_scope_marker": 22
+    },
+    "repeat": {
+      "attempt": 1,
+      "count_including_anchors_and_scope_marker": 22
+    }
+  },
+  "command_results": {
+    "confirmed": 18,
+    "counts": {
+      "alias": 1,
+      "input": 17,
+      "rejected": 3
+    },
+    "by_id": {
+      "notice": "alias",
+      "operator": "input",
+      "scp": "input",
+      "host": "input",
+      "resolver": "input",
+      "dns": "input",
+      "applet": "input",
+      "manual": "input",
+      "message": "input",
+      "gnxi": "rejected",
+      "server": "rejected",
+      "port": "rejected",
+      "loop": "input",
+      "address": "input",
+      "sub": "input",
+      "encoding": "input",
+      "xpath": "input",
+      "source": "input",
+      "stream": "input",
+      "interval": "input",
+      "receiver": "input"
+    }
+  },
+  "epc": {
+    "commands": [
+      {
+        "command": "monitor capture LAB-CAP interface GigabitEthernet 1 both",
+        "status": "accepted",
+        "observed": "absent",
+        "confirmed": false
+      },
+      {
+        "command": "monitor capture LAB-CAP match ipv4 host 192.0.2.10 host 198.51.100.10",
+        "status": "accepted",
+        "observed": "absent",
+        "confirmed": false
+      },
+      {
+        "command": "monitor capture LAB-CAP buffer circular size 10",
+        "status": "accepted",
+        "observed": "absent",
+        "confirmed": false
+      }
+    ],
+    "first": {
+      "parameters": [
+        "absent",
+        "absent",
+        "absent"
+      ],
+      "other": 0,
+      "diagnostic": false
+    },
+    "second": {
+      "parameters": [
+        "absent",
+        "absent",
+        "absent"
+      ],
+      "other": 0,
+      "diagnostic": false
+    },
+    "matching": true,
+    "other": 0,
+    "cleanup": "accepted"
+  },
+  "artifact_sha256": {
+    "projection.txt": "ecdeb88309aaa5ecfa51a52478100cf2bfa896fad98b93de55f9aa9c2eb71185",
+    "selected.cfg": "5d2064c5f8441396194305f5b0fd583b768b316208a8c76c773b5638cdbe06fa",
+    "epc-setup.txt": "6353c7d5d05838508f5696aaa52e2096412289b248020a7ad961d62276085355"
+  },
+  "forwarding_tested": false,
+  "managed_tested": false,
+  "persistence_tested": false,
+  "peer_tested": false,
+  "scope": "A new command counts only if confirmed in its expected scope on both running configuration reads. The synthetic account is reduced to name and privilege only when a hash is present. Never deploy an account stub. No credential is included.",
+  "limitations": "One disconnected guest. The applet was never invoked. No authentication, file transfer, DNS query, path validation or telemetry delivery tested. Capture parameters are temporary EXEC settings. No packet recording, export or traffic test."
+}

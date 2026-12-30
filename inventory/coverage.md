@@ -7,7 +7,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
 | ios | [244](../fixtures/typed/ios.json) | [467](../fixtures/research/ios.json) | 458 | 0 | 154 |
-| iosxe | [280](../fixtures/typed/iosxe.json) | [620](../fixtures/research/iosxe.json) | 597 | 0 | 172 |
+| iosxe | [280](../fixtures/typed/iosxe.json) | [646](../fixtures/research/iosxe.json) | 623 | 0 | 172 |
 | iosxe_sdwan | [271](../fixtures/typed/iosxe_sdwan.json) | [264](../fixtures/research/iosxe_sdwan.json) | 254 | 0 | 97 |
 | nxos | [236](../fixtures/typed/nxos.json) | [441](../fixtures/research/nxos.json) | 414 | 0 | 148 |
 | iosxr | [185](../fixtures/typed/iosxr.json) | [517](../fixtures/research/iosxr.json) | 442 | 52 | 140 |
@@ -1111,6 +1111,32 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-ikev2-identity-address-v6 | ipsec-and-ike | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-ikev2-flex.html) |
 | iosxe-ikev2-identity-certificate-dn | ipsec-and-ike | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-ikev2-flex.html) |
 | iosxe-ikev2-dpd-overrides | ipsec-and-ike | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-ikev2-flex.html) |
+| iosxe-gnmi-process-only | gnmi-and-openconfig | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1717/b_1717_programmability_cg/m_1717_prog_gnmi.html) |
+| iosxe-gnmi-isolated-port | gnmi-and-openconfig | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1717/b_1717_programmability_cg/m_1717_prog_gnmi.html) |
+| iosxe-gnmi-secure-without-auth | gnmi-and-openconfig | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1717/b_1717_programmability_cg/m_1717_prog_gnmi.html) |
+| iosxe-gnmi-secure-client | gnmi-and-openconfig | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1717/b_1717_programmability_cg/m_1717_prog_gnmi.html) |
+| iosxe-gnmi-two-listeners | gnmi-and-openconfig | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1717/b_1717_programmability_cg/m_1717_prog_gnmi.html) |
+| iosxe-gnmi-disable-plain | gnmi-and-openconfig | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1717/b_1717_programmability_cg/m_1717_prog_gnmi.html) |
+| iosxe-gnmi-disable-secure | gnmi-and-openconfig | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1717/b_1717_programmability_cg/m_1717_prog_gnmi.html) |
+| iosxe-telemetry-named-host | telemetry | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1715/b_1715_programmability_cg/m_1715_prog_ietf_telemetry.html) |
+| iosxe-telemetry-tls-server | telemetry | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/command/1718/b_1718_programmability_cr/m_17_18_prog_cr.html) |
+| iosxe-telemetry-tls-mutual | telemetry | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/command/1718/b_1718_programmability_cr/m_17_18_prog_cr.html) |
+| iosxe-telemetry-receiver-ip | telemetry | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1715/b_1715_programmability_cg/m_1715_prog_ietf_telemetry.html) |
+| iosxe-telemetry-on-change-reference | telemetry | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1715/b_1715_programmability_cg/m_1715_prog_ietf_telemetry.html) |
+| iosxe-telemetry-named-periodic | telemetry | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1715/b_1715_programmability_cg/m_1715_prog_ietf_telemetry.html) |
+| iosxe-telemetry-named-verified-references | telemetry | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1715/b_1715_programmability_cg/m_1715_prog_ietf_telemetry.html) |
+| iosxe-telemetry-mixed-receivers | telemetry | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1715/b_1715_programmability_cg/m_1715_prog_ietf_telemetry.html) |
+| iosxe-telemetry-source-vrf | telemetry | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1715/b_1715_programmability_cg/m_1715_prog_ietf_telemetry.html) |
+| iosxe-telemetry-direct-on-change | telemetry | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1715/b_1715_programmability_cg/m_1715_prog_ietf_telemetry.html) |
+| iosxe-dns-server-cache | dns-proxy-and-forwarding | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_configuring_dns.html) |
+| iosxe-dns-disabled-with-host | dns-proxy-and-forwarding | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_configuring_dns.html) |
+| iosxe-eem-manual-notice | event-automation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/syst-mgmt/b-system-management/m_eem-policy-cli.html) |
+| iosxe-eem-manual-priority | event-automation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/syst-mgmt/b-system-management/m_eem-policy-cli.html) |
+| iosxe-eem-manual-and-syslog | event-automation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/syst-mgmt/b-system-management/m_eem-policy-cli.html) |
+| iosxe-scp-explicit-disable | file-services | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-usr-ssh-sec-copy-0.html) |
+| iosxe-motd-short-delimiter | banners | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9600/software/release/17-15/configuration_guide/sys_mgmt/b_1715_sys_mgmt_9600_cg/administering_the_device.html) |
+| iosxe-management-readback-combined | telemetry | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1715/b_1715_programmability_cg/m_1715_prog_ietf_telemetry.html) |
+| iosxe-motd-caret-delimiter | banners | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9600/software/release/17-15/configuration_guide/sys_mgmt/b_1715_sys_mgmt_9600_cg/administering_the_device.html) |
 
 ## iosxe_sdwan
 

@@ -56,6 +56,26 @@ def test_ios_xe_host_mapping_coexists_with_management_resolvers():
     assert "ip name-server" in translate("iosxe", candidate)
 
 
+@pytest.mark.parametrize(
+    "command,enabled",
+    [("ip dns server", True), ("no ip dns server", False)],
+)
+def test_ios_xe_local_dns_server_and_resolver_are_separate_projections(command, enabled):
+    candidate = parse("iosxe", f"ip name-server 192.0.2.53\n{command}\n")
+    device = candidate["opennv-rosetta:device"]
+    assert device["dns"]["server-enabled"] is enabled
+    assert device["system"]["config"]["name-server"] == ["192.0.2.53"]
+    rendered = translate("iosxe", candidate)
+    assert rendered.count("ip name-server 192.0.2.53") == 1
+    assert rendered.count(command) == 1
+    assert project("iosxe", rendered) == device["dns"]
+
+
+def test_ios_xe_conflicting_local_dns_server_states_are_rejected():
+    with pytest.raises(ConfigError):
+        parse("iosxe", "ip dns server\nno ip dns server\n")
+
+
 def test_eos_resolver_and_proxy_are_separate_projections():
     text = "ip name-server vrf default 192.0.2.101 priority 1\nno ip domain proxy\n"
     candidate = parse("eos", text)

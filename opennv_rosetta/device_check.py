@@ -614,7 +614,9 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
     if "eem-applet" in device:
         if profile == "iosxe_sdwan":
             issues.add("managed-eem-manual-activation-and-notification-review-required")
-        else:
+        elif any(row.get("manual") for row in device["eem-applet"]):
+            issues.add("eem-manual-activation-and-notification-review-required")
+        if any("pattern" in row for row in device["eem-applet"]):
             issues.add("eem-syslog-matching-and-feedback-review-required")
     if "config-archive" in device:
         issues.add("configuration-history-storage-and-access-review-required")
@@ -995,6 +997,21 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         issues.add("clock-hardware-profile-and-lock-review-required")
     if telemetry := device.get("telemetry"):
         issues.add("telemetry-transport-authentication-and-access-review-required")
+        if profile == "iosxe":
+            agent = telemetry.get("gnmi", {})
+            if agent.get("server-enabled"):
+                issues.add("iosxe-gnxi-cleartext-listener")
+            if agent.get("secure-server-enabled"):
+                if "secure-trustpoint" not in agent:
+                    issues.add("iosxe-gnxi-trustpoint-unspecified")
+                if not agent.get("secure-client-auth"):
+                    issues.add("iosxe-gnxi-client-authentication-not-explicit")
+                if agent.get("server-enabled") and agent.get("secure-port", 9339) == agent.get(
+                    "port", 50052
+                ):
+                    issues.add("iosxe-gnxi-listener-port-conflict")
+            if any(row.get("on-change") for row in telemetry.get("subscription", [])):
+                issues.add("iosxe-telemetry-on-change-path-review-required")
         if profile == "eos" and telemetry.get("eos-gnmi", {}).get("enabled"):
             issues.add("eos-gnmi-api-no-shutdown-release-review-required")
         if profile == "eos" and telemetry.get("eos-gnmi", {}).get("provider-eos-native"):

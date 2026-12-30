@@ -306,7 +306,31 @@ def check_references(
         addresses = source.get("config", {}).get("address", []) if source else []
         has_ipv4 = any("/" in address and "." in address for address in addresses)
         ref("xr-te-unnumbered-source", index, has_ipv4)
-    for index, sub in enumerate(device.get("telemetry", {}).get("mdt-subscription", []), 1):
+    telemetry = device.get("telemetry", {})
+    if telemetry.get("profile") == "iosxe":
+        trust = device.get("trust-profiles", {})
+        points = {
+            row["name"] for row in trust.get("trustpoint", []) if trust.get("profile") == "iosxe"
+        }
+        if point := telemetry.get("gnmi", {}).get("secure-trustpoint"):
+            ref("iosxe-gnxi-trustpoint", 1, point in points)
+        profiles = telemetry.get("grpc-profile", [])
+        profile_names = {row["name"] for row in profiles}
+        for index, entry in enumerate(profiles, 1):
+            for field in ("ca-trustpoint", "id-trustpoint"):
+                if field in entry:
+                    ref("iosxe-grpc-" + field, index, entry[field] in points)
+        receivers = telemetry.get("protocol-receiver", [])
+        names = {row["name"] for row in receivers}
+        for index, entry in enumerate(receivers, 1):
+            if "grpc-profile" in entry:
+                ref("iosxe-telemetry-grpc-profile", index, entry["grpc-profile"] in profile_names)
+        for index, sub in enumerate(telemetry.get("subscription", []), 1):
+            if "receiver-name" in sub:
+                ref("iosxe-telemetry-receiver", index, sub["receiver-name"] in names)
+            if vrf := sub.get("source-vrf"):
+                ref("iosxe-telemetry-source-vrf", index, vrf in vrfs or vrf == "default")
+    for index, sub in enumerate(telemetry.get("mdt-subscription", []), 1):
         if "source-interface" in sub:
             ref(
                 "telemetry-source-interface",

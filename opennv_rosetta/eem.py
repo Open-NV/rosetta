@@ -46,12 +46,12 @@ def cli(profile, applets, statement):
         if profile == "nxos"
         else r'event syslog pattern "([^"]+)"(?: occurs ([1-9][0-9]?))?'
     )
-    if profile == "iosxe_sdwan" and tail[0] == "event none":
-        if "manual" in row:
+    if profile in {"iosxe", "iosxe_sdwan"} and tail[0] == "event none":
+        if "manual" in row or "pattern" in row:
             raise ConfigError("Repeated manual event")
         row["manual"] = True
     elif m := re.fullmatch(trigger, tail[0]):
-        if "pattern" in row:
+        if "pattern" in row or "manual" in row:
             raise ConfigError("Duplicate EEM syslog detector")
         pattern, count = m.groups()[::-1] if profile == "nxos" else m.groups()
         row["pattern"] = pattern
@@ -77,9 +77,15 @@ def validate(applets):
     for row in applets:
         if not isinstance(row, dict):
             raise ConfigError("Invalid EEM applet")
-        managed = row.get("profile") == "iosxe_sdwan"
-        required = {"profile", "name", "manual" if managed else "pattern", "eem-notification"}
-        if not required <= row.keys() <= required | (set() if managed else {"occurs"}):
+        manual_capable = row.get("profile") in ("iosxe", "iosxe_sdwan")
+        manual = row.get("manual") is True
+        required = {"profile", "name", "eem-notification"}
+        if manual:
+            required.add("manual")
+        else:
+            required.add("pattern")
+        optional = set() if manual else {"occurs"}
+        if not required <= row.keys() <= required | optional:
             raise ConfigError("Invalid EEM applet")
         profile = row["profile"]
         if not isinstance(profile, str) or profile not in PROFILES or source not in (None, profile):
@@ -89,9 +95,10 @@ def validate(applets):
             not isinstance(row["name"], str)
             or not _NAME.fullmatch(row["name"])
             or row["name"] in names
-            or (managed and row["manual"] is not True)
+            or (profile == "iosxe_sdwan" and not manual)
+            or (manual and not manual_capable)
             or (
-                not managed
+                not manual
                 and (not isinstance(row["pattern"], str) or not _PATTERN.fullmatch(row["pattern"]))
             )
         ):
@@ -100,7 +107,7 @@ def validate(applets):
         count = row.get("occurs", 1)
         if type(count) is not int or not 1 <= count <= (65000 if profile == "nxos" else 32):
             raise ConfigError("Unsupported EEM detector count")
-        if not managed:
+        if not manual:
             patterns.add(row["pattern"])
         actions = row["eem-notification"]
         if not isinstance(actions, list) or not actions:
@@ -114,7 +121,7 @@ def validate(applets):
             }:
                 raise ConfigError("Invalid EEM action")
             if "priority" in action and (
-                managed
+                (profile == "iosxe_sdwan" and manual)
                 or not isinstance(action["priority"], str)
                 or action["priority"] not in _PRIORITIES
             ):

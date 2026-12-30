@@ -28,6 +28,9 @@ The [IOS](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/eem/configuration/15
 |---|---|---|
 | IOS and autonomous IOS XE | `event syslog pattern "LINK-3-UPDOWN" occurs 2` | 1 to 32 |
 | NX-OS | `event syslog occurs 2 pattern "LINK-3-UPDOWN"` | 1 to 65000 |
+| Autonomous IOS XE | `event none` | Manual invocation only |
+
+An autonomous IOS XE applet with `event none` can include multiple ordered syslog actions with explicit priorities. It cannot also specify a pattern or occurrence count. Rosetta only translates the registration. It never invokes the applet. The separate managed IOS XE model retains its restrictions on priorities.
 
 Rosetta retains notification order and label spelling and checks for duplicate labels and direct matches between message text and any modeled detector. The [tests](../tests/opennv/test_eem_notifications.py) exclude scripts, command actions, variables and arbitrary expressions. Prefixes added by a device or another logging service can affect matches. Verify actual event selection, delivery rate, ordering and feedback risks on an isolated system.
 

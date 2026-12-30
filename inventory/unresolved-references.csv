@@ -233,6 +233,9 @@ iosxe,research,iosxe-ethernet-wan-evc-qos,ethernet-service-evc,1
 iosxe,research,iosxe-evpn-distributed-anycast-gateway,interface-vrf,1
 iosxe,research,iosxe-evpn-mpls,evpn-peer,1
 iosxe,research,iosxe-explicit-deny-sequence,route-map-prefix-list,1
+iosxe,research,iosxe-gnmi-disable-plain,iosxe-gnxi-trustpoint,1
+iosxe,research,iosxe-gnmi-secure-client,iosxe-gnxi-trustpoint,1
+iosxe,research,iosxe-gnmi-secure-without-auth,iosxe-gnxi-trustpoint,1
 iosxe,research,iosxe-gre-tunnel,gre-source-interface,1
 iosxe,research,iosxe-host-app-management,iosxe-hosting-iox-service,1
 iosxe,research,iosxe-igmp-snooping-address,snooping-vlan,1
@@ -287,6 +290,13 @@ iosxe,research,iosxe-span-two-ingress-sources,mirror-source-interface,1
 iosxe,research,iosxe-sr-te-ospf,ios-te-sr-activation,1
 iosxe,research,iosxe-sr-te-ospf,ios-te-unnumbered-source,1
 iosxe,research,iosxe-te-rsvp-tunnel-dynamic,ios-te-unnumbered-source,1
+iosxe,research,iosxe-telemetry-mixed-receivers,iosxe-telemetry-grpc-profile,1
+iosxe,research,iosxe-telemetry-named-host,iosxe-telemetry-grpc-profile,1
+iosxe,research,iosxe-telemetry-on-change-reference,iosxe-telemetry-receiver,1
+iosxe,research,iosxe-telemetry-source-vrf,iosxe-telemetry-source-vrf,1
+iosxe,research,iosxe-telemetry-tls-mutual,iosxe-grpc-ca-trustpoint,1
+iosxe,research,iosxe-telemetry-tls-mutual,iosxe-grpc-id-trustpoint,1
+iosxe,research,iosxe-telemetry-tls-server,iosxe-grpc-ca-trustpoint,1
 iosxe,research,iosxe-v4-local-preference,route-map-prefix-list,1
 iosxe,research,iosxe-v6-add-community,route-map-prefix-list,1
 iosxe,research,iosxe-vrf-interface,interface-vrf,1

@@ -128,6 +128,7 @@ Review [tracked static routes on IOS and IOS XE](tracked-static-routes.md), [man
 - [EOS named session tests](../lab/eos/transactions/README.md) show when a stale commit can remove a later edit to another port. Review the [offline session marker](change-marker.md) separately.
 - [Configuration history, notifications and file services](configuration-services.md) covers local Cisco archives, syslog applets, SCP settings and selected TFTP controls.
 - [NETCONF and management APIs](netconf.md) distinguish service configuration, transport bindings and accounting policies.
+- [Standalone IOS XE management checks](iosxe-management.md) show which settings the virtual router kept, which commands it rejected and why packet capture remains unconfirmed.
 - [Telemetry and gNMI](telemetry.md) covers subscription and service settings across autonomous IOS XE, IOS XR, NX-OS and EOS. See the [Arista change and rollback test](telemetry.md#what-the-switch-reported) for live client results.
 - [IPv6 first-hop security](ipv6-first-hop-security.md) covers Cisco RA Guard and EOS IPv6 address locking on Ethernet ports.
 - [Managed Ethernet L2VPN](sdwan-coverage.md#ethernet-l2vpn) covers point-to-point and multipoint services, tagged bridge membership and packet handling.

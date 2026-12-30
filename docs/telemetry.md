@@ -4,7 +4,46 @@ The `telemetry` projection covers a deliberately bounded set of persistent telem
 
 ## IOS XE
 
-IOS XE 17.15 model-driven telemetry uses a numeric subscription ID, YANG Push stream, XPath filter, source address, periodic interval in centiseconds, kvGPB or TDL encoding, and one gRPC-TCP receiver. The [IOS XE command reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/command/1718/b_1718_programmability_cr/m_17_18_prog_cr.html) gives a range of 100 through 4,294,967,295. The [telemetry guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/prog/mdt/model-driven-telemetry.html) defines the units. For example, `update-policy periodic 10000` requests a 100-second period. The `gnxi server` command is kept as a separate gNMI server-enable setting. Confirm the image and platform support, valid YANG paths, receiver reachability, and transport security before using a configuration operationally. [Cisco IOS XE 17.15 Model-Driven Telemetry](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1715/b_1715_programmability_cg/model-driven-telemetry.html), [Cisco IOS XE 17.15 Programmability Command Reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/command/1715/b_1715_programmability_cr.pdf#page=47)
+The [Catalyst 8000V trial](iosxe-management.md) retained the periodic subscription but rejected the three gNxI commands tested. The secure and named receiver examples below come from Cisco documentation.
+
+### Dial-in access
+
+Rosetta keeps the gNxI process, plaintext listener and secure listener separate. For example, this [IOS XE configuration](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1717/b_1717_programmability_cg/m_1717_prog_gnmi.html) selects a trustpoint, requests client certificate checks and explicitly disables the plaintext listener.
+
+```text
+gnxi
+no gnxi server
+gnxi secure-trustpoint LAB-CA
+gnxi secure-server
+gnxi secure-client-auth
+gnxi secure-port 50001
+```
+
+The example needs a trustpoint and working certificates. The device checker reports an undeclared trustpoint. It also flags a plaintext listener, missing TLS settings and conflicting ports when both listeners are explicitly enabled. It uses the documented default ports 50052 and 9339 only to check for conflicts. Rosetta writes a port only when the input states it.
+
+### Configured subscriptions
+
+A [YANG Push subscription](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1715/b_1715_programmability_cg/m_1715_prog_ietf_telemetry.html) selects an XPath and either a periodic interval or change notifications. Periods are in centiseconds, so `periodic 5000` means every 50 seconds. The [command reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/command/1718/b_1718_programmability_cr/m_17_18_prog_cr.html) gives the range 100 through 4,294,967,295. The source VRF and IPv4 address are independent optional settings. Confirm that the device supports the chosen path, encoding and update policy.
+
+```text
+telemetry protocol grpc profile LAB-RX
+ ca-trustpoint LAB-CA
+ id-trustpoint LAB-ID
+telemetry receiver protocol DATA
+ host name collector.example.invalid 57500
+ protocol grpc-tls profile LAB-RX
+telemetry ietf subscription 142
+ encoding encode-kvgpb
+ filter xpath /iosxe-oper:ios-oper-db/hwidb-table
+ receiver-type protocol
+ stream yang-push
+ update-policy on-change
+ receiver name DATA
+```
+
+The example uses a reserved domain and two trustpoint references. The receiver points to a profile, which in turn names the server CA and optional client identity. Rosetta checks those links separately, including across fragments combined into a complete candidate. It also accepts a named IPv4 endpoint or a single inline IPv4 gRPC-TCP destination. A missing collector or source VRF is flagged by the reference checker. Some releases show different transport spellings for inline TLS. The TLS examples here use named receivers.
+
+See [the configuration examples](../fixtures/research/iosxe.json) and [failure cases](../tests/opennv/test_iosxe_telemetry.py). Successful translation leaves certificate enrollment, routing, network access and delivery to a collector unverified.
 
 ## IOS XR
 

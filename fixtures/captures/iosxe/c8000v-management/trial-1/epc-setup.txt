@@ -1,0 +1,3 @@
+monitor capture LAB-CAP interface GigabitEthernet 1 both
+monitor capture LAB-CAP match ipv4 host 192.0.2.10 host 198.51.100.10
+monitor capture LAB-CAP buffer circular size 10

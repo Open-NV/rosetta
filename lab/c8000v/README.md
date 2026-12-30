@@ -813,3 +813,9 @@ Reserve the single lab slot and use a new private cache for each launch. Run `ba
 - `bash lab/c8000v/run.sh audit` runs the [follow-up](audit.cfg) with controls for RADIUS, TACACS+, disabled accounting and detached SNMP views. It retains only admitted lines in sorted order, counts unclassified statements within the selected scopes and records diagnostic categories without their messages.
 
 A return code of 3 flags a readback or diagnostic difference. Inspect the sanitized observations before assigning a cause. The guest has no connected collector or SNMP client. Never apply these examples to a live access path.
+
+## Management and capture parameters
+
+Use the [saved observations](../../docs/iosxe-management.md) for routine tests. To repeat the live experiment, build the runner with `bash lab/c8000v/run.sh build` and run `bash lab/c8000v/run.sh management` in a fresh cache after all other lab guests have stopped. It uses one isolated snapshot with two disconnected Ethernet ports. The [fixed commands](management.psv) are checksum-verified before boot. The serial reader checks a baseline and two complete running configurations. The [offline reader](management_report.py) reconstructs only exact matches.
+
+The [management script](run-c8000v-management.exp) supplies fresh random material for the synthetic user, checks its privilege without storing any credentials and recognizes only the exact synthetic banner. No login, applet execution, file transfer or external connection is part of this test. It checks temporary capture parameters twice before issuing the removal command. There is no capture start or payload display. The guest and its temporary configuration disappear on teardown.

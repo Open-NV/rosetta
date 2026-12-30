@@ -6389,6 +6389,26 @@
     "syntax_sha256": "c20ae2927a67383bd9bd3c5d63b89df5b62e2595854b0be9d60571bc8148b1db",
     "typed": null
   },
+  "iosxe-dns-disabled-with-host": {
+    "native_sha256": "f7299ae43a977379967eda9570b0f54677816647ba929d9eaac9650e7d2c2308",
+    "statements": 2,
+    "syntax_sha256": "2b06e97de3bc3d86cfceeddde444c5a6cc3b75789a4d81a51b05817a6198c4cb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dns": {
+          "dns-host-map": [
+            {
+              "address": "198.51.100.9",
+              "name": "build.example.invalid",
+              "sequence": 1
+            }
+          ],
+          "profile": "iosxe",
+          "server-enabled": false
+        }
+      }
+    }
+  },
   "iosxe-dns-forwarding": {
     "native_sha256": "70c168f5c04efa37911b573fd2c9d44fb5c7086b72ddac559654159209b15a39",
     "statements": 3,
@@ -6405,6 +6425,33 @@
           ],
           "lookup": true,
           "profile": "iosxe"
+        },
+        "system": {
+          "config": {
+            "name-server": [
+              "192.0.2.53"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-dns-server-cache": {
+    "native_sha256": "b08be42fc06a6189813add0eaf6fcfb8838481eede57925aad8b76bfb0a4df74",
+    "statements": 3,
+    "syntax_sha256": "d95ddf49dcb28c285eae33d8e640cef8318d191cb48f1bea71d3d80c6221ebb4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dns": {
+          "dns-host-map": [
+            {
+              "address": "192.0.2.80",
+              "name": "app.lab.example.invalid",
+              "sequence": 1
+            }
+          ],
+          "profile": "iosxe",
+          "server-enabled": true
         },
         "system": {
           "config": {
@@ -7194,6 +7241,90 @@
             ]
           }
         }
+      }
+    }
+  },
+  "iosxe-eem-manual-and-syslog": {
+    "native_sha256": "64c619242d9349f73dda15993e20c0b3830e0aeda4e923562d3010b45fec1c4f",
+    "statements": 6,
+    "syntax_sha256": "7be9ad3db67370fdd0218df9335c7255e5f4f5ecff43ac72a7add2241e5ff9ec",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eem-applet": [
+          {
+            "eem-notification": [
+              {
+                "label": "1.0",
+                "message": "Review routed uplinks"
+              }
+            ],
+            "manual": true,
+            "name": "MANUAL",
+            "profile": "iosxe"
+          },
+          {
+            "eem-notification": [
+              {
+                "label": "1.0",
+                "message": "Check optical power"
+              }
+            ],
+            "name": "AUTO",
+            "occurs": 3,
+            "pattern": "LAB-UPLINK-DOWN",
+            "profile": "iosxe"
+          }
+        ]
+      }
+    }
+  },
+  "iosxe-eem-manual-notice": {
+    "native_sha256": "77eab9fb8cad8ae2e20c305a49f28d2798f712e253f296144c8f6b8119025cb1",
+    "statements": 3,
+    "syntax_sha256": "39f57710d5775f7ba87a35b9c829981642cff341e96c4eb9c05c23d7db4b9b0d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eem-applet": [
+          {
+            "eem-notification": [
+              {
+                "label": "1.0",
+                "message": "ROSETTA lab notice"
+              }
+            ],
+            "manual": true,
+            "name": "LAB-NOTICE",
+            "profile": "iosxe"
+          }
+        ]
+      }
+    }
+  },
+  "iosxe-eem-manual-priority": {
+    "native_sha256": "5db1e6f689190ffcb4ec2ec028763ec8b540f938b3c884c791f7f57f66ea0ad2",
+    "statements": 4,
+    "syntax_sha256": "5d050c806c80b844005886f8674bab429a5f6ba814a2caf2a6e5f372e40c6671",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eem-applet": [
+          {
+            "eem-notification": [
+              {
+                "label": "1.0",
+                "message": "Maintenance window",
+                "priority": "notifications"
+              },
+              {
+                "label": "2.0",
+                "message": "Check the Ethernet handoff",
+                "priority": "warnings"
+              }
+            ],
+            "manual": true,
+            "name": "MAINTENANCE",
+            "profile": "iosxe"
+          }
+        ]
       }
     }
   },
@@ -9884,6 +10015,58 @@
       }
     }
   },
+  "iosxe-gnmi-disable-plain": {
+    "native_sha256": "b3864e6c1a712151392b5eb104eb6c6ea0faf76264c5ec31da3780a26213fbe0",
+    "statements": 6,
+    "syntax_sha256": "0395fc41218071f02f0afa3a10e8ae5f00c776b2c52d00f21c291103a0cc1dcb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "telemetry": {
+          "gnmi": {
+            "process-enabled": true,
+            "secure-client-auth": true,
+            "secure-port": 50001,
+            "secure-server-enabled": true,
+            "secure-trustpoint": "LAB-CA",
+            "server-enabled": false
+          },
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-gnmi-disable-secure": {
+    "native_sha256": "2f91893dd556ac2df9d3a1173d9ac04e77103c25f0c23c6bf7307bde4aaf5eae",
+    "statements": 1,
+    "syntax_sha256": "9533d1ee0504319461f810392e5e6db4dfb69b35e05a8aa5c4cb2e9122e79714",
+    "typed": {
+      "opennv-rosetta:device": {
+        "telemetry": {
+          "gnmi": {
+            "secure-server-enabled": false
+          },
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-gnmi-isolated-port": {
+    "native_sha256": "8f0a5ad9d122461c8cd267b42ecf17a47f2645ebe3eb3543c825a35c1200fa8e",
+    "statements": 3,
+    "syntax_sha256": "c2bfb4e9cbbb3d4a576b620e7c73cbfacd5539fb8ff9f3c4b945efb20555b7a0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "telemetry": {
+          "gnmi": {
+            "port": 50000,
+            "process-enabled": true,
+            "server-enabled": true
+          },
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
   "iosxe-gnmi-openconfig": {
     "native_sha256": "c0bc3607eb8357e7ee8efb101ec2c5320802e118790449c7a5595f7a60be66d1",
     "statements": 1,
@@ -9895,6 +10078,87 @@
             "server-enabled": true
           },
           "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-gnmi-process-only": {
+    "native_sha256": "754b2696e54aa1f90f61d829ed9bc54c1f52028bd8a24690d9f2f329eaf38d5d",
+    "statements": 1,
+    "syntax_sha256": "0eee2fcd1db0e483cabeb81e00a7b2ba33ddc489f9572cbfac502dcd00154502",
+    "typed": {
+      "opennv-rosetta:device": {
+        "telemetry": {
+          "gnmi": {
+            "process-enabled": true
+          },
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-gnmi-secure-client": {
+    "native_sha256": "84b5c59f0c8761272ed98b7fb3a38c37dcadfb76d5614624e01703d838cb9148",
+    "statements": 5,
+    "syntax_sha256": "611b54b62f30110aa41825de07040b1758dc01839c16d81df00ef52aaea9aab9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "telemetry": {
+          "gnmi": {
+            "process-enabled": true,
+            "secure-client-auth": true,
+            "secure-port": 50001,
+            "secure-server-enabled": true,
+            "secure-trustpoint": "LAB-CA"
+          },
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-gnmi-secure-without-auth": {
+    "native_sha256": "564ecf9ee0cb21549844349aa9ac6781f6edd5acabd580a6f03f5655db31d628",
+    "statements": 3,
+    "syntax_sha256": "01d03d56f45949e499f60f79cb73fd64f8a448c736fec5f30f9a029e63e05332",
+    "typed": {
+      "opennv-rosetta:device": {
+        "telemetry": {
+          "gnmi": {
+            "process-enabled": true,
+            "secure-server-enabled": true,
+            "secure-trustpoint": "LAB-CA"
+          },
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-gnmi-two-listeners": {
+    "native_sha256": "0421a348cf533e602cbda248407c7387045bee9ee7b518e03f9b217729591025",
+    "statements": 9,
+    "syntax_sha256": "9f0e35d16fff586a77b5a9d15968055b3d2462e506d489118f8981614ff05024",
+    "typed": {
+      "opennv-rosetta:device": {
+        "telemetry": {
+          "gnmi": {
+            "port": 50000,
+            "process-enabled": true,
+            "secure-client-auth": true,
+            "secure-port": 50001,
+            "secure-server-enabled": true,
+            "secure-trustpoint": "LAB-CA",
+            "server-enabled": true
+          },
+          "profile": "iosxe"
+        },
+        "trust-profiles": {
+          "profile": "iosxe",
+          "trustpoint": [
+            {
+              "enrollment": "terminal",
+              "name": "LAB-CA"
+            }
+          ]
         }
       }
     }
@@ -12851,6 +13115,91 @@
       }
     }
   },
+  "iosxe-management-readback-combined": {
+    "native_sha256": "5d2064c5f8441396194305f5b0fd583b768b316208a8c76c773b5638cdbe06fa",
+    "statements": 18,
+    "syntax_sha256": "9c1fc81464975d1684d05bda392d007351c6d955c8646ad1182bd64fe922c01c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dns": {
+          "dns-host-map": [
+            {
+              "address": "192.0.2.80",
+              "name": "app.lab.example.invalid",
+              "sequence": 1
+            }
+          ],
+          "profile": "iosxe",
+          "server-enabled": true
+        },
+        "eem-applet": [
+          {
+            "eem-notification": [
+              {
+                "label": "1.0",
+                "message": "ROSETTA lab notice"
+              }
+            ],
+            "manual": true,
+            "name": "LAB-NOTICE",
+            "profile": "iosxe"
+          }
+        ],
+        "file-services": {
+          "profile": "iosxe",
+          "scp-server-enabled": true
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/32"
+                ],
+                "name": "Loopback110"
+              },
+              "name": "Loopback110"
+            }
+          ]
+        },
+        "local-access": {
+          "account-privilege": [
+            {
+              "name": "LAB-OP",
+              "privilege": 5
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "system": {
+          "config": {
+            "motd-banner": "ROSETTA LAB ACCESS",
+            "name-server": [
+              "192.0.2.53"
+            ]
+          }
+        },
+        "telemetry": {
+          "profile": "iosxe",
+          "subscription": [
+            {
+              "encoding": "encode-kvgpb",
+              "filter": "/interfaces/interface",
+              "id": 101,
+              "period-centiseconds": 10000,
+              "receiver": {
+                "address": "192.0.2.70",
+                "port": 57500,
+                "protocol": "grpc-tcp"
+              },
+              "source-address": "192.0.2.1",
+              "stream": "yang-push"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-manual-vfi-bridge-efp": {
     "native_sha256": "9972e4b1d463bfffff441c2c6fc4aedbd68859fd213fa634f5322788dda6f2a5",
     "statements": 9,
@@ -12954,6 +13303,34 @@
               "name": "GigabitEthernet0/0"
             }
           ]
+        }
+      }
+    }
+  },
+  "iosxe-motd-caret-delimiter": {
+    "native_sha256": "235ccb1aad2f12964ab119c195d65bc535d55ae7cdb459bf9613fb339ae97782",
+    "statements": 1,
+    "syntax_sha256": "05c42bed1ab9789ee85fe099be5dec0dd646a1c8f02c2c680dec70f396b7e15d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "motd-banner": "ROSETTA LAB ACCESS"
+          }
+        }
+      }
+    }
+  },
+  "iosxe-motd-short-delimiter": {
+    "native_sha256": "3e0df78560b1c1f1ac8ce3ae81655819313dbdd05b61c66e6a693edf46a319be",
+    "statements": 1,
+    "syntax_sha256": "c61f124a6ce51b368221255d23aadd06f2a45d664d40ac6abef93034b47899b4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "motd-banner": "ROSETTA LAB ACCESS"
+          }
         }
       }
     }
@@ -18261,6 +18638,19 @@
       }
     }
   },
+  "iosxe-scp-explicit-disable": {
+    "native_sha256": "9af5a9a7b681bb9bda614795b671de9cbd4076b1b6c2e15b612c047358c922f4",
+    "statements": 1,
+    "syntax_sha256": "e0295068bb979d94bc9538449f715bf49daec97c060432ea02cc117a4d6f7f76",
+    "typed": {
+      "opennv-rosetta:device": {
+        "file-services": {
+          "profile": "iosxe",
+          "scp-server-enabled": false
+        }
+      }
+    }
+  },
   "iosxe-session-binding-ipv4": {
     "native_sha256": "efb41442e04ab5387f619acb51aab29112e1495522af2af52c90346e8b6823ba",
     "statements": 9,
@@ -21065,6 +21455,219 @@
       }
     }
   },
+  "iosxe-telemetry-direct-on-change": {
+    "native_sha256": "2a4f7a5bb56a14491e4dff96412a6c3b8909f9448ddb56072536756d1e70b9ea",
+    "statements": 6,
+    "syntax_sha256": "88c6cb3964fcc97df905b023700c627b0316dcf7e59d8bc1f67b5a75698f9b0c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "telemetry": {
+          "profile": "iosxe",
+          "subscription": [
+            {
+              "encoding": "encode-kvgpb",
+              "filter": "/iosxe-oper:ios-oper-db/hwidb-table",
+              "id": 142,
+              "on-change": true,
+              "receiver": {
+                "address": "198.51.100.80",
+                "port": 57500,
+                "protocol": "grpc-tcp"
+              },
+              "stream": "yang-push"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-telemetry-mixed-receivers": {
+    "native_sha256": "7158fa52be001421c16d77c6f3ff5fd693cf7a6ce44134ee131b8d73bcca2961",
+    "statements": 27,
+    "syntax_sha256": "1194a3a72f2c655f73de31282b4ec095797f8e1147f027ca780f988ab2340fce",
+    "typed": {
+      "opennv-rosetta:device": {
+        "telemetry": {
+          "profile": "iosxe",
+          "protocol-receiver": [
+            {
+              "grpc-profile": "LAB-RX",
+              "hostname": "collector.example.invalid",
+              "name": "DATA",
+              "port": 57500,
+              "protocol": "grpc-tls"
+            },
+            {
+              "address": "192.0.2.70",
+              "name": "COUNTERS",
+              "port": 57500,
+              "protocol": "grpc-tcp"
+            }
+          ],
+          "subscription": [
+            {
+              "encoding": "encode-kvgpb",
+              "filter": "/iosxe-oper:ios-oper-db/hwidb-table",
+              "id": 142,
+              "on-change": true,
+              "receiver-name": "DATA",
+              "receiver-type": "protocol",
+              "stream": "yang-push"
+            },
+            {
+              "encoding": "encode-kvgpb",
+              "filter": "/memory-ios-xe-oper:memory-statistics/memory-statistic",
+              "id": 143,
+              "period-centiseconds": 5000,
+              "receiver-name": "COUNTERS",
+              "receiver-type": "protocol",
+              "stream": "yang-push"
+            },
+            {
+              "encoding": "encode-kvgpb",
+              "filter": "/interfaces/interface",
+              "id": 101,
+              "period-centiseconds": 10000,
+              "receiver": {
+                "address": "192.0.2.70",
+                "port": 57500,
+                "protocol": "grpc-tcp"
+              },
+              "source-address": "192.0.2.1",
+              "stream": "yang-push"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-telemetry-named-host": {
+    "native_sha256": "0d27f3aaa3ea949ce4b19e18090248125b9b07c00b4cb9c5503abb6115213e98",
+    "statements": 3,
+    "syntax_sha256": "ad3f9107dc383e30c1b63a83fd4f2005130337f8074c92d5c6fad49cef0fa763",
+    "typed": {
+      "opennv-rosetta:device": {
+        "telemetry": {
+          "profile": "iosxe",
+          "protocol-receiver": [
+            {
+              "grpc-profile": "LAB-RX",
+              "hostname": "collector.example.invalid",
+              "name": "DATA",
+              "port": 57500,
+              "protocol": "grpc-tls"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-telemetry-named-periodic": {
+    "native_sha256": "8173b94810c2db6f2a18a17634a3d04915203d46e763707ae4444e4c22807680",
+    "statements": 10,
+    "syntax_sha256": "84ce780d45e810f300c8a9dd192f51cfb9477951c3ceba5c5fc9a7c0641fa4a3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "telemetry": {
+          "profile": "iosxe",
+          "protocol-receiver": [
+            {
+              "address": "192.0.2.70",
+              "name": "COUNTERS",
+              "port": 57500,
+              "protocol": "grpc-tcp"
+            }
+          ],
+          "subscription": [
+            {
+              "encoding": "encode-kvgpb",
+              "filter": "/memory-ios-xe-oper:memory-statistics/memory-statistic",
+              "id": 143,
+              "period-centiseconds": 5000,
+              "receiver-name": "COUNTERS",
+              "receiver-type": "protocol",
+              "stream": "yang-push"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-telemetry-named-verified-references": {
+    "native_sha256": "942d28f19dd4720c2f11c0766047133d240654ca03352ec6090c79077eca0700",
+    "statements": 17,
+    "syntax_sha256": "cf3a38d3d04a1ef02af89cf659cedca2507694fdfc27b4ca28f5ed522003c5aa",
+    "typed": {
+      "opennv-rosetta:device": {
+        "telemetry": {
+          "grpc-profile": [
+            {
+              "ca-trustpoint": "LAB-CA",
+              "id-trustpoint": "LAB-ID",
+              "name": "LAB-RX"
+            }
+          ],
+          "profile": "iosxe",
+          "protocol-receiver": [
+            {
+              "grpc-profile": "LAB-RX",
+              "hostname": "collector.example.invalid",
+              "name": "DATA",
+              "port": 57500,
+              "protocol": "grpc-tls"
+            }
+          ],
+          "subscription": [
+            {
+              "encoding": "encode-kvgpb",
+              "filter": "/iosxe-oper:ios-oper-db/hwidb-table",
+              "id": 142,
+              "on-change": true,
+              "receiver-name": "DATA",
+              "receiver-type": "protocol",
+              "stream": "yang-push"
+            }
+          ]
+        },
+        "trust-profiles": {
+          "profile": "iosxe",
+          "trustpoint": [
+            {
+              "enrollment": "terminal",
+              "name": "LAB-CA"
+            },
+            {
+              "enrollment": "terminal",
+              "name": "LAB-ID"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-telemetry-on-change-reference": {
+    "native_sha256": "30ae5b5a9861854adbfcb029efacb6c09a144585010bbe8dad5440207f509764",
+    "statements": 7,
+    "syntax_sha256": "2e1afe49faafdba55aca8231bef0ba3adee80d7fc7250fcbbdafd3ea2887210b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "telemetry": {
+          "profile": "iosxe",
+          "subscription": [
+            {
+              "encoding": "encode-kvgpb",
+              "filter": "/iosxe-oper:ios-oper-db/hwidb-table",
+              "id": 142,
+              "on-change": true,
+              "receiver-name": "DATA",
+              "receiver-type": "protocol",
+              "stream": "yang-push"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-telemetry-periodic": {
     "native_sha256": "fc04a9dd8183dadd21f535efac94cb65b5be8ad6c7f435332dad9d2c021b0307",
     "statements": 7,
@@ -21088,6 +21691,91 @@
               "stream": "yang-push"
             }
           ]
+        }
+      }
+    }
+  },
+  "iosxe-telemetry-receiver-ip": {
+    "native_sha256": "f48a95c6680a0b1eedad8e2a2d974e9d78bade6824c9c1cca6812c3e9843f43e",
+    "statements": 3,
+    "syntax_sha256": "77bc663e7d893658bc6fe733ea2e6e1fc89f14c652086be26b020f85a767ac26",
+    "typed": {
+      "opennv-rosetta:device": {
+        "telemetry": {
+          "profile": "iosxe",
+          "protocol-receiver": [
+            {
+              "address": "192.0.2.70",
+              "name": "COUNTERS",
+              "port": 57500,
+              "protocol": "grpc-tcp"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-telemetry-source-vrf": {
+    "native_sha256": "55bef57e3f5becb2391876de3a5d5e4e3fee132921beb5645a0ae500360c0636",
+    "statements": 8,
+    "syntax_sha256": "0f1c04d581371854e7efa886508d0e652b5680fca190daf2ee6dd07bc64d01d4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "telemetry": {
+          "profile": "iosxe",
+          "subscription": [
+            {
+              "encoding": "encode-kvgpb",
+              "filter": "/interfaces/interface",
+              "id": 101,
+              "period-centiseconds": 10000,
+              "receiver": {
+                "address": "192.0.2.70",
+                "port": 57500,
+                "protocol": "grpc-tcp"
+              },
+              "source-address": "192.0.2.1",
+              "source-vrf": "Mgmt-intf",
+              "stream": "yang-push"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-telemetry-tls-mutual": {
+    "native_sha256": "4c9bc11d500bfc7d9966df2ff8f6bbd8a30f6fa22c12ae117a45231884f94f97",
+    "statements": 3,
+    "syntax_sha256": "93c811536e7d2a247536fe57980d4852cb9879fc2a9673de3a36a4442dd174fb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "telemetry": {
+          "grpc-profile": [
+            {
+              "ca-trustpoint": "LAB-CA",
+              "id-trustpoint": "LAB-ID",
+              "name": "LAB-RX"
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-telemetry-tls-server": {
+    "native_sha256": "2c6a5876a745e99778283545c363b8ce0b757650b08b112fca932968c00a376c",
+    "statements": 2,
+    "syntax_sha256": "e01adc8c4e3142e1a75b739af10446de6b1e84d27f0c295368889cd28b7d21cd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "telemetry": {
+          "grpc-profile": [
+            {
+              "ca-trustpoint": "LAB-CA",
+              "name": "LAB-RX"
+            }
+          ],
+          "profile": "iosxe"
         }
       }
     }

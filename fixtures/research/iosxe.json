@@ -4338,5 +4338,187 @@
     "native": "crypto ikev2 dpd 30 6 on-demand\ncrypto ikev2 profile LAB-GATEWAY\n match identity remote fqdn branch.lab.example\n dpd 20 5 periodic\ncrypto ikev2 profile LAB-SECOND\n match identity remote fqdn backup.lab.example\n dpd 60 10 on-demand\n",
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-ikev2-flex.html",
     "assumption": "Separate global dead peer detection from a periodic profile override. Confirm effective timers on both peers."
+  },
+  {
+    "id": "iosxe-gnmi-process-only",
+    "feature": "gnmi-and-openconfig",
+    "native": "gnxi\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1717/b_1717_programmability_cg/m_1717_prog_gnmi.html",
+    "assumption": "Starting the gNxI process does not state either listener's administrative status."
+  },
+  {
+    "id": "iosxe-gnmi-isolated-port",
+    "feature": "gnmi-and-openconfig",
+    "native": "gnxi\ngnxi server\ngnxi port 50000\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1717/b_1717_programmability_cg/m_1717_prog_gnmi.html",
+    "assumption": "The explicit plaintext listener and port are for an isolated guest only. No client operation follows from the declaration."
+  },
+  {
+    "id": "iosxe-gnmi-secure-without-auth",
+    "feature": "gnmi-and-openconfig",
+    "native": "gnxi\ngnxi secure-trustpoint LAB-CA\ngnxi secure-server\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1717/b_1717_programmability_cg/m_1717_prog_gnmi.html",
+    "assumption": "Trustpoint and client certificate authorization require separate review. Port and client-authentication settings are omitted."
+  },
+  {
+    "id": "iosxe-gnmi-secure-client",
+    "feature": "gnmi-and-openconfig",
+    "native": "gnxi\ngnxi secure-trustpoint LAB-CA\ngnxi secure-server\ngnxi secure-client-auth\ngnxi secure-port 50001\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1717/b_1717_programmability_cg/m_1717_prog_gnmi.html",
+    "assumption": "Named trustpoint and requested client certificate verification. The trustpoint definition and certificate chain are intentionally absent."
+  },
+  {
+    "id": "iosxe-gnmi-two-listeners",
+    "feature": "gnmi-and-openconfig",
+    "native": "crypto pki trustpoint LAB-CA\n enrollment terminal\ngnxi\ngnxi server\ngnxi port 50000\ngnxi secure-trustpoint LAB-CA\ngnxi secure-server\ngnxi secure-client-auth\ngnxi secure-port 50001\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1717/b_1717_programmability_cg/m_1717_prog_gnmi.html",
+    "assumption": "The two servers may coexist on different ports. The trustpoint is a declaration only. Keeping the plaintext listener during a transition requires explicit risk review."
+  },
+  {
+    "id": "iosxe-gnmi-disable-plain",
+    "feature": "gnmi-and-openconfig",
+    "native": "gnxi\nno gnxi server\ngnxi secure-trustpoint LAB-CA\ngnxi secure-server\ngnxi secure-client-auth\ngnxi secure-port 50001\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1717/b_1717_programmability_cg/m_1717_prog_gnmi.html",
+    "assumption": "Explicit shutdown of the plaintext listener is independent of the secure listener."
+  },
+  {
+    "id": "iosxe-gnmi-disable-secure",
+    "feature": "gnmi-and-openconfig",
+    "native": "no gnxi secure-server\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1717/b_1717_programmability_cg/m_1717_prog_gnmi.html",
+    "assumption": "Explicit administrative shutdown in a fragment. An omitted secure port does not mean the port is unassigned."
+  },
+  {
+    "id": "iosxe-telemetry-named-host",
+    "feature": "telemetry",
+    "native": "telemetry receiver protocol DATA\n host name collector.example.invalid 57500\n protocol grpc-tls profile LAB-RX\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1715/b_1715_programmability_cg/m_1715_prog_ietf_telemetry.html",
+    "assumption": "The receiver uses a DNS hostname. No resolution or TLS session has been tested. Its gRPC profile is external to this fragment."
+  },
+  {
+    "id": "iosxe-telemetry-tls-server",
+    "feature": "telemetry",
+    "native": "telemetry protocol grpc profile LAB-RX\n ca-trustpoint LAB-CA\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/command/1718/b_1718_programmability_cr/m_17_18_prog_cr.html",
+    "assumption": "Only the server CA is referenced. Omission of an identity trustpoint cannot establish mutual authentication."
+  },
+  {
+    "id": "iosxe-telemetry-tls-mutual",
+    "feature": "telemetry",
+    "native": "telemetry protocol grpc profile LAB-RX\n ca-trustpoint LAB-CA\n id-trustpoint LAB-ID\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/command/1718/b_1718_programmability_cr/m_17_18_prog_cr.html",
+    "assumption": "CA and client identity are separate references. Neither private key material nor enrolled certificates are included."
+  },
+  {
+    "id": "iosxe-telemetry-receiver-ip",
+    "feature": "telemetry",
+    "native": "telemetry receiver protocol COUNTERS\n host ip 192.0.2.70 57500\n protocol grpc-tcp\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1715/b_1715_programmability_cg/m_1715_prog_ietf_telemetry.html",
+    "assumption": "Plaintext IPv4 receiver declaration for an isolated test. No subscription is implied."
+  },
+  {
+    "id": "iosxe-telemetry-on-change-reference",
+    "feature": "telemetry",
+    "native": "telemetry ietf subscription 142\n encoding encode-kvgpb\n filter xpath /iosxe-oper:ios-oper-db/hwidb-table\n receiver-type protocol\n stream yang-push\n update-policy on-change\n receiver name DATA\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1715/b_1715_programmability_cg/m_1715_prog_ietf_telemetry.html",
+    "assumption": "A named collector may be defined in a separate fragment. Check support for change notifications at this XPath on the target release."
+  },
+  {
+    "id": "iosxe-telemetry-named-periodic",
+    "feature": "telemetry",
+    "native": "telemetry receiver protocol COUNTERS\n host ip 192.0.2.70 57500\n protocol grpc-tcp\ntelemetry ietf subscription 143\n encoding encode-kvgpb\n filter xpath /memory-ios-xe-oper:memory-statistics/memory-statistic\n receiver-type protocol\n stream yang-push\n update-policy periodic 5000\n receiver name COUNTERS\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1715/b_1715_programmability_cg/m_1715_prog_ietf_telemetry.html",
+    "assumption": "Requested sample period is 50 seconds. No source address was specified. Host IP and receiver name have separate owners."
+  },
+  {
+    "id": "iosxe-telemetry-named-verified-references",
+    "feature": "telemetry",
+    "native": "crypto pki trustpoint LAB-CA\n enrollment terminal\ncrypto pki trustpoint LAB-ID\n enrollment terminal\ntelemetry protocol grpc profile LAB-RX\n ca-trustpoint LAB-CA\n id-trustpoint LAB-ID\ntelemetry receiver protocol DATA\n host name collector.example.invalid 57500\n protocol grpc-tls profile LAB-RX\ntelemetry ietf subscription 142\n encoding encode-kvgpb\n filter xpath /iosxe-oper:ios-oper-db/hwidb-table\n receiver-type protocol\n stream yang-push\n update-policy on-change\n receiver name DATA\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1715/b_1715_programmability_cg/m_1715_prog_ietf_telemetry.html",
+    "assumption": "References resolve to local definitions only. A working PKI, supported path, DNS resolution and end-to-end delivery are unverified."
+  },
+  {
+    "id": "iosxe-telemetry-mixed-receivers",
+    "feature": "telemetry",
+    "native": "telemetry receiver protocol DATA\n host name collector.example.invalid 57500\n protocol grpc-tls profile LAB-RX\ntelemetry receiver protocol COUNTERS\n host ip 192.0.2.70 57500\n protocol grpc-tcp\ntelemetry ietf subscription 142\n encoding encode-kvgpb\n filter xpath /iosxe-oper:ios-oper-db/hwidb-table\n receiver-type protocol\n stream yang-push\n update-policy on-change\n receiver name DATA\ntelemetry ietf subscription 143\n encoding encode-kvgpb\n filter xpath /memory-ios-xe-oper:memory-statistics/memory-statistic\n receiver-type protocol\n stream yang-push\n update-policy periodic 5000\n receiver name COUNTERS\ntelemetry ietf subscription 101\n encoding encode-kvgpb\n filter xpath /interfaces/interface\n source-address 192.0.2.1\n stream yang-push\n update-policy periodic 10000\n receiver ip address 192.0.2.70 57500 protocol grpc-tcp\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1715/b_1715_programmability_cg/m_1715_prog_ietf_telemetry.html",
+    "assumption": "Two named collectors and an inline receiver belong to distinct subscriptions. Periodic and change-driven policies cannot be combined on one subscription."
+  },
+  {
+    "id": "iosxe-telemetry-source-vrf",
+    "feature": "telemetry",
+    "native": "telemetry ietf subscription 101\n encoding encode-kvgpb\n filter xpath /interfaces/interface\n source-vrf Mgmt-intf\n source-address 192.0.2.1\n stream yang-push\n update-policy periodic 10000\n receiver ip address 192.0.2.70 57500 protocol grpc-tcp\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1715/b_1715_programmability_cg/m_1715_prog_ietf_telemetry.html",
+    "assumption": "The guide interchanges example values for source VRF and address. Follow the field definitions and review routing to this synthetic endpoint. The VRF must exist."
+  },
+  {
+    "id": "iosxe-telemetry-direct-on-change",
+    "feature": "telemetry",
+    "native": "telemetry ietf subscription 142\n encoding encode-kvgpb\n filter xpath /iosxe-oper:ios-oper-db/hwidb-table\n stream yang-push\n update-policy on-change\n receiver ip address 198.51.100.80 57500 protocol grpc-tcp\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1715/b_1715_programmability_cg/m_1715_prog_ietf_telemetry.html",
+    "assumption": "Change-driven inline destination without an explicit source address. Receiver selection and change notification support are release dependent."
+  },
+  {
+    "id": "iosxe-dns-server-cache",
+    "feature": "dns-proxy-and-forwarding",
+    "native": "ip host app.lab.example.invalid 192.0.2.80\nip name-server 192.0.2.53\nip dns server\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_configuring_dns.html",
+    "assumption": "Static host information, an upstream resolver and explicit server state are independent. No query or forwarding path has been tested."
+  },
+  {
+    "id": "iosxe-dns-disabled-with-host",
+    "feature": "dns-proxy-and-forwarding",
+    "native": "no ip dns server\nip host build.example.invalid 198.51.100.9\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_configuring_dns.html",
+    "assumption": "A local static host entry remains defined while the server is explicitly disabled. Check reachability and resolver policy independently."
+  },
+  {
+    "id": "iosxe-eem-manual-notice",
+    "feature": "event-automation",
+    "native": "event manager applet LAB-NOTICE\n event none\n action 1.0 syslog msg \"ROSETTA lab notice\"\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/syst-mgmt/b-system-management/m_eem-policy-cli.html",
+    "assumption": "A manually invoked policy emits a synthetic notice. The configuration alone never invokes it."
+  },
+  {
+    "id": "iosxe-eem-manual-priority",
+    "feature": "event-automation",
+    "native": "event manager applet MAINTENANCE\n event none\n action 1.0 syslog priority notifications msg \"Maintenance window\"\n action 2.0 syslog priority warnings msg \"Check the Ethernet handoff\"\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/syst-mgmt/b-system-management/m_eem-policy-cli.html",
+    "assumption": "Two ordered syslog actions with different priorities and no automatic trigger. No device-side invocation."
+  },
+  {
+    "id": "iosxe-eem-manual-and-syslog",
+    "feature": "event-automation",
+    "native": "event manager applet MANUAL\n event none\n action 1.0 syslog msg \"Review routed uplinks\"\nevent manager applet AUTO\n event syslog pattern \"LAB-UPLINK-DOWN\" occurs 3\n action 1.0 syslog msg \"Check optical power\"\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/syst-mgmt/b-system-management/m_eem-policy-cli.html",
+    "assumption": "Independent manual and automatic triggers in different applets. Both produce only literal notifications. The manual action cannot match the other detector."
+  },
+  {
+    "id": "iosxe-scp-explicit-disable",
+    "feature": "file-services",
+    "native": "no ip scp server enable\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-usr-ssh-sec-copy-0.html",
+    "assumption": "Explicit service disable. SCP client access, permissions and the status of other file services remain separate."
+  },
+  {
+    "id": "iosxe-motd-short-delimiter",
+    "feature": "banners",
+    "native": "banner motd @ROSETTA LAB ACCESS@\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9600/software/release/17-15/configuration_guide/sys_mgmt/b_1715_sys_mgmt_9600_cg/administering_the_device.html",
+    "assumption": "Synthetic single-line banner with an at-sign delimiter. Compare the complete message with the readback even if the delimiter changes."
+  },
+  {
+    "id": "iosxe-management-readback-combined",
+    "feature": "telemetry",
+    "native": "banner motd ^CROSETTA LAB ACCESS^C\nusername LAB-OP privilege 5\nip scp server enable\nip host app.lab.example.invalid 192.0.2.80\nip name-server 192.0.2.53\nip dns server\nevent manager applet LAB-NOTICE\n event none\n action 1.0 syslog msg \"ROSETTA lab notice\"\ninterface Loopback110\n ip address 192.0.2.1 255.255.255.255\ntelemetry ietf subscription 101\n encoding encode-kvgpb\n filter xpath /interfaces/interface\n source-address 192.0.2.1\n stream yang-push\n update-policy periodic 10000\n receiver ip address 192.0.2.70 57500 protocol grpc-tcp\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1715/b_1715_programmability_cg/m_1715_prog_ietf_telemetry.html",
+    "assumption": "Combined selected management settings from fixtures/captures/iosxe/c8000v-management/trial-1/selected.cfg. The only local user is a redacted privilege record, never a deployable login. Both reads retained subscription 101. No delivery to the collector, authentication or file transfer was tested."
+  },
+  {
+    "id": "iosxe-motd-caret-delimiter",
+    "feature": "banners",
+    "native": "banner motd ^CROSETTA LAB ACCESS^C\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9600/software/release/17-15/configuration_guide/sys_mgmt/b_1715_sys_mgmt_9600_cg/administering_the_device.html",
+    "assumption": "Synthetic banner normalized from the XE command with an at-sign delimiter. Only the exact selected message is kept. No user session was opened."
   }
 ]

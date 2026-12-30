@@ -4005,3 +4005,29 @@ eos-extension-yum-description|EOS extensions
 eos-extension-yum-alternate|EOS extensions
 eos-extension-yum-label|EOS extensions
 eos-extension-two-named|EOS extensions
+iosxe-gnmi-process-only|gNMI and OpenConfig
+iosxe-gnmi-isolated-port|gNMI and OpenConfig
+iosxe-gnmi-secure-without-auth|gNMI and OpenConfig
+iosxe-gnmi-secure-client|gNMI and OpenConfig
+iosxe-gnmi-two-listeners|gNMI and OpenConfig
+iosxe-gnmi-disable-plain|gNMI and OpenConfig
+iosxe-gnmi-disable-secure|gNMI and OpenConfig
+iosxe-telemetry-named-host|Telemetry
+iosxe-telemetry-tls-server|Telemetry
+iosxe-telemetry-tls-mutual|Telemetry
+iosxe-telemetry-receiver-ip|Telemetry
+iosxe-telemetry-on-change-reference|Telemetry
+iosxe-telemetry-named-periodic|Telemetry
+iosxe-telemetry-named-verified-references|Telemetry
+iosxe-telemetry-mixed-receivers|Telemetry
+iosxe-telemetry-source-vrf|Telemetry
+iosxe-telemetry-direct-on-change|Telemetry
+iosxe-dns-server-cache|DNS proxy and forwarding
+iosxe-dns-disabled-with-host|DNS proxy and forwarding
+iosxe-eem-manual-notice|Event automation
+iosxe-eem-manual-priority|Event automation
+iosxe-eem-manual-and-syslog|Event automation
+iosxe-scp-explicit-disable|File services
+iosxe-motd-short-delimiter|Banners
+iosxe-management-readback-combined|Telemetry
+iosxe-motd-caret-delimiter|Banners

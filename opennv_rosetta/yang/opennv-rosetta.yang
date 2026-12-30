@@ -37,7 +37,9 @@ module opennv-rosetta {
        Distinguish autonomous IOS XE IKEv2 local and remote identities
        and global and per-profile dead peer detection.
        Keep the EOS native provider independent of gRPC transports.
-       Preserve nested EOS repository definitions and explicit YUM type.";
+       Preserve nested EOS repository definitions and explicit YUM type.
+       Retain manual event registration and DNS server state on standalone
+       IOS XE. Separate the gNxI process, listeners and named receivers.";
   }
   revision 2026-12-29 {
     description
@@ -1941,7 +1943,16 @@ module opennv-rosetta {
       }
       container gnmi {
         presence "gNMI or gRPC agent configuration";
-        leaf port { type uint16; must "../../profile = 'iosxr'"; }
+        leaf port {
+          type uint16;
+          must "../../profile = 'iosxr' or (../../profile = 'iosxe' and . > 0)";
+          description "Explicit global IOS XR gRPC port or IOS XE plaintext gNxI port.";
+        }
+        leaf process-enabled { type boolean; must "../../profile = 'iosxe' and . = 'true'"; }
+        leaf secure-server-enabled { type boolean; must "../../profile = 'iosxe'"; }
+        leaf secure-port { type uint16 { range "1..65535"; } must "../../profile = 'iosxe'"; }
+        leaf secure-trustpoint { type identifier; must "../../profile = 'iosxe'"; }
+        leaf secure-client-auth { type boolean; must "../../profile = 'iosxe' and . = 'true'"; }
         leaf tls-mutual { type boolean; must "../../profile = 'iosxr' and . = 'true'"; }
         leaf certificate-authentication {
           type boolean;
@@ -1953,18 +1964,47 @@ module opennv-rosetta {
         leaf openconfig-enabled { type boolean; }
         leaf max-concurrent-call { type uint8; }
       }
+      list grpc-profile {
+        key name;
+        ordered-by user;
+        must "../profile = 'iosxe'";
+        leaf name { type identifier; }
+        leaf ca-trustpoint { type identifier; mandatory true; }
+        leaf id-trustpoint { type identifier; }
+      }
+      list protocol-receiver {
+        key name;
+        ordered-by user;
+        must "../profile = 'iosxe'";
+        must "(address and not(hostname)) or (hostname and not(address))";
+        must "(protocol = 'grpc-tls' and grpc-profile) or (protocol = 'grpc-tcp' and not(grpc-profile))";
+        leaf name { type identifier; }
+        leaf address { type ip-literal; }
+        leaf hostname { type string { length "1..253"; } }
+        leaf port { type uint16 { range "1..65535"; } mandatory true; }
+        leaf protocol { type enumeration { enum grpc-tls; enum grpc-tcp; } mandatory true; }
+        leaf grpc-profile { type identifier; }
+      }
       list subscription {
         key id;
-        leaf id { type uint32; }
-        leaf encoding { type enumeration { enum encode-kvgpb; enum encode-tdl; } }
-        leaf filter { type string; }
+        ordered-by user;
+        must "../profile = 'iosxe'";
+        must "(on-change and not(period-centiseconds)) or (period-centiseconds and not(on-change))";
+        must "(receiver and not(receiver-type or receiver-name)) or (not(receiver) and receiver-type and receiver-name)";
+        leaf id { type uint32 { range "1..4294967295"; } }
+        leaf encoding { type enumeration { enum encode-kvgpb; enum encode-tdl; } mandatory true; }
+        leaf filter { type string; mandatory true; }
         leaf source-address { type ip-literal; }
-        leaf stream { type enumeration { enum yang-push; } }
+        leaf source-vrf { type identifier; }
+        leaf stream { type enumeration { enum yang-push; } mandatory true; }
+        leaf receiver-type { type enumeration { enum protocol; } }
+        leaf receiver-name { type identifier; }
+        leaf on-change { type boolean; must ". = 'true'"; }
         leaf period-centiseconds { type uint32 { range "100..4294967295"; } units "centiseconds"; }
         container receiver {
           presence "Configured gRPC telemetry receiver";
           leaf address { type ip-literal; mandatory true; }
-          leaf port { type uint16; mandatory true; }
+          leaf port { type uint16 { range "1..65535"; } mandatory true; }
           leaf protocol { type enumeration { enum grpc-tcp; } mandatory true; }
         }
       }
@@ -5129,7 +5169,8 @@ module opennv-rosetta {
       }
       leaf pattern { type string { length "2..120"; } }
       leaf manual { type boolean; must ". = 'true'"; }
-      must "(profile = 'iosxe_sdwan' and manual and not(pattern) and not(occurs) and not(eem-notification/priority)) or (profile != 'iosxe_sdwan' and pattern and not(manual))";
+      must "(manual and not(pattern) and not(occurs) and (profile = 'iosxe' or profile = 'iosxe_sdwan')) or (pattern and not(manual) and profile != 'iosxe_sdwan')";
+      must "profile != 'iosxe_sdwan' or not(eem-notification/priority)";
       leaf occurs { type uint16 { range "1..65000"; } }
       list eem-notification {
         key "label";
@@ -5964,7 +6005,7 @@ module opennv-rosetta {
       presence "Explicit DNS resolver or forwarding configuration is present.";
       leaf profile { type enumeration { enum ios; enum iosxe; enum eos; enum vyos; } mandatory true; }
       leaf lookup { type boolean; }
-      leaf server-enabled { type boolean; }
+      leaf server-enabled { type boolean; must "../profile = 'ios' or ../profile = 'iosxe'"; }
       leaf proxy-enabled { type boolean; }
       list dns-host-map {
         key sequence;

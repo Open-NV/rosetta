@@ -2,17 +2,13 @@
 
 from __future__ import annotations
 
-import ipaddress
 import re
 
-from .model import ConfigError
+from . import iosxe_telemetry
 from .native import Statement
+from .telemetry_values import _addr, _fail, _find, _name, _new, _path, _put, _uint
 
 PROFILES = {"iosxe", "iosxr", "nxos", "eos"}
-_NAME = re.compile(r"[A-Za-z][A-Za-z0-9_.-]{0,31}")
-_PATH = re.compile(
-    r"(?:/[A-Za-z0-9_./:*\[\]=-]{1,250}|[A-Za-z][A-Za-z0-9_-]{0,63}:[A-Za-z0-9_./:*\[\]=-]{1,250})"
-)
 _IFACE = re.compile(
     r"(?:MgmtEth[0-9]+/(?:RP|RSP)[0-9]+/CPU[0-9]+/[0-9]+|"
     r"(?:GigabitEthernet|TenGigE|TwentyFiveGigE|FortyGigE|HundredGigE|FourHundredGigE)"
@@ -40,65 +36,6 @@ def _sensor_path(source, value):
     return _path(value)
 
 
-def _fail():
-    raise ConfigError("Invalid or unsupported telemetry configuration")
-
-
-def _uint(value, low, high):
-    if not isinstance(value, str) or not re.fullmatch(r"0|[1-9][0-9]{0,9}", value):
-        _fail()
-    parsed = int(value)
-    if not low <= parsed <= high:
-        _fail()
-    return parsed
-
-
-def _addr(value):
-    if not isinstance(value, str) or "%" in value:
-        _fail()
-    try:
-        parsed = ipaddress.ip_address(value)
-    except ValueError:
-        _fail()
-    if parsed.version != 4 or parsed.is_multicast or parsed.is_unspecified:
-        _fail()
-    return str(parsed)
-
-
-def _name(value):
-    if not isinstance(value, str) or not _NAME.fullmatch(value):
-        _fail()
-    return value
-
-
-def _path(value):
-    if not isinstance(value, str) or not _PATH.fullmatch(value) or ".." in value.split("/"):
-        _fail()
-    return value
-
-
-def _put(row, key, value):
-    if key in row:
-        _fail()
-    row[key] = value
-
-
-def _find(rows, key, value):
-    row = next((entry for entry in rows if entry[key] == value), None)
-    if row is None:
-        row = {key: value}
-        rows.append(row)
-    return row
-
-
-def _new(rows, key, value):
-    if any(entry[key] == value for entry in rows):
-        _fail()
-    row = {key: value}
-    rows.append(row)
-    return row
-
-
 class Projection:
     """Consume only a small, documented telemetry and gNMI CLI subset."""
 
@@ -119,49 +56,7 @@ class Projection:
             return False
         line, parents, profile = statement.command, statement.parents, self.profile
         if profile == "iosxe":
-            if not parents and line == "gnxi server":
-                gnmi = self.config.setdefault("gnmi", {})
-                _put(gnmi, "server-enabled", True)
-                return True
-            if not parents and (m := re.fullmatch(r"telemetry ietf subscription ([0-9]+)", line)):
-                ident = _uint(m[1], 1, 4_294_967_295)
-                _new(self.config.setdefault("subscription", []), "id", ident)
-                self.pending_xr = True
-                return True
-            if len(parents) == 1 and (
-                m := re.fullmatch(r"telemetry ietf subscription ([0-9]+)", parents[0])
-            ):
-                row = _find(
-                    self.config.setdefault("subscription", []), "id", _uint(m[1], 1, 4_294_967_295)
-                )
-                fields = (
-                    (r"encoding (encode-kvgpb|encode-tdl)", "encoding", str),
-                    (r"filter xpath (.+)", "filter", _path),
-                    (r"source-address ([0-9.]+)", "source-address", _addr),
-                    (r"stream (yang-push)", "stream", str),
-                )
-                for pattern, key, converter in fields:
-                    if match := re.fullmatch(pattern, line):
-                        _put(row, key, converter(match[1]))
-                        return True
-                if match := re.fullmatch(r"update-policy periodic ([0-9]+)", line):
-                    _put(row, "period-centiseconds", _uint(match[1], 100, 4_294_967_295))
-                    return True
-                if match := re.fullmatch(
-                    r"receiver ip address ([0-9.]+) ([0-9]+) protocol (grpc-tcp)", line
-                ):
-                    _put(
-                        row,
-                        "receiver",
-                        {
-                            "address": _addr(match[1]),
-                            "port": _uint(match[2], 1, 65535),
-                            "protocol": match[3],
-                        },
-                    )
-                    return True
-                _fail()
-            return False
+            return iosxe_telemetry.consume(self.config, line, parents)
 
         if profile == "iosxr":
             if (
@@ -414,7 +309,7 @@ def validate(data):
         _fail()
     p = data["profile"]
     allowed = {
-        "iosxe": {"profile", "gnmi", "subscription"},
+        "iosxe": {"profile", "gnmi", "subscription", "protocol-receiver", "grpc-profile"},
         "iosxr": {
             "profile",
             "model-driven",
@@ -438,54 +333,7 @@ def validate(data):
     if set(data) - allowed or len(data) == 1:
         _fail()
     if p == "iosxe":
-        if "gnmi" in data and data["gnmi"] != {"server-enabled": True}:
-            _fail()
-        rows = data.get("subscription", [])
-        if not isinstance(rows, list):
-            _fail()
-        ids = set()
-        for row in rows:
-            if not isinstance(row, dict) or set(row) != {
-                "id",
-                "encoding",
-                "filter",
-                "source-address",
-                "stream",
-                "period-centiseconds",
-                "receiver",
-            }:
-                _fail()
-            if (
-                type(row["id"]) is not int
-                or not 1 <= row["id"] <= 4_294_967_295
-                or row["id"] in ids
-            ):
-                _fail()
-            ids.add(row["id"])
-            if (
-                row["encoding"] not in {"encode-kvgpb", "encode-tdl"}
-                or row["stream"] != "yang-push"
-            ):
-                _fail()
-            _path(row["filter"])
-            _addr(row["source-address"])
-            if (
-                type(row["period-centiseconds"]) is not int
-                or not 100 <= row["period-centiseconds"] <= 4_294_967_295
-            ):
-                _fail()
-            rec = row["receiver"]
-            if (
-                not isinstance(rec, dict)
-                or set(rec) != {"address", "port", "protocol"}
-                or rec["protocol"] != "grpc-tcp"
-            ):
-                _fail()
-            _addr(rec["address"])
-            if type(rec["port"]) is not int or not 1 <= rec["port"] <= 65535:
-                _fail()
-        if not rows and "gnmi" not in data:
-            _fail()
+        iosxe_telemetry.validate(data)
     elif p == "iosxr":
         if "explicit-commit" in data and data["explicit-commit"] is not True:
             _fail()
@@ -715,20 +563,7 @@ def render(profile, data):
         _fail()
     out = []
     if profile == "iosxe":
-        if data.get("gnmi"):
-            out.append("gnxi server\n")
-        for row in data.get("subscription", []):
-            out.extend(
-                (
-                    f"telemetry ietf subscription {row['id']}\n",
-                    f" encoding {row['encoding']}\n",
-                    f" filter xpath {row['filter']}\n",
-                    f" source-address {row['source-address']}\n",
-                    " stream yang-push\n",
-                    f" update-policy periodic {row['period-centiseconds']}\n",
-                    f" receiver ip address {row['receiver']['address']} {row['receiver']['port']} protocol grpc-tcp\n",
-                )
-            )
+        out.extend(line + "\n" for line in iosxe_telemetry.lines(data))
     elif profile == "iosxr":
         if data.get("model-driven"):
             out.append("telemetry model-driven\n")

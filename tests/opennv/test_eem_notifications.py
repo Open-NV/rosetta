@@ -9,6 +9,69 @@ from opennv_rosetta import ROOT, ConfigError, merge, parse, translate, validate
 PROFILES = ("ios", "iosxe", "nxos")
 
 
+def test_iosxe_manual_event_with_prioritized_notifications():
+    text = """event manager applet STARTUP-NOTICE
+ event none
+ action 1.0 syslog priority notifications msg "Device startup review"
+ action 2.0 syslog msg "Check Ethernet1"
+!
+"""
+    doc = parse("iosxe", text)
+    row = doc[ROOT]["eem-applet"][0]
+    assert row == {
+        "profile": "iosxe",
+        "name": "STARTUP-NOTICE",
+        "manual": True,
+        "eem-notification": [
+            {"label": "1.0", "message": "Device startup review", "priority": "notifications"},
+            {"label": "2.0", "message": "Check Ethernet1"},
+        ],
+    }
+    assert translate("iosxe", doc) == text
+    assert merge(doc, doc) == doc
+
+
+@pytest.mark.parametrize("profile", ["ios", "nxos"])
+def test_manual_event_is_rejected_outside_iosxe(profile):
+    text = """event manager applet STARTUP-NOTICE
+ event none
+ action 1 syslog msg "Review device"
+!
+"""
+    with pytest.raises(ConfigError):
+        parse(profile, text)
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        " event none\n event none\n",
+        ' event none\n event syslog pattern "LINK"\n',
+        ' event syslog pattern "LINK"\n event none\n',
+        ' event none\n event syslog pattern "LINK" occurs 2\n',
+        ' event none\n action 1 cli command "show clock"\n',
+    ],
+)
+def test_iosxe_manual_detector_and_cli_action_conflicts_fail_closed(body):
+    text = "event manager applet STARTUP-NOTICE\n" + body
+    if "cli command" not in body:
+        text += ' action 1 syslog msg "Review device"\n'
+    text += "!\n"
+    with pytest.raises(ConfigError):
+        parse("iosxe", text)
+
+
+def test_iosxe_sdwan_manual_behavior_is_preserved():
+    text = """event manager applet STARTUP-NOTICE
+ event none
+ action 1 syslog msg "Review device"
+!
+"""
+    assert translate("iosxe_sdwan", parse("iosxe_sdwan", text)) == text
+    with pytest.raises(ConfigError):
+        parse("iosxe_sdwan", text.replace("action 1 syslog", "action 1 syslog priority warnings"))
+
+
 def notification(profile, name="PORT-ALERT", pattern="PORT-CHANGE", count=4):
     detector = f'pattern "{pattern}"'
     if count is not None:

@@ -48,7 +48,7 @@ def validate(data: dict) -> None:
     profile = data["profile"]
     allowed = {
         "ios": {"profile", "lookup", "server-enabled"},
-        "iosxe": {"profile", "lookup", "dns-host-map"},
+        "iosxe": {"profile", "lookup", "server-enabled", "dns-host-map"},
         "eos": {"profile", "proxy-enabled"},
         "vyos": {"profile", "forwarding"},
     }[profile]
@@ -56,7 +56,9 @@ def validate(data: dict) -> None:
         _fail("DNS field is outside this profile")
     if "lookup" in data and type(data["lookup"]) is not bool:
         _fail("Invalid DNS lookup state")
-    if "server-enabled" in data and (profile != "ios" or type(data["server-enabled"]) is not bool):
+    if "server-enabled" in data and (
+        profile not in {"ios", "iosxe"} or type(data["server-enabled"]) is not bool
+    ):
         _fail("Invalid DNS server state")
     if "proxy-enabled" in data and (profile != "eos" or type(data["proxy-enabled"]) is not bool):
         _fail("Invalid DNS proxy state")
@@ -144,7 +146,7 @@ class Projection:
             if line in {"ip domain lookup", "no ip domain lookup"}:
                 self._put("lookup", line == "ip domain lookup")
                 return True
-            if p == "ios" and line in {"ip dns server", "no ip dns server"}:
+            if line in {"ip dns server", "no ip dns server"}:
                 self._put("server-enabled", line == "ip dns server")
                 return True
             if p == "iosxe" and line.startswith("ip host"):
@@ -201,7 +203,7 @@ def render(profile: str, data: dict) -> str:
     p = profile
     if p in {"ios", "iosxe"} and "lookup" in data:
         lines.append("ip domain lookup" if data["lookup"] else "no ip domain lookup")
-    if p == "ios" and "server-enabled" in data:
+    if p in {"ios", "iosxe"} and "server-enabled" in data:
         lines.append("ip dns server" if data["server-enabled"] else "no ip dns server")
     if p == "iosxe":
         for row in data.get("dns-host-map", []):
