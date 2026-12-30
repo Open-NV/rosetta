@@ -80,6 +80,7 @@ def select(text: str) -> dict:
     parent: str | None = None
     ended = False
     banner = False
+    spellings = []
     allowed_globals = {SNOOP, OPTION82, SNOOP_VLAN, BRIDGING, DAI_VLAN, BINDING, "vlan 231"}
     allowed_port = set(PORT_PREREQS) | {IPSG, DAI_TRUST, BINDING}
     for raw in text.splitlines():
@@ -108,15 +109,44 @@ def select(text: str) -> dict:
                 "interface Ethernet1" if re.fullmatch(r"(?i)interface ethernet ?1", line) else None
             )
             if _binding_matches(line):
+                spellings.append(line)
                 selected.append({"line": BINDING, "context": GLOBAL})
             elif line in allowed_globals:
                 selected.append({"line": line, "context": GLOBAL})
             elif line.startswith(
                 ("ip dhcp snooping", "ip arp inspection", "ip source binding", "ip verify source")
             ):
-                raise ValueError("Unrecognized source-guard global configuration")
+                tokens = {
+                    "ip",
+                    "source",
+                    "binding",
+                    "dhcp",
+                    "snooping",
+                    "inspection",
+                    "vlan",
+                    "interface",
+                    "ethernet",
+                    "ethernet1",
+                    "et1",
+                    "1",
+                    "231",
+                    "192.0.2.31",
+                    "0200.0000.0031",
+                    "02:00:00:00:00:31",
+                    "static",
+                    "address",
+                    "mac",
+                    "verify",
+                    "arp",
+                    "option",
+                    "information",
+                    "bridging",
+                }
+                shape = " ".join(t if t in tokens else "?" for t in line.lower().split()[:16])
+                raise ValueError("Unrecognized source-guard global configuration " + shape)
             continue
         if parent == "interface Ethernet1" and _binding_matches(line):
+            spellings.append(line)
             selected.append({"line": BINDING, "context": PORT_MODE})
         elif parent == "interface Ethernet1" and line in allowed_port:
             selected.append({"line": line, "context": PORT_MODE})
@@ -135,13 +165,13 @@ def select(text: str) -> dict:
     keys = [(row["line"], row["context"]) for row in selected]
     if len(keys) != len(set(keys)):
         raise ValueError("Duplicate selected source-guard configuration")
-    return {"selected": selected}
+    return {"selected": selected, **({"binding_spelling": spellings} if spellings else {})}
 
 
 def _binding_matches(line: str) -> bool:
     return (
         re.fullmatch(
-            r"(?i)ip source binding 192\.0\.2\.31 0200\.0000\.0031 vlan 231 interface (?:Ethernet1|Et1|Ethernet 1)",
+            r"(?i)ip source binding 192\.0\.2\.31 (?:0200\.0000\.0031|02:00:00:00:00:31|020000000031|02-00-00-00-00-31) vlan 231 interface (?:Ethernet1|Et1|Ethernet 1)",
             line,
         )
         is not None
@@ -270,8 +300,8 @@ def experiment(cli, report: dict) -> dict:
         contexts = [mode, PORT_MODE] if command == BINDING else [mode]
         for context in contexts:
             outcome = _run_one(cli, command, context)
-            obs = _observe(cli)
             item["attempts"].append({"context": context, **outcome})
+            obs = _observe(cli)
             item["after_change"] = obs
             if outcome["status"] == "accepted":
                 row = {"line": command, "context": context}

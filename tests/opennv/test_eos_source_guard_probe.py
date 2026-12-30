@@ -195,3 +195,12 @@ def test_live_order_and_reverse_cleanup(monkeypatch, fallback):
     assert report["prerequisites"]["readback"]["repeat"]["selected"] == state
     assert report["baseline"]["selected"] == []
     assert len(report["cases"]["source_binding_global"]["attempts"]) == 1 + int(fallback)
+
+
+@pytest.mark.parametrize("address", ["02:00:00:00:00:31", "0200.0000.0031", "020000000031"])
+def test_binding_spelling_is_evidence(address):
+    line = probe.BINDING.replace("0200.0000.0031", address)
+    assert probe.select(line + "\nend")["binding_spelling"] == [line]
+    with pytest.raises(ValueError) as failure:
+        probe.select(line + " PRIVATE-HOST\nend")
+    assert "PRIVATE-HOST" not in str(failure.value).upper()
