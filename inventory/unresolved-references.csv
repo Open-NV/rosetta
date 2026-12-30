@@ -500,6 +500,9 @@ nxos,research,nxos-ospf-area-filter-both,ospfv2-route-map,1
 nxos,research,nxos-ospf-area-filter-both,ospfv2-route-map,2
 nxos,research,nxos-ospf-redistribute-static,ospfv2-process-route-map,1
 nxos,research,nxos-ospfv2-area-filter-list,ospfv2-route-map,1
+nxos,research,nxos-ospfv3-ipsec-keychain-reference,nxos-esp-imp-feature,1
+nxos,research,nxos-ospfv3-ipsec-keychain-reference,nxos-esp-ospfv3-attachment,1
+nxos,research,nxos-ospfv3-ipsec-keychain-reference,nxos-esp-ospfv3-feature,1
 nxos,research,nxos-otv-basic-overlay,nxos-otv-extended-vlans,1
 nxos,research,nxos-otv-basic-overlay,nxos-otv-join-interface,1
 nxos,research,nxos-otv-basic-overlay,nxos-otv-site-vlan,1

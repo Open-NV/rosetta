@@ -356,7 +356,19 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
     if "cisco-l2vpn" in device:
         issues.add("mpls-pseudowire-peer-and-l2vpn-service-impact-review-required")
     port_configs = [row["config"] for row in device.get("interfaces", {}).get("interface", [])]
-    if profile in {"ios", "iosxe"}:
+    if profile == "eos":
+        routing = device.get("routing", {})
+        peers = {
+            peer
+            for setting in routing.get("bfd", {}).get("setting", [])
+            for peer in setting.get("static-neighbor", [])
+        }
+        for route in routing.get("static-route", []):
+            if route.get("track-bfd"):
+                issues.add("eos-static-bfd-session-and-route-failover-review-required")
+            elif route["next-hop"] in peers:
+                issues.add("eos-static-route-matching-bfd-peer-without-tracking")
+    if profile in {"ios", "iosxe", "eos"}:
         for setting in device.get("routing", {}).get("bfd", {}).get("setting", []):
             if setting["kind"] != "interface-timers":
                 continue
@@ -367,6 +379,8 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
             if "echo-mode" in setting or profile == "iosxe":
                 issues.add("bfd-echo-state-timers-and-peer-review-required")
 
+    if any("ipsec-esp" in port.get("ospfv3", {}) for port in port_configs):
+        issues.add("nxos-ospfv3-esp-key-chains-peer-spi-and-platform-review-required")
     if any("ios-bpdu-guard" in port for port in port_configs):
         issues.add("ios-bpdu-guard-port-role-defaults-and-recovery-review-required")
     if any("nxos-fabricpath" in port for port in port_configs):

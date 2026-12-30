@@ -76,3 +76,41 @@ The [link control tests](../tests/opennv/test_ospfv3_controls.py) generate 127 n
 A [fixed dual-process candidate](../lab/c8000v/ospfv3.cfg) puts the classic interface on GigabitEthernet1 and the process-scoped interface on GigabitEthernet2. The [first trial](../fixtures/captures/iosxe/c8000v-ospfv3/trial-1.json) completed all 31 console steps. The post-configuration check returned an incomplete target block. This result does not identify a particular missing command or establish whether the image rewrote or omitted any setting. See the [lab procedure](../lab/c8000v/README.md#ospfv3-link-controls) for the evidence requirements.
 
 The [second trial](../fixtures/captures/iosxe/c8000v-ospfv3/trial-2.json) on the same disk and candidate matched all 27 lines on its first complete query. [Scoped readback](../fixtures/captures/iosxe/c8000v-ospfv3/readback.txt) confirms both process IDs, their respective interfaces, addresses, area 0, explicit priority zero, network types, timers, delays and costs. Native ordering and IPv6 letter case differed from the input. The earlier incomplete result remains unexplained. This trial measured configuration only.
+
+## Nexus OSPFv3 transport protection
+
+The [Nexus 9000 10.6 procedure](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-ospfv3-93x.html)
+enables `feature ospfv3` and `feature imp` and attaches an IPv6 OSPFv3
+instance to the routed Ethernet interface. Cisco documents support for
+key-chain references from 10.4(1)F. The [10.7 Lite feature table](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/n9000v-9300v-9500v/cisco-n9000v-n9300v-n9500v-configuration-guide-release-10-7-x/n9300v-and-n9500v-lite-nx-os-image/features-supported.html)
+excludes IPsec on both virtual models. Keep that limitation scoped to
+the selected images. This Ethernet use protects the local OSPFv3 exchange.
+Site-to-site IKE, remote access VPNs and general traffic protection
+remain unqualified.
+
+The [NX-OS examples](../fixtures/research/nxos.json) include a short
+reference fragment and three routed Ethernet configurations. In the
+backbone example the relevant lines are
+
+```text
+feature ospfv3
+feature imp
+interface ethernet 3/2
+ no switchport
+ ipv6 address 2001:db8:1::1/64
+ ipv6 router ospfv3 1 area 0.0.0.0
+ ospfv3 encryption ipsec spi 444 esp key-chain LAB-ENC-1 authentication key-chain LAB-AUTH-1
+!
+router ospfv3 1
+ router-id 192.0.2.1
+```
+
+Rosetta retains the two feature activations, interface assignment,
+area, process, SPI and both chain names. A fragment can parse while
+[dependency checks](../tests/opennv/test_nxos_ospfv3_esp.py) identify
+missing gates, attachment or process. Even with those dependencies
+present, device review flags the external key chains and platform.
+Verify matching SPI and algorithms, key availability and lifetime,
+license and release, and protected adjacency with an authorized peer.
+The examples contain no key material. A configuration round trip
+cannot verify adjacency, packet protection or key rotation.

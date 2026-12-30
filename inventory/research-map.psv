@@ -3658,3 +3658,24 @@ sonic-vxlan-vs-tunnel-vtep-1|EVPN
 sonic-vxlan-vs-tunnel-1vtep|EVPN
 sonic-vxlan-vs-dotted-map|VXLAN
 sonic-vxlan-vs-dotted-nvo|EVPN
+eos-bfd-static-ethernet-request|BFD
+eos-bfd-static-ethernet-readback|BFD
+eos-bfd-static-no-interval|BFD
+eos-bfd-static-shared-link|BFD
+eos-bfd-static-independent-links|BFD
+eos-static-distance-floating|Static routes
+eos-static-distance-equal|Static routes
+eos-static-distance-explicit-one|Static routes
+eos-static-distance-upper|Static routes
+nxos-ospfv3-esp-backbone|IPsec and IKE
+nxos-ospfv3-esp-branch|IPsec and IKE
+nxos-ospfv3-esp-uplink|IPsec and IKE
+eos-bfd-static-tracked-request|BFD
+eos-bfd-static-partial-tracking|BFD
+eos-bfd-static-tracked-two-links|BFD
+eos-static-distance-ecmp-tracked|Static routes
+eos-bfd-static-auto-request|BFD
+eos-bfd-static-distance-request|BFD
+eos-bfd-static-tracked-readback|BFD
+eos-bfd-static-auto-readback|BFD
+eos-bfd-static-distance-readback|BFD

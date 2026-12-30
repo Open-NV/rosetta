@@ -9,9 +9,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios | [244](../fixtures/typed/ios.json) | [404](../fixtures/research/ios.json) | 393 | 0 | 148 |
 | iosxe | [276](../fixtures/typed/iosxe.json) | [520](../fixtures/research/iosxe.json) | 497 | 0 | 166 |
 | iosxe_sdwan | [271](../fixtures/typed/iosxe_sdwan.json) | [238](../fixtures/research/iosxe_sdwan.json) | 227 | 0 | 95 |
-| nxos | [236](../fixtures/typed/nxos.json) | [420](../fixtures/research/nxos.json) | 393 | 0 | 146 |
+| nxos | [236](../fixtures/typed/nxos.json) | [423](../fixtures/research/nxos.json) | 396 | 0 | 146 |
 | iosxr | [185](../fixtures/typed/iosxr.json) | [515](../fixtures/research/iosxr.json) | 440 | 52 | 140 |
-| eos | [213](../fixtures/typed/eos.json) | [487](../fixtures/research/eos.json) | 466 | 0 | 159 |
+| eos | [213](../fixtures/typed/eos.json) | [505](../fixtures/research/eos.json) | 484 | 0 | 159 |
 | sonic | [135](../fixtures/typed/sonic.json) | [531](../fixtures/research/sonic.json) | 528 | 0 | 181 |
 | vyos | [249](../fixtures/typed/vyos.json) | [544](../fixtures/research/vyos.json) | 533 | 0 | 174 |
 
@@ -1616,6 +1616,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-dhcp-snooping-port-channel-access | security-dhcp-snooping | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
 | nxos-static-fdb-fragment-access | bridging-and-fdb | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-106x.pdf#page=131) |
 | nxos-static-fdb-fragment-trunk | bridging-and-fdb | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-106x.pdf#page=131) |
+| nxos-ospfv3-esp-backbone | ipsec-and-ike | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-ospfv3-93x.html) |
+| nxos-ospfv3-esp-branch | ipsec-and-ike | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-ospfv3-93x.html) |
+| nxos-ospfv3-esp-uplink | ipsec-and-ike | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-ospfv3-93x.html) |
 
 ## iosxr
 
@@ -2628,6 +2631,24 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-static-fdb-context-baseline | bridging-and-fdb | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
 | eos-static-fdb-context-access-pinned | bridging-and-fdb | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
 | eos-static-fdb-context-trunk-pinned | bridging-and-fdb | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-bfd-static-ethernet-request | bfd | Typed | [Source](https://arista.my.site.com/AristaCommunity/s/topic/0TO2I000000DaZjWAK/bfd) |
+| eos-bfd-static-ethernet-readback | bfd | Typed | [Source](https://arista.my.site.com/AristaCommunity/s/topic/0TO2I000000DaZjWAK/bfd) |
+| eos-bfd-static-no-interval | bfd | Typed | [Source](https://arista.my.site.com/AristaCommunity/s/topic/0TO2I000000DaZjWAK/bfd) |
+| eos-bfd-static-shared-link | bfd | Typed | [Source](https://arista.my.site.com/AristaCommunity/s/topic/0TO2I000000DaZjWAK/bfd) |
+| eos-bfd-static-independent-links | bfd | Typed | [Source](https://arista.my.site.com/AristaCommunity/s/topic/0TO2I000000DaZjWAK/bfd) |
+| eos-static-distance-floating | static-route | Typed | [Source](https://www.arista.com/en/um-eos/eos-ipv4) |
+| eos-static-distance-equal | static-route | Typed | [Source](https://www.arista.com/en/um-eos/eos-ipv4) |
+| eos-static-distance-explicit-one | static-route | Typed | [Source](https://www.arista.com/en/um-eos/eos-ipv4) |
+| eos-static-distance-upper | static-route | Typed | [Source](https://www.arista.com/en/um-eos/eos-ipv4) |
+| eos-bfd-static-tracked-request | bfd | Typed | [Source](https://solidbe.nl/blog/techtalk/dynamisch-routeren-zonder-dynamische-protocollen-ospf-of-bgp/) |
+| eos-bfd-static-partial-tracking | bfd | Typed | [Source](https://solidbe.nl/blog/techtalk/dynamisch-routeren-zonder-dynamische-protocollen-ospf-of-bgp/) |
+| eos-bfd-static-tracked-two-links | bfd | Typed | [Source](https://solidbe.nl/blog/techtalk/dynamisch-routeren-zonder-dynamische-protocollen-ospf-of-bgp/) |
+| eos-static-distance-ecmp-tracked | static-route | Typed | [Source](https://solidbe.nl/blog/techtalk/dynamisch-routeren-zonder-dynamische-protocollen-ospf-of-bgp/) |
+| eos-bfd-static-auto-request | bfd | Typed | [Source](https://solidbe.nl/blog/techtalk/dynamisch-routeren-zonder-dynamische-protocollen-ospf-of-bgp/) |
+| eos-bfd-static-distance-request | bfd | Typed | [Source](https://solidbe.nl/blog/techtalk/dynamisch-routeren-zonder-dynamische-protocollen-ospf-of-bgp/) |
+| eos-bfd-static-tracked-readback | bfd | Typed | [Source](https://solidbe.nl/blog/techtalk/dynamisch-routeren-zonder-dynamische-protocollen-ospf-of-bgp/) |
+| eos-bfd-static-auto-readback | bfd | Typed | [Source](https://solidbe.nl/blog/techtalk/dynamisch-routeren-zonder-dynamische-protocollen-ospf-of-bgp/) |
+| eos-bfd-static-distance-readback | bfd | Typed | [Source](https://solidbe.nl/blog/techtalk/dynamisch-routeren-zonder-dynamische-protocollen-ospf-of-bgp/) |
 
 ## sonic
 

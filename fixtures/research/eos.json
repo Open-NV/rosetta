@@ -3407,5 +3407,131 @@
     "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
     "assumption": "The same destination moves to Ethernet4 on the trunk. VLAN 999 is native. Verify a single VLAN 100 tag on egress. Access ingress and a separate unknown destination test the flood set. Ethernet5 in VLAN 101 is an isolation control. Port defaults and hardware forwarding need independent verification.",
     "native": "vlan 100\nvlan 101\nvlan 999\ninterface Ethernet2\n switchport\n switchport mode access\n switchport access vlan 100\ninterface Ethernet3\n switchport\n switchport mode access\n switchport access vlan 100\ninterface Ethernet4\n switchport\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 100,999\ninterface Ethernet5\n switchport\n switchport mode access\n switchport access vlan 101\n!\nmac address-table static 0200.0000.0010 vlan 100 interface Ethernet4\n"
+  },
+  {
+    "id": "eos-bfd-static-ethernet-request",
+    "feature": "bfd",
+    "source": "https://arista.my.site.com/AristaCommunity/s/topic/0TO2I000000DaZjWAK/bfd",
+    "assumption": "Single cEOSarm switch with one direct primary, one untracked alternate, one sender and two remote prefixes. This is the proposed configuration including explicit administrative enablement. See the paired running configuration and capture records for actual observations.",
+    "native": "interface Ethernet2\n no switchport\n ip address 192.0.2.2/29\n bfd interval 500 min-rx 500 multiplier 5\n bfd static neighbor 192.0.2.1\n no shutdown\n!\ninterface Ethernet3\n no switchport\n ip address 203.0.113.1/24\n no shutdown\n!\nip routing\nip route 198.18.5.0/24 192.0.2.1\nip route 198.51.100.0/24 192.0.2.1\nip route 198.51.100.0/24 192.0.2.3 200\n"
+  },
+  {
+    "id": "eos-bfd-static-ethernet-readback",
+    "feature": "bfd",
+    "source": "https://arista.my.site.com/AristaCommunity/s/topic/0TO2I000000DaZjWAK/bfd",
+    "assumption": "Scoped running configuration from the first cEOSarm 4.35.8M trial. Explicit no shutdown was absent on both ports. The first guest could not launch the peer. Control state and forwarding require separate evidence.",
+    "native": "interface Ethernet2\n   no switchport\n   ip address 192.0.2.2/29\n   bfd interval 500 min-rx 500 multiplier 5\n   bfd static neighbor 192.0.2.1\ninterface Ethernet3\n   no switchport\n   ip address 203.0.113.1/24\nip routing\nip route 198.18.5.0/24 192.0.2.1\nip route 198.51.100.0/24 192.0.2.1\nip route 198.51.100.0/24 192.0.2.3 200\n"
+  },
+  {
+    "id": "eos-bfd-static-no-interval",
+    "feature": "bfd",
+    "source": "https://arista.my.site.com/AristaCommunity/s/topic/0TO2I000000DaZjWAK/bfd",
+    "assumption": "Direct single-hop peer without explicit interface timers. Validate inherited timers, peer state, and the default VRF route on the selected release.",
+    "native": "interface Ethernet2\n no switchport\n ip address 192.0.2.2/29\n bfd static neighbor 192.0.2.1\n!\nip route 198.51.100.0/24 192.0.2.1\n"
+  },
+  {
+    "id": "eos-bfd-static-shared-link",
+    "feature": "bfd",
+    "source": "https://arista.my.site.com/AristaCommunity/s/topic/0TO2I000000DaZjWAK/bfd",
+    "assumption": "Offline variation with two monitored next hops sharing one connected subnet. Check per-interface peer limits and what happens when both sessions fail. The single-peer lab does not establish this behavior.",
+    "native": "interface ethernet 1/2\n no switchport\n ip address 192.0.2.2/29\n bfd static neighbor 192.0.2.1\n bfd interval 500 min-rx 500 multiplier 5\n bfd static neighbor 192.0.2.3\n!\nip route 198.51.100.0/24 192.0.2.1\nip route 198.51.100.0/24 192.0.2.3 200\n"
+  },
+  {
+    "id": "eos-bfd-static-independent-links",
+    "feature": "bfd",
+    "source": "https://arista.my.site.com/AristaCommunity/s/topic/0TO2I000000DaZjWAK/bfd",
+    "assumption": "Two independent routed Ethernet links. The backup has its own BFD peer and distinct timer values. Verify the platform timer profile and both peer states before checking priority, withdrawal and recovery.",
+    "native": "ip routing\ninterface Ethernet2\n no switchport\n ip address 192.0.2.0/31\n bfd interval 500 min-rx 500 multiplier 5\n bfd static neighbor 192.0.2.1\n!\ninterface Ethernet3\n no switchport\n ip address 192.0.2.2/31\n bfd static neighbor 192.0.2.3\n bfd interval 300 min-rx 500 multiplier 4\n!\nip route 198.51.100.0/24 192.0.2.1\nip route 198.51.100.0/24 192.0.2.3 25\n"
+  },
+  {
+    "id": "eos-static-distance-floating",
+    "feature": "static-route",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+    "assumption": "The lower implicit distance wins when both gateways are eligible. Check reachability and installed paths separately. This fragment contains no tracking commands.",
+    "native": "ip route 198.51.100.0/24 192.0.2.1\nip route 198.51.100.0/24 192.0.2.3 200\n"
+  },
+  {
+    "id": "eos-static-distance-equal",
+    "feature": "static-route",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+    "assumption": "Equal administrative distance can form ECMP. Next-hop eligibility, group capacity and hashing require independent qualification.",
+    "native": "ip route 198.51.100.0/24 192.0.2.1 25\nip route 198.51.100.0/24 192.0.2.3 25\n"
+  },
+  {
+    "id": "eos-static-distance-explicit-one",
+    "feature": "static-route",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+    "assumption": "The primary explicitly states distance one. Keep the spelling distinct from an omitted value until release-specific default suppression is observed.",
+    "native": "ip route 0.0.0.0/0 192.0.2.1 1\nip route 0.0.0.0/0 192.0.2.3 250\n"
+  },
+  {
+    "id": "eos-static-distance-upper",
+    "feature": "static-route",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+    "assumption": "Upper syntax boundary in the EOS IPv4 reference. Check acceptance, persistence and installation separately. This record makes no reachability claim.",
+    "native": "ip route 198.51.100.254/32 192.0.2.3 255\n"
+  },
+  {
+    "id": "eos-bfd-static-tracked-request",
+    "feature": "bfd",
+    "source": "https://solidbe.nl/blog/techtalk/dynamisch-routeren-zonder-dynamische-protocollen-ospf-of-bgp/",
+    "assumption": "Both primary IPv4 routes request tracking. Compare with the otherwise identical interface-only experiment. The Ethernet peer and both route-level bindings are independent configuration choices.",
+    "native": "interface Ethernet2\n no switchport\n ip address 192.0.2.2/29\n bfd interval 500 min-rx 500 multiplier 5\n bfd static neighbor 192.0.2.1\n no shutdown\n!\ninterface Ethernet3\n no switchport\n ip address 203.0.113.1/24\n no shutdown\n!\nip routing\nip route 198.18.5.0/24 192.0.2.1 track bfd\nip route 198.51.100.0/24 192.0.2.1 track bfd\nip route 198.51.100.0/24 192.0.2.3 200\n"
+  },
+  {
+    "id": "eos-bfd-static-partial-tracking",
+    "feature": "bfd",
+    "source": "https://solidbe.nl/blog/techtalk/dynamisch-routeren-zonder-dynamische-protocollen-ospf-of-bgp/",
+    "assumption": "Only one of two prefixes sharing a gateway requests tracking. Retain the unprotected route and report it for review even when a second route is tracked.",
+    "native": "interface Ethernet2\n no switchport\n ip address 192.0.2.2/29\n bfd interval 500 min-rx 500 multiplier 5\n bfd static neighbor 192.0.2.1\n no shutdown\n!\ninterface Ethernet3\n no switchport\n ip address 203.0.113.1/24\n no shutdown\n!\nip routing\nip route 198.18.5.0/24 192.0.2.1\nip route 198.51.100.0/24 192.0.2.1 track bfd\nip route 198.51.100.0/24 192.0.2.3 200\n"
+  },
+  {
+    "id": "eos-bfd-static-tracked-two-links",
+    "feature": "bfd",
+    "source": "https://solidbe.nl/blog/techtalk/dynamisch-routeren-zonder-dynamische-protocollen-ospf-of-bgp/",
+    "assumption": "Two tracked routes on separate Ethernet links without manually declared neighbors. Verify automatic session creation, interval inheritance, floating path activation and restoration. Distance and metric are different controls.",
+    "native": "ip routing\ninterface Ethernet2\n no switchport\n ip address 192.0.2.0/31\n!\ninterface Ethernet3\n no switchport\n ip address 192.0.2.2/31\n!\nip route 198.51.100.0/24 192.0.2.1 track bfd\nip route 198.51.100.0/24 192.0.2.3 200 track bfd\n"
+  },
+  {
+    "id": "eos-static-distance-ecmp-tracked",
+    "feature": "static-route",
+    "source": "https://solidbe.nl/blog/techtalk/dynamisch-routeren-zonder-dynamische-protocollen-ospf-of-bgp/",
+    "assumption": "Equal-distance tracking requests are per next hop. Verify independent sessions and surviving path membership. The single-primary lab does not cover ECMP.",
+    "native": "ip route 198.51.100.0/24 192.0.2.1 25 track bfd\nip route 198.51.100.0/24 192.0.2.3 25 track bfd\n"
+  },
+  {
+    "id": "eos-bfd-static-auto-request",
+    "feature": "bfd",
+    "source": "https://solidbe.nl/blog/techtalk/dynamisch-routeren-zonder-dynamische-protocollen-ospf-of-bgp/",
+    "assumption": "Interface timers and two route clients, without a manual BFD neighbor. Check whether the release originates a session and protects both destinations.",
+    "native": "interface Ethernet2\n no switchport\n ip address 192.0.2.2/29\n bfd interval 500 min-rx 500 multiplier 5\n no shutdown\n!\ninterface Ethernet3\n no switchport\n ip address 203.0.113.1/24\n no shutdown\n!\nip routing\nip route 198.18.5.0/24 192.0.2.1 track bfd\nip route 198.51.100.0/24 192.0.2.1 track bfd\nip route 198.51.100.0/24 192.0.2.3 200\n"
+  },
+  {
+    "id": "eos-bfd-static-distance-request",
+    "feature": "bfd",
+    "source": "https://solidbe.nl/blog/techtalk/dynamisch-routeren-zonder-dynamische-protocollen-ospf-of-bgp/",
+    "assumption": "Both tracked primary routes use distance 25, with a floating alternate at 200. Check backup selection, restoration and the order of route arguments on the chosen release.",
+    "native": "interface Ethernet2\n no switchport\n ip address 192.0.2.2/29\n bfd interval 500 min-rx 500 multiplier 5\n bfd static neighbor 192.0.2.1\n no shutdown\n!\ninterface Ethernet3\n no switchport\n ip address 203.0.113.1/24\n no shutdown\n!\nip routing\nip route 198.18.5.0/24 192.0.2.1 25 track bfd\nip route 198.51.100.0/24 192.0.2.1 25 track bfd\nip route 198.51.100.0/24 192.0.2.3 200\n"
+  },
+  {
+    "id": "eos-bfd-static-tracked-readback",
+    "feature": "bfd",
+    "source": "https://solidbe.nl/blog/techtalk/dynamisch-routeren-zonder-dynamische-protocollen-ospf-of-bgp/",
+    "assumption": "Scoped cEOSarm 4.35.8M trial 3 running configuration with explicit per-route BFD. Both no shutdown commands were omitted. Compare the request separately. Peer state and delivery counters are in the trial observations.",
+    "native": "interface Ethernet2\n   no switchport\n   ip address 192.0.2.2/29\n   bfd interval 500 min-rx 500 multiplier 5\n   bfd static neighbor 192.0.2.1\ninterface Ethernet3\n   no switchport\n   ip address 203.0.113.1/24\nip routing\nip route 198.18.5.0/24 192.0.2.1 track bfd\nip route 198.51.100.0/24 192.0.2.1 track bfd\nip route 198.51.100.0/24 192.0.2.3 200\n"
+  },
+  {
+    "id": "eos-bfd-static-auto-readback",
+    "feature": "bfd",
+    "source": "https://solidbe.nl/blog/techtalk/dynamisch-routeren-zonder-dynamische-protocollen-ospf-of-bgp/",
+    "assumption": "Scoped cEOSarm 4.35.8M trial 4 running configuration with explicit per-route BFD. Both no shutdown commands were omitted. Compare the request separately. Peer state and delivery counters are in the trial observations.",
+    "native": "interface Ethernet2\n   no switchport\n   ip address 192.0.2.2/29\n   bfd interval 500 min-rx 500 multiplier 5\ninterface Ethernet3\n   no switchport\n   ip address 203.0.113.1/24\nip routing\nip route 198.18.5.0/24 192.0.2.1 track bfd\nip route 198.51.100.0/24 192.0.2.1 track bfd\nip route 198.51.100.0/24 192.0.2.3 200\n"
+  },
+  {
+    "id": "eos-bfd-static-distance-readback",
+    "feature": "bfd",
+    "source": "https://solidbe.nl/blog/techtalk/dynamisch-routeren-zonder-dynamische-protocollen-ospf-of-bgp/",
+    "assumption": "Scoped cEOSarm 4.35.8M trial 6 running configuration with explicit per-route BFD. Both no shutdown commands were omitted. Compare the request separately. Peer state and delivery counters are in the trial observations.",
+    "native": "interface Ethernet2\n   no switchport\n   ip address 192.0.2.2/29\n   bfd interval 500 min-rx 500 multiplier 5\n   bfd static neighbor 192.0.2.1\ninterface Ethernet3\n   no switchport\n   ip address 203.0.113.1/24\nip routing\nip route 198.18.5.0/24 192.0.2.1 track bfd 25\nip route 198.51.100.0/24 192.0.2.1 track bfd 25\nip route 198.51.100.0/24 192.0.2.3 200\n"
   }
 ]

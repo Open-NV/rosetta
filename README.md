@@ -80,6 +80,8 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 
 [Compare BGP export metrics on all eight profiles](docs/route-metrics.md). The [device examples](fixtures/devices/route-metrics/README.md) include route filters, direction, named dependencies and drift checks. The SONiC example is an unfiltered CONFIG_DB test for an isolated lab. A [cEOS peer received MED 75](docs/route-metrics.md#eos-syntax-and-peer-observation) after outbound continuation. Both ambiguous signed inputs remain visible beside the five matching forms.
 
+[Static route failover on EOS](docs/bfd.md#eos-static-neighbors-and-route-tracking) compares a manually declared BFD peer with explicit route tracking. In the cEOSarm lab, the session alone left both routes forwarding after expiry. Adding `track bfd` to the primary routes withdrew the single-path destination and moved the other prefix to the backup. The [replay tests](tests/opennv/test_eos_bfd_replay.py) retain both outcomes.
+
 [Autonomous IOS XE route tracking](docs/tracked-static-routes.md#catalyst-8000v-readback) matched all 13 lines on Catalyst 8000V. The probe was unscheduled. [Paired partner inputs](fixtures/devices/wan-tracking/README.md) exercise the separate offline models for VRFs and managed XE.
 
 For [Supermicro Enterprise Advanced SONiC](docs/sonic-supermicro.md), the inventory includes 32 IGMP snooping command sets with independent YANG expectations. The vendor parser preserves VLAN scope, explicit resets, multicast groups and timer units. These examples have offline coverage only.

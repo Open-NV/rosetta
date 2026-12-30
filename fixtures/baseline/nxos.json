@@ -9024,6 +9024,159 @@
       }
     }
   },
+  "nxos-ospfv3-esp-backbone": {
+    "native_sha256": "3969fbca402428c0471a974e7b1e866eb635f6ee334e43a060aee3ef87f7c8be",
+    "statements": 9,
+    "syntax_sha256": "14af1b3573554299764e816944fd1a153621ef797de364d5f67577c059afb789",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::1/64"
+                ],
+                "name": "Ethernet3/2",
+                "ospfv3": {
+                  "area": 0,
+                  "ipsec-esp": {
+                    "authentication-chain": "LAB-AUTH-1",
+                    "encryption-chain": "LAB-ENC-1",
+                    "spi": 444
+                  },
+                  "process": "1",
+                  "profile": "nxos"
+                },
+                "routed": true
+              },
+              "name": "Ethernet3/2"
+            }
+          ]
+        },
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "1",
+              "profile": "nxos",
+              "router-id": "192.0.2.1",
+              "syntax": "router-ospfv3"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "ospfv3",
+              "imp"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-ospfv3-esp-branch": {
+    "native_sha256": "150665667b9083d7dbdb191533e40fb35bf774c2ba0f19ee06aaa7a7e3f76874",
+    "statements": 9,
+    "syntax_sha256": "5ea44fa718ad9b4973ee7cc6b96a30a13fb935a9bb0a42da4ea595b19b72277d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:2::2/64"
+                ],
+                "name": "Ethernet2/1",
+                "ospfv3": {
+                  "area": 25,
+                  "ipsec-esp": {
+                    "authentication-chain": "LAB-AUTH-2",
+                    "encryption-chain": "LAB-ENC-2",
+                    "spi": 256
+                  },
+                  "process": "LAB",
+                  "profile": "nxos"
+                },
+                "routed": true
+              },
+              "name": "Ethernet2/1"
+            }
+          ]
+        },
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "LAB",
+              "profile": "nxos",
+              "router-id": "192.0.2.2",
+              "syntax": "router-ospfv3"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "ospfv3",
+              "imp"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-ospfv3-esp-uplink": {
+    "native_sha256": "a53d2dfcf1321a10fdc6564642c676ae3225fddfc28d59227e60499df2217739",
+    "statements": 9,
+    "syntax_sha256": "226988dfb52623760b9e529e86fe1c2d876560e68fb0ec19f3cd4379dd42e1c8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:3::3/64"
+                ],
+                "name": "Ethernet1/4",
+                "ospfv3": {
+                  "area": 45,
+                  "ipsec-esp": {
+                    "authentication-chain": "LAB-AUTH-3",
+                    "encryption-chain": "LAB-ENC-3",
+                    "spi": 3001
+                  },
+                  "process": "UPLINK",
+                  "profile": "nxos"
+                },
+                "routed": true
+              },
+              "name": "Ethernet1/4"
+            }
+          ]
+        },
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "UPLINK",
+              "profile": "nxos",
+              "router-id": "192.0.2.3",
+              "syntax": "router-ospfv3"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "ospfv3",
+              "imp"
+            ]
+          }
+        }
+      }
+    }
+  },
   "nxos-ospfv3-interface-cost": {
     "native_sha256": "3484dc1cbe4847221666a814d85f122ed078bb9738ba207ca14dccb064ae2093",
     "statements": 2,

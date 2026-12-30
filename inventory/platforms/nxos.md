@@ -151,14 +151,14 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Static routes | V | — | [Path](../schema/search.md#match-nxos-static-routes) | [Vector 6](../../fixtures/typed/nxos.json#L2621) · [Strict 3](../../fixtures/research/nxos.json#L850) | v4/v6, default, recursive, discard, distance, tag, name, track and VRF |
+| Static routes | V | — | [Path](../schema/search.md#match-nxos-static-routes) | [Vector 6](../../fixtures/typed/nxos.json#L2621) · [Strict 3](../../fixtures/research/nxos.json#L850) | v4/v6, default, recursive, discard, distance, tag, name, numeric and BFD tracking, floating routes and VRF |
 | Policy-based routing | P | — | [Path](../schema/search.md#match-nxos-policy-based-routing) | [Vector 4](../../fixtures/typed/nxos.json#L3578) · [Strict 2](../../fixtures/research/nxos.json#L885) | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | P | [documented 17](#source-17) | [Path](../schema/search.md#match-nxos-ecmp-and-hashing) | [Strict 2](../../fixtures/research/nxos.json#L899) · [Inspect 2](../../fixtures/research/nxos.json#L983) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
-| BFD | P | — | [Path](../schema/search.md#match-nxos-bfd) | [Strict 2](../../fixtures/research/nxos.json#L906) | Single/multihop, echo, timers, demand mode, bundle members, per-family destinations, profiles and protocol binding |
+| BFD | P | — | [Path](../schema/search.md#match-nxos-bfd) | [Strict 2](../../fixtures/research/nxos.json#L906) | Single/multihop, echo, timers, demand mode, bundle members, per-family destinations, profiles, protocol binding, tracked static route withdrawal and recovery |
 | RIP and RIPng | P | [documented 384](#source-384) · [caveat 783](#source-783) · [caveat 807](#source-807) | — | [Vector 1](../../fixtures/typed/nxos.json#L3859) · [Strict 15](../../fixtures/research/nxos.json#L913) | Versions, default origination, authentication, passive interfaces, partner prefix filters, directional route maps and policies by process and port, offsets, timers and, on managed IOS XE cEdge only, RIPng service VPNs and summaries |
 | EIGRP | V | — | [Path](../schema/search.md#match-nxos-eigrp) | [Strict 4](../../fixtures/research/nxos.json#L927) | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
 | OSPFv2 | V | [documented 17](#source-17) | [Path](../schema/search.md#match-nxos-ospfv2) | [Vector 3](../../fixtures/typed/nxos.json#L793) · [Strict 1](../../fixtures/research/nxos.json#L45) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
-| OSPFv3 | V | [documented 17](#source-17) | [Path](../schema/search.md#match-nxos-ospfv3) | [Vector 5](../../fixtures/typed/nxos.json#L688) · [Strict 7](../../fixtures/research/nxos.json#L941) | IPv4 and IPv6 families, instances, areas, link cost, network type, timers, priority, inheritance, passive, MTU, BFD and IPsec authentication |
+| OSPFv3 | V | [documented 17](#source-17) · [caveat 1307](#source-1307) | [Path](../schema/search.md#match-nxos-ospfv3) | [Vector 5](../../fixtures/typed/nxos.json#L688) · [Strict 7](../../fixtures/research/nxos.json#L941) | IPv4 and IPv6 families, instances, areas, link cost, network type, timers, priority, inheritance, passive, MTU, BFD and IPsec authentication |
 | OSPF areas | V | — | — | [Strict 5](../../fixtures/research/nxos.json#L948) | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
 | OSPF convergence | V | — | — | [Strict 1](../../fixtures/research/nxos.json#L955) | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
 | IS-IS | V | [caveat 18](#source-18) | [Path](../schema/search.md#match-nxos-is-is) | [Vector 13](../../fixtures/typed/nxos.json#L4400) · [Strict 20](../../fixtures/research/nxos.json#L2033) · [Inspect 4](../../fixtures/research/nxos.json#L969) | NET, levels, topology, circuit type, wide metrics, authentication and overload |
@@ -244,7 +244,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Threat and content policy | - | — | — | — | IDS/IPS, URL filtering, app classification, update feeds and inspection |
 | MACsec policy | P | — | [Path](../schema/search.md#match-nxos-macsec-policy) | [Vector 15](../../fixtures/typed/nxos.json#L397) · [Strict 4](../../fixtures/research/nxos.json#L66) · [Inspect 2](../../fixtures/research/nxos.json#L59) | MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay |
 | MACsec forwarding | H | — | — | [Plan 2](../../fixtures/hardware/nxos.json#L57) | Endpoint key rollover, peer fallback, encrypted packet counters, replay drops, line rate and separate tagged frame transit |
-| IPsec and IKE | X | [excluded 20](#source-20) | — | [Strict 1](../../fixtures/research/nxos.json#L1382) | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
+| IPsec and IKE | X | [excluded 20](#source-20) · [caveat 1307](#source-1307) | — | [Strict 4](../../fixtures/research/nxos.json#L1382) | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD, rekey and OSPFv3 transport protection where applicable |
 | Remote access | - | — | — | — | IKEv2, TLS VPNs, user pools, split routing, accounting and policy |
 | WireGuard | - | — | — | — | Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive |
 | OpenVPN and SSTP | - | — | — | — | Client/server, pool, PKI references, transport and tunnel options |
@@ -545,3 +545,9 @@ Scalar, signed metric and vector fields with an MTU ceiling of 16777215. Check r
 **documented** · [Nexus 9000 NX-OS 10.6(x)](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_route_policy_manager.html)
 
 Named sequenced lists and route maps. EVPN requires 10.6(2)F or later. Check release and AF separately on a virtual Nexus.
+
+### Source 1307
+
+**caveat** · [Nexus 9000 10.6(x) OSPFv3 over Ethernet](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-ospfv3-93x.html)
+
+Cisco documents OSPFv3 transport protection with feature ospfv3 and feature imp. Key-chain references require separate provisioning from 10.4(1)F. Confirm platform eligibility and matching peers. The Lite exclusion applies to the image. Generic site-to-site IKE remains unqualified.

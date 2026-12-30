@@ -509,7 +509,9 @@ def _cli(
                     command += f" track {route['track']}"
                 lines.append(command)
             else:
-                lines.append(f"ip route {prefix} {hop}")
+                distance = f" {route['distance']}" if "distance" in route else ""
+                tracking = " track bfd" if route.get("track-bfd") else ""
+                lines.append(f"ip route {prefix} {hop}{tracking}{distance}")
     if xr and routes:
         lines.append("!")
     monitoring = routing.get("bmp")
@@ -1099,7 +1101,7 @@ def translate(platform, candidate):
         raise ConfigError("BGP monitoring requires the original profile")
     for route in device.get("routing", {}).get("static-route", []):
         if route.get("profile") and route["profile"] != platform:
-            raise ConfigError("IOS static-route options require their source profile")
+            raise ConfigError("Static-route options require their source profile")
         hop = route["next-hop"]
         if (hop in {"blackhole", "reject"} and platform != "vyos") or (
             hop == "Null0" and platform in {"vyos", "sonic"}

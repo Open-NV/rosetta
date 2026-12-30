@@ -1,5 +1,7 @@
 # Tracked autonomous IOS static routes
 
+For EOS static BFD tracking and administrative distance, see the [Ethernet BFD trials](bfd.md#eos-static-neighbors-and-route-tracking).
+
 Rosetta models a bounded autonomous IOS and IOS XE IPv4 static-route form with
 an optional administrative distance and numeric object-tracking ID:
 

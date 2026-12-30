@@ -6719,7 +6719,7 @@ module opennv-rosetta {
         }
         leaf-list nxos-feature {
           type enumeration {
-            enum bgp; enum eigrp; enum ospf; enum ospfv3; enum isis; enum lacp;
+            enum bgp; enum eigrp; enum ospf; enum ospfv3; enum imp; enum isis; enum lacp;
             enum pim; enum msdp; enum rip; enum mvpn; enum "mpls l3vpn";
             enum vpc; enum interface-vlan; enum dhcp; enum macsec; enum nat; enum otv; enum lisp;
             enum hsrp; enum vrrpv3; enum glbp; enum vtp;
@@ -9234,8 +9234,11 @@ module opennv-rosetta {
           leaf ipv6-multiplier { type uint8 { range "3..50"; } }
           leaf-list static-neighbor {
             type ip-literal { pattern '[0-9]{1,3}(\.[0-9]{1,3}){3}'; }
-            must "(../profile = 'ios' or ../profile = 'iosxe') and ../kind = 'interface-timers'";
-            description "IPv4 single-hop BFD static-route peers on this Ethernet port.";
+            must "(../profile = 'ios' or ../profile = 'iosxe' or ../profile = 'eos') and ../kind = 'interface-timers'";
+            description
+              "IPv4 single-hop BFD static-route peers on this Ethernet port.
+               EOS renders bindings under the interface, IOS and autonomous
+               IOS XE render a global route binding.";
           }
           leaf transmit-interval-ms { type uint32 { range "10..60000"; } units milliseconds; }
           leaf receive-interval-ms { type uint32 { range "10..60000"; } units milliseconds; }
@@ -9943,8 +9946,8 @@ module opennv-rosetta {
         }
         uses static-path;
         leaf profile {
-          type enumeration { enum ios; enum iosxe; }
-          description "Source profile for autonomous IOS/IOS XE static-route options.";
+          type enumeration { enum ios; enum iosxe; enum eos; }
+          description "Source profile for explicit IPv4 static-route options.";
         }
         leaf distance { type uint8 { range "1..255"; } }
         leaf track {
@@ -9961,8 +9964,16 @@ module opennv-rosetta {
             "Physical exit port in a fully specified autonomous IPv4 static
              route. The SONiC positional ECMP slot is represented separately.";
         }
-        must "not(distance or track or exit-interface) or profile";
-        must "not(profile) or distance or track or exit-interface";
+        leaf track-bfd {
+          type boolean;
+          must "../profile = 'eos' and . = 'true'";
+          description
+            "Explicit EOS route tracking. An interface static BFD peer
+             alone does not express this dependency.";
+        }
+        must "not(distance or track or track-bfd or exit-interface) or profile";
+        must "not(profile) or distance or track or track-bfd or exit-interface";
+        must "not(profile = 'eos') or (not(track or exit-interface or outgoing-interface or sonic-options) and not(contains(prefix, ':')) and not(contains(next-hop, ':')) and contains(next-hop, '.'))";
         must "not(track) or (not(contains(prefix, ':')) and not(contains(next-hop, ':')))";
       }
       container bgp {

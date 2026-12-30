@@ -676,24 +676,31 @@ def validate(candidate):
                 raise ConfigError("Discard route cannot specify another interface")
         elif ip(hop, family=ip_network(prefix).version) != hop:
             raise ConfigError("Use canonical route keys")
-        if {"profile", "distance", "track", "exit-interface"} & row.keys():
-            if row.get("profile") not in {"ios", "iosxe"}:
-                raise ConfigError(
-                    "Profile-specific IPv4 static route options require IOS or IOS XE"
-                )
+        if {"profile", "distance", "track", "track-bfd", "exit-interface"} & row.keys():
+            if row.get("profile") not in {"ios", "iosxe", "eos"}:
+                raise ConfigError("Unknown IPv4 static route profile")
+            if "distance" in row and (
+                type(row["distance"]) is not int or not 1 <= row["distance"] <= 255
+            ):
+                raise ConfigError("Administrative distance must be between 1 and 255")
+            if row["profile"] == "eos" and ("track" in row or "exit-interface" in row):
+                raise ConfigError("Numeric tracking and explicit exit ports require IOS or IOS XE")
+            if "track-bfd" in row and (row["profile"] != "eos" or row["track-bfd"] is not True):
+                raise ConfigError("Static route track bfd requires explicit EOS activation")
             if ip_network(prefix).version != 4 or hop in {"Null0", "blackhole", "reject"}:
-                raise ConfigError("IOS static route options require an IPv4 next-hop route")
-            if not {"distance", "track", "exit-interface"}.intersection(row):
+                raise ConfigError("Static route options require an IPv4 next-hop route")
+            if not {"distance", "track", "track-bfd", "exit-interface"}.intersection(row):
                 raise ConfigError("A static route profile requires an explicit option")
             if {"outgoing-interface", "sonic-options"} & row.keys():
-                raise ConfigError("IOS static route options cannot be combined with SONiC settings")
+                raise ConfigError("Static route options cannot be combined with SONiC settings")
+            if row["profile"] == "eos" or "exit-interface" in row:
+                addr = ip_address(hop)
+                if addr.is_multicast or addr.is_loopback or addr.is_reserved or not int(addr) >> 24:
+                    raise ConfigError("Expected a unicast IPv4 Ethernet next hop")
             if "exit-interface" in row:
                 name = row["exit-interface"]
                 if not bfd.IOS_ETHERNET.fullmatch(name):
                     raise ConfigError("Expected a physical Ethernet exit interface")
-                addr = ip_address(hop)
-                if addr.is_multicast or addr.is_loopback or addr.is_reserved or not int(addr) >> 24:
-                    raise ConfigError("Expected a unicast IPv4 Ethernet next hop")
                 port = route_ports.get(name, {})
                 if port.get("routed") is False or {"vrf", "mode", "channel-group"} & port.keys():
                     raise ConfigError("Global static route requires a routed default-VRF port")

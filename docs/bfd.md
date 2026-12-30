@@ -8,7 +8,7 @@ session. A protocol binding supplies no implicit timer values.
 |---|---|---|
 | IOS | Interface timers with `min_rx`, explicit Ethernet echo state and single-hop IPv4 static neighbors | 50–999 ms, multiplier 3–50 |
 | NX-OS | Interface timers with `min_rx` | 50–999 ms, multiplier 1–50. The default 50/50/3 settings can inherit global values on recent releases. |
-| EOS | Interface timers with `min-rx` | 50–60000 ms, multiplier 3–50 |
+| EOS | Interface timers with `min-rx`, IPv4 static Ethernet peers and per-route `track bfd` | 50–60000 ms, multiplier 3–50 |
 | Autonomous IOS XE | OSPFv2 `bfd all-interfaces`, Ethernet timers and echo state, single-hop IPv4 static neighbors | One matching OSPF process in the default VRF. Interface profile range 50–999 ms and multiplier 3–50 |
 | IOS XR | Bundle IETF mode, per-family destinations, intervals, multipliers and fast detection | Explicit mode and address families. Use `parse_xr_session` for an example ending in `commit`. |
 | VyOS | Named profiles and peer sessions | 10–60000 ms, multiplier 2–255. Peer options include source, VRF, profile, echo, passive, shutdown and multihop. |
@@ -193,3 +193,126 @@ The model stores the explicit IETF mode, then keeps the destination, fast detect
 | Multiplier | 3 through 50 | Verify the negotiated intervals and observed detection time |
 
 The [timer procedure](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/26xx/b-routing-cg-26xx-ncs540/bfd-over-bundle.pdf#page=18) distinguishes the IPv4 command minimum of 2 from the supported minimum of 3. The IPv6 profile applies the same conservative bounds as an assumption. [IPv6 offload restrictions](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/26xx/b-routing-cg-26xx-ncs540/bfd-over-bundle.pdf#page=43) can further restrict intervals and session count. The [regressions](../tests/opennv/test_xr_bundle_bfd.py) exercise representation and validation. They leave actual member loss, BFD session establishment and traffic recovery open.
+
+## EOS static neighbors and route tracking
+
+An [Arista community example](https://arista.my.site.com/AristaCommunity/s/topic/0TO2I000000DaZjWAK/bfd)
+places `bfd static neighbor` on the Ethernet interface. A
+[separate worked example](https://solidbe.nl/blog/techtalk/dynamisch-routeren-zonder-dynamische-protocollen-ospf-of-bgp/)
+sets `track bfd` on each static route. The cEOSarm 4.35.8M
+[command help](../fixtures/captures/eos/bfd/options/trial-1/observations.json)
+offers `track` after an IPv4 gateway and `bfd` after `track`.
+
+Rosetta records interface neighbors in `routing/bfd/setting/static-neighbor`
+and the route's explicit request in `routing/static-route/track-bfd`.
+An omitted request stays absent. One gateway can serve several prefixes
+with different tracking choices. Device review flags a route that matches
+a declared static BFD neighbor but omits tracking. Some routes may be
+intentionally unprotected. Check each prefix before making a change.
+
+The IPv4 route keeps `prefix` and `next-hop` as its key. An explicit
+`distance` is an integer from 1 to 255. The [EOS IPv4 reference](https://www.arista.com/en/um-eos/eos-ipv4)
+gives an implicit value of 1 for an omitted distance. Rosetta preserves
+the omission and reports a change if readback inserts or removes an
+explicit value. The model keeps numeric IOS tracking objects, EOS BFD
+activation and SONiC route attributes separate. This EOS subset covers
+the default VRF with IPv4 next-hop addresses. It does not infer tracking
+from a matching next hop, infer explicit peer configuration from a route,
+or convert distance into metric.
+
+### What changed on the wire
+
+The [initial trial](../fixtures/captures/eos/bfd/static/trial-1/observations.json)
+retained both interface settings and the three static routes. The bundled
+interpreter rejected the packet worker's dataclass option. No peer trial
+ran until that incompatibility was removed.
+
+The [second trial](../fixtures/captures/eos/bfd/static/trial-2/observations.json)
+is a negative control. With only `bfd static neighbor 192.0.2.1` on
+Ethernet2, the neighbor went Down, Up, Down and Up again. In the stable
+down period the guest sent 18 Down packets reporting expiry. Both
+directly connected targets replied in all 16 rounds. All 16 probes for
+each remote destination still used the primary next-hop MAC, including
+the prefix with a floating alternative. The route display parser marked
+both next hops as unclassified. The packet counts establish which next
+hop forwarded traffic.
+
+### Explicit per-route tracking
+
+The [third trial](../fixtures/captures/eos/bfd/static/trial-3/observations.json)
+added `track bfd` to the two primary routes. The alternate stayed
+untracked. Both gateways were on Ethernet2 and the sender used Ethernet3.
+
+```text
+interface Ethernet2
+ no switchport
+ ip address 192.0.2.2/29
+ bfd interval 500 min-rx 500 multiplier 5
+ bfd static neighbor 192.0.2.1
+!
+interface Ethernet3
+ no switchport
+ ip address 203.0.113.1/24
+!
+ip routing
+ip route 198.18.5.0/24 192.0.2.1 track bfd
+ip route 198.51.100.0/24 192.0.2.1 track bfd
+ip route 198.51.100.0/24 192.0.2.3 200
+```
+
+| Stable period | Peer | 198.18.5.0/24 | 198.51.100.0/24 | Each connected control |
+| --- | --- | --- | --- | --- |
+| Before negotiation | Down | Absent, 0 egress | Backup, 12/12 returns | 12/12 |
+| Active | Up | Primary, 16/16 returns | Primary, 16/16 returns | 16/16 |
+| After expiry | Down | Absent, 0 egress | Backup, 16/16 returns | 16/16 |
+| After recovery | Up | Primary, 16/16 returns | Primary, 16/16 returns | 16/16 |
+
+Two samples per stable period confirmed both connected prefixes and
+the selected routes. The parser joins wrapped static route lines in this
+trial. Packet identity, next-hop MAC, TTL change and the return path are
+checked separately. Negotiation, interruption and restart have distinct
+transition windows. The first five floating probes in the 24-round
+interruption window continued over the primary and the remaining 19
+used the backup. These counts give no subsecond convergence guarantee.
+
+The [request and readback examples](../fixtures/research/eos.json) retain
+two explicit `no shutdown` commands only in the submitted configuration.
+The [replay tests](../tests/opennv/test_eos_bfd_replay.py) require the
+full comparison to report that difference. Omitting just those two
+commands makes the selected models equivalent. The operational evidence
+does not establish default behavior on other releases, interface
+persistence after reboot or failover after physical link loss.
+
+### Automatic session and explicit distance
+
+The [fourth trial](../fixtures/captures/eos/bfd/static/trial-4/observations.json)
+removed only the explicit interface neighbor. The timer command and
+both route tracking requests remained. BFD reached Up, expired and
+recovered. No manual neighbor appeared in any read. The steady results
+matched the table above.
+
+The [fifth trial](../fixtures/captures/eos/bfd/static/trial-5/observations.json)
+restored the interface neighbor and set both primary distances to 25.
+The route table and packet checks passed. The configuration projection
+did not recognize two route lines in each read. The incomplete record
+cannot recover their text.
+
+The [sixth trial](../fixtures/captures/eos/bfd/static/trial-6/observations.json)
+used identical commands with a filter accepting both argument orders.
+The switch accepted the first form and returned the second for both
+primary prefixes.
+
+```text
+ip route 198.51.100.0/24 192.0.2.1 25 track bfd
+ip route 198.51.100.0/24 192.0.2.1 track bfd 25
+```
+
+Rosetta renders the second spelling. The two lines above describe one
+route and belong in separate inputs. The [model tests](../tests/opennv/test_eos_bfd_static.py)
+compare both orders across distances 1 through 255. Only 25 was
+measured as an explicit tracked primary distance in these trials.
+Two stable route-table samples per window confirmed distance 25
+when Up and the distance 200 backup when Down. Forwarding again matched
+the table. All these experiments used a shared gateway segment on one
+virtual switch. Two independent uplinks, ECMP, VRFs, multihop BFD,
+hardware offload and physical failure remain separate qualification work.

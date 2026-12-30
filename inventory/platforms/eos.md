@@ -149,10 +149,10 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Static routes | V | [documented 64](#source-64) · [local-readback 88](#source-88) · [local-readback 1252](#source-1252) · [local-readback 1261](#source-1261) | [Path](../schema/search.md#match-eos-static-routes) | [Vector 6](../../fixtures/typed/eos.json#L2187) · [Strict 1](../../fixtures/research/eos.json#L108) | v4/v6, default, recursive, discard, distance, tag, name, track and VRF |
+| Static routes | V | [documented 64](#source-64) · [local-readback 88](#source-88) · [local-readback 1252](#source-1252) · [local-readback 1261](#source-1261) · [documented 1308](#source-1308) · [caveat 1309](#source-1309) · [local-incomplete 1310](#source-1310) · [local-mismatch 1312](#source-1312) · [local-syntax 1313](#source-1313) · [local-readback 1314](#source-1314) · [local-control-plane 1315](#source-1315) · [local-software-forwarding 1316](#source-1316) · [local-readback 1317](#source-1317) · [local-control-plane 1318](#source-1318) · [local-software-forwarding 1319](#source-1319) · [local-incomplete 1320](#source-1320) · [local-readback 1321](#source-1321) · [local-control-plane 1322](#source-1322) · [local-software-forwarding 1323](#source-1323) | [Path](../schema/search.md#match-eos-static-routes) | [Vector 6](../../fixtures/typed/eos.json#L2187) · [Strict 6](../../fixtures/research/eos.json#L108) | v4/v6, default, recursive, discard, distance, tag, name, numeric and BFD tracking, floating routes and VRF |
 | Policy-based routing | P | [local-mismatch 533](#source-533) · [local-mismatch 536](#source-536) · [local-mismatch 538](#source-538) · [local-readback 539](#source-539) · [local-readback 540](#source-540) | [Path](../schema/search.md#match-eos-policy-based-routing) | [Vector 6](../../fixtures/typed/eos.json#L3112) · [Strict 2](../../fixtures/research/eos.json#L857) | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | P | — | — | [Strict 2](../../fixtures/research/eos.json#L864) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
-| BFD | V | [local-readback 380](#source-380) · [local-readback 387](#source-387) | [Path](../schema/search.md#match-eos-bfd) | [Strict 1](../../fixtures/research/eos.json#L871) | Single/multihop, echo, timers, demand mode, bundle members, per-family destinations, profiles and protocol binding |
+| BFD | V | [local-readback 380](#source-380) · [local-readback 387](#source-387) · [caveat 1309](#source-1309) · [local-incomplete 1310](#source-1310) · [local-control-plane 1311](#source-1311) · [local-mismatch 1312](#source-1312) · [local-syntax 1313](#source-1313) · [local-readback 1314](#source-1314) · [local-control-plane 1315](#source-1315) · [local-software-forwarding 1316](#source-1316) · [local-readback 1317](#source-1317) · [local-control-plane 1318](#source-1318) · [local-software-forwarding 1319](#source-1319) · [local-incomplete 1320](#source-1320) · [local-readback 1321](#source-1321) · [local-control-plane 1322](#source-1322) · [local-software-forwarding 1323](#source-1323) | [Path](../schema/search.md#match-eos-bfd) | [Strict 14](../../fixtures/research/eos.json#L871) | Single/multihop, echo, timers, demand mode, bundle members, per-family destinations, profiles, protocol binding, tracked static route withdrawal and recovery |
 | RIP and RIPng | V | [local-readback 416](#source-416) · [local-rejection 417](#source-417) · [local-readback 419](#source-419) · [local-readback 477](#source-477) · [local-incomplete 486](#source-486) · [local-incomplete 487](#source-487) · [local-readback 488](#source-488) · [local-control-plane 489](#source-489) · [local-rejection 765](#source-765) · [local-readback 766](#source-766) · [local-readback 767](#source-767) · [local-control-plane 768](#source-768) · [local-mismatch 769](#source-769) · [local-readback 770](#source-770) · [local-mismatch 771](#source-771) · [local-readback 772](#source-772) · [local-mismatch 773](#source-773) · [local-readback 884](#source-884) · [local-control-plane 885](#source-885) · [local-incomplete 1249](#source-1249) · [local-incomplete 1250](#source-1250) · [local-mismatch 1251](#source-1251) · [local-readback 1252](#source-1252) · [local-mismatch 1253](#source-1253) · [local-incomplete 1260](#source-1260) · [local-readback 1261](#source-1261) · [local-control-plane 1262](#source-1262) | — | [Vector 3](../../fixtures/typed/eos.json#L4030) · [Strict 7](../../fixtures/research/eos.json#L1368) · [Inspect 1](../../fixtures/research/eos.json#L878) | Versions, default origination, authentication, passive interfaces, partner prefix filters, directional route maps and policies by process and port, offsets, timers and, on managed IOS XE cEdge only, RIPng service VPNs and summaries |
 | EIGRP | ? | — | — | — | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
 | OSPFv2 | V | [local-readback 214](#source-214) · [local-readback 302](#source-302) | [Path](../schema/search.md#match-eos-ospfv2) | [Vector 4](../../fixtures/typed/eos.json#L618) · [Strict 1](../../fixtures/research/eos.json#L101) · [Inspect 1](../../fixtures/research/eos.json#L143) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
@@ -242,7 +242,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Threat and content policy | - | — | — | — | IDS/IPS, URL filtering, app classification, update feeds and inspection |
 | MACsec policy | P | — | [Path](../schema/search.md#match-eos-macsec-policy) | [Vector 6](../../fixtures/typed/eos.json#L397) · [Inspect 2](../../fixtures/research/eos.json#L87) | MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay |
 | MACsec forwarding | H | [documented 1263](#source-1263) | — | [Vector 2](../../fixtures/typed/eos.json#L4674) · [Strict 10](../../fixtures/research/eos.json#L3321) · [Plan 3](../../fixtures/hardware/eos.json#L57) | Endpoint key rollover, peer fallback, encrypted packet counters, replay drops, line rate and separate tagged frame transit |
-| IPsec and IKE | P | — | — | [Strict 2](../../fixtures/research/eos.json#L955) | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
+| IPsec and IKE | P | — | — | [Strict 2](../../fixtures/research/eos.json#L955) | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD, rekey and OSPFv3 transport protection where applicable |
 | Remote access | - | — | — | — | IKEv2, TLS VPNs, user pools, split routing, accounting and policy |
 | WireGuard | - | — | — | — | Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive |
 | OpenVPN and SSTP | - | — | — | — | Client/server, pool, PKI references, transport and tunnel options |
@@ -2073,3 +2073,99 @@ Two matching readbacks per stage for a static unicast entry on an access port, r
 **local-software-forwarding** · [cEOSarm 4.35.8M static MAC port transitions](../../fixtures/captures/eos/fdb/context/trial-1/provenance.json)
 
 Private Ethernet2 ingress. Two samples per stage. The pinned target reached only Ethernet3 untagged or Ethernet4 tagged VLAN 100. Both removals restored the flood set. No leakage to Ethernet5 in VLAN 101.
+
+### Source 1308
+
+**documented** · [EOS IPv4 static route administrative distance](https://www.arista.com/en/um-eos/eos-ipv4)
+
+The command reference lists values 1 through 255, with an omitted value defaulting to 1. A higher distance is a backup only when the lower-distance path is ineligible. Confirm installation and forwarding on each target.
+
+### Source 1309
+
+**caveat** · [Arista community direct Ethernet static BFD](https://arista.my.site.com/AristaCommunity/s/topic/0TO2I000000DaZjWAK/bfd)
+
+The interface command creates a peer. The command alone does not establish withdrawal of matching static routes. Check route-specific configuration and forwarding on the intended release.
+
+### Source 1310
+
+**local-incomplete** · [cEOSarm 4.35.8M static BFD trial 1](../../fixtures/captures/eos/bfd/static/trial-1/provenance.json)
+
+Sixteen commands and a scoped initial read were recorded. The peer stopped before sending because the guest interpreter could not load the dataclass with slots.
+
+### Source 1311
+
+**local-control-plane** · [cEOSarm 4.35.8M static BFD session trial 2](../../fixtures/captures/eos/bfd/static/trial-2/observations.json)
+
+Two reads in each steady phase showed Down, Up, Down, Up. Received BFD packets showed expiry on interruption. Both directly connected controls continued to return packets.
+
+### Source 1312
+
+**local-mismatch** · [cEOSarm 4.35.8M static route failure trial 2](../../fixtures/captures/eos/bfd/static/trial-2/provenance.json)
+
+During 16 stable down rounds after expiry, all probes for both remote destinations still used the primary MAC. The session alone did not protect either route. The first route display projection could not classify its next-hop text.
+
+### Source 1313
+
+**local-syntax** · [cEOSarm 4.35.8M IPv4 BFD CLI help](../../fixtures/captures/eos/bfd/options/trial-1/observations.json)
+
+The route help listed track after the IPv4 next hop and bfd after track. Completion evidence alone cannot establish behavior.
+
+### Source 1314
+
+**local-readback** · [cEOSarm 4.35.8M static BFD trial 3](../../fixtures/captures/eos/bfd/static/trial-3/observations.json)
+
+Both primary routes retained track bfd and the fallback retained distance 200. Eight reads retained the same interface timers, static neighbor and route lines.
+
+### Source 1315
+
+**local-control-plane** · [cEOSarm 4.35.8M tracked route states trial 3](../../fixtures/captures/eos/bfd/static/trial-3/provenance.json)
+
+With both connected links up, peer Down removed the single-path prefix and selected the distance 200 route for the other prefix. Up restored both primary paths at distance 1.
+
+### Source 1316
+
+**local-software-forwarding** · [cEOSarm 4.35.8M tracked route packets trial 3](../../fixtures/captures/eos/bfd/static/trial-3/observations.json)
+
+All 16 stable probes after expiry returned over the backup for the floating destination and none left for the single destination. Recovery returned all 16 per destination via the primary. Both gateways shared one Ethernet segment.
+
+### Source 1317
+
+**local-readback** · [cEOSarm 4.35.8M automatic BFD client trial 4](../../fixtures/captures/eos/bfd/static/trial-4/observations.json)
+
+The two tracked routes and interface timers remained present without a manually configured static BFD neighbor. No explicit neighbor appeared on any repeated configuration read.
+
+### Source 1318
+
+**local-control-plane** · [cEOSarm 4.35.8M automatic peer states trial 4](../../fixtures/captures/eos/bfd/static/trial-4/provenance.json)
+
+A session formed from route tracking alone. Both connected prefixes stayed present during expiry. The tracked single path disappeared, the floating destination switched to distance 200 and both recovered.
+
+### Source 1319
+
+**local-software-forwarding** · [cEOSarm 4.35.8M automatic peer packets trial 4](../../fixtures/captures/eos/bfd/static/trial-4/observations.json)
+
+With timers but no manual neighbor, all 16 floating probes returned via the backup after expiry. No single-path probe left. All 16 per destination returned over the primary after recovery.
+
+### Source 1320
+
+**local-incomplete** · [cEOSarm 4.35.8M explicit distance trial 5](../../fixtures/captures/eos/bfd/static/trial-5/provenance.json)
+
+Both primary routes accepted distance 25 before track bfd. The routing table showed distance 25 and the forwarding counters passed. All projections had two unrecognized route lines. This trial cannot confirm the running configuration spelling.
+
+### Source 1321
+
+**local-readback** · [cEOSarm 4.35.8M tracked distance trial 6](../../fixtures/captures/eos/bfd/static/trial-6/observations.json)
+
+The two primary routes accepted 25 track bfd and returned track bfd 25. Eight repeated reads agreed without unclassified route lines. The backup retained distance 200.
+
+### Source 1322
+
+**local-control-plane** · [cEOSarm 4.35.8M distance selection trial 6](../../fixtures/captures/eos/bfd/static/trial-6/provenance.json)
+
+Down selected only the untracked distance 200 path. Both primary routes at distance 25 appeared after negotiation, disappeared at expiry and returned after recovery.
+
+### Source 1323
+
+**local-software-forwarding** · [cEOSarm 4.35.8M distance packets trial 6](../../fixtures/captures/eos/bfd/static/trial-6/observations.json)
+
+All 16 floating requests returned through the backup and no single-path request exited after expiry. Both destinations returned all 16 probes via the primary after recovery.

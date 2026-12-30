@@ -32,6 +32,7 @@ VYOS_VALUES = {
     ("minimum-ttl",): "minimum-ttl",
 }
 VYOS_COMMON = {*VYOS_INTERVALS.values(), "echo-mode", "passive", "shutdown", "minimum-ttl"}
+EOS_ETHERNET = re.compile(r"Ethernet[1-9][0-9]*(?:/[1-9][0-9]*){0,2}")
 IOS_ETHERNET = re.compile(
     r"(?:Ethernet|FastEthernet|GigabitEthernet|TenGigabitEthernet|FortyGigabitEthernet|HundredGigE)[0-9]+(?:/[0-9]+){0,3}"
 )
@@ -47,8 +48,17 @@ def static_address(value):
     return value
 
 
+def _static_peer(row, peer):
+    value = static_address(peer)
+    peers = row.setdefault("static-neighbor", [])
+    if value in peers:
+        raise ConfigError("Duplicate static BFD neighbor")
+    peers.append(value)
+
+
 def static_lines(row):
-    if "static-neighbor" not in row:
+    """IOS bindings are global. EOS bindings belong to their interface."""
+    if "static-neighbor" not in row or row["profile"] == "eos":
         return []
     name = re.sub(r"(?<=[A-Za-z])(?=[0-9])", " ", row["interface"], count=1)
     return [f"ip route static bfd {name} {peer}" for peer in row["static-neighbor"]]
@@ -106,11 +116,7 @@ class BFD:
             if not self._ios_ethernet(platform, name):
                 raise ConfigError("Expected a static Ethernet BFD neighbor")
             row = self.row(platform, "interface-timers", "interface", name)
-            peers = row.setdefault("static-neighbor", [])
-            value = static_address(match[3])
-            if value in peers:
-                raise ConfigError("Duplicate static BFD neighbor")
-            peers.append(value)
+            _static_peer(row, match[3])
             return True
         if len(stmt.parents) != 1 or not stmt.command.startswith(("bfd ", "no bfd ")):
             return False
@@ -125,6 +131,12 @@ class BFD:
         if not parent.startswith("interface "):
             return False
         interface = interface_name(platform, parent[10:])
+        if platform == "eos" and (match := re.fullmatch(r"bfd static neighbor ([0-9.]+)", line)):
+            if not EOS_ETHERNET.fullmatch(interface):
+                raise ConfigError("Expected an EOS physical Ethernet BFD neighbor")
+            row = self.row(platform, "interface-timers", "interface", interface)
+            _static_peer(row, match[1])
+            return True
         if platform in {"ios", "iosxe"} and line in {"bfd echo", "no bfd echo"}:
             if not self._ios_ethernet(platform, interface):
                 raise ConfigError("IOS BFD echo is modeled only on Ethernet interfaces")
@@ -287,15 +299,15 @@ def validate(data, expected_profile=None):
                 or (fields & timers != timers and (fields & timers or not fields & attributes))
             ):
                 raise ConfigError("Invalid BFD timer fields")
+            ethernet = EOS_ETHERNET if profile == "eos" else IOS_ETHERNET
             if (profile == "iosxe" or "static-neighbor" in row or "echo-mode" in row) and (
-                not isinstance(row["interface"], str)
-                or not IOS_ETHERNET.fullmatch(row["interface"])
+                not isinstance(row["interface"], str) or not ethernet.fullmatch(row["interface"])
             ):
-                raise ConfigError("Expected an IOS Ethernet BFD interface")
+                raise ConfigError("Expected an Ethernet BFD interface")
             if "static-neighbor" in row:
                 peers = row["static-neighbor"]
                 if (
-                    profile not in {"ios", "iosxe"}
+                    profile not in {"ios", "iosxe", "eos"}
                     or not isinstance(peers, list)
                     or not peers
                     or len({static_address(item) for item in peers}) != len(peers)
@@ -418,6 +430,8 @@ def children(row):
             result.append(
                 f" bfd interval {row['transmit-interval-ms']} {keyword} {row['receive-interval-ms']} multiplier {row['multiplier']}"
             )
+        if row["profile"] == "eos":
+            result.extend(" bfd static neighbor " + peer for peer in row.get("static-neighbor", []))
         if "echo-mode" in row:
             result.append(" bfd echo" if row["echo-mode"] else " no bfd echo")
         return result
@@ -453,7 +467,7 @@ def render(profile, data):
                     name = "ethernet " + name[len("Ethernet") :]
                 result.append("interface " + name)
             result.extend(children(row))
-            if "static-neighbor" in row:
+            if "static-neighbor" in row and profile != "eos":
                 result.append("!")
                 result.extend(static_lines(row))
             continue

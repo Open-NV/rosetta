@@ -2938,5 +2938,26 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-106x.pdf#page=131",
     "assumption": "Synthetic trunk-port context for the original static unicast entry. The allowed list includes its VLAN. Confirm VLAN existence, interface state, address ownership and forwarding intent on the target.",
     "native": "vlan 120\n!\ninterface ethernet 1/14\n switchport\n switchport mode trunk\n switchport trunk allowed vlan 120\n!\nmac address-table static 0200.0000.0120 vlan 120 interface ethernet 1/14\n"
+  },
+  {
+    "id": "nxos-ospfv3-esp-backbone",
+    "feature": "ipsec-and-ike",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-ospfv3-93x.html",
+    "assumption": "Nexus 9000 NX-OS 10.6 Ethernet OSPFv3 transport protection with external key-chain references. Verify supported hardware, matching peer SPI and algorithms, key lifetimes and adjacency independently. The 10.7 Lite image excludes IPsec. This example makes no site-to-site IKE claim.",
+    "native": "feature ospfv3\nfeature imp\ninterface ethernet 3/2\n no switchport\n ipv6 address 2001:db8:1::1/64\n ipv6 router ospfv3 1 area 0.0.0.0\n ospfv3 encryption ipsec spi 444 esp key-chain LAB-ENC-1 authentication key-chain LAB-AUTH-1\n!\nrouter ospfv3 1\n router-id 192.0.2.1\n"
+  },
+  {
+    "id": "nxos-ospfv3-esp-branch",
+    "feature": "ipsec-and-ike",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-ospfv3-93x.html",
+    "assumption": "Nexus 9000 NX-OS 10.6 Ethernet OSPFv3 transport protection with external key-chain references. Verify supported hardware, matching peer SPI and algorithms, key lifetimes and adjacency independently. The 10.7 Lite image excludes IPsec. This example makes no site-to-site IKE claim.",
+    "native": "feature ospfv3\nfeature imp\ninterface ethernet 2/1\n no switchport\n ipv6 address 2001:db8:2::2/64\n ipv6 router ospfv3 LAB area 0.0.0.25\n ospfv3 encryption ipsec spi 256 esp key-chain LAB-ENC-2 authentication key-chain LAB-AUTH-2\n!\nrouter ospfv3 LAB\n router-id 192.0.2.2\n"
+  },
+  {
+    "id": "nxos-ospfv3-esp-uplink",
+    "feature": "ipsec-and-ike",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-ospfv3-93x.html",
+    "assumption": "Nexus 9000 NX-OS 10.6 Ethernet OSPFv3 transport protection with external key-chain references. Verify supported hardware, matching peer SPI and algorithms, key lifetimes and adjacency independently. The 10.7 Lite image excludes IPsec. This example makes no site-to-site IKE claim.",
+    "native": "feature ospfv3\nfeature imp\ninterface ethernet 1/4\n no switchport\n ipv6 address 2001:db8:3::3/64\n ipv6 router ospfv3 UPLINK area 0.0.0.45\n ospfv3 encryption ipsec spi 3001 esp key-chain LAB-ENC-3 authentication key-chain LAB-AUTH-3\n!\nrouter ospfv3 UPLINK\n router-id 192.0.2.3\n"
   }
 ]

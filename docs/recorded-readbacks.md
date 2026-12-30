@@ -1,5 +1,12 @@
 # Replaying stored configuration evidence
 
+The [EOS route tracking experiments](bfd.md#eos-static-neighbors-and-route-tracking)
+pair repeated configuration, neighbor and route-table reads with per-destination
+forwarding counts. Replay the untracked control and the tracked variants with
+`python -m pytest -q tests/opennv/test_eos_bfd_replay.py`.
+Both Ethernet ports stayed up during interruption. The selected readback
+omits explicit administrative enablement, which remains visible in the comparison.
+
 The [static BFD path trial](bfd.md#static-route-failover-on-catalyst-8000v)
 compares both CLI reads with control packets and Ethernet forwarding across
 seven windows. Replay it with

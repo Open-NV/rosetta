@@ -1014,6 +1014,24 @@ class Projection:
                 if m[7] is not None:
                     route["track"] = number(m[7])
                 self.routes.append(route)
+            elif os == "eos" and (
+                m := re.fullmatch(
+                    r"ip route ([0-9.]+/[0-9]+) ([0-9.]+) "
+                    r"(?:([0-9]+)( track bfd)?|track bfd(?: ([0-9]+))?)",
+                    line,
+                )
+            ):
+                # EOS accepts distance before track bfd, and prints it after.
+                route = {
+                    "prefix": ip(m[1], "network", 4),
+                    "next-hop": ip(m[2], family=4),
+                    "profile": "eos",
+                }
+                if distance := m[3] or m[5]:
+                    route["distance"] = number(distance)
+                if m[3] is None or m[4]:
+                    route["track-bfd"] = True
+                self.routes.append(route)
             elif not xr and (m := re.fullmatch(r"(ip|ipv6) route (\S+/\d+) (\S+)", line)):
                 if legacy and m[1] == "ip":
                     return False

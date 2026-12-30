@@ -1467,6 +1467,10 @@ def check_references(
             ref("interface-ospfv2-process", index, config["ospfv2"]["process"] in process_ids)
         if "ospfv3" in config and (pid := referenced_process(config["ospfv3"])):
             ref("interface-ospfv3-process", index, pid in v3_ids)
+        if "ipsec-esp" in config.get("ospfv3", {}):
+            ref("nxos-esp-imp-feature", index, "imp" in nxos_features)
+            ref("nxos-esp-ospfv3-feature", index, "ospfv3" in nxos_features)
+            ref("nxos-esp-ospfv3-attachment", index, "process" in config["ospfv3"])
 
     tracked_route_vrfs = {}
     endpoint_trackers = {

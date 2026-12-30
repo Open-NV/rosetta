@@ -928,6 +928,921 @@
       }
     }
   },
+  "eos-bfd-static-auto-readback": {
+    "native_sha256": "f9b5a4dea466b2816f783d0ea66c86a265eda930c7c97ecb5855f8b00c8cd8c8",
+    "statements": 11,
+    "syntax_sha256": "1926ab13d96a34664efb8d008b5f30a07d662398b48eff738921f531c53c5516",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/29"
+                ],
+                "name": "Ethernet2",
+                "routed": true
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "address": [
+                  "203.0.113.1/24"
+                ],
+                "name": "Ethernet3",
+                "routed": true
+              },
+              "name": "Ethernet3"
+            }
+          ]
+        },
+        "routing": {
+          "bfd": {
+            "setting": [
+              {
+                "id": "interface-Ethernet2",
+                "interface": "Ethernet2",
+                "kind": "interface-timers",
+                "multiplier": 5,
+                "profile": "eos",
+                "receive-interval-ms": 500,
+                "transmit-interval-ms": 500
+              }
+            ]
+          },
+          "static-route": [
+            {
+              "next-hop": "192.0.2.1",
+              "prefix": "198.18.5.0/24",
+              "profile": "eos",
+              "track-bfd": true
+            },
+            {
+              "next-hop": "192.0.2.1",
+              "prefix": "198.51.100.0/24",
+              "profile": "eos",
+              "track-bfd": true
+            },
+            {
+              "distance": 200,
+              "next-hop": "192.0.2.3",
+              "prefix": "198.51.100.0/24",
+              "profile": "eos"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ipv4-routing": true
+          }
+        }
+      }
+    }
+  },
+  "eos-bfd-static-auto-request": {
+    "native_sha256": "46adad914e4a43b08a75908161e4f5d4dc91cbfb346f1c270dadaf78a51d19bc",
+    "statements": 13,
+    "syntax_sha256": "59fc66287d00c6723f557048b817a05c272f508ada10ca8bfe1a402d059e72aa",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/29"
+                ],
+                "enabled": true,
+                "name": "Ethernet2",
+                "routed": true
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "address": [
+                  "203.0.113.1/24"
+                ],
+                "enabled": true,
+                "name": "Ethernet3",
+                "routed": true
+              },
+              "name": "Ethernet3"
+            }
+          ]
+        },
+        "routing": {
+          "bfd": {
+            "setting": [
+              {
+                "id": "interface-Ethernet2",
+                "interface": "Ethernet2",
+                "kind": "interface-timers",
+                "multiplier": 5,
+                "profile": "eos",
+                "receive-interval-ms": 500,
+                "transmit-interval-ms": 500
+              }
+            ]
+          },
+          "static-route": [
+            {
+              "next-hop": "192.0.2.1",
+              "prefix": "198.18.5.0/24",
+              "profile": "eos",
+              "track-bfd": true
+            },
+            {
+              "next-hop": "192.0.2.1",
+              "prefix": "198.51.100.0/24",
+              "profile": "eos",
+              "track-bfd": true
+            },
+            {
+              "distance": 200,
+              "next-hop": "192.0.2.3",
+              "prefix": "198.51.100.0/24",
+              "profile": "eos"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ipv4-routing": true
+          }
+        }
+      }
+    }
+  },
+  "eos-bfd-static-distance-readback": {
+    "native_sha256": "bc880c80ed99a2db37439b8d859aa65c8ebf52083441875ee3a9325bab733c56",
+    "statements": 12,
+    "syntax_sha256": "0a9b521682875cc88a22af01eddb5a79964dd930cfcba77e981e37a1e15d305e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/29"
+                ],
+                "name": "Ethernet2",
+                "routed": true
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "address": [
+                  "203.0.113.1/24"
+                ],
+                "name": "Ethernet3",
+                "routed": true
+              },
+              "name": "Ethernet3"
+            }
+          ]
+        },
+        "routing": {
+          "bfd": {
+            "setting": [
+              {
+                "id": "interface-Ethernet2",
+                "interface": "Ethernet2",
+                "kind": "interface-timers",
+                "multiplier": 5,
+                "profile": "eos",
+                "receive-interval-ms": 500,
+                "static-neighbor": [
+                  "192.0.2.1"
+                ],
+                "transmit-interval-ms": 500
+              }
+            ]
+          },
+          "static-route": [
+            {
+              "distance": 25,
+              "next-hop": "192.0.2.1",
+              "prefix": "198.18.5.0/24",
+              "profile": "eos",
+              "track-bfd": true
+            },
+            {
+              "distance": 25,
+              "next-hop": "192.0.2.1",
+              "prefix": "198.51.100.0/24",
+              "profile": "eos",
+              "track-bfd": true
+            },
+            {
+              "distance": 200,
+              "next-hop": "192.0.2.3",
+              "prefix": "198.51.100.0/24",
+              "profile": "eos"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ipv4-routing": true
+          }
+        }
+      }
+    }
+  },
+  "eos-bfd-static-distance-request": {
+    "native_sha256": "dc5185db07754bfd0cd27a7466fe23c9efbeca2a079acc1b97a36e67b9a16547",
+    "statements": 14,
+    "syntax_sha256": "0f267dd369c233f81b73f4aa00255ad32498f548c89eb58cf3579dc5966fe7f6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/29"
+                ],
+                "enabled": true,
+                "name": "Ethernet2",
+                "routed": true
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "address": [
+                  "203.0.113.1/24"
+                ],
+                "enabled": true,
+                "name": "Ethernet3",
+                "routed": true
+              },
+              "name": "Ethernet3"
+            }
+          ]
+        },
+        "routing": {
+          "bfd": {
+            "setting": [
+              {
+                "id": "interface-Ethernet2",
+                "interface": "Ethernet2",
+                "kind": "interface-timers",
+                "multiplier": 5,
+                "profile": "eos",
+                "receive-interval-ms": 500,
+                "static-neighbor": [
+                  "192.0.2.1"
+                ],
+                "transmit-interval-ms": 500
+              }
+            ]
+          },
+          "static-route": [
+            {
+              "distance": 25,
+              "next-hop": "192.0.2.1",
+              "prefix": "198.18.5.0/24",
+              "profile": "eos",
+              "track-bfd": true
+            },
+            {
+              "distance": 25,
+              "next-hop": "192.0.2.1",
+              "prefix": "198.51.100.0/24",
+              "profile": "eos",
+              "track-bfd": true
+            },
+            {
+              "distance": 200,
+              "next-hop": "192.0.2.3",
+              "prefix": "198.51.100.0/24",
+              "profile": "eos"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ipv4-routing": true
+          }
+        }
+      }
+    }
+  },
+  "eos-bfd-static-ethernet-readback": {
+    "native_sha256": "90d6d06bd5ee185f950ffb8e331279fd31e0f275d547bc522f9be03c8239411c",
+    "statements": 12,
+    "syntax_sha256": "9ce9ee8760fd9e816568b8b7edf2d422e23212f13a160866682b3dfa64cfcf6d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/29"
+                ],
+                "name": "Ethernet2",
+                "routed": true
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "address": [
+                  "203.0.113.1/24"
+                ],
+                "name": "Ethernet3",
+                "routed": true
+              },
+              "name": "Ethernet3"
+            }
+          ]
+        },
+        "routing": {
+          "bfd": {
+            "setting": [
+              {
+                "id": "interface-Ethernet2",
+                "interface": "Ethernet2",
+                "kind": "interface-timers",
+                "multiplier": 5,
+                "profile": "eos",
+                "receive-interval-ms": 500,
+                "static-neighbor": [
+                  "192.0.2.1"
+                ],
+                "transmit-interval-ms": 500
+              }
+            ]
+          },
+          "static-route": [
+            {
+              "next-hop": "192.0.2.1",
+              "prefix": "198.18.5.0/24"
+            },
+            {
+              "next-hop": "192.0.2.1",
+              "prefix": "198.51.100.0/24"
+            },
+            {
+              "distance": 200,
+              "next-hop": "192.0.2.3",
+              "prefix": "198.51.100.0/24",
+              "profile": "eos"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ipv4-routing": true
+          }
+        }
+      }
+    }
+  },
+  "eos-bfd-static-ethernet-request": {
+    "native_sha256": "57758f9d45d0987293034aedca977af55f65c406e4ddc3c826ab8b7f9eb012fa",
+    "statements": 14,
+    "syntax_sha256": "aa4e95d1d3d4c60198b9ddde2916cb31a330d7216d5625be039fdb75951c23f9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/29"
+                ],
+                "enabled": true,
+                "name": "Ethernet2",
+                "routed": true
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "address": [
+                  "203.0.113.1/24"
+                ],
+                "enabled": true,
+                "name": "Ethernet3",
+                "routed": true
+              },
+              "name": "Ethernet3"
+            }
+          ]
+        },
+        "routing": {
+          "bfd": {
+            "setting": [
+              {
+                "id": "interface-Ethernet2",
+                "interface": "Ethernet2",
+                "kind": "interface-timers",
+                "multiplier": 5,
+                "profile": "eos",
+                "receive-interval-ms": 500,
+                "static-neighbor": [
+                  "192.0.2.1"
+                ],
+                "transmit-interval-ms": 500
+              }
+            ]
+          },
+          "static-route": [
+            {
+              "next-hop": "192.0.2.1",
+              "prefix": "198.18.5.0/24"
+            },
+            {
+              "next-hop": "192.0.2.1",
+              "prefix": "198.51.100.0/24"
+            },
+            {
+              "distance": 200,
+              "next-hop": "192.0.2.3",
+              "prefix": "198.51.100.0/24",
+              "profile": "eos"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ipv4-routing": true
+          }
+        }
+      }
+    }
+  },
+  "eos-bfd-static-independent-links": {
+    "native_sha256": "9e97063cea14d64c89b881a91ede4558fb9f72843f9704cb663abaed3b2c73c3",
+    "statements": 13,
+    "syntax_sha256": "fbb04a55c7736bc858d365f22659cc512f4c48cdd8f2da9fe5f5f31084da805e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.0/31"
+                ],
+                "name": "Ethernet2",
+                "routed": true
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/31"
+                ],
+                "name": "Ethernet3",
+                "routed": true
+              },
+              "name": "Ethernet3"
+            }
+          ]
+        },
+        "routing": {
+          "bfd": {
+            "setting": [
+              {
+                "id": "interface-Ethernet2",
+                "interface": "Ethernet2",
+                "kind": "interface-timers",
+                "multiplier": 5,
+                "profile": "eos",
+                "receive-interval-ms": 500,
+                "static-neighbor": [
+                  "192.0.2.1"
+                ],
+                "transmit-interval-ms": 500
+              },
+              {
+                "id": "interface-Ethernet3",
+                "interface": "Ethernet3",
+                "kind": "interface-timers",
+                "multiplier": 4,
+                "profile": "eos",
+                "receive-interval-ms": 500,
+                "static-neighbor": [
+                  "192.0.2.3"
+                ],
+                "transmit-interval-ms": 300
+              }
+            ]
+          },
+          "static-route": [
+            {
+              "next-hop": "192.0.2.1",
+              "prefix": "198.51.100.0/24"
+            },
+            {
+              "distance": 25,
+              "next-hop": "192.0.2.3",
+              "prefix": "198.51.100.0/24",
+              "profile": "eos"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ipv4-routing": true
+          }
+        }
+      }
+    }
+  },
+  "eos-bfd-static-no-interval": {
+    "native_sha256": "c6ee65ee8a4be390b70e3fd96956835c4e8f8fd773c5fbe118aabb87de5e728a",
+    "statements": 5,
+    "syntax_sha256": "35dfb4b449f8618a302cb5d6c64aaf159213e4026f7323244b9ffa34c87c9187",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/29"
+                ],
+                "name": "Ethernet2",
+                "routed": true
+              },
+              "name": "Ethernet2"
+            }
+          ]
+        },
+        "routing": {
+          "bfd": {
+            "setting": [
+              {
+                "id": "interface-Ethernet2",
+                "interface": "Ethernet2",
+                "kind": "interface-timers",
+                "profile": "eos",
+                "static-neighbor": [
+                  "192.0.2.1"
+                ]
+              }
+            ]
+          },
+          "static-route": [
+            {
+              "next-hop": "192.0.2.1",
+              "prefix": "198.51.100.0/24"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-bfd-static-partial-tracking": {
+    "native_sha256": "a59bf84c8f511d2678a14e3ce14344ea3d6fa6a9053c777d4b13ef980365148f",
+    "statements": 14,
+    "syntax_sha256": "941f4e53a6f79c6aeee2b639c360f23fb3dbec849816081197e26a7723ea0a37",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/29"
+                ],
+                "enabled": true,
+                "name": "Ethernet2",
+                "routed": true
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "address": [
+                  "203.0.113.1/24"
+                ],
+                "enabled": true,
+                "name": "Ethernet3",
+                "routed": true
+              },
+              "name": "Ethernet3"
+            }
+          ]
+        },
+        "routing": {
+          "bfd": {
+            "setting": [
+              {
+                "id": "interface-Ethernet2",
+                "interface": "Ethernet2",
+                "kind": "interface-timers",
+                "multiplier": 5,
+                "profile": "eos",
+                "receive-interval-ms": 500,
+                "static-neighbor": [
+                  "192.0.2.1"
+                ],
+                "transmit-interval-ms": 500
+              }
+            ]
+          },
+          "static-route": [
+            {
+              "next-hop": "192.0.2.1",
+              "prefix": "198.18.5.0/24"
+            },
+            {
+              "next-hop": "192.0.2.1",
+              "prefix": "198.51.100.0/24",
+              "profile": "eos",
+              "track-bfd": true
+            },
+            {
+              "distance": 200,
+              "next-hop": "192.0.2.3",
+              "prefix": "198.51.100.0/24",
+              "profile": "eos"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ipv4-routing": true
+          }
+        }
+      }
+    }
+  },
+  "eos-bfd-static-shared-link": {
+    "native_sha256": "782bfba74f989e18fca753c9c871d4d6355daaab22d6e7d79ec82b0f03675693",
+    "statements": 8,
+    "syntax_sha256": "29715ff16111ac0a76f8335d20da4f49809f50f4d56bb2d2b6f6e11b790c28c9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/29"
+                ],
+                "name": "Ethernet1/2",
+                "routed": true
+              },
+              "name": "Ethernet1/2"
+            }
+          ]
+        },
+        "routing": {
+          "bfd": {
+            "setting": [
+              {
+                "id": "interface-Ethernet1/2",
+                "interface": "Ethernet1/2",
+                "kind": "interface-timers",
+                "multiplier": 5,
+                "profile": "eos",
+                "receive-interval-ms": 500,
+                "static-neighbor": [
+                  "192.0.2.1",
+                  "192.0.2.3"
+                ],
+                "transmit-interval-ms": 500
+              }
+            ]
+          },
+          "static-route": [
+            {
+              "next-hop": "192.0.2.1",
+              "prefix": "198.51.100.0/24"
+            },
+            {
+              "distance": 200,
+              "next-hop": "192.0.2.3",
+              "prefix": "198.51.100.0/24",
+              "profile": "eos"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-bfd-static-tracked-readback": {
+    "native_sha256": "219bfd3202b154c0e65c6e6b22f52ea4e93a905d2262be50bce729a71183c610",
+    "statements": 12,
+    "syntax_sha256": "1a76e3ae1dcd8bec52768379ac0ac9f52870c50b3c1b90005d10c4e9d9006004",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/29"
+                ],
+                "name": "Ethernet2",
+                "routed": true
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "address": [
+                  "203.0.113.1/24"
+                ],
+                "name": "Ethernet3",
+                "routed": true
+              },
+              "name": "Ethernet3"
+            }
+          ]
+        },
+        "routing": {
+          "bfd": {
+            "setting": [
+              {
+                "id": "interface-Ethernet2",
+                "interface": "Ethernet2",
+                "kind": "interface-timers",
+                "multiplier": 5,
+                "profile": "eos",
+                "receive-interval-ms": 500,
+                "static-neighbor": [
+                  "192.0.2.1"
+                ],
+                "transmit-interval-ms": 500
+              }
+            ]
+          },
+          "static-route": [
+            {
+              "next-hop": "192.0.2.1",
+              "prefix": "198.18.5.0/24",
+              "profile": "eos",
+              "track-bfd": true
+            },
+            {
+              "next-hop": "192.0.2.1",
+              "prefix": "198.51.100.0/24",
+              "profile": "eos",
+              "track-bfd": true
+            },
+            {
+              "distance": 200,
+              "next-hop": "192.0.2.3",
+              "prefix": "198.51.100.0/24",
+              "profile": "eos"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ipv4-routing": true
+          }
+        }
+      }
+    }
+  },
+  "eos-bfd-static-tracked-request": {
+    "native_sha256": "463592226e19bcb790dbb660b947b5b2642aa90ca3788a8ff93066b7a04ef184",
+    "statements": 14,
+    "syntax_sha256": "9e24984de6cfe9eae73d64b6c111060e4d9d6c4497e5c28a5104bb51e2869476",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/29"
+                ],
+                "enabled": true,
+                "name": "Ethernet2",
+                "routed": true
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "address": [
+                  "203.0.113.1/24"
+                ],
+                "enabled": true,
+                "name": "Ethernet3",
+                "routed": true
+              },
+              "name": "Ethernet3"
+            }
+          ]
+        },
+        "routing": {
+          "bfd": {
+            "setting": [
+              {
+                "id": "interface-Ethernet2",
+                "interface": "Ethernet2",
+                "kind": "interface-timers",
+                "multiplier": 5,
+                "profile": "eos",
+                "receive-interval-ms": 500,
+                "static-neighbor": [
+                  "192.0.2.1"
+                ],
+                "transmit-interval-ms": 500
+              }
+            ]
+          },
+          "static-route": [
+            {
+              "next-hop": "192.0.2.1",
+              "prefix": "198.18.5.0/24",
+              "profile": "eos",
+              "track-bfd": true
+            },
+            {
+              "next-hop": "192.0.2.1",
+              "prefix": "198.51.100.0/24",
+              "profile": "eos",
+              "track-bfd": true
+            },
+            {
+              "distance": 200,
+              "next-hop": "192.0.2.3",
+              "prefix": "198.51.100.0/24",
+              "profile": "eos"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ipv4-routing": true
+          }
+        }
+      }
+    }
+  },
+  "eos-bfd-static-tracked-two-links": {
+    "native_sha256": "aa27b58ac8ca2aab137422e1a623675112e8d9afc478076850596f7bf1915a3a",
+    "statements": 9,
+    "syntax_sha256": "d8cbf734b247dff09ef241fcfcc59ef29cd334882a0c2aab9f4afba82fed7fc0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.0/31"
+                ],
+                "name": "Ethernet2",
+                "routed": true
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/31"
+                ],
+                "name": "Ethernet3",
+                "routed": true
+              },
+              "name": "Ethernet3"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "192.0.2.1",
+              "prefix": "198.51.100.0/24",
+              "profile": "eos",
+              "track-bfd": true
+            },
+            {
+              "distance": 200,
+              "next-hop": "192.0.2.3",
+              "prefix": "198.51.100.0/24",
+              "profile": "eos",
+              "track-bfd": true
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ipv4-routing": true
+          }
+        }
+      }
+    }
+  },
   "eos-bgp-as-path-list": {
     "native_sha256": "69c92dcc6984f40d2b51845d1fe4c7cb4de86b8a8b14e9e93e4012f7fb5ae3ab",
     "statements": 3,
@@ -15221,6 +16136,125 @@
             }
           ],
           "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-static-distance-ecmp-tracked": {
+    "native_sha256": "9253842e8be57ea4c6783502763dea76ef4f6e0b5d3607e149660c04ac64cb5b",
+    "statements": 2,
+    "syntax_sha256": "f46a96b560cd48b3b54a91e6135e512c9527181120c1d4108d44a76dc27923ca",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "distance": 25,
+              "next-hop": "192.0.2.1",
+              "prefix": "198.51.100.0/24",
+              "profile": "eos",
+              "track-bfd": true
+            },
+            {
+              "distance": 25,
+              "next-hop": "192.0.2.3",
+              "prefix": "198.51.100.0/24",
+              "profile": "eos",
+              "track-bfd": true
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-static-distance-equal": {
+    "native_sha256": "cfbb0c5488f4d12e5d1522ba8d78f8bb4d2320aab0d2830d4e030cc6bad5e07e",
+    "statements": 2,
+    "syntax_sha256": "8ae93b21498bbfaba4a3e53ac9aaa5943b939ffe776ac5b49077c586600f61c7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "distance": 25,
+              "next-hop": "192.0.2.1",
+              "prefix": "198.51.100.0/24",
+              "profile": "eos"
+            },
+            {
+              "distance": 25,
+              "next-hop": "192.0.2.3",
+              "prefix": "198.51.100.0/24",
+              "profile": "eos"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-static-distance-explicit-one": {
+    "native_sha256": "cd413135f989b9815c2f3f18ba21bd139184fa54d94e1c8594b975337eb76a05",
+    "statements": 2,
+    "syntax_sha256": "d474f8cef7326786d21e9d61b8a8774c60e2e196c2098a1ba4d4bfc346c76c6a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "distance": 1,
+              "next-hop": "192.0.2.1",
+              "prefix": "0.0.0.0/0",
+              "profile": "eos"
+            },
+            {
+              "distance": 250,
+              "next-hop": "192.0.2.3",
+              "prefix": "0.0.0.0/0",
+              "profile": "eos"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-static-distance-floating": {
+    "native_sha256": "8c7d4bd1685b8a2d5afb67bdfe53fdb98851b4f556752a31f66149ddd7289154",
+    "statements": 2,
+    "syntax_sha256": "9a60a85d253727c76b0d7298892117d81eba79cbb992877c6bc0ed837a526a87",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "192.0.2.1",
+              "prefix": "198.51.100.0/24"
+            },
+            {
+              "distance": 200,
+              "next-hop": "192.0.2.3",
+              "prefix": "198.51.100.0/24",
+              "profile": "eos"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-static-distance-upper": {
+    "native_sha256": "3da0f8a7ec64dd8d46bb231ff789a0e9e9954959dc2e3522cfe6875284da00f4",
+    "statements": 1,
+    "syntax_sha256": "d6eefd8e3f4e90c00c9000d375f1d125ccd384575db6e8c442607e316c0715be",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "distance": 255,
+              "next-hop": "192.0.2.3",
+              "prefix": "198.51.100.254/32",
+              "profile": "eos"
+            }
+          ]
         }
       }
     }
