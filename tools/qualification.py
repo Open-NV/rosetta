@@ -139,9 +139,9 @@ def distribution_cases():
     result = []
     identifiers = set()
     for path in sorted((BASE / "fixtures/distribution").glob("sonic-*.json")):
-        vendor = path.stem.removeprefix("sonic-")
-        if vendor == "asternos-rip":
-            vendor = "asternos"
+        # The filename can include a feature suffix for a second vendor profile.
+        # Require the complete filename prefix for case IDs in either layout.
+        vendor = path.stem.removeprefix("sonic-").partition("-")[0]
         cases = json.loads(path.read_text(encoding="utf-8"))
         if not isinstance(cases, list):
             raise ValueError(f"Invalid distribution fixture: {path.name}")
@@ -152,7 +152,7 @@ def distribution_cases():
                 for field in required
             ):
                 raise ValueError(f"Incomplete distribution case in {path.name}")
-            if "vendor" in item or not item["id"].startswith(f"sonic-{vendor}-"):
+            if "vendor" in item or not vendor or not item["id"].startswith(path.stem + "-"):
                 raise ValueError(f"Incorrect distribution identity in {path.name}")
             if item["id"] in identifiers:
                 raise ValueError(f"Duplicate distribution case ID: {item['id']}")

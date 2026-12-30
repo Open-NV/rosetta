@@ -215,8 +215,27 @@ def test_sonic_campaign_is_six_configdb_only_cases_with_matching_input_and_runne
     assert provenance["configdb"]["artifact_sha256"]["manifest.json"] == _digest(
         CAMPAIGN_OUT / "manifest.json"
     )
-    for relative, expected in provenance["configdb"]["runner_sha256"].items():
-        assert _digest(ROOT / relative) == expected
+    # The launcher subsequently gained a separate VXLAN validation command.
+    # tools/runner_history.py also checks the original blob against Git.
+    assert provenance["runner_revision"] == "bd971a0a8079b3e74337b3170b30095504e84ace"
+    original = provenance["configdb"]["runner_sha256"]
+    assert (
+        original["lab/sonic/run.sh"]
+        == "f9dd2cf3a7633246e6bd1780a5674c7becbae56cb462b608593c31185ae4f704"
+    )
+    assert set(original) == {
+        "lab/sonic/" + name
+        for name in (
+            "campaign-large-communities-6.json",
+            "run.sh",
+            "export_campaign.py",
+            "verify_readback.py",
+            "compare_campaign.py",
+        )
+    }
+    for relative, expected in original.items():
+        if relative != "lab/sonic/run.sh":
+            assert _digest(ROOT / relative) == expected
 
     assert provenance["configdb"]["started_utc"] == "2026-12-29T16:41:38Z"
     assert provenance["configdb"]["finished_utc"] == "2026-12-29T16:42:34Z"

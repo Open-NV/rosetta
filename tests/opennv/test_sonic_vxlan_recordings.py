@@ -23,6 +23,9 @@ FIXTURES = {r["id"]: r for r in json.loads(vxlan_cases.FIXTURES.read_bytes())}
 
 def test_packaged_validator_keeps_controls_and_flags_separate_from_storage():
     manifest = json.loads((SCHEMA / "provenance.json").read_bytes())
+    for path, expected in manifest["runner_sha256"].items():
+        assert sha256((ROOT / path).read_bytes()).hexdigest() == expected
+    assert "lab/sonic/run.sh" in manifest["runner_sha256"]
     assert manifest["input_sha256"] == sha256(vxlan_cases.payload()).hexdigest()
     assert manifest["observations_sha256"] == sha256(RAW).hexdigest()
     assert manifest["artifact_sha256"] == vxlan_cases.ARCHIVE

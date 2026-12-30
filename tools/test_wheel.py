@@ -13,6 +13,9 @@ import ntc_rosetta
 import opennv_rosetta as app
 from opennv_rosetta import (
     iosxe_eogre,
+    managed_cnim_snooping,
+    sonic_asternos_rip,
+    sonic_asternos_urpf,
     sonic_dell_ptp,
     sonic_dhcp_snooping,
     sonic_snooping,
@@ -52,6 +55,24 @@ def smoke():
         model = vyos_monitor_traffic.parse(case["native"])
         assert model == case["expected"]
         assert vyos_monitor_traffic.render(model) == case["native"]
+    for filename, handler in (
+        ("sonic-asternos", sonic_asternos_urpf),
+        ("sonic-asternos-rip", sonic_asternos_rip),
+    ):
+        for case in load("distribution", filename):
+            model = handler.parse(case["native"], case["profile"])
+            assert model == case["expected"]
+            assert handler.parse(handler.render(model), case["profile"]) == model
+    for case in load("supplements", "iosxe-sdwan-cnim-snooping")["cases"]:
+        try:
+            model = managed_cnim_snooping.parse(case["native"])
+        except managed_cnim_snooping.CandidateError:
+            assert case["expected"] == "reject"
+        else:
+            assert case["expected"] == "accept"
+            assert (
+                managed_cnim_snooping.parse(managed_cnim_snooping.render_candidate(model)) == model
+            )
     for vendor in ("micas", "dell"):
         for case in load("distribution", f"sonic-{vendor}"):
             if case["feature"] == "PTP and SyncE":

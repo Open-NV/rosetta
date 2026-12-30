@@ -103,10 +103,22 @@ def test_distribution_cli_pane_keeps_vendor_examples_out_of_primary_evidence():
     data = payload()
     source = Path(__file__).resolve().parents[2] / "fixtures/distribution"
     fixtures = {
-        case["id"]: (path.stem.removeprefix("sonic-"), case)
+        case["id"]: (case["id"].split("-")[1], case)
         for path in sorted(source.glob("sonic-*.json"))
         for case in json.loads(path.read_text(encoding="utf-8"))
     }
+    assert {vendor for vendor, _ in fixtures.values()} >= {
+        "asternos",
+        "dell",
+        "micas",
+        "supermicro",
+    }
+    rip = [
+        row
+        for vendor, row in fixtures.values()
+        if vendor == "asternos" and row["feature"] == "RIP and RIPng"
+    ]
+    assert rip and all(r["profile"] == "asternos-routing-gateway" for r in rip)
     for row in data["rows"]:
         if row["p"] != "sonic":
             assert not row["distribution_examples"]

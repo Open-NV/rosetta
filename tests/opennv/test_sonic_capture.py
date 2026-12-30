@@ -226,8 +226,12 @@ PREFIX_LIMITS = json.loads((ROOT / "lab/sonic/campaign-prefix-limits-9.json").re
 LARGE_COMMUNITIES = json.loads((ROOT / "lab/sonic/campaign-large-communities-6.json").read_text())
 ARP = json.loads((ROOT / "lab/sonic/campaign-arp-12.json").read_text())
 IGMP = json.loads((ROOT / "lab/sonic/campaign-igmp-12.json").read_text())
+VXLAN_COMPANIONS = json.loads((ROOT / "lab/sonic/campaign-vxlan-companions-4.json").read_text())
+VXLAN_BOUNDARIES = json.loads((ROOT / "lab/sonic/campaign-vxlan-boundaries-8.json").read_text())
 RA_MTU = json.loads((ROOT / "lab/sonic/campaign-ra-mtu-6.json").read_text())
 CAMPAIGNS = [
+    (VXLAN_COMPANIONS, 4, 0),
+    (VXLAN_BOUNDARIES, 8, 0),
     (RA_MTU, 6, 0),
     (IGMP, 12, 0),
     (ARP, 12, 0),
@@ -361,6 +365,8 @@ def test_sonic_campaign_pins_exact_observed_values(plan, key):
             PFCWD,
             ETHERNET,
             ARP,
+            VXLAN_COMPANIONS,
+            VXLAN_BOUNDARIES,
             RA_MTU,
             IGMP,
             FABRIC_VARIANTS,
@@ -421,8 +427,8 @@ def test_all_database_campaigns_are_accounted_for_without_double_counting():
         for manifest in CAPTURES.rglob("manifest.json")
         for case in json.loads(manifest.read_text())["cases"]
     ]
-    assert len(results) == len({row["case_id"] for row in results}) == 497
-    assert sum(row["status"] == "passed" for row in results) == 493
+    assert len(results) == len({row["case_id"] for row in results}) == 509
+    assert sum(row["status"] == "passed" for row in results) == 505
     assert {row["case_id"] for row in results if row["status"] == "failed"} == set(OBSERVED_TYPES)
 
 
