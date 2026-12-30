@@ -3,7 +3,7 @@
 log_user 0
 set timeout 720
 lassign $argv iso work disk size sha phase
-if {$phase ni {{} bridgepolicy bridgeaging urpf observability ipfix rpfpolicy ethernet-tunnels vrrp macsec macsec-recovery qos qinq forwarding nat44 gre failover lacp vxlan dhcp-lease dns-probe pref64 pref64-wire rip rip-guard rip-static rip-export bfd-static relayprobe relayguard}} { exit 2 }
+if {$phase ni {{} bridgepolicy bridgeaging urpf observability ipfix rpfpolicy ethernet-tunnels vrrp macsec macsec-policy macsec-recovery qos qinq forwarding nat44 gre failover lacp vxlan dhcp-lease dns-probe pref64 pref64-wire rip rip-guard rip-static rip-export bfd-static relayprobe relayguard}} { exit 2 }
 if {![regexp {^[1-9][0-9]{1,5}$} $size] || ![regexp {^[a-f0-9]{64}$} $sha]} {
     exit 2
 }
@@ -106,7 +106,7 @@ puts $out "verified"
 # fixed markers is exported, including on script or interpreter failure.
 if {$phase eq "bfd-static"} {
     send -s -- {timeout 560 python3 -I /run/rosetta.py 2>/dev/null; printf '\nROSETTA_EXIT %s\n' "$?"}
-} elseif {$phase in {relayprobe relayguard lacp pref64 pref64-wire urpf bridgeaging observability ipfix rpfpolicy bridgepolicy rip-static rip-export}} {
+} elseif {$phase in {macsec-policy relayprobe relayguard lacp pref64 pref64-wire urpf bridgeaging observability ipfix rpfpolicy bridgepolicy rip-static rip-export}} {
     send -s -- {timeout 320 python3 -I /run/rosetta.py 2>/dev/null; printf '\nROSETTA_EXIT %s\n' "$?"}
 } else {
     send -s -- {timeout 320 python3 -I /run/rosetta.py 2>/dev/null; printf '\nROSETTA_EXIT\n'}
@@ -123,6 +123,22 @@ expect {
     eof { exit 1 }
 }
 set timeout 360
+if {$phase eq "macsec-policy"} {
+    set markers 0
+    expect {
+        -re {(^|\n)MAC_POLICY (baseline|complete|fail (?:preflight|baseline|commit|read)|commit (?:initial|priority|extended|restored)|read (?:initial|priority|extended|restored) [0-9:,]{1,64})\r*\n} {
+            if {[incr markers] > 11} { exit 1 }
+            puts $out $expect_out(2,string)
+            exp_continue -continue_timer
+        }
+        -re {(^|\n)ROSETTA_EXIT ([01])\r*\n} {
+            puts $out "exit $expect_out(2,string)"
+            exit $expect_out(2,string)
+        }
+        timeout { exit 124 }
+        eof { exit 1 }
+    }
+}
 if {$phase eq "bfd-static"} {
     set timeout 590
     set count 0

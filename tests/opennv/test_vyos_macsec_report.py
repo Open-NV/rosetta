@@ -95,6 +95,20 @@ def test_link_recovery_uses_an_independent_result_contract(tmp_path, status, cod
     _fake_terminal(tmp_path, status, code, tail, "macsec-recovery")
 
 
+@pytest.mark.parametrize("passed", [True, False])
+def test_guest_selects_policy_markers_only(tmp_path, passed):
+    lines = ["baseline", "commit initial"]
+    if passed:
+        lines.extend(["read initial 2:8,1:16,0:16,3:0,4:128", "complete"])
+    else:
+        lines.append("fail read")
+    code = int(not passed)
+    console = ["MAC_POLICY ignored PRIVATE-CANARY", *("MAC_POLICY " + value for value in lines)]
+    console.append(f"ROSETTA_EXIT {code}")
+    expected = "\n".join([*lines, f"exit {code}"])
+    _fake_terminal(tmp_path, "\n".join(console), code, expected, "macsec-policy")
+
+
 def _fake_terminal(tmp_path, status, code, tail, *phases):
     fake = tmp_path / "qemu-system-x86_64"
     fake.write_text(
@@ -140,7 +154,7 @@ print("vyos@vyos:~$ ")
     assert not result.stdout and not result.stderr
     assert (tmp_path / "progress").read_text().splitlines() == [
         *START.splitlines(),
-        *([] if tail == "started" else [tail]),
+        *([] if tail == "started" else tail.splitlines()),
     ]
 
 

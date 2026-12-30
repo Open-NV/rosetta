@@ -51,6 +51,7 @@ def main() -> int:
         "relaydual",
         "bgpedge",
         "macsec",
+        "macsec-policy",
         "macsec-recovery",
         "qos",
         "ethernet-tunnels",
@@ -198,6 +199,8 @@ def main() -> int:
     phase_args = [] if phase == "basic" else [phase]
     if phase == "ethernet-tunnels":
         guest_probe = "ethernet_tunnels"
+    if phase == "macsec-policy":
+        guest_probe = "macsec_policy"
     if phase == "macsec-recovery":
         guest_probe = "macsec_recovery"
     if phase == "rip-guard":
@@ -281,6 +284,7 @@ def main() -> int:
             "rip_static",
             "rip_export",
             "bfd_static",
+            "macsec_policy",
             "macsec_recovery",
         }:
             subprocess.run(
