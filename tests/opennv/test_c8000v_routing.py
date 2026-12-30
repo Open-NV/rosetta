@@ -26,6 +26,8 @@ security = os.environ["ROSETTA_C8000V_READBACK"] == "security"
 if security:
     names = {"lan":"if","wan":"if","policy":"pmap","web-rule":"pmap-c",
              "dns-rule":"pmap-c","streams-rule":"pmap-c","default-rule":"pmap-c"}
+management = os.environ["ROSETTA_C8000V_READBACK"] == "management"
+params=[]
 packages = 0
 shown = {}
 depths = {"-": -1}
@@ -61,6 +63,15 @@ while True:
             print("Smart License  Subscription none none")
         else:
             print("Smart License  Subscription dna-advantage dna-essentials")
+    elif management and cmd.startswith("monitor capture LAB-CAP "):
+        assert state == "ROSETTA-C8000V#" and cmd.split()[3] in {"interface","match","buffer"}
+        params.append(cmd)
+    elif management and cmd == "show monitor capture LAB-CAP parameter":
+        for line in params:
+            print(line)
+    elif management and cmd == "no monitor capture LAB-CAP":
+        assert len(params)==3
+        params.clear()
     elif cmd == "show running-config":
         reads += 1
         print("Current configuration : 4096 bytes")
@@ -87,7 +98,13 @@ while True:
             print(line)
         print("end")
     else:
+        if management and cmd.startswith("username LAB-OP privilege 5"):
+            cmd, delimiter, token = cmd.partition(" secret 0 ")
+            assert delimiter and len(token)==44
         key, ctx, kind, _, alias, *dependencies = next(r for r in rows if (parent, cmd) == (r[1],r[3]))
+        if management and scenario == "blocked" and key=="sub":
+            print("% Invalid input detected")
+            continue
         if security and scenario == "blocked":
             if key in {"inside","web","proposal","transform","ike-profile"}:
                 print("% Invalid input detected")
@@ -104,6 +121,10 @@ while True:
             continue
         depth = depths[key] = depths[ctx] + 1
         shown[key] = " " * depth + (alias or cmd)
+        if management and key=="notice":
+            shown[key]=shown[key].replace("^C","\x03")
+        if management and key=="operator" and scenario!="unprotected":
+            shown[key]+=" secret 9 NEVER-EXPORT"
         if kind == "mode":
             parent = key
             state = "ROSETTA-C8000V(config-" + names.get(key, "router") + ")#"
@@ -283,3 +304,22 @@ def test_security_console(tmp_path, scenario):
         path.write_text(text.replace("|dependency", "|parent", 1))
         with pytest.raises(ValueError):
             security_report.replay(path)
+
+
+@pytest.mark.parametrize("scenario", ["ok", "blocked", "unprotected"])
+def test_management_console(tmp_path, scenario):
+    result, path = run_console(tmp_path, scenario, routing.PLAN.with_name("management.psv"))
+    assert result.returncode == 0, result.stderr
+    text = path.read_text()
+    assert "NEVER-EXPORT" not in text and "secret" not in text
+    assert "notice|accepted|absent|alias|alias|none" in text
+    if scenario == "unprotected":
+        assert "operator|accepted|absent|absent|absent|none" in text
+    else:
+        assert "operator|accepted|absent|input|input|none" in text
+    if scenario == "blocked":
+        assert "receiver|skipped|absent|absent|absent|parent" in text
+    else:
+        assert "receiver|accepted|absent|input|input|none" in text
+    assert "second|input|input|input|0|0" in text
+    assert text.endswith("cleanup|accepted\n")

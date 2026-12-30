@@ -35,6 +35,8 @@ proc te_line {raw} {
 proc routing_plan {source {max_depth 2} {security 0}} {
     global lookup kind ancestors cmds requires
     set ids {}
+    set charset {^[a-zA-Z0-9:. /-]+$}
+    if {[file tail $source] eq "management.psv"} { set charset {^[a-zA-Z0-9:. /@"^-]+$} }
     set f [open $source r]
     set lines [split [string trimright [read $f] "\n"] "\n"]
     close $f
@@ -46,7 +48,7 @@ proc routing_plan {source {max_depth 2} {security 0}} {
         }
         set requires($id) $dependencies
         if {![regexp {^[a-z][a-z0-9-]*$} $id] || [info exists kind($id)] ||
-            $type ni {mode leaf} || ![regexp {^[a-zA-Z0-9:. /-]+$} $cmd] ||
+            $type ni {mode leaf} || ![regexp $charset $cmd] ||
             [string trim $cmd] ne $cmd || [info exists lookup($parent|$cmd)]} {
             error "invalid routing step"
         }
@@ -61,7 +63,7 @@ proc routing_plan {source {max_depth 2} {security 0}} {
         set cmds($id) $cmd
         set lookup($parent|$cmd) [list $id input]
         if {$alias ne ""} {
-            if {![regexp {^[a-zA-Z0-9:. /-]+$} $alias] || [info exists lookup($parent|$alias)]} {
+            if {![regexp $charset $alias] || [info exists lookup($parent|$alias)]} {
                 error "ambiguous routing alias"
             }
             set lookup($parent|$alias) [list $id alias]
@@ -138,8 +140,9 @@ proc security_packages {} {
 
 proc routing_run {{plan routing}} {
     global capture te_allow kind ancestors cmds requires
-    if {$plan ni {routing transport security}} { error "unknown routing plan" }
+    if {$plan ni {routing transport security management}} { error "unknown routing plan" }
     set security [expr {$plan eq "security"}]
+    set management [expr {$plan eq "management"}]
     set ids [routing_plan [file join [file dirname [info script]] "$plan.psv"] 2 $security]
     set transport [expr {$plan eq "transport"}]
     foreach port {GigabitEthernet1 GigabitEthernet2} { set te_allow(|interface\ $port) 1 }
@@ -156,6 +159,7 @@ proc routing_run {{plan routing}} {
         }
     }
     set base [fixed_read baseline routing {}]
+    if {$management && "account" in $base} { error "operator already present" }
     if {"routing-scope" in $base} { error "existing route policy or BGP process" }
     foreach id $ids {
         if {$security && $id in {lan wan}} {
@@ -199,6 +203,8 @@ proc routing_run {{plan routing}} {
         if {$kind($id) eq "mode"} {
             lassign [routing_mode $id $mode] state($id) mode
             if {$state($id) eq "accepted"} { lappend path $id }
+        } elseif {$management} {
+            set state($id) [management_leaf $id $mode]
         } else {
             set state($id) [lindex [handoff_command $cmds($id) $id $mode $mode] 0]
         }
@@ -210,14 +216,16 @@ proc routing_run {{plan routing}} {
     set first [fixed_read first routing {}]
     eogre_settle 10 routing
     set second [fixed_read repeat routing {}]
+    if {$management} { set params [management_epc $exec] }
     set output [open "$capture.part" {WRONLY CREAT EXCL} 0600]
     if {$security} { puts $output [join [linsert $packages 0 packages] "|"] }
     foreach id $ids {
         set row [list $id $state($id) [routing_match $base $id] \
             [routing_match $first $id] [routing_match $second $id]]
-        if {$transport || $security} { lappend row $diagnostic($id) }
+        if {$transport || $security || $management} { lappend row $diagnostic($id) }
         puts $output [join $row "|"]
     }
+    if {$management} { foreach entry $params { puts $output $entry } }
     close $output
     file rename "$capture.part" $capture
     puts stderr "C8000V stage: routing projection complete"

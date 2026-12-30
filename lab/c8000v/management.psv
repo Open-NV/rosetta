@@ -1,0 +1,21 @@
+notice|-|leaf|banner motd @ROSETTA LAB ACCESS@|banner motd ^CROSETTA LAB ACCESS^C
+operator|-|leaf|username LAB-OP privilege 5|
+scp|-|leaf|ip scp server enable|
+host|-|leaf|ip host app.lab.example.invalid 192.0.2.80|
+resolver|-|leaf|ip name-server 192.0.2.53|
+dns|-|leaf|ip dns server|
+applet|-|mode|event manager applet LAB-NOTICE|
+manual|applet|leaf|event none|
+message|applet|leaf|action 1.0 syslog msg "ROSETTA lab notice"|
+gnxi|-|leaf|gnxi|
+server|-|leaf|gnxi server|
+port|-|leaf|gnxi port 50000|
+loop|-|mode|interface Loopback110|
+address|loop|leaf|ip address 192.0.2.1 255.255.255.255|
+sub|-|mode|telemetry ietf subscription 101|
+encoding|sub|leaf|encoding encode-kvgpb|
+xpath|sub|leaf|filter xpath /interfaces/interface|
+source|sub|leaf|source-address 192.0.2.1|
+stream|sub|leaf|stream yang-push|
+interval|sub|leaf|update-policy periodic 10000|
+receiver|sub|leaf|receiver ip address 192.0.2.70 57500 protocol grpc-tcp|

@@ -285,11 +285,14 @@ if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) 
     te_run
     exit 0
 }
-if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) in {routing transport security}} {
+if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) in {routing transport security management}} {
     source [file join [file dirname [info script]] run-c8000v-te.exp]
     source [file join [file dirname [info script]] run-c8000v-eogre.exp]
     source [file join [file dirname [info script]] run-c8000v-handoff.exp]
     source [file join [file dirname [info script]] run-c8000v-routing.exp]
+    if {$env(ROSETTA_C8000V_READBACK) eq "management"} {
+        source [file join [file dirname [info script]] run-c8000v-management.exp]
+    }
     routing_run $env(ROSETTA_C8000V_READBACK)
     exit 0
 }

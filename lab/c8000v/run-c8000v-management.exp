@@ -1,0 +1,105 @@
+# Used only by the management plan. Pass identifiers across the lab boundary,
+# never banner text, credential material, raw show output or captured packets.
+rename te_line management_scoped_line
+proc te_line {raw} {
+    global te_seen te_banner te_end
+    regsub -all {\x1b\[[0-9;]*m} $raw "" line
+    set line [string trimright $line]
+    if {!$te_end && $te_banner eq ""} {
+        # XE prints the physical ETX or a visible caret-C around the text.
+        if {[string match "banner motd *" $line]} {
+            set line [string map [list "\x03" "^C"] $line]
+            if {$line in {{banner motd @ROSETTA LAB ACCESS@} {banner motd ^CROSETTA LAB ACCESS^C}}} {
+                set token [expr {[string first "@" $line] >= 0 ? "input" : "alias"}]
+                if {[routing_match [array names te_seen] notice] ne "absent"} { error "duplicate banner" }
+                set te_seen($token:notice) 1
+                set ::route_path {}
+                set ::te_parent ""
+                return
+            }
+        }
+        if {[regexp {^username LAB-OP( |$)} $line]} {
+            if {[info exists te_seen(account)]} { error "duplicate operator" }
+            set te_seen(account) 1
+            # Only project the exact synthetic name and privilege when an
+            # actual hash follows. Do not mistake a passwordless stub for it.
+            if {[regexp {^username LAB-OP privilege 5 secret [589] [^ ]+$} $line]} {
+                set line {username LAB-OP privilege 5}
+            } else {
+                set line {unrecognized-account}
+            }
+        }
+    }
+    management_scoped_line $line
+}
+
+proc management_leaf {id mode} {
+    global cmds
+    if {$id ne "operator"} {
+        return [lindex [handoff_command $cmds($id) $id $mode $mode] 0]
+    }
+    set f [open /dev/urandom rb]
+    binary scan [read $f 20] H* random
+    close $f
+    if {[string length $random] != 40} { error "randomness unavailable" }
+    # Synthetic privilege record only, no login method or remote connection.
+    if {[catch {handoff_command "$cmds($id) secret 0 R!7a$random" $id $mode $mode} result]} {
+        error "operator step failed"
+    }
+    return [lindex $result 0]
+}
+
+# Privileged EXEC setup only. There is no start, export or buffer display.
+set capture_setup {
+    {monitor capture LAB-CAP interface GigabitEthernet 1 both}
+    {monitor capture LAB-CAP match ipv4 host 192.0.2.10 host 198.51.100.10}
+    {monitor capture LAB-CAP buffer circular size 10}
+}
+proc management_parameters {} {
+    global timeout terms_prompt_pattern readback_timeout_seconds capture_setup
+    set_stage_timeout "capture parameters" $readback_timeout_seconds "inert setup"
+    set marks {absent absent absent}
+    set other 0
+    set diagnostic 0
+    send -- "show monitor capture LAB-CAP parameter\r"
+    expect {
+        -nocase -re $terms_prompt_pattern { exit 2 }
+        -re {([^\r\n]*)[\r\n]+} {
+            set line [string trim $expect_out(1,string)]
+            if {[regexp {^%|--More--} $line]} { set diagnostic 1 }
+            if {[string match "monitor capture LAB-CAP *" $line]} {
+                set idx [lsearch -exact $capture_setup $line]
+                set form input
+                if {$line eq "monitor capture LAB-CAP interface GigabitEthernet1 both"} {
+                    set idx 0
+                    set form alias
+                }
+                if {$idx < 0} {
+                    incr other
+                } else {
+                    if {[lindex $marks $idx] ne "absent"} { error "duplicate capture parameter" }
+                    lset marks $idx $form
+                }
+            }
+            exp_continue -continue_timer
+        }
+        -re {^(\x1b\[[0-9;]*m)*ROSETTA-C8000V# *$} {}
+        timeout { exit 124 }
+        eof { qemu_failure "EPC parameter check" }
+    }
+    return [join [concat $marks $other $diagnostic] "|"]
+}
+
+proc management_epc {exec} {
+    global capture_setup
+    set attempts {}
+    foreach command $capture_setup {
+        set status [lindex [handoff_command $command epc $exec $exec] 0]
+        lappend attempts $status
+    }
+    set first [management_parameters]
+    after 2000
+    set second [management_parameters]
+    set removal [lindex [handoff_command "no monitor capture LAB-CAP" cleanup $exec $exec] 0]
+    return [list "setup|[join $attempts |]" "first|$first" "second|$second" "cleanup|$removal"]
+}
