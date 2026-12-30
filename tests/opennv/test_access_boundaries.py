@@ -402,3 +402,29 @@ def test_remote_listener_requires_unicast_outside_client_pools(address):
     text = source("vyos", "vyos-ikev2-client-and-server-certificates")
     with pytest.raises(ConfigError):
         parse("vyos", text.replace("local-address '192.0.2.1'", f"local-address '{address}'"))
+
+
+@pytest.mark.parametrize(
+    "family,prefix,base",
+    [(4, "198.51.100.0/24", "198.51.100."), (6, "2001:db8:100::/64", "2001:db8:100::")],
+)
+def test_remote_listener_cannot_use_the_start_interior_or_end_of_a_client_range(
+    family, prefix, base
+):
+    source_cfg = source("vyos", "vyos-ikev2-client-and-server-certificates")
+    pool = f"set vpn ipsec remote-access pool RA-POOL-V{family}"
+    candidate = source_cfg.replace(
+        f"{pool} prefix '{prefix}'",
+        f"{pool} range start '{base}10'\n{pool} range stop '{base}20'",
+    )
+    assert candidate != source_cfg
+
+    def with_listener(suffix):
+        return candidate.replace("local-address '192.0.2.1'", f"local-address '{base}{suffix}'")
+
+    for suffix in ("10", "15", "20"):
+        with pytest.raises(ConfigError):
+            parse("vyos", with_listener(suffix))
+    for suffix in ("9", "21"):
+        model = parse("vyos", with_listener(suffix))
+        assert parse("vyos", translate("vyos", model)) == model

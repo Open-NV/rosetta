@@ -348,7 +348,8 @@ def validate(data):
                 or str(endpoint) == "255.255.255.255"
             ):
                 _fail("Remote-access local address must be a unicast endpoint")
-            if any(endpoint in network for network in networks[endpoint.version]):
+            address = int(endpoint)
+            if any(start <= address <= stop for start, stop, _ in networks[endpoint.version]):
                 _fail("Remote-access pool overlaps a local endpoint")
             _identity(row["local-id"])
             _name(row["ike-group"], "IKE group reference")
