@@ -37,6 +37,8 @@ while True:
         read+=1
         if scenario=="repaint": print("\x1b[2Kconsole repaint")
         if scenario=="prefix":print("hostname BAD")
+        if scenario=="noisy" or (scenario=="burst" and read==1):
+            for i in range(45):print("startup notice")
         if scenario=="reject-show":print("% Invalid input detected at marker")
         if scenario=="nested":print("interface GigabitEthernet1")
         print("interface GigabitEthernet1")
@@ -84,6 +86,8 @@ while True:
         "reject-show",
         "retry",
         "repaint",
+        "burst",
+        "noisy",
         "initial-control",
         "control",
     ],
@@ -115,14 +119,15 @@ def test_eogre_console(tmp_path, scenario):
         "nested",
         "prefix",
         "control",
+        "noisy",
         "reject-show",
     }:
         assert result.returncode != 0 and not path.exists()
         return
     assert result.returncode == 0, result.stderr
-    if scenario in {"initial-control", "retry"}:
+    if scenario in {"initial-control", "retry", "burst"}:
         assert result.stderr.count("discarded") == 1
-    if scenario in {"initial-control", "retry", "repaint"}:
+    if scenario in {"initial-control", "retry", "repaint", "burst"}:
         scenario = "pass"
     report = lab.replay(path.read_bytes())
     rows = report["by_parent"]["interface Tunnel120"]
@@ -162,3 +167,38 @@ def test_replay_rejects_unexpected_records(change):
     assert lab.replay(payload)["counts"] == {"matched": 37}
     with pytest.raises(ValueError):
         lab.replay(change(payload))
+
+
+def test_settle_drains_a_burst_before_the_query(tmp_path):
+    # Exercise the real wait with a one-second window and a local pseudo-TTY.
+    script = tmp_path / "settle.exp"
+    script.write_text(r"""
+log_user 0
+set terms_prompt_pattern {terms question}
+set env(ROSETTA_C8000V_SETTLE) 1
+proc set_stage_timeout {stage seconds what} {set ::timeout $seconds}
+proc checked_command {command prompt what} {
+    set ::timeout 3
+    send -- "$command\r"
+    expect {
+        -re $prompt { puts "exec" }
+        timeout { exit 4 }
+        eof { exit 5 }
+    }
+}
+source [lindex $argv 0]
+spawn sh -c {i=1; while [ $i -lt 55 ];do echo notice; i=$((i+1));done; read line; printf 'ROSETTA-C8000V#'; sleep 1}
+eogre_settle 1
+""")
+    result = subprocess.run(
+        ["expect", "-f", str(script), str(D / "run-c8000v-eogre.exp")],
+        capture_output=True,
+        text=True,
+        timeout=6,
+    )
+    assert result.returncode == 0, result.stderr
+    assert "exec" in result.stdout
+    # A PTY can split CR/LF into two reads at an arbitrary boundary.
+    lines = int(result.stderr.split("settled after ")[1].split()[0])
+    assert 54 <= lines <= 108
+    assert "notice" not in result.stdout + result.stderr

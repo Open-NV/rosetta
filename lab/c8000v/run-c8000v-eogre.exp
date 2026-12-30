@@ -23,6 +23,26 @@ proc eogre_command {command id} {
     return $result
 }
 
+# No configuration query is pending here. Consume startup notices while
+# waiting, so a delayed console burst cannot prefix the next readback.
+proc eogre_settle {seconds} {
+    global timeout terms_prompt_pattern
+    if {![info exists ::env(ROSETTA_C8000V_SETTLE)] || $::env(ROSETTA_C8000V_SETTLE) ne "1"} { return }
+    set_stage_timeout "EoGRE settle" $seconds "waiting for console"
+    set notices 0
+    expect {
+        -nocase -re $terms_prompt_pattern { exit 2 }
+        -re {[^\r\n]*[\r\n]+} {
+            incr notices
+            if {$notices > 2048} { puts stderr "C8000V stage: excessive startup output"; exit 1 }
+            exp_continue -continue_timer
+        }
+        timeout { puts stderr "C8000V stage: EoGRE settled after $notices console lines" }
+        eof { qemu_failure "EoGRE settling" }
+    }
+    checked_command "terminal length 0" {ROSETTA-C8000V# *$} "confirm EXEC after settling"
+}
+
 proc eogre_scan {step} {
     global timeout terms_prompt_pattern readback_timeout_seconds
     global te_allow te_seen te_end te_banner te_parent
@@ -49,8 +69,12 @@ proc eogre_scan {step} {
             if {!$started && [regexp {^interface [A-Za-z]} $line]} { set started 1 }
             if {!$started} {
                 incr preamble
-                if {$preamble > 32 || [regexp -nocase {^(hostname|banner|end|interface)([ \t]|$)} [string trim $line]]} {
-                    puts stderr "C8000V stage: EoGRE unexpected preamble"
+                if {$preamble > 32} {
+                    set invalid oversized-preamble
+                    exp_continue -continue_timer
+                }
+                if {[regexp -nocase {^(hostname|banner|end|interface)([ \t]|$)} [string trim $line]]} {
+                    puts stderr "C8000V stage: EoGRE unexpected configuration before interface"
                     exit 1
                 }
                 exp_continue -continue_timer
@@ -95,7 +119,7 @@ proc eogre_read {step} {
     for {set i 1} {$i <= 3} {incr i} {
         set selected [eogre_scan "$step-$i"]
         if {[llength $selected]} { return $selected }
-        if {[info exists ::env(ROSETTA_C8000V_SETTLE)] && $::env(ROSETTA_C8000V_SETTLE) eq "1"} { after 3000 }
+        eogre_settle 3
     }
     puts stderr "C8000V stage: EoGRE $step no complete frame"
     exit 1
@@ -124,7 +148,7 @@ proc eogre_run {} {
     checked_command end $exec_mode "leave EoGRE setup"
     checked_command "terminal length 0" $exec_mode "disable pagination"
     checked_command "terminal width 200" $exec_mode "avoid line wrapping"
-    if {[info exists ::env(ROSETTA_C8000V_SETTLE)] && $::env(ROSETTA_C8000V_SETTLE) eq "1"} { after 30000 }
+    eogre_settle 30
     unset te_allow(|hostname\ ROSETTA-C8000V)
     set te_allow(|interface\ GigabitEthernet1) 1
     set te_allow(|interface\ GigabitEthernet2) 1
@@ -145,7 +169,7 @@ proc eogre_run {} {
         puts stderr "C8000V stage: EoGRE $id $result($id)"
     }
     checked_command end $exec_mode "close EoGRE probe"
-    if {[info exists ::env(ROSETTA_C8000V_SETTLE)] && $::env(ROSETTA_C8000V_SETTLE) eq "1"} { after 15000 }
+    eogre_settle 15
     set first [eogre_read first]
     set second [eogre_read repeat]
     set out [open "$capture.part" {WRONLY CREAT EXCL} 0600]
