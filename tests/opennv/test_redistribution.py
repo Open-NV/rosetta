@@ -65,13 +65,51 @@ def test_ios_subnet_keyword_positions_and_manager_boundary(profile):
     for bad in (
         text.replace(" subnets", ""),
         variant.strip() + " subnets",
-        text.replace(" route-map LAB-REDIST", ""),
+        text.replace(" route-map LAB-REDIST", " route-map"),
         text.replace("ospf 10", "ospf 10 vrf TENANT"),
     ):
         with pytest.raises(ConfigError):
             parse(profile, bad)
     with pytest.raises(ConfigError):
         parse("iosxe_sdwan", text)
+
+
+@pytest.mark.parametrize("protocol", ["static", "connected"])
+def test_autonomous_xe_unfiltered_exports_need_explicit_intent(protocol):
+    selected = vector("iosxe", "igp-" + protocol)
+    native = selected.replace(" route-map LAB-REDIST", "")
+    with pytest.raises(ConfigError):
+        parse("ios", native)
+    with pytest.raises(ConfigError):
+        parse("iosxe_sdwan", native)
+    with pytest.raises(ConfigError):
+        parse("iosxe", native.replace(" subnets", ""))
+    model = parse("iosxe", native)
+    assert parse("iosxe", translate("iosxe", model)) == model
+    check = check_device("iosxe", native, readback=native)
+    assert check.comparison == "identical"
+    assert not check.passed_offline_checks
+    assert {GATE, "unfiltered-redistribution-review-required"} <= set(check.candidate.issues)
+    assert not check_references(model)
+    with pytest.raises(ConfigError, match="Review changes to IGP"):
+        merge(parse("iosxe", selected), model)
+    with pytest.raises(ConfigError):
+        parse("iosxe", selected + native)
+    with pytest.raises(ConfigError):
+        translate("ios", model)
+    for replacement in (
+        {},
+        {"iosxe-unfiltered": False},
+        {"route-map": "LAB", "iosxe-unfiltered": True},
+    ):
+        changed = deepcopy(model)
+        row = changed[ROOT]["routing"]["ospfv2-process"][0]["igp-redistribution"][
+            "source-protocol"
+        ][0]
+        assert row.pop("iosxe-unfiltered") is True
+        row.update(replacement)
+        with pytest.raises(ConfigError):
+            translate("iosxe", changed)
 
 
 def test_isis_parent_and_real_prefix_list_dependency():

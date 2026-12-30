@@ -8,7 +8,7 @@ proc handoff_command {command id before after} {
     send -- "$command\r"
     expect {
         -nocase -re $terms_prompt_pattern { exit 2 }
-        -nocase -re {(% *(invalid input|incomplete command|ambiguous command)|unknown command)} {
+        -nocase -re {(% *(invalid input|invalid command|incomplete command|ambiguous command|command rejected)|unknown command)} {
             set result rejected
             exp_continue -continue_timer
         }

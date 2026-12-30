@@ -752,6 +752,9 @@ def validate(candidate):
         if timers := process.get("iosxr-spf-throttle"):
             if timers["hold"] > timers["max-wait"]:
                 raise ConfigError("SPF minimum hold time exceeds maximum wait")
+        if timers := process.get("iosxe-spf-throttle"):
+            if not 1 <= timers["start"] <= timers["hold"] <= timers["max-wait"] <= 600000:
+                raise ConfigError("IOS XE SPF throttle timers must be ordered within 1..600000 ms")
         for row in process.get("sdwan-ospf-range", []):
             if ip(row["prefix"], "network", 4) != row["prefix"]:
                 raise ConfigError("Expected a canonical IPv4 area range")

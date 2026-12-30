@@ -6,6 +6,8 @@ Run [SONiC fabric](sonic/README.md#priority-maps-scheduling-and-vxlan), [SONiC C
 
 Only one network OS guest may run at a time. Every local Docker runner must claim the unique name `opennv-rosetta-lab` before it starts. A name collision stops the run. Leave other projects alone. Use a dedicated isolated lab and a separate authorization for a multi-node topology. Never connect a production interface.
 
+The [Catalyst Ethernet handoff](../docs/iosxe-handoff.md) links a combined model and 99 individual configuration changes to an [isolated serial plan](c8000v/README.md#ethernet-handoff). It records defaults and repeated reads separately.
+
 [EOS named sessions](eos/transactions/README.md) reproduced loss of an intervening change in two fresh cEOS guests. The tests cover staging, abort, commit and cleanup on private Ethernet ports.
 
 [Ethernet partner checks](../docs/ethernet-wan.md#checking-an-extranet-agreement) include [VyOS passive port controls](vyos/rip_guard/) and the [cEOS interface filter mismatch](eos/rip/README.md#observed-filter-behavior-on-ceosarm-lab-4358m). Review the observed routes separately from configuration readback.

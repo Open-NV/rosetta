@@ -1,0 +1,369 @@
+{
+  "opennv-rosetta:device": {
+    "access-lists": {
+      "cli-acl": [
+        {
+          "access-entry": [
+            {
+              "action": "permit",
+              "position": 1,
+              "sequence": 10,
+              "source": {
+                "address": "10.32.0.0",
+                "wildcard": "0.0.31.255"
+              }
+            }
+          ],
+          "family": "ipv4",
+          "name": "LAB-ACL-OPS",
+          "platform": "iosxe",
+          "type": "standard"
+        },
+        {
+          "access-entry": [
+            {
+              "action": "deny",
+              "destination": {
+                "host": "192.0.2.80"
+              },
+              "destination-port": {
+                "first": 5000,
+                "last": 5100,
+                "operator": "range"
+              },
+              "position": 1,
+              "protocol": "udp",
+              "sequence": 10,
+              "source": {
+                "any": true
+              }
+            }
+          ],
+          "family": "ipv4",
+          "name": "LAB4",
+          "platform": "iosxe",
+          "type": "extended"
+        },
+        {
+          "access-entry": [
+            {
+              "action": "deny",
+              "destination": {
+                "host": "2001:db8::80"
+              },
+              "destination-port": {
+                "first": 5000,
+                "last": 5100,
+                "operator": "range"
+              },
+              "position": 1,
+              "protocol": "udp",
+              "sequence": 10,
+              "source": {
+                "any": true
+              }
+            }
+          ],
+          "family": "ipv6",
+          "name": "LAB6",
+          "platform": "iosxe",
+          "type": "extended"
+        },
+        {
+          "access-entry": [
+            {
+              "action": "permit",
+              "destination": {
+                "any": true
+              },
+              "position": 1,
+              "protocol": "ip",
+              "sequence": 10,
+              "source": {
+                "address": "198.51.100.0",
+                "wildcard": "0.0.0.255"
+              }
+            }
+          ],
+          "family": "ipv4",
+          "name": "PARTNERS",
+          "platform": "iosxe",
+          "type": "extended"
+        }
+      ]
+    },
+    "config-archive": {
+      "maximum": 7,
+      "path": "bootflash:LAB-DAILY",
+      "profile": "iosxe"
+    },
+    "dhcp-relay": {
+      "relay": [
+        {
+          "family": "ipv4",
+          "interface": "GigabitEthernet1",
+          "kind": "udp-broadcast-helper",
+          "profile": "iosxe",
+          "servers": [
+            "192.0.2.53"
+          ]
+        }
+      ]
+    },
+    "dns": {
+      "dns-host-map": [
+        {
+          "address": "192.0.2.80",
+          "name": "app.lab.example.invalid",
+          "sequence": 1
+        }
+      ],
+      "profile": "iosxe"
+    },
+    "interfaces": {
+      "interface": [
+        {
+          "config": {
+            "address": [
+              "198.51.100.12/32"
+            ],
+            "name": "Loopback0"
+          },
+          "name": "Loopback0"
+        },
+        {
+          "config": {
+            "address": [
+              "192.0.2.2/24",
+              "2001:db8:30::2/64"
+            ],
+            "gateway-group": [
+              {
+                "family": "ipv4",
+                "group-id": 1,
+                "ipv4-address": "192.0.2.1",
+                "profile": "iosxe",
+                "protocol": "vrrp"
+              }
+            ],
+            "ipv4-icmp": {
+              "profile": "iosxe",
+              "redirects-enabled": false
+            },
+            "name": "GigabitEthernet1",
+            "neighbor-discovery": {
+              "max-interval-s": 120,
+              "min-interval-s": 40,
+              "router-lifetime-s": 600
+            },
+            "pbr-attachment": [
+              {
+                "family": "ipv4",
+                "profile": "iosxe",
+                "route-map": "RELAY"
+              }
+            ]
+          },
+          "name": "GigabitEthernet1"
+        },
+        {
+          "config": {
+            "address-client": {
+              "ipv6": true,
+              "profile": "iosxe",
+              "rapid-commit": true
+            },
+            "name": "GigabitEthernet2"
+          },
+          "name": "GigabitEthernet2"
+        },
+        {
+          "config": {
+            "address": [
+              "10.50.0.1/24"
+            ],
+            "ip-tunnel": {
+              "mode": "gre-ipv4-multipoint",
+              "nhrp": {
+                "map-multicast-dynamic": true,
+                "network-id": 210,
+                "redirect": true
+              },
+              "profile": "iosxe",
+              "source-interface": "GigabitEthernet1"
+            },
+            "name": "Tunnel210"
+          },
+          "name": "Tunnel210"
+        }
+      ]
+    },
+    "multicast": {
+      "msdp": {
+        "msdp-peer": [
+          {
+            "address": "192.0.2.102",
+            "connect-source": "Loopback0"
+          }
+        ],
+        "originator-id": "Loopback0"
+      },
+      "multicast-instance": [
+        {
+          "family": "ipv4",
+          "multicast-link": [
+            {
+              "interface": "GigabitEthernet1",
+              "pim-mode": "sparse-mode",
+              "query-interval": 60,
+              "version": 3
+            }
+          ],
+          "routing": "enabled",
+          "static-rp": [
+            {
+              "address": "192.0.2.10"
+            }
+          ],
+          "vrf": "default"
+        }
+      ],
+      "profile": "iosxe"
+    },
+    "routing": {
+      "bfd": {
+        "setting": [
+          {
+            "id": "ospf-10",
+            "kind": "protocol-binding",
+            "process-id": "10",
+            "profile": "iosxe",
+            "protocol": "ospfv2",
+            "scope": "all-interfaces"
+          }
+        ]
+      },
+      "eigrp-process": [
+        {
+          "config": {
+            "eigrp-network": [
+              {
+                "address": "198.51.100.0",
+                "wildcard": "0.0.0.255"
+              }
+            ],
+            "passive-default": true
+          },
+          "id": "64512",
+          "profile": "iosxe",
+          "syntax": "classic"
+        }
+      ],
+      "isis-process": [
+        {
+          "id": "LAB-CORE",
+          "metric-style": "wide",
+          "net": [
+            "49.0001.0000.0000.0012.00"
+          ],
+          "profile": "iosxe"
+        }
+      ],
+      "ospfv2-process": [
+        {
+          "id": "10",
+          "igp-redistribution": {
+            "profile": "iosxe",
+            "source-protocol": [
+              {
+                "iosxe-unfiltered": true,
+                "protocol": "static",
+                "subnets": true
+              }
+            ]
+          },
+          "ios-ospf-area": [
+            {
+              "area-id": 10,
+              "kind": "stub",
+              "no-summary": true
+            }
+          ],
+          "iosxe-bgp-ls": {},
+          "iosxe-spf-throttle": {
+            "hold": 200,
+            "max-wait": 5000,
+            "start": 50
+          },
+          "network-match": [
+            {
+              "area": 0,
+              "prefix": "198.51.100.0/24"
+            },
+            {
+              "area": 10,
+              "prefix": "203.0.113.0/24"
+            }
+          ],
+          "passive-default": true,
+          "router-id": "192.0.2.12"
+        }
+      ]
+    },
+    "routing-policy": {
+      "route-map": [
+        {
+          "name": "RELAY",
+          "statement": [
+            {
+              "action": "permit",
+              "pbr": {
+                "access-list": "PARTNERS",
+                "family": "ipv4",
+                "pbr-hop": [
+                  {
+                    "address": "192.0.2.9"
+                  }
+                ],
+                "profile": "iosxe"
+              },
+              "sequence": 10
+            }
+          ]
+        }
+      ]
+    },
+    "system": {
+      "config": {
+        "icmp": {
+          "profile": "iosxe",
+          "unreachable-rate-ms": 800
+        },
+        "ipv4-routing": true,
+        "ipv6-unicast-routing": true,
+        "lldp-enabled": true,
+        "log-trap-level": "errors",
+        "name-server": [
+          "192.0.2.53"
+        ],
+        "ntp-options": [
+          {
+            "address": "192.0.2.123",
+            "config": {
+              "prefer": true
+            }
+          }
+        ],
+        "ntp-server": [
+          "192.0.2.123"
+        ],
+        "ssh-version": 2,
+        "time-zone": {
+          "hours": 2,
+          "minutes": 30,
+          "name": "LAB"
+        }
+      }
+    }
+  }
+}

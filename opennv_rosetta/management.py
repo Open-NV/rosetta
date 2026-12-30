@@ -333,6 +333,8 @@ def cli(platform, cfg, line):
         store(cfg["ios-netconf"], m[1], decimal(m[2], 2147483))
     elif line in TOGGLES and platform == "iosxe":
         store(cfg, TOGGLES[line], True)
+    elif line == "no lldp run" and platform in {"ios", "iosxe", "eos"}:
+        store(cfg, "lldp-enabled", False)
     elif line == ("lldp" if platform == "iosxr" else "lldp run") and platform != "nxos":
         store(cfg, "lldp-enabled", True)
     elif platform == "nxos" and (m := re.fullmatch(r"lldp (timer|holdtime) ([0-9]+)", line)):
@@ -558,8 +560,13 @@ def lines(platform, cfg):
             if platform != "iosxe":
                 raise ConfigError("Management service requires autonomous IOS XE")
             out.append(command)
-    if cfg.get("lldp-enabled"):
-        out.append("lldp" if platform == "iosxr" else "lldp run")
+    if "lldp-enabled" in cfg:
+        if cfg["lldp-enabled"]:
+            out.append("lldp" if platform == "iosxr" else "lldp run")
+        elif platform in {"ios", "iosxe", "eos"}:
+            out.append("no lldp run")
+        else:
+            raise ConfigError("No global LLDP disable mapping for this profile")
     for key in ("timer", "holdtime"):
         if "lldp-" + key in cfg:
             out.append(f"lldp {key} {cfg['lldp-' + key]}")

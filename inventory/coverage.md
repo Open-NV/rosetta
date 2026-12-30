@@ -6,12 +6,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [243](../fixtures/typed/ios.json) | [386](../fixtures/research/ios.json) | 374 | 0 | 148 |
-| iosxe | [270](../fixtures/typed/iosxe.json) | [469](../fixtures/research/iosxe.json) | 444 | 0 | 163 |
+| ios | [244](../fixtures/typed/ios.json) | [386](../fixtures/research/ios.json) | 374 | 0 | 148 |
+| iosxe | [276](../fixtures/typed/iosxe.json) | [469](../fixtures/research/iosxe.json) | 444 | 0 | 163 |
 | iosxe_sdwan | [271](../fixtures/typed/iosxe_sdwan.json) | [227](../fixtures/research/iosxe_sdwan.json) | 216 | 0 | 95 |
 | nxos | [236](../fixtures/typed/nxos.json) | [401](../fixtures/research/nxos.json) | 374 | 0 | 146 |
 | iosxr | [185](../fixtures/typed/iosxr.json) | [501](../fixtures/research/iosxr.json) | 426 | 52 | 140 |
-| eos | [212](../fixtures/typed/eos.json) | [461](../fixtures/research/eos.json) | 440 | 0 | 156 |
+| eos | [213](../fixtures/typed/eos.json) | [461](../fixtures/research/eos.json) | 440 | 0 | 156 |
 | sonic | [135](../fixtures/typed/sonic.json) | [519](../fixtures/research/sonic.json) | 516 | 0 | 181 |
 | vyos | [249](../fixtures/typed/vyos.json) | [538](../fixtures/research/vyos.json) | 527 | 0 | 172 |
 

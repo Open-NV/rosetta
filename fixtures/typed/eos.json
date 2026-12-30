@@ -1378,6 +1378,19 @@
     }
   },
   {
+    "id": "discovery-global-off",
+    "native": "no lldp run\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-enabled": false
+          }
+        }
+      }
+    }
+  },
+  {
     "id": "discovery-transmit-0",
     "native": "interface Ethernet1\n no lldp transmit\n!\n",
     "expected": {

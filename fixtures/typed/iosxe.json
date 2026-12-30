@@ -1861,6 +1861,19 @@
     }
   },
   {
+    "id": "discovery-global-off",
+    "native": "no lldp run\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-enabled": false
+          }
+        }
+      }
+    }
+  },
+  {
     "id": "discovery-transmit-0",
     "native": "interface GigabitEthernet1\n no lldp transmit\n!\n",
     "expected": {
@@ -5855,6 +5868,116 @@
                 "guest-interface": 0,
                 "ip-address": "192.0.2.10",
                 "netmask": "255.255.255.0"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "redistribute-unfiltered-connected",
+    "native": "router ospf 10\n redistribute connected subnets\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "10",
+              "igp-redistribution": {
+                "profile": "iosxe",
+                "source-protocol": [
+                  {
+                    "protocol": "connected",
+                    "subnets": true,
+                    "iosxe-unfiltered": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "redistribute-unfiltered-static",
+    "native": "router ospf 10\n redistribute static subnets\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "10",
+              "igp-redistribution": {
+                "profile": "iosxe",
+                "source-protocol": [
+                  {
+                    "protocol": "static",
+                    "subnets": true,
+                    "iosxe-unfiltered": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "ospf-spf-throttle-handoff",
+    "native": "router ospf 10\n timers throttle spf 50 200 5000\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "10",
+              "iosxe-spf-throttle": {
+                "start": 50,
+                "hold": 200,
+                "max-wait": 5000
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "ospf-spf-throttle-minimum",
+    "native": "router ospf 10\n timers throttle spf 1 1 1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "10",
+              "iosxe-spf-throttle": {
+                "start": 1,
+                "hold": 1,
+                "max-wait": 1
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "ospf-spf-throttle-ceiling",
+    "native": "router ospf 10\n timers throttle spf 100 1000 600000\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "10",
+              "iosxe-spf-throttle": {
+                "start": 100,
+                "hold": 1000,
+                "max-wait": 600000
               }
             }
           ]

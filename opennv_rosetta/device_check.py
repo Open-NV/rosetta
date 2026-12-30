@@ -708,6 +708,10 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         "iosxe-maximum-paths" in row for row in device.get("routing", {}).get("ospfv2-process", [])
     ):
         issues.add("iosxe-ospf-platform-path-limit-review-required")
+    if any(
+        "iosxe-spf-throttle" in row for row in device.get("routing", {}).get("ospfv2-process", [])
+    ):
+        issues.add("iosxe-spf-throttle-convergence-review-required")
     if "eos-l2-forwarding" in device:
         issues.add("eos-macsec-frame-forwarding-tcam-and-port-review-required")
     if "eos-file-systems" in device:

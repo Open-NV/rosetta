@@ -158,6 +158,8 @@ def typed_feature(case):
     vector = case["id"]
     if vector.startswith("vyos-evpn-mh-bond-"):
         return "EVPN multihoming"
+    if vector.startswith("ospf-spf-throttle-"):
+        return "OSPF convergence"
     if vector.startswith("bgp-process-"):
         return "Timers and restart"
     if vector.startswith("address-"):

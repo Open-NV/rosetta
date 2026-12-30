@@ -178,6 +178,17 @@ def convergence(platform, process, line):
             {"start": int(m[1]), "hold": int(m[2]), "max-wait": int(m[3])},
         )
         return True
+    if platform == "iosxe" and (
+        m := re.fullmatch(
+            r"timers throttle spf ([1-9][0-9]{0,5}) ([1-9][0-9]{0,5}) ([1-9][0-9]{0,5})", line
+        )
+    ):
+        insert(
+            process,
+            "iosxe-spf-throttle",
+            {"start": int(m[1]), "hold": int(m[2]), "max-wait": int(m[3])},
+        )
+        return True
     return False
 
 
@@ -216,6 +227,10 @@ def convergence_lines(platform, process):
     if timers := process.get("iosxr-spf-throttle"):
         if platform != "iosxr":
             raise ConfigError("SPF scheduler profile requires IOS XR")
+        yield f" timers throttle spf {timers['start']} {timers['hold']} {timers['max-wait']}"
+    if timers := process.get("iosxe-spf-throttle"):
+        if platform != "iosxe":
+            raise ConfigError("SPF scheduler profile requires autonomous IOS XE")
         yield f" timers throttle spf {timers['start']} {timers['hold']} {timers['max-wait']}"
     for row in process.get("vyos-ospf-interface", []):
         if platform != "vyos":

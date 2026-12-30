@@ -4424,6 +4424,12 @@ def vectors(platform):
                 "lldp" if xr else "lldp run",
                 system={"config": {"lldp-enabled": True}},
             )
+        if platform in {"ios", "iosxe", "eos"}:
+            yield case(
+                "discovery-global-off",
+                "no lldp run",
+                system={"config": {"lldp-enabled": False}},
+            )
         if ios or platform == "eos":
             for direction in ("transmit", "receive"):
                 for flag in (False, True):
@@ -5197,6 +5203,26 @@ def vectors(platform):
                         ],
                     }
                 },
+            )
+    if platform == "iosxe":
+        for source in ("connected", "static"):
+            export = {"protocol": source, "subnets": True, "iosxe-unfiltered": True}
+            group = {"profile": platform, "source-protocol": [export]}
+            yield case(
+                "redistribute-unfiltered-" + source,
+                f"router ospf 10\n redistribute {source} subnets",
+                routing={"ospfv2-process": [{"id": "10", "igp-redistribution": group}]},
+            )
+        for name, start, hold, maximum in (
+            ("handoff", 50, 200, 5000),
+            ("minimum", 1, 1, 1),
+            ("ceiling", 100, 1000, 600000),
+        ):
+            timer = {"start": start, "hold": hold, "max-wait": maximum}
+            yield case(
+                "ospf-spf-throttle-" + name,
+                f"router ospf 10\n timers throttle spf {start} {hold} {maximum}",
+                routing={"ospfv2-process": [{"id": "10", "iosxe-spf-throttle": timer}]},
             )
     yield from bgp_process_vectors(platform, case)
     yield from nxos_isis_process_vectors(platform, case)

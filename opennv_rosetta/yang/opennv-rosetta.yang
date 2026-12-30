@@ -8,7 +8,9 @@ module opennv-rosetta {
      identify resources. Omitted configuration is unspecified.";
   revision 2026-12-29 {
     description
-      "Add Catalyst Instant Access clients and port group operations,
+      "Preserve autonomous IOS XE SPF timer settings and explicit
+       unfiltered OSPFv2 exports for review.
+       Add Catalyst Instant Access clients and port group operations,
        IOS XE EVPN stitching targets, IOS XR Linux service protection,
        multicast FDB outputs, link-status events, NX-OS fallback DNS
        and log facilities, and IOS XR RSVP bandwidth in kilobits per second.
@@ -223,6 +225,13 @@ module opennv-rosetta {
         choice policy {
           leaf route-map { type identifier; }
           leaf route-policy { type identifier; }
+          leaf iosxe-unfiltered {
+            type boolean;
+            must ". = 'true' and ../../profile = 'iosxe' and ../subnets = 'true'";
+            description
+              "Explicitly observed absence of a route map on autonomous IOS XE.
+               Only true is meaningful. Review route export before use.";
+          }
         }
       }
     }
@@ -9537,6 +9546,16 @@ module opennv-rosetta {
           leaf start { type uint32 { range "1..600000"; } units milliseconds; mandatory true; }
           leaf hold { type uint32 { range "1..600000"; } units milliseconds; mandatory true; }
           leaf max-wait { type uint32 { range "1..600000"; } units milliseconds; mandatory true; }
+        }
+        container iosxe-spf-throttle {
+          presence "Autonomous IOS XE OSPFv2 SPF scheduler settings.";
+          leaf start { type uint32 { range "1..600000"; } units milliseconds; mandatory true; }
+          leaf hold { type uint32 { range "1..600000"; } units milliseconds; mandatory true; }
+          leaf max-wait { type uint32 { range "1..600000"; } units milliseconds; mandatory true; }
+          must "start <= hold and hold <= max-wait";
+          description
+            "Explicit IOS XE OSPFv2 timers throttle spf values in milliseconds. Omission
+             leaves platform defaults unspecified. This profile requires an ordered schedule.";
         }
         list vyos-ospf-interface {
           key "name";

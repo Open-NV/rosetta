@@ -10,6 +10,14 @@ The default local image path is `~/Downloads/c8000v-universalk9_8G_serial.17.18.
 
 The host verifies the local image digest, streams it into the private container storage as a root-owned mode-0400 file, and verifies it again inside the container. QEMU opens the container copy read-only with snapshot mode so guest disk writes go to an ephemeral overlay and are discarded when the runner exits. Only after successful readback does the host copy the sanitized capture out to `~/Library/Caches/opennv-rosetta/c8000v/captures/` with private permissions. A stale capture is removed before every guest run. The host keeps the complete runner log private in the same cache and prints only explicit stage messages. No host file bind mounts are used.
 
+## Ethernet handoff
+
+The [handoff guide](../../docs/iosxe-handoff.md) maps the [fixed candidate](handoff.psv) to the [combined parser input](../../fixtures/devices/iosxe-handoff/candidate.cfg). Run `bash lab/c8000v/run.sh build` after a runner change. With a local licensed disk, an empty external `ROSETTA_CACHE_DIR` and no other network OS active, run `bash lab/c8000v/run.sh handoff` from the repository root. This uses the same single guest and private NICs as the tunnel experiment. The runner checks the plan hash before QEMU starts.
+
+The reader selects only known lines at global or one-level scope. It anchors each scan to the lab hostname, both physical interface headings and the end marker. It discards incomplete reads and retries up to three times per scan. A rejected header prevents the associated children from being sent. A successful prompt is insufficient evidence of a change.
+
+The only exported projection has columns `id|prompt outcome|baseline|first|repeat`. A selected line must be absent in the baseline and present in both later reads to receive credit. Exact spelling matters. Defaults, aliases, asynchronous output and a different heading can all cause a miss. Review [the replay logic](replay_handoff.py) and the per-setting outcomes before drawing conclusions. The plan observes no external link, packet delivery, neighbor or persistence behavior.
+
 ## Ethernet over GRE
 
 The [EoGRE experiment](../../docs/iosxe-eogre.md) has a separate fixed command plan for six synthetic tunnels. It checks the target interfaces are absent before applying the plan. Two complete scans select exact child commands under the expected parent after a settling period. A command can return a prompt without appearing in either scan. Probe acceptance, exact readback and actual forwarding remain separate observations.

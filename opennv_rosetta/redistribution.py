@@ -32,6 +32,9 @@ def consume(profile, process, command, *, isis=False):
         row["subnets"] = True
     if policy:
         row[clause] = policy
+    elif profile == "iosxe":
+        # A missing policy in a hand-edited model must never enable export.
+        row["iosxe-unfiltered"] = True
     group = process.setdefault("igp-redistribution", {"profile": profile, "source-protocol": []})
     group["source-protocol"].append(row)
     validate(process, isis=isis)
@@ -64,7 +67,14 @@ def validate(process, *, isis=False):
             raise ConfigError("Duplicate or unsupported IGP redistribution source")
         seen.add(source)
         key = "route-policy" if profile == "iosxr" else "route-map"
-        if row.keys() - {"protocol", key, "subnets"} or (
+        if profile == "iosxe" and "iosxe-unfiltered" in row:
+            if (
+                row["iosxe-unfiltered"] is not True
+                or key in row
+                or row.keys() - {"protocol", "subnets", "iosxe-unfiltered"}
+            ):
+                raise ConfigError("Invalid explicit unfiltered IOS XE export")
+        elif row.keys() - {"protocol", key, "subnets"} or (
             (profile != "vyos" or key in row) and not re.fullmatch(NAME, row.get(key, ""))
         ):
             raise ConfigError("Redistribution requires a supported policy binding")

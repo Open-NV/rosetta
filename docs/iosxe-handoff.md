@@ -1,0 +1,48 @@
+# Autonomous IOS XE Ethernet handoff
+
+The [candidate configuration](../fixtures/devices/iosxe-handoff/candidate.cfg) combines management settings, dual-stack Ethernet, first-hop redundancy, multicast, routing and a multipoint GRE hub. It is a synthetic parser input. It contains unfiltered route export, a PBR attachment, active protocol settings and an unprotected tunnel. Keep the lab isolated.
+
+## What to compare
+
+- The [expected model](../fixtures/devices/iosxe-handoff/model.json) preserves the scope of 54 settings under 13 distinct headers or at global level. The two passive defaults belong to different protocols. The interface policy references a route map and an ACL, while the two transport filters remain unattached.
+- The [fixed probe](../lab/c8000v/handoff.psv) records an identifier, parent, command and optional expected spelling. An empty final field requests the submitted spelling. The IPv6 ACL comparison expects uppercase hexadecimal digits. The serial reader compares selected lines within a parent. It cannot establish their order or the absence of other lines.
+- The [offline changes](../fixtures/devices/iosxe-handoff/changes.json) identify one replacement per row where applicable. An empty string means to test removal only. [Regression tests](../tests/opennv/test_iosxe_handoff_device.py) check 45 changed values and remove each of the 54 settings independently. Ten removals leave incomplete sections. These must yield `unavailable`. The remaining 44 omissions must compare as `different`.
+- Comparing the complete candidate to the expected CLI spelling gives equivalent models. Nine review items remain. The test checks them independently of whether the model can round-trip.
+
+## Configuration choices
+
+Rows reference the [typed examples](../fixtures/typed/iosxe.json) and [documentation examples](../fixtures/research/iosxe.json). Several settings are adapted to use the guest's two private Ethernet ports. The IDs identify related fragments, including fragments used only in part.
+
+| Probe IDs | Related examples | Choice in this plan |
+|---|---|---|
+| `resolver`, `host` | `resolver-0`, `iosxe-dns-forwarding` | One name server and a static host entry. No lookup result is requested. |
+| `clock`, `ntp`, `syslog` | `iosxe-system-clock-ntp`, `ntp-prefer`, `log-errors` | Use LAB with a positive two-hour and thirty-minute offset, a preferred synthetic server and error-level logging. |
+| `ssh`, `discovery` | `ssh-version`, `discovery-global` | Version and discovery toggles only. No user, key or line configuration. |
+| `routing4`, `routing6`, `icmp` | `routing4-1`, `routing6-1`, `icmp-general` | Check explicit routing commands and ICMP rate limiting. Defaults may be suppressed on readback. |
+| `archive-path`, `archive-count` | `iosxe-archive-bootflash-periodic` | Leave out the periodic timer and never initiate an archive or restore. |
+| `std4`, `ext4`, `ext6` | `iosxe-acl-standard-sequenced-wildcard`, `acl4-transport-1`, `acl6-transport-1` | Keep one standard permit, resequenced to 10, and two independent UDP denies. ACL enforcement remains untested. |
+| `pbr-acl`, `pbr-match`, `pbr-next`, `pbr-binding` | `pbr-ipv4-direct`, `pbr-binding-ipv4` | Add the PARTNERS selector, match it in RELAY, select a next hop and attach the policy on GigabitEthernet1. |
+| `loopback`, `port4`, `port6` | `iosxe-autonomous-dmvpn-mgre-spoke`, `address-24`, `address-64` | Use a separate /32 for Loopback0 and documentation addresses on the Ethernet port. |
+| `multicast`, `rp`, `pim`, `igmp-version`, `igmp-interval` | `pim-static-rp-10`, `iosxe-pim-rp`, `iosxe-igmp-version` | A global RP and interface-scoped PIM sparse mode and IGMPv3 on GigabitEthernet1. |
+| `msdp-peer`, `msdp-id` | `iosxe-msdp-peer` | Use Loopback0 for the configured peer and originator. |
+| `nd-interval`, `nd-life`, `helper`, `vrrp`, `redirect` | `iosxe-nd-advertisement-window`, `iosxe-dhcp-relay`, `vrrp-1`, `icmp-interface-redirects-off-unreachables-omitted` | Use a routed Ethernet interface for the advertisement window, helper, virtual IPv4 gateway and ICMP redirect suppression. |
+| `dhcp6` | `iosxe-address-client-v6-rapid` | Use GigabitEthernet2 for rapid commit and leave it isolated. |
+| `eigrp-network`, `eigrp-passive` | `iosxe-eigrp-classic-passive` | AS 64512 with no active exception. |
+| `ospf-id`, `ospf-backbone`, `ospf-branch`, `ospf-stub`, `ospf-passive`, `ospf-spf` | `iosxe-ospf-multiple-area-membership`, `iosxe-ospf-stub-and-nssa`, `ospf-passive-exception`, `ospf-spf-throttle-handoff` | Use process 10, area 0, a stub area with summary suppression, passive default and explicit SPF scheduling. |
+| `bfd`, `redistribution`, `link-state` | `iosxe-bfd-ospf`, `redistribute-unfiltered-static`, `iosxe-link-state-implicit` | Use OSPF process 10, no static route or route map for export and no collector. |
+| `isis-net`, `isis-metric` | `iosxe-isis` | NET and wide metrics only. No interface participates. |
+| `hub-ip`, `hub-source`, `hub-mode`, `hub-network`, `hub-map`, `hub-redirect` | `iosxe-dmvpn-mgre-hub-ethernet` | Tunnel210 uses GigabitEthernet1 as the source. No IPsec, spoke registration or peer traffic. |
+
+## Review boundaries
+
+[IOS XE SPF scheduling](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iro-short-path-0.html) controls how recalculation responds to repeated changes. The [command reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/command/iro-xe-3se-3850-cr-book.pdf#page=133) supplies the 1–600000 millisecond bounds. Rosetta additionally requires start ≤ hold ≤ maximum in this subset. This ordering is a modeling assumption. Omission preserves the absence of a configured value. Verify the running timers and convergence on each release.
+
+[Route export](redistribution.md) requires separate policy review. The unfiltered form retains an explicit marker. Removing a route map from the JSON cannot silently produce this export.
+
+The negative LLDP variant uses `no lldp run` as documented for [classic IOS](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960cx_3650cx/software/release/15-2_6_e/configuration_guide/b_1526e_consolidated_3560cx_2960cx_cg.pdf#page=117), [autonomous IOS XE](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/application-services/b-application-services/m_ce-lldp-multivend.html) and [EOS](https://www.arista.com/en/um-eos/eos-link-layer-discovery-protocol). The model distinguishes a negative setting from an omitted setting. The guest plan requests only the positive form.
+
+## Lab follow-up
+
+Confirm [virtual Ethernet numbering](https://www.cisco.com/c/en/us/td/docs/routers/C8000V/config/c8000v-installation-configuration-guide/map-network-interfaces-to-vm-network-interfaces/map-network-interfaces-to-vm-interfaces.html) first. In a dedicated topology, test name resolution, NTP synchronization, logging delivery, SSH negotiation, discovery, leases, relay paths, VRRP transition and return, and route policy decisions with both permitted and disallowed sources. Verify multicast joins and forwarding, MSDP source advertisements, adjacencies, BFD transitions, route export and withdrawal, and NHRP registration with a compatible peer. Repeat after rollback and reload. Review IPsec and filtering separately before using any real WAN.
+
+See the Cisco references for [time settings](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/syst-mgmt/b-system-management/m_bsm-time-calendar-set.html), [ACL definitions](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-create-ip-apply-0.html), [multicast and MSDP](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-multicast/b-ip-multicast/m_imc_msdp_im_pim_sim.html), [EIGRP](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_ire-enhanced-igrp.html) and [DMVPN](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/security-vpn/security-vpn/m_sec-conn-dmvpn-dmvpn-0.html).
