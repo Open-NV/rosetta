@@ -114,14 +114,21 @@ def run():
         due = 0
         circuit = None
         established = False
+        armed = False
         measuring = False
         sent = 0
         while time.monotonic() < deadline:
             ready = select.select([sys.stdin, sock], [], [], 0.2)[0]
             if sys.stdin in ready:
                 command = sys.stdin.readline().strip()
-                if command == "MEASURE" and circuit is not None and established and not measuring:
+                if command == "ARM" and established and not armed and not measuring:
+                    # Scope a final Down IIH to the passive configuration change.
+                    # Any Down before this acknowledgement still fails the trial.
+                    armed = True
+                    event("armed")
+                elif command == "MEASURE" and armed and circuit is not None:
                     inspect_link()
+                    armed = False
                     measuring = True
                     sent = 0
                     event("measuring")
@@ -154,8 +161,11 @@ def run():
                     elif established and state != 0:
                         established = False
                         due = 0
-                        event("down")
+                        if not armed:
+                            event("down")
                     elif state == 0 and not established:
+                        if armed:
+                            raise ValueError("sequence")
                         established = True
                         due = 0
                         event("up")

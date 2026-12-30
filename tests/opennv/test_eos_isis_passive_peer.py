@@ -159,7 +159,7 @@ def test_isis_campaign_json_and_same_peer_recovery(tmp_path, monkeypatch, silenc
     monkeypatch.setattr(invoke.subprocess, "Popen", lambda *args, **kw: proc)
     events = (
         ["ready", "down", "up"]
-        + ["measuring", "suppressed" if silence_proved else "stopped", "down", "up"] * 2
+        + ["armed", "measuring", "suppressed" if silence_proved else "stopped", "down", "up"] * 2
         + ["stopped"]
     )
     monkeypatch.setattr(
@@ -206,7 +206,7 @@ def test_isis_campaign_json_and_same_peer_recovery(tmp_path, monkeypatch, silenc
     if silence_proved:
         assert len(report["cases"]) == 5
         assert enabled == [True, False, True, False]
-        assert proc.stdin.getvalue() == b"MEASURE\nRESET\nMEASURE\nRESET\nEXIT\n"
+        assert proc.stdin.getvalue() == b"ARM\nMEASURE\nRESET\nARM\nMEASURE\nRESET\nEXIT\n"
     else:
         assert report["failure_code"] == "interface-passive-expiry"
         assert [r["status"] for r in report["cases"]] == ["passed", "failed"]

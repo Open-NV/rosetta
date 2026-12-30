@@ -50,7 +50,7 @@ STAGES = (
     "process-recovery-stable",
     "peer-stop",
 )
-EVENTS = {"ready", "down", "up", "stopped", "measuring", "suppressed"}
+EVENTS = {"armed", "ready", "down", "up", "stopped", "measuring", "suppressed"}
 ERRORS = {
     "namespace",
     "carrier",
@@ -360,6 +360,8 @@ def run(cid: str, output_dir: Path) -> int:
         )
 
         current_case = "interface-passive-config"
+        control(worker, "ARM")
+        read_event(reader, "armed", 5)
         configure_interface(cid, True, current_case)
         interface_passive_rows = read_interface(cid, True, "interface-passive-readback")
         current_case = "interface-passive-expiry"
@@ -390,6 +392,8 @@ def run(cid: str, output_dir: Path) -> int:
         )
 
         current_case = "process-passive-config"
+        control(worker, "ARM")
+        read_event(reader, "armed", 5)
         configure_process(cid, True, current_case)
         process_passive_rows = read_interface(cid, True, "process-passive-readback")
         current_case = "process-passive-expiry"
