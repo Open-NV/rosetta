@@ -492,6 +492,16 @@ def validate_cases(cases: list[dict[str, Any]] = CASES) -> None:
 
 
 def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str, ...]]:
+    if case_set_id == "eos-icmp6-v3":
+        _, cases, markers = get_case_set("eos-icmp6-v2")
+        cases[0]["expected"] = [
+            line.replace(" nd-ns", " neighbor-solicitation").replace(
+                " nd-na", " neighbor-advertisement"
+            )
+            for line in cases[0]["expected"]
+        ]
+        validate_cases(cases)
+        return case_set_id, cases, markers
     if case_set_id == "eos-icmp6-v2":
         # Submit the original numeric rules. The literal check in v1 is kept
         # for replay. This comparison independently looks for named messages.
@@ -1206,6 +1216,7 @@ def run_campaign(
             "eos-ethernet-policy-v1",
             "eos-icmp6-v1",
             "eos-icmp6-v2",
+            "eos-icmp6-v3",
             "eos-standard-acl-v1",
             "eos-access-edge-v1",
             "eos-ethernet-policy-v4",
