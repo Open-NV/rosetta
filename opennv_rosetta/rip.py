@@ -86,6 +86,14 @@ _EOS_FILTERS = ("distribute-route-map-in", "distribute-route-map-out")
 _EOS_ETHER = re.compile(r"Ethernet[1-9][0-9]{0,3}(?:/[1-9][0-9]{0,3}){0,2}")
 
 
+def _eos_filter_port(name):
+    # The local unit number is independent of the dot1q VLAN on the wire.
+    parent, dot, unit = name.partition(".")
+    return _EOS_ETHER.fullmatch(parent) and (
+        not dot or (re.fullmatch(r"[1-9][0-9]{0,4}", unit) and int(unit) <= 65535)
+    )
+
+
 def _filter_scope(scope, syntax, family):
     for key in _XR_FILTERS:
         if key in scope:
@@ -98,7 +106,7 @@ def _filter_scope(scope, syntax, family):
         if syntax != "eos" or family != "ipv4":
             _fail("RIP route-map filtering requires EOS IPv4")
         _name(scope[key])
-        if "name" in scope and not _EOS_ETHER.fullmatch(scope["name"]):
+        if "name" in scope and not _eos_filter_port(scope["name"]):
             _fail("Expected an EOS Ethernet interface for a scoped RIP filter")
 
 
@@ -519,7 +527,7 @@ class Projection:
             _network(row, m[1], cidr=True, strict=False)
             return True
         if m := re.fullmatch(
-            r"distribute-list (in|out) route-map (\S+)(?: (Ethernet[0-9/]+))?", cmd
+            r"distribute-list (in|out) route-map (\S+)(?: (Ethernet[0-9/.]+))?", cmd
         ):
             key = "distribute-route-map-" + m[1]
             policy = _name(m[2])
@@ -528,7 +536,7 @@ class Projection:
                     _fail("Duplicate global EOS RIP filter")
                 _put(row, key, policy)
             else:
-                if not _EOS_ETHER.fullmatch(m[3]):
+                if not _eos_filter_port(m[3]):
                     _fail("Invalid EOS Ethernet interface for RIP")
                 self._attach(row, m[3], **{key: policy})
             return True

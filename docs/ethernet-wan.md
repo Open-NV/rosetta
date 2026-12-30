@@ -56,7 +56,7 @@ rosetta check-extranet fixtures/devices/extranet/agreement.json \
   fixtures/devices/extranet/ios.cfg fixtures/devices/extranet/iosxe.cfg
 ```
 
-The command compares two isolated, default-VRF IPv4 fragments on an untagged or single-tagged Ethernet handoff. The [peer matrix](../tests/opennv/test_extranet_peer_matrix.py) exercises all 36 ordered combinations of IOS, autonomous IOS XE, IOS XR, NX-OS, EOS and VyOS on both untagged and VLAN 217 links. Each combination covers /30 and /31 addressing, including a duplicate endpoint and an off-link address. These are offline checks. Each Cisco side needs one explicitly enabled /30 or /31 handoff and one enabled Ethernet interface per declared connected export. VyOS uses one IPv4 address per routed port. A tagged handoff needs an addressless physical parent and a matching `ethN.VID` VIF. Absence of `disable` means the configured default. Operational state remains untested. The paired sides must use the same transit subnet with distinct valid addresses. The checker requires disjoint declared export and transit networks, RIPv2 transmission and reception on the handoff (explicit on profiles supporting version selection), and policy that permits exactly the agreed routes.
+The command compares two isolated IPv4 configurations on an untagged or single-tagged Ethernet handoff. Both sides use the default routing table unless the agreement names a local EOS VRF. The [peer matrix](../tests/opennv/test_extranet_peer_matrix.py) exercises all 36 ordered combinations of IOS, autonomous IOS XE, IOS XR, NX-OS, EOS and VyOS on both untagged and VLAN 217 links. Each combination covers /30 and /31 addressing, including a duplicate endpoint and an off-link address. These are offline checks. Each Cisco side needs one explicitly enabled /30 or /31 handoff and one enabled Ethernet interface per declared connected export. VyOS uses one IPv4 address per routed port. A tagged handoff needs an addressless physical parent and a matching `ethN.VID` VIF. Absence of `disable` means the configured default. Operational state remains untested. The paired sides must use the same transit subnet with distinct valid addresses. The checker requires disjoint declared export and transit networks, RIPv2 transmission and reception on the handoff (explicit on profiles supporting version selection), and policy that permits exactly the agreed routes.
 
 For IOS and autonomous XE, classic `router rip` network selectors must cover the declared exports and transit network, `no auto-summary` is required, and `passive-interface default` must have exactly one handoff exception. For VyOS, network entries must exactly match all configured connected IPv4 networks and the transit network. Non-handoff interfaces must be passive; the handoff must have explicit per-interface filter bindings. Each VyOS handoff prefix list must contain the exact agreed permits followed by a final `0.0.0.0/0 le 32` deny. The explicit deny is required by this comparison, even though prefix-list default behavior is also deny. VyOS must set all three timers explicitly within the documented range of 5 to 2147483647 seconds.
 
@@ -100,8 +100,7 @@ a distinct prefix list that admits exactly the partner agreement. An undefined
 map, a broader prefix range or an interface override fails the check. Global-only
 policy matched a [separate live experiment](../lab/eos/rip/README.md#observed-filter-behavior-on-ceosarm-lab-4358m).
 Interface-specific filters returned unexpected routes in that experiment.
-The checker resolves the general policy review only for the closed global
-case. Run these examples offline. Confirm the actual VLAN, effective filters,
+The checker accepts only process-wide filters in this EOS profile. Run these examples offline. Confirm the actual VLAN, effective filters,
 learning, advertisement, default deny and withdrawal in a peer lab.
 
 ```sh
@@ -110,6 +109,18 @@ rosetta check-extranet docs/examples/extranet-eos/agreement.json \
 rosetta check-extranet docs/examples/extranet-eos/agreement-tagged.json \
   docs/examples/extranet-eos/ios-tagged.cfg docs/examples/extranet-eos/eos-tagged.cfg
 ```
+
+### Named routing tables on EOS
+
+Set `"vrf": "PARTNER"` on the EOS side of the [agreement](examples/extranet-eos/agreement-tagged-vrf.json) to keep that partner's routes in their own table. The name is local. The other company can use its default table or a different EOS VRF. On the EOS side, the VRF declaration, IPv4 routing, handoff, loopback exports and RIP process must agree. The physical parent of a tagged link stays unnumbered and outside the VRF.
+
+```sh
+rosetta check-extranet docs/examples/extranet-eos/agreement-tagged-vrf.json \
+  docs/examples/extranet-eos/ios-tagged.cfg docs/examples/extranet-eos/eos-tagged-vrf.cfg
+rosetta check-device eos docs/examples/extranet-eos/eos-tagged-vrf.cfg
+```
+
+The first command checks the agreement and passes. The second flags the need to verify routing and filter behavior. In [a separate cEOS trial](../fixtures/captures/eos/rip-tagged/), both ports reported up in the correct VRF while IPv4 forwarding was disabled. Before enabling a partner exchange, check that each intended port forwards IPv4, the connected prefixes appear in the named table and the default table has no unintended routes. Then test permitted routes, excluded routes and withdrawals with a peer.
 
 ### Peer timers
 

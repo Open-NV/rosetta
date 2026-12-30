@@ -1,0 +1,99 @@
+{
+  "candidate_sha256": "aa5d2f7a9ac2541616eb424632fd70c588a031bfb187dac2596795d25e5199e3",
+  "worker_sha256": "801be0a461d90c3f28d36929045d147f885ef15ccaf39cb4bc7cdfd92a25d427",
+  "profile": "cEOSarm-lab 4.35.8M",
+  "network": "none",
+  "stages": [
+    {
+      "stage": "baseline",
+      "traffic": {
+        "arp": [
+          false,
+          false
+        ]
+      }
+    }
+  ],
+  "complete": false,
+  "readiness": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "before_global": {
+    "lines": [
+      "vrf instance PARTNER",
+      "interface Ethernet2",
+      " no switchport",
+      "interface Ethernet2.17",
+      " encapsulation dot1q vlan 410",
+      " vrf PARTNER",
+      " ip address 192.0.2.2/24",
+      "interface Ethernet3",
+      " no switchport",
+      " vrf PARTNER",
+      " ip address 203.0.113.1/24",
+      "ip routing vrf PARTNER",
+      "ip prefix-list PARTNER-IN seq 10 permit 198.51.100.0/24",
+      "ip prefix-list PARTNER-OUT seq 10 permit 203.0.113.0/24",
+      "route-map PARTNER-IN permit 10",
+      " match ip address prefix-list PARTNER-IN",
+      "route-map PARTNER-OUT permit 10",
+      " match ip address prefix-list PARTNER-OUT",
+      "router rip vrf PARTNER",
+      " timers 10 45 65",
+      " network 192.0.2.0/24",
+      " network 203.0.113.0/24",
+      " distribute-list in route-map PARTNER-IN",
+      " distribute-list out route-map PARTNER-OUT",
+      " no shutdown"
+    ],
+    "unmatched": 0
+  },
+  "global_readiness": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "readback": {
+    "lines": [
+      "vrf instance PARTNER",
+      "interface Ethernet2",
+      " no switchport",
+      "interface Ethernet2.17",
+      " encapsulation dot1q vlan 410",
+      " vrf PARTNER",
+      " ip address 192.0.2.2/24",
+      "interface Ethernet3",
+      " no switchport",
+      " vrf PARTNER",
+      " ip address 203.0.113.1/24",
+      "ip routing",
+      "ip routing vrf PARTNER",
+      "ip prefix-list PARTNER-IN seq 10 permit 198.51.100.0/24",
+      "ip prefix-list PARTNER-OUT seq 10 permit 203.0.113.0/24",
+      "route-map PARTNER-IN permit 10",
+      " match ip address prefix-list PARTNER-IN",
+      "route-map PARTNER-OUT permit 10",
+      " match ip address prefix-list PARTNER-OUT",
+      "router rip vrf PARTNER",
+      " timers 10 45 65",
+      " network 192.0.2.0/24",
+      " network 203.0.113.0/24",
+      " distribute-list in route-map PARTNER-IN",
+      " distribute-list out route-map PARTNER-OUT",
+      " no shutdown"
+    ],
+    "unmatched": 0
+  }
+}

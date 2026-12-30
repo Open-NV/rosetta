@@ -18,6 +18,21 @@ SONIC = {c["id"]: c["native"] for c in json.loads((BASE / "research/sonic.json")
 def test_composite_devices_are_locally_resolved_and_canonical(profile):
     ext = {"vyos": "set", "sonic": "json"}.get(profile, "cfg")
     source = (BASE / f"devices/{profile}.{ext}").read_text()
+    if profile == "iosxr":
+        # XR frame MTU requires a hardware review even on identical input.
+        # Keep this positive composite check focused on the other settings.
+        full = check_device(profile, source, readback=translate(profile, parse(profile, source)))
+        assert full.comparison == "equivalent-model" and not full.passed_offline_checks
+        assert full.candidate.statements == full.readback.statements == 50
+        assert full.candidate.round_trip and full.readback.round_trip
+        assert not full.candidate.unresolved and not full.readback.unresolved
+        assert (
+            full.candidate.issues
+            == full.readback.issues
+            == ("iosxr-mtu-platform-and-encapsulation-review-required",)
+        )
+        assert source.count(" mtu 1500\n") == 1
+        source = source.replace(" mtu 1500\n", "")
     offline = check_device(profile, source)
     assert offline.passed_offline_checks and offline.candidate.statements
     assert offline.comparison == "not-requested" and offline.readback is None
@@ -104,7 +119,13 @@ def test_xr_export_policy_removal_is_visible_without_exposing_values():
     native = (BASE / "devices/iosxr.cfg").read_text()
     recorded = native.replace("route-policy LAB-EXPORT\n", "route-policy OTHER\n")
     result = check_device("iosxr", native, readback=recorded)
-    assert result.candidate.passed and not result.readback.passed
+    assert result.candidate.round_trip and result.readback.round_trip
+    assert (
+        result.candidate.issues
+        == result.readback.issues
+        == ("iosxr-mtu-platform-and-encapsulation-review-required",)
+    )
+    assert not result.candidate.unresolved
     assert result.comparison == "different" and not result.passed_offline_checks
     assert [r.code for r in result.readback.unresolved] == ["bgp-route-policy"]
     assert "OTHER" not in str(result)

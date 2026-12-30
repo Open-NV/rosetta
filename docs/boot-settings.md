@@ -4,6 +4,8 @@ These examples let an operator compare offline declarations with expected config
 
 See [IOS XR firmware and chassis settings](xr-hardware.md) for automatic component upgrades, the power module policy and line card restarts.
 
+On a Cisco 8000 running IOS XR, [`show install request`](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-management/b-system-management/m-software-package-mgmt-commands.html) reports the install transaction. Verify the active release and packages separately before and after testing rollback in a lab.
+
 ## Local images
 
 | Profile | Preserved setting | Review separately |

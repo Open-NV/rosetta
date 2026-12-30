@@ -1,4 +1,4 @@
-"""Exercise the narrow, global-only EOS RIPv2 agreement profile."""
+"""Exercise the EOS RIPv2 agreement profile with process-wide filters."""
 
 import json
 from pathlib import Path
@@ -125,3 +125,73 @@ def test_two_loopbacks_must_match_export_and_peer_policy_independently():
     assert not check_extranet(added, ios, expanded).passed_agreement_checks
     assert not check_extranet(added, remote, eos).passed_agreement_checks
     assert not check_extranet(a, remote, expanded).passed_agreement_checks
+
+
+def vrf_pair():
+    return (
+        (FOLDER / "agreement-tagged-vrf.json").read_text(),
+        (FOLDER / "ios-tagged.cfg").read_text(),
+        (FOLDER / "eos-tagged-vrf.cfg").read_text(),
+    )
+
+
+def test_eos_vrf_belongs_to_one_side_only():
+    agreement, ios, eos = vrf_pair()
+    for cfg in (eos, translate("eos", parse("eos", eos))):
+        assert check_extranet(agreement, ios, cfg).passed_agreement_checks
+        assert not check_extranet(pair(True)[0], ios, cfg).passed_agreement_checks
+    other = json.loads(agreement)
+    other["left"] = dict(
+        other["right"], vrf="LOCAL", address="192.0.2.1/30", export=["198.51.100.1/32"]
+    )
+    remote = (
+        eos.replace("PARTNER", "LOCAL")
+        .replace("192.0.2.2", "192.0.2.1")
+        .replace("203.0.113.1/32", "198.51.100.1/32")
+        .replace("198.51.100.0/24", "203.0.113.1/32")
+    )
+    local = eos.replace("198.51.100.0/24", "198.51.100.1/32")
+    assert check_extranet(json.dumps(other), remote, local).passed_agreement_checks
+    assert not check_extranet(json.dumps(other), remote, eos).passed_agreement_checks
+
+
+@pytest.mark.parametrize(
+    ("old", "new"),
+    [
+        ("vrf instance PARTNER\n", ""),
+        ("ip routing vrf PARTNER\n", ""),
+        ("ip routing vrf PARTNER", "ip routing"),
+        ("vrf PARTNER\n ip address 192", "ip address 192"),
+        ("vrf PARTNER\n ip address 203", "ip address 203"),
+        ("router rip vrf PARTNER", "router rip"),
+        ("vrf PARTNER\n ip address 203", "vrf OTHER\n ip address 203"),
+        ("interface Ethernet1\n", "interface Ethernet1\n vrf PARTNER\n"),
+        (
+            "ip routing vrf PARTNER",
+            "ip routing vrf PARTNER\nvrf instance OTHER\nip routing vrf OTHER",
+        ),
+        ("network 192.0.2.0/30", "network 192.0.2.0/29"),
+        ("vlan 217", "vlan 310"),
+        ("198.51.100.0/24", "198.51.100.0/23 le 24"),
+        ("in route-map EOS-RIP-G-IN\n", "in route-map EOS-RIP-G-IN Ethernet1\n"),
+    ],
+)
+def test_vrf_cannot_mask_changed_routing_or_policy(old, new):
+    agreement, ios, eos = vrf_pair()
+    assert old in eos
+    result = check_extranet(agreement, ios, eos.replace(old, new))
+    assert not result.passed_agreement_checks
+    assert all("PARTNER" not in code for code in result.issues)
+
+
+@pytest.mark.parametrize(
+    "value", [None, True, "", "default", "DEFAULT", "name space", "A" * 64, "A\nB"]
+)
+def test_bad_vrf_cannot_change_agreement_scope(value):
+    text, ios, eos = vrf_pair()
+    agreement = json.loads(text)
+    agreement["right"]["vrf"] = value
+    assert check_extranet(json.dumps(agreement), ios, eos).issues == ("invalid-agreement",)
+    agreement["left"]["vrf"] = "PARTNER"
+    del agreement["right"]["vrf"]
+    assert check_extranet(json.dumps(agreement), ios, eos).issues == ("invalid-agreement",)

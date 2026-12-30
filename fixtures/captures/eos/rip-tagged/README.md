@@ -1,0 +1,50 @@
+# Tagged RIPv2 on cEOSarm-lab 4.35.8M
+
+**The default routing table forwarded traffic as expected. The named routing table did not.** All four runs used a fresh, isolated cEOS container. No other network OS ran at the same time. A Python test peer and a LAN endpoint used private virtual Ethernet links inside each container.
+
+The [configuration](../../../../lab/eos/rip/tagged/candidate.cfg) uses local unit 17 on **VLAN 410**. The partner on Ethernet2.17 offers two routes together. The inbound route map permits only `198.51.100.0/24`. The LAN on Ethernet3 is `203.0.113.0/24`. The outbound route map permits only that LAN. These are synthetic test networks. Both links participate in RIP in this isolated traffic experiment. For a real extranet, see the [narrower agreement checks](../../../../docs/ethernet-wan.md#eos-host-advertisements).
+
+## Results
+
+| Run | What changed | What happened |
+|---|---|---|
+| [1](trial-1.json) | Enabled IPv4 routing in PARTNER | All 25 selected lines matched. Neither endpoint resolved its gateway. The trial stopped before exchanging routes. |
+| [2](trial-2.json) | Added global routing after eight checks | Both connected prefixes were absent from PARTNER in all eight checks before the change and eight more afterward. Neither endpoint resolved its gateway. |
+| [3](trial-3.json) | Used the default routing table with the same ports, tags, policies and addresses | Both connected routes appeared. The [seven stages](#default-table-forwarding) matched the expected forwarding behavior. |
+| [4](trial-4.json) | Enabled global routing first. Waited for PARTNER to report routing before assigning either port | Both ports reported up and assigned to PARTNER. Both reported IPv4 forwarding disabled. Eight checks found neither connected route. Neither endpoint resolved its gateway. |
+
+The named VRF trials stopped before RIP route exchange. They do not establish a RIP defect. The cause could involve software, platform capabilities, configuration or the lab environment. Check actual forwarding state and connected routes before reviewing RIP behavior on the intended platform. The trials do not cover route leaking.
+
+## Default table forwarding
+
+Each stage sent five probes for each of four paths. The two connected and reverse paths delivered **70 of 70** probes over the full test. The permitted destination delivered **15 of 15** while selected and **0 of 20** while absent. The excluded destination delivered **0 of 35**. These are one-way observations at the other Ethernet endpoint. A missing packet indicates it was not observed there during the test window.
+
+| Stage | Partner sent | Selected partner route | Permitted destination | Excluded destination |
+|---|---|---|---:|---:|
+| Baseline | None | None | 0/5 | 0/5 |
+| Incorrect tag | Metric 1 on VLAN 17 | None | 0/5 | 0/5 |
+| Learn | Metric 1 on VLAN 410 | 198.51.100.0/24 | 5/5 | 0/5 |
+| Incorrect withdrawal | Metric 16 on VLAN 17 | 198.51.100.0/24 | 5/5 | 0/5 |
+| Withdraw | Metric 16 on VLAN 410 | None | 0/5 | 0/5 |
+| Recover | Metric 1 on VLAN 410 | 198.51.100.0/24 | 5/5 | 0/5 |
+| Final withdrawal | Metric 16 on VLAN 410 | None | 0/5 | 0/5 |
+
+The worker checks the Ethernet addresses, wire tag, one-hop TTL change, IP header and unique probe payload. It accounts for tags supplied by Linux as packet metadata. The peer also received five valid advertisements of the LAN. No reverse probe depended on a return path through the learned prefix.
+
+**Separate syntax check.** Only after the last withdrawal, EOS accepted and returned `distribute-list in route-map PARTNER-IN Ethernet2.17`. The forwarding counts apply to process-wide maps. Test per-interface filters independently before relying on them.
+
+## Repeat the checks
+
+Run the [offline replay](../../../../tests/opennv/test_eos_rip_tagged.py) with `python -m pytest -q tests/opennv/test_eos_rip_tagged.py`. It needs no NOS image.
+
+For a fresh run, follow the [cEOS lab prerequisites](../../../../lab/eos/README.md). Each command checks the archive, uses one CPU and 3 GiB with Docker networking disabled, and removes only its own guest on exit. Supply a fresh external cache for each run. Inspect the selected observations even on a nonzero exit. The named VRF trials intentionally fail when connected routes are missing.
+
+```sh
+ROSETTA_CACHE_DIR="$(mktemp -d)" bash lab/eos/run.sh rip-tagged-global
+ROSETTA_CACHE_DIR="$(mktemp -d)" bash lab/eos/run.sh rip-tagged
+ROSETTA_CACHE_DIR="$(mktemp -d)" bash lab/eos/run.sh rip-tagged-staged
+```
+
+[Runner](../../../../lab/eos/rip/tagged/run.py) · [Peer](../../../../lab/eos/rip/tagged/worker.py) · [Arista Ethernet subinterfaces](https://www.arista.com/en/um-eos/eos-ethernet-ports) · [Arista RIP configuration](https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip) · [RIPv2 route metrics](https://www.rfc-editor.org/rfc/rfc2453.html)
+
+The current runner includes the readiness checks added after trial 1. Trial 2 conditionally added global routing. Trial 4 applied it before the hashed candidate and checked VRF state. The default control removes the VRF declaration and membership from that candidate and selects global routing. The capture hash covers the selected candidate and a separate hash covers the bundled peer worker. No packet dumps, unfiltered console text, images, keys or device identifiers are stored.

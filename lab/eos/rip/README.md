@@ -13,6 +13,10 @@ The [host check](invoke.py) requires both connected routes throughout. The partn
 
 The exercise measures one IPv4 control-plane exchange in the default VRF. It does not measure forwarding, authentication, policy isolation, failover, throughput, interoperability with a separate hardware implementation or RIPng.
 
+## Tagged WAN and VRF checks
+
+The [tagged-link results and commands](../../../fixtures/captures/eos/rip-tagged/) cover VLAN separation, RIPv2 policy, withdrawal, restoration and the named VRF forwarding issue. The private virtual Ethernet endpoints run inside one isolated guest.
+
 ## Global filters and interface overrides
 
 Use the same verified image as above. Run each command only after the preceding guest has been removed.

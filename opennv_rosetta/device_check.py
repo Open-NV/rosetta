@@ -1522,6 +1522,9 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
     ):
         issues.add("managed-ripng-release-vpn-and-policy-review-required")
     for process in rip.get("rip-process", []):
+        if profile == "eos" and process["vrf"] != "default" and process.get("enabled") is True:
+            # In cEOS, matching VRF configuration did not ensure connected routes appeared.
+            issues.add("eos-rip-vrf-route-readiness-review-required")
         if (
             profile == "eos"
             and "redistribute-static-map" in process

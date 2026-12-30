@@ -64,6 +64,7 @@ class _Partner:
     address: IPv4Interface
     exports: frozenset[IPv4Network]
     vlan: int | None
+    vrf: str | None
 
 
 def _require(condition):
@@ -79,7 +80,15 @@ def _physical_pattern(platform):
 
 def _partner(data):
     keys = {"platform", "interface", "address", "export"}
-    _require(isinstance(data, dict) and data.keys() in (keys, keys | {"vlan"}))
+    _require(isinstance(data, dict) and keys <= data.keys() <= keys | {"vlan", "vrf"})
+    vrf = data.get("vrf")
+    if "vrf" in data:
+        _require(
+            data["platform"] == "eos"
+            and isinstance(vrf, str)
+            and re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,62}", vrf)
+            and vrf.lower() != "default"
+        )
     _require(
         data["platform"] in CLASSIC | {"vyos", "iosxr", "nxos", "eos"}
         and isinstance(data["interface"], str)
@@ -118,7 +127,7 @@ def _partner(data):
         _require(all(n.prefixlen == 32 for n in exports))
     else:
         _require(all(8 <= n.prefixlen <= 31 for n in exports))
-    return _Partner(data["platform"], data["interface"], link, exports, vlan)
+    return _Partner(data["platform"], data["interface"], link, exports, vlan, vrf)
 
 
 def _agreement(text):
@@ -266,7 +275,11 @@ def _eos_addresses(device, partner, issues):
         if name == parent:
             _require(cfg.keys() <= allowed)
             continue
-        allowed.add("address")
+        allowed.update({"address", "vrf"})
+        if cfg.get("vrf") != partner.vrf:
+            issues.add(
+                "handoff-vrf-mismatch" if name == partner.interface else "export-vrf-mismatch"
+            )
         (address,) = cfg["address"]
         ip = IPv4Interface(address)
         if name == partner.interface:
@@ -307,10 +320,9 @@ def _eos_exchange(device, process, partner, peer, issues):
             "distribute-route-map-out",
         }
     )
-    _require(
-        (process["id"], process["vrf"], process["family"], process["syntax"])
-        == ("default", "default", "ipv4", "eos")
-    )
+    _require((process["id"], process["family"], process["syntax"]) == ("default", "ipv4", "eos"))
+    if process["vrf"] != (partner.vrf or "default"):
+        issues.add("rip-vrf-mismatch")
     _require(process["enabled"] is True)
     expected = {str(p) for p in partner.exports | {partner.address.network}}
     networks = process["rip-network"]
@@ -582,18 +594,23 @@ def _side(text, partner, peer) -> tuple[set[str], _Timers | None]:
         ):
             return {"device-check-failed"}, None
     elif partner.platform == "eos":
-        # Resolve only the global route-map review in this limited profile.
-        # Never exempt the observed per-interface filter mismatch.
-        if (
-            not report.round_trip
-            or report.unresolved
-            or set(report.issues) != {"eos-rip-filter-precedence-and-match-review-required"}
-        ):
+        # This command compares intended settings only. A named VRF also needs
+        # a separate live connected-route check. Never waive interface filter drift.
+        reviewed = {"eos-rip-filter-precedence-and-match-review-required"}
+        if partner.vrf:
+            reviewed.add("eos-rip-vrf-route-readiness-review-required")
+        if not report.round_trip or report.unresolved or set(report.issues) != reviewed:
             return {"device-check-failed"}, None
     elif not report.passed:
         return {"device-check-failed"}, None
     device = parse(partner.platform, text)[ROOT]
-    _require(device.keys() <= {"interfaces", "rip", "routing-policy", "system"})
+    sections = {"interfaces", "rip", "routing-policy", "system"}
+    if partner.vrf:
+        sections.add("network-instances")
+        expected = {"name": partner.vrf, "config": {"name": partner.vrf, "ipv4-routing": True}}
+        if device.get("network-instances") != {"network-instance": [expected]}:
+            issues.add("vrf-routing-mismatch")
+    _require(device.keys() <= sections)
     _require(device.get("system", {}).keys() <= {"config"})
     system_config = device.get("system", {}).get("config", {})
     if partner.platform == "nxos":
@@ -602,7 +619,7 @@ def _side(text, partner, peer) -> tuple[set[str], _Timers | None]:
     elif partner.platform == "eos":
         _require(
             system_config.keys() <= {"hostname", "ipv4-routing"}
-            and system_config.get("ipv4-routing") is True
+            and system_config.get("ipv4-routing", partner.vrf is not None) is True
         )
     else:
         _require(system_config.keys() <= {"hostname"})

@@ -157,9 +157,17 @@ The [XR RIP reference](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routi
 
 The [default process, override and passive examples](../fixtures/research/iosxr.json) use synthetic documentation prefixes. The [agreement checks](ethernet-wan.md#ios-xr-partner-policies) accept a narrower configuration for a specific handoff. General device checks still flag filter intent and passive reception for review, even when every name resolves. No XR guest or physical router has validated these examples.
 
+## Tagged EOS links and named routing tables
+
+In the [isolated tagged-link trials](../fixtures/captures/eos/rip-tagged/), the default table passed all seven forwarding checks. Changing only the VLAN on an update or withdrawal from 410 to the local subinterface number 17 had no effect on the selected route. Three attempts with a named VRF stopped before route exchange. `check-device` now flags `eos-rip-vrf-route-readiness-review-required` for explicitly enabled RIP in a named EOS VRF, including when a saved configuration matches exactly.
+
+The [agreement checker](ethernet-wan.md#named-routing-tables-on-eos) can verify the VRF name and membership offline. A matching agreement alone cannot establish operational readiness.
+
 ## EOS Ethernet partner filters
 
 The [Arista RIP guide](https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip) describes a global or per-interface `distribute-list` referencing a route map. Rosetta stores separate `distribute-route-map-in` and `distribute-route-map-out` names at each scope. It checks references to interfaces, route maps and their modeled prefix lists. The [examples](../fixtures/research/eos.json) use IPv4 prefix matches. Keep RIP disabled until policy dependencies are installed.
+
+Rosetta also preserves inbound and outbound route maps on numbered Ethernet subinterfaces. The local number can differ from the wire VLAN. The [default VRF lab](../fixtures/captures/eos/rip-tagged/trial-3.json) confirmed inbound syntax on `Ethernet2.17` after all traffic tests. The outbound subinterface form follows the same interface grammar and has offline tests only. Rosetta retains the [interface-filter warning](#eos-filter-qualification-warning) for both.
 
 Arista documents that a missing map permits all routes, that the most specific list applies in each direction and that RIP supports only IPv4 access-list or prefix-list match clauses here. A route map valid in another context may be inappropriate for RIP. General device checks therefore flag the bindings for review. The paired agreement checker excludes EOS.
 
