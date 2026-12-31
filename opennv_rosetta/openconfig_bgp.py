@@ -6,7 +6,7 @@ from .bgp import PEER_ACTIVATION
 from .model import ConfigError
 
 PROTOCOL = {"identifier": "openconfig-policy-types:BGP", "name": "BGP"}
-_NESTED = {"iosxr", "nxos", "sonic"}
+_NESTED = {"iosxr", "nxos", "sonic", "vyos"}
 _FAMILIES = {
     "ipv4-unicast": "openconfig-bgp-types:IPV4_UNICAST",
     "ipv6-unicast": "openconfig-bgp-types:IPV6_UNICAST",

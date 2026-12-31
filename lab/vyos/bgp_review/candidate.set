@@ -1,0 +1,9 @@
+set protocols bgp system-as 64512
+set protocols bgp parameters router-id 192.0.2.101
+set protocols bgp neighbor 192.0.2.102 remote-as 64513
+set protocols bgp neighbor 192.0.2.102 address-family ipv4-unicast
+set protocols bgp neighbor 192.0.2.102 description 'EXTRANET-PEER'
+set protocols bgp neighbor 192.0.2.102 timers keepalive 20
+set protocols bgp neighbor 192.0.2.102 timers holdtime 60
+set protocols bgp neighbor 2001:db8::2 remote-as 64514
+set protocols bgp neighbor 2001:db8::2 address-family ipv6-unicast

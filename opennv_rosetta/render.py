@@ -753,8 +753,8 @@ def _vyos(system, interfaces, vlans, routing):
             for af in peer.get("neighbor-afi-safi", []):
                 if af["profile"] != "vyos":
                     raise ConfigError("Wrong VyOS BGP peer family profile")
-                if af["name"] == "link-state":
-                    lines.append(base + "address-family link-state")
+                if af["config"] == {"activate": True}:
+                    lines.append(base + "address-family " + af["name"])
                     continue
                 lines.extend(
                     bgp_controls.lines(

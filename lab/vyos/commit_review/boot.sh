@@ -6,6 +6,7 @@ minisign -Vm /inputs/live.iso -x /inputs/live.iso.minisig \
 case "$1" in
     commit_review) expected=0d3d5d765ef4c24bd5891a4ef524cee11b60cfa623aa265ff911bb3ce4ff5ed3 ;;
     access_review) expected=2bfe74c2809ed92564266bb09cf843bce9d1747c574d691bd26e761d523f4320 ;;
+    bgp_review) expected=4a814a2caec75b251179b962bd51dae73976f1ae93e081e79e33698f62c8e833 ;;
     *) exit 2 ;;
 esac
 sha256sum -c - <<CHECK

@@ -16,6 +16,9 @@ if {$plan eq "commit_review" && [llength $lines]==10} {
 } elseif {$plan eq "access_review" && [llength $lines]==12} {
     set groups {history 0 0 operator 1 1 openvpn 2 9 wireguard 10 11}
     set peer 198.51.100.20
+} elseif {$plan eq "bgp_review" && [llength $lines]==9} {
+    set groups {ipv4 0 6 ipv6 7 8}
+    set peer 192.0.2.102
 } else { exit 2 }
 spawn qemu-system-x86_64 -machine pc,accel=tcg -cpu qemu64 -smp 1 -m 2048 \
     -drive file=/inputs/live.iso,media=cdrom,readonly=on -boot order=d \
@@ -47,7 +50,7 @@ proc required {cmd prompt} {
     return $text
 }
 proc snapshot {tag} {
-    global record op
+    global record op plan
     set text [required "show configuration commands" $op]
     # The first selected line can follow a bracketed-paste CSI and a bare CR.
     regsub -all {\x1b\[[0-?]*[ -/]*[@-~]} $text {} text
@@ -58,6 +61,14 @@ proc snapshot {tag} {
     foreach raw [split $text "\n"] {
         set line [string trim $raw]
         if {[string match "set system host-name *" $line]} { incr anchor }
+        if {$plan eq "bgp_review"} {
+            if {[string match "set protocols bgp *" $line]} {
+                lappend rows $line
+            } elseif {[string match "*set protocols bgp*" $line]} {
+                incr suspect
+            }
+            continue
+        }
         if {[regexp {^set (system config-management commit-revisions|firewall ipv[46] input filter|service snmp (location|contact)|protocols static route6|system login operator-group LAB-OPS|interfaces (wireguard wg23 (address|disable)|openvpn vtun20 (mode|protocol|local-port|server|tls (role|certificate|ca-certificate))))( |$)} $line]} {
             lappend rows $line
         } elseif {[regexp {set (firewall ipv[46] input filter|system config-management commit-revisions|service snmp (location|contact)|protocols static route6|system login operator-group LAB-OPS|interfaces (wireguard wg23|openvpn vtun20))} $line]} {

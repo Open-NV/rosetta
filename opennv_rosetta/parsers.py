@@ -1729,11 +1729,11 @@ class Projection:
             case ("set", "protocols", "bgp", "neighbor", peer, "remote-as", asn):
                 return self.peer(peer, {"remote-as": number(asn)})
             case ("set", "protocols", "bgp", "neighbor", peer, "address-family", family, *control):
-                if family == "link-state" and not control:
+                if not control and (family == "link-state" or family in bgp_controls.FAMILIES):
                     if ("vyos", ip(peer), family) in self.peer_families:
-                        raise ConfigError("Duplicate VyOS BGP link-state activation")
+                        raise ConfigError("Duplicate VyOS BGP address family activation")
                     return self.peer_family("vyos", peer, family)
-                if family not in bgp_controls.FAMILIES or not control:
+                if family not in bgp_controls.FAMILIES:
                     return False
                 return self.peer_family("vyos", peer, family, " ".join(control))
             case ("set", "protocols", "bgp", "neighbor", peer, "description", label):

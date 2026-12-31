@@ -352,10 +352,7 @@ def validate(bgp):
                 if profile not in platforms or cfg != {"activate": True}:
                     raise ConfigError("Expected profile-specific BGP link-state activation")
                 continue
-            if profile in {"sonic", "vyos"} and (
-                set(cfg) - {"activate", "peer-controls"}
-                or (profile == "vyos" and "peer-controls" not in cfg)
-            ):
+            if profile in {"sonic", "vyos"} and set(cfg) - {"activate", "peer-controls"}:
                 raise ConfigError("Invalid neighbor family data for this profile")
             _validate(cfg, {profile}, local_as, remote_as)
     for family in bgp.get("afi-safi", []):

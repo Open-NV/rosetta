@@ -9,7 +9,7 @@ image=opennv-rosetta-vyos-lab:local
 test -r "$iso" && test -r "$iso.minisig" || exit 2
 test "$#" -ge 1 && test "$#" -le 2 && test ! -e "$1" || exit 2
 plan=${2:-commit_review}
-case "$plan" in commit_review|access_review) ;; *) exit 2 ;; esac
+case "$plan" in commit_review|access_review|bgp_review) ;; *) exit 2 ;; esac
 candidate="$here/../$plan"
 PYTHONPATH="$root" python3 "$candidate/preflight.py"
 running=$(docker ps -a --format '{{.Image}} {{.Names}}')
