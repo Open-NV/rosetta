@@ -1,0 +1,60 @@
+{
+  "platform": "iosxe",
+  "release": "17.18.5",
+  "image": "c8000v-universalk9_8G_serial.17.18.05.qcow2",
+  "image_sha512": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "source": "https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5",
+  "emulator": "QEMU x86_64 TCG, snapshot disk, isolated NICs",
+  "resources": {
+    "cpus": 1,
+    "container_memory_gib": 6,
+    "network": "none",
+    "host_mounts": false
+  },
+  "started_utc": "2026-12-31T17:14:04.566751128Z",
+  "runner_sha256": {
+    "lab/c8000v/run-container.sh": "6d05163cdc6c96eb045a8a85ddedf643f1fe7d1917e17fc214d6ad0ffad05bc9",
+    "lab/c8000v/run-c8000v.exp": "0a6926fa19674a6c63c40cea1e27df5003a6c155fbf545fe89827d3a6cd916d7",
+    "lab/c8000v/run-c8000v-utd.exp": "5fb490cc945e694c336d33d3959f0b31b84172e2a7396de7e61bc3a1420f2082",
+    "lab/c8000v/run-c8000v-full-readback.exp": "888cad6570635f1a6e673f390fb298da81f7f6b2bb55e538a65307613ee3b54a",
+    "lab/c8000v/run-c8000v-eogre.exp": "db0b150bb067b627289a9920b441265f240ebf02f6e376ef1a2beee6ed15b36b",
+    "lab/c8000v/run-c8000v-handoff.exp": "a182ad16974a5085713a9adf684e89e1579cd9820d96c46fa1d696cddef9c15a",
+    "lab/c8000v/run-c8000v-probe.exp": "9dc88acdce5c95743481b351d9e6cbf40671cf9661795ef382e239b56720407f",
+    "lab/c8000v/Dockerfile": "92a8f6db3b21fd3ca185d849af4464144cd386ef9df30f6e6fa5f3ce192f54cd",
+    "lab/c8000v/run.sh": "abfc8556a77477554ad935fc40a569cfae9dbd651d5c1db0b5118a03314c5e25"
+  },
+  "candidate": "lab/c8000v/run-c8000v-utd.exp",
+  "finished_utc": "2026-12-31T17:35:13Z",
+  "runner_revision": "771c13d722fce7fb38b08ecb9292e39f68726170",
+  "artifact_sha256": {
+    "projection.txt": "d0017c995e4c908edc404c728f5b9d721e5a49f1110717f3acdd90c026057b5a"
+  },
+  "status": "local-rejection",
+  "exit_code": 0,
+  "owned_container_removed": true,
+  "query_count": 15,
+  "command_outcomes": {
+    "handoff-vpg": "accepted",
+    "handoff-address": "accepted",
+    "policy-standard": "rejected",
+    "policy-inspection": "skipped",
+    "policy-detection": "skipped",
+    "policy-signature": "skipped",
+    "service-utd": "rejected",
+    "service-redirect": "skipped",
+    "service-standard": "skipped",
+    "service-failure": "skipped",
+    "selected-port": "accepted",
+    "selected-enable": "rejected",
+    "remove-port": "accepted",
+    "remove-enable": "rejected",
+    "global-utd": "rejected",
+    "global-all": "skipped",
+    "global-standard": "skipped",
+    "global-failure": "skipped"
+  },
+  "forwarding_tested": false,
+  "managed_tested": false,
+  "persistence_tested": false,
+  "scope": "One autonomous guest without a separate inspection package. The router rejected the standard policy header, both UTD submode attempts and interface enable and removal. All 15 filtered reads completed without a selected UTD line. Child commands under rejected headers were skipped. This does not establish the reason for rejection or hardware support."
+}

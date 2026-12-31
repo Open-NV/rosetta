@@ -19,6 +19,10 @@ FEATURE_NAMES = {
         "iosxe_sdwan",
         "Cloud and security integration",
     ): "Secure internet gateway routes and backup tunnels",
+    (
+        "iosxe",
+        "Service insertion",
+    ): "[UTD traffic redirection (offline only)](docs/iosxe-utd-service.md)",
     ("iosxr", "Boot and upgrade"): "Firmware upgrades and line card restart settings",
     ("iosxr", "Chassis and stacking"): "Chassis power and line cards",
     ("iosxr", "IPv6 first-hop security"): "IPv6 router advertisement filtering",

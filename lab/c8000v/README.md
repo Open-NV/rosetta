@@ -30,6 +30,27 @@ For the public recording, run
 The public files are named projection.txt and observations.json so the
 recording cannot be mistaken for a reusable guest cache.
 
+## UTD service insertion
+
+The [standalone 17.18.5 trial](../../fixtures/captures/iosxe/c8000v-utd/trial-1/provenance.json) used an isolated snapshot without an extra inspection package. It tested the [standard engine and traffic selection](../../docs/iosxe-utd-service.md). The advanced ISR example was outside this trial.
+
+| Step | Observed on the console |
+|---|---|
+| Prepare a data port | The console accepted the VirtualPortGroup1 header and its test IP address. The readback filter did not verify these two settings. |
+| Configure inspection | The router rejected `utd engine standard` and both attempts to enter `utd`. The script skipped the children of rejected commands. |
+| Select one interface | The router accepted the GigabitEthernet2 header and rejected both `utd enable` and its removal. |
+| Compare both stages | All 15 queries completed. Neither the baseline nor either pair of repeated reads contained any of the selected UTD lines. |
+
+The [filtered observations](../../fixtures/captures/iosxe/c8000v-utd/trial-1/projection.txt) keep command results separate from the configuration reads. Replay them from the repository root with Rosetta installed.
+
+```sh
+python -m lab.c8000v.utd_report fixtures/captures/iosxe/c8000v-utd/trial-1/projection.txt
+```
+
+The report shows two stable but empty results. Both `matches_requested_settings` values are false. A successful runner exit means the comparison finished. Neither the global selection nor the failure action was tested on the device because the required parent command failed.
+
+To repeat the trial with an authorized image, use the standard local build procedure. With no other network guest running, use a fresh private cache and run `ROSETTA_CACHE_DIR="$(mktemp -d)" bash lab/c8000v/run.sh utd`. The [fixed plan](run-c8000v-utd.exp) runs on the isolated router. It applies no external traffic, installs no service and saves only allowed observations. The [automated checks](../../tests/opennv/test_c8000v_utd.py) also simulate successful commands, rejected parent commands and failed reads.
+
 ## Ethernet virtual circuits
 
 After building the container, run one phase with an empty private

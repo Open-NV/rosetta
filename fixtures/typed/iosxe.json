@@ -4844,6 +4844,144 @@
     }
   },
   {
+    "id": "insertion-utd-global-unspecified",
+    "native": "utd\n all-interfaces\n engine standard\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "xe-utd-service": {
+          "profile": "iosxe",
+          "engine": {
+            "mode": "standard"
+          },
+          "all-interfaces": true
+        }
+      }
+    }
+  },
+  {
+    "id": "insertion-utd-global-close",
+    "native": "utd\n all-interfaces\n engine standard\n  fail close\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "xe-utd-service": {
+          "profile": "iosxe",
+          "engine": {
+            "mode": "standard",
+            "fail-close": true
+          },
+          "all-interfaces": true
+        }
+      }
+    }
+  },
+  {
+    "id": "insertion-utd-port-unspecified",
+    "native": "utd\n redirect interface VirtualPortGroup 1\n engine standard\n!\ninterface GigabitEthernet0/0/1\n utd enable\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "xe-utd-service": {
+          "profile": "iosxe",
+          "engine": {
+            "mode": "standard"
+          },
+          "redirect": {
+            "type": "VirtualPortGroup",
+            "number": 1,
+            "syntax": "spaced"
+          }
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/0/1",
+              "config": {
+                "name": "GigabitEthernet0/0/1",
+                "xe-utd-enabled": true
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "insertion-utd-port-close",
+    "native": "utd\n redirect interface VirtualPortGroup 1\n engine standard\n  fail close\n!\ninterface GigabitEthernet0/0/1\n utd enable\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "xe-utd-service": {
+          "profile": "iosxe",
+          "engine": {
+            "mode": "standard",
+            "fail-close": true
+          },
+          "redirect": {
+            "type": "VirtualPortGroup",
+            "number": 1,
+            "syntax": "spaced"
+          }
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/0/1",
+              "config": {
+                "name": "GigabitEthernet0/0/1",
+                "xe-utd-enabled": true
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "insertion-utd-advanced-spaced",
+    "native": "utd engine advanced\n threat detection\n!\nutd\n all-interfaces\n redirect interface BDI 10\n engine advanced\n  fail close\n  rate 1000\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "xe-utd-service": {
+          "profile": "iosxe",
+          "advanced-detection": true,
+          "all-interfaces": true,
+          "redirect": {
+            "type": "BDI",
+            "number": 10,
+            "syntax": "spaced"
+          },
+          "engine": {
+            "mode": "advanced",
+            "fail-close": true,
+            "rate-pps": 1000
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "insertion-utd-advanced-hyphenated",
+    "native": "utd engine advanced\n threat detection\n!\nutd\n all-interfaces\n redirect-interface BDI 10\n engine advanced\n  fail close\n  rate 1000\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "xe-utd-service": {
+          "profile": "iosxe",
+          "advanced-detection": true,
+          "all-interfaces": true,
+          "redirect": {
+            "type": "BDI",
+            "number": 10,
+            "syntax": "hyphenated"
+          },
+          "engine": {
+            "mode": "advanced",
+            "fail-close": true,
+            "rate-pps": 1000
+          }
+        }
+      }
+    }
+  },
+  {
     "id": "utd-protection-balanced",
     "native": "utd engine standard\n threat-inspection\n  threat protection\n  policy balanced\n",
     "expected": {

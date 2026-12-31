@@ -68,6 +68,6 @@ Rosetta reads its own generated blocks back and compares them with the requested
 
 ## What we checked
 
-[Offline tests](../tests/opennv/test_vyos_tree.py) preserved the model for 257 of 258 typed examples and 73 of 75 [previously saved VyOS command lists](../fixtures/captures/vyos/). Rosetta stopped on the explicit REST parent and on two saved files with interleaved firewall conditions. These counts refer to files and examples, not distinct features.
+[Offline tests](../tests/opennv/test_vyos_tree.py) preserved the model for 257 of 258 typed examples and 74 of 76 [previously saved VyOS command lists](../fixtures/captures/vyos/). Rosetta stopped on the explicit REST parent and on two saved files with interleaved firewall conditions. These counts refer to files and examples, not distinct features.
 
-The [new live comparison](../lab/vyos/brace/) timed out twice. We have no new device readback for the nested syntax. Testing with a complete boot file, rebooting and checking forwarding remain separate tasks.
+On the [third live attempt](../lab/vyos/brace/), the router returned all seven selected settings in both formats after commit. The NTP server appeared without quotes in the command list. The two earlier timeouts remain recorded. Complete boot-file replacement, reboot persistence and forwarding still need testing.

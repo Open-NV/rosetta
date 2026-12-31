@@ -1,0 +1,43 @@
+{
+  "trial": 3,
+  "outcome": "local-readback",
+  "image": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "pinned_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "network": "none",
+  "cpus": 1,
+  "guest_exit_code": 0,
+  "guest_removed": true,
+  "initial_host_export_exit_code": 1,
+  "recorded_stages": [
+    "verified",
+    "boot",
+    "login",
+    "logged-in",
+    "configure",
+    "candidate",
+    "commit",
+    "version",
+    "exit-config",
+    "read-tree",
+    "read-commands",
+    "shutdown",
+    "complete"
+  ],
+  "planned_commands": [
+    "set interfaces ethernet eth0 description 'Offline brace fixture'",
+    "set interfaces ethernet eth0 address '192.0.2.2/30'",
+    "set interfaces ethernet eth0 vif 410 address '198.51.100.2/30'",
+    "set interfaces ethernet eth0 vif 410 address '2001:db8:410::2/64'",
+    "set interfaces loopback lo address '2001:db8:100::1/128'",
+    "set protocols static route 198.18.100.0/24 blackhole",
+    "set service ntp server 203.0.113.123"
+  ],
+  "readback_retained": true,
+  "views": [
+    "running-readback.cfg",
+    "running-readback.set"
+  ],
+  "comparison": "equivalent-model",
+  "selected_paths": 7,
+  "scope": "Both views after commit contained the same seven selected settings. The initial export expected a quoted NTP server key. Reprocessing those same private captures retained the observed unquoted key. No packet or synchronization test."
+}

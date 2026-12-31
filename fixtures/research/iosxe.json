@@ -4793,5 +4793,33 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/C8000V/configure-licenses-throughput-c8000v.html",
     "assumption": "A future Premier boot selection coexists with an independent smart reporting transport. Confirm the reporting policy and service reachability separately.",
     "native": "license boot level network-premier addon dna-premier\nlicense smart transport smart"
+  },
+  {
+    "id": "iosxe-utd-insertion-global-redirect",
+    "feature": "service-insertion",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_utd_integ_ids_ips.html",
+    "assumption": "Assume the data port is VirtualPortGroup1. Verify every routed interface and the impact of engine failure on an isolated router with a working sensor.",
+    "native": "utd\n redirect interface VirtualPortGroup 1\n all-interfaces\n engine standard\n  fail close\n"
+  },
+  {
+    "id": "iosxe-utd-insertion-global-standard",
+    "feature": "service-insertion",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_utd_integ_ids_ips.html",
+    "assumption": "Assume the router can select the data interface automatically. The example omits an explicit failure action. Check the effective value on the exact release.",
+    "native": "utd engine standard\n threat-inspection\n  threat protection\n  policy security\n!\nutd\n all-interfaces\n engine standard\n"
+  },
+  {
+    "id": "iosxe-utd-insertion-selected-ports",
+    "feature": "service-insertion",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_utd_integ_ids_ips.html",
+    "assumption": "Apply the per-interface example to two routed Ethernet data ports. Verify the selected ports and a third unselected port independently.",
+    "native": "utd engine standard\n threat-inspection\n  threat detection\n  policy security\n!\nutd\n engine standard\n!\ninterface GigabitEthernet0/0/1\n utd enable\n!\ninterface GigabitEthernet0/0/2\n utd enable\n"
+  },
+  {
+    "id": "iosxe-utd-insertion-advanced-fail-close-rate",
+    "feature": "service-insertion",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec_data_fpwr_utd_xe.html",
+    "assumption": "Use the per-interface ISR example and assume the rate and failure settings are children of the advanced engine. Check release availability, the BDI handoff, forwarding and overload behavior on a compatible ISR.",
+    "native": "utd engine advanced\n threat detection\nutd\n engine advanced\n  fail close\n  rate 2000000\n redirect interface BDI 10\ninterface GigabitEthernet0/1/1\n utd enable"
   }
 ]

@@ -4,14 +4,22 @@ The [nested example](expected.cfg) and [command example](expected.set) are **exp
 
 ## What happened in the lab
 
-Two isolated VyOS attempts ran in sequence. The host slept during both runs. Each exited with code 124. Docker removed each guest before another started.
+Three isolated guests ran in sequence. Docker removed each before the next started. The host slept during the first two attempts.
 
 | Attempt | Observed result |
 |---|---|
 | [First](../../../fixtures/captures/vyos/brace/trial-1.json) | The runner timed out. No stage record survived, so the point of failure is unknown. |
 | [Second](../../../fixtures/captures/vyos/brace/trial-2.json) | The ISO passed signature and digest verification. The runner timed out waiting for the login prompt. |
+| [Third](../../../fixtures/captures/vyos/brace/trial-3.json) | The verified image booted, returned both configuration views after commit and shut down. All seven selected paths matched. |
 
-The second run used a separate discard prefix, a larger console buffer and a progress file. Neither attempt establishes whether VyOS accepts or rejects the seven commands. The two views still need comparison on a running router.
+The third guest used the same plan as the second. After commit, [nested configuration](../../../fixtures/captures/vyos/brace/running-readback.cfg) matched the hand-written tree. The [command list](../../../fixtures/captures/vyos/brace/running-readback.set) printed the NTP server address without quotes. The first host export stopped at that difference. We added this exact spelling to the allowed list and reprocessed the same two saved outputs. No additional boot was needed.
+
+Both views contain the same seven settings as the commands sent to the router. This confirms the selected paths in running configuration. It leaves full boot-file replacement, restart persistence, packet forwarding and time synchronization untested.
+
+```sh
+rosetta check-device vyos fixtures/captures/vyos/brace/running-readback.cfg \
+  --readback fixtures/captures/vyos/brace/running-readback.set
+```
 
 ## Reproduce
 

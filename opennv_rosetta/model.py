@@ -632,6 +632,7 @@ def validate(candidate):
             or "ospfv2" in cfg
             or "ios-ospf-lfa" in cfg
             or "ios-nat64-interface" in cfg
+            or "xe-utd-enabled" in cfg
             or "nbar-protocol-discovery" in cfg
             or "ipv4-icmp" in cfg
             or "address-client" in cfg

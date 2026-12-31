@@ -27,12 +27,7 @@ shows this hierarchy and states that `protection` configures IPS while
 `detection` configures IDS. The cited PDF page 44 documents the same hierarchy
 and all three policy values.
 
-This subset stops at threat-inspection mode and policy. It does not model
-logging, allowed lists, signature-update schedule or server settings, custom
-signatures, engine failure behavior, the global `utd all-interfaces` / `engine
-standard` attachment, interface `utd enable`, virtual-service installation,
-or activation. A typed candidate therefore does not assert that an engine is
-installed, running, or inspecting any traffic.
+The separate [UTD service settings](iosxe-utd-service.md) select traffic and control what happens when the engine fails. The threat policy alone cannot establish which ports are inspected. Logging, allowed lists, signature updates, custom signatures and virtual-service installation remain outside this policy model.
 
 ## IOS XE Catalyst SD-WAN unified policy
 

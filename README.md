@@ -2,7 +2,7 @@
 
 Rosetta checks network configuration files and translates supported settings between operating systems. The commands below work offline and leave your devices unchanged.
 
-**Pre-alpha.** Review the output and test it in a lab before deploying it.
+**Pre-alpha.** Review the output and test it in a lab before deploying it. [Help test Rosetta with real configurations](#help-test-rosetta-on-real-networks).
 
 OpenNV Rosetta is a fork of [NTC Rosetta](https://github.com/networktocode/ntc-rosetta) by **Network to Code**. [Credits](NOTICE) · [Apache 2.0 license](LICENSE)
 
@@ -125,7 +125,7 @@ See [how to translate a tagged Ethernet link, DNS and NTP](docs/openconfig.md#mo
 
 ## Help test Rosetta on real networks
 
-We developed and tested most features in virtual labs. Some tests only confirmed that the virtual device stored a setting. [See what we tested on each OS](inventory/qualification.md).
+We developed and tested most features in virtual labs. Many tests confirm that a device stored a setting. Fewer check how it handled traffic. [See what we tested on each OS](inventory/qualification.md).
 
 **Test a production configuration offline.** Use a copy you’re authorized to review and keep it outside the repository. For example, to check an Arista EOS file in the parent directory, run
 
@@ -143,7 +143,7 @@ Use the Rosetta name as the OS argument in each command.
 | Operating system | Rosetta name | Features with examples |
 |---|---|---:|
 | Cisco IOS | `ios` | 152 |
-| Cisco IOS XE (standalone) | `iosxe` | 169 |
+| Cisco IOS XE (standalone) | `iosxe` | 170 |
 | Cisco IOS XE (SD-WAN managed) | `iosxe_sdwan` | 143 |
 | Cisco NX-OS | `nxos` | 160 |
 | Cisco IOS XR | `iosxr` | 156 |
@@ -201,7 +201,7 @@ Open a table to see what Rosetta can read and write for that OS. Each entry has 
 | Access | BNG and service policies |
 | QoS | Classification · Marking and trust · Policing · Shaping and scheduling · Buffers and WRED · Lossless Ethernet · TCAM and hardware profiles |
 | Scale | Device resource behavior · Failure and upgrade behavior |
-| Services | Voice and SIP · Application hosting |
+| Services | Voice and SIP · Application hosting · [UTD traffic redirection (offline only)](docs/iosxe-utd-service.md) |
 
 [Examples and test results for Cisco IOS XE (standalone)](inventory/platforms/iosxe.md)
 
@@ -225,9 +225,9 @@ Open a table to see what Rosetta can read and write for that OS. Each entry has 
 | Overlay | GRE and IP tunnels · LISP and fabric access |
 | Security | Standard IPv4 ACLs · Extended IPv4 ACLs · IPv6 ACLs · ACL bindings · Control-plane policing · Firewall · Threat and content policy · MACsec policy · MACsec forwarding · IPsec and IKE · Remote access · TrustSec |
 | QoS | Classification · Marking and trust · Policing · Shaping and scheduling · Buffers and WRED |
-| SD-WAN | Mode and onboarding · Controller connections · Transport VPN · Management VPN · Service VPNs · OMP · TLOC extension · Overlay BFD · Application-aware routing · Central control policy · Localized policy · Device and feature templates · Configuration groups · Secure internet gateway routes and backup tunnels · Redundancy and topology · Application optimization · Service insertion · Endpoint tracking · Underlay transport limits · Device identity and location |
+| SD-WAN | Mode and onboarding · Controller connections · Transport VPN · Management VPN · Service VPNs · OMP · TLOC extension · Overlay BFD · Application-aware routing · Central control policy · Localized policy · Device and feature templates · Configuration groups · Secure internet gateway routes and backup tunnels · Redundancy and topology · Application optimization · Endpoint tracking · Underlay transport limits · Device identity and location |
 | Scale | Device resource behavior · Failure and upgrade behavior |
-| Services | Voice and SIP · Application hosting · TLS inspection |
+| Services | Voice and SIP · Application hosting · TLS inspection · Service insertion |
 
 [Examples and test results for Cisco IOS XE (SD-WAN managed)](inventory/platforms/iosxe_sdwan.md)
 

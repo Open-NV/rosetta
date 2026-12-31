@@ -1,6 +1,5 @@
 """Classic IOS FourX port-group operation-mode projection."""
 
-import json
 from pathlib import Path
 
 import pytest
@@ -23,20 +22,7 @@ def _project(native):
 
 
 def _yang():
-    library = {
-        "ietf-yang-library:modules-state": {
-            "module-set-id": "ios-fourx-test",
-            "module": [
-                {
-                    "name": "opennv-rosetta",
-                    "revision": "2026-12-30",
-                    "namespace": "urn:opennv:rosetta",
-                    "conformance-type": "implement",
-                }
-            ],
-        }
-    }
-    return DataModel(json.dumps(library), [str(YANG_DIR)])
+    return DataModel.from_file(str(YANG_DIR / "library.json"), [str(YANG_DIR)])
 
 
 @pytest.mark.parametrize(

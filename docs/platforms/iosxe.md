@@ -12,6 +12,8 @@ Catalyst 8000V provides a virtual router on supported x86 hypervisors and clouds
 
 IOS XE retains IOS-like configuration modes. Platform families expose different commands and limits. Catalyst switch VLAN/SVI and router subinterfaces use different configuration patterns. Interface characteristics, routing features and hardware capabilities depend on model and release.
 
+[UTD traffic redirection](../iosxe-utd-service.md) covers inspection on routed Ethernet ports, the sensor handoff and engine failure settings. Check the actual service image separately from the router software.
+
 ## Cisco source references
 
 - [IOS XE interface characteristics](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/infra/interface-characteristics/interface-characteristics-configuration-guide.html)

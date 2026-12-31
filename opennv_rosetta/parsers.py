@@ -1147,6 +1147,11 @@ class Projection:
             ):
                 assign(cfg, "zone-member", {"profile": os, "zone": member[1]})
                 return True
+            if os == "iosxe" and line == "utd enable":
+                if "xe-utd-enabled" in cfg:
+                    raise ConfigError("Duplicate UTD interface activation")
+                cfg["xe-utd-enabled"] = True
+                return True
             if os in {"ios", "iosxe"} and line == "nat64 enable":
                 if "ios-nat64-interface" in cfg:
                     raise ConfigError("Repeated NAT64 interface activation")

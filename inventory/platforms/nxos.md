@@ -290,7 +290,6 @@ Example links open the first case in each group. Vector includes independent exp
 | Cloud and security integration | - | — | — | — | SIG, cloud on-ramp, tunnel services, tracker failover and entitlement |
 | Redundancy and topology | - | — | — | — | Hub/spoke, regional, multitenant, service insertion, site failover and isolation |
 | Application optimization | - | — | — | — | AppQoE service nodes, TCP optimization, data redundancy elimination and clustering |
-| Service insertion | - | — | — | — | Service chains, service transport pairs, control-plane learning and health checks |
 | Endpoint tracking | - | — | — | — | Named endpoint-tracker IP, DNS or API target, SLA parameters, Boolean lists and state changes. Autonomous object tracking is under Active probes |
 | Underlay transport limits | - | — | — | — | Per-tunnel controller limits, port hopping, low-bandwidth and last resort circuit behavior |
 | Device identity and location | - | — | — | — | Organization, site, system IP, overlay identity, geography and controller group assignment |
@@ -322,6 +321,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Voice and SIP | - | — | — | — | Dial peers, codec ordering, SIP registration, media binding and survivability |
 | Application hosting | P | — | — | [Vector 3](../../fixtures/typed/nxos.json#L5035) · [Strict 1](../../fixtures/research/nxos.json#L1424) | Resource allocation, virtual NICs, start policy and application attachment |
 | TLS inspection | - | — | — | — | Trustpoint references, profile selection, exceptions and verification of consent. Autonomous XE partial coverage requires Manager-enrolled SD-Routing |
+| Service insertion | - | — | — | — | Autonomous XE UTD traffic selection, redirect and failure action. Managed XE service chains, transport pairs, learning and health checks |
 
 ## Image and platform evidence
 

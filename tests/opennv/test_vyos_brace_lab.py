@@ -1,4 +1,4 @@
-"""Test the planned comparison offline and distinguish both incomplete guest attempts."""
+"""Compare both observed VyOS views and retain the two earlier incomplete attempts."""
 
 import json
 import re
@@ -65,3 +65,43 @@ def test_neither_incomplete_attempt_counts_as_device_readback():
             assert report["planned_commands"] == re.findall(
                 r"^\s*\{(set [^{}]*)\}$", (LAB / "run.exp").read_text(), re.MULTILINE
             )
+
+
+def test_live_views_match_all_seven_commands_without_changing_observed_spelling():
+    report = json.loads((CASES / "trial-3.json").read_text())
+    assert report["guest_removed"] and report["guest_exit_code"] == 0
+    assert report["pinned_sha256"] == capture.ISO_SHA
+    assert report["initial_host_export_exit_code"] == 1
+    assert report["recorded_stages"][-7:] == [
+        "commit",
+        "version",
+        "exit-config",
+        "read-tree",
+        "read-commands",
+        "shutdown",
+        "complete",
+    ]
+    assert report["outcome"] == "local-readback"
+    assert report["planned_commands"] == re.findall(
+        r"^\s*\{(set [^{}]*)\}$", (LAB / "run.exp").read_text(), re.MULTILINE
+    )
+    tree = (CASES / "running-readback.cfg").read_text()
+    commands = (CASES / "running-readback.set").read_text()
+    assert capture.selected_tree(tree) == tree == (LAB / "expected.cfg").read_text()
+    assert capture.selected_commands(commands) == commands
+    assert commands == (LAB / "expected.set").read_text().replace(
+        "'203.0.113.123'", "203.0.113.123"
+    )
+    with pytest.raises(ValueError):
+        capture.selected_commands(commands + "set service ntp server '203.0.113.123'\n")
+    with pytest.raises(ValueError):
+        capture.selected_commands(commands.replace("203.0.113.123", "203.0.113.124"))
+    inputs = [tree, commands, "\n".join(report["planned_commands"]) + "\n"]
+    paths = [sorted(s.fields for s in inspect("vyos", source).statements) for source in inputs]
+    assert paths[0] == paths[1] == paths[2]
+    assert len(paths[0]) == report["selected_paths"] == 7
+    replay = check_device("vyos", tree, readback=commands)
+    assert (
+        replay.passed_offline_checks
+        and replay.comparison == report["comparison"] == "equivalent-model"
+    )

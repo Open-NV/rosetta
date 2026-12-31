@@ -472,6 +472,8 @@ def _cli(
                 seen = True
         if member := cfg.get("zone-member"):
             lines.append(" zone-member security " + member["zone"])
+        if "xe-utd-enabled" in cfg:
+            lines.append(" utd enable")
         if "ios-nat64-interface" in cfg:
             lines.append(" nat64 enable")
         lines.extend(embedded_ports.pop(row["name"], ()))
@@ -1102,6 +1104,8 @@ def translate(platform, candidate):
         if (setting := row["config"].get("ios-nat64-interface"))
     ):
         raise ConfigError("NAT64 interface activation requires its source profile")
+    if platform != "iosxe" and any("xe-utd-enabled" in row["config"] for row in args[1]):
+        raise ConfigError("UTD interface selection requires autonomous IOS XE")
     if managed_lan.KEY in device and platform != managed_lan.PROFILE:
         raise ConfigError("Managed LAN IP services require the original SD-WAN profile")
     if platform != "iosxr" and any(

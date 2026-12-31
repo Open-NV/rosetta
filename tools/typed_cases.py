@@ -2340,6 +2340,54 @@ def access_service_vectors(platform, case):
                 **{"vyos-edge-services": {"profile": platform, "ipsec-remote-access": data}},
             )
     if platform == "iosxe":
+        for scope in ("global", "port"):
+            for closed in (False, True):
+                engine = {"mode": "standard"}
+                service = {"profile": platform, "engine": engine}
+                expected = {"xe-utd-service": service}
+                lines = ["utd"]
+                if scope == "global":
+                    service["all-interfaces"] = True
+                    lines.append(" all-interfaces")
+                else:
+                    service["redirect"] = {
+                        "type": "VirtualPortGroup",
+                        "number": 1,
+                        "syntax": "spaced",
+                    }
+                    lines.append(" redirect interface VirtualPortGroup 1")
+                lines.append(" engine standard")
+                if closed:
+                    lines.append("  fail close")
+                    engine["fail-close"] = True
+                if scope == "port":
+                    name = "GigabitEthernet0/0/1"
+                    lines.extend(["!", f"interface {name}", " utd enable"])
+                    expected["interfaces"] = {
+                        "interface": [
+                            {"name": name, "config": {"name": name, "xe-utd-enabled": True}}
+                        ]
+                    }
+                action = "close" if closed else "unspecified"
+                yield case(f"insertion-utd-{scope}-{action}", "\n".join(lines), **expected)
+        for spelling, syntax in (
+            ("redirect interface", "spaced"),
+            ("redirect-interface", "hyphenated"),
+        ):
+            yield case(
+                f"insertion-utd-advanced-{syntax}",
+                "utd engine advanced\n threat detection\n!\nutd\n all-interfaces\n"
+                f" {spelling} BDI 10\n engine advanced\n  fail close\n  rate 1000",
+                **{
+                    "xe-utd-service": {
+                        "profile": platform,
+                        "advanced-detection": True,
+                        "all-interfaces": True,
+                        "redirect": {"type": "BDI", "number": 10, "syntax": syntax},
+                        "engine": {"mode": "advanced", "fail-close": True, "rate-pps": 1000},
+                    }
+                },
+            )
         for mode in ("protection", "detection"):
             for policy in ("balanced", "connectivity", "security"):
                 body = (

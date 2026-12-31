@@ -66,7 +66,7 @@ def interface_name(profile, value):
         if int(m[1]) > 4094:
             raise ConfigError("Invalid SVI number")
         return "Vlan" + m[1]
-    if profile == "iosxe_sdwan" and (
+    if profile in {"iosxe", "iosxe_sdwan"} and (
         m := re.fullmatch(r"(?i:gigabitethernet) ([0-9]+(?:/[0-9]+){1,3})", value)
     ):
         return "GigabitEthernet" + m[1]

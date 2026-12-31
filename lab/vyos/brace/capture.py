@@ -147,8 +147,12 @@ def selected_tree(raw):
 
 
 def selected_commands(raw):
-    lines = [s.strip() for s in raw.splitlines() if s.strip() in EXPECTED]
-    if set(lines) != EXPECTED or len(lines) != len(EXPECTED):
+    # The live image prints this server key without quotes. Accept only the
+    # two fixed forms and keep the observed spelling in the saved file.
+    allowed = {line: line for line in EXPECTED}
+    allowed["set service ntp server 203.0.113.123"] = "set service ntp server '203.0.113.123'"
+    lines = [s.strip() for s in raw.splitlines() if s.strip() in allowed]
+    if {allowed[line] for line in lines} != EXPECTED or len(lines) != len(EXPECTED):
         raise ValueError("Incomplete VyOS command readback")
     return "\n".join(lines) + "\n"
 

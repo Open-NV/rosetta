@@ -117,6 +117,7 @@ from . import (
     vyos_vxlan,
     vyos_wireguard,
     xe_otv,
+    xe_utd,
     xr_bootz,
     xr_config_groups,
     xr_evpn,
@@ -179,6 +180,7 @@ FEATURES = {
     "cisco-l2vpn": cisco_l2vpn,
     "trust-profiles": trust_profiles,
     "utd-threat-inspection": utd_policy,
+    xe_utd.ROOT: xe_utd,
     "flexvpn": flexvpn,
     "ipsec": ipsec_policy,
     "nx-te": nx_te,
@@ -368,6 +370,7 @@ def validate(device):
                 module.validate(device[key])
                 if key == "sonic-bgp":
                     sonic_bgp.validate_ownership(device)
+    xe_utd.validate_device(device)
     if "ethernet-services" in device and "qos" in device:
         ethernet_services.validate_policies(device["ethernet-services"], device["qos"])
 
@@ -433,6 +436,15 @@ def render(profile, device, native):
         if key == "qos" and profile == "iosxe" and "ethernet-services" in device:
             continue
         if key in {"qos", "cisco-trustsec"} and profile == "iosxe_sdwan":
+            continue
+        if profile == "iosxe" and key == "utd-threat-inspection" and xe_utd.ROOT in device:
+            # Render together with the service, before enabling inspection on any port.
+            continue
+        if key == xe_utd.ROOT:
+            definitions = module.render(profile, data)
+            if policy := device.get("utd-threat-inspection"):
+                definitions = utd_policy.render(profile, policy) + "!\n" + definitions
+            native = definitions + native
             continue
         if key == "managed-services":
             services = module.render_definitions(profile, data)

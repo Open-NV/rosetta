@@ -6,6 +6,11 @@ module opennv-rosetta {
   description
     "An offline, explicitly scoped candidate configuration. List keys
      identify resources. Omitted configuration is unspecified.";
+  revision 2026-12-31 {
+    description
+      "Preserve autonomous IOS XE UTD inspection scope, sensor handoff,
+       engine selection, failure action and advanced sensor rate.";
+  }
   revision 2026-12-30 {
     description
       "Represent EOS Ethernet debounce, tracking thresholds and link flap recovery.
@@ -7796,6 +7801,11 @@ module opennv-rosetta {
             leaf profile { type enumeration { enum ios; enum iosxe; } mandatory true; }
             leaf zone { type identifier; mandatory true; }
           }
+          leaf xe-utd-enabled {
+            type boolean;
+            must ". = 'true'";
+            description "Explicit UTD inspection on this routed autonomous IOS XE Ethernet interface.";
+          }
           container ios-nat64-interface {
             presence "Explicit stateful translation on an Ethernet interface.";
             leaf profile { type enumeration { enum ios; enum iosxe; } mandatory true; }
@@ -11180,6 +11190,42 @@ module opennv-rosetta {
         }
       }
       must "webproxy or ipsec-remote-access";
+    }
+    container xe-utd-service {
+      presence "Autonomous IOS XE traffic redirection and inspection engine selection.";
+      leaf profile { type enumeration { enum iosxe; } mandatory true; }
+      must "engine or redirect or all-interfaces or advanced-detection";
+      leaf advanced-detection {
+        type boolean;
+        must ". = 'true'";
+        must "not(../engine) or ../engine/mode = 'advanced'";
+      }
+      leaf all-interfaces {
+        type boolean;
+        must ". = 'true'";
+        description "All supported routed interfaces, including interfaces outside this fragment.";
+      }
+      container redirect {
+        presence "An explicit data interface to the inspection service.";
+        leaf type { type enumeration { enum VirtualPortGroup; enum BDI; } mandatory true; }
+        leaf number { type uint16 { range "0..4094"; } mandatory true; }
+        leaf syntax { type enumeration { enum spaced; enum hyphenated; } mandatory true; }
+        must "(type = 'VirtualPortGroup' and number <= 31 and syntax = 'spaced') or (type = 'BDI' and number > 0)";
+      }
+      container engine {
+        presence "Select the traffic inspection engine independently of the signature policy.";
+        leaf mode { type enumeration { enum standard; enum advanced; } mandatory true; }
+        leaf fail-close {
+          type boolean;
+          must ". = 'true'";
+          description "Explicit drop behavior on failure. Omission leaves the device default unasserted.";
+        }
+        leaf rate-pps {
+          when "../mode = 'advanced'";
+          type uint32 { range "1000..4000000"; }
+          units "packets per second";
+        }
+      }
     }
     container utd-threat-inspection {
       presence "Autonomous UTD engine settings or managed security profiles and bindings.";

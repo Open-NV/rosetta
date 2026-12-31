@@ -24994,6 +24994,125 @@
       }
     }
   },
+  "iosxe-utd-insertion-advanced-fail-close-rate": {
+    "native_sha256": "bdf8386d14c6517c40666a9ad45cc836c256019b13a9e06fdd76748d91539625",
+    "statements": 9,
+    "syntax_sha256": "fcf59d44f4d8445dff8ace4f3b48e0482d956134e63e08764097cfda33b55870",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/1/1",
+                "xe-utd-enabled": true
+              },
+              "name": "GigabitEthernet0/1/1"
+            }
+          ]
+        },
+        "xe-utd-service": {
+          "advanced-detection": true,
+          "engine": {
+            "fail-close": true,
+            "mode": "advanced",
+            "rate-pps": 2000000
+          },
+          "profile": "iosxe",
+          "redirect": {
+            "number": 10,
+            "syntax": "spaced",
+            "type": "BDI"
+          }
+        }
+      }
+    }
+  },
+  "iosxe-utd-insertion-global-redirect": {
+    "native_sha256": "1052b10a1d25da6c20b1ab4c07ddde81104db9d6752e0058228d21eff99e11c6",
+    "statements": 5,
+    "syntax_sha256": "280ab47a08d9bfd0df1a801982536efd220e8f495c5fecbb87ffd58cf6feaaa9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xe-utd-service": {
+          "all-interfaces": true,
+          "engine": {
+            "fail-close": true,
+            "mode": "standard"
+          },
+          "profile": "iosxe",
+          "redirect": {
+            "number": 1,
+            "syntax": "spaced",
+            "type": "VirtualPortGroup"
+          }
+        }
+      }
+    }
+  },
+  "iosxe-utd-insertion-global-standard": {
+    "native_sha256": "aa95d7378f75919f1a7182f04a5cedddede25b8332c1ff203d35ba55d450bfc3",
+    "statements": 7,
+    "syntax_sha256": "575f2701e0d8fabec35d999c6f2d0d2261f25c50a9716a537c35bb79d4ca0362",
+    "typed": {
+      "opennv-rosetta:device": {
+        "utd-threat-inspection": {
+          "profile": "iosxe",
+          "threat-inspection": {
+            "mode": "protection",
+            "policy": "security"
+          }
+        },
+        "xe-utd-service": {
+          "all-interfaces": true,
+          "engine": {
+            "mode": "standard"
+          },
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-utd-insertion-selected-ports": {
+    "native_sha256": "dbb8b46a227fd5ccb9850650a895bac7ccb340111c9e1cc6c15379d480906998",
+    "statements": 10,
+    "syntax_sha256": "cc14a0702fcb3cd85cc25c3f713d2a07cdff402f88af6fa7bdd07e4404977378",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/0/1",
+                "xe-utd-enabled": true
+              },
+              "name": "GigabitEthernet0/0/1"
+            },
+            {
+              "config": {
+                "name": "GigabitEthernet0/0/2",
+                "xe-utd-enabled": true
+              },
+              "name": "GigabitEthernet0/0/2"
+            }
+          ]
+        },
+        "utd-threat-inspection": {
+          "profile": "iosxe",
+          "threat-inspection": {
+            "mode": "detection",
+            "policy": "security"
+          }
+        },
+        "xe-utd-service": {
+          "engine": {
+            "mode": "standard"
+          },
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
   "iosxe-v4-exact-order": {
     "native_sha256": "22e1cb7a640779e30ce238da5e26207e7fbcb808e2370e1143f1c4a45738d5e0",
     "statements": 2,

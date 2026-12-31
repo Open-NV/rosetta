@@ -204,7 +204,7 @@ Services|Voice and SIP|Dial peers, codec ordering, SIP registration, media bindi
 Services|Application hosting|Resource allocation, virtual NICs, start policy and application attachment|?|P|C|P|P|P|P|P
 Services|TLS inspection|Trustpoint references, profile selection, exceptions and verification of consent. Autonomous XE partial coverage requires Manager-enrolled SD-Routing|?|P|C|-|-|-|-|?
 SD-WAN|Application optimization|AppQoE service nodes, TCP optimization, data redundancy elimination and clustering|-|?|C|-|-|-|-|-
-SD-WAN|Service insertion|Service chains, service transport pairs, control-plane learning and health checks|-|?|C|-|-|-|-|-
+Services|Service insertion|Autonomous XE UTD traffic selection, redirect and failure action. Managed XE service chains, transport pairs, learning and health checks|-|P|C|-|-|-|-|-
 SD-WAN|Endpoint tracking|Named endpoint-tracker IP, DNS or API target, SLA parameters, Boolean lists and state changes. Autonomous object tracking is under Active probes|-|-|C|-|-|-|-|-
 SD-WAN|Underlay transport limits|Per-tunnel controller limits, port hopping, low-bandwidth and last resort circuit behavior|-|-|C|-|-|-|-|-
 SD-WAN|Device identity and location|Organization, site, system IP, overlay identity, geography and controller group assignment|-|-|C|-|-|-|-|-

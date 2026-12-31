@@ -1,5 +1,7 @@
 # Isolated image qualification
 
+The [VyOS configuration comparison](vyos/brace/) returned matching nested and command views. The [standalone Catalyst UTD trial](c8000v/README.md#utd-service-insertion) recorded rejected inspection commands. Each ran in its own disposable guest.
+
 The [Catalyst routing trial](../docs/iosxe-routing.md) checks template
 inheritance, both unicast families, prefix limits and redistribution.
 

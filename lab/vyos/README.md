@@ -10,7 +10,7 @@ For Ethernet aggregation, see [802.3ad and a Linux peer](lacp/README.md) and the
 
 See the [isolated EVPN bond trial](evpnbond/README.md) for the mode, physical member, numeric segment ID, system MAC and designated forwarder preference.
 
-The [nested configuration lab](brace/) compares the two configuration views. Its expected files are available offline. Both live attempts timed out.
+The [nested configuration lab](brace/) captured seven settings in both configuration views after commit. The third guest completed after two earlier timeouts.
 
 ## Requirements
 

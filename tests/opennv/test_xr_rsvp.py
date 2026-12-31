@@ -260,27 +260,9 @@ def test_main_parser_rejects_cross_profile_configuration():
         parse("nxos", "rsvp\n interface TenGigE0/0/0/1\n  bandwidth 100\n")
 
 
-def test_main_yang_accepts_typed_payload_and_rejects_other_interface_families(tmp_path):
+def test_main_yang_accepts_typed_payload_and_rejects_other_interface_families():
     yang_dir = Path(__file__).parents[2] / "opennv_rosetta/yang"
-    library = tmp_path / "yang-library.json"
-    library.write_text(
-        json.dumps(
-            {
-                "ietf-yang-library:modules-state": {
-                    "module-set-id": "xr-rsvp-test",
-                    "module": [
-                        {
-                            "name": "opennv-rosetta",
-                            "revision": "2026-12-30",
-                            "conformance-type": "implement",
-                        }
-                    ],
-                }
-            }
-        ),
-        encoding="utf-8",
-    )
-    yang = DataModel.from_file(str(library), [str(yang_dir)])
+    yang = DataModel.from_file(str(yang_dir / "library.json"), [str(yang_dir)])
     native = "rsvp\n interface TenGigE0/0/0/2\n  bandwidth 1000 100 sub-pool 150\n"
     payload = parse("iosxr", native)
     yang.from_raw(payload).validate(ctype=ContentType.config)

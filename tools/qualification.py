@@ -211,6 +211,15 @@ SUPPLEMENT_FILES = {
 }
 
 LAB_OBJECTIVES = {
+    ("iosxe", "Service insertion"): (
+        "Verify UTD traffic selection on routed Ethernet, the data interface and actual sensor "
+        "status. Compare selected and unselected flows on an isolated router. Check behavior "
+        "during engine failure and recovery for the configured release and service image."
+    ),
+    ("iosxe_sdwan", "Service insertion"): (
+        "Check Manager ownership, service-chain policy, service reachability and return path. "
+        "Verify both failure behavior and tenant isolation."
+    ),
     ("eos", "DirectFlow"): (
         "Verify persistent entries and priority on a supported ASIC. Check TCAM programming, "
         "match and byte counters, expected rewrites, permitted and excluded packets, interaction "

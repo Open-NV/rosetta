@@ -35,6 +35,7 @@ from . import (
     vyos_offload,
     vyos_paths,
     vyos_wireguard,
+    xe_utd,
 )
 from .model import PLATFORMS, ROOT, ConfigError
 from .native import decode_json, inspect
@@ -528,6 +529,7 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         or device.get("lisp-itr", {}).get("profile") == "nxos"
     ):
         issues.add("n7k-lisp-line-card-epld-license-and-release-review-required")
+    issues.update(xe_utd.review(device, port_configs))
     if utd := device.get("utd-threat-inspection"):
         issues.add("utd-engine-subscription-signatures-and-traffic-path-review-required")
         if utd["profile"] == "iosxe_sdwan":

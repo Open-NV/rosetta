@@ -303,7 +303,6 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Cloud and security integration | - | - | C | - | - | - | - | - | SIG, cloud on-ramp, tunnel services, tracker failover and entitlement |
 | Redundancy and topology | - | - | C | - | - | - | - | - | Hub/spoke, regional, multitenant, service insertion, site failover and isolation |
 | Application optimization | - | ? | C | - | - | - | - | - | AppQoE service nodes, TCP optimization, data redundancy elimination and clustering |
-| Service insertion | - | ? | C | - | - | - | - | - | Service chains, service transport pairs, control-plane learning and health checks |
 | Endpoint tracking | - | - | C | - | - | - | - | - | Named endpoint-tracker IP, DNS or API target, SLA parameters, Boolean lists and state changes. Autonomous object tracking is under Active probes |
 | Underlay transport limits | - | - | C | - | - | - | - | - | Per-tunnel controller limits, port hopping, low-bandwidth and last resort circuit behavior |
 | Device identity and location | - | - | C | - | - | - | - | - | Organization, site, system IP, overlay identity, geography and controller group assignment |
@@ -335,3 +334,4 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Voice and SIP | P | P | C | - | - | - | - | - | Dial peers, codec ordering, SIP registration, media binding and survivability |
 | Application hosting | ? | P | C | P | P | P | P | P | Resource allocation, virtual NICs, start policy and application attachment |
 | TLS inspection | ? | P | C | - | - | - | - | ? | Trustpoint references, profile selection, exceptions and verification of consent. Autonomous XE partial coverage requires Manager-enrolled SD-Routing |
+| Service insertion | - | P | C | - | - | - | - | - | Autonomous XE UTD traffic selection, redirect and failure action. Managed XE service chains, transport pairs, learning and health checks |

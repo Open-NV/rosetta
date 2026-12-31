@@ -1,0 +1,7 @@
+set interfaces ethernet eth0 address '192.0.2.2/30'
+set interfaces ethernet eth0 description 'Offline brace fixture'
+set interfaces ethernet eth0 vif 410 address '198.51.100.2/30'
+set interfaces ethernet eth0 vif 410 address '2001:db8:410::2/64'
+set interfaces loopback lo address '2001:db8:100::1/128'
+set protocols static route 198.18.100.0/24 blackhole
+set service ntp server 203.0.113.123

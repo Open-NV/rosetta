@@ -4200,3 +4200,7 @@ iosxe-sdwan-transport-wrong-donor|Transport VPN
 iosxe-sdwan-transport-wrong-source|Transport VPN
 iosxe-sdwan-transport-disabled|Transport VPN
 iosxe-sdwan-transport-no-encapsulation|Transport VPN
+iosxe-utd-insertion-global-redirect|Service insertion
+iosxe-utd-insertion-global-standard|Service insertion
+iosxe-utd-insertion-selected-ports|Service insertion
+iosxe-utd-insertion-advanced-fail-close-rate|Service insertion
