@@ -31,6 +31,8 @@ ACTION = SECURE + " violation protect log"
 MAC = "mac security"
 PROFILE = "profile LAB"
 BIND = "mac security profile LAB"
+TAGGED = LINK + ".10"
+ENCAP = "encapsulation dot1q vlan 20"
 INITIAL = (
     "cipher aes128-gcm-xpn",
     "mka key-server priority 32",
@@ -45,10 +47,16 @@ CHANGED = (
 )
 PLAN = {
     "access": (("vlan 314",), (INGRESS, *ACCESS), (EGRESS, *ACCESS)),
-    "profile": ((MAC, PROFILE, *INITIAL), (LINK, BIND)),
+    "profile": ((MAC, PROFILE, *INITIAL), (LINK, "no switchport"), (TAGGED, ENCAP, BIND)),
     "profile-change": ((MAC, PROFILE, *CHANGED),),
-    "profile-remove": ((LINK, "no " + BIND), (MAC, "no " + PROFILE)),
-    "two": ((INGRESS, SECURE, LIMIT + "2", ACTION),),
+    "profile-remove": (
+        (TAGGED, "no " + BIND),
+        ("no " + TAGGED,),
+        (LINK, "switchport"),
+        (MAC, "no " + PROFILE),
+    ),
+    # Replay the compact running configuration returned in trial 1.
+    "two": ((INGRESS, ACTION, LIMIT + "2"),),
     "three": ((INGRESS, LIMIT + "3"),),
     "remove": ((INGRESS, "no " + ACTION, "no " + LIMIT.rstrip(), "no " + SECURE),),
     "restore": (
@@ -75,14 +83,28 @@ CHECKS = {
 ALLOWED = {
     INGRESS: {*ACCESS, SECURE, LIMIT + "2", LIMIT + "3", ACTION, SECURE + " violation protect"},
     EGRESS: set(ACCESS),
-    LINK: {BIND},
+    LINK: {BIND, "no switchport"},
+    TAGGED: {ENCAP, BIND},
     MAC: {PROFILE},
     PROFILE: {*INITIAL, *CHANGED},
 }
 
 
+PROFILE_CHECK = {
+    "show mac security profile LAB": {
+        "Profile": "lab",
+        "Cipher": "aes(?:128|256)-gcm-xpn",
+        "MKA key server priority": "[0-9]{1,3}",
+        "Session rekey period": r"[0-9]{1,6}(?: seconds)?",
+        "Replay protection window": r"[0-9]{1,10}",
+    }
+}
+
+
 def signature():
-    return hashlib.sha256(json.dumps([PLAN, CHECKS], separators=(",", ":")).encode()).hexdigest()
+    return hashlib.sha256(
+        json.dumps([PLAN, CHECKS, PROFILE_CHECK], separators=(",", ":")).encode()
+    ).hexdigest()
 
 
 def project(raw):
@@ -138,9 +160,9 @@ def project(raw):
     return {"config": "".join(line + "\n" for line in result), "unknown": unknown}
 
 
-def status(cli):
+def status(cli, queries=CHECKS):
     data = {}
-    for query, fields in CHECKS.items():
+    for query, fields in queries.items():
         try:
             response = cli.command(query, "exec", retries=0)
         except StepError as err:
@@ -177,12 +199,14 @@ def configure(cli, block):
                 if prompt != prior:
                     raise CampaignError("Unexpected diagnostic context")
                 outcomes.append(rejected or "diagnostic")
-                if line in {MAC, PROFILE, INGRESS, EGRESS, LINK, SECURE}:
+                if line in {MAC, PROFILE, INGRESS, EGRESS, LINK, TAGGED, SECURE, ENCAP, ACTION}:
                     outcomes.extend(["skipped"] * (len(block) - index - 1))
                     break
                 continue
-            if line in (INGRESS, EGRESS, LINK):
-                expected = cli.hostname + "(config-if-Et" + line[-1] + ")#"
+            if line in (INGRESS, EGRESS, LINK, TAGGED):
+                expected = (
+                    cli.hostname + "(config-if-Et" + line.removeprefix("interface Ethernet") + ")#"
+                )
             elif line in (MAC, PROFILE, "vlan 314"):
                 family = r"mac[a-zA-Z0-9-]*" if line != "vlan 314" else r"vlan(?:-314)?"
                 if prompt == prior or not re.fullmatch(
@@ -260,6 +284,8 @@ def run(cid, out):
                 ready = time.monotonic() + 70
             time.sleep(2)
             phase["immediate"] = read()
+            if name in {"profile", "profile-change"}:
+                phase["profile_status"] = status(cli, PROFILE_CHECK)
             if name in {"two", "three", "remove"}:
                 time.sleep(max(0, ready - time.monotonic()))
                 phase["pre"] = status(cli)

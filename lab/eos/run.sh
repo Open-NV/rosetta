@@ -869,6 +869,10 @@ if [ "${ROSETTA_EOS_SWITCH:-0}" = 1 ]; then
   for n in 2 3 4 5 6 7; do
     ip link add "eth$n" type veth peer name "labsw$n" || exit 1
     ip link set "eth$n" up || exit 1
+    if [ "${ROSETTA_EOS_QUIET_PEERS:-0}" = 1 ]; then
+      # Avoid automatic IPv6 traffic on just the private test endpoints.
+      echo 1 > "/proc/sys/net/ipv6/conf/labsw$n/disable_ipv6" || exit 1
+    fi
     ip link set "labsw$n" up || exit 1
   done
 fi
@@ -888,6 +892,9 @@ exec /sbin/init "$@"'
     campaign_env+=(--env ROSETTA_EOS_ACCESS=1)
   elif [[ "$mode" == "ethernet-security" || "$mode" == "source-guard" || "$mode" == "campaign-ethernet-limits" || "$mode" == "views" || "$mode" == "management" || "$mode" == "transactions" || "$mode" == "fdb" || "$mode" == "fdb-context" || "$mode" == "campaign-switch" || "$mode" == "campaign-targets" || "$mode" == "campaign-wired-auth" || "$mode" == "lacp-peer" || "$mode" == "lacp-minimum" ]]; then
     campaign_env+=(--env ROSETTA_EOS_SWITCH=1)
+    if [[ "$mode" == "ethernet-security" ]]; then
+      campaign_env+=(--env ROSETTA_EOS_QUIET_PEERS=1)
+    fi
   elif [[ "$mode" == "rip-static" || "$mode" == "rip-export" ]]; then
     campaign_env+=(--env ROSETTA_EOS_RIP_STATIC=1)
   fi
