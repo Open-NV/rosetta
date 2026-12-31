@@ -79,7 +79,7 @@ def status(raw):
         text = line.strip()
         if text.startswith("Interface:"):
             scope = "client" if text.split(":", 1)[1].strip() == "Ethernet2" else None
-        match = re.fullmatch(r"DHCP Smart Relay is (enabled|disabled)\.?", text, re.I)
+        match = re.fullmatch(r"(?:DHCP )?Smart Relay(?: is|:)?\s+(enabled|disabled)\.?", text, re.I)
         if scope and match:
             if scope in state:
                 raise CampaignError("duplicate smart relay status")
@@ -88,14 +88,20 @@ def status(raw):
 
 
 def measure(cid, stage):
+    verify_owned_container(cid)
     worker = Path(__file__).with_name("worker.py")
     result = subprocess.run(
-        ["docker", "exec", "-i", cid, "python3", "-I", "-S", "-", str(stage)],
+        ["docker", "exec", "-i", cid, "python3", "-", str(stage)],
         input=worker.read_bytes(),
         timeout=27,
         capture_output=True,
     )
     if result.returncode or len(result.stdout) > 4096:
+        failure = re.fullmatch(
+            rb'\{"error": "(io|worker)", "line": ([0-9]{1,3})\}', result.stdout.strip()
+        )
+        if failure:
+            raise CampaignError(f"DHCP observer {failure[1].decode()} at line {int(failure[2])}")
         raise CampaignError("isolated DHCP observer failed")
     return validate(json.loads(result.stdout))
 

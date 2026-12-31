@@ -154,8 +154,8 @@ def observe(stage):
     preflight()
     xid = 0x524F5300 + stage
     chaddr = bytes((2, 0, 0, 0, 0xA5, stage + 2))
-    client = socket.socket(socket.AF_PACKET, socket.SOCK_RAW, socket.htons(3))
-    upstream = socket.socket(socket.AF_PACKET, socket.SOCK_RAW, socket.htons(3))
+    client = socket.socket(socket.AF_PACKET, socket.SOCK_RAW, 0)
+    upstream = socket.socket(socket.AF_PACKET, socket.SOCK_RAW, 0)
     try:
         local_mac = bytes.fromhex(
             Path("/sys/class/net/" + UPSTREAM_IF + "/address").read_text().strip().replace(":", "")
@@ -164,7 +164,7 @@ def observe(stage):
             raise ValueError("interface")
         for sock, name in ((client, CLIENT_IF), (upstream, UPSTREAM_IF)):
             sock.setsockopt(263, 23, 1)
-            sock.bind((name, 0))
+            sock.bind((name, 3))
         router_mac = None
         upstream.send(arp_request(local_mac, UPSTREAM))
         rows = []
@@ -215,11 +215,14 @@ def observe(stage):
 if __name__ == "__main__":
     try:
         print(json.dumps(observe(int(sys.argv[1])), separators=(",", ":")))
-    except Exception:
+    except Exception as exc:
+        # Only a category and a source line may leave this guest on error.
+        tb = exc.__traceback__
+        while tb.tb_next and tb.tb_next.tb_frame.f_code.co_filename == "<stdin>":
+            tb = tb.tb_next
         print(
             json.dumps(
-                {"sends": [], "gateways": {"primary": 0, "secondary": 0, "unexpected": 0}},
-                separators=(",", ":"),
+                {"error": "io" if isinstance(exc, OSError) else "worker", "line": tb.tb_lineno}
             )
         )
         sys.exit(1)
