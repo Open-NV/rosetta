@@ -171,3 +171,24 @@ def test_staging_withdrawal_retains_the_same_routing_file(tmp_path, monkeypatch)
     assert json.loads(config.read_text()) == plans["withdrawn"]["db"]
     assert routing.read_bytes() == before
     assert guest.read_file(plans) == "tagged"
+
+
+def test_traffic_only_control_requires_exact_forwarding_sysctl():
+    boot = run.BOOT.read_text()
+    row = control_row(boot)
+    row["HostConfig"]["Sysctls"] = {"net.ipv4.ip_forward": "1"}
+    run.verify_control(row, boot, traffic=True)
+    with pytest.raises(ValueError):
+        run.verify_control(row, boot)
+
+    for sysctls in (
+        {},
+        {"net.ipv4.ip_forward": "0"},
+        {
+            "net.ipv4.ip_forward": "1",
+            "net.ipv4.conf.all.forwarding": "1",
+        },
+    ):
+        changed = row | {"HostConfig": row["HostConfig"] | {"Sysctls": sysctls}}
+        with pytest.raises(ValueError):
+            run.verify_control(changed, boot, traffic=True)

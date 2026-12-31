@@ -73,13 +73,14 @@ def runners():
     return {str(path.relative_to(ROOT)): digest(path) for path in paths}
 
 
-def verify_control(row, boot):
+def verify_control(row, boot, *, traffic=False):
     """Permit the packaged zebra capability only in this isolated, pinned experiment."""
     host = row["HostConfig"]
     require(row["Image"] == IMAGE and row["State"]["Status"] == "created")
     require(row["Config"]["Entrypoint"] == ["/bin/bash"] and row["Config"]["Cmd"] == ["-ec", boot])
     require(host["NetworkMode"] == "none" and not host["Privileged"])
     require(not host["PidMode"] and host["IpcMode"] in ("private", "none"))
+    require((host.get("Sysctls") or {}) == ({"net.ipv4.ip_forward": "1"} if traffic else {}))
     require(not (row["Mounts"] or host["Binds"] or host["PortBindings"]))
     require(
         host["Devices"]
@@ -97,7 +98,8 @@ def verify_control(row, boot):
     require(host["Memory"] == host["MemorySwap"] == 3 * 1024**3)
 
 
-def run(target, *, split_unified=False, routing_control=False):
+def run(target, *, split_unified=False, routing_control=False, traffic=False):
+    require(not traffic or routing_control)
     plan = inputs(split_unified, routing_control=routing_control)
     require(not docker("ps", "--all", "--filter", "name=^/" + NAME + "$", "--format", "{{.ID}}"))
     target.mkdir(mode=0o700, parents=True, exist_ok=False)
@@ -119,6 +121,11 @@ def run(target, *, split_unified=False, routing_control=False):
     if routing_control:
         report["input_sha256"][CONTROL] = CONTROL_SHA
         report["routing_control"] = {"cap_add": ["NET_ADMIN", "SYS_ADMIN"], "privileged": False}
+    if traffic:
+        sender = BASE / "traffic.py"
+        report["runner_sha256"][str(sender.relative_to(ROOT))] = digest(sender)
+        report["traffic"] = {"ip_forward": True, "phases": {}}
+        probe = sender.read_text()
     cid = docker(
         "create",
         "--platform",
@@ -134,6 +141,7 @@ def run(target, *, split_unified=False, routing_control=False):
         "--cap-add",
         "NET_ADMIN",
         *(["--cap-add", "SYS_ADMIN"] if routing_control else []),
+        *(["--sysctl", "net.ipv4.ip_forward=1"] if traffic else []),
         "--security-opt",
         "no-new-privileges",
         "--cpus",
@@ -163,7 +171,7 @@ def run(target, *, split_unified=False, routing_control=False):
     try:
         row = owned(cid, token, LABEL)
         if routing_control:
-            verify_control(row, boot)
+            verify_control(row, boot, traffic=traffic)
         else:
             switch.verify(row, boot, True)
         docker("start", cid)
@@ -203,6 +211,16 @@ def run(target, *, split_unified=False, routing_control=False):
             if "failed" in data:
                 raise RuntimeError("Could not complete startup trial")
             require(data.get("staged", "") == following)
+            if stage and traffic:
+                # Only the live state is tested. Staged files apply at the next restart.
+                require(checked() == before)
+                observed = json.loads(
+                    docker("exec", cid, "python3", "-I", "-c", probe, stage, timeout=75)
+                )
+                require(checked() == before)
+                report["traffic"]["phases"][stage] = observed
+                if "failed" in observed:
+                    raise RuntimeError("Could not complete the Ethernet probe")
             print(label + " observed", flush=True)
         report["complete"] = True
     finally:
@@ -231,9 +249,15 @@ if __name__ == "__main__":
         action="store_true",
         help="Add SYS_ADMIN for packaged zebra, split-unified metadata and a static route control",
     )
+    parser.add_argument(
+        "--traffic",
+        action="store_true",
+        help="Also check the static route with fixed test packets on the guest's internal virtual links",
+    )
     args = parser.parse_args()
     run(
         target,
-        split_unified=args.split_unified or args.routing_control,
-        routing_control=args.routing_control,
+        split_unified=args.split_unified or args.routing_control or args.traffic,
+        routing_control=args.routing_control or args.traffic,
+        traffic=args.traffic,
     )
