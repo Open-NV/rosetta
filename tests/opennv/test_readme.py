@@ -88,7 +88,17 @@ def test_virtual_lab_statement_counts_each_feature_once():
     observed = {
         row["feature"] for row in rows if "local-readback" in row["local_observations"].split()
     }
-    assert len(observed) * 2 > len({row["feature"] for row in rows})
+    families = {row["feature"] for row in rows}
+    traffic = {
+        row["feature"]
+        for row in rows
+        if "local-software-forwarding" in row["local_observations"].split()
+    }
+    assert len(observed) * 2 > len(families)
+    summary = (ROOT / "inventory/qualification.md").read_text()
+    assert f"Across {len(families)} feature families" in summary
+    assert f"at least one setting on a virtual device for {len(observed)}." in summary
+    assert f"packet forwarding in software for {len(traffic)} families." in summary
 
 
 def test_os_tables_keep_only_supported_examples_and_preserve_prose():

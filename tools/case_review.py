@@ -9,12 +9,12 @@ import io
 import json
 from collections import Counter
 
-from opennv_rosetta import check_device, parse_xr_session, render_xr_session, stack_election
+from opennv_rosetta import check_device, stack_election
 from opennv_rosetta.capture_plan import parse_capture_plan, render_capture_plan
 from opennv_rosetta.change_marker import parse_change_marker, render_change_marker
 from opennv_rosetta.controller import audit as audit_controller
-from opennv_rosetta.render import normalized
 from opennv_rosetta.sdwan_session import audit_sdwan_session
+from opennv_rosetta.session import audit_xr_session
 from opennv_rosetta.template_audit import audit_template
 from opennv_rosetta.xr_admin import parse_xr_admin, render_xr_admin
 
@@ -111,12 +111,7 @@ def check_special(platform, field, case):
     if field == "candidate_only_research":
         if platform != "iosxr":
             raise ValueError("Non-XR candidate")
-        first = parse_xr_session(native)
-        again = parse_xr_session(render_xr_session(first))
-        if first.boundary != again.boundary or normalized(first.candidate) != normalized(
-            again.candidate
-        ):
-            raise ValueError("XR transaction changed")
+        audit_xr_session(native)
         return "XR transaction"
     if field == "inspect_only_research" and (platform, case["id"]) in CAPTURE_PLANS:
         plan = parse_capture_plan(platform, native)

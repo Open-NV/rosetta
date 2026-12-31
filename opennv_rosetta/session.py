@@ -5,7 +5,7 @@ from dataclasses import dataclass
 
 from .model import ROOT, ConfigError
 from .parsers import parse
-from .render import translate
+from .render import normalized, translate
 
 _COMMIT = re.compile(r"[ \t]*commit[ \t]*(?:\r?\n)?")
 
@@ -47,3 +47,19 @@ def render_xr_session(session: XRSession) -> str:
     # rendered transaction for empty content or a nested transaction boundary.
     parse_xr_session(rendered)
     return rendered
+
+
+def audit_xr_session(text: str) -> dict:
+    """Check a recorded transaction without returning its commands or applying it."""
+    first = parse_xr_session(text)
+    again = parse_xr_session(render_xr_session(first))
+    if first.boundary != again.boundary or normalized(first.candidate) != normalized(
+        again.candidate
+    ):
+        raise ConfigError("Unstable IOS XR transaction")
+    return {
+        "round_trip": True,
+        "explicit_commit": True,
+        "deployment_blocked": True,
+        "reviews": ["device-commit-state-unverified"],
+    }

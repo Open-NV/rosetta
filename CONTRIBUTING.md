@@ -4,7 +4,7 @@ NTC's original contribution notes are preserved in [CONTRIBUTING.rst](CONTRIBUTI
 
 ## Share a production example
 
-Use a local copy of a configuration that you’re authorized to review. Test it offline. For example, run `.venv/bin/rosetta audit eos local-copy.cfg` from the repository root for Arista EOS. Substitute the [Rosetta name](README.md#supported-operating-systems) for your OS. Keep the original file and report outside the repository.
+Use a local copy of a configuration that you’re authorized to review. Test it offline. For example, run `.venv/bin/rosetta audit eos local-copy.cfg` from the repository root for Arista EOS. Substitute the [Rosetta name](README.md#supported-operating-systems) for your OS. Keep the original file and report outside the repository. If the audit flags a problem, [find the affected lines and check the file type](docs/audit.md#what-to-do-if-the-file-is-unsupported).
 
 1. Reduce the example to the few lines that demonstrate the behavior. Keep the command order and indentation. Include related definitions only when needed.
 2. Replace identifiers and addresses consistently. Use example names, documentation addresses such as `192.0.2.10` and `2001:db8::10`, and invented descriptions. Remove credentials, hashes, keys, certificates, tokens, serial numbers, customer names and other private details from input, output, logs and file names.

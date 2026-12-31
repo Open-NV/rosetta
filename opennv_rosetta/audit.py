@@ -139,6 +139,62 @@ def _units(platform: str, snapshot: Snapshot, text: str) -> tuple[_Unit, ...]:
     return _cli_units(snapshot, text)
 
 
+def _unsupported_issues(snapshot: Snapshot) -> tuple[str, ...]:
+    """Suggest a separate checker only if it can replay the entire file."""
+    from .operation_audit import audit_operation
+
+    platform, text = snapshot.platform, snapshot.source
+    first = snapshot.statements[0].command
+    try:
+        if platform in {"ios", "iosxe", "iosxe_sdwan"} and first.startswith("monitor capture "):
+            audit_operation("capture-setup", platform, text)
+            return ("separate-capture-setup",)
+        if (platform == "nxos" and first.split()[0] == "checkpoint") or (
+            platform == "eos" and first.split()[:2] == ["configure", "session"]
+        ):
+            audit_operation("change-marker", platform, text)
+            return ("separate-change-marker",)
+        if platform == "iosxr" and snapshot.statements[-1].command == "commit":
+            from .session import audit_xr_session
+
+            audit_xr_session(text)
+            return ("separate-xr-session",)
+        if platform == "iosxe_sdwan" and first == "config-transaction":
+            from .sdwan_session import audit_sdwan_session
+
+            audit_sdwan_session(text)
+            return ("separate-sdwan-session",)
+        if platform == "iosxe_sdwan" and first == "policy":
+            from .controller import audit as audit_controller
+
+            audit_controller(text)
+            return ("separate-controller-policy",)
+    except (ConfigError, ValueError, TypeError, KeyError, IndexError):
+        # A bad or mixed file must never inherit a successful check for a prefix.
+        if platform == "nxos" and len(snapshot.statements) == 1:
+            return ("nxos-checkpoint-format-unrecognized",)
+
+    # These are warnings about a command family, never a successful replay.
+    if platform in {"ios", "iosxe_sdwan"}:
+        for statement in snapshot.statements:
+            if len(statement.parents) != 1 or not statement.parents[0].startswith("interface "):
+                continue
+            if (
+                platform == "ios"
+                and statement.parents[0].startswith("interface Overlay")
+                and (statement.command.startswith("otv "))
+            ):
+                return ("ios-otv-check-image-support",)
+            if platform == "iosxe_sdwan" and statement.command.startswith(
+                (
+                    "ip verify unicast source reachable-via ",
+                    "ipv6 verify unicast source reachable-via ",
+                )
+            ):
+                return ("managed-urpf-check-device-readback",)
+    return ()
+
+
 def audit(platform: str, text: str) -> AuditResult:
     """Audit whole-input and per-stanza strict round trips without exposing input.
 
@@ -200,6 +256,8 @@ def audit(platform: str, text: str) -> AuditResult:
             issues = tuple(check_ospf_template(text)["issues"])
         except (ConfigError, KeyError, TypeError, IndexError):
             issues = ("sonic-ospf-unverified",)
+    elif not input_round_tripped:
+        issues = _unsupported_issues(snapshot)
     accepted = (
         input_round_tripped and not issues and all(status == "accepted" for status in statuses)
     )

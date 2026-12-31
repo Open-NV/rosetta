@@ -18,6 +18,32 @@ The frozen `AuditResult` and `StanzaAudit` dataclasses are directly usable with 
 
 Run `rosetta audit ios lab.cfg` for the same JSON report. Exit status 0 means the nonempty file and every independent unit passed and the applicable template checks found no issue. Exit status 1 indicates a coverage gap. Exit status 2 covers argument and read errors. The command never applies configuration.
 
+## What to do if the file is unsupported
+
+Find the first `unsupported` or `invalid` entry in `stanzas`. Use its `start` and `end` numbers to find the affected lines in your private copy. For SONiC these numbers refer to rows. If you can reproduce the problem with invented values, [share that small example](../CONTRIBUTING.md#share-a-production-example).
+
+Some files contain a one-time operation, a saved editing session or a policy for a controller. The regular audit still returns exit status 1 for these files. Look in `issues` for a separate check that can read the whole file. Use your file in place of `input.cfg`.
+
+| Issue | What the file contains | Offline check |
+|---|---|---|
+| `separate-capture-setup` | [Packet capture settings](capture-plan.md) | `rosetta audit-operation capture-setup iosxe input.cfg` |
+| `separate-change-marker` | [An EOS session opener or NX-OS checkpoint](change-marker.md) | `rosetta audit-operation change-marker eos input.cfg` |
+| `separate-xr-session` | An IOS XR configuration ending with one plain `commit` | `rosetta audit-xr-session input.cfg` |
+| `separate-sdwan-session` | [A managed IOS XE editing session](managed-bootstrap.md) | `rosetta audit-sdwan-session input.cfg` |
+| `separate-controller-policy` | [A Catalyst SD-WAN Controller policy](controller-policy.md) | `rosetta audit-controller input.cfg` |
+
+For capture settings, replace `iosxe` with `ios` or `iosxe_sdwan` as appropriate. For a Nexus checkpoint, replace `eos` with `nxos`. These commands read files offline. They never start a capture, commit a change or activate a policy. A policy can still require missing lists or external tags. For IOS XR, `explicit_commit` means the file contained the command. Only a device can confirm whether a change took effect.
+
+Other warnings need a closer look at the source or device.
+
+| Issue | What to verify |
+|---|---|
+| `nxos-checkpoint-format-unrecognized` | Compare the [checkpoint name and description](change-marker.md) with the allowed syntax for that release. |
+| `ios-otv-check-image-support` | Verify the exact platform and image. The [IOSv example](../fixtures/hardware/ios.json) tests rejection. |
+| `managed-urpf-check-device-readback` | Compare the Manager preview with both [device configuration views](managed-urpf.md). An apparently successful push can omit the setting. |
+
+An empty `issues` list with `accepted: false` means Rosetta has no more specific guidance. Keep the original file intact while investigating.
+
 ## Result meaning
 
 `input_round_tripped` is true when the complete input parses and `translate` accepts the resulting candidate with its strict representation check. `accepted` also requires every independently checked unit to pass. The overall status is `empty`, `accepted`, `context-dependent`, `review-required`, `unsupported`, or `invalid`.

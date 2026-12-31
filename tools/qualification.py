@@ -810,6 +810,9 @@ def build(csv_data, operations=None, hints=None):
         distribution[("sonic", item["feature"])].append(item["id"])
     plans = {}
     stats = defaultdict(Counter)
+    families = set()
+    readbacks = set()
+    traffic = set()
     rows = list(csv.DictReader(io.StringIO(csv_data)))
     for row in rows:
         platform = row["platform"]
@@ -859,6 +862,11 @@ def build(csv_data, operations=None, hints=None):
         if code in {"N", "-"}:
             bucket["excluded"] += 1
             continue
+        families.add(row["feature"])
+        if "local-readback" in observations:
+            readbacks.add(row["feature"])
+        if "local-software-forwarding" in observations:
+            traffic.add(row["feature"])
         bucket.update([grade, *observations])
         bucket["unresolved"] += int(code == "?")
         bucket["negative"] += int("review negative evidence" in gaps)
@@ -869,7 +877,11 @@ def build(csv_data, operations=None, hints=None):
         "",
         "[Open checks by platform and feature](gaps.csv) · [Operational examples](operations.md) · [Case IDs](matrix.csv) · [Lab plan legend](README.md) · [Image, scope and source](virtual-evidence.psv) · [Live trial results](../lab/README.md)",
         "",
-        "Each count is a platform and feature pair. The working set excludes only the N and – plans. It includes unresolved applicability and image exclusions so they stay visible. A virtual limitation leaves physical support open. The unresolved column overlaps the working set.",
+        f"Across {len(families)} feature families, we read back at least one setting on a virtual device for {len(readbacks)}. "
+        f"We tested packet forwarding in software for {len(traffic)} families. "
+        "Each family counts once here, even if several operating systems passed. These checks leave other options, releases and hardware behavior open.",
+        "",
+        "The table counts each platform and feature pair separately. The working set excludes only the N and – plans. It includes unresolved applicability and image exclusions so they stay visible. A virtual limitation leaves physical support open. The unresolved column overlaps the working set.",
         "",
         "| Profile | Working set | Unresolved | Missing example | Native only | Typed example | Local readback | Control plane | Software forwarding | Negative history |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
@@ -885,7 +897,7 @@ def build(csv_data, operations=None, hints=None):
     lines.extend(
         [
             "",
-            "Missing, native only and typed example partition the working set. The CSV indexes [SONiC PAC setup commands](../docs/sonic-pac.md), [SONiC host files](../docs/sonic-host.md), [IOS XR ZTP host files](../docs/iosxr-host.md), [EOS USB ZTP inputs](../docs/eos-host.md), [VyOS cloud-init](../docs/vyos-cloud.md) and operational commands separately. These do not close a native configuration gap. A typed example requires a primary vector, a strict research fragment or a hardware/controller fragment with a typed round trip. The [platform pages](README.md#platform-and-image-references) count hardware/controller cases separately as plans. Native only includes preserved XR session boundaries. Some cases in a family can remain unsupported even when one is typed.",
+            "Missing, native only and typed example partition the working set. The CSV indexes [SONiC PAC setup commands](../docs/sonic-pac.md), [SONiC host files](../docs/sonic-host.md), [IOS XR ZTP host files](../docs/iosxr-host.md), [EOS USB ZTP inputs](../docs/eos-host.md), [VyOS cloud-init](../docs/vyos-cloud.md) and operational commands separately. These do not close a native configuration gap. A typed example requires a primary vector, a strict research fragment or a hardware/controller fragment with a typed round trip. The [platform pages](README.md#platform-and-image-references) count hardware/controller cases separately as plans. [Native only](../docs/audit.md#what-to-do-if-the-file-is-unsupported) includes separate checks for operations, transactions and Controller policies as well as deliberate rejections. Some cases in a family can remain unsupported even when one is typed.",
             "",
             "A `local-operation` observation records a diagnostic command with a measured result. "
             "Check the linked evidence for the exact operation. A one-time command can work even "

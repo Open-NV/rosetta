@@ -61,6 +61,7 @@ def main():
         "audit-preview",
         "audit-controller",
         "audit-sdwan-session",
+        "audit-xr-session",
         "parse-supermicro-igmp",
         "translate-supermicro-igmp",
         "parse-sonic-dhcp-snooping",
@@ -462,6 +463,11 @@ def main():
                 sys.stdout.write(asternos.render(checked))
             return
         text = args.input.read_bytes().decode()
+        if args.action == "audit-xr-session":
+            from .session import audit_xr_session
+
+            print(json.dumps(audit_xr_session(text), indent=2))
+            return
         if args.action == "audit-sdwan-session":
             from .sdwan_session import audit_sdwan_session
 
@@ -648,6 +654,10 @@ def main():
             cli.error("Cannot read or validate the offline VyOS monitor traffic procedure")
         if args.action == "check-sdwan-upgrade":
             cli.error("Cannot read or validate an offline SD-WAN upgrade plan")
+        if args.action in {"audit", "audit-preview"}:
+            cli.error("Cannot read or audit the configuration input")
+        if args.action == "audit-xr-session":
+            cli.error("Cannot read or validate the saved IOS XR transaction")
         if args.action == "audit-sdwan-session":
             cli.error("Cannot read or validate the saved SD-WAN transaction")
         if args.action == "audit-controller":
