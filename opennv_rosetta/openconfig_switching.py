@@ -125,6 +125,62 @@ def _switched(device):
     ]
 
 
+def _status_vlan(text):
+    if not isinstance(text, str) or not (
+        match := re.fullmatch(r"([1-9][0-9]{0,3})(?: \([^()\r\n]{1,64}\))?", text)
+    ):
+        raise ConfigError("Expected a VLAN number from EOS switchport status")
+    return _vlan(int(match[1]))
+
+
+def confirm_eos_ports(device, observations):
+    """Fill an omitted EOS mode only when two switchport status fields agree."""
+    if not isinstance(observations, dict) or not observations:
+        raise ConfigError("Expected selected EOS switchport observations")
+    selected = {"show interfaces " + cfg["name"] + " switchport": cfg for cfg in _switched(device)}
+    if observations.keys() != selected.keys():
+        raise ConfigError("EOS observations must cover exactly the selected switched ports")
+    for key, cfg in selected.items():
+        values = observations[key]
+        if (
+            not isinstance(values, dict)
+            or values.keys()
+            - {
+                "Administrative Mode",
+                "Operational Mode",
+                "Access Mode VLAN",
+                "Trunking Native Mode VLAN",
+                "Trunking VLANs Enabled",
+            }
+            or not all(isinstance(v, str) for v in values.values())
+        ):
+            raise ConfigError("Unexpected EOS switchport status fields")
+        mode = values.get("Administrative Mode", "").lower()
+        if (
+            mode not in {"static access", "access", "trunk"}
+            or mode != values.get("Operational Mode", "").lower()
+        ):
+            raise ConfigError("Require matching administrative and operational switchport modes")
+        mode = mode.removeprefix("static ")
+        if cfg.get("mode", mode) != mode or cfg.get("routed") or cfg.get("enabled") is False:
+            raise ConfigError("Switchport state conflicts with the saved configuration")
+        if mode == "access":
+            if cfg.get("access-vlan") != _status_vlan(values.get("Access Mode VLAN")) or (
+                {"native-vlan", "trunk-allowed"} & cfg.keys()
+            ):
+                raise ConfigError("Access VLAN does not match the EOS readback")
+        else:
+            if (
+                "access-vlan" in cfg
+                or cfg.get("native-vlan") != _status_vlan(values.get("Trunking Native Mode VLAN"))
+                or "trunk-allowed" not in cfg
+                or switching.expand(values.get("Trunking VLANs Enabled"))
+                != switching.expand(cfg["trunk-allowed"])
+            ):
+                raise ConfigError("Trunk VLANs do not match the EOS readback")
+        cfg["mode"] = mode
+
+
 def prepare_source(device, platform):
     """Normalize only bindings fully represented by the selected source profile."""
     vlans = device.get("vlans", {})

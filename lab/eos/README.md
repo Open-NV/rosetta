@@ -2,6 +2,8 @@
 
 [Port-security traffic and MACsec profile trials](ethernet_security/README.md) show how a previously learned address changes the result and which profile settings cEOS returned.
 
+[The VLAN traffic trial](vlan_path/README.md) checks delivery and tags across six ports before and after changing the allowed and native VLANs. It also covers access modes omitted from the saved configuration.
+
 See the [ND timer, GRE, SNMP and standard ACL trials](../../docs/eos-access-edge.md) for the fixed input, observed ordering and limits of each test.
 
 This directory prepares an ARM-native cEOS-lab 4.35.8M Docker runner. It uses `~/Downloads/cEOSarm-lab-4.35.8M.tar.xz` by default. Set `EOS_ARCHIVE_PATH` to use another local path. The runner verifies the adjacent `.sha512sum` file and expected SHA-512 before importing it as `opennv-rosetta-eos:4.35.8M` when the explicit `load` command runs.

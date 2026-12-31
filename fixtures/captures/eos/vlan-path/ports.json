@@ -1,0 +1,44 @@
+{
+  "show interfaces Ethernet2 switchport": {
+    "Administrative Mode": "static access",
+    "Operational Mode": "static access",
+    "Access Mode VLAN": "220 (lab_220)",
+    "Trunking Native Mode VLAN": "1 (default)",
+    "Trunking VLANs Enabled": "all"
+  },
+  "show interfaces Ethernet3 switchport": {
+    "Administrative Mode": "static access",
+    "Operational Mode": "static access",
+    "Access Mode VLAN": "221 (lab_221)",
+    "Trunking Native Mode VLAN": "1 (default)",
+    "Trunking VLANs Enabled": "all"
+  },
+  "show interfaces Ethernet4 switchport": {
+    "Administrative Mode": "static access",
+    "Operational Mode": "static access",
+    "Access Mode VLAN": "222 (lab_222)",
+    "Trunking Native Mode VLAN": "1 (default)",
+    "Trunking VLANs Enabled": "all"
+  },
+  "show interfaces Ethernet5 switchport": {
+    "Administrative Mode": "static access",
+    "Operational Mode": "static access",
+    "Access Mode VLAN": "223 (lab_223)",
+    "Trunking Native Mode VLAN": "1 (default)",
+    "Trunking VLANs Enabled": "all"
+  },
+  "show interfaces Ethernet6 switchport": {
+    "Administrative Mode": "trunk",
+    "Operational Mode": "trunk",
+    "Access Mode VLAN": "1 (default)",
+    "Trunking Native Mode VLAN": "222 (lab_222)",
+    "Trunking VLANs Enabled": "220-222"
+  },
+  "show interfaces Ethernet7 switchport": {
+    "Administrative Mode": "trunk",
+    "Operational Mode": "trunk",
+    "Access Mode VLAN": "1 (default)",
+    "Trunking Native Mode VLAN": "220 (lab_220)",
+    "Trunking VLANs Enabled": "220-223"
+  }
+}

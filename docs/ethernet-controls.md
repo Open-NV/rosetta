@@ -34,6 +34,14 @@ Supply `--left-port` and `--right-port` with the exact modeled interface names i
 
 Exit 0 means the explicit rate and other comparable settings agree. Exit 1 means a mismatch, missing rate, invalid configuration or ambiguous selection. Exit 2 denotes an input or invocation error. Review entries keep unknowns visible, including absent duplex and negotiation values, missing pause direction, and cross-platform FEC naming. A match makes no claim about operational state, optical compatibility, flow control counters, encapsulation, VLANs or IP reachability. Use [extranet checks](ethernet-wan.md) for the separate RIPv2 policy agreement.
 
+### Compare the VLAN settings too
+
+A matching rate can hide a wiring mistake. If one trunk puts untagged traffic on VLAN 222 and the other uses VLAN 223, the same frame can enter a different network. [The six-port cEOS test](../lab/eos/vlan_path/README.md) shows what moved when the native VLAN changed.
+
+For physical switch ports, `check-ethernet-pair` compares access or trunk mode, access IDs, native VLANs and allowed VLAN sets. It compares the final set after additions and removals. `trunk-vlans-left-only` and `trunk-vlans-right-only` identify the side with extra permitted VLANs. The report omits actual VLAN IDs and port names. A deliberate access VLAN translation needs separate review.
+
+SONiC may supply a physical port through VLAN membership rows alone. Use the exact port selectors for multiple ports. A single untagged membership is an access port. A tagged-only trunk has no untagged member. An omitted CLI native VLAN is unknown. Missing modes, incomplete lists, an excluded native VLAN, voice and priority tagging or policy inherited from a bundle can prevent a pass. Check the intended aggregate separately.
+
 ## Managed XE copper ports
 
 Cisco introduced [combined port settings](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html) in IOS XE Catalyst SD-WAN 26.2.1. The [seven hardware cases](../fixtures/hardware/iosxe_sdwan.json) exercise each nonempty subset of speed, duplex and auto-negotiation in that order. Omitted values retain their existing state. The model keeps them absent and requires review before replacing other Ethernet settings.

@@ -98,9 +98,9 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| VLAN database | V | [local-readback 214](#source-214) · [local-readback 302](#source-302) · [local-readback 395](#source-395) · [local-readback 614](#source-614) · [local-readback 658](#source-658) · [local-readback 666](#source-666) · [local-readback 786](#source-786) · [local-incomplete 1345](#source-1345) · [local-readback 1346](#source-1346) | [Path](../schema/search.md#match-eos-vlan-database) | [Vector 3](../../fixtures/typed/eos.json#L2422) | Single, list, range, name, suspension and reserved IDs |
-| Access VLAN | V | [local-mismatch 392](#source-392) · [local-readback 396](#source-396) · [local-readback 614](#source-614) | [Path](../schema/search.md#match-eos-access-vlan) | [Vector 3](../../fixtures/typed/eos.json#L2441) · [Strict 1](../../fixtures/research/eos.json#L3) | Untagged PVID, voice VLAN by ID or name, phone tagging, auxiliary, access fallback and default VLAN |
-| Trunk VLANs | V | [local-readback 214](#source-214) · [local-readback 302](#source-302) · [local-readback 395](#source-395) · [local-readback 396](#source-396) · [local-readback 500](#source-500) · [local-readback 614](#source-614) · [local-readback 658](#source-658) · [local-readback 666](#source-666) · [local-software-forwarding 667](#source-667) · [local-readback 786](#source-786) · [local-incomplete 1345](#source-1345) · [local-readback 1346](#source-1346) · [local-readback 1348](#source-1348) | [Path](../schema/search.md#match-eos-trunk-vlans) | [Vector 9](../../fixtures/typed/eos.json#L2539) · [Strict 1](../../fixtures/research/eos.json#L10) | Native, allowed all/none, add/remove/except, disjoint ranges and tagging |
+| VLAN database | V | [local-readback 214](#source-214) · [local-readback 302](#source-302) · [local-readback 395](#source-395) · [local-readback 614](#source-614) · [local-readback 658](#source-658) · [local-readback 666](#source-666) · [local-readback 786](#source-786) · [local-incomplete 1345](#source-1345) · [local-readback 1346](#source-1346) · [local-readback 1492](#source-1492) | [Path](../schema/search.md#match-eos-vlan-database) | [Vector 3](../../fixtures/typed/eos.json#L2422) | Single, list, range, name, suspension and reserved IDs |
+| Access VLAN | V | [local-mismatch 392](#source-392) · [local-readback 396](#source-396) · [local-readback 614](#source-614) · [local-readback 1492](#source-1492) · [local-software-forwarding 1493](#source-1493) | [Path](../schema/search.md#match-eos-access-vlan) | [Vector 3](../../fixtures/typed/eos.json#L2441) · [Strict 1](../../fixtures/research/eos.json#L3) | Untagged PVID, voice VLAN by ID or name, phone tagging, auxiliary, access fallback and default VLAN |
+| Trunk VLANs | V | [local-readback 214](#source-214) · [local-readback 302](#source-302) · [local-readback 395](#source-395) · [local-readback 396](#source-396) · [local-readback 500](#source-500) · [local-readback 614](#source-614) · [local-readback 658](#source-658) · [local-readback 666](#source-666) · [local-software-forwarding 667](#source-667) · [local-readback 786](#source-786) · [local-incomplete 1345](#source-1345) · [local-readback 1346](#source-1346) · [local-readback 1348](#source-1348) · [local-readback 1492](#source-1492) · [local-software-forwarding 1493](#source-1493) | [Path](../schema/search.md#match-eos-trunk-vlans) | [Vector 9](../../fixtures/typed/eos.json#L2539) · [Strict 1](../../fixtures/research/eos.json#L10) | Native, allowed all/none, add/remove/except, disjoint ranges and tagging |
 | SVI and IRB | V | [local-readback 214](#source-214) · [local-readback 302](#source-302) · [local-readback 786](#source-786) | — | [Strict 2](../../fixtures/research/eos.json#L17) | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
 | VTP and DTP | - | — | — | — | Version, domain, pruning, server/client/transparent and negotiation |
 | Private VLAN | P | [local-readback 614](#source-614) | — | [Strict 5](../../fixtures/research/eos.json#L773) | Isolated, community, promiscuous, associations and trunk mapping |
@@ -2440,3 +2440,15 @@ The routed parent and VLAN 20 encapsulation were present. Both attachment and re
 **local-software-forwarding** · [cEOSarm-lab 4.35.8M Ethernet security trial 2](../../fixtures/captures/eos/ethernet-security/trial-2/provenance.json)
 
 Zero initial addresses. The third source delivered zero of four frames at limit two and all four at limit three and after removal. The first two sources and the repeated first source passed every time. The violation counter stayed at zero. Hardware behavior is unverified.
+
+### Source 1492
+
+**local-readback** · [cEOSarm-lab 4.35.8M VLAN changes](../../fixtures/captures/eos/vlan-path/observations.json)
+
+Two reads in each phase returned the assigned VLANs, native VLANs and allowed sets. The four access ports omitted explicit mode. Both administrative and operational status reported static access.
+
+### Source 1493
+
+**local-software-forwarding** · [cEOSarm-lab 4.35.8M VLAN changes](../../fixtures/captures/eos/vlan-path/observations.json)
+
+On six private Ethernet ports all 256 synthetic broadcasts reached exactly the expected receivers with the expected tags or were blocked. Swapping VLANs 221 and 223, changing the native VLAN and restoring the original trunk changed delivery as expected. No hardware, restart or convergence test.

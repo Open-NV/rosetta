@@ -196,11 +196,18 @@ def _export(candidate, platform=None):
     return result
 
 
-def to_openconfig(candidate, *, platform=None):
+def to_openconfig(candidate, *, platform=None, eos_switchports=None):
     """Export a native candidate. Supply the source OS for implicit or OS-specific tags."""
     if platform is not None and platform not in PLATFORMS:
         raise ConfigError("Unknown platform")
-    result = _export(validate(candidate), platform)
+    model = validate(candidate)
+    if eos_switchports is not None:
+        if platform != "eos":
+            raise ConfigError("Switchport observations require an EOS source")
+        model = deepcopy(model)
+        switched.confirm_eos_ports(model[ROOT], eos_switchports)
+        model = validate(model)
+    result = _export(model, platform)
     _check_schema(result)
     return result
 

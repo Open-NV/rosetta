@@ -9,6 +9,7 @@ from .ethernet import CATALYST, PORTS, XR_MTU, xr_mtu_review, xr_payload
 from .model import ROOT, ConfigError
 from .parsers import parse
 from .render import normalized, translate
+from .switching import expand
 
 
 @dataclass(frozen=True)
@@ -19,6 +20,125 @@ class EthernetPairResult:
     compared: tuple[str, ...]
 
 
+@dataclass(frozen=True)
+class _VlanPolicy:
+    mode: str
+    allowed: frozenset[int] | None
+    # None is unknown. Zero means a SONiC port with only tagged memberships.
+    untagged: int | None
+    reviews: frozenset[str] = frozenset()
+
+
+def _vlans(profile, device, cfg):
+    """Compare the selected port only, without filling in a switch's defaults."""
+    reviews = set()
+    if profile == "sonic":
+        vlans = device.get("vlans", {})
+        members = [m for m in vlans.get("member", []) if m["interface"] == cfg["name"]]
+        if not members:
+            return None
+        allowed = frozenset(m["vlan-id"] for m in members)
+        plain = [m["vlan-id"] for m in members if m["tagging-mode"] == "untagged"]
+        declared = {v["vlan-id"]: v["config"] for v in vlans.get("vlan", [])}
+        if not allowed <= declared.keys():
+            reviews.add("sonic-vlan-declaration-missing")
+        if any(declared.get(vid, {}).get("enabled") is False for vid in allowed):
+            reviews.add("sonic-vlan-administratively-disabled")
+        if any(m["tagging-mode"] not in {"tagged", "untagged"} for m in members):
+            reviews.add("priority-tagging-review-required")
+        if {"vrf", "address"} & cfg.keys():
+            reviews.add("mixed-routed-and-switched-settings")
+        return _VlanPolicy(
+            "access" if plain and len(allowed) == 1 else "trunk",
+            allowed,
+            plain[0] if plain else 0,
+            frozenset(reviews),
+        )
+
+    if not (
+        {"mode", "access-vlan", "trunk-allowed", "native-vlan", "dtp-mode", "catalyst-voice-vlan"}
+        & cfg.keys()
+        or cfg.get("routed") is False
+    ):
+        return None
+    if cfg.get("routed") or {"vrf", "address"} & cfg.keys():
+        reviews.add("mixed-routed-and-switched-settings")
+    if {
+        "catalyst-voice-vlan",
+        "dtp-mode",
+        "eos-priority-tag-transmit",
+        "vlan-mapping",
+        "eos-dot1q-ethertype",
+    } & cfg.keys():
+        reviews.add("additional-vlan-policy-review-required")
+    mode = cfg.get("mode")
+    if mode == "access":
+        vlan = cfg.get("access-vlan")
+        return _VlanPolicy(mode, frozenset({vlan}) if vlan else None, vlan, frozenset(reviews))
+    if mode == "trunk":
+        allowed = expand(cfg["trunk-allowed"]) if "trunk-allowed" in cfg else None
+        return _VlanPolicy(mode, allowed, cfg.get("native-vlan"), frozenset(reviews))
+    return _VlanPolicy("unknown", None, None, frozenset(reviews))
+
+
+def _compare_vlans(a, b, issues, reviews, compared):
+    left, right = a["switching"], b["switching"]
+    if left is None and right is None:
+        return True
+    reviews.add("vlan-forwarding-unverified")
+    pending = set()
+    for endpoint in (a, b):
+        if endpoint["bundled"]:
+            pending.add("check-vlan-policy-on-aggregate")
+        if endpoint["switching"]:
+            pending.update(endpoint["switching"].reviews)
+    reviews.update(pending)
+    if not left or not right:
+        other = b if left else a
+        if other.get("routed") or other["families"]:
+            issues.add("routed-switchport-mismatch")
+        else:
+            reviews.add("switchport-mode-not-explicit-on-both")
+        return False
+    if "unknown" in {left.mode, right.mode}:
+        reviews.add("switchport-mode-not-explicit-on-both")
+        return False
+    compared.add("switchport-mode")
+    if left.mode != right.mode:
+        issues.add("switchport-mode-mismatch")
+        return False
+    if left.mode == "access":
+        if left.untagged is None or right.untagged is None:
+            reviews.add("access-vlan-not-explicit-on-both")
+            return False
+        compared.add("access-vlan")
+        if left.untagged != right.untagged:
+            issues.add("access-vlan-mismatch")
+        return not pending
+    if left.allowed is None or right.allowed is None:
+        pending.add("trunk-allowed-not-explicit-on-both")
+    else:
+        compared.add("trunk-allowed")
+        if left.allowed - right.allowed:
+            issues.add("trunk-vlans-left-only")
+        if right.allowed - left.allowed:
+            issues.add("trunk-vlans-right-only")
+        if not left.allowed or not right.allowed:
+            pending.add("empty-trunk-vlan-set")
+    if left.untagged is None or right.untagged is None:
+        pending.add("native-vlan-not-explicit-on-both")
+    else:
+        compared.add("native-vlan")
+        if left.untagged != right.untagged:
+            issues.add("native-vlan-mismatch")
+    if any(
+        p.untagged and p.allowed is not None and p.untagged not in p.allowed for p in (left, right)
+    ):
+        pending.add("native-vlan-excluded-from-trunk")
+    reviews.update(pending)
+    return not pending
+
+
 def _endpoint(profile, text, selected):
     model = parse(profile, text)
     if normalized(parse(profile, translate(profile, model))) != normalized(model):
@@ -27,6 +147,14 @@ def _endpoint(profile, text, selected):
     flags = 0 if profile in {"sonic", "vyos"} else re.IGNORECASE
     rows = model[ROOT].get("interfaces", {}).get("interface", [])
     ports = [row for row in rows if re.fullmatch(pattern, row["name"], flags)]
+    if profile == "sonic":
+        # VLAN_MEMBER can refer to a front-panel port with no separate PORT stanza.
+        names = {row["name"] for row in ports}
+        for member in model[ROOT].get("vlans", {}).get("member", []):
+            name = member["interface"]
+            if name not in names and re.fullmatch(pattern, name, flags):
+                ports.append({"name": name, "config": {"name": name}})
+                names.add(name)
     if selected is not None:
         if not isinstance(selected, str):
             raise ConfigError("Invalid Ethernet selector")
@@ -35,6 +163,7 @@ def _endpoint(profile, text, selected):
         raise ConfigError("Expected one unambiguous Ethernet port")
     config = ports[0]["config"]
     values = dict(config.get("ethernet", {}))
+    values["switching"] = _vlans(profile, model[ROOT], config)
     if profile == "sonic":
         for field, key in (
             ("speed-mbps", "speed-mbps"),
@@ -159,7 +288,8 @@ def check_ethernet_pair(
 
     # An automatic or absent speed leaves the essential rate comparison open.
     mtu_checked = _compare_mtu(left_profile, a, right_profile, b, issues, reviews, compared)
-    passed = mtu_checked and not issues and "speed-mbps" in compared
+    vlans_checked = _compare_vlans(a, b, issues, reviews, compared)
+    passed = mtu_checked and vlans_checked and not issues and "speed-mbps" in compared
     return EthernetPairResult(
         passed, tuple(sorted(issues)), tuple(sorted(reviews)), tuple(sorted(compared))
     )

@@ -108,6 +108,12 @@ def main():
                 type=Path,
                 help="Check data policy site and VPN scope against a managed IOS XE configuration",
             )
+        if name == "parse":
+            cmd.add_argument(
+                "--eos-switchports",
+                type=Path,
+                help="Confirm omitted EOS switchport modes using selected status JSON with --openconfig",
+            )
         if name in {"parse", "translate", "validate"}:
             cmd.add_argument(
                 "--openconfig",
@@ -612,7 +618,14 @@ def main():
             result = [asdict(s) for s in inspect(args.platform, text).statements]
         elif args.action == "parse":
             result = parse(args.platform, text, mirror_platform=args.mirror_platform)
-            if args.openconfig:
+            if args.eos_switchports is not None:
+                if not args.openconfig or args.platform != "eos":
+                    raise ConfigError("--eos-switchports requires parse eos with --openconfig")
+                observed = decode_json(args.eos_switchports.read_text(encoding="utf-8"))
+                if not isinstance(observed, dict):
+                    raise ConfigError("Expected EOS switchport observations")
+                result = to_openconfig(result, platform=args.platform, eos_switchports=observed)
+            elif args.openconfig:
                 result = to_openconfig(result, platform=args.platform)
         elif args.action == "translate":
             data = decode_json(text)

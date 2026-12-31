@@ -48,6 +48,10 @@ The [Arista EOS trunk](../examples/eos-vlan-trunk.cfg) carries VLANs 110, 120, 1
 | [SONiC CONFIG_DB](../examples/sonic-vlan-trunk.json) | The switch has five membership rows for Ethernet0. VLAN 150 is untagged. The other four are tagged. |
 | [Virtual SONiC readback](../fixtures/captures/sonic/campaigns/sonic-oc-vlan-8/sonic-oc-vlan-eos-readback.json) | Each supplied field matched. We still need to verify traffic and tags on the wire. |
 
+### Read switch ports that omit access mode
+
+Arista cEOS saved the access VLAN but omitted the mode on four ports in our [six-port traffic test](../lab/eos/vlan_path/README.md). If both administrative and operational status confirm the mode, supply [the selected status fields](../lab/eos/vlan_path/README.md#recover-an-omitted-access-mode) using `--eos-switchports`. Rosetta checks the VLAN assignments before it fills in the missing mode.
+
 ### Which switch settings transfer
 
 - IOS, standalone IOS XE, managed IOS XE, NX-OS, EOS and SONiC support this conversion for physical Ethernet ports and existing port channels. A port channel uses the aggregation container. Configure its members and negotiation separately. Use the correct target port names and verify switch module support.
