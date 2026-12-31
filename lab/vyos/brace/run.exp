@@ -1,0 +1,108 @@
+#!/usr/bin/expect -f
+log_user 0
+set timeout 720
+set iso [lindex $argv 0]
+set work [lindex $argv 1]
+set expected_iso_sha "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7"
+if {[catch {exec minisign -Vm $iso -x "$iso.minisig" -P RWSIhkR/dkM2DSaBRniv/bbbAf8hmDqdbOEmgXkf1RxRoxzodgKcDyGq}]} {
+    puts stderr "Pinned VyOS ISO signature verification failed."
+    exit 1
+}
+if {[catch {exec sh -c "printf '%s  %s\\n' '$expected_iso_sha' '$iso' | sha256sum --check -"}]} {
+    puts stderr "Pinned VyOS ISO digest verification failed."
+    exit 1
+}
+proc stage {name} {
+    global work
+    set log [open "$work/stages" a]
+    puts $log $name
+    close $log
+}
+proc issue {command prompt} {
+    global timeout
+    send -- "$command\r"
+    expect {
+        -re $prompt { return }
+        timeout {stage command-timeout; exit 124}
+        eof {stage command-eof; exit 1}
+    }
+}
+stage verified
+spawn qemu-system-x86_64 -machine pc,accel=tcg -cpu qemu64 -smp 1 -m 2048 \
+    -drive "file=$iso,media=cdrom,readonly=on" -boot order=d \
+    -display none -serial stdio -monitor none -no-reboot \
+    -netdev hubport,id=net0,hubid=0 -device virtio-net-pci,netdev=net0
+match_max 131072
+stage boot
+expect {
+    -re {login: *$} { send -- "vyos\r" }
+    timeout { puts stderr "Timed out waiting for the live ISO login prompt."; exit 124 }
+    eof { puts stderr "QEMU exited before the login prompt."; exit 1 }
+}
+expect {
+    -re {Password: *$} {
+        stage login
+        set f [open "$work/vyos-password" r]
+        set password [string trim [read $f]]
+        close $f
+        send -- "$password\r"
+        unset password
+    }
+    timeout { puts stderr "Timed out waiting for the password prompt."; exit 124 }
+    eof { puts stderr "QEMU exited at the password prompt."; exit 1 }
+}
+set timeout 125
+set op {vyos@[^\r\n]+\$ *$}
+set cfg {vyos@[^\r\n]+# *$}
+expect {
+    -re {Login incorrect} { stage login-failed; exit 1 }
+    -re $op { stage logged-in }
+    timeout { puts stderr "Timed out waiting for the VyOS shell."; exit 124 }
+    eof { puts stderr "QEMU exited before the VyOS shell."; exit 1 }
+}
+issue "set terminal length 0" $op
+issue "stty cols 200" $op
+stage configure
+issue "configure" $cfg
+stage candidate
+foreach command {
+    {set interfaces ethernet eth0 description 'Offline brace fixture'}
+    {set interfaces ethernet eth0 address '192.0.2.2/30'}
+    {set interfaces ethernet eth0 vif 410 address '198.51.100.2/30'}
+    {set interfaces ethernet eth0 vif 410 address '2001:db8:410::2/64'}
+    {set interfaces loopback lo address '2001:db8:100::1/128'}
+    {set protocols static route 198.18.100.0/24 blackhole}
+    {set service ntp server 203.0.113.123}
+} { issue $command $cfg }
+stage commit
+issue "commit" $cfg
+stage version
+issue "run show version" $cfg
+stage exit-config
+issue "exit" $op
+stage read-tree
+send -- "show configuration\r"
+expect {
+    -re $op { set native $expect_out(buffer) }
+    timeout { puts stderr "Timed out waiting for native configuration."; exit 124 }
+    eof { puts stderr "QEMU exited during native configuration readback."; exit 1 }
+}
+set channel [open "$work/native" {WRONLY CREAT EXCL} 0600]
+puts $channel $native
+close $channel
+stage read-commands
+send -- "show configuration commands\r"
+expect {
+    -re $op { set commands $expect_out(buffer) }
+    timeout { puts stderr "Timed out waiting for command readback."; exit 124 }
+    eof { puts stderr "QEMU exited during command readback."; exit 1 }
+}
+set channel [open "$work/commands" {WRONLY CREAT EXCL} 0600]
+puts $channel $commands
+close $channel
+stage shutdown
+send -- "sudo poweroff\r"
+expect {
+    eof { stage complete }
+    timeout { stage poweroff-timeout; exit 124 }
+}

@@ -106,6 +106,9 @@ def main():
             )
         if name == "translate":
             cmd.add_argument(
+                "--vyos-tree", action="store_true", help="Write nested VyOS configuration blocks"
+            )
+            cmd.add_argument(
                 "--rename-interface",
                 action="append",
                 default=[],
@@ -596,7 +599,14 @@ def main():
                         raise ConfigError("Use one --rename-interface SOURCE=TARGET per port")
                     ports[source] = target
                 data = from_openconfig(data, platform=args.platform, interface_map=ports or None)
-            sys.stdout.write(translate(args.platform, data))
+            if args.vyos_tree:
+                from . import vyos_tree
+
+                if args.platform != "vyos":
+                    raise ConfigError("--vyos-tree requires a VyOS target")
+                sys.stdout.write(vyos_tree.render(data))
+            else:
+                sys.stdout.write(translate(args.platform, data))
             return
         elif args.action == "merge":
             result = merge(decode_json(text), decode_json(args.running.read_text(encoding="utf-8")))

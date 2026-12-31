@@ -76,13 +76,19 @@ def _sonic_units(snapshot: Snapshot) -> tuple[_Unit, ...]:
 
 
 def _vyos_units(snapshot: Snapshot, text: str) -> tuple[_Unit, ...]:
-    lines = text.splitlines(keepends=True)
+    from .vyos_tree import is_tree
+
+    tree = is_tree(text)
     groups: list[list] = []
     previous_root = None
     previous_line = None
     for statement in snapshot.statements:
         root = statement.fields[1]
-        if not groups or root != previous_root or statement.index != previous_line + 1:
+        if (
+            not groups
+            or root != previous_root
+            or (not tree and statement.index != previous_line + 1)
+        ):
             groups.append([])
         groups[-1].append(statement)
         previous_root = root
@@ -92,7 +98,7 @@ def _vyos_units(snapshot: Snapshot, text: str) -> tuple[_Unit, ...]:
     for statements in groups:
         start = statements[0].index
         end = statements[-1].index
-        stanza = "".join(lines[start - 1 : end])
+        stanza = "".join(statement.command + "\n" for statement in statements)
         units.append(_Unit(start, end, "line", stanza))
     return tuple(units)
 

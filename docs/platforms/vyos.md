@@ -1,6 +1,6 @@
 # VyOS
 
-VyOS is a router operating system with a schema-validated hierarchical configuration tree. Native configuration is expressed as `set` commands and committed through the VyOS CLI; the generated fixtures are snippets, not complete bootable configurations. VyOS release branches can change node names, defaults and feature availability, so bind any fixture to the documentation for the target release (rolling docs are not a stable compatibility promise).
+VyOS is a router operating system with a schema-validated hierarchical configuration tree. Rosetta can read [nested configuration blocks and `set` commands](../vyos-tree.md). The examples are configuration fragments. VyOS release branches can change node names, defaults and feature availability, so bind any fixture to the documentation for the target release (rolling docs are not a stable compatibility promise).
 
 ## Lab and validation constraints
 

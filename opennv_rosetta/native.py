@@ -61,6 +61,11 @@ def inspect(platform, text):
     # CRLF delimit EOS commands and literal banner lines in this projection.
     if platform == "eos" and re.search(r"[\v\f\x1c-\x1e\x85\u2028\u2029]|\r(?!\n)", text):
         raise ConfigError("Unexpected EOS line separator")
+    if platform == "vyos":
+        from . import vyos_tree
+
+        if vyos_tree.is_tree(text):
+            return Snapshot(platform, text, tuple(vyos_tree.statements(text)))
     if platform == "sonic":
         data = decode_json(text)
         if not isinstance(data, dict):

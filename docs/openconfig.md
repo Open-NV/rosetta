@@ -30,6 +30,8 @@ Repeat `--rename-interface SOURCE=TARGET` for additional ports. Each mapping mov
 
 **SONiC and VyOS need a different port plan for this example.** Their supported Ethernet configurations use the VLAN as the subinterface number. Rosetta rejects the combination of unit 17 and VLAN 410 for these targets. It will carry unit 410 on VLAN 410.
 
+For a dual-stack link on a VyOS router, [convert nested configuration to OpenConfig and EOS](vyos-tree.md#try-a-tagged-ethernet-link).
+
 ## Supported settings
 
 | OpenConfig model | What Rosetta can translate |
