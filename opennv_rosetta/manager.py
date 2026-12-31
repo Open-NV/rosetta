@@ -2,9 +2,9 @@
 
 from dataclasses import dataclass
 
-from .audit import AuditResult, audit
+from .audit import AuditResult, _managed_urpf, audit
 from .model import ROOT, ConfigError
-from .native import decode_json
+from .native import decode_json, inspect
 from .parsers import parse
 from .render import normalized
 
@@ -24,8 +24,28 @@ class ManagerPreview:
     proposed: AuditResult
 
 
-def audit_preview(text: str) -> ManagerPreview:
-    """Read a Manager configuration-group preview response without contacting Manager."""
+@dataclass(frozen=True)
+class ManagerReadbacks:
+    """A comparison of the two saved views, without native text or device identifiers."""
+
+    accepted: bool
+    preview: ManagerPreview
+    sdwan_running: str
+    running: str
+    views_agree: bool | None
+    findings: tuple[str, ...]
+
+
+def _configuration(text):
+    result = audit(PROFILE, text)
+    if result.accepted and result.statement_count:
+        candidate = parse(PROFILE, text)
+        if candidate[ROOT]:
+            return result, normalized(candidate)
+    return result, None
+
+
+def _preview(text):
     if not isinstance(text, str):
         raise ConfigError("Expected a JSON preview response")
     data = decode_json(text)
@@ -56,24 +76,67 @@ def audit_preview(text: str) -> ManagerPreview:
         issues.append("deployment-error")
     old = data["existingConfig"]
     new = data["newConfig"]
-    existing = audit(PROFILE, old) if old.strip() else None
-    proposed = audit(PROFILE, new)
-    for label, result in (("existing", existing), ("proposed", proposed)):
-        if result is None:
-            continue
-        if not result.accepted:
-            issues.append(f"{label}-{result.input_status}")
-        elif (
-            not result.statement_count
-            or not parse(PROFILE, old if label == "existing" else new)[ROOT]
-        ):
-            issues.append(f"{label}-empty")
+    existing, baseline = _configuration(old) if old.strip() else (None, None)
+    proposed, target = _configuration(new)
+    for label, result, model in (("existing", existing, baseline), ("proposed", proposed, target)):
+        if result is not None and model is None:
+            issues.append(f"{label}-{result.input_status if not result.accepted else 'empty'}")
     comparison = "unavailable"
     if not issues:
         if existing is None:
             comparison = "no-baseline"
-        elif normalized(parse(PROFILE, old)) == normalized(parse(PROFILE, new)):
+        elif baseline == target:
             comparison = "equal"
         else:
             comparison = "different"
-    return ManagerPreview(not issues, comparison, tuple(issues), existing, proposed)
+    report = ManagerPreview(not issues, comparison, tuple(issues), existing, proposed)
+    return report, baseline, target, new
+
+
+def audit_preview(text: str) -> ManagerPreview:
+    """Read a Manager configuration-group preview response without contacting Manager."""
+    return _preview(text)[0]
+
+
+def _urpf_lines(text):
+    # Compare literal interface/command pairs only. Never reinterpret as standalone XE.
+    return {
+        (s.parents[0], s.command) for s in inspect(PROFILE, text).statements if _managed_urpf(s)
+    }
+
+
+def audit_readbacks(text: str, sdwan_running: str, running: str) -> ManagerReadbacks:
+    """Compare like-for-like saved snippets from the same managed device and change."""
+    preview, baseline, target, proposed = _preview(text)
+    findings = list(preview.findings)
+    planned = (
+        _urpf_lines(proposed)
+        if "managed-urpf-check-device-readback" in preview.proposed.issues
+        else set()
+    )
+
+    def compare(label, native):
+        result, model = _configuration(native)
+        if planned and result.input_status != "invalid" and planned - _urpf_lines(native):
+            findings.append(f"{label}-urpf-line-not-found")
+        if model is None:
+            status = result.input_status if not result.accepted else "empty"
+        elif target is None:
+            status = "unavailable"
+        elif model == target:
+            return "matches-proposal", model
+        elif model == baseline:
+            status = "matches-baseline"
+        else:
+            status = "different"
+        findings.append(f"{label}-{status}")
+        return status, model
+
+    sdwan_status, left = compare("sdwan-running", sdwan_running)
+    running_status, right = compare("running", running)
+    agree = left == right if left is not None and right is not None else None
+    if agree is False:
+        findings.append("device-views-disagree")
+    return ManagerReadbacks(
+        not findings, preview, sdwan_status, running_status, agree, tuple(findings)
+    )

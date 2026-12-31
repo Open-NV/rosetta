@@ -2,7 +2,7 @@
 
 from .addon import parse_cli_addon, render_cli_addon
 from .device_check import check_device
-from .manager import audit_preview
+from .manager import audit_preview, audit_readbacks
 from .model import PLATFORMS, ROOT, ConfigError, merge, validate
 from .native import inspect
 from .parsers import parse
@@ -17,6 +17,7 @@ __all__ = [
     "ConfigError",
     "inspect",
     "audit_preview",
+    "audit_readbacks",
     "check_device",
     "merge",
     "parse",

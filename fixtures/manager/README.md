@@ -34,6 +34,34 @@ inspection of variable expansion and ownership, independent review of
 changes, a reversible attachment in an isolated fabric, and comparison
 of the effective configuration and control/data-plane state after rollback.
 
+## Compare a preview with both device views
+
+Did the router keep the change? The [RIP preview](rip-passive.json) makes an Ethernet interface passive. These **synthetic** files demonstrate the offline comparison. Run from the repository root.
+
+```sh
+rosetta audit-preview fixtures/manager/rip-passive.json \
+  --readbacks fixtures/manager/readbacks/rip-sdwan.cfg \
+              fixtures/manager/readbacks/rip-running.cfg
+```
+
+Both views report `matches-proposal` even though the spacing differs. Try a second example in which one view has lost the passive interface.
+
+```sh
+rosetta audit-preview fixtures/manager/rip-passive.json \
+  --readbacks fixtures/manager/readbacks/rip-sdwan.cfg \
+              fixtures/manager/readbacks/rip-omitted.cfg
+```
+
+The first view matches. The second reports `different`. Rosetta flags `device-views-disagree` and exits 1. If both views still match the old configuration, both report `matches-baseline` and the check also fails. Two views can agree with each other and still miss a change.
+
+For an authorized comparison, use separate files from **the same device and change**. Supply the saved `show sdwan running-config` view first and `show running-config` second. Use configuration text without console prompts or headers. All three inputs must cover the same settings. Additional commands count as differences. Keep unrelated private material outside the repository. Never delete a failing line to get a match.
+
+- Exit 0 requires an accepted preview and two readable views matching the proposed settings. This checks file contents only. Rosetta cannot establish where or when files were collected, prove forwarding or approve a change.
+- Exit 1 means at least one check failed. `views_agree` compares the two device views independently and is `null` when either view cannot be modeled. Check `findings` for the affected side and any Manager diagnostics.
+- Exit 2 indicates a file, usage or preview format problem. The two paths must refer to distinct files.
+
+The [managed reverse path check](../../docs/managed-urpf.md#compare-saved-device-views) flags a missing command even when the proposal itself is unsupported. The [automated tests](../../tests/opennv/test_manager_readbacks.py) also cover unrecognized settings, stale files, extra commands and Manager errors.
+
 ## Ethernet WAN changes
 
 Each pair uses the same synthetic device identity. These examples exercise the saved response reader and make no claim of a submitted template or device readback.

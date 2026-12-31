@@ -38,4 +38,10 @@ The fixture is inspectable, but `parse("iosxe_sdwan", ...)` rejects it. The gene
 
 The fixture’s source is a secondary mirror of Cisco defect CSCwj48608, [BugZero’s report](https://www.findbugzero.com/operational-defect-database/vendors/cisco/defects/CSCwj48608). The mirror describes a cEdge 17.12.x and vManage 20.15.x case where a CLI add-on or CLI template push appeared successful while the command was missing from both `show sdwan run` and `show run`; it reports 17.15.2 and 17.16.1 as fixed versions. The original Cisco bug record was not accessible during this research. Treat this as a test lead, not primary qualification evidence. Its interface, VPN, and exact template context were not published.
 
+## Compare saved device views
+
+Use [the two-view comparison](../fixtures/manager/README.md#compare-a-preview-with-both-device-views) with an authorized Manager preview and saved device output. The [synthetic omission](../fixtures/manager/readbacks/urpf-omitted.cfg) keeps the interface but drops its reverse path check. Rosetta looks for the same interface header and command from the proposal in each view. It reports `sdwan-running-urpf-line-not-found` or `running-urpf-line-not-found` when that pair is absent. Moving the line to another interface or changing the mode also triggers the warning. An unreadable view cannot establish an omission.
+
+Matching text leaves the managed setting unsupported. A text comparison cannot verify the service VPN, the router's behavior or the controller's command qualification.
+
 No managed CLI example is promoted here. To qualify managed support, first verify a controlled command on the exact cEdge and Manager release pair, then compare Manager preview with both `show sdwan running-config` and `show running-config`. An accepted push without both readbacks is a failure. A future synthetic candidate should use documentation-only prefixes and an isolated service-VPN interface, with no test traffic or forwarding claim.

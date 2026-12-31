@@ -28,7 +28,7 @@ from .extranet import check_extranet
 from .fleet import check_fleet
 from .macsec_pair import SUPPORTED_PROFILES as MACSEC_PROFILES
 from .macsec_pair import check_macsec_pair
-from .manager import audit_preview
+from .manager import audit_preview, audit_readbacks
 from .native import decode_json
 from .openconfig import from_openconfig, to_openconfig
 from .operation_audit import KINDS, MAX_INPUT, PROFILES, audit_operation
@@ -93,6 +93,14 @@ def main():
         if name in {"parse", "translate", "inspect", "audit", "check-device"}:
             cmd.add_argument("platform", choices=PLATFORMS)
         cmd.add_argument("input", type=Path)
+        if name == "audit-preview":
+            cmd.add_argument(
+                "--readbacks",
+                nargs=2,
+                type=Path,
+                metavar=("SDWAN_RUNNING", "RUNNING"),
+                help="Compare saved SD-WAN and regular running configurations with the proposal",
+            )
         if name == "audit-controller":
             cmd.add_argument(
                 "--data-edge",
@@ -578,11 +586,17 @@ def main():
                 raise SystemExit(1)
             return
         if args.action in {"audit", "audit-preview"}:
-            report = (
-                audit_preview(text)
-                if args.action == "audit-preview"
-                else audit(args.platform, text)
-            )
+            if args.action == "audit":
+                report = audit(args.platform, text)
+            elif args.readbacks:
+                sdwan, running = args.readbacks
+                if sdwan.samefile(running):
+                    cli.error("Supply a separate saved file for each configuration view")
+                report = audit_readbacks(
+                    text, sdwan.read_bytes().decode(), running.read_bytes().decode()
+                )
+            else:
+                report = audit_preview(text)
             print(json.dumps(asdict(report), indent=2))
             if not report.accepted:
                 raise SystemExit(1)

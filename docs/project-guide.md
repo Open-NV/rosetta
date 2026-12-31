@@ -371,7 +371,7 @@ rosetta merge candidate.json examples/running.json
 ### What the API guarantees
 
 - [Controller policy audit](controller-policy.md) checks standalone application-aware routing, data policy and OMP control policy files in their own YANG schema. [Managed policy scenarios](../fixtures/controller/scenarios/README.md) cover application selection, preferred and backup colors, transport NAT and the inspection risk of SIG fallback.
-- [Manager previews](../fixtures/manager/) compare saved cEdge responses offline and flag unsupported features and controller errors.
+- [Manager previews](../fixtures/manager/) flag unsupported features and controller errors. [Compare a proposed change with both saved device views](../fixtures/manager/README.md#compare-a-preview-with-both-device-views) to spot a missed change.
 - [Reference checks](references.md) can flag missing local policies, ACLs, interfaces and VRFs once all configuration sources are combined.
 - [Whole-device checks](device-check.md) combine strict parsing, local references, selected release checks and optional comparison with a saved native readback. A pass is limited to offline checks.
 - [Audit](audit.md) checks a whole input and its independent sections. The report contains positions and statuses without raw configuration. Use this first to locate gaps.

@@ -139,6 +139,17 @@ def _units(platform: str, snapshot: Snapshot, text: str) -> tuple[_Unit, ...]:
     return _cli_units(snapshot, text)
 
 
+def _managed_urpf(statement) -> bool:
+    """Recognize interface-scoped text for a warning, never for translation."""
+    return (
+        len(statement.parents) == 1
+        and statement.parents[0].startswith("interface ")
+        and statement.command.startswith(
+            ("ip verify unicast source reachable-via ", "ipv6 verify unicast source reachable-via ")
+        )
+    )
+
+
 def _unsupported_issues(snapshot: Snapshot) -> tuple[str, ...]:
     """Suggest a separate checker only if it can replay the entire file."""
     from .operation_audit import audit_operation
@@ -175,23 +186,15 @@ def _unsupported_issues(snapshot: Snapshot) -> tuple[str, ...]:
             return ("nxos-checkpoint-format-unrecognized",)
 
     # These are warnings about a command family, never a successful replay.
-    if platform in {"ios", "iosxe_sdwan"}:
-        for statement in snapshot.statements:
-            if len(statement.parents) != 1 or not statement.parents[0].startswith("interface "):
-                continue
-            if (
-                platform == "ios"
-                and statement.parents[0].startswith("interface Overlay")
-                and (statement.command.startswith("otv "))
-            ):
-                return ("ios-otv-check-image-support",)
-            if platform == "iosxe_sdwan" and statement.command.startswith(
-                (
-                    "ip verify unicast source reachable-via ",
-                    "ipv6 verify unicast source reachable-via ",
-                )
-            ):
-                return ("managed-urpf-check-device-readback",)
+    if platform == "ios" and any(
+        len(s.parents) == 1
+        and s.parents[0].startswith("interface Overlay")
+        and s.command.startswith("otv ")
+        for s in snapshot.statements
+    ):
+        return ("ios-otv-check-image-support",)
+    if platform == "iosxe_sdwan" and any(_managed_urpf(s) for s in snapshot.statements):
+        return ("managed-urpf-check-device-readback",)
     return ()
 
 

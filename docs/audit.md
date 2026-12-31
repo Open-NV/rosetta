@@ -40,7 +40,7 @@ Other warnings need a closer look at the source or device.
 |---|---|
 | `nxos-checkpoint-format-unrecognized` | Compare the [checkpoint name and description](change-marker.md) with the allowed syntax for that release. |
 | `ios-otv-check-image-support` | Verify the exact platform and image. The [IOSv example](../fixtures/hardware/ios.json) tests rejection. |
-| `managed-urpf-check-device-readback` | Compare the Manager preview with both [device configuration views](managed-urpf.md). An apparently successful push can omit the setting. |
+| `managed-urpf-check-device-readback` | Compare the Manager preview with both [device configuration views](managed-urpf.md#compare-saved-device-views). An apparently successful push can omit the setting. |
 
 An empty `issues` list with `accepted: false` means Rosetta has no more specific guidance. Keep the original file intact while investigating.
 
