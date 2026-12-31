@@ -1,0 +1,272 @@
+[
+  {
+    "id": "eos-active-fast-min2",
+    "platform": "eos",
+    "native": "interface Port-Channel10\n description LAB-LAG\n port-channel min-links 2\n!\ninterface Ethernet1\n channel-group 10 mode active\n lacp timer fast\n!\ninterface Ethernet2\n channel-group 10 mode active\n lacp timer fast\n!\n",
+    "aggregate": "Port-Channel10",
+    "members": [
+      "Ethernet1",
+      "Ethernet2"
+    ]
+  },
+  {
+    "id": "eos-passive",
+    "platform": "eos",
+    "native": "interface Port-Channel10\n description LAB-LAG\n!\ninterface Ethernet1\n channel-group 10 mode passive\n!\ninterface Ethernet2\n channel-group 10 mode passive\n!\n",
+    "aggregate": "Port-Channel10",
+    "members": [
+      "Ethernet1",
+      "Ethernet2"
+    ]
+  },
+  {
+    "id": "eos-static",
+    "platform": "eos",
+    "native": "interface Port-Channel10\n description LAB-LAG\n!\ninterface Ethernet1\n channel-group 10 mode on\n!\ninterface Ethernet2\n channel-group 10 mode on\n!\n",
+    "aggregate": "Port-Channel10",
+    "members": [
+      "Ethernet1",
+      "Ethernet2"
+    ]
+  },
+  {
+    "id": "eos-trunk-lacp",
+    "platform": "eos",
+    "native": "interface Port-Channel10\n description LAB-LAG\n switchport\n switchport mode trunk\n switchport trunk allowed vlan 120,130\n port-channel min-links 2\n!\ninterface Ethernet1\n channel-group 10 mode active\n lacp timer fast\n!\ninterface Ethernet2\n channel-group 10 mode active\n lacp timer fast\n!\n",
+    "aggregate": "Port-Channel10",
+    "members": [
+      "Ethernet1",
+      "Ethernet2"
+    ]
+  },
+  {
+    "id": "eos-trunk-static",
+    "platform": "eos",
+    "native": "interface Port-Channel10\n description LAB-LAG\n switchport\n switchport mode trunk\n switchport trunk allowed vlan 120,130\n!\ninterface Ethernet1\n channel-group 10 mode on\n!\ninterface Ethernet2\n channel-group 10 mode on\n!\n",
+    "aggregate": "Port-Channel10",
+    "members": [
+      "Ethernet1",
+      "Ethernet2"
+    ]
+  },
+  {
+    "id": "ios-active-fast-min2",
+    "platform": "ios",
+    "native": "interface Port-channel10\n description LAB-LAG\n port-channel min-links 2\n!\ninterface GigabitEthernet1/0/1\n channel-group 10 mode active\n lacp rate fast\n!\ninterface GigabitEthernet1/0/2\n channel-group 10 mode active\n lacp rate fast\n!\n",
+    "aggregate": "Port-channel10",
+    "members": [
+      "GigabitEthernet1/0/1",
+      "GigabitEthernet1/0/2"
+    ]
+  },
+  {
+    "id": "ios-passive",
+    "platform": "ios",
+    "native": "interface Port-channel10\n description LAB-LAG\n!\ninterface GigabitEthernet1/0/1\n channel-group 10 mode passive\n!\ninterface GigabitEthernet1/0/2\n channel-group 10 mode passive\n!\n",
+    "aggregate": "Port-channel10",
+    "members": [
+      "GigabitEthernet1/0/1",
+      "GigabitEthernet1/0/2"
+    ]
+  },
+  {
+    "id": "ios-static",
+    "platform": "ios",
+    "native": "interface Port-channel10\n description LAB-LAG\n!\ninterface GigabitEthernet1/0/1\n channel-group 10 mode on\n!\ninterface GigabitEthernet1/0/2\n channel-group 10 mode on\n!\n",
+    "aggregate": "Port-channel10",
+    "members": [
+      "GigabitEthernet1/0/1",
+      "GigabitEthernet1/0/2"
+    ]
+  },
+  {
+    "id": "iosxe-active-fast-min2",
+    "platform": "iosxe",
+    "native": "interface Port-channel10\n description LAB-LAG\n port-channel min-links 2\n!\ninterface GigabitEthernet1/0/1\n channel-group 10 mode active\n lacp rate fast\n!\ninterface GigabitEthernet1/0/2\n channel-group 10 mode active\n lacp rate fast\n!\n",
+    "aggregate": "Port-channel10",
+    "members": [
+      "GigabitEthernet1/0/1",
+      "GigabitEthernet1/0/2"
+    ]
+  },
+  {
+    "id": "iosxe-passive",
+    "platform": "iosxe",
+    "native": "interface Port-channel10\n description LAB-LAG\n!\ninterface GigabitEthernet1/0/1\n channel-group 10 mode passive\n!\ninterface GigabitEthernet1/0/2\n channel-group 10 mode passive\n!\n",
+    "aggregate": "Port-channel10",
+    "members": [
+      "GigabitEthernet1/0/1",
+      "GigabitEthernet1/0/2"
+    ]
+  },
+  {
+    "id": "iosxe-sdwan-active",
+    "platform": "iosxe_sdwan",
+    "native": "interface Port-channel10\n description LAB-LAG\n!\ninterface GigabitEthernet0/1/2\n channel-group 10 mode active\n!\ninterface GigabitEthernet0/1/3\n channel-group 10 mode active\n!\n",
+    "aggregate": "Port-channel10",
+    "members": [
+      "GigabitEthernet0/1/2",
+      "GigabitEthernet0/1/3"
+    ]
+  },
+  {
+    "id": "iosxe-sdwan-passive",
+    "platform": "iosxe_sdwan",
+    "native": "interface Port-channel10\n description LAB-LAG\n!\ninterface GigabitEthernet0/1/2\n channel-group 10 mode passive\n!\ninterface GigabitEthernet0/1/3\n channel-group 10 mode passive\n!\n",
+    "aggregate": "Port-channel10",
+    "members": [
+      "GigabitEthernet0/1/2",
+      "GigabitEthernet0/1/3"
+    ]
+  },
+  {
+    "id": "iosxe-static",
+    "platform": "iosxe",
+    "native": "interface Port-channel10\n description LAB-LAG\n!\ninterface GigabitEthernet1/0/1\n channel-group 10 mode on\n!\ninterface GigabitEthernet1/0/2\n channel-group 10 mode on\n!\n",
+    "aggregate": "Port-channel10",
+    "members": [
+      "GigabitEthernet1/0/1",
+      "GigabitEthernet1/0/2"
+    ]
+  },
+  {
+    "id": "iosxr-active-short-min2",
+    "platform": "iosxr",
+    "native": "interface Bundle-Ether10\n description LAB-LAG\n bundle minimum-active links 2\n!\ninterface TenGigE0/0/0/0\n bundle id 10 mode active\n lacp period short\n!\ninterface TenGigE0/0/0/1\n bundle id 10 mode active\n lacp period short\n!\n",
+    "aggregate": "Bundle-Ether10",
+    "members": [
+      "TenGigE0/0/0/0",
+      "TenGigE0/0/0/1"
+    ]
+  },
+  {
+    "id": "iosxr-passive",
+    "platform": "iosxr",
+    "native": "interface Bundle-Ether10\n description LAB-LAG\n!\ninterface TenGigE0/0/0/0\n bundle id 10 mode passive\n!\ninterface TenGigE0/0/0/1\n bundle id 10 mode passive\n!\n",
+    "aggregate": "Bundle-Ether10",
+    "members": [
+      "TenGigE0/0/0/0",
+      "TenGigE0/0/0/1"
+    ]
+  },
+  {
+    "id": "iosxr-static",
+    "platform": "iosxr",
+    "native": "interface Bundle-Ether10\n description LAB-LAG\n!\ninterface TenGigE0/0/0/0\n bundle id 10 mode on\n!\ninterface TenGigE0/0/0/1\n bundle id 10 mode on\n!\n",
+    "aggregate": "Bundle-Ether10",
+    "members": [
+      "TenGigE0/0/0/0",
+      "TenGigE0/0/0/1"
+    ]
+  },
+  {
+    "id": "nxos-active-fast-min2",
+    "platform": "nxos",
+    "native": "feature lacp\ninterface port-channel10\n description LAB-LAG\n lacp min-links 2\n!\ninterface Ethernet1/1\n channel-group 10 mode active\n lacp rate fast\n!\ninterface Ethernet1/2\n channel-group 10 mode active\n lacp rate fast\n!\n",
+    "aggregate": "port-channel10",
+    "members": [
+      "Ethernet1/1",
+      "Ethernet1/2"
+    ]
+  },
+  {
+    "id": "nxos-passive",
+    "platform": "nxos",
+    "native": "feature lacp\ninterface port-channel10\n description LAB-LAG\n!\ninterface Ethernet1/1\n channel-group 10 mode passive\n!\ninterface Ethernet1/2\n channel-group 10 mode passive\n!\n",
+    "aggregate": "port-channel10",
+    "members": [
+      "Ethernet1/1",
+      "Ethernet1/2"
+    ]
+  },
+  {
+    "id": "nxos-static",
+    "platform": "nxos",
+    "native": "interface port-channel10\n description LAB-LAG\n!\ninterface Ethernet1/1\n channel-group 10 mode on\n!\ninterface Ethernet1/2\n channel-group 10 mode on\n!\n",
+    "aggregate": "port-channel10",
+    "members": [
+      "Ethernet1/1",
+      "Ethernet1/2"
+    ]
+  },
+  {
+    "id": "sonic-lag-mode-fast",
+    "platform": "sonic",
+    "native": "{\n  \"PORTCHANNEL\": {\n    \"PortChannel10\": {\n      \"description\": \"LAB-LAG\",\n      \"lag_type\": \"LACP\",\n      \"fast_rate\": \"true\",\n      \"min_links\": \"2\"\n    }\n  },\n  \"PORTCHANNEL_MEMBER\": {\n    \"PortChannel10|Ethernet0\": {},\n    \"PortChannel10|Ethernet4\": {}\n  }\n}\n",
+    "aggregate": "PortChannel10",
+    "members": [
+      "Ethernet0",
+      "Ethernet4"
+    ]
+  },
+  {
+    "id": "sonic-lag-mode-lacp",
+    "platform": "sonic",
+    "native": "{\n  \"PORTCHANNEL\": {\n    \"PortChannel10\": {\n      \"description\": \"LAB-LAG\",\n      \"lag_type\": \"LACP\"\n    }\n  },\n  \"PORTCHANNEL_MEMBER\": {\n    \"PortChannel10|Ethernet0\": {},\n    \"PortChannel10|Ethernet4\": {}\n  }\n}\n",
+    "aggregate": "PortChannel10",
+    "members": [
+      "Ethernet0",
+      "Ethernet4"
+    ]
+  },
+  {
+    "id": "sonic-lag-mode-slow",
+    "platform": "sonic",
+    "native": "{\n  \"PORTCHANNEL\": {\n    \"PortChannel10\": {\n      \"description\": \"LAB-LAG\",\n      \"lag_type\": \"LACP\",\n      \"fast_rate\": \"false\",\n      \"min_links\": \"1\"\n    }\n  },\n  \"PORTCHANNEL_MEMBER\": {\n    \"PortChannel10|Ethernet0\": {},\n    \"PortChannel10|Ethernet4\": {}\n  }\n}\n",
+    "aggregate": "PortChannel10",
+    "members": [
+      "Ethernet0",
+      "Ethernet4"
+    ]
+  },
+  {
+    "id": "sonic-lag-mode-static",
+    "platform": "sonic",
+    "native": "{\n  \"PORTCHANNEL\": {\n    \"PortChannel10\": {\n      \"description\": \"LAB-LAG\",\n      \"lag_type\": \"STATIC\"\n    }\n  },\n  \"PORTCHANNEL_MEMBER\": {\n    \"PortChannel10|Ethernet0\": {},\n    \"PortChannel10|Ethernet4\": {}\n  }\n}\n",
+    "aggregate": "PortChannel10",
+    "members": [
+      "Ethernet0",
+      "Ethernet4"
+    ]
+  },
+  {
+    "id": "sonic-portchannel-default-min",
+    "platform": "sonic",
+    "native": "{\n  \"PORTCHANNEL\": {\n    \"PortChannel10\": {\n      \"admin_status\": \"up\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"admin_status\": \"up\"\n    },\n    \"Ethernet4\": {\n      \"admin_status\": \"up\"\n    }\n  },\n  \"PORTCHANNEL_MEMBER\": {\n    \"PortChannel10|Ethernet0\": {},\n    \"PortChannel10|Ethernet4\": {}\n  }\n}\n",
+    "aggregate": "PortChannel10",
+    "members": [
+      "Ethernet0",
+      "Ethernet4"
+    ]
+  },
+  {
+    "id": "sonic-portchannel-min2",
+    "platform": "sonic",
+    "native": "{\n  \"PORTCHANNEL\": {\n    \"PortChannel10\": {\n      \"admin_status\": \"up\",\n      \"min_links\": \"2\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"admin_status\": \"up\"\n    },\n    \"Ethernet4\": {\n      \"admin_status\": \"up\"\n    }\n  },\n  \"PORTCHANNEL_MEMBER\": {\n    \"PortChannel10|Ethernet0\": {},\n    \"PortChannel10|Ethernet4\": {}\n  }\n}\n",
+    "aggregate": "PortChannel10",
+    "members": [
+      "Ethernet0",
+      "Ethernet4"
+    ]
+  },
+  {
+    "id": "vyos-8023ad",
+    "platform": "vyos",
+    "native": "set interfaces bonding bond0 description \"LAB-LAG\"\nset interfaces bonding bond0 mode 802.3ad\nset interfaces bonding bond0 member interface eth2\nset interfaces bonding bond0 member interface eth3\n",
+    "aggregate": "bond0",
+    "members": [
+      "eth2",
+      "eth3"
+    ]
+  },
+  {
+    "id": "vyos-8023ad-fast-min2",
+    "platform": "vyos",
+    "native": "set interfaces bonding bond0 description \"LAB-LAG\"\nset interfaces bonding bond0 mode 802.3ad\nset interfaces bonding bond0 member interface eth2\nset interfaces bonding bond0 member interface eth3\nset interfaces bonding bond0 lacp-rate fast\nset interfaces bonding bond0 min-links 2\n",
+    "aggregate": "bond0",
+    "members": [
+      "eth2",
+      "eth3"
+    ]
+  }
+]

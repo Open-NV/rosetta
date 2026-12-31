@@ -99,6 +99,37 @@ def link_mtu(table, value):
     return int(value)
 
 
+def validate_portchannel_settings(settings):
+    """Validate the explicit SONiC LAG fields shared by parsing and writing."""
+    allowed = {"profile", "mode", "lacp-key", "mtu", "lag-type", "fast-rate"}
+    if (
+        not isinstance(settings, dict)
+        or settings.get("profile") != "sonic"
+        or set(settings) - allowed
+        or len(settings) < 2
+    ):
+        raise ConfigError("Invalid SONiC PortChannel settings")
+    if "mode" in settings and (
+        not isinstance(settings["mode"], str)
+        or settings["mode"] not in {"routed", "access", "trunk"}
+    ):
+        raise ConfigError("Invalid SONiC PortChannel mode")
+    if "lag-type" in settings and (
+        not isinstance(settings["lag-type"], str) or settings["lag-type"] not in {"LACP", "STATIC"}
+    ):
+        raise ConfigError("Invalid SONiC PortChannel LAG type")
+    if "mtu" in settings and (type(settings["mtu"]) is not int or not 1 <= settings["mtu"] <= 9216):
+        raise ConfigError("Invalid SONiC PortChannel MTU")
+    if "fast-rate" in settings and type(settings["fast-rate"]) is not bool:
+        raise ConfigError("Invalid SONiC PortChannel fast rate")
+    if "lacp-key" in settings:
+        value = settings["lacp-key"]
+        if value != "auto" and (type(value) is not int or not 1 <= value <= 65535):
+            raise ConfigError("Invalid SONiC PortChannel LACP key")
+    if settings.get("lag-type") == "STATIC" and {"fast-rate", "lacp-key"} & settings.keys():
+        raise ConfigError("Static SONiC PortChannels cannot configure LACP fields")
+
+
 def first_hop_reviews(table):
     """Flag the limits of static guard rules on a SONiC IPv6 ingress table."""
     if table["family"] != "ipv6" or table["stage"] != "INGRESS":
@@ -193,10 +224,18 @@ def port_config(table, key, fields):
             )
             target["mtu"] = link_mtu(table, value)
             continue
-        if table == "PORTCHANNEL" and field in {"mode", "lacp_key"}:
+        if table == "PORTCHANNEL" and field in {"mode", "lacp_key", "lag_type", "fast_rate"}:
             if field == "mode" and value not in {"routed", "access", "trunk"}:
                 raise ConfigError("Invalid SONiC PortChannel mode")
-            if field == "lacp_key":
+            if field == "lag_type":
+                if value not in {"LACP", "STATIC"}:
+                    raise ConfigError("Invalid SONiC PortChannel LAG type")
+                setting = value
+            elif field == "fast_rate":
+                if value not in {"true", "false"}:
+                    raise ConfigError("Invalid SONiC PortChannel fast rate")
+                setting = value == "true"
+            elif field == "lacp_key":
                 if value == "auto":
                     setting = "auto"
                 elif re.fullmatch(r"[1-9][0-9]{0,4}", value) and int(value) <= 65535:
@@ -206,7 +245,11 @@ def port_config(table, key, fields):
             else:
                 setting = value
             cfg.setdefault("sonic-portchannel", {"profile": "sonic"})[
-                "lacp-key" if field == "lacp_key" else "mode"
+                {
+                    "lacp_key": "lacp-key",
+                    "lag_type": "lag-type",
+                    "fast_rate": "fast-rate",
+                }.get(field, field)
             ] = setting
             continue
         if field not in aliases:
@@ -224,6 +267,8 @@ def port_config(table, key, fields):
         elif field == "admin_status":
             value = enabled(value)
         cfg[aliases[field]] = value
+    if "sonic-portchannel" in cfg:
+        validate_portchannel_settings(cfg["sonic-portchannel"])
     return cfg
 
 
@@ -318,21 +363,20 @@ def write_interface(result, row):
         fields[db] = str(value)
     portchannel = cfg.get("sonic-portchannel")
     if portchannel is not None:
-        if not is_lag or not isinstance(portchannel, dict) or portchannel.get("profile") != "sonic":
+        if not is_lag:
             raise ConfigError("SONiC PortChannel settings require a PortChannel interface")
-        if set(portchannel) - {"profile", "mode", "lacp-key", "mtu"} or len(portchannel) < 2:
-            raise ConfigError("Invalid SONiC PortChannel settings")
+        validate_portchannel_settings(portchannel)
         if "mtu" in portchannel:
             fields["mtu"] = str(portchannel["mtu"])
         if "mode" in portchannel:
-            if portchannel["mode"] not in {"routed", "access", "trunk"}:
-                raise ConfigError("Invalid SONiC PortChannel mode")
             fields["mode"] = portchannel["mode"]
         if "lacp-key" in portchannel:
             value = portchannel["lacp-key"]
-            if value != "auto" and (type(value) is not int or not 1 <= value <= 65535):
-                raise ConfigError("Invalid SONiC PortChannel LACP key")
             fields["lacp_key"] = str(value)
+        if "lag-type" in portchannel:
+            fields["lag_type"] = portchannel["lag-type"]
+        if "fast-rate" in portchannel:
+            fields["fast_rate"] = "true" if portchannel["fast-rate"] else "false"
     if fields and table not in {"INTERFACE", "PORTCHANNEL_INTERFACE", "VLAN_SUB_INTERFACE"}:
         raise ConfigError("SONiC port attributes need a physical or aggregate port")
     if table in {"INTERFACE", "PORTCHANNEL_INTERFACE"} and (fields or len(cfg) == 1):

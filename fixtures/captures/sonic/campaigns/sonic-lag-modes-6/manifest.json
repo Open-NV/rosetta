@@ -1,0 +1,42 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-lag-modes-6",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 6,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "sonic-lag-mode-lacp",
+      "status": "passed",
+      "input_sha256": "2697f8b2a33b400799c426119af93a0b00ba2656133ffdc39fb114766bfa0502"
+    },
+    {
+      "case_id": "sonic-lag-mode-fast",
+      "status": "passed",
+      "input_sha256": "b68ee3fce09130d431550f5735a3809e8c72f87e622f3edb2b435112a894d85b"
+    },
+    {
+      "case_id": "sonic-lag-mode-slow",
+      "status": "passed",
+      "input_sha256": "867557cd3d0da6648ad8c17a5c7186787039caf54b979c6ee53c86775bdb79e7"
+    },
+    {
+      "case_id": "sonic-lag-mode-static",
+      "status": "passed",
+      "input_sha256": "58dded74f614ccf85b8207f8fed59d1b1ac57924418f7da57bfd0a0a3325e6db"
+    },
+    {
+      "case_id": "sonic-lag-mode-implicit-fast",
+      "status": "passed",
+      "input_sha256": "00124751363d66290a8a4969bbcda943140c2fca06d7a43cc6af94d6136dca61"
+    },
+    {
+      "case_id": "sonic-lag-mode-implicit-slow",
+      "status": "passed",
+      "input_sha256": "deeff584d280c0ac6c603696b6c19b3302f6696d4d7b6de7352f971e8cbd167a"
+    }
+  ]
+}

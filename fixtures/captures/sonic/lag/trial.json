@@ -1,0 +1,169 @@
+{
+  "archive_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "build": "master.1318746-cbd805516",
+  "complete": true,
+  "finished": "2026-12-31T22:05:29.934562+00:00",
+  "forwarding_tested": false,
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "inputs_sha256": {
+    "lab/sonic/acl_redirect/boot.sh": "36dab10873e865b1a04bb8bb3306697d55ab16ddf08ce5578d4319fd865ac664",
+    "lab/sonic/acl_redirect/run.py": "fbafa49ae76bd3ef19346016457fad7952884199b4509a2242ef11da6f5db524",
+    "lab/sonic/frr_lab.py": "13de5691e0f0b93145616fa835543013e7029da473f25dd132a6c0cda40b3114",
+    "lab/sonic/lag/guest.py": "b51c193d7e55cd37cf9f5fa105f0901451966262ccf750b0cdc541fc395e31af",
+    "lab/sonic/lag/ports.json": "7faa47eb81272970a0fe365e64131511a8e8d54aa9645cef389338069fcdfe14",
+    "lab/sonic/lag/run.py": "7e37867702e9424299da2db97f24ff68c3aaddbdd1261fda3d1e475f72604139",
+    "lab/sonic/rip/probe.py": "deb5546c0b7d49c887c7a39d629cc5993a0d2ec4ad66fd30205750744156daa3"
+  },
+  "network": "none",
+  "observation": {
+    "before": {
+      "application": [],
+      "carrier": 0,
+      "config": {
+        "PortChannel10": false,
+        "PortChannel20": false,
+        "PortChannel30": false,
+        "PortChannel40": false,
+        "PortChannel50": false,
+        "PortChannel60": false
+      },
+      "linux": [],
+      "members": 0,
+      "runner": {
+        "PortChannel10": null,
+        "PortChannel20": null,
+        "PortChannel30": null,
+        "PortChannel40": null,
+        "PortChannel50": null,
+        "PortChannel60": null
+      },
+      "running": [
+        "orchagent",
+        "portsyncd",
+        "syncd"
+      ],
+      "state": []
+    },
+    "first": {
+      "application": [],
+      "carrier": 12,
+      "config": {
+        "PortChannel10": true,
+        "PortChannel20": true,
+        "PortChannel30": true,
+        "PortChannel40": true,
+        "PortChannel50": true,
+        "PortChannel60": true
+      },
+      "linux": [],
+      "members": 12,
+      "runner": {
+        "PortChannel10": null,
+        "PortChannel20": null,
+        "PortChannel30": null,
+        "PortChannel40": null,
+        "PortChannel50": null,
+        "PortChannel60": null
+      },
+      "running": [
+        "orchagent",
+        "portsyncd",
+        "syncd",
+        "teammgrd"
+      ],
+      "state": []
+    },
+    "initial_frames": {
+      "Ethernet0": {},
+      "Ethernet12": {},
+      "Ethernet16": {},
+      "Ethernet20": {},
+      "Ethernet24": {},
+      "Ethernet28": {},
+      "Ethernet32": {},
+      "Ethernet36": {},
+      "Ethernet4": {},
+      "Ethernet40": {},
+      "Ethernet44": {},
+      "Ethernet8": {}
+    },
+    "later": {
+      "application": [],
+      "carrier": 12,
+      "config": {
+        "PortChannel10": true,
+        "PortChannel20": true,
+        "PortChannel30": true,
+        "PortChannel40": true,
+        "PortChannel50": true,
+        "PortChannel60": true
+      },
+      "linux": [],
+      "members": 12,
+      "runner": {
+        "PortChannel10": null,
+        "PortChannel20": null,
+        "PortChannel30": null,
+        "PortChannel40": null,
+        "PortChannel50": null,
+        "PortChannel60": null
+      },
+      "running": [
+        "orchagent",
+        "portsyncd",
+        "syncd",
+        "teammgrd",
+        "teamsyncd"
+      ],
+      "state": []
+    },
+    "later_frames": {
+      "Ethernet0": {},
+      "Ethernet12": {},
+      "Ethernet16": {},
+      "Ethernet20": {},
+      "Ethernet24": {},
+      "Ethernet28": {},
+      "Ethernet32": {},
+      "Ethernet36": {},
+      "Ethernet4": {},
+      "Ethernet40": {},
+      "Ethernet44": {},
+      "Ethernet8": {}
+    },
+    "removed_groups": {
+      "application": [],
+      "carrier": 12,
+      "config": {
+        "PortChannel10": false,
+        "PortChannel20": false,
+        "PortChannel30": false,
+        "PortChannel40": false,
+        "PortChannel50": false,
+        "PortChannel60": false
+      },
+      "linux": [],
+      "members": 0,
+      "runner": {
+        "PortChannel10": null,
+        "PortChannel20": null,
+        "PortChannel30": null,
+        "PortChannel40": null,
+        "PortChannel50": null,
+        "PortChannel60": null
+      },
+      "running": [
+        "orchagent",
+        "portsyncd",
+        "syncd",
+        "teammgrd",
+        "teamsyncd"
+      ],
+      "state": []
+    }
+  },
+  "peer_lacp_responses": false,
+  "removed": true,
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "started": "2026-12-31T22:03:38.549157+00:00"
+}

@@ -1,0 +1,47 @@
+{
+  "team_module_listed": false,
+  "errors": {
+    "PortChannel10": {
+      "teamd_init() failed": 5,
+      "Operation not supported": 5,
+      "Failed to create team device": 5,
+      "Failed to create team interface": 0,
+      "Failed to create team device with name": 0
+    },
+    "PortChannel20": {
+      "teamd_init() failed": 5,
+      "Operation not supported": 5,
+      "Failed to create team device": 5,
+      "Failed to create team interface": 0,
+      "Failed to create team device with name": 0
+    },
+    "PortChannel30": {
+      "teamd_init() failed": 5,
+      "Operation not supported": 5,
+      "Failed to create team device": 5,
+      "Failed to create team interface": 0,
+      "Failed to create team device with name": 0
+    },
+    "PortChannel40": {
+      "teamd_init() failed": 5,
+      "Operation not supported": 5,
+      "Failed to create team device": 5,
+      "Failed to create team interface": 0,
+      "Failed to create team device with name": 0
+    },
+    "PortChannel50": {
+      "teamd_init() failed": 5,
+      "Operation not supported": 5,
+      "Failed to create team device": 5,
+      "Failed to create team interface": 0,
+      "Failed to create team device with name": 0
+    },
+    "PortChannel60": {
+      "teamd_init() failed": 5,
+      "Operation not supported": 5,
+      "Failed to create team device": 5,
+      "Failed to create team interface": 0,
+      "Failed to create team device with name": 0
+    }
+  }
+}

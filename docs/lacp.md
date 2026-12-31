@@ -2,6 +2,8 @@
 
 LACP (IEEE 802.1AX, formerly 802.3ad) negotiates compatible Ethernet members into one logical link. `active` sends negotiation PDUs. `passive` responds to them. Negotiation requires at least one active endpoint. A member configured `on` uses static aggregation without LACP exchange. Match member speed, duplex where configurable, MTU, Layer 2 or Layer 3 mode, and service settings across members and the peer. Platform hardware and software determine the compatible member set and capacity.
 
+[Convert an IOS XE bundle to IOS XR](openconfig.md#move-an-ethernet-bundle-from-ios-xe-to-ios-xr) or [review the six SONiC startup failures](../lab/sonic/lag/README.md). Both comparisons use two Ethernet ports per bundle.
+
 ## Platform syntax and release scope
 
 The command spellings below are examples from the cited product documentation. Syntax varies across releases and hardware in each product family. Check the exact device, image, interface type and feature qualification before use.

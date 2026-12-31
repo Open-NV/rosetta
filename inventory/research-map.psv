@@ -4239,3 +4239,9 @@ sonic-oc-vlan-managed-native|Trunk VLANs
 sonic-oc-vlan-eos-bundle|Trunk VLANs
 sonic-oc-vlan-xe-mixed|Access VLAN
 sonic-oc-vlan-nxos-pair|Access VLAN
+sonic-lag-mode-lacp|LACP
+sonic-lag-mode-fast|LACP
+sonic-lag-mode-slow|LACP
+sonic-lag-mode-static|Port aggregation
+sonic-lag-mode-implicit-fast|LACP
+sonic-lag-mode-implicit-slow|LACP

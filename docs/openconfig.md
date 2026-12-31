@@ -122,13 +122,62 @@ Arista cEOS saved the access VLAN but omitted the mode on four ports in our [six
 
 ### Which switch settings transfer
 
-- IOS, standalone IOS XE, managed IOS XE, NX-OS, EOS and SONiC support this conversion for physical Ethernet ports and existing port channels. A port channel uses the aggregation container. Configure its members and negotiation separately. Use the correct target port names and verify switch module support.
+- IOS, standalone IOS XE, managed IOS XE, NX-OS, EOS and SONiC support this conversion for physical Ethernet ports and existing port channels. A port channel uses the aggregation container. To move the member ports too, [include the bundle settings](#move-an-ethernet-bundle-from-ios-xe-to-ios-xr). Use the correct target port names and verify switch module support.
 - Each access port needs a VLAN ID. A trunk can carry a list of IDs and inclusive ranges. For example, `210-212,314-316` becomes `["210..212", "314..316"]`. Rosetta combines adjacent ranges and rejects overlaps. An omitted OpenConfig trunk list allows all VLANs. Rosetta rejects a native CLI list of `none` to avoid opening the trunk.
 - SONiC needs each referenced VLAN declared and a finite, nonempty list on trunks. A single untagged membership becomes an access port. A mix of tagged and untagged memberships becomes a trunk with a native VLAN. Rosetta rejects priority-tagged memberships, native-only trunks, omitted or all-VLAN lists, a native VLAN outside the list and ambiguous VLAN 1 tagging. Explicit VLAN administrative state can be restored on SONiC.
 - A switchport mode implies Layer 2. Rosetta writes an explicit `switchport` on CLI targets. Managed IOS XE restores the profile binding when you select `iosxe_sdwan`. Check the generated commands in Manager before use. The translation does not enroll a router, apply a template or confirm the device accepted it.
 - Routed subinterfaces and switched VLANs cannot share a parent in this mapping. IOS XR bridge domains and VyOS bridges need their own models. Rosetta stops when settings would be lost.
 
 [Eight conversion tests](../tests/opennv/test_openconfig_switching.py) reproduce the [saved inputs](../fixtures/openconfig-vlan-sources.json) and compare them with [virtual SONiC results](../lab/sonic/README.md#openconfig-vlan-translations). One input comes from cEOS. The other seven are synthetic. Only the target database was exercised in this run.
+
+## Move an Ethernet bundle from IOS XE to IOS XR
+
+The [IOS XE example](../examples/iosxe-lacp.cfg) puts two Ethernet ports in Port-channel10. Both initiate LACP and request fast timing. The bundle needs two active links. Move it to Bundle-Ether20 on IOS XR and change both member names.
+
+```sh
+.venv/bin/rosetta parse iosxe examples/iosxe-lacp.cfg --openconfig > bundle.json
+cat bundle.json
+.venv/bin/rosetta validate bundle.json --openconfig --target iosxr \
+  --rename-interface Port-channel10=Bundle-Ether20 \
+  --rename-interface GigabitEthernet1/0/1=TenGigE0/0/0/1 \
+  --rename-interface GigabitEthernet1/0/2=TenGigE0/0/0/2
+.venv/bin/rosetta translate iosxr bundle.json --openconfig \
+  --rename-interface Port-channel10=Bundle-Ether20 \
+  --rename-interface GigabitEthernet1/0/1=TenGigE0/0/0/1 \
+  --rename-interface GigabitEthernet1/0/2=TenGigE0/0/0/2
+```
+
+The [OpenConfig JSON](../examples/iosxe-lacp.json) names the bundle once in the LACP settings. Each physical port points to it through `openconfig-if-aggregate:aggregate-id`. The validation command checks the target and prints the unchanged JSON on success. Translation writes [these IOS XR commands](../examples/iosxr-lacp.cfg).
+
+```text
+interface Bundle-Ether20
+ description LAB-LAG
+ bundle minimum-active links 2
+!
+interface TenGigE0/0/0/1
+ lacp period short
+ bundle id 20 mode active
+!
+interface TenGigE0/0/0/2
+ lacp period short
+ bundle id 20 mode active
+!
+```
+
+Include the parent and all members. Use the same LACP mode and interval on each member. The bundled schema stores those choices on the group. Rosetta stops if member settings disagree, a reference is missing, two names collide or the minimum exceeds the number of supplied members. The target must also accept that minimum. A trunk can keep its VLAN settings on the aggregate. For an addressed bundle in the IOS, standalone IOS XE, NX-OS and EOS switch profiles, include `no switchport` on the parent and every member. Rosetta writes that command on each of those ports when converting a routed bundle to a switch profile. Check the exact port capabilities first.
+
+| Target | What transfers in this mapping |
+| --- | --- |
+| IOS, standalone IOS XE, EOS | Active, passive and static groups. Active and passive groups can specify fast or normal timing and minimum links within each platform’s limits. |
+| NX-OS | Active, passive or static. For LACP, include `feature lacp` on input. Translation to NX-OS adds that global command. An explicit timer must be fast. |
+| IOS XR | Active, passive or static with a Bundle-Ether parent. Fast becomes `lacp period short`. |
+| Managed IOS XE | Active or passive members in groups 1 through 128. Omit explicit timers and minimums. Review the preview in Manager. |
+| VyOS | Active 802.3ad bonds. A member can appear only in the bond’s member list. Passive and static modes have no matching setting here. |
+| SONiC | Explicit LACP with active initiation, or membership alone when the input leaves the type unspecified. Passive and static targets stop. [See the switch test](../lab/sonic/lag/README.md). |
+
+The active mode mapping uses the [Linux bonding default](https://docs.kernel.org/networking/bonding.html) for [VyOS 802.3ad](https://docs.vyos.io/en/rolling/configuration/interfaces/bonding.html) and the [pinned SONiC team manager](https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/cfgmgr/teammgr.cpp#L805-L825) for explicit `lag_type=LACP`. Confirm those assumptions on your release. An omitted SONiC type never selects a protocol for another platform.
+
+Use the native model for member priority, fallback, hash policy, LACP keys and other vendor-specific options. The [27 source configurations](../fixtures/openconfig-lag-sources.json) and [translation tests](../tests/opennv/test_openconfig_lag.py) cover these boundaries. Verify the [peer state and traffic after link loss](lacp.md#negotiation-and-forwarding-validation) in a lab before deployment.
 
 ## Supported settings
 
@@ -138,6 +187,7 @@ Arista cEOS saved the access VLAN but omitted the mode on four ports in our [six
 | [Interfaces](../ntc_rosetta/yang/openconfig/release/models/interfaces/openconfig-interfaces.yang) | Recognized Ethernet and loopback names, type, description and explicit administrative state. A tagged unit can have its own description and state. |
 | [Interface IP](../ntc_rosetta/yang/openconfig/release/models/interfaces/openconfig-if-ip.yang) | IPv4 and IPv6 addresses and prefix lengths, primary and secondary IPv4 roles, and [DHCP clients](#move-a-dhcp-client-from-vyos-to-eos). Physical ports use unit 0. |
 | [VLAN](../ntc_rosetta/yang/openconfig/release/models/vlan/openconfig-vlan.yang) | VLAN declarations and names, access ports, trunk lists and native VLANs on switched ports. One exact 802.1Q tag on routed Ethernet. Standalone IOS XE and IOS XR also support an exact pair of 802.1Q tags in outer and inner order. |
+| [Link aggregation](../ntc_rosetta/yang/openconfig/release/models/interfaces/openconfig-if-aggregate.yang) and [LACP](../ntc_rosetta/yang/openconfig/release/models/lacp/openconfig-lacp.yang) | Member references, static or dynamic operation, minimum links, active or passive mode and shared timer settings |
 | [Network instance](../ntc_rosetta/yang/openconfig/release/models/network-instance/openconfig-network-instance.yang) | Named Layer 3 VRFs, membership by port and unit, and [IPv4 and IPv6 static routes](static-routes.md) with one or more IP next hops. Include each referenced VRF declaration. |
 
 Rosetta checks the [bundled OpenConfig YANG library](../ntc_rosetta/yang/openconfig.json). OpenNV updated the [IP interface model](https://github.com/openconfig/public/blob/5c3a90c948f933626acf95148a34936e47d0a722/release/models/interfaces/openconfig-if-ip.yang) to 3.3.0 and its [Internet types](https://github.com/openconfig/public/blob/5c3a90c948f933626acf95148a34936e47d0a722/release/models/types/openconfig-inet-types.yang) dependency to the 2023-02-06 revision, including the [extensions](https://github.com/openconfig/public/blob/5c3a90c948f933626acf95148a34936e47d0a722/release/models/openconfig-extensions.yang) required for address patterns. OpenNV enables the [network instance identities](../ntc_rosetta/yang/openconfig/release/models/network-instance/openconfig-network-instance-types.yang) so the validator recognizes `L3VRF`. OpenNV also updated the bundled [Ethernet](../ntc_rosetta/yang/openconfig/release/models/interfaces/openconfig-if-ethernet.yang) and [aggregation](../ntc_rosetta/yang/openconfig/release/models/interfaces/openconfig-if-aggregate.yang) conditions to recognize the configured interface type when operational state is absent. This follows the [OpenConfig Ethernet](https://github.com/openconfig/public/blob/master/release/models/interfaces/openconfig-if-ethernet.yang) and [aggregate](https://github.com/openconfig/public/blob/master/release/models/interfaces/openconfig-if-aggregate.yang) models. Your device may support a different release or fewer settings.

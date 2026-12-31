@@ -1,6 +1,6 @@
 {
   "ietf-yang-library:modules-state": {
-    "module-set-id": "6bda7892-31cf-48d3-855c-30c230120be3",
+    "module-set-id": "7667497e-955c-45d2-8319-1e11d03c169b",
     "module": [
       {
         "name": "ietf-interfaces",
@@ -41,6 +41,11 @@
         "name": "openconfig-if-types",
         "revision": "2018-11-21",
         "conformance-type": "import"
+      },
+      {
+        "name": "openconfig-lacp",
+        "revision": "2018-11-21",
+        "conformance-type": "implement"
       },
       {
         "name": "openconfig-if-aggregate",

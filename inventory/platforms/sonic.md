@@ -92,8 +92,8 @@ Example links open the first case in each group. Vector includes independent exp
 | Routed Ethernet | V | [local-readback 27](#source-27) · [local-software-forwarding 1546](#source-1546) · [local-software-forwarding 1549](#source-1549) | — | [Strict 1](../../fixtures/research/sonic.json#L31) | No switchport, unnumbered, v4/v6, VRF, secondary address |
 | 802.1Q subinterfaces | V | [local-readback 33](#source-33) · [local-readback 1499](#source-1499) · [local-readback 1501](#source-1501) · [local-readback 1542](#source-1542) · [local-software-forwarding 1546](#source-1546) · [local-software-forwarding 1549](#source-1549) | [Path](../schema/search.md#match-sonic-802-1q-subinterfaces) | [Vector 4](../../fixtures/typed/sonic.json#L485) · [Strict 1](../../fixtures/research/sonic.json#L73) | Native, tagged, VLAN ID, TPID, parent MTU and VRF |
 | QinQ and EVC | ? | [caveat 976](#source-976) · [caveat 1083](#source-1083) | — | — | Inner/outer tags, service instance, match ranges, rewrite, bridge domain |
-| Port aggregation | V | [local-readback 29](#source-29) · [local-readback 38](#source-38) · [local-readback 676](#source-676) · [local-readback 677](#source-677) · [local-readback 985](#source-985) | [Path](../schema/search.md#match-sonic-port-aggregation) | [Vector 6](../../fixtures/typed/sonic.json#L443) · [Strict 3](../../fixtures/research/sonic.json#L45) | Static bundle, min-links, fallback, member inheritance, hashing |
-| LACP | V | [local-readback 25](#source-25) · [local-readback 985](#source-985) | — | [Strict 3](../../fixtures/research/sonic.json#L17) | Active and passive, member timers, system and port priorities, minimum links and review interval, maximum active members, standby, suspension and fallback |
+| Port aggregation | V | [local-readback 29](#source-29) · [local-readback 38](#source-38) · [local-readback 676](#source-676) · [local-readback 677](#source-677) · [local-readback 985](#source-985) · [documented 1551](#source-1551) · [caveat 1552](#source-1552) · [local-readback 1553](#source-1553) · [local-mismatch 1554](#source-1554) · [local-incomplete 1555](#source-1555) | [Path](../schema/search.md#match-sonic-port-aggregation) | [Vector 6](../../fixtures/typed/sonic.json#L443) · [Strict 4](../../fixtures/research/sonic.json#L45) | Static bundle, min-links, fallback, member inheritance, hashing |
+| LACP | V | [local-readback 25](#source-25) · [local-readback 985](#source-985) · [documented 1551](#source-1551) · [caveat 1552](#source-1552) · [local-readback 1553](#source-1553) · [local-mismatch 1554](#source-1554) · [local-incomplete 1555](#source-1555) | — | [Strict 8](../../fixtures/research/sonic.json#L17) | Active and passive, member timers, system and port priorities, minimum links and review interval, maximum active members, standby, suspension and fallback |
 
 ## Switching
 
@@ -2795,3 +2795,33 @@ Same untagged and VLAN 217 source, fixed neighbors and IPv4 forwarding. Eight pa
 **local-syntax** · [SONiC VS master.1318746-cbd805516 FPM commands](../../fixtures/captures/sonic/rip/fpm-syntax.json)
 
 The packaged FRR shell accepted eight individual FPM forms alongside IPv4 RIP and a combined filtered example. It rejected three malformed ports. No routing daemons were started.
+
+### Source 1551
+
+**documented** · [SONiC PortChannel schema cbd805516](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-portchannel.yang#L80-L150)
+
+The release schema includes lag_type LACP or STATIC, fast_rate and min_links. Check the implementation on the target image.
+
+### Source 1552
+
+**caveat** · [SONiC team manager 7bccf36f2](https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/cfgmgr/teammgr.cpp#L805-L825)
+
+The pinned team manager selects the active LACP runner and can request fast timers. It does not select a static runner from lag_type. Verify the exact release before using a static bundle.
+
+### Source 1553
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 explicit bundle settings](../../fixtures/captures/sonic/campaigns/sonic-lag-modes-6/manifest.json)
+
+Six isolated CONFIG_DB write and readback tests preserved the requested type, timer and minimum where supplied, including explicit false and omitted settings. Database checks only.
+
+### Source 1554
+
+**local-mismatch** · [SONiC VS master.1318746-cbd805516 bundle initialization](../../fixtures/captures/sonic/lag/trial.json)
+
+All twelve physical port simulations were up. Both samples showed six stored bundles and twelve members but no team interfaces or running teams. No LACP frames were observed on the unpaired virtual links. No negotiation or traffic claim.
+
+### Source 1555
+
+**local-incomplete** · [SONiC VS master.1318746-cbd805516 team device creation](../../fixtures/captures/sonic/lag/diagnostics.json)
+
+Each of six team processes reported an unsupported operation during team device creation. This host did not expose a team module. Recheck on a host with working kernel team support.

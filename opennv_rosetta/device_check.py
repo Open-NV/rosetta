@@ -1830,6 +1830,16 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         if not vyos_paths.validate(text).valid or not vyos_paths.validate(rendered).valid:
             issues.add("vyos-unverified-path")
     if profile == "sonic":
+        # A stored mode/timer can outlive a failed team device startup.
+        if any(
+            {"lag-type", "fast-rate"} & cfg.get("sonic-portchannel", {}).keys()
+            for cfg in port_configs
+        ):
+            issues.add("sonic-portchannel-runner-and-peer-review-required")
+        if any(
+            cfg.get("sonic-portchannel", {}).get("lag-type") == "STATIC" for cfg in port_configs
+        ):
+            issues.add("sonic-static-bundle-conflicts-with-pinned-team-manager")
         # A static route can reach Linux while the integrated FRR startup
         # path leaves SONiC's route consumer disconnected.
         if device.get("sonic-services", {}).get(

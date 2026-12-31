@@ -12,7 +12,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos | [236](../fixtures/typed/nxos.json) | [441](../fixtures/research/nxos.json) | 414 | 0 | 148 |
 | iosxr | [185](../fixtures/typed/iosxr.json) | [536](../fixtures/research/iosxr.json) | 461 | 52 | 141 |
 | eos | [247](../fixtures/typed/eos.json) | [573](../fixtures/research/eos.json) | 552 | 0 | 164 |
-| sonic | [147](../fixtures/typed/sonic.json) | [618](../fixtures/research/sonic.json) | 615 | 0 | 190 |
+| sonic | [147](../fixtures/typed/sonic.json) | [624](../fixtures/research/sonic.json) | 621 | 0 | 191 |
 | vyos | [258](../fixtures/typed/vyos.json) | [584](../fixtures/research/vyos.json) | 573 | 0 | 174 |
 
 ## ios
@@ -3705,6 +3705,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-oc-vlan-eos-bundle | openconfig-vlan-membership | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vlan.yang#L308-L350) |
 | sonic-oc-vlan-xe-mixed | openconfig-vlan-membership | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vlan.yang#L308-L350) |
 | sonic-oc-vlan-nxos-pair | openconfig-vlan-membership | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vlan.yang#L308-L350) |
+| sonic-lag-mode-lacp | lacp-port-channel | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-portchannel.yang#L80-L150) |
+| sonic-lag-mode-fast | lacp-port-channel | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-portchannel.yang#L80-L150) |
+| sonic-lag-mode-slow | lacp-port-channel | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-portchannel.yang#L80-L150) |
+| sonic-lag-mode-static | port-aggregation | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-portchannel.yang#L80-L150) |
+| sonic-lag-mode-implicit-fast | lacp-port-channel | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-portchannel.yang#L80-L150) |
+| sonic-lag-mode-implicit-slow | lacp-port-channel | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-portchannel.yang#L80-L150) |
 
 ## vyos
 

@@ -11005,6 +11005,238 @@
       }
     }
   },
+  "sonic-lag-mode-fast": {
+    "native_sha256": "b68ee3fce09130d431550f5735a3809e8c72f87e622f3edb2b435112a894d85b",
+    "statements": 3,
+    "syntax_sha256": "2993705fe71188b967dc37a182aeb231fc4259a4cf7cd4ec22696a9efa54b25a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "LAB-LAG",
+                "min-links": 2,
+                "name": "PortChannel10",
+                "sonic-portchannel": {
+                  "fast-rate": true,
+                  "lag-type": "LACP",
+                  "profile": "sonic"
+                }
+              },
+              "name": "PortChannel10"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel10",
+                "name": "Ethernet0"
+              },
+              "name": "Ethernet0"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel10",
+                "name": "Ethernet4"
+              },
+              "name": "Ethernet4"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-lag-mode-implicit-fast": {
+    "native_sha256": "00124751363d66290a8a4969bbcda943140c2fca06d7a43cc6af94d6136dca61",
+    "statements": 3,
+    "syntax_sha256": "3654a118a65124ff6c5b0a945a35840c883e67fe23ad81098e579068c9593fb9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "LAB-LAG",
+                "name": "PortChannel10",
+                "sonic-portchannel": {
+                  "fast-rate": true,
+                  "profile": "sonic"
+                }
+              },
+              "name": "PortChannel10"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel10",
+                "name": "Ethernet0"
+              },
+              "name": "Ethernet0"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel10",
+                "name": "Ethernet4"
+              },
+              "name": "Ethernet4"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-lag-mode-implicit-slow": {
+    "native_sha256": "deeff584d280c0ac6c603696b6c19b3302f6696d4d7b6de7352f971e8cbd167a",
+    "statements": 3,
+    "syntax_sha256": "96352ad28926981bb65bc2ffc8cb22b80a9e93ddf635f55287ac9dab95b1f630",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "LAB-LAG",
+                "name": "PortChannel10",
+                "sonic-portchannel": {
+                  "fast-rate": false,
+                  "profile": "sonic"
+                }
+              },
+              "name": "PortChannel10"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel10",
+                "name": "Ethernet0"
+              },
+              "name": "Ethernet0"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel10",
+                "name": "Ethernet4"
+              },
+              "name": "Ethernet4"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-lag-mode-lacp": {
+    "native_sha256": "2697f8b2a33b400799c426119af93a0b00ba2656133ffdc39fb114766bfa0502",
+    "statements": 3,
+    "syntax_sha256": "7d56f99927087af90a8a45fdcd8dce8222cf947305ad020d47bae3bc79073dad",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "LAB-LAG",
+                "name": "PortChannel10",
+                "sonic-portchannel": {
+                  "lag-type": "LACP",
+                  "profile": "sonic"
+                }
+              },
+              "name": "PortChannel10"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel10",
+                "name": "Ethernet0"
+              },
+              "name": "Ethernet0"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel10",
+                "name": "Ethernet4"
+              },
+              "name": "Ethernet4"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-lag-mode-slow": {
+    "native_sha256": "867557cd3d0da6648ad8c17a5c7186787039caf54b979c6ee53c86775bdb79e7",
+    "statements": 3,
+    "syntax_sha256": "4ce09b6e5b2de479b096ba8e52334e61b923f6cb268db8eef8b6b06bccab9bec",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "LAB-LAG",
+                "min-links": 1,
+                "name": "PortChannel10",
+                "sonic-portchannel": {
+                  "fast-rate": false,
+                  "lag-type": "LACP",
+                  "profile": "sonic"
+                }
+              },
+              "name": "PortChannel10"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel10",
+                "name": "Ethernet0"
+              },
+              "name": "Ethernet0"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel10",
+                "name": "Ethernet4"
+              },
+              "name": "Ethernet4"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-lag-mode-static": {
+    "native_sha256": "58dded74f614ccf85b8207f8fed59d1b1ac57924418f7da57bfd0a0a3325e6db",
+    "statements": 3,
+    "syntax_sha256": "971a9b6245e98552d42a6a2e2acf41e4276d83ebaa1d3200acb0d094af80d48f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "LAB-LAG",
+                "name": "PortChannel10",
+                "sonic-portchannel": {
+                  "lag-type": "STATIC",
+                  "profile": "sonic"
+                }
+              },
+              "name": "PortChannel10"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel10",
+                "name": "Ethernet0"
+              },
+              "name": "Ethernet0"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel10",
+                "name": "Ethernet4"
+              },
+              "name": "Ethernet4"
+            }
+          ]
+        }
+      }
+    }
+  },
   "sonic-linked-default-bare": {
     "native_sha256": "b38988ca3123b78a0b7f3c35f99c94cd44463ad89b476c4961bf393bc587e72a",
     "statements": 4,

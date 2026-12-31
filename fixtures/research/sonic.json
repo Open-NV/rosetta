@@ -4324,5 +4324,47 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vlan.yang#L308-L350",
     "assumption": "Synthetic nxos configuration converted through OpenConfig. Explicit physical ports or a preexisting aggregate are required. Check VLAN membership, native tagging and packet delivery on the target hardware.",
     "native": "{\n  \"VLAN\": {\n    \"Vlan30\": {\n      \"vlanid\": \"30\",\n      \"alias\": \"LAB_30\"\n    },\n    \"Vlan40\": {\n      \"vlanid\": \"40\",\n      \"alias\": \"LAB_40\"\n    }\n  },\n  \"VLAN_MEMBER\": {\n    \"Vlan30|Ethernet0\": {\n      \"tagging_mode\": \"untagged\"\n    },\n    \"Vlan40|Ethernet4\": {\n      \"tagging_mode\": \"untagged\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-lag-mode-lacp",
+    "feature": "lacp-port-channel",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-portchannel.yang#L80-L150",
+    "assumption": "Two existing Ethernet ports in the same aggregate. Verify that the switch implements the requested runner and timer. An omitted type or timer stays unspecified. CONFIG_DB alone cannot establish negotiation or forwarding.",
+    "native": "{\n  \"PORTCHANNEL\": {\n    \"PortChannel10\": {\n      \"description\": \"LAB-LAG\",\n      \"lag_type\": \"LACP\"\n    }\n  },\n  \"PORTCHANNEL_MEMBER\": {\n    \"PortChannel10|Ethernet0\": {},\n    \"PortChannel10|Ethernet4\": {}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-lag-mode-fast",
+    "feature": "lacp-port-channel",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-portchannel.yang#L80-L150",
+    "assumption": "Two existing Ethernet ports in the same aggregate. Verify that the switch implements the requested runner and timer. An omitted type or timer stays unspecified. CONFIG_DB alone cannot establish negotiation or forwarding.",
+    "native": "{\n  \"PORTCHANNEL\": {\n    \"PortChannel10\": {\n      \"description\": \"LAB-LAG\",\n      \"lag_type\": \"LACP\",\n      \"fast_rate\": \"true\",\n      \"min_links\": \"2\"\n    }\n  },\n  \"PORTCHANNEL_MEMBER\": {\n    \"PortChannel10|Ethernet0\": {},\n    \"PortChannel10|Ethernet4\": {}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-lag-mode-slow",
+    "feature": "lacp-port-channel",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-portchannel.yang#L80-L150",
+    "assumption": "Two existing Ethernet ports in the same aggregate. Verify that the switch implements the requested runner and timer. An omitted type or timer stays unspecified. CONFIG_DB alone cannot establish negotiation or forwarding.",
+    "native": "{\n  \"PORTCHANNEL\": {\n    \"PortChannel10\": {\n      \"description\": \"LAB-LAG\",\n      \"lag_type\": \"LACP\",\n      \"fast_rate\": \"false\",\n      \"min_links\": \"1\"\n    }\n  },\n  \"PORTCHANNEL_MEMBER\": {\n    \"PortChannel10|Ethernet0\": {},\n    \"PortChannel10|Ethernet4\": {}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-lag-mode-static",
+    "feature": "port-aggregation",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-portchannel.yang#L80-L150",
+    "assumption": "Two existing Ethernet ports in the same aggregate. Verify that the switch implements the requested runner and timer. An omitted type or timer stays unspecified. CONFIG_DB alone cannot establish negotiation or forwarding.",
+    "native": "{\n  \"PORTCHANNEL\": {\n    \"PortChannel10\": {\n      \"description\": \"LAB-LAG\",\n      \"lag_type\": \"STATIC\"\n    }\n  },\n  \"PORTCHANNEL_MEMBER\": {\n    \"PortChannel10|Ethernet0\": {},\n    \"PortChannel10|Ethernet4\": {}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-lag-mode-implicit-fast",
+    "feature": "lacp-port-channel",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-portchannel.yang#L80-L150",
+    "assumption": "Two existing Ethernet ports in the same aggregate. Verify that the switch implements the requested runner and timer. An omitted type or timer stays unspecified. CONFIG_DB alone cannot establish negotiation or forwarding.",
+    "native": "{\n  \"PORTCHANNEL\": {\n    \"PortChannel10\": {\n      \"description\": \"LAB-LAG\",\n      \"fast_rate\": \"true\"\n    }\n  },\n  \"PORTCHANNEL_MEMBER\": {\n    \"PortChannel10|Ethernet0\": {},\n    \"PortChannel10|Ethernet4\": {}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-lag-mode-implicit-slow",
+    "feature": "lacp-port-channel",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-portchannel.yang#L80-L150",
+    "assumption": "Two existing Ethernet ports in the same aggregate. Verify that the switch implements the requested runner and timer. An omitted type or timer stays unspecified. CONFIG_DB alone cannot establish negotiation or forwarding.",
+    "native": "{\n  \"PORTCHANNEL\": {\n    \"PortChannel10\": {\n      \"description\": \"LAB-LAG\",\n      \"fast_rate\": \"false\"\n    }\n  },\n  \"PORTCHANNEL_MEMBER\": {\n    \"PortChannel10|Ethernet0\": {},\n    \"PortChannel10|Ethernet4\": {}\n  }\n}\n"
   }
 ]

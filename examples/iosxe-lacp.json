@@ -1,0 +1,58 @@
+{
+  "openconfig-interfaces:interfaces": {
+    "interface": [
+      {
+        "name": "Port-channel10",
+        "config": {
+          "name": "Port-channel10",
+          "type": "iana-if-type:ieee8023adLag",
+          "description": "LAB-LAG"
+        },
+        "openconfig-if-aggregate:aggregation": {
+          "config": {
+            "lag-type": "LACP",
+            "min-links": 2
+          }
+        }
+      },
+      {
+        "name": "GigabitEthernet1/0/1",
+        "config": {
+          "name": "GigabitEthernet1/0/1",
+          "type": "iana-if-type:ethernetCsmacd"
+        },
+        "openconfig-if-ethernet:ethernet": {
+          "config": {
+            "openconfig-if-aggregate:aggregate-id": "Port-channel10"
+          }
+        }
+      },
+      {
+        "name": "GigabitEthernet1/0/2",
+        "config": {
+          "name": "GigabitEthernet1/0/2",
+          "type": "iana-if-type:ethernetCsmacd"
+        },
+        "openconfig-if-ethernet:ethernet": {
+          "config": {
+            "openconfig-if-aggregate:aggregate-id": "Port-channel10"
+          }
+        }
+      }
+    ]
+  },
+  "openconfig-lacp:lacp": {
+    "interfaces": {
+      "interface": [
+        {
+          "name": "Port-channel10",
+          "config": {
+            "name": "Port-channel10",
+            "lacp-mode": "ACTIVE",
+            "interval": "FAST"
+          }
+        }
+      ]
+    }
+  }
+}

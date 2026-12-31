@@ -8640,7 +8640,18 @@ module opennv-rosetta {
                 type uint16 { range "1..65535"; }
               }
             }
-            must "mode or lacp-key or mtu";
+            leaf lag-type {
+              type enumeration { enum LACP; enum STATIC; }
+              description "SONiC CONFIG_DB PORTCHANNEL lag_type.";
+            }
+            leaf fast-rate {
+              type boolean;
+              description "Explicit SONiC CONFIG_DB PORTCHANNEL fast_rate value.";
+            }
+            must "not(lag-type = 'STATIC' and (fast-rate or lacp-key))" {
+              error-message "Static SONiC PortChannels cannot configure LACP fields.";
+            }
+            must "mode or lacp-key or mtu or lag-type or fast-rate";
           }
           leaf aggregate-id {
             type identifier;

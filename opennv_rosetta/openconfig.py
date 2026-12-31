@@ -9,6 +9,7 @@ from yangson.enumerations import ContentType
 from yangson.exceptions import YangsonException
 
 from . import encapsulation, ethernet, openconfig_static, sonic, xr_interfaces
+from . import openconfig_lag as lag
 from . import openconfig_switching as switched
 from .model import PLATFORMS, ROOT, ConfigError, validate
 from .openconfig_system import expand_default_ports, export_system, import_system
@@ -37,7 +38,11 @@ def _check_schema(data):
     # Keep the larger OpenConfig library off the default CLI path.
     from ntc_rosetta.yang import get_data_model
 
-    if not isinstance(data, dict) or not data or data.keys() - {SYSTEM, INTERFACES, INSTANCES}:
+    if (
+        not isinstance(data, dict)
+        or not data
+        or data.keys() - {SYSTEM, INTERFACES, INSTANCES, lag.LACP}
+    ):
         raise ConfigError(_ERROR)
     try:
         tree = get_data_model().from_raw(deepcopy(data))
@@ -64,7 +69,7 @@ def _interface_type(name):
         return switched.ETH
     if _SVI.fullmatch(name):
         return _L3VLAN
-    if switched.PORT_CHANNEL.fullmatch(name):
+    if lag.logical(name):
         return switched.LAG
     raise ConfigError("OpenConfig requires a recognized loopback or Ethernet interface")
 
@@ -133,7 +138,7 @@ def _export_vrfs(instances):
     return result
 
 
-def _export_ports(interfaces, vrfs, platform):
+def _export_ports(interfaces, vrfs, platform, groups):
     if interfaces.keys() != {"interface"} or not interfaces["interface"]:
         raise ConfigError(_ERROR)
     ports = {}
@@ -170,9 +175,11 @@ def _export_ports(interfaces, vrfs, platform):
         if switched.FIELDS.intersection(cfg):
             if dot:
                 raise ConfigError("Switched VLANs require a parent interface")
+            if config["type"] == switched.LAG and not switched.PORT_CHANNEL.fullmatch(parent):
+                raise ConfigError("No switched VLAN mapping on this aggregate")
             port.update(switched.export_port(cfg, config["type"]))
-        elif config["type"] == switched.LAG:
-            raise ConfigError("Only switched port channels have an OpenConfig mapping")
+        elif config["type"] == switched.LAG and parent not in groups:
+            raise ConfigError("Include the member interfaces of this aggregate")
         if not index:
             port["config"].update(_settings(cfg))
             if cfg.keys() == {"name"}:
@@ -198,7 +205,9 @@ def _export_ports(interfaces, vrfs, platform):
     return list(ports.values())
 
 
-def _export(candidate, platform=None, *, imported_clients=None, imported_egresses=None):
+def _export(
+    candidate, platform=None, *, imported_clients=None, imported_egresses=None, imported_groups=None
+):
     device = deepcopy(candidate[ROOT])
     for row in device.get("interfaces", {}).get("interface", []):
         cfg = row["config"]
@@ -217,6 +226,7 @@ def _export(candidate, platform=None, *, imported_clients=None, imported_egresse
                 if cfg.pop("routed", None) is not True:
                     raise ConfigError("Include no switchport for this DHCP client")
     switched.prepare_source(device, platform)
+    groups = lag.take_native(device, platform) if imported_groups is None else imported_groups
     if not device or device.keys() - {
         "system",
         "interfaces",
@@ -245,7 +255,9 @@ def _export(candidate, platform=None, *, imported_clients=None, imported_egresse
     if instances:
         result[INSTANCES] = {"network-instance": list(instances.values())}
     if "interfaces" in device:
-        result[INTERFACES] = {"interface": _export_ports(device["interfaces"], vrfs, platform)}
+        ports = _export_ports(device["interfaces"], vrfs, platform, groups)
+        result[INTERFACES] = {"interface": ports}
+        lag.emit(groups, ports, result)
     return result
 
 
@@ -378,7 +390,9 @@ def _import_ip(unit, cfg, clients):
 def _import_port(item, bindings, clients):
     parent = item["name"]
     base = {"name": parent, **_settings(item["config"])}
-    if switched.ETHERNET in item or switched.AGGREGATION in item:
+    if any(
+        switched.SWITCHED in item.get(key, {}) for key in (switched.ETHERNET, switched.AGGREGATION)
+    ):
         if "subinterfaces" in item:
             raise ConfigError("A switched port cannot also have routed units")
         base.update(switched.import_port(item))
@@ -417,9 +431,12 @@ def _ordered(data):
     if SYSTEM in data:
         expand_default_ports(result[SYSTEM])
     result.get(INSTANCES, {}).get("network-instance", []).sort(key=lambda row: row["name"])
+    result.get(lag.LACP, {}).get("interfaces", {}).get("interface", []).sort(
+        key=lambda row: row["name"]
+    )
     for port in result.get(INTERFACES, {}).get("interface", []):
         for key in (switched.ETHERNET, switched.AGGREGATION):
-            if key in port:
+            if switched.SWITCHED in port.get(key, {}):
                 cfg = port[key][switched.SWITCHED]["config"]
                 if "trunk-vlans" in cfg:
                     cfg["trunk-vlans"] = switched.trunk_list(
@@ -439,7 +456,7 @@ def _ordered(data):
     return result
 
 
-def _target_ports(device, platform, interface_map, clients):
+def _target_ports(device, platform, interface_map, clients, groups):
     ports = device.get("interfaces", {}).get("interface", [])
     parents = {item["name"].partition(".")[0] for item in ports}
     if not isinstance(interface_map, dict) or interface_map.keys() - parents:
@@ -465,6 +482,8 @@ def _target_ports(device, platform, interface_map, clients):
                 raise ConfigError("Unsupported DHCP management target")
             # Final native validation checks the platform-specific management name.
             continue
+        if parent in groups:
+            continue  # Validate the renamed LAG and member IDs together in lag.bind.
         if switched.PORT_CHANNEL.fullmatch(parent):
             if platform not in switched.PROFILES:
                 raise ConfigError("No switched port-channel mapping for this target")
@@ -517,12 +536,14 @@ def from_openconfig(data, *, platform=None, interface_map=None, vrf_tables=None)
     bindings = {}
     clients = {}
     egresses = {}
+    groups = {}
     try:
         if SYSTEM in data:
             device["system"] = import_system(data[SYSTEM])
         if INSTANCES in data:
             _import_vrfs(deepcopy(data[INSTANCES]), bindings, device, egresses)
         if INTERFACES in data:
+            groups = lag.read(data[INTERFACES]["interface"], data)
             device["interfaces"] = {
                 "interface": [
                     row
@@ -531,12 +552,19 @@ def from_openconfig(data, *, platform=None, interface_map=None, vrf_tables=None)
                 ]
             }
         candidate = validate({ROOT: device})
+        if groups and platform is None:
+            raise ConfigError("Specify a target platform for link aggregation")
         if clients and platform is None:
             raise ConfigError("Specify a target platform for DHCP clients")
         if egresses and platform is None:
             raise ConfigError("Specify a target platform for a route with an interface reference")
         if bindings or _ordered(
-            _export(candidate, imported_clients=clients, imported_egresses=egresses)
+            _export(
+                candidate,
+                imported_clients=clients,
+                imported_egresses=egresses,
+                imported_groups=groups,
+            )
         ) != _ordered(data):
             raise ConfigError(_ERROR)
     except (KeyError, IndexError, TypeError, AttributeError):
@@ -546,7 +574,8 @@ def from_openconfig(data, *, platform=None, interface_map=None, vrf_tables=None)
         return candidate
     if platform is not None:
         _require_ipv4_roles(device, platform)
-    _target_ports(device, platform, {} if interface_map is None else interface_map, clients)
+    _target_ports(device, platform, {} if interface_map is None else interface_map, clients, groups)
+    lag.bind(device, groups, platform, interface_map or {})
     openconfig_static.bind_egresses(device, egresses, platform, interface_map or {})
     switched.prepare_target(device, platform)
     return validate({ROOT: device})

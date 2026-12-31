@@ -123,7 +123,14 @@ def main():
                 type=Path,
                 help="Confirm omitted EOS switchport modes using selected status JSON with --openconfig",
             )
-        if name in {"parse", "translate"}:
+        if name == "validate":
+            cmd.add_argument(
+                "--target",
+                dest="platform",
+                choices=PLATFORMS,
+                help="Check that OpenConfig settings can be rendered for this operating system",
+            )
+        if name in {"parse", "translate", "validate"}:
             cmd.add_argument(
                 "--vrf-table",
                 action="append",
@@ -131,7 +138,6 @@ def main():
                 metavar="NAME=ID",
                 help="Supply a local VyOS table ID per VRF with --openconfig",
             )
-        if name in {"parse", "translate", "validate"}:
             cmd.add_argument(
                 "--openconfig",
                 action="store_true",
@@ -141,6 +147,7 @@ def main():
             cmd.add_argument(
                 "--vyos-tree", action="store_true", help="Write nested VyOS configuration blocks"
             )
+        if name in {"translate", "validate"}:
             cmd.add_argument(
                 "--rename-interface",
                 action="append",
@@ -271,6 +278,18 @@ def main():
     )
     args = cli.parse_args()
     try:
+        if args.action == "validate" and args.platform and not args.openconfig:
+            raise ConfigError("--target requires --openconfig")
+        ports = {}
+        for pair in getattr(args, "rename_interface", ()):
+            if not args.openconfig:
+                raise ConfigError("--rename-interface requires --openconfig")
+            if args.action == "validate" and not args.platform:
+                raise ConfigError("Supply --target to validate an interface rename")
+            source, _, target = pair.partition("=")
+            if not source or not target or "=" in target or source in ports:
+                raise ConfigError("Use one --rename-interface SOURCE=TARGET per port")
+            ports[source] = target
         tables = {}
         for spec in getattr(args, "vrf_table", ()):
             if not args.openconfig or args.platform != "vyos":
@@ -692,15 +711,7 @@ def main():
                 result = to_openconfig(result, platform=args.platform, vrf_tables=tables or None)
         elif args.action == "translate":
             data = decode_json(text)
-            if args.rename_interface and not args.openconfig:
-                raise ConfigError("--rename-interface requires --openconfig")
             if args.openconfig:
-                ports = {}
-                for pair in args.rename_interface:
-                    source, _, target = pair.partition("=")
-                    if not source or not target or "=" in target or source in ports:
-                        raise ConfigError("Use one --rename-interface SOURCE=TARGET per port")
-                    ports[source] = target
                 data = from_openconfig(
                     data,
                     platform=args.platform,
@@ -720,7 +731,14 @@ def main():
             result = merge(decode_json(text), decode_json(args.running.read_text(encoding="utf-8")))
         elif args.action == "validate" and args.openconfig:
             result = decode_json(text)
-            from_openconfig(result)
+            candidate = from_openconfig(
+                result,
+                platform=args.platform,
+                interface_map=ports or None,
+                vrf_tables=tables or None,
+            )
+            if args.platform:
+                translate(args.platform, candidate)
         else:
             result = validate(decode_json(text))
         print(json.dumps(result, indent=2, ensure_ascii=False))
