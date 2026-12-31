@@ -903,6 +903,16 @@ if [ "${ROSETTA_EOS_ACCESS:-0}" = 1 ]; then
     fi
   done
 fi
+if [ "${ROSETTA_EOS_STATIC_PATHS:-0}" = 1 ]; then
+  # Each virtual next hop has to respond to neighbor discovery on its own link.
+  ip addr add 198.51.100.2/29 dev labaccess2 || exit 1
+  ip addr add 198.51.100.10/29 dev labaccess3 || exit 1
+  for pair in 1:labdata0 2:labaccess2 3:labaccess3; do
+    peer=${pair#*:}
+    echo 0 > "/proc/sys/net/ipv6/conf/$peer/disable_ipv6" || exit 1
+    ip -6 addr add "2001:db8:${pair%:*}::2/64" dev "$peer" nodad || exit 1
+  done
+fi
 if [ "${ROSETTA_EOS_SWITCH:-0}" = 1 ]; then
   for n in 2 3 4 5 6 7; do
     ip link add "eth$n" type veth peer name "labsw$n" || exit 1
@@ -925,7 +935,7 @@ exec /sbin/init "$@"'
   elif [[ "$mode" == 'rip-tagged' || "$mode" == 'rip-tagged-global' || "$mode" == 'rip-tagged-staged' || "$mode" == 'rip-tagged-transition' ]]; then
     campaign_env+=(--env ROSETTA_EOS_ACCESS=1 --env ROSETTA_EOS_RIP_TAGGED=1)
   elif [[ "$mode" == 'static-paths' ]]; then
-    campaign_env+=(--env ROSETTA_EOS_ACCESS=1)
+    campaign_env+=(--env ROSETTA_EOS_ACCESS=1 --env ROSETTA_EOS_STATIC_PATHS=1)
   elif [[ "$mode" == 'client-lease' ]]; then
     campaign_env+=(--env ROSETTA_EOS_ACCESS=1 --env ROSETTA_EOS_DHCP_CLIENT=1)
   elif [[ "$mode" == 'smart-relay' ]]; then

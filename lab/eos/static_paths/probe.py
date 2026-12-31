@@ -101,11 +101,11 @@ def project(table, family):
         route = routes_by_prefix.get(prefix)
         paths = []
         if route is not None:
-            if str(route.get("routeType", "")).lower() != "static":
+            if str(route.get("routeType", route.get("protocol", ""))).lower() != "static":
                 raise CampaignError("unexpected route source")
             for via in route["vias"]:
                 port = via["interface"]
-                addr = via.get("nexthopAddr", via.get("nextHop"))
+                addr = via.get("nexthopAddr", via.get("nextHop", via.get("nextHopAddr")))
                 if port not in PATHS or addr != PATHS[port][int(family == "ipv6")]:
                     raise CampaignError("unexpected next hop")
                 paths.append({"interface": port, "address": addr})
@@ -142,6 +142,30 @@ def expected(active):
     return {"config": sorted(routes(active)), "tables": tables}
 
 
+def peers(cid):
+    """Check the isolated endpoints before asking EOS to resolve each next hop."""
+    verify_owned_container(cid)
+    reply = subprocess.run(
+        ["docker", "exec", cid, "ip", "-o", "addr", "show"],
+        capture_output=True,
+        text=True,
+        check=True,
+        timeout=12,
+    )
+    addresses = {}
+    for line in reply.stdout.splitlines():
+        cells = line.split()
+        if len(cells) >= 4:
+            addresses.setdefault(cells[1].partition("@")[0], set()).add(cells[3].partition("/")[0])
+    result = {}
+    for i, name in enumerate(("labdata0", "labaccess2", "labaccess3"), 1):
+        required = PATHS[f"Ethernet{i}"]
+        if not set(required) <= addresses.get(name, set()):
+            raise CampaignError("missing private next-hop address")
+        result[name] = list(required)
+    return result
+
+
 def run(cid, output):
     if not re.fullmatch("[a-f0-9]{64}", cid) or output.exists():
         raise ValueError("expected immutable guest ID and fresh report")
@@ -150,6 +174,7 @@ def run(cid, output):
     report = {"started": datetime.now(timezone.utc).isoformat(), "stages": [], "complete": False}
     cli = CampaignCli(cid, time.monotonic() + 360)
     try:
+        report["peers"] = peers(cid)
         cli.command("terminal length 0", "exec")
         if selected(cli.command("show running-config", "exec")):
             raise CampaignError("test prefixes already present")
