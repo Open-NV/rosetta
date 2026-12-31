@@ -6,6 +6,8 @@ EOS is a Linux-based network operating system whose user-facing configuration is
 
 [Check a tagged MACsec pair](../macsec-pair.md#arista-eos-on-a-tagged-ethernet-handoff) or [review the cEOS port-security and profile trials](../../lab/eos/ethernet_security/README.md).
 
+[Check zero-touch provisioning](../eos-host.md) to compare a saved flash setting with the mode reported by EOS or to translate a USB provisioning file.
+
 ## Lab and validation constraints
 
 - vEOS-lab is useful for control-plane and configuration-shape exercises, but it does not model every physical ASIC, front-panel port, transceiver, timing behavior, or hardware-offloaded feature. Do not infer physical-switch support from a successful virtual configuration.

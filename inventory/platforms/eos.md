@@ -4,7 +4,7 @@
 
 Lab target — [cEOS-lab](https://www.arista.com/en/support/software-download) ARM on Apple Silicon.
 
-Of 211 feature families, **155** have primary examples, **139** have strict offline cases and **123** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 211 feature families, **155** have primary examples, **139** have strict offline cases and **124** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -43,7 +43,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Boot and upgrade | P | — | — | [Strict 5](../../fixtures/research/eos.json#L1242) | Image variables, install/boot modes, rollback, ISSU, warm restart, automatic firmware upgrades and line-card reloads |
 | Configuration transactions | V | [local-readback 1121](#source-1121) · [local-readback 1122](#source-1122) | — | [Inspect 1](../../fixtures/research/eos.json#L724) | Archive, checkpoint, rollback, commit confirmed and persistence |
 | Event automation | V | [local-readback 1108](#source-1108) | — | [Vector 3](../../fixtures/typed/eos.json#L5807) · [Strict 3](../../fixtures/research/eos.json#L1095) | Applet, scheduler, event trigger, on-box script and restricted runtime |
-| Zero-touch provisioning | P | [documented 390](#source-390) | — | — | DHCP options, identity, bootstrap, template assignment, image drift |
+| Zero-touch provisioning | P | [documented 390](#source-390) · [local-incomplete 1576](#source-1576) · [local-readback 1577](#source-1577) · [local-operation 1578](#source-1578) | — | — | DHCP options, identity, bootstrap, template assignment, image drift |
 | Licensing | P | — | — | — | Entitlements, evaluation tags, feature gates and offline registration |
 
 ## API
@@ -2722,3 +2722,21 @@ In each session EOS selected only the permitted peer route. The peer received ex
 **local-software-forwarding** · [cEOSarm-lab 4.35.8M IPv6 filters trial 4](../../fixtures/captures/eos/ipv6-filter-restart/trial-4/progress.json)
 
 Two virtual Ethernet ports. Eight of eight packets reached the permitted BGP destination before and after restart. None reached it after either withdrawal. No blocked packets arrived and all 32 connected control packets arrived. Sender checksum offload disabled. No continuity or hardware claim.
+
+### Source 1576
+
+**local-incomplete** · [cEOSarm-lab 4.35.8M factory ZTP trial](../../fixtures/captures/eos/ztp-boot/trial-1/provenance.json)
+
+The factory flash file had DISABLE=True and the switch reported Disabled. The temporary DHCP log was unavailable. No packet count or later boot result.
+
+### Source 1577
+
+**local-readback** · [cEOSarm-lab 4.35.8M ZTP flash files](../../fixtures/captures/eos/ztp-boot/trial-2/boots.json)
+
+The guest retained both explicit flash values across separate boots. The mode matched the flags. With neither file the mode was Enabled. The final startup file supplied the synthetic hostname. Separate flash files only, outside the running configuration grammar.
+
+### Source 1578
+
+**local-operation** · [cEOSarm-lab 4.35.8M ZTP management port](../../fixtures/captures/eos/ztp-boot/trial-2/provenance.json)
+
+All four status samples returned a script timeout of 900. Each bounded management capture saw zero IPv4 DHCP Discover messages. The cEOS launch skipped the startup barrier. No server, file transfer, enrollment or USB was tested.

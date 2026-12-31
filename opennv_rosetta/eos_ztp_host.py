@@ -1,10 +1,16 @@
-"""Strict offline projection of the documented EOS USB ZTP YAML subset."""
+"""Offline EOS flash and USB provisioning files, separate from running-config."""
 
 from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from functools import lru_cache
 from ipaddress import ip_address
+from pathlib import Path
+
+from yangson.datamodel import DataModel
+from yangson.enumerations import ContentType
+from yangson.exceptions import YangsonException
 
 from .model import ConfigError
 
@@ -112,3 +118,98 @@ def render_usb_ztp(config: EosUsbZtpConfig) -> str:
         ("version", config.version),
     )
     return "".join(f'{key}: "{value}"\n' for key, value in values if value is not None) or "{}\n"
+
+
+ROOT = "opennv-eos-ztp:provisioning"
+_USB_KEYS = {
+    "bootstrap-url": "bootstrap_url",
+    "server-ca-certificate": "server_ca_certificate",
+    "enrollment-token": "enrollment_token",
+    "version": "version",
+}
+
+
+@lru_cache(maxsize=1)
+def _schema() -> DataModel:
+    folder = Path(__file__).with_name("yang")
+    return DataModel.from_file(str(folder / "eos-ztp-library.json"), [str(folder)])
+
+
+def validate(candidate: object) -> dict:
+    """Require one complete file. A missing flag is different from DISABLE=False."""
+    if not isinstance(candidate, dict) or set(candidate) != {ROOT}:
+        raise ConfigError("Expected EOS provisioning data")
+    data = candidate[ROOT]
+    if not isinstance(data, dict) or set(data) not in ({"flash"}, {"usb"}):
+        raise ConfigError("Supply a single flash or USB file")
+    branch = next(iter(data))
+    profile = data[branch]
+    if not isinstance(profile, dict) or set(profile) != {"config"}:
+        raise ConfigError("Expected a configuration for the provisioning file")
+    config = profile["config"]
+    if not isinstance(config, dict):
+        raise ConfigError("Invalid EOS provisioning file settings")
+    if branch == "flash":
+        if set(config) != {"disable"} or type(config["disable"]) is not bool:
+            raise ConfigError("Expected an explicit boolean flash disable flag")
+    else:
+        if set(config) - _USB_KEYS.keys() or not all(isinstance(v, str) for v in config.values()):
+            raise ConfigError("Invalid USB provisioning field")
+        validate_usb_ztp(EosUsbZtpConfig(**{_USB_KEYS[k]: v for k, v in config.items()}))
+    try:
+        node = _schema().from_raw(candidate)
+        node.validate(ctype=ContentType.config)
+    except YangsonException:
+        raise ConfigError("Invalid EOS provisioning model") from None
+    return node.raw_value()
+
+
+def parse(text: str) -> dict:
+    """Read either the exact flash assignment or the supported USB YAML syntax."""
+    if not isinstance(text, str):
+        raise ConfigError("Expected a provisioning file")
+    flag = re.fullmatch(r"DISABLE=(True|False)(?:\r?\n)?", text)
+    if flag:
+        return validate({ROOT: {"flash": {"config": {"disable": flag[1] == "True"}}}})
+    usb = parse_usb_ztp(text)
+    config = {
+        k: getattr(usb, attr) for k, attr in _USB_KEYS.items() if getattr(usb, attr) is not None
+    }
+    return validate({ROOT: {"usb": {"config": config}}})
+
+
+def render(candidate: object) -> str:
+    data = validate(candidate)[ROOT]
+    if "flash" in data:
+        return "DISABLE=" + str(data["flash"]["config"]["disable"]) + "\n"
+    config = data["usb"]["config"]
+    return render_usb_ztp(EosUsbZtpConfig(**{_USB_KEYS[k]: v for k, v in config.items()}))
+
+
+def parse_status(text: str) -> dict:
+    """Recognize the two-line show zerotouch output observed in cEOSarm 4.35.8M."""
+    if not isinstance(text, str) or len(text) > 512:
+        raise ConfigError("Expected a bounded show zerotouch reply")
+    match = re.fullmatch(
+        r"(?:\r?\n)*ZeroTouch Mode: (Enabled|Disabled)\r?\n"
+        r"Script Exec Timeout: (0|[1-9][0-9]{0,9})(?:\r?\n)*",
+        text,
+    )
+    if not match or int(match[2]) > 4294967295:
+        raise ConfigError("Unrecognized show zerotouch reply")
+    return {"mode": match[1], "script-timeout-seconds": int(match[2])}
+
+
+def check_flash(text: str, status: str) -> dict:
+    """Compare configured and observed modes only, without inferring DHCP activity."""
+    data = parse(text)[ROOT]
+    if "flash" not in data:
+        raise ConfigError("Expected an explicit flash setting")
+    expected = "Disabled" if data["flash"]["config"]["disable"] else "Enabled"
+    current = parse_status(status)
+    return {
+        "configured-mode": expected,
+        "reported-mode": current["mode"],
+        "script-timeout-seconds": current["script-timeout-seconds"],
+        "matches": expected == current["mode"],
+    }

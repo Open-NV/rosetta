@@ -17,7 +17,13 @@ HOST_EXAMPLES = {
     ("sonic", "ICMP and path discovery"): ("redirects",),
     ("sonic", "Zero-touch provisioning"): ("ztp-service",),
     ("iosxr", "Zero-touch provisioning"): ("ztp-ini",),
-    ("eos", "Zero-touch provisioning"): ("usb-ztp", "usb-ztp-enrollment", "usb-ztp-dhcp"),
+    ("eos", "Zero-touch provisioning"): (
+        "usb-ztp",
+        "usb-ztp-enrollment",
+        "usb-ztp-dhcp",
+        "flash-ztp-disabled",
+        "flash-ztp-false",
+    ),
     ("vyos", "Zero-touch provisioning"): (
         "cloud-init-user-data",
         "cloud-init-dual-stack",
@@ -438,8 +444,8 @@ LAB_OBJECTIVES = {
         "filter"
     ),
     ("eos", "Zero-touch provisioning"): (
-        "On an isolated clean EOS image, verify bootstrap source selection, identity, "
-        "downloaded configuration, failure handling and reboot persistence"
+        "Verify DHCP discovery, boot file selection, download, failures and a second boot on a "
+        "ZTP-capable image or switch. The cEOS flash readback only checks local settings"
     ),
     ("ios", "Ethernet WAN"): (
         "Check both ends of the Ethernet handoff for matching VLANs, VRF isolation, IPv4 and "
@@ -937,7 +943,7 @@ def build(csv_data, operations=None, hints=None):
     lines.extend(
         [
             "",
-            "Missing, native only and typed example partition the working set. The CSV indexes [SONiC PAC setup commands](../docs/sonic-pac.md), [SONiC host files](../docs/sonic-host.md), [IOS XR ZTP host files](../docs/iosxr-host.md), [EOS USB ZTP inputs](../docs/eos-host.md), [VyOS cloud-init](../docs/vyos-cloud.md) and operational commands separately. These do not close a native configuration gap. A typed example requires a primary vector, a strict research fragment or a hardware/controller fragment with a typed round trip. The [platform pages](README.md#platform-and-image-references) count hardware/controller cases separately as plans. [Native only](../docs/audit.md#what-to-do-if-the-file-is-unsupported) includes separate checks for operations, transactions and Controller policies as well as deliberate rejections. Some cases in a family can remain unsupported even when one is typed.",
+            "Missing, native only and typed example partition the working set. The CSV indexes [SONiC PAC setup commands](../docs/sonic-pac.md), [SONiC host files](../docs/sonic-host.md), [IOS XR ZTP host files](../docs/iosxr-host.md), [EOS flash and USB ZTP inputs](../docs/eos-host.md), [VyOS cloud-init](../docs/vyos-cloud.md) and operational commands separately. These do not close a native configuration gap. A typed example requires a primary vector, a strict research fragment or a hardware/controller fragment with a typed round trip. The [platform pages](README.md#platform-and-image-references) count hardware/controller cases separately as plans. [Native only](../docs/audit.md#what-to-do-if-the-file-is-unsupported) includes separate checks for operations, transactions and Controller policies as well as deliberate rejections. Some cases in a family can remain unsupported even when one is typed.",
             "",
             "A `local-operation` observation records a diagnostic command with a measured result. "
             "Check the linked evidence for the exact operation. A one-time command can work even "

@@ -1,0 +1,15 @@
+{
+  "file": "/mnt/flash/zerotouch-config",
+  "format": "eos-flash-ztp",
+  "platform_scope": "Explicit false variant for cEOSarm-lab 4.35.8M boot comparison",
+  "contents": "DISABLE=False\n",
+  "expected": {
+    "opennv-eos-ztp:provisioning": {
+      "flash": {
+        "config": {
+          "disable": false
+        }
+      }
+    }
+  }
+}

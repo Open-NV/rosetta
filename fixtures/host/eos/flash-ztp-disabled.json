@@ -1,0 +1,15 @@
+{
+  "file": "/mnt/flash/zerotouch-config",
+  "format": "eos-flash-ztp",
+  "platform_scope": "cEOSarm-lab 4.35.8M factory file",
+  "contents": "DISABLE=True\n",
+  "expected": {
+    "opennv-eos-ztp:provisioning": {
+      "flash": {
+        "config": {
+          "disable": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "release": "cEOSarm-lab 4.35.8M",
+  "runner_revision": "55c3f73746615984f3f5bf4fc5452f07b8830f9b",
+  "runner_sha256": {
+    "lab/eos/run.sh": "1a5b21bee8de0dc6a4df80ef5fc3d5dbedb7eb3617915a284a67babc3cf9f70c",
+    "lab/eos/campaign/run.py": "fadec5abbdaf642fbe7754071723a1426746d6fead3b90061bbe109b3d9d8429",
+    "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+    "lab/eos/ztp/files.py": "4bff5d04a8a337e0938bbf9372851191d954eea861003530b2c8e25dc0a2deec",
+    "lab/eos/ztp/probe.py": "c632b983378872ad77e13d5c1920157b6746fc91203081c7734868aca987e56b",
+    "lab/eos/vlan_restart/probe.py": "bb83cf4428958222427efb43563984b2827c19630a09e79f9879ce9f46306f4f",
+    "lab/eos/vlan_restart/unicast.py": "d5c5906e55a565e9aa8efbe073e22af768acab366d46b9ca5b5cea9bc25ce7e2",
+    "lab/eos/vlan_path/probe.py": "453b3e81c86593b4c3fdfcde713d78a3b49c0e0a4738033a533189e8593e883a",
+    "lab/eos/vlan_path/frames.py": "71de4048d7b519ebf9bb394f2f1fe179dcb53c68bec623f43e1c9a424fe268a3",
+    "lab/eos/ethernet_security/probe.py": "147dab01816d63b6dbe409cebc5db605a4ccf5abc8ca7029b0154903cd04a0d4"
+  },
+  "conversion_sha256": {},
+  "started_utc": "2026-12-31T23:21:36Z",
+  "finished_utc": "2026-12-31T23:27:02Z",
+  "resources": {
+    "network": "none",
+    "cpus": 1,
+    "memory_bytes": 3221225472,
+    "image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+    "mounts": 0
+  },
+  "artifacts": {
+    "absent.txt": "8b315117e7c26aae3796535a3db148940cd62a862a03360b0c3cd1fe4dcbc55d",
+    "boots.json": "479dbce91e423b71f969e96a3c36299685a30809f2666f7902f6046a405579b4",
+    "factory.txt": "090efb94827cb0e15d3012b22220a1d04f899573f3f6d55b0722d84a79629b05",
+    "false.txt": "8b315117e7c26aae3796535a3db148940cd62a862a03360b0c3cd1fe4dcbc55d",
+    "saved.txt": "090efb94827cb0e15d3012b22220a1d04f899573f3f6d55b0722d84a79629b05"
+  },
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "command": "bash lab/eos/run.sh ztp-boot",
+  "scope": "A private cEOS container with SKIP_ZEROTOUCH_BARRIER_IN_SYSDBINIT=1 and no DHCP server. No USB, bootstrap download or physical power cycle.",
+  "exit_code": 0,
+  "outcome": "Four boot comparisons. The CLI mode followed both explicit flags. The final boot loaded the saved hostname. Each limited management capture saw zero DHCP Discover messages."
+}

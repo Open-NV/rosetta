@@ -10,6 +10,7 @@ from . import (
     PLATFORMS,
     ConfigError,
     check_device,
+    eos_ztp_host,
     inspect,
     merge,
     parse,
@@ -48,6 +49,11 @@ _DISTRIBUTION_COMMANDS = {
     }.items()
     for verb in ("parse", "translate")
 }
+_FILE_COMMANDS = {
+    **_DISTRIBUTION_COMMANDS,
+    "parse-eos-ztp": eos_ztp_host,
+    "translate-eos-ztp": eos_ztp_host,
+}
 
 
 def main():
@@ -70,7 +76,8 @@ def main():
         "translate-iosxe-eogre",
         "parse-sonic-frr-rip",
         "translate-sonic-frr-rip",
-        *_DISTRIBUTION_COMMANDS,
+        *_FILE_COMMANDS,
+        "check-eos-ztp",
         "parse-dell-ptp",
         "translate-dell-ptp",
         "parse-asternos-urpf",
@@ -97,6 +104,10 @@ def main():
         if name in {"parse", "translate", "inspect", "audit", "check-device"}:
             cmd.add_argument("platform", choices=PLATFORMS)
         cmd.add_argument("input", type=Path)
+        if name == "check-eos-ztp":
+            cmd.add_argument(
+                "--status", type=Path, required=True, help="Saved show zerotouch output"
+            )
         if name == "check-sonic-frr-rip":
             cmd.add_argument("--startup", type=Path, required=True, help="Saved FRR RIP sections")
             cmd.add_argument("--running", type=Path, required=True, help="Active FRR RIP sections")
@@ -464,12 +475,21 @@ def main():
             else:
                 sys.stdout.write(vyos_monitor_traffic.render(decode_json(text)))
             return
-        if args.action in _DISTRIBUTION_COMMANDS:
-            adapter = _DISTRIBUTION_COMMANDS[args.action]
+        if args.action == "check-eos-ztp":
+            with args.input.open("rb") as source, args.status.open("rb") as status:
+                result = eos_ztp_host.check_flash(
+                    source.read(4097).decode("ascii"), status.read(513).decode("ascii")
+                )
+            print(json.dumps(result, indent=2))
+            if not result["matches"]:
+                raise SystemExit(1)
+            return
+        if args.action in _FILE_COMMANDS:
+            adapter = _FILE_COMMANDS[args.action]
             with args.input.open("rb") as stream:
                 payload = stream.read(65537)
             if len(payload) > 65536:
-                raise ConfigError("Oversized distribution profile input")
+                raise ConfigError("Oversized configuration file input")
             text = payload.decode("ascii")
             if args.action.startswith("parse-"):
                 print(json.dumps(adapter.parse(text), indent=2))
@@ -763,6 +783,8 @@ def main():
             cli.error("Cannot read or validate the offline declaration")
         if args.action in {"parse-supermicro-igmp", "translate-supermicro-igmp"}:
             cli.error("Cannot read or validate a Supermicro IGMP snooping input")
+        if args.action in {"parse-eos-ztp", "translate-eos-ztp", "check-eos-ztp"}:
+            cli.error("Cannot read or validate the EOS provisioning file")
         if args.action in _DISTRIBUTION_COMMANDS:
             cli.error("Cannot read or validate the SONiC distribution input")
         if args.action in {"parse-dell-ptp", "translate-dell-ptp"}:

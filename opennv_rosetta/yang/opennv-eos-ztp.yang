@@ -1,0 +1,53 @@
+module opennv-eos-ztp {
+  yang-version 1.1;
+  namespace "urn:opennv:eos-ztp";
+  prefix oeztp;
+
+  organization "OpenNV";
+  description
+    "One Arista EOS provisioning input file. Neither the existence of a
+     startup configuration nor boot behavior can be inferred from a file.";
+
+  revision 2026-12-31 {
+    description "Flash disable flag and USB provisioning inputs.";
+    reference
+      "Arista EOS Initial Switch Access, Data Transfer and Recovery Procedures";
+  }
+
+  container provisioning {
+    choice file {
+      mandatory true;
+      container flash {
+        presence "The zerotouch-config file exists.";
+        container config {
+          leaf disable {
+            type boolean;
+            mandatory true;
+            description
+              "Value of DISABLE. A false value still represents a present file.";
+          }
+        }
+      }
+      container usb {
+        presence "A ztpConfig.yaml document exists, possibly an empty mapping.";
+        container config {
+          leaf bootstrap-url {
+            type string { length "1..2048"; }
+            description "HTTPS bootstrap file location.";
+          }
+          leaf server-ca-certificate {
+            type string { length "1..127"; }
+            description "Certificate file basename relative to the USB ztp directory.";
+          }
+          leaf enrollment-token {
+            type string { length "1..127"; }
+            description "Token file basename, never the token itself.";
+          }
+          leaf version {
+            type enumeration { enum "1.0"; }
+          }
+        }
+      }
+    }
+  }
+}

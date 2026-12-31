@@ -1,0 +1,54 @@
+[
+  {
+    "state": "factory",
+    "boot": "2026-12-31T23:21:38.771938168Z",
+    "observed": "2026-12-31T23:22:39.577727+00:00",
+    "zerotouch-config": "DISABLE=True\n",
+    "startup-config": null,
+    "saved_hostname_loaded": false,
+    "observer": "listening",
+    "discover_count": 0,
+    "script_timeout_seconds": 900,
+    "disabled_status": true,
+    "active_status": false
+  },
+  {
+    "state": "false",
+    "boot": "2026-12-31T23:23:00.450007262Z",
+    "observed": "2026-12-31T23:24:06.659790+00:00",
+    "zerotouch-config": "DISABLE=False\n",
+    "startup-config": null,
+    "saved_hostname_loaded": false,
+    "observer": "listening",
+    "discover_count": 0,
+    "script_timeout_seconds": 900,
+    "disabled_status": false,
+    "active_status": false
+  },
+  {
+    "state": "absent",
+    "boot": "2026-12-31T23:24:27.835304344Z",
+    "observed": "2026-12-31T23:25:31.136077+00:00",
+    "zerotouch-config": null,
+    "startup-config": null,
+    "saved_hostname_loaded": false,
+    "observer": "listening",
+    "discover_count": 0,
+    "script_timeout_seconds": 900,
+    "disabled_status": false,
+    "active_status": false
+  },
+  {
+    "state": "saved",
+    "boot": "2026-12-31T23:25:51.959693716Z",
+    "observed": "2026-12-31T23:27:01.756200+00:00",
+    "zerotouch-config": null,
+    "startup-config": "hostname ROSETTA-ZTP-SAVED\n!\n",
+    "saved_hostname_loaded": true,
+    "observer": "listening",
+    "discover_count": 0,
+    "script_timeout_seconds": 900,
+    "disabled_status": true,
+    "active_status": false
+  }
+]

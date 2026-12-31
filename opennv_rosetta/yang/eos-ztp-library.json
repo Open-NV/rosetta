@@ -1,0 +1,12 @@
+{
+  "ietf-yang-library:modules-state": {
+    "module-set-id": "opennv-eos-ztp-2026-12-31",
+    "module": [
+      {
+        "name": "opennv-eos-ztp",
+        "revision": "2026-12-31",
+        "conformance-type": "implement"
+      }
+    ]
+  }
+}
