@@ -1,0 +1,1437 @@
+{
+  "archive_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "build": "master.1318746-cbd805516",
+  "finished": "2026-12-31T18:25:16.461584+00:00",
+  "forwarding_tested": false,
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "inputs_sha256": {
+    "boot.sh": "36dab10873e865b1a04bb8bb3306697d55ab16ddf08ce5578d4319fd865ac664",
+    "cases.json": "2ddd2eb72dde450f87f2d5a27e9827169be268f425d3ce5f3269a0ec08df185c",
+    "guest.py": "5b4efd5b80b444a63ce18752a6b116e2205c5f87846e84b1b938f9989d442eae",
+    "run.py": "fbafa49ae76bd3ef19346016457fad7952884199b4509a2242ef11da6f5db524"
+  },
+  "network": "none",
+  "observation": {
+    "ingress": {
+      "Ethernet0": "oid:0xb000000000622",
+      "Ethernet12": null,
+      "Ethernet4": null,
+      "Ethernet8": null
+    },
+    "members": {
+      "oid:0xc000000000623": {
+        "ACL_TABLE_GROUP_ID": "oid:0xb000000000622",
+        "ACL_TABLE_ID": "oid:0x7000000000621",
+        "PRIORITY": "100"
+      },
+      "oid:0xc000000000625": {
+        "ACL_TABLE_GROUP_ID": "oid:0xb000000000622",
+        "ACL_TABLE_ID": "oid:0x7000000000624",
+        "PRIORITY": "100"
+      }
+    },
+    "oper": {
+      "Ethernet0": "up",
+      "Ethernet12": "up",
+      "Ethernet4": "up",
+      "Ethernet8": "up"
+    },
+    "ports": {
+      "Ethernet0": "oid:0x1000000000002",
+      "Ethernet12": "oid:0x1000000000005",
+      "Ethernet4": "oid:0x1000000000003",
+      "Ethernet8": "oid:0x1000000000004"
+    },
+    "removed": {
+      "bindings": 0,
+      "config": 0,
+      "ingress": {
+        "Ethernet0": "oid:0x0",
+        "Ethernet12": null,
+        "Ethernet4": null,
+        "Ethernet8": null
+      },
+      "rules": 0,
+      "status": 0,
+      "tables": 0
+    },
+    "routed_ports": {
+      "oid:0x600000000061f": "oid:0x1000000000003",
+      "oid:0x6000000000620": "oid:0x1000000000004"
+    },
+    "stages": {
+      "oid:0x7000000000621": "SAI_ACL_STAGE_INGRESS",
+      "oid:0x7000000000624": "SAI_ACL_STAGE_INGRESS"
+    },
+    "steps": [
+      {
+        "case": "single",
+        "entries": {},
+        "groups": {},
+        "neighbors": [],
+        "next_hops": {},
+        "oper": {
+          "Ethernet0": "up",
+          "Ethernet12": "up",
+          "Ethernet4": "up",
+          "Ethernet8": "up"
+        },
+        "ranges": {},
+        "readback": {
+          "ACL_RULE": {
+            "EXTRANET4|PARTNER": {
+              "REDIRECT_ACTION": "192.0.2.1@Ethernet4",
+              "SRC_IP": "198.51.100.0/24",
+              "priority": "2020"
+            },
+            "EXTRANET6|PARTNER": {
+              "REDIRECT_ACTION": "2001:db8:1::1@Ethernet4",
+              "SRC_IPV6": "2001:db8:10::/48",
+              "priority": "2020"
+            }
+          },
+          "ACL_TABLE": {
+            "EXTRANET4": {
+              "ports": [
+                "Ethernet0"
+              ],
+              "stage": "INGRESS",
+              "type": "L3"
+            },
+            "EXTRANET6": {
+              "ports": [
+                "Ethernet0"
+              ],
+              "stage": "INGRESS",
+              "type": "L3V6"
+            }
+          }
+        },
+        "rule_status": {
+          "EXTRANET4|PARTNER": "Inactive",
+          "EXTRANET6|PARTNER": "Inactive"
+        },
+        "step": "before-neighbors"
+      },
+      {
+        "case": "single",
+        "entries": {},
+        "groups": {},
+        "neighbors": [
+          "NEIGH_TABLE:Ethernet4:192.0.2.1",
+          "NEIGH_TABLE:Ethernet4:2001:db8:1::1"
+        ],
+        "next_hops": {
+          "oid:0x4000000000626": {
+            "IP": "192.0.2.1",
+            "ROUTER_INTERFACE_ID": "oid:0x600000000061f",
+            "TYPE": "SAI_NEXT_HOP_TYPE_IP"
+          },
+          "oid:0x4000000000627": {
+            "IP": "2001:db8:1::1",
+            "ROUTER_INTERFACE_ID": "oid:0x600000000061f",
+            "TYPE": "SAI_NEXT_HOP_TYPE_IP"
+          }
+        },
+        "oper": {
+          "Ethernet0": "up",
+          "Ethernet12": "up",
+          "Ethernet4": "up",
+          "Ethernet8": "up"
+        },
+        "ranges": {},
+        "readback": {
+          "ACL_RULE": {
+            "EXTRANET4|PARTNER": {
+              "REDIRECT_ACTION": "192.0.2.1@Ethernet4",
+              "SRC_IP": "198.51.100.0/24",
+              "priority": "2020"
+            },
+            "EXTRANET6|PARTNER": {
+              "REDIRECT_ACTION": "2001:db8:1::1@Ethernet4",
+              "SRC_IPV6": "2001:db8:10::/48",
+              "priority": "2020"
+            }
+          },
+          "ACL_TABLE": {
+            "EXTRANET4": {
+              "ports": [
+                "Ethernet0"
+              ],
+              "stage": "INGRESS",
+              "type": "L3"
+            },
+            "EXTRANET6": {
+              "ports": [
+                "Ethernet0"
+              ],
+              "stage": "INGRESS",
+              "type": "L3V6"
+            }
+          }
+        },
+        "rule_status": {
+          "EXTRANET4|PARTNER": "Inactive",
+          "EXTRANET6|PARTNER": "Inactive"
+        },
+        "step": "neighbors-learned"
+      },
+      {
+        "case": "single",
+        "entries": {
+          "oid:0x8000000000629": {
+            "ACTION_COUNTER": "oid:0x9000000000628",
+            "ACTION_REDIRECT": "oid:0x4000000000626",
+            "ADMIN_STATE": "true",
+            "FIELD_SRC_IP": "198.51.100.0&mask:255.255.255.0",
+            "PRIORITY": "2020",
+            "TABLE_ID": "oid:0x7000000000621"
+          },
+          "oid:0x800000000062b": {
+            "ACTION_COUNTER": "oid:0x900000000062a",
+            "ACTION_REDIRECT": "oid:0x4000000000627",
+            "ADMIN_STATE": "true",
+            "FIELD_SRC_IPV6": "2001:db8:10::&mask:ffff:ffff:ffff::",
+            "PRIORITY": "2020",
+            "TABLE_ID": "oid:0x7000000000624"
+          }
+        },
+        "groups": {},
+        "neighbors": [
+          "NEIGH_TABLE:Ethernet4:192.0.2.1",
+          "NEIGH_TABLE:Ethernet4:2001:db8:1::1"
+        ],
+        "next_hops": {
+          "oid:0x4000000000626": {
+            "IP": "192.0.2.1",
+            "ROUTER_INTERFACE_ID": "oid:0x600000000061f",
+            "TYPE": "SAI_NEXT_HOP_TYPE_IP"
+          },
+          "oid:0x4000000000627": {
+            "IP": "2001:db8:1::1",
+            "ROUTER_INTERFACE_ID": "oid:0x600000000061f",
+            "TYPE": "SAI_NEXT_HOP_TYPE_IP"
+          }
+        },
+        "oper": {
+          "Ethernet0": "up",
+          "Ethernet12": "up",
+          "Ethernet4": "up",
+          "Ethernet8": "up"
+        },
+        "ranges": {},
+        "readback": {
+          "ACL_RULE": {
+            "EXTRANET4|PARTNER": {
+              "REDIRECT_ACTION": "192.0.2.1@Ethernet4",
+              "SRC_IP": "198.51.100.0/24",
+              "priority": "2020"
+            },
+            "EXTRANET6|PARTNER": {
+              "REDIRECT_ACTION": "2001:db8:1::1@Ethernet4",
+              "SRC_IPV6": "2001:db8:10::/48",
+              "priority": "2020"
+            }
+          },
+          "ACL_TABLE": {
+            "EXTRANET4": {
+              "ports": [
+                "Ethernet0"
+              ],
+              "stage": "INGRESS",
+              "type": "L3"
+            },
+            "EXTRANET6": {
+              "ports": [
+                "Ethernet0"
+              ],
+              "stage": "INGRESS",
+              "type": "L3V6"
+            }
+          }
+        },
+        "rule_status": {
+          "EXTRANET4|PARTNER": "Active",
+          "EXTRANET6|PARTNER": "Active"
+        },
+        "step": "rules-reapplied"
+      },
+      {
+        "case": "single",
+        "entries": {
+          "oid:0x8000000000629": {
+            "ACTION_COUNTER": "oid:0x9000000000628",
+            "ACTION_REDIRECT": "oid:0x4000000000626",
+            "ADMIN_STATE": "true",
+            "FIELD_SRC_IP": "198.51.100.0&mask:255.255.255.0",
+            "PRIORITY": "2020",
+            "TABLE_ID": "oid:0x7000000000621"
+          },
+          "oid:0x800000000062b": {
+            "ACTION_COUNTER": "oid:0x900000000062a",
+            "ACTION_REDIRECT": "oid:0x4000000000627",
+            "ADMIN_STATE": "true",
+            "FIELD_SRC_IPV6": "2001:db8:10::&mask:ffff:ffff:ffff::",
+            "PRIORITY": "2020",
+            "TABLE_ID": "oid:0x7000000000624"
+          }
+        },
+        "groups": {},
+        "neighbors": [],
+        "next_hops": {
+          "oid:0x4000000000626": {
+            "IP": "192.0.2.1",
+            "ROUTER_INTERFACE_ID": "oid:0x600000000061f",
+            "TYPE": "SAI_NEXT_HOP_TYPE_IP"
+          },
+          "oid:0x4000000000627": {
+            "IP": "2001:db8:1::1",
+            "ROUTER_INTERFACE_ID": "oid:0x600000000061f",
+            "TYPE": "SAI_NEXT_HOP_TYPE_IP"
+          }
+        },
+        "oper": {
+          "Ethernet0": "up",
+          "Ethernet12": "up",
+          "Ethernet4": "up",
+          "Ethernet8": "up"
+        },
+        "ranges": {},
+        "readback": {
+          "ACL_RULE": {
+            "EXTRANET4|PARTNER": {
+              "REDIRECT_ACTION": "192.0.2.1@Ethernet4",
+              "SRC_IP": "198.51.100.0/24",
+              "priority": "2020"
+            },
+            "EXTRANET6|PARTNER": {
+              "REDIRECT_ACTION": "2001:db8:1::1@Ethernet4",
+              "SRC_IPV6": "2001:db8:10::/48",
+              "priority": "2020"
+            }
+          },
+          "ACL_TABLE": {
+            "EXTRANET4": {
+              "ports": [
+                "Ethernet0"
+              ],
+              "stage": "INGRESS",
+              "type": "L3"
+            },
+            "EXTRANET6": {
+              "ports": [
+                "Ethernet0"
+              ],
+              "stage": "INGRESS",
+              "type": "L3V6"
+            }
+          }
+        },
+        "rule_status": {
+          "EXTRANET4|PARTNER": "Active",
+          "EXTRANET6|PARTNER": "Active"
+        },
+        "step": "neighbors-removed"
+      },
+      {
+        "case": "single",
+        "entries": {
+          "oid:0x8000000000629": {
+            "ACTION_COUNTER": "oid:0x9000000000628",
+            "ACTION_REDIRECT": "oid:0x4000000000626",
+            "ADMIN_STATE": "true",
+            "FIELD_SRC_IP": "198.51.100.0&mask:255.255.255.0",
+            "PRIORITY": "2020",
+            "TABLE_ID": "oid:0x7000000000621"
+          },
+          "oid:0x800000000062b": {
+            "ACTION_COUNTER": "oid:0x900000000062a",
+            "ACTION_REDIRECT": "oid:0x4000000000627",
+            "ADMIN_STATE": "true",
+            "FIELD_SRC_IPV6": "2001:db8:10::&mask:ffff:ffff:ffff::",
+            "PRIORITY": "2020",
+            "TABLE_ID": "oid:0x7000000000624"
+          }
+        },
+        "groups": {},
+        "neighbors": [
+          "NEIGH_TABLE:Ethernet4:192.0.2.1",
+          "NEIGH_TABLE:Ethernet4:2001:db8:1::1"
+        ],
+        "next_hops": {
+          "oid:0x4000000000626": {
+            "IP": "192.0.2.1",
+            "ROUTER_INTERFACE_ID": "oid:0x600000000061f",
+            "TYPE": "SAI_NEXT_HOP_TYPE_IP"
+          },
+          "oid:0x4000000000627": {
+            "IP": "2001:db8:1::1",
+            "ROUTER_INTERFACE_ID": "oid:0x600000000061f",
+            "TYPE": "SAI_NEXT_HOP_TYPE_IP"
+          }
+        },
+        "oper": {
+          "Ethernet0": "up",
+          "Ethernet12": "up",
+          "Ethernet4": "up",
+          "Ethernet8": "up"
+        },
+        "ranges": {},
+        "readback": {
+          "ACL_RULE": {
+            "EXTRANET4|PARTNER": {
+              "REDIRECT_ACTION": "192.0.2.1@Ethernet4",
+              "SRC_IP": "198.51.100.0/24",
+              "priority": "2020"
+            },
+            "EXTRANET6|PARTNER": {
+              "REDIRECT_ACTION": "2001:db8:1::1@Ethernet4",
+              "SRC_IPV6": "2001:db8:10::/48",
+              "priority": "2020"
+            }
+          },
+          "ACL_TABLE": {
+            "EXTRANET4": {
+              "ports": [
+                "Ethernet0"
+              ],
+              "stage": "INGRESS",
+              "type": "L3"
+            },
+            "EXTRANET6": {
+              "ports": [
+                "Ethernet0"
+              ],
+              "stage": "INGRESS",
+              "type": "L3V6"
+            }
+          }
+        },
+        "rule_status": {
+          "EXTRANET4|PARTNER": "Active",
+          "EXTRANET6|PARTNER": "Active"
+        },
+        "step": "neighbors-restored"
+      },
+      {
+        "case": "resolved",
+        "entries": {
+          "oid:0x800000000062f": {
+            "ACTION_COUNTER": "oid:0x900000000062e",
+            "ACTION_REDIRECT": "oid:0x4000000000626",
+            "ADMIN_STATE": "true",
+            "FIELD_DST_IP": "203.0.113.64&mask:255.255.255.192",
+            "PRIORITY": "2020",
+            "TABLE_ID": "oid:0x7000000000621"
+          },
+          "oid:0x8000000000631": {
+            "ACTION_COUNTER": "oid:0x9000000000630",
+            "ACTION_REDIRECT": "oid:0x4000000000627",
+            "ADMIN_STATE": "true",
+            "FIELD_DST_IPV6": "2001:db8:30::&mask:ffff:ffff:ffff::",
+            "PRIORITY": "2020",
+            "TABLE_ID": "oid:0x7000000000624"
+          }
+        },
+        "groups": {},
+        "neighbors": [
+          "NEIGH_TABLE:Ethernet4:192.0.2.1",
+          "NEIGH_TABLE:Ethernet4:2001:db8:1::1",
+          "NEIGH_TABLE:Ethernet8:192.0.2.5",
+          "NEIGH_TABLE:Ethernet8:2001:db8:2::1"
+        ],
+        "next_hops": {
+          "oid:0x4000000000626": {
+            "IP": "192.0.2.1",
+            "ROUTER_INTERFACE_ID": "oid:0x600000000061f",
+            "TYPE": "SAI_NEXT_HOP_TYPE_IP"
+          },
+          "oid:0x4000000000627": {
+            "IP": "2001:db8:1::1",
+            "ROUTER_INTERFACE_ID": "oid:0x600000000061f",
+            "TYPE": "SAI_NEXT_HOP_TYPE_IP"
+          },
+          "oid:0x400000000062c": {
+            "IP": "192.0.2.5",
+            "ROUTER_INTERFACE_ID": "oid:0x6000000000620",
+            "TYPE": "SAI_NEXT_HOP_TYPE_IP"
+          },
+          "oid:0x400000000062d": {
+            "IP": "2001:db8:2::1",
+            "ROUTER_INTERFACE_ID": "oid:0x6000000000620",
+            "TYPE": "SAI_NEXT_HOP_TYPE_IP"
+          }
+        },
+        "oper": {
+          "Ethernet0": "up",
+          "Ethernet12": "up",
+          "Ethernet4": "up",
+          "Ethernet8": "up"
+        },
+        "ranges": {},
+        "readback": {
+          "ACL_RULE": {
+            "EXTRANET4|PARTNER": {
+              "DST_IP": "203.0.113.64/26",
+              "REDIRECT_ACTION": "192.0.2.1",
+              "priority": "2020"
+            },
+            "EXTRANET6|PARTNER": {
+              "DST_IPV6": "2001:db8:30::/48",
+              "REDIRECT_ACTION": "2001:db8:1::1",
+              "priority": "2020"
+            }
+          },
+          "ACL_TABLE": {
+            "EXTRANET4": {
+              "ports": [
+                "Ethernet0"
+              ],
+              "stage": "INGRESS",
+              "type": "L3"
+            },
+            "EXTRANET6": {
+              "ports": [
+                "Ethernet0"
+              ],
+              "stage": "INGRESS",
+              "type": "L3V6"
+            }
+          }
+        },
+        "rule_status": {
+          "EXTRANET4|PARTNER": "Active",
+          "EXTRANET6|PARTNER": "Active"
+        },
+        "step": "resolved"
+      },
+      {
+        "case": "compat",
+        "entries": {
+          "oid:0x8000000000633": {
+            "ACTION_COUNTER": "oid:0x9000000000632",
+            "ACTION_REDIRECT": "oid:0x4000000000626",
+            "ADMIN_STATE": "true",
+            "FIELD_DST_IP": "203.0.113.64&mask:255.255.255.192",
+            "FIELD_SRC_IP": "198.51.100.0&mask:255.255.255.0",
+            "PRIORITY": "2020",
+            "TABLE_ID": "oid:0x7000000000621"
+          },
+          "oid:0x8000000000635": {
+            "ACTION_COUNTER": "oid:0x9000000000634",
+            "ACTION_REDIRECT": "oid:0x4000000000627",
+            "ADMIN_STATE": "true",
+            "FIELD_DST_IPV6": "2001:db8:30::&mask:ffff:ffff:ffff::",
+            "FIELD_SRC_IPV6": "2001:db8:10::&mask:ffff:ffff:ffff::",
+            "PRIORITY": "2020",
+            "TABLE_ID": "oid:0x7000000000624"
+          }
+        },
+        "groups": {},
+        "neighbors": [
+          "NEIGH_TABLE:Ethernet4:192.0.2.1",
+          "NEIGH_TABLE:Ethernet4:2001:db8:1::1",
+          "NEIGH_TABLE:Ethernet8:192.0.2.5",
+          "NEIGH_TABLE:Ethernet8:2001:db8:2::1"
+        ],
+        "next_hops": {
+          "oid:0x4000000000626": {
+            "IP": "192.0.2.1",
+            "ROUTER_INTERFACE_ID": "oid:0x600000000061f",
+            "TYPE": "SAI_NEXT_HOP_TYPE_IP"
+          },
+          "oid:0x4000000000627": {
+            "IP": "2001:db8:1::1",
+            "ROUTER_INTERFACE_ID": "oid:0x600000000061f",
+            "TYPE": "SAI_NEXT_HOP_TYPE_IP"
+          },
+          "oid:0x400000000062c": {
+            "IP": "192.0.2.5",
+            "ROUTER_INTERFACE_ID": "oid:0x6000000000620",
+            "TYPE": "SAI_NEXT_HOP_TYPE_IP"
+          },
+          "oid:0x400000000062d": {
+            "IP": "2001:db8:2::1",
+            "ROUTER_INTERFACE_ID": "oid:0x6000000000620",
+            "TYPE": "SAI_NEXT_HOP_TYPE_IP"
+          }
+        },
+        "oper": {
+          "Ethernet0": "up",
+          "Ethernet12": "up",
+          "Ethernet4": "up",
+          "Ethernet8": "up"
+        },
+        "ranges": {},
+        "readback": {
+          "ACL_RULE": {
+            "EXTRANET4|PARTNER": {
+              "DST_IP": "203.0.113.64/26",
+              "PACKET_ACTION": "REDIRECT:192.0.2.1@Ethernet4",
+              "SRC_IP": "198.51.100.0/24",
+              "priority": "2020"
+            },
+            "EXTRANET6|PARTNER": {
+              "DST_IPV6": "2001:db8:30::/48",
+              "PACKET_ACTION": "REDIRECT:2001:db8:1::1@Ethernet4",
+              "SRC_IPV6": "2001:db8:10::/48",
+              "priority": "2020"
+            }
+          },
+          "ACL_TABLE": {
+            "EXTRANET4": {
+              "ports": [
+                "Ethernet0"
+              ],
+              "stage": "INGRESS",
+              "type": "L3"
+            },
+            "EXTRANET6": {
+              "ports": [
+                "Ethernet0"
+              ],
+              "stage": "INGRESS",
+              "type": "L3V6"
+            }
+          }
+        },
+        "rule_status": {
+          "EXTRANET4|PARTNER": "Active",
+          "EXTRANET6|PARTNER": "Active"
+        },
+        "step": "compat"
+      },
+      {
+        "case": "port",
+        "entries": {
+          "oid:0x8000000000637": {
+            "ACTION_COUNTER": "oid:0x9000000000636",
+            "ACTION_REDIRECT": "oid:0x1000000000004",
+            "ADMIN_STATE": "true",
+            "FIELD_DST_IP": "203.0.113.64&mask:255.255.255.192",
+            "FIELD_SRC_IP": "198.51.100.0&mask:255.255.255.0",
+            "PRIORITY": "2020",
+            "TABLE_ID": "oid:0x7000000000621"
+          },
+          "oid:0x8000000000639": {
+            "ACTION_COUNTER": "oid:0x9000000000638",
+            "ACTION_REDIRECT": "oid:0x1000000000004",
+            "ADMIN_STATE": "true",
+            "FIELD_DST_IPV6": "2001:db8:30::&mask:ffff:ffff:ffff::",
+            "FIELD_SRC_IPV6": "2001:db8:10::&mask:ffff:ffff:ffff::",
+            "PRIORITY": "2020",
+            "TABLE_ID": "oid:0x7000000000624"
+          }
+        },
+        "groups": {},
+        "neighbors": [
+          "NEIGH_TABLE:Ethernet4:192.0.2.1",
+          "NEIGH_TABLE:Ethernet4:2001:db8:1::1",
+          "NEIGH_TABLE:Ethernet8:192.0.2.5",
+          "NEIGH_TABLE:Ethernet8:2001:db8:2::1"
+        ],
+        "next_hops": {
+          "oid:0x4000000000626": {
+            "IP": "192.0.2.1",
+            "ROUTER_INTERFACE_ID": "oid:0x600000000061f",
+            "TYPE": "SAI_NEXT_HOP_TYPE_IP"
+          },
+          "oid:0x4000000000627": {
+            "IP": "2001:db8:1::1",
+            "ROUTER_INTERFACE_ID": "oid:0x600000000061f",
+            "TYPE": "SAI_NEXT_HOP_TYPE_IP"
+          },
+          "oid:0x400000000062c": {
+            "IP": "192.0.2.5",
+            "ROUTER_INTERFACE_ID": "oid:0x6000000000620",
+            "TYPE": "SAI_NEXT_HOP_TYPE_IP"
+          },
+          "oid:0x400000000062d": {
+            "IP": "2001:db8:2::1",
+            "ROUTER_INTERFACE_ID": "oid:0x6000000000620",
+            "TYPE": "SAI_NEXT_HOP_TYPE_IP"
+          }
+        },
+        "oper": {
+          "Ethernet0": "up",
+          "Ethernet12": "up",
+          "Ethernet4": "up",
+          "Ethernet8": "up"
+        },
+        "ranges": {},
+        "readback": {
+          "ACL_RULE": {
+            "EXTRANET4|PARTNER": {
+              "DST_IP": "203.0.113.64/26",
+              "REDIRECT_ACTION": "Ethernet8",
+              "SRC_IP": "198.51.100.0/24",
+              "priority": "2020"
+            },
+            "EXTRANET6|PARTNER": {
+              "DST_IPV6": "2001:db8:30::/48",
+              "REDIRECT_ACTION": "Ethernet8",
+              "SRC_IPV6": "2001:db8:10::/48",
+              "priority": "2020"
+            }
+          },
+          "ACL_TABLE": {
+            "EXTRANET4": {
+              "ports": [
+                "Ethernet0"
+              ],
+              "stage": "INGRESS",
+              "type": "L3"
+            },
+            "EXTRANET6": {
+              "ports": [
+                "Ethernet0"
+              ],
+              "stage": "INGRESS",
+              "type": "L3V6"
+            }
+          }
+        },
+        "rule_status": {
+          "EXTRANET4|PARTNER": "Active",
+          "EXTRANET6|PARTNER": "Active"
+        },
+        "step": "port"
+      },
+      {
+        "case": "compat-protocol",
+        "entries": {
+          "oid:0x800000000063b": {
+            "ACTION_COUNTER": "oid:0x900000000063a",
+            "ACTION_REDIRECT": "oid:0x4000000000626",
+            "ADMIN_STATE": "true",
+            "FIELD_DST_IP": "203.0.113.64&mask:255.255.255.192",
+            "FIELD_IP_PROTOCOL": "6&mask:0xff",
+            "FIELD_L4_DST_PORT": "443&mask:0xffff",
+            "FIELD_SRC_IP": "198.51.100.0&mask:255.255.255.0",
+            "PRIORITY": "2020",
+            "TABLE_ID": "oid:0x7000000000621"
+          },
+          "oid:0x800000000063d": {
+            "ACTION_COUNTER": "oid:0x900000000063c",
+            "ACTION_REDIRECT": "oid:0x4000000000627",
+            "ADMIN_STATE": "true",
+            "FIELD_DST_IPV6": "2001:db8:30::&mask:ffff:ffff:ffff::",
+            "FIELD_IPV6_NEXT_HEADER": "6&mask:0xff",
+            "FIELD_L4_DST_PORT": "443&mask:0xffff",
+            "FIELD_SRC_IPV6": "2001:db8:10::&mask:ffff:ffff:ffff::",
+            "PRIORITY": "2020",
+            "TABLE_ID": "oid:0x7000000000624"
+          },
+          "oid:0x800000000063f": {
+            "ACTION_COUNTER": "oid:0x900000000063e",
+            "ACTION_PACKET_ACTION": "SAI_PACKET_ACTION_DROP",
+            "ADMIN_STATE": "true",
+            "FIELD_SRC_IP": "198.51.100.0&mask:255.255.255.0",
+            "PRIORITY": "100",
+            "TABLE_ID": "oid:0x7000000000621"
+          },
+          "oid:0x8000000000641": {
+            "ACTION_COUNTER": "oid:0x9000000000640",
+            "ACTION_PACKET_ACTION": "SAI_PACKET_ACTION_DROP",
+            "ADMIN_STATE": "true",
+            "FIELD_SRC_IPV6": "2001:db8:10::&mask:ffff:ffff:ffff::",
+            "PRIORITY": "100",
+            "TABLE_ID": "oid:0x7000000000624"
+          }
+        },
+        "groups": {},
+        "neighbors": [
+          "NEIGH_TABLE:Ethernet4:192.0.2.1",
+          "NEIGH_TABLE:Ethernet4:2001:db8:1::1",
+          "NEIGH_TABLE:Ethernet8:192.0.2.5",
+          "NEIGH_TABLE:Ethernet8:2001:db8:2::1"
+        ],
+        "next_hops": {
+          "oid:0x4000000000626": {
+            "IP": "192.0.2.1",
+            "ROUTER_INTERFACE_ID": "oid:0x600000000061f",
+            "TYPE": "SAI_NEXT_HOP_TYPE_IP"
+          },
+          "oid:0x4000000000627": {
+            "IP": "2001:db8:1::1",
+            "ROUTER_INTERFACE_ID": "oid:0x600000000061f",
+            "TYPE": "SAI_NEXT_HOP_TYPE_IP"
+          },
+          "oid:0x400000000062c": {
+            "IP": "192.0.2.5",
+            "ROUTER_INTERFACE_ID": "oid:0x6000000000620",
+            "TYPE": "SAI_NEXT_HOP_TYPE_IP"
+          },
+          "oid:0x400000000062d": {
+            "IP": "2001:db8:2::1",
+            "ROUTER_INTERFACE_ID": "oid:0x6000000000620",
+            "TYPE": "SAI_NEXT_HOP_TYPE_IP"
+          }
+        },
+        "oper": {
+          "Ethernet0": "up",
+          "Ethernet12": "up",
+          "Ethernet4": "up",
+          "Ethernet8": "up"
+        },
+        "ranges": {},
+        "readback": {
+          "ACL_RULE": {
+            "EXTRANET4|DENY": {
+              "PACKET_ACTION": "DROP",
+              "SRC_IP": "198.51.100.0/24",
+              "priority": "100"
+            },
+            "EXTRANET4|PARTNER": {
+              "DST_IP": "203.0.113.64/26",
+              "IP_PROTOCOL": "6",
+              "L4_DST_PORT": "443",
+              "REDIRECT_ACTION": "192.0.2.1@Ethernet4",
+              "SRC_IP": "198.51.100.0/24",
+              "priority": "2020"
+            },
+            "EXTRANET6|DENY": {
+              "PACKET_ACTION": "DROP",
+              "SRC_IPV6": "2001:db8:10::/48",
+              "priority": "100"
+            },
+            "EXTRANET6|PARTNER": {
+              "DST_IPV6": "2001:db8:30::/48",
+              "IP_PROTOCOL": "6",
+              "L4_DST_PORT": "443",
+              "REDIRECT_ACTION": "2001:db8:1::1@Ethernet4",
+              "SRC_IPV6": "2001:db8:10::/48",
+              "priority": "2020"
+            }
+          },
+          "ACL_TABLE": {
+            "EXTRANET4": {
+              "ports": [
+                "Ethernet0"
+              ],
+              "stage": "INGRESS",
+              "type": "L3"
+            },
+            "EXTRANET6": {
+              "ports": [
+                "Ethernet0"
+              ],
+              "stage": "INGRESS",
+              "type": "L3V6"
+            }
+          }
+        },
+        "rule_status": {
+          "EXTRANET4|DENY": "Active",
+          "EXTRANET4|PARTNER": "Active",
+          "EXTRANET6|DENY": "Active",
+          "EXTRANET6|PARTNER": "Active"
+        },
+        "step": "compat-protocol"
+      },
+      {
+        "case": "service",
+        "entries": {
+          "oid:0x8000000000643": {
+            "ACTION_COUNTER": "oid:0x9000000000642",
+            "ACTION_REDIRECT": "oid:0x4000000000626",
+            "ADMIN_STATE": "true",
+            "FIELD_DST_IP": "203.0.113.64&mask:255.255.255.192",
+            "FIELD_IP_PROTOCOL": "6&mask:0xff",
+            "FIELD_L4_DST_PORT": "443&mask:0xffff",
+            "FIELD_SRC_IP": "198.51.100.0&mask:255.255.255.0",
+            "PRIORITY": "2020",
+            "TABLE_ID": "oid:0x7000000000621"
+          },
+          "oid:0x8000000000645": {
+            "ACTION_COUNTER": "oid:0x9000000000644",
+            "ACTION_REDIRECT": "oid:0x4000000000627",
+            "ADMIN_STATE": "true",
+            "FIELD_DST_IPV6": "2001:db8:30::&mask:ffff:ffff:ffff::",
+            "FIELD_IPV6_NEXT_HEADER": "6&mask:0xff",
+            "FIELD_L4_DST_PORT": "443&mask:0xffff",
+            "FIELD_SRC_IPV6": "2001:db8:10::&mask:ffff:ffff:ffff::",
+            "PRIORITY": "2020",
+            "TABLE_ID": "oid:0x7000000000624"
+          },
+          "oid:0x8000000000647": {
+            "ACTION_COUNTER": "oid:0x9000000000646",
+            "ACTION_PACKET_ACTION": "SAI_PACKET_ACTION_DROP",
+            "ADMIN_STATE": "true",
+            "FIELD_SRC_IP": "198.51.100.0&mask:255.255.255.0",
+            "PRIORITY": "100",
+            "TABLE_ID": "oid:0x7000000000621"
+          },
+          "oid:0x8000000000649": {
+            "ACTION_COUNTER": "oid:0x9000000000648",
+            "ACTION_PACKET_ACTION": "SAI_PACKET_ACTION_DROP",
+            "ADMIN_STATE": "true",
+            "FIELD_SRC_IPV6": "2001:db8:10::&mask:ffff:ffff:ffff::",
+            "PRIORITY": "100",
+            "TABLE_ID": "oid:0x7000000000624"
+          }
+        },
+        "groups": {},
+        "neighbors": [
+          "NEIGH_TABLE:Ethernet4:192.0.2.1",
+          "NEIGH_TABLE:Ethernet4:2001:db8:1::1",
+          "NEIGH_TABLE:Ethernet8:192.0.2.5",
+          "NEIGH_TABLE:Ethernet8:2001:db8:2::1"
+        ],
+        "next_hops": {
+          "oid:0x4000000000626": {
+            "IP": "192.0.2.1",
+            "ROUTER_INTERFACE_ID": "oid:0x600000000061f",
+            "TYPE": "SAI_NEXT_HOP_TYPE_IP"
+          },
+          "oid:0x4000000000627": {
+            "IP": "2001:db8:1::1",
+            "ROUTER_INTERFACE_ID": "oid:0x600000000061f",
+            "TYPE": "SAI_NEXT_HOP_TYPE_IP"
+          },
+          "oid:0x400000000062c": {
+            "IP": "192.0.2.5",
+            "ROUTER_INTERFACE_ID": "oid:0x6000000000620",
+            "TYPE": "SAI_NEXT_HOP_TYPE_IP"
+          },
+          "oid:0x400000000062d": {
+            "IP": "2001:db8:2::1",
+            "ROUTER_INTERFACE_ID": "oid:0x6000000000620",
+            "TYPE": "SAI_NEXT_HOP_TYPE_IP"
+          }
+        },
+        "oper": {
+          "Ethernet0": "up",
+          "Ethernet12": "up",
+          "Ethernet4": "up",
+          "Ethernet8": "up"
+        },
+        "ranges": {},
+        "readback": {
+          "ACL_RULE": {
+            "EXTRANET4|DENY": {
+              "PACKET_ACTION": "DROP",
+              "SRC_IP": "198.51.100.0/24",
+              "priority": "100"
+            },
+            "EXTRANET4|PARTNER": {
+              "DST_IP": "203.0.113.64/26",
+              "IP_PROTOCOL": "6",
+              "L4_DST_PORT": "443",
+              "REDIRECT_ACTION": "192.0.2.1@Ethernet4",
+              "SRC_IP": "198.51.100.0/24",
+              "priority": "2020"
+            },
+            "EXTRANET6|DENY": {
+              "PACKET_ACTION": "DROP",
+              "SRC_IPV6": "2001:db8:10::/48",
+              "priority": "100"
+            },
+            "EXTRANET6|PARTNER": {
+              "DST_IPV6": "2001:db8:30::/48",
+              "L4_DST_PORT": "443",
+              "NEXT_HEADER": "6",
+              "REDIRECT_ACTION": "2001:db8:1::1@Ethernet4",
+              "SRC_IPV6": "2001:db8:10::/48",
+              "priority": "2020"
+            }
+          },
+          "ACL_TABLE": {
+            "EXTRANET4": {
+              "ports": [
+                "Ethernet0"
+              ],
+              "stage": "INGRESS",
+              "type": "L3"
+            },
+            "EXTRANET6": {
+              "ports": [
+                "Ethernet0"
+              ],
+              "stage": "INGRESS",
+              "type": "L3V6"
+            }
+          }
+        },
+        "rule_status": {
+          "EXTRANET4|DENY": "Active",
+          "EXTRANET4|PARTNER": "Active",
+          "EXTRANET6|DENY": "Active",
+          "EXTRANET6|PARTNER": "Active"
+        },
+        "step": "service"
+      },
+      {
+        "case": "group",
+        "entries": {
+          "oid:0x800000000064f": {
+            "ACTION_COUNTER": "oid:0x900000000064d",
+            "ACTION_REDIRECT": "oid:0x500000000064a",
+            "ADMIN_STATE": "true",
+            "FIELD_ACL_RANGE_TYPE": "1:oid:0xa00000000064e",
+            "FIELD_DST_IP": "203.0.113.64&mask:255.255.255.192",
+            "FIELD_IP_PROTOCOL": "17&mask:0xff",
+            "PRIORITY": "2020",
+            "TABLE_ID": "oid:0x7000000000621"
+          },
+          "oid:0x8000000000654": {
+            "ACTION_COUNTER": "oid:0x9000000000653",
+            "ACTION_REDIRECT": "oid:0x5000000000650",
+            "ADMIN_STATE": "true",
+            "FIELD_ACL_RANGE_TYPE": "1:oid:0xa00000000064e",
+            "FIELD_DST_IPV6": "2001:db8:30::&mask:ffff:ffff:ffff::",
+            "FIELD_IPV6_NEXT_HEADER": "17&mask:0xff",
+            "PRIORITY": "2020",
+            "TABLE_ID": "oid:0x7000000000624"
+          }
+        },
+        "groups": {
+          "oid:0x2d00000000064b": {
+            "NEXT_HOP_GROUP_ID": "oid:0x500000000064a",
+            "NEXT_HOP_ID": "oid:0x4000000000626"
+          },
+          "oid:0x2d00000000064c": {
+            "NEXT_HOP_GROUP_ID": "oid:0x500000000064a",
+            "NEXT_HOP_ID": "oid:0x400000000062c"
+          },
+          "oid:0x2d000000000651": {
+            "NEXT_HOP_GROUP_ID": "oid:0x5000000000650",
+            "NEXT_HOP_ID": "oid:0x4000000000627"
+          },
+          "oid:0x2d000000000652": {
+            "NEXT_HOP_GROUP_ID": "oid:0x5000000000650",
+            "NEXT_HOP_ID": "oid:0x400000000062d"
+          }
+        },
+        "neighbors": [
+          "NEIGH_TABLE:Ethernet4:192.0.2.1",
+          "NEIGH_TABLE:Ethernet4:2001:db8:1::1",
+          "NEIGH_TABLE:Ethernet8:192.0.2.5",
+          "NEIGH_TABLE:Ethernet8:2001:db8:2::1"
+        ],
+        "next_hops": {
+          "oid:0x4000000000626": {
+            "IP": "192.0.2.1",
+            "ROUTER_INTERFACE_ID": "oid:0x600000000061f",
+            "TYPE": "SAI_NEXT_HOP_TYPE_IP"
+          },
+          "oid:0x4000000000627": {
+            "IP": "2001:db8:1::1",
+            "ROUTER_INTERFACE_ID": "oid:0x600000000061f",
+            "TYPE": "SAI_NEXT_HOP_TYPE_IP"
+          },
+          "oid:0x400000000062c": {
+            "IP": "192.0.2.5",
+            "ROUTER_INTERFACE_ID": "oid:0x6000000000620",
+            "TYPE": "SAI_NEXT_HOP_TYPE_IP"
+          },
+          "oid:0x400000000062d": {
+            "IP": "2001:db8:2::1",
+            "ROUTER_INTERFACE_ID": "oid:0x6000000000620",
+            "TYPE": "SAI_NEXT_HOP_TYPE_IP"
+          }
+        },
+        "oper": {
+          "Ethernet0": "up",
+          "Ethernet12": "up",
+          "Ethernet4": "up",
+          "Ethernet8": "up"
+        },
+        "ranges": {
+          "oid:0xa00000000064e": {
+            "LIMIT": "5000,5010",
+            "TYPE": "SAI_ACL_RANGE_TYPE_L4_DST_PORT_RANGE"
+          }
+        },
+        "readback": {
+          "ACL_RULE": {
+            "EXTRANET4|PARTNER": {
+              "DST_IP": "203.0.113.64/26",
+              "IP_PROTOCOL": "17",
+              "L4_DST_PORT_RANGE": "5000-5010",
+              "REDIRECT_ACTION": "192.0.2.1@Ethernet4,192.0.2.5@Ethernet8",
+              "priority": "2020"
+            },
+            "EXTRANET6|PARTNER": {
+              "DST_IPV6": "2001:db8:30::/48",
+              "L4_DST_PORT_RANGE": "5000-5010",
+              "NEXT_HEADER": "17",
+              "REDIRECT_ACTION": "2001:db8:1::1@Ethernet4,2001:db8:2::1@Ethernet8",
+              "priority": "2020"
+            }
+          },
+          "ACL_TABLE": {
+            "EXTRANET4": {
+              "ports": [
+                "Ethernet0"
+              ],
+              "stage": "INGRESS",
+              "type": "L3"
+            },
+            "EXTRANET6": {
+              "ports": [
+                "Ethernet0"
+              ],
+              "stage": "INGRESS",
+              "type": "L3V6"
+            }
+          }
+        },
+        "rule_status": {
+          "EXTRANET4|PARTNER": "Active",
+          "EXTRANET6|PARTNER": "Active"
+        },
+        "step": "group"
+      },
+      {
+        "case": "group",
+        "entries": {
+          "oid:0x800000000064f": {
+            "ACTION_COUNTER": "oid:0x900000000064d",
+            "ACTION_REDIRECT": "oid:0x500000000064a",
+            "ADMIN_STATE": "true",
+            "FIELD_ACL_RANGE_TYPE": "1:oid:0xa00000000064e",
+            "FIELD_DST_IP": "203.0.113.64&mask:255.255.255.192",
+            "FIELD_IP_PROTOCOL": "17&mask:0xff",
+            "PRIORITY": "2020",
+            "TABLE_ID": "oid:0x7000000000621"
+          },
+          "oid:0x8000000000654": {
+            "ACTION_COUNTER": "oid:0x9000000000653",
+            "ACTION_REDIRECT": "oid:0x5000000000650",
+            "ADMIN_STATE": "true",
+            "FIELD_ACL_RANGE_TYPE": "1:oid:0xa00000000064e",
+            "FIELD_DST_IPV6": "2001:db8:30::&mask:ffff:ffff:ffff::",
+            "FIELD_IPV6_NEXT_HEADER": "17&mask:0xff",
+            "PRIORITY": "2020",
+            "TABLE_ID": "oid:0x7000000000624"
+          }
+        },
+        "groups": {
+          "oid:0x2d00000000064c": {
+            "NEXT_HOP_GROUP_ID": "oid:0x500000000064a",
+            "NEXT_HOP_ID": "oid:0x400000000062c"
+          },
+          "oid:0x2d000000000652": {
+            "NEXT_HOP_GROUP_ID": "oid:0x5000000000650",
+            "NEXT_HOP_ID": "oid:0x400000000062d"
+          }
+        },
+        "neighbors": [
+          "NEIGH_TABLE:Ethernet4:192.0.2.1",
+          "NEIGH_TABLE:Ethernet4:2001:db8:1::1",
+          "NEIGH_TABLE:Ethernet8:192.0.2.5",
+          "NEIGH_TABLE:Ethernet8:2001:db8:2::1"
+        ],
+        "next_hops": {
+          "oid:0x4000000000626": {
+            "IP": "192.0.2.1",
+            "ROUTER_INTERFACE_ID": "oid:0x600000000061f",
+            "TYPE": "SAI_NEXT_HOP_TYPE_IP"
+          },
+          "oid:0x4000000000627": {
+            "IP": "2001:db8:1::1",
+            "ROUTER_INTERFACE_ID": "oid:0x600000000061f",
+            "TYPE": "SAI_NEXT_HOP_TYPE_IP"
+          },
+          "oid:0x400000000062c": {
+            "IP": "192.0.2.5",
+            "ROUTER_INTERFACE_ID": "oid:0x6000000000620",
+            "TYPE": "SAI_NEXT_HOP_TYPE_IP"
+          },
+          "oid:0x400000000062d": {
+            "IP": "2001:db8:2::1",
+            "ROUTER_INTERFACE_ID": "oid:0x6000000000620",
+            "TYPE": "SAI_NEXT_HOP_TYPE_IP"
+          }
+        },
+        "oper": {
+          "Ethernet0": "up",
+          "Ethernet12": "up",
+          "Ethernet4": "down",
+          "Ethernet8": "up"
+        },
+        "ranges": {
+          "oid:0xa00000000064e": {
+            "LIMIT": "5000,5010",
+            "TYPE": "SAI_ACL_RANGE_TYPE_L4_DST_PORT_RANGE"
+          }
+        },
+        "readback": {
+          "ACL_RULE": {
+            "EXTRANET4|PARTNER": {
+              "DST_IP": "203.0.113.64/26",
+              "IP_PROTOCOL": "17",
+              "L4_DST_PORT_RANGE": "5000-5010",
+              "REDIRECT_ACTION": "192.0.2.1@Ethernet4,192.0.2.5@Ethernet8",
+              "priority": "2020"
+            },
+            "EXTRANET6|PARTNER": {
+              "DST_IPV6": "2001:db8:30::/48",
+              "L4_DST_PORT_RANGE": "5000-5010",
+              "NEXT_HEADER": "17",
+              "REDIRECT_ACTION": "2001:db8:1::1@Ethernet4,2001:db8:2::1@Ethernet8",
+              "priority": "2020"
+            }
+          },
+          "ACL_TABLE": {
+            "EXTRANET4": {
+              "ports": [
+                "Ethernet0"
+              ],
+              "stage": "INGRESS",
+              "type": "L3"
+            },
+            "EXTRANET6": {
+              "ports": [
+                "Ethernet0"
+              ],
+              "stage": "INGRESS",
+              "type": "L3V6"
+            }
+          }
+        },
+        "rule_status": {
+          "EXTRANET4|PARTNER": "Active",
+          "EXTRANET6|PARTNER": "Active"
+        },
+        "step": "group-member-down"
+      },
+      {
+        "case": "group",
+        "entries": {
+          "oid:0x800000000064f": {
+            "ACTION_COUNTER": "oid:0x900000000064d",
+            "ACTION_REDIRECT": "oid:0x500000000064a",
+            "ADMIN_STATE": "true",
+            "FIELD_ACL_RANGE_TYPE": "1:oid:0xa00000000064e",
+            "FIELD_DST_IP": "203.0.113.64&mask:255.255.255.192",
+            "FIELD_IP_PROTOCOL": "17&mask:0xff",
+            "PRIORITY": "2020",
+            "TABLE_ID": "oid:0x7000000000621"
+          },
+          "oid:0x8000000000654": {
+            "ACTION_COUNTER": "oid:0x9000000000653",
+            "ACTION_REDIRECT": "oid:0x5000000000650",
+            "ADMIN_STATE": "true",
+            "FIELD_ACL_RANGE_TYPE": "1:oid:0xa00000000064e",
+            "FIELD_DST_IPV6": "2001:db8:30::&mask:ffff:ffff:ffff::",
+            "FIELD_IPV6_NEXT_HEADER": "17&mask:0xff",
+            "PRIORITY": "2020",
+            "TABLE_ID": "oid:0x7000000000624"
+          }
+        },
+        "groups": {
+          "oid:0x2d00000000064c": {
+            "NEXT_HOP_GROUP_ID": "oid:0x500000000064a",
+            "NEXT_HOP_ID": "oid:0x400000000062c"
+          },
+          "oid:0x2d000000000652": {
+            "NEXT_HOP_GROUP_ID": "oid:0x5000000000650",
+            "NEXT_HOP_ID": "oid:0x400000000062d"
+          },
+          "oid:0x2d000000000655": {
+            "NEXT_HOP_GROUP_ID": "oid:0x500000000064a",
+            "NEXT_HOP_ID": "oid:0x4000000000626"
+          },
+          "oid:0x2d000000000656": {
+            "NEXT_HOP_GROUP_ID": "oid:0x5000000000650",
+            "NEXT_HOP_ID": "oid:0x4000000000627"
+          }
+        },
+        "neighbors": [
+          "NEIGH_TABLE:Ethernet4:192.0.2.1",
+          "NEIGH_TABLE:Ethernet4:2001:db8:1::1",
+          "NEIGH_TABLE:Ethernet8:192.0.2.5",
+          "NEIGH_TABLE:Ethernet8:2001:db8:2::1"
+        ],
+        "next_hops": {
+          "oid:0x4000000000626": {
+            "IP": "192.0.2.1",
+            "ROUTER_INTERFACE_ID": "oid:0x600000000061f",
+            "TYPE": "SAI_NEXT_HOP_TYPE_IP"
+          },
+          "oid:0x4000000000627": {
+            "IP": "2001:db8:1::1",
+            "ROUTER_INTERFACE_ID": "oid:0x600000000061f",
+            "TYPE": "SAI_NEXT_HOP_TYPE_IP"
+          },
+          "oid:0x400000000062c": {
+            "IP": "192.0.2.5",
+            "ROUTER_INTERFACE_ID": "oid:0x6000000000620",
+            "TYPE": "SAI_NEXT_HOP_TYPE_IP"
+          },
+          "oid:0x400000000062d": {
+            "IP": "2001:db8:2::1",
+            "ROUTER_INTERFACE_ID": "oid:0x6000000000620",
+            "TYPE": "SAI_NEXT_HOP_TYPE_IP"
+          }
+        },
+        "oper": {
+          "Ethernet0": "up",
+          "Ethernet12": "up",
+          "Ethernet4": "up",
+          "Ethernet8": "up"
+        },
+        "ranges": {
+          "oid:0xa00000000064e": {
+            "LIMIT": "5000,5010",
+            "TYPE": "SAI_ACL_RANGE_TYPE_L4_DST_PORT_RANGE"
+          }
+        },
+        "readback": {
+          "ACL_RULE": {
+            "EXTRANET4|PARTNER": {
+              "DST_IP": "203.0.113.64/26",
+              "IP_PROTOCOL": "17",
+              "L4_DST_PORT_RANGE": "5000-5010",
+              "REDIRECT_ACTION": "192.0.2.1@Ethernet4,192.0.2.5@Ethernet8",
+              "priority": "2020"
+            },
+            "EXTRANET6|PARTNER": {
+              "DST_IPV6": "2001:db8:30::/48",
+              "L4_DST_PORT_RANGE": "5000-5010",
+              "NEXT_HEADER": "17",
+              "REDIRECT_ACTION": "2001:db8:1::1@Ethernet4,2001:db8:2::1@Ethernet8",
+              "priority": "2020"
+            }
+          },
+          "ACL_TABLE": {
+            "EXTRANET4": {
+              "ports": [
+                "Ethernet0"
+              ],
+              "stage": "INGRESS",
+              "type": "L3"
+            },
+            "EXTRANET6": {
+              "ports": [
+                "Ethernet0"
+              ],
+              "stage": "INGRESS",
+              "type": "L3V6"
+            }
+          }
+        },
+        "rule_status": {
+          "EXTRANET4|PARTNER": "Active",
+          "EXTRANET6|PARTNER": "Active"
+        },
+        "step": "group-member-up"
+      },
+      {
+        "case": "datagram",
+        "entries": {
+          "oid:0x8000000000659": {
+            "ACTION_COUNTER": "oid:0x9000000000657",
+            "ACTION_REDIRECT": "oid:0x400000000062c",
+            "ADMIN_STATE": "true",
+            "FIELD_ACL_RANGE_TYPE": "1:oid:0xa000000000658",
+            "FIELD_DST_IP": "203.0.113.64&mask:255.255.255.192",
+            "FIELD_IP_PROTOCOL": "17&mask:0xff",
+            "PRIORITY": "2020",
+            "TABLE_ID": "oid:0x7000000000621"
+          },
+          "oid:0x800000000065b": {
+            "ACTION_COUNTER": "oid:0x900000000065a",
+            "ACTION_REDIRECT": "oid:0x400000000062d",
+            "ADMIN_STATE": "true",
+            "FIELD_ACL_RANGE_TYPE": "1:oid:0xa000000000658",
+            "FIELD_DST_IPV6": "2001:db8:30::&mask:ffff:ffff:ffff::",
+            "FIELD_IPV6_NEXT_HEADER": "17&mask:0xff",
+            "PRIORITY": "2020",
+            "TABLE_ID": "oid:0x7000000000624"
+          }
+        },
+        "groups": {},
+        "neighbors": [
+          "NEIGH_TABLE:Ethernet4:192.0.2.1",
+          "NEIGH_TABLE:Ethernet4:2001:db8:1::1",
+          "NEIGH_TABLE:Ethernet8:192.0.2.5",
+          "NEIGH_TABLE:Ethernet8:2001:db8:2::1"
+        ],
+        "next_hops": {
+          "oid:0x4000000000626": {
+            "IP": "192.0.2.1",
+            "ROUTER_INTERFACE_ID": "oid:0x600000000061f",
+            "TYPE": "SAI_NEXT_HOP_TYPE_IP"
+          },
+          "oid:0x4000000000627": {
+            "IP": "2001:db8:1::1",
+            "ROUTER_INTERFACE_ID": "oid:0x600000000061f",
+            "TYPE": "SAI_NEXT_HOP_TYPE_IP"
+          },
+          "oid:0x400000000062c": {
+            "IP": "192.0.2.5",
+            "ROUTER_INTERFACE_ID": "oid:0x6000000000620",
+            "TYPE": "SAI_NEXT_HOP_TYPE_IP"
+          },
+          "oid:0x400000000062d": {
+            "IP": "2001:db8:2::1",
+            "ROUTER_INTERFACE_ID": "oid:0x6000000000620",
+            "TYPE": "SAI_NEXT_HOP_TYPE_IP"
+          }
+        },
+        "oper": {
+          "Ethernet0": "up",
+          "Ethernet12": "up",
+          "Ethernet4": "up",
+          "Ethernet8": "up"
+        },
+        "ranges": {
+          "oid:0xa000000000658": {
+            "LIMIT": "5000,5010",
+            "TYPE": "SAI_ACL_RANGE_TYPE_L4_DST_PORT_RANGE"
+          }
+        },
+        "readback": {
+          "ACL_RULE": {
+            "EXTRANET4|PARTNER": {
+              "DST_IP": "203.0.113.64/26",
+              "IP_PROTOCOL": "17",
+              "L4_DST_PORT_RANGE": "5000-5010",
+              "REDIRECT_ACTION": "192.0.2.5@Ethernet8",
+              "priority": "2020"
+            },
+            "EXTRANET6|PARTNER": {
+              "DST_IPV6": "2001:db8:30::/48",
+              "L4_DST_PORT_RANGE": "5000-5010",
+              "NEXT_HEADER": "17",
+              "REDIRECT_ACTION": "2001:db8:2::1@Ethernet8",
+              "priority": "2020"
+            }
+          },
+          "ACL_TABLE": {
+            "EXTRANET4": {
+              "ports": [
+                "Ethernet0"
+              ],
+              "stage": "INGRESS",
+              "type": "L3"
+            },
+            "EXTRANET6": {
+              "ports": [
+                "Ethernet0"
+              ],
+              "stage": "INGRESS",
+              "type": "L3V6"
+            }
+          }
+        },
+        "rule_status": {
+          "EXTRANET4|PARTNER": "Active",
+          "EXTRANET6|PARTNER": "Active"
+        },
+        "step": "datagram"
+      }
+    ],
+    "table_status": {
+      "EXTRANET4": "Active",
+      "EXTRANET6": "Active"
+    }
+  },
+  "removed": true,
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "started": "2026-12-31T18:24:00.260079+00:00",
+  "tap": true
+}

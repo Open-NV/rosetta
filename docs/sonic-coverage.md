@@ -14,7 +14,7 @@ The [service policy examples](sonic-feature.md) cover CONFIG_DB startup settings
 
 ## Policy-based routing
 
-[Ingress ACL redirects](sonic-redirect.md) now include native CONFIG_DB examples for IPv4 and IPv6. The virtual switch returned the specified fields for twelve next-hop cases and two direct port redirects. The separate [FRR traffic trial](frr-split.md) exercised a different forwarding path. Installation, restart and data traffic for the ACL rules still need testing.
+[Ingress ACL redirects](sonic-redirect.md) now include native CONFIG_DB examples for IPv4 and IPv6. The virtual switch returned the specified fields for twelve next-hop cases and two direct port redirects. The separate [FRR traffic trial](frr-split.md) exercised a different forwarding path. [Two native switch trials](../lab/sonic/acl_redirect/README.md) checked installation, neighbor changes and removal. Hardware behavior, restart and packet delivery remain open.
 
 ## Other unverified configuration paths
 

@@ -87,6 +87,7 @@ def main():
         "validate",
         "merge",
         "check-sonic-ospf",
+        "check-sonic-redirect",
         "check-device",
     ):
         cmd = commands.add_parser(name)
@@ -579,8 +580,14 @@ def main():
             if not report.passed_offline_checks:
                 raise SystemExit(1)
             return
-        if args.action == "check-sonic-ospf":
-            result = check_ospf_template(text)
+        if args.action in {"check-sonic-ospf", "check-sonic-redirect"}:
+            from .sonic_redirect_check import check_sonic_redirect
+
+            result = (
+                check_ospf_template(text)
+                if args.action == "check-sonic-ospf"
+                else check_sonic_redirect(text)
+            )
             print(json.dumps(result, indent=2))
             if not result["passed_known_checks"]:
                 raise SystemExit(1)
@@ -637,6 +644,8 @@ def main():
             result = validate(decode_json(text))
         print(json.dumps(result, indent=2, ensure_ascii=False))
     except (ConfigError, OSError, UnicodeError) as exc:
+        if args.action == "check-sonic-redirect":
+            cli.error("Cannot read or validate the SONiC redirect observation")
         if args.action == "audit-macsec-template":
             cli.error("Cannot read or validate a placeholder-only MACsec template")
         if args.action == "audit-stack-priority":

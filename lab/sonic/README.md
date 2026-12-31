@@ -4,6 +4,8 @@ This runner tests synthetic CONFIG_DB fixtures against the official SONiC VS ima
 
 ## Ingress ACL redirection
 
+[Reproduce the virtual switch installation trials](acl_redirect/README.md) to check how IPv4 and IPv6 rules respond to missing neighbors, failed links and recovery. These tests run the SONiC switch software. The database checks below cover storage.
+
 The [14 saved examples](campaign-acl-redirect-14.json) use one isolated guest with a fresh database for each input. All [supplied fields matched](../../fixtures/captures/sonic/campaigns/sonic-acl-redirect-14/manifest.json). The [traffic checks](../../docs/sonic-redirect.md#what-still-needs-a-switch) require a switch that can install the ACLs.
 
 With the verified image already loaded and an unused campaign output directory, run from the repository root.

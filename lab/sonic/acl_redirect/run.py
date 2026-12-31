@@ -34,19 +34,25 @@ def digests():
     }
 
 
-def verify(row, boot):
+def verify(row, boot, linked):
     host = row["HostConfig"]
     require(row["Image"] == IMAGE and row["State"]["Status"] == "created")
     require(row["Config"]["Entrypoint"] == ["/bin/bash"] and row["Config"]["Cmd"] == ["-ec", boot])
     require(host["NetworkMode"] == "none" and not host["Privileged"])
-    require(not (row["Mounts"] or host["Binds"] or host["Devices"] or host["PortBindings"]))
+    require(not (row["Mounts"] or host["Binds"] or host["PortBindings"]))
+    tun = {
+        "PathOnHost": "/dev/net/tun",
+        "PathInContainer": "/dev/net/tun",
+        "CgroupPermissions": "rw",
+    }
+    require((host["Devices"] or []) == ([tun] if linked else []))
     require(host["SecurityOpt"] == ["no-new-privileges"])
     require([v.removeprefix("CAP_") for v in host["CapAdd"]] == ["NET_ADMIN"])
     require(host["NanoCpus"] == 1_000_000_000 and host["PidsLimit"] == 400)
     require(host["Memory"] == host["MemorySwap"] == 3 * 1024**3)
 
 
-def trial(plan):
+def trial(plan, linked):
     require(not docker("ps", "--all", "--filter", "name=^/" + NAME + "$", "--format", "{{.ID}}"))
     token = uuid.uuid4().hex
     boot = (BASE / "boot.sh").read_text()
@@ -75,6 +81,7 @@ def trial(plan):
         "3g",
         "--pids-limit",
         "400",
+        *(["--device", "/dev/net/tun:/dev/net/tun:rw"] if linked else []),
         "--entrypoint",
         "/bin/bash",
         IMAGE,
@@ -83,7 +90,7 @@ def trial(plan):
     )
     require(re.fullmatch("[0-9a-f]{64}", cid))
     try:
-        verify(owned(cid, token, LABEL), boot)
+        verify(owned(cid, token, LABEL), boot, linked)
         docker("start", cid)
         cmd = ["docker", "exec", cid, "python3", "-I", "-c", worker, json.dumps(plan)]
         result = subprocess.run(
@@ -100,11 +107,11 @@ def trial(plan):
         require(not docker("ps", "--all", "--filter", "id=" + cid, "--format", "{{.ID}}"))
 
 
-def run(directory):
+def run(directory, *, linked=False):
     plan = inputs()
     directory.mkdir(mode=0o700, parents=True, exist_ok=False)
     start = datetime.now(timezone.utc)
-    result = trial(plan)
+    result = trial(plan, linked)
     record = {
         "started": start.isoformat(),
         "finished": datetime.now(timezone.utc).isoformat(),
@@ -114,7 +121,7 @@ def run(directory):
         "source_revision": PIN["source_revision"],
         "inputs_sha256": digests(),
         "network": "none",
-        "tap": False,
+        "tap": linked,
         "removed": True,
         "forwarding_tested": False,
         "observation": result,
@@ -131,4 +138,5 @@ if __name__ == "__main__":
         raise KeyboardInterrupt
 
     signal.signal(signal.SIGTERM, stop)
-    run(Path(sys.argv[1]))
+    require(len(sys.argv) == 2 or (len(sys.argv) == 3 and sys.argv[2] == "--linked"))
+    run(Path(sys.argv[1]), linked=len(sys.argv) == 3)

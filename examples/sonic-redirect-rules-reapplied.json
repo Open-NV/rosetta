@@ -1,0 +1,50 @@
+{
+  "readback": {
+    "ACL_RULE": {
+      "EXTRANET4|PARTNER": {
+        "REDIRECT_ACTION": "192.0.2.1@Ethernet4",
+        "SRC_IP": "198.51.100.0/24",
+        "priority": "2020"
+      },
+      "EXTRANET6|PARTNER": {
+        "REDIRECT_ACTION": "2001:db8:1::1@Ethernet4",
+        "SRC_IPV6": "2001:db8:10::/48",
+        "priority": "2020"
+      }
+    },
+    "ACL_TABLE": {
+      "EXTRANET4": {
+        "ports": [
+          "Ethernet0"
+        ],
+        "stage": "INGRESS",
+        "type": "L3"
+      },
+      "EXTRANET6": {
+        "ports": [
+          "Ethernet0"
+        ],
+        "stage": "INGRESS",
+        "type": "L3V6"
+      }
+    }
+  },
+  "rule_status": {
+    "EXTRANET4|PARTNER": "Active",
+    "EXTRANET6|PARTNER": "Active"
+  },
+  "oper": {
+    "Ethernet0": "up",
+    "Ethernet12": "up",
+    "Ethernet4": "up",
+    "Ethernet8": "up"
+  },
+  "neighbors": [
+    "NEIGH_TABLE:Ethernet4:192.0.2.1",
+    "NEIGH_TABLE:Ethernet4:2001:db8:1::1"
+  ],
+  "table_status": {
+    "EXTRANET4": "Active",
+    "EXTRANET6": "Active"
+  }
+}

@@ -55,17 +55,19 @@ def run(plan):
             for k in sorted(asic.keys(prefix + "*"))
         }
 
-    # TAP is off. Create only the in-guest host interfaces for portsyncd.
+    linked = Path("/dev/net/tun").is_char_device()
     wait_for(lambda: counters.hlen("COUNTERS_PORT_NAME_MAP") == 32, "port map", 95)
     require(not config.keys("ACL_*|EXTRANET*") and not objects("ACL_ENTRY"), "dirty baseline")
-    command(
-        "ip",
-        "-batch",
-        "-",
-        data="".join(
-            f"link add Ethernet{i} type dummy\nlink set Ethernet{i} up\n" for i in range(0, 128, 4)
-        ),
-    )
+    if not linked:
+        command(
+            "ip",
+            "-batch",
+            "-",
+            data="".join(
+                f"link add Ethernet{i} type dummy\nlink set Ethernet{i} up\n"
+                for i in range(0, 128, 4)
+            ),
+        )
     wait_for(lambda: app.exists("PORT_TABLE:PortInitDone"), "port initialization", 30)
     cfg = swsscommon.ConfigDBConnector()
     cfg.connect()
@@ -82,6 +84,20 @@ def run(plan):
     )
     ports = {p: counters.hget("COUNTERS_PORT_NAME_MAP", p) for p in ETH}
     require(all(ports.values()), "port identities")
+
+    def operation():
+        return {p: app.hget("PORT_TABLE:" + p, "oper_status") for p in ETH}
+
+    def carrier(peer, status):
+        command("ip", "link", "set", "peer" + str(peer), status)
+
+    if linked:
+        for peer in range(1, 5):
+            carrier(peer, "down")
+        time.sleep(1)
+        for peer in range(1, 5):
+            carrier(peer, "up")
+        wait_for(lambda: set(operation().values()) == {"up"}, "front-panel carrier", 30)
 
     def neighbors(port, present):
         for ip in ADDRESSES[port]:
@@ -185,6 +201,7 @@ def run(plan):
                 "ranges": objects("ACL_RANGE"),
                 "next_hops": objects("NEXT_HOP"),
                 "groups": objects("NEXT_HOP_GROUP_MEMBER"),
+                "oper": operation(),
             }
         )
 
@@ -222,6 +239,11 @@ def run(plan):
     neighbors("Ethernet8", True)
     for case in ("resolved", "compat", "port", "compat-protocol", "service", "group", "datagram"):
         collect(case, case)
+        if linked and case == "group":
+            for status in ("down", "up"):
+                carrier(2, status)
+                wait_for(lambda: operation()["Ethernet4"] == status, "group member change")
+                collect("group-member-" + status, case, install=False, settle=3)
     require(
         ingress() == binding and members == objects("ACL_TABLE_GROUP_MEMBER"), "binding changed"
     )

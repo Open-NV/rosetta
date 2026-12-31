@@ -43,6 +43,37 @@ One isolated SONiC VS guest running `master.1318746-cbd805516` returned all supp
 | [VLAN interface](../fixtures/captures/sonic/campaigns/sonic-acl-redirect-14/sonic-redirect-v4-svi.json) or [IPv6 link-local address](../fixtures/captures/sonic/campaigns/sonic-acl-redirect-14/sonic-redirect-v6-link-local.json) | Check VLAN membership. A link-local address needs an outgoing interface. |
 | [Ethernet port](../fixtures/captures/sonic/campaigns/sonic-acl-redirect-14/sonic-redirect-v4-port.json) or [port channel](../fixtures/captures/sonic/campaigns/sonic-acl-redirect-14/sonic-redirect-v6-port.json) | These two cases specify only a port. They count toward ACL coverage. The other twelve select an IP next hop and count toward policy-based routing. |
 
+## Check a saved observation
+
+In [two consecutive trials on the same virtual switch image](../lab/sonic/acl_redirect/README.md), saving a rule before its next hop existed left it inactive. Four seconds after the neighbors appeared, both rules were still inactive. After reapplication they became active. Removing the neighbors later left both rules active at the three-second check.
+
+Run these comparisons offline. The first two should exit with status 1. The third should exit with status 0.
+
+```sh
+.venv/bin/rosetta check-sonic-redirect examples/sonic-redirect-neighbors-learned.json
+.venv/bin/rosetta check-sonic-redirect examples/sonic-redirect-neighbors-removed.json
+.venv/bin/rosetta check-sonic-redirect examples/sonic-redirect-rules-reapplied.json
+```
+
+| Saved observation | What Rosetta reports |
+|---|---|
+| [Neighbors appeared](../examples/sonic-redirect-neighbors-learned.json) | `rule-not-confirmed-active` for both rules |
+| [Neighbors disappeared](../examples/sonic-redirect-neighbors-removed.json) | `next-hop-not-confirmed` for both active rules |
+| [Rules reapplied in the lab](../examples/sonic-redirect-rules-reapplied.json) | Both checks pass. Packet delivery is still unverified. |
+
+Use observations from the same switch, time and routing context. The input is a Rosetta JSON file with five fields. Keep it private. The command reads the file without contacting a switch.
+
+| Field | Contents |
+|---|---|
+| `readback` | Saved CONFIG_DB `ACL_TABLE` and `ACL_RULE` rows for the selected ingress tables. Include all rules in each table. |
+| `table_status`, `rule_status` | Map each table and rule name to its STATE_DB status. Remove the leading `ACL_TABLE_TABLE` or `ACL_RULE_TABLE` and the first vertical bar from the key. A rule name includes the table and rule separated by a vertical bar. |
+| `oper` | Interface names and their `oper_status` from APPL_DB port rows. Include ingress and egress ports. |
+| `neighbors` | List of APPL_DB `NEIGH_TABLE:interface:address` keys. Include all possible interfaces for an unqualified next hop. |
+
+The check flags missing or inactive rules, down ports, ambiguous neighbor matches and incomplete groups. It cannot detect stale snapshots, confirm physical programming or measure traffic. Exit status 2 means Rosetta could not read or validate the observation.
+
+For a standard L3V6 table prefer `NEXT_HEADER` for the protocol number, such as `"NEXT_HEADER": "6"` for TCP. [The switch software](https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/orchagent/aclorch.cpp#L1334-L1341) warns about the older `IP_PROTOCOL` spelling. Rosetta preserves the spelling and rejects both fields in one rule. The linked trial confirmed both spellings produced the same IPv6 TCP match.
+
 ## What still needs a switch
 
 Rosetta flags both ACL tables as unverified in the pinned SONiC schema. A database match confirms storage. The [separate FRR traffic trial](../lab/sonic/split/pbr/) used the routing daemon directly. It supplies no evidence that these ACLs forwarded packets.

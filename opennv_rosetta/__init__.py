@@ -9,6 +9,7 @@ from .parsers import parse
 from .render import translate
 from .sdwan_session import SDWANSession, SDWANStage, parse_sdwan_session, render_sdwan_session
 from .session import parse_xr_session, render_xr_session
+from .sonic_redirect_check import check_sonic_redirect
 from .xr_admin import parse_xr_admin, render_xr_admin
 
 __all__ = [
@@ -19,6 +20,7 @@ __all__ = [
     "audit_preview",
     "audit_readbacks",
     "check_device",
+    "check_sonic_redirect",
     "merge",
     "parse",
     "parse_cli_addon",
