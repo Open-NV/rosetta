@@ -166,6 +166,81 @@ def peers(cid):
     return result
 
 
+def vrf_status(cid):
+    """Record only the dedicated port state and exact test prefixes, never a console dump."""
+    result = {}
+    for family, prefix in DEST.items():
+        link = "198.51.100.8/29" if family == "ip" else "2001:db8:3::/64"
+        hop = PATHS["Ethernet3"][int(family == "ipv6")]
+        reply = subprocess.run(
+            [
+                "docker",
+                "exec",
+                cid,
+                "Cli",
+                "-p",
+                "15",
+                "-c",
+                f"show {family} route vrf VrfRED | json",
+            ],
+            capture_output=True,
+            check=True,
+            timeout=12,
+        )
+        table = json.loads(reply.stdout)["vrfs"][VRF]
+        routes_by_prefix = table.get("routes", table.get("routeEntries"))
+        direct = routes_by_prefix.get(link, {})
+        result[family] = {
+            "connected": str(direct.get("routeType", direct.get("protocol", ""))).lower()
+            == "connected"
+            and any(v.get("interface") == "Ethernet3" for v in direct.get("vias", [])),
+            "destination": prefix in routes_by_prefix,
+        }
+        query = "show ip arp vrf VrfRED" if family == "ip" else "show ipv6 neighbors vrf VrfRED"
+        reply = subprocess.run(
+            ["docker", "exec", cid, "Cli", "-p", "15", "-c", query],
+            capture_output=True,
+            text=True,
+            timeout=12,
+        )
+        result[family]["neighbor"] = (
+            None
+            if reply.returncode
+            else any(
+                hop in line.split()
+                and ("Ethernet3" in line or "Et3" in line)
+                and "incomplete" not in line.lower()
+                for line in reply.stdout.splitlines()
+            )
+        )
+    return result
+
+
+def resolve_peers(cid):
+    """Ask EOS to resolve both next hops inside the private VRF."""
+    result = {}
+    verify_owned_container(cid)
+    for hop in PATHS["Ethernet3"]:
+        reply = subprocess.run(
+            [
+                "docker",
+                "exec",
+                cid,
+                "Cli",
+                "-p",
+                "15",
+                "-c",
+                f"ping vrf VrfRED {hop} repeat 2 timeout 1",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=12,
+        )
+        match = re.search(r"2 packets transmitted, (\d) (?:packets )?received", reply.stdout)
+        result[hop] = int(match[1]) if match and int(match[1]) <= 2 else None
+    return result
+
+
 def run(cid, output):
     if not re.fullmatch("[a-f0-9]{64}", cid) or output.exists():
         raise ValueError("expected immutable guest ID and fresh report")
@@ -188,16 +263,23 @@ def run(cid, output):
                 row["accepted"].append(cmd)
             cli.command("end", "exec")
             time.sleep(6 if name == "empty" else 1)
-            for _ in range(4):
+            if name == "empty":
+                report["before_resolution"] = vrf_status(cid)
+                report["echo_responses"] = resolve_peers(cid)
+                report["after_resolution"] = vrf_status(cid)
+            for _ in range(3):
                 row["readback"] = observe(cid, cli)
                 if row["readback"] == expected(active):
                     break
                 time.sleep(1)
             time.sleep(1)
             row["repeat"] = observe(cid, cli)
-            if row["repeat"] != expected(active) or row["readback"] != row["repeat"]:
-                raise CampaignError("static paths did not converge")
+            if name in ("both", "red-only", "default-only"):
+                row["red_status"] = vrf_status(cid)
+            row["matched"] = row["repeat"] == expected(active) and row["readback"] == row["repeat"]
             previous = active
+        if not all(row["matched"] for row in report["stages"]):
+            raise CampaignError("static paths did not converge")
         report["complete"] = True
     finally:
         cli.close()
