@@ -173,7 +173,7 @@ def validate(data):
         ):
             _fail()
     rows = data["service-instance"]
-    if not isinstance(rows, list) or (not rows and not data.get("evc")):
+    if not isinstance(rows, list) or not (rows or data.get("evc") or data.get("no-ipv4-interface")):
         _fail()
     seen = set()
     for row in rows:
@@ -266,15 +266,17 @@ def validate(data):
         ):
             _fail()
 
-    if set(data.get("no-ipv4-interface", [])) - {service["interface"] for service in rows}:
-        _fail()
-
 
 def validate_device(data, interfaces):
     validate(data)
     ports = {row["name"]: row["config"] for row in interfaces}
     for name in data.get("no-ipv4-interface", []):
-        if any(":" not in addr for addr in ports.get(name, {}).get("address", [])):
+        if name not in ports or "mode" in ports[name] or ports[name].get("routed") is False:
+            _fail()
+        cfg = ports[name]
+        if cfg.get("address-client", {}).get("ipv4") or any(
+            ":" not in addr for addr in cfg.get("address", [])
+        ):
             raise ConfigError("Conflicting IPv4 assignment on Ethernet service interface")
     classifiers = set()
     for service in data["service-instance"]:

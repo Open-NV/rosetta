@@ -226,8 +226,16 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
             # cEOS saves "protect log" before the limit and omits the standalone
             # enable. Keep native order for translation and compare only this
             # observed combination after the lossless per-file check above.
+            # An ordered list of alternate DHCP gateways can affect pool selection.
+            relay = candidate[ROOT].get("dhcp-relay", {})
+            inherited = relay.get("global", {}).get("smart-relay", False)
+            override = {
+                entry["interface"]: entry["smart-relay"]
+                for entry in relay.get("address-selection", [])
+            }
             for port in intent[ROOT].get("interfaces", {}).get("interface", {}).values():
-                _compare_eos_secondaries(port["config"])
+                if not override.get(port["config"]["name"], inherited):
+                    _compare_eos_secondaries(port["config"])
                 security = port["config"].get("port-security", {})
                 if security.get("violation-log") and security.get("maximum-form") == "mac-address":
                     security["command-order"] = ["violation", "maximum"]
@@ -460,7 +468,9 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
             for af in peer.get("neighbor-afi-safi", [])
         ):
             issues.add("vyos-link-state-export-and-collector-review-required")
-    if "ethernet-services" in device:
+    if device.get("ethernet-services", {}).get("service-instance") or device.get(
+        "ethernet-services", {}
+    ).get("evc"):
         issues.add("ethernet-service-classifier-rewrite-and-bridge-review-required")
         if any(
             {"policy-input", "policy-output"} & row.keys()
@@ -1306,8 +1316,12 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
             issues.add("dhcp-subnet-id-review-required")
         if profile == "iosxe_sdwan":
             issues.add("dhcp-manager-delivery-review-required")
-    if "smart-relay" in device.get("dhcp-relay", {}).get("global", {}):
+    if profile == "iosxe_sdwan" and "smart-relay" in device.get("dhcp-relay", {}).get("global", {}):
         issues.add("sdwan-dhcp-smart-relay-retry-and-manager-review-required")
+    elif profile in {"ios", "iosxe", "nxos", "eos"} and "dhcp-relay" in device:
+        from . import relay_selection
+
+        issues.update(relay_selection.issues(device))
     if exports := device.get("sonic-redistribution"):
         issues.add("redistribution-route-export-review-required")
         if any("route-map" not in row for row in exports.get("redistribution", [])):

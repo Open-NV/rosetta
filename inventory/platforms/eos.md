@@ -133,7 +133,7 @@ Example links open the first case in each group. Vector includes independent exp
 | PREF64 router advertisements | V | [local-readback 1039](#source-1039) · [local-rejection 1040](#source-1040) · [local-mismatch 1048](#source-1048) | — | [Strict 7](../../fixtures/research/eos.json#L2733) | RFC 8781 lengths, lifetime, same-link replacement or coexistence and client reception |
 | VRF and route leaking | V | [local-readback 214](#source-214) · [local-readback 302](#source-302) · [local-readback 477](#source-477) · [local-readback 929](#source-929) · [local-readback 930](#source-930) · [local-readback 1442](#source-1442) · [local-incomplete 1443](#source-1443) · [local-incomplete 1444](#source-1444) · [local-mismatch 1448](#source-1448) · [local-mismatch 1449](#source-1449) · [local-mismatch 1450](#source-1450) | [Path](../schema/search.md#match-eos-vrf-and-route-leaking) | [Vector 2](../../fixtures/typed/eos.json#L2385) · [Strict 1](../../fixtures/research/eos.json#L73) | RD, import/export RTs, address families, shared services, default VRF |
 | DHCP server | P | [local-readback 573](#source-573) | — | [Vector 1](../../fixtures/typed/eos.json#L3690) · [Strict 6](../../fixtures/research/eos.json#L829) | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
-| DHCP relay | V | [local-readback 214](#source-214) · [local-readback 302](#source-302) | [Path](../schema/search.md#match-eos-dhcp-relay) | [Vector 1](../../fixtures/typed/eos.json#L3168) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
+| DHCP relay | V | [local-readback 214](#source-214) · [local-readback 302](#source-302) · [local-incomplete 1508](#source-1508) · [local-incomplete 1509](#source-1509) · [local-readback 1510](#source-1510) · [local-software-forwarding 1511](#source-1511) | [Path](../schema/search.md#match-eos-dhcp-relay) | [Vector 1](../../fixtures/typed/eos.json#L3168) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
 | DHCPv6 | P | [local-readback 391](#source-391) · [local-mismatch 642](#source-642) · [local-readback 643](#source-643) | [Path](../schema/search.md#match-eos-dhcpv6) | [Strict 7](../../fixtures/research/eos.json#L836) | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
 | DNS proxy and forwarding | P | [documented 579](#source-579) | — | [Strict 1](../../fixtures/research/eos.json#L1088) | Listen addresses, conditional forwarding, cache and static mappings |
 | FHRP HSRP | ? | [caveat 918](#source-918) | — | — | v1/v2, group ID, authentication, preempt, timers, virtual MAC and tracking |
@@ -2482,3 +2482,27 @@ Across six stages the primary and secondary IPv4 assignments matched on Ethernet
 **local-control-plane** · [cEOSarm-lab 4.35.8M IPv4 address roles](../../fixtures/captures/eos/secondary/observations.json)
 
 Connected networks followed both address sets through additions, partial removal, primary replacement, restoration and clearing. Two route queries agreed at every stage. No forwarding or restart measurement.
+
+### Source 1508
+
+**local-incomplete** · [cEOSarm-lab 4.35.8M DHCP smart relay attempt 1](../../fixtures/captures/eos/smart-relay/attempt-1/observations.json)
+
+The first baseline configuration selection returned. The observer exited without a traffic report. No conclusion on gateway selection.
+
+### Source 1509
+
+**local-incomplete** · [cEOSarm-lab 4.35.8M DHCP smart relay attempt 2](../../fixtures/captures/eos/smart-relay/attempt-2/observations.json)
+
+The baseline configuration was read once. The observer stopped during its route preflight before sending a request. No traffic result.
+
+### Source 1510
+
+**local-readback** · [cEOSarm-lab 4.35.8M DHCP smart relay attempt 3](../../fixtures/captures/eos/smart-relay/observations.json)
+
+Two configuration selections agreed in six states. Global enable, port disable, inheritance, port enable and final reset were visible with the primary and secondary addresses and helper on Ethernet2. No recognized operational status line.
+
+### Source 1511
+
+**local-software-forwarding** · [cEOSarm-lab 4.35.8M DHCP smart relay attempt 3](../../fixtures/captures/eos/smart-relay/observations.json)
+
+All 35 DHCPDISCOVER requests reached the helper link once. In each enabled state the gateway field used the primary three times, the secondary three times and the primary once. The baseline and disabled port used the primary seven times each. No offers, leases or reboot.

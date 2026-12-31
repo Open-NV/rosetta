@@ -12,7 +12,7 @@ import re
 from collections import OrderedDict
 from ipaddress import ip_address
 
-from . import managed_smart_relay
+from . import relay_selection
 from .model import ConfigError
 from .native import inspect
 from .sdwan import is_service_vpn
@@ -110,7 +110,7 @@ def _insert(rows, record):
 
 
 def validate(model):
-    if not isinstance(model, dict) or set(model) - {"relay", "global"}:
+    if not isinstance(model, dict) or set(model) - {"relay", "global", "address-selection"}:
         raise ConfigError("Expected DHCP relay model")
     rows = model.get("relay", [])
     if not isinstance(rows, list):
@@ -122,7 +122,11 @@ def validate(model):
         if not isinstance(row, dict):
             raise ConfigError("Relay record must be an object")
         profile = row.get("profile")
-        if profile not in PROFILES or row.get("kind") != KIND[profile]:
+        if (
+            not isinstance(profile, str)
+            or profile not in PROFILES
+            or row.get("kind") != KIND[profile]
+        ):
             raise ConfigError("Relay kind does not match its native profile")
         family = row.get("family")
         if family not in {4, 6}:
@@ -331,22 +335,17 @@ def validate(model):
         "profile",
         "source-interface",
         "smart-relay",
+        "ipv6-smart-relay",
     }:
         raise ConfigError("Unsupported relay global configuration")
     if "global" in model:
-        if not ({"source-interface", "smart-relay"} & global_cfg.keys()):
+        if not ({"source-interface", "smart-relay", "ipv6-smart-relay"} & global_cfg.keys()):
             raise ConfigError("Missing DHCP relay global setting")
-        if global_cfg.get("profile") not in ("iosxe", "iosxe_sdwan", "nxos"):
-            raise ConfigError("Global relay source interface is unsupported on this profile")
         if "source-interface" in global_cfg:
-            if global_cfg.get("profile") not in {"iosxe", "nxos"}:
+            if global_cfg.get("profile") not in ("iosxe", "nxos"):
                 raise ConfigError("Global relay source interface is unsupported on this profile")
             _interface_ref(global_cfg["source-interface"])
-        if "smart-relay" in global_cfg and (
-            global_cfg.get("profile") != "iosxe_sdwan"
-            or type(global_cfg["smart-relay"]) is not bool
-        ):
-            raise ConfigError("Global smart relay is managed IOS XE boolean state")
+    relay_selection.validate(model)
     return model
 
 
@@ -359,7 +358,8 @@ class RelayParser:
         self.active_interface = None
         self.interface_vrf = None
         self.global_source = None
-        self.smart_relay = None
+        self.smart_relay = {}
+        self.selections = []
         self.interface_sources = {}
         self.feature_dhcp = False
         self.vyos = {"listen-interface": [], "upstream-interface": [], "servers": []}
@@ -407,14 +407,16 @@ class RelayParser:
                 raise ConfigError("Conflicting global DHCP relay source interface")
             self.global_source = _interface_ref(m[1])
             return True
-        if (
-            not parents
-            and platform == "iosxe_sdwan"
-            and line in {"ip dhcp smart-relay", "no ip dhcp smart-relay"}
-        ):
-            if self.smart_relay is not None:
+        if not parents and (setting := relay_selection.global_command(platform, line)):
+            key, enabled = setting
+            if key in self.smart_relay:
                 raise ConfigError("Duplicate or conflicting DHCP smart-relay command")
-            self.smart_relay = line == "ip dhcp smart-relay"
+            self.smart_relay[key] = enabled
+            return True
+        if self.active_interface and (
+            binding := relay_selection.port_command(platform, self.active_interface, line)
+        ):
+            self.selections.append(binding)
             return True
         if (
             not parents
@@ -681,19 +683,24 @@ class RelayParser:
             raise ConfigError(
                 "NX-OS interface relay source requires a relay server on that interface"
             )
-        if self.platform == "nxos" and rows and not self.feature_dhcp:
+        if (
+            self.platform == "nxos"
+            and (rows or self.smart_relay or self.selections)
+            and not self.feature_dhcp
+        ):
             raise ConfigError("NX-OS DHCP relay requires feature dhcp")
         if self.platform == "nxos":
             for row in rows:
                 if row["interface"] in self.interface_sources:
                     row["source-interface"] = self.interface_sources[row["interface"]]
         result = {"relay": rows}
-        if self.global_source or self.smart_relay is not None:
+        if self.selections:
+            result["address-selection"] = self.selections
+        if self.global_source or self.smart_relay:
             result["global"] = {"profile": self.platform}
             if self.global_source:
                 result["global"]["source-interface"] = self.global_source
-            if self.smart_relay is not None:
-                result["global"]["smart-relay"] = self.smart_relay
+            result["global"].update(self.smart_relay)
         return validate(result)
 
 
@@ -717,7 +724,8 @@ def parse(platform, text):
 def render(platform, model):
     validate(model)
     rows = model.get("relay", [])
-    if any(row["profile"] != platform for row in rows):
+    bindings = model.get("address-selection", [])
+    if any(row["profile"] != platform for row in [*rows, *bindings]):
         raise ConfigError("Cross-profile relay translation needs an explicit semantic mapping")
     if model.get("global") and model["global"]["profile"] != platform:
         raise ConfigError("Relay source-interface scope cannot move between profiles")
@@ -790,8 +798,12 @@ def render(platform, model):
         elif platform == "iosxe":
             if source:
                 lines.append(f"ip dhcp-relay source-interface {source}")
-        if "smart-relay" in global_cfg:
-            lines.append(managed_smart_relay.render(platform, global_cfg["smart-relay"]).rstrip())
+        lines.extend(relay_selection.global_lines(platform, global_cfg))
+    selection = {}
+    for binding in bindings:
+        selection.setdefault(binding["interface"], []).append(
+            " " + relay_selection.port_line(binding)
+        )
     for row in rows:
         lines.append("interface " + row["interface"])
         if "interface-vrf" in row:
@@ -815,7 +827,12 @@ def render(platform, model):
                 elif "source-interface" in row:
                     suffix += f" source-interface {row['source-interface']}"
                 lines.append(f" ip helper-address {server}{suffix}")
+        lines.extend(selection.pop(row["interface"], ()))
         lines.append("!")
-    if platform == "nxos" and rows:
+    for port, commands in selection.items():
+        lines.extend(["interface " + port, *commands, "!"])
+    if platform == "nxos" and (
+        rows or bindings or set(relay_selection.FAMILIES.values()) & model.get("global", {}).keys()
+    ):
         lines.insert(0, "feature dhcp")
     return "\n".join(lines) + ("\n" if lines else "")

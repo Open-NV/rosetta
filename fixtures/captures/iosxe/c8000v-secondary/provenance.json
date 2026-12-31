@@ -1,0 +1,33 @@
+{
+  "platform": "iosxe",
+  "release": "17.18.5",
+  "image": "c8000v-universalk9_8G_serial.17.18.05.qcow2",
+  "image_sha512": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "source": "https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5",
+  "emulator": "QEMU x86_64 TCG, snapshot disk, isolated NICs",
+  "resources": {
+    "cpus": 1,
+    "container_memory_gib": 6,
+    "network": "none",
+    "host_mounts": false
+  },
+  "started_utc": "2026-12-31T19:42:44Z",
+  "finished_utc": "2026-12-31T20:07:11Z",
+  "removed": true,
+  "runner_revision": "678c989f8221f1ebb0cc88d114f29a895446b219",
+  "runner_sha256": {
+    "lab/c8000v/Dockerfile": "55dc159f1effe29444e37c70c2e70587984f317be019c5341e3cf6e3aa17daf6",
+    "lab/c8000v/run.sh": "aa084483968c1f8f377f83125710a815403b763a2a643676fd9bcf945ba32915",
+    "lab/c8000v/run-container.sh": "c655c84148d572ecebf26eb09fd97d7d9b8d0796ba4ef0ffdfc2237bb39a82e2",
+    "lab/c8000v/run-c8000v.exp": "ee583f887959183f5eb97a5a40632c93fe2e65a150be87820828340ef195237b",
+    "lab/c8000v/run-c8000v-full-readback.exp": "888cad6570635f1a6e673f390fb298da81f7f6b2bb55e538a65307613ee3b54a",
+    "lab/c8000v/run-c8000v-eogre.exp": "db0b150bb067b627289a9920b441265f240ebf02f6e376ef1a2beee6ed15b36b",
+    "lab/c8000v/run-c8000v-handoff.exp": "a182ad16974a5085713a9adf684e89e1579cd9820d96c46fa1d696cddef9c15a",
+    "lab/c8000v/run-c8000v-probe.exp": "9dc88acdce5c95743481b351d9e6cbf40671cf9661795ef382e239b56720407f",
+    "lab/c8000v/run-c8000v-secondary.exp": "aebd3cd71284d114b63b0f8b7590eb7525e39b77b4410947cc4f5dbaf0546856"
+  },
+  "artifact_sha256": {
+    "observations.txt": "e1e2b74e57d75867252b4f6b076136eaafa69c61fff0351b9b1af4960cb1d45d"
+  },
+  "scope": "Two route checks at each of seven stages. Seven of fourteen interface selections were complete. Only the restored stage had two complete selections. The relay setting appeared twice, the helper once. No DHCP traffic or restart measured."
+}

@@ -139,6 +139,7 @@ class Projection:
     dhcpv6_config: dhcpv6.Projection = field(init=False)
     system: dict = field(default_factory=dict)
     interfaces: dict = field(default_factory=dict)
+    awaiting_primary: set[str] = field(default_factory=set)
     vlans: dict = field(default_factory=dict)
     wan: dict = field(default_factory=dict)
     sdwan_tunnels: set[str] = field(default_factory=set)
@@ -592,6 +593,8 @@ class Projection:
         self.routes.append({"prefix": ip(prefix, "network"), "next-hop": hop})
 
     def data(self, extensions):
+        if self.awaiting_primary:
+            raise ConfigError("Missing or ambiguous primary IPv4 address")
         if self.isis_config.passive_ports:
             self.isis_config.finish_passive_ports(self.interface)
         if self.platform == "vyos":
@@ -653,7 +656,7 @@ class Projection:
             device["aaa-servers"] = self.aaa.candidate()
             aaa_servers.render(self.platform, device["aaa-servers"])
         relay = self.relay_parser.data() if self.relay_parser else {}
-        if relay.get("relay") or relay.get("global"):
+        if relay.get("relay") or relay.get("global") or relay.get("address-selection"):
             for row in relay.get("relay", []):
                 row["family"] = "ipv4" if row["family"] == 4 else "ipv6"
             device["dhcp-relay"] = relay
@@ -1368,7 +1371,10 @@ class Projection:
                     ):
                         return False
                     prior = any(ip_interface(a).version == 4 for a in cfg.get("address", []))
-                    if prior != bool(m[4]):
+                    if legacy and m[4] and not prior:
+                        # IOS XE can list every secondary before the primary in show running-config.
+                        self.awaiting_primary.add(interface_name)
+                    elif prior != bool(m[4]) and interface_name not in self.awaiting_primary:
                         raise ConfigError("Missing or ambiguous primary IPv4 address")
                 elif m[3] or m[4]:
                     return False
@@ -1376,6 +1382,15 @@ class Projection:
                 if "/" not in addr:
                     return False
                 append(cfg, "address", ip(addr, "interface", family))
+                if family == 4 and not m[4] and interface_name in self.awaiting_primary:
+                    # Rotate only the IPv4 slots. Preserve secondary order and IPv6 positions.
+                    self.awaiting_primary.remove(interface_name)
+                    values = cfg["address"]
+                    slots = [i for i, value in enumerate(values) if ":" not in value]
+                    primary = values[-1]
+                    for i in range(len(slots) - 1, 0, -1):
+                        values[slots[i]] = values[slots[i - 1]]
+                    values[slots[0]] = primary
             else:
                 return False
             return True

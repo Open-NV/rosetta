@@ -46,6 +46,8 @@ rosetta parse iosxe examples/iosxe-secondary.cfg --openconfig > addresses.json
 rosetta translate eos addresses.json --openconfig --rename-interface GigabitEthernet0/0/0=Ethernet2
 ```
 
+The [Catalyst 8000V readback](../lab/c8000v/README.md#ipv4-address-roles-and-smart-relay) lists secondary addresses first. Rosetta looks for the one address without a `secondary` marker, then puts that primary first when generating commands. The IOS and managed IOS XE profiles use the same rule in offline tests.
+
 The translated port keeps `203.0.113.161/27` as primary. On the [virtual Arista switch](../lab/eos/secondary/README.md), the two secondary addresses came back in the opposite order. Both networks still appeared on the expected port.
 
 - Each IPv4 address has its own `config.type`. The value is `PRIMARY` or `SECONDARY`. The [OpenConfig default](https://github.com/openconfig/public/blob/5c3a90c948f933626acf95148a34936e47d0a722/release/models/interfaces/openconfig-if-ip.yang#L435-L443) is `PRIMARY`. A single primary can omit the field.

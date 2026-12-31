@@ -14,6 +14,36 @@ The default local image path is `~/Downloads/c8000v-universalk9_8G_serial.17.18.
 
 The host verifies the local image digest, streams it into the private container storage as a root-owned mode-0400 file, and verifies it again inside the container. QEMU opens the container copy read-only with snapshot mode so guest disk writes go to an ephemeral overlay and are discarded when the runner exits. Only after successful readback does the host copy the sanitized capture out to `~/Library/Caches/opennv-rosetta/c8000v/captures/` with private permissions. A stale capture is removed before every guest run. The host keeps the complete runner log private in the same cache and prints only explicit stage messages. No host file bind mounts are used.
 
+## IPv4 address roles and smart relay
+
+The [C8000V 17.18.05 trial](../../fixtures/captures/iosxe/c8000v-secondary/provenance.json) used one plain Ethernet port and one VLAN 410 subinterface. IOS XE accepted 52 setup and change commands. It displayed secondary addresses **before** the primary on both ports. On GigabitEthernet2.17, the [second relay read](../../fixtures/captures/iosxe/c8000v-secondary/observations.txt) contained the following lines.
+
+```text
+interface GigabitEthernet2.17
+ description LAB-TAGGED
+ encapsulation dot1Q 410
+ ip address 198.51.100.65 255.255.255.224 secondary
+ ip address 192.0.2.33 255.255.255.224 secondary
+ ip address 203.0.113.161 255.255.255.224
+ ip helper-address 198.18.0.10
+```
+
+| Change | Connected routes on both reads | Complete interface selections out of two |
+| --- | --- | --- |
+| Set the two primaries | 2 | 1 |
+| Add two secondaries per port | 6 | 1 |
+| Enable smart relay and a tagged helper | 6 | 1 |
+| Remove relay, helper and one secondary per port | 4 | 0 |
+| Replace both primaries | 6 | 1 |
+| Restore the initial three addresses on each port | 6 | 2 |
+| Clear addresses | 0 | 1 |
+
+Both relay queries returned `ip dhcp smart-relay` while enabled. The tagged helper appeared once. Seven interface selections missed one or more expected lines. The [replay](secondary_report.py) discards each incomplete selection as a whole. It checks every connected route query separately. A missing line in a filtered serial read does not establish that IOS XE dropped a setting. The trial leaves packet forwarding, DHCP leases, reboot behavior and controller-managed devices open.
+
+Run `python -m pytest -q tests/opennv/test_iosxe_secondary.py tests/opennv/test_c8000v_secondary_runner.py` for offline replay. The [conversion tests](../../tests/opennv/test_iosxe_secondary.py) also check that a port with only `no ip address` retains the explicit removal and that Rosetta refuses to discard it when asked for OpenConfig.
+
+To repeat the live test, stop other network OS guests and use the licensed image and isolated setup above. Run `bash lab/c8000v/run.sh build` and then `bash lab/c8000v/run.sh secondary` with a fresh private cache. The [test plan](run-c8000v-secondary.exp) removes addresses and is suitable only for disposable ports.
+
 ## Single-hop BFD and static route withdrawal
 
 Run `bash lab/c8000v/run.sh bfd-static` with a fresh private cache and

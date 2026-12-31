@@ -909,7 +909,9 @@ def _merge_relay_cli(base, fragment):
 
     lines = base.splitlines()
     if global_lines:
-        lines = global_lines + lines
+        # The NX-OS feature must precede both IPv4 and IPv6 relay defaults.
+        at = lines.index("feature dhcp") + 1 if "feature dhcp" in lines else 0
+        lines[at:at] = global_lines
     rendered = []
     cursor = 0
     emitted = set()

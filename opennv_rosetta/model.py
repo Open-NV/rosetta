@@ -416,7 +416,7 @@ def validate(candidate):
             ],
         }
         dhcp_relay.validate(relay_model)
-        if "smart-relay" in relay.get("global", {}):
+        if relay.get("global", {}).get("profile") == "iosxe_sdwan":
             from . import managed_smart_relay
 
             managed_smart_relay.validate(device)
@@ -433,9 +433,19 @@ def validate(candidate):
                 guest_vrfs.add(row.get("server-vrf", config.get("vrf", "default")))
         if len(guest_vrfs) > 1:
             raise ConfigError("Only one local DHCP server VRF is supported")
-        if any(
-            row.get("profile") == "nxos" for row in relay.get("relay", [])
-        ) and "dhcp" not in system.get("nxos-feature", []):
+        for binding in relay.get("address-selection", []):
+            cfg = interfaces_by_name.get(binding["interface"], {})
+            if cfg.get("routed") is False or "mode" in cfg or "access-vlan" in cfg:
+                raise ConfigError("DHCP address selection requires a routed interface")
+        nx_global = relay.get("global", {})
+        uses_nxos = any(
+            row.get("profile") == "nxos"
+            for row in relay.get("relay", []) + relay.get("address-selection", [])
+        ) or (
+            nx_global.get("profile") == "nxos"
+            and ("smart-relay" in nx_global or "ipv6-smart-relay" in nx_global)
+        )
+        if uses_nxos and "dhcp" not in system.get("nxos-feature", []):
             raise ConfigError("NX-OS DHCP relay requires the explicit dhcp feature")
     if "dhcpv6" in device:
         dhcpv6.validate(device["dhcpv6"])
@@ -1197,6 +1207,7 @@ KEYS = {
     "multicast-vpn": ("vrf",),
     "prefix-object": ("kind", "name"),
     "interface": ("name",),
+    "address-selection": ("interface", "family"),
     "network-instance": ("name",),
     "tunnel": ("name",),
     "vlan-vni": ("tunnel", "map-name"),

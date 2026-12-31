@@ -7,6 +7,8 @@ from pathlib import Path
 
 import pytest
 
+from lab.c8000v import secondary_report
+
 LAB = Path(__file__).resolve().parents[2] / "lab/c8000v"
 CONSOLE = r"""#!/usr/bin/env python3
 import ipaddress
@@ -115,3 +117,27 @@ def test_serial_address_plan_and_scoped_readback(tmp_path, scenario):
         assert "cmd|setup-tagged-label|" not in saved
     else:
         assert "routes|relay-1|invalid" in saved and "route|" not in saved
+
+    if scenario != "normal":
+        with pytest.raises(ValueError):
+            secondary_report.replay(saved)
+        return
+    stages = secondary_report.replay(saved)
+    assert list(stages) == list(secondary_report.STAGES)
+    assert stages["relay"].startswith("ip dhcp smart-relay\n")
+    assert " ip helper-address 198.18.0.10\n" in stages["relay"]
+    assert " ip address" not in stages["cleared"]
+    for broken in (
+        saved.replace("cmd|parent-port|accepted", "cmd|parent-port|rejected", 1),
+        saved.replace(" description LAB-PLAIN", " description PRIVATE", 1),
+        saved.replace(" secondary\n", "\n", 1),
+        saved.replace("|198.51.100.64/27", "|192.0.2.32/27", 1),
+        saved.replace("seen|relay-1|relay||ip dhcp smart-relay\n", ""),
+        saved.replace(" ip helper-address 198.18.0.10\n", " no ip address\n", 1),
+        saved.replace("complete|secondary\n", ""),
+        saved + "extra\n",
+    ):
+        assert broken != saved
+        with pytest.raises(ValueError) as exc:
+            secondary_report.replay(broken)
+        assert "PRIVATE" not in str(exc.value)

@@ -1,0 +1,482 @@
+{
+  "started": "2026-12-31T20:11:14.019475+00:00",
+  "stages": [
+    {
+      "stage": "baseline",
+      "accepted": [
+        "ip routing",
+        "interface Ethernet2",
+        "no switchport",
+        "ip address 192.0.2.1/24",
+        "ip address 198.51.100.1/24 secondary",
+        "ip helper-address 203.0.113.2",
+        "no shutdown",
+        "exit",
+        "interface Ethernet3",
+        "no switchport",
+        "ip address 203.0.113.1/30",
+        "no shutdown",
+        "exit"
+      ],
+      "readback": {
+        "config": [
+          "interface Ethernet2",
+          " ip address 192.0.2.1/24",
+          " ip address 198.51.100.1/24 secondary",
+          " ip helper-address 203.0.113.2",
+          "interface Ethernet3",
+          " ip address 203.0.113.1/30",
+          "ip routing"
+        ],
+        "status": {}
+      },
+      "traffic": {
+        "resolved": true,
+        "sends": [
+          {
+            "sent": 1,
+            "forwarded": [
+              "primary"
+            ]
+          },
+          {
+            "sent": 1,
+            "forwarded": [
+              "primary"
+            ]
+          },
+          {
+            "sent": 1,
+            "forwarded": [
+              "primary"
+            ]
+          },
+          {
+            "sent": 1,
+            "forwarded": [
+              "primary"
+            ]
+          },
+          {
+            "sent": 1,
+            "forwarded": [
+              "primary"
+            ]
+          },
+          {
+            "sent": 1,
+            "forwarded": [
+              "primary"
+            ]
+          },
+          {
+            "sent": 1,
+            "forwarded": [
+              "primary"
+            ]
+          }
+        ],
+        "gateways": {
+          "primary": 7,
+          "secondary": 0,
+          "unexpected": 0
+        }
+      },
+      "repeat": {
+        "config": [
+          "interface Ethernet2",
+          " ip address 192.0.2.1/24",
+          " ip address 198.51.100.1/24 secondary",
+          " ip helper-address 203.0.113.2",
+          "interface Ethernet3",
+          " ip address 203.0.113.1/30",
+          "ip routing"
+        ],
+        "status": {}
+      }
+    },
+    {
+      "stage": "global",
+      "accepted": [
+        "ip dhcp relay all-subnets default"
+      ],
+      "readback": {
+        "config": [
+          "ip dhcp relay all-subnets default",
+          "interface Ethernet2",
+          " ip address 192.0.2.1/24",
+          " ip address 198.51.100.1/24 secondary",
+          " ip helper-address 203.0.113.2",
+          "interface Ethernet3",
+          " ip address 203.0.113.1/30",
+          "ip routing"
+        ],
+        "status": {}
+      },
+      "traffic": {
+        "resolved": true,
+        "sends": [
+          {
+            "sent": 1,
+            "forwarded": [
+              "primary"
+            ]
+          },
+          {
+            "sent": 1,
+            "forwarded": [
+              "primary"
+            ]
+          },
+          {
+            "sent": 1,
+            "forwarded": [
+              "primary"
+            ]
+          },
+          {
+            "sent": 1,
+            "forwarded": [
+              "secondary"
+            ]
+          },
+          {
+            "sent": 1,
+            "forwarded": [
+              "secondary"
+            ]
+          },
+          {
+            "sent": 1,
+            "forwarded": [
+              "secondary"
+            ]
+          },
+          {
+            "sent": 1,
+            "forwarded": [
+              "primary"
+            ]
+          }
+        ],
+        "gateways": {
+          "primary": 4,
+          "secondary": 3,
+          "unexpected": 0
+        }
+      },
+      "repeat": {
+        "config": [
+          "ip dhcp relay all-subnets default",
+          "interface Ethernet2",
+          " ip address 192.0.2.1/24",
+          " ip address 198.51.100.1/24 secondary",
+          " ip helper-address 203.0.113.2",
+          "interface Ethernet3",
+          " ip address 203.0.113.1/30",
+          "ip routing"
+        ],
+        "status": {}
+      }
+    },
+    {
+      "stage": "port-off",
+      "accepted": [
+        "interface Ethernet2",
+        "no ip dhcp relay all-subnets",
+        "exit"
+      ],
+      "readback": {
+        "config": [
+          "ip dhcp relay all-subnets default",
+          "interface Ethernet2",
+          " ip address 192.0.2.1/24",
+          " ip address 198.51.100.1/24 secondary",
+          " no ip dhcp relay all-subnets",
+          " ip helper-address 203.0.113.2",
+          "interface Ethernet3",
+          " ip address 203.0.113.1/30",
+          "ip routing"
+        ],
+        "status": {}
+      },
+      "traffic": {
+        "resolved": true,
+        "sends": [
+          {
+            "sent": 1,
+            "forwarded": [
+              "primary"
+            ]
+          },
+          {
+            "sent": 1,
+            "forwarded": [
+              "primary"
+            ]
+          },
+          {
+            "sent": 1,
+            "forwarded": [
+              "primary"
+            ]
+          },
+          {
+            "sent": 1,
+            "forwarded": [
+              "primary"
+            ]
+          },
+          {
+            "sent": 1,
+            "forwarded": [
+              "primary"
+            ]
+          },
+          {
+            "sent": 1,
+            "forwarded": [
+              "primary"
+            ]
+          },
+          {
+            "sent": 1,
+            "forwarded": [
+              "primary"
+            ]
+          }
+        ],
+        "gateways": {
+          "primary": 7,
+          "secondary": 0,
+          "unexpected": 0
+        }
+      },
+      "repeat": {
+        "config": [
+          "ip dhcp relay all-subnets default",
+          "interface Ethernet2",
+          " ip address 192.0.2.1/24",
+          " ip address 198.51.100.1/24 secondary",
+          " no ip dhcp relay all-subnets",
+          " ip helper-address 203.0.113.2",
+          "interface Ethernet3",
+          " ip address 203.0.113.1/30",
+          "ip routing"
+        ],
+        "status": {}
+      }
+    },
+    {
+      "stage": "inherit",
+      "accepted": [
+        "interface Ethernet2",
+        "default ip dhcp relay all-subnets",
+        "exit"
+      ],
+      "readback": {
+        "config": [
+          "ip dhcp relay all-subnets default",
+          "interface Ethernet2",
+          " ip address 192.0.2.1/24",
+          " ip address 198.51.100.1/24 secondary",
+          " ip helper-address 203.0.113.2",
+          "interface Ethernet3",
+          " ip address 203.0.113.1/30",
+          "ip routing"
+        ],
+        "status": {}
+      },
+      "traffic": {
+        "resolved": true,
+        "sends": [
+          {
+            "sent": 1,
+            "forwarded": [
+              "primary"
+            ]
+          },
+          {
+            "sent": 1,
+            "forwarded": [
+              "primary"
+            ]
+          },
+          {
+            "sent": 1,
+            "forwarded": [
+              "primary"
+            ]
+          },
+          {
+            "sent": 1,
+            "forwarded": [
+              "secondary"
+            ]
+          },
+          {
+            "sent": 1,
+            "forwarded": [
+              "secondary"
+            ]
+          },
+          {
+            "sent": 1,
+            "forwarded": [
+              "secondary"
+            ]
+          },
+          {
+            "sent": 1,
+            "forwarded": [
+              "primary"
+            ]
+          }
+        ],
+        "gateways": {
+          "primary": 4,
+          "secondary": 3,
+          "unexpected": 0
+        }
+      },
+      "repeat": {
+        "config": [
+          "ip dhcp relay all-subnets default",
+          "interface Ethernet2",
+          " ip address 192.0.2.1/24",
+          " ip address 198.51.100.1/24 secondary",
+          " ip helper-address 203.0.113.2",
+          "interface Ethernet3",
+          " ip address 203.0.113.1/30",
+          "ip routing"
+        ],
+        "status": {}
+      }
+    },
+    {
+      "stage": "port-on",
+      "accepted": [
+        "no ip dhcp relay all-subnets default",
+        "interface Ethernet2",
+        "ip dhcp relay all-subnets",
+        "exit"
+      ],
+      "readback": {
+        "config": [
+          "interface Ethernet2",
+          " ip address 192.0.2.1/24",
+          " ip address 198.51.100.1/24 secondary",
+          " ip dhcp relay all-subnets",
+          " ip helper-address 203.0.113.2",
+          "interface Ethernet3",
+          " ip address 203.0.113.1/30",
+          "ip routing"
+        ],
+        "status": {}
+      },
+      "traffic": {
+        "resolved": true,
+        "sends": [
+          {
+            "sent": 1,
+            "forwarded": [
+              "primary"
+            ]
+          },
+          {
+            "sent": 1,
+            "forwarded": [
+              "primary"
+            ]
+          },
+          {
+            "sent": 1,
+            "forwarded": [
+              "primary"
+            ]
+          },
+          {
+            "sent": 1,
+            "forwarded": [
+              "secondary"
+            ]
+          },
+          {
+            "sent": 1,
+            "forwarded": [
+              "secondary"
+            ]
+          },
+          {
+            "sent": 1,
+            "forwarded": [
+              "secondary"
+            ]
+          },
+          {
+            "sent": 1,
+            "forwarded": [
+              "primary"
+            ]
+          }
+        ],
+        "gateways": {
+          "primary": 4,
+          "secondary": 3,
+          "unexpected": 0
+        }
+      },
+      "repeat": {
+        "config": [
+          "interface Ethernet2",
+          " ip address 192.0.2.1/24",
+          " ip address 198.51.100.1/24 secondary",
+          " ip dhcp relay all-subnets",
+          " ip helper-address 203.0.113.2",
+          "interface Ethernet3",
+          " ip address 203.0.113.1/30",
+          "ip routing"
+        ],
+        "status": {}
+      }
+    },
+    {
+      "stage": "reset",
+      "accepted": [
+        "interface Ethernet2",
+        "default ip dhcp relay all-subnets",
+        "exit"
+      ],
+      "readback": {
+        "config": [
+          "interface Ethernet2",
+          " ip address 192.0.2.1/24",
+          " ip address 198.51.100.1/24 secondary",
+          " ip helper-address 203.0.113.2",
+          "interface Ethernet3",
+          " ip address 203.0.113.1/30",
+          "ip routing"
+        ],
+        "status": {}
+      },
+      "repeat": {
+        "config": [
+          "interface Ethernet2",
+          " ip address 192.0.2.1/24",
+          " ip address 198.51.100.1/24 secondary",
+          " ip helper-address 203.0.113.2",
+          "interface Ethernet3",
+          " ip address 203.0.113.1/30",
+          "ip routing"
+        ],
+        "status": {}
+      }
+    }
+  ],
+  "complete": true,
+  "before": [
+    "interface Ethernet2",
+    "interface Ethernet3"
+  ],
+  "finished": "2026-12-31T20:13:12.607411+00:00"
+}

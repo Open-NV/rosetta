@@ -56,8 +56,12 @@ def test_explicit_modes_reject_trailing_tokens_and_duplicates():
         parse("iosxe_sdwan", "ip dhcp smart-relay\nno ip dhcp smart-relay\n")
     with pytest.raises(ConfigError, match="Duplicate or conflicting"):
         parse("iosxe_sdwan", "ip dhcp smart-relay\nip dhcp smart-relay\n")
+    # The same command now has autonomous support. Its native profile
+    # still cannot be passed to the managed renderer or Manager add-on.
     with pytest.raises(ConfigError):
-        parse("iosxe", "ip dhcp smart-relay\n")
+        render_smart_relay("iosxe", True)
+    with pytest.raises(ConfigError):
+        translate("iosxe_sdwan", parse("iosxe", "ip dhcp smart-relay\n"))
     with pytest.raises(ConfigError):
         parse("iosxe_sdwan", BASE + "ip dhcp smart-relay extra\n")
 

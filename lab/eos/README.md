@@ -20,6 +20,10 @@ The cEOS guide says releases from 4.32.0F determine cgroup v1 versus v2 automati
 
 [Six changes on tagged and untagged Ethernet](secondary/README.md) tested secondary additions, removal, primary replacement and restoration. The switch reordered secondary addresses while keeping the expected connected networks.
 
+## DHCP relay address selection
+
+[Five sets of unanswered DHCP requests](smart_relay/README.md) show how global enable, a port override and a return to the global default changed the gateway address seen by the helper.
+
 ## Ethernet limits and packet sizes
 
 Start with the [saved results and offline checks](../../docs/eos-ethernet-limits.md). A live repeat requires the licensed image described above, a new private cache for each run and no other active network guest.

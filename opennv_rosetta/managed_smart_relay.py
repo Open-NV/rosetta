@@ -61,9 +61,8 @@ def validate(device: dict) -> None:
                 raise ConfigError("Invalid smart relay interface address") from error
             if parsed.version == 4:
                 ipv4.append(parsed)
-        # The existing interface projection stores addresses in CLI order but
-        # does not carry an explicit primary/secondary bit. Native parsing
-        # enforces that order, so two IPv4 addresses prove a secondary exists.
+        # Native parsing requires one primary and puts it first, even when
+        # running-config displays secondary addresses before that primary.
         if len({address.ip for address in ipv4}) != len(ipv4):
             raise ConfigError("Smart relay requires distinct interface addresses")
         if len(ipv4) < 2:

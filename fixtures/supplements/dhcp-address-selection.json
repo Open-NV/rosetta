@@ -1,0 +1,161 @@
+{
+  "sources": {
+    "ios": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr/command/ipaddr-cr-book/ipaddr-i2.html",
+    "iosxe": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/xe-16-9/dhcp-xe-16-9-book/dhcp-relay-agent-xe.html",
+    "iosxe_sdwan": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html",
+    "nxos": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-105x/m-configuring-dhcp.pdf#page=35",
+    "eos": "https://www.arista.com/en/um-eos/eos-configuring-dhcp"
+  },
+  "cases": [
+    {
+      "id": "ios-two-helpers",
+      "platform": "ios",
+      "assumption": "Two servers share one client-facing Ethernet interface. Verify retries and the selected pool.",
+      "native": "ip dhcp smart-relay\ninterface GigabitEthernet0/1\n ip address 192.0.2.1 255.255.255.0\n ip address 198.51.100.1 255.255.255.0 secondary\n ip helper-address 203.0.113.2\n ip helper-address 203.0.113.3\n!\n",
+      "findings": []
+    },
+    {
+      "id": "ios-off",
+      "platform": "ios",
+      "assumption": "An explicit global disable can be omitted by the running configuration.",
+      "native": "no ip dhcp smart-relay\n",
+      "findings": []
+    },
+    {
+      "id": "ios-no-secondary",
+      "platform": "ios",
+      "assumption": "A helper on a single subnet offers no alternate source network.",
+      "native": "ip dhcp smart-relay\ninterface GigabitEthernet0/1\n ip address 192.0.2.1 255.255.255.0\n ip helper-address 203.0.113.2\n!\n",
+      "findings": [
+        "dhcp-ipv4-smart-relay-additional-subnet-missing"
+      ]
+    },
+    {
+      "id": "iosxe-tagged",
+      "platform": "iosxe",
+      "assumption": "The subinterface number differs from the VLAN tag. No DHCP lease is assumed.",
+      "native": "ip dhcp smart-relay\ninterface GigabitEthernet2.17\n description LAB-TAGGED\n encapsulation dot1Q 410\n ip address 203.0.113.161 255.255.255.224\n ip address 198.51.100.65 255.255.255.224 secondary\n ip address 192.0.2.33 255.255.255.224 secondary\n ip helper-address 198.18.0.10\n!\n",
+      "findings": []
+    },
+    {
+      "id": "iosxe-helper-vrf",
+      "platform": "iosxe",
+      "assumption": "The DHCP server resides in a separate VRF. Verify routing, Option 82 and server support for the selected source.",
+      "native": "vrf definition SERVERS\n address-family ipv4\n exit-address-family\n!\nip dhcp smart-relay\ninterface GigabitEthernet1\n ip address 192.0.2.1 255.255.255.0\n ip address 198.51.100.1 255.255.255.0 secondary\n ip helper-address vrf SERVERS 203.0.113.5\n!\n",
+      "findings": []
+    },
+    {
+      "id": "iosxe-global-only",
+      "platform": "iosxe",
+      "assumption": "The global command alone does not identify a relay destination.",
+      "native": "ip dhcp smart-relay\n",
+      "findings": [
+        "dhcp-ipv4-smart-relay-helper-missing"
+      ]
+    },
+    {
+      "id": "iosxe-off",
+      "platform": "iosxe",
+      "assumption": "An explicit disable does not delete the relay destination.",
+      "native": "no ip dhcp smart-relay\ninterface GigabitEthernet2.17\n description LAB-TAGGED\n encapsulation dot1Q 410\n ip address 203.0.113.161 255.255.255.224\n ip address 198.51.100.65 255.255.255.224 secondary\n ip address 192.0.2.33 255.255.255.224 secondary\n ip helper-address 198.18.0.10\n!\n",
+      "findings": []
+    },
+    {
+      "id": "iosxe_sdwan-service",
+      "platform": "iosxe_sdwan",
+      "assumption": "Managed IOS XE 17.13.1a or later. Check template delivery and secondary addressing on a managed edge.",
+      "native": "ip dhcp smart-relay\ninterface GigabitEthernet3\n vrf forwarding 25\n ip address 192.0.2.1 255.255.255.0\n ip address 198.51.100.1 255.255.255.0 secondary\n ip helper-address 203.0.113.2\n!\n",
+      "findings": [
+        "sdwan-dhcp-smart-relay-retry-and-manager-review-required"
+      ]
+    },
+    {
+      "id": "eos-global",
+      "platform": "eos",
+      "assumption": "The client port inherits global enablement.",
+      "native": "ip dhcp relay all-subnets default\ninterface Ethernet2\n no switchport\n ip address 192.0.2.1/24\n ip address 198.51.100.1/24 secondary\n ip helper-address 203.0.113.2\n!\n",
+      "findings": []
+    },
+    {
+      "id": "eos-local-off",
+      "platform": "eos",
+      "assumption": "An interface disable overrides a global enable.",
+      "native": "ip dhcp relay all-subnets default\ninterface Ethernet2\n no switchport\n ip address 192.0.2.1/24\n ip address 198.51.100.1/24 secondary\n ip helper-address 203.0.113.2\n no ip dhcp relay all-subnets\n!\n",
+      "findings": []
+    },
+    {
+      "id": "eos-local-on",
+      "platform": "eos",
+      "assumption": "Enable only on this routed port.",
+      "native": "interface Ethernet2\n no switchport\n ip address 192.0.2.1/24\n ip address 198.51.100.1/24 secondary\n ip helper-address 203.0.113.2\n ip dhcp relay all-subnets\n!\n",
+      "findings": []
+    },
+    {
+      "id": "eos-local-only",
+      "platform": "eos",
+      "assumption": "Explicit global disable and local enable are separate commands.",
+      "native": "no ip dhcp relay all-subnets default\ninterface Ethernet2\n no switchport\n ip address 192.0.2.1/24\n ip address 198.51.100.1/24 secondary\n ip helper-address 203.0.113.2\n ip dhcp relay all-subnets\n!\n",
+      "findings": []
+    },
+    {
+      "id": "eos-missing-helper",
+      "platform": "eos",
+      "assumption": "An enabled interface has no server to relay to.",
+      "native": "interface Ethernet2\n no switchport\n ip address 192.0.2.1/24\n ip address 198.51.100.1/24 secondary\n ip dhcp relay all-subnets\n!\n",
+      "findings": [
+        "dhcp-ipv4-smart-relay-helper-missing"
+      ]
+    },
+    {
+      "id": "nxos-ipv4-local",
+      "platform": "nxos",
+      "assumption": "Use the Layer 3 port setting independently of the global setting.",
+      "native": "feature dhcp\ninterface Ethernet1/2\n no switchport\n ip address 192.0.2.1/24\n ip address 198.51.100.1/24 secondary\n ip dhcp relay address 203.0.113.2\n ip dhcp smart-relay\n!\n",
+      "findings": []
+    },
+    {
+      "id": "nxos-fixed-secondary",
+      "platform": "nxos",
+      "assumption": "A fixed subnet address overrides the global selection behavior on this port.",
+      "native": "feature dhcp\nip dhcp smart-relay global\ninterface Ethernet1/2\n no switchport\n ip address 192.0.2.1/24\n ip address 198.51.100.1/24 secondary\n ip dhcp relay address 203.0.113.2\n ip dhcp relay subnet-selection 198.51.100.1\n!\n",
+      "findings": []
+    },
+    {
+      "id": "nxos-fixed-primary",
+      "platform": "nxos",
+      "assumption": "Select the configured primary without automatic retries on another subnet.",
+      "native": "feature dhcp\ninterface Ethernet1/2\n no switchport\n ip address 192.0.2.1/24\n ip address 198.51.100.1/24 secondary\n ip dhcp relay address 203.0.113.2\n ip dhcp relay subnet-selection 192.0.2.1\n!\n",
+      "findings": []
+    },
+    {
+      "id": "nxos-fixed-absent",
+      "platform": "nxos",
+      "assumption": "The selected address must belong to the receiving interface.",
+      "native": "feature dhcp\ninterface Ethernet1/2\n no switchport\n ip address 192.0.2.1/24\n ip address 198.51.100.1/24 secondary\n ip dhcp relay address 203.0.113.2\n ip dhcp relay subnet-selection 192.0.2.44\n!\n",
+      "findings": [
+        "nxos-dhcp-subnet-selection-address-missing"
+      ]
+    },
+    {
+      "id": "nxos-dual-stack",
+      "platform": "nxos",
+      "assumption": "Keep IPv4 and IPv6 relay settings and destinations independent.",
+      "native": "feature dhcp\nip dhcp smart-relay global\nno ipv6 dhcp smart-relay global\ninterface Ethernet1/2\n no switchport\n ip address 192.0.2.1/24\n ip address 198.51.100.1/24 secondary\n ip dhcp relay address 203.0.113.2\n no ip dhcp smart-relay\n ipv6 address 2001:db8:100::1/64\n ipv6 address 2001:db8:101::1/64\n ipv6 dhcp relay address 2001:db8:200::2\n ipv6 dhcp smart-relay\n!\n",
+      "findings": []
+    },
+    {
+      "id": "nxos-ipv6-global",
+      "platform": "nxos",
+      "assumption": "Both IPv6 prefixes are on one client link. Verify the link address chosen in relayed solicitations.",
+      "native": "feature dhcp\nipv6 dhcp smart-relay global\ninterface Ethernet1/3\n no switchport\n ipv6 address 2001:db8:100::1/64\n ipv6 address 2001:db8:101::1/64\n ipv6 dhcp relay address 2001:db8:200::2\n!\n",
+      "findings": []
+    },
+    {
+      "id": "nxos-ipv6-local-off",
+      "platform": "nxos",
+      "assumption": "The local disable must remain explicit even without a DHCPv6 server in this fragment.",
+      "native": "feature dhcp\ninterface Ethernet1/3\n no ipv6 dhcp smart-relay\n!\n",
+      "findings": []
+    }
+  ]
+}

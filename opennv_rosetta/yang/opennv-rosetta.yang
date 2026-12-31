@@ -16,7 +16,8 @@ module opennv-rosetta {
        to a port, an IP next hop or an ordered group of next hops.
        Distinguish the SONiC IPv6 NEXT_HEADER qualifier from IP_PROTOCOL.
        Preserve SONiC L3 and L3V6 VLAN and ICMP code ACL qualifiers.
-       Retain the SONiC routing file mode and FRR management flag.";
+       Retain the SONiC routing file mode and FRR management flag.
+       Model DHCP smart relay defaults and interface address selection.";
   }
   revision 2026-12-30 {
     description
@@ -1814,7 +1815,11 @@ module opennv-rosetta {
       }
     }
     container ethernet-services {
-      leaf-list no-ipv4-interface { type string; }
+      leaf-list no-ipv4-interface {
+        type string;
+        must "../profile = 'iosxe'";
+        description "Physical Ethernet ports with an explicit no ip address command.";
+      }
       leaf-list evc {
         type string { length "1..100"; pattern '[A-Za-z0-9][A-Za-z0-9_.-]*'; }
         must "../profile = 'iosxe'";
@@ -6527,9 +6532,28 @@ module opennv-rosetta {
         leaf max-hop-count { type uint8 { range "1..16"; } }
         leaf agent-relay-mode { type enumeration { enum forward; enum discard; enum append; enum replace; } }
       }
+      list address-selection {
+        key "interface family";
+        description "Per-interface selection of DHCP relay gateway or link addresses.";
+        leaf interface { type identifier; }
+        leaf family { type enumeration { enum ipv4; enum ipv6; } }
+        leaf profile {
+          type enumeration { enum nxos; enum eos; }
+          mandatory true;
+          must "../family = 'ipv4' or . = 'nxos'";
+        }
+        choice method {
+          mandatory true;
+          leaf smart-relay { type boolean; }
+          leaf subnet-selection {
+            type ip-literal;
+            must "../profile = 'nxos' and ../family = 'ipv4'";
+          }
+        }
+      }
       container global {
         presence "Global relay source-interface or smart relay configuration.";
-        must "source-interface or smart-relay";
+        must "source-interface or smart-relay or ipv6-smart-relay";
         leaf profile { type cli-profile; mandatory true; }
         leaf source-interface {
           type string { length "1..64"; }
@@ -6537,8 +6561,13 @@ module opennv-rosetta {
         }
         leaf smart-relay {
           type boolean;
-          must "../profile = 'iosxe_sdwan'";
+          must "../profile = 'ios' or ../profile = 'iosxe' or ../profile = 'iosxe_sdwan' or ../profile = 'nxos' or ../profile = 'eos'";
           description "Explicit global state for DHCPv4 relay gateway address selection.";
+        }
+        leaf ipv6-smart-relay {
+          type boolean;
+          must "../profile = 'nxos'";
+          description "Explicit global DHCPv6 relay link address selection.";
         }
       }
     }

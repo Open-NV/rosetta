@@ -1,5 +1,7 @@
 # DHCPv6 relay and server pools
 
+For NX-OS global and interface smart relay settings, see [DHCP address selection](dhcp-address-selection.md).
+
 The model preserves selected relay configuration on all eight profiles, plus
 documented server pool forms on classic IOS, autonomous IOS XE, managed IOS XE Catalyst SD-WAN, and EOS. The [cEOSarm trial](../lab/eos/campaign-dhcpv6.md) checks DNS option readback.
 Client behavior, RA signaling, lease delivery and address allocation require separate tests.

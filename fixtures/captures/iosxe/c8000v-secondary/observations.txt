@@ -1,0 +1,241 @@
+read|before|interfaces|ok
+read|before|relay|ok
+routes|before|ok
+cmd|parent-port|accepted
+cmd|parent-up|accepted
+cmd|setup-plain-port|accepted
+cmd|setup-plain-label|accepted
+cmd|setup-plain-up|accepted
+cmd|setup-tagged-port|accepted
+cmd|setup-tagged-label|accepted
+cmd|setup-tagged-tag|accepted
+cmd|primary-plain-port|accepted
+cmd|primary-plain-a|accepted
+cmd|primary-tagged-port|accepted
+cmd|primary-tagged-a|accepted
+read|primary-1|interfaces|ok
+seen|primary-1|interfaces|interface GigabitEthernet2.17| description LAB-TAGGED
+seen|primary-1|interfaces|interface GigabitEthernet2.17| encapsulation dot1Q 410
+seen|primary-1|interfaces|interface GigabitEthernet2.17| ip address 203.0.113.161 255.255.255.224
+read|primary-1|relay|ok
+routes|primary-1|ok
+route|primary-1|GigabitEthernet1|198.51.100.192/27
+route|primary-1|GigabitEthernet2.17|203.0.113.160/27
+read|primary-2|interfaces|ok
+seen|primary-2|interfaces|interface GigabitEthernet1| description LAB-PLAIN
+seen|primary-2|interfaces|interface GigabitEthernet1| ip address 198.51.100.193 255.255.255.224
+seen|primary-2|interfaces|interface GigabitEthernet2.17| description LAB-TAGGED
+seen|primary-2|interfaces|interface GigabitEthernet2.17| encapsulation dot1Q 410
+seen|primary-2|interfaces|interface GigabitEthernet2.17| ip address 203.0.113.161 255.255.255.224
+read|primary-2|relay|ok
+routes|primary-2|ok
+route|primary-2|GigabitEthernet1|198.51.100.192/27
+route|primary-2|GigabitEthernet2.17|203.0.113.160/27
+cmd|two-secondary-plain-port|accepted
+cmd|two-secondary-plain-c|accepted
+cmd|two-secondary-plain-b|accepted
+cmd|two-secondary-tagged-port|accepted
+cmd|two-secondary-tagged-c|accepted
+cmd|two-secondary-tagged-b|accepted
+read|two-secondary-1|interfaces|ok
+seen|two-secondary-1|interfaces|interface GigabitEthernet1| description LAB-PLAIN
+read|two-secondary-1|relay|ok
+routes|two-secondary-1|ok
+route|two-secondary-1|GigabitEthernet2.17|192.0.2.32/27
+route|two-secondary-1|GigabitEthernet1|192.0.2.160/27
+route|two-secondary-1|GigabitEthernet2.17|198.51.100.64/27
+route|two-secondary-1|GigabitEthernet1|198.51.100.192/27
+route|two-secondary-1|GigabitEthernet1|203.0.113.32/27
+route|two-secondary-1|GigabitEthernet2.17|203.0.113.160/27
+read|two-secondary-2|interfaces|ok
+seen|two-secondary-2|interfaces|interface GigabitEthernet1| description LAB-PLAIN
+seen|two-secondary-2|interfaces|interface GigabitEthernet1| ip address 192.0.2.161 255.255.255.224 secondary
+seen|two-secondary-2|interfaces|interface GigabitEthernet1| ip address 203.0.113.33 255.255.255.224 secondary
+seen|two-secondary-2|interfaces|interface GigabitEthernet1| ip address 198.51.100.193 255.255.255.224
+seen|two-secondary-2|interfaces|interface GigabitEthernet2.17| description LAB-TAGGED
+seen|two-secondary-2|interfaces|interface GigabitEthernet2.17| encapsulation dot1Q 410
+seen|two-secondary-2|interfaces|interface GigabitEthernet2.17| ip address 198.51.100.65 255.255.255.224 secondary
+seen|two-secondary-2|interfaces|interface GigabitEthernet2.17| ip address 192.0.2.33 255.255.255.224 secondary
+seen|two-secondary-2|interfaces|interface GigabitEthernet2.17| ip address 203.0.113.161 255.255.255.224
+read|two-secondary-2|relay|ok
+routes|two-secondary-2|ok
+route|two-secondary-2|GigabitEthernet2.17|192.0.2.32/27
+route|two-secondary-2|GigabitEthernet1|192.0.2.160/27
+route|two-secondary-2|GigabitEthernet2.17|198.51.100.64/27
+route|two-secondary-2|GigabitEthernet1|198.51.100.192/27
+route|two-secondary-2|GigabitEthernet1|203.0.113.32/27
+route|two-secondary-2|GigabitEthernet2.17|203.0.113.160/27
+cmd|enable-smart|accepted
+cmd|add-port|accepted
+cmd|add-helper|accepted
+read|relay-1|interfaces|ok
+seen|relay-1|interfaces|interface GigabitEthernet1| description LAB-PLAIN
+seen|relay-1|interfaces|interface GigabitEthernet1| ip address 192.0.2.161 255.255.255.224 secondary
+seen|relay-1|interfaces|interface GigabitEthernet1| ip address 203.0.113.33 255.255.255.224 secondary
+seen|relay-1|interfaces|interface GigabitEthernet1| ip address 198.51.100.193 255.255.255.224
+seen|relay-1|interfaces|interface GigabitEthernet2.17| description LAB-TAGGED
+seen|relay-1|interfaces|interface GigabitEthernet2.17| encapsulation dot1Q 410
+seen|relay-1|interfaces|interface GigabitEthernet2.17| ip address 198.51.100.65 255.255.255.224 secondary
+read|relay-1|relay|ok
+seen|relay-1|relay||ip dhcp smart-relay
+routes|relay-1|ok
+route|relay-1|GigabitEthernet2.17|192.0.2.32/27
+route|relay-1|GigabitEthernet1|192.0.2.160/27
+route|relay-1|GigabitEthernet2.17|198.51.100.64/27
+route|relay-1|GigabitEthernet1|198.51.100.192/27
+route|relay-1|GigabitEthernet1|203.0.113.32/27
+route|relay-1|GigabitEthernet2.17|203.0.113.160/27
+read|relay-2|interfaces|ok
+seen|relay-2|interfaces|interface GigabitEthernet1| description LAB-PLAIN
+seen|relay-2|interfaces|interface GigabitEthernet1| ip address 192.0.2.161 255.255.255.224 secondary
+seen|relay-2|interfaces|interface GigabitEthernet1| ip address 203.0.113.33 255.255.255.224 secondary
+seen|relay-2|interfaces|interface GigabitEthernet1| ip address 198.51.100.193 255.255.255.224
+seen|relay-2|interfaces|interface GigabitEthernet2.17| description LAB-TAGGED
+seen|relay-2|interfaces|interface GigabitEthernet2.17| encapsulation dot1Q 410
+seen|relay-2|interfaces|interface GigabitEthernet2.17| ip address 198.51.100.65 255.255.255.224 secondary
+seen|relay-2|interfaces|interface GigabitEthernet2.17| ip address 192.0.2.33 255.255.255.224 secondary
+seen|relay-2|interfaces|interface GigabitEthernet2.17| ip address 203.0.113.161 255.255.255.224
+seen|relay-2|interfaces|interface GigabitEthernet2.17| ip helper-address 198.18.0.10
+read|relay-2|relay|ok
+seen|relay-2|relay||ip dhcp smart-relay
+routes|relay-2|ok
+route|relay-2|GigabitEthernet2.17|192.0.2.32/27
+route|relay-2|GigabitEthernet1|192.0.2.160/27
+route|relay-2|GigabitEthernet2.17|198.51.100.64/27
+route|relay-2|GigabitEthernet1|198.51.100.192/27
+route|relay-2|GigabitEthernet1|203.0.113.32/27
+route|relay-2|GigabitEthernet2.17|203.0.113.160/27
+cmd|disable-smart|accepted
+cmd|drop-port|accepted
+cmd|drop-helper|accepted
+cmd|one-removed-plain-port|accepted
+cmd|one-removed-plain-c|accepted
+cmd|one-removed-tagged-port|accepted
+cmd|one-removed-tagged-c|accepted
+read|one-removed-1|interfaces|ok
+seen|one-removed-1|interfaces|interface GigabitEthernet2.17| description LAB-TAGGED
+seen|one-removed-1|interfaces|interface GigabitEthernet2.17| encapsulation dot1Q 410
+seen|one-removed-1|interfaces|interface GigabitEthernet2.17| ip address 192.0.2.33 255.255.255.224 secondary
+seen|one-removed-1|interfaces|interface GigabitEthernet2.17| ip address 203.0.113.161 255.255.255.224
+read|one-removed-1|relay|ok
+routes|one-removed-1|ok
+route|one-removed-1|GigabitEthernet2.17|192.0.2.32/27
+route|one-removed-1|GigabitEthernet1|198.51.100.192/27
+route|one-removed-1|GigabitEthernet1|203.0.113.32/27
+route|one-removed-1|GigabitEthernet2.17|203.0.113.160/27
+read|one-removed-2|interfaces|ok
+seen|one-removed-2|interfaces|interface GigabitEthernet1| description LAB-PLAIN
+seen|one-removed-2|interfaces|interface GigabitEthernet1| ip address 203.0.113.33 255.255.255.224 secondary
+seen|one-removed-2|interfaces|interface GigabitEthernet1| ip address 198.51.100.193 255.255.255.224
+seen|one-removed-2|interfaces|interface GigabitEthernet2.17| description LAB-TAGGED
+read|one-removed-2|relay|ok
+routes|one-removed-2|ok
+route|one-removed-2|GigabitEthernet2.17|192.0.2.32/27
+route|one-removed-2|GigabitEthernet1|198.51.100.192/27
+route|one-removed-2|GigabitEthernet1|203.0.113.32/27
+route|one-removed-2|GigabitEthernet2.17|203.0.113.160/27
+cmd|swapped-plain-port|accepted
+cmd|swapped-plain-clear|accepted
+cmd|swapped-plain-b|accepted
+cmd|swapped-plain-a|accepted
+cmd|swapped-plain-c|accepted
+cmd|swapped-tagged-port|accepted
+cmd|swapped-tagged-clear|accepted
+cmd|swapped-tagged-b|accepted
+cmd|swapped-tagged-a|accepted
+cmd|swapped-tagged-c|accepted
+read|swapped-1|interfaces|ok
+seen|swapped-1|interfaces|interface GigabitEthernet1| description LAB-PLAIN
+seen|swapped-1|interfaces|interface GigabitEthernet1| ip address 198.51.100.193 255.255.255.224 secondary
+seen|swapped-1|interfaces|interface GigabitEthernet1| ip address 192.0.2.161 255.255.255.224 secondary
+seen|swapped-1|interfaces|interface GigabitEthernet1| ip address 203.0.113.33 255.255.255.224
+seen|swapped-1|interfaces|interface GigabitEthernet2.17| description LAB-TAGGED
+seen|swapped-1|interfaces|interface GigabitEthernet2.17| encapsulation dot1Q 410
+seen|swapped-1|interfaces|interface GigabitEthernet2.17| ip address 203.0.113.161 255.255.255.224 secondary
+seen|swapped-1|interfaces|interface GigabitEthernet2.17| ip address 198.51.100.65 255.255.255.224 secondary
+seen|swapped-1|interfaces|interface GigabitEthernet2.17| ip address 192.0.2.33 255.255.255.224
+read|swapped-1|relay|ok
+routes|swapped-1|ok
+route|swapped-1|GigabitEthernet2.17|192.0.2.32/27
+route|swapped-1|GigabitEthernet1|192.0.2.160/27
+route|swapped-1|GigabitEthernet2.17|198.51.100.64/27
+route|swapped-1|GigabitEthernet1|198.51.100.192/27
+route|swapped-1|GigabitEthernet1|203.0.113.32/27
+route|swapped-1|GigabitEthernet2.17|203.0.113.160/27
+read|swapped-2|interfaces|ok
+seen|swapped-2|interfaces|interface GigabitEthernet1| description LAB-PLAIN
+seen|swapped-2|interfaces|interface GigabitEthernet1| ip address 198.51.100.193 255.255.255.224 secondary
+seen|swapped-2|interfaces|interface GigabitEthernet1| ip address 192.0.2.161 255.255.255.224 secondary
+seen|swapped-2|interfaces|interface GigabitEthernet1| ip address 203.0.113.33 255.255.255.224
+seen|swapped-2|interfaces|interface GigabitEthernet2.17| description LAB-TAGGED
+read|swapped-2|relay|ok
+routes|swapped-2|ok
+route|swapped-2|GigabitEthernet2.17|192.0.2.32/27
+route|swapped-2|GigabitEthernet1|192.0.2.160/27
+route|swapped-2|GigabitEthernet2.17|198.51.100.64/27
+route|swapped-2|GigabitEthernet1|198.51.100.192/27
+route|swapped-2|GigabitEthernet1|203.0.113.32/27
+route|swapped-2|GigabitEthernet2.17|203.0.113.160/27
+cmd|restored-plain-port|accepted
+cmd|restored-plain-clear|accepted
+cmd|restored-plain-a|accepted
+cmd|restored-plain-c|accepted
+cmd|restored-plain-b|accepted
+cmd|restored-tagged-port|accepted
+cmd|restored-tagged-clear|accepted
+cmd|restored-tagged-a|accepted
+cmd|restored-tagged-c|accepted
+cmd|restored-tagged-b|accepted
+read|restored-1|interfaces|ok
+seen|restored-1|interfaces|interface GigabitEthernet1| description LAB-PLAIN
+seen|restored-1|interfaces|interface GigabitEthernet1| ip address 192.0.2.161 255.255.255.224 secondary
+seen|restored-1|interfaces|interface GigabitEthernet1| ip address 203.0.113.33 255.255.255.224 secondary
+seen|restored-1|interfaces|interface GigabitEthernet1| ip address 198.51.100.193 255.255.255.224
+seen|restored-1|interfaces|interface GigabitEthernet2.17| description LAB-TAGGED
+seen|restored-1|interfaces|interface GigabitEthernet2.17| encapsulation dot1Q 410
+seen|restored-1|interfaces|interface GigabitEthernet2.17| ip address 198.51.100.65 255.255.255.224 secondary
+seen|restored-1|interfaces|interface GigabitEthernet2.17| ip address 192.0.2.33 255.255.255.224 secondary
+seen|restored-1|interfaces|interface GigabitEthernet2.17| ip address 203.0.113.161 255.255.255.224
+read|restored-1|relay|ok
+routes|restored-1|ok
+route|restored-1|GigabitEthernet2.17|192.0.2.32/27
+route|restored-1|GigabitEthernet1|192.0.2.160/27
+route|restored-1|GigabitEthernet2.17|198.51.100.64/27
+route|restored-1|GigabitEthernet1|198.51.100.192/27
+route|restored-1|GigabitEthernet1|203.0.113.32/27
+route|restored-1|GigabitEthernet2.17|203.0.113.160/27
+read|restored-2|interfaces|ok
+seen|restored-2|interfaces|interface GigabitEthernet1| description LAB-PLAIN
+seen|restored-2|interfaces|interface GigabitEthernet1| ip address 192.0.2.161 255.255.255.224 secondary
+seen|restored-2|interfaces|interface GigabitEthernet1| ip address 203.0.113.33 255.255.255.224 secondary
+seen|restored-2|interfaces|interface GigabitEthernet1| ip address 198.51.100.193 255.255.255.224
+seen|restored-2|interfaces|interface GigabitEthernet2.17| description LAB-TAGGED
+seen|restored-2|interfaces|interface GigabitEthernet2.17| encapsulation dot1Q 410
+seen|restored-2|interfaces|interface GigabitEthernet2.17| ip address 198.51.100.65 255.255.255.224 secondary
+seen|restored-2|interfaces|interface GigabitEthernet2.17| ip address 192.0.2.33 255.255.255.224 secondary
+seen|restored-2|interfaces|interface GigabitEthernet2.17| ip address 203.0.113.161 255.255.255.224
+read|restored-2|relay|ok
+routes|restored-2|ok
+route|restored-2|GigabitEthernet2.17|192.0.2.32/27
+route|restored-2|GigabitEthernet1|192.0.2.160/27
+route|restored-2|GigabitEthernet2.17|198.51.100.64/27
+route|restored-2|GigabitEthernet1|198.51.100.192/27
+route|restored-2|GigabitEthernet1|203.0.113.32/27
+route|restored-2|GigabitEthernet2.17|203.0.113.160/27
+cmd|cleared-plain-port|accepted
+cmd|cleared-plain-clear|accepted
+cmd|cleared-tagged-port|accepted
+cmd|cleared-tagged-clear|accepted
+read|cleared-1|interfaces|ok
+seen|cleared-1|interfaces|interface GigabitEthernet2.17| description LAB-TAGGED
+seen|cleared-1|interfaces|interface GigabitEthernet2.17| encapsulation dot1Q 410
+read|cleared-1|relay|ok
+routes|cleared-1|ok
+read|cleared-2|interfaces|ok
+seen|cleared-2|interfaces|interface GigabitEthernet1| description LAB-PLAIN
+seen|cleared-2|interfaces|interface GigabitEthernet1| no ip address
+seen|cleared-2|interfaces|interface GigabitEthernet2.17| description LAB-TAGGED
+seen|cleared-2|interfaces|interface GigabitEthernet2.17| encapsulation dot1Q 410
+read|cleared-2|relay|ok
+routes|cleared-2|ok
+complete|secondary
