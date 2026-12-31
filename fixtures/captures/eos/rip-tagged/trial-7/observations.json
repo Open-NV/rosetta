@@ -1,0 +1,357 @@
+{
+  "candidate_sha256": "aa5d2f7a9ac2541616eb424632fd70c588a031bfb187dac2596795d25e5199e3",
+  "vrf": "PARTNER",
+  "worker_sha256": "801be0a461d90c3f28d36929045d147f885ef15ccaf39cb4bc7cdfd92a25d427",
+  "profile": "cEOSarm-lab 4.35.8M",
+  "network": "none",
+  "stages": [
+    {
+      "stage": "baseline",
+      "traffic": {
+        "connected": 5,
+        "permit": 0,
+        "deny": 0,
+        "reverse": 5,
+        "exports": 1,
+        "requests": 0,
+        "unexpected_udp520": 0,
+        "wrong_vlan": 0,
+        "wrong_l2": 0,
+        "duplicates": 0,
+        "updates": 0,
+        "sent": 5
+      },
+      "partner": {
+        "192.0.2.0/24": {
+          "origin": "connected",
+          "interface": "Ethernet2.17"
+        },
+        "203.0.113.0/24": {
+          "origin": "connected",
+          "interface": "Ethernet3"
+        }
+      },
+      "default": {},
+      "matched": true
+    },
+    {
+      "stage": "wrong-tag",
+      "traffic": {
+        "connected": 5,
+        "permit": 0,
+        "deny": 0,
+        "reverse": 5,
+        "exports": 1,
+        "requests": 0,
+        "unexpected_udp520": 0,
+        "wrong_vlan": 0,
+        "wrong_l2": 0,
+        "duplicates": 0,
+        "updates": 3,
+        "sent": 5
+      },
+      "partner": {
+        "192.0.2.0/24": {
+          "origin": "connected",
+          "interface": "Ethernet2.17"
+        },
+        "203.0.113.0/24": {
+          "origin": "connected",
+          "interface": "Ethernet3"
+        }
+      },
+      "default": {},
+      "matched": true
+    },
+    {
+      "stage": "learned",
+      "traffic": {
+        "connected": 5,
+        "permit": 5,
+        "deny": 0,
+        "reverse": 5,
+        "exports": 0,
+        "requests": 0,
+        "unexpected_udp520": 0,
+        "wrong_vlan": 0,
+        "wrong_l2": 0,
+        "duplicates": 0,
+        "updates": 3,
+        "sent": 5
+      },
+      "partner": {
+        "192.0.2.0/24": {
+          "origin": "connected",
+          "interface": "Ethernet2.17"
+        },
+        "198.51.100.0/24": {
+          "origin": "RIP",
+          "via": "192.0.2.1",
+          "interface": "Ethernet2.17"
+        },
+        "203.0.113.0/24": {
+          "origin": "connected",
+          "interface": "Ethernet3"
+        }
+      },
+      "default": {},
+      "matched": true
+    },
+    {
+      "stage": "wrong-tag-withdrawal",
+      "traffic": {
+        "connected": 5,
+        "permit": 5,
+        "deny": 0,
+        "reverse": 5,
+        "exports": 1,
+        "requests": 0,
+        "unexpected_udp520": 0,
+        "wrong_vlan": 0,
+        "wrong_l2": 0,
+        "duplicates": 0,
+        "updates": 3,
+        "sent": 5
+      },
+      "partner": {
+        "192.0.2.0/24": {
+          "origin": "connected",
+          "interface": "Ethernet2.17"
+        },
+        "198.51.100.0/24": {
+          "origin": "RIP",
+          "via": "192.0.2.1",
+          "interface": "Ethernet2.17"
+        },
+        "203.0.113.0/24": {
+          "origin": "connected",
+          "interface": "Ethernet3"
+        }
+      },
+      "default": {},
+      "matched": true
+    },
+    {
+      "stage": "withdrawn",
+      "traffic": {
+        "connected": 5,
+        "permit": 0,
+        "deny": 0,
+        "reverse": 5,
+        "exports": 1,
+        "requests": 0,
+        "unexpected_udp520": 0,
+        "wrong_vlan": 0,
+        "wrong_l2": 0,
+        "duplicates": 0,
+        "updates": 3,
+        "sent": 5
+      },
+      "partner": {
+        "192.0.2.0/24": {
+          "origin": "connected",
+          "interface": "Ethernet2.17"
+        },
+        "203.0.113.0/24": {
+          "origin": "connected",
+          "interface": "Ethernet3"
+        }
+      },
+      "default": {},
+      "matched": true
+    },
+    {
+      "stage": "restored",
+      "traffic": {
+        "connected": 5,
+        "permit": 5,
+        "deny": 0,
+        "reverse": 5,
+        "exports": 0,
+        "requests": 0,
+        "unexpected_udp520": 0,
+        "wrong_vlan": 0,
+        "wrong_l2": 0,
+        "duplicates": 0,
+        "updates": 3,
+        "sent": 5
+      },
+      "partner": {
+        "192.0.2.0/24": {
+          "origin": "connected",
+          "interface": "Ethernet2.17"
+        },
+        "198.51.100.0/24": {
+          "origin": "RIP",
+          "via": "192.0.2.1",
+          "interface": "Ethernet2.17"
+        },
+        "203.0.113.0/24": {
+          "origin": "connected",
+          "interface": "Ethernet3"
+        }
+      },
+      "default": {},
+      "matched": true
+    },
+    {
+      "stage": "cleanup",
+      "traffic": {
+        "connected": 5,
+        "permit": 0,
+        "deny": 0,
+        "reverse": 5,
+        "exports": 1,
+        "requests": 0,
+        "unexpected_udp520": 0,
+        "wrong_vlan": 0,
+        "wrong_l2": 0,
+        "duplicates": 0,
+        "updates": 3,
+        "sent": 5
+      },
+      "partner": {
+        "192.0.2.0/24": {
+          "origin": "connected",
+          "interface": "Ethernet2.17"
+        },
+        "203.0.113.0/24": {
+          "origin": "connected",
+          "interface": "Ethernet3"
+        }
+      },
+      "default": {},
+      "matched": true
+    }
+  ],
+  "complete": true,
+  "global_first": true,
+  "ready_before_binding": true,
+  "readiness": [
+    [
+      "192.0.2.0/24",
+      "203.0.113.0/24"
+    ]
+  ],
+  "readback": {
+    "lines": [
+      "vrf instance PARTNER",
+      "interface Ethernet2",
+      " no switchport",
+      "interface Ethernet2.17",
+      " encapsulation dot1q vlan 410",
+      " vrf PARTNER",
+      " ip address 192.0.2.2/24",
+      "interface Ethernet3",
+      " no switchport",
+      " vrf PARTNER",
+      " ip address 203.0.113.1/24",
+      "ip routing",
+      "ip routing vrf PARTNER",
+      "ip prefix-list PARTNER-IN seq 10 permit 198.51.100.0/24",
+      "ip prefix-list PARTNER-OUT seq 10 permit 203.0.113.0/24",
+      "route-map PARTNER-IN permit 10",
+      " match ip address prefix-list PARTNER-IN",
+      "route-map PARTNER-OUT permit 10",
+      " match ip address prefix-list PARTNER-OUT",
+      "router rip vrf PARTNER",
+      " timers 10 45 65",
+      " network 192.0.2.0/24",
+      " network 203.0.113.0/24",
+      " distribute-list in route-map PARTNER-IN",
+      " distribute-list out route-map PARTNER-OUT",
+      " no shutdown"
+    ],
+    "unmatched": 0
+  },
+  "port_state": {
+    "Ethernet2.17": {
+      "up": true,
+      "vrf": true,
+      "forwarding": true,
+      "disabled": false
+    },
+    "Ethernet3": {
+      "up": true,
+      "vrf": true,
+      "forwarding": true,
+      "disabled": false
+    }
+  },
+  "scoped": "accepted",
+  "final": {
+    "lines": [
+      "vrf instance PARTNER",
+      "interface Ethernet2",
+      " no switchport",
+      "interface Ethernet2.17",
+      " encapsulation dot1q vlan 410",
+      " vrf PARTNER",
+      " ip address 192.0.2.2/24",
+      "interface Ethernet3",
+      " no switchport",
+      " vrf PARTNER",
+      " ip address 203.0.113.1/24",
+      "ip routing",
+      "ip routing vrf PARTNER",
+      "ip prefix-list PARTNER-IN seq 10 permit 198.51.100.0/24",
+      "ip prefix-list PARTNER-OUT seq 10 permit 203.0.113.0/24",
+      "route-map PARTNER-IN permit 10",
+      " match ip address prefix-list PARTNER-IN",
+      "route-map PARTNER-OUT permit 10",
+      " match ip address prefix-list PARTNER-OUT",
+      "router rip vrf PARTNER",
+      " timers 10 45 65",
+      " network 192.0.2.0/24",
+      " network 203.0.113.0/24",
+      " distribute-list in route-map PARTNER-IN",
+      " distribute-list in route-map PARTNER-IN Ethernet2.17",
+      " distribute-list out route-map PARTNER-OUT",
+      " no shutdown"
+    ],
+    "unmatched": 0
+  },
+  "health": {
+    "default": {
+      "ipv4": {
+        "read_only": false,
+        "writable": true
+      },
+      "ipv6": {
+        "read_only": false,
+        "writable": true
+      },
+      "kernel": {
+        "read_only": true,
+        "writable": false
+      },
+      "vm": {
+        "read_only": true,
+        "writable": false
+      }
+    },
+    "named": {
+      "ipv4": {
+        "read_only": false,
+        "writable": true
+      },
+      "ipv6": {
+        "read_only": false,
+        "writable": true
+      },
+      "kernel": {
+        "read_only": true,
+        "writable": false
+      },
+      "vm": {
+        "read_only": true,
+        "writable": false
+      }
+    },
+    "agent": {
+      "ira_terminations": 0,
+      "ira_delayed_restart": false,
+      "ira_namespace_setup_assertion": 0
+    }
+  }
+}

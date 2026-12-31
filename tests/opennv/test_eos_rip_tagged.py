@@ -18,7 +18,8 @@ REVIEW = "eos-rip-vrf-route-readiness-review-required"
 
 
 def capture(number):
-    data = json.loads((CASES / f"trial-{number}.json").read_text())
+    path = f"trial-{number}/observations.json" if number == 7 else f"trial-{number}.json"
+    data = json.loads((CASES / path).read_text())
     assert data["worker_sha256"] == hashlib.sha256(run.worker_source()).hexdigest()
     assert (
         data["candidate_sha256"] == hashlib.sha256(run.candidate(number == 3).encode()).hexdigest()
@@ -50,11 +51,20 @@ def test_vrf_readback_alone_did_not_establish_a_working_route():
     check_readback(second["readback"], "ip routing\n" + run.candidate())
 
 
-def test_seven_default_vrf_stages_require_matching_forwarding_and_routes():
-    data = capture(3)
-    assert data["complete"] and data["vrf"] == "default"
-    raw = check_readback(data["readback"], run.candidate(True), True)
-    assert REVIEW not in check_device("eos", raw).candidate.issues
+@pytest.mark.parametrize("number", [3, 7])
+def test_seven_stages_require_matching_forwarding_and_routes(number):
+    data = capture(number)
+    default = number == 3
+    assert data["complete"] and data["vrf"] == ("default" if default else "PARTNER")
+    candidate = run.candidate(True) if default else "ip routing\n" + run.candidate()
+    raw = check_readback(data["readback"], candidate, default)
+    assert (REVIEW in check_device("eos", raw).candidate.issues) is (not default)
+    if not default:
+        assert data["global_first"] and data["ready_before_binding"]
+        assert data["port_state"] == {
+            port: {"up": True, "vrf": True, "forwarding": True, "disabled": False}
+            for port in ("Ethernet2.17", "Ethernet3")
+        }
     assert data["readiness"][-1] == [run.TRANSIT, run.LAN]
     expected = [False, False, True, True, False, True, False]
     assert [s["stage"] for s in data["stages"]] == [
@@ -68,6 +78,8 @@ def test_seven_default_vrf_stages_require_matching_forwarding_and_routes():
     ]
     for i, (row, active) in enumerate(zip(data["stages"], expected, strict=True)):
         assert row["matched"] and run.passed(row, i)
+        if not default:
+            assert row["default"] == {}
         traffic = row["traffic"]
         assert traffic.keys() == run.COUNTERS
         assert all(type(n) is int and n >= 0 for n in traffic.values())
@@ -85,11 +97,14 @@ def test_seven_default_vrf_stages_require_matching_forwarding_and_routes():
     assert sum(r["traffic"]["exports"] for r in data["stages"]) == 5
 
 
-def test_subinterface_filter_was_accepted_after_the_traffic_trial():
-    data = capture(3)
+@pytest.mark.parametrize("number", [3, 7])
+def test_subinterface_filter_was_accepted_after_the_traffic_trial(number):
+    data = capture(number)
+    default = number == 3
+    candidate = run.candidate(True) if default else "ip routing\n" + run.candidate()
     assert data["scoped"] == "accepted"
     final = check_readback(
-        data["final"], run.candidate(True).rstrip("!\n") + "\n " + run.SCOPED + "\n!\n", True
+        data["final"], candidate.rstrip("!\n") + "\n " + run.SCOPED + "\n!\n", default
     )
     assert set(data["final"]["lines"]) - set(data["readback"]["lines"]) == {" " + run.SCOPED}
     native = parse("eos", final)

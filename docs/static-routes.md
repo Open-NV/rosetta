@@ -20,7 +20,7 @@ ip route 203.0.113.0/24 192.0.2.102
 ip route 203.0.113.0/24 198.51.100.2
 ```
 
-The example covers routes and the VRF declaration. Check that the destination supports the address families, routing is enabled, each port belongs to the correct table and every gateway is reachable. **The virtual EOS switch saved all six commands, but both routes in VrfRED were missing from its routing table.** See the [lab results](#what-the-switch-installed).
+The example covers routes and the VRF declaration. Check that the destination supports the address families, routing is enabled, each port belongs to the correct table and every gateway is reachable. **The virtual EOS switch installed all six paths after we corrected the lab setup.** See the [lab results](#what-the-switch-installed).
 
 ## How Rosetta keeps the paths separate
 
@@ -53,24 +53,27 @@ Repeat `--vrf-table NAME=ID` for each VRF. Python callers can pass `vrf_tables={
 
 ## What the switch installed
 
-Three isolated cEOSarm-lab 4.35.8M runs tested the [translated commands](../examples/eos-static.cfg). The switch ran alone with no external network. Each trial used a fresh guest.
+In [trial 6](../fixtures/captures/eos/static-paths/trial-6/observations.json), cEOSarm-lab 4.35.8M installed both default paths and one `VrfRED` path for each destination. We added, removed and restored routes independently. At every step two readings of the configuration and routing tables agreed. IPv4 and IPv6 had the same path counts.
 
-1. In the [first trial](../fixtures/captures/eos/static-paths/trial-1/observations.json) only one peer had a configured address. Only that IPv4 path appeared.
-2. In the [second trial](../fixtures/captures/eos/static-paths/trial-2/observations.json) all six next-hop addresses were configured. Both default paths appeared for each family. Neither named path appeared.
-3. The [third trial](../fixtures/captures/eos/static-paths/trial-3/observations.json) continued through seven states. The two configuration reads and two route reads at each step agreed. Both families showed the same path counts.
+| Change | Default paths per family | VrfRED paths per family |
+|---|---:|---:|
+| Start empty | 0 | 0 |
+| Add all six paths | 2 | 1 |
+| Remove one default path per family | 1 | 1 |
+| Leave only the named routes | 0 | 1 |
+| Restore the default paths | 2 | 1 |
+| Remove the named routes | 2 | 0 |
+| Remove the remaining paths | 0 | 0 |
 
-| Change | Default paths installed per family | VrfRED paths configured per family | VrfRED paths installed per family |
-|---|---:|---:|---:|
-| Empty tables | 0 | 0 | 0 |
-| Add all six paths | 2 | 1 | 0 |
-| Remove one default path per family | 1 | 1 | 0 |
-| Leave only the named routes | 0 | 1 | 0 |
-| Restore the default paths | 2 | 1 | 0 |
-| Remove the named routes | 2 | 0 | 0 |
-| Remove the remaining paths | 0 | 0 | 0 |
+During three port checks, Ethernet1 and Ethernet2 belonged to the default table and Ethernet3 belonged to `VrfRED` for both address families. Both gateways in `VrfRED` answered two probes each. We did not send traffic through the switch to the overlapping destinations or test a restart.
 
-The [separate port check](../fixtures/captures/eos/static-paths/trial-3/membership.json) found Ethernet3 connected, routed and configured in `VrfRED`. The VRF was up and listed no members for either address family. Its connected networks were also absent. The cause remains open. The echo probes were inconclusive. The test did not measure end-to-end traffic or restarts.
+### Why the earlier trials failed
 
-To repeat on an isolated guest, follow the [cEOS setup](../lab/eos/README.md), stop other guests and run `bash lab/eos/run.sh static-paths`. The runner exits unsuccessfully if any path disagrees. A passing [offline replay](../tests/opennv/test_eos_static_paths.py) confirms that Rosetta detects the recorded failure. The [translation tests](../tests/opennv/test_openconfig_static_matrix.py) check the expected commands across the eight profiles. [Additional tests](../tests/opennv/test_openconfig_static.py) replay selected VyOS and EOS readbacks and check that unsupported settings stop conversion.
+- [Trial 1](../fixtures/captures/eos/static-paths/trial-1/observations.json) had one configured next hop. [Trial 2](../fixtures/captures/eos/static-paths/trial-2/observations.json) supplied all six addresses. The default paths appeared, while the named paths stayed absent.
+- [Trial 3](../fixtures/captures/eos/static-paths/trial-3/observations.json) followed all seven changes. [Ethernet3 was configured in VrfRED](../fixtures/captures/eos/static-paths/trial-3/membership.json), yet the switch listed no active members there.
+- [Trial 4](../fixtures/captures/eos/static-paths/trial-4/health.json) found read-only IPv4 and IPv6 settings inside `VrfRED`. The routing agent stopped four times. [Trial 5](../fixtures/captures/eos/static-paths/trial-5/provenance.json) stopped before configuration because a test peer lacked a required address.
+- [Trial 6](../fixtures/captures/eos/static-paths/trial-6/provenance.json) used the [corrected guest permissions](../lab/eos/README.md#named-routing-tables) and set up the test peers’ IPv6 addresses after startup. The switch commands were identical to trial 4. The named routes appeared and we saw no routing agent restarts.
+
+To repeat on an isolated guest, follow the [cEOS setup](../lab/eos/README.md), stop other guests and run `bash lab/eos/run.sh static-paths`. The runner exits unsuccessfully if any path disagrees. A passing [offline replay](../tests/opennv/test_eos_static_paths.py) checks both the original failure and the successful run. The [translation tests](../tests/opennv/test_openconfig_static_matrix.py) check the expected commands across the eight profiles. [Additional tests](../tests/opennv/test_openconfig_static.py) replay selected VyOS and EOS readbacks and check that unsupported settings stop conversion.
 
 If you can test this on an Arista switch, compare the configured port, `show vrf`, and each address family’s routing table from the same point in time. Include the release and model when you [share a sanitized result](../CONTRIBUTING.md#share-a-production-example).

@@ -1,6 +1,6 @@
 # Did the ports move to the right routing table?
 
-An Arista switch can accept a configuration and still report the routes in a different table. In [our isolated cEOS test](../fixtures/captures/eos/rip-tagged/#moving-working-ports), every connectivity probe between two ports arrived after we assigned both to the partner network. But the switch still listed both ports and both connected routes in the default routing table.
+In an [early cEOS test](../fixtures/captures/eos/rip-tagged/#moving-working-ports), traffic still flowed after we assigned both ports to the partner network. The switch listed both ports and routes in the default table. After we fixed the virtual lab, [the same commands moved both ports and routes](../fixtures/captures/eos/rip-tagged/trial-8/observations.json). Traffic alone could not tell those two outcomes apart.
 
 `rosetta check-eos-vrf` compares the intended routing table (VRF) for each IPv4 link with two files from the switch. It runs offline and prints counts and issue codes. It never contacts a switch.
 
@@ -40,7 +40,13 @@ rosetta check-eos-vrf partner.cfg membership.json routing.json
 }
 ```
 
-The second command exits with code 1. Investigate where the ports and routes actually appear before exchanging routes with a partner.
+The second command exits with code 1. Now try the same partner configuration with [membership](examples/eos-vrf/partner-membership.json) and [routing](examples/eos-vrf/partner-routing.json) from the successful move.
+
+```sh
+rosetta check-eos-vrf partner.cfg partner-membership.json partner-routing.json
+```
+
+Both ports match and the command exits with code 0. When we moved the ports back, both connected routes returned to the default table.
 
 ## Check a private copy
 

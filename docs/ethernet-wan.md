@@ -120,7 +120,7 @@ rosetta check-extranet docs/examples/extranet-eos/agreement-tagged-vrf.json \
 rosetta check-device eos docs/examples/extranet-eos/eos-tagged-vrf.cfg
 ```
 
-The first command checks the agreement and passes. The second flags the need to verify routing and filter behavior. In [a separate cEOS trial](../fixtures/captures/eos/rip-tagged/), both ports reported up in the correct VRF while IPv4 forwarding was disabled. Before enabling a partner exchange, check that each intended port forwards IPv4, the connected prefixes appear in the named table and the default table has no unintended routes. Then test permitted routes, excluded routes and withdrawals with a peer.
+The first command checks the agreement and passes. The second flags the need to verify routing and filter behavior. In [the tagged cEOS tests](../fixtures/captures/eos/rip-tagged/), the first named-table runs stopped before route exchange. With the lab permissions corrected, the switch learned and withdrew a permitted route in PARTNER. That test used two participating links and process-wide filters. Check the loopback exports in this agreement separately. Verify each port’s forwarding state, connected prefixes, default table and accepted and excluded routes with a peer.
 
 Use [the EOS routing table check](eos-vrf.md) to compare the intended port assignments with saved membership and connected routes. A working ping can conceal a port that stayed in the default table.
 

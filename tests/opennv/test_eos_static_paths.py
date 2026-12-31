@@ -1,4 +1,4 @@
-"""Replay the saved EOS static routing observations, including the unresolved VRF failure."""
+"""Replay the saved EOS static routing observations, including the original VRF failure and recovery."""
 
 import hashlib
 import json
@@ -140,3 +140,38 @@ def test_probe_rejects_other_paths_and_unknown_variations():
         probe.project(sample, "ip")
     with pytest.raises(probe.CampaignError):
         probe.selected("ip route 203.0.113.0/24 192.0.2.102 200")
+
+
+def test_fixed_lab_installs_overlapping_routes_and_withdraws_them_independently():
+    directory = OUT / "trial-6"
+    obs = json.loads((directory / "observations.json").read_text())
+    previous = json.loads((OUT / "trial-4/observations.json").read_text())
+    assert obs["complete"] and obs["peers"] == previous["peers"]
+    assert obs["echo_responses"] == dict.fromkeys(GATEWAYS[3], 2)
+    assert [row["stage"] for row in obs["stages"]] == list(PHASES)
+    assert obs["stages"][1]["accepted"] == probe.example()
+    for row, old in zip(obs["stages"], previous["stages"], strict=True):
+        phase = row["stage"]
+        assert row["accepted"] == old["accepted"]
+        assert row["readback"]["config"] == old["readback"]["config"]
+        assert row["matched"] and row["readback"] == row["repeat"] == probe.expected(
+            probe.STAGES[phase]
+        )
+        ports, red = PHASES[phase]
+        for i, prefix in enumerate(PREFIXES):
+            assert row["readback"]["tables"][prefix] == {
+                "default": [
+                    {"interface": f"Ethernet{n}", "address": GATEWAYS[n][i]} for n in ports
+                ],
+                "VrfRED": [{"interface": "Ethernet3", "address": GATEWAYS[3][i]}] if red else [],
+            }
+        if phase in {"both", "red-only", "default-only"}:
+            for family in ("ip", "ipv6"):
+                assert row["red_status"][family] == {
+                    "connected": True,
+                    "neighbor": True,
+                    "destination": red,
+                }
+            for key in ("interfacesV4", "interfacesV6"):
+                assert row["members"]["default"][key] == ["Ethernet1", "Ethernet2"]
+                assert row["members"]["VrfRED"][key] == ["Ethernet3"]

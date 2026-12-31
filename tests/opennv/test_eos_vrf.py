@@ -26,12 +26,36 @@ def evaluate(raw, states, tables):
 
 
 def named():
-    # A hypothetical successful move, kept separate from the failed live move.
-    states, tables = json.loads(MEMBERS), json.loads(ROUTES)
-    for data, key, empty in [(states, "interfacesV4", []), (tables, "routes", {})]:
-        data["vrfs"]["PARTNER"][key] = data["vrfs"]["default"][key]
-        data["vrfs"]["default"][key] = empty
-    return states, tables
+    return (
+        json.loads((EXAMPLES / "partner-membership.json").read_text()),
+        json.loads((EXAMPLES / "partner-routing.json").read_text()),
+    )
+
+
+def test_same_commands_move_both_ports_and_routes_in_the_repaired_lab():
+    trial = json.loads((CAPTURES / "trial-8/observations.json").read_text())
+    earlier = json.loads((CAPTURES / "trial-6.json").read_text())
+    assert trial["applied"] == earlier["applied"]
+    assert trial["worker_sha256"] == earlier["worker_sha256"]
+    assert [phase["stage"] for phase in trial["phases"]] == ["baseline", "move", "restore"]
+    for phase, old in zip(trial["phases"], earlier["phases"], strict=True):
+        moved = phase["stage"] == "move"
+        assert phase["matched"] and phase["readback"] == old["readback"]
+        assert phase["traffic"]["connected"] == phase["traffic"]["reverse"] == 5
+        assert phase["traffic"]["wrong_vlan"] == phase["traffic"]["duplicates"] == 0
+        assert not any(phase["guest"]["agent"].values())
+        assert phase["guest"]["partner_addresses"] == (
+            ["192.0.2.2/24", "203.0.113.1/24"] if moved else []
+        )
+        net = [SUBNET, "203.0.113.0/24"]
+        assert phase["samples"][-1] == {
+            "default": [] if moved else net,
+            "PARTNER": net if moved else [],
+        }
+        states, tables = named() if moved else (json.loads(MEMBERS), json.loads(ROUTES))
+        assert phase["snapshot"] == {"membership": states, "routing": tables}
+        assert evaluate(PARTNER if moved else DEFAULT, states, tables) == VrfCheck(2, 2, ())
+        assert evaluate(DEFAULT if moved else PARTNER, states, tables).matched_interfaces == 0
 
 
 def test_live_transition_and_copyable_examples_are_identical():

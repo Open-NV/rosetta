@@ -1,0 +1,34 @@
+{
+  "platform": "eos",
+  "version": "cEOSarm-lab 4.35.8M",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "docker_image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "container": {
+    "network": "none",
+    "cpu_limit": 1,
+    "memory_limit_bytes": 3221225472,
+    "mounts": 0
+  },
+  "started_utc": "2026-12-31T20:58:00Z",
+  "finished_utc": "2026-12-31T20:59:29Z",
+  "removed": true,
+  "runner_revision": "8f887ece5c7cc5b1c9b41c503fd371971726d4bf",
+  "exit_status": 0,
+  "mode": "static-paths",
+  "example_sha256": {
+    "examples/sonic-static.json": "c1f80e43895983ee8bf18099995eab9dece948c5e235024556a76ad771d9dcd5",
+    "examples/eos-static.cfg": "34a38c79afac9b19fe15ec541fe73c339d61622063fb2230c96435bd1e39e110"
+  },
+  "limits": "Route table observations only. No end-to-end forwarding, restart or physical device check.",
+  "runner_sha256": {
+    "lab/eos/run.sh": "896f7aa2bb0bf395610231eeccab7936adf4c1b9aec484865ce662ec38b4ee19",
+    "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+    "lab/eos/campaign/run.py": "fadec5abbdaf642fbe7754071723a1426746d6fead3b90061bbe109b3d9d8429",
+    "lab/eos/static_paths/probe.py": "fd433d97926cb9ac1401c1ace21d473089c85e1c6b24fbcc62ff5a47c4b29653",
+    "lab/eos/vrf_health.py": "9635d3b38fe4554bc2a25b5526d3ef6bc1fed4e3519d6747452f0d4e4e87e5ef"
+  },
+  "artifact_sha256": {
+    "observations.json": "5973616b4ba4a97563ae46a48fff64cbd9ba2fa7f99e11a2ec3802e229c2c31b"
+  },
+  "scope": "Seven IPv4 and IPv6 stages. Both reads matched the expected configuration and paths in default and VrfRED. Checked routing agent health and the three interfaces in both families."
+}

@@ -125,15 +125,15 @@ Try [a tagged IOS XE link on EOS](docs/openconfig.md#move-a-tagged-ethernet-link
 
 ## Help test Rosetta on real networks
 
-We developed and tested most features in virtual labs. For [165 of 211 feature families](inventory/qualification.md), we read back a setting from at least one virtual device. We checked traffic forwarding for 32. Real switches and routers can behave differently, especially after a restart.
+We developed and tested most features in virtual labs. For [165 of 211 feature families](inventory/qualification.md), we confirmed at least one setting on a virtual device. We checked traffic forwarding for 33. Real routers and switches can behave differently, especially after a restart.
 
-**Help us find commands and variations we missed.** Test an authorized copy of a production configuration offline. Keep it outside the repository. Here’s how to check an Arista EOS file in the parent directory.
+**Try Rosetta with a real production configuration.** Use a copy you have permission to test. Run the check offline and keep the file and report outside the repository. For example, check an Arista EOS file in the parent directory.
 
 ```sh
 .venv/bin/rosetta audit eos ../leaf.cfg
 ```
 
-[Review the report](docs/audit.md#what-to-do-if-the-file-is-unsupported). Did Rosetta miss a command or change its meaning? Did it work on hardware? [Contribute a few sanitized lines in a pull request](CONTRIBUTING.md#share-a-production-example) so we can turn your example into a repeatable test. Include the device model, OS version, expected result and what happened.
+[Review the report](docs/audit.md#what-to-do-if-the-file-is-unsupported). Did Rosetta miss a command, change its meaning or get it right on your hardware? [Contribute a few sanitized lines in a pull request](CONTRIBUTING.md#share-a-production-example) so we can turn your example into a repeatable test. Include the device model, OS version, expected result and what happened.
 
 **Never post a full configuration, secrets or identifying details.**
 

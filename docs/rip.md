@@ -161,9 +161,11 @@ The [default process, override and passive examples](../fixtures/research/iosxr.
 
 ## Tagged EOS links and named routing tables
 
-In the [isolated tagged-link trials](../fixtures/captures/eos/rip-tagged/), the default table passed all seven forwarding checks. Changing only the VLAN on an update or withdrawal from 410 to the local subinterface number 17 had no effect on the selected route. Three attempts with a named VRF stopped before route exchange. `check-device` now flags `eos-rip-vrf-route-readiness-review-required` for explicitly enabled RIP in a named EOS VRF, including when a saved configuration matches exactly.
+The [default table](../fixtures/captures/eos/rip-tagged/trial-3.json) and [PARTNER](../fixtures/captures/eos/rip-tagged/trial-7/observations.json) each passed seven RIPv2 checks on cEOSarm-lab 4.35.8M. The router learned the permitted route on VLAN 410 and removed it on withdrawal. Sending the update or withdrawal on VLAN 17, the local subinterface number, had no effect. No test prefix appeared in the default table during the PARTNER run. The traffic checks used process-wide route maps. We added the interface filter afterward and checked only its configuration.
 
-The [agreement checker](ethernet-wan.md#named-routing-tables-on-eos) can verify the VRF name and membership offline. A matching agreement alone cannot establish operational readiness. [Compare the saved routing tables](eos-vrf.md) before exchanging routes. Two follow-up tests without RIP passed traffic while the connected routes remained in the default table.
+[Three earlier attempts](../fixtures/captures/eos/rip-tagged/) stopped before exchange. The lab now checks that both routing tables can initialize their IPv4 and IPv6 settings. `check-device` still flags `eos-rip-vrf-route-readiness-review-required` for explicitly enabled RIP in a named EOS VRF. Configuration alone cannot confirm that the intended ports are forwarding in that table.
+
+The [agreement checker](ethernet-wan.md#named-routing-tables-on-eos) can verify the configured VRF name and membership offline. [Compare the saved routing tables](eos-vrf.md) before exchanging routes. In tests without RIP, probes succeeded both when the routes stayed in the wrong table and when the same commands moved them to the intended table.
 
 ## EOS Ethernet partner filters
 

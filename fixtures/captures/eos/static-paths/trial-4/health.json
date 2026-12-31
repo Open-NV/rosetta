@@ -1,0 +1,28 @@
+{
+  "at": "2026-12-31T20:52:14.338389+00:00",
+  "agent": {
+    "ira_terminations": 4,
+    "ira_delayed_restart": true,
+    "ira_namespace_setup_assertion": 5
+  },
+  "default": {
+    "ipv4": {
+      "read_only": false,
+      "writable": true
+    },
+    "ipv6": {
+      "read_only": false,
+      "writable": true
+    }
+  },
+  "VrfRED": {
+    "ipv4": {
+      "read_only": true,
+      "writable": false
+    },
+    "ipv6": {
+      "read_only": true,
+      "writable": false
+    }
+  }
+}

@@ -43,6 +43,12 @@ The baseline runner starts an interactive `Cli -p 15` session through a PTY and 
 
 The session configures a loopback, `ip routing`, an IPv4 route, and BGP AS 64512 with router ID `192.0.2.101` and synthetic neighbor `192.0.2.102` in AS 64513. It captures only allowlisted candidate and actual running-config lines under the external cache's `captures/routing/` directory. The peer has no BGP process, so this checks command acceptance and configuration readback only. It does not claim an established BGP session or exchanged routes. Readback confirmed all 16 selected statements on Ethernet1 and Loopback101 and in global and BGP configuration. See [the trial record](../../fixtures/captures/eos/routing/) for the earlier startup failures and limitations.
 
+## Named routing tables
+
+The `static-paths`, `rip-tagged`, `rip-tagged-staged` and `rip-tagged-transition` trials create a second routing table. Mounting the IPv4 and IPv6 directories separately left the new namespace’s forwarding settings read-only. Before starting EOS, these four modes instead make the guest's `/proc/sys/net` subtree writable. This covers additional network settings. The enclosing `/proc/sys` stays read-only. The runner checks that only loopback is up, uses Docker networking mode `none` and checks access in a temporary second namespace. It adds no host directory mounts.
+
+Use an isolated lab machine. The [health check](vrf_health.py) samples IPv4 and IPv6 forwarding permissions, protection of kernel hostname and VM swappiness, and routing agent failures. The [static test](../../docs/static-routes.md#what-the-switch-installed) assigns the synthetic IPv6 peer addresses after startup because EOS can disable IPv6 during boot. The [RIP tests](../../fixtures/captures/eos/rip-tagged/) check routes and tagged traffic separately.
+
 ## Optional local BGP peer mode
 
 `lab/eos/run.sh peer` is an opt-in protocol check. It uses the same single ARM64 cEOS container and `--network none` boundary as routing mode. After cEOS is ready and the EOS BGP configuration passes CLI readback, the runner creates `rosetta-peer` inside that guest, moves only the internal veth's `labdata0` end into it, assigns `192.0.2.102/30`, and brings it up. EOS keeps Ethernet1 at `192.0.2.101/30` in its original network namespace. Creating the named namespace after boot avoids relying on `/run/netns` surviving image startup; setup fails closed if `ip netns add` or any link/address check fails. The runner does not add another container or attach a host network.
