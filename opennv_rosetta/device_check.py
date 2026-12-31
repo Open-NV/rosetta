@@ -637,6 +637,15 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         issues.add("xr-dhcp-snoop-trust-direction-and-platform-review-required")
     if "nx-te" in device:
         issues.add("n7k-rsvp-te-line-card-igp-and-reservations-review-required")
+    if "xr-lisp" in device:
+        issues.add("xr-lisp-release-line-card-and-mapping-service-review-required")
+        lisp = device["xr-lisp"]
+        for scope in [lisp, *lisp.get("lisp-eid-table", [])]:
+            for family in scope.get("lisp-address-family", []):
+                if (family.get("proxy-itr") or family.get("itr")) and not family.get(
+                    "map-resolver"
+                ):
+                    issues.add("xr-lisp-map-resolver-missing-in-family")
     if "lisp-itr" in device:
         issues.add("lisp-itr-map-resolver-and-underlay-review-required")
     if licensing := device.get("cisco-licensing"):

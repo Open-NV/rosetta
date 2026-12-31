@@ -993,7 +993,7 @@ iosxr,Overlay,VXLAN,P,,,,iosxr-vxlan-l2-gateway-complete,,iosxr-vxlan-l2-gateway
 iosxr,Overlay,EVPN,V,,,evpn-activate evpn-ipv6-peer evpn-policy evpn-source evpn-two-peers,iosxr-evpn-advertise-mac iosxr-evpn-bgp-control-plane iosxr-evpn-bridge-domain-evi iosxr-evpn-bridge-domain-evi-complete-ac iosxr-evpn-bridge-member-vni iosxr-evpn-evi-route-targets iosxr-evpn-evi-rt-advertise iosxr-evpn-ibgp-source iosxr-evpn-vxlan-vni-bridge-association,,,
 iosxr,Overlay,EVPN multihoming,V,,,,iosxr-evpn-esi-single-active iosxr-evpn-multihoming-bundle-lacp,,iosxr-evpn-multihoming-single-active,
 iosxr,Overlay,DC interconnect,P,,,stitching-ipv4-import stitching-ipv6-export,iosxr-dci-evpn-stitching-rt,,,
-iosxr,Overlay,LISP and fabric access,?,,,,,,,
+iosxr,Overlay,LISP and fabric access,P,ASR 9000 IOS XR routing command reference (documented) / ASR 9000 IOS XR 26.x (documented),1556 1557,lisp-members-add lisp-members-override lisp-proxy-ipv4 lisp-proxy-ipv6,iosxr-lisp-default-instance iosxr-lisp-distribution-add iosxr-lisp-distribution-override iosxr-lisp-overlapping-tenants iosxr-lisp-proxy-egress-dual iosxr-lisp-proxy-ingress-ipv4 iosxr-lisp-proxy-ingress-ipv6 iosxr-lisp-resolver-cross-family iosxr-lisp-tenant-xtr,,,
 iosxr,Overlay,OTV,-,,,,,,,
 iosxr,Overlay,GENEVE and GRETAP,?,,,,,,,
 iosxr,Security,Standard IPv4 ACLs,V,,,,iosxr-acl-standard-numbered-order iosxr-acl-standard-source-wildcard,,,

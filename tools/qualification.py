@@ -780,10 +780,6 @@ def unresolved_paths(rows, hints):
             "VTP and DTP",
         ): "Distinguish transport marking from a local domain or trunk negotiation.",
         (
-            "iosxr",
-            "LISP and fabric access",
-        ): "Check endpoint configuration independently of BGP redistribution.",
-        (
             "vyos",
             "PTP and SyncE",
         ): "Check the clock role and physical synchronization separately from NTP transport.",

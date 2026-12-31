@@ -4245,3 +4245,12 @@ sonic-lag-mode-slow|LACP
 sonic-lag-mode-static|Port aggregation
 sonic-lag-mode-implicit-fast|LACP
 sonic-lag-mode-implicit-slow|LACP
+iosxr-lisp-proxy-ingress-ipv4|LISP and fabric access
+iosxr-lisp-proxy-ingress-ipv6|LISP and fabric access
+iosxr-lisp-proxy-egress-dual|LISP and fabric access
+iosxr-lisp-resolver-cross-family|LISP and fabric access
+iosxr-lisp-default-instance|LISP and fabric access
+iosxr-lisp-tenant-xtr|LISP and fabric access
+iosxr-lisp-distribution-add|LISP and fabric access
+iosxr-lisp-distribution-override|LISP and fabric access
+iosxr-lisp-overlapping-tenants|LISP and fabric access

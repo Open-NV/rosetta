@@ -125,6 +125,7 @@ from . import (
     xr_ike,
     xr_ipoe,
     xr_linux_protection,
+    xr_lisp,
     xr_mab,
     xr_mirror,
     xr_mstp,
@@ -143,6 +144,7 @@ from . import (
 from .model import ConfigError
 
 FEATURES = {
+    "xr-lisp": xr_lisp,
     "resource-controls": resource_controls,
     "rmon": rmon,
     "eos-interconnect": eos_interconnect,

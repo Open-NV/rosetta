@@ -149,7 +149,7 @@ Overlay|VXLAN|VTEP/NVE, source loopback, UDP port, VLAN/VNI, VRF/VNI, replicatio
 Overlay|EVPN|Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB and suppression|?|P|?|V|V|V|P|V
 Overlay|EVPN multihoming|ESI, DF election, aliasing, mass withdrawal and split horizon|?|P|?|P|V|P|P|P
 Overlay|DC interconnect|Multisite, border gateway, split horizon, VNI translation and storm control|?|P|?|P|P|P|?|?
-Overlay|LISP and fabric access|EID, RLOC, map resolver/server, instance IDs and policy groups|P|P|C|H|?|?|-|-
+Overlay|LISP and fabric access|EID, RLOC, map resolver/server, instance IDs and policy groups|P|P|C|H|P|?|-|-
 Overlay|OTV|Join interface, internal VLAN, adjacency server and AED election|X|P|?|P|-|-|-|-
 Overlay|GENEVE and GRETAP|Encapsulation, bridge membership, UDP, learning, MTU and mappings. NX-OS covers only the GENEVE hardware setting at global and analytics scope.|?|?|?|H|?|?|?|V
 Security|Standard IPv4 ACLs|Numbered, named, wildcard, host, remark, sequence and ordered actions|V|V|C|V|V|V|V|V

@@ -10,7 +10,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe | [286](../fixtures/typed/iosxe.json) | [689](../fixtures/research/iosxe.json) | 666 | 0 | 174 |
 | iosxe_sdwan | [303](../fixtures/typed/iosxe_sdwan.json) | [307](../fixtures/research/iosxe_sdwan.json) | 297 | 0 | 102 |
 | nxos | [236](../fixtures/typed/nxos.json) | [441](../fixtures/research/nxos.json) | 414 | 0 | 148 |
-| iosxr | [185](../fixtures/typed/iosxr.json) | [536](../fixtures/research/iosxr.json) | 461 | 52 | 141 |
+| iosxr | [189](../fixtures/typed/iosxr.json) | [545](../fixtures/research/iosxr.json) | 470 | 52 | 142 |
 | eos | [247](../fixtures/typed/eos.json) | [573](../fixtures/research/eos.json) | 552 | 0 | 164 |
 | sonic | [147](../fixtures/typed/sonic.json) | [624](../fixtures/research/sonic.json) | 621 | 0 | 191 |
 | vyos | [258](../fixtures/typed/vyos.json) | [584](../fixtures/research/vyos.json) | 573 | 0 | 174 |
@@ -2504,6 +2504,15 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-mtu-ipv6-too-large | ethernet-mtu | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/ip-addresses/command/reference/b-ip-addresses-cr-asr9000/b-ipaddr-cr-asr9k_chapter_01000.html) |
 | iosxr-mtu-ipv6-too-small | ethernet-mtu | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/interfaces-and-hardware-component/configuration-guide/interfaces-and-hardware-component-config-cisco8000/mtu-overview/ip-mtu.html) |
 | iosxr-mtu-subinterface-ip | ethernet-mtu | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/ip-addresses/command/reference/b-ip-addresses-cr-asr9000/b-ipaddr-cr-asr9k_chapter_01000.html) |
+| iosxr-lisp-proxy-ingress-ipv4 | lisp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/routing/command/reference/b-routing-cr-asr9000/lisp-commands.html) |
+| iosxr-lisp-proxy-ingress-ipv6 | lisp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/routing/command/reference/b-routing-cr-asr9000/lisp-commands.html) |
+| iosxr-lisp-proxy-egress-dual | lisp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/routing/command/reference/b-routing-cr-asr9000/lisp-commands.html) |
+| iosxr-lisp-resolver-cross-family | lisp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/routing/command/reference/b-routing-cr-asr9000/lisp-commands.html) |
+| iosxr-lisp-default-instance | lisp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/routing/configuration/guide/b-routing-cg-asr9000-26xx/implementing-data-plane-security.html) |
+| iosxr-lisp-tenant-xtr | lisp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/routing/configuration/guide/b-routing-cg-asr9000-26xx/implementing-data-plane-security.html) |
+| iosxr-lisp-distribution-add | lisp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/routing/configuration/guide/b-routing-cg-asr9000-26xx/implementing-data-plane-security.html) |
+| iosxr-lisp-distribution-override | lisp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/routing/configuration/guide/b-routing-cg-asr9000-26xx/implementing-data-plane-security.html) |
+| iosxr-lisp-overlapping-tenants | lisp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/routing/configuration/guide/b-routing-cg-asr9000-26xx/implementing-data-plane-security.html) |
 
 ## eos
 

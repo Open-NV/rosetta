@@ -20,7 +20,8 @@ module opennv-rosetta {
        Model DHCP smart relay defaults and interface address selection.
        Add classic IOS IR800 guest controls and Ethernet IPv6 autoconfiguration.
        Preserve MACsec confidentiality offsets in bytes, IOS XR exceptions
-       and explicit IOS XE and NX-OS Ethernet transport settings.";
+       and explicit IOS XE and NX-OS Ethernet transport settings.
+       Add IOS XR LISP proxies, EID tables, locators and RLOC filters.";
   }
   revision 2026-12-30 {
     description
@@ -11625,6 +11626,64 @@ module opennv-rosetta {
           must "../../pool[name = current()]/family = 'ipv6'";
         }
       }
+    }
+    container xr-lisp {
+      presence "ASR 9000 IOS XR LISP configuration.";
+      leaf profile { type enumeration { enum iosxr; } mandatory true; }
+      grouping lisp-family {
+        list lisp-address-family {
+          key afi;
+          leaf afi { type enumeration { enum ipv4; enum ipv6; } }
+          leaf etr { type boolean; must ". = 'true'"; }
+          leaf-list map-resolver { type ip-literal; ordered-by user; }
+        }
+      }
+      uses lisp-family {
+        augment lisp-address-family {
+          leaf proxy-itr {
+            type ip-literal;
+            description "IPv4 source locator, independent of the EID family.";
+          }
+          leaf proxy-etr { type boolean; must ". = 'true'"; }
+        }
+      }
+      list lisp-locator-set {
+        key name;
+        leaf name { type identifier; }
+        leaf-list locator { type ip-literal; min-elements 1; ordered-by user; }
+      }
+      list lisp-eid-table {
+        key table;
+        unique instance-id;
+        leaf table { type identifier; description "default or an explicit VRF name."; }
+        leaf instance-id { type uint32 { range "0..16777215"; } mandatory true; }
+        uses lisp-family {
+          augment lisp-address-family {
+            leaf itr { type boolean; must ". = 'true'"; }
+            leaf-list map-request-prefix {
+              when "../afi = 'ipv4'";
+              type prefix;
+              ordered-by user;
+            }
+            list lisp-database-mapping {
+              when "../afi = 'ipv4'";
+              key "prefix locator";
+              leaf prefix { type prefix; }
+              leaf locator { type ip-literal; }
+              leaf priority { type uint8; mandatory true; }
+              leaf weight { type uint8 { range "0..100"; } mandatory true; }
+            }
+          }
+        }
+        leaf source-locator-set { type identifier; }
+        container modify-discovered {
+          presence "Change the map server's discovered membership for this instance.";
+          leaf action { type enumeration { enum add; enum override; } mandatory true; }
+          leaf locator-set { type identifier; mandatory true; }
+        }
+      }
+      leaf distribute { type boolean; must ". = 'true'"; }
+      leaf default-locator-table { type boolean; must ". = 'true'"; }
     }
     container lisp-itr {
       presence "IOS, autonomous IOS XE or Nexus 7000 LISP ITR settings.";

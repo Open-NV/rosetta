@@ -240,7 +240,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | EVPN | ? | P | ? | V | V | V | P | V | Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB and suppression |
 | EVPN multihoming | ? | P | ? | P | V | P | P | P | ESI, DF election, aliasing, mass withdrawal and split horizon |
 | DC interconnect | ? | P | ? | P | P | P | ? | ? | Multisite, border gateway, split horizon, VNI translation and storm control |
-| LISP and fabric access | P | P | C | H | ? | ? | - | - | EID, RLOC, map resolver/server, instance IDs and policy groups |
+| LISP and fabric access | P | P | C | H | P | ? | - | - | EID, RLOC, map resolver/server, instance IDs and policy groups |
 | OTV | X | P | ? | P | - | - | - | - | Join interface, internal VLAN, adjacency server and AED election |
 | GENEVE and GRETAP | ? | ? | ? | H | ? | ? | ? | V | Encapsulation, bridge membership, UDP, learning, MTU and mappings. NX-OS covers only the GENEVE hardware setting at global and analytics scope. |
 

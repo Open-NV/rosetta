@@ -993,7 +993,7 @@ iosxr,Overlay,VXLAN,P,typed fragment,,,,readback / deployment qualification,Test
 iosxr,Overlay,EVPN,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release,,,,,,,,,
 iosxr,Overlay,EVPN multihoming,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release,,,,,,,,,
 iosxr,Overlay,DC interconnect,P,typed fragment,,,,readback / deployment qualification,Test supported portions and identify remaining lab dependencies,,,,,,,,,
-iosxr,Overlay,LISP and fabric access,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,"Verify the XR package, chassis and line card independently of XRd. Isolated peer or service test if supported. Verify node role and EID registration. Check map resolution, encapsulation and mobility independently of basic IP reachability.",,,,,,,,,
+iosxr,Overlay,LISP and fabric access,P,typed fragment,,,1556 1557,readback / deployment qualification,Test supported portions and identify remaining lab dependencies,,,,,,,,,
 iosxr,Overlay,OTV,-,missing,,,,,Revisit only if the deployment uses this role,,,,,,,,,
 iosxr,Overlay,GENEVE and GRETAP,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,"Verify the XR package, chassis and line card independently of XRd. Isolated peer or service test if supported. Identify an actual tunnel endpoint for each encapsulation. Check tenant separation, decapsulation and MTU with an isolated Ethernet peer.",,,,,,,,,
 iosxr,Security,Standard IPv4 ACLs,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release,,,,,,,,,

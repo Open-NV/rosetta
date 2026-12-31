@@ -3750,5 +3750,68 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/ip-addresses/command/reference/b-ip-addresses-cr-asr9000/b-ipaddr-cr-asr9k_chapter_01000.html",
     "assumption": "Keep IP commands on a tagged subinterface. No parent Ethernet limit is supplied. Verify the line card and software release before deployment.",
     "native": "interface TenGigE0/0/0/2.111\n encapsulation dot1q 111\n ipv4 mtu 1480\n ipv6 mtu 1400\n!\n"
+  },
+  {
+    "id": "iosxr-lisp-proxy-ingress-ipv4",
+    "feature": "lisp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/routing/command/reference/b-routing-cr-asr9000/lisp-commands.html",
+    "assumption": "ASR 9000 proxy ingress uses an IPv4 source locator for both endpoint families. Verify the resolver path and the exact XR release.",
+    "native": "router lisp\n address-family ipv4 unicast\n  itr map-resolver 192.0.2.53\n  proxy-itr 192.0.2.9\n !\n!\n"
+  },
+  {
+    "id": "iosxr-lisp-proxy-ingress-ipv6",
+    "feature": "lisp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/routing/command/reference/b-routing-cr-asr9000/lisp-commands.html",
+    "assumption": "ASR 9000 proxy ingress uses an IPv4 source locator for both endpoint families. Verify the resolver path and the exact XR release.",
+    "native": "router lisp\n address-family ipv6 unicast\n  itr map-resolver 2001:db8:53::1\n  proxy-itr 192.0.2.9\n !\n!\n"
+  },
+  {
+    "id": "iosxr-lisp-proxy-egress-dual",
+    "feature": "lisp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/routing/command/reference/b-routing-cr-asr9000/lisp-commands.html",
+    "assumption": "Both documented proxy egress families are explicit. Confirm the device accepts the two roles together and can decapsulate traffic.",
+    "native": "router lisp\n address-family ipv4 unicast\n  proxy-etr\n !\n address-family ipv6 unicast\n  proxy-etr\n !\n!\n"
+  },
+  {
+    "id": "iosxr-lisp-resolver-cross-family",
+    "feature": "lisp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/routing/command/reference/b-routing-cr-asr9000/lisp-commands.html",
+    "assumption": "The endpoint family selects the lookup. An IPv4 resolver may serve IPv6 endpoints. No proxy role is implied by this command.",
+    "native": "router lisp\n address-family ipv6 unicast\n  itr map-resolver 192.0.2.53\n !\n!\n"
+  },
+  {
+    "id": "iosxr-lisp-default-instance",
+    "feature": "lisp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/routing/configuration/guide/b-routing-cg-asr9000-26xx/implementing-data-plane-security.html",
+    "assumption": "Explicit EID table instance zero with a default locator table. Check which default lines persist after commit on this build.",
+    "native": "router lisp\n eid-table default instance-id 0\n  address-family ipv4 unicast\n   itr map-resolver 192.0.2.53\n   itr\n  !\n !\n locator-table default\n!\n"
+  },
+  {
+    "id": "iosxr-lisp-tenant-xtr",
+    "feature": "lisp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/routing/configuration/guide/b-routing-cg-asr9000-26xx/implementing-data-plane-security.html",
+    "assumption": "ASR 9000 XR 26.x xTR fragment with two remote prefixes and two local mappings. Tenant VRF, server authentication and registration are separate. Check card support before testing the RLOC filter.",
+    "native": "router lisp\n address-family ipv4 unicast\n !\n locator-set TRUSTED\n  192.0.2.41\n  192.0.2.42\n !\n eid-table vrf BLUE instance-id 201\n  address-family ipv4 unicast\n   etr\n   itr map-resolver 192.0.2.53\n   itr\n   map-cache 198.51.100.0/25 map-request\n   map-cache 198.51.100.128/25 map-request\n   database-mapping 203.0.113.0/25 192.0.2.8 priority 1 weight 100\n   database-mapping 203.0.113.128/25 192.0.2.8 priority 1 weight 100\n  !\n  decapsulation filter rloc source member locator-set TRUSTED\n !\n locator-table default\n!\n"
+  },
+  {
+    "id": "iosxr-lisp-distribution-add",
+    "feature": "lisp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/routing/configuration/guide/b-routing-cg-asr9000-26xx/implementing-data-plane-security.html",
+    "assumption": "Add the named proxy locators to discovered membership. This fragment assumes a separate VRF and mapping service. Verify member delivery with a registered site.",
+    "native": "router lisp\n locator-set PROXIES\n  2001:db8:1::9\n !\n eid-table vrf RED instance-id 202\n  map-server rloc members modify-discovered add locator-set PROXIES\n !\n map-server rloc members distribute\n!\n"
+  },
+  {
+    "id": "iosxr-lisp-distribution-override",
+    "feature": "lisp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/routing/configuration/guide/b-routing-cg-asr9000-26xx/implementing-data-plane-security.html",
+    "assumption": "Override replaces discovered membership and could discard valid peers. This fragment assumes a separate VRF and mapping service. Verify member delivery with a registered site.",
+    "native": "router lisp\n locator-set PROXIES\n  2001:db8:1::9\n !\n eid-table vrf RED instance-id 202\n  map-server rloc members modify-discovered override locator-set PROXIES\n !\n map-server rloc members distribute\n!\n"
+  },
+  {
+    "id": "iosxr-lisp-overlapping-tenants",
+    "feature": "lisp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/routing/configuration/guide/b-routing-cg-asr9000-26xx/implementing-data-plane-security.html",
+    "assumption": "Two isolated VRFs can reuse the same customer prefix. This paired example combines two instances of the documented mapping pattern. Test for cross-tenant leakage with real peers.",
+    "native": "router lisp\n eid-table vrf BLUE instance-id 201\n  address-family ipv4 unicast\n   itr map-resolver 192.0.2.53\n   itr\n   database-mapping 203.0.113.0/24 192.0.2.8 priority 1 weight 100\n  !\n !\n eid-table vrf RED instance-id 202\n  address-family ipv4 unicast\n   itr map-resolver 192.0.2.54\n   itr\n   database-mapping 203.0.113.0/24 192.0.2.9 priority 1 weight 100\n  !\n !\n!\n"
   }
 ]

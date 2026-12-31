@@ -1,5 +1,7 @@
 # LISP ingress tunnel router settings
 
+For ASR 9000 routers, see [IOS XR LISP mapping and filtering](xr-lisp.md).
+
 ## IOS and autonomous IOS XE
 
 This projection covers a small global `router lisp` subset on IOS and autonomous IOS XE. For each IPv4 or IPv6 EID address family, it records explicit `ipv4 itr` or `ipv6 itr` enablement and up to two `itr map-resolver` locator addresses. The existing IOS research case configures an IPv4 map resolver without an explicit ITR command. That state stays separate from the IOS XE case, which includes both the ITR command and its resolver.

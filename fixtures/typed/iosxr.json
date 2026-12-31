@@ -3328,6 +3328,108 @@
     }
   },
   {
+    "id": "lisp-proxy-ipv4",
+    "native": "router lisp\n address-family ipv4 unicast\n  itr map-resolver 2001:db8::53\n  proxy-itr 192.0.2.11\n  proxy-etr\n !\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "xr-lisp": {
+          "profile": "iosxr",
+          "lisp-address-family": [
+            {
+              "afi": "ipv4",
+              "map-resolver": [
+                "2001:db8::53"
+              ],
+              "proxy-itr": "192.0.2.11",
+              "proxy-etr": true
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "lisp-proxy-ipv6",
+    "native": "router lisp\n address-family ipv6 unicast\n  itr map-resolver 192.0.2.53\n  proxy-itr 192.0.2.11\n  proxy-etr\n !\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "xr-lisp": {
+          "profile": "iosxr",
+          "lisp-address-family": [
+            {
+              "afi": "ipv6",
+              "map-resolver": [
+                "192.0.2.53"
+              ],
+              "proxy-itr": "192.0.2.11",
+              "proxy-etr": true
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "lisp-members-add",
+    "native": "router lisp\n locator-set EDGE\n  2001:db8:1::7\n !\n eid-table vrf GREEN instance-id 101\n  map-server rloc members modify-discovered add locator-set EDGE\n !\n map-server rloc members distribute\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "xr-lisp": {
+          "profile": "iosxr",
+          "lisp-locator-set": [
+            {
+              "name": "EDGE",
+              "locator": [
+                "2001:db8:1::7"
+              ]
+            }
+          ],
+          "lisp-eid-table": [
+            {
+              "table": "GREEN",
+              "instance-id": 101,
+              "modify-discovered": {
+                "action": "add",
+                "locator-set": "EDGE"
+              }
+            }
+          ],
+          "distribute": true
+        }
+      }
+    }
+  },
+  {
+    "id": "lisp-members-override",
+    "native": "router lisp\n locator-set EDGE\n  2001:db8:1::7\n !\n eid-table vrf GREEN instance-id 101\n  map-server rloc members modify-discovered override locator-set EDGE\n !\n map-server rloc members distribute\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "xr-lisp": {
+          "profile": "iosxr",
+          "lisp-locator-set": [
+            {
+              "name": "EDGE",
+              "locator": [
+                "2001:db8:1::7"
+              ]
+            }
+          ],
+          "lisp-eid-table": [
+            {
+              "table": "GREEN",
+              "instance-id": 101,
+              "modify-discovered": {
+                "action": "override",
+                "locator-set": "EDGE"
+              }
+            }
+          ],
+          "distribute": true
+        }
+      }
+    }
+  },
+  {
     "id": "licensing-transport-cslu",
     "native": "license smart transport cslu\n",
     "expected": {

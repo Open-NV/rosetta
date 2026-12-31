@@ -148,7 +148,7 @@ Use the Rosetta name as the OS argument in each command.
 | Cisco IOS XE (standalone) | `iosxe` | 170 |
 | Cisco IOS XE (SD-WAN managed) | `iosxe_sdwan` | 143 |
 | Cisco NX-OS | `nxos` | 160 |
-| Cisco IOS XR | `iosxr` | 156 |
+| Cisco IOS XR | `iosxr` | 157 |
 | Arista EOS | `eos` | 154 |
 | SONiC | `sonic` | 123 |
 | VyOS | `vyos` | 144 |
@@ -172,7 +172,7 @@ Open a table to see what Rosetta can read and write for that OS. Each entry has 
 | BGP | Instance and AS · Neighbors · Templates · Address families · Session protection · Timers and restart · Policy attachment · Prefix limits · Origination · Path selection · Route reflection · RPKI · BGP monitoring · FlowSpec |
 | Multicast | IGMP and MLD · Snooping · PIM · MSDP and anycast RP · VPN multicast |
 | Transport | MPLS forwarding · LDP · RSVP-TE · L2VPN · VPLS · L3VPN · Ethernet OAM |
-| Overlay | GRE and IP tunnels · DMVPN and NHRP · LISP and fabric access |
+| Overlay | GRE and IP tunnels · DMVPN and NHRP · [LISP ingress settings](docs/lisp-itr.md) |
 | Security | Standard IPv4 ACLs · Extended IPv4 ACLs · IPv6 ACLs · MAC ACLs · ACL bindings · Control-plane policing · Firewall · Threat and content policy · MACsec policy · MACsec forwarding · IPsec and IKE · Remote access · TrustSec |
 | Access | BNG and service policies |
 | QoS | Classification · Marking and trust · Policing · Shaping and scheduling · Buffers and WRED · TCAM and hardware profiles |
@@ -198,7 +198,7 @@ Open a table to see what Rosetta can read and write for that OS. Each entry has 
 | BGP | Instance and AS · Neighbors · Templates · Address families · Session protection · Timers and restart · Policy attachment · Prefix limits · Origination · Path selection · Route reflection · RPKI · BGP monitoring · FlowSpec · Link state |
 | Multicast | IGMP and MLD · Snooping · PIM · MSDP and anycast RP · VPN multicast |
 | Transport | MPLS forwarding · LDP · RSVP-TE · L2VPN · VPLS · L3VPN · SR-MPLS · SRv6 · SR policy and PCEP · Ethernet OAM |
-| Overlay | GRE and IP tunnels · DMVPN and NHRP · VXLAN · EVPN · EVPN multihoming · DC interconnect · LISP and fabric access · OTV |
+| Overlay | GRE and IP tunnels · DMVPN and NHRP · VXLAN · EVPN · EVPN multihoming · DC interconnect · [LISP ingress settings](docs/lisp-itr.md) · OTV |
 | Security | Standard IPv4 ACLs · Extended IPv4 ACLs · IPv6 ACLs · MAC ACLs · ACL bindings · Control-plane policing · Firewall · Threat and content policy · MACsec policy · MACsec forwarding · IPsec and IKE · Remote access · TrustSec |
 | Access | BNG and service policies |
 | QoS | Classification · Marking and trust · Policing · Shaping and scheduling · Buffers and WRED · Lossless Ethernet · TCAM and hardware profiles |
@@ -224,7 +224,7 @@ Open a table to see what Rosetta can read and write for that OS. Each entry has 
 | BGP | Instance and AS · Neighbors · Templates · Address families · Session protection · Timers and restart · Policy attachment · Prefix limits · Origination · Path selection |
 | Multicast | IGMP and MLD · PIM · MSDP and anycast RP · VPN multicast |
 | Transport | MPLS forwarding · L2VPN · L3VPN · Ethernet OAM |
-| Overlay | GRE and IP tunnels · LISP and fabric access |
+| Overlay | GRE and IP tunnels · [LISP route advertisement](docs/sdwan-transport.md) |
 | Security | Standard IPv4 ACLs · Extended IPv4 ACLs · IPv6 ACLs · ACL bindings · Control-plane policing · Firewall · Threat and content policy · MACsec policy · MACsec forwarding · IPsec and IKE · Remote access · TrustSec |
 | QoS | Classification · Marking and trust · Policing · Shaping and scheduling · Buffers and WRED |
 | SD-WAN | Mode and onboarding · Controller connections · Transport VPN · Management VPN · Service VPNs · OMP · TLOC extension · Overlay BFD · Application-aware routing · Central control policy · Localized policy · Device and feature templates · Configuration groups · Secure internet gateway routes and backup tunnels · Redundancy and topology · Application optimization · Endpoint tracking · Underlay transport limits · Device identity and location |
@@ -250,7 +250,7 @@ Open a table to see what Rosetta can read and write for that OS. Each entry has 
 | BGP | Instance and AS · Neighbors · Templates · Address families · Session protection · Timers and restart · Policy attachment · Prefix limits · Origination · Path selection · Route reflection · RPKI · BGP monitoring · Link state |
 | Multicast | IGMP and MLD · Snooping · PIM · MSDP and anycast RP · VPN multicast |
 | Transport | MPLS forwarding · LDP · RSVP-TE · L2VPN · VPLS · L3VPN · SR-MPLS · SRv6 · SR policy and PCEP · Ethernet OAM |
-| Overlay | GRE and IP tunnels · VXLAN · EVPN · EVPN multihoming · DC interconnect · LISP and fabric access · OTV · GENEVE hardware setting |
+| Overlay | GRE and IP tunnels · VXLAN · EVPN · EVPN multihoming · DC interconnect · [Nexus 7000 LISP ingress settings](docs/lisp-itr.md) · OTV · GENEVE hardware setting |
 | Security | Standard IPv4 ACLs · Extended IPv4 ACLs · IPv6 ACLs · MAC ACLs · ACL bindings · Control-plane policing · MACsec policy · MACsec forwarding · IPsec and IKE · TrustSec |
 | QoS | Classification · Marking and trust · Policing · Shaping and scheduling · Buffers and WRED · Lossless Ethernet · TCAM and hardware profiles |
 | Platform | NX-OS feature activation |
@@ -276,7 +276,7 @@ Open a table to see what Rosetta can read and write for that OS. Each entry has 
 | BGP | Instance and AS · Neighbors · Templates · Address families · Session protection · Timers and restart · Policy attachment · Prefix limits · Origination · Path selection · Route reflection · RPKI · BGP monitoring · FlowSpec · Link state |
 | Multicast | IGMP and MLD · Snooping · PIM · MSDP and anycast RP · VPN multicast |
 | Transport | MPLS forwarding · LDP · RSVP-TE · L2VPN · VPLS · L3VPN · SR-MPLS · SRv6 · SR policy and PCEP · Ethernet OAM |
-| Overlay | GRE and IP tunnels · VXLAN · EVPN · EVPN multihoming · DC interconnect |
+| Overlay | GRE and IP tunnels · VXLAN · EVPN · EVPN multihoming · DC interconnect · [ASR 9000 LISP mappings and filters](docs/xr-lisp.md) |
 | Security | Standard IPv4 ACLs · Extended IPv4 ACLs · IPv6 ACLs · MAC ACLs · ACL bindings · Control-plane policing · MACsec policy · MACsec forwarding · IPsec and IKE · TrustSec |
 | Access | BNG and service policies |
 | QoS | Classification · Marking and trust · Policing · Shaping and scheduling · Buffers and WRED · Lossless Ethernet · TCAM and hardware profiles |

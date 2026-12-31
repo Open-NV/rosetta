@@ -781,6 +781,17 @@ def check_references(
     nxos_features = set(device.get("system", {}).get("config", {}).get("nxos-feature", []))
     if "analytics-enabled" in device.get("nxos-geneve", {}):
         ref("nxos-geneve-analytics-feature", 1, "analytics" in nxos_features)
+    if lisp := device.get("xr-lisp"):
+        sets = {row["name"] for row in lisp.get("lisp-locator-set", [])}
+        for index, table in enumerate(lisp.get("lisp-eid-table", []), 1):
+            if table["table"] != "default":
+                ref("xr-lisp-vrf", index, table["table"] in vrfs)
+            for name in (
+                table.get("source-locator-set"),
+                table.get("modify-discovered", {}).get("locator-set"),
+            ):
+                if name:
+                    ref("xr-lisp-locator-set", index, name in sets)
     if device.get("lisp-itr", {}).get("profile") == "nxos":
         ref("nxos-lisp-feature", 1, "lisp" in nxos_features)
     if otv := device.get("nxos-otv"):

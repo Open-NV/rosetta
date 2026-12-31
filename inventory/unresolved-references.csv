@@ -730,6 +730,8 @@ iosxr,typed,rip-ethernet-global-policy-with-port-override,rip-route-policy-out,1
 iosxr,typed,rip-ethernet-passive-port-policy-guard,rip-interface,1
 iosxr,typed,rip-ethernet-passive-port-policy-guard,rip-route-policy-in,1
 iosxr,typed,rip-ethernet-passive-port-policy-guard,rip-route-policy-out,1
+iosxr,typed,lisp-members-add,xr-lisp-vrf,1
+iosxr,typed,lisp-members-override,xr-lisp-vrf,1
 iosxr,typed,xri-ncs540-single,xr-ike-local-address,1
 iosxr,typed,xri-ncs540-ordered,xr-ike-local-address,1
 iosxr,typed,dhcptrust-domains-1-ports-0,xr-snoop-ethernet-l2transport,1
@@ -819,6 +821,11 @@ iosxr,research,iosxr-l3vpn-ipv6-ce-import-only,iosxr-vpn-customer-route-policy,1
 iosxr,research,iosxr-l3vpn-vpnv4-vpnv6-provider-policy,bgp-route-policy,1
 iosxr,research,iosxr-l3vpn-vrf-interface-and-ce-bgp,interface-vrf,1
 iosxr,research,iosxr-l3vpn-vrf-interface-and-ce-bgp,vpn-bgp-vrf,1
+iosxr,research,iosxr-lisp-distribution-add,xr-lisp-vrf,1
+iosxr,research,iosxr-lisp-distribution-override,xr-lisp-vrf,1
+iosxr,research,iosxr-lisp-overlapping-tenants,xr-lisp-vrf,1
+iosxr,research,iosxr-lisp-overlapping-tenants,xr-lisp-vrf,2
+iosxr,research,iosxr-lisp-tenant-xtr,xr-lisp-vrf,1
 iosxr,research,iosxr-mgmt-vrf-interface,interface-vrf,1
 iosxr,research,iosxr-mlacp-bundle-binding,xr-mlacp-iccp-group,1
 iosxr,research,iosxr-mlacp-system-mac,xr-iccp-member-neighbor,1

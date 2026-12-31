@@ -11153,6 +11153,298 @@
       }
     }
   },
+  "iosxr-lisp-default-instance": {
+    "native_sha256": "eb5a07469a9df01529a7d1afda9871468d3807ed05af5bf7f27d245225e06abb",
+    "statements": 6,
+    "syntax_sha256": "6e5615589857b44b2f2c94c29601d6b4ba374972739988d3fdd87330643d57ab",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-lisp": {
+          "default-locator-table": true,
+          "lisp-eid-table": [
+            {
+              "instance-id": 0,
+              "lisp-address-family": [
+                {
+                  "afi": "ipv4",
+                  "itr": true,
+                  "map-resolver": [
+                    "192.0.2.53"
+                  ]
+                }
+              ],
+              "table": "default"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-lisp-distribution-add": {
+    "native_sha256": "b2a70ec38ebaa76c89e6ae775e4e74c94c55b9dfd609062dbce2461b1084a007",
+    "statements": 6,
+    "syntax_sha256": "b07f75fc4a49f4b5f21ac40318e1ca1f77fbed979dd46e291fdc8bd1be0ff415",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-lisp": {
+          "distribute": true,
+          "lisp-eid-table": [
+            {
+              "instance-id": 202,
+              "modify-discovered": {
+                "action": "add",
+                "locator-set": "PROXIES"
+              },
+              "table": "RED"
+            }
+          ],
+          "lisp-locator-set": [
+            {
+              "locator": [
+                "2001:db8:1::9"
+              ],
+              "name": "PROXIES"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-lisp-distribution-override": {
+    "native_sha256": "e0153425f19729f9e9dcbf6fa5652322d082b277513a9b6fd1c20c015c8d3fd9",
+    "statements": 6,
+    "syntax_sha256": "5658d78199bc7922e80d5099280751710ba4b04125a95fcb9406e521ecaa0753",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-lisp": {
+          "distribute": true,
+          "lisp-eid-table": [
+            {
+              "instance-id": 202,
+              "modify-discovered": {
+                "action": "override",
+                "locator-set": "PROXIES"
+              },
+              "table": "RED"
+            }
+          ],
+          "lisp-locator-set": [
+            {
+              "locator": [
+                "2001:db8:1::9"
+              ],
+              "name": "PROXIES"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-lisp-overlapping-tenants": {
+    "native_sha256": "14f7dbecb2b171f0d4159ba6b945c4c70ff6462f7056a9152a4d234bea98e0d0",
+    "statements": 11,
+    "syntax_sha256": "ee8d0be925cf016fe9a35b52c41fcfbd8806877eef1aee1407bb56e54d6dc9bc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-lisp": {
+          "lisp-eid-table": [
+            {
+              "instance-id": 201,
+              "lisp-address-family": [
+                {
+                  "afi": "ipv4",
+                  "itr": true,
+                  "lisp-database-mapping": [
+                    {
+                      "locator": "192.0.2.8",
+                      "prefix": "203.0.113.0/24",
+                      "priority": 1,
+                      "weight": 100
+                    }
+                  ],
+                  "map-resolver": [
+                    "192.0.2.53"
+                  ]
+                }
+              ],
+              "table": "BLUE"
+            },
+            {
+              "instance-id": 202,
+              "lisp-address-family": [
+                {
+                  "afi": "ipv4",
+                  "itr": true,
+                  "lisp-database-mapping": [
+                    {
+                      "locator": "192.0.2.9",
+                      "prefix": "203.0.113.0/24",
+                      "priority": 1,
+                      "weight": 100
+                    }
+                  ],
+                  "map-resolver": [
+                    "192.0.2.54"
+                  ]
+                }
+              ],
+              "table": "RED"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-lisp-proxy-egress-dual": {
+    "native_sha256": "51c3a8f69474504c871dd7536ef56c0545cee302f9775a431979af9dd52adcaf",
+    "statements": 5,
+    "syntax_sha256": "e4097ebe9f296b5e9571023935254498eb7b0e5be460c696ee595dfc7f7027cb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-lisp": {
+          "lisp-address-family": [
+            {
+              "afi": "ipv4",
+              "proxy-etr": true
+            },
+            {
+              "afi": "ipv6",
+              "proxy-etr": true
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-lisp-proxy-ingress-ipv4": {
+    "native_sha256": "eeb195bcb33b3d67faffbc574f274c93d90be41b0b2d066ebe4ea576a3060903",
+    "statements": 4,
+    "syntax_sha256": "a07cb397d0d5caa2fd97ceb27ab020fab9048ff58bfc4182d4e4339e657e0444",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-lisp": {
+          "lisp-address-family": [
+            {
+              "afi": "ipv4",
+              "map-resolver": [
+                "192.0.2.53"
+              ],
+              "proxy-itr": "192.0.2.9"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-lisp-proxy-ingress-ipv6": {
+    "native_sha256": "318d16652d5884020ae49af0fc8b435e4f292958057d68deb3a114bad6fdc28b",
+    "statements": 4,
+    "syntax_sha256": "92b63b856b04c27822e7ffa4cf91ccaac796420b579820996447bb9a14039a36",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-lisp": {
+          "lisp-address-family": [
+            {
+              "afi": "ipv6",
+              "map-resolver": [
+                "2001:db8:53::1"
+              ],
+              "proxy-itr": "192.0.2.9"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-lisp-resolver-cross-family": {
+    "native_sha256": "69d190616861d11d13331a3d48b9971d54ee75e3b9b13d18433196ff958774b7",
+    "statements": 3,
+    "syntax_sha256": "cd8d496285d8f87e5668be3040134e8601ea08cb94075ffb992d9c747c5c9769",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-lisp": {
+          "lisp-address-family": [
+            {
+              "afi": "ipv6",
+              "map-resolver": [
+                "192.0.2.53"
+              ]
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-lisp-tenant-xtr": {
+    "native_sha256": "00a4c8dbfa502f4e289f73ca4c50dc6f139f8cda8fa049043d8f181f66ae95e0",
+    "statements": 16,
+    "syntax_sha256": "c11b3574f013f1063fb8499db62779a4f3b6052905844d64b230ab897f201809",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-lisp": {
+          "default-locator-table": true,
+          "lisp-address-family": [
+            {
+              "afi": "ipv4"
+            }
+          ],
+          "lisp-eid-table": [
+            {
+              "instance-id": 201,
+              "lisp-address-family": [
+                {
+                  "afi": "ipv4",
+                  "etr": true,
+                  "itr": true,
+                  "lisp-database-mapping": [
+                    {
+                      "locator": "192.0.2.8",
+                      "prefix": "203.0.113.0/25",
+                      "priority": 1,
+                      "weight": 100
+                    },
+                    {
+                      "locator": "192.0.2.8",
+                      "prefix": "203.0.113.128/25",
+                      "priority": 1,
+                      "weight": 100
+                    }
+                  ],
+                  "map-request-prefix": [
+                    "198.51.100.0/25",
+                    "198.51.100.128/25"
+                  ],
+                  "map-resolver": [
+                    "192.0.2.53"
+                  ]
+                }
+              ],
+              "source-locator-set": "TRUSTED",
+              "table": "BLUE"
+            }
+          ],
+          "lisp-locator-set": [
+            {
+              "locator": [
+                "192.0.2.41",
+                "192.0.2.42"
+              ],
+              "name": "TRUSTED"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
   "iosxr-local-user-taskgroup": {
     "native_sha256": "cd780a26b7f43e88884ff72d182408d9bff589ff570a09cc098e7cf47198d1d9",
     "statements": 3,

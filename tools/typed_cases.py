@@ -5555,6 +5555,48 @@ def vectors(platform):
     yield from rip_vectors(platform, port, case)
     yield from routing_platform_vectors(platform, case)
     yield from extension_vectors(platform, port, case)
+    if platform == "iosxr":
+        for afi, resolver in (("ipv4", "2001:db8::53"), ("ipv6", "192.0.2.53")):
+            yield case(
+                f"lisp-proxy-{afi}",
+                f"router lisp\n address-family {afi} unicast\n"
+                f"  itr map-resolver {resolver}\n  proxy-itr 192.0.2.11\n  proxy-etr\n !\n!",
+                **{
+                    "xr-lisp": {
+                        "profile": platform,
+                        "lisp-address-family": [
+                            {
+                                "afi": afi,
+                                "map-resolver": [resolver],
+                                "proxy-itr": "192.0.2.11",
+                                "proxy-etr": True,
+                            }
+                        ],
+                    }
+                },
+            )
+        for action in ("add", "override"):
+            yield case(
+                f"lisp-members-{action}",
+                "router lisp\n locator-set EDGE\n  2001:db8:1::7\n !\n"
+                " eid-table vrf GREEN instance-id 101\n"
+                f"  map-server rloc members modify-discovered {action} locator-set EDGE\n !\n"
+                " map-server rloc members distribute\n!",
+                **{
+                    "xr-lisp": {
+                        "profile": platform,
+                        "lisp-locator-set": [{"name": "EDGE", "locator": ["2001:db8:1::7"]}],
+                        "lisp-eid-table": [
+                            {
+                                "table": "GREEN",
+                                "instance-id": 101,
+                                "modify-discovered": {"action": action, "locator-set": "EDGE"},
+                            }
+                        ],
+                        "distribute": True,
+                    }
+                },
+            )
     yield from platform_service_vectors(platform, case)
     yield from access_service_vectors(platform, case)
     yield from global_bgp_vectors(platform, case)
