@@ -343,11 +343,16 @@ if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) 
     accounting_run
     exit 0
 }
-if {$acl6 || ([info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "probe")} {
+if {$acl6 || ([info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) in {probe utd})} {
     source [file join [file dirname [info script]] run-c8000v-full-readback.exp]
     source [file join [file dirname [info script]] run-c8000v-eogre.exp]
     source [file join [file dirname [info script]] run-c8000v-handoff.exp]
     source [file join [file dirname [info script]] run-c8000v-probe.exp]
+    if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "utd"} {
+        source [file join [file dirname [info script]] run-c8000v-utd.exp]
+        utd_run
+        exit 0
+    }
     if {$acl6} {
         source [file join [file dirname [info script]] run-c8000v-acl6.exp]
         acl6_run

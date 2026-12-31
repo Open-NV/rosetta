@@ -1,0 +1,98 @@
+# Fixed offline console plan for autonomous IOS XE. No service package, download,
+# or operational traffic. Never send a child after an unconfirmed mode change.
+proc utd_group {out label plan} {
+    set exec {ROSETTA-C8000V# *$}
+    set before {ROSETTA-C8000V\(config\)# *$}
+    set child {ROSETTA-C8000V\(config[-a-zA-Z0-9_]+\)# *$}
+    checked_command "configure terminal" $before "UTD $label"
+    set parent 1
+    foreach step $plan {
+        lassign $step id kind command
+        if {!$parent} {
+            puts $out "cmd|$label-$id|skipped"
+            continue
+        }
+        set after [expr {$kind eq "enter" ? $child : $before}]
+        # No raw diagnostic, prompt, or command echo is written to the artifact.
+        lassign [handoff_command $command "$label-$id" $before $after] status prompt
+        if {$kind eq "enter"} {
+            if {$status eq "accepted" && [regexp $before $prompt]} {
+                set status unchanged-mode
+            }
+            if {$status eq "accepted"} {
+                set before [string map [list "(" "\\(" ")" "\\)"] $prompt]
+                append before { *$}
+            } else {
+                set parent 0
+            }
+        }
+        puts $out "cmd|$label-$id|$status"
+    }
+    checked_command end $exec "leave UTD $label"
+    flush $out
+}
+
+proc utd_read {out phase} {
+    # Keep the parent and exact indentation. A missing line is not proof of a default.
+    probe_query $out $phase policy {show running-config | section ^utd} \
+        {utd {utd engine standard}} {
+            { threat-inspection} {  threat detection} {  policy security}
+            { all-interfaces} { engine standard} {  fail close}
+            { redirect interface VirtualPortGroup 1} { redirect interface VirtualPortGroup1}
+            { redirect interface virtualPortGroup 1} { redirect interface virtualPortGroup1}
+        }
+    foreach n {1 2} {
+        set parent "interface GigabitEthernet$n"
+        probe_query $out $phase port$n "show running-config $parent" [list $parent] \
+            {{ utd enable} { no utd enable}}
+    }
+    flush $out
+}
+
+proc utd_run {} {
+    global capture
+    set exec {ROSETTA-C8000V# *$}
+    checked_command end $exec "leave UTD setup"
+    checked_command "terminal length 0" $exec "disable pagination"
+    checked_command "terminal width 200" $exec "avoid line wrapping"
+    eogre_settle 30 utd
+    set out [open $capture {WRONLY CREAT EXCL} 0600]
+    utd_read $out before
+    utd_group $out handoff {
+        {vpg enter {interface VirtualPortGroup1}}
+        {address leaf {ip address 192.0.2.1 255.255.255.252}}
+    }
+    utd_group $out policy {
+        {standard enter {utd engine standard}}
+        {inspection enter threat-inspection}
+        {detection leaf {threat detection}}
+        {signature leaf {policy security}}
+    }
+    utd_group $out service {
+        {utd enter utd}
+        {redirect leaf {redirect interface VirtualPortGroup 1}}
+        {standard enter {engine standard}}
+        {failure leaf {fail close}}
+    }
+    utd_group $out selected {
+        {port enter {interface GigabitEthernet2}}
+        {enable leaf {utd enable}}
+    }
+    eogre_settle 5 utd
+    foreach pass {1 2} { utd_read $out "selected-$pass" }
+    utd_group $out remove {
+        {port enter {interface GigabitEthernet2}}
+        {enable leaf {no utd enable}}
+    }
+    utd_group $out global {
+        {utd enter utd}
+        {all leaf all-interfaces}
+        {standard enter {engine standard}}
+        {failure leaf {no fail close}}
+    }
+    eogre_settle 5 utd
+    foreach pass {1 2} { utd_read $out "global-$pass" }
+    puts $out "complete|utd"
+    close $out
+    puts stderr "C8000V stage: UTD comparison complete"
+}

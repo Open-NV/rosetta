@@ -230,6 +230,18 @@ if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = probe ]; then
     exit 0
 fi
 
+if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = utd ]; then
+    target=/captures/c8000v-utd.psv
+    test ! -e "$target"
+    export ROSETTA_C8000V_SETTLE=1
+    timeout --signal=TERM --kill-after=30s 50m expect -f /lab/run-c8000v.exp "$image" "$target"
+    [ -s "$target" ] && [ "$(tail -n 1 "$target")" = 'complete|utd' ] && [ "$(grep -Fxc 'complete|utd' "$target")" = 1 ] || {
+        echo 'C8000V UTD capture did not end with exactly one completion marker.' >&2
+        exit 1
+    }
+    exit 0
+fi
+
 if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = handoff ]; then
     target=/captures/c8000v-handoff.psv
     test ! -e "$target"
