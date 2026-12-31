@@ -7,6 +7,7 @@ from .model import ConfigError
 from .policy import LIST_PLATFORMS, decimal, validate_rule
 
 ROOT = "openconfig-routing-policy:routing-policy"
+POLICY_PLATFORMS = LIST_PLATFORMS | {"vyos"}
 SESSION_PLATFORMS = {"ios", "iosxe", "eos"}
 ATTACHMENTS = {"route-map-in": "import-policy", "route-map-out": "export-policy"}
 _RESULTS = {"permit": "ACCEPT_ROUTE", "deny": "REJECT_ROUTE"}
@@ -90,7 +91,7 @@ def _definition(group, families):
 
 def export_policy(policy, platform):
     if (
-        (platform is not None and platform not in LIST_PLATFORMS)
+        (platform is not None and platform not in POLICY_PLATFORMS)
         or policy.keys() - {"prefix-list", "route-map"}
         or not policy.get("prefix-list")
     ):
@@ -124,7 +125,7 @@ def export_policy(policy, platform):
 
 
 def import_policy(policy, platform):
-    if platform is not None and platform not in LIST_PLATFORMS:
+    if platform is not None and platform not in POLICY_PLATFORMS:
         raise ConfigError("Target cannot preserve these prefix-list policies")
     result = {"prefix-list": []}
     families = {}

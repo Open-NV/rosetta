@@ -16,6 +16,39 @@ _NAMES = {value: name for name, value in _FAMILIES.items()}
 _TIMERS = {"keepalive": "keepalive-interval", "hold-time": "hold-time"}
 
 
+_VYOS_DIRECTIONS = {"import": "route-map-in", "export": "route-map-out"}
+
+
+def attach_vyos_maps(device, platform):
+    """Join VyOS per-family leaves to their explicit neighbor in the export copy."""
+    if "vyos-bgp-policy" not in device:
+        return
+    if platform not in (None, "vyos"):
+        raise ConfigError("VyOS policy bindings require a matching source profile")
+    bgp = device.get("routing", {}).get("bgp", {})
+    peers = {peer["address"]: peer for peer in bgp.get("neighbor", [])}
+    for group in device.pop("vyos-bgp-policy")["neighbor"]:
+        peer = peers.get(group["address"])
+        if not peer or group.keys() != {"address", "vyos-af-policy"} or not group["vyos-af-policy"]:
+            raise ConfigError("Expected only VyOS route maps on a configured BGP neighbor")
+        families = peer.setdefault("neighbor-afi-safi", [])
+        by_name = {af["name"]: af for af in families}
+        for item in group["vyos-af-policy"]:
+            if item["kind"] != "route-map":
+                raise ConfigError("Direct VyOS prefix filters cannot be replaced with route maps")
+            name = item["family"]
+            # A set command below address-family creates that node. A readback
+            # omits the redundant parent command when the family has children.
+            if name not in by_name:
+                by_name[name] = {"name": name, "profile": "vyos", "config": {"activate": True}}
+                families.append(by_name[name])
+            family = by_name[name]
+            key = _VYOS_DIRECTIONS[item["direction"]]
+            if family["profile"] != "vyos" or key in family["config"]:
+                raise ConfigError("Conflicting VyOS address-family policy")
+            family["config"][key] = item["name"]
+
+
 def _export_neighbor(peer, platform, policies):
     cfg = peer["config"]
     if (
@@ -121,7 +154,7 @@ def _import_neighbor(row):
     return {"address": row["neighbor-address"], "config": cfg}
 
 
-def import_bgp(bgp, platform):
+def import_bgp(bgp, platform, device):
     """Build the target's native activation layout only for explicitly enabled families."""
     config = bgp["global"]["config"]
     cfg = {"local-as": config["as"]}
@@ -136,15 +169,28 @@ def import_bgp(bgp, platform):
                 raise ConfigError("Target cannot preserve session-level route maps")
             peer["config"]["peer-controls"] = {"profile": platform, **policy.read_policy(row)}
         result["neighbor"].append(peer)
+        vyos_maps = []
         for af in row.get("afi-safis", {}).get("afi-safi", []):
             name = _NAMES.get(af["afi-safi-name"])
             if not name or af["config"].get("enabled") is not True:
                 raise ConfigError("Only explicitly enabled BGP unicast families are supported")
             activation = {"activate": True}
             if "apply-policy" in af:
-                if platform not in PEER_ACTIVATION | {"nxos"}:
+                if platform not in policy.POLICY_PLATFORMS:
                     raise ConfigError("Target cannot preserve address-family route maps")
-                activation.update(policy.read_policy(af))
+                maps = policy.read_policy(af)
+                if platform == "vyos":
+                    for direction, key in _VYOS_DIRECTIONS.items():
+                        vyos_maps.append(
+                            {
+                                "family": name,
+                                "kind": "route-map",
+                                "direction": direction,
+                                "name": maps[key],
+                            }
+                        )
+                    continue
+                activation.update(maps)
             if platform in _NESTED:
                 peer.setdefault("neighbor-afi-safi", []).append(
                     {"name": name, "profile": platform, "config": activation}
@@ -154,9 +200,12 @@ def import_bgp(bgp, platform):
                 family["peer"].append({"address": peer["address"], "config": activation})
             else:
                 raise ConfigError("Specify a target supporting explicit BGP activation")
+        if vyos_maps:
+            extension = device.setdefault("vyos-bgp-policy", {"profile": "vyos", "neighbor": []})
+            extension["neighbor"].append({"address": peer["address"], "vyos-af-policy": vyos_maps})
     if families:
         result["afi-safi"] = list(families.values())
-    return result
+    device.setdefault("routing", {})["bgp"] = result
 
 
 def normalize_neighbors(bgp):

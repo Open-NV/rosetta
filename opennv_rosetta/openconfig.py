@@ -227,6 +227,7 @@ def _export(
                 if cfg.pop("routed", None) is not True:
                     raise ConfigError("Include no switchport for this DHCP client")
     switched.prepare_source(device, platform)
+    openconfig_bgp.attach_vyos_maps(device, platform)
     groups = lag.take_native(device, platform) if imported_groups is None else imported_groups
     if not device or device.keys() - {
         "system",
@@ -354,9 +355,7 @@ def _import_vrfs(instances, bindings, device, egresses, platform):
             if protocol["config"] == openconfig_static.PROTOCOL:
                 openconfig_static.import_routes(protocol, vrf["name"], device, egresses)
             elif protocol["config"] == openconfig_bgp.PROTOCOL and vrf["name"] == "default":
-                device.setdefault("routing", {})["bgp"] = openconfig_bgp.import_bgp(
-                    protocol["bgp"], platform
-                )
+                openconfig_bgp.import_bgp(protocol["bgp"], platform, device)
             else:
                 raise ConfigError("Expected STATIC or default-instance BGP")
         if vrf["name"] == "default":

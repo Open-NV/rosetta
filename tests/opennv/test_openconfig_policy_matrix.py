@@ -32,7 +32,7 @@ router bgp 64512
  exit-address-family
 !
 """
-DESTINATIONS = ("ios", "iosxe", "iosxe_sdwan", "nxos", "eos")
+DESTINATIONS = ("ios", "iosxe", "iosxe_sdwan", "nxos", "eos", "vyos")
 
 
 def _protocol(data):

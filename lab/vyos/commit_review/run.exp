@@ -19,6 +19,9 @@ if {$plan eq "commit_review" && [llength $lines]==10} {
 } elseif {$plan eq "bgp_review" && [llength $lines]==9} {
     set groups {ipv4 0 6 ipv6 7 8}
     set peer 192.0.2.102
+} elseif {$plan eq "filter_review" && [llength $lines] == 38} {
+    set groups {ipv4 0 19 ipv6 20 37}
+    set peer 192.0.2.102
 } else { exit 2 }
 spawn qemu-system-x86_64 -machine pc,accel=tcg -cpu qemu64 -smp 1 -m 2048 \
     -drive file=/inputs/live.iso,media=cdrom,readonly=on -boot order=d \
@@ -65,6 +68,14 @@ proc snapshot {tag} {
             if {[string match "set protocols bgp *" $line]} {
                 lappend rows $line
             } elseif {[string match "*set protocols bgp*" $line]} {
+                incr suspect
+            }
+            continue
+        }
+        if {$plan eq "filter_review"} {
+            if {[regexp {^set (policy prefix-list6?|policy route-map|protocols bgp)( |$)} $line]} {
+                lappend rows $line
+            } elseif {[regexp {set (policy prefix-list|policy route-map|protocols bgp)} $line]} {
                 incr suspect
             }
             continue
