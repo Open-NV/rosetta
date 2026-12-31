@@ -5,6 +5,7 @@ import os
 import select
 import socket
 import struct
+import subprocess
 import sys
 import time
 from contextlib import ExitStack
@@ -199,14 +200,33 @@ def passed(result, stage, active):
     return ok
 
 
+def check_links(names, active):
+    """Linux may supply dormant tunnel devices when creating a network namespace."""
+    required = {"lo", *PORTS}
+    dormant = {
+        "tunl0",
+        "gre0",
+        "gretap0",
+        "erspan0",
+        "ip_vti0",
+        "ip6_vti0",
+        "sit0",
+        "ip6tnl0",
+        "ip6gre0",
+    }
+    if active != required or not required <= names or (names - required) - dormant:
+        raise ValueError("unexpected link in the isolated peer namespace")
+
+
 def open_links(stack):
     if not Path("/.dockerenv").is_file() or os.environ.get("ROSETTA_EOS_STATIC_TRAFFIC") != "1":
         raise ValueError("expected isolated static routing lab")
     links, macs = {}, {}
     # The host-side driver verifies both veth indices before separating the
     # peer ends. Query the live network namespace, independent of the sysfs mount.
-    if {name for _, name in socket.if_nameindex()} != {"lo", *PORTS}:
-        raise ValueError("unexpected link in the isolated peer namespace")
+    links_up = subprocess.check_output(["ip", "-o", "link", "show", "up"], text=True, timeout=3)
+    active = {line.split(":", 2)[1].strip().partition("@")[0] for line in links_up.splitlines()}
+    check_links({name for _, name in socket.if_nameindex()}, active)
     for i, name in enumerate(PORTS, 1):
         link = stack.enter_context(socket.socket(socket.AF_PACKET, socket.SOCK_RAW, 0))
         link.setsockopt(263, 23, 1)  # PACKET_IGNORE_OUTGOING
