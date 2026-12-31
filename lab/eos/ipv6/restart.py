@@ -148,16 +148,22 @@ def observe(cid, path, rendered, withdrawn):
 def await_restore(cid, directory, rendered):
     # The version command can become available before EOS finishes loading startup-config.
     history = []
+    deadline = time.monotonic() + 150
     for attempt in range(25):
         verify(cid)
         sample = {}
         for view in ("startup", "running"):
-            reply = subprocess.run(
-                ["docker", "exec", cid, "Cli", "-p", "15", "-c", "show " + view + "-config"],
-                timeout=12,
-                capture_output=True,
-                text=True,
-            )
+            try:
+                reply = subprocess.run(
+                    ["docker", "exec", cid, "Cli", "-p", "15", "-c", "show " + view + "-config"],
+                    timeout=25,
+                    capture_output=True,
+                    text=True,
+                )
+            except subprocess.TimeoutExpired:
+                # Discard partial output. Both views must match in a single attempt.
+                sample[view + "_responded"] = False
+                break
             sample[view + "_hostname"] = "hostname " + session.HOSTNAME in reply.stdout.splitlines()
             try:
                 extract(reply.stdout, rendered, False)
@@ -168,6 +174,8 @@ def await_restore(cid, directory, rendered):
         (directory / "readiness.json").write_text(json.dumps(history, indent=2) + "\n")
         if all(sample.values()):
             return
+        if time.monotonic() >= deadline:
+            break
         if attempt < 24:
             time.sleep(4)
     raise CampaignError("Did not observe saved IPv6 settings and hostname after restart")
@@ -316,6 +324,16 @@ def run(cid, root):
         if stage == "before":
             configure(cid, rendered)
         else:
+            # Drop only the two endpoints we created on the first boot. Their
+            # namespace names can survive a restart even when the links do not.
+            verify(cid)
+            for namespace in (TESTER, prepare.NAMESPACE):
+                subprocess.run(
+                    ["docker", "exec", cid, "ip", "netns", "delete", namespace],
+                    check=True,
+                    capture_output=True,
+                    timeout=10,
+                )
             restart(cid)
         results["boot"].append(started(cid).decode("ascii"))
         save()
