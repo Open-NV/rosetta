@@ -13,6 +13,7 @@ if not __package__:
     sys.path.insert(0, str(ROOT))
 
 from lab.eos.campaign.run import CampaignCli, CampaignError, verify_owned_container  # noqa: E402
+from lab.eos.vrf_health import check_stack, stack_snapshot  # noqa: E402
 
 VRF = "VrfRED"
 DEST = {"ip": "203.0.113.0/24", "ipv6": "2001:db8:99::/64"}
@@ -241,6 +242,29 @@ def resolve_peers(cid):
     return result
 
 
+def membership(cid):
+    """Keep only membership of the three fixed ports in the two test tables."""
+    reply = subprocess.run(
+        ["docker", "exec", cid, "Cli", "-p", "15", "-c", "show vrf | json"],
+        capture_output=True,
+        check=True,
+        timeout=12,
+    )
+    tables = json.loads(reply.stdout)["vrfs"]
+    result = {}
+    for name in ("default", VRF):
+        table = tables[name]
+        if table["vrfState"] != "up":
+            raise CampaignError("inactive VRF")
+        result[name] = {}
+        for key in ("interfacesV4", "interfacesV6"):
+            ports = table[key]
+            if not isinstance(ports, list) or set(ports) - LINKS.keys():
+                raise CampaignError("unexpected member in isolated routing table")
+            result[name][key] = sorted(ports)
+    return result
+
+
 def run(cid, output):
     if not re.fullmatch("[a-f0-9]{64}", cid) or output.exists():
         raise ValueError("expected immutable guest ID and fresh report")
@@ -276,8 +300,18 @@ def run(cid, output):
             row["repeat"] = observe(cid, cli)
             if name in ("both", "red-only", "default-only"):
                 row["red_status"] = vrf_status(cid)
+                row["members"] = membership(cid)
             row["matched"] = row["repeat"] == expected(active) and row["readback"] == row["repeat"]
             previous = active
+        report["health"] = stack_snapshot(cid, VRF)
+        check_stack(report["health"])
+        for row in report["stages"]:
+            if "members" in row:
+                for key in ("interfacesV4", "interfacesV6"):
+                    if row["members"]["default"][key] != ["Ethernet1", "Ethernet2"] or row[
+                        "members"
+                    ][VRF][key] != ["Ethernet3"]:
+                        raise CampaignError("unexpected interface membership")
         if not all(row["matched"] for row in report["stages"]):
             raise CampaignError("static paths did not converge")
         report["complete"] = True

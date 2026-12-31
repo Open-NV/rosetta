@@ -18,6 +18,7 @@ if not __package__:
 
 from lab.eos.campaign.run import CampaignCli, CampaignError, StepError, verify_owned_container  # noqa: E402
 from lab.eos.rip.tagged.worker import COUNT, STAGES  # noqa: E402
+from lab.eos.vrf_health import check_stack, stack_snapshot  # noqa: E402
 
 CONFIG_SHA = "aa5d2f7a9ac2541616eb424632fd70c588a031bfb187dac2596795d25e5199e3"
 SUB = "Ethernet2.17"
@@ -336,11 +337,14 @@ def run(cid, path, mode):
         cli.command("end", "exec")
         report["final"] = readback(cli.command("show running-config", "exec"), global_only)
         require_settings(report["final"], **settings, scoped=report["scoped"] == "accepted")
-        report["complete"] = True
+        if not global_only:
+            report["health"] = stack_snapshot(cid, vrf)
+            check_stack(report["health"])
         if not all(row["matched"] for row in report["stages"]) or not any(
             row["traffic"]["exports"] for row in report["stages"]
         ):
             raise CampaignError("tagged RIPv2 routing or forwarding mismatch")
+        report["complete"] = True
     except StepError as exc:
         report["cli_failure"] = exc.category
         raise

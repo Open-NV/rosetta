@@ -867,13 +867,28 @@ start_container() {
   local init_script='mount -t cgroup2 -o nsdelegate none /sys/fs/cgroup || exit 1; exec /sbin/init "$@"'
   if [[ "$mode" == 'telemetry' || "$mode" == 'apis' || "$mode" == 'bindings' || "$mode" == 'banners' || "$mode" == 'declarations' || "$mode" == 'repositories' || "$mode" == 'hierarchy' || "$mode" == 'repo-update' || "$mode" == 'vlan-restart' || "$mode" == 'vlan-path' || "$mode" == 'ethernet-security' || "$mode" == 'source-guard' || "$mode" == 'views' || "$mode" == 'secondary' || "$mode" == 'smart-relay' || "$mode" == 'client-lease' || "$mode" == 'static-paths' || "$mode" == 'management' || "$mode" == 'transactions' || "$mode" == 'fdb' || "$mode" == 'fdb-context' || "$mode" == 'bfd-static' || "$mode" == 'bfd-auto' || "$mode" == 'bfd-distance' || "$mode" == 'bfd-help' || "$mode" == 'routing' || "$mode" == 'peer' || "$mode" == 'campaign' || "$mode" == 'campaign-routing' || "$mode" == 'campaign-multicast' || "$mode" == 'campaign-services' || "$mode" == 'campaign-compat' || "$mode" == 'campaign-wan' || "$mode" == 'campaign-stp' || "$mode" == 'campaign-mlag' || "$mode" == 'campaign-copp' || "$mode" == 'campaign-gtsm' || "$mode" == 'campaign-gateway' || "$mode" == 'campaign-gateway-2' || "$mode" == 'campaign-gateway-3' || "$mode" == 'campaign-interconnect' || "$mode" == 'campaign-interconnect-routing' || "$mode" == 'campaign-interconnect-distinct' || "$mode" == 'campaign-ethernet-policy' || "$mode" == 'campaign-standard-acl' || "$mode" == 'campaign-icmp6' || "$mode" == 'campaign-icmp6-names' || "$mode" == 'campaign-icmp6-neighbors' || "$mode" == 'campaign-route-metric' || "$mode" == 'campaign-route-metric-2' || "$mode" == 'campaign-prefix-limits' || "$mode" == 'campaign-prefix-limits-2' || "$mode" == 'campaign-pref64' || "$mode" == 'campaign-pref64-multi' || "$mode" == 'campaign-communities' || "$mode" == 'campaign-largecomm' || "$mode" == 'campaign-largecomm-decimal' || "$mode" == 'campaign-access-edge' || "$mode" == 'campaign-ethernet-limits' || "$mode" == 'mtu-path' || "$mode" == 'campaign-ethernet-policy-4' || "$mode" == 'campaign-ethernet-policy-3' || "$mode" == 'campaign-ethernet-policy-2' || "$mode" == 'campaign-isis-mt' || "$mode" == 'campaign-mac-aging' || "$mode" == 'campaign-counters' || "$mode" == 'campaign-link' || "$mode" == 'campaign-link-retry' || "$mode" == 'campaign-link-storm' || "$mode" == 'campaign-pbr' || "$mode" == 'campaign-pbr-numbered' || "$mode" == 'campaign-access' || "$mode" == 'campaign-fabric' || "$mode" == 'campaign-management-retry' || "$mode" == 'campaign-management' || "$mode" == 'campaign-pvlan' || "$mode" == 'campaign-servers' || "$mode" == 'qinq' || "$mode" == 'campaign-rip-filters' || "$mode" == 'campaign-aaa' || "$mode" == 'campaign-ospfv3' || "$mode" == 'campaign-flowspec' || "$mode" == 'campaign-queues' || "$mode" == 'campaign-segment' || "$mode" == 'campaign-carrier' || "$mode" == 'campaign-dhcpv6' || "$mode" == 'campaign-fabric-canonical' || "$mode" == 'campaign-mirror-security' || "$mode" == 'campaign-mirror-routing' || "$mode" == 'campaign-span-compact' || "$mode" == 'campaign-https-disabled' || "$mode" == 'campaign-routed-vrf' || "$mode" == 'campaign-dhcp-client' || "$mode" == 'campaign-wired-auth' || "$mode" == 'vrrp' || "$mode" == 'isis-peer' || "$mode" == 'isis-passive' || "$mode" == 'isis-passive-interface-reset' || "$mode" == 'lacp-peer' || "$mode" == 'lacp-minimum' || "$mode" == 'rip-peer' || "$mode" == 'rip-tagged' || "$mode" == 'rip-tagged-global' || "$mode" == 'rip-tagged-staged' || "$mode" == 'rip-tagged-transition' || "$mode" == 'rip-static' || "$mode" == 'rip-export' || "$mode" == 'rip-partner-a' || "$mode" == 'rip-partner-b' || "$mode" == 'rip-partner-c' || "$mode" == 'rip-partner-d' || "$mode" == 'rip-window-b' || "$mode" == 'rip-window-c' || "$mode" == 'campaign-switch' || "$mode" == 'campaign-targets' || "$mode" == 'policy-continue' || "$mode" == 'limit-hard' || "$mode" == 'limit-count' || "$mode" == 'limit-percent' || "$mode" == 'limit-combined' || "$mode" == 'limit-warning' || "$mode" == 'limit-unlimited' || "$mode" == 'policy-med' || "$mode" == 'policy-standard' || "$mode" == 'policy-extended' || "$mode" == 'policy-large' || "$mode" == 'policy-large-additive' || "$mode" == 'policy-large-disabled' || "$mode" == 'policy' || "$mode" == 'ipv6-policy' ]]; then
     device_args+=(--device=/dev/net/tun:/dev/net/tun:rw)
-    # Only the private guest network namespace needs IP stack sysctls.
-    # Keep the enclosing /proc/sys mount read-only and fail on setup errors.
-    init_script='for family in ipv4 ipv6; do
-  dir=/proc/sys/net/$family
-  mount --bind "$dir" "$dir" || exit 1
-  mount -o remount,bind,rw,nosuid,nodev,noexec "$dir" || exit 1
-done
+    # Keep /proc/sys read-only. Only VRF trials need network settings in
+    # namespaces created after startup. Other modes keep the narrower mounts.
+    init_script='if [ "${ROSETTA_EOS_VRF_STACKS:-0}" = 1 ]; then
+  # An ipv4 or ipv6 bind mount resolves only in the starting network namespace.
+  # Bind the private network subtree before EOS creates any additional VRFs.
+  [ -f /.dockerenv ] && [ "$(ip -o link show up | cut -d: -f2 | tr -d " ")" = lo ] || exit 1
+  [ ! -w /proc/sys/kernel/hostname ] && [ ! -w /proc/sys/vm/swappiness ] || exit 1
+  mount --bind /proc/sys/net /proc/sys/net || exit 1
+  mount -o remount,bind,rw,nosuid,nodev,noexec /proc/sys/net || exit 1
+  check_stack="test -w /proc/sys/net/ipv4/ip_forward &&
+  test -w /proc/sys/net/ipv6/conf/all/forwarding &&
+  test ! -w /proc/sys/kernel/hostname &&
+  test ! -w /proc/sys/vm/swappiness"
+  sh -ec "$check_stack" || exit 1
+  unshare --net sh -ec "$check_stack" || exit 1
+else
+  for family in ipv4 ipv6; do
+    dir=/proc/sys/net/$family
+    mount --bind "$dir" "$dir" || exit 1
+    mount -o remount,bind,rw,nosuid,nodev,noexec "$dir" || exit 1
+  done
+fi
 ip link add eth0 type veth peer name labmgmt0 || exit 1
 ip link set eth0 up || exit 1
 ip addr add 172.31.255.1/30 dev labmgmt0 || exit 1
@@ -928,6 +943,11 @@ mount -t cgroup2 -o nsdelegate none /sys/fs/cgroup || exit 1
 exec /sbin/init "$@"'
   fi
   local campaign_env=()
+  case "$mode" in
+    static-paths|rip-tagged|rip-tagged-staged|rip-tagged-transition)
+      campaign_env+=(--env ROSETTA_EOS_VRF_STACKS=1)
+      ;;
+  esac
   if [[ "$mode" == 'vrrp' || "$mode" == 'campaign' || "$mode" == 'campaign-mirror-security' || "$mode" == 'campaign-mirror-routing' || "$mode" == 'campaign-span-compact' || "$mode" == 'campaign-https-disabled' ]]; then
     campaign_env+=(--env ROSETTA_EOS_CAMPAIGN=1)
   elif [[ "$mode" == 'campaign-ethernet-policy' || "$mode" == 'campaign-standard-acl' || "$mode" == 'campaign-icmp6' || "$mode" == 'campaign-icmp6-names' || "$mode" == 'campaign-icmp6-neighbors' || "$mode" == 'campaign-route-metric' || "$mode" == 'campaign-route-metric-2' || "$mode" == 'campaign-prefix-limits' || "$mode" == 'campaign-prefix-limits-2' || "$mode" == 'campaign-pref64' || "$mode" == 'campaign-pref64-multi' || "$mode" == 'campaign-communities' || "$mode" == 'campaign-largecomm' || "$mode" == 'campaign-largecomm-decimal' || "$mode" == 'campaign-access-edge' || "$mode" == 'campaign-ethernet-policy-4' || "$mode" == 'campaign-ethernet-policy-3' || "$mode" == 'campaign-ethernet-policy-2' || "$mode" == 'campaign-isis-mt' || "$mode" == 'campaign-pbr' || "$mode" == 'campaign-pbr-numbered' || "$mode" == 'campaign-access' || "$mode" == 'campaign-fabric' || "$mode" == 'campaign-management-retry' || "$mode" == 'campaign-management' || "$mode" == 'campaign-pvlan' || "$mode" == 'campaign-servers' || "$mode" == 'qinq' || "$mode" == 'campaign-rip-filters' || "$mode" == 'campaign-aaa' || "$mode" == 'campaign-ospfv3' || "$mode" == 'campaign-flowspec' || "$mode" == 'campaign-queues' || "$mode" == 'campaign-segment' || "$mode" == 'campaign-carrier' || "$mode" == 'campaign-dhcpv6' || "$mode" == 'campaign-fabric-canonical' ]]; then

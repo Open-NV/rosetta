@@ -14,6 +14,7 @@ if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[4]))
 
 from lab.eos.rip.tagged import run  # noqa: E402
+from lab.eos.vrf_health import agent_observation, check_stack, stack_snapshot  # noqa: E402
 from opennv_rosetta.eos_vrf import check_eos_vrf  # noqa: E402
 
 PORTS = {run.SUB: "192.0.2.2/24", "Ethernet3": "203.0.113.1/24"}
@@ -68,24 +69,6 @@ def route_state(routes):
             raise run.CampaignError("unexpected origin or egress")
         result.append(prefix)
     return result
-
-
-def agent_observation(read, log):
-    """Record a few process health counters. Never save an agent log or dump."""
-    names = [
-        name
-        for name in read("ls", "/var/log/agents").splitlines()
-        if re.fullmatch(r"Ira-[0-9]+", name)
-    ]
-    return {
-        "ira_terminations": log.count("PROCESS_TERMINATED: 'Ira'"),
-        "ira_delayed_restart": "PROCESS_DELAYRESTART: 'Ira'" in log,
-        "ira_namespace_setup_assertion": sum(
-            "setupProcSysNet(Arnet::NamespaceName): Assertion"
-            in read("head", "-300", "/var/log/agents/" + name)
-            for name in names[:8]
-        ),
-    }
 
 
 def guest_state(cid):
@@ -278,6 +261,8 @@ def experiment(cid, path):
         observe(cid, cli, report, "move", source)
         configure(cli, report, moves(False))
         observe(cid, cli, report, "restore", source)
+        report["health"] = stack_snapshot(cid, "PARTNER")
+        check_stack(report["health"])
         report["complete"] = True
         if not all(p["matched"] for p in report["phases"]):
             raise run.CampaignError("port transition did not preserve forwarding")
