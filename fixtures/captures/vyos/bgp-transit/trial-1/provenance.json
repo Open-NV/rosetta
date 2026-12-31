@@ -40,6 +40,6 @@
   },
   "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
   "guest_sha256": "4277918d21d44f0545dab029265d7fcf5c9c1cd3cc7068b9a857d8130c51c642",
-  "outcome": "Incomplete. Initial 50-command readback succeeded. The peer failed in its update loop before route and traffic observations. Cause unknown.",
+  "outcome": "Incomplete. Initial 50-command readback succeeded. The peer failed in its update loop before route and traffic observations. Offline replay of the original peer loop reproduced a routing table lookup error in the test peer.",
   "scope": "One disposable router, two private Ethernet links, one peer with two eBGP sessions and one sender. No physical ports, external peers or reboot."
 }

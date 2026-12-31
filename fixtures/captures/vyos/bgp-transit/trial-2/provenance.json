@@ -1,0 +1,47 @@
+{
+  "release": "VyOS 2026.12.24-0014 rolling",
+  "runner_revision": "b18c89a9a161499ef26559c59888d3cf91040fe1",
+  "runner_sha256": {
+    "lab/vyos/bgp_transit/run.sh": "16d58ebe19a814f5322cd363c8ec1f2dbe3f930bf61802466d5c198d5bce5bbf",
+    "lab/vyos/bgp_transit/boot.sh": "b7da49759946f04f48f8ab31e9021f977244e75a42ed4743a46805a3848654ac",
+    "lab/vyos/bgp_transit/probe.py": "8cdca153544ef3cf227867b8457bc7c683cbc7a09a21d008f2c9d1dca521514e",
+    "lab/vyos/bgp_transit/peer.py": "82390984e6afbf1b5d52fc43302a7fc83ca273755344bb2c5fe5a71bd9bf8787",
+    "lab/vyos/bgp_transit/traffic.py": "a234d79e8013989b09003da5e80306720f2847f370c46bf23eab39f738860493",
+    "lab/vyos/bgp_transit/support.set": "84b5a6e21b47b04d25ef926091cd4bdaa4b1eb7fa7bc945152c47c134c77cccd",
+    "lab/vyos/bgp_transit/bundle.py": "73067fce3f13af63cc67ad74136bafe44694b765845ce80d60056b7ea34d4b01",
+    "lab/vyos/filter_review/candidate.set": "820663ac22ed3a8555ac99ab3567d58a0a792c11eb0e84dbe2e345a17f836303",
+    "lab/vyos/filter_review/preflight.py": "a14113f6530c380f293bbc23914e9e15565c79de93535f3e8d53fd6323f12b53",
+    "lab/vyos/commit_review/sanitize.py": "99124705669be597ca06a51be01c3c6877467fcc12a684eaeb7e82ba6ac2a078",
+    "lab/vyos/macsec/run.exp": "c47194b211ba6bb5d209a7335c0fbc3e70b5922cd7ef7ca6acfcf554a49b845d",
+    "lab/vyos/forwarding/probe.py": "cd2e537abe58ef8adad406b5abdab78edf601f7f67a9cef4a80764e4f5df380a",
+    "lab/vyos/Dockerfile": "79ae31e6f32916735b12bc9eb7b90ba1300f4fb9d1f589fab11d69edee76f32d",
+    "lab/eos/peer/peer_worker.py": "d24d261d970cd6b81bb7ad309e5aa25130b238271c449c4eb3dfac870ae50cc9",
+    "lab/eos/ipv6/peer_worker.py": "69a9e5b55360475a7cfd1ab4995b2dd14639e7ec2ac679faf23e70892b7babb1"
+  },
+  "conversion_sha256": {
+    "opennv_rosetta/openconfig.py": "f12605d1b8b3c6bff9ecf8f9ba5a5c2d7e361d0b1f881d6f90873477156ecaf6",
+    "opennv_rosetta/openconfig_bgp.py": "f48e89f4805f6d843910082ca2d39d2b1f1b69f909868db351c801ffaabf59be",
+    "opennv_rosetta/openconfig_policy.py": "16494c7fd3fa240fef3b75c4f035342c1ce6d915217e4c4f94d4c5e3cd4fb134",
+    "examples/iosxe-bgp-filters.cfg": "cbd94eb02d8ea427c4296f0f07d047b0948f3e5ae947379605f6e8790cc67d76",
+    "examples/iosxe-bgp-ipv6-filters.cfg": "d56ed4c523b4c7bf7ad6591899cfcd6a3f12920efde9915f1bd389ffa4715805"
+  },
+  "started_utc": "2026-12-31T23:47:55Z",
+  "finished_utc": "2026-12-31T23:53:36Z",
+  "resources": {
+    "network": "none",
+    "cpus": 1,
+    "memory_bytes": 3221225472,
+    "image_id": "sha256:5844fa41e1bff50b9983d3d56b70a46a0e1df4dbbcebb575a7e5016d602eba4f",
+    "read_only_rootfs": true
+  },
+  "artifacts": {
+    "initial.set": "fa43463ff45809850857f8c4a646457928165bf64da5e7fd01208983e10945f8",
+    "observations.json": "8fe0d86fccbc38ce8cb37ad741910a7e5fe87b0516bdb9d29420a163486c116f",
+    "progress.txt": "b09e5b263206683983f9b30d4577904a0dbb07bb05cea384fa247ef93333e4a0",
+    "removed.set": "f57a138e85f34da760926abb0cac52dfdec2aa352ca515ebfa2b3e9501e92961",
+    "replaced.set": "fa43463ff45809850857f8c4a646457928165bf64da5e7fd01208983e10945f8"
+  },
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "guest_sha256": "1e1c0d48d9dd7fba8054afa8b3af7997564c86844160d865eca071a9fb6ddea7",
+  "scope": "One disposable router, two private Ethernet links, one peer with two eBGP sessions and one sender. No physical ports, external peers or reboot."
+}

@@ -134,6 +134,8 @@ The [cEOS routing trials](../fixtures/captures/eos/routing-features/) confirmed 
 
 [VyOS](vyos/) booted from a verified live ISO. The candidate changed the hostname, Ethernet description, IPv4 and IPv6 addresses, IPv6 loopback, two static routes and NTP server. All eight survived commit in the same running session. The [candidate](../fixtures/captures/vyos/candidate.set) and [readback](../fixtures/captures/vyos/running-readback.set) retain their separate quoting. Readback includes only the allowlisted commands, arranged in candidate order. The [expected model](../fixtures/captures/vyos/expected.json) is an independent offline assertion. The [two-commit campaign](vyos/README-extra.md) added a routing and management trial and exposed an ICMPv6 selector rejection. No external peer, packet forwarding, time synchronization, restart or persistent installation was tested.
 
+The [VyOS BGP forwarding test](vyos/bgp_transit/README.md) checked paired import and export policies translated from IOS XE. Withdrawing and restoring IPv4 and IPv6 routes stopped and restored traffic to the permitted destinations. The blocked destinations received no packets.
+
 The [VyOS BGP controls run](vyos/README-bgp.md) matched all 15 allowlisted statements after commit. The candidate includes dual-stack limits for two eBGP neighbors and two iBGP reflector clients. No live BGP neighbor was present in this trial.
 
 The [VyOS IGP run](../fixtures/captures/vyos/igp/) matched all 21 settings after the first candidate failed commit. Supplying the IPv6 peer's local address fixed the BFD validation error. IS-IS was passive on both interfaces. No live adjacency was measured.

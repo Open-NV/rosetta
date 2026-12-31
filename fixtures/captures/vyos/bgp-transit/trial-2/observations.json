@@ -1,0 +1,245 @@
+{
+  "guest_sha256": "1e1c0d48d9dd7fba8054afa8b3af7997564c86844160d865eca071a9fb6ddea7",
+  "readback_commands": {
+    "initial": 50,
+    "removed": 48,
+    "replaced": 50
+  },
+  "udp_sent_per_target_per_stage": 8,
+  "stages": {
+    "before": {
+      "ipv4": {
+        "bgp_routes": [
+          "198.51.100.0/25",
+          "198.51.100.128/25"
+        ],
+        "forwarding_table": {
+          "203.0.113.0/25": "absent",
+          "203.0.113.128/25": "absent",
+          "198.51.100.0/25": "blackhole",
+          "198.51.100.128/25": "blackhole"
+        },
+        "received_by_peer": [
+          "198.51.100.0/25"
+        ],
+        "udp_received": {
+          "control": 8,
+          "allowed": 0,
+          "denied": 0
+        }
+      },
+      "ipv6": {
+        "bgp_routes": [
+          "2001:db8:210::/64",
+          "2001:db8:211::/64"
+        ],
+        "forwarding_table": {
+          "2001:db8:110::/64": "absent",
+          "2001:db8:111::/64": "absent",
+          "2001:db8:210::/64": "blackhole",
+          "2001:db8:211::/64": "blackhole"
+        },
+        "received_by_peer": [
+          "2001:db8:210::/64"
+        ],
+        "udp_received": {
+          "control": 8,
+          "allowed": 0,
+          "denied": 0
+        }
+      }
+    },
+    "advertised": {
+      "ipv4": {
+        "bgp_routes": [
+          "203.0.113.0/25",
+          "198.51.100.0/25",
+          "198.51.100.128/25"
+        ],
+        "forwarding_table": {
+          "203.0.113.0/25": "peer",
+          "203.0.113.128/25": "absent",
+          "198.51.100.0/25": "blackhole",
+          "198.51.100.128/25": "blackhole"
+        },
+        "received_by_peer": [
+          "198.51.100.0/25"
+        ],
+        "udp_received": {
+          "control": 8,
+          "allowed": 8,
+          "denied": 0
+        }
+      },
+      "ipv6": {
+        "bgp_routes": [
+          "2001:db8:110::/64",
+          "2001:db8:210::/64",
+          "2001:db8:211::/64"
+        ],
+        "forwarding_table": {
+          "2001:db8:110::/64": "peer",
+          "2001:db8:111::/64": "absent",
+          "2001:db8:210::/64": "blackhole",
+          "2001:db8:211::/64": "blackhole"
+        },
+        "received_by_peer": [
+          "2001:db8:210::/64"
+        ],
+        "udp_received": {
+          "control": 8,
+          "allowed": 8,
+          "denied": 0
+        }
+      }
+    },
+    "withdrawn": {
+      "ipv4": {
+        "bgp_routes": [
+          "198.51.100.0/25",
+          "198.51.100.128/25"
+        ],
+        "forwarding_table": {
+          "203.0.113.0/25": "absent",
+          "203.0.113.128/25": "absent",
+          "198.51.100.0/25": "blackhole",
+          "198.51.100.128/25": "blackhole"
+        },
+        "received_by_peer": [
+          "198.51.100.0/25"
+        ],
+        "udp_received": {
+          "control": 8,
+          "allowed": 0,
+          "denied": 0
+        }
+      },
+      "ipv6": {
+        "bgp_routes": [
+          "2001:db8:210::/64",
+          "2001:db8:211::/64"
+        ],
+        "forwarding_table": {
+          "2001:db8:110::/64": "absent",
+          "2001:db8:111::/64": "absent",
+          "2001:db8:210::/64": "blackhole",
+          "2001:db8:211::/64": "blackhole"
+        },
+        "received_by_peer": [
+          "2001:db8:210::/64"
+        ],
+        "udp_received": {
+          "control": 8,
+          "allowed": 0,
+          "denied": 0
+        }
+      }
+    },
+    "restored": {
+      "ipv4": {
+        "bgp_routes": [
+          "203.0.113.0/25",
+          "198.51.100.0/25",
+          "198.51.100.128/25"
+        ],
+        "forwarding_table": {
+          "203.0.113.0/25": "peer",
+          "203.0.113.128/25": "absent",
+          "198.51.100.0/25": "blackhole",
+          "198.51.100.128/25": "blackhole"
+        },
+        "received_by_peer": [
+          "198.51.100.0/25"
+        ],
+        "udp_received": {
+          "control": 8,
+          "allowed": 8,
+          "denied": 0
+        }
+      },
+      "ipv6": {
+        "bgp_routes": [
+          "2001:db8:110::/64",
+          "2001:db8:210::/64",
+          "2001:db8:211::/64"
+        ],
+        "forwarding_table": {
+          "2001:db8:110::/64": "peer",
+          "2001:db8:111::/64": "absent",
+          "2001:db8:210::/64": "blackhole",
+          "2001:db8:211::/64": "blackhole"
+        },
+        "received_by_peer": [
+          "2001:db8:210::/64"
+        ],
+        "udp_received": {
+          "control": 8,
+          "allowed": 8,
+          "denied": 0
+        }
+      }
+    },
+    "removed": {
+      "ipv4": {
+        "bgp_routes": [
+          "203.0.113.0/25",
+          "198.51.100.128/25"
+        ],
+        "forwarding_table": {
+          "203.0.113.0/25": "peer",
+          "203.0.113.128/25": "absent",
+          "198.51.100.0/25": "blackhole",
+          "198.51.100.128/25": "blackhole"
+        },
+        "received_by_peer": []
+      },
+      "ipv6": {
+        "bgp_routes": [
+          "2001:db8:110::/64",
+          "2001:db8:211::/64"
+        ],
+        "forwarding_table": {
+          "2001:db8:110::/64": "peer",
+          "2001:db8:111::/64": "absent",
+          "2001:db8:210::/64": "blackhole",
+          "2001:db8:211::/64": "blackhole"
+        },
+        "received_by_peer": []
+      }
+    },
+    "replaced": {
+      "ipv4": {
+        "bgp_routes": [
+          "203.0.113.0/25",
+          "198.51.100.0/25",
+          "198.51.100.128/25"
+        ],
+        "forwarding_table": {
+          "203.0.113.0/25": "peer",
+          "203.0.113.128/25": "absent",
+          "198.51.100.0/25": "blackhole",
+          "198.51.100.128/25": "blackhole"
+        },
+        "received_by_peer": [
+          "198.51.100.0/25"
+        ]
+      },
+      "ipv6": {
+        "bgp_routes": [
+          "2001:db8:110::/64",
+          "2001:db8:210::/64",
+          "2001:db8:211::/64"
+        ],
+        "forwarding_table": {
+          "2001:db8:110::/64": "peer",
+          "2001:db8:111::/64": "absent",
+          "2001:db8:210::/64": "blackhole",
+          "2001:db8:211::/64": "blackhole"
+        },
+        "received_by_peer": [
+          "2001:db8:210::/64"
+        ]
+      }
+    }
+  }
+}

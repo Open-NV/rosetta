@@ -137,7 +137,13 @@ A [single VyOS rolling 2026.12.24-0014 guest](../fixtures/captures/vyos/openconf
 
 [Replay the lab](../lab/vyos/commit_review/README.md#reproduction) or [inspect the checks](../tests/opennv/test_bgp_filter_check.py). Each read converted back to IOS XE through OpenConfig. We compared each named definition separately because VyOS lists them in a different order. The order of rules inside a policy must stay the same.
 
-The offline checks also matched four IPv4 and four IPv6 decisions from the Arista exchanges above. The VyOS test had no live peer. It cannot establish a forwarding result or persistence after reboot.
+The offline checks also matched four IPv4 and four IPv6 decisions from the Arista exchanges above.
+
+### What VyOS forwarded
+
+A [separate VyOS test with a live BGP peer](../lab/vyos/bgp_transit/README.md) used the same 38 translated commands. Rosetta’s eight decisions matched the routes accepted and advertised by VyOS. For both IPv4 and IPv6, packets reached the permitted destination while the route was present, stopped after withdrawal and arrived again after restoration. The blocked destinations received no packets. All 64 control packets arrived.
+
+The peer also saw VyOS withdraw and restore the two permitted exports. The [saved observations](../fixtures/captures/vyos/bgp-transit/trial-2/observations.json) cover one virtual router and one release. Persistence across a VyOS reboot remains untested.
 
 ## Supported combinations
 

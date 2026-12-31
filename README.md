@@ -2,7 +2,9 @@
 
 Rosetta checks network configuration files and translates supported settings between operating systems. The commands below work offline and leave your devices unchanged.
 
-**Pre-alpha.** Review the output and test it in a lab before deploying it. [Try a production config offline and contribute a sanitized example](#help-test-rosetta-on-real-networks).
+**Pre-alpha.** Review the output and test it in a lab before deploying it.
+
+**Help test Rosetta.** We developed and tested most features in virtual labs. [Try a copy of a production config offline](#help-test-rosetta-on-real-networks) and [share a sanitized example](CONTRIBUTING.md#share-a-production-example) of what worked or what Rosetta missed.
 
 OpenNV Rosetta is a fork of [NTC Rosetta](https://github.com/networktocode/ntc-rosetta) by **Network to Code**. [Credits](NOTICE) · [Apache 2.0 license](LICENSE)
 
@@ -125,19 +127,19 @@ Try [a BGP neighbor on EOS or VyOS](docs/openconfig-bgp.md), [a tagged IOS XE li
 
 ## Help test Rosetta on real networks
 
-We developed and tested most features in virtual labs. For [165 of 211 feature families](inventory/qualification.md), we confirmed at least one setting on a virtual device. We checked traffic forwarding for 39. Real devices and software releases can behave differently.
+For [165 of 211 feature families](inventory/qualification.md), we confirmed that a virtual device kept at least one setting. We checked traffic forwarding for 39. Your examples help us catch differences across hardware models, software releases and ways of writing the same configuration.
 
-**Test a copy of a production configuration offline.** Use a file you have permission to test. Keep it and the report outside the repository. This example checks an Arista EOS file in the parent directory.
+**Test locally.** Use a copy you have permission to test. Keep the file and report outside the repository. For an Arista EOS file in the parent directory, run the command below. For another OS, replace `eos` with its [Rosetta name](#supported-operating-systems).
 
 ```sh
 .venv/bin/rosetta audit eos ../leaf.cfg
 ```
 
-[Review the report](docs/audit.md#what-to-do-if-the-file-is-unsupported). Did Rosetta miss a command, change its meaning or get it right?
+[Review the report](docs/audit.md#what-to-do-if-the-file-is-unsupported) for commands Rosetta missed. A clean report means Rosetta could read and recreate the settings it checked. It cannot tell you whether a device will behave as expected.
 
-**[Contribute a sanitized example](CONTRIBUTING.md#share-a-production-example).** Include the device model, OS version, a few lines that show the behavior, and what you expected and observed. We can turn both successes and failures into repeatable tests. No coding required.
+**[Share a sanitized example](CONTRIBUTING.md#share-a-production-example).** Include the device model, OS version, the few lines needed to show the behavior, and what you expected and observed. We can turn your example into an automated test. No coding required.
 
-**Never post a full configuration, secrets or identifying details.**
+**Keep full configs, audit reports, secrets and identifying details private.**
 
 ## Supported operating systems
 
