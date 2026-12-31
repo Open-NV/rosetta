@@ -153,6 +153,7 @@ Commands:
   policy   run a fresh isolated two-way BGP prefix-policy peer campaign
   policy-openconfig  verify both directions of translated IOS XE BGP filters
   ipv6-policy run a fresh isolated IPv6 unicast BGP prefix-policy campaign
+  ztp-boot   compare isolated ZTP boot files and DHCP discovery
   ipv6-filter-restart check translated IPv6 BGP filters and traffic across a restart
   status   inspect only the recorded container after ownership checks
   cleanup  stop/remove only the recorded container after ownership checks
@@ -503,6 +504,14 @@ run_configuration() {
       echo 'cEOS static RIP policy readback did not match; sanitized evidence remains in the external EOS cache.' >&2
       return "$static_rip_status"
     fi
+  fi
+  if [[ "$mode" == ztp-boot ]]; then
+    local ztp_dir="$CAPTURE_DIR/$mode"
+    mkdir -m700 "$ztp_dir" || return 1
+    run_bounded 840 "$ztp_dir/session.log" python3 "$SCRIPT_DIR/ztp/probe.py" \
+      "$cid" "$ztp_dir" || return $?
+    echo 'Recorded four cEOS boots with isolated provisioning inputs.'
+    return 0
   fi
   if [[ "$mode" == ipv6-filter-restart ]]; then
     local filter_dir="$CAPTURE_DIR/$mode"
@@ -866,6 +875,7 @@ start_container() {
   if [[ "$scenario" == bgp-openconfig ]]; then mode=peer; fi
   if [[ "$scenario" == policy-openconfig ]]; then mode=policy; fi
   if [[ "$scenario" == ipv6-filter-restart ]]; then mode=ipv6-policy; fi
+  if [[ "$scenario" == ztp-boot ]]; then mode=views; fi
   [[ "$mode" == 'baseline' || "$mode" == 'telemetry' || "$mode" == 'apis' || "$mode" == 'bindings' || "$mode" == 'banners' || "$mode" == 'declarations' || "$mode" == 'repositories' || "$mode" == 'hierarchy' || "$mode" == 'repo-update' || "$mode" == 'vlan-restart' || "$mode" == 'vlan-path' || "$mode" == 'ethernet-security' || "$mode" == 'source-guard' || "$mode" == 'views' || "$mode" == 'secondary' || "$mode" == 'smart-relay' || "$mode" == 'client-lease' || "$mode" == 'static-paths' || "$mode" == 'management' || "$mode" == 'transactions' || "$mode" == 'fdb' || "$mode" == 'fdb-context' || "$mode" == 'bfd-static' || "$mode" == 'bfd-auto' || "$mode" == 'bfd-distance' || "$mode" == 'bfd-help' || "$mode" == 'routing' || "$mode" == 'peer' || "$mode" == 'campaign' || "$mode" == 'campaign-routing' || "$mode" == 'campaign-gateway' || "$mode" == 'campaign-gateway-2' || "$mode" == 'campaign-gateway-3' || "$mode" == 'campaign-interconnect' || "$mode" == 'campaign-interconnect-routing' || "$mode" == 'campaign-interconnect-distinct' || "$mode" == 'campaign-ethernet-policy' || "$mode" == 'campaign-standard-acl' || "$mode" == 'campaign-icmp6' || "$mode" == 'campaign-icmp6-names' || "$mode" == 'campaign-icmp6-neighbors' || "$mode" == 'campaign-route-metric' || "$mode" == 'campaign-route-metric-2' || "$mode" == 'campaign-prefix-limits' || "$mode" == 'campaign-prefix-limits-2' || "$mode" == 'campaign-pref64' || "$mode" == 'campaign-pref64-multi' || "$mode" == 'campaign-communities' || "$mode" == 'campaign-largecomm' || "$mode" == 'campaign-largecomm-decimal' || "$mode" == 'campaign-access-edge' || "$mode" == 'campaign-ethernet-limits' || "$mode" == 'mtu-path' || "$mode" == 'campaign-ethernet-policy-4' || "$mode" == 'campaign-ethernet-policy-3' || "$mode" == 'campaign-ethernet-policy-2' || "$mode" == 'campaign-isis-mt' || "$mode" == 'campaign-mac-aging' || "$mode" == 'campaign-multicast' || "$mode" == 'campaign-services' || "$mode" == 'campaign-compat' || "$mode" == 'campaign-wan' || "$mode" == 'campaign-stp' || "$mode" == 'campaign-mlag' || "$mode" == 'campaign-copp' || "$mode" == 'campaign-gtsm' || "$mode" == 'campaign-counters' || "$mode" == 'campaign-link' || "$mode" == 'campaign-link-retry' || "$mode" == 'campaign-link-storm' || "$mode" == 'campaign-pbr' || "$mode" == 'campaign-pbr-numbered' || "$mode" == 'campaign-access' || "$mode" == 'campaign-fabric' || "$mode" == 'campaign-management-retry' || "$mode" == 'campaign-management' || "$mode" == 'campaign-pvlan' || "$mode" == 'campaign-servers' || "$mode" == 'qinq' || "$mode" == 'campaign-rip-filters' || "$mode" == 'campaign-aaa' || "$mode" == 'campaign-ospfv3' || "$mode" == 'campaign-flowspec' || "$mode" == 'campaign-queues' || "$mode" == 'campaign-segment' || "$mode" == 'campaign-carrier' || "$mode" == 'campaign-dhcpv6' || "$mode" == 'campaign-fabric-canonical' || "$mode" == 'campaign-mirror-security' || "$mode" == 'campaign-mirror-routing' || "$mode" == 'campaign-span-compact' || "$mode" == 'campaign-https-disabled' || "$mode" == 'campaign-routed-vrf' || "$mode" == 'campaign-dhcp-client' || "$mode" == 'campaign-wired-auth' || "$mode" == 'vrrp' || "$mode" == 'isis-peer' || "$mode" == 'isis-passive' || "$mode" == 'isis-passive-interface-reset' || "$mode" == 'lacp-peer' || "$mode" == 'lacp-minimum' || "$mode" == 'rip-peer' || "$mode" == 'rip-tagged' || "$mode" == 'rip-tagged-global' || "$mode" == 'rip-tagged-staged' || "$mode" == 'rip-tagged-transition' || "$mode" == 'rip-static' || "$mode" == 'rip-export' || "$mode" == 'rip-partner-a' || "$mode" == 'rip-partner-b' || "$mode" == 'rip-partner-c' || "$mode" == 'rip-partner-d' || "$mode" == 'rip-window-b' || "$mode" == 'rip-window-c' || "$mode" == 'campaign-switch' || "$mode" == 'campaign-targets' || "$mode" == 'policy-continue' || "$mode" == 'limit-hard' || "$mode" == 'limit-count' || "$mode" == 'limit-percent' || "$mode" == 'limit-combined' || "$mode" == 'limit-warning' || "$mode" == 'limit-unlimited' || "$mode" == 'policy-med' || "$mode" == 'policy-standard' || "$mode" == 'policy-extended' || "$mode" == 'policy-large' || "$mode" == 'policy-large-additive' || "$mode" == 'policy-large-disabled' || "$mode" == 'policy' || "$mode" == 'ipv6-policy' ]] || {
     echo 'Unknown cEOS run mode.' >&2; exit 2;
   }
@@ -926,6 +936,9 @@ ip link add eth0 type veth peer name labmgmt0 || exit 1
 ip link set eth0 up || exit 1
 ip addr add 172.31.255.1/30 dev labmgmt0 || exit 1
 ip link set labmgmt0 up || exit 1
+if [ "${ROSETTA_EOS_ZTP:-0}" = 1 ]; then
+  tcpdump -p -l -nn -v -i labmgmt0 -c 8 "udp src port 68 and udp dst port 67" >/tmp/rosetta-ztp.log 2>&1 &
+fi
 ip link add eth1 type veth peer name labdata0 || exit 1
 ip link set eth1 up || exit 1
 ip addr add 192.0.2.102/30 dev labdata0 || exit 1
@@ -978,6 +991,9 @@ mount -t cgroup2 -o nsdelegate none /sys/fs/cgroup || exit 1
 exec /sbin/init "$@"'
   fi
   local campaign_env=()
+  if [[ "$scenario" == ztp-boot ]]; then
+    campaign_env+=(--env ROSETTA_EOS_ZTP=1)
+  fi
   if [[ "$scenario" == ipv6-filter-restart ]]; then
     campaign_env+=(--env ROSETTA_EOS_CAMPAIGN=1)
   fi
@@ -1129,6 +1145,7 @@ case "$command_name" in
   limit-warning) start_container limit-warning ;;
   limit-unlimited) start_container limit-unlimited ;;
   ipv6-policy) start_container ipv6-policy ;;
+  ztp-boot) start_container ztp-boot ;;
   ipv6-filter-restart) start_container ipv6-filter-restart ;;
   campaign) start_container campaign ;;
   campaign-pbr-numbered) start_container campaign-pbr-numbered ;;
