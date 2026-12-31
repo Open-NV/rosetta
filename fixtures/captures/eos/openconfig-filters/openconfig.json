@@ -1,0 +1,213 @@
+{
+  "openconfig-routing-policy:routing-policy": {
+    "defined-sets": {
+      "prefix-sets": {
+        "prefix-set": [
+          {
+            "name": "BLOCKED",
+            "config": {
+              "name": "BLOCKED",
+              "mode": "IPV4"
+            },
+            "prefixes": {
+              "prefix": [
+                {
+                  "ip-prefix": "203.0.113.128/25",
+                  "masklength-range": "25..32",
+                  "config": {
+                    "ip-prefix": "203.0.113.128/25",
+                    "masklength-range": "25..32"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "name": "PARTNER",
+            "config": {
+              "name": "PARTNER",
+              "mode": "IPV4"
+            },
+            "prefixes": {
+              "prefix": [
+                {
+                  "ip-prefix": "203.0.113.0/24",
+                  "masklength-range": "25..26",
+                  "config": {
+                    "ip-prefix": "203.0.113.0/24",
+                    "masklength-range": "25..26"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "name": "LOCAL",
+            "config": {
+              "name": "LOCAL",
+              "mode": "IPV4"
+            },
+            "prefixes": {
+              "prefix": [
+                {
+                  "ip-prefix": "198.51.100.0/25",
+                  "masklength-range": "exact",
+                  "config": {
+                    "ip-prefix": "198.51.100.0/25",
+                    "masklength-range": "exact"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "policy-definitions": {
+      "policy-definition": [
+        {
+          "name": "FROM-PARTNER",
+          "config": {
+            "name": "FROM-PARTNER"
+          },
+          "statements": {
+            "statement": [
+              {
+                "name": "10",
+                "config": {
+                  "name": "10"
+                },
+                "actions": {
+                  "config": {
+                    "policy-result": "REJECT_ROUTE"
+                  }
+                },
+                "conditions": {
+                  "match-prefix-set": {
+                    "config": {
+                      "prefix-set": "BLOCKED",
+                      "match-set-options": "ANY"
+                    }
+                  }
+                }
+              },
+              {
+                "name": "20",
+                "config": {
+                  "name": "20"
+                },
+                "actions": {
+                  "config": {
+                    "policy-result": "ACCEPT_ROUTE"
+                  }
+                },
+                "conditions": {
+                  "match-prefix-set": {
+                    "config": {
+                      "prefix-set": "PARTNER",
+                      "match-set-options": "ANY"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "TO-PARTNER",
+          "config": {
+            "name": "TO-PARTNER"
+          },
+          "statements": {
+            "statement": [
+              {
+                "name": "10",
+                "config": {
+                  "name": "10"
+                },
+                "actions": {
+                  "config": {
+                    "policy-result": "ACCEPT_ROUTE"
+                  }
+                },
+                "conditions": {
+                  "match-prefix-set": {
+                    "config": {
+                      "prefix-set": "LOCAL",
+                      "match-set-options": "ANY"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "openconfig-network-instance:network-instances": {
+    "network-instance": [
+      {
+        "name": "default",
+        "config": {
+          "name": "default",
+          "type": "openconfig-network-instance-types:DEFAULT_INSTANCE"
+        },
+        "protocols": {
+          "protocol": [
+            {
+              "identifier": "openconfig-policy-types:BGP",
+              "name": "BGP",
+              "config": {
+                "identifier": "openconfig-policy-types:BGP",
+                "name": "BGP"
+              },
+              "bgp": {
+                "global": {
+                  "config": {
+                    "as": 64512,
+                    "router-id": "192.0.2.101"
+                  }
+                },
+                "neighbors": {
+                  "neighbor": [
+                    {
+                      "neighbor-address": "192.0.2.102",
+                      "config": {
+                        "neighbor-address": "192.0.2.102",
+                        "peer-as": 64513
+                      },
+                      "afi-safis": {
+                        "afi-safi": [
+                          {
+                            "afi-safi-name": "openconfig-bgp-types:IPV4_UNICAST",
+                            "config": {
+                              "afi-safi-name": "openconfig-bgp-types:IPV4_UNICAST",
+                              "enabled": true
+                            },
+                            "apply-policy": {
+                              "config": {
+                                "import-policy": [
+                                  "FROM-PARTNER"
+                                ],
+                                "default-import-policy": "REJECT_ROUTE",
+                                "export-policy": [
+                                  "TO-PARTNER"
+                                ],
+                                "default-export-policy": "REJECT_ROUTE"
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

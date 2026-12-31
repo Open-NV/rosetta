@@ -33,6 +33,12 @@ The [submitted commands](../../../fixtures/captures/eos/policy/candidate.txt) in
 
 The [BGP exchange](../../../fixtures/captures/eos/policy/readback.json) passed on an isolated guest. The peer advertised both incoming prefixes in the same UPDATE. The default BGP table showed the permitted route through the peer and no entry for the other prefix. Both locally originated routes were selected. The peer received only the permitted export during the observation window. The learned prefix disappeared after withdrawal while both local routes remained selected. This verifies one set of IPv4 policies and peer behavior. It does not establish packet forwarding, timing guarantees or support for other releases.
 
+## Translated route filters
+
+Run `bash lab/eos/run.sh policy-openconfig` with the [EOS lab prerequisites](../README.md) and Rosetta installed in the active Python environment. The launcher uses the isolated peer above. It first converts [the IOS XE file](../../../examples/iosxe-bgp-filters.cfg) through OpenConfig and checks that every command matches the approved EOS input. Its inbound policy denies the upper /25 before allowing a wider range. Its export policy permits only the lower local /25.
+
+The launcher puts the translated files, lab setup and filtered configuration under `captures/policy/` in the external cache. The speaker saves its observations under `policy/`. Use a fresh cache for each trial. The [recorded results](../../../docs/openconfig-bgp-filters.md) separate the translated settings from the lab-only routes.
+
 ## Continuation trial
 
 Run `bash lab/eos/run.sh policy-continue` with the image and ownership checks from the [EOS lab](../README.md). Start with all network guests stopped. The [fixed plan](continue_policy.py) replaces only the prefix and map definitions of the standard peer exchange. A scoped allowlist checks the running map children and BGP attachments. The runner normalizes trailing spaces and retains indentation. An unexpected child, duplicate, or changed parent fails the trial.

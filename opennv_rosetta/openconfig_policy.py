@@ -25,7 +25,10 @@ def _rule(prefix, length, sequence):
         if not match:
             raise ConfigError("Expected a bounded prefix length range")
         lower, upper = map(int, match.groups())
-        if not network.prefixlen <= lower <= upper <= network.max_prefixlen:
+        if (
+            not network.prefixlen <= lower <= upper <= network.max_prefixlen
+            or upper == network.prefixlen
+        ):
             raise ConfigError("Invalid prefix length range")
         if lower > network.prefixlen:
             row["ge"] = lower
@@ -87,8 +90,7 @@ def _definition(group, families):
 
 def export_policy(policy, platform):
     if (
-        platform is not None
-        and platform not in LIST_PLATFORMS
+        (platform is not None and platform not in LIST_PLATFORMS)
         or policy.keys() - {"prefix-list", "route-map"}
         or not policy.get("prefix-list")
     ):

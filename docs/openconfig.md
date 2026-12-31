@@ -36,6 +36,8 @@ For a dual-stack link on a VyOS router, [convert nested configuration to OpenCon
 
 [Translate a Cisco IOS XE neighbor to Arista EOS or VyOS](openconfig-bgp.md). Check the two AS numbers, router ID, timers and whether each neighbor exchanges IPv4 or IPv6 routes. See which routes the virtual Arista switch learned and withdrew.
 
+[Move inbound and outbound BGP filters](openconfig-bgp-filters.md) and see which routes reached the other router when a network matched both a deny rule and a permit rule.
+
 ## Keep static routes in the right routing table
 
 [Move a route with its Ethernet port](static-routes.md#keep-a-gateway-on-the-right-ethernet-port) between IOS, standalone IOS XE and SONiC. A port rename also updates the route’s next hop.

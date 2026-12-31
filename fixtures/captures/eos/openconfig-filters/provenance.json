@@ -1,0 +1,43 @@
+{
+  "release": "cEOSarm-lab 4.35.8M",
+  "runner_revision": "d74f44753ad831428d0155aa3131b245d4b20c95",
+  "runner_sha256": {
+    "lab/eos/run.sh": "c3a46f0d33ad25e6ebd8b71c4dd9dc368add7d6ff69b4bfa346bf19d55c6d8bb",
+    "lab/eos/campaign/run.py": "fadec5abbdaf642fbe7754071723a1426746d6fead3b90061bbe109b3d9d8429",
+    "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+    "lab/eos/peer/openconfig_session.py": "787b5806301970c93c59c28087629cb99792ba45b8396d2cf2531c57c63d5c07",
+    "lab/eos/peer/invoke.py": "d2d5db1df3683302cb44de09cef3c57d6d284b6306ac20088e18d96d6fb7d3d4",
+    "lab/eos/peer/prepare.py": "31b70d5cd78d872070d31af94ed338aec1f40b5fd20251117d10973d051b8962",
+    "lab/eos/peer/peer_worker.py": "d24d261d970cd6b81bb7ad309e5aa25130b238271c449c4eb3dfac870ae50cc9",
+    "lab/eos/policy/invoke.py": "6610c07a327be54b09333e8e9af941dad87ca53fe003659f161517968f24117e",
+    "lab/eos/policy/peer_worker.py": "6b4fa677ea7bc180c0ef77f95445e2be64eb135b94ea081fabc6a3b4f6afaad1"
+  },
+  "conversion_sha256": {
+    "opennv_rosetta/openconfig.py": "57ab933071bf5e5c65053f2769fcece9a3d9d7f7d2f14201c5d62f66883a499a",
+    "opennv_rosetta/openconfig_bgp.py": "acd7adaa140452cc27f0b56181ad00c8dd8649e27dc2acf32e31c331a821ab85",
+    "opennv_rosetta/openconfig_policy.py": "621a72266812d5df1019d7611584ec010044b031862e55616d01a297e3c511d9",
+    "examples/iosxe-bgp-filters.cfg": "cbd94eb02d8ea427c4296f0f07d047b0948f3e5ae947379605f6e8790cc67d76",
+    "ntc_rosetta/yang/openconfig/release/models/policy/openconfig-routing-policy.yang": "d49dfe6689c39ae77ba577ce324d8317e967e2cc089359d79c0da1af119cc9fa",
+    "ntc_rosetta/yang/openconfig/release/models/network-instance/openconfig-network-instance.yang": "0f429b8ee9c6276e7214b4a4e20a96184e73bf126465782cd88c5bf7c41cc529"
+  },
+  "started_utc": "2026-12-31T22:55:42Z",
+  "finished_utc": "2026-12-31T22:56:56Z",
+  "resources": {
+    "network": "none",
+    "cpus": 1,
+    "memory_bytes": 3221225472,
+    "image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+    "mounts": 0
+  },
+  "artifacts": {
+    "exchange.json": "17f657fc31279e5d723d4e0882f41894719a5d20852c4b41cfbb2eb9293e38fb",
+    "observed.cfg": "101b88a1e750e4ce640d96d560c21e2839185f6cfe745b5baa18c00f5c694808",
+    "openconfig.json": "6f9cd4d6f39fc304523f33725db01e6656a72e9837df420df4fa204f0ee71eb8",
+    "support.cfg": "d4ad56f982669e69e839defd9f591ce3065006e1b66254bb33583926fa90f9d4",
+    "translated.cfg": "12d90530ffed02deb03671648ef95574e719d330a75d361bf796752a765bf157"
+  },
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "command": "bash lab/eos/run.sh policy-openconfig",
+  "source": "examples/iosxe-bgp-filters.cfg",
+  "scope": "One virtual switch with two translated route maps, three prefix lists and explicit IPv4 unicast applications. A synthetic peer checked import, export and withdrawal. Lab-only Ethernet, discard routes and advertisements are in support.cfg. No forwarding or restart check."
+}
