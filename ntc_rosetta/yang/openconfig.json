@@ -1,6 +1,6 @@
 {
   "ietf-yang-library:modules-state": {
-    "module-set-id": "9d641afa-b060-43a0-932f-fc015ae2d329",
+    "module-set-id": "6bda7892-31cf-48d3-855c-30c230120be3",
     "module": [
       {
         "name": "ietf-interfaces",
@@ -24,7 +24,7 @@
       },
       {
         "name": "openconfig-extensions",
-        "revision": "2018-10-17",
+        "revision": "2022-10-05",
         "conformance-type": "import"
       },
       {
@@ -34,7 +34,7 @@
       },
       {
         "name": "openconfig-if-ip",
-        "revision": "2019-01-08",
+        "revision": "2023-04-12",
         "conformance-type": "implement"
       },
       {
@@ -247,7 +247,7 @@
       },
       {
         "name": "openconfig-inet-types",
-        "revision": "2018-11-21",
+        "revision": "2023-02-06",
         "conformance-type": "import"
       },
       {

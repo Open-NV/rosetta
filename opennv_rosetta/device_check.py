@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass, field
+from ipaddress import ip_interface
 
 from . import (
     acl,
@@ -166,6 +167,25 @@ def _tracking_review(profile, device, issues):
             issues.add("tracked-route-and-interface-vrf-review-required")
 
 
+def _compare_eos_secondaries(cfg):
+    """Compare secondary order only on Ethernet ports with distinct IPv4 networks."""
+    addresses = cfg.get("address", [])
+    if len(addresses) < 3 or not cfg["name"].startswith("Ethernet"):
+        return
+    slots = [i for i, address in enumerate(addresses) if ":" not in address]
+    if len(slots) < 3:
+        return
+    networks = sorted(ip_interface(addresses[i]).network for i in slots)
+    if any(a.overlaps(b) for a, b in zip(networks, networks[1:])):
+        return
+    # cEOS can reorder secondaries in running-config. Keep the primary and
+    # every IPv6 slot in place. normalized() may share the original leaf-list.
+    result = addresses.copy()
+    for index, address in zip(slots[1:], sorted(addresses[i] for i in slots[1:])):
+        result[index] = address
+    cfg["address"] = result
+
+
 def _check(profile, text, implicit_vrfs, mirror_platform=None):
     count = 0
     issues = set()
@@ -207,6 +227,7 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
             # enable. Keep native order for translation and compare only this
             # observed combination after the lossless per-file check above.
             for port in intent[ROOT].get("interfaces", {}).get("interface", {}).values():
+                _compare_eos_secondaries(port["config"])
                 security = port["config"].get("port-security", {})
                 if security.get("violation-log") and security.get("maximum-form") == "mac-address":
                     security["command-order"] = ["violation", "maximum"]

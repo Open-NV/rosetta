@@ -32,6 +32,29 @@ Repeat `--rename-interface SOURCE=TARGET` for additional ports. Each mapping mov
 
 For a dual-stack link on a VyOS router, [convert nested configuration to OpenConfig and EOS](vyos-tree.md#try-a-tagged-ethernet-link).
 
+## Keep the primary address when moving a port
+
+A router can serve several IPv4 networks on one Ethernet link. Moving the wrong address into the primary position can change which source address the router uses. Rosetta now labels the primary address explicitly when a unit has more than one IPv4 address.
+
+| Example on VLAN 410 | Configuration | OpenConfig JSON |
+| --- | --- | --- |
+| Source | [Standalone IOS XE](../examples/iosxe-secondary.cfg) | [GigabitEthernet0/0/0.17](../examples/iosxe-secondary.json) |
+| Target | [Arista EOS](../examples/eos-secondary.cfg) | [Ethernet2.17](../examples/eos-secondary.json) |
+
+```sh
+rosetta parse iosxe examples/iosxe-secondary.cfg --openconfig > addresses.json
+rosetta translate eos addresses.json --openconfig --rename-interface GigabitEthernet0/0/0=Ethernet2
+```
+
+The translated port keeps `203.0.113.161/27` as primary. On the [virtual Arista switch](../lab/eos/secondary/README.md), the two secondary addresses came back in the opposite order. Both networks still appeared on the expected port.
+
+- Each IPv4 address has its own `config.type`. The value is `PRIMARY` or `SECONDARY`. The [OpenConfig default](https://github.com/openconfig/public/blob/5c3a90c948f933626acf95148a34936e47d0a722/release/models/interfaces/openconfig-if-ip.yang#L435-L443) is `PRIMARY`. A single primary can omit the field.
+- Exactly one address in each IPv4 list must be primary. Rosetta uses the type even if the primary appears last. It rejects two implicit primaries and a list of only secondaries.
+- The [36 offline conversions](../tests/opennv/test_openconfig_secondary_matrix.py) cover all pairs of Cisco IOS, standalone IOS XE, SD-WAN managed IOS XE, NX-OS, IOS XR and EOS. The [six source examples](../fixtures/openconfig-secondary.json) include release assumptions and references. The managed example needs Manager and router verification.
+- The SONiC and VyOS profiles cannot reliably identify a primary from several addresses. Rosetta stops that conversion. In Python, pass the source profile to `to_openconfig` and the target profile to `from_openconfig` when working with these addresses.
+
+These examples cover addressing on ports already set up for routing. Verify the parent port mode separately. OpenConfig list order does not guarantee an order for DHCP relay retries or other services that use secondary addresses.
+
 ## Move a switched trunk from EOS to SONiC
 
 The [Arista EOS trunk](../examples/eos-vlan-trunk.cfg) carries VLANs 110, 120, 130, 140 and 150. VLAN 150 is native. The example moves that trunk from `Ethernet1` to `Ethernet0`. Run these commands offline from the repository root.
@@ -68,14 +91,14 @@ Arista cEOS saved the access VLAN but omitted the mode on four ports in our [six
 |---|---|
 | [System](../ntc_rosetta/yang/openconfig/release/models/system/openconfig-system.yang) | Hostname, domain name, ordered DNS search domains, DNS and NTP server IP addresses, explicit NTP enablement on supporting targets |
 | [Interfaces](../ntc_rosetta/yang/openconfig/release/models/interfaces/openconfig-interfaces.yang) | Recognized Ethernet and loopback names, type, description and explicit administrative state. A tagged unit can have its own description and state. |
-| [Interface IP](../ntc_rosetta/yang/openconfig/release/models/interfaces/openconfig-if-ip.yang) | IPv4 and IPv6 addresses and prefix lengths. Addresses on the parent use unit 0. |
+| [Interface IP](../ntc_rosetta/yang/openconfig/release/models/interfaces/openconfig-if-ip.yang) | IPv4 and IPv6 addresses and prefix lengths, including primary and secondary IPv4 roles. Addresses on the parent use unit 0. |
 | [VLAN](../ntc_rosetta/yang/openconfig/release/models/vlan/openconfig-vlan.yang) | VLAN declarations and names, access ports, trunk lists and native VLANs on switched ports. One exact 802.1Q tag on routed Ethernet. Standalone IOS XE and IOS XR also support an exact pair of 802.1Q tags in outer and inner order. |
 | [Network instance](../ntc_rosetta/yang/openconfig/release/models/network-instance/openconfig-network-instance.yang) | Named Layer 3 VRFs and membership by port and unit. Include each referenced VRF declaration. |
 
-Rosetta checks the [OpenConfig YANG library bundled by NTC](../ntc_rosetta/yang/openconfig.json). OpenNV enables the [network instance identities](../ntc_rosetta/yang/openconfig/release/models/network-instance/openconfig-network-instance-types.yang) so the validator recognizes `L3VRF`. OpenNV also updated the bundled [Ethernet](../ntc_rosetta/yang/openconfig/release/models/interfaces/openconfig-if-ethernet.yang) and [aggregation](../ntc_rosetta/yang/openconfig/release/models/interfaces/openconfig-if-aggregate.yang) conditions to recognize the configured interface type when operational state is absent. This follows the [OpenConfig Ethernet](https://github.com/openconfig/public/blob/master/release/models/interfaces/openconfig-if-ethernet.yang) and [aggregate](https://github.com/openconfig/public/blob/master/release/models/interfaces/openconfig-if-aggregate.yang) models. Your device may support a different release or fewer settings.
+Rosetta checks the [bundled OpenConfig YANG library](../ntc_rosetta/yang/openconfig.json). OpenNV updated the [IP interface model](https://github.com/openconfig/public/blob/5c3a90c948f933626acf95148a34936e47d0a722/release/models/interfaces/openconfig-if-ip.yang) to 3.3.0 and its [Internet types](https://github.com/openconfig/public/blob/5c3a90c948f933626acf95148a34936e47d0a722/release/models/types/openconfig-inet-types.yang) dependency to the 2023-02-06 revision, including the [extensions](https://github.com/openconfig/public/blob/5c3a90c948f933626acf95148a34936e47d0a722/release/models/openconfig-extensions.yang) required for address patterns. OpenNV enables the [network instance identities](../ntc_rosetta/yang/openconfig/release/models/network-instance/openconfig-network-instance-types.yang) so the validator recognizes `L3VRF`. OpenNV also updated the bundled [Ethernet](../ntc_rosetta/yang/openconfig/release/models/interfaces/openconfig-if-ethernet.yang) and [aggregation](../ntc_rosetta/yang/openconfig/release/models/interfaces/openconfig-if-aggregate.yang) conditions to recognize the configured interface type when operational state is absent. This follows the [OpenConfig Ethernet](https://github.com/openconfig/public/blob/master/release/models/interfaces/openconfig-if-ethernet.yang) and [aggregate](https://github.com/openconfig/public/blob/master/release/models/interfaces/openconfig-if-aggregate.yang) models. Your device may support a different release or fewer settings.
 
 - **Servers.** DNS uses port 53 and NTP uses 123. Input may omit these defaults. Export writes them explicitly. Nonstandard ports, NTP hostnames, authentication, peers and source overrides need the broader model or separate review.
-- **Addresses.** Use one IPv4 address per unit, before IPv6 addresses. The mapping cannot identify a primary address among several IPv4 entries or preserve the order of interleaved address families.
+- **Addresses.** Keep IPv4 addresses before IPv6 in the native input. The two address families use separate OpenConfig lists. See [primary and secondary addresses](#keep-the-primary-address-when-moving-a-port) for the supported profiles.
 - **Routed tags.** A nonzero unit needs one exact match. The mapping assumes the model’s default 802.1Q tag protocol. It rejects 802.1ad overrides, native VLANs, tag ranges, multiple matches and rewrite rules. An empty parent declaration alongside tagged units is ambiguous. An implied parent alone produces no extra device commands.
 - **VRFs.** The member ID is the native interface name, such as `Ethernet1.410`. Its reference identifies parent `Ethernet1` and unit `410`. Each unit belongs to at most one VRF. Route targets, route distinguishers and routing policy fall outside this mapping.
 

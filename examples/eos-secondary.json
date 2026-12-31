@@ -1,0 +1,62 @@
+{
+  "openconfig-interfaces:interfaces": {
+    "interface": [
+      {
+        "name": "Ethernet2",
+        "config": {
+          "name": "Ethernet2",
+          "type": "iana-if-type:ethernetCsmacd"
+        },
+        "subinterfaces": {
+          "subinterface": [
+            {
+              "index": 17,
+              "config": {
+                "index": 17
+              },
+              "openconfig-vlan:vlan": {
+                "match": {
+                  "single-tagged": {
+                    "config": {
+                      "vlan-id": 410
+                    }
+                  }
+                }
+              },
+              "openconfig-if-ip:ipv4": {
+                "addresses": {
+                  "address": [
+                    {
+                      "ip": "203.0.113.161",
+                      "config": {
+                        "ip": "203.0.113.161",
+                        "prefix-length": 27,
+                        "type": "PRIMARY"
+                      }
+                    },
+                    {
+                      "ip": "198.51.100.65",
+                      "config": {
+                        "ip": "198.51.100.65",
+                        "prefix-length": 27,
+                        "type": "SECONDARY"
+                      }
+                    },
+                    {
+                      "ip": "192.0.2.33",
+                      "config": {
+                        "ip": "192.0.2.33",
+                        "prefix-length": 27,
+                        "type": "SECONDARY"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

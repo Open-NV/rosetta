@@ -20,6 +20,7 @@ INSTANCES = "openconfig-network-instance:network-instances"
 L3VRF = "openconfig-network-instance-types:L3VRF"
 IPV4 = "openconfig-if-ip:ipv4"
 IPV6 = "openconfig-if-ip:ipv6"
+_IPV4_ROLES = frozenset({"ios", "iosxe", "iosxe_sdwan", "iosxr", "nxos", "eos"})
 _ETHERNET = re.compile(
     r"(?:Ethernet|(?:Ten|TwentyFive|Forty|Hundred|FourHundred)?GigabitEthernet|FastEthernet|TenGigE|TwentyFiveGigE|"
     r"FortyGigE|HundredGigE|FourHundredGigE|eth|lan)[0-9]+(?:/[0-9]+)*"
@@ -96,17 +97,16 @@ def _export_unit(cfg, index, platform):
     for address in cfg.get("address", []):
         iface = ip_interface(address)
         family = IPV4 if iface.version == 4 else IPV6
-        if family == IPV4 and family in unit:
-            # A keyed OpenConfig list alone cannot encode which IPv4 is primary.
-            raise ConfigError("Multiple IPv4 addresses need explicit primary address semantics")
         if family == IPV4 and IPV6 in unit:
             # Rosetta preserves address order. JSON object key order cannot represent it.
             raise ConfigError("Rosetta requires IPv4 before IPv6 on the same OpenConfig unit")
         ip = str(iface.ip)
         entry = {"ip": ip, "config": {"ip": ip, "prefix-length": iface.network.prefixlen}}
-        unit.setdefault(family, {"addresses": {"address": []}})["addresses"]["address"].append(
-            entry
-        )
+        entries = unit.setdefault(family, {"addresses": {"address": []}})["addresses"]["address"]
+        if family == IPV4 and entries:
+            entries[0]["config"]["type"] = "PRIMARY"
+            entry["config"]["type"] = "SECONDARY"
+        entries.append(entry)
     return unit
 
 
@@ -196,11 +196,21 @@ def _export(candidate, platform=None):
     return result
 
 
+def _require_ipv4_roles(device, platform):
+    # CONFIG_DB keys and VyOS address entries don't explicitly select the
+    # source IPv4 address. Do not silently choose one from their display order.
+    if platform not in _IPV4_ROLES:
+        for row in device.get("interfaces", {}).get("interface", []):
+            if sum(":" not in addr for addr in row["config"].get("address", [])) > 1:
+                raise ConfigError("Multiple IPv4 addresses require a profile with explicit roles")
+
+
 def to_openconfig(candidate, *, platform=None, eos_switchports=None):
     """Export a native candidate. Supply the source OS for implicit or OS-specific tags."""
     if platform is not None and platform not in PLATFORMS:
         raise ConfigError("Unknown platform")
     model = validate(candidate)
+    _require_ipv4_roles(model[ROOT], platform)
     if eos_switchports is not None:
         if platform != "eos":
             raise ConfigError("Switchport observations require an EOS source")
@@ -249,6 +259,17 @@ def _import_vrfs(instances, bindings, device):
         device["network-instances"] = {"network-instance": rows}
 
 
+def _ipv4_primary_first(rows):
+    """OpenConfig defaults an omitted type to PRIMARY, independently of list order."""
+
+    def secondary(row):
+        return row["config"].get("type", "PRIMARY") == "SECONDARY"
+
+    if sum(not secondary(row) for row in rows) != 1:
+        raise ConfigError("An IPv4 address list requires exactly one primary address")
+    return sorted(rows, key=secondary)
+
+
 def _import_port(item, bindings):
     parent = item["name"]
     base = {"name": parent, **_settings(item["config"])}
@@ -274,7 +295,10 @@ def _import_port(item, bindings):
         for family in (IPV4, IPV6):
             if family not in unit:
                 continue
-            for address in unit[family]["addresses"]["address"]:
+            addresses = unit[family]["addresses"]["address"]
+            if family == IPV4:
+                addresses = _ipv4_primary_first(addresses)
+            for address in addresses:
                 prefix = _integer(address["config"]["prefix-length"])
                 cfg.setdefault("address", []).append(f"{address['ip']}/{prefix}")
         if index:
@@ -298,7 +322,14 @@ def _ordered(data):
                     cfg["trunk-vlans"] = switched.trunk_list(
                         switched.trunk_expression(cfg["trunk-vlans"])
                     )
-        port.get("subinterfaces", {}).get("subinterface", []).sort(key=lambda row: row["index"])
+        units = port.get("subinterfaces", {}).get("subinterface", [])
+        units.sort(key=lambda row: row["index"])
+        for unit in units:
+            if IPV4 in unit:
+                group = unit[IPV4]["addresses"]
+                group["address"] = _ipv4_primary_first(group["address"])
+                # The explicit primary and the schema default are equivalent.
+                group["address"][0]["config"].pop("type", None)
     for vrf in result.get(INSTANCES, {}).get("network-instance", []):
         vrf.get("interfaces", {}).get("interface", []).sort(key=lambda row: row["id"])
     return result
@@ -382,6 +413,8 @@ def from_openconfig(data, *, platform=None, interface_map=None):
         raise ConfigError(_ERROR) from None
     if interface_map is None and platform is None:
         return candidate
+    if platform is not None:
+        _require_ipv4_roles(device, platform)
     _target_ports(device, platform, {} if interface_map is None else interface_map)
     switched.prepare_target(device, platform)
     return validate({ROOT: device})

@@ -1,0 +1,296 @@
+{
+  "started": "2026-12-31T19:34:28.991200+00:00",
+  "stages": [
+    {
+      "stage": "primary",
+      "accepted": [
+        "ip routing",
+        "interface Ethernet2",
+        "no switchport",
+        "no shutdown",
+        "exit",
+        "interface Ethernet2.17",
+        "encapsulation dot1q vlan 410",
+        "no shutdown",
+        "exit",
+        "interface Ethernet3",
+        "no switchport",
+        "no shutdown",
+        "exit",
+        "interface Ethernet2.17",
+        "ip address 203.0.113.161/27",
+        "exit",
+        "interface Ethernet3",
+        "ip address 198.51.100.193/27",
+        "exit"
+      ],
+      "readback": {
+        "Ethernet2.17": [
+          "ip address 203.0.113.161/27"
+        ],
+        "Ethernet3": [
+          "ip address 198.51.100.193/27"
+        ]
+      },
+      "connected": {
+        "203.0.113.160/27": "Ethernet2.17",
+        "198.51.100.192/27": "Ethernet3"
+      },
+      "repeat": {
+        "Ethernet2.17": [
+          "ip address 203.0.113.161/27"
+        ],
+        "Ethernet3": [
+          "ip address 198.51.100.193/27"
+        ]
+      },
+      "connected_repeat": {
+        "203.0.113.160/27": "Ethernet2.17",
+        "198.51.100.192/27": "Ethernet3"
+      }
+    },
+    {
+      "stage": "two-secondary",
+      "accepted": [
+        "interface Ethernet2.17",
+        "ip address 198.51.100.65/27 secondary",
+        "ip address 192.0.2.33/27 secondary",
+        "exit",
+        "interface Ethernet3",
+        "ip address 192.0.2.161/27 secondary",
+        "ip address 203.0.113.33/27 secondary",
+        "exit"
+      ],
+      "readback": {
+        "Ethernet2.17": [
+          "ip address 203.0.113.161/27",
+          "ip address 192.0.2.33/27 secondary",
+          "ip address 198.51.100.65/27 secondary"
+        ],
+        "Ethernet3": [
+          "ip address 198.51.100.193/27",
+          "ip address 192.0.2.161/27 secondary",
+          "ip address 203.0.113.33/27 secondary"
+        ]
+      },
+      "connected": {
+        "203.0.113.160/27": "Ethernet2.17",
+        "192.0.2.32/27": "Ethernet2.17",
+        "198.51.100.64/27": "Ethernet2.17",
+        "198.51.100.192/27": "Ethernet3",
+        "203.0.113.32/27": "Ethernet3",
+        "192.0.2.160/27": "Ethernet3"
+      },
+      "repeat": {
+        "Ethernet2.17": [
+          "ip address 203.0.113.161/27",
+          "ip address 192.0.2.33/27 secondary",
+          "ip address 198.51.100.65/27 secondary"
+        ],
+        "Ethernet3": [
+          "ip address 198.51.100.193/27",
+          "ip address 192.0.2.161/27 secondary",
+          "ip address 203.0.113.33/27 secondary"
+        ]
+      },
+      "connected_repeat": {
+        "203.0.113.160/27": "Ethernet2.17",
+        "192.0.2.32/27": "Ethernet2.17",
+        "198.51.100.64/27": "Ethernet2.17",
+        "198.51.100.192/27": "Ethernet3",
+        "203.0.113.32/27": "Ethernet3",
+        "192.0.2.160/27": "Ethernet3"
+      }
+    },
+    {
+      "stage": "one-removed",
+      "accepted": [
+        "interface Ethernet2.17",
+        "no ip address 198.51.100.65/27 secondary",
+        "exit",
+        "interface Ethernet3",
+        "no ip address 192.0.2.161/27 secondary",
+        "exit"
+      ],
+      "readback": {
+        "Ethernet2.17": [
+          "ip address 203.0.113.161/27",
+          "ip address 192.0.2.33/27 secondary"
+        ],
+        "Ethernet3": [
+          "ip address 198.51.100.193/27",
+          "ip address 203.0.113.33/27 secondary"
+        ]
+      },
+      "connected": {
+        "203.0.113.160/27": "Ethernet2.17",
+        "192.0.2.32/27": "Ethernet2.17",
+        "198.51.100.192/27": "Ethernet3",
+        "203.0.113.32/27": "Ethernet3"
+      },
+      "repeat": {
+        "Ethernet2.17": [
+          "ip address 203.0.113.161/27",
+          "ip address 192.0.2.33/27 secondary"
+        ],
+        "Ethernet3": [
+          "ip address 198.51.100.193/27",
+          "ip address 203.0.113.33/27 secondary"
+        ]
+      },
+      "connected_repeat": {
+        "203.0.113.160/27": "Ethernet2.17",
+        "192.0.2.32/27": "Ethernet2.17",
+        "198.51.100.192/27": "Ethernet3",
+        "203.0.113.32/27": "Ethernet3"
+      }
+    },
+    {
+      "stage": "swapped",
+      "accepted": [
+        "interface Ethernet2.17",
+        "no ip address 192.0.2.33/27 secondary",
+        "no ip address 203.0.113.161/27",
+        "ip address 192.0.2.33/27",
+        "ip address 203.0.113.161/27 secondary",
+        "ip address 198.51.100.65/27 secondary",
+        "exit",
+        "interface Ethernet3",
+        "no ip address 203.0.113.33/27 secondary",
+        "no ip address 198.51.100.193/27",
+        "ip address 203.0.113.33/27",
+        "ip address 198.51.100.193/27 secondary",
+        "ip address 192.0.2.161/27 secondary",
+        "exit"
+      ],
+      "readback": {
+        "Ethernet2.17": [
+          "ip address 192.0.2.33/27",
+          "ip address 198.51.100.65/27 secondary",
+          "ip address 203.0.113.161/27 secondary"
+        ],
+        "Ethernet3": [
+          "ip address 203.0.113.33/27",
+          "ip address 192.0.2.161/27 secondary",
+          "ip address 198.51.100.193/27 secondary"
+        ]
+      },
+      "connected": {
+        "203.0.113.160/27": "Ethernet2.17",
+        "192.0.2.32/27": "Ethernet2.17",
+        "198.51.100.64/27": "Ethernet2.17",
+        "198.51.100.192/27": "Ethernet3",
+        "203.0.113.32/27": "Ethernet3",
+        "192.0.2.160/27": "Ethernet3"
+      },
+      "repeat": {
+        "Ethernet2.17": [
+          "ip address 192.0.2.33/27",
+          "ip address 198.51.100.65/27 secondary",
+          "ip address 203.0.113.161/27 secondary"
+        ],
+        "Ethernet3": [
+          "ip address 203.0.113.33/27",
+          "ip address 192.0.2.161/27 secondary",
+          "ip address 198.51.100.193/27 secondary"
+        ]
+      },
+      "connected_repeat": {
+        "203.0.113.160/27": "Ethernet2.17",
+        "192.0.2.32/27": "Ethernet2.17",
+        "198.51.100.64/27": "Ethernet2.17",
+        "198.51.100.192/27": "Ethernet3",
+        "203.0.113.32/27": "Ethernet3",
+        "192.0.2.160/27": "Ethernet3"
+      }
+    },
+    {
+      "stage": "restored",
+      "accepted": [
+        "interface Ethernet2.17",
+        "no ip address 198.51.100.65/27 secondary",
+        "no ip address 203.0.113.161/27 secondary",
+        "no ip address 192.0.2.33/27",
+        "ip address 203.0.113.161/27",
+        "ip address 198.51.100.65/27 secondary",
+        "ip address 192.0.2.33/27 secondary",
+        "exit",
+        "interface Ethernet3",
+        "no ip address 192.0.2.161/27 secondary",
+        "no ip address 198.51.100.193/27 secondary",
+        "no ip address 203.0.113.33/27",
+        "ip address 198.51.100.193/27",
+        "ip address 192.0.2.161/27 secondary",
+        "ip address 203.0.113.33/27 secondary",
+        "exit"
+      ],
+      "readback": {
+        "Ethernet2.17": [
+          "ip address 203.0.113.161/27",
+          "ip address 192.0.2.33/27 secondary",
+          "ip address 198.51.100.65/27 secondary"
+        ],
+        "Ethernet3": [
+          "ip address 198.51.100.193/27",
+          "ip address 192.0.2.161/27 secondary",
+          "ip address 203.0.113.33/27 secondary"
+        ]
+      },
+      "connected": {
+        "203.0.113.160/27": "Ethernet2.17",
+        "192.0.2.32/27": "Ethernet2.17",
+        "198.51.100.64/27": "Ethernet2.17",
+        "198.51.100.192/27": "Ethernet3",
+        "203.0.113.32/27": "Ethernet3",
+        "192.0.2.160/27": "Ethernet3"
+      },
+      "repeat": {
+        "Ethernet2.17": [
+          "ip address 203.0.113.161/27",
+          "ip address 192.0.2.33/27 secondary",
+          "ip address 198.51.100.65/27 secondary"
+        ],
+        "Ethernet3": [
+          "ip address 198.51.100.193/27",
+          "ip address 192.0.2.161/27 secondary",
+          "ip address 203.0.113.33/27 secondary"
+        ]
+      },
+      "connected_repeat": {
+        "203.0.113.160/27": "Ethernet2.17",
+        "192.0.2.32/27": "Ethernet2.17",
+        "198.51.100.64/27": "Ethernet2.17",
+        "198.51.100.192/27": "Ethernet3",
+        "203.0.113.32/27": "Ethernet3",
+        "192.0.2.160/27": "Ethernet3"
+      }
+    },
+    {
+      "stage": "cleared",
+      "accepted": [
+        "interface Ethernet2.17",
+        "no ip address 192.0.2.33/27 secondary",
+        "no ip address 198.51.100.65/27 secondary",
+        "no ip address 203.0.113.161/27",
+        "exit",
+        "interface Ethernet3",
+        "no ip address 203.0.113.33/27 secondary",
+        "no ip address 192.0.2.161/27 secondary",
+        "no ip address 198.51.100.193/27",
+        "exit"
+      ],
+      "readback": {
+        "Ethernet2.17": [],
+        "Ethernet3": []
+      },
+      "connected": {},
+      "repeat": {
+        "Ethernet2.17": [],
+        "Ethernet3": []
+      },
+      "connected_repeat": {}
+    }
+  ],
+  "complete": true,
+  "finished": "2026-12-31T19:34:49.157745+00:00"
+}

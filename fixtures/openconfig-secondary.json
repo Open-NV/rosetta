@@ -1,0 +1,44 @@
+[
+  {
+    "platform": "ios",
+    "port": "GigabitEthernet0/1",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_ipv4/configuration/15-mt/ipv4-15-mt-book.pdf#page=28",
+    "scope": "Classic IOS 15M&T routed port.",
+    "native": "interface GigabitEthernet0/1\n ip address 203.0.113.1 255.255.255.0\n ip address 192.0.2.1 255.255.255.0 secondary\n ip address 198.51.100.1 255.255.255.0 secondary\n!\n"
+  },
+  {
+    "platform": "iosxe",
+    "port": "GigabitEthernet0/0/0",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_config-ipv4-addr-0.html",
+    "scope": "Standalone IOS XE 17.x routed port.",
+    "native": "interface GigabitEthernet0/0/0\n ip address 203.0.113.1 255.255.255.0\n ip address 192.0.2.1 255.255.255.0 secondary\n ip address 198.51.100.1 255.255.255.0 secondary\n!\n"
+  },
+  {
+    "platform": "iosxe_sdwan",
+    "port": "GigabitEthernet1",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html",
+    "scope": "Managed edge syntax assumption. The qualified reference mentions secondary addresses but its syntax omits the suffix. Confirm the Manager preview and edge readback before using it.",
+    "native": "interface GigabitEthernet1\n ip address 203.0.113.1 255.255.255.0\n ip address 192.0.2.1 255.255.255.0 secondary\n ip address 198.51.100.1 255.255.255.0 secondary\n!\n"
+  },
+  {
+    "platform": "nxos",
+    "port": "Ethernet1/1",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-ipv4-93x.html",
+    "scope": "Nexus 9000 NX-OS 10.5(x) port already in routed mode.",
+    "native": "interface Ethernet1/1\n ip address 203.0.113.1/24\n ip address 192.0.2.1/24 secondary\n ip address 198.51.100.1/24 secondary\n!\n"
+  },
+  {
+    "platform": "iosxr",
+    "port": "TenGigE0/0/0/1",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/b-ip-addresses-cr-8k/network-stack-commands.html",
+    "scope": "Cisco 8000 IOS XR routed Ethernet. Verify hardware and release-specific limits.",
+    "native": "interface TenGigE0/0/0/1\n ipv4 address 203.0.113.1 255.255.255.0\n ipv4 address 192.0.2.1 255.255.255.0 secondary\n ipv4 address 198.51.100.1 255.255.255.0 secondary\n!\n"
+  },
+  {
+    "platform": "eos",
+    "port": "Ethernet1",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+    "scope": "EOS port already in routed mode. See the separate live cEOS trial for tested settings.",
+    "native": "interface Ethernet1\n ip address 203.0.113.1/24\n ip address 192.0.2.1/24 secondary\n ip address 198.51.100.1/24 secondary\n!\n"
+  }
+]

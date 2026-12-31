@@ -57,6 +57,8 @@ The [IOS XR example with an explicit MTU](../fixtures/devices/iosxr.cfg)
 requires a hardware and encapsulation review. The example above uses a
 [separate configuration](../fixtures/devices/fleet/iosxr.cfg) without that setting.
 
+[Arista EOS can reorder secondary IPv4 addresses](../lab/eos/secondary/README.md). On EOS Ethernet interfaces with distinct, nonoverlapping IPv4 networks, the comparison ignores changes in secondary order. Changing the primary, an address or a prefix length still counts as a difference. Other platforms keep their original order checks.
+
 ## Checks performed
 
 - Parse, validate, render and reparse each complete configuration. Compare both
