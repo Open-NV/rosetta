@@ -125,7 +125,7 @@ Try [a tagged IOS XE link on EOS](docs/openconfig.md#move-a-tagged-ethernet-link
 
 ## Help test Rosetta on real networks
 
-We developed and tested most features in virtual labs. For [165 of 211 feature families](inventory/qualification.md), we confirmed at least one setting on a virtual device. We checked traffic forwarding for 33. Real routers and switches can behave differently, especially after a restart.
+We developed and tested most features in virtual labs. For [165 of 211 feature families](inventory/qualification.md), we confirmed at least one setting on a virtual device. We checked traffic forwarding for 36. Real routers and switches can behave differently, especially after a restart.
 
 **Try Rosetta with a real production configuration.** Use a copy you have permission to test. Run the check offline and keep the file and report outside the repository. For example, check an Arista EOS file in the parent directory.
 

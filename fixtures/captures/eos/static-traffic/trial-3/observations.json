@@ -1,0 +1,154 @@
+{
+  "started": "2026-12-31T21:10:31.047921+00:00",
+  "stages": [
+    {
+      "stage": "empty",
+      "accepted": [
+        "vrf instance VrfRED",
+        "exit",
+        "ip routing",
+        "ipv6 unicast-routing",
+        "ip routing vrf VrfRED",
+        "ipv6 unicast-routing vrf VrfRED",
+        "interface Ethernet1",
+        "no switchport",
+        "ip address 192.0.2.101/30",
+        "ipv6 address 2001:db8:1::1/64",
+        "no shutdown",
+        "exit",
+        "interface Ethernet2",
+        "no switchport",
+        "ip address 198.51.100.1/29",
+        "ipv6 address 2001:db8:2::1/64",
+        "no shutdown",
+        "exit",
+        "interface Ethernet3",
+        "no switchport",
+        "vrf VrfRED",
+        "ip address 198.51.100.9/29",
+        "ipv6 address 2001:db8:3::1/64",
+        "no shutdown",
+        "exit",
+        "interface Ethernet4",
+        "no switchport",
+        "ip address 192.0.2.105/30",
+        "ipv6 address 2001:db8:4::1/64",
+        "no shutdown",
+        "exit",
+        "interface Ethernet5",
+        "no switchport",
+        "vrf VrfRED",
+        "ip address 192.0.2.105/30",
+        "ipv6 address 2001:db8:4::1/64",
+        "no shutdown",
+        "exit"
+      ],
+      "readback": {
+        "config": [],
+        "tables": {
+          "203.0.113.0/24": {
+            "default": [],
+            "VrfRED": []
+          },
+          "2001:db8:99::/64": {
+            "default": [],
+            "VrfRED": []
+          }
+        }
+      },
+      "repeat": {
+        "config": [],
+        "tables": {
+          "203.0.113.0/24": {
+            "default": [],
+            "VrfRED": []
+          },
+          "2001:db8:99::/64": {
+            "default": [],
+            "VrfRED": []
+          }
+        }
+      },
+      "members": {
+        "default": {
+          "interfacesV4": [
+            "Ethernet1",
+            "Ethernet2",
+            "Ethernet4"
+          ],
+          "interfacesV6": [
+            "Ethernet1",
+            "Ethernet2",
+            "Ethernet4"
+          ]
+        },
+        "VrfRED": {
+          "interfacesV4": [
+            "Ethernet3",
+            "Ethernet5"
+          ],
+          "interfacesV6": [
+            "Ethernet3",
+            "Ethernet5"
+          ]
+        }
+      },
+      "matched": true
+    }
+  ],
+  "complete": false,
+  "peers": {
+    "labdata0": [
+      "192.0.2.102",
+      "2001:db8:1::2"
+    ],
+    "labaccess2": [
+      "198.51.100.2",
+      "2001:db8:2::2"
+    ],
+    "labaccess3": [
+      "198.51.100.10",
+      "2001:db8:3::2"
+    ]
+  },
+  "peer_namespace": "rosetta-static",
+  "before_resolution": {
+    "ip": {
+      "connected": true,
+      "destination": false,
+      "neighbor": false
+    },
+    "ipv6": {
+      "connected": true,
+      "destination": false,
+      "neighbor": false
+    }
+  },
+  "echo_responses": {
+    "198.51.100.10": 2,
+    "2001:db8:3::2": 2
+  },
+  "default_echo_responses": {
+    "Ethernet1": {
+      "192.0.2.102": 2,
+      "2001:db8:1::2": 2
+    },
+    "Ethernet2": {
+      "198.51.100.2": 2,
+      "2001:db8:2::2": 2
+    }
+  },
+  "after_resolution": {
+    "ip": {
+      "connected": true,
+      "destination": false,
+      "neighbor": true
+    },
+    "ipv6": {
+      "connected": true,
+      "destination": false,
+      "neighbor": true
+    }
+  },
+  "finished": "2026-12-31T21:11:06.804878+00:00"
+}

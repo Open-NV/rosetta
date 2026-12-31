@@ -65,7 +65,7 @@ In [trial 6](../fixtures/captures/eos/static-paths/trial-6/observations.json), c
 | Remove the named routes | 2 | 0 |
 | Remove the remaining paths | 0 | 0 |
 
-During three port checks, Ethernet1 and Ethernet2 belonged to the default table and Ethernet3 belonged to `VrfRED` for both address families. Both gateways in `VrfRED` answered two probes each. We did not send traffic through the switch to the overlapping destinations or test a restart.
+During three port checks, Ethernet1 and Ethernet2 belonged to the default table and Ethernet3 belonged to `VrfRED` for both address families. Both gateways in `VrfRED` answered two probes each. We tested traffic to the overlapping destinations in [a separate experiment](#which-network-received-the-packets). Restart behavior remains open.
 
 ### Why the earlier trials failed
 
@@ -75,5 +75,42 @@ During three port checks, Ethernet1 and Ethernet2 belonged to the default table 
 - [Trial 6](../fixtures/captures/eos/static-paths/trial-6/provenance.json) used the [corrected guest permissions](../lab/eos/README.md#named-routing-tables) and set up the test peers’ IPv6 addresses after startup. The switch commands were identical to trial 4. The named routes appeared and we saw no routing agent restarts.
 
 To repeat on an isolated guest, follow the [cEOS setup](../lab/eos/README.md), stop other guests and run `bash lab/eos/run.sh static-paths`. The runner exits unsuccessfully if any path disagrees. A passing [offline replay](../tests/opennv/test_eos_static_paths.py) checks both the original failure and the successful run. The [translation tests](../tests/opennv/test_openconfig_static_matrix.py) check the expected commands across the eight profiles. [Additional tests](../tests/opennv/test_openconfig_static.py) replay selected VyOS and EOS readbacks and check that unsupported settings stop conversion.
+
+## Which network received the packets?
+
+**All 256 probes with a route reached a gateway in the intended network. None of the 192 probes without a route reached a gateway in either network.** [The fourth run](../fixtures/captures/eos/static-traffic/trial-4/observations.json) also delivered all 84 direct checks to the three gateway links. The [run record](../fixtures/captures/eos/static-traffic/trial-4/provenance.json) identifies the virtual switch and test scripts.
+
+We added two incoming Ethernet links to the [full lab configuration](../examples/eos-static-lab.cfg). Both sources use `192.0.2.106` and `2001:db8:4::2`. The switch uses the same gateway addresses on both links. The incoming port determines which routing table to use.
+
+| Incoming port | Table | Allowed next-hop ports when all paths are present |
+|---|---|---|
+| Ethernet4 | default | Ethernet1 and Ethernet2 |
+| Ethernet5 | VrfRED | Ethernet3 |
+
+Each pair of UDP packets has the same source and destination addresses and ports. A label inside each packet identifies the stage, incoming port, address family and probe. We watched all five links. A delivery counts only if the full packet matches after a single routing hop. Both copies must reach their own gateways when both tables have a route. If we remove a route from one table, its packets must never use the other table’s route.
+
+Each incoming port sent 16 IPv4 and 16 IPv6 probes per stage. The counts below combine both address families.
+
+| Change | Default probes delivered | VrfRED probes delivered |
+|---|---:|---:|
+| Start empty | 0/32 | 0/32 |
+| Add all six paths | 32/32 | 32/32 |
+| Remove the first default path per family | 32/32 | 32/32 |
+| Leave only the named routes | 0/32 | 32/32 |
+| Restore both default paths per family | 32/32 | 32/32 |
+| Remove the named routes | 32/32 | 0/32 |
+| Remove the remaining paths | 0/32 | 0/32 |
+
+With both default paths available, each family sent nine packets through Ethernet1 and seven through Ethernet2 in this run. The split can vary. With Ethernet1’s paths removed, all 16 per family went through Ethernet2.
+
+### Why the test checks every link
+
+[The first run](../fixtures/captures/eos/static-traffic/trial-1/observations.json) failed the opening check. All eight direct probes to the two default gateways went unanswered. Seeing no destination traffic at that point could have meant the test links were down. We kept that failure and added a check for each gateway in both address families before measuring traffic. In [the second run](../fixtures/captures/eos/static-traffic/trial-2/observations.json) all six gateway addresses answered pings from EOS. The same eight incoming probes still failed.
+
+The synthetic endpoints were sharing the default network with EOS. For [the third run](../fixtures/captures/eos/static-traffic/trial-3/provenance.json) we moved the five peer ends into a separate network namespace inside the same guest. Each endpoint kept its own Ethernet link. EOS retained the same configuration and we kept the same packet checks. The traffic worker stopped before counting packets. Reproducing the startup check exposed extra inactive tunnel devices supplied by Linux. The worker now requires exactly the five test links and loopback to be active and allows only known inactive kernel devices alongside them.
+
+To replay these checks offline, run `python -m pytest -q tests/opennv/test_eos_static_traffic.py`. The [tests](../tests/opennv/test_eos_static_traffic.py) also parse the full EOS example and recreate the routes at each stage. The [SONiC conversion above](#try-the-conversion-offline) supplies the route commands. Keep the device-specific routing switches and test interfaces in Rosetta’s native model.
+
+For a live repeat, use the [isolated lab setup](../lab/eos/README.md#named-routing-tables) and run `bash lab/eos/run.sh static-traffic` with other network guests stopped. These are short, one-way tests to the first hop. Check downstream delivery, return paths, restart behavior and physical hardware before relying on this in production.
 
 If you can test this on an Arista switch, compare the configured port, `show vrf`, and each address family’s routing table from the same point in time. Include the release and model when you [share a sanitized result](../CONTRIBUTING.md#share-a-production-example).

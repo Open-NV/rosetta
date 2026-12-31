@@ -1,0 +1,35 @@
+{
+  "platform": "eos",
+  "version": "cEOSarm-lab 4.35.8M",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "docker_image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "container": {
+    "network": "none",
+    "cpu_limit": 1,
+    "memory_limit_bytes": 3221225472,
+    "mounts": 0
+  },
+  "started_utc": "2026-12-31T21:09:45Z",
+  "finished_utc": "2026-12-31T21:11:08Z",
+  "removed": true,
+  "runner_revision": "07f48e5baf836c6c524bf050597f5431e4465822",
+  "exit_status": 1,
+  "mode": "static-traffic",
+  "example_sha256": {
+    "examples/sonic-static.json": "c1f80e43895983ee8bf18099995eab9dece948c5e235024556a76ad771d9dcd5",
+    "examples/eos-static.cfg": "34a38c79afac9b19fe15ec541fe73c339d61622063fb2230c96435bd1e39e110"
+  },
+  "limits": "One local cEOS guest and five private Ethernet peers. Short synthetic UDP measurements at the first hop only. No external connection, restart, independent downstream router or physical forwarding chips.",
+  "runner_sha256": {
+    "lab/eos/run.sh": "2ae00978e832ab8112bca529f6e36890d196eb03506ea3e3d6577b2772b8c9b9",
+    "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+    "lab/eos/campaign/run.py": "fadec5abbdaf642fbe7754071723a1426746d6fead3b90061bbe109b3d9d8429",
+    "lab/eos/static_paths/probe.py": "2dd070b20ba97507dbf79b392bde15901ce730c5602d6ac4698f03dc3778923f",
+    "lab/eos/static_paths/traffic.py": "23f5ff6f349044bfd2d2d42638eab7513693458964746992b7a977772e411134",
+    "lab/eos/vrf_health.py": "9635d3b38fe4554bc2a25b5526d3ef6bc1fed4e3519d6747452f0d4e4e87e5ef"
+  },
+  "artifact_sha256": {
+    "observations.json": "3121710b31c209dffdc7cfed78690e8ae06796bcfaa2a7664c6cdbc7e53e5de7"
+  },
+  "scope": "The peer endpoints moved to a separate namespace. The first traffic worker exited before recording counts. A separate reproduction found extra inactive kernel tunnel devices that the exact link-name check refused. No traffic result."
+}

@@ -45,9 +45,11 @@ The session configures a loopback, `ip routing`, an IPv4 route, and BGP AS 64512
 
 ## Named routing tables
 
-The `static-paths`, `rip-tagged`, `rip-tagged-staged` and `rip-tagged-transition` trials create a second routing table. Mounting the IPv4 and IPv6 directories separately left the new namespace’s forwarding settings read-only. Before starting EOS, these four modes instead make the guest's `/proc/sys/net` subtree writable. This covers additional network settings. The enclosing `/proc/sys` stays read-only. The runner checks that only loopback is up, uses Docker networking mode `none` and checks access in a temporary second namespace. It adds no host directory mounts.
+The `static-paths`, `static-traffic`, `rip-tagged`, `rip-tagged-staged` and `rip-tagged-transition` trials create a second routing table. Mounting the IPv4 and IPv6 directories separately left the new namespace’s forwarding settings read-only. Before starting EOS, these five modes instead make the guest's `/proc/sys/net` subtree writable. This covers additional network settings. The enclosing `/proc/sys` stays read-only. The runner checks that only loopback is up, uses Docker networking mode `none` and checks access in a temporary second namespace. It adds no host directory mounts.
 
 Use an isolated lab machine. The [health check](vrf_health.py) samples IPv4 and IPv6 forwarding permissions, protection of kernel hostname and VM swappiness, and routing agent failures. The [static test](../../docs/static-routes.md#what-the-switch-installed) assigns the synthetic IPv6 peer addresses after startup because EOS can disable IPv6 during boot. The [RIP tests](../../fixtures/captures/eos/rip-tagged/) check routes and tagged traffic separately.
+
+Run `bash lab/eos/run.sh static-traffic` to add two private ingress links to the static test. The [worker](static_paths/traffic.py) runs inside the guest and checks all five Ethernet pairs before it sends any probes. It binds only to their synthetic peer ends. Every stage requires direct gateway deliveries before and after the destination probes. A missing control, duplicate delivery, wrong next hop, residual probe from another stage or packet socket drop fails the run. The report retains commands, selected routes and counters. See [how to interpret the measurements](../../docs/static-routes.md#which-network-received-the-packets).
 
 ## Optional local BGP peer mode
 
