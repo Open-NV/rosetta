@@ -18,7 +18,7 @@ from lab.eos.cli_session import CliPty
 from lab.eos.ipv6 import datagrams, invoke, prepare, session
 from lab.eos.vlan_path.probe import verify
 from lab.eos.vlan_restart.probe import restart, started
-from opennv_rosetta import ROOT, parse, translate
+from opennv_rosetta import ROOT, ConfigError, parse, translate
 from opennv_rosetta.openconfig import from_openconfig, to_openconfig
 
 SOURCE = Path(__file__).resolve().parents[3] / "examples/iosxe-bgp-ipv6-filters.cfg"
@@ -145,6 +145,34 @@ def observe(cid, path, rendered, withdrawn):
             (path / f"{view}{suffix}.cfg").write_text(scoped)
 
 
+def await_restore(cid, directory, rendered):
+    # The version command can become available before EOS finishes loading startup-config.
+    history = []
+    for attempt in range(25):
+        verify(cid)
+        sample = {}
+        for view in ("startup", "running"):
+            reply = subprocess.run(
+                ["docker", "exec", cid, "Cli", "-p", "15", "-c", "show " + view + "-config"],
+                timeout=12,
+                capture_output=True,
+                text=True,
+            )
+            sample[view + "_hostname"] = "hostname " + session.HOSTNAME in reply.stdout.splitlines()
+            try:
+                extract(reply.stdout, rendered, False)
+                sample[view + "_filters"] = reply.returncode == 0
+            except (CampaignError, ConfigError):
+                sample[view + "_filters"] = False
+        history.append(sample)
+        (directory / "readiness.json").write_text(json.dumps(history, indent=2) + "\n")
+        if all(sample.values()):
+            return
+        if attempt < 24:
+            time.sleep(4)
+    raise CampaignError("Did not observe saved IPv6 settings and hostname after restart")
+
+
 def endpoints(cid):
     prepare.prepare(cid)
     for args in (
@@ -182,6 +210,50 @@ def endpoints(cid):
         subprocess.run(
             ["docker", "exec", cid, "ip", *args], check=True, capture_output=True, timeout=8
         )
+
+
+def check_sender(cid, directory):
+    # A veth may carry a partial UDP checksum to a software switch. Compare
+    # the same direct peer destination before and after sender-side checksums.
+    receiver = invoke.verify_namespace(cid)
+    tester = ["ip", "netns", "exec", TESTER]
+
+    def read(launcher, *args):
+        proc = subprocess.run(
+            ["docker", "exec", cid, *launcher, *args],
+            text=True,
+            capture_output=True,
+            check=True,
+            timeout=8,
+        )
+        return proc.stdout
+
+    def checksums():
+        raw = read(tester, "ethtool", "-k", "labacl0")
+        match = re.search(r"(?m)^tx-checksumming: (on|off)\b", raw)
+        if not match:
+            raise CampaignError("No sender checksum setting")
+        return match[1]
+
+    def errors():
+        raw = read(receiver, "cat", "/proc/net/snmp6")
+        return int(dict(line.split() for line in raw.splitlines())["Udp6InCsumErrors"])
+
+    readings = {}
+    for condition in ("initial", "software"):
+        if condition == "software":
+            read(tester, "ethtool", "-K", "labacl0", "tx", "off")
+        tx = checksums()
+        prior = errors()
+        delivered = traffic(cid, "control")["connected"]
+        readings[condition] = {
+            "tx_offload": tx,
+            "received": delivered,
+            "bad_checksums": errors() - prior,
+        }
+        (directory / "sender.json").write_text(json.dumps(readings, indent=2) + "\n")
+    if readings["software"]["tx_offload"] != "off":
+        raise CampaignError("Sender offload did not change")
 
 
 def traffic(cid, stage):
@@ -247,8 +319,11 @@ def run(cid, root):
             restart(cid)
         results["boot"].append(started(cid).decode("ascii"))
         save()
+        if stage == "restored":
+            await_restore(cid, directory, rendered)
         observe(cid, directory, rendered, False)
         endpoints(cid)
+        check_sender(cid, directory)
 
         def measure(active):
             label = stage if active else removed

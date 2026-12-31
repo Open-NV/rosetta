@@ -29,7 +29,7 @@ def send(stage):
         sock.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_UNICAST_HOPS, LIMIT)
         for index in range(-3, COUNT):
             for label, address in TARGETS.items():
-                if index < 0 and label != "connected":
+                if (stage == "control" or index < 0) and label != "connected":
                     continue
                 message = marker(stage, label, index)
                 if sock.sendto(message, (address, PORT)) != len(message):
@@ -75,7 +75,7 @@ def receive(stage):
 
 if __name__ == "__main__":
     mode, phase = sys.argv[1:]
-    if phase not in {"before", "removed", "restored", "removed-again"}:
+    if phase not in {"control", "before", "removed", "restored", "removed-again"}:
         raise SystemExit(2)
     if mode == "send":
         send(phase)
