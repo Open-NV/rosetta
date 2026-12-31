@@ -1,0 +1,42 @@
+hostname ROSETTA-EOS-BGP-IPV6
+ip routing
+ipv6 unicast-routing
+interface Ethernet1
+description LAB-ROSETTA-BGP-IPV6-PEER-LINK
+no switchport
+ipv6 address 2001:db8:1::1/64
+exit
+ipv6 route 2001:db8:210::/64 Null0
+ipv6 route 2001:db8:211::/64 Null0
+interface Ethernet2
+no switchport
+ipv6 address 2001:db8:2::1/64
+exit
+ipv6 prefix-list BLOCKED-V6
+seq 10 permit 2001:db8:111::/48 le 128
+exit
+ipv6 prefix-list PARTNER-V6
+seq 10 permit 2001:db8:110::/47 ge 64 le 72
+exit
+ipv6 prefix-list LOCAL-V6
+seq 10 permit 2001:db8:210::/64
+exit
+route-map FROM-PARTNER-V6 deny 10
+match ipv6 address prefix-list BLOCKED-V6
+exit
+route-map FROM-PARTNER-V6 permit 20
+match ipv6 address prefix-list PARTNER-V6
+exit
+route-map TO-PARTNER-V6 permit 10
+match ipv6 address prefix-list LOCAL-V6
+exit
+router bgp 64512
+router-id 192.0.2.101
+neighbor 2001:db8:1::2 remote-as 64513
+address-family ipv6
+neighbor 2001:db8:1::2 activate
+neighbor 2001:db8:1::2 route-map FROM-PARTNER-V6 in
+neighbor 2001:db8:1::2 route-map TO-PARTNER-V6 out
+network 2001:db8:210::/64
+network 2001:db8:211::/64
+end

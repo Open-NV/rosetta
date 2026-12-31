@@ -1,0 +1,58 @@
+{
+  "release": "cEOSarm-lab 4.35.8M",
+  "runner_revision": "af29ab96e589dbc9239608c31b669cc59601cdf7",
+  "runner_sha256": {
+    "lab/eos/run.sh": "128e7e54a8163a1831e019f1d381fd4df2dae5e5f6e3e4114d85c68f83d523e0",
+    "lab/eos/campaign/run.py": "fadec5abbdaf642fbe7754071723a1426746d6fead3b90061bbe109b3d9d8429",
+    "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+    "lab/eos/peer/invoke.py": "d2d5db1df3683302cb44de09cef3c57d6d284b6306ac20088e18d96d6fb7d3d4",
+    "lab/eos/peer/peer_worker.py": "d24d261d970cd6b81bb7ad309e5aa25130b238271c449c4eb3dfac870ae50cc9",
+    "lab/eos/ipv6/datagrams.py": "14e4064cbed192ac6c01f7a0af5f0a4568e3a2e7a63399222472d5e8308ffa1e",
+    "lab/eos/ipv6/restart.py": "e9a1272c2e90df9fd9873264f05d6020a9e121afc9510072b9cf3b94a9829d8c",
+    "lab/eos/ipv6/invoke.py": "dfa97de4a4f505a1f1675336d7c3b80732b731516afba3fef43cf03d282eaf56",
+    "lab/eos/ipv6/peer_worker.py": "919698f0c58bb2166e8137715c0b74483346f3dd5299d1afdf2dab2ace00e595",
+    "lab/eos/ipv6/session.py": "b27075ebc24bf137a6a0ca37bfb78cab2ad005042982147ae04638f17fff1692",
+    "lab/eos/ipv6/prepare.py": "b6ede60053d9b518f479df762480a81e98d8820d2aaa20f5e8c3b758f90ed373",
+    "lab/eos/vlan_restart/probe.py": "bb83cf4428958222427efb43563984b2827c19630a09e79f9879ce9f46306f4f",
+    "lab/eos/vlan_restart/unicast.py": "d5c5906e55a565e9aa8efbe073e22af768acab366d46b9ca5b5cea9bc25ce7e2",
+    "lab/eos/vlan_path/probe.py": "453b3e81c86593b4c3fdfcde713d78a3b49c0e0a4738033a533189e8593e883a",
+    "lab/eos/vlan_path/frames.py": "71de4048d7b519ebf9bb394f2f1fe179dcb53c68bec623f43e1c9a424fe268a3",
+    "lab/eos/ethernet_security/probe.py": "147dab01816d63b6dbe409cebc5db605a4ccf5abc8ca7029b0154903cd04a0d4"
+  },
+  "conversion_sha256": {
+    "opennv_rosetta/openconfig.py": "57ab933071bf5e5c65053f2769fcece9a3d9d7f7d2f14201c5d62f66883a499a",
+    "opennv_rosetta/openconfig_bgp.py": "acd7adaa140452cc27f0b56181ad00c8dd8649e27dc2acf32e31c331a821ab85",
+    "opennv_rosetta/openconfig_policy.py": "d0a288c428bdb72ddf24d0d69d76df9881fc3b031dcc462682ccbff7cd5a41a2",
+    "examples/iosxe-bgp-ipv6-filters.cfg": "d56ed4c523b4c7bf7ad6591899cfcd6a3f12920efde9915f1bd389ffa4715805",
+    "ntc_rosetta/yang/openconfig/release/models/policy/openconfig-routing-policy.yang": "d49dfe6689c39ae77ba577ce324d8317e967e2cc089359d79c0da1af119cc9fa",
+    "ntc_rosetta/yang/openconfig/release/models/network-instance/openconfig-network-instance.yang": "0f429b8ee9c6276e7214b4a4e20a96184e73bf126465782cd88c5bf7c41cc529"
+  },
+  "started_utc": "2026-12-31T23:08:59Z",
+  "finished_utc": "2026-12-31T23:12:06Z",
+  "resources": {
+    "network": "none",
+    "cpus": 1,
+    "memory_bytes": 3221225472,
+    "image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+    "mounts": 0
+  },
+  "artifacts": {
+    "before/readback.json": "3f3cc4e5067c0311923916baa39b20155ab1b058dff092d673dff3c933a53c2b",
+    "before/running-withdrawn.cfg": "08338f45cd53aba6b786da651520800c8a08a52739613f28de9a687f4e675393",
+    "before/running.cfg": "68a3c343a886c83903475fc9d6060030a22f746b38bc81c7f206021e4af17706",
+    "before/sender.json": "005827c7682e3e48ae2ddc8c4ab850f7372707d67845a1fa662bedf43870468e",
+    "before/startup-withdrawn.cfg": "68a3c343a886c83903475fc9d6060030a22f746b38bc81c7f206021e4af17706",
+    "before/startup.cfg": "68a3c343a886c83903475fc9d6060030a22f746b38bc81c7f206021e4af17706",
+    "before/withdraw-candidate.txt": "5a57843c0e6a05bdc21bfe254a9144531f2056d479f0645c92bb86b0b923c060",
+    "openconfig.json": "6b75956df0ed5864cd0b731bec1c73085f2d4dc334bf6c7e2c121a7b8b739e8c",
+    "progress.json": "0e3599163368057206a3f1cd30e18459da1e39d5b3ea9eb07ac8ad4ceac8472f",
+    "submitted.txt": "7874c81568a697bf69b8fdfac3a8d68d063d52da41cc7c90b8045f0c3bbb5c6a",
+    "translated.cfg": "cbf8c91d38de5fdbc06ded4bf4810e70b7cf6ce8bb0415fcf329a034d97276da"
+  },
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "command": "bash lab/eos/run.sh ipv6-filter-restart",
+  "source": "examples/iosxe-bgp-ipv6-filters.cfg",
+  "scope": "One virtual switch, one restart, one IPv6 peer session. OpenConfig supplies the neighbor and policies. The lab supplies two Ethernet links, local routes and BGP network statements.",
+  "exit_code": 1,
+  "outcome": "Before restart, both withdrawals and packet checks passed. A running configuration query timed out after 12 seconds on the second boot. No post-restart configuration or traffic result."
+}

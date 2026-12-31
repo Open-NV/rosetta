@@ -125,15 +125,17 @@ Try [a BGP neighbor on EOS or VyOS](docs/openconfig-bgp.md), [a tagged IOS XE li
 
 ## Help test Rosetta on real networks
 
-We developed and tested most features in virtual labs. For [165 of 211 feature families](inventory/qualification.md), we confirmed at least one setting on a virtual device. We checked traffic forwarding for 36. Real routers and switches can behave differently, especially after a restart.
+We developed and tested most features in virtual labs. For [165 of 211 feature families](inventory/qualification.md), we confirmed at least one setting on a virtual device. We checked traffic forwarding for 39. Real devices and software releases can behave differently.
 
-**Try Rosetta with a real production configuration.** Use a copy you have permission to test. Run the check offline and keep the file and report outside the repository. For example, check an Arista EOS file in the parent directory.
+**Test a copy of a production configuration offline.** Use a file you have permission to test. Keep it and the report outside the repository. This example checks an Arista EOS file in the parent directory.
 
 ```sh
 .venv/bin/rosetta audit eos ../leaf.cfg
 ```
 
-[Review the report](docs/audit.md#what-to-do-if-the-file-is-unsupported). Did Rosetta miss a command, change its meaning or get it right? **[Share a sanitized example using the short GitHub template](CONTRIBUTING.md#share-a-production-example).** A few lines from a real device can become a repeatable test. You can contribute without writing code.
+[Review the report](docs/audit.md#what-to-do-if-the-file-is-unsupported). Did Rosetta miss a command, change its meaning or get it right?
+
+**[Contribute a sanitized example](CONTRIBUTING.md#share-a-production-example).** Include the device model, OS version, a few lines that show the behavior, and what you expected and observed. We can turn both successes and failures into repeatable tests. No coding required.
 
 **Never post a full configuration, secrets or identifying details.**
 

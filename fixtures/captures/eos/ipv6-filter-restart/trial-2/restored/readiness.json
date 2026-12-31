@@ -1,0 +1,8 @@
+[
+  {
+    "startup_hostname": true,
+    "startup_filters": true,
+    "running_hostname": true,
+    "running_filters": true
+  }
+]

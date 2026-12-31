@@ -1,0 +1,19 @@
+{
+  "boot": [
+    "2026-12-31T23:05:50.152746049Z",
+    "2026-12-31T23:07:53.356093425Z"
+  ],
+  "traffic": {
+    "before": {
+      "connected": 8,
+      "accepted": 8,
+      "denied": 0
+    },
+    "removed": {
+      "connected": 8,
+      "accepted": 0,
+      "denied": 0
+    }
+  },
+  "complete": false
+}

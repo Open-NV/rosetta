@@ -1,0 +1,35 @@
+{
+  "boot": [
+    "2026-12-31T23:12:42.167980336Z",
+    "2026-12-31T23:14:42.202506336Z"
+  ],
+  "prompt_matches_hostname": {
+    "before": true,
+    "removed": true,
+    "restored": true,
+    "removed-again": true
+  },
+  "traffic": {
+    "before": {
+      "connected": 8,
+      "accepted": 8,
+      "denied": 0
+    },
+    "removed": {
+      "connected": 8,
+      "accepted": 0,
+      "denied": 0
+    },
+    "restored": {
+      "connected": 8,
+      "accepted": 8,
+      "denied": 0
+    },
+    "removed-again": {
+      "connected": 8,
+      "accepted": 0,
+      "denied": 0
+    }
+  },
+  "complete": true
+}

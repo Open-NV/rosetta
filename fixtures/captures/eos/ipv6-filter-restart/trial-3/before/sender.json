@@ -1,0 +1,12 @@
+{
+  "initial": {
+    "tx_offload": "on",
+    "received": 0,
+    "bad_checksums": 11
+  },
+  "software": {
+    "tx_offload": "off",
+    "received": 8,
+    "bad_checksums": 0
+  }
+}

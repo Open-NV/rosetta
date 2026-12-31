@@ -79,3 +79,23 @@ withdrawal test with a pre-removal peer checkpoint, rejects any earlier
 nonempty withdrawal, and requires the exact observed withdrawal set after
 that checkpoint. The validator supports both schema versions. The
 preserved version 1 capture does not imply version 2's additional checks.
+
+## Translated IPv6 filters across a restart
+
+[View the four trials and packet counts](../../../docs/openconfig-bgp-filters.md#ipv6-filters-across-a-restart).
+
+Use the [cEOS lab prerequisites](../README.md) and run this from the repository root with Rosetta installed in the active Python environment. Let the previous network OS exit first.
+
+```sh
+bash lab/eos/run.sh ipv6-filter-restart
+```
+
+The [runner](restart.py) converts [an IOS XE neighbor and its filters](../../../examples/iosxe-bgp-ipv6-filters.cfg) through OpenConfig. It checks the rendered commands against the approved translation before sending them to the isolated switch. The lab adds the Ethernet links, two local routes and their BGP advertisements. It saves the running configuration once, before the first exchange.
+
+- Ethernet1 connects EOS to the IPv6 peer above. Ethernet2 connects it to a separate sender at `2001:db8:2::2`. Both endpoints live inside the guest in separate network namespaces.
+- The [sender](datagrams.py) sends eight numbered UDP packets per destination. The receiver checks source, payload, destination, duplicates and the IPv6 hop limit. The limit must decrease from 42 to 41. Three earlier packets warm up the directly connected path and do not count toward delivery.
+- The runner first checks UDP delivery to the connected destination with the virtual sender's original settings. It then turns off transmit checksum offload on `labacl0` inside the sender namespace, reads the setting back and repeats the check. The receiver records its UDP checksum error count for each interval. Neither the host nor the switch ports need an offload change.
+- The connected destination `2001:db8:1::2` must receive all eight packets. The learned destination `2001:db8:110::7` should receive eight while its route is present and none after withdrawal. The filtered destination `2001:db8:111::7` should receive none in either phase.
+- After withdrawing the partner routes, the runner removes one EOS advertisement without saving. It checks both the running and startup configurations and restarts the same container. Before reconnecting, it verifies that the saved advertisement and filters have returned. It creates fresh endpoints and repeats the exchange.
+
+The external cache under `captures/ipv6-filter-restart/` holds the submitted commands, filtered configurations, boot times, peer observations and packet counts. Keep the session log private. A completed exchange alone cannot establish packet delivery. Check the control counts and the exit status.

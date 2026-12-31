@@ -1,0 +1,107 @@
+{
+  "schema_version": 2,
+  "captured_utc": "2026-12-31T23:03:52.546486+00:00",
+  "container_network_mode": "none",
+  "peer_namespace": "rosetta-peer",
+  "eos_endpoint": "2001:db8:1::1",
+  "peer_endpoint": "2001:db8:1::2",
+  "eos_as": 64512,
+  "peer_as": 64513,
+  "afi": 2,
+  "safi": 1,
+  "vrf": "default",
+  "checks": {
+    "ipv6_unicast_capability_negotiated": true,
+    "peer_mp_reach_announced": [
+      "2001:db8:110::/64",
+      "2001:db8:111::/64"
+    ],
+    "peer_mp_unreach_withdrew": [
+      "2001:db8:110::/64",
+      "2001:db8:111::/64"
+    ],
+    "eos_mp_reach_exact_ever_announced": [
+      "2001:db8:210::/64"
+    ],
+    "eos_mp_unreach_allowed_observed": [
+      "2001:db8:210::/64"
+    ],
+    "eos_export_set_after_withdrawal": [],
+    "eos_export_exact_set_before_network_removal": [
+      "2001:db8:210::/64"
+    ],
+    "eos_mp_unreach_exact_observed_after_checkpoint": [
+      "2001:db8:210::/64"
+    ],
+    "no_eos_prefix_withdrawal_before_checkpoint": true
+  },
+  "observed_bgp_table": {
+    "initial": {
+      "2001:db8:110::/64": {
+        "present": true,
+        "selected": true,
+        "via_pinned_peer": true
+      },
+      "2001:db8:111::/64": {
+        "present": false,
+        "selected": false,
+        "via_pinned_peer": false
+      },
+      "2001:db8:210::/64": {
+        "present": true,
+        "selected": true,
+        "via_pinned_peer": false
+      },
+      "2001:db8:211::/64": {
+        "present": true,
+        "selected": true,
+        "via_pinned_peer": false
+      }
+    },
+    "after_peer_withdrawal": {
+      "2001:db8:110::/64": {
+        "present": false,
+        "selected": false,
+        "via_pinned_peer": false
+      },
+      "2001:db8:111::/64": {
+        "present": false,
+        "selected": false,
+        "via_pinned_peer": false
+      },
+      "2001:db8:210::/64": {
+        "present": true,
+        "selected": true,
+        "via_pinned_peer": false
+      },
+      "2001:db8:211::/64": {
+        "present": true,
+        "selected": true,
+        "via_pinned_peer": false
+      }
+    },
+    "after_eos_withdrawal": {
+      "2001:db8:110::/64": {
+        "present": false,
+        "selected": false,
+        "via_pinned_peer": false
+      },
+      "2001:db8:111::/64": {
+        "present": false,
+        "selected": false,
+        "via_pinned_peer": false
+      },
+      "2001:db8:210::/64": {
+        "present": false,
+        "selected": false,
+        "via_pinned_peer": false
+      },
+      "2001:db8:211::/64": {
+        "present": true,
+        "selected": true,
+        "via_pinned_peer": false
+      }
+    }
+  },
+  "raw_cli_output_retained": false
+}

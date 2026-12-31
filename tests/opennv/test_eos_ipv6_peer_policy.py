@@ -122,7 +122,10 @@ def test_eos_removal_waits_for_peer_checkpoint(monkeypatch, tmp_path):
         def command(self, command, mode, hostname):
             activity.append(command)
             if command == "show running-config":
-                return " network " + session.DENIED_OUT
+                lines = ["hostname " + session.HOSTNAME, " network " + session.DENIED_OUT]
+                if "no network " + session.ALLOWED_OUT not in activity:
+                    lines.append(" network " + session.ALLOWED_OUT)
+                return "\n".join(lines)
 
         def close(self):
             pass
@@ -135,6 +138,8 @@ def test_eos_removal_waits_for_peer_checkpoint(monkeypatch, tmp_path):
     )
     invoke.withdraw_export("synthetic-guest", tmp_path, None, None)
     index = activity.index("no network " + session.ALLOWED_OUT)
+    assert "show running-config" in activity[:index]
+    assert "show running-config" in activity[index + 1 :]
     assert activity[index - 3 : index] == [
         "address-family ipv6",
         "CHECK_PRE_REMOVAL",
