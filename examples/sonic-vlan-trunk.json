@@ -1,0 +1,46 @@
+{
+  "PORT": {
+    "Ethernet0": {
+      "description": "LAB-CAMPAIGN-TRUNK"
+    }
+  },
+  "VLAN": {
+    "Vlan110": {
+      "vlanid": "110",
+      "alias": "LAB_CAMPAIGN_110"
+    },
+    "Vlan120": {
+      "vlanid": "120",
+      "alias": "LAB_CAMPAIGN_120"
+    },
+    "Vlan130": {
+      "vlanid": "130",
+      "alias": "LAB_CAMPAIGN_130"
+    },
+    "Vlan140": {
+      "vlanid": "140",
+      "alias": "LAB_CAMPAIGN_140"
+    },
+    "Vlan150": {
+      "vlanid": "150",
+      "alias": "LAB_CAMPAIGN_150"
+    }
+  },
+  "VLAN_MEMBER": {
+    "Vlan110|Ethernet0": {
+      "tagging_mode": "tagged"
+    },
+    "Vlan120|Ethernet0": {
+      "tagging_mode": "tagged"
+    },
+    "Vlan130|Ethernet0": {
+      "tagging_mode": "tagged"
+    },
+    "Vlan140|Ethernet0": {
+      "tagging_mode": "tagged"
+    },
+    "Vlan150|Ethernet0": {
+      "tagging_mode": "untagged"
+    }
+  }
+}

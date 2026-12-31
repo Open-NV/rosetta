@@ -9,7 +9,7 @@ module openconfig-if-ethernet {
 
   // import some basic types
   import openconfig-interfaces { prefix oc-if; }
-  import iana-if-type { prefix ianaift; }
+  import iana-if-type { prefix iana-if-type; }
   import openconfig-yang-types { prefix oc-yang; }
   import openconfig-extensions { prefix oc-ext; }
 
@@ -430,7 +430,8 @@ module openconfig-if-ethernet {
     interfaces model";
 
     uses ethernet-top {
-      when "oc-if:state/oc-if:type = 'ianaift:ethernetCsmacd'" {
+      // OpenNV uses the configured type so the condition works without state.
+      when "oc-if:config/oc-if:type = 'iana-if-type:ethernetCsmacd'" {
       description "Additional interface configuration parameters when
       the interface type is Ethernet";
       }

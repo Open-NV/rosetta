@@ -99,9 +99,9 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| VLAN database | V | [local-readback 920](#source-920) | [Path](../schema/search.md#match-sonic-vlan-database) | [Vector 5](../../fixtures/typed/sonic.json#L363) · [Strict 3](../../fixtures/research/sonic.json#L2761) | Single, list, range, name, suspension and reserved IDs |
-| Access VLAN | V | [local-readback 24](#source-24) | — | [Vector 1](../../fixtures/typed/sonic.json#L329) · [Strict 1](../../fixtures/research/sonic.json#L10) | Untagged PVID, voice VLAN by ID or name, phone tagging, auxiliary, access fallback and default VLAN |
-| Trunk VLANs | V | [local-readback 920](#source-920) | — | [Vector 2](../../fixtures/typed/sonic.json#L312) · [Strict 4](../../fixtures/research/sonic.json#L2782) | Native, allowed all/none, add/remove/except, disjoint ranges and tagging |
+| VLAN database | V | [local-readback 920](#source-920) · [local-readback 1491](#source-1491) | [Path](../schema/search.md#match-sonic-vlan-database) | [Vector 5](../../fixtures/typed/sonic.json#L363) · [Strict 3](../../fixtures/research/sonic.json#L2761) | Single, list, range, name, suspension and reserved IDs |
+| Access VLAN | V | [local-readback 24](#source-24) · [local-readback 1491](#source-1491) | — | [Vector 1](../../fixtures/typed/sonic.json#L329) · [Strict 4](../../fixtures/research/sonic.json#L10) | Untagged PVID, voice VLAN by ID or name, phone tagging, auxiliary, access fallback and default VLAN |
+| Trunk VLANs | V | [local-readback 920](#source-920) · [local-readback 1491](#source-1491) | — | [Vector 2](../../fixtures/typed/sonic.json#L312) · [Strict 9](../../fixtures/research/sonic.json#L2782) | Native, allowed all/none, add/remove/except, disjoint ranges and tagging |
 | SVI and IRB | V | [local-readback 26](#source-26) · [local-readback 37](#source-37) | [Path](../schema/search.md#match-sonic-svi-and-irb) | [Vector 2](../../fixtures/typed/sonic.json#L401) · [Strict 2](../../fixtures/research/sonic.json#L24) | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
 | VTP and DTP | - | — | — | — | Version, domain, pruning, server/client/transparent and negotiation |
 | Private VLAN | ? | — | — | — | Isolated, community, promiscuous, associations and trunk mapping |
@@ -2693,3 +2693,9 @@ CONFIG_DB returned eleven router advertisement and DHCPv6 filter configurations 
 **local-control-plane** · [SONiC VS master.1318746-cbd805516 host ports](../../fixtures/captures/sonic/first-hop/trial.json)
 
 All 19 rules became Active. Simulated switch entries matched the selected ingress ports, masks, priorities and actions. Removal cleared the test tables between cases. Packet delivery, physical hardware and restart remain unverified.
+
+### Source 1491
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 OpenConfig VLAN translations](../../fixtures/captures/sonic/campaigns/sonic-oc-vlan-8/manifest.json)
+
+Eight conversions from five source profiles returned all supplied CONFIG_DB settings, including 28 VLAN memberships. One source was a saved Arista cEOS trunk. No forwarding, tag rewrite, bundle operation or persistence was tested.

@@ -9,6 +9,7 @@ from yangson.enumerations import ContentType
 from yangson.exceptions import YangsonException
 
 from . import encapsulation, ethernet, sonic, xr_interfaces
+from . import openconfig_switching as switched
 from .model import PLATFORMS, ROOT, ConfigError, validate
 from .openconfig_system import expand_default_ports, export_system, import_system
 
@@ -54,7 +55,9 @@ def _interface_type(name):
     if re.fullmatch(r"(?:Loopback[0-9]+|lo[0-9]*)", name):
         return "iana-if-type:softwareLoopback"
     if _ETHERNET.fullmatch(name):
-        return "iana-if-type:ethernetCsmacd"
+        return switched.ETH
+    if switched.PORT_CHANNEL.fullmatch(name):
+        return switched.LAG
     raise ConfigError("OpenConfig requires a recognized loopback or Ethernet interface")
 
 
@@ -128,7 +131,9 @@ def _export_ports(interfaces, vrfs, platform):
         cfg = item["config"]
         if (
             item.keys() != {"name", "config"}
-            or cfg.keys() - {"name", "description", "enabled", "address", "dot1q", "vrf"}
+            or cfg.keys()
+            - {"name", "description", "enabled", "address", "dot1q", "vrf"}
+            - switched.FIELDS
             or cfg.get("address") == []
         ):
             raise ConfigError(_ERROR)
@@ -139,6 +144,12 @@ def _export_ports(interfaces, vrfs, platform):
         index = int(suffix) if dot else 0
         config = {"name": parent, "type": _interface_type(parent)}
         port = ports.setdefault(parent, {"name": parent, "config": config})
+        if switched.FIELDS.intersection(cfg):
+            if dot:
+                raise ConfigError("Switched VLANs require a parent interface")
+            port.update(switched.export_port(cfg, config["type"]))
+        elif config["type"] == switched.LAG:
+            raise ConfigError("Only switched port channels have an OpenConfig mapping")
         if not index:
             port["config"].update(_settings(cfg))
             if cfg.keys() == {"name"}:
@@ -154,14 +165,20 @@ def _export_ports(interfaces, vrfs, platform):
             vrf.setdefault("interfaces", {"interface": []})["interface"].append(
                 {"id": name, "config": binding}
             )
+    if any(
+        "subinterfaces" in p and (switched.ETHERNET in p or switched.AGGREGATION in p)
+        for p in ports.values()
+    ):
+        raise ConfigError("A switched port cannot also have routed units")
     if any("subinterfaces" in ports[name] for name in bare):
         raise ConfigError("Cannot distinguish an empty parent from an implied Ethernet port")
     return list(ports.values())
 
 
 def _export(candidate, platform=None):
-    device = candidate[ROOT]
-    if not device or device.keys() - {"system", "interfaces", "network-instances"}:
+    device = deepcopy(candidate[ROOT])
+    switched.prepare_source(device, platform)
+    if not device or device.keys() - {"system", "interfaces", "network-instances", "vlans"}:
         raise ConfigError(_ERROR)
     result = {}
     if "system" in device:
@@ -169,7 +186,11 @@ def _export(candidate, platform=None):
     vrfs = {}
     if "network-instances" in device:
         vrfs = _export_vrfs(device["network-instances"])
-        result[INSTANCES] = {"network-instance": list(vrfs.values())}
+    instances = list(vrfs.values())
+    if "vlans" in device:
+        instances.append(switched.export_vlans(device["vlans"]))
+    if instances:
+        result[INSTANCES] = {"network-instance": instances}
     if "interfaces" in device:
         result[INTERFACES] = {"interface": _export_ports(device["interfaces"], vrfs, platform)}
     return result
@@ -203,9 +224,12 @@ def _import_tags(unit):
     raise ConfigError("Expected one exact OpenConfig VLAN match")
 
 
-def _import_vrfs(instances, bindings):
+def _import_vrfs(instances, bindings, device):
     rows = []
     for vrf in instances["network-instance"]:
+        if vrf["name"] == "default":
+            device["vlans"] = switched.import_vlans(vrf)
+            continue
         name = vrf["name"]
         rows.append({"name": name, "config": {"name": name}})
         for member in vrf.get("interfaces", {}).get("interface", []):
@@ -214,12 +238,17 @@ def _import_vrfs(instances, bindings):
             if key in bindings:
                 raise ConfigError("An interface cannot belong to multiple VRFs")
             bindings[key] = name
-    return {"network-instance": rows}
+    if rows:
+        device["network-instances"] = {"network-instance": rows}
 
 
 def _import_port(item, bindings):
     parent = item["name"]
     base = {"name": parent, **_settings(item["config"])}
+    if switched.ETHERNET in item or switched.AGGREGATION in item:
+        if "subinterfaces" in item:
+            raise ConfigError("A switched port cannot also have routed units")
+        base.update(switched.import_port(item))
     units = item.get("subinterfaces", {}).get("subinterface", [])
     rows = []
     for unit in units:
@@ -253,7 +282,15 @@ def _ordered(data):
     result = deepcopy(data)
     if SYSTEM in data:
         expand_default_ports(result[SYSTEM])
+    result.get(INSTANCES, {}).get("network-instance", []).sort(key=lambda row: row["name"])
     for port in result.get(INTERFACES, {}).get("interface", []):
+        for key in (switched.ETHERNET, switched.AGGREGATION):
+            if key in port:
+                cfg = port[key][switched.SWITCHED]["config"]
+                if "trunk-vlans" in cfg:
+                    cfg["trunk-vlans"] = switched.trunk_list(
+                        switched.trunk_expression(cfg["trunk-vlans"])
+                    )
         port.get("subinterfaces", {}).get("subinterface", []).sort(key=lambda row: row["index"])
     for vrf in result.get(INSTANCES, {}).get("network-instance", []):
         vrf.get("interfaces", {}).get("interface", []).sort(key=lambda row: row["id"])
@@ -275,7 +312,15 @@ def _target_ports(device, platform, interface_map):
         targets.add(target)
         if not platform:
             continue
-        if _ETHERNET.fullmatch(parent):
+        if switched.PORT_CHANNEL.fullmatch(parent):
+            if platform not in switched.PROFILES:
+                raise ConfigError("No switched port-channel mapping for this target")
+            pattern = (
+                sonic.L3_TABLES["PORTCHANNEL_INTERFACE"]
+                if platform == "sonic"
+                else r"[Pp]ort-[Cc]hannel[1-9][0-9]{0,4}"
+            )
+        elif _ETHERNET.fullmatch(parent):
             pattern = {
                 "iosxr": xr_interfaces.ETHERNET,
                 "sonic": sonic.L3_TABLES["INTERFACE"],
@@ -314,7 +359,7 @@ def from_openconfig(data, *, platform=None, interface_map=None):
         if SYSTEM in data:
             device["system"] = import_system(data[SYSTEM])
         if INSTANCES in data:
-            device["network-instances"] = _import_vrfs(data[INSTANCES], bindings)
+            _import_vrfs(deepcopy(data[INSTANCES]), bindings, device)
         if INTERFACES in data:
             device["interfaces"] = {
                 "interface": [
@@ -328,7 +373,8 @@ def from_openconfig(data, *, platform=None, interface_map=None):
             raise ConfigError(_ERROR)
     except (KeyError, IndexError, TypeError, AttributeError):
         raise ConfigError(_ERROR) from None
-    if interface_map is None and (platform is None or "interfaces" not in device):
+    if interface_map is None and platform is None:
         return candidate
     _target_ports(device, platform, {} if interface_map is None else interface_map)
+    switched.prepare_target(device, platform)
     return validate({ROOT: device})

@@ -1,0 +1,79 @@
+{
+  "openconfig-network-instance:network-instances": {
+    "network-instance": [
+      {
+        "name": "default",
+        "config": {
+          "name": "default",
+          "type": "openconfig-network-instance-types:DEFAULT_INSTANCE"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "vlan-id": 110,
+              "config": {
+                "vlan-id": 110,
+                "name": "LAB_CAMPAIGN_110"
+              }
+            },
+            {
+              "vlan-id": 120,
+              "config": {
+                "vlan-id": 120,
+                "name": "LAB_CAMPAIGN_120"
+              }
+            },
+            {
+              "vlan-id": 130,
+              "config": {
+                "vlan-id": 130,
+                "name": "LAB_CAMPAIGN_130"
+              }
+            },
+            {
+              "vlan-id": 140,
+              "config": {
+                "vlan-id": 140,
+                "name": "LAB_CAMPAIGN_140"
+              }
+            },
+            {
+              "vlan-id": 150,
+              "config": {
+                "vlan-id": 150,
+                "name": "LAB_CAMPAIGN_150"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "openconfig-interfaces:interfaces": {
+    "interface": [
+      {
+        "name": "Ethernet1",
+        "config": {
+          "name": "Ethernet1",
+          "type": "iana-if-type:ethernetCsmacd",
+          "description": "LAB-CAMPAIGN-TRUNK"
+        },
+        "openconfig-if-ethernet:ethernet": {
+          "openconfig-vlan:switched-vlan": {
+            "config": {
+              "interface-mode": "TRUNK",
+              "native-vlan": 150,
+              "trunk-vlans": [
+                110,
+                120,
+                130,
+                140,
+                150
+              ]
+            }
+          }
+        }
+      }
+    ]
+  }
+}

@@ -2,6 +2,25 @@
 
 This runner tests synthetic CONFIG_DB fixtures against the official SONiC VS image. The archive is cached outside the repository at `~/Library/Caches/opennv-rosetta/docker-sonic-vs.gz`. Its SHA-256 is checked before inspection and load.
 
+## OpenConfig VLAN translations
+
+Rosetta translated [eight switch configurations](../../fixtures/openconfig-vlan-sources.json) from IOS, standalone and managed IOS XE, NX-OS and EOS through OpenConfig. The [SONiC VS results](../../fixtures/captures/sonic/campaigns/sonic-oc-vlan-8/manifest.json) matched every supplied CONFIG_DB field, including 28 VLAN memberships. The [EOS trunk example](../../docs/openconfig.md#move-a-switched-trunk-from-eos-to-sonic) uses selected lines previously returned by cEOS. All other source configurations were synthetic.
+
+Run these offline tests to compare the source settings, translated configurations and saved observations in both directions.
+
+```sh
+.venv/bin/python -m pytest -q tests/opennv/test_openconfig_switching.py tests/opennv/test_openconfig_sonic_vlan.py
+```
+
+For a live repeat, load the pinned SONiC VS image, stop any other network OS lab and use a fresh campaign output directory in the cache. The first command removes its single guest when it finishes. The second compares the saved files to the archived results.
+
+```sh
+bash lab/sonic/run.sh campaign lab/sonic/campaign-oc-vlan-8.json
+.venv/bin/python lab/sonic/compare_campaign.py lab/sonic/campaign-oc-vlan-8.json
+```
+
+The [pinned VLAN model](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vlan.yang#L308-L350) describes member keys and tagging. A database match cannot establish forwarding. Check allowed and disallowed tags, native VLAN traffic, port-channel membership and persistence on the target switch.
+
 ## IPv6 filters on host ports
 
 [Replay the 13 host port cases](first_hop/README.md) to check which ports and VLANs the virtual switch selected. The saved results cover rule installation and removal. Physical packet tests remain open.

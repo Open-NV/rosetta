@@ -32,6 +32,32 @@ Repeat `--rename-interface SOURCE=TARGET` for additional ports. Each mapping mov
 
 For a dual-stack link on a VyOS router, [convert nested configuration to OpenConfig and EOS](vyos-tree.md#try-a-tagged-ethernet-link).
 
+## Move a switched trunk from EOS to SONiC
+
+The [Arista EOS trunk](../examples/eos-vlan-trunk.cfg) carries VLANs 110, 120, 130, 140 and 150. VLAN 150 is native. The example moves that trunk from `Ethernet1` to `Ethernet0`. Run these commands offline from the repository root.
+
+```sh
+.venv/bin/rosetta parse eos examples/eos-vlan-trunk.cfg --openconfig > trunk.json
+.venv/bin/rosetta translate sonic trunk.json --openconfig --rename-interface Ethernet1=Ethernet0 > sonic.json
+```
+
+| Step | What to check |
+|---|---|
+| [EOS configuration](../examples/eos-vlan-trunk.cfg) | The input uses the selected lines [returned by cEOS](../fixtures/captures/eos/campaign/trial-7.json) in the `vlan-trunk` case. |
+| [OpenConfig JSON](../examples/eos-vlan-trunk.json) | The default network instance holds the VLAN names. The Ethernet port has mode `TRUNK`, native VLAN 150 and five allowed VLANs. |
+| [SONiC CONFIG_DB](../examples/sonic-vlan-trunk.json) | The switch has five membership rows for Ethernet0. VLAN 150 is untagged. The other four are tagged. |
+| [Virtual SONiC readback](../fixtures/captures/sonic/campaigns/sonic-oc-vlan-8/sonic-oc-vlan-eos-readback.json) | Each supplied field matched. We still need to verify traffic and tags on the wire. |
+
+### Which switch settings transfer
+
+- IOS, standalone IOS XE, managed IOS XE, NX-OS, EOS and SONiC support this conversion for physical Ethernet ports and existing port channels. A port channel uses the aggregation container. Configure its members and negotiation separately. Use the correct target port names and verify switch module support.
+- Each access port needs a VLAN ID. A trunk can carry a list of IDs and inclusive ranges. For example, `210-212,314-316` becomes `["210..212", "314..316"]`. Rosetta combines adjacent ranges and rejects overlaps. An omitted OpenConfig trunk list allows all VLANs. Rosetta rejects a native CLI list of `none` to avoid opening the trunk.
+- SONiC needs each referenced VLAN declared and a finite, nonempty list on trunks. A single untagged membership becomes an access port. A mix of tagged and untagged memberships becomes a trunk with a native VLAN. Rosetta rejects priority-tagged memberships, native-only trunks, omitted or all-VLAN lists, a native VLAN outside the list and ambiguous VLAN 1 tagging. Explicit VLAN administrative state can be restored on SONiC.
+- A switchport mode implies Layer 2. Rosetta writes an explicit `switchport` on CLI targets. Managed IOS XE restores the profile binding when you select `iosxe_sdwan`. Check the generated commands in Manager before use. The translation does not enroll a router, apply a template or confirm the device accepted it.
+- Routed subinterfaces and switched VLANs cannot share a parent in this mapping. IOS XR bridge domains and VyOS bridges need their own models. Rosetta stops when settings would be lost.
+
+[Eight conversion tests](../tests/opennv/test_openconfig_switching.py) reproduce the [saved inputs](../fixtures/openconfig-vlan-sources.json) and compare them with [virtual SONiC results](../lab/sonic/README.md#openconfig-vlan-translations). One input comes from cEOS. The other seven are synthetic. Only the target database was exercised in this run.
+
 ## Supported settings
 
 | OpenConfig model | What Rosetta can translate |
@@ -39,14 +65,14 @@ For a dual-stack link on a VyOS router, [convert nested configuration to OpenCon
 | [System](../ntc_rosetta/yang/openconfig/release/models/system/openconfig-system.yang) | Hostname, domain name, ordered DNS search domains, DNS and NTP server IP addresses, explicit NTP enablement on supporting targets |
 | [Interfaces](../ntc_rosetta/yang/openconfig/release/models/interfaces/openconfig-interfaces.yang) | Recognized Ethernet and loopback names, type, description and explicit administrative state. A tagged unit can have its own description and state. |
 | [Interface IP](../ntc_rosetta/yang/openconfig/release/models/interfaces/openconfig-if-ip.yang) | IPv4 and IPv6 addresses and prefix lengths. Addresses on the parent use unit 0. |
-| [VLAN](../ntc_rosetta/yang/openconfig/release/models/vlan/openconfig-vlan.yang) | One exact 802.1Q tag on routed Ethernet. Standalone IOS XE and IOS XR also support an exact pair of 802.1Q tags in outer and inner order. |
+| [VLAN](../ntc_rosetta/yang/openconfig/release/models/vlan/openconfig-vlan.yang) | VLAN declarations and names, access ports, trunk lists and native VLANs on switched ports. One exact 802.1Q tag on routed Ethernet. Standalone IOS XE and IOS XR also support an exact pair of 802.1Q tags in outer and inner order. |
 | [Network instance](../ntc_rosetta/yang/openconfig/release/models/network-instance/openconfig-network-instance.yang) | Named Layer 3 VRFs and membership by port and unit. Include each referenced VRF declaration. |
 
-Rosetta checks the [OpenConfig YANG library bundled by NTC](../ntc_rosetta/yang/openconfig.json). OpenNV enables the [network instance identities](../ntc_rosetta/yang/openconfig/release/models/network-instance/openconfig-network-instance-types.yang) so the validator recognizes `L3VRF`. Your device may support a different release or fewer settings.
+Rosetta checks the [OpenConfig YANG library bundled by NTC](../ntc_rosetta/yang/openconfig.json). OpenNV enables the [network instance identities](../ntc_rosetta/yang/openconfig/release/models/network-instance/openconfig-network-instance-types.yang) so the validator recognizes `L3VRF`. OpenNV also updated the bundled [Ethernet](../ntc_rosetta/yang/openconfig/release/models/interfaces/openconfig-if-ethernet.yang) and [aggregation](../ntc_rosetta/yang/openconfig/release/models/interfaces/openconfig-if-aggregate.yang) conditions to recognize the configured interface type when operational state is absent. This follows the [OpenConfig Ethernet](https://github.com/openconfig/public/blob/master/release/models/interfaces/openconfig-if-ethernet.yang) and [aggregate](https://github.com/openconfig/public/blob/master/release/models/interfaces/openconfig-if-aggregate.yang) models. Your device may support a different release or fewer settings.
 
 - **Servers.** DNS uses port 53 and NTP uses 123. Input may omit these defaults. Export writes them explicitly. Nonstandard ports, NTP hostnames, authentication, peers and source overrides need the broader model or separate review.
 - **Addresses.** Use one IPv4 address per unit, before IPv6 addresses. The mapping cannot identify a primary address among several IPv4 entries or preserve the order of interleaved address families.
-- **Tags.** A nonzero unit needs one exact match. The mapping assumes the model’s default 802.1Q tag protocol. It rejects 802.1ad overrides, native VLANs, tag ranges, multiple matches and rewrite rules. An empty parent declaration alongside tagged units is ambiguous. An implied parent alone produces no extra device commands.
+- **Routed tags.** A nonzero unit needs one exact match. The mapping assumes the model’s default 802.1Q tag protocol. It rejects 802.1ad overrides, native VLANs, tag ranges, multiple matches and rewrite rules. An empty parent declaration alongside tagged units is ambiguous. An implied parent alone produces no extra device commands.
 - **VRFs.** The member ID is the native interface name, such as `Ethernet1.410`. Its reference identifies parent `Ethernet1` and unit `410`. Each unit belongs to at most one VRF. Route targets, route distinguishers and routing policy fall outside this mapping.
 
 ## Python

@@ -14980,6 +14980,477 @@
       }
     }
   },
+  "sonic-oc-vlan-eos-bundle": {
+    "native_sha256": "a9f697b2159cc63567f540cc40fda32490bdc73e84235c48190e7b3076c9609e",
+    "statements": 7,
+    "syntax_sha256": "2afe609f558081e303e24a49d88d15037157eb1620e097d3f8c04e848a2f005d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "LAB-BUNDLE",
+                "name": "PortChannel12"
+              },
+              "name": "PortChannel12"
+            }
+          ]
+        },
+        "vlans": {
+          "member": [
+            {
+              "interface": "PortChannel12",
+              "tagging-mode": "untagged",
+              "vlan-id": 401
+            },
+            {
+              "interface": "PortChannel12",
+              "tagging-mode": "tagged",
+              "vlan-id": 402
+            },
+            {
+              "interface": "PortChannel12",
+              "tagging-mode": "tagged",
+              "vlan-id": 403
+            }
+          ],
+          "vlan": [
+            {
+              "config": {
+                "name": "LAB_401",
+                "vlan-id": 401
+              },
+              "vlan-id": 401
+            },
+            {
+              "config": {
+                "name": "LAB_402",
+                "vlan-id": 402
+              },
+              "vlan-id": 402
+            },
+            {
+              "config": {
+                "name": "LAB_403",
+                "vlan-id": 403
+              },
+              "vlan-id": 403
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-oc-vlan-eos-readback": {
+    "native_sha256": "b9878cda75473bac6ec2d7ab94de5e80476437574c791c67002f3d5ed82198cd",
+    "statements": 11,
+    "syntax_sha256": "8b3449d4845e14c0d4fc13bdb4f74767671fe52c910a1512a8cbc265921eab8b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "LAB-CAMPAIGN-TRUNK",
+                "name": "Ethernet0"
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "vlans": {
+          "member": [
+            {
+              "interface": "Ethernet0",
+              "tagging-mode": "tagged",
+              "vlan-id": 110
+            },
+            {
+              "interface": "Ethernet0",
+              "tagging-mode": "tagged",
+              "vlan-id": 120
+            },
+            {
+              "interface": "Ethernet0",
+              "tagging-mode": "tagged",
+              "vlan-id": 130
+            },
+            {
+              "interface": "Ethernet0",
+              "tagging-mode": "tagged",
+              "vlan-id": 140
+            },
+            {
+              "interface": "Ethernet0",
+              "tagging-mode": "untagged",
+              "vlan-id": 150
+            }
+          ],
+          "vlan": [
+            {
+              "config": {
+                "name": "LAB_CAMPAIGN_110",
+                "vlan-id": 110
+              },
+              "vlan-id": 110
+            },
+            {
+              "config": {
+                "name": "LAB_CAMPAIGN_120",
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            },
+            {
+              "config": {
+                "name": "LAB_CAMPAIGN_130",
+                "vlan-id": 130
+              },
+              "vlan-id": 130
+            },
+            {
+              "config": {
+                "name": "LAB_CAMPAIGN_140",
+                "vlan-id": 140
+              },
+              "vlan-id": 140
+            },
+            {
+              "config": {
+                "name": "LAB_CAMPAIGN_150",
+                "vlan-id": 150
+              },
+              "vlan-id": 150
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-oc-vlan-ios-edits": {
+    "native_sha256": "e9ace77f7ad76e6cbb6c3e73457bf89506f058b532347adb41db24b24643f42f",
+    "statements": 8,
+    "syntax_sha256": "ff49caf1c6d3b89da30b4fbdc5405b7b7cab1778fb49867a6b2cfafbef3451ea",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vlans": {
+          "member": [
+            {
+              "interface": "Ethernet8",
+              "tagging-mode": "tagged",
+              "vlan-id": 101
+            },
+            {
+              "interface": "Ethernet8",
+              "tagging-mode": "tagged",
+              "vlan-id": 102
+            },
+            {
+              "interface": "Ethernet8",
+              "tagging-mode": "tagged",
+              "vlan-id": 103
+            },
+            {
+              "interface": "Ethernet8",
+              "tagging-mode": "tagged",
+              "vlan-id": 105
+            }
+          ],
+          "vlan": [
+            {
+              "config": {
+                "name": "LAB_101",
+                "vlan-id": 101
+              },
+              "vlan-id": 101
+            },
+            {
+              "config": {
+                "name": "LAB_102",
+                "vlan-id": 102
+              },
+              "vlan-id": 102
+            },
+            {
+              "config": {
+                "name": "LAB_103",
+                "vlan-id": 103
+              },
+              "vlan-id": 103
+            },
+            {
+              "config": {
+                "name": "LAB_105",
+                "vlan-id": 105
+              },
+              "vlan-id": 105
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-oc-vlan-managed-native": {
+    "native_sha256": "642e41a6030216086203b2734ab956c4584916d5ec794681ca91c5e9ff94c16f",
+    "statements": 6,
+    "syntax_sha256": "358f690d910a4f440bc1bf2204d8f71d6a5ade72e16a8973bffb2610eae52426",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vlans": {
+          "member": [
+            {
+              "interface": "Ethernet0",
+              "tagging-mode": "tagged",
+              "vlan-id": 10
+            },
+            {
+              "interface": "Ethernet0",
+              "tagging-mode": "tagged",
+              "vlan-id": 20
+            },
+            {
+              "interface": "Ethernet0",
+              "tagging-mode": "untagged",
+              "vlan-id": 30
+            }
+          ],
+          "vlan": [
+            {
+              "config": {
+                "name": "LAB_10",
+                "vlan-id": 10
+              },
+              "vlan-id": 10
+            },
+            {
+              "config": {
+                "name": "LAB_20",
+                "vlan-id": 20
+              },
+              "vlan-id": 20
+            },
+            {
+              "config": {
+                "name": "LAB_30",
+                "vlan-id": 30
+              },
+              "vlan-id": 30
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-oc-vlan-nxos-pair": {
+    "native_sha256": "757c59ed457fe4ed73ce8c8a99d50d6bb221405f97590371cbfb1ddf91e8f1b9",
+    "statements": 4,
+    "syntax_sha256": "30f50573bd33dff8f8ab124f7bf99b9e6919e363499dc094f25e0cfa2cc28410",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vlans": {
+          "member": [
+            {
+              "interface": "Ethernet0",
+              "tagging-mode": "untagged",
+              "vlan-id": 30
+            },
+            {
+              "interface": "Ethernet4",
+              "tagging-mode": "untagged",
+              "vlan-id": 40
+            }
+          ],
+          "vlan": [
+            {
+              "config": {
+                "name": "LAB_30",
+                "vlan-id": 30
+              },
+              "vlan-id": 30
+            },
+            {
+              "config": {
+                "name": "LAB_40",
+                "vlan-id": 40
+              },
+              "vlan-id": 40
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-oc-vlan-nxos-range": {
+    "native_sha256": "ad31d45f2a0673e731de7fdcb9f733eb07947f63544297b11d3751e1d032ed09",
+    "statements": 12,
+    "syntax_sha256": "aeb3735da8c52396cca83dd6547f5ea780ee8f066f11badec00f51f5cea83435",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vlans": {
+          "member": [
+            {
+              "interface": "Ethernet12",
+              "tagging-mode": "tagged",
+              "vlan-id": 210
+            },
+            {
+              "interface": "Ethernet12",
+              "tagging-mode": "untagged",
+              "vlan-id": 211
+            },
+            {
+              "interface": "Ethernet12",
+              "tagging-mode": "tagged",
+              "vlan-id": 212
+            },
+            {
+              "interface": "Ethernet12",
+              "tagging-mode": "tagged",
+              "vlan-id": 314
+            },
+            {
+              "interface": "Ethernet12",
+              "tagging-mode": "tagged",
+              "vlan-id": 315
+            },
+            {
+              "interface": "Ethernet12",
+              "tagging-mode": "tagged",
+              "vlan-id": 316
+            }
+          ],
+          "vlan": [
+            {
+              "config": {
+                "name": "LAB_210",
+                "vlan-id": 210
+              },
+              "vlan-id": 210
+            },
+            {
+              "config": {
+                "name": "LAB_211",
+                "vlan-id": 211
+              },
+              "vlan-id": 211
+            },
+            {
+              "config": {
+                "name": "LAB_212",
+                "vlan-id": 212
+              },
+              "vlan-id": 212
+            },
+            {
+              "config": {
+                "name": "LAB_314",
+                "vlan-id": 314
+              },
+              "vlan-id": 314
+            },
+            {
+              "config": {
+                "name": "LAB_315",
+                "vlan-id": 315
+              },
+              "vlan-id": 315
+            },
+            {
+              "config": {
+                "name": "LAB_316",
+                "vlan-id": 316
+              },
+              "vlan-id": 316
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-oc-vlan-xe-access": {
+    "native_sha256": "5946aebc2da92a0eefa7fa0531824c2c5811c2b9032cc989832ac25160e1eb80",
+    "statements": 2,
+    "syntax_sha256": "ac3decfc4be5ef3cd5649be9f4d348047fd5542b2bc903b162b95595dd5ab2ff",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vlans": {
+          "member": [
+            {
+              "interface": "Ethernet4",
+              "tagging-mode": "untagged",
+              "vlan-id": 120
+            }
+          ],
+          "vlan": [
+            {
+              "config": {
+                "name": "LAB_120",
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-oc-vlan-xe-mixed": {
+    "native_sha256": "4aedb38b2417c6fab44068ce7a66d95540fdb5af0a9dd99aa5437781d64d798e",
+    "statements": 7,
+    "syntax_sha256": "f0306ae93e4539b4f5aa6429a05b2553ff066f8bbd74ed8003aeb1af39e30ebb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vlans": {
+          "member": [
+            {
+              "interface": "Ethernet4",
+              "tagging-mode": "untagged",
+              "vlan-id": 220
+            },
+            {
+              "interface": "Ethernet8",
+              "tagging-mode": "tagged",
+              "vlan-id": 220
+            },
+            {
+              "interface": "Ethernet8",
+              "tagging-mode": "tagged",
+              "vlan-id": 221
+            },
+            {
+              "interface": "Ethernet8",
+              "tagging-mode": "untagged",
+              "vlan-id": 222
+            }
+          ],
+          "vlan": [
+            {
+              "config": {
+                "name": "LAB_220",
+                "vlan-id": 220
+              },
+              "vlan-id": 220
+            },
+            {
+              "config": {
+                "name": "LAB_221",
+                "vlan-id": 221
+              },
+              "vlan-id": 221
+            },
+            {
+              "config": {
+                "name": "LAB_222",
+                "vlan-id": 222
+              },
+              "vlan-id": 222
+            }
+          ]
+        }
+      }
+    }
+  },
   "sonic-ospf-scope-area-1": {
     "native_sha256": "0b0f4bc8a6dfb23cbeaeb0fd62b309ea86fbcd5ac8635965cfb455026a20f238",
     "statements": 2,

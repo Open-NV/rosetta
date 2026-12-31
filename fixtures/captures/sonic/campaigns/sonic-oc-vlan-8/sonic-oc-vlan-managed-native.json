@@ -1,0 +1,87 @@
+{
+  "schema": "opennv-rosetta-sonic-configdb-capture/v1",
+  "case_id": "sonic-oc-vlan-managed-native",
+  "status": "passed",
+  "input_sha256": "642e41a6030216086203b2734ab956c4584916d5ec794681ca91c5e9ff94c16f",
+  "artifact": {
+    "endpoint": "https://sonic-build.azurewebsites.net/api/sonic/artifacts?branchName=master&platform=vs&target=target/docker-sonic-vs.gz",
+    "branch": "master",
+    "target": "docker-sonic-vs.gz",
+    "sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+    "image_tag": "docker-sonic-vs:latest",
+    "platform_notice": "linux/amd64 image run under linux/arm64 host emulation",
+    "build_label": "master.1318746-cbd805516",
+    "config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934"
+  },
+  "provenance": {
+    "source_repository": "sonic-net/sonic-buildimage",
+    "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+    "db_config_source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/platform/vs/docker-sonic-vs/database_config.json",
+    "database": "CONFIG_DB",
+    "redis_database_id": 4,
+    "redis_socket": "/var/run/redis/redis.sock",
+    "isolated_container": {
+      "network": "none",
+      "cpus": 1,
+      "memory_bytes": 3221225472
+    },
+    "campaign_id": "sonic-oc-vlan-8",
+    "source_fixture_id": "sonic-oc-vlan-managed-native",
+    "normalization": "JSON parser types preserved; no coercion"
+  },
+  "expected_config": {
+    "VLAN": {
+      "Vlan10": {
+        "vlanid": "10",
+        "alias": "LAB_10"
+      },
+      "Vlan20": {
+        "vlanid": "20",
+        "alias": "LAB_20"
+      },
+      "Vlan30": {
+        "vlanid": "30",
+        "alias": "LAB_30"
+      }
+    },
+    "VLAN_MEMBER": {
+      "Vlan10|Ethernet0": {
+        "tagging_mode": "tagged"
+      },
+      "Vlan20|Ethernet0": {
+        "tagging_mode": "tagged"
+      },
+      "Vlan30|Ethernet0": {
+        "tagging_mode": "untagged"
+      }
+    }
+  },
+  "sanitized_readback_config": {
+    "VLAN": {
+      "Vlan10": {
+        "vlanid": "10",
+        "alias": "LAB_10"
+      },
+      "Vlan20": {
+        "vlanid": "20",
+        "alias": "LAB_20"
+      },
+      "Vlan30": {
+        "vlanid": "30",
+        "alias": "LAB_30"
+      }
+    },
+    "VLAN_MEMBER": {
+      "Vlan10|Ethernet0": {
+        "tagging_mode": "tagged"
+      },
+      "Vlan20|Ethernet0": {
+        "tagging_mode": "tagged"
+      },
+      "Vlan30|Ethernet0": {
+        "tagging_mode": "untagged"
+      }
+    }
+  },
+  "issues": []
+}

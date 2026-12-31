@@ -4231,3 +4231,11 @@ sonic-fhs-dhcpv6-relay|IPv6 first-hop security
 sonic-fhs-combined|IPv6 first-hop security
 sonic-fhs-v6-control|IPv6 ACLs
 sonic-fhs-v4-control|Extended IPv4 ACLs
+sonic-oc-vlan-eos-readback|Trunk VLANs
+sonic-oc-vlan-xe-access|Access VLAN
+sonic-oc-vlan-ios-edits|Trunk VLANs
+sonic-oc-vlan-nxos-range|Trunk VLANs
+sonic-oc-vlan-managed-native|Trunk VLANs
+sonic-oc-vlan-eos-bundle|Trunk VLANs
+sonic-oc-vlan-xe-mixed|Access VLAN
+sonic-oc-vlan-nxos-pair|Access VLAN

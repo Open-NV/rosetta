@@ -4268,5 +4268,61 @@
     "source": "https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/tests/test_acl.py#L555-L581",
     "assumption": "Synthetic SONiC ingress ACL. Positive control for ICMP type, code and outer VLAN on an IPv4 table. It supplies no IPv6 protection. Check physical port scope, rule order and traffic on the target switch.",
     "native": "{\n  \"ACL_TABLE\": {\n    \"CLIENT4\": {\n      \"type\": \"L3\",\n      \"stage\": \"INGRESS\",\n      \"ports\": [\n        \"Ethernet0\"\n      ]\n    }\n  },\n  \"ACL_RULE\": {\n    \"CLIENT4|ALLOW_ECHO\": {\n      \"priority\": \"3000\",\n      \"PACKET_ACTION\": \"FORWARD\",\n      \"IP_PROTOCOL\": \"1\",\n      \"ICMP_TYPE\": \"8\",\n      \"ICMP_CODE\": \"0\",\n      \"VLAN_ID\": \"1\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-oc-vlan-eos-readback",
+    "feature": "openconfig-vlan-membership",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vlan.yang#L308-L350",
+    "assumption": "Recorded Arista cEOS configuration excerpt converted through OpenConfig. Explicit physical ports or a preexisting aggregate are required. Check VLAN membership, native tagging and packet delivery on the target hardware.",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"description\": \"LAB-CAMPAIGN-TRUNK\"\n    }\n  },\n  \"VLAN\": {\n    \"Vlan110\": {\n      \"vlanid\": \"110\",\n      \"alias\": \"LAB_CAMPAIGN_110\"\n    },\n    \"Vlan120\": {\n      \"vlanid\": \"120\",\n      \"alias\": \"LAB_CAMPAIGN_120\"\n    },\n    \"Vlan130\": {\n      \"vlanid\": \"130\",\n      \"alias\": \"LAB_CAMPAIGN_130\"\n    },\n    \"Vlan140\": {\n      \"vlanid\": \"140\",\n      \"alias\": \"LAB_CAMPAIGN_140\"\n    },\n    \"Vlan150\": {\n      \"vlanid\": \"150\",\n      \"alias\": \"LAB_CAMPAIGN_150\"\n    }\n  },\n  \"VLAN_MEMBER\": {\n    \"Vlan110|Ethernet0\": {\n      \"tagging_mode\": \"tagged\"\n    },\n    \"Vlan120|Ethernet0\": {\n      \"tagging_mode\": \"tagged\"\n    },\n    \"Vlan130|Ethernet0\": {\n      \"tagging_mode\": \"tagged\"\n    },\n    \"Vlan140|Ethernet0\": {\n      \"tagging_mode\": \"tagged\"\n    },\n    \"Vlan150|Ethernet0\": {\n      \"tagging_mode\": \"untagged\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-oc-vlan-xe-access",
+    "feature": "openconfig-vlan-membership",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vlan.yang#L308-L350",
+    "assumption": "Synthetic iosxe configuration converted through OpenConfig. Explicit physical ports or a preexisting aggregate are required. Check VLAN membership, native tagging and packet delivery on the target hardware.",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan120\": {\n      \"vlanid\": \"120\",\n      \"alias\": \"LAB_120\"\n    }\n  },\n  \"VLAN_MEMBER\": {\n    \"Vlan120|Ethernet4\": {\n      \"tagging_mode\": \"untagged\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-oc-vlan-ios-edits",
+    "feature": "openconfig-vlan-membership",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vlan.yang#L308-L350",
+    "assumption": "Synthetic ios configuration converted through OpenConfig. Explicit physical ports or a preexisting aggregate are required. Check VLAN membership, native tagging and packet delivery on the target hardware.",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan101\": {\n      \"vlanid\": \"101\",\n      \"alias\": \"LAB_101\"\n    },\n    \"Vlan102\": {\n      \"vlanid\": \"102\",\n      \"alias\": \"LAB_102\"\n    },\n    \"Vlan103\": {\n      \"vlanid\": \"103\",\n      \"alias\": \"LAB_103\"\n    },\n    \"Vlan105\": {\n      \"vlanid\": \"105\",\n      \"alias\": \"LAB_105\"\n    }\n  },\n  \"VLAN_MEMBER\": {\n    \"Vlan101|Ethernet8\": {\n      \"tagging_mode\": \"tagged\"\n    },\n    \"Vlan102|Ethernet8\": {\n      \"tagging_mode\": \"tagged\"\n    },\n    \"Vlan103|Ethernet8\": {\n      \"tagging_mode\": \"tagged\"\n    },\n    \"Vlan105|Ethernet8\": {\n      \"tagging_mode\": \"tagged\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-oc-vlan-nxos-range",
+    "feature": "openconfig-vlan-membership",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vlan.yang#L308-L350",
+    "assumption": "Synthetic nxos configuration converted through OpenConfig. Explicit physical ports or a preexisting aggregate are required. Check VLAN membership, native tagging and packet delivery on the target hardware.",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan210\": {\n      \"vlanid\": \"210\",\n      \"alias\": \"LAB_210\"\n    },\n    \"Vlan211\": {\n      \"vlanid\": \"211\",\n      \"alias\": \"LAB_211\"\n    },\n    \"Vlan212\": {\n      \"vlanid\": \"212\",\n      \"alias\": \"LAB_212\"\n    },\n    \"Vlan314\": {\n      \"vlanid\": \"314\",\n      \"alias\": \"LAB_314\"\n    },\n    \"Vlan315\": {\n      \"vlanid\": \"315\",\n      \"alias\": \"LAB_315\"\n    },\n    \"Vlan316\": {\n      \"vlanid\": \"316\",\n      \"alias\": \"LAB_316\"\n    }\n  },\n  \"VLAN_MEMBER\": {\n    \"Vlan210|Ethernet12\": {\n      \"tagging_mode\": \"tagged\"\n    },\n    \"Vlan211|Ethernet12\": {\n      \"tagging_mode\": \"untagged\"\n    },\n    \"Vlan212|Ethernet12\": {\n      \"tagging_mode\": \"tagged\"\n    },\n    \"Vlan314|Ethernet12\": {\n      \"tagging_mode\": \"tagged\"\n    },\n    \"Vlan315|Ethernet12\": {\n      \"tagging_mode\": \"tagged\"\n    },\n    \"Vlan316|Ethernet12\": {\n      \"tagging_mode\": \"tagged\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-oc-vlan-managed-native",
+    "feature": "openconfig-vlan-membership",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vlan.yang#L308-L350",
+    "assumption": "Synthetic iosxe_sdwan configuration converted through OpenConfig. Explicit physical ports or a preexisting aggregate are required. Check VLAN membership, native tagging and packet delivery on the target hardware.",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan10\": {\n      \"vlanid\": \"10\",\n      \"alias\": \"LAB_10\"\n    },\n    \"Vlan20\": {\n      \"vlanid\": \"20\",\n      \"alias\": \"LAB_20\"\n    },\n    \"Vlan30\": {\n      \"vlanid\": \"30\",\n      \"alias\": \"LAB_30\"\n    }\n  },\n  \"VLAN_MEMBER\": {\n    \"Vlan10|Ethernet0\": {\n      \"tagging_mode\": \"tagged\"\n    },\n    \"Vlan20|Ethernet0\": {\n      \"tagging_mode\": \"tagged\"\n    },\n    \"Vlan30|Ethernet0\": {\n      \"tagging_mode\": \"untagged\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-oc-vlan-eos-bundle",
+    "feature": "openconfig-vlan-membership",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vlan.yang#L308-L350",
+    "assumption": "Synthetic eos configuration converted through OpenConfig. Explicit physical ports or a preexisting aggregate are required. Check VLAN membership, native tagging and packet delivery on the target hardware.",
+    "native": "{\n  \"PORTCHANNEL\": {\n    \"PortChannel12\": {\n      \"description\": \"LAB-BUNDLE\"\n    }\n  },\n  \"VLAN\": {\n    \"Vlan401\": {\n      \"vlanid\": \"401\",\n      \"alias\": \"LAB_401\"\n    },\n    \"Vlan402\": {\n      \"vlanid\": \"402\",\n      \"alias\": \"LAB_402\"\n    },\n    \"Vlan403\": {\n      \"vlanid\": \"403\",\n      \"alias\": \"LAB_403\"\n    }\n  },\n  \"VLAN_MEMBER\": {\n    \"Vlan401|PortChannel12\": {\n      \"tagging_mode\": \"untagged\"\n    },\n    \"Vlan402|PortChannel12\": {\n      \"tagging_mode\": \"tagged\"\n    },\n    \"Vlan403|PortChannel12\": {\n      \"tagging_mode\": \"tagged\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-oc-vlan-xe-mixed",
+    "feature": "openconfig-vlan-membership",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vlan.yang#L308-L350",
+    "assumption": "Synthetic iosxe configuration converted through OpenConfig. Explicit physical ports or a preexisting aggregate are required. Check VLAN membership, native tagging and packet delivery on the target hardware.",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan220\": {\n      \"vlanid\": \"220\",\n      \"alias\": \"LAB_220\"\n    },\n    \"Vlan221\": {\n      \"vlanid\": \"221\",\n      \"alias\": \"LAB_221\"\n    },\n    \"Vlan222\": {\n      \"vlanid\": \"222\",\n      \"alias\": \"LAB_222\"\n    }\n  },\n  \"VLAN_MEMBER\": {\n    \"Vlan220|Ethernet4\": {\n      \"tagging_mode\": \"untagged\"\n    },\n    \"Vlan220|Ethernet8\": {\n      \"tagging_mode\": \"tagged\"\n    },\n    \"Vlan221|Ethernet8\": {\n      \"tagging_mode\": \"tagged\"\n    },\n    \"Vlan222|Ethernet8\": {\n      \"tagging_mode\": \"untagged\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-oc-vlan-nxos-pair",
+    "feature": "openconfig-vlan-membership",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vlan.yang#L308-L350",
+    "assumption": "Synthetic nxos configuration converted through OpenConfig. Explicit physical ports or a preexisting aggregate are required. Check VLAN membership, native tagging and packet delivery on the target hardware.",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan30\": {\n      \"vlanid\": \"30\",\n      \"alias\": \"LAB_30\"\n    },\n    \"Vlan40\": {\n      \"vlanid\": \"40\",\n      \"alias\": \"LAB_40\"\n    }\n  },\n  \"VLAN_MEMBER\": {\n    \"Vlan30|Ethernet0\": {\n      \"tagging_mode\": \"untagged\"\n    },\n    \"Vlan40|Ethernet4\": {\n      \"tagging_mode\": \"untagged\"\n    }\n  }\n}\n"
   }
 ]
