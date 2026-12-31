@@ -101,6 +101,7 @@ def run(copies: int, *, mixed: bool = False) -> dict:
                 row.number != position
                 or row.platform != device["platform"]
                 or row.passed_offline_checks == drift
+                or bool(row.changed_fields) != drift
                 or row.comparison != ("different" if drift else "equivalent-model")
                 or row.issues != (("configuration-drift",) if drift else ())
             ):

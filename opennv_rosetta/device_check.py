@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from . import (
     acl,
@@ -37,7 +37,7 @@ from . import (
     vyos_wireguard,
     xe_utd,
 )
-from .model import PLATFORMS, ROOT, ConfigError
+from .model import PLATFORMS, ROOT, ConfigError, datamodel
 from .native import decode_json, inspect
 from .parsers import parse
 from .references import ReferenceIssue, check_references
@@ -66,6 +66,48 @@ class DeviceCheck:
     readback: InputCheck | None
     comparison: str
     passed_offline_checks: bool
+    changed_fields: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class _Snapshot:
+    """Compare canonical CONFIG_DB for SONiC and the normalized model elsewhere."""
+
+    comparison_key: dict | str = field(repr=False)
+    model: dict = field(compare=False, repr=False)
+
+
+def _changed_fields(left, right):
+    """Report only schema paths, never identifiers, configuration values or list positions."""
+    changed = set()
+
+    def visit(node, path, a, b):
+        if a == b:
+            return
+        if not isinstance(a, dict) or not isinstance(b, dict):
+            # Ordered lists stay intact. A reordering can change policy behavior.
+            changed.add(path)
+            return
+        for key in a.keys() | b.keys():
+            if isinstance(key, tuple):
+                # normalized() indexes unordered lists by their potentially sensitive keys.
+                child, next_path = node, path
+            else:
+                child = node.get_data_child(key, node.ns)
+                if child is None:
+                    if a.get(key) != b.get(key):
+                        changed.add(path)
+                    continue
+                next_path = f"{path}/{child.name}" if path else child.name
+            if key not in a or key not in b:
+                changed.add(next_path)
+            else:
+                visit(child, next_path, a[key], b[key])
+
+    root = datamodel().schema.get_data_child("device", "opennv-rosetta")
+    visit(root, "", left.model[ROOT], right.model[ROOT])
+    # CONFIG_DB array ordering can differ even when the normalized model agrees.
+    return tuple(sorted(changed)) or ("CONFIG_DB",)
 
 
 def _tracking_review(profile, device, issues):
@@ -186,11 +228,14 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
             families = intent[ROOT].get("routing", {}).get("bgp", {}).get("afi-safi", {})
             for family in families.values():
                 family.pop("iosxe-explicit-unicast", None)
+        comparison_key = intent
         if profile == "sonic":
             # A CONFIG_DB object has no member ordering contract. Compare the
             # validated canonical renderings, retaining array order and types.
             # Keep the strict model check above for each individual input.
-            intent = json.dumps(decode_json(rendered), sort_keys=True, separators=(",", ":"))
+            comparison_key = json.dumps(
+                decode_json(rendered), sort_keys=True, separators=(",", ":")
+            )
         unresolved = check_references(candidate, implicit_vrfs=implicit_vrfs)
     except (ConfigError, TypeError, ValueError, KeyError, IndexError, RecursionError):
         return InputCheck(count, False, ("invalid-or-unsupported-configuration",), ()), None
@@ -1824,7 +1869,9 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
             "admin-mode"
         ) != "enabled":
             issues.add("sonic-nat-activation-unconfirmed")
-    return InputCheck(count, True, tuple(sorted(issues)), unresolved), intent
+    return InputCheck(count, True, tuple(sorted(issues)), unresolved), _Snapshot(
+        comparison_key, intent
+    )
 
 
 def check_device(
@@ -1849,6 +1896,7 @@ def check_device(
     desired, left = _check(platform, text, implicit_vrfs, mirror_platform)
     observed = None
     comparison = "not-requested"
+    changed_fields = ()
     passed = desired.passed
     if readback is not None:
         observed, right = _check(platform, readback, implicit_vrfs, mirror_platform)
@@ -1856,9 +1904,10 @@ def check_device(
             comparison = "unavailable"
         elif left != right:
             comparison = "different"
+            changed_fields = _changed_fields(left, right)
         elif text == readback:
             comparison = "identical"
         else:
             comparison = "equivalent-model"
         passed = passed and observed.passed and comparison in {"identical", "equivalent-model"}
-    return DeviceCheck(platform, desired, observed, comparison, passed)
+    return DeviceCheck(platform, desired, observed, comparison, passed, changed_fields)

@@ -35,6 +35,43 @@ def test_all_eight_independent_variants_are_compared():
     assert not any(row.issues for row in result.rows)
 
 
+def test_peer_as_change_has_a_safe_schema_path_on_every_profile(tmp_path):
+    fleet = json.loads(MANIFEST.read_text())
+    for row in fleet["devices"]:
+        for kind in ("candidate", "readback"):
+            text = (MANIFEST.parent / row[kind]).read_text()
+            if kind == "readback":
+                assert text.count("64513") == 1
+                text = text.replace("64513", "64515")
+            target = tmp_path / f"{row['platform']}-{kind}.txt"
+            target.write_text(text)
+            row[kind] = target.name
+    path = tmp_path / "fleet.json"
+    path.write_text(json.dumps(fleet))
+    result = check_fleet(path, require_all_profiles=True)
+    assert result.failed == 8 and not result.missing_profiles
+    for row in result.rows:
+        assert row.comparison == "different"
+        expected = (
+            "routing/bgp/vrf-afi-safi"
+            if row.platform == "iosxe_sdwan"
+            else "routing/bgp/neighbor/config/remote-as"
+        )
+        assert row.changed_fields == (expected,)
+        assert "64513" not in str(row) and "64515" not in str(row)
+
+
+def test_xr_control_excludes_only_the_hardware_specific_mtu():
+    root = MANIFEST.parent
+    for original, control in (
+        ("iosxr.cfg", "iosxr.cfg"),
+        ("variants/iosxr.cfg", "iosxr-readback.cfg"),
+    ):
+        source = (root / original).read_text()
+        assert source.count(" mtu 1500\n") == 1
+        assert (root / "fleet" / control).read_text() == source.replace(" mtu 1500\n", "")
+
+
 def test_partial_fleet_can_require_all_profiles(tmp_path):
     path = write(tmp_path, [ENTRY])
     single = check_fleet(path)
@@ -64,6 +101,8 @@ def test_bad_entries_do_not_hide_following_devices(tmp_path):
     assert (result.checked, result.passed, result.failed) == (7, 1, 6)
     assert not result.passed_offline_checks
     assert result.rows[0].issues == ("configuration-drift",)
+    assert result.rows[0].changed_fields == ("interfaces/interface/config/enabled",)
+    assert all(not row.changed_fields for row in result.rows[1:])
     assert "readback-invalid-or-unsupported-configuration" in result.rows[1].issues
     assert result.rows[2].platform == "unknown"
     assert result.rows[-1].number == 7 and result.rows[-1].passed_offline_checks

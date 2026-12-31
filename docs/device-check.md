@@ -7,7 +7,7 @@ Manager response envelope. These commands neither connect to a device nor
 modify one.
 
 ```sh
-rosetta check-device iosxr fixtures/devices/iosxr.cfg
+rosetta check-device iosxr fixtures/devices/fleet/iosxr.cfg
 rosetta check-device eos planned.cfg --readback saved-running.cfg
 rosetta check-device iosxe planned.cfg --implicit-vrf Mgmt-intf
 ```
@@ -37,6 +37,26 @@ formatting, order of system-ordered keyed lists and [known SONiC value types](so
 as equivalent. An exact evidence requirement should demand `identical` as well
 as a passing result.
 
+## Find what changed
+
+When the comparison is `different`, `changed_fields` names the settings that
+differ in Rosetta’s model. If two ports have different descriptions, the
+report lists `interfaces/interface/config/description` once. Port names,
+descriptions and other values stay private. Check the two local files to
+identify the affected ports and the direction of each change.
+
+An added or removed entry names its list. A change inside an ordered policy
+can name the whole list because changing order can change behavior. SONiC
+also compares the canonical CONFIG_DB files. A difference visible only
+in those files is labeled `CONFIG_DB`. An empty list can also mean that
+comparison was unavailable or skipped. Always read `comparison`.
+
+[Try two files from the virtual Arista switch](../lab/eos/vlan_restart/README.md#spot-the-unsaved-change-offline) to see how Rosetta caught unsaved changes to the native and allowed VLANs.
+
+The [IOS XR example with an explicit MTU](../fixtures/devices/iosxr.cfg)
+requires a hardware and encapsulation review. The example above uses a
+[separate configuration](../fixtures/devices/fleet/iosxr.cfg) without that setting.
+
 ## Checks performed
 
 - Parse, validate, render and reparse each complete configuration. Compare both
@@ -56,7 +76,7 @@ as a passing result.
 from pathlib import Path
 from opennv_rosetta import check_device
 
-candidate = Path("fixtures/devices/iosxr.cfg").read_text()
+candidate = Path("fixtures/devices/fleet/iosxr.cfg").read_text()
 result = check_device("iosxr", candidate)
 assert result.passed_offline_checks
 assert result.comparison == "not-requested"

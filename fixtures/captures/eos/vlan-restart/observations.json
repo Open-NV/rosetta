@@ -1,0 +1,1183 @@
+{
+  "image": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "started": "2026-12-31T18:59:43.881891+00:00",
+  "inputs": {
+    "lab/eos/vlan_path/probe.py": "453b3e81c86593b4c3fdfcde713d78a3b49c0e0a4738033a533189e8593e883a",
+    "lab/eos/vlan_path/frames.py": "71de4048d7b519ebf9bb394f2f1fe179dcb53c68bec623f43e1c9a424fe268a3",
+    "lab/eos/run.sh": "3135ce9c3d2123b1c36f6435d4c19856f1b76cafdfadd0863baa5b183e2ac558",
+    "lab/eos/campaign/run.py": "fadec5abbdaf642fbe7754071723a1426746d6fead3b90061bbe109b3d9d8429",
+    "lab/eos/ethernet_security/probe.py": "147dab01816d63b6dbe409cebc5db605a4ccf5abc8ca7029b0154903cd04a0d4",
+    "fixtures/captures/sonic/campaigns/sonic-oc-vlan-8/sonic-oc-vlan-xe-mixed.json": "62992e0eab3691f838ba47de95af8e7145480bd357a9a1c7c8e251e351af2fe0",
+    "lab/eos/vlan_restart/probe.py": "bb83cf4428958222427efb43563984b2827c19630a09e79f9879ce9f46306f4f",
+    "lab/eos/vlan_restart/unicast.py": "d5c5906e55a565e9aa8efbe073e22af768acab366d46b9ca5b5cea9bc25ce7e2"
+  },
+  "phases": {
+    "saved": {
+      "running": {
+        "settings": {
+          "vlan 220": [
+            "name LAB_220"
+          ],
+          "vlan 221": [
+            "name LAB_221"
+          ],
+          "vlan 222": [
+            "name LAB_222"
+          ],
+          "vlan 223": [
+            "name LAB_223"
+          ],
+          "interface Ethernet2": [
+            "switchport access vlan 220"
+          ],
+          "interface Ethernet3": [
+            "switchport access vlan 221"
+          ],
+          "interface Ethernet4": [
+            "switchport access vlan 222"
+          ],
+          "interface Ethernet5": [
+            "switchport access vlan 223"
+          ],
+          "interface Ethernet6": [
+            "switchport trunk native vlan 222",
+            "switchport trunk allowed vlan 220-222",
+            "switchport mode trunk"
+          ],
+          "interface Ethernet7": [
+            "switchport trunk native vlan 220",
+            "switchport trunk allowed vlan 220-223",
+            "switchport mode trunk"
+          ]
+        },
+        "unknown": 0
+      },
+      "startup": {
+        "settings": {
+          "vlan 220": [
+            "name LAB_220"
+          ],
+          "vlan 221": [
+            "name LAB_221"
+          ],
+          "vlan 222": [
+            "name LAB_222"
+          ],
+          "vlan 223": [
+            "name LAB_223"
+          ],
+          "interface Ethernet2": [
+            "switchport access vlan 220"
+          ],
+          "interface Ethernet3": [
+            "switchport access vlan 221"
+          ],
+          "interface Ethernet4": [
+            "switchport access vlan 222"
+          ],
+          "interface Ethernet5": [
+            "switchport access vlan 223"
+          ],
+          "interface Ethernet6": [
+            "switchport trunk native vlan 222",
+            "switchport trunk allowed vlan 220-222",
+            "switchport mode trunk"
+          ],
+          "interface Ethernet7": [
+            "switchport trunk native vlan 220",
+            "switchport trunk allowed vlan 220-223",
+            "switchport mode trunk"
+          ]
+        },
+        "unknown": 0
+      },
+      "ports": {
+        "show interfaces Ethernet2 switchport": {
+          "Administrative Mode": "static access",
+          "Operational Mode": "static access",
+          "Access Mode VLAN": "220 (lab_220)",
+          "Trunking Native Mode VLAN": "1 (default)",
+          "Trunking VLANs Enabled": "all"
+        },
+        "show interfaces Ethernet3 switchport": {
+          "Administrative Mode": "static access",
+          "Operational Mode": "static access",
+          "Access Mode VLAN": "221 (lab_221)",
+          "Trunking Native Mode VLAN": "1 (default)",
+          "Trunking VLANs Enabled": "all"
+        },
+        "show interfaces Ethernet4 switchport": {
+          "Administrative Mode": "static access",
+          "Operational Mode": "static access",
+          "Access Mode VLAN": "222 (lab_222)",
+          "Trunking Native Mode VLAN": "1 (default)",
+          "Trunking VLANs Enabled": "all"
+        },
+        "show interfaces Ethernet5 switchport": {
+          "Administrative Mode": "static access",
+          "Operational Mode": "static access",
+          "Access Mode VLAN": "223 (lab_223)",
+          "Trunking Native Mode VLAN": "1 (default)",
+          "Trunking VLANs Enabled": "all"
+        },
+        "show interfaces Ethernet6 switchport": {
+          "Administrative Mode": "trunk",
+          "Operational Mode": "trunk",
+          "Access Mode VLAN": "1 (default)",
+          "Trunking Native Mode VLAN": "222 (lab_222)",
+          "Trunking VLANs Enabled": "220-222"
+        },
+        "show interfaces Ethernet7 switchport": {
+          "Administrative Mode": "trunk",
+          "Operational Mode": "trunk",
+          "Access Mode VLAN": "1 (default)",
+          "Trunking Native Mode VLAN": "220 (lab_220)",
+          "Trunking VLANs Enabled": "220-223"
+        }
+      },
+      "before_learning": {
+        "entries": [],
+        "unmatched": 0
+      },
+      "traffic": {
+        "sent_per_case": 4,
+        "anomalies": 0,
+        "cases": [
+          {
+            "kind": "unknown",
+            "ingress": 6,
+            "tag": 0,
+            "received": {
+              "4": {
+                "0": 4
+              },
+              "7": {
+                "222": 4
+              }
+            }
+          },
+          {
+            "kind": "unknown",
+            "ingress": 6,
+            "tag": 220,
+            "received": {
+              "2": {
+                "0": 4
+              },
+              "7": {
+                "0": 4
+              }
+            }
+          },
+          {
+            "kind": "unknown",
+            "ingress": 6,
+            "tag": 221,
+            "received": {
+              "3": {
+                "0": 4
+              },
+              "7": {
+                "221": 4
+              }
+            }
+          },
+          {
+            "kind": "unknown",
+            "ingress": 6,
+            "tag": 222,
+            "received": {
+              "4": {
+                "0": 4
+              },
+              "7": {
+                "222": 4
+              }
+            }
+          },
+          {
+            "kind": "unknown",
+            "ingress": 6,
+            "tag": 223,
+            "received": {}
+          },
+          {
+            "kind": "unknown",
+            "ingress": 6,
+            "tag": 224,
+            "received": {}
+          },
+          {
+            "kind": "learned",
+            "ingress": 6,
+            "tag": 0,
+            "received": {
+              "4": {
+                "0": 4
+              }
+            }
+          },
+          {
+            "kind": "learned",
+            "ingress": 6,
+            "tag": 220,
+            "received": {
+              "2": {
+                "0": 4
+              }
+            }
+          },
+          {
+            "kind": "learned",
+            "ingress": 6,
+            "tag": 221,
+            "received": {
+              "3": {
+                "0": 4
+              }
+            }
+          },
+          {
+            "kind": "learned",
+            "ingress": 6,
+            "tag": 222,
+            "received": {
+              "4": {
+                "0": 4
+              }
+            }
+          },
+          {
+            "kind": "learned",
+            "ingress": 6,
+            "tag": 223,
+            "received": {}
+          },
+          {
+            "kind": "learned",
+            "ingress": 6,
+            "tag": 224,
+            "received": {}
+          },
+          {
+            "kind": "return",
+            "ingress": 2,
+            "tag": 0,
+            "received": {
+              "6": {
+                "220": 4
+              }
+            }
+          },
+          {
+            "kind": "return",
+            "ingress": 3,
+            "tag": 0,
+            "received": {
+              "6": {
+                "221": 4
+              }
+            }
+          },
+          {
+            "kind": "return",
+            "ingress": 4,
+            "tag": 0,
+            "received": {
+              "6": {
+                "0": 4
+              }
+            }
+          },
+          {
+            "kind": "return",
+            "ingress": 5,
+            "tag": 0,
+            "received": {
+              "7": {
+                "223": 4
+              }
+            }
+          }
+        ]
+      },
+      "after_learning": {
+        "entries": [
+          {
+            "vlan": 220,
+            "role": "access",
+            "port": 2
+          },
+          {
+            "vlan": 220,
+            "role": "uplink",
+            "port": 6
+          },
+          {
+            "vlan": 221,
+            "role": "access",
+            "port": 3
+          },
+          {
+            "vlan": 221,
+            "role": "uplink",
+            "port": 6
+          },
+          {
+            "vlan": 222,
+            "role": "access",
+            "port": 4
+          },
+          {
+            "vlan": 222,
+            "role": "uplink",
+            "port": 6
+          },
+          {
+            "vlan": 223,
+            "role": "access",
+            "port": 5
+          },
+          {
+            "vlan": 223,
+            "role": "uplink",
+            "port": 7
+          }
+        ],
+        "unmatched": 0
+      },
+      "repeat": {
+        "settings": {
+          "vlan 220": [
+            "name LAB_220"
+          ],
+          "vlan 221": [
+            "name LAB_221"
+          ],
+          "vlan 222": [
+            "name LAB_222"
+          ],
+          "vlan 223": [
+            "name LAB_223"
+          ],
+          "interface Ethernet2": [
+            "switchport access vlan 220"
+          ],
+          "interface Ethernet3": [
+            "switchport access vlan 221"
+          ],
+          "interface Ethernet4": [
+            "switchport access vlan 222"
+          ],
+          "interface Ethernet5": [
+            "switchport access vlan 223"
+          ],
+          "interface Ethernet6": [
+            "switchport trunk native vlan 222",
+            "switchport trunk allowed vlan 220-222",
+            "switchport mode trunk"
+          ],
+          "interface Ethernet7": [
+            "switchport trunk native vlan 220",
+            "switchport trunk allowed vlan 220-223",
+            "switchport mode trunk"
+          ]
+        },
+        "unknown": 0
+      }
+    },
+    "unsaved": {
+      "running": {
+        "settings": {
+          "vlan 220": [
+            "name LAB_220"
+          ],
+          "vlan 221": [
+            "name LAB_221"
+          ],
+          "vlan 222": [
+            "name LAB_222"
+          ],
+          "vlan 223": [
+            "name LAB_223"
+          ],
+          "interface Ethernet2": [
+            "switchport access vlan 220"
+          ],
+          "interface Ethernet3": [
+            "switchport access vlan 221"
+          ],
+          "interface Ethernet4": [
+            "switchport access vlan 222"
+          ],
+          "interface Ethernet5": [
+            "switchport access vlan 223"
+          ],
+          "interface Ethernet6": [
+            "switchport trunk native vlan 223",
+            "switchport trunk allowed vlan 220,222-223",
+            "switchport mode trunk"
+          ],
+          "interface Ethernet7": [
+            "switchport trunk native vlan 220",
+            "switchport trunk allowed vlan 220-223",
+            "switchport mode trunk"
+          ]
+        },
+        "unknown": 0
+      },
+      "startup": {
+        "settings": {
+          "vlan 220": [
+            "name LAB_220"
+          ],
+          "vlan 221": [
+            "name LAB_221"
+          ],
+          "vlan 222": [
+            "name LAB_222"
+          ],
+          "vlan 223": [
+            "name LAB_223"
+          ],
+          "interface Ethernet2": [
+            "switchport access vlan 220"
+          ],
+          "interface Ethernet3": [
+            "switchport access vlan 221"
+          ],
+          "interface Ethernet4": [
+            "switchport access vlan 222"
+          ],
+          "interface Ethernet5": [
+            "switchport access vlan 223"
+          ],
+          "interface Ethernet6": [
+            "switchport trunk native vlan 222",
+            "switchport trunk allowed vlan 220-222",
+            "switchport mode trunk"
+          ],
+          "interface Ethernet7": [
+            "switchport trunk native vlan 220",
+            "switchport trunk allowed vlan 220-223",
+            "switchport mode trunk"
+          ]
+        },
+        "unknown": 0
+      },
+      "ports": {
+        "show interfaces Ethernet2 switchport": {
+          "Administrative Mode": "static access",
+          "Operational Mode": "static access",
+          "Access Mode VLAN": "220 (lab_220)",
+          "Trunking Native Mode VLAN": "1 (default)",
+          "Trunking VLANs Enabled": "all"
+        },
+        "show interfaces Ethernet3 switchport": {
+          "Administrative Mode": "static access",
+          "Operational Mode": "static access",
+          "Access Mode VLAN": "221 (lab_221)",
+          "Trunking Native Mode VLAN": "1 (default)",
+          "Trunking VLANs Enabled": "all"
+        },
+        "show interfaces Ethernet4 switchport": {
+          "Administrative Mode": "static access",
+          "Operational Mode": "static access",
+          "Access Mode VLAN": "222 (lab_222)",
+          "Trunking Native Mode VLAN": "1 (default)",
+          "Trunking VLANs Enabled": "all"
+        },
+        "show interfaces Ethernet5 switchport": {
+          "Administrative Mode": "static access",
+          "Operational Mode": "static access",
+          "Access Mode VLAN": "223 (lab_223)",
+          "Trunking Native Mode VLAN": "1 (default)",
+          "Trunking VLANs Enabled": "all"
+        },
+        "show interfaces Ethernet6 switchport": {
+          "Administrative Mode": "trunk",
+          "Operational Mode": "trunk",
+          "Access Mode VLAN": "1 (default)",
+          "Trunking Native Mode VLAN": "223 (lab_223)",
+          "Trunking VLANs Enabled": "220,222-223"
+        },
+        "show interfaces Ethernet7 switchport": {
+          "Administrative Mode": "trunk",
+          "Operational Mode": "trunk",
+          "Access Mode VLAN": "1 (default)",
+          "Trunking Native Mode VLAN": "220 (lab_220)",
+          "Trunking VLANs Enabled": "220-223"
+        }
+      },
+      "before_learning": {
+        "entries": [
+          {
+            "vlan": 220,
+            "role": "access",
+            "port": 2
+          },
+          {
+            "vlan": 220,
+            "role": "uplink",
+            "port": 6
+          },
+          {
+            "vlan": 221,
+            "role": "access",
+            "port": 3
+          },
+          {
+            "vlan": 222,
+            "role": "access",
+            "port": 4
+          },
+          {
+            "vlan": 222,
+            "role": "uplink",
+            "port": 6
+          },
+          {
+            "vlan": 223,
+            "role": "access",
+            "port": 5
+          },
+          {
+            "vlan": 223,
+            "role": "uplink",
+            "port": 7
+          }
+        ],
+        "unmatched": 0
+      },
+      "traffic": {
+        "sent_per_case": 4,
+        "anomalies": 0,
+        "cases": [
+          {
+            "kind": "unknown",
+            "ingress": 6,
+            "tag": 0,
+            "received": {
+              "5": {
+                "0": 4
+              },
+              "7": {
+                "223": 4
+              }
+            }
+          },
+          {
+            "kind": "unknown",
+            "ingress": 6,
+            "tag": 220,
+            "received": {
+              "2": {
+                "0": 4
+              },
+              "7": {
+                "0": 4
+              }
+            }
+          },
+          {
+            "kind": "unknown",
+            "ingress": 6,
+            "tag": 221,
+            "received": {}
+          },
+          {
+            "kind": "unknown",
+            "ingress": 6,
+            "tag": 222,
+            "received": {
+              "4": {
+                "0": 4
+              },
+              "7": {
+                "222": 4
+              }
+            }
+          },
+          {
+            "kind": "unknown",
+            "ingress": 6,
+            "tag": 223,
+            "received": {
+              "5": {
+                "0": 4
+              },
+              "7": {
+                "223": 4
+              }
+            }
+          },
+          {
+            "kind": "unknown",
+            "ingress": 6,
+            "tag": 224,
+            "received": {}
+          },
+          {
+            "kind": "learned",
+            "ingress": 6,
+            "tag": 0,
+            "received": {
+              "5": {
+                "0": 4
+              }
+            }
+          },
+          {
+            "kind": "learned",
+            "ingress": 6,
+            "tag": 220,
+            "received": {
+              "2": {
+                "0": 4
+              }
+            }
+          },
+          {
+            "kind": "learned",
+            "ingress": 6,
+            "tag": 221,
+            "received": {}
+          },
+          {
+            "kind": "learned",
+            "ingress": 6,
+            "tag": 222,
+            "received": {
+              "4": {
+                "0": 4
+              }
+            }
+          },
+          {
+            "kind": "learned",
+            "ingress": 6,
+            "tag": 223,
+            "received": {
+              "5": {
+                "0": 4
+              }
+            }
+          },
+          {
+            "kind": "learned",
+            "ingress": 6,
+            "tag": 224,
+            "received": {}
+          },
+          {
+            "kind": "return",
+            "ingress": 2,
+            "tag": 0,
+            "received": {
+              "6": {
+                "220": 4
+              }
+            }
+          },
+          {
+            "kind": "return",
+            "ingress": 3,
+            "tag": 0,
+            "received": {
+              "7": {
+                "221": 4
+              }
+            }
+          },
+          {
+            "kind": "return",
+            "ingress": 4,
+            "tag": 0,
+            "received": {
+              "6": {
+                "222": 4
+              }
+            }
+          },
+          {
+            "kind": "return",
+            "ingress": 5,
+            "tag": 0,
+            "received": {
+              "6": {
+                "0": 4
+              }
+            }
+          }
+        ]
+      },
+      "after_learning": {
+        "entries": [
+          {
+            "vlan": 220,
+            "role": "access",
+            "port": 2
+          },
+          {
+            "vlan": 220,
+            "role": "uplink",
+            "port": 6
+          },
+          {
+            "vlan": 221,
+            "role": "access",
+            "port": 3
+          },
+          {
+            "vlan": 221,
+            "role": "uplink",
+            "port": 7
+          },
+          {
+            "vlan": 222,
+            "role": "access",
+            "port": 4
+          },
+          {
+            "vlan": 222,
+            "role": "uplink",
+            "port": 6
+          },
+          {
+            "vlan": 223,
+            "role": "access",
+            "port": 5
+          },
+          {
+            "vlan": 223,
+            "role": "uplink",
+            "port": 6
+          }
+        ],
+        "unmatched": 0
+      },
+      "repeat": {
+        "settings": {
+          "vlan 220": [
+            "name LAB_220"
+          ],
+          "vlan 221": [
+            "name LAB_221"
+          ],
+          "vlan 222": [
+            "name LAB_222"
+          ],
+          "vlan 223": [
+            "name LAB_223"
+          ],
+          "interface Ethernet2": [
+            "switchport access vlan 220"
+          ],
+          "interface Ethernet3": [
+            "switchport access vlan 221"
+          ],
+          "interface Ethernet4": [
+            "switchport access vlan 222"
+          ],
+          "interface Ethernet5": [
+            "switchport access vlan 223"
+          ],
+          "interface Ethernet6": [
+            "switchport trunk native vlan 223",
+            "switchport trunk allowed vlan 220,222-223",
+            "switchport mode trunk"
+          ],
+          "interface Ethernet7": [
+            "switchport trunk native vlan 220",
+            "switchport trunk allowed vlan 220-223",
+            "switchport mode trunk"
+          ]
+        },
+        "unknown": 0
+      }
+    },
+    "restarted": {
+      "running": {
+        "settings": {
+          "vlan 220": [
+            "name LAB_220"
+          ],
+          "vlan 221": [
+            "name LAB_221"
+          ],
+          "vlan 222": [
+            "name LAB_222"
+          ],
+          "vlan 223": [
+            "name LAB_223"
+          ],
+          "interface Ethernet2": [
+            "switchport access vlan 220"
+          ],
+          "interface Ethernet3": [
+            "switchport access vlan 221"
+          ],
+          "interface Ethernet4": [
+            "switchport access vlan 222"
+          ],
+          "interface Ethernet5": [
+            "switchport access vlan 223"
+          ],
+          "interface Ethernet6": [
+            "switchport trunk native vlan 222",
+            "switchport trunk allowed vlan 220-222",
+            "switchport mode trunk"
+          ],
+          "interface Ethernet7": [
+            "switchport trunk native vlan 220",
+            "switchport trunk allowed vlan 220-223",
+            "switchport mode trunk"
+          ]
+        },
+        "unknown": 0
+      },
+      "startup": {
+        "settings": {
+          "vlan 220": [
+            "name LAB_220"
+          ],
+          "vlan 221": [
+            "name LAB_221"
+          ],
+          "vlan 222": [
+            "name LAB_222"
+          ],
+          "vlan 223": [
+            "name LAB_223"
+          ],
+          "interface Ethernet2": [
+            "switchport access vlan 220"
+          ],
+          "interface Ethernet3": [
+            "switchport access vlan 221"
+          ],
+          "interface Ethernet4": [
+            "switchport access vlan 222"
+          ],
+          "interface Ethernet5": [
+            "switchport access vlan 223"
+          ],
+          "interface Ethernet6": [
+            "switchport trunk native vlan 222",
+            "switchport trunk allowed vlan 220-222",
+            "switchport mode trunk"
+          ],
+          "interface Ethernet7": [
+            "switchport trunk native vlan 220",
+            "switchport trunk allowed vlan 220-223",
+            "switchport mode trunk"
+          ]
+        },
+        "unknown": 0
+      },
+      "ports": {
+        "show interfaces Ethernet2 switchport": {
+          "Administrative Mode": "static access",
+          "Operational Mode": "static access",
+          "Access Mode VLAN": "220 (lab_220)",
+          "Trunking Native Mode VLAN": "1 (default)",
+          "Trunking VLANs Enabled": "all"
+        },
+        "show interfaces Ethernet3 switchport": {
+          "Administrative Mode": "static access",
+          "Operational Mode": "static access",
+          "Access Mode VLAN": "221 (lab_221)",
+          "Trunking Native Mode VLAN": "1 (default)",
+          "Trunking VLANs Enabled": "all"
+        },
+        "show interfaces Ethernet4 switchport": {
+          "Administrative Mode": "static access",
+          "Operational Mode": "static access",
+          "Access Mode VLAN": "222 (lab_222)",
+          "Trunking Native Mode VLAN": "1 (default)",
+          "Trunking VLANs Enabled": "all"
+        },
+        "show interfaces Ethernet5 switchport": {
+          "Administrative Mode": "static access",
+          "Operational Mode": "static access",
+          "Access Mode VLAN": "223 (lab_223)",
+          "Trunking Native Mode VLAN": "1 (default)",
+          "Trunking VLANs Enabled": "all"
+        },
+        "show interfaces Ethernet6 switchport": {
+          "Administrative Mode": "trunk",
+          "Operational Mode": "trunk",
+          "Access Mode VLAN": "1 (default)",
+          "Trunking Native Mode VLAN": "222 (lab_222)",
+          "Trunking VLANs Enabled": "220-222"
+        },
+        "show interfaces Ethernet7 switchport": {
+          "Administrative Mode": "trunk",
+          "Operational Mode": "trunk",
+          "Access Mode VLAN": "1 (default)",
+          "Trunking Native Mode VLAN": "220 (lab_220)",
+          "Trunking VLANs Enabled": "220-223"
+        }
+      },
+      "before_learning": {
+        "entries": [],
+        "unmatched": 0
+      },
+      "traffic": {
+        "sent_per_case": 4,
+        "anomalies": 0,
+        "cases": [
+          {
+            "kind": "unknown",
+            "ingress": 6,
+            "tag": 0,
+            "received": {
+              "4": {
+                "0": 4
+              },
+              "7": {
+                "222": 4
+              }
+            }
+          },
+          {
+            "kind": "unknown",
+            "ingress": 6,
+            "tag": 220,
+            "received": {
+              "2": {
+                "0": 4
+              },
+              "7": {
+                "0": 4
+              }
+            }
+          },
+          {
+            "kind": "unknown",
+            "ingress": 6,
+            "tag": 221,
+            "received": {
+              "3": {
+                "0": 4
+              },
+              "7": {
+                "221": 4
+              }
+            }
+          },
+          {
+            "kind": "unknown",
+            "ingress": 6,
+            "tag": 222,
+            "received": {
+              "4": {
+                "0": 4
+              },
+              "7": {
+                "222": 4
+              }
+            }
+          },
+          {
+            "kind": "unknown",
+            "ingress": 6,
+            "tag": 223,
+            "received": {}
+          },
+          {
+            "kind": "unknown",
+            "ingress": 6,
+            "tag": 224,
+            "received": {}
+          },
+          {
+            "kind": "learned",
+            "ingress": 6,
+            "tag": 0,
+            "received": {
+              "4": {
+                "0": 4
+              }
+            }
+          },
+          {
+            "kind": "learned",
+            "ingress": 6,
+            "tag": 220,
+            "received": {
+              "2": {
+                "0": 4
+              }
+            }
+          },
+          {
+            "kind": "learned",
+            "ingress": 6,
+            "tag": 221,
+            "received": {
+              "3": {
+                "0": 4
+              }
+            }
+          },
+          {
+            "kind": "learned",
+            "ingress": 6,
+            "tag": 222,
+            "received": {
+              "4": {
+                "0": 4
+              }
+            }
+          },
+          {
+            "kind": "learned",
+            "ingress": 6,
+            "tag": 223,
+            "received": {}
+          },
+          {
+            "kind": "learned",
+            "ingress": 6,
+            "tag": 224,
+            "received": {}
+          },
+          {
+            "kind": "return",
+            "ingress": 2,
+            "tag": 0,
+            "received": {
+              "6": {
+                "220": 4
+              }
+            }
+          },
+          {
+            "kind": "return",
+            "ingress": 3,
+            "tag": 0,
+            "received": {
+              "6": {
+                "221": 4
+              }
+            }
+          },
+          {
+            "kind": "return",
+            "ingress": 4,
+            "tag": 0,
+            "received": {
+              "6": {
+                "0": 4
+              }
+            }
+          },
+          {
+            "kind": "return",
+            "ingress": 5,
+            "tag": 0,
+            "received": {
+              "7": {
+                "223": 4
+              }
+            }
+          }
+        ]
+      },
+      "after_learning": {
+        "entries": [
+          {
+            "vlan": 220,
+            "role": "access",
+            "port": 2
+          },
+          {
+            "vlan": 220,
+            "role": "uplink",
+            "port": 6
+          },
+          {
+            "vlan": 221,
+            "role": "access",
+            "port": 3
+          },
+          {
+            "vlan": 221,
+            "role": "uplink",
+            "port": 6
+          },
+          {
+            "vlan": 222,
+            "role": "access",
+            "port": 4
+          },
+          {
+            "vlan": 222,
+            "role": "uplink",
+            "port": 6
+          },
+          {
+            "vlan": 223,
+            "role": "access",
+            "port": 5
+          },
+          {
+            "vlan": 223,
+            "role": "uplink",
+            "port": 7
+          }
+        ],
+        "unmatched": 0
+      },
+      "repeat": {
+        "settings": {
+          "vlan 220": [
+            "name LAB_220"
+          ],
+          "vlan 221": [
+            "name LAB_221"
+          ],
+          "vlan 222": [
+            "name LAB_222"
+          ],
+          "vlan 223": [
+            "name LAB_223"
+          ],
+          "interface Ethernet2": [
+            "switchport access vlan 220"
+          ],
+          "interface Ethernet3": [
+            "switchport access vlan 221"
+          ],
+          "interface Ethernet4": [
+            "switchport access vlan 222"
+          ],
+          "interface Ethernet5": [
+            "switchport access vlan 223"
+          ],
+          "interface Ethernet6": [
+            "switchport trunk native vlan 222",
+            "switchport trunk allowed vlan 220-222",
+            "switchport mode trunk"
+          ],
+          "interface Ethernet7": [
+            "switchport trunk native vlan 220",
+            "switchport trunk allowed vlan 220-223",
+            "switchport mode trunk"
+          ]
+        },
+        "unknown": 0
+      }
+    }
+  },
+  "restart_observed": true,
+  "complete": true,
+  "before": {
+    "settings": {},
+    "unknown": 0
+  },
+  "copy_success_message": true,
+  "traffic_matches_plan": true,
+  "finished": "2026-12-31T19:04:07.112908+00:00"
+}

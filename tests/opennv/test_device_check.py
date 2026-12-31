@@ -41,6 +41,7 @@ def test_composite_devices_are_locally_resolved_and_canonical(profile):
     result = check_device(profile, source, readback=native)
     assert result.passed_offline_checks and result.comparison in ("identical", "equivalent-model")
     assert not result.candidate.unresolved
+    assert not result.changed_fields and not offline.changed_fields
     assert not result.readback.issues
 
 
@@ -48,7 +49,27 @@ def test_two_different_valid_snapshots_do_not_pass():
     result = check_device("iosxe", "hostname alpha", readback="hostname bravo")
     assert result.candidate.passed and result.readback.passed
     assert not result.passed_offline_checks and result.comparison == "different"
+    assert result.changed_fields == ("system/config/hostname",)
     assert "alpha" not in str(result) and "bravo" not in str(result)
+
+
+def test_changed_fields_omit_values_and_row_identifiers_and_group_repeated_edits():
+    a = (
+        "interface Ethernet71\n description PRIVATE-A\n!\n"
+        "interface Ethernet72\n description PRIVATE-B\n!\n"
+    )
+    b = a.replace("PRIVATE", "HIDDEN")
+    changed = check_device("eos", a, readback=b)
+    assert changed.changed_fields == ("interfaces/interface/config/description",)
+    c = b.replace("Ethernet72", "Ethernet73")
+    renamed = check_device("eos", a, readback=c)
+    assert renamed.changed_fields == (
+        "interfaces/interface",
+        "interfaces/interface/config/description",
+    )
+    assert check_device("eos", c, readback=a).changed_fields == renamed.changed_fields
+    for word in ("PRIVATE", "HIDDEN", "Ethernet71", "Ethernet72", "Ethernet73"):
+        assert word not in json.dumps(asdict(renamed))
 
 
 def test_invalid_inputs_are_not_equal_even_if_their_native_text_is_identical():
@@ -73,6 +94,7 @@ def test_invalid_inputs_are_not_equal_even_if_their_native_text_is_identical():
 def test_invalid_empty_or_incomplete_readbacks_cannot_pass(profile, native):
     result = check_device(profile, native, readback=native)
     assert result.comparison == "unavailable" and not result.passed_offline_checks
+    assert not result.changed_fields
     assert "MARKER" not in json.dumps(asdict(result))
 
 

@@ -1,5 +1,7 @@
 # Isolated image qualification
 
+[The Arista restart trial](eos/vlan_restart/README.md) checked 192 unicast frames before and after unsaved changes and a restart. It includes a running and startup configuration pair you can compare offline.
+
 [The Arista VLAN trial](eos/vlan_path/README.md) tracked 256 Ethernet broadcasts across six private links, including a change of native VLAN and a return to the original settings.
 
 The [Arista Ethernet tests](eos/ethernet_security/README.md) measured traffic at two address limits and after removal. A separate port accepted a physical MACsec binding. The tagged attachment was unavailable on this image.

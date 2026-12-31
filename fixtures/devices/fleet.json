@@ -23,8 +23,8 @@
     },
     {
       "platform": "iosxr",
-      "candidate": "iosxr.cfg",
-      "readback": "variants/iosxr.cfg"
+      "candidate": "fleet/iosxr.cfg",
+      "readback": "fleet/iosxr-readback.cfg"
     },
     {
       "platform": "eos",

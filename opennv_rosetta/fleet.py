@@ -18,6 +18,7 @@ class FleetRow:
     comparison: str
     passed_offline_checks: bool
     issues: tuple[str, ...]
+    changed_fields: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -78,7 +79,12 @@ def _check(root, record, number, used):
     if result.comparison == "different":
         codes.add("configuration-drift")
     return FleetRow(
-        number, profile, result.comparison, result.passed_offline_checks, tuple(sorted(codes))
+        number,
+        profile,
+        result.comparison,
+        result.passed_offline_checks,
+        tuple(sorted(codes)),
+        result.changed_fields,
     )
 
 

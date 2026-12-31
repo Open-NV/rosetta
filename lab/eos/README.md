@@ -2,6 +2,8 @@
 
 [Port-security traffic and MACsec profile trials](ethernet_security/README.md) show how a previously learned address changes the result and which profile settings cEOS returned.
 
+[The restart trial](vlan_restart/README.md) shows how to find unsaved VLAN changes offline. The switch returned to its saved trunk settings and relearned the expected addresses after restart.
+
 [The VLAN traffic trial](vlan_path/README.md) checks delivery and tags across six ports before and after changing the allowed and native VLANs. It also covers access modes omitted from the saved configuration.
 
 See the [ND timer, GRE, SNMP and standard ACL trials](../../docs/eos-access-edge.md) for the fixed input, observed ordering and limits of each test.

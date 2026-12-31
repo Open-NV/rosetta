@@ -47,4 +47,4 @@ ROSETTA_CACHE_DIR="$cache" bash lab/eos/run.sh vlan-path
 
 Review `$cache/captures/vlan-path/observations.json`. A completed run means the measurements finished. Compare the counts with the [independent expectations](../../../tests/opennv/test_eos_vlan_path.py).
 
-This trial measures broadcast delivery after a settling period. It leaves unicast forwarding, convergence during a change, restart, and physical switch behavior open. It does not test forwarding on the original Cisco or SONiC devices. [Share a short sanitized example](../../../CONTRIBUTING.md#share-a-production-example) if your switch reports different defaults or tagging.
+This trial measures broadcast delivery after a settling period. A [follow-up trial](../vlan_restart/README.md) checked unicast forwarding and restart. Convergence during a change and physical switch behavior remain open. It does not test forwarding on the original Cisco or SONiC devices. [Share a short sanitized example](../../../CONTRIBUTING.md#share-a-production-example) if your switch reports different defaults or tagging.

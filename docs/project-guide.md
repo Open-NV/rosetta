@@ -358,7 +358,7 @@ interface Loopback10
 The `rosetta` CLI accepts UTF-8 files. Both inspection and parsing may expose private configuration in stdout. Use synthetic inputs.
 
 ```sh
-rosetta check-device iosxr fixtures/devices/iosxr.cfg
+rosetta check-device iosxr fixtures/devices/fleet/iosxr.cfg
 rosetta audit eos examples/leaf.cfg
 rosetta audit-preview fixtures/manager/service-vpn.json
 rosetta inspect eos examples/leaf.cfg
