@@ -6,6 +6,9 @@ module opennv-sdwan-controller {
   description
     "Offline projection of selected Cisco Catalyst SD-WAN Controller policy
      documents. These resources do not belong to a local edge device.";
+  revision 2026-12-31 {
+    description "Support Controller tag instances, scoped member lists and rule references.";
+  }
   revision 2026-12-30 {
     description "Preserve inclusive site ranges for policy scope and overlap checks.";
   }
@@ -79,6 +82,7 @@ module opennv-sdwan-controller {
         leaf destination-data-prefix-list { type data-list-name; }
         leaf destination-ip { type string; }
         leaf source-ip { type string; }
+        leaf tag-instance { type label; }
         leaf source-tag-instance { type label; }
         leaf destination-tag-instance { type label; }
         leaf prefix-list { type label; }
@@ -112,8 +116,58 @@ module opennv-sdwan-controller {
       }
     }
   }
+  grouping application-and-prefix-lists {
+    list app-list {
+      key "name kind member";
+      ordered-by user;
+      description "One entry per application or application family. A list cannot mix kinds.";
+      leaf name { type data-list-name; }
+      leaf kind { type enumeration { enum app; enum app-family; } }
+      leaf member {
+        type string {
+          length "1..127";
+          pattern '[a-zA-Z0-9][a-zA-Z0-9_.-]*';
+        }
+      }
+    }
+    list data-prefix-list {
+      key "name ip-prefix";
+      leaf name { type data-list-name; }
+      leaf ip-prefix { type string; }
+    }
+  }
   container controller {
     presence "Explicit, independent Controller policy input";
+    container tag-instances {
+      presence "Controller tag namespace. Lists here are independent of policy lists.";
+      list tag-instance {
+        key name;
+        unique id;
+        min-elements 1;
+        max-elements 255;
+        leaf name { type label; }
+        leaf id { type uint32 { range "1..4294967295"; } }
+        leaf id-keyword {
+          type enumeration { enum tag-id; }
+          must "../id";
+          description "Preserve an explicit tag-id spelling from the command reference.";
+        }
+        leaf-list app-list { type data-list-name; ordered-by user; }
+        leaf-list data-prefix-list { type data-list-name; ordered-by user; }
+        leaf-list data-ipv6-prefix-list { type data-list-name; ordered-by user; }
+        must "app-list or data-prefix-list or data-ipv6-prefix-list";
+        must "not(app-list and (data-prefix-list or data-ipv6-prefix-list))";
+        must "count(app-list) + count(data-prefix-list) + count(data-ipv6-prefix-list) <= 64";
+      }
+      container lists {
+        uses application-and-prefix-lists;
+        list data-ipv6-prefix-list {
+          key "name ipv6-prefix";
+          leaf name { type data-list-name; }
+          leaf ipv6-prefix { type string; }
+        }
+      }
+    }
     list sla-class {
       key "name";
       leaf name { type label; }
@@ -136,24 +190,7 @@ module opennv-sdwan-controller {
         description "Inclusive upper end of a range. Omit for one site.";
       }
     }
-    list app-list {
-      key "name kind member";
-      ordered-by user;
-      description "One entry per application or application family. A list cannot mix kinds.";
-      leaf name { type data-list-name; }
-      leaf kind { type enumeration { enum app; enum app-family; } }
-      leaf member {
-        type string {
-          length "1..127";
-          pattern '[a-zA-Z0-9][a-zA-Z0-9_.-]*';
-        }
-      }
-    }
-    list data-prefix-list {
-      key "name ip-prefix";
-      leaf name { type data-list-name; }
-      leaf ip-prefix { type string; }
-    }
+    uses application-and-prefix-lists;
     list prefix-list {
       key "name ip-prefix";
       leaf name { type label; }

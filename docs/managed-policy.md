@@ -4,6 +4,8 @@ A router can save a filter without applying it to a port. Rosetta checks the rul
 
 Use `iosxe_sdwan` with Rosetta’s network model. This feature covers local cEdge policies. Centralized data policies, application routing policies and mirror actions are outside this example. A regular IOS XE `ip access-group` cannot satisfy a managed filter reference.
 
+For rules that reference Controller tags, [compare both files offline](controller-policy.md#check-tags-against-a-branch-router). A local prefix list with the same name cannot supply a missing tag.
+
 ## What Rosetta preserves
 
 | Setting | What to look for |
@@ -12,6 +14,7 @@ Use `iosxe_sdwan` with Rosetta’s network model. This feature covers local cEdg
 | Match conditions | Source and destination addresses, named data prefix lists, source and destination ports, packet length, TCP SYN and packet loss priority. IPv4 adds protocol and DSCP. IPv6 adds next header and traffic class. |
 | Actions | Accept or drop, optional logging and a named counter. An accept action can also select a class or policer. |
 | Fallback | An omitted `default-action` stays omitted. Cisco documents a default drop. Review unmatched traffic even when no default appears in the file. |
+| Source and destination tags | Both IPv4 and IPv6 rules preserve the tag name and direction. An application tag belongs to the centralized policy. |
 | Ethernet ports | `sd-wan.transport[].local-access-group` identifies the list, address family and direction. A port or tagged subinterface can have one list per family per direction. Attaching a filter alone creates no tunnel. |
 
 Rosetta reads nested and compact forms such as `policy ipv6 access-list NAME`. It renders the IPv6 modes on separate lines. A host address becomes a /32 or /128 prefix. Port and length matches can hold an ordered set of single values or one inclusive range. The [automated examples](../tools/managed_acl_vectors.py) include synthetic boundary values. Exact ranges, IPv6 combinations with TCP or packet loss priority, and combined actions still need confirmation for the target release.

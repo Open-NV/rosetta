@@ -352,6 +352,10 @@ iosxe_sdwan,typed,localpolicy-ipv4-parent-out,sdwan-local-acl-interface,1
 iosxe_sdwan,typed,localpolicy-ipv4-parent-out,sdwan-local-ipv4-acl-out,1
 iosxe_sdwan,typed,localpolicy-ipv4-tagged-out,sdwan-local-acl-interface,1
 iosxe_sdwan,typed,localpolicy-ipv4-tagged-out,sdwan-local-ipv4-acl-out,1
+iosxe_sdwan,typed,localpolicy-ipv4-tag-source,sdwan-local-ipv4-source-tag-instance,1
+iosxe_sdwan,typed,localpolicy-ipv4-tag-destination,sdwan-local-ipv4-destination-tag-instance,1
+iosxe_sdwan,typed,localpolicy-ipv4-tag-both,sdwan-local-ipv4-destination-tag-instance,1
+iosxe_sdwan,typed,localpolicy-ipv4-tag-both,sdwan-local-ipv4-source-tag-instance,1
 iosxe_sdwan,typed,localpolicy-ipv4-source-list,sdwan-local-acl-interface,1
 iosxe_sdwan,typed,localpolicy-ipv6-parent-in,sdwan-local-acl-interface,1
 iosxe_sdwan,typed,localpolicy-ipv6-parent-in,sdwan-local-ipv6-acl-in,1
@@ -361,6 +365,10 @@ iosxe_sdwan,typed,localpolicy-ipv6-parent-out,sdwan-local-acl-interface,1
 iosxe_sdwan,typed,localpolicy-ipv6-parent-out,sdwan-local-ipv6-acl-out,1
 iosxe_sdwan,typed,localpolicy-ipv6-tagged-out,sdwan-local-acl-interface,1
 iosxe_sdwan,typed,localpolicy-ipv6-tagged-out,sdwan-local-ipv6-acl-out,1
+iosxe_sdwan,typed,localpolicy-ipv6-tag-source,sdwan-local-ipv6-source-tag-instance,1
+iosxe_sdwan,typed,localpolicy-ipv6-tag-destination,sdwan-local-ipv6-destination-tag-instance,1
+iosxe_sdwan,typed,localpolicy-ipv6-tag-both,sdwan-local-ipv6-destination-tag-instance,1
+iosxe_sdwan,typed,localpolicy-ipv6-tag-both,sdwan-local-ipv6-source-tag-instance,1
 iosxe_sdwan,typed,localpolicy-ipv6-source-list,sdwan-local-acl-interface,1
 iosxe_sdwan,typed,localpolicy-ipv6-addon,sdwan-local-acl-interface,1
 iosxe_sdwan,typed,mebgp-service-vrf-redistribution-all,bgp-vrf,1

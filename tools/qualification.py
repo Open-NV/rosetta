@@ -92,6 +92,7 @@ CONTROLLER_EXAMPLES = {
         "scenarios/aar-voice-data",
         "scenarios/aar-path-preference",
         "scenarios/aar-dns-direction",
+        "scenarios/aar-tags",
     ),
     "Central data policy": (
         "tags",
@@ -102,6 +103,7 @@ CONTROLLER_EXAMPLES = {
         "scenarios/central-data-voice-sig",
         "scenarios/central-sig-fallback",
         "scenarios/central-nat-transport",
+        "scenarios/central-tags",
     ),
     "Cloud and security integration": (
         "sig",

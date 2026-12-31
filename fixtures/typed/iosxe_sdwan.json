@@ -5351,6 +5351,103 @@
     }
   },
   {
+    "id": "localpolicy-ipv4-tag-source",
+    "native": "policy\n access-list EDGE\n  sequence 10\n   match\n    source-tag-instance PARTNERS\n   action accept\n    count PERMITTED\n    log\n  default-action drop\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "managed-policy": {
+            "profile": "iosxe_sdwan",
+            "access-list": [
+              {
+                "name": "EDGE",
+                "policy-sequence": [
+                  {
+                    "number": 10,
+                    "match": {
+                      "source-tag-instance": "PARTNERS"
+                    },
+                    "action": {
+                      "type": "accept",
+                      "count": "PERMITTED",
+                      "log": true
+                    }
+                  }
+                ],
+                "default-action": "drop"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "localpolicy-ipv4-tag-destination",
+    "native": "policy\n access-list EDGE\n  sequence 10\n   match\n    destination-tag-instance ORDERS\n   action accept\n    count PERMITTED\n    log\n  default-action drop\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "managed-policy": {
+            "profile": "iosxe_sdwan",
+            "access-list": [
+              {
+                "name": "EDGE",
+                "policy-sequence": [
+                  {
+                    "number": 10,
+                    "match": {
+                      "destination-tag-instance": "ORDERS"
+                    },
+                    "action": {
+                      "type": "accept",
+                      "count": "PERMITTED",
+                      "log": true
+                    }
+                  }
+                ],
+                "default-action": "drop"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "localpolicy-ipv4-tag-both",
+    "native": "policy\n access-list EDGE\n  sequence 10\n   match\n    source-tag-instance PARTNERS\n    destination-tag-instance ORDERS\n   action accept\n    count PERMITTED\n    log\n  default-action drop\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "managed-policy": {
+            "profile": "iosxe_sdwan",
+            "access-list": [
+              {
+                "name": "EDGE",
+                "policy-sequence": [
+                  {
+                    "number": 10,
+                    "match": {
+                      "source-tag-instance": "PARTNERS",
+                      "destination-tag-instance": "ORDERS"
+                    },
+                    "action": {
+                      "type": "accept",
+                      "count": "PERMITTED",
+                      "log": true
+                    }
+                  }
+                ],
+                "default-action": "drop"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
     "id": "localpolicy-ipv4-source-list",
     "native": "policy\n lists\n  data-prefix-list PARTNER\n   ip-prefix 198.51.100.0/24\n access-list EDGE\n  sequence 20\n   match source-data-prefix-list PARTNER\n   action drop count FILTERED\n  default-action accept\nsdwan\n interface GigabitEthernet5\n  access-list EDGE in\n",
     "expected": {
@@ -5744,6 +5841,103 @@
                     "match": {
                       "traffic-class": 10,
                       "plp": "low"
+                    },
+                    "action": {
+                      "type": "accept",
+                      "count": "PERMITTED",
+                      "log": true
+                    }
+                  }
+                ],
+                "default-action": "drop"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "localpolicy-ipv6-tag-source",
+    "native": "policy\n ipv6 access-list EDGE\n  sequence 10\n   match\n    source-tag-instance PARTNERS\n   action accept\n    count PERMITTED\n    log\n  default-action drop\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "managed-policy": {
+            "profile": "iosxe_sdwan",
+            "ipv6-access-list": [
+              {
+                "name": "EDGE",
+                "policy-sequence": [
+                  {
+                    "number": 10,
+                    "match": {
+                      "source-tag-instance": "PARTNERS"
+                    },
+                    "action": {
+                      "type": "accept",
+                      "count": "PERMITTED",
+                      "log": true
+                    }
+                  }
+                ],
+                "default-action": "drop"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "localpolicy-ipv6-tag-destination",
+    "native": "policy\n ipv6 access-list EDGE\n  sequence 10\n   match\n    destination-tag-instance ORDERS\n   action accept\n    count PERMITTED\n    log\n  default-action drop\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "managed-policy": {
+            "profile": "iosxe_sdwan",
+            "ipv6-access-list": [
+              {
+                "name": "EDGE",
+                "policy-sequence": [
+                  {
+                    "number": 10,
+                    "match": {
+                      "destination-tag-instance": "ORDERS"
+                    },
+                    "action": {
+                      "type": "accept",
+                      "count": "PERMITTED",
+                      "log": true
+                    }
+                  }
+                ],
+                "default-action": "drop"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "localpolicy-ipv6-tag-both",
+    "native": "policy\n ipv6 access-list EDGE\n  sequence 10\n   match\n    source-tag-instance PARTNERS\n    destination-tag-instance ORDERS\n   action accept\n    count PERMITTED\n    log\n  default-action drop\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "managed-policy": {
+            "profile": "iosxe_sdwan",
+            "ipv6-access-list": [
+              {
+                "name": "EDGE",
+                "policy-sequence": [
+                  {
+                    "number": 10,
+                    "match": {
+                      "source-tag-instance": "PARTNERS",
+                      "destination-tag-instance": "ORDERS"
                     },
                     "action": {
                       "type": "accept",

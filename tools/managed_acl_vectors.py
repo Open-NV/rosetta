@@ -56,6 +56,17 @@ def vectors(platform, case):
                 {"packet-length": [{"first": 128}, {"first": 512}, {"first": 1500}]},
             ),
             ("priority", f"{priority} 10\n    plp low", {priority: 10, "plp": "low"}),
+            ("tag-source", "source-tag-instance PARTNERS", {"source-tag-instance": "PARTNERS"}),
+            (
+                "tag-destination",
+                "destination-tag-instance ORDERS",
+                {"destination-tag-instance": "ORDERS"},
+            ),
+            (
+                "tag-both",
+                "source-tag-instance PARTNERS\n    destination-tag-instance ORDERS",
+                {"source-tag-instance": "PARTNERS", "destination-tag-instance": "ORDERS"},
+            ),
         ]:
             sequence = {
                 "number": 10,

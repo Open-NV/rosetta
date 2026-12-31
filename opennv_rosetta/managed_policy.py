@@ -63,6 +63,7 @@ def _sequence_number(text):
 _ACL_TYPES = {4: "access-list", 6: "ipv6-access-list"}
 _NETWORKS = ("source-ip", "destination-ip")
 _OBJECTS = ("source-data-prefix-list", "destination-data-prefix-list")
+_TAGS = ("source-tag-instance", "destination-tag-instance")
 _INTERVALS = ("source-port", "destination-port", "packet-length")
 _NUMBERS = {4: {"protocol": 255, "dscp": 63}, 6: {"next-header": 255, "traffic-class": 63}}
 _PORT = re.compile(
@@ -99,7 +100,7 @@ def _match_value(family, key, value):
         if "/" not in value:
             value = ip(value, family=family) + ("/32" if family == 4 else "/128")
         return ip(value, "network", family)
-    if key in _OBJECTS:
+    if key in _OBJECTS or key in _TAGS:
         return _name(value)
     if key in _INTERVALS:
         return _intervals(value)
@@ -419,7 +420,7 @@ def lines(data):
 
 def _acl_lines(acls, family):
     result = []
-    fields = (*_NETWORKS, *_OBJECTS, *_NUMBERS[family], *_INTERVALS, "tcp", "plp")
+    fields = (*_NETWORKS, *_OBJECTS, *_TAGS, *_NUMBERS[family], *_INTERVALS, "tcp", "plp")
     for acl in sorted(acls, key=lambda item: item["name"]):
         result.append(f" access-list {acl['name']}")
         for seq in sorted(acl["policy-sequence"], key=lambda item: item["number"]):
@@ -449,6 +450,13 @@ def review(data):
         issues.add("iosxe-sdwan-policer-rate-burst-and-interface-review-required")
     if any(data.get(k) for k in _ACL_TYPES.values()):
         issues.add("iosxe-sdwan-local-policy-attachment-and-implicit-drop-review-required")
+    if any(
+        set(sequence["match"]) & set(_TAGS)
+        for kind in _ACL_TYPES.values()
+        for acl in data.get(kind, [])
+        for sequence in acl["policy-sequence"]
+    ):
+        issues.add("sdwan-local-tag-instance-controller-definition-review-required")
     for kind in _ACL_TYPES.values():
         for acl in data.get(kind, []):
             for seq in acl["policy-sequence"]:

@@ -22,7 +22,8 @@ module opennv-rosetta {
        Preserve MACsec confidentiality offsets in bytes, IOS XR exceptions
        and explicit IOS XE and NX-OS Ethernet transport settings.
        Add IOS XR LISP proxies, EID tables, locators and RLOC filters.
-       Preserve EOS MACsec SCI and unprotected traffic fallback commands.";
+       Preserve EOS MACsec SCI and unprotected traffic fallback commands.
+       Add directional Controller tag references to managed IPv4 and IPv6 ACLs.";
   }
   revision 2026-12-30 {
     description
@@ -11872,6 +11873,8 @@ module opennv-rosetta {
       grouping local-packet-fields {
         leaf source-data-prefix-list { type managed-policy-name; }
         leaf destination-data-prefix-list { type managed-policy-name; }
+        leaf source-tag-instance { type managed-policy-name; }
+        leaf destination-tag-instance { type managed-policy-name; }
         list source-port {
           key "first";
           ordered-by user;
@@ -11934,7 +11937,7 @@ module opennv-rosetta {
               uses local-packet-fields;
               leaf protocol { type uint8; }
               leaf dscp { type uint8 { range "0..63"; } }
-              must "source-ip or destination-ip or source-data-prefix-list or destination-data-prefix-list or source-port or destination-port or packet-length or tcp or plp or protocol or dscp";
+              must "source-ip or destination-ip or source-data-prefix-list or destination-data-prefix-list or source-tag-instance or destination-tag-instance or source-port or destination-port or packet-length or tcp or plp or protocol or dscp";
             }
             uses local-filter-action;
             must "match and action";
@@ -11956,7 +11959,7 @@ module opennv-rosetta {
               uses local-packet-fields;
               leaf next-header { type uint8; }
               leaf traffic-class { type uint8 { range "0..63"; } }
-              must "source-ip or destination-ip or source-data-prefix-list or destination-data-prefix-list or source-port or destination-port or packet-length or tcp or plp or next-header or traffic-class";
+              must "source-ip or destination-ip or source-data-prefix-list or destination-data-prefix-list or source-tag-instance or destination-tag-instance or source-port or destination-port or packet-length or tcp or plp or next-header or traffic-class";
             }
             uses local-filter-action;
             must "match and action";

@@ -140,6 +140,10 @@ def check_references(
             for side in ("source", "destination"):
                 if name := sequence["match"].get(side + "-data-prefix-list"):
                     ref(f"sdwan-local-{family}-{side}-prefix-list", index, (kind, name) in prefixes)
+                if side + "-tag-instance" in sequence["match"]:
+                    # Tag-instance definitions live on the SD-WAN Controller,
+                    # outside the device's local policy namespace.
+                    ref(f"sdwan-local-{family}-{side}-tag-instance", index, False)
     controls = device.get("sonic-non-bgp-ops", {})
     groups = {row["name"] for row in controls.get("copp-group", [])}
     for index, row in enumerate(controls.get("copp-trap", []), 1):

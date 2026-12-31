@@ -1,5 +1,7 @@
 # Managed IOS XE Ethernet edge
 
+[partner-tags.cfg](partner-tags.cfg) applies IPv4 and IPv6 access lists to the same Ethernet port. Use the [Controller and edge comparison](../../../docs/controller-policy.md#check-tags-against-a-branch-router) to verify both families against the supplied tag definitions. This example is synthetic.
+
 [regional-sig.cfg](regional-sig.cfg) is a synthetic Ethernet branch with a secure internet gateway route and two active and backup tunnel pairs. Use the [policy and branch check](../../../docs/managed-sig.md#check-a-branch-against-its-policy) to compare site and VPN selection. Provider tunnels and Manager activation remain external.
 
 [service-vpn.cfg](service-vpn.cfg) is a synthetic integration fixture.

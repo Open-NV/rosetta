@@ -115,7 +115,12 @@ def main():
             cmd.add_argument(
                 "--data-edge",
                 type=Path,
-                help="Check data policy site and VPN scope against a managed IOS XE configuration",
+                help="Check site, VPN and local ACL tag references on a managed IOS XE edge",
+            )
+            cmd.add_argument(
+                "--previous-tags",
+                type=Path,
+                help="Compare Controller tag IDs and member lists with an earlier configuration",
             )
         if name == "parse":
             cmd.add_argument(
@@ -557,7 +562,10 @@ def main():
             from .controller import audit as audit_controller
 
             edge = args.data_edge.read_bytes().decode() if args.data_edge is not None else None
-            result = audit_controller(text, data_edge=edge)
+            previous = (
+                args.previous_tags.read_bytes().decode() if args.previous_tags is not None else None
+            )
+            result = audit_controller(text, data_edge=edge, previous_tags=previous)
             print(json.dumps(result, indent=2))
             if result["unresolved"]:
                 raise SystemExit(1)

@@ -37,6 +37,38 @@ can read and render its bounded model.
 
 The [AAR](../fixtures/controller/aar.cfg), [OMP preference](../fixtures/controller/omp.cfg) and [SIG](../fixtures/controller/sig.cfg) cases define their local list references. The [tag counter](../fixtures/controller/tags.cfg) intentionally leaves its VPN list and tag definitions external. The reader rejects overlapping attachments even when two singleton site lists use different names for the same site ID.
 
+## Check tags against a branch router
+
+A policy can keep the same name while its list of customer networks changes. The [Controller example](../fixtures/controller/scenarios/central-tags.cfg) groups two IPv4 ranges and two IPv6 ranges under `PARTNERS`. The [branch router](../fixtures/devices/managed/partner-tags.cfg) uses that tag in both inbound access lists on GigabitEthernet5.
+
+```sh
+rosetta audit-controller fixtures/controller/scenarios/central-tags.cfg \
+  --data-edge fixtures/devices/managed/partner-tags.cfg
+```
+
+Expect three tags, two local access rules with tag references, one matching site and VPN attachment, and no unresolved references. The report omits customer names and addresses. The [application routing example](../fixtures/controller/scenarios/aar-tags.cfg) checks the same partner networks against an application tag and an SLA.
+
+**Try a change.** Copy the Controller example to `candidate.cfg`. In the copy, change `192.0.2.0/25` to `192.0.2.0/26`. Half of that range will fall outside the list. Run the comparison from the repository root.
+
+```sh
+rosetta audit-controller candidate.cfg \
+  --previous-tags fixtures/controller/scenarios/central-tags.cfg \
+  --data-edge fixtures/devices/managed/partner-tags.cfg
+```
+
+Look for `membership_changed` equal to 1. This counts tags whose list references or contents changed. Reordering members leaves the count unchanged. Added and removed tags have separate counts. Use two complete tag inventories for this comparison. An ID change for an existing name or reuse of an ID under a different name returns exit code 1. Check the affected flows before approval, even if the comparison exits 0.
+
+### Which names have to agree?
+
+- Define the tags under `tag-instances` on the Controller. Their list names resolve under `tag-instances lists`. A same-named object under `policy lists` cannot satisfy that reference.
+- Source and destination matches require network lists. A local IPv6 rule needs IPv6 members. The directionless `tag-instance` match selects applications in centralized data and application routing policies.
+- A router file alone leaves these references external. Pair it with a Controller file using `--data-edge`. A standalone `tag-instances` block can check local tag references alone. For site and VPN scope include the data policy and its attachment as well.
+- Review missing IDs or member lists. Cisco's [policy command reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-policy-commands.html) specifies unique IDs from 1 through 4294967295 and requires recreating a tag to change its ID. The examples use both `id` and `tag-id`. Rosetta preserves the supplied form and flags `tag-id` for release verification.
+
+[Cisco's 17.x guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/policies/ios-xe-17/policies-book-xe/policy-config-tagging.html) lists IOS XE Catalyst SD-WAN 17.9.1a, Manager 20.9.1 and Controller components 20.9.x. It limits a configuration to 255 tags and each tag to 64 objects. Rosetta counts the named member lists across both address families. Application lists must be in a separate tag. The guide excludes multi-tenancy.
+
+The [26.x CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/policies/policies-configuration-guide/c-policy-configuration-tagging/c-configure-packet-tagging-using-the-cli.html) shows the Controller and local commands. These examples were checked offline. On an enrolled lab fabric, compare the assigned IDs and list membership on the Controller and each edge, then test matching and excluded traffic in both address families. Check ACL counters, application recognition and the selected path after distribution and rollback.
+
 ## Check the target sites
 
 A site list can mix single IDs and inclusive ranges such as `site-id 100-199`.
@@ -47,7 +79,7 @@ shared endpoint. For data policies, `all` covers both `from-service` and
 
 Use [the branch example](managed-sig.md#check-a-branch-against-its-policy)
 to compare site membership and declared VPNs with `--data-edge`. This option
-checks data policy scope only. It never activates the policy. The
+also checks local tag references. It never activates the policy. The
 [central policy guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/policies/policies-configuration-guide/sd-wan-centralized-policy/config-centralized-policies.html)
 documents site ranges and the default treatment of unmatched traffic. When
 a data policy omits its default action, the audit warns about an implicit drop
@@ -55,7 +87,7 @@ and the renderer preserves the omission.
 
 ## Supported policy subset
 
-Use one `policy` block and an optional `apply-policy` block. The reader accepts
+Use an optional `tag-instances` block, one `policy` block and an optional `apply-policy` block. The reader accepts
 both compact single-member definitions and indented definitions. A list may
 contain multiple distinct site IDs, service VPNs, IPv4 prefixes, applications or application families. The model
 keys each membership by name and value. Keep entries with the same name
@@ -67,7 +99,7 @@ together. The writer emits nested list and attachment blocks.
 | [Central data](../fixtures/controller/variants/services.cfg) | A TCP SYN match, several destination ports, two packet-length forms, default accept and an explicit drop |
 | [Combined control and data](../fixtures/controller/variants/joint.cfg) | Independent outbound control and tunnel-side data attachments to one site, OMP preference, default reject and default drop |
 
-The [six managed policy scenarios](../fixtures/controller/scenarios/README.md) add
+The [managed policy scenarios](../fixtures/controller/scenarios/README.md) add
 application and family membership, DNS request and response selection, strict
 and preferred color actions, backup colors, transport NAT, logged drops,
 DSCP rewriting and SIG fallback. A missing application list is an unresolved
@@ -93,11 +125,10 @@ when the remaining objects are complete.
 
 Sequences must be numbered in increasing order. The parser rejects duplicate
 sequence numbers and duplicate fields. Named site, VPN, application, prefix and SLA
-references are checked against the supplied input. Source and destination tag
-instances are external dependencies and are reported unresolved because this
-subset does not include tag-instance definitions.
+references are checked against the supplied input. Missing tag definitions
+remain unresolved until you supply them in the Controller file.
 
-Remaining gaps include application groups, tag-instance definitions,
+Remaining gaps include application groups,
 fallback-best-tunnel, IPv6
 policy matches, TLOC and community-based control policy, and many data-policy
 actions. The reader also excludes Manager-generated policy wrappers, topology,

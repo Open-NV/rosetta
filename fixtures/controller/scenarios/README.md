@@ -10,8 +10,12 @@ These synthetic cases are inputs for `rosetta audit-controller`. Each has its ow
 | [Central data filters](central-data-voice-sig.cfg) | Port list, packet length, SIG redirection, explicit drop and unmatched accept | Verify both directions and which packets actually hit the redirection. |
 | [Direct Internet access](central-nat-transport.cfg) | From-service direction and transport NAT through VPN 0 | Confirm NAT-enabled transport, route, return traffic and translations. |
 | [Security fallback and marking](central-sig-fallback.cfg) | SIG fallback, DSCP rewrite, logged and counted drops, unmatched drop | **Fallback can bypass the inspection service.** Review authorization before testing a tunnel failure. Verify treatment on failure and restoration, markings and counters. |
+| [Customer network tags](central-tags.cfg) | Resolve two directional tags and an application against separate Controller lists and [branch filters](../../devices/managed/partner-tags.cfg) | Check IPv4 and IPv6 counters for included and excluded clients |
+| [Application routing with tags](aar-tags.cfg) | Resolve application and partner tags before selecting the SLA | Confirm application recognition and transport selection |
 
 ## Evidence and assumptions
+
+- The [Controller tagging guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/policies/policies-configuration-guide/c-policy-configuration-tagging/c-configure-packet-tagging-using-the-cli.html) shows where to define tags. See [the comparison steps](../../../docs/controller-policy.md#check-tags-against-a-branch-router) for the limits and release assumptions.
 
 - Cisco's [qualified policy command reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-policy-commands.html) describes application membership, DNS matches, centralized data actions, NAT and DSCP. One application list uses either applications or families. The signature catalog varies by release. A spelling match in this corpus carries no catalog guarantee.
 - Cisco's [application-aware routing guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/policies/ios-xe-17/policies-book-xe/application-aware-routing.html) documents strict SLA enforcement, preferred colors and backup colors. The same action cannot request strict enforcement and a backup color. The examples assume MPLS, Internet or LTE colors are defined on the intended fabric. A color name alone provides no evidence about the underlying link.

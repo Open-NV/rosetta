@@ -95,6 +95,7 @@ def test_every_controller_example_has_a_separate_qualification_link():
             "aar-voice-data",
             "aar-path-preference",
             "aar-dns-direction",
+            "aar-tags",
         ],
         "Central data policy": [
             "tags",
@@ -105,6 +106,7 @@ def test_every_controller_example_has_a_separate_qualification_link():
             "central-data-voice-sig",
             "central-sig-fallback",
             "central-nat-transport",
+            "central-tags",
         ],
         "Central control policy": ["omp", "joint"],
         "Cloud and security integration": [
