@@ -13,6 +13,7 @@ if not __package__:
     sys.path.insert(0, str(ROOT))
 
 from lab.eos.campaign.run import CampaignCli, CampaignError, verify_owned_container  # noqa: E402
+from lab.eos.static_paths import traffic  # noqa: E402
 from lab.eos.vrf_health import check_stack, stack_snapshot  # noqa: E402
 
 VRF = "VrfRED"
@@ -22,6 +23,7 @@ LINKS = {
     "Ethernet2": ("198.51.100.1/29", "2001:db8:2::1/64"),
     "Ethernet3": ("198.51.100.9/29", "2001:db8:3::1/64"),
 }
+SOURCES = dict.fromkeys(("Ethernet4", "Ethernet5"), ("192.0.2.105/30", "2001:db8:4::1/64"))
 PATHS = {
     "Ethernet1": ("192.0.2.102", "2001:db8:1::2"),
     "Ethernet2": ("198.51.100.2", "2001:db8:2::2"),
@@ -52,16 +54,17 @@ def example():
     return lines[2:]
 
 
-def setup():
+def setup(forwarding=False):
     yield "vrf instance VrfRED", "vrf"
     yield "exit", "global"
     for scope in ("", " vrf VrfRED"):
         yield "ip routing" + scope, "global"
         yield "ipv6 unicast-routing" + scope, "global"
-    for port, (addr4, addr6) in LINKS.items():
+    links = LINKS | SOURCES if forwarding else LINKS
+    for port, (addr4, addr6) in links.items():
         yield "interface " + port, "interface"
         yield "no switchport", "interface"
-        if port == "Ethernet3":
+        if port in ("Ethernet3", "Ethernet5"):
             yield "vrf VrfRED", "interface"
         yield "ip address " + addr4, "interface"
         yield "ipv6 address " + addr6, "interface"
@@ -263,8 +266,9 @@ def resolve_peers(cid):
     return result
 
 
-def membership(cid):
-    """Keep only membership of the three fixed ports in the two test tables."""
+def membership(cid, forwarding=False):
+    """Keep only membership of the test ports in the two routing tables."""
+    links = LINKS | SOURCES if forwarding else LINKS
     reply = subprocess.run(
         ["docker", "exec", cid, "Cli", "-p", "15", "-c", "show vrf | json"],
         capture_output=True,
@@ -280,13 +284,31 @@ def membership(cid):
         result[name] = {}
         for key in ("interfacesV4", "interfacesV6"):
             ports = table[key]
-            if not isinstance(ports, list) or set(ports) - LINKS.keys():
+            if not isinstance(ports, list) or set(ports) - links.keys():
                 raise CampaignError("unexpected member in isolated routing table")
             result[name][key] = sorted(ports)
     return result
 
 
-def run(cid, output):
+def deliver(cid, stage, active):
+    verify_owned_container(cid)
+    reply = subprocess.run(
+        ["docker", "exec", "-i", cid, "python3", "-", str(stage)],
+        input=Path(traffic.__file__).read_bytes(),
+        capture_output=True,
+        check=True,
+        timeout=18,
+    )
+    if len(reply.stdout) > 2048:
+        raise CampaignError("unexpected traffic report size")
+    result = json.loads(reply.stdout)
+    return result, traffic.passed(result, stage, active)
+
+
+def run(cid, output, mode="static-paths"):
+    if mode not in {"static-paths", "static-traffic"}:
+        raise ValueError("unexpected static route scenario")
+    forwarding = mode == "static-traffic"
     if not re.fullmatch("[a-f0-9]{64}", cid) or output.exists():
         raise ValueError("expected immutable guest ID and fresh report")
     verify_owned_container(cid)
@@ -299,12 +321,12 @@ def run(cid, output):
         if selected(cli.command("show running-config", "exec")):
             raise CampaignError("test prefixes already present")
         previous = ()
-        for name, active in STAGES.items():
+        for stage, (name, active) in enumerate(STAGES.items()):
             row = {"stage": name, "accepted": []}
             report["stages"].append(row)
             cli.command("configure", "global")
-            for cmd, mode in setup() if name == "empty" else change(previous, active):
-                cli.command(cmd, mode, retries=5)
+            for cmd, prompt in setup(forwarding) if name == "empty" else change(previous, active):
+                cli.command(cmd, prompt, retries=5)
                 row["accepted"].append(cmd)
             cli.command("end", "exec")
             time.sleep(6 if name == "empty" else 1)
@@ -321,18 +343,28 @@ def run(cid, output):
             row["repeat"] = observe(cid, cli)
             if name in ("both", "red-only", "default-only"):
                 row["red_status"] = vrf_status(cid)
-                row["members"] = membership(cid)
+            if forwarding or "red_status" in row:
+                row["members"] = membership(cid, forwarding)
             row["matched"] = row["repeat"] == expected(active) and row["readback"] == row["repeat"]
+            if forwarding:
+                row["traffic"], row["delivered"] = deliver(cid, stage, active)
+                if "gateways" in row["traffic"]:
+                    raise CampaignError("ingress resolution failed")
             previous = active
         report["health"] = stack_snapshot(cid, VRF)
         check_stack(report["health"])
+        global_ports = ["Ethernet1", "Ethernet2"] + (["Ethernet4"] if forwarding else [])
+        named_ports = ["Ethernet3"] + (["Ethernet5"] if forwarding else [])
         for row in report["stages"]:
             if "members" in row:
                 for key in ("interfacesV4", "interfacesV6"):
-                    if row["members"]["default"][key] != ["Ethernet1", "Ethernet2"] or row[
-                        "members"
-                    ][VRF][key] != ["Ethernet3"]:
+                    if (
+                        row["members"]["default"][key] != global_ports
+                        or row["members"][VRF][key] != named_ports
+                    ):
                         raise CampaignError("unexpected interface membership")
+        if forwarding and not all(row["delivered"] for row in report["stages"]):
+            raise CampaignError("overlapping static traffic mismatch")
         if not all(row["matched"] for row in report["stages"]):
             raise CampaignError("static paths did not converge")
         report["complete"] = True
@@ -345,4 +377,4 @@ def run(cid, output):
 
 
 if __name__ == "__main__":
-    run(sys.argv[1], Path(sys.argv[2]))
+    run(sys.argv[1], Path(sys.argv[2]), *sys.argv[3:])

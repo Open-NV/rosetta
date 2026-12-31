@@ -28,6 +28,7 @@ Commands:
   source-guard  compare DHCP snooping, bindings, source guard and ARP inspection
   secondary  check IPv4 address roles on routed and tagged Ethernet ports
   static-paths verify IPv4 and IPv6 paths in two private routing tables
+  static-traffic check delivery and isolation for overlapping routes in both tables
   client-lease validate a translated DHCP request and withdrawal on Ethernet2
   smart-relay  observe DHCP relay gateway addresses on two isolated Ethernet ports
   views    compare isolated SNMP view rules without credentials or clients
@@ -305,10 +306,10 @@ run_configuration() {
       run_bounded 600 "$guard_dir/session.log" python3 "$SCRIPT_DIR/source_guard/probe.py" "$cid" "$guard_dir/observations.json" || return $?
       return 0
       ;;
-    static-paths)
+    static-paths|static-traffic)
       local static_dir="$CAPTURE_DIR/$mode"
       mkdir -m700 "$static_dir" || return 1
-      run_bounded 420 "$static_dir/session.log" python3 "$SCRIPT_DIR/static_paths/probe.py" "$cid" "$static_dir/observations.json" || return $?
+      run_bounded 420 "$static_dir/session.log" python3 "$SCRIPT_DIR/static_paths/probe.py" "$cid" "$static_dir/observations.json" "$mode" || return $?
       return 0
       ;;
     client-lease)
@@ -832,7 +833,9 @@ run_configuration() {
 }
 
 start_container() {
-  local mode="${1:-baseline}"
+  local mode="${1:-baseline}" scenario="${1:-baseline}"
+  # Both static tests use the same base guest and upstream links.
+  if [[ "$scenario" == static-traffic ]]; then mode=static-paths; fi
   [[ "$mode" == 'baseline' || "$mode" == 'telemetry' || "$mode" == 'apis' || "$mode" == 'bindings' || "$mode" == 'banners' || "$mode" == 'declarations' || "$mode" == 'repositories' || "$mode" == 'hierarchy' || "$mode" == 'repo-update' || "$mode" == 'vlan-restart' || "$mode" == 'vlan-path' || "$mode" == 'ethernet-security' || "$mode" == 'source-guard' || "$mode" == 'views' || "$mode" == 'secondary' || "$mode" == 'smart-relay' || "$mode" == 'client-lease' || "$mode" == 'static-paths' || "$mode" == 'management' || "$mode" == 'transactions' || "$mode" == 'fdb' || "$mode" == 'fdb-context' || "$mode" == 'bfd-static' || "$mode" == 'bfd-auto' || "$mode" == 'bfd-distance' || "$mode" == 'bfd-help' || "$mode" == 'routing' || "$mode" == 'peer' || "$mode" == 'campaign' || "$mode" == 'campaign-routing' || "$mode" == 'campaign-gateway' || "$mode" == 'campaign-gateway-2' || "$mode" == 'campaign-gateway-3' || "$mode" == 'campaign-interconnect' || "$mode" == 'campaign-interconnect-routing' || "$mode" == 'campaign-interconnect-distinct' || "$mode" == 'campaign-ethernet-policy' || "$mode" == 'campaign-standard-acl' || "$mode" == 'campaign-icmp6' || "$mode" == 'campaign-icmp6-names' || "$mode" == 'campaign-icmp6-neighbors' || "$mode" == 'campaign-route-metric' || "$mode" == 'campaign-route-metric-2' || "$mode" == 'campaign-prefix-limits' || "$mode" == 'campaign-prefix-limits-2' || "$mode" == 'campaign-pref64' || "$mode" == 'campaign-pref64-multi' || "$mode" == 'campaign-communities' || "$mode" == 'campaign-largecomm' || "$mode" == 'campaign-largecomm-decimal' || "$mode" == 'campaign-access-edge' || "$mode" == 'campaign-ethernet-limits' || "$mode" == 'mtu-path' || "$mode" == 'campaign-ethernet-policy-4' || "$mode" == 'campaign-ethernet-policy-3' || "$mode" == 'campaign-ethernet-policy-2' || "$mode" == 'campaign-isis-mt' || "$mode" == 'campaign-mac-aging' || "$mode" == 'campaign-multicast' || "$mode" == 'campaign-services' || "$mode" == 'campaign-compat' || "$mode" == 'campaign-wan' || "$mode" == 'campaign-stp' || "$mode" == 'campaign-mlag' || "$mode" == 'campaign-copp' || "$mode" == 'campaign-gtsm' || "$mode" == 'campaign-counters' || "$mode" == 'campaign-link' || "$mode" == 'campaign-link-retry' || "$mode" == 'campaign-link-storm' || "$mode" == 'campaign-pbr' || "$mode" == 'campaign-pbr-numbered' || "$mode" == 'campaign-access' || "$mode" == 'campaign-fabric' || "$mode" == 'campaign-management-retry' || "$mode" == 'campaign-management' || "$mode" == 'campaign-pvlan' || "$mode" == 'campaign-servers' || "$mode" == 'qinq' || "$mode" == 'campaign-rip-filters' || "$mode" == 'campaign-aaa' || "$mode" == 'campaign-ospfv3' || "$mode" == 'campaign-flowspec' || "$mode" == 'campaign-queues' || "$mode" == 'campaign-segment' || "$mode" == 'campaign-carrier' || "$mode" == 'campaign-dhcpv6' || "$mode" == 'campaign-fabric-canonical' || "$mode" == 'campaign-mirror-security' || "$mode" == 'campaign-mirror-routing' || "$mode" == 'campaign-span-compact' || "$mode" == 'campaign-https-disabled' || "$mode" == 'campaign-routed-vrf' || "$mode" == 'campaign-dhcp-client' || "$mode" == 'campaign-wired-auth' || "$mode" == 'vrrp' || "$mode" == 'isis-peer' || "$mode" == 'isis-passive' || "$mode" == 'isis-passive-interface-reset' || "$mode" == 'lacp-peer' || "$mode" == 'lacp-minimum' || "$mode" == 'rip-peer' || "$mode" == 'rip-tagged' || "$mode" == 'rip-tagged-global' || "$mode" == 'rip-tagged-staged' || "$mode" == 'rip-tagged-transition' || "$mode" == 'rip-static' || "$mode" == 'rip-export' || "$mode" == 'rip-partner-a' || "$mode" == 'rip-partner-b' || "$mode" == 'rip-partner-c' || "$mode" == 'rip-partner-d' || "$mode" == 'rip-window-b' || "$mode" == 'rip-window-c' || "$mode" == 'campaign-switch' || "$mode" == 'campaign-targets' || "$mode" == 'policy-continue' || "$mode" == 'limit-hard' || "$mode" == 'limit-count' || "$mode" == 'limit-percent' || "$mode" == 'limit-combined' || "$mode" == 'limit-warning' || "$mode" == 'limit-unlimited' || "$mode" == 'policy-med' || "$mode" == 'policy-standard' || "$mode" == 'policy-extended' || "$mode" == 'policy-large' || "$mode" == 'policy-large-additive' || "$mode" == 'policy-large-disabled' || "$mode" == 'policy' || "$mode" == 'ipv6-policy' ]] || {
     echo 'Unknown cEOS run mode.' >&2; exit 2;
   }
@@ -922,6 +925,13 @@ if [ "${ROSETTA_EOS_STATIC_PATHS:-0}" = 1 ]; then
   # Each virtual next hop has to respond to neighbor discovery on its own link.
   ip addr add 198.51.100.2/29 dev labaccess2 || exit 1
   ip addr add 198.51.100.10/29 dev labaccess3 || exit 1
+  if [ "${ROSETTA_EOS_STATIC_TRAFFIC:-0}" = 1 ]; then
+    for n in 4 5; do
+      ip link add "eth$n" type veth peer name "labaccess$n" || exit 1
+      ip link set "eth$n" up || exit 1
+      ip link set "labaccess$n" up || exit 1
+    done
+  fi
 fi
 if [ "${ROSETTA_EOS_SWITCH:-0}" = 1 ]; then
   for n in 2 3 4 5 6 7; do
@@ -951,6 +961,9 @@ exec /sbin/init "$@"'
     campaign_env+=(--env ROSETTA_EOS_ACCESS=1 --env ROSETTA_EOS_RIP_TAGGED=1)
   elif [[ "$mode" == 'static-paths' ]]; then
     campaign_env+=(--env ROSETTA_EOS_ACCESS=1 --env ROSETTA_EOS_STATIC_PATHS=1)
+    if [[ "$scenario" == static-traffic ]]; then
+      campaign_env+=(--env ROSETTA_EOS_STATIC_TRAFFIC=1)
+    fi
   elif [[ "$mode" == 'client-lease' ]]; then
     campaign_env+=(--env ROSETTA_EOS_ACCESS=1 --env ROSETTA_EOS_DHCP_CLIENT=1)
   elif [[ "$mode" == 'smart-relay' ]]; then
@@ -1046,7 +1059,7 @@ exec /sbin/init "$@"'
     fi
     exit 124
   fi
-  run_configuration "$OWNED_CID" "$mode"
+  run_configuration "$OWNED_CID" "$scenario"
 }
 
 command_name="${1:-help}"
@@ -1061,6 +1074,7 @@ case "$command_name" in
   apis) start_container apis ;;
   banners) start_container banners ;;
   vlan-restart|vlan-path|ethernet-security|source-guard|views|secondary|smart-relay|client-lease|static-paths|management|transactions|fdb|fdb-context|bfd-static|bfd-auto|bfd-distance|bfd-help|declarations|repositories|hierarchy|repo-update) start_container "$command_name" ;;
+  static-traffic) start_container static-traffic ;;
   bindings) start_container bindings ;;
   routing) start_container routing ;;
   peer) start_container peer ;;
