@@ -15,6 +15,48 @@ The JSON root is `opennv-sonic-frr-rip:rip-config`. It contains the prefix lists
 
 For a complete IPv4 partner comparison, [supply the port configuration and FRR file separately](ethernet-wan.md#sonic-with-a-separate-frr-file).
 
+## Check RIP after a restart
+
+A saved file can match the plan even when RIP never starts. [Our SONiC VS restart test](../lab/sonic/rip/startup/README.md) caught this on both an untagged port and VLAN 217.
+
+For a switch that uses a separate FRR file, collect the following evidence from the same switch and boot. Keep the files private.
+
+- Save the intended RIP settings and their prefix lists as `expected.cfg`.
+- Copy the corresponding sections from the saved FRR file into `saved.cfg`.
+- Save the same sections from `vtysh -c 'show running-config'` in `active.cfg`. Include every relevant rule and binding, even unexpected ones.
+- Save the single line from `vtysh -c 'show daemons'` in `daemons.txt`. If a command fails, do not reuse old output.
+
+```sh
+rosetta check-sonic-frr-rip expected.cfg \
+  --startup saved.cfg --running active.cfg --daemons daemons.txt
+```
+
+For this SONiC VS profile, `zebra` and `mgmtd` must respond, plus `ripd` for IPv4 and `ripngd` for IPv6. Rosetta compares networks, versions, timers, passive interfaces, filter bindings and prefix rules. It reports differences without printing your addresses or names. A zero exit code means the supplied evidence agrees. Exit 1 means a check failed, including empty or unsupported observations. Exit 2 means an unreadable file or invalid intended configuration. Verify routing and traffic separately.
+
+Try the command offline with a [lab configuration](../lab/sonic/rip/partner/partner-a.cfg) and its [recorded running configuration](../fixtures/captures/sonic/rip/partner/partner-a.cfg). This example uses the intended file as the saved file and simulates the daemon response.
+
+```sh
+expected=lab/sonic/rip/partner/partner-a.cfg
+daemons=$(mktemp)
+printf '%s\n' 'zebra mgmtd ripd ripngd' > "$daemons"
+rosetta check-sonic-frr-rip "$expected" --startup "$expected" \
+  --running fixtures/captures/sonic/rip/partner/partner-a.cfg --daemons "$daemons"
+rm "$daemons"
+```
+
+## Identify who creates the routing file
+
+Rosetta preserves two optional [SONiC metadata fields](examples/extranet-sonic/split-unified.json). The [routing mode](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-device_metadata.yang#L82-L93) identifies the intended source and layout.
+
+| `docker_routing_config_mode` | Source | Files |
+| --- | --- | --- |
+| `separated` | Generated from CONFIG_DB | One per daemon |
+| `unified` | Generated from CONFIG_DB | One integrated file |
+| `split` | Supplied separately | One per daemon |
+| `split-unified` | Supplied separately | One integrated file |
+
+The [management flag](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-device_metadata.yang#L152-L157) `frr_mgmt_framework_config` selects the management framework (`"true"`) or `bgpcfgd` (`"false"`). Rosetta preserves missing fields. Check which services actually ran on the target build before relying on these settings.
+
 ## Use the Python adapter
 
 ```python
@@ -54,4 +96,4 @@ The [regression tests](../tests/opennv/test_frr_rip.py) compare all [14 cases](.
 
 See [SONiC distributions](rip.md#sonic-distributions) for D-Link product support and the separate community image evidence.
 
-The image had both daemons disabled. The [VTY shell](https://docs.frrouting.org/en/latest/vtysh.html) syntax check did not start either daemon. The [two live partner trials](../lab/sonic/rip/partner/) started the packaged daemons directly. Each trial compared typed input with running configuration and checked RIPv2 and RIPng import, export and withdrawal. Native SONiC CONFIG_DB support, normal daemon activation, persistence and data traffic remain unverified.
+The image had both daemons disabled. The [VTY shell](https://docs.frrouting.org/en/latest/vtysh.html) syntax check did not start either daemon. The [two live partner trials](../lab/sonic/rip/partner/) started the packaged daemons directly. Each trial compared typed input with running configuration and checked RIPv2 and RIPng import, export and withdrawal. The [startup test](../lab/sonic/rip/startup/README.md) found the files after a restart, but RIP stayed stopped. Native RIP configuration through SONiC CONFIG_DB and data traffic remain unverified.

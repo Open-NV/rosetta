@@ -48,6 +48,7 @@ def test_pinned_syntax_report_does_not_promote_config_db_support():
     assert row["primary_case"] == "missing" and row["lab_plan"] == "P"
     assert row["local_observations"].split() == [
         "local-syntax",
+        "local-incomplete",
         "local-readback",
         "local-control-plane",
     ]

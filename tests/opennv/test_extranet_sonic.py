@@ -24,6 +24,21 @@ def compare(frr=FRR, db=DB, **kwargs):
     return check_extranet(AGREEMENT, LEFT, db, right_frr=frr, **kwargs)
 
 
+@pytest.mark.parametrize("mode", ["split-unified", "split", "unified", "separated"])
+@pytest.mark.parametrize("framework", ["true", "false"])
+def test_explicit_source_of_routing_file(mode, framework):
+    db = json.loads(DB) | json.loads((EXAMPLE / "split-unified.json").read_text())
+    metadata = db["DEVICE_METADATA"]["localhost"]
+    metadata.update(docker_routing_config_mode=mode, frr_mgmt_framework_config=framework)
+    result = compare(db=json.dumps(db))
+    if mode in {"unified", "separated"}:
+        assert result.issues == ("right-sonic-frr-generated-from-config-db",)
+    else:
+        assert result.passed_agreement_checks
+    metadata["timezone"] = "Etc/UTC"
+    assert not compare(db=json.dumps(db)).passed_agreement_checks
+
+
 def test_separate_inputs_and_ownership():
     assert compare().passed_agreement_checks
     assert compare(None).issues == ("right-sonic-frr-input-required",)

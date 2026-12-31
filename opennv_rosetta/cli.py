@@ -90,12 +90,19 @@ def main():
         "merge",
         "check-sonic-ospf",
         "check-sonic-redirect",
+        "check-sonic-frr-rip",
         "check-device",
     ):
         cmd = commands.add_parser(name)
         if name in {"parse", "translate", "inspect", "audit", "check-device"}:
             cmd.add_argument("platform", choices=PLATFORMS)
         cmd.add_argument("input", type=Path)
+        if name == "check-sonic-frr-rip":
+            cmd.add_argument("--startup", type=Path, required=True, help="Saved FRR RIP sections")
+            cmd.add_argument("--running", type=Path, required=True, help="Active FRR RIP sections")
+            cmd.add_argument(
+                "--daemons", type=Path, required=True, help="Output of vtysh show daemons"
+            )
         if name == "audit-preview":
             cmd.add_argument(
                 "--readbacks",
@@ -606,6 +613,19 @@ def main():
             if not report.passed_offline_checks:
                 raise SystemExit(1)
             return
+        if args.action == "check-sonic-frr-rip":
+            from .sonic_rip_check import check_sonic_frr_rip
+
+            report = check_sonic_frr_rip(
+                text,
+                startup=args.startup.read_bytes().decode(),
+                running=args.running.read_bytes().decode(),
+                daemons=args.daemons.read_bytes().decode(),
+            )
+            print(json.dumps(report, indent=2))
+            if not report["passed_observation_checks"]:
+                raise SystemExit(1)
+            return
         if args.action in {"check-sonic-ospf", "check-sonic-redirect"}:
             from .sonic_redirect_check import check_sonic_redirect
 
@@ -677,7 +697,7 @@ def main():
             result = validate(decode_json(text))
         print(json.dumps(result, indent=2, ensure_ascii=False))
     except (ConfigError, OSError, UnicodeError) as exc:
-        if args.action in {"parse-sonic-frr-rip", "translate-sonic-frr-rip"}:
+        if args.action in {"parse-sonic-frr-rip", "translate-sonic-frr-rip", "check-sonic-frr-rip"}:
             cli.error("Cannot read or validate the separate SONiC FRR RIP configuration")
         if args.action == "check-sonic-redirect":
             cli.error("Cannot read or validate the SONiC redirect observation")

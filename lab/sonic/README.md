@@ -241,6 +241,12 @@ python3 lab/sonic/compare_campaign.py lab/sonic/campaign-flex-30.json
 
 All 30 cases matched on the pinned VS image. [Scope and constraints](../../docs/sonic-flex.md) distinguish CONFIG_DB storage from polling and ASIC support.
 
+## SONiC startup with a separate RIP file
+
+[The restart tests](rip/startup/README.md) recovered the Ethernet addresses
+and saved routing files. RIP stayed stopped. [Compare saved and active routing
+settings offline](../../docs/frr-rip.md#check-rip-after-a-restart).
+
 ## Direct FRR RIP and RIPng tests
 
 [Four more tests](rip/guard/README.md) show how an import filter stopped

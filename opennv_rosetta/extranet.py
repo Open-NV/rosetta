@@ -666,6 +666,14 @@ def _side(text, partner, peer, frr=None) -> tuple[set[str], _Timers | None]:
         return {"device-check-failed"}, None
     device = parse(partner.platform, text)[ROOT]
     sections = {"interfaces", "rip", "routing-policy", "system"}
+    if partner.platform == "sonic":
+        sections = {"interfaces", "system", "sonic-services"}
+        metadata = device.get("sonic-services", {})
+        _require(metadata.keys() <= {"docker-routing-config-mode", "frr-mgmt-framework-config"})
+        # This profile takes an independently supplied RIP file. A generated
+        # running configuration is insufficient evidence of startup intent.
+        if metadata.get("docker-routing-config-mode") in {"separated", "unified"}:
+            issues.add("sonic-frr-generated-from-config-db")
     if partner.vrf:
         sections.add("network-instances")
         expected = {"name": partner.vrf, "config": {"name": partner.vrf, "ipv4-routing": True}}
@@ -686,7 +694,6 @@ def _side(text, partner, peer, frr=None) -> tuple[set[str], _Timers | None]:
         _require(system_config.keys() <= {"hostname"})
     local_networks = _interface_addresses(device, partner, issues)
     if partner.platform == "sonic":
-        _require(device.keys() <= {"interfaces", "system"})
         return issues, _sonic_exchange(device, frr, partner, peer, issues)
     (process,) = device["rip"]["rip-process"]
     if partner.platform == "eos":

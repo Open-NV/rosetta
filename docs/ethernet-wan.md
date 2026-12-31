@@ -139,6 +139,8 @@ rosetta check-extranet "$partner/agreement-tagged.json" \
   --right-frr "$partner/frr-tagged.conf"
 ```
 
+If the [routing mode](frr-rip.md#identify-who-creates-the-routing-file) is present, this separate-file check accepts `split` and `split-unified`. It flags `separated` and `unified` because the switch generates those files from CONFIG_DB. If the mode is missing, the check compares only the supplied settings. [Check the active services and settings separately](frr-rip.md#check-rip-after-a-restart).
+
 Use `--left-frr` for SONiC on the left. Supply both options when both sides are SONiC. Each FRR file must describe the same ports as its CONFIG_DB file. The checker rejects additional protocols, VRFs, unlisted selectors and more-specific routes outside the exact partner agreement. Use [the FRR converter](frr-rip.md) to work with a separate dual-stack file.
 
 - On the handoff, configure version 2, explicit timers, and different inbound and outbound prefix lists. Permit exactly the agreed prefixes. An explicit final deny-all is optional.

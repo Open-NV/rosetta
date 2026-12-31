@@ -621,8 +621,8 @@ LAB_OBJECTIVES = {
         "on a switch with packet counters, other routes and a restart."
     ),
     ("sonic", "RIP and RIPng"): (
-        "Check native SONiC CONFIG_DB or CLI integration and persistence. The standalone FRR "
-        "trials checked passive filters. Repeat IPv4 and IPv6 exchange and withdrawal after restart"
+        "The standalone FRR filters worked but RIP stayed stopped after restart. Verify native "
+        "SONiC CONFIG_DB or CLI integration and persistence, then retest exchange and withdrawal."
     ),
     ("sonic", "SR-MPLS"): (
         "On the exact SONiC release, validate supported native control-plane configuration "

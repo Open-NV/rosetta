@@ -125,7 +125,7 @@ Try [a tagged IOS XE link on EOS](docs/openconfig.md#move-a-tagged-ethernet-link
 
 ## Help test Rosetta on real networks
 
-We developed and tested most features in virtual labs. For many features, we confirmed that one virtual device saved a setting. Fewer tests checked how traffic flowed. [See what we tested on each OS](inventory/qualification.md).
+We developed and tested most features in virtual labs. Many tests checked whether a virtual device saved a setting. Fewer checked whether traffic flowed or the setting still worked after a restart. [See what we tested on each OS](inventory/qualification.md).
 
 **Help us find commands and variations we missed.** Test an authorized copy of a production configuration offline. Keep it outside the repository. Here’s how to check an Arista EOS file in the parent directory.
 
@@ -133,7 +133,9 @@ We developed and tested most features in virtual labs. For many features, we con
 .venv/bin/rosetta audit eos ../leaf.cfg
 ```
 
-[Check the report](docs/audit.md#what-to-do-if-the-file-is-unsupported), then [open a pull request with a few sanitized lines](CONTRIBUTING.md#share-a-production-example). Include the device model, OS version, what you expected and what happened. Successful examples help too. We can turn your example into an automated test. Never post a full configuration, secrets or identifying details.
+[Review the report](docs/audit.md#what-to-do-if-the-file-is-unsupported) and [contribute a few sanitized lines](CONTRIBUTING.md#share-a-production-example) so we can turn them into a repeatable test. Include the device model, OS version, expected result and what happened. Examples that worked on hardware or survived a restart are especially useful.
+
+**Never post a full configuration, secrets or identifying details.**
 
 ## Supported operating systems
 

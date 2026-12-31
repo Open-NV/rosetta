@@ -141,9 +141,9 @@ routes disappeared on withdrawal in each trial. [Five follow-up trials](../fixtu
 varied the IPv4 and IPv6 policies independently and exercised passive mode
 on either family or both. The passive families still learned permitted
 routes. The peer did not see the corresponding test prefixes as reachable
-during the observation windows. Only the bundled routing
-processes were exercised. Normal SONiC startup, CONFIG_DB management,
-persistence and forwarding remain open.
+during the observation windows. Those trials started the routing processes directly.
+
+In the [packaged startup tests](../lab/sonic/rip/startup/README.md) the Ethernet addresses and routing files survived a container restart. RIP stayed stopped. [Compare saved and active settings](frr-rip.md#check-rip-after-a-restart) before testing exchange and forwarding on the target release.
 
 ## NX-OS per-family route filters
 
