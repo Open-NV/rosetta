@@ -123,6 +123,12 @@ FRR_EXAMPLES = {
         "lab/sonic/rip/partner/partner-passive4.cfg",
         "lab/sonic/rip/partner/partner-passive6.cfg",
         "lab/sonic/rip/partner/partner-passive-both.cfg",
+        "lab/sonic/rip/guard/ipv4.cfg",
+        "lab/sonic/rip/guard/ipv6.cfg",
+        "lab/sonic/rip/guard/both.cfg",
+        "lab/sonic/rip/guard/range.cfg",
+        "docs/examples/extranet-sonic/frr.conf",
+        "docs/examples/extranet-sonic/frr-tagged.conf",
     ),
     "Policy-based routing": ("lab/sonic/split/cases.json", "lab/sonic/split/pbr/policy.cfg"),
     **{
@@ -616,7 +622,7 @@ LAB_OBJECTIVES = {
     ),
     ("sonic", "RIP and RIPng"): (
         "Check native SONiC CONFIG_DB or CLI integration and persistence. The standalone FRR "
-        "trials provide separate evidence for daemon syntax and peer exchange"
+        "trials checked passive filters. Repeat IPv4 and IPv6 exchange and withdrawal after restart"
     ),
     ("sonic", "SR-MPLS"): (
         "On the exact SONiC release, validate supported native control-plane configuration "

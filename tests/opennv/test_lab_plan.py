@@ -41,7 +41,7 @@ def test_ethernet_plan_separates_rip_and_crypto_platform_requirements():
     assert len(plans) == 8 * len(lab_plan.ETHERNET_WAN)
     assert plans["iosxe", "RIP and RIPng"] == "V"
     assert plans["iosxe_sdwan", "RIP and RIPng"] == "C"
-    assert plans["sonic", "RIP and RIPng"] == "?"
+    assert plans["sonic", "RIP and RIPng"] == "P"
     assert plans["iosxe", "MACsec forwarding"] == "H"
     assert plans["vyos", "MACsec forwarding"] == "P"
 

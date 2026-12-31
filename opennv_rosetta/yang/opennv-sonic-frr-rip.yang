@@ -1,0 +1,74 @@
+module opennv-sonic-frr-rip {
+  yang-version 1.1;
+  namespace "urn:opennv:sonic-frr-rip";
+  prefix osfr;
+
+  organization "OpenNV";
+  description
+    "Offline typed adapter for a constrained FRRouting RIP/RIPng
+     configuration-file subset. These settings belong to a separate FRR file.
+     Check FRR package availability and persistence on the target SONiC build.";
+
+  revision 2026-12-31 {
+    description "Add validated FRR RIP/RIPng configuration representation.";
+    reference "https://docs.frrouting.org/en/stable-9.1/filter.html";
+  }
+
+  container rip-config {
+    list prefix-list {
+      key "family name";
+      ordered-by user;
+      leaf family {
+        type enumeration { enum ipv4; enum ipv6; }
+      }
+      leaf name {
+        type string { pattern '[A-Za-z_][A-Za-z0-9_.-]{0,63}'; }
+      }
+      list entry {
+        key sequence;
+        ordered-by user;
+        min-elements 1;
+        leaf sequence { type uint32 { range "1..4294967294"; } }
+        leaf action { type enumeration { enum permit; enum deny; } mandatory true; }
+        leaf prefix { type string; mandatory true; }
+        leaf ge { type uint8 { range "0..128"; } }
+        leaf le { type uint8 { range "0..128"; } }
+        must "not(ge) or not(le) or ge <= le";
+        must "../family = 'ipv6' or ((not(ge) or ge <= 32) and (not(le) or le <= 32))";
+      }
+    }
+
+    list protocol {
+      key kind;
+      ordered-by user;
+      min-elements 1;
+      leaf kind { type enumeration { enum rip; enum ripng; } }
+      leaf-list network {
+        type string;
+        ordered-by user;
+        min-elements 1;
+      }
+      leaf-list passive-interface {
+        type string;
+        ordered-by user;
+      }
+      container timers {
+        presence "Explicit FRR RIP basic timers are configured.";
+        leaf update { type uint16 { range "1..65535"; } mandatory true; }
+        leaf timeout { type uint16 { range "1..65535"; } mandatory true; }
+        leaf garbage { type uint16 { range "1..65535"; } mandatory true; }
+      }
+      leaf version { type uint8 { range "2"; } }
+      list filter {
+        key "direction interface";
+        ordered-by user;
+        leaf direction { type enumeration { enum in; enum out; } }
+        leaf interface { type string; }
+        leaf prefix-list { type string { pattern '[A-Za-z_][A-Za-z0-9_.-]{0,63}'; } mandatory true; }
+      }
+      must "(kind = 'rip' and version = '2') or (kind = 'ripng' and not(version))" {
+        error-message "RIP requires explicit version 2. RIPng has no version leaf.";
+      }
+    }
+  }
+}

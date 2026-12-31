@@ -68,6 +68,8 @@ def main():
         "translate-sonic-dhcp-snooping",
         "parse-iosxe-eogre",
         "translate-iosxe-eogre",
+        "parse-sonic-frr-rip",
+        "translate-sonic-frr-rip",
         *_DISTRIBUTION_COMMANDS,
         "parse-dell-ptp",
         "translate-dell-ptp",
@@ -180,6 +182,12 @@ def main():
     exchange.add_argument("agreement", type=Path)
     exchange.add_argument("input", type=Path, metavar="left")
     exchange.add_argument("peer", type=Path, metavar="right")
+    for side in ("left", "right"):
+        exchange.add_argument(
+            f"--{side}-frr",
+            type=Path,
+            help=f"Separate RIPv2 configuration for the {side} SONiC switch",
+        )
     stack = commands.add_parser(
         "audit-stack-priority",
         help="Check a Catalyst stack election plan and optional show switch table offline",
@@ -478,6 +486,14 @@ def main():
                 sys.stdout.write(asternos.render(checked))
             return
         text = args.input.read_bytes().decode()
+        if args.action in {"parse-sonic-frr-rip", "translate-sonic-frr-rip"}:
+            from . import sonic_frr_rip
+
+            if args.action.startswith("parse-"):
+                print(json.dumps(sonic_frr_rip.parse(text), indent=2))
+            else:
+                sys.stdout.write(sonic_frr_rip.render(decode_json(text)))
+            return
         if args.action == "audit-xr-session":
             from .session import audit_xr_session
 
@@ -521,7 +537,11 @@ def main():
             return
         if args.action == "check-extranet":
             result = check_extranet(
-                args.agreement.read_bytes().decode(), text, args.peer.read_bytes().decode()
+                args.agreement.read_bytes().decode(),
+                text,
+                args.peer.read_bytes().decode(),
+                left_frr=args.left_frr.read_bytes().decode() if args.left_frr else None,
+                right_frr=args.right_frr.read_bytes().decode() if args.right_frr else None,
             )
             print(json.dumps(asdict(result), indent=2))
             if not result.passed_agreement_checks:
@@ -657,6 +677,8 @@ def main():
             result = validate(decode_json(text))
         print(json.dumps(result, indent=2, ensure_ascii=False))
     except (ConfigError, OSError, UnicodeError) as exc:
+        if args.action in {"parse-sonic-frr-rip", "translate-sonic-frr-rip"}:
+            cli.error("Cannot read or validate the separate SONiC FRR RIP configuration")
         if args.action == "check-sonic-redirect":
             cli.error("Cannot read or validate the SONiC redirect observation")
         if args.action == "audit-macsec-template":

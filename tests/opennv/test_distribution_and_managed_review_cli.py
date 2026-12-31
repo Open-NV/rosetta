@@ -84,7 +84,11 @@ def test_vendor_and_hardware_examples_do_not_promote_applicability():
         rows = {(row["platform"], row["feature"]): row for row in csv.DictReader(stream)}
     snooping = rows["iosxe_sdwan", "DHCP snooping"]
     rip = rows["sonic", "RIP and RIPng"]
-    assert snooping["lab_plan"] == rip["lab_plan"] == "?"
+    assert snooping["lab_plan"] == "?"
+    # Only the direct packaged FRR trials qualify for a partial virtual path.
+    assert rip["lab_plan"] == "P" and rip["primary_case"] == "missing"
+    assert "local-control-plane" in rip["local_observations"]
+    assert "native CONFIG_DB integration and persistence" in rip["open_checks"]
     assert SNOOPING in snooping["supplemental_files"].split()
     assert {case["id"] for case in ROUTER} <= set(rip["distribution_case_ids"].split())
     assert {

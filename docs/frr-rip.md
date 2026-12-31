@@ -2,6 +2,21 @@
 
 Use this adapter to parse a self-contained FRR fragment, check partner filters and render a normalized copy. It runs offline. The caller controls where the file is stored and whether to deploy it.
 
+## Convert a routing file to JSON and back
+
+Run these commands from the repository root to convert [an FRR file](examples/extranet-sonic/frr.conf) to [Rosetta’s YANG model](../opennv_rosetta/yang/opennv-sonic-frr-rip.yang) and back.
+
+```sh
+rosetta parse-sonic-frr-rip docs/examples/extranet-sonic/frr.conf > partner.json
+rosetta translate-sonic-frr-rip partner.json
+```
+
+The JSON root is `opennv-sonic-frr-rip:rip-config`. It contains the prefix lists and protocol settings. Use the same commands with [this dual-stack example](../lab/sonic/rip/guard/range.cfg) for IPv4 and IPv6 together. The output belongs in a separately managed FRR file. Verify who owns that file and whether the switch will keep it after a restart.
+
+For a complete IPv4 partner comparison, [supply the port configuration and FRR file separately](ethernet-wan.md#sonic-with-a-separate-frr-file).
+
+## Use the Python adapter
+
 ```python
 from pathlib import Path
 from opennv_rosetta.frr_rip import parse_frr_rip, render_frr_rip
@@ -19,11 +34,13 @@ The [dual-stack example](../lab/sonic/rip/dual-stack-partner.cfg) uses the same 
 - [RIP](https://docs.frrouting.org/en/latest/ripd.html) with explicit `version 2` and [RIPng](https://docs.frrouting.org/en/latest/ripngd.html).
 - Canonical network prefixes or Ethernet interface names for `network`. The adapter accepts numbered `Ethernet`, `PortChannel`, `eth` and `bond` interfaces up to 15 characters including an optional VLAN suffix from 1 through 4094. A passive interface must appear in the same section's network selectors.
 - `timers basic` in update, timeout and garbage-collection order. The adapter uses the documented RIPng range of 1 through 65535 seconds for both families. This shared range is an assumption.
-- Explicitly sequenced IPv4 and IPv6 [prefix lists](https://docs.frrouting.org/en/latest/filter.html) with permit or deny and interface-scoped `distribute-list prefix` filters.
+- Explicitly sequenced IPv4 and IPv6 [prefix lists](https://docs.frrouting.org/en/latest/filter.html) with permit or deny and interface-scoped `distribute-list prefix` filters. Use `ge` to set the shortest matching prefix length and `le` for the longest. For example, `192.0.0.0/16 ge 24 le 26` matches /24, /25 and /26 prefixes inside that /16. The renderer puts `ge` before `le`. Without either modifier a rule matches the exact prefix.
 
-Unsupported commands raise an error. Examples include authentication, route maps, redistribution, VRFs, more-specific prefix modifiers and per-interface version overrides.
+Unsupported commands raise an error. Examples include authentication, route maps, redistribution, VRFs and per-interface version overrides.
 
 ## Filter direction and passive Ethernet
+
+A passive port can still receive routes. [Four filter trials](../lab/sonic/rip/guard/README.md) checked IPv4 and IPv6 separately, both together and a pair of prefix length ranges. The switch learned none of the four offered routes when both inbound lists denied all prefixes.
 
 The [partner trials](../lab/sonic/rip/partner/README.md#asymmetric-filters-and-passive-peer-links)
 vary import and export independently and make Ethernet0 passive in IPv4,

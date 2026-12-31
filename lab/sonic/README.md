@@ -243,6 +243,10 @@ All 30 cases matched on the pinned VS image. [Scope and constraints](../../docs/
 
 ## Direct FRR RIP and RIPng tests
 
+[Four more tests](rip/guard/README.md) show how an import filter stopped
+a passive Ethernet port from learning routes. The [offline check](../../docs/ethernet-wan.md#sonic-with-a-separate-frr-file)
+compares the FRR file, CONFIG_DB ports and a partner agreement.
+
 [Two dual-stack partner trials](rip/partner/) started the packaged daemons
 directly and checked running configuration, policy direction, advertisements
 and route withdrawal. These trials bypassed normal switch startup and left

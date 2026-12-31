@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from ipaddress import IPv4Interface, IPv4Network
 
 from .device_check import check_device
+from .frr_rip import parse_frr_rip, render_frr_rip
 from .model import ROOT, ConfigError
 from .native import decode_json
 from .parsers import parse
@@ -22,6 +23,7 @@ _XR_NUM = r"(?:0|[1-9][0-9]{0,3})"
 _XR_ETHERNET = re.compile(
     rf"(?:GigabitEthernet|TenGigE|TwentyFiveGigE|FortyGigE|HundredGigE|FourHundredGigE){_XR_NUM}(?:/{_XR_NUM}){{3}}"
 )
+_SONIC_ETHERNET = re.compile(r"Ethernet(?:0|[1-9][0-9]{0,5})")
 _VYOS_ETHERNET = re.compile(r"eth(?:0|[1-9][0-9]*)")
 _VYOS_SUBINTERFACE = re.compile(r"(eth(?:0|[1-9][0-9]*))\.([1-9][0-9]{0,3})")
 _PROCESS = {
@@ -73,9 +75,12 @@ def _require(condition):
 
 
 def _physical_pattern(platform):
-    return {"iosxr": _XR_ETHERNET, "nxos": _NEXUS_ETHERNET, "eos": _EOS_ETHERNET}.get(
-        platform, _ETHERNET
-    )
+    return {
+        "iosxr": _XR_ETHERNET,
+        "nxos": _NEXUS_ETHERNET,
+        "eos": _EOS_ETHERNET,
+        "sonic": _SONIC_ETHERNET,
+    }.get(platform, _ETHERNET)
 
 
 def _partner(data):
@@ -90,7 +95,7 @@ def _partner(data):
             and vrf.lower() != "default"
         )
     _require(
-        data["platform"] in CLASSIC | {"vyos", "iosxr", "nxos", "eos"}
+        data["platform"] in CLASSIC | {"vyos", "iosxr", "nxos", "eos", "sonic"}
         and isinstance(data["interface"], str)
     )
     physical, _, unit = data["interface"].partition(".")
@@ -98,7 +103,9 @@ def _partner(data):
     vlan = data.get("vlan")
     if "vlan" in data:
         _require(type(vlan) is int and 1 <= vlan <= 4094)
-        if data["platform"] == "vyos":
+        if data["platform"] == "sonic":
+            _require(ethernet.fullmatch(physical) and unit == str(vlan))
+        elif data["platform"] == "vyos":
             match = _VYOS_SUBINTERFACE.fullmatch(data["interface"])
             _require(match and int(match[2]) == vlan)
         else:
@@ -229,7 +236,8 @@ def _interface_addresses(device, partner, issues):
             _require(cfg.keys() <= allowed)
             continue
         allowed.add("address")
-        if name == partner.interface and partner.vlan is not None:
+        # SONiC uses the VLAN_SUB_INTERFACE key as its tag. _partner checks its suffix.
+        if name == partner.interface and partner.vlan is not None and partner.platform != "sonic":
             allowed.add("dot1q")
             if cfg.get("dot1q") != {"outer-id": partner.vlan}:
                 issues.add("handoff-vlan-mismatch")
@@ -496,7 +504,9 @@ def _filters(policy, link, local_links, ports, partner, peer, issues):
         _require(row["family"] == "ipv4")
         rules = row["rule"]
         actual = {rule["prefix"] for rule in rules}
-        if partner.platform == "vyos":
+        if partner.platform == "vyos" or (
+            partner.platform == "sonic" and rules and _deny_all(rules[-1])
+        ):
             ordered = sorted(rules, key=lambda rule: rule["sequence"])
             permits = ordered[:-1]
             terminal = ordered[-1] if ordered else {}
@@ -572,8 +582,59 @@ def _xr_exchange(device, process, partner, peer, issues):
                 issues.add("passive-port-policy-mismatch")
 
 
-def _side(text, partner, peer) -> tuple[set[str], _Timers | None]:
+def _sonic_exchange(device, frr, partner, peer, issues):
+    """Match numbered CONFIG_DB ports against a separate FRR file from the same switch."""
+    config = parse_frr_rip(frr)
+    _require(parse_frr_rip(render_frr_rip(config)) == config)
+    (process,) = config.protocols
+    _require(process.kind == "rip" and process.version == 2 and process.timers is not None)
+    ports = _local_ports(device, partner)
+    if set(process.networks) != ports | {partner.interface}:
+        issues.add("rip-network-selection-mismatch")
+    if set(process.passive_interfaces) != ports:
+        issues.add("rip-partner-interface-mismatch")
+    links = {}
+    for item in process.filters:
+        link = links.setdefault(item.interface, {"name": item.interface})
+        link["distribute-list-" + item.direction] = item.prefix_list
+    handoff = links.pop(partner.interface, {})
+    _require(handoff.keys() == {"name", "distribute-list-in", "distribute-list-out"})
+    policy = {
+        "prefix-list": [
+            {
+                "family": group.family,
+                "name": group.name,
+                "rule": [
+                    {k: v for k, v in asdict(rule).items() if v is not None}
+                    for rule in group.entries
+                ],
+            }
+            for group in config.prefix_lists
+        ]
+    }
+    _filters(policy, handoff, links, ports, partner, peer, issues)
+    update, timeout, _ = process.timers
+    return _Timers(update, timeout)
+
+
+def _side(text, partner, peer, frr=None) -> tuple[set[str], _Timers | None]:
     issues = set()
+    if partner.platform == "sonic":
+        if not frr:
+            return {"sonic-frr-input-required"}, None
+        # Preserve the boundary between the two files. A routed subinterface must be
+        # configured in its own CONFIG_DB table, never inferred from a PORT description.
+        db = decode_json(text)
+        _require(
+            isinstance(db, dict)
+            and db.keys() <= {"PORT", "INTERFACE", "VLAN_SUB_INTERFACE", "DEVICE_METADATA"}
+        )
+        if partner.vlan is not None:
+            _require(partner.interface in db.get("VLAN_SUB_INTERFACE", {}))
+        else:
+            _require("VLAN_SUB_INTERFACE" not in db)
+    elif frr is not None:
+        return {"unexpected-frr-input"}, None
     report = check_device(partner.platform, text).candidate
     if partner.platform == "iosxr":
         # Only these two generic review findings are examined by the XR
@@ -624,6 +685,9 @@ def _side(text, partner, peer) -> tuple[set[str], _Timers | None]:
     else:
         _require(system_config.keys() <= {"hostname"})
     local_networks = _interface_addresses(device, partner, issues)
+    if partner.platform == "sonic":
+        _require(device.keys() <= {"interfaces", "system"})
+        return issues, _sonic_exchange(device, frr, partner, peer, issues)
     (process,) = device["rip"]["rip-process"]
     if partner.platform == "eos":
         return issues, _eos_exchange(device, process, partner, peer, issues)
@@ -708,7 +772,14 @@ def _timer_issues(left: _Timers, right: _Timers) -> list[str]:
     return issues
 
 
-def check_extranet(agreement: str, left: str, right: str) -> AgreementCheck:
+def check_extranet(
+    agreement: str,
+    left: str,
+    right: str,
+    *,
+    left_frr: str | None = None,
+    right_frr: str | None = None,
+) -> AgreementCheck:
     """Check both fragments and peer timing. Return only issue codes, never input values."""
     errors = (
         ConfigError,
@@ -725,9 +796,12 @@ def check_extranet(agreement: str, left: str, right: str) -> AgreementCheck:
         return AgreementCheck(False, ("invalid-agreement",))
     issues = []
     timers = {}
-    for label, text, local, peer in (("left", left, a, b), ("right", right, b, a)):
+    for label, text, local, peer, frr in (
+        ("left", left, a, b, left_frr),
+        ("right", right, b, a, right_frr),
+    ):
         try:
-            problems, timing = _side(text, local, peer)
+            problems, timing = _side(text, local, peer, frr)
             if timing is not None:
                 timers[label] = timing
         except errors:

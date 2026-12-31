@@ -1,0 +1,21 @@
+{
+  "guest_sha256": "2df05d7807143d839d39677e2c216e1680d3fb0d93b2f8fa62df601d6ff53e93",
+  "peer_sha256": "6e81f2ca7e012f7a502619a9ad7973d4a2035349d7909b7fc44413adc8232267",
+  "candidate_sha256": "117e9d47f19851b098e9ad6882b5e92be5f25b58c2a3b37bd7444a20e6046d6c",
+  "scoped_config_sha256": "282c19112a2830a9593bff3b8b813c1115fde12bd44f224989033f2c93bf5b42",
+  "captured_utc": "2026-12-31T19:09:10.152158+00:00",
+  "readback_before_and_after": true,
+  "both_families_filter_status_checked": true,
+  "before": [],
+  "installed": [
+    "192.0.2.0/24"
+  ],
+  "exported": [
+    "198.51.100.0/24"
+  ],
+  "during_withdrawal": [
+    "198.51.100.0/24"
+  ],
+  "remaining": [],
+  "matched": true
+}

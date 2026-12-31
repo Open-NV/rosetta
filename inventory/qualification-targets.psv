@@ -67,7 +67,6 @@ NETCONF|peer|Verify advertised capabilities, model revisions and datastores. Rea
 NetFlow and IPFIX|peer|Verify the native exporter, template refresh and observation domain at a collector. Compare flow direction and counters with a known test stream.
 QinQ and EVC|peer|Confirm service instance and outer and inner VLAN mapping. Check ingress classification, symmetric tag rewrite and frame size.
 Reverse path validation|peer|Check strict and loose modes in separate VRFs. Compare symmetric and asymmetric test paths and read drop counters.
-RIP and RIPng|peer|Verify native configuration persistence, one permitted partner adjacency and exact import and export filters for IPv4 and IPv6.
 MSDP and anycast RP|peer|Verify the RP addressing and source discovery mechanism. Observe source-active state and receiver behavior during loss of one RP.
 VPN multicast|peer|Check per-VRF multicast routes, provider tunnel selection and receiver delivery without leaking traffic into a second VRF.
 L2VPN|peer|Confirm signaling, attachment circuit and pseudowire labels. Verify VLAN and MTU handling with bidirectional Ethernet frames.

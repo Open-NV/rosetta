@@ -1,0 +1,12 @@
+{
+  "ietf-yang-library:modules-state": {
+    "module-set-id": "opennv-sonic-frr-rip-2026-12-31",
+    "module": [
+      {
+        "name": "opennv-sonic-frr-rip",
+        "revision": "2026-12-31",
+        "conformance-type": "implement"
+      }
+    ]
+  }
+}

@@ -167,3 +167,59 @@ def test_point_to_point_ethernet_masks_and_duplicate_endpoint(a, b, tagged):
         assert not failure.passed_agreement_checks and any(
             c.startswith("right-") for c in failure.issues
         )
+
+
+def sonic_endpoint(tagged, point_link, left, peer):
+    folder = ROOT / "docs/examples/extranet-sonic"
+    suffix = "-tagged" if tagged else ""
+    end = json.loads((folder / f"agreement{suffix}.json").read_text())["right"]
+    db = (folder / f"config_db{suffix}.json").read_text()
+    frr = (folder / f"frr{suffix}.conf").read_text()
+    if left:
+        end["export"] = ["198.51.100.0/24"]
+        db = db.replace("203.0.113.1/24", "198.51.100.1/24")
+        frr = (
+            frr.replace("198.51.100.", "SWAP.")
+            .replace("203.0.113.", "198.51.100.")
+            .replace("SWAP.", "203.0.113.")
+        )
+    if peer == "eos":
+        prefix = "203.0.113.0/24" if left else "198.51.100.0/24"
+        frr = frr.replace(prefix, prefix.replace(".0/24", ".1/32"))
+    if point_link:
+        addr = "192.0.2.10/31" if left else "192.0.2.11/31"
+    else:
+        addr = "192.0.2.1/30" if left else "192.0.2.2/30"
+    return {**end, "address": addr}, db.replace(end["address"], addr), frr
+
+
+@pytest.mark.parametrize(
+    "peer,tagged,point_link", tuple(product((*PROFILES, "sonic"), (False, True), (False, True)))
+)
+def test_sonic_split_configuration_in_both_directions(peer, tagged, point_link):
+    right, rtext, rfrr = sonic_endpoint(tagged, point_link, False, peer)
+    if peer == "sonic":
+        left, ltext, lfrr = sonic_endpoint(tagged, point_link, True, "sonic")
+    else:
+        factory = point_to_point if point_link else endpoint
+        left, ltext = factory(peer, tagged, True, "sonic")
+        lfrr = None
+    agreement = json.dumps({"left": left, "right": right})
+    forward = check_extranet(agreement, ltext, rtext, left_frr=lfrr, right_frr=rfrr)
+    reverse = check_extranet(
+        json.dumps({"left": right, "right": left}), rtext, ltext, left_frr=rfrr, right_frr=lfrr
+    )
+    assert forward.passed_agreement_checks, forward.issues
+    assert reverse.passed_agreement_checks, reverse.issues
+    for invalid in (left["address"], "192.0.2.13/31" if point_link else "192.0.2.5/30"):
+        data = rtext.replace(right["address"], invalid)
+        assert data != rtext
+        result = check_extranet(agreement, ltext, data, left_frr=lfrr, right_frr=rfrr)
+        assert (
+            not result.passed_agreement_checks
+            and "right-handoff-address-or-port-mismatch" in result.issues
+        )
+    broken = rfrr.replace("in Ethernet4", "out Ethernet4")
+    assert broken != rfrr
+    result = check_extranet(agreement, ltext, rtext, left_frr=lfrr, right_frr=broken)
+    assert not result.passed_agreement_checks and all(i.startswith("right-") for i in result.issues)

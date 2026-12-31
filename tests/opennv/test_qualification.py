@@ -126,7 +126,8 @@ def test_supplemental_cases_are_discoverable_with_independent_evidence_boundarie
                 assert row["frr_file_examples"] == "lab/sonic/segment/cases.json"
                 assert row["lab_plan"] in {"P", "?"}
             elif row["feature"] == "RIP and RIPng":
-                assert row["lab_plan"] == "?"
+                assert row["lab_plan"] == "P"
+                assert "native CONFIG_DB integration and persistence" in row["open_checks"]
             elif row["feature"] in ("OSPFv3", "IS-IS"):
                 proto = "ospf6" if row["feature"] == "OSPFv3" else "isis"
                 assert row["frr_file_examples"].split() == [
@@ -176,6 +177,12 @@ def test_supplemental_cases_are_discoverable_with_independent_evidence_boundarie
         "lab/sonic/rip/partner/partner-passive4.cfg",
         "lab/sonic/rip/partner/partner-passive6.cfg",
         "lab/sonic/rip/partner/partner-passive-both.cfg",
+        "lab/sonic/rip/guard/ipv4.cfg",
+        "lab/sonic/rip/guard/ipv6.cfg",
+        "lab/sonic/rip/guard/both.cfg",
+        "lab/sonic/rip/guard/range.cfg",
+        "docs/examples/extranet-sonic/frr.conf",
+        "docs/examples/extranet-sonic/frr-tagged.conf",
         "lab/sonic/split/cases.json",
         "lab/sonic/segment/cases.json",
         "lab/sonic/split/pbr/policy.cfg",
@@ -284,7 +291,7 @@ def test_missing_primary_examples_have_feature_specific_lab_objectives():
 
 
 def test_sonic_rip_objective_separates_standalone_frr_from_native_evidence():
-    objective = lab_objective("sonic", "RIP and RIPng", "?")
+    objective = lab_objective("sonic", "RIP and RIPng", "P")
     assert "standalone FRR" in objective
     assert "native SONiC CONFIG_DB or CLI integration" in objective
     assert "persistence" in objective

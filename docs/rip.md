@@ -127,6 +127,8 @@ through a community CONFIG_DB reload.
 
 ### Community SONiC
 
+Use the [separate FRR converter](frr-rip.md) for RIPv2 and RIPng files. The [Ethernet partner check](ethernet-wan.md#sonic-with-a-separate-frr-file) reads RIPv2 policy from FRR and addresses from CONFIG_DB. [Four filter trials](../lab/sonic/rip/guard/README.md) verified the effect of explicit import rules on a passive interface.
+
 Native CONFIG_DB support for RIP remains unresolved for the selected distribution. No RIP process mapping appeared in the [reviewed FRR configuration handlers](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/frrcfgd/frrcfgd.py) or [indexed SONiC YANG snapshot](../inventory/schema/sonic.json). Those are different source revisions. The index has unresolved imports. Verify actual daemon packaging, enablement, configuration ownership, persistence and route exchange on the selected build before adding a CONFIG_DB mapping.
 
 [The SONiC VS dry run](../lab/sonic/rip/) found both FRR daemon executables in

@@ -1,0 +1,60 @@
+{
+  "platform": "sonic",
+  "scope": "Separate FRR routing processes in SONiC VS. Fresh isolated guests ran serially. No normal startup, CONFIG_DB load, persistent settings or packet forwarding tested.",
+  "build": "master.1318746-cbd805516",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "archive_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "frr": "10.7.1",
+  "network": "none",
+  "read_only_root": true,
+  "cpu_limit": 0.5,
+  "memory_mib": 512,
+  "removed": true,
+  "started": "2026-12-31T19:08:18Z",
+  "finished": "2026-12-31T19:10:00Z",
+  "runner_revision": "87465490cfba367837dfdba14bbdd91526c7032f",
+  "parser_sha256": "6055872bee53fff0f4284c2f20b9da16bf7172a35599f901ed59be37ca36d250",
+  "trials": [
+    {
+      "name": "ipv4",
+      "control": "partner-passive4",
+      "report_sha256": "98eda3e8d2bfab9aab7fe91de228a9a94eaea66e8c0a7b58912111fa1f9c12e4",
+      "readback_sha256": "063e8b9a7cbb57827ba3d7231b86c118eeeca5a39dc1582b7513f66d24bd346b"
+    },
+    {
+      "name": "ipv6",
+      "control": "partner-passive6",
+      "report_sha256": "8fc2ee0b048165a446c0f0d827b8bc6bfb683ac15d99ec5e59a6ed26508183fc",
+      "readback_sha256": "282c19112a2830a9593bff3b8b813c1115fde12bd44f224989033f2c93bf5b42"
+    },
+    {
+      "name": "both",
+      "control": "partner-passive-both",
+      "report_sha256": "31cd865ad1bb8899a56dbcb2fa24d3c67be2f3436bb253de7edea5994d460127",
+      "readback_sha256": "e14f04874299767e72e141e2387b46ec021cd590f666a3ed2a028405e854fefc"
+    },
+    {
+      "name": "range",
+      "control": "partner-a",
+      "report_sha256": "cb8ad9942903ff73b1f60c7acfe89159a991d28d61773922bb9c8f4b22e3b783",
+      "readback_sha256": "9b9e01628c651a3248eaacb3d82130caa56e03cac6894a5b0a3da8c2b587920e"
+    }
+  ],
+  "runner_sha256": {
+    "lab/sonic/campaign-wan-6.json": "a1e7f9366da9b287fa9988021702cf0f76dd1d29d83ac813253526fb7a1a1e86",
+    "lab/sonic/frr_lab.py": "13de5691e0f0b93145616fa835543013e7029da473f25dd132a6c0cda40b3114",
+    "lab/sonic/rip/guard/both.cfg": "440c531ff8710fa10ce132df8031ae82dc096d9b14d9944ac858f83fc15f60d7",
+    "lab/sonic/rip/guard/ipv4.cfg": "30eed203786a3f9bcc0fca15d8adbbc42dc1594a8119951e6283587ca2834bbf",
+    "lab/sonic/rip/guard/ipv6.cfg": "117e9d47f19851b098e9ad6882b5e92be5f25b58c2a3b37bd7444a20e6046d6c",
+    "lab/sonic/rip/guard/range.cfg": "23827fe02c3cd2a41e55d714ecec73424d6c48121bdaf3c1fff413712276ec75",
+    "lab/sonic/rip/guard/run.py": "04ea08b21b64657b0ae1638b6ff035a6668e2e56f729a9c8042fb1e638cc39f5",
+    "lab/sonic/rip/partner/guest.py": "2df05d7807143d839d39677e2c216e1680d3fb0d93b2f8fa62df601d6ff53e93",
+    "lab/sonic/rip/partner/partner-a.cfg": "d116fd83c7b50d14d4b89c2d0749ad19c59b47ab242f3f298c66253c990c0bc1",
+    "lab/sonic/rip/partner/partner-passive-both.cfg": "2ac78a411b7a89aad93b86c5cbf9618ba3cc9d6de033b6e2b359f60e65435c7c",
+    "lab/sonic/rip/partner/partner-passive4.cfg": "f9381ae178aa9731ae45b10af40cd9a0fc67d8b63a27ff79319b9d3263835794",
+    "lab/sonic/rip/partner/partner-passive6.cfg": "a97a4bf0e3f1457f54deb893d5a6140cc07fa018472b2dcda43f140a0c1d55d6",
+    "lab/sonic/rip/partner/peer.py": "6e81f2ca7e012f7a502619a9ad7973d4a2035349d7909b7fc44413adc8232267",
+    "lab/sonic/rip/partner/run.py": "b4f6e50203741677f9099d2f51dbafbb1b2f9c0d23ff4228744e431ce8f7a379",
+    "lab/sonic/rip/probe.py": "bf4cf83b6d06492b7ae1f6e59301332eba643f8acf4cc97c0208bfde9469592e"
+  }
+}

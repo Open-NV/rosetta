@@ -56,7 +56,7 @@ rosetta check-extranet fixtures/devices/extranet/agreement.json \
   fixtures/devices/extranet/ios.cfg fixtures/devices/extranet/iosxe.cfg
 ```
 
-The command compares two isolated IPv4 configurations on an untagged or single-tagged Ethernet handoff. Both sides use the default routing table unless the agreement names a local EOS VRF. The [peer matrix](../tests/opennv/test_extranet_peer_matrix.py) exercises all 36 ordered combinations of IOS, autonomous IOS XE, IOS XR, NX-OS, EOS and VyOS on both untagged and VLAN 217 links. Each combination covers /30 and /31 addressing, including a duplicate endpoint and an off-link address. These are offline checks. Each Cisco side needs one explicitly enabled /30 or /31 handoff and one enabled Ethernet interface per declared connected export. VyOS uses one IPv4 address per routed port. A tagged handoff needs an addressless physical parent and a matching `ethN.VID` VIF. Absence of `disable` means the configured default. Operational state remains untested. The paired sides must use the same transit subnet with distinct valid addresses. The checker requires disjoint declared export and transit networks, RIPv2 transmission and reception on the handoff (explicit on profiles supporting version selection), and policy that permits exactly the agreed routes.
+The command compares two isolated IPv4 configurations on an untagged or single-tagged Ethernet handoff. Both sides use the default routing table unless the agreement names a local EOS VRF. The [peer matrix](../tests/opennv/test_extranet_peer_matrix.py) exercises all 49 ordered combinations of IOS, autonomous IOS XE, IOS XR, NX-OS, EOS, VyOS and SONiC with a separate FRR file on both untagged and VLAN 217 links. Each combination covers /30 and /31 addressing, including a duplicate endpoint and an off-link address. These are offline checks. Each Cisco side needs one explicitly enabled /30 or /31 handoff and one enabled Ethernet interface per declared connected export. VyOS uses one IPv4 address per routed port. A tagged handoff needs an addressless physical parent and a matching `ethN.VID` VIF. Absence of `disable` means the configured default. Operational state remains untested. The paired sides must use the same transit subnet with distinct valid addresses. The checker requires disjoint declared export and transit networks, RIPv2 transmission and reception on the handoff (explicit on profiles supporting version selection), and policy that permits exactly the agreed routes.
 
 For IOS and autonomous XE, classic `router rip` network selectors must cover the declared exports and transit network, `no auto-summary` is required, and `passive-interface default` must have exactly one handoff exception. For VyOS, network entries must exactly match all configured connected IPv4 networks and the transit network. Non-handoff interfaces must be passive; the handoff must have explicit per-interface filter bindings. Each VyOS handoff prefix list must contain the exact agreed permits followed by a final `0.0.0.0/0 le 32` deny. The explicit deny is required by this comparison, even though prefix-list default behavior is also deny. VyOS must set all three timers explicitly within the documented range of 5 to 2147483647 seconds.
 
@@ -124,6 +124,29 @@ The first command checks the agreement and passes. The second flags the need to 
 
 Use [the EOS routing table check](eos-vrf.md) to compare the intended port assignments with saved membership and connected routes. A working ping can conceal a port that stayed in the default table.
 
+### SONiC with a separate FRR file
+
+Use this check when the SONiC ports are in [CONFIG_DB](examples/extranet-sonic/config_db.json) and a separate [FRR file](examples/extranet-sonic/frr.conf) controls RIPv2. These examples compare the SONiC side with IOS. Review the [untagged agreement](examples/extranet-sonic/agreement.json) and [VLAN 217 agreement](examples/extranet-sonic/agreement-tagged.json) first.
+
+```sh
+partner=docs/examples/extranet-sonic
+rosetta check-extranet "$partner/agreement.json" \
+  fixtures/devices/extranet/ios.cfg "$partner/config_db.json" \
+  --right-frr "$partner/frr.conf"
+
+rosetta check-extranet "$partner/agreement-tagged.json" \
+  fixtures/devices/extranet/tagged/ios.cfg "$partner/config_db-tagged.json" \
+  --right-frr "$partner/frr-tagged.conf"
+```
+
+Use `--left-frr` for SONiC on the left. Supply both options when both sides are SONiC. Each FRR file must describe the same ports as its CONFIG_DB file. The checker rejects additional protocols, VRFs, unlisted selectors and more-specific routes outside the exact partner agreement. Use [the FRR converter](frr-rip.md) to work with a separate dual-stack file.
+
+- On the handoff, configure version 2, explicit timers, and different inbound and outbound prefix lists. Permit exactly the agreed prefixes. An explicit final deny-all is optional.
+- Enable the Ethernet ports explicitly. For a tagged handoff, use an addressless parent and a numbered `VLAN_SUB_INTERFACE` whose suffix matches the VLAN. Use the subinterface name in the FRR file.
+- Make each local LAN passive and apply a separate deny-all import list. [A passive interface can still learn routes](../lab/sonic/rip/guard/README.md).
+
+The examples follow the interface behavior measured in FRR 10.7.1 in SONiC VS. [FRR’s RIP guide](https://docs.frrouting.org/en/latest/ripd.html) describes passive interfaces as the default. Check that the partner port actually sends updates in your build. The offline comparison cannot verify running processes, default behavior, which file owns routing configuration, or persistence. We started both RIP processes directly in the virtual lab. The two-file examples and tagged links still need testing through a switch’s normal startup procedure.
+
 ### Peer timers
 
 The checker compares both directions. Each receiving router needs a route timeout of at least three of its partner's periodic update intervals. A five-second timeout can expire before a neighbor sends its next 30-second update. Rosetta flags the receiving side and reports any unequal update or timeout values for review. Two identical but unsafe configurations also fail. This is an offline agreement check. It cannot establish convergence, timer jitter or tolerance to packet loss.
@@ -132,7 +155,7 @@ This profile accepts Cisco fragments only with default timers. It uses 30 second
 
 ### Passive LANs and handoff examples
 
-On IOS, autonomous XE and VyOS, every local routed port outside the handoff requires an inbound prefix list containing exactly one rule, `deny 0.0.0.0/0 le 32`. The name is local and can be shared by several ports. The examples use `RIP-LOCAL-BLOCK`. A tagged handoff's addressless parent is exempt. This check supplements passive mode because passive RIP can still process incoming updates. See [Cisco inbound filters](https://www.cisco.com/c/en/us/td/docs/ios/iproute_pi/command/reference/iri_book/iri_pi1.html), [VyOS RIP](https://docs.vyos.io/en/rolling/configuration/protocols/rip.html) and [FRR passive mode](https://docs.frrouting.org/en/latest/ripd.html). The [six-port VyOS trial](../lab/vyos/rip_guard/) checked the guard on two passive LANs and preserved the partner exchange. The additional IOS and XE bindings have offline coverage. Verify route suppression from each local network separately.
+On IOS, autonomous XE, SONiC with separate FRR and VyOS, every local routed port outside the handoff requires an inbound prefix list containing exactly one rule, `deny 0.0.0.0/0 le 32`. The name is local and can be shared by several ports. The examples use `RIP-LOCAL-BLOCK`. A tagged handoff's addressless parent is exempt. This check supplements passive mode because passive RIP can still process incoming updates. See [Cisco inbound filters](https://www.cisco.com/c/en/us/td/docs/ios/iproute_pi/command/reference/iri_book/iri_pi1.html), [VyOS RIP](https://docs.vyos.io/en/rolling/configuration/protocols/rip.html) and [FRR passive mode](https://docs.frrouting.org/en/latest/ripd.html). The [six-port VyOS trial](../lab/vyos/rip_guard/) checked the guard on two passive LANs and preserved the partner exchange. The additional IOS and XE bindings have offline coverage. Verify route suppression from each local network separately.
 
 The checked-in [autonomous XE and VyOS pair](examples/extranet-vyos/) is a synthetic example for the following offline check.
 
