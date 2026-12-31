@@ -1,0 +1,39 @@
+{
+  "release": "VyOS 2026.12.24-0014 rolling",
+  "runner_revision": "9b1568f909b7e561a11ff3a8ce58942fb7d08ac5",
+  "runner_sha256": {
+    "lab/vyos/bgp_review/candidate.set": "4a814a2caec75b251179b962bd51dae73976f1ae93e081e79e33698f62c8e833",
+    "lab/vyos/bgp_review/preflight.py": "b016aa348a15c1b8b71970cb4bfea9f794ac902ae018707cafb9536344d7d558",
+    "lab/vyos/commit_review/run.sh": "270627bfe386981e124ee65d2c075a9f139c6ba2bf7946371647487d841fbe7d",
+    "lab/vyos/commit_review/run.exp": "024965258df62d36f776c1acabbbe81fc86552bcb2aab4c2532e063893116c39",
+    "lab/vyos/commit_review/boot.sh": "09cf716b5915b1f4133dd8648cda1037b12cb135fbff836acfb1a4bf57ee1aa6",
+    "lab/vyos/commit_review/sanitize.py": "818cc5629df77351594975d58f3a612d34f38c67a34546f430dc29055ffb0874"
+  },
+  "conversion_sha256": {
+    "opennv_rosetta/bgp_controls.py": "141c95592b993086dd7b6e823e70f8a2b051a1dffe95d787181c2cf4ddf1fba6",
+    "opennv_rosetta/openconfig_bgp.py": "eda2d62b9633323a53b437c9ae9268845496265540811e97c3ddff6ecbad8012",
+    "opennv_rosetta/parsers.py": "7feb4dc2713b544abec0be1c7cc82648e0b1802fab0e7c973f3b654fb3bb3bcc",
+    "opennv_rosetta/render.py": "64494a8de4a277f60d46a654bb2c1d7afe175f35306248ea26356fd8db2bc0d4",
+    "examples/iosxe-bgp-peer.cfg": "b4dfeb8a66f7f4306ad99e1d5684b47d7fe38b257748968437d19198ca611f4b",
+    "opennv_rosetta/openconfig.py": "b4fc0ee94aef47b82ad67d64484266ab45e17d32952d3cd977a912217520a8f2"
+  },
+  "started_utc": "2026-12-31T22:46:03Z",
+  "finished_utc": "2026-12-31T22:50:26Z",
+  "resources": {
+    "network": "none",
+    "cpus": 1,
+    "memory_bytes": 3221225472,
+    "image_id": "sha256:5844fa41e1bff50b9983d3d56b70a46a0e1df4dbbcebb575a7e5016d602eba4f",
+    "read_only_root": true,
+    "qemu_cpus": 1,
+    "guest_ram_mib": 2048
+  },
+  "artifacts": {
+    "observations.json": "1b4aff58bc31d5a12fa98db3a2470c827c634ab88fc39612fb78017910ae39bb"
+  },
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "command": "bash lab/vyos/commit_review/run.sh PRIVATE_OUTPUT_DIRECTORY bgp_review",
+  "source": "examples/iosxe-bgp-peer.cfg",
+  "candidate": "lab/vyos/bgp_review/candidate.set",
+  "scope": "The first seven commands are the translated IOS XE session. Two additional commands add a separate IPv6 neighbor. Each commit has two filtered configuration reads. No live BGP peer, traffic or reboot."
+}

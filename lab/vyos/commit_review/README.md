@@ -86,6 +86,17 @@ bash lab/vyos/commit_review/run.sh "$HOME/rosetta-access-trial" access_review
 python3 lab/vyos/commit_review/sanitize.py access_review "$HOME/rosetta-access-trial/observed.tsv"
 ```
 
+For the [BGP translation check](../../../docs/openconfig-bgp.md), the
+[fixed commands](../bgp_review/candidate.set) configure one IPv4 peer
+through OpenConfig, then add a second IPv6 peer. The preflight step
+recreates the first seven commands from the IOS XE example and checks
+all nine against the VyOS command tree.
+
+```sh
+bash lab/vyos/commit_review/run.sh "$HOME/rosetta-bgp-trial" bgp_review
+python3 lab/vyos/commit_review/sanitize.py bgp_review "$HOME/rosetta-bgp-trial/observed.tsv"
+```
+
 A returned prompt alone never proves a change. Compare both reads with
 the intended group and the prior successful groups. Keep the private TSV
 out of Git. The sanitizer rejects ambiguous phase boundaries and duplicate

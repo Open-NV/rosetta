@@ -1,0 +1,82 @@
+{
+  "plan": "bgp_review",
+  "candidate_sha256": "4a814a2caec75b251179b962bd51dae73976f1ae93e081e79e33698f62c8e833",
+  "baseline": {
+    "selected": [],
+    "unknown": 0
+  },
+  "phases": {
+    "ipv4": {
+      "set": [
+        "prompt",
+        "prompt",
+        "prompt",
+        "prompt",
+        "prompt",
+        "prompt",
+        "prompt"
+      ],
+      "commit": "prompt",
+      "immediate": {
+        "selected": [
+          "set protocols bgp neighbor 192.0.2.102 address-family ipv4-unicast",
+          "set protocols bgp neighbor 192.0.2.102 description 'EXTRANET-PEER'",
+          "set protocols bgp neighbor 192.0.2.102 remote-as '64513'",
+          "set protocols bgp neighbor 192.0.2.102 timers holdtime '60'",
+          "set protocols bgp neighbor 192.0.2.102 timers keepalive '20'",
+          "set protocols bgp parameters router-id '192.0.2.101'",
+          "set protocols bgp system-as '64512'"
+        ],
+        "unknown": 0
+      },
+      "repeat": {
+        "selected": [
+          "set protocols bgp neighbor 192.0.2.102 address-family ipv4-unicast",
+          "set protocols bgp neighbor 192.0.2.102 description 'EXTRANET-PEER'",
+          "set protocols bgp neighbor 192.0.2.102 remote-as '64513'",
+          "set protocols bgp neighbor 192.0.2.102 timers holdtime '60'",
+          "set protocols bgp neighbor 192.0.2.102 timers keepalive '20'",
+          "set protocols bgp parameters router-id '192.0.2.101'",
+          "set protocols bgp system-as '64512'"
+        ],
+        "unknown": 0
+      }
+    },
+    "ipv6": {
+      "set": [
+        "prompt",
+        "prompt"
+      ],
+      "commit": "prompt",
+      "immediate": {
+        "selected": [
+          "set protocols bgp neighbor 192.0.2.102 address-family ipv4-unicast",
+          "set protocols bgp neighbor 192.0.2.102 description 'EXTRANET-PEER'",
+          "set protocols bgp neighbor 192.0.2.102 remote-as '64513'",
+          "set protocols bgp neighbor 192.0.2.102 timers holdtime '60'",
+          "set protocols bgp neighbor 192.0.2.102 timers keepalive '20'",
+          "set protocols bgp neighbor 2001:db8::2 address-family ipv6-unicast",
+          "set protocols bgp neighbor 2001:db8::2 remote-as '64514'",
+          "set protocols bgp parameters router-id '192.0.2.101'",
+          "set protocols bgp system-as '64512'"
+        ],
+        "unknown": 0
+      },
+      "repeat": {
+        "selected": [
+          "set protocols bgp neighbor 192.0.2.102 address-family ipv4-unicast",
+          "set protocols bgp neighbor 192.0.2.102 description 'EXTRANET-PEER'",
+          "set protocols bgp neighbor 192.0.2.102 remote-as '64513'",
+          "set protocols bgp neighbor 192.0.2.102 timers holdtime '60'",
+          "set protocols bgp neighbor 192.0.2.102 timers keepalive '20'",
+          "set protocols bgp neighbor 2001:db8::2 address-family ipv6-unicast",
+          "set protocols bgp neighbor 2001:db8::2 remote-as '64514'",
+          "set protocols bgp parameters router-id '192.0.2.101'",
+          "set protocols bgp system-as '64512'"
+        ],
+        "unknown": 0
+      }
+    }
+  },
+  "monitor": "listening-zero"
+}

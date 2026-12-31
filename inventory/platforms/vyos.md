@@ -175,12 +175,12 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Instance and AS | V | [local-readback 208](#source-208) · [local-readback 369](#source-369) | [Path](../schema/search.md#match-vyos-instance-and-as) | [Strict 1](../../fixtures/research/vyos.json#L381) | 16/32-bit, asdot, local AS, router ID, VRF, confederation and defaults |
-| Neighbors | V | [local-readback 208](#source-208) · [local-readback 369](#source-369) · [local-readback 646](#source-646) | [Path](../schema/search.md#match-vyos-neighbors) | [Vector 3](../../fixtures/typed/vyos.json#L1628) · [Strict 1](../../fixtures/research/vyos.json#L52) | iBGP/eBGP, numbered/unnumbered, dynamic ranges, passive and transport family |
+| Instance and AS | V | [local-readback 208](#source-208) · [local-readback 369](#source-369) · [local-commit 1564](#source-1564) · [local-readback 1565](#source-1565) | [Path](../schema/search.md#match-vyos-instance-and-as) | [Strict 1](../../fixtures/research/vyos.json#L381) | 16/32-bit, asdot, local AS, router ID, VRF, confederation and defaults |
+| Neighbors | V | [local-readback 208](#source-208) · [local-readback 369](#source-369) · [local-readback 646](#source-646) · [local-commit 1564](#source-1564) · [local-readback 1565](#source-1565) | [Path](../schema/search.md#match-vyos-neighbors) | [Vector 3](../../fixtures/typed/vyos.json#L1628) · [Strict 1](../../fixtures/research/vyos.json#L52) | iBGP/eBGP, numbered/unnumbered, dynamic ranges, passive and transport family |
 | Templates | V | [caveat 925](#source-925) · [local-readback 926](#source-926) | [Path](../schema/search.md#match-vyos-templates) | [Strict 2](../../fixtures/research/vyos.json#L388) | Peer groups, session/policy templates, inheritance order and overrides |
-| Address families | V | [local-readback 208](#source-208) · [local-readback 369](#source-369) · [local-readback 646](#source-646) | [Path](../schema/search.md#match-vyos-address-families) | [Strict 1](../../fixtures/research/vyos.json#L395) | IPv4/v6 unicast, multicast, VPNv4/v6, labeled unicast, activation and teardown |
+| Address families | V | [local-readback 208](#source-208) · [local-readback 369](#source-369) · [local-readback 646](#source-646) · [local-commit 1564](#source-1564) · [local-readback 1565](#source-1565) | [Path](../schema/search.md#match-vyos-address-families) | [Strict 1](../../fixtures/research/vyos.json#L395) | IPv4/v6 unicast, multicast, VPNv4/v6, labeled unicast, activation and teardown |
 | Session protection | V | [local-readback 646](#source-646) | — | [Vector 3](../../fixtures/typed/vyos.json#L1726) · [Strict 2](../../fixtures/research/vyos.json#L402) | TTL security, multihop, password reference, update source and allowed AS |
-| Timers and restart | V | [local-readback 369](#source-369) · [local-readback 646](#source-646) | [Path](../schema/search.md#match-vyos-timers-and-restart) | [Vector 3](../../fixtures/typed/vyos.json#L1700) · [Strict 3](../../fixtures/research/vyos.json#L409) | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |
+| Timers and restart | V | [local-readback 369](#source-369) · [local-readback 646](#source-646) · [local-commit 1564](#source-1564) · [local-readback 1565](#source-1565) | [Path](../schema/search.md#match-vyos-timers-and-restart) | [Vector 3](../../fixtures/typed/vyos.json#L1700) · [Strict 3](../../fixtures/research/vyos.json#L409) | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |
 | Policy attachment | V | [local-readback 646](#source-646) | — | [Strict 7](../../fixtures/research/vyos.json#L416) | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
 | Prefix limits | V | [local-readback 369](#source-369) · [local-readback 1022](#source-1022) | [Path](../schema/search.md#match-vyos-prefix-limits) | [Strict 9](../../fixtures/research/vyos.json#L423) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
 | Origination | V | [local-readback 208](#source-208) · [local-readback 369](#source-369) | — | [Vector 2](../../fixtures/typed/vyos.json#L1807) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
@@ -1601,3 +1601,15 @@ The signed ISO verified. Boot timed out before a login was observed. Host sleep 
 **local-readback** · [VyOS rolling 2026.12.24-0014 nested configuration trial 3](../../fixtures/captures/vyos/brace/trial-3.json)
 
 After commit both live configuration views preserved seven selected paths. The command list left the NTP address unquoted. Offline comparison used the same saved outputs. No reboot, forwarding or clock synchronization claim.
+
+### Source 1564
+
+**local-commit** · [VyOS 2026.12.24-0014 rolling OpenConfig BGP](../../fixtures/captures/vyos/openconfig-bgp/provenance.json)
+
+Committed the translated IPv4 peer and then a separate IPv6 peer on the same isolated router.
+
+### Source 1565
+
+**local-readback** · [VyOS 2026.12.24-0014 rolling OpenConfig BGP](../../fixtures/captures/vyos/openconfig-bgp/observations.json)
+
+Two reads matched after each commit, first seven commands and then nine. Both unicast families survived without extra peer controls. No live peer, expiry or restart test.

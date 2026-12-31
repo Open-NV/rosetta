@@ -121,7 +121,7 @@ IOS XR uses `ipv4 address` where IOS XE uses `ip address`. To check that the set
 diff -u loopback.json iosxr.json
 ```
 
-Try [a tagged IOS XE link on EOS](docs/openconfig.md#move-a-tagged-ethernet-link-from-ios-xe-to-eos) or [an EOS VLAN trunk on SONiC](docs/openconfig.md#move-a-switched-trunk-from-eos-to-sonic). Omit `--openconfig` on both commands to use Rosetta’s broader network model.
+Try [a BGP neighbor on EOS or VyOS](docs/openconfig-bgp.md), [a tagged IOS XE link on EOS](docs/openconfig.md#move-a-tagged-ethernet-link-from-ios-xe-to-eos) or [an EOS VLAN trunk on SONiC](docs/openconfig.md#move-a-switched-trunk-from-eos-to-sonic). Omit `--openconfig` on both commands to use Rosetta’s broader network model.
 
 ## Help test Rosetta on real networks
 

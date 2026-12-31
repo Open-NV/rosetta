@@ -1,5 +1,7 @@
 # Optional local BGP peer check
 
+Run `bash lab/eos/run.sh bgp-openconfig` in a Python environment with Rosetta installed to test [an IOS XE session translated through OpenConfig](../../../docs/openconfig-bgp.md). This uses the same isolated speaker and cleanup as `peer`. It permits only the fixed translation, adds a local route for advertisement and compares the complete BGP section before launching the speaker. The output under `captures/routing/` separates the generated commands from the lab setup. See the [saved results](../../../fixtures/captures/eos/openconfig-bgp/).
+
 Run `bash lab/eos/run.sh peer` with the verified cEOSarm archive, checksum and imported ARM64 image described in [the EOS lab](../README.md). The runner brings up exactly one isolated cEOS instance, completes its routing configuration readback and moves the far end of the internal Ethernet1 veth into network namespace `rosetta-peer`. The host has no routes or network connection to the lab. This uses the same TUN and private networking prerequisites as the routing check.
 
 The helper checks the container ID against its exact name, owner label and Docker network mode. It verifies the temporary peer can bind inside the dedicated namespace, then uses `ip netns exec` or `nsenter` there. The reference process speaks IPv4 unicast BGP only. It listens for EOS and can initiate the same connection if the lab's short wait expires. Only two fixed synthetic endpoints are used.

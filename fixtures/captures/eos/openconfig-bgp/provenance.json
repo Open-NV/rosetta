@@ -1,0 +1,40 @@
+{
+  "release": "cEOSarm-lab 4.35.8M",
+  "runner_revision": "411f2499f5606ab6314eea40078eb54954c83031",
+  "runner_sha256": {
+    "lab/eos/run.sh": "6d3583360b91c822af695f81460ee5a59d36e0de25c673e546dc0a9dd2b048d8",
+    "lab/eos/campaign/run.py": "fadec5abbdaf642fbe7754071723a1426746d6fead3b90061bbe109b3d9d8429",
+    "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+    "lab/eos/peer/openconfig_session.py": "6946ff28c749ce3ece4c311a7f778aef62f2d73761330def3240fde0bda6c1a3",
+    "lab/eos/peer/invoke.py": "d2d5db1df3683302cb44de09cef3c57d6d284b6306ac20088e18d96d6fb7d3d4",
+    "lab/eos/peer/prepare.py": "31b70d5cd78d872070d31af94ed338aec1f40b5fd20251117d10973d051b8962",
+    "lab/eos/peer/peer_worker.py": "d24d261d970cd6b81bb7ad309e5aa25130b238271c449c4eb3dfac870ae50cc9"
+  },
+  "conversion_sha256": {
+    "opennv_rosetta/openconfig.py": "b4fc0ee94aef47b82ad67d64484266ab45e17d32952d3cd977a912217520a8f2",
+    "opennv_rosetta/openconfig_bgp.py": "3846fad1e7445915740d6b9e8aad5ca797af9606078cbf010baf6a88c502a372",
+    "opennv_rosetta/openconfig_static.py": "dfffdeb5a35d6106a8e3734a5774f501a0fd6f8d6664a3416dab8626cac844f5",
+    "examples/iosxe-bgp-peer.cfg": "b4dfeb8a66f7f4306ad99e1d5684b47d7fe38b257748968437d19198ca611f4b",
+    "ntc_rosetta/yang/openconfig/release/models/network-instance/openconfig-network-instance.yang": "0f429b8ee9c6276e7214b4a4e20a96184e73bf126465782cd88c5bf7c41cc529"
+  },
+  "started_utc": "2026-12-31T22:42:33Z",
+  "finished_utc": "2026-12-31T22:43:39Z",
+  "resources": {
+    "network": "none",
+    "cpus": 1,
+    "memory_bytes": 3221225472,
+    "image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+    "mounts": 0
+  },
+  "artifacts": {
+    "exchange.json": "c650a2a512e2cf188e52c11d83fb80aead1850cba4daea21b9e3eb8c13328c1d",
+    "observed.cfg": "c32173199ea423a150ad709017b5e7ed01ba2a941687b077bfaa8faa7dcb9aa2",
+    "openconfig.json": "5f3e63d8252a402b4b0916a2df686f756b413ec09b39153fd3a099f6d6be7fab",
+    "support.cfg": "f84279f9282ae8eeb5da3de84b1006176e3929c6fa9ddd9aca2ef3a436d687b9",
+    "translated.cfg": "44995c01aabd1633c95a6a9e2d0bba9ffe71517274f5ea5ddbc0959a3093ca31"
+  },
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "command": "bash lab/eos/run.sh bgp-openconfig",
+  "source": "examples/iosxe-bgp-peer.cfg",
+  "scope": "One translated peer, filtered running configuration and local IPv4 BGP route exchange. Lab-only Ethernet, discard route and network statement are in support.cfg. No forwarding or restart check."
+}

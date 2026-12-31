@@ -1,0 +1,25 @@
+{
+  "captured_utc": "2026-12-31T22:43:38.794576+00:00",
+  "container_name": "opennv-rosetta-lab",
+  "container_network_mode": "none",
+  "peer_namespace": "rosetta-peer",
+  "bgp_peer": {
+    "eos": "192.0.2.101",
+    "peer": "192.0.2.102",
+    "remote_as": 64512,
+    "local_as": 64513
+  },
+  "vrf": "default",
+  "checks": [
+    "OPEN and KEEPALIVE exchange completed",
+    "EOS best path for 203.0.113.0/24 used next hop 192.0.2.102",
+    "peer received EOS advertisement 198.51.100.0/24",
+    "EOS withdrew its best path for 203.0.113.0/24 after peer withdrawal"
+  ],
+  "sanitized_eos_readback": {
+    "peer_learned_prefix": "* >      203.0.113.0/24         192.0.2.102           0       -          100     0       64513 i",
+    "eos_advertised_prefix": "* >      198.51.100.0/24        -                     -       -          -       0       ?",
+    "peer_prefix_after_withdrawal": "no best BGP route for 203.0.113.0/24"
+  },
+  "raw_cli_output_retained": false
+}
