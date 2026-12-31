@@ -241,7 +241,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Control-plane policing | P | [local-incomplete 851](#source-851) · [local-incomplete 852](#source-852) · [local-incomplete 853](#source-853) · [local-incomplete 854](#source-854) · [local-rejection 855](#source-855) | — | [Vector 1](../../fixtures/typed/eos.json#L4827) · [Strict 6](../../fixtures/research/eos.json#L2131) · [Inspect 1](../../fixtures/research/eos.json#L577) | Class maps, system policies, ACL match, exception rates and punt paths |
 | Firewall | ? | — | — | — | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |
 | Threat and content policy | - | — | — | — | IDS/IPS, URL filtering, app classification, update feeds and inspection |
-| MACsec policy | P | [documented 1458](#source-1458) · [local-readback 1460](#source-1460) · [local-mismatch 1461](#source-1461) · [local-readback 1462](#source-1462) · [local-rejection 1463](#source-1463) | [Path](../schema/search.md#match-eos-macsec-policy) | [Vector 16](../../fixtures/typed/eos.json#L515) · [Inspect 2](../../fixtures/research/eos.json#L87) | MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay |
+| MACsec policy | P | [documented 1458](#source-1458) · [local-readback 1460](#source-1460) · [local-mismatch 1461](#source-1461) · [local-readback 1462](#source-1462) · [local-rejection 1463](#source-1463) · [documented 1558](#source-1558) · [local-readback 1559](#source-1559) | [Path](../schema/search.md#match-eos-macsec-policy) | [Vector 24](../../fixtures/typed/eos.json#L515) · [Strict 4](../../fixtures/research/eos.json#L4014) · [Inspect 2](../../fixtures/research/eos.json#L87) | MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay |
 | MACsec forwarding | H | [documented 1263](#source-1263) | — | [Vector 2](../../fixtures/typed/eos.json#L5279) · [Strict 10](../../fixtures/research/eos.json#L3321) · [Plan 3](../../fixtures/hardware/eos.json#L57) | Endpoint key rollover, peer fallback, encrypted packet counters, replay drops, line rate and separate tagged frame transit |
 | IPsec and IKE | P | — | — | [Strict 2](../../fixtures/research/eos.json#L955) | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD, rekey and OSPFv3 transport protection where applicable |
 | Remote access | - | — | — | — | IKEv2, TLS VPNs, user pools, split routing, accounting and policy |
@@ -2638,3 +2638,15 @@ With routing enabled, all 256 probes with a route reached the intended next hop.
 **local-software-forwarding** · [cEOSarm-lab 4.35.8M overlapping traffic trial 4](../../fixtures/captures/eos/static-traffic/trial-4/observations.json)
 
 With two active default paths, 16 UDP flows per family split 9 and 7 in this guest. With only the second path all 16 used it. This tests equal-cost delivery and withdrawal only. Distribution, hashing options and hardware behavior can vary.
+
+### Source 1558
+
+**documented** · [EOS 4.37.1F MACsec profile](https://www.arista.com/en/um-eos/eos-data-plane-security)
+
+SCI inclusion is directional. Unprotected traffic after MKA failure requires permission at both ends. Arista excludes the 7500E-6CFPX-LC from this fallback feature.
+
+### Source 1559
+
+**local-readback** · [cEOSarm-lab 4.35.8M detached MACsec profile](../../fixtures/captures/eos/macsec-profile/provenance.json)
+
+Repeated running configuration reads confirmed SCI, permission for unprotected traffic, both together, independent removal, reset and profile deletion. No ports, keys, traffic or restart tested.

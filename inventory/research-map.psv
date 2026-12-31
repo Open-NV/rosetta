@@ -4254,3 +4254,7 @@ iosxr-lisp-tenant-xtr|LISP and fabric access
 iosxr-lisp-distribution-add|LISP and fabric access
 iosxr-lisp-distribution-override|LISP and fabric access
 iosxr-lisp-overlapping-tenants|LISP and fabric access
+eos-macsec-fallback-allowed-a|MACsec policy
+eos-macsec-fallback-removal-a|MACsec policy
+eos-macsec-fallback-allowed-b|MACsec policy
+eos-macsec-fallback-removal-b|MACsec policy

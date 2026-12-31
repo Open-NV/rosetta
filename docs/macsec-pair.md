@@ -53,6 +53,23 @@ not accepted or compared. Hardware, license, authentication, key provisioning,
 peer negotiation, and forwarding remain separate deployment checks.
 
 
+## Arista EOS fallback to unprotected traffic
+
+**Matching settings can still permit unencrypted traffic.** On EOS, `traffic unprotected allow` permits unprotected traffic if MACsec key agreement fails. Both peers need that permission for fallback to work. A backup authentication key has a different purpose. It gives the peers a second way to establish a protected session. See [Arista’s MACsec guide](https://www.arista.com/en/um-eos/eos-data-plane-security).
+
+Compare two authorized, sanitized endpoint files offline. Keep keys and license details out of both files.
+
+```sh
+rosetta check-macsec-pair eos left.cfg eos right.cfg
+```
+
+- If either attached profile allows unprotected traffic, the check returns exit code 1 and names the side in the review. Two matching permissions still block a pass.
+- If one EOS side explicitly removes the permission and the other grants it, the report also lists `eos-unprotected-fallback-mismatch`.
+- An omitted command leaves the setting unknown. The explicit `no` form requests removal. [The cEOS trial](../lab/eos/macsec/README.md) showed the permission line disappear after removal.
+- The `sci` setting includes a secure channel identifier in outbound packets. Different explicit values trigger a directional review. A difference alone does not prove a peer failure.
+
+The [saved endpoint examples](../fixtures/research/eos.json) have IDs beginning with `eos-macsec-fallback-`. No physical peer or encrypted traffic was tested. Rosetta keeps these two EOS settings separate from other vendors’ policy commands.
+
 ## Arista EOS on a tagged Ethernet handoff
 
 The [first port](../fixtures/devices/macsec/eos-vlan-a.cfg) uses subinterface 10. The [other port](../fixtures/devices/macsec/eos-vlan-b.cfg) uses subinterface 410. Both carry VLAN 20. The [EOS example](https://www.arista.com/en/um-eos/eos-data-plane-security) also uses different numbers for the local interface and the tag on the wire.

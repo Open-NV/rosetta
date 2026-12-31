@@ -17,7 +17,14 @@ MKA_ID = "eos-macsec-mka-profile"
 STATIC_ID = "eos-macsec-static-sak-xpn"
 _NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,31}", re.ASCII)
 _INTERFACE = re.compile(r"Ethernet[0-9]+(?:/[0-9]+){0,2}", re.ASCII)
-_MKA_OPTION_ORDER = ("fallback", "priority", "rekey", "replay")
+_MKA_OPTION_ORDER = (
+    "fallback",
+    "priority",
+    "rekey",
+    "replay",
+    "sci",
+    "traffic-unprotected-allow",
+)
 _MKA_CKN = "${LAB_CKN_HEX}"
 _MKA_CAK = "${LAB_CAK_128_HEX}"
 _MKA_FALLBACK_CKN = "${LAB_FALLBACK_CKN_HEX}"
@@ -50,6 +57,8 @@ class EosMacsecTemplate:
     fallback_key_markers: tuple[str, str] | None = None
     replay_policy: str | int | None = None
     mka_option_order: tuple[str, ...] = ()
+    sci: bool | None = None
+    traffic_unprotected_allow: bool | None = None
 
     @property
     def deployment_blocked(self) -> Literal[True]:
@@ -75,6 +84,8 @@ class EosMacsecTemplate:
                 extra += ("eos-macsec-replay-disabled-review-required",)
             elif type(self.replay_policy) is int:
                 extra += ("eos-macsec-replay-window-review-required",)
+            if self.traffic_unprotected_allow is True:
+                extra += ("eos-macsec-unprotected-traffic-allowed",)
             return (
                 warnings
                 + extra
@@ -115,6 +126,10 @@ class EosMacsecTemplate:
                 result["mka"]["fallback-key-markers"] = list(self.fallback_key_markers)
             if self.replay_policy is not None:
                 result["mka"]["replay-policy"] = self.replay_policy
+            if self.sci is not None:
+                result["mka"]["sci"] = self.sci
+            if self.traffic_unprotected_allow is not None:
+                result["mka"]["traffic-unprotected-allow"] = self.traffic_unprotected_allow
         else:
             result["static-sak"] = {
                 "key-markers": list(self.key_markers),
@@ -190,6 +205,8 @@ def parse_template(template_id: str, native: str) -> EosMacsecTemplate:
         rekey = None
         fallback = None
         replay = None
+        sci = None
+        traffic_unprotected_allow = None
         order = []
         seen = set()
         for line in body[2:]:
@@ -204,6 +221,10 @@ def parse_template(template_id: str, native: str) -> EosMacsecTemplate:
             )
             replay_match = re.fullmatch(
                 r"      replay protection (disabled|window ([0-9]{1,10}))", line, re.ASCII
+            )
+            sci_match = re.fullmatch(r"      (no )?sci", line, re.ASCII)
+            unprotected_match = re.fullmatch(
+                r"      (no )?traffic unprotected allow", line, re.ASCII
             )
             if fallback_match and "fallback" not in seen:
                 if (
@@ -232,6 +253,14 @@ def parse_template(template_id: str, native: str) -> EosMacsecTemplate:
                     _fail()
                 seen.add("replay")
                 order.append("replay")
+            elif sci_match and "sci" not in seen:
+                sci = sci_match[1] is None
+                seen.add("sci")
+                order.append("sci")
+            elif unprotected_match and "traffic-unprotected-allow" not in seen:
+                traffic_unprotected_allow = unprotected_match[1] is None
+                seen.add("traffic-unprotected-allow")
+                order.append("traffic-unprotected-allow")
             else:
                 _fail()
         return EosMacsecTemplate(
@@ -245,6 +274,8 @@ def parse_template(template_id: str, native: str) -> EosMacsecTemplate:
             rekey,
             fallback_key_markers=fallback,
             replay_policy=replay,
+            sci=sci,
+            traffic_unprotected_allow=traffic_unprotected_allow,
             mka_option_order=()
             if order == [name for name in _MKA_OPTION_ORDER if name in seen]
             else tuple(order),
@@ -335,6 +366,11 @@ def render_template(template: EosMacsecTemplate) -> str:
             v is not None and type(v) is not int
             for v in (template.key_server_priority, template.rekey_period_seconds)
         )
+        or (template.sci is not None and type(template.sci) is not bool)
+        or (
+            template.traffic_unprotected_allow is not None
+            and type(template.traffic_unprotected_allow) is not bool
+        )
     ):
         _fail()
     lines = ["mac security", f"   profile {template.profile}", f"      cipher {template.cipher}"]
@@ -372,6 +408,8 @@ def render_template(template: EosMacsecTemplate) -> str:
             "priority": template.key_server_priority is not None,
             "rekey": template.rekey_period_seconds is not None,
             "replay": template.replay_policy is not None,
+            "sci": template.sci is not None,
+            "traffic-unprotected-allow": template.traffic_unprotected_allow is not None,
         }
         order = list(template.mka_option_order)
         order.extend(item for item in _MKA_OPTION_ORDER if available[item] and item not in order)
@@ -390,15 +428,25 @@ def render_template(template: EosMacsecTemplate) -> str:
                 if not 30 <= template.rekey_period_seconds <= 100000:
                     _fail()
                 lines.append(f"      mka session rekey-period {template.rekey_period_seconds}")
-            else:
+            elif item == "replay":
                 lines.append(
                     "      replay protection disabled"
                     if template.replay_policy == "disabled"
                     else f"      replay protection window {template.replay_policy}"
                 )
+            elif item == "sci":
+                lines.append("      sci" if template.sci else "      no sci")
+            else:
+                lines.append(
+                    "      traffic unprotected allow"
+                    if template.traffic_unprotected_allow
+                    else "      no traffic unprotected allow"
+                )
     elif template.kind == "static-sak" and template.template_id == STATIC_ID:
         if (
-            not isinstance(template.channels, tuple)
+            template.sci is not None
+            or template.traffic_unprotected_allow is not None
+            or not isinstance(template.channels, tuple)
             or not template.channels
             or any(
                 not isinstance(row, tuple)

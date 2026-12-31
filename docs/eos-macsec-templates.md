@@ -15,6 +15,8 @@ The [rekey example](../fixtures/macsec-templates/eos-mka-rekey.cfg) binds Ethern
 
 The original research example deliberately stays unchanged. Its 128-bit marker paired with the AES-256 cipher raises an additional size review. The auditor never infers the length or validity of actual keys.
 
+The MKA template also preserves `sci`, `traffic unprotected allow` and their explicit `no` forms. Permission for unprotected traffic triggers `eos-macsec-unprotected-traffic-allowed` even if a backup key is present. See [how Rosetta checks both ends](macsec-pair.md#arista-eos-fallback-to-unprotected-traffic).
+
 The backup key uses its own CKN and CAK markers. Rosetta checks both marker sizes against the cipher and preserves the order of the optional commands. A replay window can range from zero to 4,294,967,295 packets. Rosetta flags explicit disablement separately. The following [offline example](../fixtures/macsec-variants/variants.json) stays blocked for deployment.
 
 ```text

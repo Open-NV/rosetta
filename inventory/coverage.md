@@ -11,7 +11,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe_sdwan | [303](../fixtures/typed/iosxe_sdwan.json) | [307](../fixtures/research/iosxe_sdwan.json) | 297 | 0 | 102 |
 | nxos | [236](../fixtures/typed/nxos.json) | [441](../fixtures/research/nxos.json) | 414 | 0 | 148 |
 | iosxr | [189](../fixtures/typed/iosxr.json) | [545](../fixtures/research/iosxr.json) | 470 | 52 | 142 |
-| eos | [247](../fixtures/typed/eos.json) | [573](../fixtures/research/eos.json) | 552 | 0 | 164 |
+| eos | [255](../fixtures/typed/eos.json) | [577](../fixtures/research/eos.json) | 556 | 0 | 165 |
 | sonic | [147](../fixtures/typed/sonic.json) | [624](../fixtures/research/sonic.json) | 621 | 0 | 191 |
 | vyos | [258](../fixtures/typed/vyos.json) | [584](../fixtures/research/vyos.json) | 573 | 0 | 174 |
 
@@ -3091,6 +3091,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-ethernet-tracked-minimum | link-detection | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
 | eos-ethernet-tracked-shortfall | link-detection | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
 | eos-ethernet-tracked-independent | link-detection | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-macsec-fallback-allowed-a | macsec-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
+| eos-macsec-fallback-removal-a | macsec-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
+| eos-macsec-fallback-allowed-b | macsec-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
+| eos-macsec-fallback-removal-b | macsec-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
 
 ## sonic
 

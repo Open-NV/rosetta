@@ -913,6 +913,12 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
             issues.add("eos-tagged-macsec-ceos-4-35-8m-rejection-review-required")
         for policy in device.get("macsec", {}).get("policy", []):
             macsec_config = policy["config"]
+            if macsec_config.get("eos-allow-unprotected"):
+                issues.add("eos-macsec-unprotected-traffic-allowed")
+            elif "eos-allow-unprotected" in macsec_config:
+                issues.add("eos-macsec-unprotected-fallback-removal-readback-required")
+            if "eos-include-sci" in macsec_config:
+                issues.add("eos-macsec-sci-platform-and-peer-review-required")
             if macsec_config.get("eos-replay-disabled"):
                 issues.add("eos-macsec-replay-disabled-review-required")
             if "replay-window" in macsec_config:

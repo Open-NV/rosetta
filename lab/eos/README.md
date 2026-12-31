@@ -16,6 +16,8 @@ Containerlab documents launching cEOS with `/sbin/init` and the following enviro
 
 The cEOS guide says releases from 4.32.0F determine cgroup v1 versus v2 automatically, so 4.35.8M is within that documented range. The initial systemd and agent startup hit child-process permission errors. The isolated runner then added `SYS_NICE` and `SYS_RESOURCE`, after which the CLI became available. Docker Desktop or another runtime may still restrict nested systemd and cgroup operations. If init cannot initialize within this boundary, the runner stops and preserves private diagnostics. No host cgroup namespace, host socket or privileged retry is used.
 
+[The detached MACsec profile trial](macsec/README.md) checked how EOS reports permission for unprotected traffic and the secure channel identifier after each change and removal.
+
 ## IPv4 address roles
 
 [Six changes on tagged and untagged Ethernet](secondary/README.md) tested secondary additions, removal, primary replacement and restoration. The switch reordered secondary addresses while keeping the expected connected networks.

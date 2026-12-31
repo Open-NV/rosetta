@@ -1,0 +1,153 @@
+{
+  "plan_sha256": "b3fa2ae7e6ea195c11931b269c4712d385265d74c36f24f5f03836ff910e6520",
+  "phases": {
+    "base": {
+      "commands": [
+        "mac security",
+        "profile LAB",
+        "mka key-server priority 32"
+      ],
+      "outcomes": [
+        "prompt",
+        "prompt",
+        "prompt"
+      ],
+      "first": {
+        "config": "mac security\n profile LAB\n  mka key-server priority 32\n",
+        "profile": {
+          "Profile": "lab",
+          "MKA key server priority": "32"
+        }
+      },
+      "repeat": {
+        "config": "mac security\n profile LAB\n  mka key-server priority 32\n",
+        "profile": {
+          "Profile": "lab",
+          "MKA key server priority": "32"
+        }
+      }
+    },
+    "sci": {
+      "commands": [
+        "mac security",
+        "profile LAB",
+        "sci"
+      ],
+      "outcomes": [
+        "prompt",
+        "prompt",
+        "prompt"
+      ],
+      "first": {
+        "config": "mac security\n profile LAB\n  mka key-server priority 32\n  sci\n",
+        "profile": {
+          "Profile": "lab",
+          "MKA key server priority": "32"
+        }
+      },
+      "repeat": {
+        "config": "mac security\n profile LAB\n  mka key-server priority 32\n  sci\n",
+        "profile": {
+          "Profile": "lab",
+          "MKA key server priority": "32"
+        }
+      }
+    },
+    "both": {
+      "commands": [
+        "mac security",
+        "profile LAB",
+        "traffic unprotected allow"
+      ],
+      "outcomes": [
+        "prompt",
+        "prompt",
+        "prompt"
+      ],
+      "first": {
+        "config": "mac security\n profile LAB\n  mka key-server priority 32\n  traffic unprotected allow\n  sci\n",
+        "profile": {
+          "Profile": "lab",
+          "MKA key server priority": "32"
+        }
+      },
+      "repeat": {
+        "config": "mac security\n profile LAB\n  mka key-server priority 32\n  traffic unprotected allow\n  sci\n",
+        "profile": {
+          "Profile": "lab",
+          "MKA key server priority": "32"
+        }
+      }
+    },
+    "fallback-only": {
+      "commands": [
+        "mac security",
+        "profile LAB",
+        "no sci"
+      ],
+      "outcomes": [
+        "prompt",
+        "prompt",
+        "prompt"
+      ],
+      "first": {
+        "config": "mac security\n profile LAB\n  mka key-server priority 32\n  traffic unprotected allow\n",
+        "profile": {
+          "Profile": "lab",
+          "MKA key server priority": "32"
+        }
+      },
+      "repeat": {
+        "config": "mac security\n profile LAB\n  mka key-server priority 32\n  traffic unprotected allow\n",
+        "profile": {
+          "Profile": "lab",
+          "MKA key server priority": "32"
+        }
+      }
+    },
+    "reset": {
+      "commands": [
+        "mac security",
+        "profile LAB",
+        "no traffic unprotected allow"
+      ],
+      "outcomes": [
+        "prompt",
+        "prompt",
+        "prompt"
+      ],
+      "first": {
+        "config": "mac security\n profile LAB\n  mka key-server priority 32\n",
+        "profile": {
+          "Profile": "lab",
+          "MKA key server priority": "32"
+        }
+      },
+      "repeat": {
+        "config": "mac security\n profile LAB\n  mka key-server priority 32\n",
+        "profile": {
+          "Profile": "lab",
+          "MKA key server priority": "32"
+        }
+      }
+    },
+    "remove": {
+      "commands": [
+        "mac security",
+        "no profile LAB"
+      ],
+      "outcomes": [
+        "prompt",
+        "prompt"
+      ],
+      "first": {
+        "config": ""
+      },
+      "repeat": {
+        "config": ""
+      }
+    }
+  },
+  "complete": true,
+  "before": ""
+}

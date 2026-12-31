@@ -5729,6 +5729,29 @@ def vectors(platform):
                 **{"iosxe-sdwan-lan-ip": {"profile": platform, "ipv6-routing": enabled}},
             )
 
+    if platform == "eos":
+        # Independently exercise both explicit states and omission for each switch.
+        for allow in (None, True, False):
+            for sci in (None, True, False):
+                if allow is None and sci is None:
+                    continue
+                fields = {"name": "LAB", "key-server-priority": 32}
+                commands = ["mac security", " profile LAB", "  mka key-server priority 32"]
+                if allow is not None:
+                    fields["eos-allow-unprotected"] = allow
+                    commands.append(
+                        "  traffic unprotected allow" if allow else "  no traffic unprotected allow"
+                    )
+                if sci is not None:
+                    fields["eos-include-sci"] = sci
+                    commands.append("  sci" if sci else "  no sci")
+                state = {None: "omitted", True: "on", False: "off"}
+                yield case(
+                    f"macsec-unprotected-{state[allow]}-sci-{state[sci]}",
+                    "\n".join(commands),
+                    macsec={"policy": [{"name": "LAB", "config": fields}]},
+                )
+
 
 def write():
     folder = ROOT / "fixtures" / "typed"

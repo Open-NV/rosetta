@@ -246,6 +246,8 @@ def check_macsec_pair(
                 reviews.add(f"{side}-replay-protection-not-explicitly-enabled")
         elif profile == "eos":
             reviews.add(f"{side}-profile-key-source-review-required")
+            if policy.get("eos-allow-unprotected"):
+                reviews.add(f"{side}-eos-macsec-unprotected-traffic-allowed")
             if policy.get("eos-replay-disabled"):
                 reviews.add(f"{side}-eos-replay-protection-disabled")
         elif profile == "vyos":
@@ -270,6 +272,16 @@ def check_macsec_pair(
     if left_profile == right_profile == "iosxe_sdwan":
         _compare_managed_policy(left[3], right[3], issues, reviews)
     if left_profile == right_profile == "eos":
+        permissions = [item[3].get("eos-allow-unprotected") for item in endpoints]
+        if None in permissions:
+            reviews.add("failure-policy-not-explicit-on-both")
+        elif permissions[0] != permissions[1]:
+            issues.add("eos-unprotected-fallback-mismatch")
+        sci = [item[3].get("eos-include-sci") for item in endpoints]
+        if sci[0] != sci[1]:
+            reviews.add(
+                "eos-sci-not-explicit-on-both" if None in sci else "eos-sci-differs-by-direction"
+            )
         periods = [item[3].get("eos-mka-rekey-period") for item in endpoints]
         if periods[0] != periods[1]:
             reviews.add(
@@ -296,12 +308,13 @@ def check_macsec_pair(
     elif left_priority == right_priority:
         issues.add("key-server-priority-not-distinct")
 
-    left_failure = _failure_policy(left[1], left[3])
-    right_failure = _failure_policy(right[1], right[3])
-    if left_failure is None or right_failure is None:
-        reviews.add("failure-policy-not-explicit-on-both")
-    elif left_failure != right_failure:
-        issues.add("failure-policy-mismatch")
+    if (left_profile, right_profile) != ("eos", "eos"):
+        left_failure = _failure_policy(left[1], left[3])
+        right_failure = _failure_policy(right[1], right[3])
+        if left_failure is None or right_failure is None:
+            reviews.add("failure-policy-not-explicit-on-both")
+        elif left_failure != right_failure:
+            issues.add("failure-policy-mismatch")
 
     left_window = _replay_window(left[1], left[3], left[2])
     right_window = _replay_window(right[1], right[3], right[2])
@@ -358,6 +371,9 @@ def check_macsec_pair(
         reviews.add("cipher-intersection-has-multiple-options")
 
     blocking_reviews = {
+        # Matching fallback permissions do not guarantee a protected link.
+        "left-eos-macsec-unprotected-traffic-allowed",
+        "right-eos-macsec-unprotected-traffic-allowed",
         "cipher-suite-not-explicit",
         "key-server-priority-not-explicit-on-both",
         "macsec-offset-bytes-not-explicit-on-both",

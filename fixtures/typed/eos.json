@@ -6240,5 +6240,169 @@
         }
       }
     }
+  },
+  {
+    "id": "macsec-unprotected-omitted-sci-on",
+    "native": "mac security\n profile LAB\n  mka key-server priority 32\n  sci\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "policy": [
+            {
+              "name": "LAB",
+              "config": {
+                "name": "LAB",
+                "key-server-priority": 32,
+                "eos-include-sci": true
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macsec-unprotected-omitted-sci-off",
+    "native": "mac security\n profile LAB\n  mka key-server priority 32\n  no sci\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "policy": [
+            {
+              "name": "LAB",
+              "config": {
+                "name": "LAB",
+                "key-server-priority": 32,
+                "eos-include-sci": false
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macsec-unprotected-on-sci-omitted",
+    "native": "mac security\n profile LAB\n  mka key-server priority 32\n  traffic unprotected allow\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "policy": [
+            {
+              "name": "LAB",
+              "config": {
+                "name": "LAB",
+                "key-server-priority": 32,
+                "eos-allow-unprotected": true
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macsec-unprotected-on-sci-on",
+    "native": "mac security\n profile LAB\n  mka key-server priority 32\n  traffic unprotected allow\n  sci\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "policy": [
+            {
+              "name": "LAB",
+              "config": {
+                "name": "LAB",
+                "key-server-priority": 32,
+                "eos-allow-unprotected": true,
+                "eos-include-sci": true
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macsec-unprotected-on-sci-off",
+    "native": "mac security\n profile LAB\n  mka key-server priority 32\n  traffic unprotected allow\n  no sci\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "policy": [
+            {
+              "name": "LAB",
+              "config": {
+                "name": "LAB",
+                "key-server-priority": 32,
+                "eos-allow-unprotected": true,
+                "eos-include-sci": false
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macsec-unprotected-off-sci-omitted",
+    "native": "mac security\n profile LAB\n  mka key-server priority 32\n  no traffic unprotected allow\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "policy": [
+            {
+              "name": "LAB",
+              "config": {
+                "name": "LAB",
+                "key-server-priority": 32,
+                "eos-allow-unprotected": false
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macsec-unprotected-off-sci-on",
+    "native": "mac security\n profile LAB\n  mka key-server priority 32\n  no traffic unprotected allow\n  sci\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "policy": [
+            {
+              "name": "LAB",
+              "config": {
+                "name": "LAB",
+                "key-server-priority": 32,
+                "eos-allow-unprotected": false,
+                "eos-include-sci": true
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macsec-unprotected-off-sci-off",
+    "native": "mac security\n profile LAB\n  mka key-server priority 32\n  no traffic unprotected allow\n  no sci\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "policy": [
+            {
+              "name": "LAB",
+              "config": {
+                "name": "LAB",
+                "key-server-priority": 32,
+                "eos-allow-unprotected": false,
+                "eos-include-sci": false
+              }
+            }
+          ]
+        }
+      }
+    }
   }
 ]

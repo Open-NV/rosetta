@@ -12279,6 +12279,162 @@
       }
     }
   },
+  "eos-macsec-fallback-allowed-a": {
+    "native_sha256": "484992b51e3c3f8eb44ff8bf1c71c2c2a984c1c6805ef0675bf45cc8d699c3a9",
+    "statements": 11,
+    "syntax_sha256": "6788d0197ac6364584b397070faaa02ef31a397e20c6d366d8acae14d62e4464",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "macsec": {
+                  "policy": "SITE-A"
+                },
+                "name": "Ethernet1/1"
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        },
+        "macsec": {
+          "policy": [
+            {
+              "config": {
+                "cipher-suite": "GCM-AES-XPN-256",
+                "eos-allow-unprotected": true,
+                "eos-include-sci": true,
+                "eos-mka-rekey-period": 600,
+                "key-server-priority": 7,
+                "name": "SITE-A",
+                "replay-window": 100
+              },
+              "name": "SITE-A"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-macsec-fallback-allowed-b": {
+    "native_sha256": "3c973d34fce1bf1469dd5f9d5eac34b8adea4edf1d7715b95164f8743ae18284",
+    "statements": 11,
+    "syntax_sha256": "32cd4ed539d777666768f964cc224e1eac510e40e979bd60a63aa50307db5ba1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "macsec": {
+                  "policy": "SITE-B"
+                },
+                "name": "Ethernet2/1"
+              },
+              "name": "Ethernet2/1"
+            }
+          ]
+        },
+        "macsec": {
+          "policy": [
+            {
+              "config": {
+                "cipher-suite": "GCM-AES-XPN-256",
+                "eos-allow-unprotected": true,
+                "eos-include-sci": true,
+                "eos-mka-rekey-period": 600,
+                "key-server-priority": 32,
+                "name": "SITE-B",
+                "replay-window": 100
+              },
+              "name": "SITE-B"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-macsec-fallback-removal-a": {
+    "native_sha256": "1472dbdd2a5a54a94173ea028984c5cecf823b2ea6c80c986ce95e3ca750130a",
+    "statements": 11,
+    "syntax_sha256": "fbe0ed680006df0954995e20f0ea80b660a18203ce63fd19bb712418f211f78c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "macsec": {
+                  "policy": "SITE-A"
+                },
+                "name": "Ethernet1/1"
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        },
+        "macsec": {
+          "policy": [
+            {
+              "config": {
+                "cipher-suite": "GCM-AES-XPN-256",
+                "eos-allow-unprotected": false,
+                "eos-include-sci": true,
+                "eos-mka-rekey-period": 600,
+                "key-server-priority": 7,
+                "name": "SITE-A",
+                "replay-window": 100
+              },
+              "name": "SITE-A"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-macsec-fallback-removal-b": {
+    "native_sha256": "81bc7abd6caf4b0b11619f48bf8f6c93009d71f9d26194e6876616ec9be7a0ed",
+    "statements": 11,
+    "syntax_sha256": "1a73d4edcde946ce78a2a9466d0db8d4282783f8bff601fd5d3faa2ad0ed1cff",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "macsec": {
+                  "policy": "SITE-B"
+                },
+                "name": "Ethernet2/1"
+              },
+              "name": "Ethernet2/1"
+            }
+          ]
+        },
+        "macsec": {
+          "policy": [
+            {
+              "config": {
+                "cipher-suite": "GCM-AES-XPN-256",
+                "eos-allow-unprotected": false,
+                "eos-include-sci": true,
+                "eos-mka-rekey-period": 600,
+                "key-server-priority": 32,
+                "name": "SITE-B",
+                "replay-window": 100
+              },
+              "name": "SITE-B"
+            }
+          ]
+        }
+      }
+    }
+  },
   "eos-macsec-frame-transit-both-port": {
     "native_sha256": "3f7e14fa41d6f1b4bb51c51f09d8df9209a5aa22e7e3d04375fe18ef0626d99f",
     "statements": 5,

@@ -338,6 +338,10 @@ def policy_setting(platform, line):
             return "replay-window", int(m[1])
         if line == "replay protection disabled":
             return "eos-replay-disabled", True
+        if line in ("sci", "no sci"):
+            return "eos-include-sci", line == "sci"
+        if line in ("traffic unprotected allow", "no traffic unprotected allow"):
+            return "eos-allow-unprotected", line == "traffic unprotected allow"
     raise ConfigError("Unknown MACsec policy setting")
 
 
@@ -407,6 +411,14 @@ def policy_lines(platform, policies):
                 commands.append(f"window-size {cfg['replay-window']}")
             else:
                 raise ConfigError("MACsec policy replay window unavailable on target")
+        for field, command in (
+            ("eos-allow-unprotected", "traffic unprotected allow"),
+            ("eos-include-sci", "sci"),
+        ):
+            if field in cfg:
+                if platform != "eos":
+                    raise ConfigError("EOS MACsec profile setting unavailable on target")
+                commands.append(command if cfg[field] else "no " + command)
         if "include-sci" in cfg:
             if platform != "nxos" or not cfg["include-sci"]:
                 raise ConfigError("Unsupported explicit SCI setting")

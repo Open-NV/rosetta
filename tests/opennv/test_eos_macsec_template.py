@@ -262,3 +262,68 @@ def test_mka_canonical_order_preserves_existing_constructor_and_adds_no_defaults
         render_template(replace(parsed, mka_option_order=("fallback",)))
     with pytest.raises(ConfigError):
         render_template(replace(parsed, replay_policy=True))
+
+
+@pytest.mark.parametrize(
+    "commands,expected",
+    [
+        ("", (None, None)),
+        ("      sci\n", (True, None)),
+        ("      no sci\n", (False, None)),
+        ("      traffic unprotected allow\n", (None, True)),
+        ("      no traffic unprotected allow\n", (None, False)),
+        (
+            "      no traffic unprotected allow\n      sci\n",
+            (True, False),
+        ),
+        (
+            "      no sci\n      traffic unprotected allow\n",
+            (False, True),
+        ),
+    ],
+)
+def test_mka_sci_and_unprotected_traffic_flags_round_trip_in_optional_order(commands, expected):
+    source = MKA.replace("interface Ethernet10", commands + "interface Ethernet10")
+    template = parse_template(MKA_ID, source)
+    assert (template.sci, template.traffic_unprotected_allow) == expected
+    assert render_template(template) == source
+    assert parse_template(MKA_ID, render_template(template)) == template
+    if expected[1] is True:
+        assert "eos-macsec-unprotected-traffic-allowed" in template.review_reasons
+    else:
+        assert "eos-macsec-unprotected-traffic-allowed" not in template.review_reasons
+
+
+@pytest.mark.parametrize(
+    "commands",
+    [
+        "      sci\n      no sci\n",
+        "      no sci\n      sci\n",
+        "      traffic unprotected allow\n      no traffic unprotected allow\n",
+        "      no traffic unprotected allow\n      traffic unprotected allow\n",
+    ],
+)
+def test_mka_rejects_duplicate_or_contradictory_sci_and_unprotected_flags(commands):
+    with pytest.raises(ConfigError):
+        parse_template(
+            MKA_ID, MKA.replace("interface Ethernet10", commands + "interface Ethernet10")
+        )
+
+
+@pytest.mark.parametrize("field", ["sci", "traffic_unprotected_allow"])
+@pytest.mark.parametrize("value", [0, 1, "yes", "secret-value"])
+def test_mka_rejects_invalid_typed_sci_and_traffic_flags_without_echo(field, value):
+    template = parse_template(MKA_ID, MKA)
+    with pytest.raises(ConfigError) as error:
+        render_template(replace(template, **{field: value}))
+    assert "secret-value" not in str(error.value)
+
+
+def test_static_sak_rejects_mka_sci_and_unprotected_traffic_commands():
+    for command in ("sci", "no sci", "traffic unprotected allow", "no traffic unprotected allow"):
+        native = STATIC.replace("interface Ethernet10", f"      {command}\ninterface Ethernet10")
+        with pytest.raises(ConfigError):
+            parse_template(STATIC_ID, native)
+    template = parse_template(STATIC_ID, STATIC)
+    with pytest.raises(ConfigError):
+        render_template(replace(template, sci=True))

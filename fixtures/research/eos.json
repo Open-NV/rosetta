@@ -4009,5 +4009,33 @@
     "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
     "assumption": "Two groups with separate minimums. Compare membership and each independent failure domain before using in production.",
     "native": "link tracking group EAST\n links minimum 1\n!\nlink tracking group WEST\n links minimum 2\n!\ninterface Ethernet1\n link tracking group EAST upstream\ninterface Ethernet2\n link tracking group EAST downstream\ninterface Ethernet3\n link tracking group WEST upstream\ninterface Ethernet4\n link tracking group WEST upstream\ninterface Ethernet5\n link tracking group WEST downstream\n"
+  },
+  {
+    "id": "eos-macsec-fallback-allowed-a",
+    "feature": "macsec-policy",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "assumption": "Review example only. An MKA failure could allow unprotected traffic when both peers permit it. Synthetic Ethernet peer with keys omitted. Only detached profile changes were checked on cEOS. Confirm card support and behavior on hardware.",
+    "native": "mac security\n profile SITE-A\n  cipher aes256-gcm-xpn\n  mka key-server priority 7\n  mka session rekey-period 600\n  replay protection window 100\n  traffic unprotected allow\n  sci\n !\n!\ninterface Ethernet1/1\n mac security profile SITE-A\n no shutdown\n!\n"
+  },
+  {
+    "id": "eos-macsec-fallback-removal-a",
+    "feature": "macsec-policy",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "assumption": "The explicit no form requests removal. Confirm the resulting switch configuration and peer behavior after removing the permission. Synthetic Ethernet peer with keys omitted. Only detached profile changes were checked on cEOS. Confirm card support and behavior on hardware.",
+    "native": "mac security\n profile SITE-A\n  cipher aes256-gcm-xpn\n  mka key-server priority 7\n  mka session rekey-period 600\n  replay protection window 100\n  no traffic unprotected allow\n  sci\n !\n!\ninterface Ethernet1/1\n mac security profile SITE-A\n no shutdown\n!\n"
+  },
+  {
+    "id": "eos-macsec-fallback-allowed-b",
+    "feature": "macsec-policy",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "assumption": "Review example only. An MKA failure could allow unprotected traffic when both peers permit it. Synthetic Ethernet peer with keys omitted. Only detached profile changes were checked on cEOS. Confirm card support and behavior on hardware.",
+    "native": "mac security\n profile SITE-B\n  cipher aes256-gcm-xpn\n  mka key-server priority 32\n  mka session rekey-period 600\n  replay protection window 100\n  traffic unprotected allow\n  sci\n !\n!\ninterface Ethernet2/1\n mac security profile SITE-B\n no shutdown\n!\n"
+  },
+  {
+    "id": "eos-macsec-fallback-removal-b",
+    "feature": "macsec-policy",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "assumption": "The explicit no form requests removal. Confirm the resulting switch configuration and peer behavior after removing the permission. Synthetic Ethernet peer with keys omitted. Only detached profile changes were checked on cEOS. Confirm card support and behavior on hardware.",
+    "native": "mac security\n profile SITE-B\n  cipher aes256-gcm-xpn\n  mka key-server priority 32\n  mka session rekey-period 600\n  replay protection window 100\n  no traffic unprotected allow\n  sci\n !\n!\ninterface Ethernet2/1\n mac security profile SITE-B\n no shutdown\n!\n"
   }
 ]

@@ -21,7 +21,8 @@ module opennv-rosetta {
        Add classic IOS IR800 guest controls and Ethernet IPv6 autoconfiguration.
        Preserve MACsec confidentiality offsets in bytes, IOS XR exceptions
        and explicit IOS XE and NX-OS Ethernet transport settings.
-       Add IOS XR LISP proxies, EID tables, locators and RLOC filters.";
+       Add IOS XR LISP proxies, EID tables, locators and RLOC filters.
+       Preserve EOS MACsec SCI and unprotected traffic fallback commands.";
   }
   revision 2026-12-30 {
     description
@@ -7039,6 +7040,19 @@ module opennv-rosetta {
             description
               "Explicit policy window in packets. Target renderers enforce
                IOS XR and NX-OS limits. Zero is distinct from disabling replay checks.";
+          }
+          leaf eos-include-sci {
+            type boolean;
+            must "not(../include-sci)";
+            description
+              "EOS profile sci. False requests removal. Omission leaves the field unspecified.";
+          }
+          leaf eos-allow-unprotected {
+            type boolean;
+            must "not(../security-policy)";
+            description
+              "EOS permission for unprotected traffic if MKA fails. False requests removal.
+               Independent of fallback key selection and receive replay protection.";
           }
           leaf eos-replay-disabled {
             type boolean;
