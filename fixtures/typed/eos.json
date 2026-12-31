@@ -394,6 +394,124 @@
     }
   },
   {
+    "id": "portsecurity-protect-2",
+    "native": "interface Ethernet1\n switchport port-security violation protect\n switchport port-security mac-address maximum 2\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1",
+              "config": {
+                "name": "Ethernet1",
+                "port-security": {
+                  "profile": "eos",
+                  "enabled": true,
+                  "violation": "protect",
+                  "maximum": 2,
+                  "maximum-form": "mac-address",
+                  "command-order": [
+                    "violation",
+                    "maximum"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "portsecurity-protect-3",
+    "native": "interface Ethernet1\n switchport port-security violation protect\n switchport port-security mac-address maximum 3\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1",
+              "config": {
+                "name": "Ethernet1",
+                "port-security": {
+                  "profile": "eos",
+                  "enabled": true,
+                  "violation": "protect",
+                  "maximum": 3,
+                  "maximum-form": "mac-address",
+                  "command-order": [
+                    "violation",
+                    "maximum"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "portsecurity-protect-log-2",
+    "native": "interface Ethernet1\n switchport port-security violation protect log\n switchport port-security mac-address maximum 2\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1",
+              "config": {
+                "name": "Ethernet1",
+                "port-security": {
+                  "profile": "eos",
+                  "enabled": true,
+                  "violation": "protect",
+                  "maximum": 2,
+                  "maximum-form": "mac-address",
+                  "command-order": [
+                    "violation",
+                    "maximum"
+                  ],
+                  "violation-log": true
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "portsecurity-protect-log-3",
+    "native": "interface Ethernet1\n switchport port-security violation protect log\n switchport port-security mac-address maximum 3\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1",
+              "config": {
+                "name": "Ethernet1",
+                "port-security": {
+                  "profile": "eos",
+                  "enabled": true,
+                  "violation": "protect",
+                  "maximum": 3,
+                  "maximum-form": "mac-address",
+                  "command-order": [
+                    "violation",
+                    "maximum"
+                  ],
+                  "violation-log": true
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "macsec-binding",
     "native": "interface Ethernet1\n mac security profile LAB-MACSEC\n!\n",
     "expected": {
@@ -502,6 +620,202 @@
               "config": {
                 "name": "LAB-ONE",
                 "cipher-suite": "GCM-AES-XPN-256"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macsec-policy-window-0",
+    "native": "mac security\n profile LAB-ONE\n  replay protection window 0\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "policy": [
+            {
+              "name": "LAB-ONE",
+              "config": {
+                "name": "LAB-ONE",
+                "replay-window": 0
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macsec-policy-window-1",
+    "native": "mac security\n profile LAB-ONE\n  replay protection window 1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "policy": [
+            {
+              "name": "LAB-ONE",
+              "config": {
+                "name": "LAB-ONE",
+                "replay-window": 1
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macsec-policy-window-100",
+    "native": "mac security\n profile LAB-ONE\n  replay protection window 100\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "policy": [
+            {
+              "name": "LAB-ONE",
+              "config": {
+                "name": "LAB-ONE",
+                "replay-window": 100
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macsec-policy-window-4294967295",
+    "native": "mac security\n profile LAB-ONE\n  replay protection window 4294967295\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "policy": [
+            {
+              "name": "LAB-ONE",
+              "config": {
+                "name": "LAB-ONE",
+                "replay-window": 4294967295
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macsec-policy-disabled-replay",
+    "native": "mac security\n profile LAB-ONE\n  replay protection disabled\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "policy": [
+            {
+              "name": "LAB-ONE",
+              "config": {
+                "name": "LAB-ONE",
+                "eos-replay-disabled": true
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macsec-policy-rekey-30",
+    "native": "mac security\n profile LAB-ONE\n  mka session rekey-period 30\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "policy": [
+            {
+              "name": "LAB-ONE",
+              "config": {
+                "name": "LAB-ONE",
+                "eos-mka-rekey-period": 30
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macsec-policy-rekey-600",
+    "native": "mac security\n profile LAB-ONE\n  mka session rekey-period 600\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "policy": [
+            {
+              "name": "LAB-ONE",
+              "config": {
+                "name": "LAB-ONE",
+                "eos-mka-rekey-period": 600
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macsec-policy-rekey-100000",
+    "native": "mac security\n profile LAB-ONE\n  mka session rekey-period 100000\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "policy": [
+            {
+              "name": "LAB-ONE",
+              "config": {
+                "name": "LAB-ONE",
+                "eos-mka-rekey-period": 100000
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macsec-policy-mka-xpn-128",
+    "native": "mac security\n profile LAB-ONE\n  cipher aes128-gcm-xpn\n  mka key-server priority 32\n  mka session rekey-period 600\n  replay protection window 100\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "policy": [
+            {
+              "name": "LAB-ONE",
+              "config": {
+                "name": "LAB-ONE",
+                "cipher-suite": "GCM-AES-XPN-128",
+                "key-server-priority": 32,
+                "eos-mka-rekey-period": 600,
+                "replay-window": 100
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macsec-policy-mka-xpn-256",
+    "native": "mac security\n profile LAB-ONE\n  cipher aes256-gcm-xpn\n  mka key-server priority 7\n  mka session rekey-period 60\n  replay protection window 200\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "policy": [
+            {
+              "name": "LAB-ONE",
+              "config": {
+                "name": "LAB-ONE",
+                "cipher-suite": "GCM-AES-XPN-256",
+                "key-server-priority": 7,
+                "eos-mka-rekey-period": 60,
+                "replay-window": 200
               }
             }
           ]

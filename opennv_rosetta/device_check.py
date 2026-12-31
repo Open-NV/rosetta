@@ -161,6 +161,13 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
                 intent[ROOT].get("access-lists", {}).get("cli-acl", {}).values()
             )
         if profile == "eos":
+            # cEOS saves "protect log" before the limit and omits the standalone
+            # enable. Keep native order for translation and compare only this
+            # observed combination after the lossless per-file check above.
+            for port in intent[ROOT].get("interfaces", {}).get("interface", {}).values():
+                security = port["config"].get("port-security", {})
+                if security.get("violation-log") and security.get("maximum-form") == "mac-address":
+                    security["command-order"] = ["violation", "maximum"]
             if direct := intent[ROOT].get("eos-directflow"):
                 if direct.get("flow") or direct.get("enabled"):
                     issues.add("eos-directflow-hardware-and-policy-review-required")
@@ -809,6 +816,17 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
             for row in device["sonic-fg-ecmp"].get("group", [])
         ):
             issues.add("sonic-fg-ecmp-pinned-yang-max-next-hops-required")
+    if profile == "eos":
+        if any("macsec" in cfg and "." in cfg["name"] for cfg in port_configs):
+            issues.add("eos-tagged-macsec-ceos-4-35-8m-rejection-review-required")
+        for policy in device.get("macsec", {}).get("policy", []):
+            macsec_config = policy["config"]
+            if macsec_config.get("eos-replay-disabled"):
+                issues.add("eos-macsec-replay-disabled-review-required")
+            if "replay-window" in macsec_config:
+                issues.add("eos-macsec-replay-window-review-required")
+            if "eos-mka-rekey-period" in macsec_config:
+                issues.add("eos-macsec-rekey-period-and-peer-review-required")
     if profile == "iosxe" and any(
         "fallback-key-chain" in cfg.get("macsec", {}) for cfg in port_configs
     ):

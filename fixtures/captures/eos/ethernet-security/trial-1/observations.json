@@ -1,0 +1,276 @@
+{
+  "plan_sha256": "41d8bac440dca73890801afe1719c5c32795f8f71780319435a5d4441655d1a9",
+  "worker_sha256": "7ef69d0e55745541b55db9893eb69e38e88ac3b58eb7328997cd42a9dd343b7b",
+  "phases": {
+    "access": {
+      "commands": [
+        [
+          "prompt"
+        ],
+        [
+          "prompt",
+          "prompt",
+          "prompt",
+          "prompt"
+        ],
+        [
+          "prompt",
+          "prompt",
+          "prompt",
+          "prompt"
+        ]
+      ],
+      "immediate": {
+        "config": "vlan 314\ninterface Ethernet2\n switchport access vlan 314\ninterface Ethernet3\n switchport access vlan 314\n",
+        "unknown": false
+      },
+      "repeat": {
+        "config": "vlan 314\ninterface Ethernet2\n switchport access vlan 314\ninterface Ethernet3\n switchport access vlan 314\n",
+        "unknown": false
+      }
+    },
+    "profile": {
+      "commands": [
+        [
+          "prompt",
+          "prompt",
+          "prompt",
+          "prompt",
+          "prompt",
+          "prompt"
+        ],
+        [
+          "prompt",
+          "prompt"
+        ]
+      ],
+      "immediate": {
+        "config": "vlan 314\nmac security\n profile LAB\n  mka key-server priority 32\n  mka session rekey-period 600\n  replay protection window 100\ninterface Ethernet2\n switchport access vlan 314\ninterface Ethernet3\n switchport access vlan 314\ninterface Ethernet4\n mac security profile LAB\n",
+        "unknown": false
+      },
+      "repeat": {
+        "config": "vlan 314\nmac security\n profile LAB\n  mka key-server priority 32\n  mka session rekey-period 600\n  replay protection window 100\ninterface Ethernet2\n switchport access vlan 314\ninterface Ethernet3\n switchport access vlan 314\ninterface Ethernet4\n mac security profile LAB\n",
+        "unknown": false
+      }
+    },
+    "profile-change": {
+      "commands": [
+        [
+          "prompt",
+          "prompt",
+          "prompt",
+          "prompt",
+          "prompt",
+          "prompt"
+        ]
+      ],
+      "immediate": {
+        "config": "vlan 314\nmac security\n profile LAB\n  cipher aes256-gcm-xpn\n  mka key-server priority 7\n  mka session rekey-period 60\n  replay protection window 200\ninterface Ethernet2\n switchport access vlan 314\ninterface Ethernet3\n switchport access vlan 314\ninterface Ethernet4\n mac security profile LAB\n",
+        "unknown": false
+      },
+      "repeat": {
+        "config": "vlan 314\nmac security\n profile LAB\n  cipher aes256-gcm-xpn\n  mka key-server priority 7\n  mka session rekey-period 60\n  replay protection window 200\ninterface Ethernet2\n switchport access vlan 314\ninterface Ethernet3\n switchport access vlan 314\ninterface Ethernet4\n mac security profile LAB\n",
+        "unknown": false
+      }
+    },
+    "profile-remove": {
+      "commands": [
+        [
+          "prompt",
+          "prompt"
+        ],
+        [
+          "prompt",
+          "prompt"
+        ]
+      ],
+      "immediate": {
+        "config": "vlan 314\ninterface Ethernet2\n switchport access vlan 314\ninterface Ethernet3\n switchport access vlan 314\n",
+        "unknown": false
+      },
+      "repeat": {
+        "config": "vlan 314\ninterface Ethernet2\n switchport access vlan 314\ninterface Ethernet3\n switchport access vlan 314\n",
+        "unknown": false
+      }
+    },
+    "two": {
+      "commands": [
+        [
+          "prompt",
+          "prompt",
+          "prompt",
+          "prompt"
+        ]
+      ],
+      "immediate": {
+        "config": "vlan 314\ninterface Ethernet2\n switchport access vlan 314\n switchport port-security violation protect log\n switchport port-security mac-address maximum 2\ninterface Ethernet3\n switchport access vlan 314\n",
+        "unknown": false
+      },
+      "pre": {
+        "show interfaces Ethernet2 switchport": {
+          "Administrative Mode": "static access",
+          "Operational Mode": "static access"
+        },
+        "show port-security interface Ethernet2": {
+          "Port Security": "enabled",
+          "Port Status": "secure-up",
+          "Violation Mode": "protect",
+          "Maximum MAC Addresses": "2",
+          "Total MAC Addresses": "1",
+          "Security Violation Count": "0"
+        }
+      },
+      "received": {
+        "first": 4,
+        "second": 0,
+        "third": 0,
+        "repeat_first": 4,
+        "unexpected": 0
+      },
+      "post": {
+        "show interfaces Ethernet2 switchport": {
+          "Administrative Mode": "static access",
+          "Operational Mode": "static access"
+        },
+        "show port-security interface Ethernet2": {
+          "Port Security": "enabled",
+          "Violation Mode": "protect",
+          "Maximum MAC Addresses": "2",
+          "Total MAC Addresses": "2",
+          "Security Violation Count": "0"
+        }
+      },
+      "repeat": {
+        "config": "vlan 314\ninterface Ethernet2\n switchport access vlan 314\n switchport port-security violation protect log\n switchport port-security mac-address maximum 2\ninterface Ethernet3\n switchport access vlan 314\n",
+        "unknown": false
+      }
+    },
+    "three": {
+      "commands": [
+        [
+          "prompt",
+          "prompt"
+        ]
+      ],
+      "immediate": {
+        "config": "vlan 314\ninterface Ethernet2\n switchport access vlan 314\n switchport port-security violation protect log\n switchport port-security mac-address maximum 3\ninterface Ethernet3\n switchport access vlan 314\n",
+        "unknown": false
+      },
+      "pre": {
+        "show interfaces Ethernet2 switchport": {
+          "Administrative Mode": "static access",
+          "Operational Mode": "static access"
+        },
+        "show port-security interface Ethernet2": {
+          "Port Security": "enabled",
+          "Port Status": "secure-up",
+          "Violation Mode": "protect",
+          "Maximum MAC Addresses": "3",
+          "Total MAC Addresses": "2",
+          "Security Violation Count": "0"
+        }
+      },
+      "received": {
+        "first": 4,
+        "second": 4,
+        "third": 0,
+        "repeat_first": 4,
+        "unexpected": 0
+      },
+      "post": {
+        "show interfaces Ethernet2 switchport": {
+          "Administrative Mode": "static access",
+          "Operational Mode": "static access"
+        },
+        "show port-security interface Ethernet2": {
+          "Port Security": "enabled",
+          "Violation Mode": "protect",
+          "Maximum MAC Addresses": "3",
+          "Total MAC Addresses": "3",
+          "Security Violation Count": "0"
+        }
+      },
+      "repeat": {
+        "config": "vlan 314\ninterface Ethernet2\n switchport access vlan 314\n switchport port-security violation protect log\n switchport port-security mac-address maximum 3\ninterface Ethernet3\n switchport access vlan 314\n",
+        "unknown": false
+      }
+    },
+    "remove": {
+      "commands": [
+        [
+          "prompt",
+          "prompt",
+          "prompt",
+          "prompt"
+        ]
+      ],
+      "immediate": {
+        "config": "vlan 314\ninterface Ethernet2\n switchport access vlan 314\ninterface Ethernet3\n switchport access vlan 314\n",
+        "unknown": false
+      },
+      "pre": {
+        "show interfaces Ethernet2 switchport": {
+          "Administrative Mode": "static access",
+          "Operational Mode": "static access"
+        },
+        "show port-security interface Ethernet2": {
+          "Port Security": "disabled",
+          "Port Status": "secure-down",
+          "Maximum MAC Addresses": "1"
+        }
+      },
+      "received": {
+        "first": 4,
+        "second": 4,
+        "third": 4,
+        "repeat_first": 4,
+        "unexpected": 0
+      },
+      "post": {
+        "show interfaces Ethernet2 switchport": {
+          "Administrative Mode": "static access",
+          "Operational Mode": "static access"
+        },
+        "show port-security interface Ethernet2": {
+          "Port Security": "disabled",
+          "Port Status": "secure-down",
+          "Maximum MAC Addresses": "1"
+        }
+      },
+      "repeat": {
+        "config": "vlan 314\ninterface Ethernet2\n switchport access vlan 314\ninterface Ethernet3\n switchport access vlan 314\n",
+        "unknown": false
+      }
+    },
+    "restore": {
+      "commands": [
+        [
+          "prompt",
+          "prompt",
+          "prompt"
+        ],
+        [
+          "prompt",
+          "prompt",
+          "prompt"
+        ],
+        [
+          "prompt"
+        ]
+      ],
+      "immediate": {
+        "config": "",
+        "unknown": false
+      },
+      "repeat": {
+        "config": "",
+        "unknown": false
+      }
+    }
+  },
+  "complete": true,
+  "before": {
+    "config": "",
+    "unknown": false
+  }
+}

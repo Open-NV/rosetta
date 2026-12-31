@@ -217,8 +217,15 @@ def policy_setting(platform, line):
         m := re.fullmatch(r"macsec-cipher-suite (gcm-aes-(?:xpn-)?(?:128|256))", line)
     ):
         return "cipher-suite", m[1].upper()
-    if platform == "eos" and (m := re.fullmatch(r"cipher (\S+)", line)) and m[1] in EOS_CIPHER:
-        return "cipher-suite", EOS_CIPHER[m[1]]
+    if platform == "eos":
+        if (m := re.fullmatch(r"cipher (\S+)", line)) and m[1] in EOS_CIPHER:
+            return "cipher-suite", EOS_CIPHER[m[1]]
+        if m := re.fullmatch(r"mka session rekey-period ([0-9]{1,6})", line):
+            return "eos-mka-rekey-period", int(m[1])
+        if m := re.fullmatch(r"replay protection window ([0-9]{1,10})", line):
+            return "replay-window", int(m[1])
+        if line == "replay protection disabled":
+            return "eos-replay-disabled", True
     raise ConfigError("Unknown MACsec policy setting")
 
 
@@ -256,13 +263,24 @@ def policy_lines(platform, policies):
             commands.append("cipher-suite enforce-peer " + " ".join(allowed))
         if "key-server-priority" in cfg:
             commands.append(f"{PRIORITY[platform]} {cfg['key-server-priority']}")
-        if "security-policy" in cfg or "replay-window" in cfg:
+        if "eos-mka-rekey-period" in cfg or "eos-replay-disabled" in cfg:
+            if platform != "eos":
+                raise ConfigError("EOS MACsec profile settings require EOS")
+            if "eos-mka-rekey-period" in cfg:
+                commands.append(f"mka session rekey-period {cfg['eos-mka-rekey-period']}")
+            if cfg.get("eos-replay-disabled"):
+                commands.append("replay protection disabled")
+        if "security-policy" in cfg:
             if platform not in WINDOW_LIMITS:
-                raise ConfigError("Security policy or replay window unavailable at policy scope")
-            if "security-policy" in cfg:
-                commands.append("security-policy " + cfg["security-policy"])
-            if "replay-window" in cfg:
+                raise ConfigError("Security policy unavailable at policy scope")
+            commands.append("security-policy " + cfg["security-policy"])
+        if "replay-window" in cfg:
+            if platform == "eos":
+                commands.append(f"replay protection window {cfg['replay-window']}")
+            elif platform in WINDOW_LIMITS and cfg["replay-window"] <= WINDOW_LIMITS[platform]:
                 commands.append(f"window-size {cfg['replay-window']}")
+            else:
+                raise ConfigError("MACsec policy replay window unavailable on target")
         if "include-sci" in cfg:
             if platform != "nxos" or not cfg["include-sci"]:
                 raise ConfigError("Unsupported explicit SCI setting")

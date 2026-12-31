@@ -86,6 +86,30 @@
     "native": "mac security\n   profile LAB-EDGE\n      cipher aes128-gcm-xpn\n      key ${LAB_CKN_HEX} 0 ${LAB_CAK_128_HEX}\n      mka key-server priority 0\n      mka session rekey-period 30\ninterface Ethernet11\n   mac security profile LAB-EDGE\n"
   },
   {
+    "id": "macsec-eos-mka-fallback-window",
+    "profile": "eos",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "scope": "Two distinct synthetic key pairs and an explicit receive window. Confirm fallback provisioning and peer support on licensed equipment.",
+    "template-id": "eos-macsec-mka-profile",
+    "native": "mac security\n   profile LAB-MACSEC\n      cipher aes256-gcm-xpn\n      key ${LAB_CKN_HEX} 0 ${LAB_CAK_256_HEX}\n      mka key-server priority 10\n      key ${LAB_FALLBACK_CKN_HEX} 0 ${LAB_FALLBACK_CAK_256_HEX} fallback\n      replay protection window 100\ninterface Ethernet10\n   mac security profile LAB-MACSEC\n"
+  },
+  {
+    "id": "macsec-eos-mka-fallback-strict",
+    "profile": "eos",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "scope": "128-bit marker pair with zero packet reordering and the minimum rekey period. Check enforcement on hardware.",
+    "template-id": "eos-macsec-mka-profile",
+    "native": "mac security\n   profile LAB-MACSEC\n      cipher aes128-gcm-xpn\n      key ${LAB_CKN_HEX} 0 ${LAB_CAK_128_HEX}\n      mka key-server priority 1\n      mka session rekey-period 30\n      key ${LAB_FALLBACK_CKN_HEX} 0 ${LAB_FALLBACK_CAK_128_HEX} fallback\n      replay protection window 0\ninterface Ethernet10\n   mac security profile LAB-MACSEC\n"
+  },
+  {
+    "id": "macsec-eos-mka-fallback-replay-review",
+    "profile": "eos",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "scope": "A disabled replay check must remain visible for operator review. Offline markers only.",
+    "template-id": "eos-macsec-mka-profile",
+    "native": "mac security\n   profile LAB-MACSEC\n      cipher aes256-gcm-xpn\n      key ${LAB_CKN_HEX} 0 ${LAB_CAK_256_HEX}\n      mka key-server priority 10\n      key ${LAB_FALLBACK_CKN_HEX} 0 ${LAB_FALLBACK_CAK_256_HEX} fallback\n      replay protection disabled\ninterface Ethernet10\n   mac security profile LAB-MACSEC\n"
+  },
+  {
     "id": "macsec-sonic-xpn-256-rekey-fallback",
     "profile": "sonic",
     "source": "https://github.com/sonic-net/SONiC/blob/master/doc/macsec/MACsec_hld.md",

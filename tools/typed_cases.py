@@ -3800,6 +3800,26 @@ def vectors(platform):
                 ]
             },
         )
+    if platform == "eos":
+        for action in ("protect", "protect log"):
+            for limit in (2, 3):
+                settings = {
+                    "profile": "eos",
+                    "enabled": True,
+                    "violation": "protect",
+                    "maximum": limit,
+                    "maximum-form": "mac-address",
+                    "command-order": ["violation", "maximum"],
+                }
+                if action == "protect log":
+                    settings["violation-log"] = True
+                yield iface(
+                    f"portsecurity-{action.replace(' ', '-')}-{limit}",
+                    f"switchport port-security violation {action}\n switchport port-security mac-address maximum {limit}",
+                    "",
+                    {},
+                    **{"port-security": settings},
+                )
     if platform in {"iosxe", "iosxr", "nxos", "sonic", "eos"}:
         binding = {"policy": "LAB-MACSEC"}
         if platform in {"iosxe", "iosxr", "nxos"}:
@@ -3863,6 +3883,38 @@ def vectors(platform):
                 elif platform == "iosxe":
                     cli = "macsec-cipher-suite " + suite.lower()
                 yield policy(suite.lower(), [cli], **{"cipher-suite": suite})
+        if platform == "eos":
+            for size in (0, 1, 100, 4294967295):
+                yield policy(
+                    f"window-{size}",
+                    [f"replay protection window {size}"],
+                    **{"replay-window": size},
+                )
+            yield policy(
+                "disabled-replay", ["replay protection disabled"], **{"eos-replay-disabled": True}
+            )
+            for seconds in (30, 600, 100000):
+                yield policy(
+                    f"rekey-{seconds}",
+                    [f"mka session rekey-period {seconds}"],
+                    **{"eos-mka-rekey-period": seconds},
+                )
+            for bits, priority_value, seconds, size in [(128, 32, 600, 100), (256, 7, 60, 200)]:
+                yield policy(
+                    f"mka-xpn-{bits}",
+                    [
+                        f"cipher aes{bits}-gcm-xpn",
+                        f"mka key-server priority {priority_value}",
+                        f"mka session rekey-period {seconds}",
+                        f"replay protection window {size}",
+                    ],
+                    **{
+                        "cipher-suite": f"GCM-AES-XPN-{bits}",
+                        "key-server-priority": priority_value,
+                        "eos-mka-rekey-period": seconds,
+                        "replay-window": size,
+                    },
+                )
         if platform in {"nxos", "iosxr"}:
             for mode in ["should-secure", "must-secure"]:
                 yield policy(mode, ["security-policy " + mode], **{"security-policy": mode})

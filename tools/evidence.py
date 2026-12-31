@@ -146,6 +146,7 @@ VECTOR_FEATURE = {
     "rpl": "Routing Policy Language",
     "tloc": "TLOC extension",
     "macsec": "MACsec policy",
+    "portsecurity": "Port security",
     "ipoe": "BNG and service policies",
     "nxotv": "OTV",
     "fcoe": "Storage Ethernet",

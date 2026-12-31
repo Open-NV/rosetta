@@ -39,6 +39,78 @@ def test_mka_profile_is_placeholder_only_and_round_trips():
     assert template.public_model["mka"]["key-server-priority"] == 10
     assert render_template(template) == MKA
     assert parse_template(MKA_ID, render_template(template)) == template
+    assert "fallback-key-markers" not in template.public_model["mka"]
+    assert "replay-policy" not in template.public_model["mka"]
+
+
+@pytest.mark.parametrize(
+    "fallback,replay",
+    [
+        (
+            "      key ${LAB_FALLBACK_CKN_HEX} 0 ${LAB_FALLBACK_CAK_256_HEX} fallback\n",
+            "      replay protection window 0\n",
+        ),
+        (
+            "      key ${LAB_FALLBACK_CKN_HEX} 0 ${LAB_FALLBACK_CAK_128_HEX} fallback\n",
+            "      replay protection window 4294967295\n",
+        ),
+        ("", "      replay protection disabled\n"),
+    ],
+)
+def test_mka_fallback_and_replay_options_round_trip_in_original_order(fallback, replay):
+    source = MKA.replace(
+        "      mka key-server priority 10\n",
+        replay + "      mka key-server priority 10\n" + fallback,
+    )
+    template = parse_template(MKA_ID, source)
+    assert render_template(template) == source
+    assert parse_template(MKA_ID, render_template(template)) == template
+    assert template.deployment_blocked
+    assert template.public_model["deployment-blocked"] is True
+    if fallback:
+        fallback_markers = template.public_model["mka"]["fallback-key-markers"]
+        assert fallback_markers[0] == "${LAB_FALLBACK_CKN_HEX}"
+        assert fallback_markers[1] in (
+            "${LAB_FALLBACK_CAK_128_HEX}",
+            "${LAB_FALLBACK_CAK_256_HEX}",
+        )
+        assert "eos-macsec-fallback-marker-provisioning-required" in template.review_reasons
+    if replay:
+        assert any("replay-" in reason for reason in template.review_reasons)
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "      key ${LAB_CKN_HEX} 0 ${LAB_CAK_128_HEX} fallback",
+        "      key ${LAB_FALLBACK_CKN_HEX} 0 real-key fallback",
+        "      key ${LAB_FALLBACK_CKN_HEX} 0 ${LAB_CAK_128_HEX} fallback",
+        "      replay protection window 4294967296",
+        "      replay protection window -1",
+        "      replay protection window 42949672960",
+        "      replay protection allow",
+    ],
+)
+def test_mka_rejects_unapproved_fallback_and_replay_forms(line):
+    native = MKA.replace("interface Ethernet10", line + "\ninterface Ethernet10")
+    with pytest.raises(ConfigError) as error:
+        parse_template(MKA_ID, native)
+    assert str(error.value) == "Invalid or unapproved EOS MACsec template"
+
+
+def test_mka_rejects_duplicate_fallback_and_replay_options():
+    duplicate_fallback = MKA.replace(
+        "interface Ethernet10",
+        "      key ${LAB_FALLBACK_CKN_HEX} 0 ${LAB_FALLBACK_CAK_128_HEX} fallback\n"
+        "      key ${LAB_FALLBACK_CKN_HEX} 0 ${LAB_FALLBACK_CAK_256_HEX} fallback\ninterface Ethernet10",
+    )
+    duplicate_replay = MKA.replace(
+        "interface Ethernet10",
+        "      replay protection disabled\n      replay protection window 10\ninterface Ethernet10",
+    )
+    for native in (duplicate_fallback, duplicate_replay):
+        with pytest.raises(ConfigError):
+            parse_template(MKA_ID, native)
 
 
 @pytest.mark.parametrize(
@@ -178,3 +250,15 @@ def test_receive_and_transmit_channels_preserve_order_and_reject_malformed_metad
     for broken in (((),), ((True, "bad", 0, "secret"),), (("tx", None, 0, "secret"),)):
         with pytest.raises(ConfigError):
             render_template(replace(model, channels=broken))
+
+
+def test_mka_canonical_order_preserves_existing_constructor_and_adds_no_defaults():
+    parsed = parse_template(MKA_ID, MKA)
+    assert parsed.mka_option_order == ()
+    assert render_template(replace(parsed, mka_option_order=())) == MKA
+    assert "fallback-key-markers" not in parsed.public_model["mka"]
+    assert "replay-policy" not in parsed.public_model["mka"]
+    with pytest.raises(ConfigError):
+        render_template(replace(parsed, mka_option_order=("fallback",)))
+    with pytest.raises(ConfigError):
+        render_template(replace(parsed, replay_policy=True))

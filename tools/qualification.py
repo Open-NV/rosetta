@@ -401,8 +401,12 @@ LAB_OBJECTIVES = {
         "rekey and fallback, policy on peer loss, MTU and sustained throughput"
     ),
     ("eos", "MACsec policy"): (
-        "Check the Ethernet profile reference, XPN cipher and MKA priority against the "
-        "intended peer. Verify support on both ports and provision secrets separately"
+        "Compare the physical or tagged binding, cipher, MKA priority, rekey period and "
+        "receive window on each peer. Verify fallback and actual VLAN protection on hardware"
+    ),
+    ("eos", "Port security"): (
+        "Check the initial learned address count. Compare new and existing sources at the "
+        "limit, after increasing the limit and after removal. Verify logging and counters separately"
     ),
     ("eos", "RIP and RIPng"): (
         "Reproduce the cEOS interface filter mismatch. Compare global-only, combined and "

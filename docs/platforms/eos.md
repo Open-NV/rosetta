@@ -4,6 +4,8 @@ EOS is a Linux-based network operating system whose user-facing configuration is
 
 [DirectFlow](../eos-directflow.md) covers persistent forwarding rules, priorities, timeouts, rewrites and a hardware test plan.
 
+[Check a tagged MACsec pair](../macsec-pair.md#arista-eos-on-a-tagged-ethernet-handoff) or [review the cEOS port-security and profile trials](../../lab/eos/ethernet_security/README.md).
+
 ## Lab and validation constraints
 
 - vEOS-lab is useful for control-plane and configuration-shape exercises, but it does not model every physical ASIC, front-panel port, transceiver, timing behavior, or hardware-offloaded feature. Do not infer physical-switch support from a successful virtual configuration.

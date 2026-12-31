@@ -1,0 +1,30 @@
+{
+  "platform": "eos",
+  "version": "cEOSarm-lab 4.35.8M",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "docker_image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "container": {
+    "network": "none",
+    "cpu_limit": 1,
+    "memory_limit_bytes": 3221225472,
+    "mounts": 0
+  },
+  "trial": 2,
+  "started_utc": "2026-12-31T17:47:27Z",
+  "finished_utc": "2026-12-31T17:50:17Z",
+  "removed": true,
+  "runner_revision": "9bc64e6e10fa24e7c5f90f77bbc85730bb6c166d",
+  "runner_sha256": {
+    "lab/eos/run.sh": "6ce3196c95f5db2e191d45bb1bcf0237d6b13027699ee736f0cd4518a32e31ef",
+    "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+    "lab/eos/campaign/run.py": "fadec5abbdaf642fbe7754071723a1426746d6fead3b90061bbe109b3d9d8429",
+    "lab/eos/ethernet_security/probe.py": "147dab01816d63b6dbe409cebc5db605a4ccf5abc8ca7029b0154903cd04a0d4",
+    "lab/eos/ethernet_security/frames.py": "7ef69d0e55745541b55db9893eb69e38e88ac3b58eb7328997cd42a9dd343b7b"
+  },
+  "artifact_sha256": {
+    "observations.json": "5067aa6de9fd89d28254ed7291dffb806c8f1593cce8f100044a3a3ac609dcce"
+  },
+  "plan_sha256": "c6cbb2723211dbedc0fde2fd4c123be4852d5292c157c900add4614142631de0",
+  "exit_status": 0,
+  "scope": "One fresh cEOS switch. The compact protect and logging command enabled port security. Measured three source addresses with an initial count of zero and repeated after a limit change and removal. Separate MACsec profile status confirmed both ciphers. The tagged port rejected profile binding and removal. No keys, MACsec forwarding, hardware, or restart tested."
+}

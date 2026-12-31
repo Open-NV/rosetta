@@ -17,14 +17,18 @@ MKA_ID = "eos-macsec-mka-profile"
 STATIC_ID = "eos-macsec-static-sak-xpn"
 _NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,31}", re.ASCII)
 _INTERFACE = re.compile(r"Ethernet[0-9]+(?:/[0-9]+){0,2}", re.ASCII)
+_MKA_OPTION_ORDER = ("fallback", "priority", "rekey", "replay")
 _MKA_CKN = "${LAB_CKN_HEX}"
 _MKA_CAK = "${LAB_CAK_128_HEX}"
+_MKA_FALLBACK_CKN = "${LAB_FALLBACK_CKN_HEX}"
+_MKA_FALLBACK_CAK = "${LAB_FALLBACK_CAK_128_HEX}"
 _STATIC_SAK = "${LAB_SAK_128_HEX}"
 _MKA_CIPHERS = {"aes128-gcm-xpn", "aes256-gcm-xpn"}
 _STATIC_CIPHERS = {"aes128gcm-xpn", "aes256gcm-xpn"}
 
 
 _CAK_MARKERS = (_MKA_CAK, "${LAB_CAK_256_HEX}")
+_FALLBACK_CAK_MARKERS = (_MKA_FALLBACK_CAK, "${LAB_FALLBACK_CAK_256_HEX}")
 _SAK_MARKERS = (_STATIC_SAK, "${LAB_SAK_256_HEX}")
 
 
@@ -43,6 +47,9 @@ class EosMacsecTemplate:
     key_server_priority: int | None = None
     rekey_period_seconds: int | None = None
     channels: tuple[tuple[str, str, int, str], ...] = ()
+    fallback_key_markers: tuple[str, str] | None = None
+    replay_policy: str | int | None = None
+    mka_option_order: tuple[str, ...] = ()
 
     @property
     def deployment_blocked(self) -> Literal[True]:
@@ -52,15 +59,29 @@ class EosMacsecTemplate:
     def review_reasons(self) -> tuple[str, ...]:
         # A marker describes the requested size only. Never infer actual key length.
         expected = "256" if self.cipher.startswith("aes256") else "128"
+        size_markers = tuple(marker for marker in self.key_markers if marker != _MKA_CKN)
+        if self.kind == "mka" and self.fallback_key_markers is not None:
+            size_markers += (self.fallback_key_markers[1],)
         warnings = (
             ("eos-macsec-key-size-and-cipher-review-required",)
-            if any(expected not in marker for marker in self.key_markers if marker != _MKA_CKN)
+            if any(expected not in marker for marker in size_markers)
             else ()
         )
         if self.kind == "mka":
-            return warnings + (
-                "eos-macsec-marker-provisioning-required",
-                "eos-macsec-license-platform-peer-and-forwarding-review-required",
+            extra = ()
+            if self.fallback_key_markers is not None:
+                extra += ("eos-macsec-fallback-marker-provisioning-required",)
+            if self.replay_policy == "disabled":
+                extra += ("eos-macsec-replay-disabled-review-required",)
+            elif type(self.replay_policy) is int:
+                extra += ("eos-macsec-replay-window-review-required",)
+            return (
+                warnings
+                + extra
+                + (
+                    "eos-macsec-marker-provisioning-required",
+                    "eos-macsec-license-platform-peer-and-forwarding-review-required",
+                )
             )
         return warnings + (
             "eos-macsec-static-sak-marker-provisioning-required",
@@ -90,6 +111,10 @@ class EosMacsecTemplate:
                 "key-server-priority": self.key_server_priority,
                 "rekey-period-seconds": self.rekey_period_seconds,
             }
+            if self.fallback_key_markers is not None:
+                result["mka"]["fallback-key-markers"] = list(self.fallback_key_markers)
+            if self.replay_policy is not None:
+                result["mka"]["replay-policy"] = self.replay_policy
         else:
             result["static-sak"] = {
                 "key-markers": list(self.key_markers),
@@ -153,7 +178,7 @@ def parse_template(template_id: str, native: str) -> EosMacsecTemplate:
         if not _INTERFACE.fullmatch(interface):
             _fail()
         body = lines[2:-2]
-        if len(body) not in {2, 3, 4} or not body[0].startswith("      cipher "):
+        if len(body) < 2 or not body[0].startswith("      cipher "):
             _fail()
         cipher = body[0][13:]
         if cipher not in _MKA_CIPHERS:
@@ -163,28 +188,52 @@ def parse_template(template_id: str, native: str) -> EosMacsecTemplate:
             _fail()
         priority = None
         rekey = None
+        fallback = None
+        replay = None
+        order = []
         seen = set()
         for line in body[2:]:
+            fallback_match = re.fullmatch(
+                r"      key (\$\{[^}]+\}) 0 (\$\{[^}]+\}) fallback", line, re.ASCII
+            )
             priority_match = re.fullmatch(
                 r"      mka key-server priority ([0-9]{1,3})", line, re.ASCII
             )
             rekey_match = re.fullmatch(
                 r"      mka session rekey-period ([0-9]{1,6})", line, re.ASCII
             )
-            if priority_match and "priority" not in seen:
+            replay_match = re.fullmatch(
+                r"      replay protection (disabled|window ([0-9]{1,10}))", line, re.ASCII
+            )
+            if fallback_match and "fallback" not in seen:
+                if (
+                    fallback_match[1] != _MKA_FALLBACK_CKN
+                    or fallback_match[2] not in _FALLBACK_CAK_MARKERS
+                ):
+                    _fail()
+                fallback = (fallback_match[1], fallback_match[2])
+                seen.add("fallback")
+                order.append("fallback")
+            elif priority_match and "priority" not in seen:
                 priority = int(priority_match[1])
                 if priority > 255:
                     _fail()
                 seen.add("priority")
+                order.append("priority")
             elif rekey_match and "rekey" not in seen:
                 rekey = int(rekey_match[1])
                 if not 30 <= rekey <= 100000:
                     _fail()
                 seen.add("rekey")
+                order.append("rekey")
+            elif replay_match and "replay" not in seen:
+                replay = replay_match[1] if replay_match[1] == "disabled" else int(replay_match[2])
+                if type(replay) is int and replay > 4294967295:
+                    _fail()
+                seen.add("replay")
+                order.append("replay")
             else:
                 _fail()
-        if len(body) == 3 and not seen:
-            _fail()
         return EosMacsecTemplate(
             template_id,
             "mka",
@@ -194,6 +243,11 @@ def parse_template(template_id: str, native: str) -> EosMacsecTemplate:
             (_MKA_CKN, key_match[2]),
             priority,
             rekey,
+            fallback_key_markers=fallback,
+            replay_policy=replay,
+            mka_option_order=()
+            if order == [name for name in _MKA_OPTION_ORDER if name in seen]
+            else tuple(order),
         )
 
     interface_match = re.fullmatch(r"interface (.+)", lines[-2], re.ASCII)
@@ -285,13 +339,63 @@ def render_template(template: EosMacsecTemplate) -> str:
         _fail()
     lines = ["mac security", f"   profile {template.profile}", f"      cipher {template.cipher}"]
     if template.kind == "mka" and template.template_id == MKA_ID:
-        if template.key_markers not in tuple((_MKA_CKN, marker) for marker in _CAK_MARKERS):
+        if (
+            not isinstance(template.key_markers, tuple)
+            or template.key_markers not in tuple((_MKA_CKN, marker) for marker in _CAK_MARKERS)
+            or (
+                template.fallback_key_markers is not None
+                and (
+                    not isinstance(template.fallback_key_markers, tuple)
+                    or template.fallback_key_markers
+                    not in tuple((_MKA_FALLBACK_CKN, marker) for marker in _FALLBACK_CAK_MARKERS)
+                )
+            )
+            or (
+                template.replay_policy is not None
+                and template.replay_policy != "disabled"
+                and (
+                    type(template.replay_policy) is not int
+                    or not 0 <= template.replay_policy <= 4294967295
+                )
+            )
+            or not isinstance(template.mka_option_order, tuple)
+            or any(
+                not isinstance(item, str) or item not in _MKA_OPTION_ORDER
+                for item in template.mka_option_order
+            )
+            or len(set(template.mka_option_order)) != len(template.mka_option_order)
+        ):
             _fail()
         lines.append(f"      key {_MKA_CKN} 0 {template.key_markers[1]}")
-        if template.key_server_priority is not None:
-            lines.append(f"      mka key-server priority {template.key_server_priority}")
-        if template.rekey_period_seconds is not None:
-            lines.append(f"      mka session rekey-period {template.rekey_period_seconds}")
+        available = {
+            "fallback": template.fallback_key_markers is not None,
+            "priority": template.key_server_priority is not None,
+            "rekey": template.rekey_period_seconds is not None,
+            "replay": template.replay_policy is not None,
+        }
+        order = list(template.mka_option_order)
+        order.extend(item for item in _MKA_OPTION_ORDER if available[item] and item not in order)
+        if any(not available[item] for item in order):
+            _fail()
+        for item in order:
+            if item == "fallback":
+                lines.append(
+                    f"      key {template.fallback_key_markers[0]} 0 {template.fallback_key_markers[1]} fallback"
+                )
+            elif item == "priority":
+                if not 0 <= template.key_server_priority <= 255:
+                    _fail()
+                lines.append(f"      mka key-server priority {template.key_server_priority}")
+            elif item == "rekey":
+                if not 30 <= template.rekey_period_seconds <= 100000:
+                    _fail()
+                lines.append(f"      mka session rekey-period {template.rekey_period_seconds}")
+            else:
+                lines.append(
+                    "      replay protection disabled"
+                    if template.replay_policy == "disabled"
+                    else f"      replay protection window {template.replay_policy}"
+                )
     elif template.kind == "static-sak" and template.template_id == STATIC_ID:
         if (
             not isinstance(template.channels, tuple)

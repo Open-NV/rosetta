@@ -1,0 +1,30 @@
+{
+  "platform": "eos",
+  "version": "cEOSarm-lab 4.35.8M",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "docker_image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "container": {
+    "network": "none",
+    "cpu_limit": 1,
+    "memory_limit_bytes": 3221225472,
+    "mounts": 0
+  },
+  "trial": 1,
+  "started_utc": "2026-12-31T17:43:51Z",
+  "finished_utc": "2026-12-31T17:46:24Z",
+  "removed": true,
+  "runner_revision": "a7fe3d26aead14be6bf4bbb5992500d9a5b8dca4",
+  "runner_sha256": {
+    "lab/eos/run.sh": "40c3f56eba36053240c7fd35bc9994ac55f7556b39b97e33047e520cd1007858",
+    "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+    "lab/eos/campaign/run.py": "fadec5abbdaf642fbe7754071723a1426746d6fead3b90061bbe109b3d9d8429",
+    "lab/eos/ethernet_security/probe.py": "35f249bd0c4725aa7c70456358f00f4094984ac5490181177b9a0c884ab1e4fb",
+    "lab/eos/ethernet_security/frames.py": "7ef69d0e55745541b55db9893eb69e38e88ac3b58eb7328997cd42a9dd343b7b"
+  },
+  "artifact_sha256": {
+    "observations.json": "e76a45708733c899963259c1eb81eae5ca09d79b4113ae3d96b5c00e69c6078a"
+  },
+  "plan_sha256": "41d8bac440dca73890801afe1719c5c32795f8f71780319435a5d4441655d1a9",
+  "exit_status": 0,
+  "scope": "Isolated cEOS. Ethernet2 already reported one address before testing three sources. Captured counts only. Ethernet4 had a separate unkeyed profile. The first explicit cipher did not appear in running configuration. No MACsec traffic, key negotiation or reboot."
+}

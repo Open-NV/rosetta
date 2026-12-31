@@ -15,9 +15,16 @@ interface is rejected.
 | EOS | Enable, maximum, and `violation {protect [log]\|shutdown}` | [EOS 4.37 Data Transfer](https://www.arista.com/en/um-eos/eos-data-transfer). The current `mac-address maximum` form and older documented plain `maximum` form are both preserved. The latter appears in [EOS 4.17](https://www.arista.com/assets/data/docs/Manuals/EOS-4.17.2F-Manual.pdf#page=780). EOS does not use the Cisco `restrict` form. |
 | NX-OS | Interface enable, maximum, `mac sticky`, and `violation {protect\|restrict\|shutdown}` | [Nexus 9000 NX-OS 10.7 Security Guide](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-port-security.html). The global `feature port-security` prerequisite is outside this interface projection and must be modeled separately. Port security applies to Layer 2 interfaces. |
 
-The projection records command order as an ordered list. Port security must be
-enabled before maximum, sticky, or violation settings are consumed. Rendering
-reuses the submitted order, rather than sorting settings. Cisco platforms use
+Rosetta keeps the commands in their original order. Normally the first line
+enables port security. EOS can start with `switchport port-security violation protect`
+or `switchport port-security violation protect log`. Rosetta can read that shorter
+form and write it back without inserting a separate enable line. A limit alone
+still fails the check. When comparing an EOS readback with `protect log` and a
+`mac-address maximum` limit, Rosetta recognizes the saved order and omitted
+enable line. A changed limit, missing logging or missing access VLAN still
+produces a difference. See the [cEOS traffic trials](../lab/eos/ethernet_security/README.md).
+
+Cisco platforms use
 `mac-address sticky`. NX-OS uses `mac sticky`. The projection does not translate
 or equate the different violation semantics across vendors.
 
@@ -34,6 +41,6 @@ Only learned-address limits and the documented basic violation controls are
 represented. Static secure MAC entries, aging, VLAN-specific maximums, global
 NX-OS enablement, errdisable recovery, learned-address state, and actual
 traffic behavior are outside the model. A configured `shutdown` action can
-err-disable a port after a violation; `restrict` and `protect` also have
+err-disable a port after a violation. `restrict` and `protect` also have
 vendor-specific behavior. Review the target's current platform/release guide
 and endpoint MAC count before applying a candidate.

@@ -11,10 +11,10 @@ Each example appears once. The four outcome columns partition the examples. The 
 | [iosxe_sdwan](platforms/iosxe_sdwan.md) | 758 | 272 | 467 | 8 | 11 | 12 | 49 |
 | [nxos](platforms/nxos.md) | 745 | 269 | 449 | 3 | 24 | 17 | 14 |
 | [iosxr](platforms/iosxr.md) | 844 | 201 | 560 | 60 | 23 | 40 | 16 |
-| [eos](platforms/eos.md) | 942 | 268 | 652 | 3 | 19 | 18 | 18 |
+| [eos](platforms/eos.md) | 956 | 268 | 666 | 3 | 19 | 18 | 18 |
 | [sonic](platforms/sonic.md) | 737 | 272 | 461 | 0 | 4 | 4 | 48 |
 | [vyos](platforms/vyos.md) | 851 | 184 | 655 | 0 | 12 | 11 | 17 |
-| Total | 6,722 | 2,047 | 4,471 | 79 | 125 | 134 | 192 |
+| Total | 6,736 | 2,047 | 4,485 | 79 | 125 | 134 | 192 |
 
 An offline pass requires a stable native → model → native → model round trip with no review flags or unresolved references. Each input is checked in isolation. A complete device may supply missing objects. The CSV records only issue and dependency types. Locate the original text by fixture path and ID, then compare its UTF-8 SHA-256 digest.
 

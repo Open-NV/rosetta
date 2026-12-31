@@ -15,6 +15,22 @@ The [rekey example](../fixtures/macsec-templates/eos-mka-rekey.cfg) binds Ethern
 
 The original research example deliberately stays unchanged. Its 128-bit marker paired with the AES-256 cipher raises an additional size review. The auditor never infers the length or validity of actual keys.
 
+The backup key uses its own CKN and CAK markers. Rosetta checks both marker sizes against the cipher and preserves the order of the optional commands. A replay window can range from zero to 4,294,967,295 packets. Rosetta flags explicit disablement separately. The following [offline example](../fixtures/macsec-variants/variants.json) stays blocked for deployment.
+
+```text
+mac security
+   profile LAB-MACSEC
+      cipher aes256-gcm-xpn
+      key ${LAB_CKN_HEX} 0 ${LAB_CAK_256_HEX}
+      mka key-server priority 10
+      key ${LAB_FALLBACK_CKN_HEX} 0 ${LAB_FALLBACK_CAK_256_HEX} fallback
+      replay protection window 100
+interface Ethernet10
+   mac security profile LAB-MACSEC
+```
+
+Omitted settings stay absent from the report. The parser accepts only the listed markers. It rejects actual keys. EOS documents fallback CAKs and replay protection in its [Data Plane Security manual](https://www.arista.com/en/um-eos/eos-data-plane-security).
+
 ## Static SAK
 
 The [receive example](../fixtures/macsec-templates/eos-static-rx.cfg) models association number 1 on the receive channel. The static profile uses `aes128gcm-xpn` or `aes256gcm-xpn` and literal markers `${LAB_SAK_128_HEX}` or `${LAB_SAK_256_HEX}`. Receive and transmit retain separate channel identifiers and association numbers. The parser permits up to four distinct receive associations (0–3) and one transmit association. It limits transmit to the documented example's AN 0 until another value is confirmed.

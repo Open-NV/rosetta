@@ -1,5 +1,7 @@
 # Isolated image qualification
 
+The [Arista Ethernet tests](eos/ethernet_security/README.md) measured traffic at two address limits and after removal. A separate port accepted a physical MACsec binding. The tagged attachment was unavailable on this image.
+
 The [VyOS configuration comparison](vyos/brace/) returned matching nested and command views. The [standalone Catalyst UTD trial](c8000v/README.md#utd-service-insertion) recorded rejected inspection commands. Each ran in its own disposable guest.
 
 The [Catalyst routing trial](../docs/iosxe-routing.md) checks template

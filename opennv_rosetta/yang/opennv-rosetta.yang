@@ -9,7 +9,8 @@ module opennv-rosetta {
   revision 2026-12-31 {
     description
       "Preserve autonomous IOS XE UTD inspection scope, sensor handoff,
-       engine selection, failure action and advanced sensor rate.";
+       engine selection, failure action and advanced sensor rate.
+       Distinguish explicit EOS replay settings and MKA session periods.";
   }
   revision 2026-12-30 {
     description
@@ -6962,7 +6963,22 @@ module opennv-rosetta {
           }
           leaf key-server-priority { type uint8; }
           leaf security-policy { type enumeration { enum must-secure; enum should-secure; } }
-          leaf replay-window { type uint32 { range "0..596000000"; } }
+          leaf replay-window {
+            type uint32;
+            description
+              "Explicit policy window in packets. Target renderers enforce
+               IOS XR and NX-OS limits. Zero is distinct from disabling replay checks.";
+          }
+          leaf eos-replay-disabled {
+            type boolean;
+            must ". = 'true' and not(../replay-window)";
+            description "The EOS profile explicitly disables replay protection.";
+          }
+          leaf eos-mka-rekey-period {
+            type uint32 { range "30..100000"; }
+            units "seconds";
+            description "Explicit EOS MKA session rekey interval.";
+          }
           leaf include-sci { type boolean; }
           leaf sak-rekey-interval { type uint16 { range "30..65535"; } }
           leaf delay-protection { type boolean; }
@@ -8490,6 +8506,9 @@ module opennv-rosetta {
             }
             leaf-list command-order {
               type enumeration { enum enable; enum maximum; enum sticky; enum violation; }
+              description
+                "Preserve the enable command when present. EOS protect
+                 mode can enable the feature without a separate enable line.";
               ordered-by user;
               min-elements 1;
             }

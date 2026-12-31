@@ -65,6 +65,13 @@ def _endpoint(profile: str, text: str) -> _Endpoint:
         for row in device.get("interfaces", {}).get("interface", [])
         if key in row["config"]
     )
+    if profile == "eos":
+        ports = {r["name"]: r["config"] for r in device.get("interfaces", {}).get("interface", [])}
+        for binding in bindings:
+            parent, sep, unit = binding["interface"].partition(".")
+            if sep and re.fullmatch(r"[1-9][0-9]*", unit):
+                binding["parent"] = ports.get(parent, {})
+                binding["interface"] = parent
     return _Endpoint(profile, policies, bindings)
 
 
@@ -118,7 +125,7 @@ def check_macsec_pair(
     right_profile: str,
     right_text: str,
 ) -> MacsecPairResult:
-    """Compare explicit MACsec metadata for two physical-link endpoints.
+    """Compare explicit MACsec metadata for Ethernet endpoints, including EOS VLANs.
 
     Policy/key-chain names are local identifiers and are never compared across
     devices. No key material is modeled or read. Missing cipher or priority evidence blocks a pass.
@@ -150,6 +157,19 @@ def check_macsec_pair(
         if not _is_physical_attachment(profile, binding["interface"]):
             issues.add(f"{side}-attachment-not-physical")
             continue
+        if "parent" in binding:
+            parent = binding["parent"]
+            tag = binding["config"].get("dot1q", {})
+            if parent.get("routed") is not True or parent.get("enabled") is False:
+                issues.add(f"{side}-eos-macsec-parent-missing-routed-mode-or-shutdown")
+            elif "enabled" not in parent:
+                reviews.add(f"{side}-eos-parent-state-not-explicit")
+            if set(tag) != {"outer-id"}:
+                issues.add(f"{side}-eos-macsec-single-vlan-required")
+            else:
+                binding["vlan"] = tag["outer-id"]
+            reviews.add(f"{side}-eos-vlan-macsec-platform-and-tag-review-required")
+            reviews.add("eos-tagged-macsec-ceos-4-35-8m-rejection-review-required")
         if profile == "iosxe_sdwan" and binding["config"].get("channel-group"):
             issues.add(f"{side}-managed-macsec-channel-group-scope-unsupported")
             continue
@@ -213,6 +233,8 @@ def check_macsec_pair(
                 reviews.add(f"{side}-replay-protection-not-explicitly-enabled")
         elif profile == "eos":
             reviews.add(f"{side}-profile-key-source-review-required")
+            if policy.get("eos-replay-disabled"):
+                reviews.add(f"{side}-eos-replay-protection-disabled")
         elif profile == "vyos":
             reviews.add(f"{side}-external-mka-provisioning-review-required")
             reviews.add(f"{side}-logical-interface-traffic-selection-review-required")
@@ -226,10 +248,22 @@ def check_macsec_pair(
         return MacsecPairResult(False, tuple(sorted(issues)), tuple(sorted(reviews)))
 
     left, right = endpoints
+    if ("vlan" in left[2]) != ("vlan" in right[2]):
+        issues.add("macsec-different-attachment-scopes")
+    elif left[2].get("vlan") != right[2].get("vlan"):
+        issues.add("macsec-vlan-tag-mismatch")
     if left_profile != right_profile:
         reviews.add("cross-platform-interoperability-review-required")
     if left_profile == right_profile == "iosxe_sdwan":
         _compare_managed_policy(left[3], right[3], issues, reviews)
+    if left_profile == right_profile == "eos":
+        periods = [item[3].get("eos-mka-rekey-period") for item in endpoints]
+        if periods[0] != periods[1]:
+            reviews.add(
+                "eos-mka-rekey-period-not-explicit-on-both"
+                if None in periods
+                else "eos-mka-rekey-period-differs"
+            )
     # A configured cipher or NX-OS allowed-peer list is explicit evidence.
     # Compare the intersection without assuming defaults or a negotiated result.
     left_ciphers = _cipher_options(left[3])

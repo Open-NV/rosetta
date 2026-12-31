@@ -78,7 +78,13 @@ def consume(profile: str, name: str, command: str, config: dict) -> bool:
         }
         return True
     if "port-security" not in config:
-        _fail("Enable port security before adding interface limits")
+        # EOS can express enablement in the protect command itself.
+        if profile != "eos" or command not in {
+            "switchport port-security violation protect",
+            "switchport port-security violation protect log",
+        }:
+            _fail("Enable port security before adding interface limits")
+        config["port-security"] = {"profile": "eos", "enabled": True, "command-order": []}
     row = _entry(config, profile)
     maximum = re.fullmatch(r"switchport port-security maximum ([0-9]+)", command)
     eos_maximum = re.fullmatch(r"switchport port-security mac-address maximum ([0-9]+)", command)
@@ -159,12 +165,15 @@ def validate(name: str, config: dict) -> None:
         not isinstance(order, list)
         or not order
         or any(not isinstance(item, str) for item in order)
-        or order[0] != "enable"
         or len(order) != len(set(order))
         or any(item not in _ORDER for item in order)
     ):
         _fail("Invalid native port-security command order")
-    expected = {"enable"}
+    expected = set()
+    if order[0] == "enable":
+        expected.add("enable")
+    elif profile != "eos" or order[0] != "violation" or row.get("violation") != "protect":
+        _fail("Missing port-security enable command")
     if "maximum" in row:
         _validate_maximum(profile, row["maximum"])
         expected.add("maximum")

@@ -32,7 +32,7 @@ The result contains `passed_pair_checks`, issue codes and review codes. It omits
 | Replay and fallback | Review missing or different receive windows, asymmetric fallback references and applicable link roles. |
 | Key chains | A name is local to its device. Provision both endpoints outside the repository. The checker has no access to key material. |
 
-For EOS, the selected profile exposes the cipher and key-server priority. Key source and platform-specific behavior remain open. The cross-vendor regression pairs `eos-macsec-endpoint-a` with a Nexus policy allowing XPN ciphers. The original non-XPN Nexus case fails the cipher comparison. Verifying an explicit common option still leaves actual negotiation and traffic protection open.
+For EOS, the selected profile exposes the cipher, key-server priority, receive window and MKA session rekey period when present. Key source and platform-specific behavior remain open. The cross-vendor regression pairs `eos-macsec-endpoint-a` with a Nexus policy allowing XPN ciphers. The original non-XPN Nexus case fails the cipher comparison. Verifying an explicit common option still leaves actual negotiation and traffic protection open.
 
 The source scopes are
 [Arista EOS data plane security](https://www.arista.com/en/um-eos/eos-data-plane-security),
@@ -49,6 +49,18 @@ forms, or that protected traffic forwards. Secret material is intentionally
 not accepted or compared. Hardware, license, authentication, key provisioning,
 peer negotiation, and forwarding remain separate deployment checks.
 
+
+## Arista EOS on a tagged Ethernet handoff
+
+The [first port](../fixtures/devices/macsec/eos-vlan-a.cfg) uses subinterface 10. The [other port](../fixtures/devices/macsec/eos-vlan-b.cfg) uses subinterface 410. Both carry VLAN 20. The [EOS example](https://www.arista.com/en/um-eos/eos-data-plane-security) also uses different numbers for the local interface and the tag on the wire.
+
+```sh
+rosetta check-macsec-pair eos fixtures/devices/macsec/eos-vlan-a.cfg eos fixtures/devices/macsec/eos-vlan-b.cfg
+```
+
+The pair passes the configuration checks. **Our [cEOS 4.35.8M trial](../lab/eos/ethernet_security/README.md) rejected the profile on a tagged subinterface.** Both the pair and device reports flag this limitation. Rosetta compares the two explicit VLAN tags. It requires a routed Ethernet parent on each side and rejects a shutdown parent, missing tag, multiple tags or a physical attachment paired with a tagged one. Keep any carrier VLAN translation outside this direct-link comparison. The [tests](../tests/opennv/test_eos_macsec_policy.py) change one endpoint at a time.
+
+Each receiver has its own replay window. Rosetta distinguishes an omitted window, zero and explicit disablement. A disabled check gets a separate warning. Different windows and different rekey periods need review. For fallback key references use the [offline placeholder templates](eos-macsec-templates.md). A hardware test must still confirm the intended VLAN is protected while other VLANs keep their original behavior.
 
 ## Replaying all selected endpoint combinations
 

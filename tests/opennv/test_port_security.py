@@ -211,3 +211,33 @@ def test_non_string_profile_rejects_as_configuration_error() -> None:
 
 def test_unrelated_commands_are_not_consumed() -> None:
     assert not consume("ios", "GigabitEthernet1/0/10", "switchport mode access", {})
+
+
+@pytest.mark.parametrize("suffix", ["protect", "protect log"])
+def test_eos_compact_protect_enables_without_inserting_a_command(suffix):
+    commands = [
+        "switchport port-security violation " + suffix,
+        "switchport port-security mac-address maximum 2",
+    ]
+    config = _project("eos", "Ethernet2", commands)
+    assert config["port-security"]["enabled"] is True
+    assert config["port-security"]["command-order"] == ["violation", "maximum"]
+    assert lines("eos", "Ethernet2", config) == commands
+    with pytest.raises(ConfigError):
+        consume("eos", "Ethernet2", "switchport port-security", config)
+    with pytest.raises(ConfigError):
+        consume("eos", "Ethernet2", commands[0], config)
+
+
+@pytest.mark.parametrize("profile", ["ios", "iosxe", "iosxe_sdwan", "nxos"])
+def test_implicit_protect_enable_is_eos_only(profile):
+    with pytest.raises(ConfigError):
+        consume(profile, "Ethernet2", "switchport port-security violation protect", {})
+
+
+@pytest.mark.parametrize(
+    "setting", ["maximum 2", "mac-address maximum 2", "violation restrict", "violation shutdown"]
+)
+def test_eos_other_settings_cannot_imply_enablement(setting):
+    with pytest.raises(ConfigError):
+        consume("eos", "Ethernet2", "switchport port-security " + setting, {})
