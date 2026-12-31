@@ -18,6 +18,7 @@ OUTCOMES = {
     "service-vpn": "different",
     "omitted-vpn": "different",
     "site-change": "different",
+    "local-acl": "different",
     "transport-change": "different",
     "omp-added": "different",
     "unsupported-parcel": "unsupported-parcels",

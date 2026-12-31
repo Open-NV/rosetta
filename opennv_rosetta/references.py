@@ -100,6 +100,30 @@ def check_references(
             ref("eos-ipsec-external-authentication-material", index, False)
     interfaces = device.get("interfaces", {}).get("interface", [])
     interface_names = {row["name"] for row in interfaces}
+    wan = device.get("sd-wan", {})
+    local = wan.get("managed-policy", {})
+    lists = {
+        ("ipv4" if kind == "access-list" else "ipv6", acl["name"])
+        for kind in ("access-list", "ipv6-access-list")
+        for acl in local.get(kind, [])
+    }
+    prefixes = {(row["kind"], row["name"]) for row in wan.get("prefix-object", [])}
+    for index, port in enumerate(wan.get("transport", []), 1):
+        if "local-access-group" in port:
+            ref("sdwan-local-acl-interface", index, port["name"] in interface_names)
+        for binding in port.get("local-access-group", []):
+            family, direction = binding["family"], binding["direction"]
+            ref(f"sdwan-local-{family}-acl-{direction}", index, (family, binding["name"]) in lists)
+    for family, key, kind in (
+        ("ipv4", "access-list", "data-prefix-list"),
+        ("ipv6", "ipv6-access-list", "data-ipv6-prefix-list"),
+    ):
+        for index, sequence in enumerate(
+            (seq for acl in local.get(key, []) for seq in acl["policy-sequence"]), 1
+        ):
+            for side in ("source", "destination"):
+                if name := sequence["match"].get(side + "-data-prefix-list"):
+                    ref(f"sdwan-local-{family}-{side}-prefix-list", index, (kind, name) in prefixes)
     controls = device.get("sonic-non-bgp-ops", {})
     groups = {row["name"] for row in controls.get("copp-group", [])}
     for index, row in enumerate(controls.get("copp-trap", []), 1):

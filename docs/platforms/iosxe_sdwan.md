@@ -4,6 +4,8 @@
 
 Catalyst SD-WAN is an IOS XE operating mode with overlay control, management and policy semantics. Examples show native cEdge device CLI fragments. A working overlay also needs provisioned identity, certificates, control components, transport reachability and compatible management releases.
 
+See [local IPv4 and IPv6 filters](../managed-policy.md) and [compare two saved configurations with a Manager preview](../../fixtures/manager/local-acl/README.md). These examples use synthetic data. An onboarded router is still needed to test enforcement.
+
 ## Lab constraints
 
 Use a licensed Catalyst 8000V controller-mode image or supported edge hardware with SD-WAN Manager, Validator and Controller services. Autonomous IOS XE lacks Catalyst SD-WAN overlay control and management. Commands can be restricted or reconciled by attached templates. Controller-managed devices can be in Manager mode or CLI mode. Verify the qualified-command reference and manager/device release pairing.

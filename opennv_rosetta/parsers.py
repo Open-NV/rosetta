@@ -931,9 +931,23 @@ class Projection:
             return True
         if os == "iosxe_sdwan" and (
             (s.parents or (line,))[0]
-            in {"sdwan", "policy", "bfd", "port-channel load-balance-hash-algo sdwan"}
+            in {
+                "sdwan",
+                "policy",
+                "policy lists",
+                "bfd",
+                "port-channel load-balance-hash-algo sdwan",
+            }
             or (s.parents or (line,))[0].startswith(
-                ("bfd ", "no bfd enhanced-app-route ", "endpoint-tracker ")
+                (
+                    "bfd ",
+                    "no bfd enhanced-app-route ",
+                    "endpoint-tracker ",
+                    "sdwan interface ",
+                    "policy ipv6",
+                    "policy access-list ",
+                    "policy lists ",
+                )
             )
         ):
             return sdwan.parse_statement(self.overlay, s)

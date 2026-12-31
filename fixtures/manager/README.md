@@ -36,6 +36,8 @@ of the effective configuration and control/data-plane state after rollback.
 
 ## Compare a preview with both device views
 
+Try the [IPv4 and IPv6 filter example](local-acl/README.md) to catch a router that saved a filter but left it off the Ethernet port.
+
 Did the router keep the change? The [RIP preview](rip-passive.json) makes an Ethernet interface passive. These **synthetic** files demonstrate the offline comparison. Run from the repository root.
 
 ```sh

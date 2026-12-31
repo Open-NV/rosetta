@@ -5,6 +5,7 @@ from decimal import Decimal
 
 from . import managed_policy, sdwan_bfd
 from .model import ConfigError, ip
+from .native import Statement
 from .policy import clause, qualifiers, validate_rule
 
 SYSTEM_NUMBERS = (
@@ -259,6 +260,32 @@ def parse_statement(state, stmt):
     """Project only the cEdge SD-WAN subtree, excluding centralized policy."""
     parents, line = stmt.parents, stmt.command
     top = (parents or (line,))[0]
+    # Cisco publishes both the separate CLI modes and compact add-on commands.
+    # Expand only understood parent paths, before the usual scope checks.
+    if top.startswith("policy "):
+        child = top[7:]
+        if child.startswith("lists "):
+            path = ("policy", "lists", child[6:])
+        else:
+            path = ("policy", child)
+        if not parents:
+            state["policy-seen"] = True
+            if path[1] == "lists":
+                state.setdefault("prefix-object", {})
+        path += (*parents[1:], line) if parents else ()
+        return parse_statement(state, Statement(stmt.index, path[:-1], path[-1]))
+    if top.startswith("sdwan interface "):
+        m = re.fullmatch(r"sdwan interface (\S+)(?: ((?:ipv6 )?access-list \S+ (?:in|out)))?", top)
+        if not m or (parents and m[2]):
+            return False
+        header = "interface " + m[1]
+        if not parents:
+            state.setdefault("transport", {}).setdefault(m[1], {"name": m[1]})
+            if not m[2]:
+                return True
+            line = m[2]
+        parents = ("sdwan", header, *parents[1:])
+        top = "sdwan"
     if sdwan_bfd.parse_statement(state, stmt):
         return True
     if m := re.fullmatch(r"endpoint-tracker (\S+)", top):
@@ -339,6 +366,8 @@ def parse_statement(state, stmt):
         return False
     cfg = state["transport"][interface[1]]
     if len(parents) == 2:
+        if managed_policy.attach(cfg, line):
+            return True
         if line == "tunnel-interface":
             cfg.setdefault("tunnel", {})
             return True
@@ -498,8 +527,9 @@ def validate_wan(wan):
         if "tloc-extension" in iface:
             if "tunnel" in iface or iface["tloc-extension"] == name:
                 raise ConfigError("TLOC extension needs a distinct transport")
-        elif "tunnel" not in iface:
+        elif "tunnel" not in iface and not iface.get("local-access-group"):
             raise ConfigError("Empty SD-WAN transport")
+        managed_policy.validate_bindings(iface)
         tunnel = iface.get("tunnel", {})
         if "bind" in tunnel and (
             not re.fullmatch(r"Loopback[0-9]+", name) or tunnel["bind"] == name
@@ -524,8 +554,6 @@ def lines(wan, *, flow_commands=()):
     ):
         result.append("policy")
         result.extend(flow_commands)
-    if local := wan.get("managed-policy"):
-        result.extend(managed_policy.lines(local))
     if groups := wan.get("prefix-object"):
         result.append(" lists")
         for group in groups:
@@ -533,6 +561,8 @@ def lines(wan, *, flow_commands=()):
             cmd = "ipv6-prefix" if "ipv6" in group["kind"] else "ip-prefix"
             result.extend("   " + cmd + " " + clause(entry) for entry in group["prefix-entry"])
             result.append("  !")
+    if local := wan.get("managed-policy"):
+        result.extend(managed_policy.lines(local))
     if visibility := wan.get("app-visibility"):
         if visibility.get("enabled"):
             result.append(" app-visibility")
@@ -594,9 +624,10 @@ def lines(wan, *, flow_commands=()):
                 result.append(" !")
     for iface in wan.get("transport", []):
         result.append(" interface " + iface["name"])
+        result.extend(managed_policy.attachment_lines(iface))
         if dest := iface.get("tloc-extension"):
             result.append("  tloc-extension " + dest)
-        else:
+        elif "tunnel" in iface:
             tunnel = iface["tunnel"]
             result.append("  tunnel-interface")
             if encapsulation := tunnel.get("encapsulation"):

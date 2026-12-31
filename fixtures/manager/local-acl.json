@@ -1,0 +1,4 @@
+{
+  "existingConfig": "interface GigabitEthernet5\n ip address 192.0.2.1 255.255.255.0\n!\npolicy\n access-list PARTNER\n  sequence 10\n   match\n    source-ip 198.51.100.0/24\n    protocol 6\n    destination-port 80\n   !\n   action accept\n    count WEB\n   !\n  !\n  default-action drop\n !\n!\nsdwan\n interface GigabitEthernet5\n  access-list PARTNER in\n !\n!\n",
+  "newConfig": "interface GigabitEthernet5\n ip address 192.0.2.1 255.255.255.0\n!\npolicy\n access-list PARTNER\n  sequence 10\n   match\n    source-ip 198.51.100.0/24\n    protocol 6\n    destination-port 443\n   !\n   action accept\n    count WEB\n   !\n  !\n  default-action drop\n !\n ipv6 access-list PARTNER6\n  sequence 10\n   match\n    traffic-class 10\n   !\n   action accept\n    count V6\n   !\n  !\n  default-action drop\n !\n!\nsdwan\n interface GigabitEthernet5\n  access-list PARTNER in\n  ipv6 access-list PARTNER6 in\n !\n!\n"
+}

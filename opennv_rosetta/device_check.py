@@ -883,6 +883,9 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
                 if settings.get("encrypt") is not True:
                     issues.add("macsec-authentication-only-review-required")
     for transport in device.get("sd-wan", {}).get("transport", []):
+        if transport.get("local-access-group"):
+            issues.add("sdwan-local-access-group-direction-and-device-readback-required")
+            issues.add("managed-release-template-ownership-and-rollback-review-required")
         if transport.get("tunnel", {}).get("encapsulation-options"):
             issues.add("sdwan-transport-tloc-and-weight-review-required")
         for service in transport.get("tunnel", {}).get("service", []):

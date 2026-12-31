@@ -10,7 +10,9 @@ module opennv-rosetta {
     description
       "Preserve autonomous IOS XE UTD inspection scope, sensor handoff,
        engine selection, failure action and advanced sensor rate.
-       Distinguish explicit EOS replay settings and MKA session periods.";
+       Distinguish explicit EOS replay settings and MKA session periods.
+       Add managed IOS XE SD-WAN IPv4 and IPv6 ACL match fields and
+       interface access-group bindings.";
   }
   revision 2026-12-30 {
     description
@@ -236,6 +238,9 @@ module opennv-rosetta {
       length "1..128";
       pattern '[a-zA-Z0-9][a-zA-Z0-9_.:/-]*';
     }
+  }
+  typedef managed-policy-name {
+    type string { length "1..63"; pattern '[A-Za-z0-9_][A-Za-z0-9_.-]*'; }
   }
   typedef aaa-address {
     type string { length "1..253"; pattern '[a-zA-Z0-9:.\-]+'; }
@@ -11623,45 +11628,101 @@ module opennv-rosetta {
         type enumeration { enum sdwan; }
         description "Explicit transport port-channel selection of the SD-WAN hash.";
       }
+      grouping local-packet-fields {
+        leaf source-data-prefix-list { type managed-policy-name; }
+        leaf destination-data-prefix-list { type managed-policy-name; }
+        list source-port {
+          key "first";
+          ordered-by user;
+          leaf first { type uint16; }
+          leaf last { type uint16; must ". > ../first"; }
+        }
+        list destination-port {
+          key "first";
+          ordered-by user;
+          leaf first { type uint16; }
+          leaf last { type uint16; must ". > ../first"; }
+        }
+        list packet-length {
+          key "first";
+          ordered-by user;
+          leaf first { type uint16; }
+          leaf last { type uint16; must ". > ../first"; }
+        }
+        leaf tcp { type enumeration { enum syn; } }
+        leaf plp { type enumeration { enum high; enum low; } }
+      }
+      grouping local-filter-action {
+        container action {
+          presence "Explicit local ACL action.";
+          leaf type { type enumeration { enum accept; enum drop; } mandatory true; }
+          leaf log { type boolean; must ". = 'true'"; }
+          leaf count { type managed-policy-name; }
+          leaf class {
+            type identifier;
+            must "../type = 'accept'";
+          }
+          leaf policer {
+            type leafref { path "../../../../policer/name"; }
+            must "../type = 'accept'";
+          }
+        }
+      }
       container managed-policy {
-        presence "Explicit local IOS XE Catalyst SD-WAN policers and IPv4 access lists.";
+        presence "Explicit local IOS XE Catalyst SD-WAN policers and IPv4 or IPv6 access lists.";
         leaf profile { type enumeration { enum iosxe_sdwan; } mandatory true; }
         list policer {
           key "name";
-          leaf name { type string { length "1..63"; pattern '[A-Za-z0-9_][A-Za-z0-9_.-]*'; } }
+          leaf name { type managed-policy-name; }
           leaf rate { type uint64 { range "8..10000000000"; } mandatory true; }
           leaf burst { type uint32 { range "15000..10000000"; } mandatory true; }
           leaf exceed { type enumeration { enum drop; enum remark; } mandatory true; }
         }
         list access-list {
           key "name";
-          leaf name { type string { length "1..63"; pattern '[A-Za-z0-9_][A-Za-z0-9_.-]*'; } }
+          leaf name { type managed-policy-name; }
           list policy-sequence {
             min-elements 1;
             key "number";
             ordered-by system;
             leaf number { type uint16 { range "0..65535"; } }
             container match {
-              presence "At least one supported IPv4 address match.";
+              presence "At least one supported IPv4 match condition.";
               leaf source-ip { type prefix; must "not(contains(., ':'))"; }
               leaf destination-ip { type prefix; must "not(contains(., ':'))"; }
-              must "source-ip or destination-ip";
+              uses local-packet-fields;
+              leaf protocol { type uint8; }
+              leaf dscp { type uint8 { range "0..63"; } }
+              must "source-ip or destination-ip or source-data-prefix-list or destination-data-prefix-list or source-port or destination-port or packet-length or tcp or plp or protocol or dscp";
             }
-            container action {
-              presence "Explicit local ACL action.";
-              leaf type { type enumeration { enum accept; enum drop; } mandatory true; }
-              leaf log { type boolean; must ". = 'true'"; }
-              leaf count { type string { length "1..63"; pattern '[A-Za-z0-9_][A-Za-z0-9_.-]*'; } }
-              leaf policer {
-                type leafref { path "../../../../policer/name"; }
-                must "../type = 'accept'";
-              }
-            }
-            must "action";
+            uses local-filter-action;
+            must "match and action";
           }
           leaf default-action { type enumeration { enum accept; enum drop; } }
         }
-        must "policer or access-list";
+        list ipv6-access-list {
+          key "name";
+          leaf name { type managed-policy-name; }
+          list policy-sequence {
+            min-elements 1;
+            key "number";
+            ordered-by system;
+            leaf number { type uint16 { range "0..65535"; } }
+            container match {
+              presence "At least one supported IPv6 match condition.";
+              leaf source-ip { type prefix; must "contains(., ':')"; }
+              leaf destination-ip { type prefix; must "contains(., ':')"; }
+              uses local-packet-fields;
+              leaf next-header { type uint8; }
+              leaf traffic-class { type uint8 { range "0..63"; } }
+              must "source-ip or destination-ip or source-data-prefix-list or destination-data-prefix-list or source-port or destination-port or packet-length or tcp or plp or next-header or traffic-class";
+            }
+            uses local-filter-action;
+            must "match and action";
+          }
+          leaf default-action { type enumeration { enum accept; enum drop; } }
+        }
+        must "policer or access-list or ipv6-access-list";
       }
       container app-visibility {
         presence "Cisco IOS XE Catalyst SD-WAN application visibility policy.";
@@ -11747,6 +11808,12 @@ module opennv-rosetta {
         key "name";
         leaf name { type identifier; }
         leaf tloc-extension { type identifier; }
+        list local-access-group {
+          key "family direction";
+          leaf family { type enumeration { enum ipv4; enum ipv6; } }
+          leaf direction { type enumeration { enum in; enum out; } }
+          leaf name { type managed-policy-name; mandatory true; }
+        }
         container tunnel {
           presence "Explicit SD-WAN tunnel-interface.";
           leaf encapsulation { type enumeration { enum ipsec; enum gre; } }

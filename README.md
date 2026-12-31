@@ -125,7 +125,7 @@ See [how to translate a tagged Ethernet link, DNS and NTP](docs/openconfig.md#mo
 
 ## Help test Rosetta on real networks
 
-We developed and tested most features in virtual labs. Many tests confirm that a device stored a setting. Fewer check how it handled traffic. [See what we tested on each OS](inventory/qualification.md).
+We developed and tested most features in virtual labs. Many tests confirm that a device saved a setting. Fewer check how it handled traffic. **Help us test the commands and variations you use in production.** [See what we tested on each OS](inventory/qualification.md).
 
 **Test a production configuration offline.** Use a copy you’re authorized to review and keep it outside the repository. For example, to check an Arista EOS file in the parent directory, run
 
@@ -133,7 +133,7 @@ We developed and tested most features in virtual labs. Many tests confirm that a
 .venv/bin/rosetta audit eos ../leaf.cfg
 ```
 
-[Check the report](docs/audit.md#what-to-do-if-the-file-is-unsupported) and [contribute a small, sanitized example](CONTRIBUTING.md#share-a-production-example). Tell us the device model, OS version, what you expected and what happened. Examples that worked on real hardware help too. Never post a full configuration or secrets.
+[Check the report](docs/audit.md#what-to-do-if-the-file-is-unsupported), then [open a pull request with a few sanitized lines](CONTRIBUTING.md#share-a-production-example). Include the device model, OS version, what you expected and what happened. Successful examples help too. We can turn your example into an automated test. Never post a full configuration, secrets or identifying details.
 
 ## Supported operating systems
 

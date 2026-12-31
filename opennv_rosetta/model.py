@@ -1012,6 +1012,8 @@ KEYS = {
     "chain-service": ("type",),
     "chain-endpoint": ("role", "direction"),
     "policy-sequence": ("number",),
+    "ipv6-access-list": ("name",),
+    "local-access-group": ("family", "direction"),
     "ipv4-sgt-map": ("source-ip",),
     "queue": ("id",),
     "qos-service-policy-binding": ("target-kind", "target", "direction", "policy-name"),
@@ -1296,7 +1298,10 @@ def merge(candidate, running):
         # local list keys need not match similarly named lists elsewhere.
         if member in FEATURES and old == new:
             return old
-        if member in {"managed-policy", "managed-services", "managed-sig"} and old != new:
+        if (
+            member in {"managed-policy", "managed-services", "managed-sig", "local-access-group"}
+            and old != new
+        ):
             raise ConfigError("Review managed policy and service changes as a unit")
         if member in {"redistribute-omp", "stub"} and isinstance(new, dict):
             return new

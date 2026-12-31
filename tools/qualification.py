@@ -68,6 +68,7 @@ MANAGER_EXAMPLES = {
         "fixtures/manager/urpf-cli-addon.json",
         "fixtures/manager/urpf-cli-omitted.json",
     ),
+    "Localized policy": ("fixtures/manager/local-acl.json",),
     "OMP": ("fixtures/manager/omp-added.json",),
     "Transport VPN": ("fixtures/manager/transport-change.json",),
     "SPAN and ERSPAN": tuple(
@@ -215,6 +216,11 @@ LAB_OBJECTIVES = {
         "Verify UTD traffic selection on routed Ethernet, the data interface and actual sensor "
         "status. Compare selected and unselected flows on an isolated router. Check behavior "
         "during engine failure and recovery for the configured release and service image."
+    ),
+    ("iosxe_sdwan", "Localized policy"): (
+        "Compare both device views with the Manager preview. Check IPv4 and IPv6 lists, "
+        "prefix references and direction on each Ethernet port. Test matching and unmatched "
+        "traffic, counters, default drop and rollback."
     ),
     ("iosxe_sdwan", "Service insertion"): (
         "Check Manager ownership, service-chain policy, service reachability and return path. "

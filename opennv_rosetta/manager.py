@@ -105,6 +105,54 @@ def _urpf_lines(text):
     }
 
 
+def _local_acl_changes(target, observed):
+    """Compare normalized local filters without including any user values in reports."""
+
+    def bindings(wan):
+        result = {}
+        for port in wan.get("transport", {}).values():
+            for group in port.get("local-access-group", {}).values():
+                key = (port["name"], group["family"], group["name"])
+                result.setdefault(key, set()).add(group["direction"])
+        return result
+
+    want = target[ROOT].get("sd-wan", {})
+    have = observed[ROOT].get("sd-wan", {})
+    before, after = bindings(want), bindings(have)
+    changes = set()
+    for key in before.keys() | after.keys():
+        family = key[1]
+        expected, actual = before.get(key, set()), after.get(key, set())
+        if expected - actual and actual - expected:
+            changes.add(f"{family}-acl-direction-changed")
+        elif expected - actual:
+            changes.add(f"{family}-acl-binding-missing")
+        elif actual - expected:
+            changes.add(f"{family}-acl-binding-unexpected")
+
+    for family, kind in (("ipv4", "access-list"), ("ipv6", "ipv6-access-list")):
+        planned = want.get("managed-policy", {}).get(kind, {})
+        saved = have.get("managed-policy", {}).get(kind, {})
+        if planned.keys() != saved.keys():
+            changes.add(f"{family}-acl-definitions-changed")
+        for key in planned.keys() & saved.keys():
+            left, right = planned[key], saved[key]
+            if left.get("default-action") != right.get("default-action"):
+                changes.add(f"{family}-acl-default-changed")
+            a, b = left["policy-sequence"], right["policy-sequence"]
+            if a.keys() != b.keys():
+                changes.add(f"{family}-acl-sequences-changed")
+            for number in a.keys() & b.keys():
+                x, y = a[number], b[number]
+                if x["action"] != y["action"]:
+                    changes.add(f"{family}-acl-action-changed")
+                for field in x["match"].keys() | y["match"].keys():
+                    if x["match"].get(field) != y["match"].get(field):
+                        label = "port" if field in {"source-port", "destination-port"} else "match"
+                        changes.add(f"{family}-acl-{label}-changed")
+    return sorted(changes)
+
+
 def audit_readbacks(text: str, sdwan_running: str, running: str) -> ManagerReadbacks:
     """Compare like-for-like saved snippets from the same managed device and change."""
     preview, baseline, target, proposed = _preview(text)
@@ -130,6 +178,8 @@ def audit_readbacks(text: str, sdwan_running: str, running: str) -> ManagerReadb
         else:
             status = "different"
         findings.append(f"{label}-{status}")
+        if model is not None and target is not None:
+            findings.extend(f"{label}-{change}" for change in _local_acl_changes(target, model))
         return status, model
 
     sdwan_status, left = compare("sdwan-running", sdwan_running)

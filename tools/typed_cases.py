@@ -10,6 +10,7 @@ if __package__:
     from .ios_reflector_vectors import vectors as ios_reflector_vectors
     from .isis_vectors import vectors as isis_vectors
     from .large_community_vectors import vectors as large_community_vectors
+    from .managed_acl_vectors import vectors as managed_acl_vectors
     from .managed_bgp_vectors import vectors as managed_bgp_vectors
     from .managed_dhcp_vectors import vectors as managed_dhcp_vectors
     from .provisioning_vectors import vectors as provisioning_vectors
@@ -23,6 +24,7 @@ else:
     from ios_reflector_vectors import vectors as ios_reflector_vectors
     from isis_vectors import vectors as isis_vectors
     from large_community_vectors import vectors as large_community_vectors
+    from managed_acl_vectors import vectors as managed_acl_vectors
     from managed_bgp_vectors import vectors as managed_bgp_vectors
     from managed_dhcp_vectors import vectors as managed_dhcp_vectors
     from provisioning_vectors import vectors as provisioning_vectors
@@ -5495,6 +5497,7 @@ def vectors(platform):
     yield from vyos_mka_vectors(platform, case)
     yield from vyos_qos_vectors(platform, case)
     yield from ios_reflector_vectors(platform, case)
+    yield from managed_acl_vectors(platform, case)
     yield from managed_bgp_vectors(platform, case)
     yield from managed_dhcp_vectors(platform, case)
     yield from tracker_vectors(platform, case)
