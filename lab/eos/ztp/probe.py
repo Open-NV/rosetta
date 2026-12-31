@@ -37,9 +37,18 @@ def observe(cid, state):
     status = run_guest(cid, "Cli", "-p", "15", "-c", "show zerotouch")
     print(state, status[:512], flush=True)  # private log only
     running = run_guest(cid, "Cli", "-p", "15", "-c", "show running-config")
-    logs = run_guest(cid, "cat", "/tmp/rosetta-ztp.log")
-    if "listening on labmgmt0" not in logs:
-        raise CampaignError("No private DHCP observer")
+    logs = run_guest(cid, "cat", "/mnt/flash/.rosetta-ztp.log")
+    observer = run_guest(cid, "cat", "/mnt/flash/.rosetta-ztp.pid").strip()
+    if not observer.isdecimal():
+        raise CampaignError("Invalid DHCP observer")
+    live = run_guest(cid, "ps", "-e", "-o", "pid=,comm=")
+    listening = (observer, "tcpdump") in {
+        tuple(line.split()) for line in live.splitlines()
+    } and "listening on labmgmt0" in logs
+    complete = "8 packets captured" in logs and "listening on labmgmt0" in logs
+    if not listening and not complete:
+        print("Observer incomplete", logs[:160], flush=True)
+    count = len(re.findall(r"DHCP-Message .*?: Discover\b", logs))
     saved = "hostname ROSETTA-ZTP-SAVED" in running.splitlines()
     if saved != (startup is not None):
         raise CampaignError("Unexpected startup hostname")
@@ -51,7 +60,11 @@ def observe(cid, state):
         "zerotouch-config": flag.decode("ascii") if flag else None,
         "startup-config": startup.decode("ascii") if startup else None,
         "saved_hostname_loaded": saved,
-        "discover_count": len(re.findall(r"DHCP-Message .*?: Discover\b", logs)),
+        "observer": "listening" if listening else "complete" if complete else "incomplete",
+        "discover_count": count if listening or complete else None,
+        "script_timeout_seconds": int(m[1])
+        if (m := re.search(r"Script Exec Timeout: (\d+)", status))
+        else None,
         "disabled_status": bool(re.search(r"\bdisabled\b", status, re.I)),
         "active_status": bool(re.search(r"\b(active|in progress)\b", status, re.I)),
     }

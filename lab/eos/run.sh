@@ -937,7 +937,9 @@ ip link set eth0 up || exit 1
 ip addr add 172.31.255.1/30 dev labmgmt0 || exit 1
 ip link set labmgmt0 up || exit 1
 if [ "${ROSETTA_EOS_ZTP:-0}" = 1 ]; then
-  tcpdump -p -l -nn -v -i labmgmt0 -c 8 "udp src port 68 and udp dst port 67" >/tmp/rosetta-ztp.log 2>&1 &
+  # Guest initialization replaces /tmp. Keep the bounded observer on its private flash.
+  tcpdump -p -l -nn -v -i labmgmt0 -c 8 "udp src port 68 and udp dst port 67" >/mnt/flash/.rosetta-ztp.log 2>&1 &
+  echo "$!" >/mnt/flash/.rosetta-ztp.pid
 fi
 ip link add eth1 type veth peer name labdata0 || exit 1
 ip link set eth1 up || exit 1
