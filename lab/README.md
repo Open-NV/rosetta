@@ -95,6 +95,7 @@ stopped before the next boot.
 The [dual-stack relay candidate](vyos/relaydual/README.md) and the
 [cEOS DHCP client](../docs/address-clients.md) run in separate guests. Their
 readbacks establish request and relay configuration without a DHCP server.
+A [separate cEOS trial](../docs/address-clients.md#verify-address-acquisition-and-withdrawal) used a private DHCP server to check two different leases and connected route withdrawal.
 
 The [VyOS relay packet trial](vyos/relayprobe/README.md) retains each attempt to exchange DHCP messages across two guest-only Ethernet segments. The [Option 82 trial](vyos/relayguard/README.md) adds an existing relay address, controls and a policy restore.
 

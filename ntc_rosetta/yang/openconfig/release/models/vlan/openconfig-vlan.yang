@@ -12,7 +12,7 @@ module openconfig-vlan {
   import openconfig-interfaces { prefix oc-if; }
   import openconfig-if-ethernet { prefix oc-eth; }
   import openconfig-if-aggregate { prefix oc-lag; }
-  import iana-if-type { prefix ianaift; }
+  import iana-if-type { prefix iana-if-type; }
   import openconfig-extensions { prefix oc-ext; }
 
   // meta
@@ -973,7 +973,8 @@ module openconfig-vlan {
       "Adds configuration and state for routed VLAN interfaces";
 
     uses vlan-routed-top {
-      when "current()/oc-if:config/oc-if:type = 'ianaift:l3ipvlan'" {
+      // OpenNV matches the canonical JSON identity with the same imported type.
+      when "current()/oc-if:config/oc-if:type = 'iana-if-type:l3ipvlan'" {
       description
         "Active when the interface is a logical interface providing
         L3 routing for VLANs";

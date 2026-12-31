@@ -23,6 +23,10 @@ cross-profile rejection and missing review conditions. Same-family static and
 dynamic combinations outside VyOS remain unqualified. An unmodeled option
 requires a new test before it can be rendered safely.
 
+## Translate a request through OpenConfig
+
+[Move a VyOS DHCP client to EOS](openconfig.md#move-a-dhcp-client-from-vyos-to-eos) shows the command, JSON field and target configuration. The [conversion tests](../tests/opennv/test_openconfig_dhcp.py) check seven OS profiles. They also verify that Rosetta stops on the [Rapid Commit option saved by IOS XE](../fixtures/captures/iosxe/c8000v-handoff/trial-1/selected.cfg). Reducing that request to a simple on/off setting would change its meaning.
+
 ## IPv6 autoconfiguration on IOS and standalone IOS XE
 
 On routed Ethernet, `ipv6 enable` turns on IPv6 processing and configures a link-local address. `ipv6 address autoconfig` uses advertised prefixes to build addresses. The optional `default` keyword requests a default route through the selected router. Rosetta keeps these settings separate from DHCPv6, including when the same port receives IPv4 over DHCP.
@@ -37,8 +41,23 @@ With the other guests off, run `bash lab/eos/run.sh campaign-dhcp-client`.
 The [fixed plan](../lab/eos/campaign/dhcp-client-v1.json) has one Ethernet
 port on a network-isolated guest. Compare the sanitized evidence with
 `python lab/eos/campaign/validate_report.py fixtures/captures/eos/dhcp-client/trial-1.json`.
-The trial validates request retention only. A separate server and packet
-capture would be needed to establish address acquisition, renewal and release.
+That first trial checked whether EOS saved the request.
+
+### Verify address acquisition and withdrawal
+
+In a separate run, cEOSarm-lab 4.35.8M received two different addresses after we applied the [translated commands](../examples/eos-dhcp.cfg) twice. A synthetic DHCP server ran on the private end of Ethernet2. It sent one offer and one acknowledgment per request. We checked the address and route twice at each step.
+
+| Action on Ethernet2 | IPv4 address | Connected route to `192.0.2.0/24` |
+|---|---|---|
+| Start with a routed port | None | Absent |
+| Apply the translated request | `192.0.2.10/24` | Present |
+| Clear the address | None | Absent |
+| Apply the same request again | `192.0.2.20/24` | Present |
+| Clear the address again | None | Absent |
+
+Run `bash lab/eos/run.sh client-lease` with other guests stopped to repeat the trial on a fresh isolated switch. The setup enables routing and brings the port up. The test uses `no ip address` to clear the dedicated lab port. This can remove an existing address on a live network.
+
+The [saved results](../fixtures/captures/eos/client-lease/observations.json) and [image and script versions](../fixtures/captures/eos/client-lease/provenance.json) support [offline replay](../tests/opennv/test_eos_client_lease.py). These checks leave renewal, server-side release, traffic forwarding, restart and physical ports open.
 
 For forwarding DHCP requests on behalf of other clients, see the separate
 [IPv4](../lab/vyos/relayedge/README.md) and [dual-stack relay](../lab/vyos/relaydual/README.md)

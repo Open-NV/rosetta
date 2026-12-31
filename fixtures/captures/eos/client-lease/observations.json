@@ -1,0 +1,144 @@
+{
+  "started": "2026-12-31T20:32:25.872825+00:00",
+  "stages": [
+    {
+      "stage": "baseline",
+      "accepted": [
+        "ip routing",
+        "interface Ethernet2",
+        "no switchport",
+        "no shutdown"
+      ],
+      "readback": {
+        "config": [
+          "interface Ethernet2",
+          "no switchport"
+        ],
+        "address": null,
+        "connected": false
+      },
+      "repeat": {
+        "config": [
+          "interface Ethernet2",
+          "no switchport"
+        ],
+        "address": null,
+        "connected": false
+      }
+    },
+    {
+      "stage": "first",
+      "accepted": [
+        "interface Ethernet2",
+        "no switchport",
+        "ip address dhcp"
+      ],
+      "exchange": {
+        "discover": 1,
+        "offer": 1,
+        "request": 1,
+        "ack": 1,
+        "decline": 0
+      },
+      "readback": {
+        "config": [
+          "interface Ethernet2",
+          "no switchport",
+          "ip address dhcp"
+        ],
+        "address": "192.0.2.10/24",
+        "connected": true
+      },
+      "repeat": {
+        "config": [
+          "interface Ethernet2",
+          "no switchport",
+          "ip address dhcp"
+        ],
+        "address": "192.0.2.10/24",
+        "connected": true
+      }
+    },
+    {
+      "stage": "clear",
+      "accepted": [
+        "interface Ethernet2",
+        "no ip address"
+      ],
+      "readback": {
+        "config": [
+          "interface Ethernet2",
+          "no switchport"
+        ],
+        "address": null,
+        "connected": false
+      },
+      "repeat": {
+        "config": [
+          "interface Ethernet2",
+          "no switchport"
+        ],
+        "address": null,
+        "connected": false
+      }
+    },
+    {
+      "stage": "second",
+      "accepted": [
+        "interface Ethernet2",
+        "no switchport",
+        "ip address dhcp"
+      ],
+      "exchange": {
+        "discover": 1,
+        "offer": 1,
+        "request": 1,
+        "ack": 1,
+        "decline": 0
+      },
+      "readback": {
+        "config": [
+          "interface Ethernet2",
+          "no switchport",
+          "ip address dhcp"
+        ],
+        "address": "192.0.2.20/24",
+        "connected": true
+      },
+      "repeat": {
+        "config": [
+          "interface Ethernet2",
+          "no switchport",
+          "ip address dhcp"
+        ],
+        "address": "192.0.2.20/24",
+        "connected": true
+      }
+    },
+    {
+      "stage": "reset",
+      "accepted": [
+        "interface Ethernet2",
+        "no ip address"
+      ],
+      "readback": {
+        "config": [
+          "interface Ethernet2",
+          "no switchport"
+        ],
+        "address": null,
+        "connected": false
+      },
+      "repeat": {
+        "config": [
+          "interface Ethernet2",
+          "no switchport"
+        ],
+        "address": null,
+        "connected": false
+      }
+    }
+  ],
+  "complete": true,
+  "finished": "2026-12-31T20:33:13.207003+00:00"
+}

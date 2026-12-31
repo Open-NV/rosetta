@@ -20,6 +20,11 @@ INSTANCES = "openconfig-network-instance:network-instances"
 L3VRF = "openconfig-network-instance-types:L3VRF"
 IPV4 = "openconfig-if-ip:ipv4"
 IPV6 = "openconfig-if-ip:ipv6"
+_ROUTED_VLAN = "openconfig-vlan:routed-vlan"
+_L3VLAN = "iana-if-type:l3ipvlan"
+_SVI = re.compile(r"Vlan([1-9][0-9]{0,3})")
+_MANAGEMENT = re.compile(r"mgmt0|MgmtEth[0-9]+/(?:RP|RSP)?[0-9]+/CPU[0-9]+/[0-9]+")
+_FAMILIES = {IPV4: "ipv4", IPV6: "ipv6"}
 _IPV4_ROLES = frozenset({"ios", "iosxe", "iosxe_sdwan", "iosxr", "nxos", "eos"})
 _ETHERNET = re.compile(
     r"(?:Ethernet|(?:Ten|TwentyFive|Forty|Hundred|FourHundred)?GigabitEthernet|FastEthernet|TenGigE|TwentyFiveGigE|"
@@ -55,8 +60,10 @@ def _check_schema(data):
 def _interface_type(name):
     if re.fullmatch(r"(?:Loopback[0-9]+|lo[0-9]*)", name):
         return "iana-if-type:softwareLoopback"
-    if _ETHERNET.fullmatch(name):
+    if _ETHERNET.fullmatch(name) or _MANAGEMENT.fullmatch(name):
         return switched.ETH
+    if _SVI.fullmatch(name):
+        return _L3VLAN
     if switched.PORT_CHANNEL.fullmatch(name):
         return switched.LAG
     raise ConfigError("OpenConfig requires a recognized loopback or Ethernet interface")
@@ -107,6 +114,10 @@ def _export_unit(cfg, index, platform):
             entries[0]["config"]["type"] = "PRIMARY"
             entry["config"]["type"] = "SECONDARY"
         entries.append(entry)
+    client = cfg.get("address-client", {})
+    for family, key in _FAMILIES.items():
+        if key in client:
+            unit.setdefault(family, {})["config"] = {"dhcp-client": client[key]}
     return unit
 
 
@@ -132,7 +143,7 @@ def _export_ports(interfaces, vrfs, platform):
         if (
             item.keys() != {"name", "config"}
             or cfg.keys()
-            - {"name", "description", "enabled", "address", "dot1q", "vrf"}
+            - {"name", "description", "enabled", "address", "dot1q", "vrf", "address-client"}
             - switched.FIELDS
             or cfg.get("address") == []
         ):
@@ -144,6 +155,18 @@ def _export_ports(interfaces, vrfs, platform):
         index = int(suffix) if dot else 0
         config = {"name": parent, "type": _interface_type(parent)}
         port = ports.setdefault(parent, {"name": parent, "config": config})
+        if _MANAGEMENT.fullmatch(parent) and "address-client" not in cfg:
+            raise ConfigError("Only management ports with DHCP clients are mapped")
+        if config["type"] == _L3VLAN:
+            if "address-client" not in cfg or "vrf" in cfg or switched.FIELDS.intersection(cfg):
+                raise ConfigError("Expected a DHCP client on a standalone routed VLAN")
+            port["config"].update(_settings(cfg))
+            ip = _export_unit(cfg, 0, platform)
+            port[_ROUTED_VLAN] = {
+                "config": {"vlan": int(parent[4:])},
+                **{family: ip[family] for family in _FAMILIES if family in ip},
+            }
+            continue
         if switched.FIELDS.intersection(cfg):
             if dot:
                 raise ConfigError("Switched VLANs require a parent interface")
@@ -154,7 +177,7 @@ def _export_ports(interfaces, vrfs, platform):
             port["config"].update(_settings(cfg))
             if cfg.keys() == {"name"}:
                 bare.add(parent)
-        if index or "address" in cfg or "vrf" in cfg:
+        if index or "address" in cfg or "vrf" in cfg or "address-client" in cfg:
             units = port.setdefault("subinterfaces", {"subinterface": []})["subinterface"]
             units.append(_export_unit(cfg, index, platform))
         if "vrf" in cfg:
@@ -175,8 +198,24 @@ def _export_ports(interfaces, vrfs, platform):
     return list(ports.values())
 
 
-def _export(candidate, platform=None):
+def _export(candidate, platform=None, *, imported_clients=None):
     device = deepcopy(candidate[ROOT])
+    for row in device.get("interfaces", {}).get("interface", []):
+        cfg = row["config"]
+        if imported_clients is not None:
+            # Compare the original OpenConfig names before binding clients to target ports.
+            if row["name"] in imported_clients:
+                cfg["address-client"] = imported_clients[row["name"]]
+        elif client := cfg.get("address-client"):
+            if not platform or client["profile"] != platform:
+                raise ConfigError("Supply the matching DHCP client source profile")
+            options = client.keys() - {"profile", "ipv4", "ipv6"}
+            if options and not (platform == "nxos" and options == {"link-local-only"}):
+                raise ConfigError("OpenConfig DHCP cannot preserve extra client options")
+            if platform in {"nxos", "eos"} and _ETHERNET.fullmatch(row["name"]):
+                # A routed DHCP unit on these switch ports has a mandatory native prerequisite.
+                if cfg.pop("routed", None) is not True:
+                    raise ConfigError("Include no switchport for this DHCP client")
     switched.prepare_source(device, platform)
     if not device or device.keys() - {"system", "interfaces", "network-instances", "vlans"}:
         raise ConfigError(_ERROR)
@@ -270,13 +309,38 @@ def _ipv4_primary_first(rows):
     return sorted(rows, key=secondary)
 
 
-def _import_port(item, bindings):
+def _import_ip(unit, cfg, clients):
+    for family, key in _FAMILIES.items():
+        if family not in unit:
+            continue
+        group = unit[family]
+        if "dhcp-client" in group.get("config", {}):
+            value = group["config"]["dhcp-client"]
+            if type(value) is not bool:
+                raise ConfigError("Expected an explicit DHCP client boolean")
+            clients.setdefault(cfg["name"], {})[key] = value
+        if "addresses" in group:
+            addresses = group["addresses"]["address"]
+            if family == IPV4:
+                addresses = _ipv4_primary_first(addresses)
+            for address in addresses:
+                prefix = _integer(address["config"]["prefix-length"])
+                cfg.setdefault("address", []).append(f"{address['ip']}/{prefix}")
+
+
+def _import_port(item, bindings, clients):
     parent = item["name"]
     base = {"name": parent, **_settings(item["config"])}
     if switched.ETHERNET in item or switched.AGGREGATION in item:
         if "subinterfaces" in item:
             raise ConfigError("A switched port cannot also have routed units")
         base.update(switched.import_port(item))
+    if _ROUTED_VLAN in item:
+        svi = item[_ROUTED_VLAN]
+        tag = _integer(svi["config"]["vlan"])
+        if not 1 <= tag <= 4094 or parent != f"Vlan{tag}":
+            raise ConfigError("The SVI name must match its VLAN ID")
+        _import_ip(svi, base, clients)
     units = item.get("subinterfaces", {}).get("subinterface", [])
     rows = []
     for unit in units:
@@ -292,18 +356,10 @@ def _import_port(item, bindings):
             }
         if (parent, index) in bindings:
             cfg["vrf"] = bindings.pop((parent, index))
-        for family in (IPV4, IPV6):
-            if family not in unit:
-                continue
-            addresses = unit[family]["addresses"]["address"]
-            if family == IPV4:
-                addresses = _ipv4_primary_first(addresses)
-            for address in addresses:
-                prefix = _integer(address["config"]["prefix-length"])
-                cfg.setdefault("address", []).append(f"{address['ip']}/{prefix}")
+        _import_ip(unit, cfg, clients)
         if index:
             rows.append({"name": cfg["name"], "config": cfg})
-    if not units or base.keys() != {"name"}:
+    if not units or base.keys() != {"name"} or parent in clients:
         rows.insert(0, {"name": parent, "config": base})
     return rows
 
@@ -325,7 +381,7 @@ def _ordered(data):
         units = port.get("subinterfaces", {}).get("subinterface", [])
         units.sort(key=lambda row: row["index"])
         for unit in units:
-            if IPV4 in unit:
+            if "addresses" in unit.get(IPV4, {}):
                 group = unit[IPV4]["addresses"]
                 group["address"] = _ipv4_primary_first(group["address"])
                 # The explicit primary and the schema default are equivalent.
@@ -335,7 +391,7 @@ def _ordered(data):
     return result
 
 
-def _target_ports(device, platform, interface_map):
+def _target_ports(device, platform, interface_map, clients):
     ports = device.get("interfaces", {}).get("interface", [])
     parents = {item["name"].partition(".")[0] for item in ports}
     if not isinstance(interface_map, dict) or interface_map.keys() - parents:
@@ -345,10 +401,21 @@ def _target_ports(device, platform, interface_map):
         target = interface_map.get(parent, parent)
         if not isinstance(target, str) or _interface_type(parent) != _interface_type(target):
             raise ConfigError("The target interface must be the same type")
+        if bool(_MANAGEMENT.fullmatch(parent)) != bool(_MANAGEMENT.fullmatch(target)):
+            raise ConfigError("Management ports cannot be mapped to front-panel ports")
         if target in targets:
             raise ConfigError("Multiple source ports map to the same target")
         targets.add(target)
         if not platform:
+            continue
+        if _SVI.fullmatch(parent):
+            if platform != "nxos" or target != parent:
+                raise ConfigError("Keep the original Nexus DHCP VLAN ID")
+            continue
+        if _MANAGEMENT.fullmatch(parent):
+            if platform not in {"nxos", "iosxr"}:
+                raise ConfigError("Unsupported DHCP management target")
+            # Final native validation checks the platform-specific management name.
             continue
         if switched.PORT_CHANNEL.fullmatch(parent):
             if platform not in switched.PROFILES:
@@ -371,6 +438,13 @@ def _target_ports(device, platform, interface_map):
     for item in ports:
         parent, dot, suffix = item["name"].partition(".")
         cfg = item["config"]
+        if item["name"] in clients:
+            client = {"profile": platform, **clients[item["name"]]}
+            if platform == "nxos" and client.get("ipv6"):
+                client["link-local-only"] = True
+            if platform in {"eos", "nxos"} and _ETHERNET.fullmatch(parent):
+                cfg["routed"] = True
+            cfg["address-client"] = client
         item["name"] = cfg["name"] = interface_map.get(parent, parent) + dot + suffix
         if not dot:
             continue
@@ -393,6 +467,7 @@ def from_openconfig(data, *, platform=None, interface_map=None):
     _check_schema(data)
     device = {}
     bindings = {}
+    clients = {}
     try:
         if SYSTEM in data:
             device["system"] = import_system(data[SYSTEM])
@@ -403,11 +478,13 @@ def from_openconfig(data, *, platform=None, interface_map=None):
                 "interface": [
                     row
                     for item in data[INTERFACES]["interface"]
-                    for row in _import_port(item, bindings)
+                    for row in _import_port(item, bindings, clients)
                 ]
             }
         candidate = validate({ROOT: device})
-        if bindings or _ordered(_export(candidate)) != _ordered(data):
+        if clients and platform is None:
+            raise ConfigError("Specify a target platform for DHCP clients")
+        if bindings or _ordered(_export(candidate, imported_clients=clients)) != _ordered(data):
             raise ConfigError(_ERROR)
     except (KeyError, IndexError, TypeError, AttributeError):
         raise ConfigError(_ERROR) from None
@@ -415,6 +492,6 @@ def from_openconfig(data, *, platform=None, interface_map=None):
         return candidate
     if platform is not None:
         _require_ipv4_roles(device, platform)
-    _target_ports(device, platform, {} if interface_map is None else interface_map)
+    _target_ports(device, platform, {} if interface_map is None else interface_map, clients)
     switched.prepare_target(device, platform)
     return validate({ROOT: device})

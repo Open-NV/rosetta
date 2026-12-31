@@ -95,6 +95,12 @@ def test_virtual_lab_statement_counts_each_feature_once():
         if "local-software-forwarding" in row["local_observations"].split()
     }
     assert len(observed) * 2 > len(families)
+    readme = (ROOT / "README.md").read_text()
+    assert (
+        f"[{len(observed)} of {len(families)} feature families](inventory/qualification.md)"
+        in readme
+    )
+    assert f"We checked traffic forwarding for {len(traffic)}." in readme
     summary = (ROOT / "inventory/qualification.md").read_text()
     assert f"Across {len(families)} feature families" in summary
     assert f"at least one setting on a virtual device for {len(observed)}." in summary

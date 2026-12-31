@@ -32,6 +32,43 @@ Repeat `--rename-interface SOURCE=TARGET` for additional ports. Each mapping mov
 
 For a dual-stack link on a VyOS router, [convert nested configuration to OpenConfig and EOS](vyos-tree.md#try-a-tagged-ethernet-link).
 
+## Move a DHCP client from VyOS to EOS
+
+This [VyOS example](../examples/vyos-dhcp.set) asks a server for an IPv4 address on `eth0`.
+
+```text
+set interfaces ethernet eth0 address dhcp
+```
+
+Give the new port name explicitly. Run these commands offline from the repository root.
+
+```sh
+.venv/bin/rosetta parse vyos examples/vyos-dhcp.set --openconfig > dhcp.json
+.venv/bin/rosetta translate eos dhcp.json --openconfig --rename-interface eth0=Ethernet2
+```
+
+The JSON sets `openconfig-if-ip:ipv4/config/dhcp-client` to `true` under subinterface 0. The [EOS output](../examples/eos-dhcp.cfg) also puts the destination port in routed mode. Review the port first. Changing a switch port to routed mode can disconnect existing VLANs.
+
+```text
+interface Ethernet2
+ no switchport
+ ip address dhcp
+!
+```
+
+| Port | IPv4 requests | IPv6 or dual-stack requests |
+|---|---|---|
+| Routed Ethernet | IOS, standalone IOS XE, managed IOS XE, NX-OS, EOS, VyOS | IOS, standalone IOS XE, NX-OS, VyOS |
+| Management Ethernet | NX-OS and IOS XR | NX-OS and IOS XR |
+| Routed VLAN with the original VLAN ID | NX-OS | NX-OS |
+| Tagged Ethernet with the original VLAN ID | VyOS | VyOS |
+
+For Python callers, pass the source and target `platform` explicitly. The [offline tests](../tests/opennv/test_openconfig_dhcp.py) check the native commands in both directions. The JSON carries the request. The server supplies any lease, gateway or DNS settings when the port comes up.
+
+- On EOS and NX-OS front-panel ports, include `no switchport` in the input. Rosetta restores it on those destinations. NX-OS also requires `ipv6 address use-link-local-only` before a DHCPv6 request.
+- Management ports stay management ports. A Nexus `Vlan7` uses `openconfig-vlan:routed-vlan` with VLAN ID 7 and type `iana-if-type:l3ipvlan`. OpenNV aligned the VLAN model's import prefix with that type so validation checks the correct interface.
+- Rosetta stops for an explicit `dhcp-client: false`, Rapid Commit, IPv6 autoconfiguration or an unsupported target. Keep [vendor-specific options](address-clients.md) in the native model. Check managed IOS XE changes in SD-WAN Manager before deployment.
+
 ## Keep the primary address when moving a port
 
 A router can serve several IPv4 networks on one Ethernet link. Moving the wrong address into the primary position can change which source address the router uses. Rosetta now labels the primary address explicitly when a unit has more than one IPv4 address.
@@ -93,7 +130,7 @@ Arista cEOS saved the access VLAN but omitted the mode on four ports in our [six
 |---|---|
 | [System](../ntc_rosetta/yang/openconfig/release/models/system/openconfig-system.yang) | Hostname, domain name, ordered DNS search domains, DNS and NTP server IP addresses, explicit NTP enablement on supporting targets |
 | [Interfaces](../ntc_rosetta/yang/openconfig/release/models/interfaces/openconfig-interfaces.yang) | Recognized Ethernet and loopback names, type, description and explicit administrative state. A tagged unit can have its own description and state. |
-| [Interface IP](../ntc_rosetta/yang/openconfig/release/models/interfaces/openconfig-if-ip.yang) | IPv4 and IPv6 addresses and prefix lengths, including primary and secondary IPv4 roles. Addresses on the parent use unit 0. |
+| [Interface IP](../ntc_rosetta/yang/openconfig/release/models/interfaces/openconfig-if-ip.yang) | IPv4 and IPv6 addresses and prefix lengths, primary and secondary IPv4 roles, and [DHCP clients](#move-a-dhcp-client-from-vyos-to-eos). Physical ports use unit 0. |
 | [VLAN](../ntc_rosetta/yang/openconfig/release/models/vlan/openconfig-vlan.yang) | VLAN declarations and names, access ports, trunk lists and native VLANs on switched ports. One exact 802.1Q tag on routed Ethernet. Standalone IOS XE and IOS XR also support an exact pair of 802.1Q tags in outer and inner order. |
 | [Network instance](../ntc_rosetta/yang/openconfig/release/models/network-instance/openconfig-network-instance.yang) | Named Layer 3 VRFs and membership by port and unit. Include each referenced VRF declaration. |
 
