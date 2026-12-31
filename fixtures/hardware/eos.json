@@ -1177,5 +1177,50 @@
     "native": "interface Ethernet1\n speed sfp-1000baset auto 100full\n",
     "scope": "EOS lab port with a compatible copper PHY and SFP module exposing the exact sfp-1000baset auto 100full choice. Check EOS release and port capabilities first.",
     "verification": "Check show interfaces Ethernet1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-directflow-masked-source",
+    "feature": "DirectFlow",
+    "source": "https://www.arista.com/en/um-eos/eos-directflow",
+    "assumption": "EOS 4.37.1F. Both switch ports and VLANs are reserved for the lab. Confirm the MAC mask convention for this ASIC.",
+    "native": "directflow\n   shutdown\n   flow MAC-ZONE\n      priority 100\n      match input interface ethernet 1\n      match vlan 410 mask 4095\n      match source mac 0200.0000.4100 mask ffff.ffff.ff00\n      action output interface ethernet 2\n      action set vlan 420\n",
+    "scope": "A masked source and a tagged ingress select a single egress port.",
+    "verification": "After approval in an isolated lab, compare a packet from the test range with one outside it and one on a different VLAN. Verify egress tag, packet counts and restoration."
+  },
+  {
+    "id": "eos-directflow-ordered-icmp",
+    "feature": "DirectFlow",
+    "source": "https://www.arista.com/en/um-eos/eos-directflow",
+    "assumption": "EOS 4.37.1F. Two overlapping policies have different priorities and separate counters. No other policies share these dedicated ports.",
+    "native": "directflow\n   shutdown\n   flow ECHO\n      priority 400\n      match input interface ethernet 5\n      match ip protocol icmp\n      match icmp type 8\n      match icmp code 0\n      action drop\n   flow ICMP-OTHER\n      priority 200\n      match input interface ethernet 5\n      match ip protocol icmp\n      action output interface ethernet 6\n",
+    "scope": "Higher priority echo-request discard and lower priority ICMP output.",
+    "verification": "Observe hardware entries and counter deltas for requests, replies and a non-ICMP control. Confirm that disabling the rules restores normal forwarding."
+  },
+  {
+    "id": "eos-directflow-ingress-rewrite",
+    "feature": "DirectFlow",
+    "source": "https://www.arista.com/en/um-eos/eos-directflow",
+    "assumption": "EOS 4.37.1F. The aggregate and an isolated mirror destination are available. The selected switch must support all three actions together.",
+    "native": "directflow\n   shutdown\n   flow LAB-MARK\n      match input interface port-channel 20\n      match ethertype ip\n      match ip tos 32\n      action ingress mirror ethernet 8\n      action set ip tos 64\n      action set traffic-class 3\n",
+    "scope": "Check pre-rewrite observation against the forwarded packet.",
+    "verification": "On synthetic traffic only, compare ToS at the mirror and egress. Verify traffic-class counters and a packet with a different incoming ToS."
+  },
+  {
+    "id": "eos-directflow-persistent-timeouts",
+    "feature": "DirectFlow",
+    "source": "https://www.arista.com/en/um-eos/eos-directflow",
+    "assumption": "EOS 4.37.1F. The next hop is reachable in the default routing table. Confirm timer support for persistent flows on this exact release.",
+    "native": "directflow\n   shutdown\n   flow LAB-DNS\n      persistent\n      priority 12\n      timeout idle 15\n      timeout hard 90\n      match input interface ethernet 9\n      match ip protocol udp\n      match destination port 53\n      action output nexthop 192.0.2.9\n",
+    "scope": "Measure idle versus absolute lifetime and handling of the saved entry.",
+    "verification": "Observe the rule in running configuration, compare continuous and idle traffic, inspect counters through expiry and check the effect of an isolated reload."
+  },
+  {
+    "id": "eos-directflow-ip-port-mirror",
+    "feature": "DirectFlow",
+    "source": "https://www.arista.com/en/um-eos/eos-directflow",
+    "assumption": "EOS 4.37.1F. Use a capture-only Ethernet port and documentation addresses. The guide illustrates egress mirroring combined with a destination rewrite.",
+    "native": "directflow\n   shutdown\n   flow LAB-PARTNER\n      priority 30\n      match input interface ethernet 4\n      match ethertype ip\n      match source ip 192.0.2.4\n      action egress mirror ethernet 7\n      action set destination mac 0200.0000.0007\n",
+    "scope": "An IPv4 endpoint with post-rewrite mirroring.",
+    "verification": "Compare a synthetic source and a nearby address on each ingress. Check the mirrored destination MAC, unmirrored control and packet and byte counts."
   }
 ]

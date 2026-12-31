@@ -4,7 +4,7 @@
 
 Lab target — [SONiC VS](https://github.com/sonic-net/sonic-buildimage/blob/master/platform/vs/README.vsdocker.md) CONFIG_DB and software paths.
 
-Of 210 feature families, **121** have primary examples, **119** have strict offline cases and **121** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 211 feature families, **121** have primary examples, **119** have strict offline cases and **121** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -13,7 +13,7 @@ Of 210 feature families, **121** have primary examples, **119** have strict offl
 | H | 12 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
 | N | 1 | The cited platform source expressly limits support. Check the exact vendor distribution and release. |
 | ? | 42 | Unresolved applicability or lab path. Do not assume support. |
-| - | 40 | Outside this profile's intended role. No equivalent is asserted. |
+| - | 41 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
 
@@ -120,6 +120,7 @@ Example links open the first case in each group. Vector includes independent exp
 | DHCP snooping | P | [caveat 496](#source-496) · [caveat 1082](#source-1082) · [documented 1128](#source-1128) · [documented 1129](#source-1129) | — | — | Trust, rate limits, Option 82, bindings and persistence |
 | ARP inspection and IP source guard | ? | [caveat 704](#source-704) | — | — | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
 | IPv6 first-hop security | ? | — | — | — | RA guard, inbound router advertisement filters, DHCPv6 guard, ND inspection, source guard and device tracking |
+| DirectFlow | - | — | — | — | Arista forwarding ASIC rules, ingress matches, priority, timeout, output, mirroring, rewrite, discard and hardware counters |
 
 ## IP
 

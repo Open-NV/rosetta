@@ -13,6 +13,7 @@ from opennv_rosetta import PLATFORMS
 BASE = Path(__file__).resolve().parents[1]
 
 VECTOR_FEATURE = {
+    "directflow": "DirectFlow",
     "arpcontrol": "Neighbor discovery",
     "urpf": "Reverse path validation",
     "bridgeage": "Bridging and FDB",

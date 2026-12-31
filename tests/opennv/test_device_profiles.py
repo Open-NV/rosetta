@@ -39,7 +39,12 @@ def test_composite_device_semantics(profile):
     assert system["name-server"] == ["192.0.2.53"]
     assert system["ntp-server"] == ["192.0.2.123"]
     uplink = transit(model)
-    assert uplink["mtu"] == 1500
+    if platform == "iosxr":
+        # This fixture sets the Ethernet frame size with no explicit IP MTU.
+        assert uplink["xr-frame-mtu"] == 1500
+        assert not {"mtu", "xr-ipv4-mtu", "xr-ipv6-mtu"} & uplink.keys()
+    else:
+        assert uplink["mtu"] == 1500
     assert uplink["description"] == "TRANSIT A"
     assert uplink["address"] == ["198.51.100.0/31", "2001:db8:1::1/64"]
     routing = device["routing"]

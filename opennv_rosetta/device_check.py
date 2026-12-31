@@ -160,6 +160,12 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
                 intent[ROOT].get("access-lists", {}).get("cli-acl", {}).values()
             )
         if profile == "eos":
+            if direct := intent[ROOT].get("eos-directflow"):
+                if direct.get("flow") or direct.get("enabled"):
+                    issues.add("eos-directflow-hardware-and-policy-review-required")
+                    priorities = [row.get("priority", 0) for row in direct.get("flow", [])]
+                    if len(priorities) != len(set(priorities)):
+                        issues.add("eos-directflow-equal-priority-overlap-review-required")
             # cEOS reports a single link delay as equal up/down values.
             # Preserve the exact source spelling for native rendering.
             for row in intent[ROOT].get("interfaces", {}).get("interface", {}).values():

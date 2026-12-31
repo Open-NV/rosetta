@@ -211,6 +211,11 @@ SUPPLEMENT_FILES = {
 }
 
 LAB_OBJECTIVES = {
+    ("eos", "DirectFlow"): (
+        "Verify persistent entries and priority on a supported ASIC. Check TCAM programming, "
+        "match and byte counters, expected rewrites, permitted and excluded packets, interaction "
+        "with existing access lists and restoration after shutdown and reload."
+    ),
     ("eos", "Local users and RBAC"): (
         "On a disposable console with an independent recovery path, test actual permit and "
         "deny decisions for the inserted role rule, then remove the assignment and verify "

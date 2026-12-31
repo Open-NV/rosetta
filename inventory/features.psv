@@ -209,3 +209,4 @@ SD-WAN|Endpoint tracking|Named endpoint-tracker IP, DNS or API target, SLA param
 SD-WAN|Underlay transport limits|Per-tunnel controller limits, port hopping, low-bandwidth and last resort circuit behavior|-|-|C|-|-|-|-|-
 SD-WAN|Device identity and location|Organization, site, system IP, overlay identity, geography and controller group assignment|-|-|C|-|-|-|-|-
 Platform|SONiC counter polling|Flex counter groups, enable state, startup delay, polling interval, bulk size and ASIC support|-|-|-|-|-|-|P|-
+Switching|DirectFlow|Arista forwarding ASIC rules, ingress matches, priority, timeout, output, mirroring, rewrite, discard and hardware counters|-|-|-|-|-|H|-|-

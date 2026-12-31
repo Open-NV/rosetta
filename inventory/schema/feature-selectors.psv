@@ -177,3 +177,4 @@ IPv6 addressing|gigabitethernet/ipv6/address interface/ipv6/addresses ipv6/addre
 NX-OS feature activation|system/fm/bgp system/fm/ospf system/fm/lacp
 SONiC counter polling|sonic-flex-counter/flex-counter-table
 Ethernet WAN|gigabitethernet/ip/address physif-list/mtu interface/encapsulation/dot1q interface/ipv4/addresses subinterfaces/subinterface vlan-sub-interface ethernet/{key}/vif/{key}/address
+DirectFlow|directflow direct-flow

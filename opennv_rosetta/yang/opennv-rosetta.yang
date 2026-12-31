@@ -9367,6 +9367,61 @@ module opennv-rosetta {
         type uint32 { range "1..50000000"; }
       }
     }
+    container eos-directflow {
+      presence "Arista DirectFlow settings for the forwarding ASIC";
+      leaf profile { type enumeration { enum eos; } mandatory true; }
+      leaf enabled { type boolean; }
+      list flow {
+        key "name";
+        ordered-by user;
+        leaf name { type string { length "1..63"; } }
+        leaf priority { type uint16; }
+        leaf persistent {
+          type boolean;
+          must ". = 'true'";
+          description "Explicit persistence. Transient flows cannot be read from saved configuration.";
+        }
+        leaf idle-timeout { type uint32; units "seconds"; }
+        leaf hard-timeout { type uint32; units "seconds"; }
+        container match {
+          description "Every specified match field must be satisfied.";
+          leaf input-interface { type string; }
+          leaf vlan { type uint16 { range "1..4094"; } }
+          leaf vlan-mask { type uint16 { range "1..4095"; } must "../vlan"; }
+          leaf cos { type uint8 { range "0..7"; } }
+          leaf ethertype { type string; }
+          leaf source-mac { type string; }
+          leaf source-mac-mask { type string; must "../source-mac"; }
+          leaf destination-mac { type string; }
+          leaf destination-mac-mask { type string; must "../destination-mac"; }
+          leaf source-ip { type string; }
+          leaf destination-ip { type string; }
+          leaf ip-protocol { type string; }
+          leaf ip-tos { type uint8; }
+          leaf source-port { type uint16; }
+          leaf destination-port { type uint16; }
+          leaf tcp-flag {
+            type enumeration { enum ack; enum fin; enum psh; enum rst; enum syn; enum urg; }
+          }
+          leaf icmp-type { type uint8; }
+          leaf icmp-code { type uint8; }
+        }
+        container action {
+          leaf drop { type boolean; must ". = 'true'"; }
+          leaf output-interface { type string; }
+          leaf next-hop { type string; }
+          leaf next-hop-vrf { type string; must "../next-hop"; }
+          leaf ingress-mirror { type string; }
+          leaf egress-mirror { type string; }
+          leaf set-source-mac { type string; }
+          leaf set-destination-mac { type string; }
+          leaf set-cos { type uint8 { range "0..7"; } }
+          leaf set-vlan { type uint16 { range "0..4094"; } }
+          leaf set-ip-tos { type uint8; }
+          leaf set-traffic-class { type uint8 { range "0..7"; } }
+        }
+      }
+    }
     container eos-counters {
       presence "EOS IPv4 and IPv6 routed Layer 3 hardware counter configuration";
       leaf profile {

@@ -5048,6 +5048,46 @@ The AVD 6.1 interface model lists this spelling. Verify the advertised modes and
 
 **Verification required**  Check show interfaces Ethernet1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings.
 
+### eos-directflow-masked-source
+
+**DirectFlow** · A masked source and a tagged ingress select a single egress port. · [Reference](https://www.arista.com/en/um-eos/eos-directflow)
+
+EOS 4.37.1F. Both switch ports and VLANs are reserved for the lab. Confirm the MAC mask convention for this ASIC.
+
+**Verification required**  After approval in an isolated lab, compare a packet from the test range with one outside it and one on a different VLAN. Verify egress tag, packet counts and restoration.
+
+### eos-directflow-ordered-icmp
+
+**DirectFlow** · Higher priority echo-request discard and lower priority ICMP output. · [Reference](https://www.arista.com/en/um-eos/eos-directflow)
+
+EOS 4.37.1F. Two overlapping policies have different priorities and separate counters. No other policies share these dedicated ports.
+
+**Verification required**  Observe hardware entries and counter deltas for requests, replies and a non-ICMP control. Confirm that disabling the rules restores normal forwarding.
+
+### eos-directflow-ingress-rewrite
+
+**DirectFlow** · Check pre-rewrite observation against the forwarded packet. · [Reference](https://www.arista.com/en/um-eos/eos-directflow)
+
+EOS 4.37.1F. The aggregate and an isolated mirror destination are available. The selected switch must support all three actions together.
+
+**Verification required**  On synthetic traffic only, compare ToS at the mirror and egress. Verify traffic-class counters and a packet with a different incoming ToS.
+
+### eos-directflow-persistent-timeouts
+
+**DirectFlow** · Measure idle versus absolute lifetime and handling of the saved entry. · [Reference](https://www.arista.com/en/um-eos/eos-directflow)
+
+EOS 4.37.1F. The next hop is reachable in the default routing table. Confirm timer support for persistent flows on this exact release.
+
+**Verification required**  Observe the rule in running configuration, compare continuous and idle traffic, inspect counters through expiry and check the effect of an isolated reload.
+
+### eos-directflow-ip-port-mirror
+
+**DirectFlow** · An IPv4 endpoint with post-rewrite mirroring. · [Reference](https://www.arista.com/en/um-eos/eos-directflow)
+
+EOS 4.37.1F. Use a capture-only Ethernet port and documentation addresses. The guide illustrates egress mirroring combined with a destination rewrite.
+
+**Verification required**  Compare a synthetic source and a nearby address on each ingress. Check the mirrored destination MAC, unmirrored control and packet and byte counts.
+
 ## [sonic](../fixtures/hardware/sonic.json)
 
 ### sonic-hw-breakout-4x25

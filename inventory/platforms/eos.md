@@ -4,13 +4,13 @@
 
 Lab target — [cEOS-lab](https://www.arista.com/en/support/software-download) ARM on Apple Silicon.
 
-Of 210 feature families, **154** have primary examples, **138** have strict offline cases and **120** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 211 feature families, **155** have primary examples, **139** have strict offline cases and **120** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
 | V | 93 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
 | P | 48 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
-| H | 15 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
+| H | 16 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
 | ? | 16 | Unresolved applicability or lab path. Do not assume support. |
 | - | 38 | Outside this profile's intended role. No equivalent is asserted. |
 
@@ -119,6 +119,7 @@ Example links open the first case in each group. Vector includes independent exp
 | DHCP snooping | P | [local-mismatch 392](#source-392) · [local-readback 395](#source-395) · [local-mismatch 1341](#source-1341) · [local-readback 1343](#source-1343) · [local-readback 1346](#source-1346) | — | [Strict 8](../../fixtures/research/eos.json#L808) | Trust, rate limits, Option 82, bindings and persistence |
 | ARP inspection and IP source guard | P | [local-rejection 393](#source-393) · [local-incomplete 1342](#source-1342) · [local-readback 1343](#source-1343) · [local-rejection 1344](#source-1344) · [local-rejection 1347](#source-1347) · [local-readback 1348](#source-1348) | — | [Strict 21](../../fixtures/research/eos.json#L1284) · [Inspect 1](../../fixtures/research/eos.json#L815) | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
 | IPv6 first-hop security | P | — | — | [Strict 1](../../fixtures/research/eos.json#L1158) | RA guard, inbound router advertisement filters, DHCPv6 guard, ND inspection, source guard and device tracking |
+| DirectFlow | H | [documented 1453](#source-1453) | — | [Vector 6](../../fixtures/typed/eos.json#L5788) · [Plan 5](../../fixtures/hardware/eos.json#L1182) | Arista forwarding ASIC rules, ingress matches, priority, timeout, output, mirroring, rewrite, discard and hardware counters |
 
 ## IP
 
@@ -2391,3 +2392,9 @@ After moving two working ports to PARTNER all ten connected probes arrived but b
 **local-mismatch** · [cEOSarm 4.35.8M VRF transition trial 6](../../fixtures/captures/eos/rip-tagged/trial-6.json)
 
 All 15 checks over 49 seconds still found both connected routes in default. The membership list also kept both ports in default despite the saved PARTNER bindings. The isolated guest reported a routing agent restart delay. No RIP or route leaking configured.
+
+### Source 1453
+
+**documented** · [Arista EOS 4.37.1F DirectFlow](https://www.arista.com/en/um-eos/eos-directflow)
+
+Persistent rules program the forwarding ASIC. Verify the actual switch, TCAM profile, match conditions, action interactions and counters. A virtual syntax check cannot establish packet behavior.

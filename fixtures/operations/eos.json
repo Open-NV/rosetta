@@ -40,5 +40,26 @@
     "source": "https://anta.arista.com/v0.5.0/api/tests.configuration/",
     "assumption": "Arista ANTA uses this operational command to inspect zero-touch state on EOS. This fixture does not initiate provisioning, serve a boot file or change startup settings.",
     "native": "show zerotouch"
+  },
+  {
+    "id": "eos-show-directflow-flows",
+    "feature": "DirectFlow",
+    "source": "https://www.arista.com/en/um-eos/eos-directflow",
+    "assumption": "EOS 4.37.1F. Review the inventory of installed rules including persistent and temporary entries. Do not infer hardware programming from the running configuration.",
+    "native": "show directflow flows"
+  },
+  {
+    "id": "eos-show-directflow-detail",
+    "feature": "DirectFlow",
+    "source": "https://www.arista.com/en/um-eos/eos-directflow",
+    "assumption": "EOS 4.37.1F. Confirm that the entry was programmed on the intended ASIC and compare the match criteria, forwarding action and persistence.",
+    "native": "show directflow flows LAB-PARTNER detail"
+  },
+  {
+    "id": "eos-show-directflow-counters",
+    "feature": "DirectFlow",
+    "source": "https://www.arista.com/en/um-eos/eos-directflow",
+    "assumption": "EOS 4.37.1F. Take two samples for the selected rule and compare the packet and byte changes against the isolated traffic generator.",
+    "native": "show directflow flows ECHO counters"
   }
 ]

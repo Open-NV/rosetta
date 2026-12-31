@@ -2,6 +2,8 @@
 
 EOS is a Linux-based network operating system whose user-facing configuration is hierarchical CLI and whose feature coverage depends on the switch family, forwarding ASIC, EOS release, and license. The Arista manual is release- and hardware-aware; examples below are representative CLI fragments, not a promise that a command is supported on every EOS SKU. Use an EOS release matching the target product and check the platform-specific command support and licensing before translating a feature.
 
+[DirectFlow](../eos-directflow.md) covers persistent forwarding rules, priorities, timeouts, rewrites and a hardware test plan.
+
 ## Lab and validation constraints
 
 - vEOS-lab is useful for control-plane and configuration-shape exercises, but it does not model every physical ASIC, front-panel port, transceiver, timing behavior, or hardware-offloaded feature. Do not infer physical-switch support from a successful virtual configuration.

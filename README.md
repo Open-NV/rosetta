@@ -147,7 +147,7 @@ Use the Rosetta name as the OS argument in each command.
 | Cisco IOS XE (SD-WAN managed) | `iosxe_sdwan` | 143 |
 | Cisco NX-OS | `nxos` | 160 |
 | Cisco IOS XR | `iosxr` | 156 |
-| Arista EOS | `eos` | 153 |
+| Arista EOS | `eos` | 154 |
 | SONiC | `sonic` | 121 |
 | VyOS | `vyos` | 144 |
 
@@ -295,7 +295,7 @@ Open a table to see what Rosetta can read and write for that OS. Each entry has 
 | API | NETCONF · RESTCONF · gNMI and OpenConfig · Vendor APIs · Telemetry |
 | Visibility | Syslog · SNMP · NetFlow and IPFIX · sFlow · SPAN and ERSPAN · Packet capture · Active probes · Counters and thresholds · Environmental alarms |
 | Interfaces | Ethernet identity · Administrative state · Frame size · Port speed and duplex · Optics and PHY · Ethernet pause · Breakout and lanes · PoE · Chassis and stacking · Link detection · Loopback · Ethernet WAN · Routed Ethernet · 802.1Q subinterfaces · QinQ and EVC · Port aggregation · LACP |
-| Switching | VLAN database · Access VLAN · Trunk VLANs · SVI and IRB · Private VLAN · Bridging and FDB · STP · STP edge protection · Storm control · LLDP · Multichassis aggregation · Port security · 802.1X and MAB · DHCP snooping · ARP inspection and IP source guard · IPv6 first-hop security |
+| Switching | VLAN database · Access VLAN · Trunk VLANs · SVI and IRB · Private VLAN · Bridging and FDB · STP · STP edge protection · Storm control · LLDP · Multichassis aggregation · Port security · 802.1X and MAB · DHCP snooping · ARP inspection and IP source guard · IPv6 first-hop security · DirectFlow |
 | IP | Global IPv4 routing · Global IPv6 unicast routing · IPv4 addressing · IPv6 addressing · Neighbor discovery · PREF64 router advertisements · VRF and route leaking · DHCP server · DHCP relay · DHCPv6 · DNS proxy and forwarding · FHRP VRRP · Anycast gateway · NAT44 · Reverse path validation · ICMP and path discovery |
 | Routing | Static routes · Policy-based routing · ECMP and hashing · BFD · RIP and RIPng · OSPFv2 · OSPFv3 · OSPF areas · OSPF convergence · IS-IS · IGP fast reroute · Redistribution · Prefix sets · Community sets · BGP large communities · AS path lists · Route maps |
 | BGP | Instance and AS · Neighbors · Templates · Address families · Session protection · Timers and restart · Policy attachment · Prefix limits · Origination · Path selection · Route reflection · RPKI · BGP monitoring · FlowSpec · Link state |

@@ -3473,6 +3473,91 @@ def eos_vrrp_vectors(platform, case):
         )
 
 
+def directflow_vectors(case):
+    """Expected EOS data independent of the production parser and renderer."""
+
+    def example(label, native, **settings):
+        return case(
+            "directflow-" + label, native, **{"eos-directflow": {"profile": "eos", **settings}}
+        )
+
+    yield example("disabled", "directflow\n   shutdown", enabled=False)
+    yield example("enabled", "directflow\n   no shutdown", enabled=True)
+    yield example(
+        "vlan-output",
+        "directflow\n   shutdown\n   flow LAB-VLAN\n      persistent\n      priority 25\n"
+        "      match input interface ethernet 3\n      match vlan 410 mask 4095\n"
+        "      match cos 2\n      action output interface ethernet 4\n"
+        "      action set vlan 420\n      action set cos 3",
+        enabled=False,
+        flow=[
+            {
+                "name": "LAB-VLAN",
+                "persistent": True,
+                "priority": 25,
+                "match": {"input-interface": "Ethernet3", "vlan": 410, "vlan-mask": 4095, "cos": 2},
+                "action": {"output-interface": "Ethernet4", "set-vlan": 420, "set-cos": 3},
+            }
+        ],
+    )
+    yield example(
+        "transport",
+        "directflow\n   no shutdown\n   flow LAB-TCP\n      priority 65535\n"
+        "      timeout idle 90\n      timeout hard 300\n      match ip protocol tcp\n"
+        "      match destination port 443\n      match tcp flag syn\n      action drop\n"
+        "   flow LAB-UDP\n      priority 10\n      match ip protocol udp\n"
+        "      match source port 123\n      action output interface port-channel 7",
+        enabled=True,
+        flow=[
+            {
+                "name": "LAB-TCP",
+                "priority": 65535,
+                "idle-timeout": 90,
+                "hard-timeout": 300,
+                "match": {"ip-protocol": "tcp", "destination-port": 443, "tcp-flag": "syn"},
+                "action": {"drop": True},
+            },
+            {
+                "name": "LAB-UDP",
+                "priority": 10,
+                "match": {"ip-protocol": "udp", "source-port": 123},
+                "action": {"output-interface": "Port-Channel7"},
+            },
+        ],
+    )
+    yield example(
+        "ip-mirror",
+        "directflow\n   shutdown\n   flow LAB-ENDPOINT\n      match ethertype ip\n"
+        "      match source ip 192.0.2.17\n      action egress mirror ethernet 7\n"
+        "      action set destination mac 0200.0000.0041",
+        enabled=False,
+        flow=[
+            {
+                "name": "LAB-ENDPOINT",
+                "match": {"ethertype": "ip", "source-ip": "192.0.2.17"},
+                "action": {"egress-mirror": "Ethernet7", "set-destination-mac": "0200.0000.0041"},
+            }
+        ],
+    )
+    yield example(
+        "next-hop",
+        "directflow\n   flow LAB-VRF\n      match input interface port-channel 10\n"
+        "      match ethertype ip\n      match destination ip 198.51.100.0/24\n"
+        "      action output nexthop vrf PARTNER 192.0.2.1",
+        flow=[
+            {
+                "name": "LAB-VRF",
+                "match": {
+                    "input-interface": "Port-Channel10",
+                    "ethertype": "ip",
+                    "destination-ip": "198.51.100.0/24",
+                },
+                "action": {"next-hop": "192.0.2.1", "next-hop-vrf": "PARTNER"},
+            }
+        ],
+    )
+
+
 def vectors(platform):
     port = PORTS[platform]
     xr = platform == "iosxr"
@@ -5422,6 +5507,8 @@ def vectors(platform):
     yield from nxos_isis_process_vectors(platform, case)
     yield from eos_isis_point_to_point_vectors(platform, case)
     yield from eos_vrrp_vectors(platform, case)
+    if platform == "eos":
+        yield from directflow_vectors(case)
     yield from interface_icmp_vectors(platform, port, case)
     if managed:
         yield from managed_group_vectors(case)

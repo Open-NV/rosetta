@@ -5783,5 +5783,148 @@
         }
       }
     }
+  },
+  {
+    "id": "directflow-disabled",
+    "native": "directflow\n   shutdown\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "eos-directflow": {
+          "profile": "eos",
+          "enabled": false
+        }
+      }
+    }
+  },
+  {
+    "id": "directflow-enabled",
+    "native": "directflow\n   no shutdown\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "eos-directflow": {
+          "profile": "eos",
+          "enabled": true
+        }
+      }
+    }
+  },
+  {
+    "id": "directflow-vlan-output",
+    "native": "directflow\n   shutdown\n   flow LAB-VLAN\n      persistent\n      priority 25\n      match input interface ethernet 3\n      match vlan 410 mask 4095\n      match cos 2\n      action output interface ethernet 4\n      action set vlan 420\n      action set cos 3\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "eos-directflow": {
+          "profile": "eos",
+          "enabled": false,
+          "flow": [
+            {
+              "name": "LAB-VLAN",
+              "persistent": true,
+              "priority": 25,
+              "match": {
+                "input-interface": "Ethernet3",
+                "vlan": 410,
+                "vlan-mask": 4095,
+                "cos": 2
+              },
+              "action": {
+                "output-interface": "Ethernet4",
+                "set-vlan": 420,
+                "set-cos": 3
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "directflow-transport",
+    "native": "directflow\n   no shutdown\n   flow LAB-TCP\n      priority 65535\n      timeout idle 90\n      timeout hard 300\n      match ip protocol tcp\n      match destination port 443\n      match tcp flag syn\n      action drop\n   flow LAB-UDP\n      priority 10\n      match ip protocol udp\n      match source port 123\n      action output interface port-channel 7\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "eos-directflow": {
+          "profile": "eos",
+          "enabled": true,
+          "flow": [
+            {
+              "name": "LAB-TCP",
+              "priority": 65535,
+              "idle-timeout": 90,
+              "hard-timeout": 300,
+              "match": {
+                "ip-protocol": "tcp",
+                "destination-port": 443,
+                "tcp-flag": "syn"
+              },
+              "action": {
+                "drop": true
+              }
+            },
+            {
+              "name": "LAB-UDP",
+              "priority": 10,
+              "match": {
+                "ip-protocol": "udp",
+                "source-port": 123
+              },
+              "action": {
+                "output-interface": "Port-Channel7"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "directflow-ip-mirror",
+    "native": "directflow\n   shutdown\n   flow LAB-ENDPOINT\n      match ethertype ip\n      match source ip 192.0.2.17\n      action egress mirror ethernet 7\n      action set destination mac 0200.0000.0041\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "eos-directflow": {
+          "profile": "eos",
+          "enabled": false,
+          "flow": [
+            {
+              "name": "LAB-ENDPOINT",
+              "match": {
+                "ethertype": "ip",
+                "source-ip": "192.0.2.17"
+              },
+              "action": {
+                "egress-mirror": "Ethernet7",
+                "set-destination-mac": "0200.0000.0041"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "directflow-next-hop",
+    "native": "directflow\n   flow LAB-VRF\n      match input interface port-channel 10\n      match ethertype ip\n      match destination ip 198.51.100.0/24\n      action output nexthop vrf PARTNER 192.0.2.1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "eos-directflow": {
+          "profile": "eos",
+          "flow": [
+            {
+              "name": "LAB-VRF",
+              "match": {
+                "input-interface": "Port-Channel10",
+                "ethertype": "ip",
+                "destination-ip": "198.51.100.0/24"
+              },
+              "action": {
+                "next-hop": "192.0.2.1",
+                "next-hop-vrf": "PARTNER"
+              }
+            }
+          ]
+        }
+      }
+    }
   }
 ]

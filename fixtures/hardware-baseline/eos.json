@@ -2274,6 +2274,161 @@
       }
     }
   },
+  "eos-directflow-ingress-rewrite": {
+    "native_sha256": "85e65094d8445854c4ace192e6e9adbdada766a5789dab2960d80b37e93ade6f",
+    "statements": 9,
+    "syntax_sha256": "4698fe712fb0a5d30614bf016ad403380971084e571da4443d8103c7d8f4d45f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-directflow": {
+          "enabled": false,
+          "flow": [
+            {
+              "action": {
+                "ingress-mirror": "Ethernet8",
+                "set-ip-tos": 64,
+                "set-traffic-class": 3
+              },
+              "match": {
+                "ethertype": "ip",
+                "input-interface": "Port-Channel20",
+                "ip-tos": 32
+              },
+              "name": "LAB-MARK"
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-directflow-ip-port-mirror": {
+    "native_sha256": "73749a44adb3c7e54af7d711259fab036173c9230b44b0d957460981b9ce617e",
+    "statements": 9,
+    "syntax_sha256": "e515918270fba39cbd8c93f10deff68c915d4b835c13c89f89966b5707748dbe",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-directflow": {
+          "enabled": false,
+          "flow": [
+            {
+              "action": {
+                "egress-mirror": "Ethernet7",
+                "set-destination-mac": "0200.0000.0007"
+              },
+              "match": {
+                "ethertype": "ip",
+                "input-interface": "Ethernet4",
+                "source-ip": "192.0.2.4"
+              },
+              "name": "LAB-PARTNER",
+              "priority": 30
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-directflow-masked-source": {
+    "native_sha256": "8ea21507de814781363942e9ba2049d2f25a997e749c03f0ef387ce223d4edb4",
+    "statements": 9,
+    "syntax_sha256": "7bef3da58a3469ae427e97f196840d4a81132a7f751f96ae37ce1e59851d668a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-directflow": {
+          "enabled": false,
+          "flow": [
+            {
+              "action": {
+                "output-interface": "Ethernet2",
+                "set-vlan": 420
+              },
+              "match": {
+                "input-interface": "Ethernet1",
+                "source-mac": "0200.0000.4100",
+                "source-mac-mask": "ffff.ffff.ff00",
+                "vlan": 410,
+                "vlan-mask": 4095
+              },
+              "name": "MAC-ZONE",
+              "priority": 100
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-directflow-ordered-icmp": {
+    "native_sha256": "f888011dcbc85f23d9812ab06411ccd5497a5dcb0bfc5b18beb9287eb3a8c8aa",
+    "statements": 14,
+    "syntax_sha256": "a9b600b856c51cb997097b48d46c4eb449ea1cb8faceb8f070fdcad0cfd639ce",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-directflow": {
+          "enabled": false,
+          "flow": [
+            {
+              "action": {
+                "drop": true
+              },
+              "match": {
+                "icmp-code": 0,
+                "icmp-type": 8,
+                "input-interface": "Ethernet5",
+                "ip-protocol": "icmp"
+              },
+              "name": "ECHO",
+              "priority": 400
+            },
+            {
+              "action": {
+                "output-interface": "Ethernet6"
+              },
+              "match": {
+                "input-interface": "Ethernet5",
+                "ip-protocol": "icmp"
+              },
+              "name": "ICMP-OTHER",
+              "priority": 200
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-directflow-persistent-timeouts": {
+    "native_sha256": "b1724e5288a2409d51061f3cfd81c9b5a11aa47e7acd45e29a978cd5794c1df2",
+    "statements": 11,
+    "syntax_sha256": "227096d880e8788243cd7d67a7ff42f506edf307560ea69c2680fa395b20663c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-directflow": {
+          "enabled": false,
+          "flow": [
+            {
+              "action": {
+                "next-hop": "192.0.2.9"
+              },
+              "hard-timeout": 90,
+              "idle-timeout": 15,
+              "match": {
+                "destination-port": 53,
+                "input-interface": "Ethernet9",
+                "ip-protocol": "udp"
+              },
+              "name": "LAB-DNS",
+              "persistent": true,
+              "priority": 12
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
   "eos-dual-supervisor-sso": {
     "native_sha256": "60dfe8f72bc210d330726627e6d3d6c9a296ce599450e76e75656c0379bf91fe",
     "statements": 2,
