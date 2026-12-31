@@ -6,6 +6,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -158,22 +159,33 @@ def poll(cid: str, stage: str) -> dict:
     raise peer.CheckError("EOS IPv6 BGP route facts did not match stage " + stage)
 
 
+def checked_prompt(cli, timeout):
+    """Pin the configuration identity even if a restart changes the displayed prompt."""
+    prompt, _ = cli.wait_prompt(timeout=timeout)
+    if not re.fullmatch(r"[A-Za-z0-9_.:-]+#", prompt):
+        raise peer.CheckError("Expected privileged EXEC on the isolated switch")
+    name = prompt[:-1]
+    cli.command("terminal length 0", "exec", name)
+    running = cli.command("show running-config", "exec", name)
+    configured = [line for line in running.splitlines() if line.startswith("hostname ")]
+    if configured != ["hostname " + HOSTNAME]:
+        raise peer.CheckError("Expected the configured IPv6 lab hostname")
+    return name
+
+
 def withdraw_export(
     cid: str, capture_dir: Path, proc: subprocess.Popen[bytes], events: peer.EventReader
 ) -> None:
     check_identity(cid)
     cli = CliPty(cid)
     try:
-        prompt, _ = cli.wait_prompt(timeout=10)
-        if prompt != HOSTNAME + "#":
-            raise peer.CheckError("IPv6 withdrawal did not start at the pinned hostname")
-        cli.command("terminal length 0", "exec", HOSTNAME)
+        name = checked_prompt(cli, timeout=10)
         for command, mode in WITHDRAW_STEPS:
             if command == "no network " + ALLOWED_OUT:
                 peer.control(proc, "CHECK_PRE_REMOVAL")
                 peer.next_event(events, "export_retained_before_removal", 10)
-            cli.command(command, mode, HOSTNAME)
-        output = cli.command("show running-config", "exec", HOSTNAME)
+            cli.command(command, mode, name)
+        output = cli.command("show running-config", "exec", name)
         lines = {line.strip() for line in output.splitlines()}
         if "network " + ALLOWED_OUT in lines or "network " + DENIED_OUT not in lines:
             raise peer.CheckError("IPv6 network withdrawal configuration did not match")

@@ -134,15 +134,15 @@ def configure(cid, rendered):
 
 def observe(cid, path, rendered, withdrawn):
     with closing(CliPty(cid)) as cli:
-        prompt, _ = cli.wait_prompt(timeout=30)
-        if prompt != session.HOSTNAME + "#":
-            raise CampaignError("Saved lab hostname was not restored")
-        cli.command("terminal length 0", "exec", session.HOSTNAME)
+        name = invoke.checked_prompt(cli, timeout=30)
         for view in ("running", "startup"):
-            raw = cli.command("show " + view + "-config", "exec", session.HOSTNAME)
+            raw = cli.command("show " + view + "-config", "exec", name)
+            if "hostname " + session.HOSTNAME not in raw.splitlines():
+                raise CampaignError("The configuration did not retain the IPv6 lab hostname")
             scoped = extract(raw, rendered, withdrawn and view == "running")
             suffix = "-withdrawn" if withdrawn else ""
             (path / f"{view}{suffix}.cfg").write_text(scoped)
+        return name == session.HOSTNAME
 
 
 def await_restore(cid, directory, rendered):
@@ -304,7 +304,7 @@ def run(cid, root):
     (root / "openconfig.json").write_text(json.dumps(data, indent=2) + "\n")
     (root / "translated.cfg").write_text(rendered)
     (root / "submitted.txt").write_text("".join(cmd + "\n" for cmd, _ in plan(rendered)))
-    results = {"boot": [], "traffic": {}, "complete": False}
+    results = {"boot": [], "prompt_matches_hostname": {}, "traffic": {}, "complete": False}
 
     def save():
         (root / "progress.json").write_text(json.dumps(results, indent=2) + "\n")
@@ -321,7 +321,8 @@ def run(cid, root):
         save()
         if stage == "restored":
             await_restore(cid, directory, rendered)
-        observe(cid, directory, rendered, False)
+        results["prompt_matches_hostname"][stage] = observe(cid, directory, rendered, False)
+        save()
         endpoints(cid)
         check_sender(cid, directory)
 
@@ -331,7 +332,8 @@ def run(cid, root):
             save()
 
         invoke.run(cid, directory, measure=measure)
-        observe(cid, directory, rendered, True)
+        results["prompt_matches_hostname"][removed] = observe(cid, directory, rendered, True)
+        save()
         verify(cid)
     results["complete"] = True
     save()
