@@ -8,7 +8,7 @@ from ipaddress import ip_interface
 from yangson.enumerations import ContentType
 from yangson.exceptions import YangsonException
 
-from . import encapsulation, ethernet, openconfig_static, sonic, xr_interfaces
+from . import encapsulation, ethernet, openconfig_bgp, openconfig_static, sonic, xr_interfaces
 from . import openconfig_lag as lag
 from . import openconfig_switching as switched
 from .model import PLATFORMS, ROOT, ConfigError, validate
@@ -249,9 +249,15 @@ def _export(
             item["name"]: item["config"]
             for item in device.get("interfaces", {}).get("interface", [])
         }
-        openconfig_static.export_routes(
-            device["routing"], instances, ports, platform, imported_egresses
-        )
+        routing = dict(device["routing"])
+        if "bgp" in routing:
+            protocol = openconfig_bgp.export_bgp(routing.pop("bgp"), platform)
+            default = instances.setdefault(
+                "default", {"name": "default", "config": dict(switched.DEFAULT)}
+            )
+            default["protocols"] = {"protocol": [protocol]}
+        if routing or not device["routing"]:
+            openconfig_static.export_routes(routing, instances, ports, platform, imported_egresses)
     if instances:
         result[INSTANCES] = {"network-instance": list(instances.values())}
     if "interfaces" in device:
@@ -336,11 +342,18 @@ def _import_tags(unit):
     raise ConfigError("Expected one exact OpenConfig VLAN match")
 
 
-def _import_vrfs(instances, bindings, device, egresses):
+def _import_vrfs(instances, bindings, device, egresses, platform):
     rows = []
     for vrf in instances["network-instance"]:
-        if "protocols" in vrf:
-            openconfig_static.import_routes(vrf, device, egresses)
+        for protocol in vrf.pop("protocols", {}).get("protocol", []):
+            if protocol["config"] == openconfig_static.PROTOCOL:
+                openconfig_static.import_routes(protocol, vrf["name"], device, egresses)
+            elif protocol["config"] == openconfig_bgp.PROTOCOL and vrf["name"] == "default":
+                device.setdefault("routing", {})["bgp"] = openconfig_bgp.import_bgp(
+                    protocol["bgp"], platform
+                )
+            else:
+                raise ConfigError("Expected STATIC or default-instance BGP")
         if vrf["name"] == "default":
             if "vlans" in vrf:
                 device["vlans"] = switched.import_vlans(vrf)
@@ -451,7 +464,13 @@ def _ordered(data):
                 # The explicit primary and the schema default are equivalent.
                 group["address"][0]["config"].pop("type", None)
     for vrf in result.get(INSTANCES, {}).get("network-instance", []):
-        openconfig_static.normalize_paths(vrf)
+        protocols = vrf.get("protocols", {}).get("protocol", [])
+        protocols.sort(key=lambda row: (row["identifier"], row["name"]))
+        for protocol in protocols:
+            if "bgp" in protocol:
+                openconfig_bgp.normalize_neighbors(protocol["bgp"])
+            if "static-routes" in protocol:
+                openconfig_static.normalize_paths(protocol)
         vrf.get("interfaces", {}).get("interface", []).sort(key=lambda row: row["id"])
     return result
 
@@ -541,7 +560,7 @@ def from_openconfig(data, *, platform=None, interface_map=None, vrf_tables=None)
         if SYSTEM in data:
             device["system"] = import_system(data[SYSTEM])
         if INSTANCES in data:
-            _import_vrfs(deepcopy(data[INSTANCES]), bindings, device, egresses)
+            _import_vrfs(deepcopy(data[INSTANCES]), bindings, device, egresses, platform)
         if INTERFACES in data:
             groups = lag.read(data[INTERFACES]["interface"], data)
             device["interfaces"] = {

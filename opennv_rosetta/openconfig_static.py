@@ -98,18 +98,14 @@ def export_routes(routing, instances, ports, platform, imported_egresses):
             for prefix, paths in prefixes.items()
         ]
         protocol = {**PROTOCOL, "config": dict(PROTOCOL), "static-routes": {"static": rows}}
-        instances[name]["protocols"] = {"protocol": [protocol]}
+        instances[name].setdefault("protocols", {"protocol": []})["protocol"].append(protocol)
 
 
-def import_routes(instance, device, egresses):
-    """Consume one STATIC protocol, leaving VLANs and VRF memberships to their mappers."""
-    protocols = instance.pop("protocols")["protocol"]
-    if len(protocols) != 1 or protocols[0]["config"] != PROTOCOL:
-        raise ConfigError("Expected one STATIC protocol named STATIC per network instance")
-    name = instance["name"]
+def import_routes(protocol, name, device, egresses):
+    """Consume one STATIC protocol in its own routing table."""
     kind = GLOBAL if name == "default" else SCOPED
     rows = device.setdefault("routing", {}).setdefault(kind, [])
-    for route in protocols[0]["static-routes"]["static"]:
+    for route in protocol["static-routes"]["static"]:
         for path in route["next-hops"]["next-hop"]:
             cfg = path["config"]
             row = {"prefix": route["prefix"], "next-hop": _gateway(cfg["next-hop"])}
@@ -151,16 +147,15 @@ def bind_egresses(device, egresses, platform, interface_map):
                 raise ConfigError("Target cannot preserve this static route's Ethernet interface")
 
 
-def normalize_paths(instance):
+def normalize_paths(protocol):
     """Ignore list order and nonsemantic next-hop identifiers after schema validation."""
-    for protocol in instance.get("protocols", {}).get("protocol", []):
-        routes = protocol["static-routes"]["static"]
-        routes.sort(key=lambda row: row["prefix"])
-        for route in routes:
-            paths = route["next-hops"]["next-hop"]
-            for path in paths:
-                cfg = path["config"]
-                if path["index"] != cfg["index"]:
-                    raise ConfigError("The next-hop index and its configuration must agree")
-                path["index"] = cfg["index"] = cfg["next-hop"]
-            paths.sort(key=lambda path: path["index"])
+    routes = protocol["static-routes"]["static"]
+    routes.sort(key=lambda row: row["prefix"])
+    for route in routes:
+        paths = route["next-hops"]["next-hop"]
+        for path in paths:
+            cfg = path["config"]
+            if path["index"] != cfg["index"]:
+                raise ConfigError("The next-hop index and its configuration must agree")
+            path["index"] = cfg["index"] = cfg["next-hop"]
+        paths.sort(key=lambda path: path["index"])

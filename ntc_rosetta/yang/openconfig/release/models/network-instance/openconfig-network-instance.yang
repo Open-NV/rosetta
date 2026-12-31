@@ -706,7 +706,8 @@ module openconfig-network-instance {
             }
 
             uses oc-bgp:bgp-top {
-              when "config/identifier = 'BGP'" {
+              // OpenNV compares the qualified identity in configuration-only JSON.
+              when "config/identifier = 'openconfig-policy-types:BGP'" {
                 description
                   "Include BGP parameters only when the protocol
                   is of type BGP";

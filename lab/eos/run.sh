@@ -136,6 +136,7 @@ Commands:
   campaign-interconnect check EVPN interconnect VRF and domain settings without peers
   campaign-mac-aging check dynamic MAC aging values and static unicast drop readback
   peer     run routing mode with one isolated local BGP speaker and withdrawal
+  bgp-openconfig  exchange routes with an IOS XE peer translated through OpenConfig
   policy-continue check BGP route-map next and numbered jumps with a single isolated peer
   limit-hard        test a three-prefix eBGP ceiling and the fourth route
   limit-count       add an absolute two-route warning limit
@@ -776,6 +777,11 @@ run_configuration() {
       return "$campaign_status"
     fi
   fi
+  local routing_session="$SCRIPT_DIR/routing_session.py"
+  if [[ "$mode" == bgp-openconfig ]]; then
+    mode=peer
+    routing_session="$SCRIPT_DIR/peer/openconfig_session.py"
+  fi
   if [[ "$mode" == 'routing' || "$mode" == 'peer' ]]; then
     local routing_capture_dir="$CAPTURE_DIR/routing"
     mkdir -p "$routing_capture_dir"
@@ -785,7 +791,7 @@ run_configuration() {
       session_log="$routing_capture_dir/peer-routing-session.log"
     fi
     if run_bounded 900 "$session_log" python3 \
-      "$SCRIPT_DIR/routing_session.py" "$cid" "$routing_capture_dir"; then
+      "$routing_session" "$cid" "$routing_capture_dir"; then
       chmod 600 "$session_log"
       if [[ "$mode" == 'peer' ]]; then
         local namespace_log="$routing_capture_dir/peer-namespace-setup.log"
@@ -839,6 +845,7 @@ start_container() {
   if [[ "$scenario" == static-traffic ]]; then mode=static-paths; fi
   # Use the same isolated switch as the view check. No network peer is needed.
   if [[ "$scenario" == macsec ]]; then mode=views; fi
+  if [[ "$scenario" == bgp-openconfig ]]; then mode=peer; fi
   [[ "$mode" == 'baseline' || "$mode" == 'telemetry' || "$mode" == 'apis' || "$mode" == 'bindings' || "$mode" == 'banners' || "$mode" == 'declarations' || "$mode" == 'repositories' || "$mode" == 'hierarchy' || "$mode" == 'repo-update' || "$mode" == 'vlan-restart' || "$mode" == 'vlan-path' || "$mode" == 'ethernet-security' || "$mode" == 'source-guard' || "$mode" == 'views' || "$mode" == 'secondary' || "$mode" == 'smart-relay' || "$mode" == 'client-lease' || "$mode" == 'static-paths' || "$mode" == 'management' || "$mode" == 'transactions' || "$mode" == 'fdb' || "$mode" == 'fdb-context' || "$mode" == 'bfd-static' || "$mode" == 'bfd-auto' || "$mode" == 'bfd-distance' || "$mode" == 'bfd-help' || "$mode" == 'routing' || "$mode" == 'peer' || "$mode" == 'campaign' || "$mode" == 'campaign-routing' || "$mode" == 'campaign-gateway' || "$mode" == 'campaign-gateway-2' || "$mode" == 'campaign-gateway-3' || "$mode" == 'campaign-interconnect' || "$mode" == 'campaign-interconnect-routing' || "$mode" == 'campaign-interconnect-distinct' || "$mode" == 'campaign-ethernet-policy' || "$mode" == 'campaign-standard-acl' || "$mode" == 'campaign-icmp6' || "$mode" == 'campaign-icmp6-names' || "$mode" == 'campaign-icmp6-neighbors' || "$mode" == 'campaign-route-metric' || "$mode" == 'campaign-route-metric-2' || "$mode" == 'campaign-prefix-limits' || "$mode" == 'campaign-prefix-limits-2' || "$mode" == 'campaign-pref64' || "$mode" == 'campaign-pref64-multi' || "$mode" == 'campaign-communities' || "$mode" == 'campaign-largecomm' || "$mode" == 'campaign-largecomm-decimal' || "$mode" == 'campaign-access-edge' || "$mode" == 'campaign-ethernet-limits' || "$mode" == 'mtu-path' || "$mode" == 'campaign-ethernet-policy-4' || "$mode" == 'campaign-ethernet-policy-3' || "$mode" == 'campaign-ethernet-policy-2' || "$mode" == 'campaign-isis-mt' || "$mode" == 'campaign-mac-aging' || "$mode" == 'campaign-multicast' || "$mode" == 'campaign-services' || "$mode" == 'campaign-compat' || "$mode" == 'campaign-wan' || "$mode" == 'campaign-stp' || "$mode" == 'campaign-mlag' || "$mode" == 'campaign-copp' || "$mode" == 'campaign-gtsm' || "$mode" == 'campaign-counters' || "$mode" == 'campaign-link' || "$mode" == 'campaign-link-retry' || "$mode" == 'campaign-link-storm' || "$mode" == 'campaign-pbr' || "$mode" == 'campaign-pbr-numbered' || "$mode" == 'campaign-access' || "$mode" == 'campaign-fabric' || "$mode" == 'campaign-management-retry' || "$mode" == 'campaign-management' || "$mode" == 'campaign-pvlan' || "$mode" == 'campaign-servers' || "$mode" == 'qinq' || "$mode" == 'campaign-rip-filters' || "$mode" == 'campaign-aaa' || "$mode" == 'campaign-ospfv3' || "$mode" == 'campaign-flowspec' || "$mode" == 'campaign-queues' || "$mode" == 'campaign-segment' || "$mode" == 'campaign-carrier' || "$mode" == 'campaign-dhcpv6' || "$mode" == 'campaign-fabric-canonical' || "$mode" == 'campaign-mirror-security' || "$mode" == 'campaign-mirror-routing' || "$mode" == 'campaign-span-compact' || "$mode" == 'campaign-https-disabled' || "$mode" == 'campaign-routed-vrf' || "$mode" == 'campaign-dhcp-client' || "$mode" == 'campaign-wired-auth' || "$mode" == 'vrrp' || "$mode" == 'isis-peer' || "$mode" == 'isis-passive' || "$mode" == 'isis-passive-interface-reset' || "$mode" == 'lacp-peer' || "$mode" == 'lacp-minimum' || "$mode" == 'rip-peer' || "$mode" == 'rip-tagged' || "$mode" == 'rip-tagged-global' || "$mode" == 'rip-tagged-staged' || "$mode" == 'rip-tagged-transition' || "$mode" == 'rip-static' || "$mode" == 'rip-export' || "$mode" == 'rip-partner-a' || "$mode" == 'rip-partner-b' || "$mode" == 'rip-partner-c' || "$mode" == 'rip-partner-d' || "$mode" == 'rip-window-b' || "$mode" == 'rip-window-c' || "$mode" == 'campaign-switch' || "$mode" == 'campaign-targets' || "$mode" == 'policy-continue' || "$mode" == 'limit-hard' || "$mode" == 'limit-count' || "$mode" == 'limit-percent' || "$mode" == 'limit-combined' || "$mode" == 'limit-warning' || "$mode" == 'limit-unlimited' || "$mode" == 'policy-med' || "$mode" == 'policy-standard' || "$mode" == 'policy-extended' || "$mode" == 'policy-large' || "$mode" == 'policy-large-additive' || "$mode" == 'policy-large-disabled' || "$mode" == 'policy' || "$mode" == 'ipv6-policy' ]] || {
     echo 'Unknown cEOS run mode.' >&2; exit 2;
   }
@@ -1082,6 +1089,7 @@ case "$command_name" in
   bindings) start_container bindings ;;
   routing) start_container routing ;;
   peer) start_container peer ;;
+  bgp-openconfig) start_container bgp-openconfig ;;
   policy) start_container policy ;;
   policy-continue) start_container policy-continue ;;
   policy-med) start_container policy-med ;;
