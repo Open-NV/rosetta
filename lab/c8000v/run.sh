@@ -36,6 +36,7 @@ Commands:
   bfd      compare two autonomous Ethernet BFD timer and echo settings
   acl6     compare IPv6 ACL views and forward synthetic UDP through two private ports
   probe    compare selected IOS XE defaults, interface, console and IPv6 ACL spellings
+  secondary  compare IPv4 address roles, connected routes and DHCP smart relay
   utd      run the fixed autonomous UTD lab plan and retain its completion marker
   handoff  compare the isolated Ethernet handoff plan to baseline and two full reads
   eogre    check six fixed Ethernet over GRE fragments and two independent reads
@@ -232,6 +233,9 @@ start_container() {
   elif [[ "$readback_mode" == 'probe' ]]; then
     readback_env=(-e ROSETTA_C8000V_READBACK=probe)
     test ! -e "$CAPTURE_DIR/c8000v-probe.psv" || { echo 'Use a fresh cache for probe.' >&2; exit 1; }
+  elif [[ "$readback_mode" == 'secondary' ]]; then
+    readback_env=(-e ROSETTA_C8000V_READBACK=secondary)
+    test ! -e "$CAPTURE_DIR/c8000v-secondary.psv" || { echo 'Use a fresh cache for secondary.' >&2; exit 1; }
   elif [[ "$readback_mode" == 'utd' ]]; then
     readback_env=(-e ROSETTA_C8000V_READBACK=utd)
     test ! -e "$CAPTURE_DIR/c8000v-utd.psv" || { echo 'Use a fresh cache for UTD.' >&2; exit 1; }
@@ -421,16 +425,16 @@ PY
     test -s "$selected" || return 1
     return 0
   fi
-  if [[ "$readback_mode" == 'utd' ]]; then
+  if [[ "$readback_mode" == 'utd' || "$readback_mode" == 'secondary' ]]; then
     [[ "$start_status" == 0 ]] || return "$start_status"
-    local selected="$CAPTURE_DIR/c8000v-utd.psv"
-    docker cp "$OWNED_CID:/captures/c8000v-utd.psv" "$selected" >/dev/null || return 1
+    local selected="$CAPTURE_DIR/c8000v-$readback_mode.psv" marker="complete|$readback_mode"
+    docker cp "$OWNED_CID:/captures/c8000v-$readback_mode.psv" "$selected" >/dev/null || return 1
     chmod 600 "$selected"
-    [[ -s "$selected" && "$(tail -n 1 "$selected")" == 'complete|utd' && "$(grep -Fxc 'complete|utd' "$selected")" == 1 ]] || {
-      echo 'C8000V UTD capture did not end with exactly one completion marker.' >&2
+    [[ -s "$selected" && "$(tail -n 1 "$selected")" == "$marker" && "$(grep -Fxc "$marker" "$selected")" == 1 ]] || {
+      echo "C8000V $readback_mode capture did not end with exactly one completion marker." >&2
       return 1
     }
-    echo 'C8000V UTD run completed.'
+    echo "C8000V $readback_mode run completed."
     return 0
   fi
   if [[ "$readback_mode" == 'handoff' ]]; then
@@ -676,6 +680,7 @@ case "$command_name" in
   accounting) start_container accounting ;;
   acl6) start_container acl6 ;;
   probe) start_container probe ;;
+  secondary) start_container secondary ;;
   utd) start_container utd ;;
   handoff) start_container handoff ;;
   eogre) start_container eogre ;;

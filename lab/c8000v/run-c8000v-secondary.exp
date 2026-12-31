@@ -1,0 +1,115 @@
+# Fixed addresses and DHCP relay settings, on a disposable autonomous C8000V only.
+# Each accepted parent must enter the correct context before any child is sent.
+proc secondary_apply {out name port changes} {
+    set exec {ROSETTA-C8000V# *$}
+    set global {ROSETTA-C8000V\(config\)# *$}
+    set prompt $global
+    checked_command "configure terminal" $global "secondary $name"
+    if {$port ne ""} {
+        set prompt {ROSETTA-C8000V\(config-(?:sub)?if\)# *$}
+        lassign [handoff_command "interface $port" $name $global $prompt] status
+        puts $out "cmd|$name-port|$status"
+        if {$status ne "accepted"} {
+            checked_command end $exec "leave secondary $name"
+            return
+        }
+    }
+    foreach {label command} $changes {
+        lassign [handoff_command $command "$name-$label" $prompt $prompt] status
+        puts $out "cmd|$name-$label|$status"
+    }
+    checked_command end $exec "leave secondary $name"
+    flush $out
+}
+
+proc secondary_routes {out phase} {
+    global timeout terms_prompt_pattern readback_timeout_seconds
+    set_stage_timeout "secondary routes" $readback_timeout_seconds $phase
+    set rows {}
+    set count 0
+    set status ok
+    send -- "show ip route connected\r"
+    expect {
+        -nocase -re $terms_prompt_pattern { exit 2 }
+        -re {([^\r\n]*)[\r\n]+} {
+            if {[incr count] > 2048} { exit 1 }
+            if {[catch {full_clean_line $expect_out(1,string)} line] ||
+                [regexp -nocase -- {--more--|press any key|^ *%|^banner |unknown command} $line]} {
+                set status invalid
+            } elseif {[regexp {^C +([0-9.]+/27) is directly connected, (GigabitEthernet[12](?:\.17)?)$} $line all prefix port] &&
+                $prefix in {192.0.2.32/27 198.51.100.64/27 203.0.113.160/27 198.51.100.192/27 203.0.113.32/27 192.0.2.160/27}} {
+                set row "route|$phase|$port|$prefix"
+                if {$row in $rows} { set status invalid }
+                lappend rows $row
+            }
+            exp_continue -continue_timer
+        }
+        -re {ROSETTA-C8000V# *$} {
+            puts $out "routes|$phase|$status"
+            if {$status eq "ok"} {
+                foreach row $rows { puts $out $row }
+            }
+        }
+        timeout { exit 124 }
+        eof { qemu_failure "secondary routes" }
+    }
+}
+
+proc secondary_read {out phase} {
+    set selected {{ description LAB-PLAIN} { description LAB-TAGGED} { encapsulation dot1Q 410}
+                  { encapsulation dot1q 410} { no ip address} { ip helper-address 198.18.0.10}}
+    foreach ip {192.0.2.33 198.51.100.65 203.0.113.161 198.51.100.193 203.0.113.33 192.0.2.161} {
+        lappend selected " ip address $ip 255.255.255.224" " ip address $ip 255.255.255.224 secondary"
+    }
+    probe_query $out $phase interfaces {show running-config | section ^interface GigabitEthernet} \
+        {{interface GigabitEthernet1} {interface GigabitEthernet2.17}} $selected
+    probe_query $out $phase relay {show running-config | include ^ip dhcp smart-relay} \
+        {} {{ip dhcp smart-relay}}
+    secondary_routes $out $phase
+    flush $out
+}
+
+proc secondary_run {} {
+    global capture
+    set exec {ROSETTA-C8000V# *$}
+    checked_command end $exec "leave secondary setup"
+    checked_command "terminal length 0" $exec "disable pagination"
+    checked_command "terminal width 200" $exec "avoid line wrapping"
+    eogre_settle 30 secondary
+    set out [open $capture {WRONLY CREAT EXCL} 0600]
+    secondary_read $out before
+    secondary_apply $out parent GigabitEthernet2 {up {no shutdown}}
+    secondary_apply $out setup-plain GigabitEthernet1 {label {description LAB-PLAIN} up {no shutdown}}
+    secondary_apply $out setup-tagged GigabitEthernet2.17 {label {description LAB-TAGGED} tag {encapsulation dot1Q 410}}
+    foreach stage {primary two-secondary relay one-removed swapped restored cleared} {
+        if {$stage eq "relay"} {
+            secondary_apply $out enable "" {smart {ip dhcp smart-relay}}
+            secondary_apply $out add GigabitEthernet2.17 {helper {ip helper-address 198.18.0.10}}
+        }
+        if {$stage eq "one-removed"} {
+            secondary_apply $out disable "" {smart {no ip dhcp smart-relay}}
+            secondary_apply $out drop GigabitEthernet2.17 {helper {no ip helper-address 198.18.0.10}}
+        }
+        foreach {label port a b c} {
+            plain GigabitEthernet1 198.51.100.193 203.0.113.33 192.0.2.161
+            tagged GigabitEthernet2.17 203.0.113.161 192.0.2.33 198.51.100.65
+        } {
+            set mask 255.255.255.224
+            switch $stage {
+                primary { set plan [list a "ip address $a $mask"] }
+                two-secondary { set plan [list c "ip address $c $mask secondary" b "ip address $b $mask secondary"] }
+                relay { continue }
+                one-removed { set plan [list c "no ip address $c $mask secondary"] }
+                swapped { set plan [list clear "no ip address" b "ip address $b $mask" a "ip address $a $mask secondary" c "ip address $c $mask secondary"] }
+                restored { set plan [list clear "no ip address" a "ip address $a $mask" c "ip address $c $mask secondary" b "ip address $b $mask secondary"] }
+                cleared { set plan [list clear "no ip address"] }
+            }
+            secondary_apply $out "$stage-$label" $port $plan
+        }
+        eogre_settle 5 secondary
+        foreach pass {1 2} { secondary_read $out "$stage-$pass" }
+        puts stderr "C8000V stage: secondary $stage observed"
+    }
+    puts $out "complete|secondary"
+    close $out
+}
