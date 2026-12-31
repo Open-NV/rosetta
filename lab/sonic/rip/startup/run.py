@@ -98,7 +98,10 @@ def verify_control(row, boot, *, traffic=False):
     require(host["Memory"] == host["MemorySwap"] == 3 * 1024**3)
 
 
-def run(target, *, split_unified=False, routing_control=False, traffic=False):
+def run(
+    target, *, split_unified=False, routing_control=False, traffic=False, omit_integrated=False
+):
+    require(not omit_integrated or traffic)
     require(not traffic or routing_control)
     plan = inputs(split_unified, routing_control=routing_control)
     require(not docker("ps", "--all", "--filter", "name=^/" + NAME + "$", "--format", "{{.ID}}"))
@@ -124,7 +127,11 @@ def run(target, *, split_unified=False, routing_control=False, traffic=False):
     if traffic:
         sender = BASE / "traffic.py"
         report["runner_sha256"][str(sender.relative_to(ROOT))] = digest(sender)
-        report["traffic"] = {"ip_forward": True, "phases": {}}
+        report["traffic"] = {
+            "ip_forward": True,
+            "phases": {},
+            "stage_integrated_file": not omit_integrated,
+        }
         probe = sender.read_text()
     cid = docker(
         "create",
@@ -196,6 +203,7 @@ def run(target, *, split_unified=False, routing_control=False, traffic=False):
                     json.dumps(plan),
                     stage,
                     following,
+                    *(["omit"] if omit_integrated else []),
                 ],
                 timeout=215,
                 stdin=subprocess.DEVNULL,
@@ -254,10 +262,18 @@ if __name__ == "__main__":
         action="store_true",
         help="Also check the static route with fixed test packets on the guest's internal virtual links",
     )
+    parser.add_argument(
+        "--omit-integrated-file",
+        action="store_true",
+        help="With --traffic, leave frr.conf absent to test the packaged per-daemon startup path",
+    )
     args = parser.parse_args()
+    if args.omit_integrated_file and not args.traffic:
+        parser.error("--omit-integrated-file requires --traffic")
     run(
         target,
         split_unified=args.split_unified or args.routing_control or args.traffic,
         routing_control=args.routing_control or args.traffic,
         traffic=args.traffic,
+        omit_integrated=args.omit_integrated_file,
     )

@@ -192,3 +192,30 @@ def test_traffic_only_control_requires_exact_forwarding_sysctl():
         changed = row | {"HostConfig": row["HostConfig"] | {"Sysctls": sysctls}}
         with pytest.raises(ValueError):
             run.verify_control(changed, boot, traffic=True)
+
+
+def test_comparison_leaves_integrated_file_absent_and_cannot_delete_one(tmp_path, monkeypatch):
+    from lab.sonic.rip.startup import guest
+
+    plans = run.inputs(split_unified=True, routing_control=True)
+    config, routing = tmp_path / "config_db.json", tmp_path / "frr.conf"
+    monkeypatch.setattr(guest, "CONFIG", config)
+    monkeypatch.setattr(guest, "PERSISTENT_CONFIG", tmp_path / "private-copy.json")
+    monkeypatch.setattr(guest, "ROUTING", routing)
+    config.write_text(
+        json.dumps(
+            {"DEVICE_METADATA": {"localhost": {}}, "PORT": {"Ethernet0": {}, "Ethernet4": {}}}
+        )
+    )
+    previous = ""
+    for stage in plans:
+        guest.stage(plans, stage, previous, omit_integrated=True)
+        assert json.loads(config.read_text()) == plans[stage]["db"]
+        assert not routing.exists()
+        previous = stage
+
+    saved = config.read_bytes()
+    routing.write_text("keep this content")
+    with pytest.raises(ValueError):
+        guest.stage(plans, "plain", previous, omit_integrated=True)
+    assert routing.read_text() == "keep this content" and config.read_bytes() == saved

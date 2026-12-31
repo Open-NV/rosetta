@@ -206,6 +206,8 @@ def sample(db, plans):
         line.strip() == "end" for line in config_text.splitlines()
     )
     if control:
+        if result["running_query_ok"]:
+            result["fpm_loopback"] = "fpm address 127.0.0.1" in config_text.splitlines()
         result["control"] = control_probe(
             config, app, config_text if result["running_query_ok"] else None
         )
@@ -219,13 +221,16 @@ def sample(db, plans):
     return result
 
 
-def stage(plans, name, previous):
-    """Change the two startup files in this guest. Do not touch the live services."""
+def stage(plans, name, previous, *, omit_integrated=False):
+    """Stage the next startup in the isolated guest. Never delete a routing file."""
     require(CONFIG.is_file() and not CONFIG.is_symlink() and not ROUTING.is_symlink())
     require(not PERSISTENT_CONFIG.exists())
     saved = json.loads(CONFIG.read_text())
+    if omit_integrated:
+        require(not ROUTING.exists())
     if previous:
-        require(ROUTING.read_text() == plans[previous]["frr"])
+        if not omit_integrated:
+            require(ROUTING.read_text() == plans[previous]["frr"])
         for table in ("INTERFACE", "VLAN_SUB_INTERFACE", "STATIC_ROUTE"):
             for key in plans[previous]["db"].get(table, {}):
                 del saved[table][key]
@@ -251,17 +256,20 @@ def stage(plans, name, previous):
                 require(key not in saved.setdefault(table, {}))
                 saved[table][key] = values
     CONFIG.write_text(json.dumps(saved, indent=2) + "\n")
-    ROUTING.write_text(plans[name]["frr"])
-    # Tagged and withdrawn have identical FRR text. The route lives in CONFIG_DB.
-    require(ROUTING.read_text() == plans[name]["frr"] and json.loads(CONFIG.read_text()) == saved)
+    require(json.loads(CONFIG.read_text()) == saved)
+    if not omit_integrated:
+        ROUTING.write_text(plans[name]["frr"])
+        # Tagged and withdrawn have identical FRR text. The route lives in CONFIG_DB.
+        require(ROUTING.read_text() == plans[name]["frr"])
 
 
-def run(plans, previous, following):
+def run(plans, previous, following, integrated_mode="stage"):
     import redis
 
     require(Path("/.dockerenv").is_file() and Path("/dev/net/tun").is_char_device())
     require(command("ip", "route", "show", "default") == (0, ""))
     control = "withdrawn" in plans
+    require(integrated_mode == "stage" or (control and integrated_mode == "omit"))
     phases = ["plain", "tagged", "withdrawn"] if control else ["plain", "tagged"]
     require(list(plans) == phases)
     require((previous, following) in zip(["", *phases], [*phases, ""]))
@@ -322,7 +330,7 @@ def run(plans, previous, following):
         report["later"] = sample(db, plans)
     if following:
         try:
-            stage(plans, following, previous)
+            stage(plans, following, previous, omit_integrated=integrated_mode == "omit")
             report["staged"] = following
         except (OSError, KeyError, ValueError):
             report["failed"] = "stage"
