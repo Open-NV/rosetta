@@ -8,6 +8,7 @@ import time
 from pathlib import Path
 
 CONFIG = Path("/etc/sonic/config_db.json")
+PERSISTENT_CONFIG = Path("/var/sonic/config_db.json")
 ROUTING = Path("/etc/frr/frr.conf")
 DAEMONS = ("mgmtd", "zebra", "staticd", "bgpd", "ripd", "ripngd")
 SERVICES = ("start.sh", "redis-server", "syncd", "orchagent", "intfmgrd", *DAEMONS)
@@ -105,7 +106,7 @@ def read_routes(rc, raw, source):
             for row in data
             if row.get("dst") == CONTROL_PREFIX
         ]
-    if not isinstance(data, dict) or not isinstance(data.get(CONTROL_PREFIX, []), list):
+    if not isinstance(data, dict) or not all(isinstance(rows, list) for rows in data.values()):
         return None
     routes = []
     for row in data.get(CONTROL_PREFIX, []):
@@ -221,10 +222,10 @@ def sample(db, plans):
 def stage(plans, name, previous):
     """Change the two startup files in this guest. Do not touch the live services."""
     require(CONFIG.is_file() and not CONFIG.is_symlink() and not ROUTING.is_symlink())
-    require(not Path("/var/sonic/config_db.json").exists())
+    require(not PERSISTENT_CONFIG.exists())
     saved = json.loads(CONFIG.read_text())
     if previous:
-        require(read_file(plans) == previous)
+        require(ROUTING.read_text() == plans[previous]["frr"])
         for table in ("INTERFACE", "VLAN_SUB_INTERFACE", "STATIC_ROUTE"):
             for key in plans[previous]["db"].get(table, {}):
                 del saved[table][key]
@@ -251,7 +252,8 @@ def stage(plans, name, previous):
                 saved[table][key] = values
     CONFIG.write_text(json.dumps(saved, indent=2) + "\n")
     ROUTING.write_text(plans[name]["frr"])
-    require(read_file(plans) == name and json.loads(CONFIG.read_text()) == saved)
+    # Tagged and withdrawn have identical FRR text. The route lives in CONFIG_DB.
+    require(ROUTING.read_text() == plans[name]["frr"] and json.loads(CONFIG.read_text()) == saved)
 
 
 def run(plans, previous, following):
@@ -314,6 +316,10 @@ def run(plans, previous, following):
         report[label] = sample(db, plans)
         if label == "first":
             time.sleep(5)
+    if control:
+        # A successful query can precede the first route installation.
+        time.sleep(15)
+        report["later"] = sample(db, plans)
     if following:
         try:
             stage(plans, following, previous)

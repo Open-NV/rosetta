@@ -105,3 +105,69 @@ def test_routing_control_inputs_and_existing_input_modes():
     assert "STATIC_ROUTE" not in controlled["withdrawn"]["db"]
     assert "STATIC_ROUTE" not in ordinary["plain"]["db"]
     assert "STATIC_ROUTE" not in split["plain"]["db"]
+
+
+@pytest.mark.parametrize("source,empty", [("zebra", "{}"), ("linux", "[]")])
+def test_table_query_failures_cannot_count_as_withdrawals(source, empty):
+    from lab.sonic.rip.startup import guest
+
+    assert guest.read_routes(0, empty, source) == []
+    for rc, response in ((1, empty), (0, "unknown command"), (0, "null"), (0, "")):
+        assert guest.read_routes(rc, response, source) is None
+
+
+def test_route_evidence_distinguishes_unselected_or_unrelated_paths():
+    from lab.sonic.rip.startup import guest
+
+    prefix = guest.CONTROL_PREFIX
+    row = {
+        "protocol": "static",
+        "selected": False,
+        "nexthops": [
+            {"ip": "203.0.113.2", "interfaceName": "Ethernet4", "active": True},
+            {"ip": "203.0.113.2", "interfaceName": "Ethernet0", "active": True},
+            {"ip": "203.0.113.3", "interfaceName": "Ethernet4", "active": False},
+        ],
+    }
+    assert guest.read_routes(0, json.dumps({"198.51.100.0/24": [row]}), "zebra") == []
+    assert guest.read_routes(0, json.dumps({prefix: [row]}), "zebra") == [
+        {
+            "static": True,
+            "selected": False,
+            "installed": False,
+            "paths": [
+                {"hop": "first", "active": True, "fib": False},
+                {"hop": "other", "active": True, "fib": False},
+                {"hop": "second", "active": False, "fib": False},
+            ],
+        }
+    ]
+    assert guest.read_routes(0, json.dumps({prefix: None}), "zebra") is None
+    assert guest.read_routes(0, json.dumps({"error": "query failed"}), "zebra") is None
+    assert guest.read_routes(0, json.dumps({prefix: [{"nexthops": ["invalid"]}]}), "zebra") is None
+    unrelated = "SENTINEL_PRIVATE"
+    paths = [{"dst": prefix, "gateway": unrelated, "dev": "Ethernet4"}]
+    assert guest.read_routes(0, json.dumps(paths), "linux") == ["other"]
+
+
+def test_staging_withdrawal_retains_the_same_routing_file(tmp_path, monkeypatch):
+    from lab.sonic.rip.startup import guest
+
+    plans = run.inputs(split_unified=True, routing_control=True)
+    config, routing = tmp_path / "config_db.json", tmp_path / "frr.conf"
+    monkeypatch.setattr(guest, "CONFIG", config)
+    monkeypatch.setattr(guest, "PERSISTENT_CONFIG", tmp_path / "private-copy.json")
+    monkeypatch.setattr(guest, "ROUTING", routing)
+    config.write_text(
+        json.dumps(
+            {"DEVICE_METADATA": {"localhost": {}}, "PORT": {"Ethernet0": {}, "Ethernet4": {}}}
+        )
+    )
+    guest.stage(plans, "plain", "")
+    guest.stage(plans, "tagged", "plain")
+    assert json.loads(config.read_text()) == plans["tagged"]["db"]
+    before = routing.read_bytes()
+    guest.stage(plans, "withdrawn", "tagged")
+    assert json.loads(config.read_text()) == plans["withdrawn"]["db"]
+    assert routing.read_bytes() == before
+    assert guest.read_file(plans) == "tagged"
