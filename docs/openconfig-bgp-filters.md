@@ -1,4 +1,4 @@
-# Move BGP route filters from Cisco IOS XE to Arista EOS
+# Move BGP route filters from Cisco IOS XE to Arista EOS or VyOS
 
 A partner advertises two networks. Both match a broad permit rule, but one also matches an earlier deny rule. Reversing those rules would let the blocked network through.
 
@@ -91,11 +91,59 @@ In the fourth trial we [verified the hostname and filters directly](../fixtures/
 
 [Repeat the lab](../lab/eos/ipv6/README.md#translated-ipv6-filters-across-a-restart) or review [how EOS loads startup configuration](https://www.arista.com/en/um-eos/eos-configuration-files). This tests recovery in a virtual switch. It does not measure uninterrupted service, a hardware power cycle or an upgrade.
 
+## Check specific routes before a migration
+
+List the networks you expect a peer to send or receive. [IPv4 cases](../examples/bgp-routes-ipv4.json) and [IPv6 cases](../examples/bgp-routes-ipv6.json) include both sides of the permitted length range, overlapping rules, an exact export and the default route.
+
+```json
+[
+  {"neighbor": "192.0.2.102", "direction": "import", "prefix": "203.0.113.0/25", "expect": "permit"},
+  {"neighbor": "192.0.2.102", "direction": "import", "prefix": "203.0.113.128/25", "expect": "deny"}
+]
+```
+
+`import` checks what the local router accepts from the neighbor. `export` checks what the local router allows toward it. Use the same cases on both sides of a conversion.
+
+```sh
+.venv/bin/rosetta check-bgp-filters iosxe examples/iosxe-bgp-filters.cfg --routes examples/bgp-routes-ipv4.json
+.venv/bin/rosetta parse iosxe examples/iosxe-bgp-filters.cfg --openconfig > filters.json
+.venv/bin/rosetta translate vyos filters.json --openconfig > filters.set
+.venv/bin/rosetta check-bgp-filters vyos filters.set --routes examples/bgp-routes-ipv4.json
+```
+
+The first route matches rule 20. The second matches rule 10 first and is denied. A null `statement` means no rule matched and the default rejected the route. The command returns 0 when every expectation matches, 1 when a decision differs and 2 when it cannot check the input. Cases must use canonical network addresses and unique combinations of neighbor, direction and prefix.
+
+The checker evaluates the prefix filters offline. A permit does not guarantee that BGP selects or advertises the route. The report counts plain BGP `network` statements separately. It does not evaluate route origination. Keep those statements outside the file you translate through OpenConfig.
+
+## How VyOS attaches the filters
+
+VyOS configures the family directly on each neighbor. Both lines create the `ipv4-unicast` node. No additional activation command is needed for this family.
+
+```text
+set protocols bgp neighbor '192.0.2.102' address-family ipv4-unicast route-map export 'TO-PARTNER'
+set protocols bgp neighbor '192.0.2.102' address-family ipv4-unicast route-map import 'FROM-PARTNER'
+```
+
+The [VyOS BGP guide](https://docs.vyos.io/en/1.5/configuration/protocols/bgp.html) shows the attachment syntax. [Prefix lists](https://docs.vyos.io/en/1.5/configuration/policy/prefix-list.html) select networks. [Route maps](https://docs.vyos.io/en/1.5/configuration/policy/route-map.html) decide whether to accept a match, and [FRR rejects an unmatched route](https://docs.frrouting.org/en/latest/routemap.html). Rosetta keeps direct prefix-list attachments and extra neighbor controls in the native model. An OpenConfig conversion stops if it cannot preserve them.
+
+### What VyOS kept
+
+A [single VyOS rolling 2026.12.24-0014 guest](../fixtures/captures/vyos/openconfig-filters/provenance.json) committed the [translated commands](../lab/vyos/filter_review/candidate.set) in two stages. Each pair of [configuration reads](../fixtures/captures/vyos/openconfig-filters/observations.json) returned the same settings.
+
+| Stage | Commands returned on each read | Expected route decisions checked offline |
+|---|---:|---:|
+| IPv4 peer and filters | 20 | 12 |
+| Add IPv6, retain IPv4 | 38 | 24 |
+
+[Replay the lab](../lab/vyos/commit_review/README.md#reproduction) or [inspect the checks](../tests/opennv/test_bgp_filter_check.py). Each read converted back to IOS XE through OpenConfig. We compared each named definition separately because VyOS lists them in a different order. The order of rules inside a policy must stay the same.
+
+The offline checks also matched four IPv4 and four IPv6 decisions from the Arista exchanges above. The VyOS test had no live peer. It cannot establish a forwarding result or persistence after reboot.
+
 ## Supported combinations
 
 | Filter location | Profiles tested offline |
 |---|---|
-| Explicit IPv4 or IPv6 unicast family | Cisco IOS, standalone IOS XE, SD-WAN managed IOS XE, NX-OS and Arista EOS |
+| Explicit IPv4 or IPv6 unicast family | Cisco IOS, standalone IOS XE, SD-WAN managed IOS XE, NX-OS, Arista EOS and VyOS |
 | Direct IPv4 neighbor in router mode | Cisco IOS, standalone IOS XE and Arista EOS |
 
 Keep the inbound and outbound route maps together with all referenced prefix lists. The conversion preserves the attachment location. Router mode can affect additional address families on EOS. Check the [Arista BGP guide](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp), [Arista route maps](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) and [Cisco IOS XE eBGP guide](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_irg-external-sp-0.html) for native behavior.

@@ -97,6 +97,13 @@ bash lab/vyos/commit_review/run.sh "$HOME/rosetta-bgp-trial" bgp_review
 python3 lab/vyos/commit_review/sanitize.py bgp_review "$HOME/rosetta-bgp-trial/observed.tsv"
 ```
 
+For [the prefix filter comparison](../../../docs/openconfig-bgp-filters.md#how-vyos-attaches-the-filters), [preflight](../filter_review/preflight.py) builds the [38 commands](../filter_review/candidate.set) from two IOS XE examples. The first commit applies 20 IPv4 settings. The second adds 18 IPv6 settings and retains the existing local AS and router ID. Compare the two reads after each commit, including all earlier settings. The sanitizer accepts only the reviewed commands in the selected sections.
+
+```sh
+bash lab/vyos/commit_review/run.sh "$HOME/rosetta-filter-trial" filter_review
+python3 lab/vyos/commit_review/sanitize.py filter_review "$HOME/rosetta-filter-trial/observed.tsv"
+```
+
 A returned prompt alone never proves a change. Compare both reads with
 the intended group and the prior successful groups. Keep the private TSV
 out of Git. The sanitizer rejects ambiguous phase boundaries and duplicate

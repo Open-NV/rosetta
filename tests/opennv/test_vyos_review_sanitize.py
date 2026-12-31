@@ -11,6 +11,8 @@ def transcript(plan):
         "row\tset system config-management commit-revisions '100'",
         "end\tbaseline",
     ]
+    if plan == "filter_review":
+        rows.pop(1)  # Only BGP and policy rows are read for this plan.
     for stage, indices in PLANS[plan].items():
         for index in indices:
             rows.append(f"set\t{stage}\t{index}\tprompt")
@@ -28,6 +30,11 @@ def test_only_known_statements_are_kept(name):
     modified = original.replace(
         "end\tbaseline", "row\t" + candidate[-1] + "\nrow\tunexpected private value\nend\tbaseline"
     )
+    if name == "filter_review":
+        assert sanitize(name, original)["baseline"] == {"selected": [], "unknown": 0}
+        with pytest.raises(ValueError):
+            sanitize(name, modified)
+        return
     baseline = sanitize(name, modified)["baseline"]
     assert baseline == {
         "selected": ["set system config-management commit-revisions '100'", candidate[-1]],
@@ -80,3 +87,20 @@ def test_failed_trial_can_only_preserve_a_complete_configuration_series():
     for malformed in (sample, partial[:-1], partial[: partial.index("end\tsnmp-2")]):
         with pytest.raises(ValueError):
             sanitize("commit_review", malformed, missing_monitor=True)
+
+
+def test_filters_reject_unexpected_or_ambiguous_quoted_commands():
+    plan = "filter_review"
+    original = transcript(plan)
+    last = inputs(plan)[-1]
+    add = original.replace("end\tipv6-2", "row\t" + last + "\nend\tipv6-2")
+    assert sanitize(plan, add)["phases"]["ipv6"]["repeat"]["selected"] == [last]
+    for unexpected in (
+        "set system config-management commit-revisions '100'",
+        last.replace("FROM-PARTNER-V6", "MISSING"),
+        last.replace("FROM-PARTNER-V6", "FROM-'PARTNER'-V6"),
+        last.replace("FROM-PARTNER-V6", "FROM-\\PARTNER-V6"),
+        last + "\nrow\t" + last.replace("'", ""),
+    ):
+        with pytest.raises(ValueError):
+            sanitize(plan, add.replace(last, unexpected))

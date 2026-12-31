@@ -1,0 +1,14 @@
+[
+  {"neighbor": "2001:db8:1::2", "direction": "import", "prefix": "2001:db8:110::/64", "expect": "permit"},
+  {"neighbor": "2001:db8:1::2", "direction": "import", "prefix": "2001:db8:111::/64", "expect": "deny"},
+  {"neighbor": "2001:db8:1::2", "direction": "export", "prefix": "2001:db8:210::/64", "expect": "permit"},
+  {"neighbor": "2001:db8:1::2", "direction": "export", "prefix": "2001:db8:211::/64", "expect": "deny"},
+  {"neighbor": "2001:db8:1::2", "direction": "import", "prefix": "2001:db8:110::/63", "expect": "deny"},
+  {"neighbor": "2001:db8:1::2", "direction": "import", "prefix": "2001:db8:110::/72", "expect": "permit"},
+  {"neighbor": "2001:db8:1::2", "direction": "import", "prefix": "2001:db8:110::/73", "expect": "deny"},
+  {"neighbor": "2001:db8:1::2", "direction": "import", "prefix": "2001:db8:111::/48", "expect": "deny"},
+  {"neighbor": "2001:db8:1::2", "direction": "import", "prefix": "2001:db8:111::1/128", "expect": "deny"},
+  {"neighbor": "2001:db8:1::2", "direction": "export", "prefix": "2001:db8:210::/65", "expect": "deny"},
+  {"neighbor": "2001:db8:1::2", "direction": "export", "prefix": "::/0", "expect": "deny"},
+  {"neighbor": "2001:db8:1::2", "direction": "import", "prefix": "2001:db8:210::/64", "expect": "deny"}
+]

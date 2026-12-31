@@ -1,0 +1,41 @@
+{
+  "release": "VyOS 2026.12.24-0014 rolling",
+  "runner_revision": "29ea9668c8085de56a8f3518253713e784f5aacd",
+  "runner_sha256": {
+    "lab/vyos/commit_review/run.sh": "0d05cc0cc90978070f2986e1e29f09fd8529fc96e8543c562d266a2dd28bc848",
+    "lab/vyos/commit_review/boot.sh": "49d6d37039b9c1f552b401d2dd250a4e4598ad0395eb4832a085d913b6960242",
+    "lab/vyos/commit_review/run.exp": "34163d3b6d76fa659f988e6ed28d845da3da38a58fdaa56772abb80805c06f2e",
+    "lab/vyos/commit_review/sanitize.py": "99124705669be597ca06a51be01c3c6877467fcc12a684eaeb7e82ba6ac2a078",
+    "lab/vyos/filter_review/candidate.set": "820663ac22ed3a8555ac99ab3567d58a0a792c11eb0e84dbe2e345a17f836303",
+    "lab/vyos/filter_review/preflight.py": "a14113f6530c380f293bbc23914e9e15565c79de93535f3e8d53fd6323f12b53"
+  },
+  "conversion_sha256": {
+    "opennv_rosetta/openconfig.py": "f12605d1b8b3c6bff9ecf8f9ba5a5c2d7e361d0b1f881d6f90873477156ecaf6",
+    "opennv_rosetta/openconfig_bgp.py": "f48e89f4805f6d843910082ca2d39d2b1f1b69f909868db351c801ffaabf59be",
+    "opennv_rosetta/openconfig_policy.py": "16494c7fd3fa240fef3b75c4f035342c1ce6d915217e4c4f94d4c5e3cd4fb134",
+    "examples/iosxe-bgp-filters.cfg": "cbd94eb02d8ea427c4296f0f07d047b0948f3e5ae947379605f6e8790cc67d76",
+    "examples/iosxe-bgp-ipv6-filters.cfg": "d56ed4c523b4c7bf7ad6591899cfcd6a3f12920efde9915f1bd389ffa4715805"
+  },
+  "started_utc": "2026-12-31T23:31:27Z",
+  "finished_utc": "2026-12-31T23:36:07Z",
+  "resources": {
+    "network": "none",
+    "cpus": 1,
+    "memory_bytes": 3221225472,
+    "image_id": "sha256:5844fa41e1bff50b9983d3d56b70a46a0e1df4dbbcebb575a7e5016d602eba4f",
+    "read_only_root": true,
+    "qemu_cpus": 1,
+    "guest_ram_mib": 2048
+  },
+  "artifacts": {
+    "observations.json": "8151e5af5e143a6e4a49d2d4a7feaf1ea2a77d62e3c50942d2f2f327a1dbd097"
+  },
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "command": "bash lab/vyos/commit_review/run.sh PRIVATE_OUTPUT_DIRECTORY filter_review",
+  "sources": [
+    "examples/iosxe-bgp-filters.cfg",
+    "examples/iosxe-bgp-ipv6-filters.cfg"
+  ],
+  "candidate": "lab/vyos/filter_review/candidate.set",
+  "scope": "One isolated guest. Apply translated IPv4 policy and then add IPv6. Query the active configuration twice after each commit. No external BGP neighbor, packet forwarding, saved startup file or reboot."
+}

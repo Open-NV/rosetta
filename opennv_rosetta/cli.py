@@ -198,6 +198,14 @@ def main():
             cmd.add_argument("profile", choices=("ios-classic-epc", "iosxe-17-epc"))
         if name == "merge":
             cmd.add_argument("running", type=Path)
+    filters = commands.add_parser(
+        "check-bgp-filters", help="Test expected route decisions against saved BGP prefix filters"
+    )
+    from .openconfig_policy import POLICY_PLATFORMS
+
+    filters.add_argument("platform", choices=sorted(POLICY_PLATFORMS))
+    filters.add_argument("input", type=Path)
+    filters.add_argument("--routes", type=Path, required=True, help="JSON route cases to check")
     pair = commands.add_parser(
         "check-pair", help="Compare vPC, MLAG, XR mLACP or managed XE firewall HA peers"
     )
@@ -321,6 +329,19 @@ def main():
             ):
                 raise ConfigError("Use one --vrf-table NAME=ID per VRF")
             tables[name] = int(value)
+        if args.action == "check-bgp-filters":
+            from .bgp_filter_check import check_filters
+
+            with args.routes.open("rb") as stream:
+                payload = stream.read(1048577)
+            if len(payload) > 1048576:
+                raise ConfigError("Oversized route cases file")
+            native = parse(args.platform, args.input.read_text(encoding="utf-8"))
+            report = check_filters(args.platform, native, decode_json(payload.decode("utf-8")))
+            print(json.dumps(report, indent=2))
+            if not report["passed"]:
+                raise SystemExit(1)
+            return
         if args.action == "audit-stack-priority":
             from . import stack_audit
 
@@ -771,6 +792,10 @@ def main():
             result = validate(decode_json(text))
         print(json.dumps(result, indent=2, ensure_ascii=False))
     except (ConfigError, OSError, UnicodeError) as exc:
+        if args.action == "check-bgp-filters":
+            cli.error(
+                "Check the route cases, neighbor and both directions of the BGP prefix filters"
+            )
         if args.action in {"parse-sonic-frr-rip", "translate-sonic-frr-rip", "check-sonic-frr-rip"}:
             cli.error("Cannot read or validate the separate SONiC FRR RIP configuration")
         if args.action == "check-sonic-redirect":
