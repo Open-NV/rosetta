@@ -31,6 +31,7 @@ Commands:
   static-traffic check delivery and isolation for overlapping routes in both tables
   client-lease validate a translated DHCP request and withdrawal on Ethernet2
   smart-relay  observe DHCP relay gateway addresses on two isolated Ethernet ports
+  macsec   check SCI and fallback settings on a detached keyless profile
   views    compare isolated SNMP view rules without credentials or clients
   management  compare a detached role, local methods and a crash file declaration
   transactions  stage and compare private interface descriptions across abort and commit
@@ -324,7 +325,7 @@ run_configuration() {
       run_bounded 420 "$relay_dir/session.log" python3 "$SCRIPT_DIR/smart_relay/probe.py" "$cid" "$relay_dir/observations.json" || return $?
       return 0
       ;;
-    views|secondary)
+    views|secondary|macsec)
       local views_dir="$CAPTURE_DIR/$mode"
       mkdir -m700 "$views_dir" || return 1
       run_bounded 420 "$views_dir/session.log" python3 "$SCRIPT_DIR/$mode/probe.py" "$cid" "$views_dir/observations.json" || return $?
@@ -836,6 +837,8 @@ start_container() {
   local mode="${1:-baseline}" scenario="${1:-baseline}"
   # Both static tests use the same base guest and upstream links.
   if [[ "$scenario" == static-traffic ]]; then mode=static-paths; fi
+  # Use the same isolated switch as the view check. No network peer is needed.
+  if [[ "$scenario" == macsec ]]; then mode=views; fi
   [[ "$mode" == 'baseline' || "$mode" == 'telemetry' || "$mode" == 'apis' || "$mode" == 'bindings' || "$mode" == 'banners' || "$mode" == 'declarations' || "$mode" == 'repositories' || "$mode" == 'hierarchy' || "$mode" == 'repo-update' || "$mode" == 'vlan-restart' || "$mode" == 'vlan-path' || "$mode" == 'ethernet-security' || "$mode" == 'source-guard' || "$mode" == 'views' || "$mode" == 'secondary' || "$mode" == 'smart-relay' || "$mode" == 'client-lease' || "$mode" == 'static-paths' || "$mode" == 'management' || "$mode" == 'transactions' || "$mode" == 'fdb' || "$mode" == 'fdb-context' || "$mode" == 'bfd-static' || "$mode" == 'bfd-auto' || "$mode" == 'bfd-distance' || "$mode" == 'bfd-help' || "$mode" == 'routing' || "$mode" == 'peer' || "$mode" == 'campaign' || "$mode" == 'campaign-routing' || "$mode" == 'campaign-gateway' || "$mode" == 'campaign-gateway-2' || "$mode" == 'campaign-gateway-3' || "$mode" == 'campaign-interconnect' || "$mode" == 'campaign-interconnect-routing' || "$mode" == 'campaign-interconnect-distinct' || "$mode" == 'campaign-ethernet-policy' || "$mode" == 'campaign-standard-acl' || "$mode" == 'campaign-icmp6' || "$mode" == 'campaign-icmp6-names' || "$mode" == 'campaign-icmp6-neighbors' || "$mode" == 'campaign-route-metric' || "$mode" == 'campaign-route-metric-2' || "$mode" == 'campaign-prefix-limits' || "$mode" == 'campaign-prefix-limits-2' || "$mode" == 'campaign-pref64' || "$mode" == 'campaign-pref64-multi' || "$mode" == 'campaign-communities' || "$mode" == 'campaign-largecomm' || "$mode" == 'campaign-largecomm-decimal' || "$mode" == 'campaign-access-edge' || "$mode" == 'campaign-ethernet-limits' || "$mode" == 'mtu-path' || "$mode" == 'campaign-ethernet-policy-4' || "$mode" == 'campaign-ethernet-policy-3' || "$mode" == 'campaign-ethernet-policy-2' || "$mode" == 'campaign-isis-mt' || "$mode" == 'campaign-mac-aging' || "$mode" == 'campaign-multicast' || "$mode" == 'campaign-services' || "$mode" == 'campaign-compat' || "$mode" == 'campaign-wan' || "$mode" == 'campaign-stp' || "$mode" == 'campaign-mlag' || "$mode" == 'campaign-copp' || "$mode" == 'campaign-gtsm' || "$mode" == 'campaign-counters' || "$mode" == 'campaign-link' || "$mode" == 'campaign-link-retry' || "$mode" == 'campaign-link-storm' || "$mode" == 'campaign-pbr' || "$mode" == 'campaign-pbr-numbered' || "$mode" == 'campaign-access' || "$mode" == 'campaign-fabric' || "$mode" == 'campaign-management-retry' || "$mode" == 'campaign-management' || "$mode" == 'campaign-pvlan' || "$mode" == 'campaign-servers' || "$mode" == 'qinq' || "$mode" == 'campaign-rip-filters' || "$mode" == 'campaign-aaa' || "$mode" == 'campaign-ospfv3' || "$mode" == 'campaign-flowspec' || "$mode" == 'campaign-queues' || "$mode" == 'campaign-segment' || "$mode" == 'campaign-carrier' || "$mode" == 'campaign-dhcpv6' || "$mode" == 'campaign-fabric-canonical' || "$mode" == 'campaign-mirror-security' || "$mode" == 'campaign-mirror-routing' || "$mode" == 'campaign-span-compact' || "$mode" == 'campaign-https-disabled' || "$mode" == 'campaign-routed-vrf' || "$mode" == 'campaign-dhcp-client' || "$mode" == 'campaign-wired-auth' || "$mode" == 'vrrp' || "$mode" == 'isis-peer' || "$mode" == 'isis-passive' || "$mode" == 'isis-passive-interface-reset' || "$mode" == 'lacp-peer' || "$mode" == 'lacp-minimum' || "$mode" == 'rip-peer' || "$mode" == 'rip-tagged' || "$mode" == 'rip-tagged-global' || "$mode" == 'rip-tagged-staged' || "$mode" == 'rip-tagged-transition' || "$mode" == 'rip-static' || "$mode" == 'rip-export' || "$mode" == 'rip-partner-a' || "$mode" == 'rip-partner-b' || "$mode" == 'rip-partner-c' || "$mode" == 'rip-partner-d' || "$mode" == 'rip-window-b' || "$mode" == 'rip-window-c' || "$mode" == 'campaign-switch' || "$mode" == 'campaign-targets' || "$mode" == 'policy-continue' || "$mode" == 'limit-hard' || "$mode" == 'limit-count' || "$mode" == 'limit-percent' || "$mode" == 'limit-combined' || "$mode" == 'limit-warning' || "$mode" == 'limit-unlimited' || "$mode" == 'policy-med' || "$mode" == 'policy-standard' || "$mode" == 'policy-extended' || "$mode" == 'policy-large' || "$mode" == 'policy-large-additive' || "$mode" == 'policy-large-disabled' || "$mode" == 'policy' || "$mode" == 'ipv6-policy' ]] || {
     echo 'Unknown cEOS run mode.' >&2; exit 2;
   }
@@ -1075,6 +1078,7 @@ case "$command_name" in
   banners) start_container banners ;;
   vlan-restart|vlan-path|ethernet-security|source-guard|views|secondary|smart-relay|client-lease|static-paths|management|transactions|fdb|fdb-context|bfd-static|bfd-auto|bfd-distance|bfd-help|declarations|repositories|hierarchy|repo-update) start_container "$command_name" ;;
   static-traffic) start_container static-traffic ;;
+  macsec) start_container macsec ;;
   bindings) start_container bindings ;;
   routing) start_container routing ;;
   peer) start_container peer ;;
