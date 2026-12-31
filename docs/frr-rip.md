@@ -17,7 +17,7 @@ For a complete IPv4 partner comparison, [supply the port configuration and FRR f
 
 ## Check RIP after a restart
 
-A saved file can match the plan even when RIP never starts. [Our SONiC VS restart test](../lab/sonic/rip/startup/README.md) caught this on both an untagged port and VLAN 217.
+A saved file can match the plan even when RIP never starts. [Our SONiC VS restart test](../lab/sonic/rip/startup/README.md) caught this on both an untagged port and VLAN 217. In the [follow-up test](../lab/sonic/rip/startup/README.md#static-route-control), the static route appeared in both routing tables while RIP stayed inactive.
 
 For a switch that uses a separate FRR file, collect the following evidence from the same switch and boot. Keep the files private.
 

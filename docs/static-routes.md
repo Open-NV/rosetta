@@ -22,11 +22,48 @@ ip route 203.0.113.0/24 198.51.100.2
 
 The example covers routes and the VRF declaration. Check that the destination supports the address families, routing is enabled, each port belongs to the correct table and every gateway is reachable. **The virtual EOS switch installed all six paths after we corrected the lab setup.** See the [lab results](#what-the-switch-installed).
 
+## Keep a gateway on the right Ethernet port
+
+The [IOS XE example](../examples/iosxe-static-port.cfg) sends `198.51.100.128/25` to `203.0.113.2` through `GigabitEthernet0/1`. The [Cisco command](https://www.cisco.com/c/en/us/td/docs/ios/iproute_pi/command/reference/iri_book/iri_pi1.html) specifies both the interface and the next hop. Map the ports to their SONiC names when translating.
+
+```sh
+.venv/bin/rosetta parse iosxe examples/iosxe-static-port.cfg --openconfig > port.json
+.venv/bin/rosetta translate sonic port.json --openconfig \
+  --rename-interface GigabitEthernet0/0=Ethernet0 \
+  --rename-interface GigabitEthernet0/1=Ethernet4 > switch.json
+diff -u examples/sonic-static-port.json switch.json
+```
+
+The route in [switch.json](../examples/sonic-static-port.json) now uses `Ethernet4`. Its gateway is unchanged. Here is the complete OpenConfig next hop from `port.json`.
+
+```json
+{
+  "index": "203.0.113.2",
+  "config": {
+    "index": "203.0.113.2",
+    "next-hop": "203.0.113.2",
+    "recurse": false
+  },
+  "interface-ref": {
+    "config": {
+      "interface": "GigabitEthernet0/1",
+      "subinterface": 0
+    }
+  }
+}
+```
+
+The [OpenConfig interface reference](../ntc_rosetta/yang/openconfig/release/models/local-routing/openconfig-local-routing.yang) limits this path to one port. Include the routed interface and its address in the input. Rosetta checks that the gateway is on that link and in the same routing table. For multiple paths, each gateway keeps its own port.
+
+- IOS and standalone IOS XE support this conversion for IPv4 routes in the default table on physical Ethernet ports.
+- SONiC supports IPv4 and IPv6, named VRFs and single-tagged Ethernet subinterfaces. The [virtual restart test](../lab/sonic/rip/startup/README.md#static-route-control) used the same two port definitions, IPv4 addresses and static route as this conversion. It also supplied SONiC routing metadata and a separate FRR file.
+- Other targets reject this conversion. A missing interface, unnumbered port, off-link gateway or unsupported route option also stops the conversion.
+
 ## How Rosetta keeps the paths separate
 
 Rosetta groups routes by network instance, prefix and next hop. Each table has a single protocol named `STATIC` with identifier `openconfig-policy-types:STATIC`. Each prefix has one or more paths. The next-hop address doubles as the exported index. When importing another index, Rosetta checks it against its configuration and uses the address to identify the path. List order and arbitrary index labels may change. A duplicate gateway within one prefix and table is rejected.
 
-The [bundled local routing model](../ntc_rosetta/yang/openconfig/release/models/local-routing/openconfig-local-routing.yang) defaults `recurse` to false. Rosetta represents a plain gateway address without a fixed exit port as `recurse: true`. This assumes the device may look up the next hop in the same table. Verify indirect next-hop resolution on the specific release. The lab used directly connected gateways. A missing or false value could require a directly connected path, so the importer stops. The [network instance model](../ntc_rosetta/yang/openconfig/release/models/network-instance/openconfig-network-instance.yang) now checks the qualified static protocol identity during validation.
+The [bundled local routing model](../ntc_rosetta/yang/openconfig/release/models/local-routing/openconfig-local-routing.yang) defaults `recurse` to false. Rosetta represents a plain gateway address without a fixed exit port as `recurse: true`. This assumes the device may look up the next hop in the same table. Verify indirect next-hop resolution on the specific release. The lab used directly connected gateways. Without an interface reference the importer requires explicit `recurse: true`. With a reference it requires explicit `recurse: false`. The [network instance model](../ntc_rosetta/yang/openconfig/release/models/network-instance/openconfig-network-instance.yang) now checks the qualified static protocol identity during validation.
 
 | OS | Named routes and limits |
 |---|---|
@@ -38,7 +75,7 @@ The [bundled local routing model](../ntc_rosetta/yang/openconfig/release/models/
 | SONiC | The default table uses a bare prefix key. A named key includes the VRF name before the prefix. Multiple gateways share one `nexthop` field. |
 | [VyOS](https://docs.vyos.io/en/rolling/configuration/vrf/) | Supply the local table number for each VRF. Check the table assignment on the target first. |
 
-Use Rosetta’s native model to keep attributes outside this conversion. These include administrative distance, tags, explicit exit ports, tracking and BFD, discard and reject actions, and next hops resolved in another VRF. The conversion also stops at extra VRF attributes such as route distinguishers and route targets. A metric in the bundled model cannot safely stand in for all vendor-specific preferences.
+Use Rosetta’s native model to keep attributes outside this conversion. These include administrative distance, tags, tracking and BFD, discard and reject actions, and next hops resolved in another VRF. The conversion also stops at extra VRF attributes such as route distinguishers and route targets. A metric in the bundled model cannot safely stand in for all vendor-specific preferences.
 
 ### VyOS table numbers
 

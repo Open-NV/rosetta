@@ -198,7 +198,7 @@ def _export_ports(interfaces, vrfs, platform):
     return list(ports.values())
 
 
-def _export(candidate, platform=None, *, imported_clients=None):
+def _export(candidate, platform=None, *, imported_clients=None, imported_egresses=None):
     device = deepcopy(candidate[ROOT])
     for row in device.get("interfaces", {}).get("interface", []):
         cfg = row["config"]
@@ -235,7 +235,13 @@ def _export(candidate, platform=None, *, imported_clients=None):
     if "vlans" in device:
         instances["default"] = switched.export_vlans(device["vlans"])
     if "routing" in device:
-        openconfig_static.export_routes(device["routing"], instances)
+        ports = {
+            item["name"]: item["config"]
+            for item in device.get("interfaces", {}).get("interface", [])
+        }
+        openconfig_static.export_routes(
+            device["routing"], instances, ports, platform, imported_egresses
+        )
     if instances:
         result[INSTANCES] = {"network-instance": list(instances.values())}
     if "interfaces" in device:
@@ -318,11 +324,11 @@ def _import_tags(unit):
     raise ConfigError("Expected one exact OpenConfig VLAN match")
 
 
-def _import_vrfs(instances, bindings, device):
+def _import_vrfs(instances, bindings, device, egresses):
     rows = []
     for vrf in instances["network-instance"]:
         if "protocols" in vrf:
-            openconfig_static.import_routes(vrf, device)
+            openconfig_static.import_routes(vrf, device, egresses)
         if vrf["name"] == "default":
             if "vlans" in vrf:
                 device["vlans"] = switched.import_vlans(vrf)
@@ -510,11 +516,12 @@ def from_openconfig(data, *, platform=None, interface_map=None, vrf_tables=None)
     device = {}
     bindings = {}
     clients = {}
+    egresses = {}
     try:
         if SYSTEM in data:
             device["system"] = import_system(data[SYSTEM])
         if INSTANCES in data:
-            _import_vrfs(deepcopy(data[INSTANCES]), bindings, device)
+            _import_vrfs(deepcopy(data[INSTANCES]), bindings, device, egresses)
         if INTERFACES in data:
             device["interfaces"] = {
                 "interface": [
@@ -526,7 +533,11 @@ def from_openconfig(data, *, platform=None, interface_map=None, vrf_tables=None)
         candidate = validate({ROOT: device})
         if clients and platform is None:
             raise ConfigError("Specify a target platform for DHCP clients")
-        if bindings or _ordered(_export(candidate, imported_clients=clients)) != _ordered(data):
+        if egresses and platform is None:
+            raise ConfigError("Specify a target platform for a route with an interface reference")
+        if bindings or _ordered(
+            _export(candidate, imported_clients=clients, imported_egresses=egresses)
+        ) != _ordered(data):
             raise ConfigError(_ERROR)
     except (KeyError, IndexError, TypeError, AttributeError):
         raise ConfigError(_ERROR) from None
@@ -536,5 +547,6 @@ def from_openconfig(data, *, platform=None, interface_map=None, vrf_tables=None)
     if platform is not None:
         _require_ipv4_roles(device, platform)
     _target_ports(device, platform, {} if interface_map is None else interface_map, clients)
+    openconfig_static.bind_egresses(device, egresses, platform, interface_map or {})
     switched.prepare_target(device, platform)
     return validate({ROOT: device})

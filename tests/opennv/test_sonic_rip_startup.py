@@ -92,3 +92,87 @@ def test_matching_startup_alone_cannot_pass(label):
     assert report["responding_daemons"] is None
     assert report["issues"] == ["daemon-list-unavailable", "running-empty"]
     assert not report["passed_observation_checks"]
+
+
+@pytest.mark.parametrize(
+    "folder,revision,complete",
+    [
+        ("routing-control-incomplete", "d391d582751769292e1775049a14fc18a285c893", False),
+        ("routing-control", "848c0436d797a36dd435623194bcd212e6d25131", True),
+    ],
+)
+def test_static_control_and_packaged_rip_checks(folder, revision, complete):
+    root = CAPTURES / folder
+    path = root / "observations.json"
+    data = json.loads(path.read_bytes())
+    meta = json.loads((root / "provenance.json").read_bytes())
+    assert meta["runner_revision"] == revision
+    assert run.digest(path) == meta["observations_sha256"]
+    assert all(meta[key] == data[key] for key in data.keys() - {"phases"})
+    assert data["complete"] is complete and data["removed"] and data["network"] == "none"
+    assert data["routing_control"] == {"cap_add": ["NET_ADMIN", "SYS_ADMIN"], "privileged": False}
+    assert (
+        data["image_config_id"] == run.IMAGE
+        and data["archive_sha256"] == run.PIN["artifact_sha256"]
+    )
+    assert data["input_sha256"] == {
+        **run.HASHES,
+        run.METADATA: run.METADATA_SHA,
+        run.CONTROL: run.CONTROL_SHA,
+    }
+    assert datetime.fromisoformat(data["started"]) < datetime.fromisoformat(data["finished"])
+    plans = run.inputs(split_unified=True, routing_control=True)
+    steps = ["baseline", "plain", "tagged"] + (["withdrawn"] if complete else [])
+    assert list(data["phases"]) == steps
+    for index, name in enumerate(steps):
+        phase = data["phases"][name]
+        assert phase.get("staged") == (steps[index + 1] if index + 1 < len(steps) else None)
+        assert phase.get("failed") == ("stage" if name == "tagged" and not complete else None)
+        assert phase["boot_files"] == BOOT
+        assert phase["registered"] == ["mgmtd", "zebra", "staticd", "bgpd"]
+        assert phase["rip_disabled"] == ["ripd", "ripngd"]
+        assert phase["extra_disabled"] == ["ospfd", "ospf6d", "isisd", "pbrd"]
+        assert phase["extra_registered"] == []
+        assert phase["routing_managers"] == ["bgpcfgd"]
+        file_label = {"baseline": "absent", "withdrawn": "tagged"}.get(name, name)
+        expected = {"plain": ["first"], "tagged": ["second"]}.get(name, [])
+        times = ["first", "repeat", "later"] if complete else ["first", "repeat"]
+        for timing in times:
+            reading = phase[timing]
+            assert reading["initialized"] and reading["mapped_ports"] == 32
+            assert reading["linux_ipv4"] == ADDRESSES.get(name, ADDRESSES["tagged"])
+            assert reading["frr_file"] == file_label
+            assert reading["daemon_query_ok"] and reading["running_query_ok"]
+            assert reading["responding"] == ["bgpd", "mgmtd", "staticd", "zebra"]
+            assert not {"ripd", "ripngd", "ospf6d", "isisd", "pbrd", "ospfd"}.intersection(
+                reading["processes"]
+            )
+            assert reading["services"]["zebra"] == "RUNNING"
+            assert not reading["zebra_log"]["privs_init"]
+            assert not reading["rip_sections"] and not reading["prefix_rules"]
+            control = reading["control"]
+            assert control["saved"] == control["config_db"] == expected
+            # These saved observations show a delay. They set no production time limit.
+            active = [] if timing == "first" else expected
+            assert control["running"] == control["linux"] == active
+            assert control["app_db"] == []
+            assert control["zebra"] == [
+                {
+                    "static": True,
+                    "selected": True,
+                    "installed": True,
+                    "paths": [{"hop": hop, "active": True, "fib": True}],
+                }
+                for hop in active
+            ]
+            if name != "baseline":
+                assert reading["metadata"] == plans[name]["db"]["DEVICE_METADATA"]["localhost"]
+                assert plans[file_label]["frr"] == plans[name]["frr"]
+                check = check_sonic_frr_rip(
+                    plans[name]["frr"],
+                    startup=plans[file_label]["frr"],
+                    running="",
+                    daemons=" ".join(reading["responding"]),
+                )
+                assert check["issues"] == ["ripd-not-responding", "running-empty"]
+                assert not check["passed_observation_checks"]

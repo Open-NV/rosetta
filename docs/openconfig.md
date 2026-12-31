@@ -34,6 +34,8 @@ For a dual-stack link on a VyOS router, [convert nested configuration to OpenCon
 
 ## Keep static routes in the right routing table
 
+[Move a route with its Ethernet port](static-routes.md#keep-a-gateway-on-the-right-ethernet-port) between IOS, standalone IOS XE and SONiC. A port rename also updates the route’s next hop.
+
 [Translate SONiC static routes to EOS or VyOS](static-routes.md). The example uses the same two destinations in separate routing tables. It shows how Rosetta keeps multiple gateways together and how to check which paths the switch installed. The virtual switch installed the expected IPv4 and IPv6 paths in both tables after we corrected the lab setup. The [seven routing checks](static-routes.md#what-the-switch-installed) cover installation and withdrawal. See [the packet tests](static-routes.md#which-network-received-the-packets) for traffic to those same destinations.
 
 ## Move a DHCP client from VyOS to EOS

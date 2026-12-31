@@ -21,6 +21,12 @@ An ECMP path can leave its egress interface or lookup VRF blank while the next p
 
 The optional closed-world check examines each explicit egress, destination VRF and next-hop VRF. It also flags a mismatch between a declared interface VRF and the selected lookup table when both are explicit. An enabled management VRF defines `mgmt`. Supply `implicit_vrfs=("default",)` to `check_references` when the target provides the default table. Rosetta preserves the distinction between a bare route and a route keyed with `default|`. An interface definition establishes a name. Check address reachability, membership and state separately.
 
+## Static routes after restart
+
+On [SONiC VS build master.1318746-cbd805516](../lab/sonic/rip/startup/README.md#static-route-control), a saved static route reached CONFIG_DB before it appeared in the running configuration and routing tables. Two later checks confirmed the intended gateway after each change. Removing the route from the saved configuration cleared the prefix after the next restart. Packet forwarding remains unverified for this switch.
+
+The [IOS XE to SONiC conversion](static-routes.md#keep-a-gateway-on-the-right-ethernet-port) generates the same port, address and route settings as the first restart.
+
 ## Saved SONiC VS trial
 
 The [24-case plan](../lab/sonic/campaign-linked-24.json) combines 20 routes, a DHCP relay SVI and three port QoS examples with their local references. The [capture manifest](../fixtures/captures/sonic/campaigns/sonic-linked-24/manifest.json) records the results on `master.1318746-cbd805516`. All 24 CONFIG_DB readbacks matched the submitted values and types. Six cases exercise empty slots with the order reversed in each pair. Other cases include VRF leaking, IPv6, BFD enabled or explicitly disabled, a VLAN interface, a tagged PortChannel and unequal distances. The earlier fragments remain available to exercise missing dependencies.
