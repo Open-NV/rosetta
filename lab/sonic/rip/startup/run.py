@@ -22,6 +22,8 @@ BOOT = switch.BASE / "boot.sh"
 LABEL = "opennv.rosetta.sonic.rip-startup"
 METADATA = "split-unified.json"
 METADATA_SHA = "b76d318af6e357aaffb041f1d13b28e87550f3960fb01caadadae620f9546093"
+CONTROL = "static-control.json"
+CONTROL_SHA = "22c6965799f5b5e5014d366f534b347fb4ac8965569a39dcdfa1e4e59b5c2932"
 HASHES = {
     "config_db.json": "9d08cdb9e1942bcf067b377a90fd2ddc6b87f408fcc31fa8a32384022b2969b7",
     "config_db-tagged.json": "99f15549120f453ba4e83084056fcbd1c61f8ae7ae81ba69104fed53a1e00128",
@@ -34,7 +36,7 @@ def digest(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
-def inputs(split_unified=False):
+def inputs(split_unified=False, *, routing_control=False):
     require(IMAGE == "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934")
     require(digest(BOOT) == "36dab10873e865b1a04bb8bb3306697d55ab16ddf08ce5578d4319fd865ac664")
     require(all(digest(INPUT / k) == v for k, v in HASHES.items()))
@@ -42,10 +44,15 @@ def inputs(split_unified=False):
     if split_unified:
         require(digest(INPUT / METADATA) == METADATA_SHA)
         metadata = json.loads((INPUT / METADATA).read_text())
+    controls = {}
+    if routing_control:
+        require(split_unified and digest(BASE / CONTROL) == CONTROL_SHA)
+        controls = json.loads((BASE / CONTROL).read_text())
     result = {}
-    for name, suffix in (("plain", ""), ("tagged", "-tagged")):
+    for name in ("plain", "tagged", "withdrawn") if routing_control else ("plain", "tagged"):
+        suffix = "" if name == "plain" else "-tagged"
         config = (INPUT / ("config_db" + suffix + ".json")).read_text()
-        config = json.dumps({**json.loads(config), **metadata})
+        config = json.dumps({**json.loads(config), **metadata, **controls.get(name, {})})
         frr = (INPUT / ("frr" + suffix + ".conf")).read_text()
         require(json.loads(translate("sonic", parse("sonic", config))) == json.loads(config))
         require(sonic_frr_rip.render(sonic_frr_rip.parse(frr)) == frr)
@@ -66,8 +73,32 @@ def runners():
     return {str(path.relative_to(ROOT)): digest(path) for path in paths}
 
 
-def run(target, *, split_unified=False):
-    plan = inputs(split_unified)
+def verify_control(row, boot):
+    """Permit the packaged zebra capability only in this isolated, pinned experiment."""
+    host = row["HostConfig"]
+    require(row["Image"] == IMAGE and row["State"]["Status"] == "created")
+    require(row["Config"]["Entrypoint"] == ["/bin/bash"] and row["Config"]["Cmd"] == ["-ec", boot])
+    require(host["NetworkMode"] == "none" and not host["Privileged"])
+    require(not host["PidMode"] and host["IpcMode"] in ("private", "none"))
+    require(not (row["Mounts"] or host["Binds"] or host["PortBindings"]))
+    require(
+        host["Devices"]
+        == [
+            {
+                "PathOnHost": "/dev/net/tun",
+                "PathInContainer": "/dev/net/tun",
+                "CgroupPermissions": "rw",
+            }
+        ]
+    )
+    require(host["SecurityOpt"] == ["no-new-privileges"])
+    require(sorted(c.removeprefix("CAP_") for c in host["CapAdd"]) == ["NET_ADMIN", "SYS_ADMIN"])
+    require(host["NanoCpus"] == 1_000_000_000 and host["PidsLimit"] == 400)
+    require(host["Memory"] == host["MemorySwap"] == 3 * 1024**3)
+
+
+def run(target, *, split_unified=False, routing_control=False):
+    plan = inputs(split_unified, routing_control=routing_control)
     require(not docker("ps", "--all", "--filter", "name=^/" + NAME + "$", "--format", "{{.ID}}"))
     target.mkdir(mode=0o700, parents=True, exist_ok=False)
     token = uuid.uuid4().hex
@@ -85,6 +116,9 @@ def run(target, *, split_unified=False):
         "complete": False,
         "phases": {},
     }
+    if routing_control:
+        report["input_sha256"][CONTROL] = CONTROL_SHA
+        report["routing_control"] = {"cap_add": ["NET_ADMIN", "SYS_ADMIN"], "privileged": False}
     cid = docker(
         "create",
         "--platform",
@@ -99,6 +133,7 @@ def run(target, *, split_unified=False):
         "none",
         "--cap-add",
         "NET_ADMIN",
+        *(["--cap-add", "SYS_ADMIN"] if routing_control else []),
         "--security-opt",
         "no-new-privileges",
         "--cpus",
@@ -126,10 +161,14 @@ def run(target, *, split_unified=False):
         return row["State"]["StartedAt"]
 
     try:
-        switch.verify(owned(cid, token, LABEL), boot, True)
+        row = owned(cid, token, LABEL)
+        if routing_control:
+            verify_control(row, boot)
+        else:
+            switch.verify(row, boot, True)
         docker("start", cid)
         before = checked()
-        for stage, following in (("", "plain"), ("plain", "tagged"), ("tagged", "")):
+        for stage, following in zip(["", *plan], [*plan, ""], strict=True):
             if stage:
                 require(checked() == before)
                 docker("restart", "--time", "15", cid, timeout=60)
@@ -187,4 +226,14 @@ if __name__ == "__main__":
     print(target, flush=True)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--split-unified", action="store_true")
-    run(target, split_unified=parser.parse_args().split_unified)
+    parser.add_argument(
+        "--routing-control",
+        action="store_true",
+        help="Add SYS_ADMIN for packaged zebra, split-unified metadata and a static route control",
+    )
+    args = parser.parse_args()
+    run(
+        target,
+        split_unified=args.split_unified or args.routing_control,
+        routing_control=args.routing_control,
+    )

@@ -1,0 +1,13 @@
+{
+  "plain": {
+    "STATIC_ROUTE": {
+      "198.51.100.128/25": {"nexthop": "203.0.113.2", "ifname": "Ethernet4"}
+    }
+  },
+  "tagged": {
+    "STATIC_ROUTE": {
+      "198.51.100.128/25": {"nexthop": "203.0.113.3", "ifname": "Ethernet4"}
+    }
+  },
+  "withdrawn": {}
+}

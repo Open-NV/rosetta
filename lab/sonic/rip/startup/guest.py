@@ -32,12 +32,13 @@ def command(*args):
     return proc.returncode, proc.stdout
 
 
-def services():
+def services(control=False):
+    tracked = SERVICES + OTHER_SERVICES + OTHER_DAEMONS if control else SERVICES
     _, output = command("supervisorctl", "status")
     states = {}
     for line in output.splitlines():
         fields = line.split()
-        if len(fields) > 1 and fields[0] in SERVICES and fields[1] in STATES:
+        if len(fields) > 1 and fields[0] in tracked and fields[1] in STATES:
             states[fields[0]] = fields[1]
     return states
 
@@ -75,9 +76,92 @@ def diagnostics(config):
     return result
 
 
+CONTROL_PREFIX = "198.51.100.128/25"
+CONTROL_PORT = "Ethernet4"
+CONTROL_HOPS = {"203.0.113.2": "first", "203.0.113.3": "second"}
+OTHER_DAEMONS = ("ospfd", "ospf6d", "isisd", "pbrd")
+OTHER_SERVICES = ("zsocket", "fpmsyncd", "bgpcfgd", "frrcfgd", "vtysh_b")
+
+
+def route_path(gateway, port):
+    if port != CONTROL_PORT:
+        return "other"
+    return CONTROL_HOPS.get(gateway, "other")
+
+
+def read_routes(rc, raw, source):
+    """An unavailable query is distinct from a table missing this exact prefix."""
+    if rc:
+        return None
+    try:
+        data = json.loads(raw)
+    except ValueError:
+        return None
+    if source == "linux":
+        if not isinstance(data, list) or not all(isinstance(row, dict) for row in data):
+            return None
+        return [
+            route_path(row.get("gateway"), row.get("dev"))
+            for row in data
+            if row.get("dst") == CONTROL_PREFIX
+        ]
+    if not isinstance(data, dict) or not isinstance(data.get(CONTROL_PREFIX, []), list):
+        return None
+    routes = []
+    for row in data.get(CONTROL_PREFIX, []):
+        if not isinstance(row, dict) or not isinstance(row.get("nexthops", []), list):
+            return None
+        hops = row.get("nexthops", [])
+        if not all(isinstance(h, dict) for h in hops):
+            return None
+        routes.append(
+            {
+                "static": row.get("protocol") == "static",
+                "selected": row.get("selected") is True,
+                "installed": row.get("installed") is True,
+                "paths": [
+                    {
+                        "hop": route_path(h.get("ip"), h.get("interfaceName")),
+                        "active": h.get("active") is True,
+                        "fib": h.get("fib") is True,
+                    }
+                    for h in hops
+                ],
+            }
+        )
+    return routes
+
+
+def control_probe(config, app, running):
+    def lookup(db, table):
+        key = table + CONTROL_PREFIX
+        if not db.exists(key):
+            return []
+        return [route_path(*db.hmget(key, "nexthop", "ifname"))]
+
+    saved = json.loads(CONFIG.read_text()).get("STATIC_ROUTE", {}).get(CONTROL_PREFIX)
+    lines = None
+    if running is not None:
+        lines = []
+        for line in running.splitlines():
+            words = line.split()
+            if words[:3] == ["ip", "route", CONTROL_PREFIX]:
+                lines.append(route_path(*words[3:5]) if len(words) >= 5 else "other")
+    return {
+        "saved": [] if saved is None else [route_path(saved.get("nexthop"), saved.get("ifname"))],
+        "config_db": lookup(config, "STATIC_ROUTE|"),
+        "running": lines,
+        "zebra": read_routes(*command("vtysh", "-c", "show ip route json"), "zebra"),
+        "app_db": lookup(app, "ROUTE_TABLE:"),
+        "linux": read_routes(*command("ip", "-j", "-4", "route", "show", "table", "main"), "linux"),
+    }
+
+
 def sample(db, plans):
     config, app, counters = db
-    result = {"services": services(), "frr_file": read_file(plans)}
+    control = "withdrawn" in plans
+    daemons = DAEMONS + OTHER_DAEMONS if control else DAEMONS
+    result = {"services": services(control), "frr_file": read_file(plans)}
     result.update(diagnostics(config))
     result["initialized"] = config.get("CONFIG_DB_INITIALIZED") == "1"
     result["mapped_ports"] = counters.hlen("COUNTERS_PORT_NAME_MAP")
@@ -112,14 +196,18 @@ def sample(db, plans):
             continue
         except FileNotFoundError:
             continue
-    result["processes"] = sorted(set(DAEMONS) & processes)
+    result["processes"] = sorted(set(daemons) & processes)
     rc, names = command("vtysh", "-c", "show daemons")
     result["daemon_query_ok"] = rc == 0
-    result["responding"] = sorted(set(names.split()) & set(DAEMONS)) if rc == 0 else []
+    result["responding"] = sorted(set(names.split()) & set(daemons)) if rc == 0 else []
     rc, config_text = command("vtysh", "-c", "show running-config")
     result["running_query_ok"] = rc == 0 and any(
         line.strip() == "end" for line in config_text.splitlines()
     )
+    if control:
+        result["control"] = control_probe(
+            config, app, config_text if result["running_query_ok"] else None
+        )
     result["rip_sections"] = [
         kind for kind in ("rip", "ripng") if "router " + kind in config_text.splitlines()
     ]
@@ -137,7 +225,7 @@ def stage(plans, name, previous):
     saved = json.loads(CONFIG.read_text())
     if previous:
         require(read_file(plans) == previous)
-        for table in ("INTERFACE", "VLAN_SUB_INTERFACE"):
+        for table in ("INTERFACE", "VLAN_SUB_INTERFACE", "STATIC_ROUTE"):
             for key in plans[previous]["db"].get(table, {}):
                 del saved[table][key]
             if table in saved and not saved[table]:
@@ -171,8 +259,10 @@ def run(plans, previous, following):
 
     require(Path("/.dockerenv").is_file() and Path("/dev/net/tun").is_char_device())
     require(command("ip", "route", "show", "default") == (0, ""))
-    require(set(plans) == {"plain", "tagged"})
-    require((previous, following) in (("", "plain"), ("plain", "tagged"), ("tagged", "")))
+    control = "withdrawn" in plans
+    phases = ["plain", "tagged", "withdrawn"] if control else ["plain", "tagged"]
+    require(list(plans) == phases)
+    require((previous, following) in zip(["", *phases], [*phases, ""]))
     db = [
         redis.Redis(
             unix_socket_path="/var/run/redis/redis.sock",
@@ -213,6 +303,13 @@ def run(plans, previous, following):
             d for d in DAEMONS if "[program:" + d + "]" in supervisor.read_text().splitlines()
         ],
     }
+    if control:
+        report["extra_registered"] = [
+            d for d in OTHER_DAEMONS if "[program:" + d + "]" in supervisor.read_text().splitlines()
+        ]
+        report["extra_disabled"] = [
+            d for d in OTHER_DAEMONS if d + "=no" in daemons.read_text().splitlines()
+        ]
     for label in ("first", "repeat"):
         report[label] = sample(db, plans)
         if label == "first":
