@@ -2,6 +2,7 @@
 
 import re
 
+from . import openconfig_policy as policy
 from .bgp import PEER_ACTIVATION
 from .model import ConfigError
 
@@ -15,11 +16,11 @@ _NAMES = {value: name for name, value in _FAMILIES.items()}
 _TIMERS = {"keepalive": "keepalive-interval", "hold-time": "hold-time"}
 
 
-def _export_neighbor(peer):
+def _export_neighbor(peer, platform, policies):
     cfg = peer["config"]
     if (
         peer.keys() - {"address", "config", "neighbor-afi-safi"}
-        or cfg.keys() - {"remote-as", "description", "ebgp-multihop", *_TIMERS}
+        or cfg.keys() - {"remote-as", "description", "ebgp-multihop", "peer-controls", *_TIMERS}
         or "remote-as" not in cfg
     ):
         raise ConfigError("OpenConfig cannot preserve these BGP neighbor settings")
@@ -30,6 +31,16 @@ def _export_neighbor(peer):
         config["description"] = cfg["description"]
     if "ebgp-multihop" in cfg:
         row["ebgp-multihop"] = {"config": {"enabled": True, "multihop-ttl": cfg["ebgp-multihop"]}}
+    if "peer-controls" in cfg:
+        controls = dict(cfg["peer-controls"])
+        profile = controls.pop("profile", None)
+        if (
+            profile not in policy.SESSION_PLATFORMS
+            or platform not in (None, profile)
+            or ":" in address
+        ):
+            raise ConfigError("Expected an IPv4 neighbor with matching session policy scope")
+        row["apply-policy"] = policy.apply_policy(controls, "ipv4", policies)
     # The bundled OpenConfig timers are decimal64, native timers use whole seconds.
     timers = {oc: f"{cfg[key]}.0" for key, oc in _TIMERS.items() if key in cfg}
     if timers:
@@ -37,15 +48,21 @@ def _export_neighbor(peer):
     return row
 
 
-def _activate(neighbor, name, config):
-    if name not in _FAMILIES or config.keys() != {"activate"} or config["activate"] is not True:
-        raise ConfigError("Expected explicit BGP unicast activation without policy")
+def _activate(neighbor, name, config, policies):
+    if name not in _FAMILIES or config.get("activate") is not True:
+        raise ConfigError("Expected explicit BGP unicast activation")
+    if "apply-policy" in neighbor and (name != "ipv4-unicast" or len(config) > 1):
+        raise ConfigError("Cannot mix session-level IPv4 filters and additional family settings")
     af = _FAMILIES[name]
     rows = neighbor.setdefault("afi-safis", {"afi-safi": []})["afi-safi"]
-    rows.append({"afi-safi-name": af, "config": {"afi-safi-name": af, "enabled": True}})
+    row = {"afi-safi-name": af, "config": {"afi-safi-name": af, "enabled": True}}
+    if len(config) > 1:
+        filters = {key: value for key, value in config.items() if key != "activate"}
+        row["apply-policy"] = policy.apply_policy(filters, name.split("-")[0], policies)
+    rows.append(row)
 
 
-def export_bgp(bgp, platform):
+def export_bgp(bgp, platform, policies):
     """Keep the session's transport address separate from the negotiated families."""
     cfg = bgp.get("config", {})
     if (
@@ -62,11 +79,11 @@ def export_bgp(bgp, platform):
         global_config["router-id"] = cfg["router-id"]
     neighbors = {}
     for peer in bgp["neighbor"]:
-        row = neighbors[peer["address"]] = _export_neighbor(peer)
+        row = neighbors[peer["address"]] = _export_neighbor(peer, platform, policies)
         for family in peer.get("neighbor-afi-safi", []):
             if family["profile"] not in _NESTED or platform not in (None, family["profile"]):
                 raise ConfigError("BGP neighbor family requires its matching source platform")
-            _activate(row, family["name"], family["config"])
+            _activate(row, family["name"], family["config"], policies)
     for family in bgp.get("afi-safi", []):
         if (
             (platform is not None and platform not in PEER_ACTIVATION)
@@ -77,7 +94,7 @@ def export_bgp(bgp, platform):
         for peer in family["peer"]:
             if peer.keys() != {"address", "config"} or peer["address"] not in neighbors:
                 raise ConfigError("Expected BGP activation for a configured neighbor")
-            _activate(neighbors[peer["address"]], family["name"], peer["config"])
+            _activate(neighbors[peer["address"]], family["name"], peer["config"], policies)
     settings = {
         "global": {"config": global_config},
         "neighbors": {"neighbor": list(neighbors.values())},
@@ -114,18 +131,27 @@ def import_bgp(bgp, platform):
     families = {}
     for row in bgp["neighbors"]["neighbor"]:
         peer = _import_neighbor(row)
+        if "apply-policy" in row:
+            if platform not in policy.SESSION_PLATFORMS:
+                raise ConfigError("Target cannot preserve session-level route maps")
+            peer["config"]["peer-controls"] = {"profile": platform, **policy.read_policy(row)}
         result["neighbor"].append(peer)
         for af in row.get("afi-safis", {}).get("afi-safi", []):
             name = _NAMES.get(af["afi-safi-name"])
             if not name or af["config"].get("enabled") is not True:
                 raise ConfigError("Only explicitly enabled BGP unicast families are supported")
+            activation = {"activate": True}
+            if "apply-policy" in af:
+                if platform not in PEER_ACTIVATION | {"nxos"}:
+                    raise ConfigError("Target cannot preserve address-family route maps")
+                activation.update(policy.read_policy(af))
             if platform in _NESTED:
                 peer.setdefault("neighbor-afi-safi", []).append(
-                    {"name": name, "profile": platform, "config": {"activate": True}}
+                    {"name": name, "profile": platform, "config": activation}
                 )
             elif platform in PEER_ACTIVATION:
                 family = families.setdefault(name, {"name": name, "peer": []})
-                family["peer"].append({"address": peer["address"], "config": {"activate": True}})
+                family["peer"].append({"address": peer["address"], "config": activation})
             else:
                 raise ConfigError("Specify a target supporting explicit BGP activation")
     if families:

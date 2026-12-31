@@ -10,6 +10,7 @@ from yangson.exceptions import YangsonException
 
 from . import encapsulation, ethernet, openconfig_bgp, openconfig_static, sonic, xr_interfaces
 from . import openconfig_lag as lag
+from . import openconfig_policy as policy
 from . import openconfig_switching as switched
 from .model import PLATFORMS, ROOT, ConfigError, validate
 from .openconfig_system import expand_default_ports, export_system, import_system
@@ -41,7 +42,7 @@ def _check_schema(data):
     if (
         not isinstance(data, dict)
         or not data
-        or data.keys() - {SYSTEM, INTERFACES, INSTANCES, lag.LACP}
+        or data.keys() - {SYSTEM, INTERFACES, INSTANCES, lag.LACP, policy.ROOT}
     ):
         raise ConfigError(_ERROR)
     try:
@@ -233,9 +234,13 @@ def _export(
         "network-instances",
         "vlans",
         "routing",
+        "routing-policy",
     }:
         raise ConfigError(_ERROR)
     result = {}
+    policies = {}
+    if "routing-policy" in device:
+        result[policy.ROOT], policies = policy.export_policy(device["routing-policy"], platform)
     if "system" in device:
         result[SYSTEM] = export_system(device["system"])
     vrfs = {}
@@ -251,7 +256,7 @@ def _export(
         }
         routing = dict(device["routing"])
         if "bgp" in routing:
-            protocol = openconfig_bgp.export_bgp(routing.pop("bgp"), platform)
+            protocol = openconfig_bgp.export_bgp(routing.pop("bgp"), platform, policies)
             default = instances.setdefault(
                 "default", {"name": "default", "config": dict(switched.DEFAULT)}
             )
@@ -557,6 +562,8 @@ def from_openconfig(data, *, platform=None, interface_map=None, vrf_tables=None)
     egresses = {}
     groups = {}
     try:
+        if policy.ROOT in data:
+            device["routing-policy"] = policy.import_policy(data[policy.ROOT], platform)
         if SYSTEM in data:
             device["system"] = import_system(data[SYSTEM])
         if INSTANCES in data:
