@@ -241,11 +241,12 @@ def vrf_status(cid):
     return result
 
 
-def resolve_peers(cid):
-    """Ask EOS to resolve both next hops inside the private VRF."""
+def resolve_peers(cid, port="Ethernet3"):
+    """Resolve both address families on one of the fixed gateway links."""
     result = {}
     verify_owned_container(cid)
-    for hop in PATHS["Ethernet3"]:
+    scope = "vrf VrfRED " if port == "Ethernet3" else ""
+    for hop in PATHS[port]:
         reply = subprocess.run(
             [
                 "docker",
@@ -255,7 +256,7 @@ def resolve_peers(cid):
                 "-p",
                 "15",
                 "-c",
-                f"ping vrf VrfRED {hop} repeat 2 timeout 1",
+                f"ping {scope}{hop} repeat 2 timeout 1",
             ],
             capture_output=True,
             text=True,
@@ -333,6 +334,12 @@ def run(cid, output, mode="static-paths"):
             if name == "empty":
                 report["before_resolution"] = vrf_status(cid)
                 report["echo_responses"] = resolve_peers(cid)
+                if forwarding:
+                    # Give every next hop the same neighbor discovery check before
+                    # testing the empty tables. The traffic criteria stay unchanged.
+                    report["default_echo_responses"] = {
+                        port: resolve_peers(cid, port) for port in ("Ethernet1", "Ethernet2")
+                    }
                 report["after_resolution"] = vrf_status(cid)
             for _ in range(3):
                 row["readback"] = observe(cid, cli)
