@@ -1,5 +1,6 @@
 """Restart one isolated SONiC VS guest using only its packaged service startup."""
 
+import argparse
 import hashlib
 import json
 import os
@@ -19,6 +20,8 @@ BASE = Path(__file__).resolve().parent
 INPUT = ROOT / "docs/examples/extranet-sonic"
 BOOT = switch.BASE / "boot.sh"
 LABEL = "opennv.rosetta.sonic.rip-startup"
+METADATA = "split-unified.json"
+METADATA_SHA = "b76d318af6e357aaffb041f1d13b28e87550f3960fb01caadadae620f9546093"
 HASHES = {
     "config_db.json": "9d08cdb9e1942bcf067b377a90fd2ddc6b87f408fcc31fa8a32384022b2969b7",
     "config_db-tagged.json": "99f15549120f453ba4e83084056fcbd1c61f8ae7ae81ba69104fed53a1e00128",
@@ -31,13 +34,18 @@ def digest(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
-def inputs():
+def inputs(split_unified=False):
     require(IMAGE == "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934")
     require(digest(BOOT) == "36dab10873e865b1a04bb8bb3306697d55ab16ddf08ce5578d4319fd865ac664")
     require(all(digest(INPUT / k) == v for k, v in HASHES.items()))
+    metadata = {}
+    if split_unified:
+        require(digest(INPUT / METADATA) == METADATA_SHA)
+        metadata = json.loads((INPUT / METADATA).read_text())
     result = {}
     for name, suffix in (("plain", ""), ("tagged", "-tagged")):
         config = (INPUT / ("config_db" + suffix + ".json")).read_text()
+        config = json.dumps({**json.loads(config), **metadata})
         frr = (INPUT / ("frr" + suffix + ".conf")).read_text()
         require(json.loads(translate("sonic", parse("sonic", config))) == json.loads(config))
         require(sonic_frr_rip.render(sonic_frr_rip.parse(frr)) == frr)
@@ -58,8 +66,8 @@ def runners():
     return {str(path.relative_to(ROOT)): digest(path) for path in paths}
 
 
-def run(target):
-    plan = inputs()
+def run(target, *, split_unified=False):
+    plan = inputs(split_unified)
     require(not docker("ps", "--all", "--filter", "name=^/" + NAME + "$", "--format", "{{.ID}}"))
     target.mkdir(mode=0o700, parents=True, exist_ok=False)
     token = uuid.uuid4().hex
@@ -70,7 +78,7 @@ def run(target):
         "image_config_id": IMAGE,
         "archive_sha256": PIN["artifact_sha256"],
         "runner_sha256": runners(),
-        "input_sha256": HASHES,
+        "input_sha256": {**HASHES, **({METADATA: METADATA_SHA} if split_unified else {})},
         "network": "none",
         "started": datetime.now(timezone.utc).isoformat(),
         "removed": False,
@@ -177,4 +185,6 @@ if __name__ == "__main__":
     root = Path(os.environ.get("ROSETTA_CACHE_DIR", Path.home() / "Library/Caches/opennv-rosetta"))
     target = root / ("sonic-rip-startup-" + uuid.uuid4().hex)
     print(target, flush=True)
-    run(target)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--split-unified", action="store_true")
+    run(target, split_unified=parser.parse_args().split_unified)

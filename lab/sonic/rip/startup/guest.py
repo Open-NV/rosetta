@@ -50,9 +50,35 @@ def read_file(plans):
     )
 
 
+def diagnostics(config):
+    """Keep only fixed observations. Never export system logs or arbitrary metadata."""
+    values = {}
+    for field, options in (
+        ("docker_routing_config_mode", ("unified", "split-unified", "split", "separated")),
+        ("frr_mgmt_framework_config", ("true", "false")),
+    ):
+        value = config.hget("DEVICE_METADATA|localhost", field)
+        values[field] = value if value in options else ("absent" if value is None else "other")
+    result = {"metadata": values}
+    log = Path("/var/log/syslog")
+    if log.is_file() and not log.is_symlink():
+        with log.open("rb") as stream:
+            stream.seek(max(0, log.stat().st_size - 2**20))
+            lines = [line.lower() for line in stream if b"zebra" in line.lower()]
+        result["zebra_log"] = {
+            "seen": bool(lines),
+            "privs_init": any(b"privs_init" in line for line in lines),
+            "operation_not_permitted": any(b"operation not permitted" in line for line in lines),
+            "permission_denied": any(b"permission denied" in line for line in lines),
+            "cap_sys_admin": any(b"cap_sys_admin" in line for line in lines),
+        }
+    return result
+
+
 def sample(db, plans):
     config, app, counters = db
     result = {"services": services(), "frr_file": read_file(plans)}
+    result.update(diagnostics(config))
     result["initialized"] = config.get("CONFIG_DB_INITIALIZED") == "1"
     result["mapped_ports"] = counters.hlen("COUNTERS_PORT_NAME_MAP")
     result["config"] = {}
@@ -120,7 +146,17 @@ def stage(plans, name, previous):
         require(not ROUTING.exists() or not ROUTING.read_text().strip())
     for table, rows in plans[name]["db"].items():
         for key, values in rows.items():
-            if table == "PORT":
+            if table == "DEVICE_METADATA":
+                require(
+                    key == "localhost"
+                    and values
+                    == {
+                        "docker_routing_config_mode": "split-unified",
+                        "frr_mgmt_framework_config": "false",
+                    }
+                )
+                saved[table][key].update(values)
+            elif table == "PORT":
                 saved[table][key].update(values)
             else:
                 require(key not in saved.setdefault(table, {}))
@@ -167,6 +203,11 @@ def run(plans, previous, following):
         "boot_files": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in files},
         "rip_disabled": [
             d for d in ("ripd", "ripngd") if d + "=no" in daemons.read_text().splitlines()
+        ],
+        "routing_managers": [
+            d
+            for d in ("frrcfgd", "bgpcfgd", "vtysh_b")
+            if "[program:" + d + "]" in supervisor.read_text().splitlines()
         ],
         "registered": [
             d for d in DAEMONS if "[program:" + d + "]" in supervisor.read_text().splitlines()

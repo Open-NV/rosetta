@@ -15,7 +15,8 @@ module opennv-rosetta {
        interface access-group bindings. Preserve SONiC ACL redirection
        to a port, an IP next hop or an ordered group of next hops.
        Distinguish the SONiC IPv6 NEXT_HEADER qualifier from IP_PROTOCOL.
-       Preserve SONiC L3 and L3V6 VLAN and ICMP code ACL qualifiers.";
+       Preserve SONiC L3 and L3V6 VLAN and ICMP code ACL qualifiers.
+       Retain the SONiC routing file mode and FRR management flag.";
   }
   revision 2026-12-30 {
     description
@@ -7529,6 +7530,19 @@ module opennv-rosetta {
       }
       leaf rest-server-port { type uint16 { range "1..65535"; } }
       leaf timezone { type string { length "1..128"; } }
+      leaf docker-routing-config-mode {
+        type enumeration {
+          enum separated;
+          enum unified;
+          enum split;
+          enum split-unified;
+        }
+        description "How SONiC sources and partitions FRR files. Omission leaves the mode unknown.";
+      }
+      leaf frr-mgmt-framework-config {
+        type boolean;
+        description "Explicit selection of the FRR management framework. Does not establish service activity.";
+      }
     }
     container sonic-techsupport {
       presence "Explicit SONiC event-driven diagnostics controls.";

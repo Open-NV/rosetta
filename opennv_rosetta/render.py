@@ -1135,6 +1135,8 @@ def translate(platform, candidate):
     if template_data and template_data["profile"] != platform:
         raise ConfigError("BGP templates require the original platform")
     voice_cli = voice.render(platform, device["voice"]) if "voice" in device else ""
+    if platform != "sonic" and device.get("sonic-services"):
+        raise ConfigError("Cannot drop SONiC device metadata or services")
     if platform != "sonic" and any(
         "sonic-options" in route or "outgoing-interface" in route
         for kind in ("static-route", "vrf-static-route")

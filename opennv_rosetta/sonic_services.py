@@ -1,8 +1,8 @@
 """Typed, narrow adapters for selected SONiC service CONFIG_DB fields.
 
-This module owns only POLICER rows, REST_SERVER|default.port, and
-DEVICE_METADATA|localhost.timezone. It preserves unrelated CONFIG_DB tables
-and leaves other localhost metadata attributes untouched while rendering.
+This module owns POLICER rows, REST_SERVER|default.port, the timezone and
+FRR ownership fields in DEVICE_METADATA|localhost. It preserves unrelated
+CONFIG_DB tables and localhost metadata attributes when rendering.
 """
 
 from __future__ import annotations
@@ -60,6 +60,8 @@ class SonicServicesConfig:
     policers: tuple[Policer, ...] = ()
     rest_server_port: int | None = None
     timezone: str | None = None
+    docker_routing_config_mode: str | None = None
+    frr_mgmt_framework_config: bool | None = None
 
 
 def _uint(value: object) -> int | None:
@@ -144,12 +146,29 @@ def validate(config: SonicServicesConfig) -> SonicServicesConfig:
         or {".", ".."}.intersection(config.timezone.split("/"))
     ):
         raise ConfigError("Invalid SONiC timezone name")
+    if config.docker_routing_config_mode is not None and (
+        not isinstance(config.docker_routing_config_mode, str)
+        or config.docker_routing_config_mode
+        not in {"separated", "unified", "split", "split-unified"}
+    ):
+        raise ConfigError("Invalid SONiC routing configuration mode")
+    if (
+        config.frr_mgmt_framework_config is not None
+        and type(config.frr_mgmt_framework_config) is not bool
+    ):
+        raise ConfigError("Invalid SONiC routing manager flag")
     return config
 
 
 def from_candidate(value: Mapping[str, Any]) -> SonicServicesConfig:
     """Decode the module's `sonic-services` candidate fragment strictly."""
-    if not isinstance(value, Mapping) or set(value) - {"policer", "rest-server-port", "timezone"}:
+    if not isinstance(value, Mapping) or set(value) - {
+        "policer",
+        "rest-server-port",
+        "timezone",
+        "docker-routing-config-mode",
+        "frr-mgmt-framework-config",
+    }:
         raise ConfigError("Invalid SONiC services candidate")
     rows = value.get("policer", [])
     if not isinstance(rows, list):
@@ -184,7 +203,18 @@ def from_candidate(value: Mapping[str, Any]) -> SonicServicesConfig:
         policers.append(_policer(native, row["name"]))
     port = value.get("rest-server-port")
     zone = value.get("timezone")
-    return validate(SonicServicesConfig(tuple(policers), port, zone))
+    for field_name in ("docker-routing-config-mode", "frr-mgmt-framework-config"):
+        if field_name in value and value[field_name] is None:
+            raise ConfigError("Invalid SONiC routing metadata")
+    return validate(
+        SonicServicesConfig(
+            tuple(policers),
+            port,
+            zone,
+            value.get("docker-routing-config-mode"),
+            value.get("frr-mgmt-framework-config"),
+        )
+    )
 
 
 def to_candidate(config: SonicServicesConfig) -> dict[str, Any]:
@@ -206,6 +236,10 @@ def to_candidate(config: SonicServicesConfig) -> dict[str, Any]:
         result["rest-server-port"] = config.rest_server_port
     if config.timezone is not None:
         result["timezone"] = config.timezone
+    if config.docker_routing_config_mode is not None:
+        result["docker-routing-config-mode"] = config.docker_routing_config_mode
+    if config.frr_mgmt_framework_config is not None:
+        result["frr-mgmt-framework-config"] = config.frr_mgmt_framework_config
     return result
 
 
@@ -237,7 +271,12 @@ def parse(text: str) -> SonicServicesConfig:
     if set(metadata_table) - {"localhost"}:
         raise ConfigError("Unsupported SONiC device metadata rows")
     localhost = metadata_table.get("localhost", {})
-    if not isinstance(localhost, Mapping) or set(localhost) - {"hostname", "timezone"}:
+    if not isinstance(localhost, Mapping) or set(localhost) - {
+        "hostname",
+        "timezone",
+        "docker_routing_config_mode",
+        "frr_mgmt_framework_config",
+    }:
         raise ConfigError("Invalid SONiC localhost metadata")
     if "localhost" in metadata_table and (
         not localhost or ("timezone" in localhost and not isinstance(localhost["timezone"], str))
@@ -250,7 +289,16 @@ def parse(text: str) -> SonicServicesConfig:
         )
     ):
         raise ConfigError("Invalid SONiC localhost hostname")
-    result = SonicServicesConfig(policers, port, localhost.get("timezone"))
+    mode = localhost.get("docker_routing_config_mode")
+    if "docker_routing_config_mode" in localhost and not isinstance(mode, str):
+        raise ConfigError("Invalid SONiC routing configuration mode")
+    framework = None
+    if "frr_mgmt_framework_config" in localhost:
+        raw = localhost["frr_mgmt_framework_config"]
+        if raw not in ("true", "false"):
+            raise ConfigError("Invalid SONiC routing manager flag")
+        framework = raw == "true"
+    result = SonicServicesConfig(policers, port, localhost.get("timezone"), mode, framework)
     if port is not None and port > 65535:
         raise ConfigError("Invalid SONiC REST server port")
     return validate(result)
@@ -291,7 +339,16 @@ def render(config: SonicServicesConfig, data: Mapping[str, Any] | None = None) -
         row["port"] = str(config.rest_server_port)
         table["default"] = row
         result["REST_SERVER"] = table
+    metadata = {}
     if config.timezone is not None:
+        metadata["timezone"] = config.timezone
+    if config.docker_routing_config_mode is not None:
+        metadata["docker_routing_config_mode"] = config.docker_routing_config_mode
+    if config.frr_mgmt_framework_config is not None:
+        metadata["frr_mgmt_framework_config"] = (
+            "true" if config.frr_mgmt_framework_config else "false"
+        )
+    if metadata:
         existing = result.get("DEVICE_METADATA", {})
         if not isinstance(existing, Mapping):
             raise ConfigError("Invalid SONiC DEVICE_METADATA table")
@@ -300,7 +357,7 @@ def render(config: SonicServicesConfig, data: Mapping[str, Any] | None = None) -
         if not isinstance(existing_row, Mapping):
             raise ConfigError("Invalid SONiC localhost metadata")
         row = dict(existing_row)
-        row["timezone"] = config.timezone
+        row.update(metadata)
         table["localhost"] = row
         result["DEVICE_METADATA"] = table
     return result
