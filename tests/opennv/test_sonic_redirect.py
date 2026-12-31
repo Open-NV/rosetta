@@ -263,3 +263,59 @@ def test_documented_configuration_matches_guest_input():
     assert json.loads(example) == json.loads(V4)
     model = parse("sonic", example)
     assert json.loads(translate("sonic", model)) == json.loads(example)
+
+
+def test_ipv6_next_header_distinct_from_compatibility_spelling():
+    text = CASES["sonic-redirect-v6-service"]
+    modern = text.replace('"IP_PROTOCOL"', '"NEXT_HEADER"')
+    flag = "sonic-ipv6-acl-ip-protocol-compatibility-review-required"
+    for source, expected in [(text, True), (modern, False)]:
+        model = parse("sonic", source)
+        assert json.loads(translate("sonic", model)) == json.loads(source)
+        assert (flag in check_device("sonic", source).candidate.issues) == expected
+        assert (
+            "sonic-acl-check-active-after-neighbor-change"
+            in check_device("sonic", source).candidate.issues
+        )
+    assert check_device("sonic", text, readback=modern).comparison == "different"
+    assert (
+        "sonic-acl-redirect-group-member-state-review-required"
+        in check_device("sonic", CASES["sonic-redirect-v6-group"]).candidate.issues
+    )
+
+
+@pytest.mark.parametrize("bad", ["06", "-1", "256", "tcp", "1", "17.0", " 6", "", 6, None, ["6"]])
+def test_next_header_byte_and_port_qualifiers_must_agree(bad):
+    rows = json.loads(CASES["sonic-redirect-v6-service"])
+    rule = rows["ACL_RULE"]["EXTRANET6|PARTNER"]
+    del rule["IP_PROTOCOL"]
+    rule["NEXT_HEADER"] = bad
+    with pytest.raises(ConfigError):
+        parse("sonic", json.dumps(rows))
+
+
+@pytest.mark.parametrize("same", [True, False])
+def test_reject_two_protocol_selectors_regardless_of_database_order(same):
+    rows = json.loads(CASES["sonic-redirect-v6-service"])
+    rule = rows["ACL_RULE"]["EXTRANET6|PARTNER"]
+    rule["NEXT_HEADER"] = "6" if same else "17"
+    for config in (rule, dict(reversed(list(rule.items())))):
+        rows["ACL_RULE"]["EXTRANET6|PARTNER"] = config
+        with pytest.raises(ConfigError):
+            parse("sonic", json.dumps(rows))
+    data = parse("sonic", CASES["sonic-redirect-v6-service"])
+    table(data)["rule"][0]["match"].append({"kind": "next-header", "value": rule["NEXT_HEADER"]})
+    with pytest.raises(ConfigError):
+        validate(data)
+
+
+def test_next_header_requires_sonic_ipv6():
+    with pytest.raises(ConfigError):
+        parse("sonic", CASES["sonic-redirect-v4-service"].replace('"IP_PROTOCOL"', '"NEXT_HEADER"'))
+    model = parse(
+        "vyos",
+        "set firewall ipv6 name EXAMPLE rule 10 protocol tcp\nset firewall ipv6 name EXAMPLE rule 10 action accept",
+    )
+    table(model)["rule"][0]["match"] = [{"kind": "next-header", "value": "6"}]
+    with pytest.raises(ConfigError):
+        validate(model)

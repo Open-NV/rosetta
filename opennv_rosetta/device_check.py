@@ -1748,10 +1748,17 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
             issues.add("sonic-igmp-routed-interface-pimd-and-membership-review-required")
         for table in device.get("packet-filters", {}).get("access-list", []):
             for rule in table["rule"]:
+                if table["family"] == "ipv6" and any(
+                    m["kind"] == "protocol" for m in rule["match"]
+                ):
+                    issues.add("sonic-ipv6-acl-ip-protocol-compatibility-review-required")
                 if redirect := rule.get("sonic-redirect"):
                     issues.add("sonic-acl-redirect-programming-and-traffic-review-required")
                     if "redirect-next-hop" in redirect:
                         issues.add("sonic-acl-next-hop-resolution-and-failover-review-required")
+                        issues.add("sonic-acl-check-active-after-neighbor-change")
+                        if len(redirect["redirect-next-hop"]) > 1:
+                            issues.add("sonic-acl-redirect-group-member-state-review-required")
         if "sonic-mac" in device:
             issues.add("sonic-mac-acl-distribution-and-hardware-review-required")
         if access := device.get("sonic-access"):

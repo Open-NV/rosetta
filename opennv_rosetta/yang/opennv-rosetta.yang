@@ -13,7 +13,8 @@ module opennv-rosetta {
        Distinguish explicit EOS replay settings and MKA session periods.
        Add managed IOS XE SD-WAN IPv4 and IPv6 ACL match fields and
        interface access-group bindings. Preserve SONiC ACL redirection
-       to a port, an IP next hop or an ordered group of next hops.";
+       to a port, an IP next hop or an ordered group of next hops.
+       Distinguish the SONiC IPv6 NEXT_HEADER qualifier from IP_PROTOCOL.";
   }
   revision 2026-12-30 {
     description
@@ -6604,6 +6605,7 @@ module opennv-rosetta {
                 enum source-prefix;
                 enum destination-prefix;
                 enum protocol;
+                enum next-header;
                 enum source-port;
                 enum destination-port;
                 enum source-port-range;
@@ -6616,6 +6618,7 @@ module opennv-rosetta {
               }
             }
             leaf value { type string { length "1..128"; } mandatory true; }
+            must "kind != 'next-header' or (../../native-platform = 'sonic' and ../../family = 'ipv6' and not(../match[kind='protocol']))";
           }
         }
       }

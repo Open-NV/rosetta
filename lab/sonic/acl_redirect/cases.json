@@ -1,0 +1,312 @@
+{
+  "interfaces": {
+    "PORT": {
+      "Ethernet0": {
+        "admin_status": "up"
+      },
+      "Ethernet4": {
+        "admin_status": "up"
+      },
+      "Ethernet8": {
+        "admin_status": "up"
+      },
+      "Ethernet12": {
+        "admin_status": "up"
+      }
+    },
+    "INTERFACE": {
+      "Ethernet4": {},
+      "Ethernet4|192.0.2.2/30": {},
+      "Ethernet4|2001:db8:1::2/64": {},
+      "Ethernet8": {},
+      "Ethernet8|192.0.2.6/30": {},
+      "Ethernet8|2001:db8:2::2/64": {}
+    }
+  },
+  "policies": {
+    "single": {
+      "ACL_TABLE": {
+        "EXTRANET4": {
+          "type": "L3",
+          "stage": "INGRESS",
+          "ports": [
+            "Ethernet0"
+          ]
+        },
+        "EXTRANET6": {
+          "type": "L3V6",
+          "stage": "INGRESS",
+          "ports": [
+            "Ethernet0"
+          ]
+        }
+      },
+      "ACL_RULE": {
+        "EXTRANET4|PARTNER": {
+          "priority": "2020",
+          "REDIRECT_ACTION": "192.0.2.1@Ethernet4",
+          "SRC_IP": "198.51.100.0/24"
+        },
+        "EXTRANET6|PARTNER": {
+          "priority": "2020",
+          "REDIRECT_ACTION": "2001:db8:1::1@Ethernet4",
+          "SRC_IPV6": "2001:db8:10::/48"
+        }
+      }
+    },
+    "resolved": {
+      "ACL_TABLE": {
+        "EXTRANET4": {
+          "type": "L3",
+          "stage": "INGRESS",
+          "ports": [
+            "Ethernet0"
+          ]
+        },
+        "EXTRANET6": {
+          "type": "L3V6",
+          "stage": "INGRESS",
+          "ports": [
+            "Ethernet0"
+          ]
+        }
+      },
+      "ACL_RULE": {
+        "EXTRANET4|PARTNER": {
+          "priority": "2020",
+          "REDIRECT_ACTION": "192.0.2.1",
+          "DST_IP": "203.0.113.64/26"
+        },
+        "EXTRANET6|PARTNER": {
+          "priority": "2020",
+          "REDIRECT_ACTION": "2001:db8:1::1",
+          "DST_IPV6": "2001:db8:30::/48"
+        }
+      }
+    },
+    "compat": {
+      "ACL_TABLE": {
+        "EXTRANET4": {
+          "type": "L3",
+          "stage": "INGRESS",
+          "ports": [
+            "Ethernet0"
+          ]
+        },
+        "EXTRANET6": {
+          "type": "L3V6",
+          "stage": "INGRESS",
+          "ports": [
+            "Ethernet0"
+          ]
+        }
+      },
+      "ACL_RULE": {
+        "EXTRANET4|PARTNER": {
+          "priority": "2020",
+          "PACKET_ACTION": "REDIRECT:192.0.2.1@Ethernet4",
+          "SRC_IP": "198.51.100.0/24",
+          "DST_IP": "203.0.113.64/26"
+        },
+        "EXTRANET6|PARTNER": {
+          "priority": "2020",
+          "PACKET_ACTION": "REDIRECT:2001:db8:1::1@Ethernet4",
+          "SRC_IPV6": "2001:db8:10::/48",
+          "DST_IPV6": "2001:db8:30::/48"
+        }
+      }
+    },
+    "port": {
+      "ACL_TABLE": {
+        "EXTRANET4": {
+          "type": "L3",
+          "stage": "INGRESS",
+          "ports": [
+            "Ethernet0"
+          ]
+        },
+        "EXTRANET6": {
+          "type": "L3V6",
+          "stage": "INGRESS",
+          "ports": [
+            "Ethernet0"
+          ]
+        }
+      },
+      "ACL_RULE": {
+        "EXTRANET4|PARTNER": {
+          "priority": "2020",
+          "REDIRECT_ACTION": "Ethernet8",
+          "SRC_IP": "198.51.100.0/24",
+          "DST_IP": "203.0.113.64/26"
+        },
+        "EXTRANET6|PARTNER": {
+          "priority": "2020",
+          "REDIRECT_ACTION": "Ethernet8",
+          "SRC_IPV6": "2001:db8:10::/48",
+          "DST_IPV6": "2001:db8:30::/48"
+        }
+      }
+    },
+    "compat-protocol": {
+      "ACL_TABLE": {
+        "EXTRANET4": {
+          "type": "L3",
+          "stage": "INGRESS",
+          "ports": [
+            "Ethernet0"
+          ]
+        },
+        "EXTRANET6": {
+          "type": "L3V6",
+          "stage": "INGRESS",
+          "ports": [
+            "Ethernet0"
+          ]
+        }
+      },
+      "ACL_RULE": {
+        "EXTRANET4|PARTNER": {
+          "priority": "2020",
+          "REDIRECT_ACTION": "192.0.2.1@Ethernet4",
+          "SRC_IP": "198.51.100.0/24",
+          "DST_IP": "203.0.113.64/26",
+          "IP_PROTOCOL": "6",
+          "L4_DST_PORT": "443"
+        },
+        "EXTRANET4|DENY": {
+          "priority": "100",
+          "PACKET_ACTION": "DROP",
+          "SRC_IP": "198.51.100.0/24"
+        },
+        "EXTRANET6|PARTNER": {
+          "priority": "2020",
+          "REDIRECT_ACTION": "2001:db8:1::1@Ethernet4",
+          "SRC_IPV6": "2001:db8:10::/48",
+          "DST_IPV6": "2001:db8:30::/48",
+          "IP_PROTOCOL": "6",
+          "L4_DST_PORT": "443"
+        },
+        "EXTRANET6|DENY": {
+          "priority": "100",
+          "PACKET_ACTION": "DROP",
+          "SRC_IPV6": "2001:db8:10::/48"
+        }
+      }
+    },
+    "service": {
+      "ACL_TABLE": {
+        "EXTRANET4": {
+          "type": "L3",
+          "stage": "INGRESS",
+          "ports": [
+            "Ethernet0"
+          ]
+        },
+        "EXTRANET6": {
+          "type": "L3V6",
+          "stage": "INGRESS",
+          "ports": [
+            "Ethernet0"
+          ]
+        }
+      },
+      "ACL_RULE": {
+        "EXTRANET4|PARTNER": {
+          "priority": "2020",
+          "REDIRECT_ACTION": "192.0.2.1@Ethernet4",
+          "SRC_IP": "198.51.100.0/24",
+          "DST_IP": "203.0.113.64/26",
+          "IP_PROTOCOL": "6",
+          "L4_DST_PORT": "443"
+        },
+        "EXTRANET4|DENY": {
+          "priority": "100",
+          "PACKET_ACTION": "DROP",
+          "SRC_IP": "198.51.100.0/24"
+        },
+        "EXTRANET6|PARTNER": {
+          "priority": "2020",
+          "REDIRECT_ACTION": "2001:db8:1::1@Ethernet4",
+          "SRC_IPV6": "2001:db8:10::/48",
+          "DST_IPV6": "2001:db8:30::/48",
+          "L4_DST_PORT": "443",
+          "NEXT_HEADER": "6"
+        },
+        "EXTRANET6|DENY": {
+          "priority": "100",
+          "PACKET_ACTION": "DROP",
+          "SRC_IPV6": "2001:db8:10::/48"
+        }
+      }
+    },
+    "group": {
+      "ACL_TABLE": {
+        "EXTRANET4": {
+          "type": "L3",
+          "stage": "INGRESS",
+          "ports": [
+            "Ethernet0"
+          ]
+        },
+        "EXTRANET6": {
+          "type": "L3V6",
+          "stage": "INGRESS",
+          "ports": [
+            "Ethernet0"
+          ]
+        }
+      },
+      "ACL_RULE": {
+        "EXTRANET4|PARTNER": {
+          "priority": "2020",
+          "REDIRECT_ACTION": "192.0.2.1@Ethernet4,192.0.2.5@Ethernet8",
+          "DST_IP": "203.0.113.64/26",
+          "IP_PROTOCOL": "17",
+          "L4_DST_PORT_RANGE": "5000-5010"
+        },
+        "EXTRANET6|PARTNER": {
+          "priority": "2020",
+          "REDIRECT_ACTION": "2001:db8:1::1@Ethernet4,2001:db8:2::1@Ethernet8",
+          "DST_IPV6": "2001:db8:30::/48",
+          "L4_DST_PORT_RANGE": "5000-5010",
+          "NEXT_HEADER": "17"
+        }
+      }
+    },
+    "datagram": {
+      "ACL_TABLE": {
+        "EXTRANET4": {
+          "type": "L3",
+          "stage": "INGRESS",
+          "ports": [
+            "Ethernet0"
+          ]
+        },
+        "EXTRANET6": {
+          "type": "L3V6",
+          "stage": "INGRESS",
+          "ports": [
+            "Ethernet0"
+          ]
+        }
+      },
+      "ACL_RULE": {
+        "EXTRANET4|PARTNER": {
+          "priority": "2020",
+          "REDIRECT_ACTION": "192.0.2.5@Ethernet8",
+          "DST_IP": "203.0.113.64/26",
+          "IP_PROTOCOL": "17",
+          "L4_DST_PORT_RANGE": "5000-5010"
+        },
+        "EXTRANET6|PARTNER": {
+          "priority": "2020",
+          "REDIRECT_ACTION": "2001:db8:2::1@Ethernet8",
+          "DST_IPV6": "2001:db8:30::/48",
+          "L4_DST_PORT_RANGE": "5000-5010",
+          "NEXT_HEADER": "17"
+        }
+      }
+    }
+  }
+}

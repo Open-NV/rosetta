@@ -12,7 +12,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos | [236](../fixtures/typed/nxos.json) | [441](../fixtures/research/nxos.json) | 414 | 0 | 148 |
 | iosxr | [185](../fixtures/typed/iosxr.json) | [536](../fixtures/research/iosxr.json) | 461 | 52 | 141 |
 | eos | [247](../fixtures/typed/eos.json) | [573](../fixtures/research/eos.json) | 552 | 0 | 164 |
-| sonic | [135](../fixtures/typed/sonic.json) | [597](../fixtures/research/sonic.json) | 594 | 0 | 186 |
+| sonic | [147](../fixtures/typed/sonic.json) | [597](../fixtures/research/sonic.json) | 594 | 0 | 186 |
 | vyos | [258](../fixtures/typed/vyos.json) | [584](../fixtures/research/vyos.json) | 573 | 0 | 174 |
 
 ## ios

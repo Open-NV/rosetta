@@ -18,6 +18,7 @@ _MATCH_KINDS = {
     "source-prefix",
     "destination-prefix",
     "protocol",
+    "next-header",
     "source-port",
     "destination-port",
     "source-port-range",
@@ -39,6 +40,7 @@ _SONIC_FIELDS = {
     "DST_IPV6",
     "IP_TYPE",
     "IP_PROTOCOL",
+    "NEXT_HEADER",
     "L4_SRC_PORT",
     "L4_DST_PORT",
     "L4_SRC_PORT_RANGE",
@@ -141,6 +143,9 @@ def _match(kind: str, value: object, family: str) -> dict | None:
         parsed = _prefix(value, family)
     elif kind == "protocol":
         parsed = value.lower() if value.lower() in _PROTOCOLS else None
+    elif kind == "next-header":
+        number = _number(value, 0, 255)
+        parsed = value if family == "ipv6" and number is not None and str(number) == value else None
     elif kind in {"source-port", "destination-port"}:
         parsed = _port(value)
     elif kind in {"source-port-range", "destination-port-range"}:
@@ -333,6 +338,7 @@ class FilterNative:
             "SRC_IPV6": "source-prefix",
             "DST_IPV6": "destination-prefix",
             "IP_PROTOCOL": "protocol",
+            "NEXT_HEADER": "next-header",
             "IP_TYPE": "ip-type",
             "L4_SRC_PORT": "source-port",
             "L4_DST_PORT": "destination-port",
@@ -642,6 +648,10 @@ def validate_filters(filters: object) -> dict:
                 validated_matches.append(converted)
             conditions = {item["kind"]: item["value"] for item in validated_matches}
             proto = conditions.get("protocol")
+            if "next-header" in conditions:
+                if platform != "sonic" or proto is not None:
+                    raise ConfigError("SONiC IPv6 next header requires a single protocol selector")
+                proto = _SONIC_PROTOCOLS.get(conditions["next-header"])
             if len(conditions) != len(validated_matches):
                 raise ConfigError("Repeated ACL match")
             if (
@@ -734,6 +744,7 @@ def render(platform: str, filters: object, db: dict | None = None) -> list[str]:
                         "source-prefix": "SRC_IP" if acl["family"] == "ipv4" else "SRC_IPV6",
                         "destination-prefix": "DST_IP" if acl["family"] == "ipv4" else "DST_IPV6",
                         "protocol": "IP_PROTOCOL",
+                        "next-header": "NEXT_HEADER",
                         "ip-type": "IP_TYPE",
                         "source-port": "L4_SRC_PORT",
                         "destination-port": "L4_DST_PORT",

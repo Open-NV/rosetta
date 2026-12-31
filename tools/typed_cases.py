@@ -1222,6 +1222,70 @@ def redistribution_vectors(platform, case):
                 )
 
 
+def sonic_header_vectors(platform, case):
+    if platform != "sonic":
+        return
+    for label, number, action, fields, extra in (
+        ("hop-options", 0, "DROP", {}, []),
+        ("tcp", 6, "FORWARD", {"L4_DST_PORT": "443"}, [("destination-port", "443")]),
+        (
+            "udp",
+            17,
+            "FORWARD",
+            {"L4_SRC_PORT_RANGE": "5000-5010"},
+            [("source-port-range", "5000-5010")],
+        ),
+        ("routing", 43, "DROP", {}, []),
+        ("fragment", 44, "DROP", {}, []),
+        ("esp", 50, "FORWARD", {}, []),
+        ("control", 58, "FORWARD", {"ICMPV6_TYPE": "128"}, [("icmpv6-type", "128")]),
+        ("none", 59, "DROP", {}, []),
+        ("destination-options", 60, "DROP", {}, []),
+        ("ospf", 89, "FORWARD", {}, []),
+        ("sctp", 132, "FORWARD", {}, []),
+        ("upper-bound", 255, "DROP", {}, []),
+    ):
+        native = {
+            "ACL_TABLE": {"PARTNER6": {"type": "L3V6", "stage": "INGRESS", "ports": ["Ethernet0"]}},
+            "ACL_RULE": {
+                "PARTNER6|CHECK": {
+                    "priority": "123",
+                    "PACKET_ACTION": action,
+                    "NEXT_HEADER": str(number),
+                    "SRC_IPV6": "2001:db8:10::/48",
+                    **fields,
+                }
+            },
+        }
+        row = {
+            "name": "PARTNER6",
+            "native-platform": "sonic",
+            "family": "ipv6",
+            "style": "ipv6",
+            "stage": "INGRESS",
+            "ports": ["Ethernet0"],
+            "rule": [
+                {
+                    "sequence": 1,
+                    "native-key": "PARTNER6|CHECK",
+                    "priority": 123,
+                    "action": "accept" if action == "FORWARD" else "drop",
+                    "match": [
+                        {"kind": k, "value": v}
+                        for k, v in [
+                            ("source-prefix", "2001:db8:10::/48"),
+                            ("next-header", str(number)),
+                            *extra,
+                        ]
+                    ],
+                }
+            ],
+        }
+        yield case(
+            f"acl6-sonic-next-header-{label}", native, **{"packet-filters": {"access-list": [row]}}
+        )
+
+
 def sonic_address_vectors(platform, case):
     if platform != "sonic":
         return
@@ -5431,6 +5495,7 @@ def vectors(platform):
 
     yield from fabric_vectors(platform, case)
     yield from redistribution_vectors(platform, case)
+    yield from sonic_header_vectors(platform, case)
     yield from sonic_address_vectors(platform, case)
     yield from sonic_arp_control_vectors(platform, case)
     yield from server_vectors(platform, case)

@@ -2071,6 +2071,498 @@
     }
   },
   {
+    "id": "acl6-sonic-next-header-hop-options",
+    "native": "{\n  \"ACL_RULE\": {\n    \"PARTNER6|CHECK\": {\n      \"NEXT_HEADER\": \"0\",\n      \"PACKET_ACTION\": \"DROP\",\n      \"SRC_IPV6\": \"2001:db8:10::/48\",\n      \"priority\": \"123\"\n    }\n  },\n  \"ACL_TABLE\": {\n    \"PARTNER6\": {\n      \"ports\": [\n        \"Ethernet0\"\n      ],\n      \"stage\": \"INGRESS\",\n      \"type\": \"L3V6\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "name": "PARTNER6",
+              "native-platform": "sonic",
+              "family": "ipv6",
+              "style": "ipv6",
+              "stage": "INGRESS",
+              "ports": [
+                "Ethernet0"
+              ],
+              "rule": [
+                {
+                  "sequence": 1,
+                  "native-key": "PARTNER6|CHECK",
+                  "priority": 123,
+                  "action": "drop",
+                  "match": [
+                    {
+                      "kind": "source-prefix",
+                      "value": "2001:db8:10::/48"
+                    },
+                    {
+                      "kind": "next-header",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "acl6-sonic-next-header-tcp",
+    "native": "{\n  \"ACL_RULE\": {\n    \"PARTNER6|CHECK\": {\n      \"L4_DST_PORT\": \"443\",\n      \"NEXT_HEADER\": \"6\",\n      \"PACKET_ACTION\": \"FORWARD\",\n      \"SRC_IPV6\": \"2001:db8:10::/48\",\n      \"priority\": \"123\"\n    }\n  },\n  \"ACL_TABLE\": {\n    \"PARTNER6\": {\n      \"ports\": [\n        \"Ethernet0\"\n      ],\n      \"stage\": \"INGRESS\",\n      \"type\": \"L3V6\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "name": "PARTNER6",
+              "native-platform": "sonic",
+              "family": "ipv6",
+              "style": "ipv6",
+              "stage": "INGRESS",
+              "ports": [
+                "Ethernet0"
+              ],
+              "rule": [
+                {
+                  "sequence": 1,
+                  "native-key": "PARTNER6|CHECK",
+                  "priority": 123,
+                  "action": "accept",
+                  "match": [
+                    {
+                      "kind": "source-prefix",
+                      "value": "2001:db8:10::/48"
+                    },
+                    {
+                      "kind": "next-header",
+                      "value": "6"
+                    },
+                    {
+                      "kind": "destination-port",
+                      "value": "443"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "acl6-sonic-next-header-udp",
+    "native": "{\n  \"ACL_RULE\": {\n    \"PARTNER6|CHECK\": {\n      \"L4_SRC_PORT_RANGE\": \"5000-5010\",\n      \"NEXT_HEADER\": \"17\",\n      \"PACKET_ACTION\": \"FORWARD\",\n      \"SRC_IPV6\": \"2001:db8:10::/48\",\n      \"priority\": \"123\"\n    }\n  },\n  \"ACL_TABLE\": {\n    \"PARTNER6\": {\n      \"ports\": [\n        \"Ethernet0\"\n      ],\n      \"stage\": \"INGRESS\",\n      \"type\": \"L3V6\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "name": "PARTNER6",
+              "native-platform": "sonic",
+              "family": "ipv6",
+              "style": "ipv6",
+              "stage": "INGRESS",
+              "ports": [
+                "Ethernet0"
+              ],
+              "rule": [
+                {
+                  "sequence": 1,
+                  "native-key": "PARTNER6|CHECK",
+                  "priority": 123,
+                  "action": "accept",
+                  "match": [
+                    {
+                      "kind": "source-prefix",
+                      "value": "2001:db8:10::/48"
+                    },
+                    {
+                      "kind": "next-header",
+                      "value": "17"
+                    },
+                    {
+                      "kind": "source-port-range",
+                      "value": "5000-5010"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "acl6-sonic-next-header-routing",
+    "native": "{\n  \"ACL_RULE\": {\n    \"PARTNER6|CHECK\": {\n      \"NEXT_HEADER\": \"43\",\n      \"PACKET_ACTION\": \"DROP\",\n      \"SRC_IPV6\": \"2001:db8:10::/48\",\n      \"priority\": \"123\"\n    }\n  },\n  \"ACL_TABLE\": {\n    \"PARTNER6\": {\n      \"ports\": [\n        \"Ethernet0\"\n      ],\n      \"stage\": \"INGRESS\",\n      \"type\": \"L3V6\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "name": "PARTNER6",
+              "native-platform": "sonic",
+              "family": "ipv6",
+              "style": "ipv6",
+              "stage": "INGRESS",
+              "ports": [
+                "Ethernet0"
+              ],
+              "rule": [
+                {
+                  "sequence": 1,
+                  "native-key": "PARTNER6|CHECK",
+                  "priority": 123,
+                  "action": "drop",
+                  "match": [
+                    {
+                      "kind": "source-prefix",
+                      "value": "2001:db8:10::/48"
+                    },
+                    {
+                      "kind": "next-header",
+                      "value": "43"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "acl6-sonic-next-header-fragment",
+    "native": "{\n  \"ACL_RULE\": {\n    \"PARTNER6|CHECK\": {\n      \"NEXT_HEADER\": \"44\",\n      \"PACKET_ACTION\": \"DROP\",\n      \"SRC_IPV6\": \"2001:db8:10::/48\",\n      \"priority\": \"123\"\n    }\n  },\n  \"ACL_TABLE\": {\n    \"PARTNER6\": {\n      \"ports\": [\n        \"Ethernet0\"\n      ],\n      \"stage\": \"INGRESS\",\n      \"type\": \"L3V6\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "name": "PARTNER6",
+              "native-platform": "sonic",
+              "family": "ipv6",
+              "style": "ipv6",
+              "stage": "INGRESS",
+              "ports": [
+                "Ethernet0"
+              ],
+              "rule": [
+                {
+                  "sequence": 1,
+                  "native-key": "PARTNER6|CHECK",
+                  "priority": 123,
+                  "action": "drop",
+                  "match": [
+                    {
+                      "kind": "source-prefix",
+                      "value": "2001:db8:10::/48"
+                    },
+                    {
+                      "kind": "next-header",
+                      "value": "44"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "acl6-sonic-next-header-esp",
+    "native": "{\n  \"ACL_RULE\": {\n    \"PARTNER6|CHECK\": {\n      \"NEXT_HEADER\": \"50\",\n      \"PACKET_ACTION\": \"FORWARD\",\n      \"SRC_IPV6\": \"2001:db8:10::/48\",\n      \"priority\": \"123\"\n    }\n  },\n  \"ACL_TABLE\": {\n    \"PARTNER6\": {\n      \"ports\": [\n        \"Ethernet0\"\n      ],\n      \"stage\": \"INGRESS\",\n      \"type\": \"L3V6\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "name": "PARTNER6",
+              "native-platform": "sonic",
+              "family": "ipv6",
+              "style": "ipv6",
+              "stage": "INGRESS",
+              "ports": [
+                "Ethernet0"
+              ],
+              "rule": [
+                {
+                  "sequence": 1,
+                  "native-key": "PARTNER6|CHECK",
+                  "priority": 123,
+                  "action": "accept",
+                  "match": [
+                    {
+                      "kind": "source-prefix",
+                      "value": "2001:db8:10::/48"
+                    },
+                    {
+                      "kind": "next-header",
+                      "value": "50"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "acl6-sonic-next-header-control",
+    "native": "{\n  \"ACL_RULE\": {\n    \"PARTNER6|CHECK\": {\n      \"ICMPV6_TYPE\": \"128\",\n      \"NEXT_HEADER\": \"58\",\n      \"PACKET_ACTION\": \"FORWARD\",\n      \"SRC_IPV6\": \"2001:db8:10::/48\",\n      \"priority\": \"123\"\n    }\n  },\n  \"ACL_TABLE\": {\n    \"PARTNER6\": {\n      \"ports\": [\n        \"Ethernet0\"\n      ],\n      \"stage\": \"INGRESS\",\n      \"type\": \"L3V6\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "name": "PARTNER6",
+              "native-platform": "sonic",
+              "family": "ipv6",
+              "style": "ipv6",
+              "stage": "INGRESS",
+              "ports": [
+                "Ethernet0"
+              ],
+              "rule": [
+                {
+                  "sequence": 1,
+                  "native-key": "PARTNER6|CHECK",
+                  "priority": 123,
+                  "action": "accept",
+                  "match": [
+                    {
+                      "kind": "source-prefix",
+                      "value": "2001:db8:10::/48"
+                    },
+                    {
+                      "kind": "next-header",
+                      "value": "58"
+                    },
+                    {
+                      "kind": "icmpv6-type",
+                      "value": "128"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "acl6-sonic-next-header-none",
+    "native": "{\n  \"ACL_RULE\": {\n    \"PARTNER6|CHECK\": {\n      \"NEXT_HEADER\": \"59\",\n      \"PACKET_ACTION\": \"DROP\",\n      \"SRC_IPV6\": \"2001:db8:10::/48\",\n      \"priority\": \"123\"\n    }\n  },\n  \"ACL_TABLE\": {\n    \"PARTNER6\": {\n      \"ports\": [\n        \"Ethernet0\"\n      ],\n      \"stage\": \"INGRESS\",\n      \"type\": \"L3V6\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "name": "PARTNER6",
+              "native-platform": "sonic",
+              "family": "ipv6",
+              "style": "ipv6",
+              "stage": "INGRESS",
+              "ports": [
+                "Ethernet0"
+              ],
+              "rule": [
+                {
+                  "sequence": 1,
+                  "native-key": "PARTNER6|CHECK",
+                  "priority": 123,
+                  "action": "drop",
+                  "match": [
+                    {
+                      "kind": "source-prefix",
+                      "value": "2001:db8:10::/48"
+                    },
+                    {
+                      "kind": "next-header",
+                      "value": "59"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "acl6-sonic-next-header-destination-options",
+    "native": "{\n  \"ACL_RULE\": {\n    \"PARTNER6|CHECK\": {\n      \"NEXT_HEADER\": \"60\",\n      \"PACKET_ACTION\": \"DROP\",\n      \"SRC_IPV6\": \"2001:db8:10::/48\",\n      \"priority\": \"123\"\n    }\n  },\n  \"ACL_TABLE\": {\n    \"PARTNER6\": {\n      \"ports\": [\n        \"Ethernet0\"\n      ],\n      \"stage\": \"INGRESS\",\n      \"type\": \"L3V6\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "name": "PARTNER6",
+              "native-platform": "sonic",
+              "family": "ipv6",
+              "style": "ipv6",
+              "stage": "INGRESS",
+              "ports": [
+                "Ethernet0"
+              ],
+              "rule": [
+                {
+                  "sequence": 1,
+                  "native-key": "PARTNER6|CHECK",
+                  "priority": 123,
+                  "action": "drop",
+                  "match": [
+                    {
+                      "kind": "source-prefix",
+                      "value": "2001:db8:10::/48"
+                    },
+                    {
+                      "kind": "next-header",
+                      "value": "60"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "acl6-sonic-next-header-ospf",
+    "native": "{\n  \"ACL_RULE\": {\n    \"PARTNER6|CHECK\": {\n      \"NEXT_HEADER\": \"89\",\n      \"PACKET_ACTION\": \"FORWARD\",\n      \"SRC_IPV6\": \"2001:db8:10::/48\",\n      \"priority\": \"123\"\n    }\n  },\n  \"ACL_TABLE\": {\n    \"PARTNER6\": {\n      \"ports\": [\n        \"Ethernet0\"\n      ],\n      \"stage\": \"INGRESS\",\n      \"type\": \"L3V6\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "name": "PARTNER6",
+              "native-platform": "sonic",
+              "family": "ipv6",
+              "style": "ipv6",
+              "stage": "INGRESS",
+              "ports": [
+                "Ethernet0"
+              ],
+              "rule": [
+                {
+                  "sequence": 1,
+                  "native-key": "PARTNER6|CHECK",
+                  "priority": 123,
+                  "action": "accept",
+                  "match": [
+                    {
+                      "kind": "source-prefix",
+                      "value": "2001:db8:10::/48"
+                    },
+                    {
+                      "kind": "next-header",
+                      "value": "89"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "acl6-sonic-next-header-sctp",
+    "native": "{\n  \"ACL_RULE\": {\n    \"PARTNER6|CHECK\": {\n      \"NEXT_HEADER\": \"132\",\n      \"PACKET_ACTION\": \"FORWARD\",\n      \"SRC_IPV6\": \"2001:db8:10::/48\",\n      \"priority\": \"123\"\n    }\n  },\n  \"ACL_TABLE\": {\n    \"PARTNER6\": {\n      \"ports\": [\n        \"Ethernet0\"\n      ],\n      \"stage\": \"INGRESS\",\n      \"type\": \"L3V6\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "name": "PARTNER6",
+              "native-platform": "sonic",
+              "family": "ipv6",
+              "style": "ipv6",
+              "stage": "INGRESS",
+              "ports": [
+                "Ethernet0"
+              ],
+              "rule": [
+                {
+                  "sequence": 1,
+                  "native-key": "PARTNER6|CHECK",
+                  "priority": 123,
+                  "action": "accept",
+                  "match": [
+                    {
+                      "kind": "source-prefix",
+                      "value": "2001:db8:10::/48"
+                    },
+                    {
+                      "kind": "next-header",
+                      "value": "132"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "acl6-sonic-next-header-upper-bound",
+    "native": "{\n  \"ACL_RULE\": {\n    \"PARTNER6|CHECK\": {\n      \"NEXT_HEADER\": \"255\",\n      \"PACKET_ACTION\": \"DROP\",\n      \"SRC_IPV6\": \"2001:db8:10::/48\",\n      \"priority\": \"123\"\n    }\n  },\n  \"ACL_TABLE\": {\n    \"PARTNER6\": {\n      \"ports\": [\n        \"Ethernet0\"\n      ],\n      \"stage\": \"INGRESS\",\n      \"type\": \"L3V6\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "name": "PARTNER6",
+              "native-platform": "sonic",
+              "family": "ipv6",
+              "style": "ipv6",
+              "stage": "INGRESS",
+              "ports": [
+                "Ethernet0"
+              ],
+              "rule": [
+                {
+                  "sequence": 1,
+                  "native-key": "PARTNER6|CHECK",
+                  "priority": 123,
+                  "action": "drop",
+                  "match": [
+                    {
+                      "kind": "source-prefix",
+                      "value": "2001:db8:10::/48"
+                    },
+                    {
+                      "kind": "next-header",
+                      "value": "255"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "dhcp-sonic-target",
     "native": "{\n  \"DHCP_SERVER\": {\n    \"192.0.2.1\": {}\n  }\n}\n",
     "expected": {
