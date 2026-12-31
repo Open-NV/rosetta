@@ -185,3 +185,16 @@ def test_incomplete_or_unexpected_observations_fail_closed(change):
         record["resolved"] = False
     with pytest.raises(probe.CampaignError):
         probe.validate(record)
+
+
+def test_preflight_requires_four_disconnected_pairs_even_with_lab_flag(monkeypatch):
+    monkeypatch.setenv("ROSETTA_EOS_SMART_RELAY", "1")
+    monkeypatch.setattr(Path, "is_file", lambda path: str(path) == "/.dockerenv")
+    pairs = {0: "labmgmt0", 1: "labdata0", 2: "labaccess2", 3: "labaccess3"}
+    monkeypatch.setattr(worker, "interface_pair", lambda i, name: pairs[i] == name)
+    worker.preflight()
+    for i, name in list(pairs.items()):
+        pairs[i] = "wrong"
+        with pytest.raises(ValueError, match="preflight"):
+            worker.preflight()
+        pairs[i] = name

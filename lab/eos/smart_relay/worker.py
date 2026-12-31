@@ -35,9 +35,9 @@ def checksum(data):
     return (~total) & 0xFFFF
 
 
-def interface_pair(number):
+def interface_pair(number, peer):
     root = Path("/sys/class/net")
-    a, b = root / ("eth%d" % number), root / ("labaccess%d" % number)
+    a, b = root / ("eth%d" % number), root / peer
     return (a / "iflink").read_text().strip() == (b / "ifindex").read_text().strip() and (
         b / "iflink"
     ).read_text().strip() == (a / "ifindex").read_text().strip()
@@ -47,12 +47,13 @@ def preflight():
     if (
         not Path("/.dockerenv").is_file()
         or os.environ.get("ROSETTA_EOS_SMART_RELAY") != "1"
-        or not interface_pair(2)
-        or not interface_pair(3)
+        # The host independently verifies Docker network mode "none". Verify
+        # the actual peer of every external-facing EOS port inside that namespace.
+        or not all(
+            interface_pair(i, peer)
+            for i, peer in enumerate(("labmgmt0", "labdata0", CLIENT_IF, UPSTREAM_IF))
+        )
     ):
-        raise ValueError("preflight")
-    route = Path("/proc/net/route").read_text().splitlines()[1:]
-    if any(len(row.split()) > 1 and row.split()[1] == "00000000" for row in route):
         raise ValueError("preflight")
 
 
