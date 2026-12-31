@@ -25,6 +25,8 @@ class PrefixEntry:
     sequence: int
     action: str
     prefix: str
+    ge: int | None = None
+    le: int | None = None
 
 
 @dataclass(frozen=True)
@@ -116,6 +118,7 @@ def validate_frr_rip(config: FrrRipConfig) -> FrrRipConfig:
                 or not isinstance(entry.action, str)
                 or entry.action not in {"permit", "deny"}
                 or not _valid_prefix(entry.prefix, item.family)
+                or not _valid_prefix_range(entry, item.family)
             ):
                 raise _bad()
             seen_sequences.add(entry.sequence)
@@ -244,9 +247,9 @@ def parse_frr_rip(text: str) -> FrrRipConfig:
             continue
         if saw_router:
             raise _bad()
-        family, name, sequence, action, prefix = _parse_prefix_line(raw)
+        family, name, sequence, action, prefix, ge, le = _parse_prefix_line(raw)
         key = (family, name)
-        entry = PrefixEntry(sequence, action, prefix)
+        entry = PrefixEntry(sequence, action, prefix, ge, le)
         entries = list_entries.setdefault(key, [])
         if any(existing.sequence == sequence for existing in entries):
             raise _bad()
@@ -259,17 +262,47 @@ def parse_frr_rip(text: str) -> FrrRipConfig:
     return validate_frr_rip(FrrRipConfig(tuple(prefix_lists), tuple(protocols)))
 
 
-def _parse_prefix_line(line: str) -> tuple[str, str, int, str, str]:
+def _valid_prefix_range(entry: PrefixEntry, family: str) -> bool:
+    network = ipaddress.ip_network(entry.prefix, strict=True)
+    maximum = 32 if family == "ipv4" else 128
+    for value in (entry.ge, entry.le):
+        if value is not None and (isinstance(value, bool) or not isinstance(value, int)):
+            return False
+        if value is not None and not network.prefixlen <= value <= maximum:
+            return False
+    return entry.ge is None or entry.le is None or entry.ge <= entry.le
+
+
+def _parse_prefix_line(line: str) -> tuple[str, str, int, str, str, int | None, int | None]:
     parts = line.split()
-    if len(parts) != 7 or parts[0] not in {"ip", "ipv6"} or parts[1] != "prefix-list":
+    if len(parts) < 7 or parts[0] not in {"ip", "ipv6"} or parts[1] != "prefix-list":
         raise _bad()
     family = "ipv4" if parts[0] == "ip" else "ipv6"
-    name, marker, sequence_text, action, prefix = parts[2:]
+    name, marker, sequence_text, action, prefix = parts[2:7]
     if marker != "seq" or not _valid_name(name) or not _SEQ.fullmatch(sequence_text):
         raise _bad()
     if action not in {"permit", "deny"} or not _valid_prefix(prefix, family):
         raise _bad()
-    return family, name, int(sequence_text), action, prefix
+    ge = le = None
+    suffix = parts[7:]
+    if len(suffix) % 2:
+        raise _bad()
+    for operator, value_text in zip(suffix[::2], suffix[1::2], strict=True):
+        if operator not in {"ge", "le"} or not _UINT.fullmatch(value_text):
+            raise _bad()
+        value = int(value_text)
+        if operator == "ge":
+            if ge is not None:
+                raise _bad()
+            ge = value
+        else:
+            if le is not None:
+                raise _bad()
+            le = value
+    entry = PrefixEntry(int(sequence_text), action, prefix, ge, le)
+    if not _valid_prefix_range(entry, family):
+        raise _bad()
+    return family, name, int(sequence_text), action, prefix, ge, le
 
 
 def _consume_child(command: str, kind: str | None, current: dict[str, object]) -> None:
@@ -330,6 +363,8 @@ def render_frr_rip(config: FrrRipConfig) -> str:
             lines.append(
                 f"{command} prefix-list {item.name} seq {entry.sequence} "
                 f"{entry.action} {entry.prefix}"
+                f"{' ge ' + str(entry.ge) if entry.ge is not None else ''}"
+                f"{' le ' + str(entry.le) if entry.le is not None else ''}"
             )
     for protocol in config.protocols:
         lines.append(f"router {protocol.kind}")

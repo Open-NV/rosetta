@@ -58,6 +58,65 @@ def test_partner_filters_resolve_by_protocol_family_and_interface():
     assert [item.family for item in config.prefix_lists] == ["ipv4", "ipv4"]
 
 
+def test_prefix_length_ranges_parse_canonically_and_round_trip_for_both_families():
+    source = (
+        "ip prefix-list V4 seq 10 deny 0.0.0.0/0 le 32\n"
+        "ip prefix-list V4 seq 20 permit 192.0.2.0/24 le 28 ge 26\n"
+        "ipv6 prefix-list V6 seq 10 deny ::/0 le 128\n"
+        "ipv6 prefix-list V6 seq 20 permit 2001:db8::/32 ge 48 le 64\n"
+        "router rip\n version 2\n network Ethernet0\n"
+        " distribute-list prefix V4 in Ethernet0\n"
+        "!\nrouter ripng\n network Ethernet0\n"
+        " ipv6 distribute-list prefix V6 in Ethernet0\n"
+    )
+    config = parse_frr_rip(source)
+    assert config.prefix_lists[0].entries == (
+        PrefixEntry(10, "deny", "0.0.0.0/0", le=32),
+        PrefixEntry(20, "permit", "192.0.2.0/24", ge=26, le=28),
+    )
+    assert config.prefix_lists[1].entries[0] == PrefixEntry(10, "deny", "::/0", le=128)
+    rendered = render_frr_rip(config)
+    assert "permit 192.0.2.0/24 ge 26 le 28" in rendered
+    assert parse_frr_rip(rendered) == config
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "ip prefix-list P seq 10 permit 192.0.2.0/24 ge 23",
+        "ip prefix-list P seq 10 permit 192.0.2.0/24 le 33",
+        "ipv6 prefix-list P seq 10 permit 2001:db8::/32 ge 129",
+        "ip prefix-list P seq 10 permit 192.0.2.0/24 ge 28 le 27",
+        "ip prefix-list P seq 10 permit 192.0.2.0/24 ge 24 ge 25",
+        "ip prefix-list P seq 10 permit 192.0.2.0/24 le 28 blah 30",
+        "ip prefix-list P seq 10 permit 192.0.2.0/24 le -1",
+        "ip prefix-list P seq 10 permit 192.0.2.0/24 le 01",
+    ],
+)
+def test_malformed_or_out_of_bounds_prefix_length_ranges_fail(line):
+    with pytest.raises(ConfigError):
+        parse_frr_rip(line + "\nrouter rip\n version 2\n network Ethernet0\n")
+
+
+@pytest.mark.parametrize(
+    "entry,family",
+    [
+        (PrefixEntry(10, "permit", "192.0.2.0/24", ge=True), "ipv4"),
+        (PrefixEntry(10, "permit", "192.0.2.0/24", le=33), "ipv4"),
+        (PrefixEntry(10, "permit", "2001:db8::/32", ge=129), "ipv6"),
+        (PrefixEntry(10, "permit", "192.0.2.0/24", ge=28, le=27), "ipv4"),
+        (PrefixEntry(10, "permit", "192.0.2.0/24", ge=23), "ipv4"),
+    ],
+)
+def test_invalid_typed_prefix_length_ranges_fail(entry, family):
+    config = FrrRipConfig(
+        (PrefixList(family, "P", (entry,)),),
+        (RipProtocol("rip" if family == "ipv4" else "ripng", ("Ethernet0",), version=2 if family == "ipv4" else None),),
+    )
+    with pytest.raises(ConfigError):
+        validate_frr_rip(config)
+
+
 def test_passive_and_timers_are_context_scoped_and_normalized():
     config = parse_frr_rip(
         "router rip\n version 2\n network Ethernet0\n network Ethernet4\n"
