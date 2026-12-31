@@ -242,7 +242,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Control-plane policing | P | — | — | [Vector 1](../../fixtures/typed/iosxr.json#L3357) · [Strict 5](../../fixtures/research/iosxr.json#L1130) | Class maps, system policies, ACL match, exception rates and punt paths |
 | Firewall | ? | — | — | — | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |
 | Threat and content policy | - | — | — | — | IDS/IPS, URL filtering, app classification, update feeds and inspection |
-| MACsec policy | P | [caveat 1290](#source-1290) | [Path](../schema/search.md#match-iosxr-macsec-policy) | [Vector 14](../../fixtures/typed/iosxr.json#L397) · [Candidate 3](../../fixtures/research/iosxr.json#L101) | MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay |
+| MACsec policy | P | [caveat 1290](#source-1290) · [documented 1540](#source-1540) | [Path](../schema/search.md#match-iosxr-macsec-policy) | [Vector 14](../../fixtures/typed/iosxr.json#L397) · [Candidate 3](../../fixtures/research/iosxr.json#L101) | MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay |
 | MACsec forwarding | H | [caveat 1290](#source-1290) | — | [Plan 2](../../fixtures/hardware/iosxr.json#L57) | Endpoint key rollover, peer fallback, encrypted packet counters, replay drops, line rate and separate tagged frame transit |
 | IPsec and IKE | P | [documented 886](#source-886) | [Path](../schema/search.md#match-iosxr-ipsec-and-ike) | [Vector 2](../../fixtures/typed/iosxr.json#L3375) · [Strict 1](../../fixtures/research/iosxr.json#L3034) · [Inspect 1](../../fixtures/research/iosxr.json#L1137) | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD, rekey and OSPFv3 transport protection where applicable |
 | Remote access | ? | [caveat 700](#source-700) | — | — | IKEv2, TLS VPNs, user pools, split routing, accounting and policy |
@@ -599,3 +599,9 @@ Ethernet MTU on a main port includes a 14-byte header. Verify tag handling and A
 **documented** · [Cisco 8000 IOS XR 7.0.x static routes in a VRF](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/70x/b-routing-cg-cisco8000-70x.pdf#page=169)
 
 Use router static then the VRF and unicast address family. Rosetta keeps the global address families separate. Check route resolution on the target before use.
+
+### Source 1540
+
+**documented** · [Cisco 8000 IOS XR MACsec command reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/security/b-system-security-cr-cisco8000/macsec-encryption-commands.html)
+
+Explicit byte offsets, VLAN tag visibility and LACP, LLDP and PAUSE exceptions. Check release and hardware support for each option and combination.

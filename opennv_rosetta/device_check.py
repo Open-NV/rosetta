@@ -892,6 +892,13 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
             for row in device["sonic-fg-ecmp"].get("group", [])
         ):
             issues.add("sonic-fg-ecmp-pinned-yang-max-next-hops-required")
+    if profile in {"iosxr", "nxos", "iosxe"}:
+        from .macsec import exposure_reviews, transport_reviews
+
+        for policy in device.get("macsec", {}).get("policy", []):
+            issues.update(exposure_reviews(policy["config"]))
+        for cfg in port_configs:
+            issues.update(transport_reviews(cfg.get("macsec-transport")))
     if profile == "eos":
         if any("macsec" in cfg and "." in cfg["name"] for cfg in port_configs):
             issues.add("eos-tagged-macsec-ceos-4-35-8m-rejection-review-required")

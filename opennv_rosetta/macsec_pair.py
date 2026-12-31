@@ -5,7 +5,13 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from .macsec import MANAGED_PORT, XE_NETWORK_PORT
+from .macsec import (
+    MANAGED_PORT,
+    XE_NETWORK_PORT,
+    XR_CLEAR_PROTOCOLS,
+    exposure_reviews,
+    transport_reviews,
+)
 from .model import ROOT, ConfigError
 from .parsers import parse
 from .render import translate
@@ -61,9 +67,13 @@ def _endpoint(profile: str, text: str) -> _Endpoint:
         )
     key = "managed-macsec" if profile == "iosxe_sdwan" else "macsec"
     bindings = tuple(
-        {"interface": row["name"], "config": row["config"], "macsec": row["config"][key]}
+        {
+            "interface": row["name"],
+            "config": row["config"],
+            "macsec": {**row["config"].get(key, {}), **row["config"].get("macsec-transport", {})},
+        }
         for row in device.get("interfaces", {}).get("interface", [])
-        if key in row["config"]
+        if key in row["config"] or row["config"].get("macsec-transport", {}).get("wan-enabled")
     )
     if profile == "eos":
         ports = {r["name"]: r["config"] for r in device.get("interfaces", {}).get("interface", [])}
@@ -176,8 +186,10 @@ def check_macsec_pair(
         if binding["config"].get("enabled") is False:
             issues.add(f"{side}-attachment-shutdown")
             continue
+        transport = binding["config"].get("macsec-transport", {})
+        reviews.update(f"{side}-{code}" for code in transport_reviews(transport))
         if profile == "iosxe":
-            if binding["macsec"].get("network-link") is not True:
+            if not (binding["macsec"].get("network-link") or transport.get("wan-enabled")):
                 issues.add(f"{side}-network-link-not-explicit")
             if not binding["macsec"].get("key-chain"):
                 issues.add(f"{side}-psk-chain-not-explicit")
@@ -219,6 +231,7 @@ def check_macsec_pair(
         if policy is None:
             issues.add(f"{side}-local-policy-reference-unresolved")
             continue
+        reviews.update(f"{side}-{code}" for code in exposure_reviews(policy))
         if binding["macsec"].get("key-chain"):
             reviews.add(f"{side}-key-chain-material-not-modeled")
         elif profile == "sonic":
@@ -312,8 +325,32 @@ def check_macsec_pair(
             reviews.add("eapol-ethertype-not-explicit-on-both")
         else:
             issues.add("eapol-ethertype-mismatch")
-    if left[2]["macsec"].get("dot1q-in-clear") != right[2]["macsec"].get("dot1q-in-clear"):
+    destinations = [item[2]["macsec"].get("eapol-destination") for item in endpoints]
+    if destinations[0] != destinations[1]:
+        # Each destination describes the local transmitter. A different peer
+        # address may be intentional, especially with unicast or a carrier.
+        if None in destinations:
+            reviews.add("eapol-destination-not-explicit-on-both")
+        else:
+            reviews.add("eapol-destination-differs-by-direction")
+    visible_tags = [
+        binding["macsec"].get("dot1q-in-clear", policy.get("xr-vlan-tags-in-clear"))
+        for _, _, binding, policy in endpoints
+    ]
+    if visible_tags[0] != visible_tags[1]:
         issues.add("macsec-clear-tag-policy-mismatch")
+    offsets = [item[3].get("confidentiality-offset-bytes") for item in endpoints]
+    if offsets[0] != offsets[1]:
+        if None in offsets:
+            reviews.add("macsec-offset-bytes-not-explicit-on-both")
+        else:
+            issues.add("macsec-offset-bytes-mismatch")
+    # A local clear-control exception is directional. Do not infer a matching
+    # requirement on another device or assume authorization from a cipher match.
+    for protocol in XR_CLEAR_PROTOCOLS:
+        field = f"xr-allow-{protocol}-in-clear"
+        if left[3].get(field) != right[3].get(field):
+            reviews.add(f"macsec-{protocol}-clear-exception-asymmetric")
     if any(item[2]["macsec"].get("network-link") for item in endpoints):
         reviews.add("link-role-semantics-review-required")
 
@@ -323,6 +360,7 @@ def check_macsec_pair(
     blocking_reviews = {
         "cipher-suite-not-explicit",
         "key-server-priority-not-explicit-on-both",
+        "macsec-offset-bytes-not-explicit-on-both",
     }
     passed = not issues and not blocking_reviews.intersection(reviews)
     return MacsecPairResult(passed, tuple(sorted(issues)), tuple(sorted(reviews)))

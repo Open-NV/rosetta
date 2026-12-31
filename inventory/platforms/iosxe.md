@@ -242,7 +242,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Control-plane policing | P | — | [Path](../schema/search.md#match-iosxe-control-plane-policing) | [Strict 1](../../fixtures/research/iosxe.json#L612) | Class maps, system policies, ACL match, exception rates and punt paths |
 | Firewall | V | [local-rejection 1384](#source-1384) | [Path](../schema/search.md#match-iosxe-firewall) | [Strict 14](../../fixtures/research/iosxe.json#L423) · [Inspect 1](../../fixtures/research/iosxe.json#L430) | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |
 | Threat and content policy | P | [local-rejection 1457](#source-1457) | — | [Vector 8](../../fixtures/typed/iosxe.json#L4809) · [Strict 1](../../fixtures/research/iosxe.json#L1270) | IDS/IPS, URL filtering, app classification, update feeds and inspection |
-| MACsec policy | P | — | [Path](../schema/search.md#match-iosxe-macsec-policy) | [Vector 11](../../fixtures/typed/iosxe.json#L397) · [Strict 2](../../fixtures/research/iosxe.json#L199) · [Inspect 1](../../fixtures/research/iosxe.json#L66) | MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay |
+| MACsec policy | P | [documented 1538](#source-1538) | [Path](../schema/search.md#match-iosxe-macsec-policy) | [Vector 11](../../fixtures/typed/iosxe.json#L397) · [Strict 2](../../fixtures/research/iosxe.json#L199) · [Inspect 1](../../fixtures/research/iosxe.json#L66) | MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay |
 | MACsec forwarding | H | — | — | [Plan 4](../../fixtures/hardware/iosxe.json#L57) | Endpoint key rollover, peer fallback, encrypted packet counters, replay drops, line rate and separate tagged frame transit |
 | IPsec and IKE | V | [local-rejection 638](#source-638) · [local-rejection 1385](#source-1385) | [Path](../schema/search.md#match-iosxe-ipsec-and-ike) | [Strict 10](../../fixtures/research/iosxe.json#L437) | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD, rekey and OSPFv3 transport protection where applicable |
 | Remote access | P | [local-rejection 883](#source-883) | — | [Vector 4](../../fixtures/typed/iosxe.json#L5075) · [Strict 1](../../fixtures/research/iosxe.json#L1396) · [Inspect 1](../../fixtures/research/iosxe.json#L1599) | IKEv2, TLS VPNs, user pools, split routing, accounting and policy |
@@ -1793,3 +1793,9 @@ Seven of fourteen interface selections missed expected lines. Neither selection 
 **local-control-plane** · [Catalyst 8000V 17.18.05 IPv4 address roles](../../fixtures/captures/iosxe/c8000v-secondary/observations.txt)
 
 Two connected route queries agreed at all seven steps, including withdrawal of one secondary per port, primary replacement, restoration and clearing. No traffic or restart check.
+
+### Source 1538
+
+**documented** · [Autonomous IOS XE 17.x WAN MACsec](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_wan_macsec_MKA_support_enhancements.html)
+
+Physical Ethernet EAPoL mappings, parent tag visibility and subinterface key-chain references. Verify the provider handoff, available ports and inherited settings on the specific router.

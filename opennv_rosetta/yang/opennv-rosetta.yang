@@ -18,7 +18,9 @@ module opennv-rosetta {
        Preserve SONiC L3 and L3V6 VLAN and ICMP code ACL qualifiers.
        Retain the SONiC routing file mode and FRR management flag.
        Model DHCP smart relay defaults and interface address selection.
-       Add classic IOS IR800 guest controls and Ethernet IPv6 autoconfiguration.";
+       Add classic IOS IR800 guest controls and Ethernet IPv6 autoconfiguration.
+       Preserve MACsec confidentiality offsets in bytes, IOS XR exceptions
+       and explicit IOS XE and NX-OS Ethernet transport settings.";
   }
   revision 2026-12-30 {
     description
@@ -7050,7 +7052,20 @@ module opennv-rosetta {
           leaf include-sci { type boolean; }
           leaf sak-rekey-interval { type uint16 { range "30..65535"; } }
           leaf delay-protection { type boolean; }
-          leaf confidentiality-offset { type boolean; }
+          leaf confidentiality-offset {
+            type boolean;
+            description "Managed XE flag. Its presence does not specify a byte count.";
+          }
+          leaf confidentiality-offset-bytes {
+            type uint8 { range "0 | 30 | 50"; }
+            units "bytes";
+            must "not(../confidentiality-offset)";
+            description "Explicit IOS XR or NX-OS offset, including zero.";
+          }
+          leaf xr-vlan-tags-in-clear { type uint8 { range "1..2"; } }
+          leaf xr-allow-lacp-in-clear { type boolean; must ". = 'true'"; }
+          leaf xr-allow-lldp-in-clear { type boolean; must ". = 'true'"; }
+          leaf xr-allow-pause-frames-in-clear { type boolean; must ". = 'true'"; }
           leaf include-icv-indicator { type boolean; }
           leaf use-updated-eth-header { type boolean; }
         }
@@ -8938,9 +8953,25 @@ module opennv-rosetta {
             leaf access-control { type enumeration { enum must-secure; enum should-secure; } }
             leaf replay-window { type uint32; }
           }
+          container macsec-transport {
+            presence "Explicit autonomous WAN or Nexus port settings, independent of local key material.";
+            must "not(../managed-macsec) and not(../linksec-policy)";
+            must "wan-enabled or dot1q-in-clear or eapol-destination or eapol-ethertype";
+            leaf profile { type enumeration { enum iosxe; enum nxos; } mandatory true; }
+            leaf wan-enabled { type boolean; must ". = 'true' and ../profile = 'iosxe'"; }
+            leaf dot1q-in-clear { type uint8 { range "1"; } must "../profile = 'iosxe'"; }
+            leaf eapol-ethertype { type uint16 { range "1536..65535"; } }
+            leaf eapol-destination {
+              type union {
+                type enumeration { enum bridge-group-address; enum broadcast-address; enum lldp-multicast-address; }
+                type string { pattern '[0-9a-f]{4}\.[0-9a-f]{4}\.[0-9a-f]{4}'; }
+              }
+            }
+          }
           container macsec {
-            presence "Reference to a separately provisioned MACsec policy.";
-            leaf policy { type identifier; mandatory true; }
+            presence "Explicit reference to separately provisioned MACsec objects.";
+            must "policy or (key-chain and ../macsec-transport/wan-enabled)";
+            leaf policy { type identifier; }
             leaf key-chain { type identifier; }
             leaf fallback-key-chain {
               type identifier;

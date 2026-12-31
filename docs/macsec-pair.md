@@ -30,6 +30,9 @@ The result contains `passed_pair_checks`, issue codes and review codes. It omits
 | Key server | Require different explicit priorities for this test. A missing priority blocks a pass. Verify the actual elected server. |
 | Failure policy | Conflicting explicit settings fail. Missing settings need review. Confirm fail-closed behavior under the intended policy on both devices. |
 | Replay and fallback | Review missing or different receive windows, asymmetric fallback references and applicable link roles. |
+| Confidentiality offset | Different explicit byte counts fail. An offset on only one end blocks a pass, even when the value is zero. |
+| Visible tags and control frames | Differences in the number of exposed tags, including a missing setting on one end, fail. Review one-sided XR exceptions for LACP, LLDP or pause frames. |
+| EAPoL | Different explicit EtherTypes fail. Review a missing EtherType on one end. Review one-sided or different destinations. Each address describes the local transmitter’s intended destination. |
 | Key chains | A name is local to its device. Provision both endpoints outside the repository. The checker has no access to key material. |
 
 For EOS, the selected profile exposes the cipher, key-server priority, receive window and MKA session rekey period when present. Key source and platform-specific behavior remain open. The cross-vendor regression pairs `eos-macsec-endpoint-a` with a Nexus policy allowing XPN ciphers. The original non-XPN Nexus case fails the cipher comparison. Verifying an explicit common option still leaves actual negotiation and traffic protection open.
@@ -62,6 +65,27 @@ The pair passes the configuration checks. **Our [cEOS 4.35.8M trial](../lab/eos/
 
 Each receiver has its own replay window. Rosetta distinguishes an omitted window, zero and explicit disablement. A disabled check gets a separate warning. Different windows and different rekey periods need review. For fallback key references use the [offline placeholder templates](eos-macsec-templates.md). A hardware test must still confirm the intended VLAN is protected while other VLANs keep their original behavior.
 
+## Compare a WAN link
+
+Run this from the repository root. The Nexus policy sets an offset of zero. The IOS XE policy leaves the offset unspecified. The result asks for review before the pair can pass.
+
+```python
+import json
+from pathlib import Path
+from opennv_rosetta.macsec_pair import check_macsec_pair
+
+cases = json.loads(Path("fixtures/macsec-variants/variants.json").read_text())
+configs = {case["id"]: case["native"] for case in cases}
+result = check_macsec_pair(
+    "nxos", configs["macsec-nxos-eapol-ethernet"],
+    "iosxe", configs["macsec-iosxe-wan-eapol-enable"],
+)
+assert not result.passed_pair_checks
+assert "macsec-offset-bytes-not-explicit-on-both" in result.reviews
+```
+
+The standalone XE comparison requires a physical port, a named local policy, a primary key-chain reference and either `macsec network-link` or explicit WAN `macsec` activation. Check EAP-only fragments and tagged XE subinterfaces individually. Verify [which frames remain visible](macsec.md#what-stays-visible-on-a-wan-link) on the actual equipment.
+
 ## Replaying all selected endpoint combinations
 
 The [comparison table](../inventory/macsec-pairs.csv) pairs each of 18 fixed inputs with every other input. It includes ordinary and fallback autonomous XE links, managed XE, NX-OS, XR and EOS [hardware examples](../fixtures/hardware), [SONiC and VyOS examples](../fixtures/devices/macsec) and two classic IOS LinkSec controls. Every row identifies both files, case IDs, UTF-8 SHA-256 digests, and the exact issue and review codes. The report omits native text. Use the case ID to locate the input inside a hardware JSON file.
@@ -79,7 +103,7 @@ python -m tools.macsec_matrix --check
 python -m pytest -q tests/opennv/test_macsec_matrix.py tests/opennv/test_xe_macsec_fallback.py
 ```
 
-After a reviewed fixture change, regenerate with `python -m tools.macsec_matrix` and inspect the CSV diff. The autonomous XE pair comparison covers the PSK network-link case. It requires both `macsec network-link` and a primary chain reference. EAP-only fragments can still be analyzed as individual configurations.
+After a reviewed fixture change, regenerate with `python -m tools.macsec_matrix` and inspect the CSV diff.
 
 ## Managed IOS XE
 

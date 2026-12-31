@@ -103,6 +103,7 @@ from .macsec import (
     check_binding_interface,
     check_xe_fallback,
     parse_binding,
+    parse_transport,
     policy_header,
     policy_setting,
 )
@@ -1265,6 +1266,11 @@ class Projection:
                 )
             ):
                 assign(cfg, "linksec-policy", m[1])
+            elif transport := parse_transport(os, line):
+                target = cfg.setdefault("macsec-transport", {"profile": os})
+                if transport.keys() & target.keys():
+                    raise ConfigError("Repeated MACsec transport declaration")
+                target.update(transport)
             elif binding := parse_binding(os, line):
                 check_binding_interface(os, interface_name)
                 if os == "iosxe":

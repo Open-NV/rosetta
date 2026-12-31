@@ -107,7 +107,7 @@ from .bgp import (
     session_lines,
 )
 from .instances import instances, render_vrf_routes, xr_static_routes
-from .macsec import check_binding_interface, check_xe_fallback, policy_lines
+from .macsec import check_binding_interface, check_xe_fallback, policy_lines, transport_lines
 from .macsec import lines as macsec_lines
 from .model import KEYS, PLATFORMS, ROOT, ConfigError, ordered_lists, validate
 from .parsers import parse
@@ -345,6 +345,8 @@ def _cli(
             if os != "ios":
                 raise ConfigError("No matching classic IOS LinkSec policy")
             lines.append(" authentication linksec policy " + cfg["linksec-policy"])
+        if "macsec-transport" in cfg:
+            lines.extend(transport_lines(os, cfg["macsec-transport"]))
         if "managed-macsec" in cfg:
             if os != "iosxe_sdwan":
                 raise ConfigError("Controller-owned MACsec reference requires managed XE")
@@ -356,6 +358,8 @@ def _cli(
             if os == "iosxe":
                 check_xe_fallback(row["name"], cfg["macsec"])
             lines.extend(macsec_lines(os, cfg["macsec"]))
+        if cfg.get("macsec-transport", {}).get("wan-enabled"):
+            lines.append(" macsec")
         if "routed" in cfg:
             lines.append(" no switchport" if cfg["routed"] else " switchport")
         lines.extend(nxos_fabric.interface_lines(os, cfg))

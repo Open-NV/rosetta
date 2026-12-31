@@ -136,5 +136,103 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/macsec.html",
     "scope": "VyOS rolling; 128-bit MKA authentication-only mode with a nonzero replay reordering window. Encryption remains disabled by default.",
     "native": "set interfaces macsec macsec5 source-interface eth5\nset interfaces macsec macsec5 security cipher gcm-aes-128\nset interfaces macsec macsec5 security mka cak ${LAB_CAK_128_HEX}\nset interfaces macsec macsec5 security mka ckn ${LAB_CKN_64_HEX}\nset interfaces macsec macsec5 security mka priority 255\nset interfaces macsec macsec5 security replay-window 256\n"
+  },
+  {
+    "id": "macsec-nxos-conf-offset-0-wan-policy",
+    "profile": "nxos",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-macsec.html",
+    "scope": "Synthetic offline Nexus 9000 NX-OS 10.7 policy example with explicit zero confidentiality offset and a physical keychain reference only. Hardware, line-card, and exact release support vary. not a deployment recommendation.",
+    "native": "feature macsec\nmacsec policy P\n cipher-suite GCM-AES-128\n conf-offset CONF-OFFSET-0\n security-policy should-secure\n!\ninterface Ethernet1/10\n macsec keychain LAB-KEYS policy P\n"
+  },
+  {
+    "id": "macsec-nxos-conf-offset-30-wan-policy",
+    "profile": "nxos",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-macsec.html",
+    "scope": "Synthetic offline Nexus 9000 NX-OS 10.7 policy example. CONF-OFFSET-30 and keychain name are configuration markers. validate platform and interface capability against the target release.",
+    "native": "feature macsec\nmacsec policy P\n cipher-suite GCM-AES-256\n conf-offset CONF-OFFSET-30\n security-policy must-secure\n!\ninterface Ethernet1/11\n macsec keychain LAB-KEYS policy P\n"
+  },
+  {
+    "id": "macsec-nxos-conf-offset-50-wan-policy",
+    "profile": "nxos",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-macsec.html",
+    "scope": "Synthetic offline Nexus 9000 NX-OS 10.7 policy example. CONF-OFFSET-50 may be platform and release constrained. physical keychain reference only, with no key material.",
+    "native": "feature macsec\nmacsec policy P\n cipher-suite GCM-AES-XPN-128\n conf-offset CONF-OFFSET-50\n security-policy should-secure\n!\ninterface Ethernet1/12\n macsec keychain LAB-KEYS policy P\n"
+  },
+  {
+    "id": "macsec-iosxr-conf-offset-0-policy",
+    "profile": "iosxr",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/security/b-system-security-cr-cisco8000/macsec-encryption-commands.html",
+    "scope": "Synthetic offline Cisco 8000 IOS XR policy with explicit zero offset. LAB-KEYS is a physical keychain reference only. Feature availability depends on platform and IOS XR release.",
+    "native": "macsec-policy P\n cipher-suite GCM-AES-128\n conf-offset CONF-OFFSET-0\n security-policy should-secure\n!\ninterface HundredGigE0/0/0/10\n macsec psk-keychain LAB-KEYS policy P\n"
+  },
+  {
+    "id": "macsec-iosxr-conf-offset-30-policy",
+    "profile": "iosxr",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/security/b-system-security-cr-cisco8000/macsec-encryption-commands.html",
+    "scope": "Synthetic offline Cisco 8000 IOS XR policy with CONF-OFFSET-30. Keychain name only. Check platform/interface support and software release before use.",
+    "native": "macsec-policy P\n cipher-suite GCM-AES-XPN-128\n conf-offset CONF-OFFSET-30\n security-policy must-secure\n!\ninterface HundredGigE0/0/0/11\n macsec psk-keychain LAB-KEYS policy P\n"
+  },
+  {
+    "id": "macsec-iosxr-conf-offset-50-vlan-tags-1-allow-lacp",
+    "profile": "iosxr",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/security/b-system-security-cr-cisco8000/macsec-encryption-commands.html",
+    "scope": "Synthetic offline Cisco 8000 IOS XR policy combines CONF-OFFSET-50, one clear VLAN tag, and LACP exception to exercise independent policy fields. VLAN and exception support can vary by platform/release. Keychain contents are omitted.",
+    "native": "macsec-policy P\n cipher-suite GCM-AES-256\n conf-offset CONF-OFFSET-50\n vlan-tags-in-clear 1\n allow lacp-in-clear\n security-policy should-secure\n!\ninterface HundredGigE0/0/0/12\n macsec psk-keychain LAB-KEYS policy P\n"
+  },
+  {
+    "id": "macsec-iosxr-vlan-tags-2-allow-lldp-pause",
+    "profile": "iosxr",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/security/b-system-security-cr-cisco8000/macsec-encryption-commands.html",
+    "scope": "Synthetic offline Cisco 8000 IOS XR policy exercises two clear VLAN tags and LLDP/PAUSE exceptions. Cisco command reference lists allow lldp-in-clear and allow pause-frames-in-clear. availability may be release/platform dependent. No key material is included.",
+    "native": "macsec-policy P\n cipher-suite GCM-AES-XPN-256\n conf-offset CONF-OFFSET-0\n vlan-tags-in-clear 2\n allow lldp-in-clear\n allow pause-frames-in-clear\n security-policy should-secure\n!\ninterface HundredGigE0/0/0/13\n macsec psk-keychain LAB-KEYS policy P\n"
+  },
+  {
+    "id": "macsec-iosxe-wan-eapol-custom-peer",
+    "profile": "iosxe",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_wan_macsec_MKA_support_enhancements.html",
+    "scope": "Synthetic standalone IOS XE 17.x WAN MACsec example on a physical GigabitEthernet port. 0xB860 and peer address are offline markers. interface, transport transparency, feature support, and release prerequisites must be verified. Keychain reference only.",
+    "native": "mka policy P\n macsec-cipher-suite gcm-aes-128\n key-server priority 32\n!\ninterface GigabitEthernet0/0/0\n mka policy P\n mka pre-shared-key key-chain LAB-KEYS\n macsec dot1q-in-clear 1\n eapol eth-type 0xB860\n eapol destination-address 02aa.bbcc.ddee\n"
+  },
+  {
+    "id": "macsec-iosxe-wan-eapol-lldp-multicast",
+    "profile": "iosxe",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_wan_macsec_MKA_support_enhancements.html",
+    "scope": "Synthetic standalone IOS XE 17.x WAN MACsec example with EAPoL destination set to lldp-multicast-address. Use only as an offline parser fixture. validate image, hardware, carrier EAPoL transparency, and release support. No key material.",
+    "native": "mka policy P\n macsec-cipher-suite gcm-aes-256\n key-server priority 96\n!\ninterface GigabitEthernet0/0/1\n mka policy P\n mka pre-shared-key key-chain LAB-KEYS\n macsec dot1q-in-clear 1\n eapol eth-type 0xB860\n eapol destination-address lldp-multicast-address\n"
+  },
+  {
+    "id": "macsec-iosxe-wan-eapol-custom-peer-xpn",
+    "profile": "iosxe",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_wan_macsec_MKA_support_enhancements.html",
+    "scope": "Synthetic standalone IOS XE 17.x WAN MACsec fixture using XPN policy and a dotted synthetic EAPoL peer address. WAN settings are separate from network-link settings. Verify exact platform and release support before real use.",
+    "native": "mka policy P\n macsec-cipher-suite gcm-aes-xpn-128\n key-server priority 128\n!\ninterface GigabitEthernet0/0/2\n mka policy P\n mka pre-shared-key key-chain LAB-KEYS\n macsec dot1q-in-clear 1\n eapol eth-type 0xB860\n eapol destination-address 02ff.eedd.ccbb\n"
+  },
+  {
+    "id": "macsec-nxos-eapol-ethernet",
+    "profile": "nxos",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-macsec.html",
+    "scope": "Nexus 9000 NX-OS 10.7(x) alternate EAPoL destination and EtherType. Review egress scope and ASIC restrictions on the target.",
+    "native": "feature macsec\nmacsec policy WAN\n cipher-suite GCM-AES-256\n conf-offset CONF-OFFSET-0\n key-server-priority 32\n security-policy must-secure\n window-size 64\n!\ninterface Ethernet1/11\n eapol mac-address 0180.c200.0004 ethertype 0x888f\n macsec keychain LOCAL-NX policy WAN\n no shutdown\n!\n"
+  },
+  {
+    "id": "macsec-nxos-eapol-broadcast",
+    "profile": "nxos",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-macsec.html",
+    "scope": "Nexus 9000 NX-OS 10.7(x) alternate broadcast address. EtherType is omitted. Check line-card support and other ports sharing egress settings.",
+    "native": "feature macsec\ninterface Ethernet1/12\n eapol mac-address broadcast-address\n!\n"
+  },
+  {
+    "id": "macsec-iosxe-wan-eapol-enable",
+    "profile": "iosxe",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_wan_macsec_MKA_support_enhancements.html",
+    "scope": "Autonomous IOS XE 17.x Ethernet WAN mapping, explicit MACsec enable and separate key reference. Confirm the mapping and key provisioning on both physical peers.",
+    "native": "mka policy ACCESS\n macsec-cipher-suite gcm-aes-256\n key-server priority 96\n!\ninterface GigabitEthernet0/0/3\n eapol eth-type 0x888F\n eapol destination-address 0180.c200.0004\n mka policy ACCESS\n mka pre-shared-key key-chain LOCAL-XE\n macsec access-control must-secure\n macsec replay-protection window-size 64\n macsec\n no shutdown\n!\n"
+  },
+  {
+    "id": "macsec-iosxe-wan-two-tags",
+    "profile": "iosxe",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_wan_macsec_MKA_support_enhancements.html",
+    "scope": "Autonomous IOS XE 17.x point-to-point examples on two single-tag subinterfaces. Explicit parent tag visibility and destination override on one child. Check release and service-provider handoff.",
+    "native": "interface GigabitEthernet0/0/4\n macsec dot1q-in-clear 1\n eapol destination-address bridge-group-address\n!\ninterface GigabitEthernet0/0/4.17\n encapsulation dot1q 410\n mka pre-shared-key key-chain WEST\n macsec\n!\ninterface GigabitEthernet0/0/4.18\n encapsulation dot1q 411\n eapol destination-address 0200.0000.00aa\n mka pre-shared-key key-chain EAST\n macsec\n!\n"
   }
 ]

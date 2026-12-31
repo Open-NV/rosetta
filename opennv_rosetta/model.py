@@ -572,9 +572,19 @@ def validate(candidate):
             if member["interface"] in untagged:
                 raise ConfigError("Multiple untagged VLANs on one interface")
             untagged.add(member["interface"])
-    for row in device.get("interfaces", {}).get("interface", []):
+    from .macsec import check_transport
+
+    ports = device.get("interfaces", {}).get("interface", [])
+    clear_tag_parents = {
+        row["name"].casefold()
+        for row in ports
+        if "dot1q-in-clear" in row["config"].get("macsec-transport", {})
+    }
+    for row in ports:
         cfg = row["config"]
         validate_tags(cfg)
+        if clear_tag_parents or "macsec-transport" in cfg:
+            check_transport(cfg, clear_tag_parents)
         validate_tunnel(row["name"], cfg)
         irb.validate(row["name"], cfg)
         urpf.validate(row["name"], cfg)
@@ -1324,6 +1334,7 @@ def merge(candidate, running):
                 "ethernet",
                 "urpf",
                 "storm-control",
+                "macsec-transport",
                 "pbr-attachment",
                 "port-security",
                 "xr-efp",

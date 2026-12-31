@@ -1615,7 +1615,7 @@ def check_references(
             )
         if "policy" in config.get("managed-macsec", {}):
             ref("managed-macsec-policy", index, config["managed-macsec"]["policy"] in policies)
-        if "macsec" in config:
+        if "policy" in config.get("macsec", {}):
             ref("interface-macsec-policy", index, config["macsec"]["policy"] in policies)
         if "vyos-macsec" in config:
             ref(
