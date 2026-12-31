@@ -131,7 +131,7 @@ Example links open the first case in each group. Vector includes independent exp
 | IPv6 addressing | V | [local-readback 214](#source-214) · [local-readback 302](#source-302) · [local-readback 311](#source-311) · [local-readback 477](#source-477) · [local-readback 760](#source-760) · [local-readback 929](#source-929) | [Path](../schema/search.md#match-eos-ipv6-addressing) | [Vector 2](../../fixtures/typed/eos.json#L2343) | Link-local, global, /127, /128, EUI-64, SLAAC and DAD |
 | Neighbor discovery | V | [local-readback 922](#source-922) | — | [Strict 6](../../fixtures/research/eos.json#L822) | Static ARP/ND, proxy ARP, timeouts, RA intervals, solicited and unsolicited RA controls, flags and prefix lifetimes |
 | PREF64 router advertisements | V | [local-readback 1039](#source-1039) · [local-rejection 1040](#source-1040) · [local-mismatch 1048](#source-1048) | — | [Strict 7](../../fixtures/research/eos.json#L2733) | RFC 8781 lengths, lifetime, same-link replacement or coexistence and client reception |
-| VRF and route leaking | V | [local-readback 214](#source-214) · [local-readback 302](#source-302) · [local-readback 477](#source-477) · [local-readback 929](#source-929) · [local-readback 930](#source-930) · [local-readback 1442](#source-1442) · [local-incomplete 1443](#source-1443) · [local-incomplete 1444](#source-1444) · [local-mismatch 1448](#source-1448) · [local-mismatch 1449](#source-1449) · [local-mismatch 1450](#source-1450) | [Path](../schema/search.md#match-eos-vrf-and-route-leaking) | [Vector 2](../../fixtures/typed/eos.json#L2385) · [Strict 1](../../fixtures/research/eos.json#L73) | RD, import/export RTs, address families, shared services, default VRF |
+| VRF and route leaking | V | [local-readback 214](#source-214) · [local-readback 302](#source-302) · [local-readback 477](#source-477) · [local-readback 929](#source-929) · [local-readback 930](#source-930) · [local-readback 1442](#source-1442) · [local-incomplete 1443](#source-1443) · [local-incomplete 1444](#source-1444) · [local-mismatch 1448](#source-1448) · [local-mismatch 1449](#source-1449) · [local-mismatch 1450](#source-1450) · [local-mismatch 1519](#source-1519) · [local-mismatch 1522](#source-1522) | [Path](../schema/search.md#match-eos-vrf-and-route-leaking) | [Vector 2](../../fixtures/typed/eos.json#L2385) · [Strict 1](../../fixtures/research/eos.json#L73) | RD, import/export RTs, address families, shared services, default VRF |
 | DHCP server | P | [local-readback 573](#source-573) | — | [Vector 1](../../fixtures/typed/eos.json#L3690) · [Strict 6](../../fixtures/research/eos.json#L829) | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
 | DHCP relay | V | [local-readback 214](#source-214) · [local-readback 302](#source-302) · [local-incomplete 1508](#source-1508) · [local-incomplete 1509](#source-1509) · [local-readback 1510](#source-1510) · [local-software-forwarding 1511](#source-1511) | [Path](../schema/search.md#match-eos-dhcp-relay) | [Vector 1](../../fixtures/typed/eos.json#L3168) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
 | DHCPv6 | P | [local-readback 391](#source-391) · [local-mismatch 642](#source-642) · [local-readback 643](#source-643) | [Path](../schema/search.md#match-eos-dhcpv6) | [Strict 7](../../fixtures/research/eos.json#L836) | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
@@ -150,7 +150,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Static routes | V | [documented 64](#source-64) · [local-readback 88](#source-88) · [local-readback 1252](#source-1252) · [local-readback 1261](#source-1261) · [documented 1308](#source-1308) · [caveat 1309](#source-1309) · [local-incomplete 1310](#source-1310) · [local-mismatch 1312](#source-1312) · [local-syntax 1313](#source-1313) · [local-readback 1314](#source-1314) · [local-control-plane 1315](#source-1315) · [local-software-forwarding 1316](#source-1316) · [local-readback 1317](#source-1317) · [local-control-plane 1318](#source-1318) · [local-software-forwarding 1319](#source-1319) · [local-incomplete 1320](#source-1320) · [local-readback 1321](#source-1321) · [local-control-plane 1322](#source-1322) · [local-software-forwarding 1323](#source-1323) | [Path](../schema/search.md#match-eos-static-routes) | [Vector 6](../../fixtures/typed/eos.json#L2792) · [Strict 6](../../fixtures/research/eos.json#L108) | v4/v6, default, recursive, discard, distance, tag, name, numeric and BFD tracking, floating routes and VRF |
+| Static routes | V | [documented 64](#source-64) · [local-readback 88](#source-88) · [local-readback 1252](#source-1252) · [local-readback 1261](#source-1261) · [documented 1308](#source-1308) · [caveat 1309](#source-1309) · [local-incomplete 1310](#source-1310) · [local-mismatch 1312](#source-1312) · [local-syntax 1313](#source-1313) · [local-readback 1314](#source-1314) · [local-control-plane 1315](#source-1315) · [local-software-forwarding 1316](#source-1316) · [local-readback 1317](#source-1317) · [local-control-plane 1318](#source-1318) · [local-software-forwarding 1319](#source-1319) · [local-incomplete 1320](#source-1320) · [local-readback 1321](#source-1321) · [local-control-plane 1322](#source-1322) · [local-software-forwarding 1323](#source-1323) · [local-mismatch 1518](#source-1518) · [local-mismatch 1519](#source-1519) · [local-readback 1520](#source-1520) · [local-control-plane 1521](#source-1521) · [local-mismatch 1522](#source-1522) | [Path](../schema/search.md#match-eos-static-routes) | [Vector 6](../../fixtures/typed/eos.json#L2792) · [Strict 6](../../fixtures/research/eos.json#L108) | v4/v6, default, recursive, discard, distance, tag, name, numeric and BFD tracking, floating routes and VRF |
 | Policy-based routing | P | [local-mismatch 533](#source-533) · [local-mismatch 536](#source-536) · [local-mismatch 538](#source-538) · [local-readback 539](#source-539) · [local-readback 540](#source-540) | [Path](../schema/search.md#match-eos-policy-based-routing) | [Vector 6](../../fixtures/typed/eos.json#L3717) · [Strict 2](../../fixtures/research/eos.json#L857) | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | P | — | — | [Strict 2](../../fixtures/research/eos.json#L864) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
 | BFD | V | [local-readback 380](#source-380) · [local-readback 387](#source-387) · [caveat 1309](#source-1309) · [local-incomplete 1310](#source-1310) · [local-control-plane 1311](#source-1311) · [local-mismatch 1312](#source-1312) · [local-syntax 1313](#source-1313) · [local-readback 1314](#source-1314) · [local-control-plane 1315](#source-1315) · [local-software-forwarding 1316](#source-1316) · [local-readback 1317](#source-1317) · [local-control-plane 1318](#source-1318) · [local-software-forwarding 1319](#source-1319) · [local-incomplete 1320](#source-1320) · [local-readback 1321](#source-1321) · [local-control-plane 1322](#source-1322) · [local-software-forwarding 1323](#source-1323) | [Path](../schema/search.md#match-eos-bfd) | [Strict 14](../../fixtures/research/eos.json#L871) | Single/multihop, echo, timers, demand mode, bundle members, per-family destinations, profiles, protocol binding, tracked static route withdrawal and recovery |
@@ -2518,3 +2518,33 @@ The translated VyOS request produced no switchport and ip address dhcp on Ethern
 **local-control-plane** · [cEOSarm-lab 4.35.8M translated DHCP client](../../fixtures/captures/eos/client-lease/observations.json)
 
 Two complete DHCP exchanges assigned 192.0.2.10/24 then 192.0.2.20/24. The connected route appeared each time and disappeared after each local removal. No renewal, server release, packet forwarding or reboot measured.
+
+### Source 1518
+
+**local-mismatch** · [cEOSarm-lab 4.35.8M overlapping static prefixes trial 1](../../fixtures/captures/eos/static-paths/trial-1/observations.json)
+
+All six translated commands returned. Only the IPv4 next hop with a configured private peer appeared in the default table. Neither named VRF path appeared.
+
+### Source 1519
+
+**local-mismatch** · [cEOSarm-lab 4.35.8M overlapping static prefixes trial 2](../../fixtures/captures/eos/static-paths/trial-2/observations.json)
+
+With all six peer addresses present, the default table gained two IPv4 and two IPv6 paths. Both named VRF paths remained absent.
+
+### Source 1520
+
+**local-readback** · [cEOSarm-lab 4.35.8M overlapping static prefixes trial 3](../../fixtures/captures/eos/static-paths/trial-3/observations.json)
+
+Two running configuration checks agreed at every stage including removal of one path, full removal, restoration and independent clearing of the named VRF routes.
+
+### Source 1521
+
+**local-control-plane** · [cEOSarm-lab 4.35.8M overlapping static prefixes trial 3](../../fixtures/captures/eos/static-paths/trial-3/observations.json)
+
+Two reads of the default routing table agreed at seven stages for both families. The path counts followed 0, 2, 1, 0, 2, 2, 0. Traffic delivery remains untested.
+
+### Source 1522
+
+**local-mismatch** · [cEOSarm-lab 4.35.8M overlapping static prefixes trial 3](../../fixtures/captures/eos/static-paths/trial-3/membership.json)
+
+Ethernet3 was connected and configured in VrfRED. A separate sample showed no IPv4 or IPv6 member in that VRF. Neither named route appeared during the trial. The cause remains open.

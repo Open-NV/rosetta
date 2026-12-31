@@ -1,0 +1,34 @@
+{
+  "platform": "eos",
+  "version": "cEOSarm-lab 4.35.8M",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "docker_image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "container": {
+    "network": "none",
+    "cpu_limit": 1,
+    "memory_limit_bytes": 3221225472,
+    "mounts": 0
+  },
+  "started_utc": "2026-12-31T20:44:13Z",
+  "finished_utc": "2026-12-31T20:46:01Z",
+  "removed": true,
+  "runner_revision": "91bd71c4557b038f45a03b50b5fc09fe07226bbc",
+  "exit_status": 1,
+  "runner_sha256": {
+    "lab/eos/run.sh": "17ec2b22d380cd930b3f9015428d77d09792948e3350242d388985f363a2a482",
+    "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+    "lab/eos/campaign/run.py": "fadec5abbdaf642fbe7754071723a1426746d6fead3b90061bbe109b3d9d8429",
+    "lab/eos/static_paths/probe.py": "6450cc1e5f04591096e52f5449c14f33715c14191ab29e38fb57b8d8d1f8a798"
+  },
+  "example_sha256": {
+    "examples/sonic-static.json": "c1f80e43895983ee8bf18099995eab9dece948c5e235024556a76ad771d9dcd5",
+    "examples/eos-static.cfg": "34a38c79afac9b19fe15ec541fe73c339d61622063fb2230c96435bd1e39e110"
+  },
+  "artifact_sha256": {
+    "observations.json": "8ee8124a02fba956155dca869183f2501683a37077e864873f951d97f6e7749b",
+    "membership.json": "213797cc6bcafe4029753efea1207e18a1ab50dac5ce6fb2177edfb8f223beea"
+  },
+  "scope": "All seven stages ran. The default table followed additions and withdrawals. VrfRED lacked both static paths and connected networks. Echo results were inconclusive.",
+  "additional_sample": "One read-only sample during this guest run, separate from the runner. Selected lines from show running-config interfaces Ethernet3, link status from show interfaces Ethernet3 status and VRF state and IPv4 and IPv6 members from show vrf | json.",
+  "limits": "Route table observations only. No end-to-end forwarding, restart or physical device check."
+}

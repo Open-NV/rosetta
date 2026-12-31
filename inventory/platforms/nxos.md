@@ -133,7 +133,7 @@ Example links open the first case in each group. Vector includes independent exp
 | IPv6 addressing | V | — | — | [Vector 2](../../fixtures/typed/nxos.json#L1901) · [Strict 1](../../fixtures/research/nxos.json#L857) | Link-local, global, /127, /128, EUI-64, SLAAC and DAD |
 | Neighbor discovery | V | — | — | [Strict 4](../../fixtures/research/nxos.json#L1249) | Static ARP/ND, proxy ARP, timeouts, RA intervals, solicited and unsolicited RA controls, flags and prefix lifetimes |
 | PREF64 router advertisements | ? | — | — | — | RFC 8781 lengths, lifetime, same-link replacement or coexistence and client reception |
-| VRF and route leaking | V | — | [Path](../schema/search.md#match-nxos-vrf-and-route-leaking) | [Vector 5](../../fixtures/typed/nxos.json#L1943) · [Strict 1](../../fixtures/research/nxos.json#L199) | RD, import/export RTs, address families, shared services, default VRF |
+| VRF and route leaking | V | [documented 1516](#source-1516) | [Path](../schema/search.md#match-nxos-vrf-and-route-leaking) | [Vector 5](../../fixtures/typed/nxos.json#L1943) · [Strict 1](../../fixtures/research/nxos.json#L199) | RD, import/export RTs, address families, shared services, default VRF |
 | DHCP server | X | [excluded 15](#source-15) · [caveat 491](#source-491) · [caveat 636](#source-636) · [caveat 843](#source-843) | — | — | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
 | DHCP relay | V | — | — | [Vector 1](../../fixtures/typed/nxos.json#L2942) · [Strict 5](../../fixtures/research/nxos.json#L80) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
 | DHCPv6 | P | — | — | [Strict 8](../../fixtures/research/nxos.json#L1557) · [Inspect 2](../../fixtures/research/nxos.json#L864) | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
@@ -152,7 +152,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Static routes | V | — | [Path](../schema/search.md#match-nxos-static-routes) | [Vector 6](../../fixtures/typed/nxos.json#L2621) · [Strict 3](../../fixtures/research/nxos.json#L850) | v4/v6, default, recursive, discard, distance, tag, name, numeric and BFD tracking, floating routes and VRF |
+| Static routes | V | [documented 1516](#source-1516) | [Path](../schema/search.md#match-nxos-static-routes) | [Vector 6](../../fixtures/typed/nxos.json#L2621) · [Strict 3](../../fixtures/research/nxos.json#L850) | v4/v6, default, recursive, discard, distance, tag, name, numeric and BFD tracking, floating routes and VRF |
 | Policy-based routing | P | — | [Path](../schema/search.md#match-nxos-policy-based-routing) | [Vector 4](../../fixtures/typed/nxos.json#L3578) · [Strict 2](../../fixtures/research/nxos.json#L885) | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | P | [documented 17](#source-17) | [Path](../schema/search.md#match-nxos-ecmp-and-hashing) | [Strict 2](../../fixtures/research/nxos.json#L899) · [Inspect 2](../../fixtures/research/nxos.json#L983) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
 | BFD | P | — | [Path](../schema/search.md#match-nxos-bfd) | [Strict 2](../../fixtures/research/nxos.json#L906) | Single/multihop, echo, timers, demand mode, bundle members, per-family destinations, profiles, protocol binding, tracked static route withdrawal and recovery |
@@ -558,3 +558,9 @@ Cisco documents OSPFv3 transport protection with feature ospfv3 and feature imp.
 **documented** · [Nexus 9000 NX-OS 10.6(x) GENEVE hardware bit](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_g_cmds.html)
 
 Global and analytics enable or disable setting only. Check the ASIC on a physical switch. No GRETAP or tunnel endpoint claim.
+
+### Source 1516
+
+**documented** · [Nexus 9000 NX-OS 10.7(x) named VRF static routes](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_static_routing.pdf#page=7)
+
+IPv4 and IPv6 routes are children of vrf context. Examples cover address next hops within the same VRF. Validate resolution and table membership on the target release.

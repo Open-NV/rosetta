@@ -1072,6 +1072,12 @@ class Projection:
                     route["track"] = number(m[7])
                 self.routes.append(route)
             elif os == "eos" and (
+                m := re.fullmatch(r"(ip|ipv6) route vrf (\S+) (\S+/\d+) (\S+)", line)
+            ):
+                self.vrf_route(m[2], m[3], ip(m[4]), 4 if m[1] == "ip" else 6)
+            elif os == "eos" and re.match(r"(?:ip|ipv6) route vrf ", line):
+                raise ConfigError("Unsupported EOS named VRF static route syntax")
+            elif os == "eos" and (
                 m := re.fullmatch(
                     r"ip route ([0-9.]+/[0-9]+) ([0-9.]+) "
                     r"(?:([0-9]+)( track bfd)?|track bfd(?: ([0-9]+))?)",
@@ -1114,6 +1120,16 @@ class Projection:
             ):
                 self.vrf_route(name, m[1], m[2], 4, profile="nxos")
                 return True
+            if (
+                os == "nxos"
+                and name != "management"
+                and (m := re.fullmatch(r"(ip|ipv6) route (\S+/\d+) (\S+)", line))
+            ):
+                family = 4 if m[1] == "ip" else 6
+                self.vrf_route(name, m[2], ip(m[3]), family)
+                return True
+            if os == "nxos" and name != "management" and re.match(r"(?:ip|ipv6) route ", line):
+                raise ConfigError("Unsupported NX-OS named VRF static route syntax")
             if os in {"ios", "iosxe", "iosxe_sdwan", "nxos"} and (
                 m := re.fullmatch(r"rd (\S+)", line)
             ):
@@ -1425,17 +1441,28 @@ class Projection:
         if xr and s.parents == ("ntp",):
             return self.ntp_cli(line)
         if xr and parent == "router static":
-            if len(s.parents) == 1 and line in {
-                "address-family ipv4 unicast",
-                "address-family ipv6 unicast",
-            }:
+            path = s.parents[1:]
+            if not path and re.fullmatch(r"vrf \S+", line):
                 return True
-            if len(s.parents) == 2 and (m := re.fullmatch(r"([a-fA-F0-9:.]+/\d+) (\S+)", line)):
-                af = s.parents[1]
-                if af not in {"address-family ipv4 unicast", "address-family ipv6 unicast"}:
-                    return False
-                self.route(ip(m[1], "network", 4 if "ipv4" in af else 6), m[2])
+            scope = None
+            if path and (vrf := re.fullmatch(r"vrf (\S+)", path[0])):
+                scope = vrf[1]
+                path = path[1:]
+            families = {"address-family ipv4 unicast": 4, "address-family ipv6 unicast": 6}
+            if not path:
+                return line in families
+            if (
+                len(path) == 1
+                and path[0] in families
+                and (m := re.fullmatch(r"([a-fA-F0-9:.]+/\d+) (\S+)", line))
+            ):
+                family = families[path[0]]
+                if scope is None:
+                    self.route(ip(m[1], "network", family), m[2])
+                else:
+                    self.vrf_route(scope, m[1], ip(m[2]), family)
                 return True
+            return False
         if re.fullmatch(r"router bgp \d+", parent):
             if os == "eos" and eos_carrier.consume_bgp(self.eos_vpls, s.parents, line):
                 return True

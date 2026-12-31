@@ -1,0 +1,76 @@
+# Move static routes without mixing routing tables
+
+Two companies can use the same address space. The [SONiC example](../examples/sonic-static.json) sends traffic for `203.0.113.0/24` and `2001:db8:99::/64` through two gateways each in the default table. Each destination has a different gateway in `VrfRED`. A lookup by prefix alone would combine the two companies’ routes.
+
+## Try the conversion offline
+
+Run from the repository root after [installing Rosetta](../README.md#try-it-with-python-311-or-newer).
+
+```sh
+.venv/bin/rosetta parse sonic examples/sonic-static.json --openconfig > routes.json
+.venv/bin/rosetta translate eos routes.json --openconfig > routes.cfg
+diff -u examples/eos-static.cfg routes.cfg
+```
+
+The [expected output](../examples/eos-static.cfg) includes three commands for the same IPv4 prefix. The first one belongs to the named table.
+
+```text
+ip route vrf VrfRED 203.0.113.0/24 198.51.100.10
+ip route 203.0.113.0/24 192.0.2.102
+ip route 203.0.113.0/24 198.51.100.2
+```
+
+The example covers routes and the VRF declaration. Check that the destination supports the address families, routing is enabled, each port belongs to the correct table and every gateway is reachable. **The virtual EOS switch saved all six commands, but both routes in VrfRED were missing from its routing table.** See the [lab results](#what-the-switch-installed).
+
+## How Rosetta keeps the paths separate
+
+Rosetta groups routes by network instance, prefix and next hop. Each table has a single protocol named `STATIC` with identifier `openconfig-policy-types:STATIC`. Each prefix has one or more paths. The next-hop address doubles as the exported index. When importing another index, Rosetta checks it against its configuration and uses the address to identify the path. List order and arbitrary index labels may change. A duplicate gateway within one prefix and table is rejected.
+
+The [bundled local routing model](../ntc_rosetta/yang/openconfig/release/models/local-routing/openconfig-local-routing.yang) defaults `recurse` to false. Rosetta represents a plain gateway address without a fixed exit port as `recurse: true`. This assumes the device may look up the next hop in the same table. Verify indirect next-hop resolution on the specific release. The lab used directly connected gateways. A missing or false value could require a directly connected path, so the importer stops. The [network instance model](../ntc_rosetta/yang/openconfig/release/models/network-instance/openconfig-network-instance.yang) now checks the qualified static protocol identity during validation.
+
+| OS | Named routes and limits |
+|---|---|
+| Cisco IOS and standalone IOS XE | Declare the VRF. IPv4 routes use a dotted mask and IPv6 routes use prefix length. Check the address families enabled on the target. |
+| Managed IOS XE | Use an existing numeric service VPN ID. Check the resulting CLI in Manager before deployment. |
+| [NX-OS](nxos-vrf-routes.md) | Named routes appear under the matching `vrf context`. The built-in management context has separate native rules. |
+| [IOS XR](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/configuration-guide/routing-config-cisco8000/implementing-static-routes-wrapper/configuration_examples.html) | The global families and each named VRF stay in separate sections of `router static`. |
+| [EOS](https://www.arista.com/en/um-eos/eos-static-inter-vrf-route) | The VRF after `route` selects the destination table. These examples keep the gateway lookup in that same table. |
+| SONiC | The default table uses a bare prefix key. A named key includes the VRF name before the prefix. Multiple gateways share one `nexthop` field. |
+| [VyOS](https://docs.vyos.io/en/rolling/configuration/vrf/) | Supply the local table number for each VRF. Check the table assignment on the target first. |
+
+Use Rosetta’s native model to keep attributes outside this conversion. These include administrative distance, tags, explicit exit ports, tracking and BFD, discard and reject actions, and next hops resolved in another VRF. The conversion also stops at extra VRF attributes such as route distinguishers and route targets. A metric in the bundled model cannot safely stand in for all vendor-specific preferences.
+
+### VyOS table numbers
+
+VyOS needs a local number for each named table. The OpenConfig document carries the VRF name. Keep the name-to-number mapping with your deployment inputs. This example uses table 101 for `VrfRED`.
+
+```sh
+.venv/bin/rosetta translate vyos routes.json --openconfig --vrf-table VrfRED=101 > routes.set
+.venv/bin/rosetta parse vyos routes.set --openconfig --vrf-table VrfRED=101 > checked.json
+```
+
+Repeat `--vrf-table NAME=ID` for each VRF. Python callers can pass `vrf_tables={"VrfRED": 101}` to both conversion functions with `platform="vyos"`. Rosetta checks the supplied table against the source file on export and rejects missing, extra, repeated or inconsistent assignments.
+
+## What the switch installed
+
+Three isolated cEOSarm-lab 4.35.8M runs tested the [translated commands](../examples/eos-static.cfg). The switch ran alone with no external network. Each trial used a fresh guest.
+
+1. In the [first trial](../fixtures/captures/eos/static-paths/trial-1/observations.json) only one peer had a configured address. Only that IPv4 path appeared.
+2. In the [second trial](../fixtures/captures/eos/static-paths/trial-2/observations.json) all six next-hop addresses were configured. Both default paths appeared for each family. Neither named path appeared.
+3. The [third trial](../fixtures/captures/eos/static-paths/trial-3/observations.json) continued through seven states. The two configuration reads and two route reads at each step agreed. Both families showed the same path counts.
+
+| Change | Default paths installed per family | VrfRED paths configured per family | VrfRED paths installed per family |
+|---|---:|---:|---:|
+| Empty tables | 0 | 0 | 0 |
+| Add all six paths | 2 | 1 | 0 |
+| Remove one default path per family | 1 | 1 | 0 |
+| Leave only the named routes | 0 | 1 | 0 |
+| Restore the default paths | 2 | 1 | 0 |
+| Remove the named routes | 2 | 0 | 0 |
+| Remove the remaining paths | 0 | 0 | 0 |
+
+The [separate port check](../fixtures/captures/eos/static-paths/trial-3/membership.json) found Ethernet3 connected, routed and configured in `VrfRED`. The VRF was up and listed no members for either address family. Its connected networks were also absent. The cause remains open. The echo probes were inconclusive. The test did not measure end-to-end traffic or restarts.
+
+To repeat on an isolated guest, follow the [cEOS setup](../lab/eos/README.md), stop other guests and run `bash lab/eos/run.sh static-paths`. The runner exits unsuccessfully if any path disagrees. A passing [offline replay](../tests/opennv/test_eos_static_paths.py) confirms that Rosetta detects the recorded failure. The [translation tests](../tests/opennv/test_openconfig_static_matrix.py) check the expected commands across the eight profiles. [Additional tests](../tests/opennv/test_openconfig_static.py) replay selected VyOS and EOS readbacks and check that unsupported settings stop conversion.
+
+If you can test this on an Arista switch, compare the configured port, `show vrf`, and each address family’s routing table from the same point in time. Include the release and model when you [share a sanitized result](../CONTRIBUTING.md#share-a-production-example).

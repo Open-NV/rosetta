@@ -106,7 +106,7 @@ from .bgp import (
     render_vrf_families,
     session_lines,
 )
-from .instances import instances, render_vrf_routes
+from .instances import instances, render_vrf_routes, xr_static_routes
 from .macsec import check_binding_interface, check_xe_fallback, policy_lines
 from .macsec import lines as macsec_lines
 from .model import KEYS, PLATFORMS, ROOT, ConfigError, ordered_lists, validate
@@ -252,7 +252,7 @@ def _cli(
     lines.extend(policy_lines(os, policies))
     lines.extend(policy.render(os, rules))
     lines.extend(route_map.render(os, rules))
-    lines.extend(instances(os, vrfs))
+    lines.extend(instances(os, vrfs, routing.get("vrf-static-route", [])))
     if servers := system.get("ntp-server"):
         if xr:
             lines.append("ntp")
@@ -513,19 +513,18 @@ def _cli(
         raise ConfigError("BFD requires a matching interface or routing process")
     lines.extend(ospfv3.settings(os, routing.get("ospfv3-process", [])))
     lines.extend(static_neighbors)
-    lines.extend(render_vrf_routes(os, routing.get("vrf-static-route", [])))
+    scoped_routes = routing.get("vrf-static-route", [])
     routes = routing.get("static-route", [])
-    if xr and routes:
-        lines.append("router static")
+    if xr:
+        lines.extend(xr_static_routes(routes, scoped_routes))
+        routes = []
+    else:
+        lines.extend(render_vrf_routes(os, scoped_routes))
     for version in (4, 6):
         subset = [r for r in routes if ip_network(r["prefix"]).version == version]
-        if xr and subset:
-            lines.append(f" address-family ipv{version} unicast")
         for route in subset:
             prefix, hop = route["prefix"], route["next-hop"]
-            if xr:
-                lines.append(f"  {prefix} {hop}")
-            elif version == 6:
+            if version == 6:
                 lines.append(f"ipv6 route {prefix} {hop}")
             elif legacy:
                 net = ip_network(prefix)
@@ -540,8 +539,6 @@ def _cli(
                 distance = f" {route['distance']}" if "distance" in route else ""
                 tracking = " track bfd" if route.get("track-bfd") else ""
                 lines.append(f"ip route {prefix} {hop}{tracking}{distance}")
-    if xr and routes:
-        lines.append("!")
     monitoring = routing.get("bmp")
     if monitoring and xr:
         lines.extend(bmp.render(monitoring))

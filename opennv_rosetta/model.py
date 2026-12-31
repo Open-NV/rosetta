@@ -789,7 +789,9 @@ def validate(candidate):
         if row.get("profile") == "nxos" and (
             row["vrf"] != "management" or ip_network(prefix).version != 4 or hop == "Null0"
         ):
-            raise ConfigError("NX-OS scoped routes are limited to IPv4 management VRF")
+            raise ConfigError(
+                "The NX-OS management route profile requires an IPv4 gateway in the management VRF"
+            )
     if routing.get("vyos-interface-route") or any(
         r["next-hop"] in vyos_static.DISCARD
         for kind in ("static-route", "vrf-static-route")

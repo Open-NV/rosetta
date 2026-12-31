@@ -1,0 +1,536 @@
+{
+  "started": "2026-12-31T20:45:02.840142+00:00",
+  "stages": [
+    {
+      "stage": "empty",
+      "accepted": [
+        "vrf instance VrfRED",
+        "exit",
+        "ip routing",
+        "ipv6 unicast-routing",
+        "ip routing vrf VrfRED",
+        "ipv6 unicast-routing vrf VrfRED",
+        "interface Ethernet1",
+        "no switchport",
+        "ip address 192.0.2.101/30",
+        "ipv6 address 2001:db8:1::1/64",
+        "no shutdown",
+        "exit",
+        "interface Ethernet2",
+        "no switchport",
+        "ip address 198.51.100.1/29",
+        "ipv6 address 2001:db8:2::1/64",
+        "no shutdown",
+        "exit",
+        "interface Ethernet3",
+        "no switchport",
+        "vrf VrfRED",
+        "ip address 198.51.100.9/29",
+        "ipv6 address 2001:db8:3::1/64",
+        "no shutdown",
+        "exit"
+      ],
+      "readback": {
+        "config": [],
+        "tables": {
+          "203.0.113.0/24": {
+            "default": [],
+            "VrfRED": []
+          },
+          "2001:db8:99::/64": {
+            "default": [],
+            "VrfRED": []
+          }
+        }
+      },
+      "repeat": {
+        "config": [],
+        "tables": {
+          "203.0.113.0/24": {
+            "default": [],
+            "VrfRED": []
+          },
+          "2001:db8:99::/64": {
+            "default": [],
+            "VrfRED": []
+          }
+        }
+      },
+      "matched": true
+    },
+    {
+      "stage": "both",
+      "accepted": [
+        "ip route vrf VrfRED 203.0.113.0/24 198.51.100.10",
+        "ipv6 route vrf VrfRED 2001:db8:99::/64 2001:db8:3::2",
+        "ip route 203.0.113.0/24 192.0.2.102",
+        "ip route 203.0.113.0/24 198.51.100.2",
+        "ipv6 route 2001:db8:99::/64 2001:db8:1::2",
+        "ipv6 route 2001:db8:99::/64 2001:db8:2::2"
+      ],
+      "readback": {
+        "config": [
+          "ip route 203.0.113.0/24 192.0.2.102",
+          "ip route 203.0.113.0/24 198.51.100.2",
+          "ip route vrf VrfRED 203.0.113.0/24 198.51.100.10",
+          "ipv6 route 2001:db8:99::/64 2001:db8:1::2",
+          "ipv6 route 2001:db8:99::/64 2001:db8:2::2",
+          "ipv6 route vrf VrfRED 2001:db8:99::/64 2001:db8:3::2"
+        ],
+        "tables": {
+          "203.0.113.0/24": {
+            "default": [
+              {
+                "interface": "Ethernet1",
+                "address": "192.0.2.102"
+              },
+              {
+                "interface": "Ethernet2",
+                "address": "198.51.100.2"
+              }
+            ],
+            "VrfRED": []
+          },
+          "2001:db8:99::/64": {
+            "default": [
+              {
+                "interface": "Ethernet1",
+                "address": "2001:db8:1::2"
+              },
+              {
+                "interface": "Ethernet2",
+                "address": "2001:db8:2::2"
+              }
+            ],
+            "VrfRED": []
+          }
+        }
+      },
+      "repeat": {
+        "config": [
+          "ip route 203.0.113.0/24 192.0.2.102",
+          "ip route 203.0.113.0/24 198.51.100.2",
+          "ip route vrf VrfRED 203.0.113.0/24 198.51.100.10",
+          "ipv6 route 2001:db8:99::/64 2001:db8:1::2",
+          "ipv6 route 2001:db8:99::/64 2001:db8:2::2",
+          "ipv6 route vrf VrfRED 2001:db8:99::/64 2001:db8:3::2"
+        ],
+        "tables": {
+          "203.0.113.0/24": {
+            "default": [
+              {
+                "interface": "Ethernet1",
+                "address": "192.0.2.102"
+              },
+              {
+                "interface": "Ethernet2",
+                "address": "198.51.100.2"
+              }
+            ],
+            "VrfRED": []
+          },
+          "2001:db8:99::/64": {
+            "default": [
+              {
+                "interface": "Ethernet1",
+                "address": "2001:db8:1::2"
+              },
+              {
+                "interface": "Ethernet2",
+                "address": "2001:db8:2::2"
+              }
+            ],
+            "VrfRED": []
+          }
+        }
+      },
+      "red_status": {
+        "ip": {
+          "connected": false,
+          "destination": false,
+          "neighbor": false
+        },
+        "ipv6": {
+          "connected": false,
+          "destination": false,
+          "neighbor": false
+        }
+      },
+      "matched": false
+    },
+    {
+      "stage": "one-default",
+      "accepted": [
+        "no ip route 203.0.113.0/24 192.0.2.102",
+        "no ipv6 route 2001:db8:99::/64 2001:db8:1::2"
+      ],
+      "readback": {
+        "config": [
+          "ip route 203.0.113.0/24 198.51.100.2",
+          "ip route vrf VrfRED 203.0.113.0/24 198.51.100.10",
+          "ipv6 route 2001:db8:99::/64 2001:db8:2::2",
+          "ipv6 route vrf VrfRED 2001:db8:99::/64 2001:db8:3::2"
+        ],
+        "tables": {
+          "203.0.113.0/24": {
+            "default": [
+              {
+                "interface": "Ethernet2",
+                "address": "198.51.100.2"
+              }
+            ],
+            "VrfRED": []
+          },
+          "2001:db8:99::/64": {
+            "default": [
+              {
+                "interface": "Ethernet2",
+                "address": "2001:db8:2::2"
+              }
+            ],
+            "VrfRED": []
+          }
+        }
+      },
+      "repeat": {
+        "config": [
+          "ip route 203.0.113.0/24 198.51.100.2",
+          "ip route vrf VrfRED 203.0.113.0/24 198.51.100.10",
+          "ipv6 route 2001:db8:99::/64 2001:db8:2::2",
+          "ipv6 route vrf VrfRED 2001:db8:99::/64 2001:db8:3::2"
+        ],
+        "tables": {
+          "203.0.113.0/24": {
+            "default": [
+              {
+                "interface": "Ethernet2",
+                "address": "198.51.100.2"
+              }
+            ],
+            "VrfRED": []
+          },
+          "2001:db8:99::/64": {
+            "default": [
+              {
+                "interface": "Ethernet2",
+                "address": "2001:db8:2::2"
+              }
+            ],
+            "VrfRED": []
+          }
+        }
+      },
+      "matched": false
+    },
+    {
+      "stage": "red-only",
+      "accepted": [
+        "no ip route 203.0.113.0/24 198.51.100.2",
+        "no ipv6 route 2001:db8:99::/64 2001:db8:2::2"
+      ],
+      "readback": {
+        "config": [
+          "ip route vrf VrfRED 203.0.113.0/24 198.51.100.10",
+          "ipv6 route vrf VrfRED 2001:db8:99::/64 2001:db8:3::2"
+        ],
+        "tables": {
+          "203.0.113.0/24": {
+            "default": [],
+            "VrfRED": []
+          },
+          "2001:db8:99::/64": {
+            "default": [],
+            "VrfRED": []
+          }
+        }
+      },
+      "repeat": {
+        "config": [
+          "ip route vrf VrfRED 203.0.113.0/24 198.51.100.10",
+          "ipv6 route vrf VrfRED 2001:db8:99::/64 2001:db8:3::2"
+        ],
+        "tables": {
+          "203.0.113.0/24": {
+            "default": [],
+            "VrfRED": []
+          },
+          "2001:db8:99::/64": {
+            "default": [],
+            "VrfRED": []
+          }
+        }
+      },
+      "red_status": {
+        "ip": {
+          "connected": false,
+          "destination": false,
+          "neighbor": false
+        },
+        "ipv6": {
+          "connected": false,
+          "destination": false,
+          "neighbor": false
+        }
+      },
+      "matched": false
+    },
+    {
+      "stage": "restored",
+      "accepted": [
+        "ip route 203.0.113.0/24 192.0.2.102",
+        "ip route 203.0.113.0/24 198.51.100.2",
+        "ipv6 route 2001:db8:99::/64 2001:db8:1::2",
+        "ipv6 route 2001:db8:99::/64 2001:db8:2::2"
+      ],
+      "readback": {
+        "config": [
+          "ip route 203.0.113.0/24 192.0.2.102",
+          "ip route 203.0.113.0/24 198.51.100.2",
+          "ip route vrf VrfRED 203.0.113.0/24 198.51.100.10",
+          "ipv6 route 2001:db8:99::/64 2001:db8:1::2",
+          "ipv6 route 2001:db8:99::/64 2001:db8:2::2",
+          "ipv6 route vrf VrfRED 2001:db8:99::/64 2001:db8:3::2"
+        ],
+        "tables": {
+          "203.0.113.0/24": {
+            "default": [
+              {
+                "interface": "Ethernet1",
+                "address": "192.0.2.102"
+              },
+              {
+                "interface": "Ethernet2",
+                "address": "198.51.100.2"
+              }
+            ],
+            "VrfRED": []
+          },
+          "2001:db8:99::/64": {
+            "default": [
+              {
+                "interface": "Ethernet1",
+                "address": "2001:db8:1::2"
+              },
+              {
+                "interface": "Ethernet2",
+                "address": "2001:db8:2::2"
+              }
+            ],
+            "VrfRED": []
+          }
+        }
+      },
+      "repeat": {
+        "config": [
+          "ip route 203.0.113.0/24 192.0.2.102",
+          "ip route 203.0.113.0/24 198.51.100.2",
+          "ip route vrf VrfRED 203.0.113.0/24 198.51.100.10",
+          "ipv6 route 2001:db8:99::/64 2001:db8:1::2",
+          "ipv6 route 2001:db8:99::/64 2001:db8:2::2",
+          "ipv6 route vrf VrfRED 2001:db8:99::/64 2001:db8:3::2"
+        ],
+        "tables": {
+          "203.0.113.0/24": {
+            "default": [
+              {
+                "interface": "Ethernet1",
+                "address": "192.0.2.102"
+              },
+              {
+                "interface": "Ethernet2",
+                "address": "198.51.100.2"
+              }
+            ],
+            "VrfRED": []
+          },
+          "2001:db8:99::/64": {
+            "default": [
+              {
+                "interface": "Ethernet1",
+                "address": "2001:db8:1::2"
+              },
+              {
+                "interface": "Ethernet2",
+                "address": "2001:db8:2::2"
+              }
+            ],
+            "VrfRED": []
+          }
+        }
+      },
+      "matched": false
+    },
+    {
+      "stage": "default-only",
+      "accepted": [
+        "no ip route vrf VrfRED 203.0.113.0/24 198.51.100.10",
+        "no ipv6 route vrf VrfRED 2001:db8:99::/64 2001:db8:3::2"
+      ],
+      "readback": {
+        "config": [
+          "ip route 203.0.113.0/24 192.0.2.102",
+          "ip route 203.0.113.0/24 198.51.100.2",
+          "ipv6 route 2001:db8:99::/64 2001:db8:1::2",
+          "ipv6 route 2001:db8:99::/64 2001:db8:2::2"
+        ],
+        "tables": {
+          "203.0.113.0/24": {
+            "default": [
+              {
+                "interface": "Ethernet1",
+                "address": "192.0.2.102"
+              },
+              {
+                "interface": "Ethernet2",
+                "address": "198.51.100.2"
+              }
+            ],
+            "VrfRED": []
+          },
+          "2001:db8:99::/64": {
+            "default": [
+              {
+                "interface": "Ethernet1",
+                "address": "2001:db8:1::2"
+              },
+              {
+                "interface": "Ethernet2",
+                "address": "2001:db8:2::2"
+              }
+            ],
+            "VrfRED": []
+          }
+        }
+      },
+      "repeat": {
+        "config": [
+          "ip route 203.0.113.0/24 192.0.2.102",
+          "ip route 203.0.113.0/24 198.51.100.2",
+          "ipv6 route 2001:db8:99::/64 2001:db8:1::2",
+          "ipv6 route 2001:db8:99::/64 2001:db8:2::2"
+        ],
+        "tables": {
+          "203.0.113.0/24": {
+            "default": [
+              {
+                "interface": "Ethernet1",
+                "address": "192.0.2.102"
+              },
+              {
+                "interface": "Ethernet2",
+                "address": "198.51.100.2"
+              }
+            ],
+            "VrfRED": []
+          },
+          "2001:db8:99::/64": {
+            "default": [
+              {
+                "interface": "Ethernet1",
+                "address": "2001:db8:1::2"
+              },
+              {
+                "interface": "Ethernet2",
+                "address": "2001:db8:2::2"
+              }
+            ],
+            "VrfRED": []
+          }
+        }
+      },
+      "red_status": {
+        "ip": {
+          "connected": false,
+          "destination": false,
+          "neighbor": false
+        },
+        "ipv6": {
+          "connected": false,
+          "destination": false,
+          "neighbor": false
+        }
+      },
+      "matched": true
+    },
+    {
+      "stage": "cleared",
+      "accepted": [
+        "no ip route 203.0.113.0/24 192.0.2.102",
+        "no ip route 203.0.113.0/24 198.51.100.2",
+        "no ipv6 route 2001:db8:99::/64 2001:db8:1::2",
+        "no ipv6 route 2001:db8:99::/64 2001:db8:2::2"
+      ],
+      "readback": {
+        "config": [],
+        "tables": {
+          "203.0.113.0/24": {
+            "default": [],
+            "VrfRED": []
+          },
+          "2001:db8:99::/64": {
+            "default": [],
+            "VrfRED": []
+          }
+        }
+      },
+      "repeat": {
+        "config": [],
+        "tables": {
+          "203.0.113.0/24": {
+            "default": [],
+            "VrfRED": []
+          },
+          "2001:db8:99::/64": {
+            "default": [],
+            "VrfRED": []
+          }
+        }
+      },
+      "matched": true
+    }
+  ],
+  "complete": false,
+  "peers": {
+    "labdata0": [
+      "192.0.2.102",
+      "2001:db8:1::2"
+    ],
+    "labaccess2": [
+      "198.51.100.2",
+      "2001:db8:2::2"
+    ],
+    "labaccess3": [
+      "198.51.100.10",
+      "2001:db8:3::2"
+    ]
+  },
+  "before_resolution": {
+    "ip": {
+      "connected": false,
+      "destination": false,
+      "neighbor": false
+    },
+    "ipv6": {
+      "connected": false,
+      "destination": false,
+      "neighbor": false
+    }
+  },
+  "echo_responses": {
+    "198.51.100.10": null,
+    "2001:db8:3::2": null
+  },
+  "after_resolution": {
+    "ip": {
+      "connected": false,
+      "destination": false,
+      "neighbor": false
+    },
+    "ipv6": {
+      "connected": false,
+      "destination": false,
+      "neighbor": false
+    }
+  },
+  "finished": "2026-12-31T20:45:59.963935+00:00"
+}

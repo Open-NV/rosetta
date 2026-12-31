@@ -12,7 +12,7 @@ module openconfig-network-instance {
   import ietf-yang-types { prefix "yang"; }
   import ietf-inet-types { prefix "inet"; }
   import openconfig-network-instance-types { prefix "oc-ni-types"; }
-  import openconfig-policy-types { prefix "oc-pol-types"; }
+  import openconfig-policy-types { prefix "openconfig-policy-types"; }
   import openconfig-routing-policy { prefix "oc-rpol"; }
   import openconfig-local-routing { prefix "oc-loc-rt"; }
   import openconfig-interfaces { prefix "oc-if"; }
@@ -683,7 +683,8 @@ module openconfig-network-instance {
             }
 
             uses oc-loc-rt:local-static-top {
-              when "config/identifier = 'STATIC'" {
+              // OpenNV compares the qualified identity in configuration-only JSON.
+              when "config/identifier = 'openconfig-policy-types:STATIC'" {
                 description
                   "Include static route parameters only when the
                   protocol is set to static";
@@ -1037,7 +1038,7 @@ module openconfig-network-instance {
 
     leaf identifier {
       type identityref {
-        base "oc-pol-types:INSTALL_PROTOCOL_TYPE";
+        base "openconfig-policy-types:INSTALL_PROTOCOL_TYPE";
       }
       description
         "The protocol identifier for the instance";

@@ -1,0 +1,32 @@
+{
+  "platform": "eos",
+  "version": "cEOSarm-lab 4.35.8M",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "docker_image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "container": {
+    "network": "none",
+    "cpu_limit": 1,
+    "memory_limit_bytes": 3221225472,
+    "mounts": 0
+  },
+  "started_utc": "2026-12-31T20:40:08Z",
+  "finished_utc": "2026-12-31T20:41:27Z",
+  "removed": true,
+  "runner_revision": "d34bddb269186346eb1cb5dd56b34eede65ae749",
+  "exit_status": 1,
+  "runner_sha256": {
+    "lab/eos/run.sh": "6e789e026b5d66362c69cceefd71d3c44d9e6cbf6e3f9b30cd971ecaef1788ae",
+    "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+    "lab/eos/campaign/run.py": "fadec5abbdaf642fbe7754071723a1426746d6fead3b90061bbe109b3d9d8429",
+    "lab/eos/static_paths/probe.py": "5182b10d7e1b49fadd1a21d8d5b6b4a8174338d19abeddc015747d4b48442bb6"
+  },
+  "example_sha256": {
+    "examples/sonic-static.json": "c1f80e43895983ee8bf18099995eab9dece948c5e235024556a76ad771d9dcd5",
+    "examples/eos-static.cfg": "34a38c79afac9b19fe15ec541fe73c339d61622063fb2230c96435bd1e39e110"
+  },
+  "artifact_sha256": {
+    "observations.json": "dc3612b867a8d05ccbe7cc03af75c8884f168f168ff9e27a7394503a9c79dc4e"
+  },
+  "scope": "Only the Ethernet1 IPv4 peer was numbered. Six saved routes and one installed path. Stopped at the first mismatch.",
+  "limits": "Route table observations only. No end-to-end forwarding, restart or physical device check."
+}

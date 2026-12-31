@@ -1,0 +1,28 @@
+{
+  "sampled": "2026-12-31T20:45:41.124419+00:00",
+  "settings": [
+    "interface Ethernet3",
+    "no switchport",
+    "vrf VrfRED",
+    "ip address 198.51.100.9/29",
+    "ipv6 address 2001:db8:3::1/64"
+  ],
+  "connected": true,
+  "default": {
+    "vrfState": "up",
+    "interfacesV4": [
+      "Ethernet1",
+      "Ethernet2"
+    ],
+    "interfacesV6": [
+      "Ethernet1",
+      "Ethernet2"
+    ]
+  },
+  "VrfRED": {
+    "vrfState": "up",
+    "interfacesV4": [],
+    "interfacesV6": []
+  },
+  "finished": "2026-12-31T20:45:41.521720+00:00"
+}

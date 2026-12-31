@@ -8,7 +8,7 @@ from ipaddress import ip_interface
 from yangson.enumerations import ContentType
 from yangson.exceptions import YangsonException
 
-from . import encapsulation, ethernet, sonic, xr_interfaces
+from . import encapsulation, ethernet, openconfig_static, sonic, xr_interfaces
 from . import openconfig_switching as switched
 from .model import PLATFORMS, ROOT, ConfigError, validate
 from .openconfig_system import expand_default_ports, export_system, import_system
@@ -217,7 +217,13 @@ def _export(candidate, platform=None, *, imported_clients=None):
                 if cfg.pop("routed", None) is not True:
                     raise ConfigError("Include no switchport for this DHCP client")
     switched.prepare_source(device, platform)
-    if not device or device.keys() - {"system", "interfaces", "network-instances", "vlans"}:
+    if not device or device.keys() - {
+        "system",
+        "interfaces",
+        "network-instances",
+        "vlans",
+        "routing",
+    }:
         raise ConfigError(_ERROR)
     result = {}
     if "system" in device:
@@ -225,11 +231,13 @@ def _export(candidate, platform=None, *, imported_clients=None):
     vrfs = {}
     if "network-instances" in device:
         vrfs = _export_vrfs(device["network-instances"])
-    instances = list(vrfs.values())
+    instances = dict(vrfs)
     if "vlans" in device:
-        instances.append(switched.export_vlans(device["vlans"]))
+        instances["default"] = switched.export_vlans(device["vlans"])
+    if "routing" in device:
+        openconfig_static.export_routes(device["routing"], instances)
     if instances:
-        result[INSTANCES] = {"network-instance": instances}
+        result[INSTANCES] = {"network-instance": list(instances.values())}
     if "interfaces" in device:
         result[INTERFACES] = {"interface": _export_ports(device["interfaces"], vrfs, platform)}
     return result
@@ -244,12 +252,42 @@ def _require_ipv4_roles(device, platform):
                 raise ConfigError("Multiple IPv4 addresses require a profile with explicit roles")
 
 
-def to_openconfig(candidate, *, platform=None, eos_switchports=None):
+def _vrf_settings(device, platform, tables, *, exporting):
+    """Bind local VyOS table numbers separately from the portable VRF name."""
+    if platform == "iosxe_sdwan":
+        from .sdwan import is_service_vpn
+
+        for route in device.get("routing", {}).get("vrf-static-route", []):
+            if not is_service_vpn(route["vrf"]):
+                raise ConfigError("Managed static routes require a service VPN ID")
+    if tables is None:
+        if platform == "vyos" and device.get("routing", {}).get("vrf-static-route"):
+            raise ConfigError("Specify --vrf-table NAME=ID for each named VyOS routing table")
+        return
+    if platform != "vyos" or not isinstance(tables, dict):
+        raise ConfigError("Routing table IDs require a VyOS profile")
+    rows = device.get("network-instances", {}).get("network-instance", [])
+    if not rows or tables.keys() != {row["name"] for row in rows}:
+        raise ConfigError("Specify exactly one routing table ID per declared VyOS VRF")
+    for row in rows:
+        cfg = row["config"]
+        table = tables[row["name"]]
+        if type(table) is not int or not 1 <= table <= 4294967295:
+            raise ConfigError("Expected a positive VyOS routing table ID")
+        if exporting:
+            if cfg.pop("table", None) != table:
+                raise ConfigError("Supplied table ID differs from the VyOS configuration")
+        else:
+            cfg["table"] = table
+
+
+def to_openconfig(candidate, *, platform=None, eos_switchports=None, vrf_tables=None):
     """Export a native candidate. Supply the source OS for implicit or OS-specific tags."""
     if platform is not None and platform not in PLATFORMS:
         raise ConfigError("Unknown platform")
     model = validate(candidate)
     _require_ipv4_roles(model[ROOT], platform)
+    _vrf_settings(model[ROOT], platform, vrf_tables, exporting=True)
     if eos_switchports is not None:
         if platform != "eos":
             raise ConfigError("Switchport observations require an EOS source")
@@ -283,8 +321,11 @@ def _import_tags(unit):
 def _import_vrfs(instances, bindings, device):
     rows = []
     for vrf in instances["network-instance"]:
+        if "protocols" in vrf:
+            openconfig_static.import_routes(vrf, device)
         if vrf["name"] == "default":
-            device["vlans"] = switched.import_vlans(vrf)
+            if "vlans" in vrf:
+                device["vlans"] = switched.import_vlans(vrf)
             continue
         name = vrf["name"]
         rows.append({"name": name, "config": {"name": name}})
@@ -387,6 +428,7 @@ def _ordered(data):
                 # The explicit primary and the schema default are equivalent.
                 group["address"][0]["config"].pop("type", None)
     for vrf in result.get(INSTANCES, {}).get("network-instance", []):
+        openconfig_static.normalize_paths(vrf)
         vrf.get("interfaces", {}).get("interface", []).sort(key=lambda row: row["id"])
     return result
 
@@ -460,7 +502,7 @@ def _target_ports(device, platform, interface_map, clients):
             raise ConfigError("Target does not support this double tag mapping")
 
 
-def from_openconfig(data, *, platform=None, interface_map=None):
+def from_openconfig(data, *, platform=None, interface_map=None, vrf_tables=None):
     """Check losslessness before adapting port names and tag syntax for a target."""
     if platform is not None and platform not in PLATFORMS:
         raise ConfigError("Unknown platform")
@@ -488,6 +530,7 @@ def from_openconfig(data, *, platform=None, interface_map=None):
             raise ConfigError(_ERROR)
     except (KeyError, IndexError, TypeError, AttributeError):
         raise ConfigError(_ERROR) from None
+    _vrf_settings(device, platform, vrf_tables, exporting=False)
     if interface_map is None and platform is None:
         return candidate
     if platform is not None:

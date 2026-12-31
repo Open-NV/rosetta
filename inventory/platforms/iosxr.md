@@ -132,7 +132,7 @@ Example links open the first case in each group. Vector includes independent exp
 | IPv6 addressing | V | — | [Path](../schema/search.md#match-iosxr-ipv6-addressing) | [Vector 2](../../fixtures/typed/iosxr.json#L1682) | Link-local, global, /127, /128, EUI-64, SLAAC and DAD |
 | Neighbor discovery | V | [documented 1402](#source-1402) | [Path](../schema/search.md#match-iosxr-neighbor-discovery) | [Strict 12](../../fixtures/research/iosxr.json#L962) | Static ARP/ND, proxy ARP, timeouts, RA intervals, solicited and unsolicited RA controls, flags and prefix lifetimes |
 | PREF64 router advertisements | ? | — | — | — | RFC 8781 lengths, lifetime, same-link replacement or coexistence and client reception |
-| VRF and route leaking | V | — | [Path](../schema/search.md#match-iosxr-vrf-and-route-leaking) | [Vector 2](../../fixtures/typed/iosxr.json#L1724) · [Candidate 2](../../fixtures/research/iosxr.json#L59) | RD, import/export RTs, address families, shared services, default VRF |
+| VRF and route leaking | V | [documented 1517](#source-1517) | [Path](../schema/search.md#match-iosxr-vrf-and-route-leaking) | [Vector 2](../../fixtures/typed/iosxr.json#L1724) · [Candidate 2](../../fixtures/research/iosxr.json#L59) | RD, import/export RTs, address families, shared services, default VRF |
 | DHCP server | P | — | — | [Vector 1](../../fixtures/typed/iosxr.json#L2338) · [Strict 5](../../fixtures/research/iosxr.json#L969) | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
 | DHCP relay | V | — | [Path](../schema/search.md#match-iosxr-dhcp-relay) | [Strict 5](../../fixtures/research/iosxr.json#L2285) · [Inspect 1](../../fixtures/research/iosxr.json#L976) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
 | DHCPv6 | P | — | [Path](../schema/search.md#match-iosxr-dhcpv6) | [Strict 5](../../fixtures/research/iosxr.json#L1382) · [Inspect 1](../../fixtures/research/iosxr.json#L983) | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
@@ -151,7 +151,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Static routes | V | — | [Path](../schema/search.md#match-iosxr-static-routes) | [Vector 6](../../fixtures/typed/iosxr.json#L1761) | v4/v6, default, recursive, discard, distance, tag, name, numeric and BFD tracking, floating routes and VRF |
+| Static routes | V | [documented 1517](#source-1517) | [Path](../schema/search.md#match-iosxr-static-routes) | [Vector 6](../../fixtures/typed/iosxr.json#L1761) | v4/v6, default, recursive, discard, distance, tag, name, numeric and BFD tracking, floating routes and VRF |
 | Policy-based routing | P | — | [Path](../schema/search.md#match-iosxr-policy-based-routing) | [Strict 1](../../fixtures/research/iosxr.json#L1011) | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | P | — | [Path](../schema/search.md#match-iosxr-ecmp-and-hashing) | [Strict 1](../../fixtures/research/iosxr.json#L1018) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
 | BFD | V | — | [Path](../schema/search.md#match-iosxr-bfd) | [Strict 4](../../fixtures/research/iosxr.json#L2397) · [Candidate 1](../../fixtures/research/iosxr.json#L143) | Single/multihop, echo, timers, demand mode, bundle members, per-family destinations, profiles, protocol binding, tracked static route withdrawal and recovery |
@@ -593,3 +593,9 @@ Permit statistics can require a restart and conflict with bridged IP filters. Ch
 **documented** · [Cisco 8000 IP MTU guide](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/interfaces-and-hardware-component/configuration-guide/interfaces-and-hardware-component-config-cisco8000/mtu-overview/ip-mtu.html)
 
 Ethernet MTU on a main port includes a 14-byte header. Verify tag handling and ASIC-specific enforcement. No router trial.
+
+### Source 1517
+
+**documented** · [Cisco 8000 IOS XR 7.0.x static routes in a VRF](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/70x/b-routing-cg-cisco8000-70x.pdf#page=169)
+
+Use router static then the VRF and unicast address family. Rosetta keeps the global address families separate. Check route resolution on the target before use.

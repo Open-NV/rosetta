@@ -123,11 +123,19 @@ def main():
                 type=Path,
                 help="Confirm omitted EOS switchport modes using selected status JSON with --openconfig",
             )
+        if name in {"parse", "translate"}:
+            cmd.add_argument(
+                "--vrf-table",
+                action="append",
+                default=[],
+                metavar="NAME=ID",
+                help="Supply a local VyOS table ID per VRF with --openconfig",
+            )
         if name in {"parse", "translate", "validate"}:
             cmd.add_argument(
                 "--openconfig",
                 action="store_true",
-                help="Use OpenConfig JSON for supported system, interface and VRF settings",
+                help="Use OpenConfig JSON for supported system, interface, VRF and static route settings",
             )
         if name == "translate":
             cmd.add_argument(
@@ -263,6 +271,21 @@ def main():
     )
     args = cli.parse_args()
     try:
+        tables = {}
+        for spec in getattr(args, "vrf_table", ()):
+            if not args.openconfig or args.platform != "vyos":
+                raise ConfigError("--vrf-table requires VyOS and --openconfig")
+            name, _, value = spec.partition("=")
+            if (
+                not name
+                or name in tables
+                or not value.isascii()
+                or not value.isdecimal()
+                or len(value) > 10
+                or value.startswith("0")
+            ):
+                raise ConfigError("Use one --vrf-table NAME=ID per VRF")
+            tables[name] = int(value)
         if args.action == "audit-stack-priority":
             from . import stack_audit
 
@@ -666,7 +689,7 @@ def main():
                     raise ConfigError("Expected EOS switchport observations")
                 result = to_openconfig(result, platform=args.platform, eos_switchports=observed)
             elif args.openconfig:
-                result = to_openconfig(result, platform=args.platform)
+                result = to_openconfig(result, platform=args.platform, vrf_tables=tables or None)
         elif args.action == "translate":
             data = decode_json(text)
             if args.rename_interface and not args.openconfig:
@@ -678,7 +701,12 @@ def main():
                     if not source or not target or "=" in target or source in ports:
                         raise ConfigError("Use one --rename-interface SOURCE=TARGET per port")
                     ports[source] = target
-                data = from_openconfig(data, platform=args.platform, interface_map=ports or None)
+                data = from_openconfig(
+                    data,
+                    platform=args.platform,
+                    interface_map=ports or None,
+                    vrf_tables=tables or None,
+                )
             if args.vyos_tree:
                 from . import vyos_tree
 

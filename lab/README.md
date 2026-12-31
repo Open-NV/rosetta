@@ -166,6 +166,8 @@ For MACsec record SKU, line card, port, license, peer, supported cipher, key-cha
 
 ## EOS switching and routing cases
 
+The [static route trial](../docs/static-routes.md#what-the-switch-installed) translated two overlapping SONiC prefixes into EOS. Seven steps checked route installation and withdrawal. The default paths tracked all changes. VrfRED had no active member or installed path during the selected checks.
+
 The [seven EOS campaigns](../fixtures/captures/eos/campaign/) compare VLAN and trunk configuration, dual-stack SVIs, routing policies, ACLs, VRFs, relay, passive OSPF and VRRP. The first expanded trial matched nine of 13 cases. Both SVI ACL bindings and the named standard community command were rejected. The AS-path rule did not match its expected line. Trial 6 matched 11 of 13 after changes to both BGP filters. Both SVI bindings still failed. Trial 7 matched 13 of 16. Both routed-port ACL bindings matched on Ethernet2, while the same requests on Vlan110 remained unavailable. The routed setup omitted an explicit `no shutdown` in the readback. CI checks each successful readback and preserves the specific misses, prompt mismatches, rejected commands and skipped steps.
 
 The [cEOS policy experiment](eos/policy/) adds an isolated eBGP peer and different IPv4 prefix filters for import and export. [Observed results](../fixtures/captures/eos/policy/readback.json) include the exact outbound prefix set and both local routes remaining selected after withdrawal. This is a control-plane test.

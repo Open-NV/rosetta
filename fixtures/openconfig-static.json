@@ -1,0 +1,41 @@
+[
+  {
+    "platform": "ios",
+    "native": "ip route 0.0.0.0 0.0.0.0 192.0.2.1\nip route 0.0.0.0 0.0.0.0 192.0.2.2\nip route 203.0.113.0 255.255.255.0 192.0.2.3\nipv6 route ::/0 2001:db8::1\nipv6 route ::/0 2001:db8::2\nipv6 route 2001:db8:1::/64 2001:db8::3\n",
+    "vrf_native": "ip vrf VrfRED\n!\nip route vrf VrfRED 203.0.113.0 255.255.255.0 198.51.100.10\nipv6 route vrf VrfRED 2001:db8:99::/64 2001:db8:3::2\nip route 203.0.113.0 255.255.255.0 192.0.2.102\nip route 203.0.113.0 255.255.255.0 198.51.100.2\nipv6 route 2001:db8:99::/64 2001:db8:1::2\nipv6 route 2001:db8:99::/64 2001:db8:2::2\n"
+  },
+  {
+    "platform": "iosxe",
+    "native": "ip route 0.0.0.0 0.0.0.0 192.0.2.1\nip route 0.0.0.0 0.0.0.0 192.0.2.2\nip route 203.0.113.0 255.255.255.0 192.0.2.3\nipv6 route ::/0 2001:db8::1\nipv6 route ::/0 2001:db8::2\nipv6 route 2001:db8:1::/64 2001:db8::3\n",
+    "vrf_native": "vrf definition VrfRED\n!\nip route vrf VrfRED 203.0.113.0 255.255.255.0 198.51.100.10\nipv6 route vrf VrfRED 2001:db8:99::/64 2001:db8:3::2\nip route 203.0.113.0 255.255.255.0 192.0.2.102\nip route 203.0.113.0 255.255.255.0 198.51.100.2\nipv6 route 2001:db8:99::/64 2001:db8:1::2\nipv6 route 2001:db8:99::/64 2001:db8:2::2\n"
+  },
+  {
+    "platform": "iosxe_sdwan",
+    "native": "ip route 0.0.0.0 0.0.0.0 192.0.2.1\nip route 0.0.0.0 0.0.0.0 192.0.2.2\nip route 203.0.113.0 255.255.255.0 192.0.2.3\nipv6 route ::/0 2001:db8::1\nipv6 route ::/0 2001:db8::2\nipv6 route 2001:db8:1::/64 2001:db8::3\n"
+  },
+  {
+    "platform": "nxos",
+    "native": "ip route 0.0.0.0/0 192.0.2.1\nip route 0.0.0.0/0 192.0.2.2\nip route 203.0.113.0/24 192.0.2.3\nipv6 route ::/0 2001:db8::1\nipv6 route ::/0 2001:db8::2\nipv6 route 2001:db8:1::/64 2001:db8::3\n",
+    "vrf_native": "vrf context VrfRED\n ip route 203.0.113.0/24 198.51.100.10\n ipv6 route 2001:db8:99::/64 2001:db8:3::2\n!\nip route 203.0.113.0/24 192.0.2.102\nip route 203.0.113.0/24 198.51.100.2\nipv6 route 2001:db8:99::/64 2001:db8:1::2\nipv6 route 2001:db8:99::/64 2001:db8:2::2\n"
+  },
+  {
+    "platform": "iosxr",
+    "native": "router static\n address-family ipv4 unicast\n  0.0.0.0/0 192.0.2.1\n  0.0.0.0/0 192.0.2.2\n  203.0.113.0/24 192.0.2.3\n !\n address-family ipv6 unicast\n  ::/0 2001:db8::1\n  ::/0 2001:db8::2\n  2001:db8:1::/64 2001:db8::3\n !\n!\n",
+    "vrf_native": "vrf VrfRED\n!\nrouter static\n address-family ipv4 unicast\n  203.0.113.0/24 192.0.2.102\n  203.0.113.0/24 198.51.100.2\n address-family ipv6 unicast\n  2001:db8:99::/64 2001:db8:1::2\n  2001:db8:99::/64 2001:db8:2::2\n vrf VrfRED\n  address-family ipv4 unicast\n   203.0.113.0/24 198.51.100.10\n  address-family ipv6 unicast\n   2001:db8:99::/64 2001:db8:3::2\n!\n"
+  },
+  {
+    "platform": "eos",
+    "native": "ip route 0.0.0.0/0 192.0.2.1\nip route 0.0.0.0/0 192.0.2.2\nip route 203.0.113.0/24 192.0.2.3\nipv6 route ::/0 2001:db8::1\nipv6 route ::/0 2001:db8::2\nipv6 route 2001:db8:1::/64 2001:db8::3\n",
+    "vrf_native": "vrf instance VrfRED\n!\nip route vrf VrfRED 203.0.113.0/24 198.51.100.10\nipv6 route vrf VrfRED 2001:db8:99::/64 2001:db8:3::2\nip route 203.0.113.0/24 192.0.2.102\nip route 203.0.113.0/24 198.51.100.2\nipv6 route 2001:db8:99::/64 2001:db8:1::2\nipv6 route 2001:db8:99::/64 2001:db8:2::2\n"
+  },
+  {
+    "platform": "sonic",
+    "native": "{\"STATIC_ROUTE\":{\"0.0.0.0/0\":{\"nexthop\":\"192.0.2.1,192.0.2.2\"},\"203.0.113.0/24\":{\"nexthop\":\"192.0.2.3\"},\"::/0\":{\"nexthop\":\"2001:db8::1,2001:db8::2\"},\"2001:db8:1::/64\":{\"nexthop\":\"2001:db8::3\"}}}",
+    "vrf_native": "{\n  \"VRF\": {\n    \"VrfRED\": {}\n  },\n  \"STATIC_ROUTE\": {\n    \"203.0.113.0/24\": {\n      \"nexthop\": \"192.0.2.102,198.51.100.2\"\n    },\n    \"2001:db8:99::/64\": {\n      \"nexthop\": \"2001:db8:1::2,2001:db8:2::2\"\n    },\n    \"VrfRED|203.0.113.0/24\": {\n      \"nexthop\": \"198.51.100.10\"\n    },\n    \"VrfRED|2001:db8:99::/64\": {\n      \"nexthop\": \"2001:db8:3::2\"\n    }\n  }\n}\n"
+  },
+  {
+    "platform": "vyos",
+    "native": "set protocols static route 0.0.0.0/0 next-hop 192.0.2.1\nset protocols static route 0.0.0.0/0 next-hop 192.0.2.2\nset protocols static route 203.0.113.0/24 next-hop 192.0.2.3\nset protocols static route6 ::/0 next-hop 2001:db8::1\nset protocols static route6 ::/0 next-hop 2001:db8::2\nset protocols static route6 2001:db8:1::/64 next-hop 2001:db8::3\n",
+    "vrf_native": "set vrf name VrfRED table 101\nset vrf name VrfRED protocols static route 203.0.113.0/24 next-hop 198.51.100.10\nset vrf name VrfRED protocols static route6 2001:db8:99::/64 next-hop 2001:db8:3::2\nset protocols static route 203.0.113.0/24 next-hop 192.0.2.102\nset protocols static route 203.0.113.0/24 next-hop 198.51.100.2\nset protocols static route6 2001:db8:99::/64 next-hop 2001:db8:1::2\nset protocols static route6 2001:db8:99::/64 next-hop 2001:db8:2::2\n"
+  }
+]

@@ -43,8 +43,37 @@ def validate_rd(rd):
         raise ConfigError("Route distinguisher value exceeds encoding width")
 
 
-def instances(platform, rows):
+def _plain_route(row):
+    if row.keys() != {"vrf", "prefix", "next-hop"} or row["next-hop"] in {
+        "Null0",
+        "blackhole",
+        "reject",
+    }:
+        raise ConfigError("Expected a named VRF route with only an IP next hop")
+    command = "ip" if ip_network(row["prefix"]).version == 4 else "ipv6"
+    return command, f"{row['prefix']} {row['next-hop']}"
+
+
+def instances(platform, rows, scoped_routes=()):
     lines = []
+    by_name = {}
+    if platform == "nxos":
+        declared = {row["name"] for row in rows}
+        for route in scoped_routes:
+            name = route["vrf"]
+            if route.get("profile") == "nxos":
+                if (
+                    name != "management"
+                    or ip_network(route["prefix"]).version != 4
+                    or route.keys() != {"profile", "vrf", "prefix", "next-hop"}
+                ):
+                    raise ConfigError("Expected an NX-OS IPv4 management route")
+                command, path = "ip", f"{route['prefix']} {route['next-hop']}"
+            else:
+                if name not in declared or name in {"management", "default"}:
+                    raise ConfigError("NX-OS requires an explicit non-management VRF declaration")
+                command, path = _plain_route(route)
+            by_name.setdefault(name, []).append(f" {command} route {path}")
     for row in rows:
         cfg = row["config"]
         name = row["name"]
@@ -59,6 +88,7 @@ def instances(platform, rows):
             lines.append(f"set vrf name {name} table {cfg['table']}")
         elif platform in HEADERS:
             lines.append(f"{HEADERS[platform]} {name}")
+            lines.extend(by_name.pop(name, ()))
             if "route-distinguisher" in cfg:
                 if platform not in {"ios", "iosxe", "iosxe_sdwan", "nxos"}:
                     raise ConfigError("No route distinguisher mapping in this context")
@@ -87,23 +117,44 @@ def instances(platform, rows):
                     lines.append(("" if cfg[field] else "no ") + f"{command} vrf {name}")
         else:
             raise ConfigError("No VRF declaration mapping for this target")
+    if "management" in by_name:
+        # NX-OS has a built-in management VRF even without a declaration.
+        lines.extend(["vrf context management", *by_name["management"]])
     return lines
 
 
+def xr_static_routes(global_routes, rows):
+    """Keep one router block and one address family per table."""
+    if not rows and not global_routes:
+        return []
+    tables = {None: global_routes}
+    for row in rows:
+        _plain_route(row)
+        tables.setdefault(row["vrf"], []).append(row)
+    lines = ["router static"]
+    for name, paths in tables.items():
+        indent = " "
+        if name is not None:
+            lines.append(f" vrf {name}")
+            indent += " "
+        for family in (4, 6):
+            subset = [r for r in paths if ip_network(r["prefix"]).version == family]
+            if subset:
+                lines.append(f"{indent}address-family ipv{family} unicast")
+                lines.extend(f"{indent} {r['prefix']} {r['next-hop']}" for r in subset)
+    return [*lines, "!"]
+
+
 def render_vrf_routes(platform, rows):
-    if rows and platform not in {"ios", "iosxe", "iosxe_sdwan", "nxos"}:
+    if platform == "nxos":
+        return []  # These commands appear inside their VRF declarations.
+    if rows and platform not in {"ios", "iosxe", "iosxe_sdwan", "eos"}:
         raise ConfigError("No VRF route mapping in this profile")
     lines = []
-    if platform == "nxos" and rows:
-        if any(
-            row.get("profile") != "nxos"
-            or row["vrf"] != "management"
-            or ip_network(row["prefix"]).version != 4
-            for row in rows
-        ):
-            raise ConfigError("NX-OS scoped routes are limited to IPv4 management VRF")
-        lines.append("vrf context management")
-        lines.extend(f" ip route {row['prefix']} {row['next-hop']}" for row in rows)
+    if platform == "eos":
+        for row in rows:
+            command, path = _plain_route(row)
+            lines.append(f"{command} route vrf {row['vrf']} {path}")
         return lines
     for row in rows:
         if row.get("profile") == "nxos":

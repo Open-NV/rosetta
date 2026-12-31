@@ -1,20 +1,27 @@
-# NX-OS management VRF static routes
+# NX-OS static routes in a VRF
 
-The typed route model reuses `routing.vrf-static-route`. For an NX-OS
-candidate, it accepts IPv4 routes only in the built-in `management` VRF and
-renders them beneath `vrf context management`:
+## Named routing tables
+
+Rosetta reads and writes plain IPv4 and IPv6 gateway routes inside a named VRF. Keep the declaration with the routes.
+
+```text
+vrf context VrfRED
+ ip route 203.0.113.0/24 198.51.100.10
+ ipv6 route 2001:db8:99::/64 2001:db8:3::2
+```
+
+The [Nexus 9000 10.7(x) guide](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_static_routing.pdf#page=7) describes these commands. The [OpenConfig example](static-routes.md) keeps the named and global routes separate. Preferences, tracking, route names, exit interfaces and lookups in another VRF remain outside this mapping.
+
+## Built-in management table
+
+The native model uses `routing.vrf-static-route` with the NX-OS profile to identify the built-in management table. This form supports IPv4 gateways only.
 
 ```text
 vrf context management
  ip route 0.0.0.0/0 192.0.2.1
 ```
 
-The `management` VRF is intrinsic to NX-OS. A fragment does not need to model
-its declaration separately for a route reference to resolve. This support does
-not model IPv6 management routes, route preferences, tracking, names, or
-interface-qualified next hops. Other VRF contexts and cross-profile rendering
-are rejected so the route is not silently changed into a different platform's
-VRF behavior.
+The management VRF exists on NX-OS, so a route reference can resolve without a separate declaration. Rosetta rejects cross-platform conversion of these management routes.
 
 Cisco's Nexus 9000 NX-OS 10.5(x) Label Switching Configuration Guide includes
 this route form in a `vrf context management` configuration example. The same
