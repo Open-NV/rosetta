@@ -235,7 +235,7 @@ def make_report(snapshots: dict, schema_version: int = 2) -> dict:
     return report
 
 
-def run(cid: str, capture_dir: Path) -> None:
+def run(cid: str, capture_dir: Path, *, measure=None) -> None:
     launcher = verify_namespace(cid)
     original_events = peer.WORKER_EVENTS
     peer.WORKER_EVENTS = CHECK_EVENTS
@@ -254,9 +254,13 @@ def run(cid: str, capture_dir: Path) -> None:
         initial = poll(cid, "initial")
         peer.control(proc, "CHECK_EXPORT")
         peer.next_event(events, "export_policy_verified", 15)
+        if measure is not None:
+            measure(True)
         peer.control(proc, "WITHDRAW_INBOUND")
         peer.next_event(events, "withdraw_sent", 5)
         after_peer = poll(cid, "after_peer_withdrawal")
+        if measure is not None:
+            measure(False)
         withdraw_export(cid, capture_dir, proc, events)
         after_eos = poll(cid, "after_eos_withdrawal")
         peer.control(proc, "CHECK_OUTBOUND_WITHDRAWAL")
