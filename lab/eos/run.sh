@@ -922,11 +922,6 @@ if [ "${ROSETTA_EOS_STATIC_PATHS:-0}" = 1 ]; then
   # Each virtual next hop has to respond to neighbor discovery on its own link.
   ip addr add 198.51.100.2/29 dev labaccess2 || exit 1
   ip addr add 198.51.100.10/29 dev labaccess3 || exit 1
-  for pair in 1:labdata0 2:labaccess2 3:labaccess3; do
-    peer=${pair#*:}
-    echo 0 > "/proc/sys/net/ipv6/conf/$peer/disable_ipv6" || exit 1
-    ip -6 addr add "2001:db8:${pair%:*}::2/64" dev "$peer" nodad || exit 1
-  done
 fi
 if [ "${ROSETTA_EOS_SWITCH:-0}" = 1 ]; then
   for n in 2 3 4 5 6 7; do

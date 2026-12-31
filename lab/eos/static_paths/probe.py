@@ -144,8 +144,29 @@ def expected(active):
 
 
 def peers(cid):
-    """Check the isolated endpoints before asking EOS to resolve each next hop."""
+    """Set up IPv6 after EOS startup and check both addresses on each test endpoint."""
     verify_owned_container(cid)
+    # Startup can disable IPv6 on the synthetic peers. Only change the peer
+    # ends of these three links, leaving all switch interfaces under EOS control.
+    subprocess.run(
+        [
+            "docker",
+            "exec",
+            cid,
+            "sh",
+            "-ec",
+            """
+        for pair in 1:labdata0 2:labaccess2 3:labaccess3; do
+            peer=${pair#*:}
+            echo 0 > "/proc/sys/net/ipv6/conf/$peer/disable_ipv6"
+            ip -6 addr add "2001:db8:${pair%:*}::2/64" dev "$peer" nodad
+        done
+        """,
+        ],
+        capture_output=True,
+        check=True,
+        timeout=12,
+    )
     reply = subprocess.run(
         ["docker", "exec", cid, "ip", "-o", "addr", "show"],
         capture_output=True,
