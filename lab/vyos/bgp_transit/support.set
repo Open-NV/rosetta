@@ -1,0 +1,12 @@
+set interfaces ethernet eth0 address 192.0.2.101/30
+set interfaces ethernet eth0 address 2001:db8:1::1/64
+set interfaces ethernet eth1 address 192.0.2.10/30
+set interfaces ethernet eth1 address 2001:db8:2::1/64
+set protocols static route 198.51.100.0/25 blackhole
+set protocols static route 198.51.100.128/25 blackhole
+set protocols static route6 2001:db8:210::/64 blackhole
+set protocols static route6 2001:db8:211::/64 blackhole
+set protocols bgp address-family ipv4-unicast network 198.51.100.0/25
+set protocols bgp address-family ipv4-unicast network 198.51.100.128/25
+set protocols bgp address-family ipv6-unicast network 2001:db8:210::/64
+set protocols bgp address-family ipv6-unicast network 2001:db8:211::/64

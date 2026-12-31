@@ -3,13 +3,16 @@
 log_user 0
 set timeout 720
 lassign $argv iso work disk size sha phase
-if {$phase ni {{} bridgepolicy bridgeaging urpf observability ipfix rpfpolicy ethernet-tunnels vrrp macsec packet-monitor vpn-policy vpn-role macsec-policy macsec-recovery qos qinq forwarding nat44 gre failover lacp vxlan dhcp-lease dns-probe pref64 pref64-wire rip rip-guard rip-static rip-export bfd-static relayprobe relayguard}} { exit 2 }
+if {$phase ni {{} bridgepolicy bridgeaging urpf observability ipfix rpfpolicy ethernet-tunnels vrrp macsec packet-monitor vpn-policy vpn-role macsec-policy macsec-recovery qos qinq forwarding nat44 gre failover lacp vxlan dhcp-lease dns-probe pref64 pref64-wire rip rip-guard rip-static rip-export bfd-static bgp-transit relayprobe relayguard}} { exit 2 }
 if {![regexp {^[1-9][0-9]{1,5}$} $size] || ![regexp {^[a-f0-9]{64}$} $sha]} {
     exit 2
 }
 set out [open "$work/progress" {WRONLY CREAT EXCL} 0600]
 fconfigure $out -buffering line
 puts $out "start $sha"
+if {$phase eq "bgp-transit"} {
+    if {[gets stdin pass] < 1} { exit 2 }
+}
 set qemu [list qemu-system-x86_64 -machine pc,accel=tcg -cpu qemu64 -smp 1 -m 2048 \
     -drive "file=$iso,media=cdrom,readonly=on" -boot order=d \
     -drive "if=none,id=probe,file=$disk,format=raw,readonly=on" \
@@ -22,6 +25,7 @@ if {$phase in {relayprobe relayguard}} { set count 4 }
 if {$phase eq "rip-guard"} { set count 6 }
 if {$phase eq "rip-static"} { set count 6 }
 if {$phase in {rip-export bfd-static}} { set count 4 }
+if {$phase eq "bgp-transit"} { set count 4 }
 if {$phase in {bridgeaging urpf observability ipfix rpfpolicy bridgepolicy}} { set count 4 }
 for {set index 0} {$index < $count} {incr index} {
     set hub [expr {$phase in {vrrp qos qinq forwarding nat44 failover lacp} ? $index % 2 : 0}]
@@ -34,7 +38,7 @@ for {set index 0} {$index < $count} {incr index} {
     if {$phase eq "rip-guard"} { set hub [lindex {0 0 1 2 1 2} $index] }
     if {$phase eq "rip-static"} { set hub $index }
     # The RIP peer and static next-hop endpoint are on separate wires.
-    if {$phase eq "bfd-static"} { set hub [expr {$index % 2}] }
+    if {$phase in {bfd-static bgp-transit}} { set hub [expr {$index % 2}] }
     if {$phase eq "rip-export"} { set hub [lindex {0 0 1 1} $index] }
     set mac "52:54:00:12:34:[expr {56 + $index}]"
     set nic "virtio-net-pci,netdev=net$index,mac=$mac"
@@ -58,9 +62,13 @@ puts $out "login"
 set timeout 120
 expect {
     -re {Password: *$} {
-        set pw [open "$work/vyos-password" r]
-        send -- "[string trim [read $pw]]\r"
-        close $pw
+        if {$phase ne "bgp-transit"} {
+            set pw [open "$work/vyos-password" r]
+            set pass [string trim [read $pw]]
+            close $pw
+        }
+        send -- "$pass\r"
+        unset pass
     }
     timeout { exit 124 }
     eof { exit 1 }
@@ -104,7 +112,9 @@ issue "echo \"$sha  /run/rosetta.py\" | sha256sum -c - >/dev/null && printf '\\n
 puts $out "verified"
 # Keep the root shell alive through the startup handshake. No output except
 # fixed markers is exported, including on script or interpreter failure.
-if {$phase eq "bfd-static"} {
+if {$phase eq "bgp-transit"} {
+    send -s -- {timeout 620 python3 -I /run/rosetta.py 2>/dev/null; printf '\nROSETTA_EXIT %s\n' "$?"}
+} elseif {$phase eq "bfd-static"} {
     send -s -- {timeout 560 python3 -I /run/rosetta.py 2>/dev/null; printf '\nROSETTA_EXIT %s\n' "$?"}
 } elseif {$phase eq "vpn-role"} {
     send -s -- {timeout 320 python3 -I /run/rosetta.py vpn-role 2>/dev/null; printf '\nROSETTA_EXIT %s\n' "$?"}
@@ -123,6 +133,34 @@ expect {
     -re {(^|\n)ROSETTA_EXIT\r*\n} { exit 1 }
     timeout { exit 124 }
     eof { exit 1 }
+}
+if {$phase eq "bgp-transit"} {
+    set timeout 660
+    set count 0
+    set finished 0
+    expect {
+        -re {(^|\n)ROSETTA_BGP (pass|(?:step|read|state|counts|fail) [a-z0-9 ,_-]{1,180})\r*\n} {
+            set payload $expect_out(2,string)
+            if {[incr count] > 90 || ($finished && $payload ne "pass")} { exit 1 }
+            if {$payload eq "pass"} {
+                if {$finished} { exit 1 }
+                set finished 1
+                puts $out "pass"
+            } else {
+                puts $out $payload
+                if {[string match "fail *" $payload]} { exit 1 }
+            }
+            exp_continue -continue_timer
+        }
+        -re {(^|\n)ROSETTA_BGP [^\r\n]*\r*\n} { exit 1 }
+        -re {(^|\n)ROSETTA_EXIT 0\r*\n} {
+            if {$finished} { exit 0 }
+            exit 1
+        }
+        -re {(^|\n)ROSETTA_EXIT [0-9]{1,3}\r*\n} { exit 1 }
+        timeout { exit 124 }
+        eof { exit 1 }
+    }
 }
 set timeout 360
 if {$phase eq "packet-monitor"} {

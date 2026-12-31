@@ -2,9 +2,9 @@
 
 from typing import TYPE_CHECKING
 
-# invoke.source prepends the transport at runtime so that the isolated peer
-# needs no installed host code. Make this dependency explicit for static tools.
-if TYPE_CHECKING:
+# The EOS runner prepends its transport to a standalone script. The VyOS
+# guest imports this module directly from the reviewed read-only archive.
+if TYPE_CHECKING or globals().get("__package__") == "lab.eos.ipv6":
     import ipaddress
     import select
     import socket
