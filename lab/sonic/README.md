@@ -2,6 +2,10 @@
 
 This runner tests synthetic CONFIG_DB fixtures against the official SONiC VS image. The archive is cached outside the repository at `~/Library/Caches/opennv-rosetta/docker-sonic-vs.gz`. Its SHA-256 is checked before inspection and load.
 
+## IPv6 filters on host ports
+
+[Replay the 13 host port cases](first_hop/README.md) to check which ports and VLANs the virtual switch selected. The saved results cover rule installation and removal. Physical packet tests remain open.
+
 ## Ingress ACL redirection
 
 [Reproduce the virtual switch installation trials](acl_redirect/README.md) to check how IPv4 and IPv6 rules respond to missing neighbors, failed links and recovery. These tests run the SONiC switch software. The database checks below cover storage.

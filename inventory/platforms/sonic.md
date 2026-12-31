@@ -4,15 +4,15 @@
 
 Lab target — [SONiC VS](https://github.com/sonic-net/sonic-buildimage/blob/master/platform/vs/README.vsdocker.md) CONFIG_DB and software paths.
 
-Of 211 feature families, **122** have primary examples, **120** have strict offline cases and **121** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 211 feature families, **123** have primary examples, **121** have strict offline cases and **122** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
 | V | 57 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
-| P | 58 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
+| P | 59 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
 | H | 12 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
 | N | 1 | The cited platform source expressly limits support. Check the exact vendor distribution and release. |
-| ? | 42 | Unresolved applicability or lab path. Do not assume support. |
+| ? | 41 | Unresolved applicability or lab path. Do not assume support. |
 | - | 41 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
@@ -119,7 +119,7 @@ Example links open the first case in each group. Vector includes independent exp
 | 802.1X and MAB | P | [local-mismatch 399](#source-399) · [local-readback 400](#source-400) | — | [Strict 4](../../fixtures/research/sonic.json#L1340) | Authenticator, MAC authentication, host mode, order, priority, WebAuth fallback, reauthentication, guest and restricted VLANs, critical data and voice, server recovery, violations, CoA and fallback ACL |
 | DHCP snooping | P | [caveat 496](#source-496) · [caveat 1082](#source-1082) · [documented 1128](#source-1128) · [documented 1129](#source-1129) | — | — | Trust, rate limits, Option 82, bindings and persistence |
 | ARP inspection and IP source guard | ? | [caveat 704](#source-704) | — | — | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
-| IPv6 first-hop security | ? | — | — | — | RA guard, inbound router advertisement filters, DHCPv6 guard, ND inspection, source guard and device tracking |
+| IPv6 first-hop security | P | [documented 1488](#source-1488) · [local-readback 1489](#source-1489) · [local-control-plane 1490](#source-1490) | — | [Strict 11](../../fixtures/research/sonic.json#L4182) | RA guard, inbound router advertisement filters, DHCPv6 guard, ND inspection, source guard and device tracking |
 | DirectFlow | - | — | — | — | Arista forwarding ASIC rules, ingress matches, priority, timeout, output, mirroring, rewrite, discard and hardware counters |
 
 ## IP
@@ -235,8 +235,8 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Standard IPv4 ACLs | V | [local-readback 76](#source-76) · [local-readback 77](#source-77) | — | [Strict 2](../../fixtures/research/sonic.json#L269) | Numbered, named, wildcard, host, remark, sequence and ordered actions |
-| Extended IPv4 ACLs | V | [local-readback 31](#source-31) · [local-readback 78](#source-78) · [local-readback 79](#source-79) · [local-readback 1474](#source-1474) · [local-control-plane 1482](#source-1482) · [local-control-plane 1485](#source-1485) | — | [Strict 4](../../fixtures/research/sonic.json#L59) | Protocols, object groups, ranges, fragments, flags, logging and time windows |
-| IPv6 ACLs | V | [local-readback 39](#source-39) · [local-readback 80](#source-80) · [local-readback 81](#source-81) · [local-readback 1481](#source-1481) · [local-control-plane 1482](#source-1482) · [local-readback 1484](#source-1484) · [local-control-plane 1485](#source-1485) · [documented 1487](#source-1487) | — | [Vector 12](../../fixtures/typed/sonic.json#L2074) · [Strict 4](../../fixtures/research/sonic.json#L122) | Prefix, extension headers, ND/ICMPv6, ports, fragments and direction |
+| Extended IPv4 ACLs | V | [local-readback 31](#source-31) · [local-readback 78](#source-78) · [local-readback 79](#source-79) · [local-readback 1474](#source-1474) · [local-control-plane 1482](#source-1482) · [local-control-plane 1485](#source-1485) · [local-readback 1489](#source-1489) · [local-control-plane 1490](#source-1490) | — | [Strict 5](../../fixtures/research/sonic.json#L59) | Protocols, object groups, ranges, fragments, flags, logging and time windows |
+| IPv6 ACLs | V | [local-readback 39](#source-39) · [local-readback 80](#source-80) · [local-readback 81](#source-81) · [local-readback 1481](#source-1481) · [local-control-plane 1482](#source-1482) · [local-readback 1484](#source-1484) · [local-control-plane 1485](#source-1485) · [documented 1487](#source-1487) · [local-readback 1489](#source-1489) · [local-control-plane 1490](#source-1490) | — | [Vector 12](../../fixtures/typed/sonic.json#L2074) · [Strict 5](../../fixtures/research/sonic.json#L122) | Prefix, extension headers, ND/ICMPv6, ports, fragments and direction |
 | MAC ACLs | P | [caveat 502](#source-502) | — | [Strict 2](../../fixtures/research/sonic.json#L1690) | EtherType, VLAN, masks, port/VLAN ACLs, statistics and hardware resources |
 | ACL bindings | P | [local-readback 343](#source-343) | — | [Strict 1](../../fixtures/research/sonic.json#L1193) | Routed, bridged, management, control plane, ingress/egress and detach order |
 | Control-plane policing | P | [local-readback 282](#source-282) · [local-readback 293](#source-293) · [local-readback 634](#source-634) · [local-readback 1406](#source-1406) · [local-syntax 1407](#source-1407) · [local-rejection 1408](#source-1408) | [Path](../schema/search.md#match-sonic-control-plane-policing) | [Strict 16](../../fixtures/research/sonic.json#L773) | Class maps, system policies, ACL match, exception rates and punt paths |
@@ -2675,3 +2675,21 @@ Both pre-neighbor rules were still Inactive four seconds after neighbor setup. R
 **documented** · [SWSS IPv6 protocol compatibility](https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/orchagent/aclorch.cpp#L1334-L1341)
 
 L3V6 uses NEXT_HEADER for the protocol byte. The pinned ACL implementation warns and maps IP_PROTOCOL to the same match field. Avoid supplying both spellings.
+
+### Source 1488
+
+**documented** · [SWSS built-in L3V6 ingress table](https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/orchagent/aclorch.cpp#L4088-L4103)
+
+The community switch agent defines next-header, ICMPv6 type and code, port, prefix and outer VLAN matches. Static filters cover only the stated message patterns.
+
+### Source 1489
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 host ports](../../fixtures/captures/sonic/first-hop/trial.json)
+
+CONFIG_DB returned eleven router advertisement and DHCPv6 filter configurations plus one IPv6 and one IPv4 echo control. The device returned the exact port lists, qualifiers, actions and priorities.
+
+### Source 1490
+
+**local-control-plane** · [SONiC VS master.1318746-cbd805516 host ports](../../fixtures/captures/sonic/first-hop/trial.json)
+
+All 19 rules became Active. Simulated switch entries matched the selected ingress ports, masks, priorities and actions. Removal cleared the test tables between cases. Packet delivery, physical hardware and restart remain unverified.

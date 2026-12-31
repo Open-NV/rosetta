@@ -518,6 +518,11 @@ LAB_OBJECTIVES = {
         "monitor and card state. Compare the effective processor power mode after restart. "
         "Check ASR 9000 slice assignments separately in System Admin"
     ),
+    ("sonic", "IPv6 first-hop security"): (
+        "Verify static ingress filters on physical host, router and relay ports. Check VLAN scope, "
+        "unicast and multicast advertisements, extension headers, fragments, neighbor discovery, "
+        "DHCPv6 replies, counters, restart and removal. Test protocol-aware guards separately"
+    ),
     ("iosxr", "IPv6 first-hop security"): (
         "On supported Cisco 8000 main Ethernet and bundle ports, confirm hardware ACL "
         "programming, permit statistics compatibility and rule order. Check incoming router "

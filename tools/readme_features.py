@@ -27,6 +27,9 @@ FEATURE_NAMES = {
     ("iosxr", "Chassis and stacking"): "Chassis power and line cards",
     ("iosxr", "IPv6 first-hop security"): "IPv6 router advertisement filtering",
     ("nxos", "GENEVE and GRETAP"): "GENEVE hardware setting",
+    ("sonic", "IPv6 first-hop security"): (
+        "[Static IPv6 router advertisement and DHCPv6 filters](lab/sonic/first_hop/README.md)"
+    ),
     ("sonic", "ICMP and path discovery"): "MTU and TTL exception rates",
 }
 START = "<!-- BEGIN OS TABLES -->"

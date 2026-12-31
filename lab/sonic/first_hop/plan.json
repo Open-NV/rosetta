@@ -1,0 +1,31 @@
+{
+  "ports": {
+    "Ethernet0": {
+      "admin_status": "up"
+    },
+    "Ethernet4": {
+      "admin_status": "up"
+    },
+    "Ethernet8": {
+      "admin_status": "up"
+    },
+    "Ethernet12": {
+      "admin_status": "up"
+    }
+  },
+  "cases": [
+    "sonic-fhs-ra",
+    "sonic-fhs-ra-code",
+    "sonic-fhs-ra-two-ports",
+    "sonic-fhs-ra-vlan",
+    "sonic-fhs-ra-multicast",
+    "sonic-fhs-ra-link-local",
+    "sonic-fhs-ra-protocol",
+    "sonic-fhs-ra-neighbors",
+    "sonic-fhs-dhcpv6-client",
+    "sonic-fhs-dhcpv6-relay",
+    "sonic-fhs-combined",
+    "sonic-fhs-v6-control",
+    "sonic-fhs-v4-control"
+  ]
+}

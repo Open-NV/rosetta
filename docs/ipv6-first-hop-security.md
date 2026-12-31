@@ -32,6 +32,10 @@ guard, and configured SISF policy attributes are outside this subset because
 they have distinct policies, attachment scopes, and dependencies that should
 not be collapsed into RA Guard.
 
+## SONiC host ports
+
+[Community SONiC](../lab/sonic/first_hop/README.md) can use static ingress rules to match router advertisements and common DHCPv6 port pairs. The virtual switch installed these examples. We still need to test packets on hardware. [AsterNOS RA Guard](sonic-asternos-raguard.md) is a separate distribution feature.
+
 ## IOS XR filters on bridged Ethernet ports
 
 A router advertisement tells IPv6 hosts how to reach a router. On a host-facing port an unexpected advertisement can change where a host sends traffic. On supported Cisco 8000 systems, an ingress IPv6 access list can discard these messages before they cross the bridge.

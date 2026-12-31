@@ -14,7 +14,8 @@ module opennv-rosetta {
        Add managed IOS XE SD-WAN IPv4 and IPv6 ACL match fields and
        interface access-group bindings. Preserve SONiC ACL redirection
        to a port, an IP next hop or an ordered group of next hops.
-       Distinguish the SONiC IPv6 NEXT_HEADER qualifier from IP_PROTOCOL.";
+       Distinguish the SONiC IPv6 NEXT_HEADER qualifier from IP_PROTOCOL.
+       Preserve SONiC L3 and L3V6 VLAN and ICMP code ACL qualifiers.";
   }
   revision 2026-12-30 {
     description
@@ -6614,11 +6615,20 @@ module opennv-rosetta {
                 enum tcp-flag-not;
                 enum icmp-type;
                 enum icmpv6-type;
+                enum icmp-code;
+                enum icmpv6-code;
+                enum outer-vlan-id;
                 enum ip-type;
               }
             }
             leaf value { type string { length "1..128"; } mandatory true; }
             must "kind != 'next-header' or (../../native-platform = 'sonic' and ../../family = 'ipv6' and not(../match[kind='protocol']))";
+            must "kind != 'icmp-code' or (number(value) >= 0 and number(value) <= 255 and string(number(value)) = value)";
+            must "kind != 'icmpv6-code' or (number(value) >= 0 and number(value) <= 255 and string(number(value)) = value)";
+            must "kind != 'outer-vlan-id' or (number(value) >= 1 and number(value) <= 4094 and string(number(value)) = value)";
+            must "kind != 'icmp-code' or (../../native-platform = 'sonic' and ../../family = 'ipv4' and ../match[kind='protocol']/value = 'icmp' and not(../../sonic-type))";
+            must "kind != 'icmpv6-code' or (../../native-platform = 'sonic' and ../../family = 'ipv6' and (../match[kind='protocol']/value = 'icmpv6' or ../match[kind='next-header']/value = '58') and not(../../sonic-type))";
+            must "kind != 'outer-vlan-id' or (../../native-platform = 'sonic' and not(../../sonic-type))";
           }
         }
       }

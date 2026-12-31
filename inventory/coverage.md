@@ -12,7 +12,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos | [236](../fixtures/typed/nxos.json) | [441](../fixtures/research/nxos.json) | 414 | 0 | 148 |
 | iosxr | [185](../fixtures/typed/iosxr.json) | [536](../fixtures/research/iosxr.json) | 461 | 52 | 141 |
 | eos | [247](../fixtures/typed/eos.json) | [573](../fixtures/research/eos.json) | 552 | 0 | 164 |
-| sonic | [147](../fixtures/typed/sonic.json) | [597](../fixtures/research/sonic.json) | 594 | 0 | 186 |
+| sonic | [147](../fixtures/typed/sonic.json) | [610](../fixtures/research/sonic.json) | 607 | 0 | 189 |
 | vyos | [258](../fixtures/typed/vyos.json) | [584](../fixtures/research/vyos.json) | 573 | 0 | 174 |
 
 ## ios
@@ -3684,6 +3684,19 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-redirect-v6-compat | acl-redirect-next-hop | Typed | [Source](https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/orchagent/aclorch.cpp#L2219-L2247) |
 | sonic-redirect-v6-link-local | acl-redirect-next-hop | Typed | [Source](https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/orchagent/nexthopkey.h#L48-L88) |
 | sonic-redirect-v6-port | acl-redirect-port | Typed | [Source](https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/tests/test_acl.py#L729-L773) |
+| sonic-fhs-ra | ipv6-host-port-filter | Typed | [Source](https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/orchagent/aclorch.cpp#L4085-L4103) |
+| sonic-fhs-ra-code | ipv6-host-port-filter | Typed | [Source](https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/tests/test_acl.py#L700-L720) |
+| sonic-fhs-ra-two-ports | ipv6-host-port-filter | Typed | [Source](https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/orchagent/aclorch.cpp#L4085-L4103) |
+| sonic-fhs-ra-vlan | ipv6-host-port-filter | Typed | [Source](https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/tests/test_acl.py#L555-L581) |
+| sonic-fhs-ra-multicast | ipv6-host-port-filter | Typed | [Source](https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/orchagent/aclorch.cpp#L4085-L4103) |
+| sonic-fhs-ra-link-local | ipv6-host-port-filter | Typed | [Source](https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/orchagent/aclorch.cpp#L4085-L4103) |
+| sonic-fhs-ra-protocol | ipv6-host-port-filter | Typed | [Source](https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/orchagent/aclorch.cpp#L1334-L1341) |
+| sonic-fhs-ra-neighbors | ipv6-host-port-filter | Typed | [Source](https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/orchagent/aclorch.cpp#L4085-L4103) |
+| sonic-fhs-dhcpv6-client | ipv6-host-port-filter | Typed | [Source](https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/orchagent/aclorch.cpp#L4085-L4103) |
+| sonic-fhs-dhcpv6-relay | ipv6-host-port-filter | Typed | [Source](https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/orchagent/aclorch.cpp#L4085-L4103) |
+| sonic-fhs-combined | ipv6-host-port-filter | Typed | [Source](https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/orchagent/aclorch.cpp#L4085-L4103) |
+| sonic-fhs-v6-control | ingress-ipv6-icmp | Typed | [Source](https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/orchagent/aclorch.cpp#L4085-L4103) |
+| sonic-fhs-v4-control | ingress-ipv4-icmp | Typed | [Source](https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/tests/test_acl.py#L555-L581) |
 
 ## vyos
 

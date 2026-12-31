@@ -27,6 +27,9 @@ _MATCH_KINDS = {
     "tcp-flag-not",
     "icmp-type",
     "icmpv6-type",
+    "icmp-code",
+    "icmpv6-code",
+    "outer-vlan-id",
     "ip-type",
 }
 _SONIC_FIELDS = {
@@ -47,6 +50,9 @@ _SONIC_FIELDS = {
     "L4_DST_PORT_RANGE",
     "ICMP_TYPE",
     "ICMPV6_TYPE",
+    "ICMP_CODE",
+    "ICMPV6_CODE",
+    "VLAN_ID",
 }
 _SONIC_TABLE_FIELDS = {"policy_desc", "type", "stage", "ports"}
 _TCP_FLAGS = {"syn", "ack", "fin", "rst", "urg", "psh", "ecn", "cwr"}
@@ -124,6 +130,13 @@ def _port(value: object) -> str | None:
     return str(number) if number is not None else None
 
 
+def _canonical_number(value: object, low: int, high: int) -> str | None:
+    if not isinstance(value, str) or re.fullmatch(r"0|[1-9][0-9]{0,3}", value) is None:
+        return None
+    number = int(value)
+    return value if low <= number <= high else None
+
+
 def _port_range(value: object) -> str | None:
     if not isinstance(value, str) or not re.fullmatch(r"[0-9]{1,5}-[0-9]{1,5}", value):
         return None
@@ -163,6 +176,16 @@ def _match(kind: str, value: object, family: str) -> dict | None:
             if value.lower() in _ICMP_TYPES
             else None
         )
+    elif kind == "icmp-code":
+        if family != "ipv4":
+            return None
+        parsed = _canonical_number(value, 0, 255)
+    elif kind == "icmpv6-code":
+        if family != "ipv6":
+            return None
+        parsed = _canonical_number(value, 0, 255)
+    elif kind == "outer-vlan-id":
+        parsed = _canonical_number(value, 1, 4094)
     elif kind == "ip-type":
         parsed = value.upper() if value.upper() in {"IPV4ANY", "IPV6ANY", "IP"} else None
         if parsed == "IPV4ANY" and family != "ipv4":
@@ -346,6 +369,9 @@ class FilterNative:
             "L4_DST_PORT_RANGE": "destination-port-range",
             "ICMP_TYPE": "icmp-type",
             "ICMPV6_TYPE": "icmpv6-type",
+            "ICMP_CODE": "icmp-code",
+            "ICMPV6_CODE": "icmpv6-code",
+            "VLAN_ID": "outer-vlan-id",
         }
         for field, kind in mapping.items():
             if field not in fields:
@@ -654,9 +680,15 @@ def validate_filters(filters: object) -> dict:
                 proto = _SONIC_PROTOCOLS.get(conditions["next-header"])
             if len(conditions) != len(validated_matches):
                 raise ConfigError("Repeated ACL match")
+            if (platform != "sonic" or acl.get("sonic-type")) and {
+                "icmp-code",
+                "icmpv6-code",
+                "outer-vlan-id",
+            } & conditions.keys():
+                raise ConfigError("Match requires a built-in SONiC L3 or L3V6 table")
             if (
-                ("icmp-type" in conditions and proto != "icmp")
-                or ("icmpv6-type" in conditions and proto != "icmpv6")
+                ({"icmp-type", "icmp-code"} & conditions.keys() and proto != "icmp")
+                or ({"icmpv6-type", "icmpv6-code"} & conditions.keys() and proto != "icmpv6")
                 or (family == "ipv6" and proto == "icmp")
                 or (family == "ipv4" and proto == "icmpv6")
             ):
@@ -752,6 +784,9 @@ def render(platform: str, filters: object, db: dict | None = None) -> list[str]:
                         "destination-port-range": "L4_DST_PORT_RANGE",
                         "icmp-type": "ICMP_TYPE",
                         "icmpv6-type": "ICMPV6_TYPE",
+                        "icmp-code": "ICMP_CODE",
+                        "icmpv6-code": "ICMPV6_CODE",
+                        "outer-vlan-id": "VLAN_ID",
                     }.get(kind)
                     if field is None:
                         raise ConfigError("Unsupported SONiC ACL match")

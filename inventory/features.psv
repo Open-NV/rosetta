@@ -73,7 +73,7 @@ Switching|Port security|Learned MAC limits, secure MAC, aging, violation actions
 Switching|802.1X and MAB|Authenticator, MAC authentication, host mode, order, priority, WebAuth fallback, reauthentication, guest and restricted VLANs, critical data and voice, server recovery, violations, CoA and fallback ACL|P|P|C|P|H|P|P|P
 Switching|DHCP snooping|Trust, rate limits, Option 82, bindings and persistence|T|P|?|P|P|P|P|?
 Switching|ARP inspection and IP source guard|Trust, ARP ACL, validation modes, static/dynamic bindings and logging|V|P|?|P|P|P|?|?
-Switching|IPv6 first-hop security|RA guard, inbound router advertisement filters, DHCPv6 guard, ND inspection, source guard and device tracking|P|P|?|P|H|P|?|P
+Switching|IPv6 first-hop security|RA guard, inbound router advertisement filters, DHCPv6 guard, ND inspection, source guard and device tracking|P|P|?|P|H|P|P|P
 IP|Global IPv4 routing|Enable, disable, omission, default VRF, route retention and hardware prerequisites|V|V|?|?|?|V|?|P
 IP|Global IPv6 unicast routing|Independent activation, route removal, resource template and router advertisements|V|V|C|?|?|V|?|P
 IP|IPv4 addressing|Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission|V|V|C|V|V|V|V|V

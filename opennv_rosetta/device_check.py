@@ -1747,6 +1747,7 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         if frr.get("sonic-igmp-join") or frr.get("sonic-igmp-query"):
             issues.add("sonic-igmp-routed-interface-pimd-and-membership-review-required")
         for table in device.get("packet-filters", {}).get("access-list", []):
+            issues.update(sonic.first_hop_reviews(table))
             for rule in table["rule"]:
                 if table["family"] == "ipv6" and any(
                     m["kind"] == "protocol" for m in rule["match"]

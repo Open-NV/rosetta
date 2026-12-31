@@ -133,7 +133,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | 802.1X and MAB | P | P | C | P | H | P | P | P | Authenticator, MAC authentication, host mode, order, priority, WebAuth fallback, reauthentication, guest and restricted VLANs, critical data and voice, server recovery, violations, CoA and fallback ACL |
 | DHCP snooping | T | P | ? | P | P | P | P | ? | Trust, rate limits, Option 82, bindings and persistence |
 | ARP inspection and IP source guard | V | P | ? | P | P | P | ? | ? | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
-| IPv6 first-hop security | P | P | ? | P | H | P | ? | P | RA guard, inbound router advertisement filters, DHCPv6 guard, ND inspection, source guard and device tracking |
+| IPv6 first-hop security | P | P | ? | P | H | P | P | P | RA guard, inbound router advertisement filters, DHCPv6 guard, ND inspection, source guard and device tracking |
 | DirectFlow | - | - | - | - | - | H | - | - | Arista forwarding ASIC rules, ingress matches, priority, timeout, output, mirroring, rewrite, discard and hardware counters |
 
 ## IP

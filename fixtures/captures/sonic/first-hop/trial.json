@@ -1,0 +1,965 @@
+{
+  "archive_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "build": "master.1318746-cbd805516",
+  "finished": "2026-12-31T18:34:16.269497+00:00",
+  "forwarding_tested": false,
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "inputs_sha256": {
+    "acl_redirect/boot.sh": "36dab10873e865b1a04bb8bb3306697d55ab16ddf08ce5578d4319fd865ac664",
+    "acl_redirect/run.py": "fbafa49ae76bd3ef19346016457fad7952884199b4509a2242ef11da6f5db524",
+    "first_hop/guest.py": "4aec463abc1417a01dc8f6fa4f5a45346edf08038a52145788288e741088d112",
+    "first_hop/plan.json": "7a18b153bd67b6dbd9cfe45f3097ad1389f0600e2933089071f5697a69a45ecd",
+    "first_hop/run.py": "0507d3a23eb664ab3e791bc828f4077b1a27b4723488c205604a8a8f2a50c4e7",
+    "policies": "a736a0bf5cebe3f2a0805210cfb525096e29c137d8e0e0f4951b1bd2c2b61230"
+  },
+  "network": "none",
+  "observation": {
+    "log_checked": true,
+    "ports": {
+      "Ethernet0": "oid:0x1000000000002",
+      "Ethernet12": "oid:0x1000000000005",
+      "Ethernet4": "oid:0x1000000000003",
+      "Ethernet8": "oid:0x1000000000004"
+    },
+    "reboot_backend_warning": true,
+    "startup_version_warning": false,
+    "steps": [
+      {
+        "entries": {
+          "oid:0x8000000000623": {
+            "ACTION_COUNTER": "oid:0x9000000000622",
+            "ACTION_PACKET_ACTION": "SAI_PACKET_ACTION_DROP",
+            "ADMIN_STATE": "true",
+            "FIELD_ICMPV6_TYPE": "134&mask:0xff",
+            "FIELD_IPV6_NEXT_HEADER": "58&mask:0xff",
+            "PRIORITY": "3000",
+            "TABLE_ID": "oid:0x700000000061f"
+          }
+        },
+        "id": "sonic-fhs-ra",
+        "ingress": {
+          "Ethernet0": "oid:0xb000000000620",
+          "Ethernet12": null,
+          "Ethernet4": null,
+          "Ethernet8": null
+        },
+        "members": {
+          "oid:0xc000000000621": {
+            "ACL_TABLE_GROUP_ID": "oid:0xb000000000620",
+            "ACL_TABLE_ID": "oid:0x700000000061f",
+            "PRIORITY": "100"
+          }
+        },
+        "oper": {
+          "Ethernet0": "up",
+          "Ethernet12": "up",
+          "Ethernet4": "up",
+          "Ethernet8": "up"
+        },
+        "readback": {
+          "ACL_RULE": {
+            "CLIENT6|DENY_RA": {
+              "ICMPV6_TYPE": "134",
+              "NEXT_HEADER": "58",
+              "PACKET_ACTION": "DROP",
+              "priority": "3000"
+            }
+          },
+          "ACL_TABLE": {
+            "CLIENT6": {
+              "ports": [
+                "Ethernet0"
+              ],
+              "stage": "INGRESS",
+              "type": "L3V6"
+            }
+          }
+        },
+        "removed": true,
+        "rule_status": {
+          "CLIENT6|DENY_RA": "Active"
+        },
+        "stages": {
+          "oid:0x700000000061f": "SAI_ACL_STAGE_INGRESS"
+        },
+        "table_status": "Active"
+      },
+      {
+        "entries": {
+          "oid:0x8000000000628": {
+            "ACTION_COUNTER": "oid:0x9000000000627",
+            "ACTION_PACKET_ACTION": "SAI_PACKET_ACTION_DROP",
+            "ADMIN_STATE": "true",
+            "FIELD_ICMPV6_CODE": "0&mask:0xff",
+            "FIELD_ICMPV6_TYPE": "134&mask:0xff",
+            "FIELD_IPV6_NEXT_HEADER": "58&mask:0xff",
+            "PRIORITY": "3000",
+            "TABLE_ID": "oid:0x7000000000624"
+          }
+        },
+        "id": "sonic-fhs-ra-code",
+        "ingress": {
+          "Ethernet0": "oid:0xb000000000625",
+          "Ethernet12": null,
+          "Ethernet4": null,
+          "Ethernet8": null
+        },
+        "members": {
+          "oid:0xc000000000626": {
+            "ACL_TABLE_GROUP_ID": "oid:0xb000000000625",
+            "ACL_TABLE_ID": "oid:0x7000000000624",
+            "PRIORITY": "100"
+          }
+        },
+        "oper": {
+          "Ethernet0": "up",
+          "Ethernet12": "up",
+          "Ethernet4": "up",
+          "Ethernet8": "up"
+        },
+        "readback": {
+          "ACL_RULE": {
+            "CLIENT6|DENY_RA": {
+              "ICMPV6_CODE": "0",
+              "ICMPV6_TYPE": "134",
+              "NEXT_HEADER": "58",
+              "PACKET_ACTION": "DROP",
+              "priority": "3000"
+            }
+          },
+          "ACL_TABLE": {
+            "CLIENT6": {
+              "ports": [
+                "Ethernet0"
+              ],
+              "stage": "INGRESS",
+              "type": "L3V6"
+            }
+          }
+        },
+        "removed": true,
+        "rule_status": {
+          "CLIENT6|DENY_RA": "Active"
+        },
+        "stages": {
+          "oid:0x7000000000624": "SAI_ACL_STAGE_INGRESS"
+        },
+        "table_status": "Active"
+      },
+      {
+        "entries": {
+          "oid:0x800000000062f": {
+            "ACTION_COUNTER": "oid:0x900000000062e",
+            "ACTION_PACKET_ACTION": "SAI_PACKET_ACTION_DROP",
+            "ADMIN_STATE": "true",
+            "FIELD_ICMPV6_TYPE": "134&mask:0xff",
+            "FIELD_IPV6_NEXT_HEADER": "58&mask:0xff",
+            "PRIORITY": "3000",
+            "TABLE_ID": "oid:0x7000000000629"
+          }
+        },
+        "id": "sonic-fhs-ra-two-ports",
+        "ingress": {
+          "Ethernet0": "oid:0xb00000000062a",
+          "Ethernet12": null,
+          "Ethernet4": "oid:0xb00000000062c",
+          "Ethernet8": null
+        },
+        "members": {
+          "oid:0xc00000000062b": {
+            "ACL_TABLE_GROUP_ID": "oid:0xb00000000062a",
+            "ACL_TABLE_ID": "oid:0x7000000000629",
+            "PRIORITY": "100"
+          },
+          "oid:0xc00000000062d": {
+            "ACL_TABLE_GROUP_ID": "oid:0xb00000000062c",
+            "ACL_TABLE_ID": "oid:0x7000000000629",
+            "PRIORITY": "100"
+          }
+        },
+        "oper": {
+          "Ethernet0": "up",
+          "Ethernet12": "up",
+          "Ethernet4": "up",
+          "Ethernet8": "up"
+        },
+        "readback": {
+          "ACL_RULE": {
+            "CLIENT6|DENY_RA": {
+              "ICMPV6_TYPE": "134",
+              "NEXT_HEADER": "58",
+              "PACKET_ACTION": "DROP",
+              "priority": "3000"
+            }
+          },
+          "ACL_TABLE": {
+            "CLIENT6": {
+              "ports": [
+                "Ethernet0",
+                "Ethernet4"
+              ],
+              "stage": "INGRESS",
+              "type": "L3V6"
+            }
+          }
+        },
+        "removed": true,
+        "rule_status": {
+          "CLIENT6|DENY_RA": "Active"
+        },
+        "stages": {
+          "oid:0x7000000000629": "SAI_ACL_STAGE_INGRESS"
+        },
+        "table_status": "Active"
+      },
+      {
+        "entries": {
+          "oid:0x8000000000634": {
+            "ACTION_COUNTER": "oid:0x9000000000633",
+            "ACTION_PACKET_ACTION": "SAI_PACKET_ACTION_DROP",
+            "ADMIN_STATE": "true",
+            "FIELD_ICMPV6_TYPE": "134&mask:0xff",
+            "FIELD_IPV6_NEXT_HEADER": "58&mask:0xff",
+            "FIELD_OUTER_VLAN_ID": "120&mask:0xfff",
+            "PRIORITY": "3000",
+            "TABLE_ID": "oid:0x7000000000630"
+          }
+        },
+        "id": "sonic-fhs-ra-vlan",
+        "ingress": {
+          "Ethernet0": "oid:0xb000000000631",
+          "Ethernet12": null,
+          "Ethernet4": "oid:0x0",
+          "Ethernet8": null
+        },
+        "members": {
+          "oid:0xc000000000632": {
+            "ACL_TABLE_GROUP_ID": "oid:0xb000000000631",
+            "ACL_TABLE_ID": "oid:0x7000000000630",
+            "PRIORITY": "100"
+          }
+        },
+        "oper": {
+          "Ethernet0": "up",
+          "Ethernet12": "up",
+          "Ethernet4": "up",
+          "Ethernet8": "up"
+        },
+        "readback": {
+          "ACL_RULE": {
+            "CLIENT6|DENY_RA": {
+              "ICMPV6_TYPE": "134",
+              "NEXT_HEADER": "58",
+              "PACKET_ACTION": "DROP",
+              "VLAN_ID": "120",
+              "priority": "3000"
+            }
+          },
+          "ACL_TABLE": {
+            "CLIENT6": {
+              "ports": [
+                "Ethernet0"
+              ],
+              "stage": "INGRESS",
+              "type": "L3V6"
+            }
+          }
+        },
+        "removed": true,
+        "rule_status": {
+          "CLIENT6|DENY_RA": "Active"
+        },
+        "stages": {
+          "oid:0x7000000000630": "SAI_ACL_STAGE_INGRESS"
+        },
+        "table_status": "Active"
+      },
+      {
+        "entries": {
+          "oid:0x8000000000639": {
+            "ACTION_COUNTER": "oid:0x9000000000638",
+            "ACTION_PACKET_ACTION": "SAI_PACKET_ACTION_DROP",
+            "ADMIN_STATE": "true",
+            "FIELD_DST_IPV6": "ff02::1&mask:ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+            "FIELD_ICMPV6_CODE": "0&mask:0xff",
+            "FIELD_ICMPV6_TYPE": "134&mask:0xff",
+            "FIELD_IPV6_NEXT_HEADER": "58&mask:0xff",
+            "PRIORITY": "3000",
+            "TABLE_ID": "oid:0x7000000000635"
+          }
+        },
+        "id": "sonic-fhs-ra-multicast",
+        "ingress": {
+          "Ethernet0": "oid:0xb000000000636",
+          "Ethernet12": null,
+          "Ethernet4": "oid:0x0",
+          "Ethernet8": null
+        },
+        "members": {
+          "oid:0xc000000000637": {
+            "ACL_TABLE_GROUP_ID": "oid:0xb000000000636",
+            "ACL_TABLE_ID": "oid:0x7000000000635",
+            "PRIORITY": "100"
+          }
+        },
+        "oper": {
+          "Ethernet0": "up",
+          "Ethernet12": "up",
+          "Ethernet4": "up",
+          "Ethernet8": "up"
+        },
+        "readback": {
+          "ACL_RULE": {
+            "CLIENT6|DENY_MULTICAST_RA": {
+              "DST_IPV6": "ff02::1/128",
+              "ICMPV6_CODE": "0",
+              "ICMPV6_TYPE": "134",
+              "NEXT_HEADER": "58",
+              "PACKET_ACTION": "DROP",
+              "priority": "3000"
+            }
+          },
+          "ACL_TABLE": {
+            "CLIENT6": {
+              "ports": [
+                "Ethernet0"
+              ],
+              "stage": "INGRESS",
+              "type": "L3V6"
+            }
+          }
+        },
+        "removed": true,
+        "rule_status": {
+          "CLIENT6|DENY_MULTICAST_RA": "Active"
+        },
+        "stages": {
+          "oid:0x7000000000635": "SAI_ACL_STAGE_INGRESS"
+        },
+        "table_status": "Active"
+      },
+      {
+        "entries": {
+          "oid:0x800000000063e": {
+            "ACTION_COUNTER": "oid:0x900000000063d",
+            "ACTION_PACKET_ACTION": "SAI_PACKET_ACTION_DROP",
+            "ADMIN_STATE": "true",
+            "FIELD_ICMPV6_TYPE": "134&mask:0xff",
+            "FIELD_IPV6_NEXT_HEADER": "58&mask:0xff",
+            "FIELD_SRC_IPV6": "fe80::&mask:ffc0::",
+            "PRIORITY": "3000",
+            "TABLE_ID": "oid:0x700000000063a"
+          }
+        },
+        "id": "sonic-fhs-ra-link-local",
+        "ingress": {
+          "Ethernet0": "oid:0x0",
+          "Ethernet12": null,
+          "Ethernet4": "oid:0xb00000000063b",
+          "Ethernet8": null
+        },
+        "members": {
+          "oid:0xc00000000063c": {
+            "ACL_TABLE_GROUP_ID": "oid:0xb00000000063b",
+            "ACL_TABLE_ID": "oid:0x700000000063a",
+            "PRIORITY": "100"
+          }
+        },
+        "oper": {
+          "Ethernet0": "up",
+          "Ethernet12": "up",
+          "Ethernet4": "up",
+          "Ethernet8": "up"
+        },
+        "readback": {
+          "ACL_RULE": {
+            "CLIENT6|DENY_RA": {
+              "ICMPV6_TYPE": "134",
+              "NEXT_HEADER": "58",
+              "PACKET_ACTION": "DROP",
+              "SRC_IPV6": "fe80::/10",
+              "priority": "3000"
+            }
+          },
+          "ACL_TABLE": {
+            "CLIENT6": {
+              "ports": [
+                "Ethernet4"
+              ],
+              "stage": "INGRESS",
+              "type": "L3V6"
+            }
+          }
+        },
+        "removed": true,
+        "rule_status": {
+          "CLIENT6|DENY_RA": "Active"
+        },
+        "stages": {
+          "oid:0x700000000063a": "SAI_ACL_STAGE_INGRESS"
+        },
+        "table_status": "Active"
+      },
+      {
+        "entries": {
+          "oid:0x8000000000643": {
+            "ACTION_COUNTER": "oid:0x9000000000642",
+            "ACTION_PACKET_ACTION": "SAI_PACKET_ACTION_DROP",
+            "ADMIN_STATE": "true",
+            "FIELD_ICMPV6_TYPE": "134&mask:0xff",
+            "FIELD_IPV6_NEXT_HEADER": "58&mask:0xff",
+            "PRIORITY": "3000",
+            "TABLE_ID": "oid:0x700000000063f"
+          }
+        },
+        "id": "sonic-fhs-ra-protocol",
+        "ingress": {
+          "Ethernet0": "oid:0xb000000000640",
+          "Ethernet12": null,
+          "Ethernet4": "oid:0x0",
+          "Ethernet8": null
+        },
+        "members": {
+          "oid:0xc000000000641": {
+            "ACL_TABLE_GROUP_ID": "oid:0xb000000000640",
+            "ACL_TABLE_ID": "oid:0x700000000063f",
+            "PRIORITY": "100"
+          }
+        },
+        "oper": {
+          "Ethernet0": "up",
+          "Ethernet12": "up",
+          "Ethernet4": "up",
+          "Ethernet8": "up"
+        },
+        "readback": {
+          "ACL_RULE": {
+            "CLIENT6|DENY_RA": {
+              "ICMPV6_TYPE": "134",
+              "IP_PROTOCOL": "58",
+              "PACKET_ACTION": "DROP",
+              "priority": "3000"
+            }
+          },
+          "ACL_TABLE": {
+            "CLIENT6": {
+              "ports": [
+                "Ethernet0"
+              ],
+              "stage": "INGRESS",
+              "type": "L3V6"
+            }
+          }
+        },
+        "removed": true,
+        "rule_status": {
+          "CLIENT6|DENY_RA": "Active"
+        },
+        "stages": {
+          "oid:0x700000000063f": "SAI_ACL_STAGE_INGRESS"
+        },
+        "table_status": "Active"
+      },
+      {
+        "entries": {
+          "oid:0x8000000000648": {
+            "ACTION_COUNTER": "oid:0x9000000000647",
+            "ACTION_PACKET_ACTION": "SAI_PACKET_ACTION_DROP",
+            "ADMIN_STATE": "true",
+            "FIELD_ICMPV6_CODE": "0&mask:0xff",
+            "FIELD_ICMPV6_TYPE": "134&mask:0xff",
+            "FIELD_IPV6_NEXT_HEADER": "58&mask:0xff",
+            "PRIORITY": "3000",
+            "TABLE_ID": "oid:0x7000000000644"
+          },
+          "oid:0x800000000064a": {
+            "ACTION_COUNTER": "oid:0x9000000000649",
+            "ACTION_PACKET_ACTION": "SAI_PACKET_ACTION_FORWARD",
+            "ADMIN_STATE": "true",
+            "FIELD_ICMPV6_TYPE": "133&mask:0xff",
+            "FIELD_IPV6_NEXT_HEADER": "58&mask:0xff",
+            "PRIORITY": "2900",
+            "TABLE_ID": "oid:0x7000000000644"
+          },
+          "oid:0x800000000064c": {
+            "ACTION_COUNTER": "oid:0x900000000064b",
+            "ACTION_PACKET_ACTION": "SAI_PACKET_ACTION_FORWARD",
+            "ADMIN_STATE": "true",
+            "FIELD_ICMPV6_TYPE": "135&mask:0xff",
+            "FIELD_IPV6_NEXT_HEADER": "58&mask:0xff",
+            "PRIORITY": "2800",
+            "TABLE_ID": "oid:0x7000000000644"
+          },
+          "oid:0x800000000064e": {
+            "ACTION_COUNTER": "oid:0x900000000064d",
+            "ACTION_PACKET_ACTION": "SAI_PACKET_ACTION_FORWARD",
+            "ADMIN_STATE": "true",
+            "FIELD_ICMPV6_TYPE": "136&mask:0xff",
+            "FIELD_IPV6_NEXT_HEADER": "58&mask:0xff",
+            "PRIORITY": "2700",
+            "TABLE_ID": "oid:0x7000000000644"
+          }
+        },
+        "id": "sonic-fhs-ra-neighbors",
+        "ingress": {
+          "Ethernet0": "oid:0xb000000000645",
+          "Ethernet12": null,
+          "Ethernet4": "oid:0x0",
+          "Ethernet8": null
+        },
+        "members": {
+          "oid:0xc000000000646": {
+            "ACL_TABLE_GROUP_ID": "oid:0xb000000000645",
+            "ACL_TABLE_ID": "oid:0x7000000000644",
+            "PRIORITY": "100"
+          }
+        },
+        "oper": {
+          "Ethernet0": "up",
+          "Ethernet12": "up",
+          "Ethernet4": "up",
+          "Ethernet8": "up"
+        },
+        "readback": {
+          "ACL_RULE": {
+            "CLIENT6|ALLOW_NA": {
+              "ICMPV6_TYPE": "136",
+              "NEXT_HEADER": "58",
+              "PACKET_ACTION": "FORWARD",
+              "priority": "2700"
+            },
+            "CLIENT6|ALLOW_NS": {
+              "ICMPV6_TYPE": "135",
+              "NEXT_HEADER": "58",
+              "PACKET_ACTION": "FORWARD",
+              "priority": "2800"
+            },
+            "CLIENT6|ALLOW_RS": {
+              "ICMPV6_TYPE": "133",
+              "NEXT_HEADER": "58",
+              "PACKET_ACTION": "FORWARD",
+              "priority": "2900"
+            },
+            "CLIENT6|DENY_RA": {
+              "ICMPV6_CODE": "0",
+              "ICMPV6_TYPE": "134",
+              "NEXT_HEADER": "58",
+              "PACKET_ACTION": "DROP",
+              "priority": "3000"
+            }
+          },
+          "ACL_TABLE": {
+            "CLIENT6": {
+              "ports": [
+                "Ethernet0"
+              ],
+              "stage": "INGRESS",
+              "type": "L3V6"
+            }
+          }
+        },
+        "removed": true,
+        "rule_status": {
+          "CLIENT6|ALLOW_NA": "Active",
+          "CLIENT6|ALLOW_NS": "Active",
+          "CLIENT6|ALLOW_RS": "Active",
+          "CLIENT6|DENY_RA": "Active"
+        },
+        "stages": {
+          "oid:0x7000000000644": "SAI_ACL_STAGE_INGRESS"
+        },
+        "table_status": "Active"
+      },
+      {
+        "entries": {
+          "oid:0x8000000000653": {
+            "ACTION_COUNTER": "oid:0x9000000000652",
+            "ACTION_PACKET_ACTION": "SAI_PACKET_ACTION_DROP",
+            "ADMIN_STATE": "true",
+            "FIELD_IPV6_NEXT_HEADER": "17&mask:0xff",
+            "FIELD_L4_DST_PORT": "546&mask:0xffff",
+            "FIELD_L4_SRC_PORT": "547&mask:0xffff",
+            "PRIORITY": "3000",
+            "TABLE_ID": "oid:0x700000000064f"
+          }
+        },
+        "id": "sonic-fhs-dhcpv6-client",
+        "ingress": {
+          "Ethernet0": "oid:0xb000000000650",
+          "Ethernet12": null,
+          "Ethernet4": "oid:0x0",
+          "Ethernet8": null
+        },
+        "members": {
+          "oid:0xc000000000651": {
+            "ACL_TABLE_GROUP_ID": "oid:0xb000000000650",
+            "ACL_TABLE_ID": "oid:0x700000000064f",
+            "PRIORITY": "100"
+          }
+        },
+        "oper": {
+          "Ethernet0": "up",
+          "Ethernet12": "up",
+          "Ethernet4": "up",
+          "Ethernet8": "up"
+        },
+        "readback": {
+          "ACL_RULE": {
+            "CLIENT6|DENY_SERVER": {
+              "L4_DST_PORT": "546",
+              "L4_SRC_PORT": "547",
+              "NEXT_HEADER": "17",
+              "PACKET_ACTION": "DROP",
+              "priority": "3000"
+            }
+          },
+          "ACL_TABLE": {
+            "CLIENT6": {
+              "ports": [
+                "Ethernet0"
+              ],
+              "stage": "INGRESS",
+              "type": "L3V6"
+            }
+          }
+        },
+        "removed": true,
+        "rule_status": {
+          "CLIENT6|DENY_SERVER": "Active"
+        },
+        "stages": {
+          "oid:0x700000000064f": "SAI_ACL_STAGE_INGRESS"
+        },
+        "table_status": "Active"
+      },
+      {
+        "entries": {
+          "oid:0x800000000065a": {
+            "ACTION_COUNTER": "oid:0x9000000000659",
+            "ACTION_PACKET_ACTION": "SAI_PACKET_ACTION_DROP",
+            "ADMIN_STATE": "true",
+            "FIELD_IPV6_NEXT_HEADER": "17&mask:0xff",
+            "FIELD_L4_DST_PORT": "547&mask:0xffff",
+            "FIELD_L4_SRC_PORT": "547&mask:0xffff",
+            "PRIORITY": "3000",
+            "TABLE_ID": "oid:0x7000000000654"
+          },
+          "oid:0x800000000065c": {
+            "ACTION_COUNTER": "oid:0x900000000065b",
+            "ACTION_PACKET_ACTION": "SAI_PACKET_ACTION_DROP",
+            "ADMIN_STATE": "true",
+            "FIELD_IPV6_NEXT_HEADER": "17&mask:0xff",
+            "FIELD_L4_DST_PORT": "546&mask:0xffff",
+            "FIELD_L4_SRC_PORT": "547&mask:0xffff",
+            "PRIORITY": "2900",
+            "TABLE_ID": "oid:0x7000000000654"
+          }
+        },
+        "id": "sonic-fhs-dhcpv6-relay",
+        "ingress": {
+          "Ethernet0": "oid:0x0",
+          "Ethernet12": null,
+          "Ethernet4": "oid:0xb000000000655",
+          "Ethernet8": "oid:0xb000000000657"
+        },
+        "members": {
+          "oid:0xc000000000656": {
+            "ACL_TABLE_GROUP_ID": "oid:0xb000000000655",
+            "ACL_TABLE_ID": "oid:0x7000000000654",
+            "PRIORITY": "100"
+          },
+          "oid:0xc000000000658": {
+            "ACL_TABLE_GROUP_ID": "oid:0xb000000000657",
+            "ACL_TABLE_ID": "oid:0x7000000000654",
+            "PRIORITY": "100"
+          }
+        },
+        "oper": {
+          "Ethernet0": "up",
+          "Ethernet12": "up",
+          "Ethernet4": "up",
+          "Ethernet8": "up"
+        },
+        "readback": {
+          "ACL_RULE": {
+            "CLIENT6|DENY_RELAY": {
+              "L4_DST_PORT": "547",
+              "L4_SRC_PORT": "547",
+              "NEXT_HEADER": "17",
+              "PACKET_ACTION": "DROP",
+              "priority": "3000"
+            },
+            "CLIENT6|DENY_SERVER": {
+              "L4_DST_PORT": "546",
+              "L4_SRC_PORT": "547",
+              "NEXT_HEADER": "17",
+              "PACKET_ACTION": "DROP",
+              "priority": "2900"
+            }
+          },
+          "ACL_TABLE": {
+            "CLIENT6": {
+              "ports": [
+                "Ethernet4",
+                "Ethernet8"
+              ],
+              "stage": "INGRESS",
+              "type": "L3V6"
+            }
+          }
+        },
+        "removed": true,
+        "rule_status": {
+          "CLIENT6|DENY_RELAY": "Active",
+          "CLIENT6|DENY_SERVER": "Active"
+        },
+        "stages": {
+          "oid:0x7000000000654": "SAI_ACL_STAGE_INGRESS"
+        },
+        "table_status": "Active"
+      },
+      {
+        "entries": {
+          "oid:0x8000000000663": {
+            "ACTION_COUNTER": "oid:0x9000000000662",
+            "ACTION_PACKET_ACTION": "SAI_PACKET_ACTION_DROP",
+            "ADMIN_STATE": "true",
+            "FIELD_ICMPV6_CODE": "0&mask:0xff",
+            "FIELD_ICMPV6_TYPE": "134&mask:0xff",
+            "FIELD_IPV6_NEXT_HEADER": "58&mask:0xff",
+            "FIELD_OUTER_VLAN_ID": "220&mask:0xfff",
+            "PRIORITY": "3000",
+            "TABLE_ID": "oid:0x700000000065d"
+          },
+          "oid:0x8000000000665": {
+            "ACTION_COUNTER": "oid:0x9000000000664",
+            "ACTION_PACKET_ACTION": "SAI_PACKET_ACTION_DROP",
+            "ADMIN_STATE": "true",
+            "FIELD_IPV6_NEXT_HEADER": "17&mask:0xff",
+            "FIELD_L4_DST_PORT": "546&mask:0xffff",
+            "FIELD_L4_SRC_PORT": "547&mask:0xffff",
+            "FIELD_OUTER_VLAN_ID": "220&mask:0xfff",
+            "PRIORITY": "2900",
+            "TABLE_ID": "oid:0x700000000065d"
+          },
+          "oid:0x8000000000667": {
+            "ACTION_COUNTER": "oid:0x9000000000666",
+            "ACTION_PACKET_ACTION": "SAI_PACKET_ACTION_DROP",
+            "ADMIN_STATE": "true",
+            "FIELD_IPV6_NEXT_HEADER": "17&mask:0xff",
+            "FIELD_L4_DST_PORT": "547&mask:0xffff",
+            "FIELD_L4_SRC_PORT": "547&mask:0xffff",
+            "FIELD_OUTER_VLAN_ID": "220&mask:0xfff",
+            "PRIORITY": "2800",
+            "TABLE_ID": "oid:0x700000000065d"
+          }
+        },
+        "id": "sonic-fhs-combined",
+        "ingress": {
+          "Ethernet0": "oid:0xb00000000065e",
+          "Ethernet12": null,
+          "Ethernet4": "oid:0x0",
+          "Ethernet8": "oid:0xb000000000660"
+        },
+        "members": {
+          "oid:0xc00000000065f": {
+            "ACL_TABLE_GROUP_ID": "oid:0xb00000000065e",
+            "ACL_TABLE_ID": "oid:0x700000000065d",
+            "PRIORITY": "100"
+          },
+          "oid:0xc000000000661": {
+            "ACL_TABLE_GROUP_ID": "oid:0xb000000000660",
+            "ACL_TABLE_ID": "oid:0x700000000065d",
+            "PRIORITY": "100"
+          }
+        },
+        "oper": {
+          "Ethernet0": "up",
+          "Ethernet12": "up",
+          "Ethernet4": "up",
+          "Ethernet8": "up"
+        },
+        "readback": {
+          "ACL_RULE": {
+            "CLIENT6|DENY_RA": {
+              "ICMPV6_CODE": "0",
+              "ICMPV6_TYPE": "134",
+              "NEXT_HEADER": "58",
+              "PACKET_ACTION": "DROP",
+              "VLAN_ID": "220",
+              "priority": "3000"
+            },
+            "CLIENT6|DENY_RELAY": {
+              "L4_DST_PORT": "547",
+              "L4_SRC_PORT": "547",
+              "NEXT_HEADER": "17",
+              "PACKET_ACTION": "DROP",
+              "VLAN_ID": "220",
+              "priority": "2800"
+            },
+            "CLIENT6|DENY_SERVER": {
+              "L4_DST_PORT": "546",
+              "L4_SRC_PORT": "547",
+              "NEXT_HEADER": "17",
+              "PACKET_ACTION": "DROP",
+              "VLAN_ID": "220",
+              "priority": "2900"
+            }
+          },
+          "ACL_TABLE": {
+            "CLIENT6": {
+              "ports": [
+                "Ethernet0",
+                "Ethernet8"
+              ],
+              "stage": "INGRESS",
+              "type": "L3V6"
+            }
+          }
+        },
+        "removed": true,
+        "rule_status": {
+          "CLIENT6|DENY_RA": "Active",
+          "CLIENT6|DENY_RELAY": "Active",
+          "CLIENT6|DENY_SERVER": "Active"
+        },
+        "stages": {
+          "oid:0x700000000065d": "SAI_ACL_STAGE_INGRESS"
+        },
+        "table_status": "Active"
+      },
+      {
+        "entries": {
+          "oid:0x800000000066c": {
+            "ACTION_COUNTER": "oid:0x900000000066b",
+            "ACTION_PACKET_ACTION": "SAI_PACKET_ACTION_FORWARD",
+            "ADMIN_STATE": "true",
+            "FIELD_ICMPV6_CODE": "0&mask:0xff",
+            "FIELD_ICMPV6_TYPE": "128&mask:0xff",
+            "FIELD_IPV6_NEXT_HEADER": "58&mask:0xff",
+            "FIELD_OUTER_VLAN_ID": "4094&mask:0xfff",
+            "PRIORITY": "3000",
+            "TABLE_ID": "oid:0x7000000000668"
+          }
+        },
+        "id": "sonic-fhs-v6-control",
+        "ingress": {
+          "Ethernet0": "oid:0xb000000000669",
+          "Ethernet12": null,
+          "Ethernet4": "oid:0x0",
+          "Ethernet8": "oid:0x0"
+        },
+        "members": {
+          "oid:0xc00000000066a": {
+            "ACL_TABLE_GROUP_ID": "oid:0xb000000000669",
+            "ACL_TABLE_ID": "oid:0x7000000000668",
+            "PRIORITY": "100"
+          }
+        },
+        "oper": {
+          "Ethernet0": "up",
+          "Ethernet12": "up",
+          "Ethernet4": "up",
+          "Ethernet8": "up"
+        },
+        "readback": {
+          "ACL_RULE": {
+            "CLIENT6|ALLOW_ECHO": {
+              "ICMPV6_CODE": "0",
+              "ICMPV6_TYPE": "128",
+              "NEXT_HEADER": "58",
+              "PACKET_ACTION": "FORWARD",
+              "VLAN_ID": "4094",
+              "priority": "3000"
+            }
+          },
+          "ACL_TABLE": {
+            "CLIENT6": {
+              "ports": [
+                "Ethernet0"
+              ],
+              "stage": "INGRESS",
+              "type": "L3V6"
+            }
+          }
+        },
+        "removed": true,
+        "rule_status": {
+          "CLIENT6|ALLOW_ECHO": "Active"
+        },
+        "stages": {
+          "oid:0x7000000000668": "SAI_ACL_STAGE_INGRESS"
+        },
+        "table_status": "Active"
+      },
+      {
+        "entries": {
+          "oid:0x8000000000671": {
+            "ACTION_COUNTER": "oid:0x9000000000670",
+            "ACTION_PACKET_ACTION": "SAI_PACKET_ACTION_FORWARD",
+            "ADMIN_STATE": "true",
+            "FIELD_ICMP_CODE": "0&mask:0xff",
+            "FIELD_ICMP_TYPE": "8&mask:0xff",
+            "FIELD_IP_PROTOCOL": "1&mask:0xff",
+            "FIELD_OUTER_VLAN_ID": "1&mask:0xfff",
+            "PRIORITY": "3000",
+            "TABLE_ID": "oid:0x700000000066d"
+          }
+        },
+        "id": "sonic-fhs-v4-control",
+        "ingress": {
+          "Ethernet0": "oid:0xb00000000066e",
+          "Ethernet12": null,
+          "Ethernet4": "oid:0x0",
+          "Ethernet8": "oid:0x0"
+        },
+        "members": {
+          "oid:0xc00000000066f": {
+            "ACL_TABLE_GROUP_ID": "oid:0xb00000000066e",
+            "ACL_TABLE_ID": "oid:0x700000000066d",
+            "PRIORITY": "100"
+          }
+        },
+        "oper": {
+          "Ethernet0": "up",
+          "Ethernet12": "up",
+          "Ethernet4": "up",
+          "Ethernet8": "up"
+        },
+        "readback": {
+          "ACL_RULE": {
+            "CLIENT4|ALLOW_ECHO": {
+              "ICMP_CODE": "0",
+              "ICMP_TYPE": "8",
+              "IP_PROTOCOL": "1",
+              "PACKET_ACTION": "FORWARD",
+              "VLAN_ID": "1",
+              "priority": "3000"
+            }
+          },
+          "ACL_TABLE": {
+            "CLIENT4": {
+              "ports": [
+                "Ethernet0"
+              ],
+              "stage": "INGRESS",
+              "type": "L3"
+            }
+          }
+        },
+        "removed": true,
+        "rule_status": {
+          "CLIENT4|ALLOW_ECHO": "Active"
+        },
+        "stages": {
+          "oid:0x700000000066d": "SAI_ACL_STAGE_INGRESS"
+        },
+        "table_status": "Active"
+      }
+    ]
+  },
+  "removed": true,
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "started": "2026-12-31T18:33:13.557413+00:00",
+  "tap": true
+}

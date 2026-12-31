@@ -99,6 +99,47 @@ def link_mtu(table, value):
     return int(value)
 
 
+def first_hop_reviews(table):
+    """Flag the limits of static guard rules on a SONiC IPv6 ingress table."""
+    if table["family"] != "ipv6" or table["stage"] != "INGRESS":
+        return set()
+
+    issues = set()
+    earlier_allows = []
+    for rule in sorted(table["rule"], key=lambda item: -item["priority"]):
+        match = {m["kind"]: m["value"] for m in rule["match"]}
+        if "next-header" in match:
+            number = match.pop("next-header")
+            match["protocol"] = {"17": "udp", "58": "icmpv6"}.get(number, number)
+        if match.get("ip-type") in {"IP", "IPV6ANY"}:
+            del match["ip-type"]
+        for field in ("source-prefix", "destination-prefix"):
+            if match.get(field) == "::/0":
+                del match[field]
+        if rule["action"] != "drop":
+            earlier_allows.append(match)
+            continue
+        if match.get("icmpv6-type") == "134":
+            issues.add("sonic-router-advertisement-port-trust-review-required")
+        elif match.get("protocol") == "udp" and (
+            match.get("destination-port") == "546"
+            or (match.get("source-port") == "547" and match.get("destination-port") == "547")
+        ):
+            issues.add("sonic-dhcpv6-server-and-relay-path-review-required")
+            if {"source-port", "source-port-range"} & match.keys():
+                issues.add("sonic-dhcpv6-alternate-source-ports-unverified")
+        else:
+            continue
+        issues.add("sonic-first-hop-extension-headers-and-fragments-unverified")
+        if "outer-vlan-id" in match:
+            issues.add("sonic-first-hop-outer-vlan-scope-review-required")
+        if {"source-prefix", "destination-prefix", "icmpv6-code"} & match.keys():
+            issues.add("sonic-first-hop-limited-match-review-required")
+        if any(allow.items() <= match.items() for allow in earlier_allows):
+            issues.add("sonic-first-hop-higher-priority-forward-or-redirect")
+    return issues
+
+
 def mtu_reviews(device):
     """Compare only limits explicitly configured on the same logical path."""
     ports = [row["config"] for row in device.get("interfaces", {}).get("interface", ())]

@@ -2,7 +2,7 @@
 
 Rosetta checks network configuration files and translates supported settings between operating systems. The commands below work offline and leave your devices unchanged.
 
-**Pre-alpha.** Review the output and test it in a lab before deploying it. [Help test Rosetta with real configurations](#help-test-rosetta-on-real-networks).
+**Pre-alpha.** Review the output and test it in a lab before deploying it. [Try a production config offline and contribute a sanitized example](#help-test-rosetta-on-real-networks).
 
 OpenNV Rosetta is a fork of [NTC Rosetta](https://github.com/networktocode/ntc-rosetta) by **Network to Code**. [Credits](NOTICE) · [Apache 2.0 license](LICENSE)
 
@@ -125,9 +125,9 @@ See [how to translate a tagged Ethernet link, DNS and NTP](docs/openconfig.md#mo
 
 ## Help test Rosetta on real networks
 
-We developed and tested most features in virtual labs. Many tests confirm that a device saved a setting. Fewer check how it handled traffic. **Help us test the commands and variations you use in production.** [See what we tested on each OS](inventory/qualification.md).
+We developed and tested most features in virtual labs. For many features, we confirmed that one virtual device saved a setting. Fewer tests checked how traffic flowed. [See what we tested on each OS](inventory/qualification.md).
 
-**Test a production configuration offline.** Use a copy you’re authorized to review and keep it outside the repository. For example, to check an Arista EOS file in the parent directory, run
+**Help us find commands and variations we missed.** Test an authorized copy of a production configuration offline. Keep it outside the repository. Here’s how to check an Arista EOS file in the parent directory.
 
 ```sh
 .venv/bin/rosetta audit eos ../leaf.cfg
@@ -148,7 +148,7 @@ Use the Rosetta name as the OS argument in each command.
 | Cisco NX-OS | `nxos` | 160 |
 | Cisco IOS XR | `iosxr` | 156 |
 | Arista EOS | `eos` | 154 |
-| SONiC | `sonic` | 122 |
+| SONiC | `sonic` | 123 |
 | VyOS | `vyos` | 144 |
 
 ## Supported features by operating system
@@ -321,7 +321,7 @@ Open a table to see what Rosetta can read and write for that OS. Each entry has 
 | API | RESTCONF · gNMI and OpenConfig · Vendor APIs · Telemetry |
 | Visibility | Syslog · SNMP · sFlow · SPAN and ERSPAN · Packet capture · Active probes · Counters and thresholds · Environmental alarms |
 | Interfaces | Ethernet identity · Administrative state · Frame size · Port speed and duplex · Optics and PHY · Breakout and lanes · Chassis and stacking · Link detection · Loopback · Ethernet WAN · Routed Ethernet · 802.1Q subinterfaces · Port aggregation · LACP |
-| Switching | VLAN database · Access VLAN · Trunk VLANs · SVI and IRB · Bridging and FDB · STP · STP edge protection · Storm control · LLDP · Multichassis aggregation · Port security · 802.1X and MAB |
+| Switching | VLAN database · Access VLAN · Trunk VLANs · SVI and IRB · Bridging and FDB · STP · STP edge protection · Storm control · LLDP · Multichassis aggregation · Port security · 802.1X and MAB · [Static IPv6 router advertisement and DHCPv6 filters](lab/sonic/first_hop/README.md) |
 | IP | IPv4 addressing · IPv6 addressing · Neighbor discovery · VRF and route leaking · DHCP server · DHCP relay · DHCPv6 · FHRP VRRP · Anycast gateway · NAT44 · MTU and TTL exception rates |
 | Routing | Static routes · Policy-based routing · ECMP and hashing · BFD · OSPFv2 · OSPF areas · OSPF convergence · Redistribution · Prefix sets · Community sets · BGP large communities · AS path lists · Route maps |
 | BGP | Instance and AS · Neighbors · Templates · Address families · Session protection · Timers and restart · Policy attachment · Prefix limits · Origination · Path selection · Route reflection · BGP monitoring |

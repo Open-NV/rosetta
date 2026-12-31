@@ -8438,6 +8438,714 @@
       }
     }
   },
+  "sonic-fhs-combined": {
+    "native_sha256": "7535edf9142aa5fc44a3b8b6369654437a03620d645441977ead42b9f0d6cfa4",
+    "statements": 4,
+    "syntax_sha256": "dad45d1a5f16cc1f80ca02c2f0c4dc9749437a9511be0f615c7f93edba91f5e0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "family": "ipv6",
+              "name": "CLIENT6",
+              "native-platform": "sonic",
+              "ports": [
+                "Ethernet0",
+                "Ethernet8"
+              ],
+              "rule": [
+                {
+                  "action": "drop",
+                  "match": [
+                    {
+                      "kind": "next-header",
+                      "value": "58"
+                    },
+                    {
+                      "kind": "icmpv6-type",
+                      "value": "134"
+                    },
+                    {
+                      "kind": "icmpv6-code",
+                      "value": "0"
+                    },
+                    {
+                      "kind": "outer-vlan-id",
+                      "value": "220"
+                    }
+                  ],
+                  "native-key": "CLIENT6|DENY_RA",
+                  "priority": 3000,
+                  "sequence": 1
+                },
+                {
+                  "action": "drop",
+                  "match": [
+                    {
+                      "kind": "next-header",
+                      "value": "17"
+                    },
+                    {
+                      "kind": "source-port",
+                      "value": "547"
+                    },
+                    {
+                      "kind": "destination-port",
+                      "value": "546"
+                    },
+                    {
+                      "kind": "outer-vlan-id",
+                      "value": "220"
+                    }
+                  ],
+                  "native-key": "CLIENT6|DENY_SERVER",
+                  "priority": 2900,
+                  "sequence": 2
+                },
+                {
+                  "action": "drop",
+                  "match": [
+                    {
+                      "kind": "next-header",
+                      "value": "17"
+                    },
+                    {
+                      "kind": "source-port",
+                      "value": "547"
+                    },
+                    {
+                      "kind": "destination-port",
+                      "value": "547"
+                    },
+                    {
+                      "kind": "outer-vlan-id",
+                      "value": "220"
+                    }
+                  ],
+                  "native-key": "CLIENT6|DENY_RELAY",
+                  "priority": 2800,
+                  "sequence": 3
+                }
+              ],
+              "stage": "INGRESS",
+              "style": "ipv6"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-fhs-dhcpv6-client": {
+    "native_sha256": "9db1b92624c3402b761e37e057c539f30ac21b2e010f385ea3b93239845cad30",
+    "statements": 2,
+    "syntax_sha256": "3933e5d93dabdd88504f78e7af7c9ac9958681351fdd588e5fa7cb6323665a6c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "family": "ipv6",
+              "name": "CLIENT6",
+              "native-platform": "sonic",
+              "ports": [
+                "Ethernet0"
+              ],
+              "rule": [
+                {
+                  "action": "drop",
+                  "match": [
+                    {
+                      "kind": "next-header",
+                      "value": "17"
+                    },
+                    {
+                      "kind": "source-port",
+                      "value": "547"
+                    },
+                    {
+                      "kind": "destination-port",
+                      "value": "546"
+                    }
+                  ],
+                  "native-key": "CLIENT6|DENY_SERVER",
+                  "priority": 3000,
+                  "sequence": 1
+                }
+              ],
+              "stage": "INGRESS",
+              "style": "ipv6"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-fhs-dhcpv6-relay": {
+    "native_sha256": "afb74213ca98ae760cd64c8eb3d27d634cb9fdff881a1e5a6844147fb214aacb",
+    "statements": 3,
+    "syntax_sha256": "cd60f0d8e8965398104480aec1ac295e9b7c36a5ff958b888b18b6999a29c1b5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "family": "ipv6",
+              "name": "CLIENT6",
+              "native-platform": "sonic",
+              "ports": [
+                "Ethernet4",
+                "Ethernet8"
+              ],
+              "rule": [
+                {
+                  "action": "drop",
+                  "match": [
+                    {
+                      "kind": "next-header",
+                      "value": "17"
+                    },
+                    {
+                      "kind": "source-port",
+                      "value": "547"
+                    },
+                    {
+                      "kind": "destination-port",
+                      "value": "547"
+                    }
+                  ],
+                  "native-key": "CLIENT6|DENY_RELAY",
+                  "priority": 3000,
+                  "sequence": 1
+                },
+                {
+                  "action": "drop",
+                  "match": [
+                    {
+                      "kind": "next-header",
+                      "value": "17"
+                    },
+                    {
+                      "kind": "source-port",
+                      "value": "547"
+                    },
+                    {
+                      "kind": "destination-port",
+                      "value": "546"
+                    }
+                  ],
+                  "native-key": "CLIENT6|DENY_SERVER",
+                  "priority": 2900,
+                  "sequence": 2
+                }
+              ],
+              "stage": "INGRESS",
+              "style": "ipv6"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-fhs-ra": {
+    "native_sha256": "7e30e91b4ad0c6c459e417c06f1ee9bb84b366e65c0a1ca05bfa88fdd65e6ec1",
+    "statements": 2,
+    "syntax_sha256": "c92bde0ecf2d46c584bbcc4e466871d335a8059a5d74a92a4bbe53ff63bc93d5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "family": "ipv6",
+              "name": "CLIENT6",
+              "native-platform": "sonic",
+              "ports": [
+                "Ethernet0"
+              ],
+              "rule": [
+                {
+                  "action": "drop",
+                  "match": [
+                    {
+                      "kind": "next-header",
+                      "value": "58"
+                    },
+                    {
+                      "kind": "icmpv6-type",
+                      "value": "134"
+                    }
+                  ],
+                  "native-key": "CLIENT6|DENY_RA",
+                  "priority": 3000,
+                  "sequence": 1
+                }
+              ],
+              "stage": "INGRESS",
+              "style": "ipv6"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-fhs-ra-code": {
+    "native_sha256": "6897eb989ef86ecfd5843d0402b25d7cd045783b904298a6b05117e4b116f7e3",
+    "statements": 2,
+    "syntax_sha256": "8ffd2117d916dc1bee2f318e0ce297b70c16cd3076e1536817c736b16f2d701b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "family": "ipv6",
+              "name": "CLIENT6",
+              "native-platform": "sonic",
+              "ports": [
+                "Ethernet0"
+              ],
+              "rule": [
+                {
+                  "action": "drop",
+                  "match": [
+                    {
+                      "kind": "next-header",
+                      "value": "58"
+                    },
+                    {
+                      "kind": "icmpv6-type",
+                      "value": "134"
+                    },
+                    {
+                      "kind": "icmpv6-code",
+                      "value": "0"
+                    }
+                  ],
+                  "native-key": "CLIENT6|DENY_RA",
+                  "priority": 3000,
+                  "sequence": 1
+                }
+              ],
+              "stage": "INGRESS",
+              "style": "ipv6"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-fhs-ra-link-local": {
+    "native_sha256": "ba00581f9ca15b848fa8af635068fd6c9a0310307a916d3c5cc25caec2a4c169",
+    "statements": 2,
+    "syntax_sha256": "1cf8a4497154a852559136c61e701ff0e78be2b533c2a104582e6488e14ecee6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "family": "ipv6",
+              "name": "CLIENT6",
+              "native-platform": "sonic",
+              "ports": [
+                "Ethernet4"
+              ],
+              "rule": [
+                {
+                  "action": "drop",
+                  "match": [
+                    {
+                      "kind": "source-prefix",
+                      "value": "fe80::/10"
+                    },
+                    {
+                      "kind": "next-header",
+                      "value": "58"
+                    },
+                    {
+                      "kind": "icmpv6-type",
+                      "value": "134"
+                    }
+                  ],
+                  "native-key": "CLIENT6|DENY_RA",
+                  "priority": 3000,
+                  "sequence": 1
+                }
+              ],
+              "stage": "INGRESS",
+              "style": "ipv6"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-fhs-ra-multicast": {
+    "native_sha256": "52d40ee6946edfcf7fbedef3a7e2d77b63419df0667c1602e5bd2fff78f8c4c1",
+    "statements": 2,
+    "syntax_sha256": "179728cd5955550f2f1e297479965957957cd7b77c8a1ee209de98eadad42b99",
+    "typed": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "family": "ipv6",
+              "name": "CLIENT6",
+              "native-platform": "sonic",
+              "ports": [
+                "Ethernet0"
+              ],
+              "rule": [
+                {
+                  "action": "drop",
+                  "match": [
+                    {
+                      "kind": "destination-prefix",
+                      "value": "ff02::1/128"
+                    },
+                    {
+                      "kind": "next-header",
+                      "value": "58"
+                    },
+                    {
+                      "kind": "icmpv6-type",
+                      "value": "134"
+                    },
+                    {
+                      "kind": "icmpv6-code",
+                      "value": "0"
+                    }
+                  ],
+                  "native-key": "CLIENT6|DENY_MULTICAST_RA",
+                  "priority": 3000,
+                  "sequence": 1
+                }
+              ],
+              "stage": "INGRESS",
+              "style": "ipv6"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-fhs-ra-neighbors": {
+    "native_sha256": "f765f6f2ac325c8030b9f44006e1304c1c3897f3a963680953e8e784ad571f81",
+    "statements": 5,
+    "syntax_sha256": "c40552430dc8be1f41c854b2db8e241e44efc44dbf190c9b1f46b8c4b8faa582",
+    "typed": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "family": "ipv6",
+              "name": "CLIENT6",
+              "native-platform": "sonic",
+              "ports": [
+                "Ethernet0"
+              ],
+              "rule": [
+                {
+                  "action": "drop",
+                  "match": [
+                    {
+                      "kind": "next-header",
+                      "value": "58"
+                    },
+                    {
+                      "kind": "icmpv6-type",
+                      "value": "134"
+                    },
+                    {
+                      "kind": "icmpv6-code",
+                      "value": "0"
+                    }
+                  ],
+                  "native-key": "CLIENT6|DENY_RA",
+                  "priority": 3000,
+                  "sequence": 1
+                },
+                {
+                  "action": "accept",
+                  "match": [
+                    {
+                      "kind": "next-header",
+                      "value": "58"
+                    },
+                    {
+                      "kind": "icmpv6-type",
+                      "value": "133"
+                    }
+                  ],
+                  "native-key": "CLIENT6|ALLOW_RS",
+                  "priority": 2900,
+                  "sequence": 2
+                },
+                {
+                  "action": "accept",
+                  "match": [
+                    {
+                      "kind": "next-header",
+                      "value": "58"
+                    },
+                    {
+                      "kind": "icmpv6-type",
+                      "value": "135"
+                    }
+                  ],
+                  "native-key": "CLIENT6|ALLOW_NS",
+                  "priority": 2800,
+                  "sequence": 3
+                },
+                {
+                  "action": "accept",
+                  "match": [
+                    {
+                      "kind": "next-header",
+                      "value": "58"
+                    },
+                    {
+                      "kind": "icmpv6-type",
+                      "value": "136"
+                    }
+                  ],
+                  "native-key": "CLIENT6|ALLOW_NA",
+                  "priority": 2700,
+                  "sequence": 4
+                }
+              ],
+              "stage": "INGRESS",
+              "style": "ipv6"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-fhs-ra-protocol": {
+    "native_sha256": "942b0cced96b190fa4bd12fd72adae625e7d375d18e823696e852bf2675d1894",
+    "statements": 2,
+    "syntax_sha256": "08a25d689b24c42a0be1b739274d34b9af95d665ae102ca8d355549308b75253",
+    "typed": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "family": "ipv6",
+              "name": "CLIENT6",
+              "native-platform": "sonic",
+              "ports": [
+                "Ethernet0"
+              ],
+              "rule": [
+                {
+                  "action": "drop",
+                  "match": [
+                    {
+                      "kind": "protocol",
+                      "value": "icmpv6"
+                    },
+                    {
+                      "kind": "icmpv6-type",
+                      "value": "134"
+                    }
+                  ],
+                  "native-key": "CLIENT6|DENY_RA",
+                  "priority": 3000,
+                  "sequence": 1
+                }
+              ],
+              "stage": "INGRESS",
+              "style": "ipv6"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-fhs-ra-two-ports": {
+    "native_sha256": "24c14062542fbced778f247cb3bd154a0c7753c2e206fddddbfd94861c0bf314",
+    "statements": 2,
+    "syntax_sha256": "4d6e7a8a3b7075c33c9849061b184a4818f89d06281e5c5008133a60455584bb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "family": "ipv6",
+              "name": "CLIENT6",
+              "native-platform": "sonic",
+              "ports": [
+                "Ethernet0",
+                "Ethernet4"
+              ],
+              "rule": [
+                {
+                  "action": "drop",
+                  "match": [
+                    {
+                      "kind": "next-header",
+                      "value": "58"
+                    },
+                    {
+                      "kind": "icmpv6-type",
+                      "value": "134"
+                    }
+                  ],
+                  "native-key": "CLIENT6|DENY_RA",
+                  "priority": 3000,
+                  "sequence": 1
+                }
+              ],
+              "stage": "INGRESS",
+              "style": "ipv6"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-fhs-ra-vlan": {
+    "native_sha256": "216dd702c63c7096542a529e7ca67fda683ecc9e425842265c8c9292dac3d45d",
+    "statements": 2,
+    "syntax_sha256": "69e66a4f7662467aace4f5e7a8834b28f97996c0251b91433fc2357feae524e5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "family": "ipv6",
+              "name": "CLIENT6",
+              "native-platform": "sonic",
+              "ports": [
+                "Ethernet0"
+              ],
+              "rule": [
+                {
+                  "action": "drop",
+                  "match": [
+                    {
+                      "kind": "next-header",
+                      "value": "58"
+                    },
+                    {
+                      "kind": "icmpv6-type",
+                      "value": "134"
+                    },
+                    {
+                      "kind": "outer-vlan-id",
+                      "value": "120"
+                    }
+                  ],
+                  "native-key": "CLIENT6|DENY_RA",
+                  "priority": 3000,
+                  "sequence": 1
+                }
+              ],
+              "stage": "INGRESS",
+              "style": "ipv6"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-fhs-v4-control": {
+    "native_sha256": "8ae48c7a9fb24ee90a60bb5fb8b90d4e35ead4fb6626a5c618862a0d051e5d86",
+    "statements": 2,
+    "syntax_sha256": "55ab16524dcc797d1f012ec5a5b38997aa3f6051785ae97ccaa3841796dbe733",
+    "typed": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "family": "ipv4",
+              "name": "CLIENT4",
+              "native-platform": "sonic",
+              "ports": [
+                "Ethernet0"
+              ],
+              "rule": [
+                {
+                  "action": "accept",
+                  "match": [
+                    {
+                      "kind": "protocol",
+                      "value": "icmp"
+                    },
+                    {
+                      "kind": "icmp-type",
+                      "value": "8"
+                    },
+                    {
+                      "kind": "icmp-code",
+                      "value": "0"
+                    },
+                    {
+                      "kind": "outer-vlan-id",
+                      "value": "1"
+                    }
+                  ],
+                  "native-key": "CLIENT4|ALLOW_ECHO",
+                  "priority": 3000,
+                  "sequence": 1
+                }
+              ],
+              "stage": "INGRESS",
+              "style": "extended"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-fhs-v6-control": {
+    "native_sha256": "718cecb3202148bf775d4df8be5b252407e172bdac7eceecdda3f560fb683641",
+    "statements": 2,
+    "syntax_sha256": "6bf5e18f94139342c9044a2d4c0b9ea63268faed414f9fe60320096732b9771a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "family": "ipv6",
+              "name": "CLIENT6",
+              "native-platform": "sonic",
+              "ports": [
+                "Ethernet0"
+              ],
+              "rule": [
+                {
+                  "action": "accept",
+                  "match": [
+                    {
+                      "kind": "next-header",
+                      "value": "58"
+                    },
+                    {
+                      "kind": "icmpv6-type",
+                      "value": "128"
+                    },
+                    {
+                      "kind": "icmpv6-code",
+                      "value": "0"
+                    },
+                    {
+                      "kind": "outer-vlan-id",
+                      "value": "4094"
+                    }
+                  ],
+                  "native-key": "CLIENT6|ALLOW_ECHO",
+                  "priority": 3000,
+                  "sequence": 1
+                }
+              ],
+              "stage": "INGRESS",
+              "style": "ipv6"
+            }
+          ]
+        }
+      }
+    }
+  },
   "sonic-flex-acl": {
     "native_sha256": "4a0b92227859b28df8999c9f1202b67fca3c68d671b49d2e01ff143c4206cfd3",
     "statements": 1,

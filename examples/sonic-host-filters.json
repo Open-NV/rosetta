@@ -1,0 +1,38 @@
+{
+  "ACL_TABLE": {
+    "CLIENT6": {
+      "type": "L3V6",
+      "stage": "INGRESS",
+      "ports": [
+        "Ethernet0",
+        "Ethernet8"
+      ]
+    }
+  },
+  "ACL_RULE": {
+    "CLIENT6|DENY_RA": {
+      "priority": "3000",
+      "PACKET_ACTION": "DROP",
+      "NEXT_HEADER": "58",
+      "ICMPV6_TYPE": "134",
+      "ICMPV6_CODE": "0",
+      "VLAN_ID": "220"
+    },
+    "CLIENT6|DENY_SERVER": {
+      "priority": "2900",
+      "PACKET_ACTION": "DROP",
+      "NEXT_HEADER": "17",
+      "L4_SRC_PORT": "547",
+      "L4_DST_PORT": "546",
+      "VLAN_ID": "220"
+    },
+    "CLIENT6|DENY_RELAY": {
+      "priority": "2800",
+      "PACKET_ACTION": "DROP",
+      "NEXT_HEADER": "17",
+      "L4_SRC_PORT": "547",
+      "L4_DST_PORT": "547",
+      "VLAN_ID": "220"
+    }
+  }
+}

@@ -16,13 +16,16 @@ The [service policy examples](sonic-feature.md) cover CONFIG_DB startup settings
 
 [Ingress ACL redirects](sonic-redirect.md) now include native CONFIG_DB examples for IPv4 and IPv6. The virtual switch returned the specified fields for twelve next-hop cases and two direct port redirects. The separate [FRR traffic trial](frr-split.md) exercised a different forwarding path. [Two native switch trials](../lab/sonic/acl_redirect/README.md) checked installation, neighbor changes and removal. Hardware behavior, restart and packet delivery remain open.
 
+## IPv6 filters on host ports
+
+[Static router advertisement and DHCPv6 filters](../lab/sonic/first_hop/README.md) were installed on the community virtual switch. Hardware enforcement and protocol-aware protection remain unverified. [AsterNOS Routing and Gateway RA Guard](sonic-asternos-raguard.md) uses separate distribution commands.
+
 ## Other unverified configuration paths
 
 | Area | Evidence and open question |
 | --- | --- |
 | Power over Ethernet | [Dell Enterprise CLI examples](sonic-dell-poe.md) need an eligible power-sourcing port, a powered device and budget measurements. |
 | Source guard and QinQ | [AsterNOS Enterprise v6 examples](sonic-distribution.md#asternos-product-lines) use vendor commands. Community table ownership and physical enforcement remain open. |
-| IPv6 first-hop security | [AsterNOS Routing and Gateway RA Guard](sonic-asternos-raguard.md) covers a single protection mechanism in a separate product line. |
 | DHCP snooping | [Micas and Dell distribution examples](sonic-distribution.md#dhcp-snooping-on-micas-and-dell) have separate model checks. A supported community table and its binding lifecycle remain unverified. |
 | IGMP snooping | The [upstream issue](https://github.com/sonic-net/SONiC/issues/2528) discusses the feature. The pinned community index has no snooping table. Verify the actual release and its configuration interface. |
 | PTP and SyncE | The [PTP design](https://github.com/sonic-net/SONiC/blob/master/doc/ptp/ptp.md) describes LinuxPTP, hardware clocks, driver and timestamp requirements. Confirm the hardware clock, trapping and device-specific persistence. The index has no PTP or SyncE table. |

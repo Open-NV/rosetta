@@ -4177,5 +4177,96 @@
     "source": "https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/tests/test_acl.py#L729-L773",
     "assumption": "Synthetic ingress ACL derived from the pinned switch software. Direct output to a physical port or bundle is a port redirect and supplies no IP next hop. Check address family support, programming and traffic separately from database storage.",
     "native": "{\n  \"ACL_TABLE\": {\n    \"EXTRANET6\": {\n      \"type\": \"L3V6\",\n      \"stage\": \"INGRESS\",\n      \"ports\": [\n        \"Ethernet0\"\n      ]\n    }\n  },\n  \"ACL_RULE\": {\n    \"EXTRANET6|PARTNER\": {\n      \"priority\": \"2020\",\n      \"REDIRECT_ACTION\": \"PortChannel10\",\n      \"SRC_IPV6\": \"2001:db8:10::/48\",\n      \"DST_IPV6\": \"2001:db8:30::/48\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-fhs-ra",
+    "feature": "ipv6-host-port-filter",
+    "source": "https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/orchagent/aclorch.cpp#L4085-L4103",
+    "assumption": "Synthetic SONiC ingress ACL. Match router advertisements of any code on a host port. Header chain parsing is unverified. Check physical port scope, rule order and traffic on the target switch.",
+    "native": "{\n  \"ACL_TABLE\": {\n    \"CLIENT6\": {\n      \"type\": \"L3V6\",\n      \"stage\": \"INGRESS\",\n      \"ports\": [\n        \"Ethernet0\"\n      ]\n    }\n  },\n  \"ACL_RULE\": {\n    \"CLIENT6|DENY_RA\": {\n      \"priority\": \"3000\",\n      \"PACKET_ACTION\": \"DROP\",\n      \"NEXT_HEADER\": \"58\",\n      \"ICMPV6_TYPE\": \"134\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-fhs-ra-code",
+    "feature": "ipv6-host-port-filter",
+    "source": "https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/tests/test_acl.py#L700-L720",
+    "assumption": "Synthetic SONiC ingress ACL. Limit the match to code zero. Other codes are outside this rule. Check physical port scope, rule order and traffic on the target switch.",
+    "native": "{\n  \"ACL_TABLE\": {\n    \"CLIENT6\": {\n      \"type\": \"L3V6\",\n      \"stage\": \"INGRESS\",\n      \"ports\": [\n        \"Ethernet0\"\n      ]\n    }\n  },\n  \"ACL_RULE\": {\n    \"CLIENT6|DENY_RA\": {\n      \"priority\": \"3000\",\n      \"PACKET_ACTION\": \"DROP\",\n      \"NEXT_HEADER\": \"58\",\n      \"ICMPV6_TYPE\": \"134\",\n      \"ICMPV6_CODE\": \"0\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-fhs-ra-two-ports",
+    "feature": "ipv6-host-port-filter",
+    "source": "https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/orchagent/aclorch.cpp#L4085-L4103",
+    "assumption": "Synthetic SONiC ingress ACL. Use the same filter on two host ports. Leave router ports outside the table. Check physical port scope, rule order and traffic on the target switch.",
+    "native": "{\n  \"ACL_TABLE\": {\n    \"CLIENT6\": {\n      \"type\": \"L3V6\",\n      \"stage\": \"INGRESS\",\n      \"ports\": [\n        \"Ethernet0\",\n        \"Ethernet4\"\n      ]\n    }\n  },\n  \"ACL_RULE\": {\n    \"CLIENT6|DENY_RA\": {\n      \"priority\": \"3000\",\n      \"PACKET_ACTION\": \"DROP\",\n      \"NEXT_HEADER\": \"58\",\n      \"ICMPV6_TYPE\": \"134\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-fhs-ra-vlan",
+    "feature": "ipv6-host-port-filter",
+    "source": "https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/tests/test_acl.py#L555-L581",
+    "assumption": "Synthetic SONiC ingress ACL. Limit the advertisement rule to outer VLAN 120. Other VLANs need their own rules. Check physical port scope, rule order and traffic on the target switch.",
+    "native": "{\n  \"ACL_TABLE\": {\n    \"CLIENT6\": {\n      \"type\": \"L3V6\",\n      \"stage\": \"INGRESS\",\n      \"ports\": [\n        \"Ethernet0\"\n      ]\n    }\n  },\n  \"ACL_RULE\": {\n    \"CLIENT6|DENY_RA\": {\n      \"priority\": \"3000\",\n      \"PACKET_ACTION\": \"DROP\",\n      \"NEXT_HEADER\": \"58\",\n      \"ICMPV6_TYPE\": \"134\",\n      \"VLAN_ID\": \"120\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-fhs-ra-multicast",
+    "feature": "ipv6-host-port-filter",
+    "source": "https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/orchagent/aclorch.cpp#L4085-L4103",
+    "assumption": "Synthetic SONiC ingress ACL. Only the all-nodes multicast destination matches. Solicited unicast replies are outside this rule. Check physical port scope, rule order and traffic on the target switch.",
+    "native": "{\n  \"ACL_TABLE\": {\n    \"CLIENT6\": {\n      \"type\": \"L3V6\",\n      \"stage\": \"INGRESS\",\n      \"ports\": [\n        \"Ethernet0\"\n      ]\n    }\n  },\n  \"ACL_RULE\": {\n    \"CLIENT6|DENY_MULTICAST_RA\": {\n      \"priority\": \"3000\",\n      \"PACKET_ACTION\": \"DROP\",\n      \"NEXT_HEADER\": \"58\",\n      \"ICMPV6_TYPE\": \"134\",\n      \"ICMPV6_CODE\": \"0\",\n      \"DST_IPV6\": \"ff02::1/128\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-fhs-ra-link-local",
+    "feature": "ipv6-host-port-filter",
+    "source": "https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/orchagent/aclorch.cpp#L4085-L4103",
+    "assumption": "Synthetic SONiC ingress ACL. Only link-local sources match. Source address checks alone do not prove port trust. Check physical port scope, rule order and traffic on the target switch.",
+    "native": "{\n  \"ACL_TABLE\": {\n    \"CLIENT6\": {\n      \"type\": \"L3V6\",\n      \"stage\": \"INGRESS\",\n      \"ports\": [\n        \"Ethernet4\"\n      ]\n    }\n  },\n  \"ACL_RULE\": {\n    \"CLIENT6|DENY_RA\": {\n      \"priority\": \"3000\",\n      \"PACKET_ACTION\": \"DROP\",\n      \"NEXT_HEADER\": \"58\",\n      \"ICMPV6_TYPE\": \"134\",\n      \"SRC_IPV6\": \"fe80::/10\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-fhs-ra-protocol",
+    "feature": "ipv6-host-port-filter",
+    "source": "https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/orchagent/aclorch.cpp#L1334-L1341",
+    "assumption": "Synthetic SONiC ingress ACL. Older IP_PROTOCOL spelling on an IPv6 table relies on the switch compatibility mapping. Check physical port scope, rule order and traffic on the target switch.",
+    "native": "{\n  \"ACL_TABLE\": {\n    \"CLIENT6\": {\n      \"type\": \"L3V6\",\n      \"stage\": \"INGRESS\",\n      \"ports\": [\n        \"Ethernet0\"\n      ]\n    }\n  },\n  \"ACL_RULE\": {\n    \"CLIENT6|DENY_RA\": {\n      \"priority\": \"3000\",\n      \"PACKET_ACTION\": \"DROP\",\n      \"IP_PROTOCOL\": \"58\",\n      \"ICMPV6_TYPE\": \"134\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-fhs-ra-neighbors",
+    "feature": "ipv6-host-port-filter",
+    "source": "https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/orchagent/aclorch.cpp#L4085-L4103",
+    "assumption": "Synthetic SONiC ingress ACL. Keep router solicitations and neighbor discovery separate from router advertisements. Review the implicit table action. Check physical port scope, rule order and traffic on the target switch.",
+    "native": "{\n  \"ACL_TABLE\": {\n    \"CLIENT6\": {\n      \"type\": \"L3V6\",\n      \"stage\": \"INGRESS\",\n      \"ports\": [\n        \"Ethernet0\"\n      ]\n    }\n  },\n  \"ACL_RULE\": {\n    \"CLIENT6|DENY_RA\": {\n      \"priority\": \"3000\",\n      \"PACKET_ACTION\": \"DROP\",\n      \"NEXT_HEADER\": \"58\",\n      \"ICMPV6_TYPE\": \"134\",\n      \"ICMPV6_CODE\": \"0\"\n    },\n    \"CLIENT6|ALLOW_RS\": {\n      \"priority\": \"2900\",\n      \"PACKET_ACTION\": \"FORWARD\",\n      \"NEXT_HEADER\": \"58\",\n      \"ICMPV6_TYPE\": \"133\"\n    },\n    \"CLIENT6|ALLOW_NS\": {\n      \"priority\": \"2800\",\n      \"PACKET_ACTION\": \"FORWARD\",\n      \"NEXT_HEADER\": \"58\",\n      \"ICMPV6_TYPE\": \"135\"\n    },\n    \"CLIENT6|ALLOW_NA\": {\n      \"priority\": \"2700\",\n      \"PACKET_ACTION\": \"FORWARD\",\n      \"NEXT_HEADER\": \"58\",\n      \"ICMPV6_TYPE\": \"136\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-fhs-dhcpv6-client",
+    "feature": "ipv6-host-port-filter",
+    "source": "https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/orchagent/aclorch.cpp#L4085-L4103",
+    "assumption": "Synthetic SONiC ingress ACL. Block the usual server-to-client UDP port pair on a client port. Relay paths and alternate source ports need separate checks. Check physical port scope, rule order and traffic on the target switch.",
+    "native": "{\n  \"ACL_TABLE\": {\n    \"CLIENT6\": {\n      \"type\": \"L3V6\",\n      \"stage\": \"INGRESS\",\n      \"ports\": [\n        \"Ethernet0\"\n      ]\n    }\n  },\n  \"ACL_RULE\": {\n    \"CLIENT6|DENY_SERVER\": {\n      \"priority\": \"3000\",\n      \"PACKET_ACTION\": \"DROP\",\n      \"NEXT_HEADER\": \"17\",\n      \"L4_SRC_PORT\": \"547\",\n      \"L4_DST_PORT\": \"546\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-fhs-dhcpv6-relay",
+    "feature": "ipv6-host-port-filter",
+    "source": "https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/orchagent/aclorch.cpp#L4085-L4103",
+    "assumption": "Synthetic SONiC ingress ACL. Restrict server and relay UDP traffic on a host-facing port. Exclude legitimate relay uplinks. Check physical port scope, rule order and traffic on the target switch.",
+    "native": "{\n  \"ACL_TABLE\": {\n    \"CLIENT6\": {\n      \"type\": \"L3V6\",\n      \"stage\": \"INGRESS\",\n      \"ports\": [\n        \"Ethernet4\",\n        \"Ethernet8\"\n      ]\n    }\n  },\n  \"ACL_RULE\": {\n    \"CLIENT6|DENY_RELAY\": {\n      \"priority\": \"3000\",\n      \"PACKET_ACTION\": \"DROP\",\n      \"NEXT_HEADER\": \"17\",\n      \"L4_SRC_PORT\": \"547\",\n      \"L4_DST_PORT\": \"547\"\n    },\n    \"CLIENT6|DENY_SERVER\": {\n      \"priority\": \"2900\",\n      \"PACKET_ACTION\": \"DROP\",\n      \"NEXT_HEADER\": \"17\",\n      \"L4_SRC_PORT\": \"547\",\n      \"L4_DST_PORT\": \"546\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-fhs-combined",
+    "feature": "ipv6-host-port-filter",
+    "source": "https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/orchagent/aclorch.cpp#L4085-L4103",
+    "assumption": "Synthetic SONiC ingress ACL. Apply three independent matches on VLAN 220. Test extension headers and fragments separately. This does not inspect DHCP options. Check physical port scope, rule order and traffic on the target switch.",
+    "native": "{\n  \"ACL_TABLE\": {\n    \"CLIENT6\": {\n      \"type\": \"L3V6\",\n      \"stage\": \"INGRESS\",\n      \"ports\": [\n        \"Ethernet0\",\n        \"Ethernet8\"\n      ]\n    }\n  },\n  \"ACL_RULE\": {\n    \"CLIENT6|DENY_RA\": {\n      \"priority\": \"3000\",\n      \"PACKET_ACTION\": \"DROP\",\n      \"NEXT_HEADER\": \"58\",\n      \"ICMPV6_TYPE\": \"134\",\n      \"ICMPV6_CODE\": \"0\",\n      \"VLAN_ID\": \"220\"\n    },\n    \"CLIENT6|DENY_SERVER\": {\n      \"priority\": \"2900\",\n      \"PACKET_ACTION\": \"DROP\",\n      \"NEXT_HEADER\": \"17\",\n      \"L4_SRC_PORT\": \"547\",\n      \"L4_DST_PORT\": \"546\",\n      \"VLAN_ID\": \"220\"\n    },\n    \"CLIENT6|DENY_RELAY\": {\n      \"priority\": \"2800\",\n      \"PACKET_ACTION\": \"DROP\",\n      \"NEXT_HEADER\": \"17\",\n      \"L4_SRC_PORT\": \"547\",\n      \"L4_DST_PORT\": \"547\",\n      \"VLAN_ID\": \"220\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-fhs-v6-control",
+    "feature": "ingress-ipv6-icmp",
+    "source": "https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/orchagent/aclorch.cpp#L4085-L4103",
+    "assumption": "Synthetic SONiC ingress ACL. Positive control for ICMPv6 type, code and VLAN encoding. An echo request is independent of router discovery. Check physical port scope, rule order and traffic on the target switch.",
+    "native": "{\n  \"ACL_TABLE\": {\n    \"CLIENT6\": {\n      \"type\": \"L3V6\",\n      \"stage\": \"INGRESS\",\n      \"ports\": [\n        \"Ethernet0\"\n      ]\n    }\n  },\n  \"ACL_RULE\": {\n    \"CLIENT6|ALLOW_ECHO\": {\n      \"priority\": \"3000\",\n      \"PACKET_ACTION\": \"FORWARD\",\n      \"NEXT_HEADER\": \"58\",\n      \"ICMPV6_TYPE\": \"128\",\n      \"ICMPV6_CODE\": \"0\",\n      \"VLAN_ID\": \"4094\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-fhs-v4-control",
+    "feature": "ingress-ipv4-icmp",
+    "source": "https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/tests/test_acl.py#L555-L581",
+    "assumption": "Synthetic SONiC ingress ACL. Positive control for ICMP type, code and outer VLAN on an IPv4 table. It supplies no IPv6 protection. Check physical port scope, rule order and traffic on the target switch.",
+    "native": "{\n  \"ACL_TABLE\": {\n    \"CLIENT4\": {\n      \"type\": \"L3\",\n      \"stage\": \"INGRESS\",\n      \"ports\": [\n        \"Ethernet0\"\n      ]\n    }\n  },\n  \"ACL_RULE\": {\n    \"CLIENT4|ALLOW_ECHO\": {\n      \"priority\": \"3000\",\n      \"PACKET_ACTION\": \"FORWARD\",\n      \"IP_PROTOCOL\": \"1\",\n      \"ICMP_TYPE\": \"8\",\n      \"ICMP_CODE\": \"0\",\n      \"VLAN_ID\": \"1\"\n    }\n  }\n}\n"
   }
 ]

@@ -4218,3 +4218,16 @@ sonic-redirect-v6-group|Policy-based routing
 sonic-redirect-v6-compat|Policy-based routing
 sonic-redirect-v6-link-local|Policy-based routing
 sonic-redirect-v6-port|IPv6 ACLs
+sonic-fhs-ra|IPv6 first-hop security
+sonic-fhs-ra-code|IPv6 first-hop security
+sonic-fhs-ra-two-ports|IPv6 first-hop security
+sonic-fhs-ra-vlan|IPv6 first-hop security
+sonic-fhs-ra-multicast|IPv6 first-hop security
+sonic-fhs-ra-link-local|IPv6 first-hop security
+sonic-fhs-ra-protocol|IPv6 first-hop security
+sonic-fhs-ra-neighbors|IPv6 first-hop security
+sonic-fhs-dhcpv6-client|IPv6 first-hop security
+sonic-fhs-dhcpv6-relay|IPv6 first-hop security
+sonic-fhs-combined|IPv6 first-hop security
+sonic-fhs-v6-control|IPv6 ACLs
+sonic-fhs-v4-control|Extended IPv4 ACLs
