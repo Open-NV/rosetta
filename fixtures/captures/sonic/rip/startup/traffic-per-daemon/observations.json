@@ -1,0 +1,1493 @@
+{
+  "build": "master.1318746-cbd805516",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "archive_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "runner_sha256": {
+    "lab/sonic/acl_redirect/boot.sh": "36dab10873e865b1a04bb8bb3306697d55ab16ddf08ce5578d4319fd865ac664",
+    "lab/sonic/acl_redirect/run.py": "fbafa49ae76bd3ef19346016457fad7952884199b4509a2242ef11da6f5db524",
+    "lab/sonic/rip/startup/run.py": "3441e6abe2251227a454989cca749a481ad087fa87ae1cecbf0ef4e29d892cb5",
+    "lab/sonic/rip/startup/guest.py": "0ccd058530d90f587e4f95207b2260446385414eb423af2ea04b393f21a27693",
+    "lab/sonic/frr_lab.py": "13de5691e0f0b93145616fa835543013e7029da473f25dd132a6c0cda40b3114",
+    "lab/sonic/rip/probe.py": "bf4cf83b6d06492b7ae1f6e59301332eba643f8acf4cc97c0208bfde9469592e",
+    "lab/sonic/campaign-wan-6.json": "a1e7f9366da9b287fa9988021702cf0f76dd1d29d83ac813253526fb7a1a1e86",
+    "lab/sonic/rip/startup/traffic.py": "13c996df8e3cb7172ff03f5b977d57e3da72512b5452f6b616a406717737e361"
+  },
+  "input_sha256": {
+    "config_db.json": "9d08cdb9e1942bcf067b377a90fd2ddc6b87f408fcc31fa8a32384022b2969b7",
+    "config_db-tagged.json": "99f15549120f453ba4e83084056fcbd1c61f8ae7ae81ba69104fed53a1e00128",
+    "frr.conf": "34c8caa77dd633e5b80f51e6da10f2b80c67d0215b8fb2e79aec9ba5332cdb7c",
+    "frr-tagged.conf": "d2599dcc8f381d4621334efa718eeb87f125479b8721a04dd45269bee8ce6fb5",
+    "split-unified.json": "b76d318af6e357aaffb041f1d13b28e87550f3960fb01caadadae620f9546093",
+    "static-control.json": "22c6965799f5b5e5014d366f534b347fb4ac8965569a39dcdfa1e4e59b5c2932"
+  },
+  "network": "none",
+  "started": "2026-12-31T21:47:18.892233+00:00",
+  "removed": true,
+  "complete": true,
+  "phases": {
+    "baseline": {
+      "boot_files": {
+        "supervisord.conf": "d48759e265334e8808fbaa29c4a77e376d7a5a70348cfc9ca50abefa5c69ff59",
+        "daemons": "96e2dea85b7979a1f95632296ee0e87592a646bdf858690d2cb6857a2c8bd8bd",
+        "start.sh": "25adaa97b9f66486b8b8c5d7b94e24b140bde2fce28d267a969580c582c055b9",
+        "configdb-load.sh": "6fc6e2a9c930302fb798f7f356db63a4a48dcba9adcd8c80a32efd22eb594bed"
+      },
+      "rip_disabled": [
+        "ripd",
+        "ripngd"
+      ],
+      "routing_managers": [
+        "bgpcfgd"
+      ],
+      "registered": [
+        "mgmtd",
+        "zebra",
+        "staticd",
+        "bgpd"
+      ],
+      "extra_registered": [],
+      "extra_disabled": [
+        "ospfd",
+        "ospf6d",
+        "isisd",
+        "pbrd"
+      ],
+      "first": {
+        "services": {
+          "bgpcfgd": "RUNNING",
+          "bgpd": "RUNNING",
+          "fpmsyncd": "RUNNING",
+          "intfmgrd": "RUNNING",
+          "mgmtd": "RUNNING",
+          "orchagent": "RUNNING",
+          "redis-server": "RUNNING",
+          "start.sh": "EXITED",
+          "staticd": "RUNNING",
+          "syncd": "RUNNING",
+          "zebra": "RUNNING",
+          "zsocket": "EXITED"
+        },
+        "frr_file": "absent",
+        "metadata": {
+          "docker_routing_config_mode": "absent",
+          "frr_mgmt_framework_config": "absent"
+        },
+        "zebra_log": {
+          "seen": true,
+          "privs_init": false,
+          "operation_not_permitted": false,
+          "permission_denied": false,
+          "cap_sys_admin": false
+        },
+        "initialized": true,
+        "mapped_ports": 32,
+        "config": {
+          "Ethernet0": {
+            "admin": "unobserved",
+            "interface": false,
+            "prefix": false
+          },
+          "Ethernet4": {
+            "admin": "unobserved",
+            "interface": false,
+            "prefix": false
+          },
+          "Ethernet0.217": {
+            "admin": "unobserved",
+            "interface": false,
+            "prefix": false
+          }
+        },
+        "linux_ipv4": [],
+        "oper_up": [],
+        "processes": [
+          "bgpd",
+          "mgmtd",
+          "staticd",
+          "zebra"
+        ],
+        "daemon_query_ok": true,
+        "responding": [
+          "bgpd",
+          "mgmtd",
+          "staticd",
+          "zebra"
+        ],
+        "running_query_ok": true,
+        "fpm_loopback": true,
+        "control": {
+          "saved": [],
+          "config_db": [],
+          "running": [],
+          "zebra": [],
+          "app_db": [],
+          "linux": []
+        },
+        "rip_sections": [],
+        "prefix_rules": 0
+      },
+      "repeat": {
+        "services": {
+          "bgpcfgd": "RUNNING",
+          "bgpd": "RUNNING",
+          "fpmsyncd": "RUNNING",
+          "intfmgrd": "RUNNING",
+          "mgmtd": "RUNNING",
+          "orchagent": "RUNNING",
+          "redis-server": "RUNNING",
+          "start.sh": "EXITED",
+          "staticd": "RUNNING",
+          "syncd": "RUNNING",
+          "zebra": "RUNNING",
+          "zsocket": "EXITED"
+        },
+        "frr_file": "absent",
+        "metadata": {
+          "docker_routing_config_mode": "absent",
+          "frr_mgmt_framework_config": "absent"
+        },
+        "zebra_log": {
+          "seen": true,
+          "privs_init": false,
+          "operation_not_permitted": false,
+          "permission_denied": false,
+          "cap_sys_admin": false
+        },
+        "initialized": true,
+        "mapped_ports": 32,
+        "config": {
+          "Ethernet0": {
+            "admin": "unobserved",
+            "interface": false,
+            "prefix": false
+          },
+          "Ethernet4": {
+            "admin": "unobserved",
+            "interface": false,
+            "prefix": false
+          },
+          "Ethernet0.217": {
+            "admin": "unobserved",
+            "interface": false,
+            "prefix": false
+          }
+        },
+        "linux_ipv4": [],
+        "oper_up": [],
+        "processes": [
+          "bgpd",
+          "mgmtd",
+          "staticd",
+          "zebra"
+        ],
+        "daemon_query_ok": true,
+        "responding": [
+          "bgpd",
+          "mgmtd",
+          "staticd",
+          "zebra"
+        ],
+        "running_query_ok": true,
+        "fpm_loopback": true,
+        "control": {
+          "saved": [],
+          "config_db": [],
+          "running": [],
+          "zebra": [],
+          "app_db": [],
+          "linux": []
+        },
+        "rip_sections": [],
+        "prefix_rules": 0
+      },
+      "later": {
+        "services": {
+          "bgpcfgd": "RUNNING",
+          "bgpd": "RUNNING",
+          "fpmsyncd": "RUNNING",
+          "intfmgrd": "RUNNING",
+          "mgmtd": "RUNNING",
+          "orchagent": "RUNNING",
+          "redis-server": "RUNNING",
+          "start.sh": "EXITED",
+          "staticd": "RUNNING",
+          "syncd": "RUNNING",
+          "zebra": "RUNNING",
+          "zsocket": "EXITED"
+        },
+        "frr_file": "absent",
+        "metadata": {
+          "docker_routing_config_mode": "absent",
+          "frr_mgmt_framework_config": "absent"
+        },
+        "zebra_log": {
+          "seen": true,
+          "privs_init": false,
+          "operation_not_permitted": false,
+          "permission_denied": false,
+          "cap_sys_admin": false
+        },
+        "initialized": true,
+        "mapped_ports": 32,
+        "config": {
+          "Ethernet0": {
+            "admin": "unobserved",
+            "interface": false,
+            "prefix": false
+          },
+          "Ethernet4": {
+            "admin": "unobserved",
+            "interface": false,
+            "prefix": false
+          },
+          "Ethernet0.217": {
+            "admin": "unobserved",
+            "interface": false,
+            "prefix": false
+          }
+        },
+        "linux_ipv4": [],
+        "oper_up": [],
+        "processes": [
+          "bgpd",
+          "mgmtd",
+          "staticd",
+          "zebra"
+        ],
+        "daemon_query_ok": true,
+        "responding": [
+          "bgpd",
+          "mgmtd",
+          "staticd",
+          "zebra"
+        ],
+        "running_query_ok": true,
+        "fpm_loopback": true,
+        "control": {
+          "saved": [],
+          "config_db": [],
+          "running": [],
+          "zebra": [],
+          "app_db": [],
+          "linux": []
+        },
+        "rip_sections": [],
+        "prefix_rules": 0
+      },
+      "staged": "plain"
+    },
+    "plain": {
+      "boot_files": {
+        "supervisord.conf": "d48759e265334e8808fbaa29c4a77e376d7a5a70348cfc9ca50abefa5c69ff59",
+        "daemons": "96e2dea85b7979a1f95632296ee0e87592a646bdf858690d2cb6857a2c8bd8bd",
+        "start.sh": "25adaa97b9f66486b8b8c5d7b94e24b140bde2fce28d267a969580c582c055b9",
+        "configdb-load.sh": "6fc6e2a9c930302fb798f7f356db63a4a48dcba9adcd8c80a32efd22eb594bed"
+      },
+      "rip_disabled": [
+        "ripd",
+        "ripngd"
+      ],
+      "routing_managers": [
+        "bgpcfgd"
+      ],
+      "registered": [
+        "mgmtd",
+        "zebra",
+        "staticd",
+        "bgpd"
+      ],
+      "extra_registered": [],
+      "extra_disabled": [
+        "ospfd",
+        "ospf6d",
+        "isisd",
+        "pbrd"
+      ],
+      "first": {
+        "services": {
+          "bgpcfgd": "RUNNING",
+          "bgpd": "RUNNING",
+          "fpmsyncd": "RUNNING",
+          "intfmgrd": "RUNNING",
+          "mgmtd": "RUNNING",
+          "orchagent": "RUNNING",
+          "redis-server": "RUNNING",
+          "start.sh": "EXITED",
+          "staticd": "RUNNING",
+          "syncd": "RUNNING",
+          "zebra": "RUNNING",
+          "zsocket": "EXITED"
+        },
+        "frr_file": "absent",
+        "metadata": {
+          "docker_routing_config_mode": "split-unified",
+          "frr_mgmt_framework_config": "false"
+        },
+        "zebra_log": {
+          "seen": true,
+          "privs_init": false,
+          "operation_not_permitted": false,
+          "permission_denied": false,
+          "cap_sys_admin": false
+        },
+        "initialized": true,
+        "mapped_ports": 32,
+        "config": {
+          "Ethernet0": {
+            "admin": "up",
+            "interface": true,
+            "prefix": true
+          },
+          "Ethernet4": {
+            "admin": "up",
+            "interface": true,
+            "prefix": true
+          },
+          "Ethernet0.217": {
+            "admin": "unobserved",
+            "interface": false,
+            "prefix": false
+          }
+        },
+        "linux_ipv4": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "oper_up": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "processes": [
+          "bgpd",
+          "mgmtd",
+          "staticd",
+          "zebra"
+        ],
+        "daemon_query_ok": true,
+        "responding": [
+          "bgpd",
+          "mgmtd",
+          "staticd",
+          "zebra"
+        ],
+        "running_query_ok": true,
+        "fpm_loopback": true,
+        "control": {
+          "saved": [
+            "first"
+          ],
+          "config_db": [
+            "first"
+          ],
+          "running": [],
+          "zebra": [],
+          "app_db": [],
+          "linux": []
+        },
+        "rip_sections": [],
+        "prefix_rules": 0
+      },
+      "repeat": {
+        "services": {
+          "bgpcfgd": "RUNNING",
+          "bgpd": "RUNNING",
+          "fpmsyncd": "RUNNING",
+          "intfmgrd": "RUNNING",
+          "mgmtd": "RUNNING",
+          "orchagent": "RUNNING",
+          "redis-server": "RUNNING",
+          "start.sh": "EXITED",
+          "staticd": "RUNNING",
+          "syncd": "RUNNING",
+          "zebra": "RUNNING",
+          "zsocket": "EXITED"
+        },
+        "frr_file": "absent",
+        "metadata": {
+          "docker_routing_config_mode": "split-unified",
+          "frr_mgmt_framework_config": "false"
+        },
+        "zebra_log": {
+          "seen": true,
+          "privs_init": false,
+          "operation_not_permitted": false,
+          "permission_denied": false,
+          "cap_sys_admin": false
+        },
+        "initialized": true,
+        "mapped_ports": 32,
+        "config": {
+          "Ethernet0": {
+            "admin": "up",
+            "interface": true,
+            "prefix": true
+          },
+          "Ethernet4": {
+            "admin": "up",
+            "interface": true,
+            "prefix": true
+          },
+          "Ethernet0.217": {
+            "admin": "unobserved",
+            "interface": false,
+            "prefix": false
+          }
+        },
+        "linux_ipv4": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "oper_up": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "processes": [
+          "bgpd",
+          "mgmtd",
+          "staticd",
+          "zebra"
+        ],
+        "daemon_query_ok": true,
+        "responding": [
+          "bgpd",
+          "mgmtd",
+          "staticd",
+          "zebra"
+        ],
+        "running_query_ok": true,
+        "fpm_loopback": true,
+        "control": {
+          "saved": [
+            "first"
+          ],
+          "config_db": [
+            "first"
+          ],
+          "running": [
+            "first"
+          ],
+          "zebra": [
+            {
+              "static": true,
+              "selected": true,
+              "installed": true,
+              "paths": [
+                {
+                  "hop": "first",
+                  "active": true,
+                  "fib": true
+                }
+              ]
+            }
+          ],
+          "app_db": [
+            "first"
+          ],
+          "linux": [
+            "first"
+          ]
+        },
+        "rip_sections": [],
+        "prefix_rules": 0
+      },
+      "later": {
+        "services": {
+          "bgpcfgd": "RUNNING",
+          "bgpd": "RUNNING",
+          "fpmsyncd": "RUNNING",
+          "intfmgrd": "RUNNING",
+          "mgmtd": "RUNNING",
+          "orchagent": "RUNNING",
+          "redis-server": "RUNNING",
+          "start.sh": "EXITED",
+          "staticd": "RUNNING",
+          "syncd": "RUNNING",
+          "zebra": "RUNNING",
+          "zsocket": "EXITED"
+        },
+        "frr_file": "absent",
+        "metadata": {
+          "docker_routing_config_mode": "split-unified",
+          "frr_mgmt_framework_config": "false"
+        },
+        "zebra_log": {
+          "seen": true,
+          "privs_init": false,
+          "operation_not_permitted": false,
+          "permission_denied": false,
+          "cap_sys_admin": false
+        },
+        "initialized": true,
+        "mapped_ports": 32,
+        "config": {
+          "Ethernet0": {
+            "admin": "up",
+            "interface": true,
+            "prefix": true
+          },
+          "Ethernet4": {
+            "admin": "up",
+            "interface": true,
+            "prefix": true
+          },
+          "Ethernet0.217": {
+            "admin": "unobserved",
+            "interface": false,
+            "prefix": false
+          }
+        },
+        "linux_ipv4": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "oper_up": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "processes": [
+          "bgpd",
+          "mgmtd",
+          "staticd",
+          "zebra"
+        ],
+        "daemon_query_ok": true,
+        "responding": [
+          "bgpd",
+          "mgmtd",
+          "staticd",
+          "zebra"
+        ],
+        "running_query_ok": true,
+        "fpm_loopback": true,
+        "control": {
+          "saved": [
+            "first"
+          ],
+          "config_db": [
+            "first"
+          ],
+          "running": [
+            "first"
+          ],
+          "zebra": [
+            {
+              "static": true,
+              "selected": true,
+              "installed": true,
+              "paths": [
+                {
+                  "hop": "first",
+                  "active": true,
+                  "fib": true
+                }
+              ]
+            }
+          ],
+          "app_db": [
+            "first"
+          ],
+          "linux": [
+            "first"
+          ]
+        },
+        "rip_sections": [],
+        "prefix_rules": 0
+      },
+      "staged": "tagged"
+    },
+    "tagged": {
+      "boot_files": {
+        "supervisord.conf": "d48759e265334e8808fbaa29c4a77e376d7a5a70348cfc9ca50abefa5c69ff59",
+        "daemons": "96e2dea85b7979a1f95632296ee0e87592a646bdf858690d2cb6857a2c8bd8bd",
+        "start.sh": "25adaa97b9f66486b8b8c5d7b94e24b140bde2fce28d267a969580c582c055b9",
+        "configdb-load.sh": "6fc6e2a9c930302fb798f7f356db63a4a48dcba9adcd8c80a32efd22eb594bed"
+      },
+      "rip_disabled": [
+        "ripd",
+        "ripngd"
+      ],
+      "routing_managers": [
+        "bgpcfgd"
+      ],
+      "registered": [
+        "mgmtd",
+        "zebra",
+        "staticd",
+        "bgpd"
+      ],
+      "extra_registered": [],
+      "extra_disabled": [
+        "ospfd",
+        "ospf6d",
+        "isisd",
+        "pbrd"
+      ],
+      "first": {
+        "services": {
+          "bgpcfgd": "RUNNING",
+          "bgpd": "RUNNING",
+          "fpmsyncd": "RUNNING",
+          "intfmgrd": "RUNNING",
+          "mgmtd": "RUNNING",
+          "orchagent": "RUNNING",
+          "redis-server": "RUNNING",
+          "start.sh": "EXITED",
+          "staticd": "RUNNING",
+          "syncd": "RUNNING",
+          "zebra": "RUNNING",
+          "zsocket": "EXITED"
+        },
+        "frr_file": "absent",
+        "metadata": {
+          "docker_routing_config_mode": "split-unified",
+          "frr_mgmt_framework_config": "false"
+        },
+        "zebra_log": {
+          "seen": true,
+          "privs_init": false,
+          "operation_not_permitted": false,
+          "permission_denied": false,
+          "cap_sys_admin": false
+        },
+        "initialized": true,
+        "mapped_ports": 32,
+        "config": {
+          "Ethernet0": {
+            "admin": "up",
+            "interface": false,
+            "prefix": false
+          },
+          "Ethernet4": {
+            "admin": "up",
+            "interface": true,
+            "prefix": true
+          },
+          "Ethernet0.217": {
+            "admin": "up",
+            "interface": true,
+            "prefix": true
+          }
+        },
+        "linux_ipv4": [
+          "Ethernet4",
+          "Ethernet0.217"
+        ],
+        "oper_up": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "processes": [
+          "bgpd",
+          "mgmtd",
+          "staticd",
+          "zebra"
+        ],
+        "daemon_query_ok": true,
+        "responding": [
+          "bgpd",
+          "mgmtd",
+          "staticd",
+          "zebra"
+        ],
+        "running_query_ok": true,
+        "fpm_loopback": true,
+        "control": {
+          "saved": [
+            "second"
+          ],
+          "config_db": [
+            "second"
+          ],
+          "running": [],
+          "zebra": [],
+          "app_db": [],
+          "linux": []
+        },
+        "rip_sections": [],
+        "prefix_rules": 0
+      },
+      "repeat": {
+        "services": {
+          "bgpcfgd": "RUNNING",
+          "bgpd": "RUNNING",
+          "fpmsyncd": "RUNNING",
+          "intfmgrd": "RUNNING",
+          "mgmtd": "RUNNING",
+          "orchagent": "RUNNING",
+          "redis-server": "RUNNING",
+          "start.sh": "EXITED",
+          "staticd": "RUNNING",
+          "syncd": "RUNNING",
+          "zebra": "RUNNING",
+          "zsocket": "EXITED"
+        },
+        "frr_file": "absent",
+        "metadata": {
+          "docker_routing_config_mode": "split-unified",
+          "frr_mgmt_framework_config": "false"
+        },
+        "zebra_log": {
+          "seen": true,
+          "privs_init": false,
+          "operation_not_permitted": false,
+          "permission_denied": false,
+          "cap_sys_admin": false
+        },
+        "initialized": true,
+        "mapped_ports": 32,
+        "config": {
+          "Ethernet0": {
+            "admin": "up",
+            "interface": false,
+            "prefix": false
+          },
+          "Ethernet4": {
+            "admin": "up",
+            "interface": true,
+            "prefix": true
+          },
+          "Ethernet0.217": {
+            "admin": "up",
+            "interface": true,
+            "prefix": true
+          }
+        },
+        "linux_ipv4": [
+          "Ethernet4",
+          "Ethernet0.217"
+        ],
+        "oper_up": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "processes": [
+          "bgpd",
+          "mgmtd",
+          "staticd",
+          "zebra"
+        ],
+        "daemon_query_ok": true,
+        "responding": [
+          "bgpd",
+          "mgmtd",
+          "staticd",
+          "zebra"
+        ],
+        "running_query_ok": true,
+        "fpm_loopback": true,
+        "control": {
+          "saved": [
+            "second"
+          ],
+          "config_db": [
+            "second"
+          ],
+          "running": [
+            "second"
+          ],
+          "zebra": [
+            {
+              "static": true,
+              "selected": true,
+              "installed": true,
+              "paths": [
+                {
+                  "hop": "second",
+                  "active": true,
+                  "fib": true
+                }
+              ]
+            }
+          ],
+          "app_db": [
+            "second"
+          ],
+          "linux": [
+            "second"
+          ]
+        },
+        "rip_sections": [],
+        "prefix_rules": 0
+      },
+      "later": {
+        "services": {
+          "bgpcfgd": "RUNNING",
+          "bgpd": "RUNNING",
+          "fpmsyncd": "RUNNING",
+          "intfmgrd": "RUNNING",
+          "mgmtd": "RUNNING",
+          "orchagent": "RUNNING",
+          "redis-server": "RUNNING",
+          "start.sh": "EXITED",
+          "staticd": "RUNNING",
+          "syncd": "RUNNING",
+          "zebra": "RUNNING",
+          "zsocket": "EXITED"
+        },
+        "frr_file": "absent",
+        "metadata": {
+          "docker_routing_config_mode": "split-unified",
+          "frr_mgmt_framework_config": "false"
+        },
+        "zebra_log": {
+          "seen": true,
+          "privs_init": false,
+          "operation_not_permitted": false,
+          "permission_denied": false,
+          "cap_sys_admin": false
+        },
+        "initialized": true,
+        "mapped_ports": 32,
+        "config": {
+          "Ethernet0": {
+            "admin": "up",
+            "interface": false,
+            "prefix": false
+          },
+          "Ethernet4": {
+            "admin": "up",
+            "interface": true,
+            "prefix": true
+          },
+          "Ethernet0.217": {
+            "admin": "up",
+            "interface": true,
+            "prefix": true
+          }
+        },
+        "linux_ipv4": [
+          "Ethernet4",
+          "Ethernet0.217"
+        ],
+        "oper_up": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "processes": [
+          "bgpd",
+          "mgmtd",
+          "staticd",
+          "zebra"
+        ],
+        "daemon_query_ok": true,
+        "responding": [
+          "bgpd",
+          "mgmtd",
+          "staticd",
+          "zebra"
+        ],
+        "running_query_ok": true,
+        "fpm_loopback": true,
+        "control": {
+          "saved": [
+            "second"
+          ],
+          "config_db": [
+            "second"
+          ],
+          "running": [
+            "second"
+          ],
+          "zebra": [
+            {
+              "static": true,
+              "selected": true,
+              "installed": true,
+              "paths": [
+                {
+                  "hop": "second",
+                  "active": true,
+                  "fib": true
+                }
+              ]
+            }
+          ],
+          "app_db": [
+            "second"
+          ],
+          "linux": [
+            "second"
+          ]
+        },
+        "rip_sections": [],
+        "prefix_rules": 0
+      },
+      "staged": "withdrawn"
+    },
+    "withdrawn": {
+      "boot_files": {
+        "supervisord.conf": "d48759e265334e8808fbaa29c4a77e376d7a5a70348cfc9ca50abefa5c69ff59",
+        "daemons": "96e2dea85b7979a1f95632296ee0e87592a646bdf858690d2cb6857a2c8bd8bd",
+        "start.sh": "25adaa97b9f66486b8b8c5d7b94e24b140bde2fce28d267a969580c582c055b9",
+        "configdb-load.sh": "6fc6e2a9c930302fb798f7f356db63a4a48dcba9adcd8c80a32efd22eb594bed"
+      },
+      "rip_disabled": [
+        "ripd",
+        "ripngd"
+      ],
+      "routing_managers": [
+        "bgpcfgd"
+      ],
+      "registered": [
+        "mgmtd",
+        "zebra",
+        "staticd",
+        "bgpd"
+      ],
+      "extra_registered": [],
+      "extra_disabled": [
+        "ospfd",
+        "ospf6d",
+        "isisd",
+        "pbrd"
+      ],
+      "first": {
+        "services": {
+          "bgpcfgd": "RUNNING",
+          "bgpd": "RUNNING",
+          "fpmsyncd": "RUNNING",
+          "intfmgrd": "RUNNING",
+          "mgmtd": "RUNNING",
+          "orchagent": "RUNNING",
+          "redis-server": "RUNNING",
+          "start.sh": "EXITED",
+          "staticd": "RUNNING",
+          "syncd": "RUNNING",
+          "zebra": "RUNNING",
+          "zsocket": "EXITED"
+        },
+        "frr_file": "absent",
+        "metadata": {
+          "docker_routing_config_mode": "split-unified",
+          "frr_mgmt_framework_config": "false"
+        },
+        "zebra_log": {
+          "seen": true,
+          "privs_init": false,
+          "operation_not_permitted": false,
+          "permission_denied": false,
+          "cap_sys_admin": false
+        },
+        "initialized": true,
+        "mapped_ports": 32,
+        "config": {
+          "Ethernet0": {
+            "admin": "up",
+            "interface": false,
+            "prefix": false
+          },
+          "Ethernet4": {
+            "admin": "up",
+            "interface": true,
+            "prefix": true
+          },
+          "Ethernet0.217": {
+            "admin": "up",
+            "interface": true,
+            "prefix": true
+          }
+        },
+        "linux_ipv4": [
+          "Ethernet4",
+          "Ethernet0.217"
+        ],
+        "oper_up": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "processes": [
+          "bgpd",
+          "mgmtd",
+          "staticd",
+          "zebra"
+        ],
+        "daemon_query_ok": true,
+        "responding": [
+          "bgpd",
+          "mgmtd",
+          "staticd",
+          "zebra"
+        ],
+        "running_query_ok": true,
+        "fpm_loopback": true,
+        "control": {
+          "saved": [],
+          "config_db": [],
+          "running": [],
+          "zebra": [],
+          "app_db": [],
+          "linux": []
+        },
+        "rip_sections": [],
+        "prefix_rules": 0
+      },
+      "repeat": {
+        "services": {
+          "bgpcfgd": "RUNNING",
+          "bgpd": "RUNNING",
+          "fpmsyncd": "RUNNING",
+          "intfmgrd": "RUNNING",
+          "mgmtd": "RUNNING",
+          "orchagent": "RUNNING",
+          "redis-server": "RUNNING",
+          "start.sh": "EXITED",
+          "staticd": "RUNNING",
+          "syncd": "RUNNING",
+          "zebra": "RUNNING",
+          "zsocket": "EXITED"
+        },
+        "frr_file": "absent",
+        "metadata": {
+          "docker_routing_config_mode": "split-unified",
+          "frr_mgmt_framework_config": "false"
+        },
+        "zebra_log": {
+          "seen": true,
+          "privs_init": false,
+          "operation_not_permitted": false,
+          "permission_denied": false,
+          "cap_sys_admin": false
+        },
+        "initialized": true,
+        "mapped_ports": 32,
+        "config": {
+          "Ethernet0": {
+            "admin": "up",
+            "interface": false,
+            "prefix": false
+          },
+          "Ethernet4": {
+            "admin": "up",
+            "interface": true,
+            "prefix": true
+          },
+          "Ethernet0.217": {
+            "admin": "up",
+            "interface": true,
+            "prefix": true
+          }
+        },
+        "linux_ipv4": [
+          "Ethernet4",
+          "Ethernet0.217"
+        ],
+        "oper_up": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "processes": [
+          "bgpd",
+          "mgmtd",
+          "staticd",
+          "zebra"
+        ],
+        "daemon_query_ok": true,
+        "responding": [
+          "bgpd",
+          "mgmtd",
+          "staticd",
+          "zebra"
+        ],
+        "running_query_ok": true,
+        "fpm_loopback": true,
+        "control": {
+          "saved": [],
+          "config_db": [],
+          "running": [],
+          "zebra": [],
+          "app_db": [],
+          "linux": []
+        },
+        "rip_sections": [],
+        "prefix_rules": 0
+      },
+      "later": {
+        "services": {
+          "bgpcfgd": "RUNNING",
+          "bgpd": "RUNNING",
+          "fpmsyncd": "RUNNING",
+          "intfmgrd": "RUNNING",
+          "mgmtd": "RUNNING",
+          "orchagent": "RUNNING",
+          "redis-server": "RUNNING",
+          "start.sh": "EXITED",
+          "staticd": "RUNNING",
+          "syncd": "RUNNING",
+          "zebra": "RUNNING",
+          "zsocket": "EXITED"
+        },
+        "frr_file": "absent",
+        "metadata": {
+          "docker_routing_config_mode": "split-unified",
+          "frr_mgmt_framework_config": "false"
+        },
+        "zebra_log": {
+          "seen": true,
+          "privs_init": false,
+          "operation_not_permitted": false,
+          "permission_denied": false,
+          "cap_sys_admin": false
+        },
+        "initialized": true,
+        "mapped_ports": 32,
+        "config": {
+          "Ethernet0": {
+            "admin": "up",
+            "interface": false,
+            "prefix": false
+          },
+          "Ethernet4": {
+            "admin": "up",
+            "interface": true,
+            "prefix": true
+          },
+          "Ethernet0.217": {
+            "admin": "up",
+            "interface": true,
+            "prefix": true
+          }
+        },
+        "linux_ipv4": [
+          "Ethernet4",
+          "Ethernet0.217"
+        ],
+        "oper_up": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "processes": [
+          "bgpd",
+          "mgmtd",
+          "staticd",
+          "zebra"
+        ],
+        "daemon_query_ok": true,
+        "responding": [
+          "bgpd",
+          "mgmtd",
+          "staticd",
+          "zebra"
+        ],
+        "running_query_ok": true,
+        "fpm_loopback": true,
+        "control": {
+          "saved": [],
+          "config_db": [],
+          "running": [],
+          "zebra": [],
+          "app_db": [],
+          "linux": []
+        },
+        "rip_sections": [],
+        "prefix_rules": 0
+      }
+    }
+  },
+  "routing_control": {
+    "cap_add": [
+      "NET_ADMIN",
+      "SYS_ADMIN"
+    ],
+    "privileged": false
+  },
+  "traffic": {
+    "ip_forward": true,
+    "phases": {
+      "plain": {
+        "before": {
+          "config_db": [
+            "first"
+          ],
+          "app_db": [
+            "first"
+          ],
+          "asic": [],
+          "linux": [
+            "first"
+          ],
+          "neighbors": [],
+          "fpm_configured": true,
+          "fpm_session": true
+        },
+        "ready": {
+          "config_db": [
+            "first"
+          ],
+          "app_db": [
+            "first"
+          ],
+          "asic": [
+            "first"
+          ],
+          "linux": [
+            "first"
+          ],
+          "neighbors": [
+            "first",
+            "second"
+          ],
+          "fpm_configured": true,
+          "fpm_session": true
+        },
+        "counts": {
+          "route": {
+            "sent": 8,
+            "ingress": 8,
+            "egress": 8,
+            "first": 8,
+            "second": 0,
+            "client": 0
+          },
+          "outside": {
+            "sent": 8,
+            "ingress": 8,
+            "egress": 0,
+            "first": 0,
+            "second": 0,
+            "client": 0
+          },
+          "first": {
+            "sent": 8,
+            "ingress": 8,
+            "egress": 8,
+            "first": 8,
+            "second": 0,
+            "client": 0
+          },
+          "second": {
+            "sent": 8,
+            "ingress": 8,
+            "egress": 8,
+            "first": 0,
+            "second": 8,
+            "client": 0
+          },
+          "return": {
+            "sent": 8,
+            "ingress": 8,
+            "egress": 8,
+            "first": 0,
+            "second": 0,
+            "client": 8
+          }
+        },
+        "errors": {
+          "unexpected": 0,
+          "duplicates": 0,
+          "wrong_mac": 0,
+          "wrong_link": 0
+        },
+        "after": {
+          "config_db": [
+            "first"
+          ],
+          "app_db": [
+            "first"
+          ],
+          "asic": [
+            "first"
+          ],
+          "linux": [
+            "first"
+          ],
+          "neighbors": [
+            "first",
+            "second"
+          ],
+          "fpm_configured": true,
+          "fpm_session": true
+        }
+      },
+      "tagged": {
+        "before": {
+          "config_db": [
+            "second"
+          ],
+          "app_db": [
+            "second"
+          ],
+          "asic": [],
+          "linux": [
+            "second"
+          ],
+          "neighbors": [],
+          "fpm_configured": true,
+          "fpm_session": true
+        },
+        "ready": {
+          "config_db": [
+            "second"
+          ],
+          "app_db": [
+            "second"
+          ],
+          "asic": [
+            "second"
+          ],
+          "linux": [
+            "second"
+          ],
+          "neighbors": [
+            "first",
+            "second"
+          ],
+          "fpm_configured": true,
+          "fpm_session": true
+        },
+        "counts": {
+          "route": {
+            "sent": 8,
+            "ingress": 8,
+            "egress": 8,
+            "first": 0,
+            "second": 8,
+            "client": 0
+          },
+          "outside": {
+            "sent": 8,
+            "ingress": 8,
+            "egress": 0,
+            "first": 0,
+            "second": 0,
+            "client": 0
+          },
+          "first": {
+            "sent": 8,
+            "ingress": 8,
+            "egress": 8,
+            "first": 8,
+            "second": 0,
+            "client": 0
+          },
+          "second": {
+            "sent": 8,
+            "ingress": 8,
+            "egress": 8,
+            "first": 0,
+            "second": 8,
+            "client": 0
+          },
+          "return": {
+            "sent": 8,
+            "ingress": 8,
+            "egress": 8,
+            "first": 0,
+            "second": 0,
+            "client": 8
+          }
+        },
+        "errors": {
+          "unexpected": 0,
+          "duplicates": 0,
+          "wrong_mac": 0,
+          "wrong_link": 0
+        },
+        "after": {
+          "config_db": [
+            "second"
+          ],
+          "app_db": [
+            "second"
+          ],
+          "asic": [
+            "second"
+          ],
+          "linux": [
+            "second"
+          ],
+          "neighbors": [
+            "first",
+            "second"
+          ],
+          "fpm_configured": true,
+          "fpm_session": true
+        }
+      },
+      "withdrawn": {
+        "before": {
+          "config_db": [],
+          "app_db": [],
+          "asic": [],
+          "linux": [],
+          "neighbors": [],
+          "fpm_configured": true,
+          "fpm_session": true
+        },
+        "ready": {
+          "config_db": [],
+          "app_db": [],
+          "asic": [],
+          "linux": [],
+          "neighbors": [
+            "first",
+            "second"
+          ],
+          "fpm_configured": true,
+          "fpm_session": true
+        },
+        "counts": {
+          "route": {
+            "sent": 8,
+            "ingress": 8,
+            "egress": 0,
+            "first": 0,
+            "second": 0,
+            "client": 0
+          },
+          "outside": {
+            "sent": 8,
+            "ingress": 8,
+            "egress": 0,
+            "first": 0,
+            "second": 0,
+            "client": 0
+          },
+          "first": {
+            "sent": 8,
+            "ingress": 8,
+            "egress": 8,
+            "first": 8,
+            "second": 0,
+            "client": 0
+          },
+          "second": {
+            "sent": 8,
+            "ingress": 8,
+            "egress": 8,
+            "first": 0,
+            "second": 8,
+            "client": 0
+          },
+          "return": {
+            "sent": 8,
+            "ingress": 8,
+            "egress": 8,
+            "first": 0,
+            "second": 0,
+            "client": 8
+          }
+        },
+        "errors": {
+          "unexpected": 0,
+          "duplicates": 0,
+          "wrong_mac": 0,
+          "wrong_link": 0
+        },
+        "after": {
+          "config_db": [],
+          "app_db": [],
+          "asic": [],
+          "linux": [],
+          "neighbors": [
+            "first",
+            "second"
+          ],
+          "fpm_configured": true,
+          "fpm_session": true
+        }
+      }
+    },
+    "stage_integrated_file": false
+  },
+  "finished": "2026-12-31T21:52:26.191127+00:00"
+}

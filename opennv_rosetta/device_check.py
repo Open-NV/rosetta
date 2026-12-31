@@ -1830,6 +1830,14 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         if not vyos_paths.validate(text).valid or not vyos_paths.validate(rendered).valid:
             issues.add("vyos-unverified-path")
     if profile == "sonic":
+        # A static route can reach Linux while the integrated FRR startup
+        # path leaves SONiC's route consumer disconnected.
+        if device.get("sonic-services", {}).get(
+            "docker-routing-config-mode"
+        ) == "split-unified" and any(
+            device.get("routing", {}).get(kind) for kind in ("static-route", "vrf-static-route")
+        ):
+            issues.add("sonic-integrated-frr-loader-and-fpm-review-required")
         if any(
             row.get("outgoing-interface") == ""
             or row.get("sonic-options", {}).get("next-hop-vrf") == ""

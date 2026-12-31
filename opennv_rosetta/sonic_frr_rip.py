@@ -17,6 +17,7 @@ from yangson.exceptions import YangsonException
 
 from .frr_rip import (
     DistributeFilter,
+    FpmConfig,
     FrrRipConfig,
     PrefixEntry,
     PrefixList,
@@ -82,7 +83,10 @@ def _typed(candidate: dict) -> FrrRipConfig:
         )
         for row in data["protocol"]
     )
-    return FrrRipConfig(prefix_lists=prefix_lists, protocols=protocols)
+    fpm = None
+    if "fpm" in data:
+        fpm = FpmConfig(**{key.replace("-", "_"): value for key, value in data["fpm"].items()})
+    return FrrRipConfig(prefix_lists=prefix_lists, protocols=protocols, fpm=fpm)
 
 
 def validate(candidate: object) -> dict:
@@ -154,6 +158,12 @@ def _model(config: FrrRipConfig) -> dict:
             ]
         protocols.append(row)
     result = {"protocol": protocols}
+    if config.fpm is not None:
+        result["fpm"] = {
+            key.replace("_", "-"): value
+            for key, value in vars(config.fpm).items()
+            if value is not None
+        }
     if prefix_lists:
         result["prefix-list"] = prefix_lists
     return {ROOT: result}

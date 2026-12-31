@@ -56,7 +56,7 @@ The route in [switch.json](../examples/sonic-static-port.json) now uses `Etherne
 The [OpenConfig interface reference](../ntc_rosetta/yang/openconfig/release/models/local-routing/openconfig-local-routing.yang) limits this path to one port. Include the routed interface and its address in the input. Rosetta checks that the gateway is on that link and in the same routing table. For multiple paths, each gateway keeps its own port.
 
 - IOS and standalone IOS XE support this conversion for IPv4 routes in the default table on physical Ethernet ports.
-- SONiC supports IPv4 and IPv6, named VRFs and single-tagged Ethernet subinterfaces. The [virtual restart test](../lab/sonic/rip/startup/README.md#static-route-control) used the same two port definitions, IPv4 addresses and static route as this conversion. It also supplied SONiC routing metadata and a separate FRR file.
+- SONiC supports IPv4 and IPv6, named VRFs and single-tagged Ethernet subinterfaces. The [virtual restart test](../lab/sonic/rip/startup/README.md#static-route-control) used the same two port definitions, IPv4 addresses and static route as this conversion. It also supplied SONiC routing metadata and a separate FRR file. [Follow-up traffic tests](sonic-routes.md#static-routes-after-restart) show why the switch tables need a separate check even when packets reach the expected gateway.
 - Other targets reject this conversion. A missing interface, unnumbered port, off-link gateway or unsupported route option also stops the conversion.
 
 ## How Rosetta keeps the paths separate

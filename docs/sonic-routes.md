@@ -23,7 +23,9 @@ The optional closed-world check examines each explicit egress, destination VRF a
 
 ## Static routes after restart
 
-On [SONiC VS build master.1318746-cbd805516](../lab/sonic/rip/startup/README.md#static-route-control), a saved static route reached CONFIG_DB before it appeared in the running configuration and routing tables. Two later checks confirmed the intended gateway after each change. Removing the route from the saved configuration cleared the prefix after the next restart. Packet forwarding remains unverified for this switch.
+On [SONiC VS build master.1318746-cbd805516](../lab/sonic/rip/startup/README.md#static-route-control), a saved static route reached CONFIG_DB before it appeared in the running configuration and routing tables. Two later checks confirmed the intended gateway after each change. Removing the route from the saved configuration cleared the prefix after the next restart. In [two packet trials](../lab/sonic/rip/startup/README.md#packet-delivery-and-switch-programming), software delivered all eight packets to each selected gateway, then none after withdrawal. With the combined RIP file present, the connection that feeds routes to SONiC was down and the switch databases lacked the prefix.
+
+For static routes in `split-unified` mode, `rosetta check-device sonic` flags `sonic-integrated-frr-loader-and-fpm-review-required`. Check the [combined file and its loader](frr-rip.md#keep-the-switch-connected-to-frr), then confirm the forwarding manager connection and the route in APPL_DB and ASIC_DB on your own release. This warning also applies to named VRFs as a precaution. We tested the default routing table.
 
 The [IOS XE to SONiC conversion](static-routes.md#keep-a-gateway-on-the-right-ethernet-port) generates the same port, address and route settings as the first restart.
 

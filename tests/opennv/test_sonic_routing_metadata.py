@@ -84,3 +84,15 @@ def test_sonic_routing_metadata_candidate_is_rejected_by_other_platform():
     )
     with pytest.raises(ConfigError):
         translate("eos", candidate)
+
+
+@pytest.mark.parametrize("mode", [None, *MODES])
+@pytest.mark.parametrize("key", ["198.51.100.128/25", "VrfBlue|198.51.100.128/25"])
+def test_combined_frr_file_needs_a_separate_forwarding_check(mode, key):
+    db = json.loads(native_metadata(**({"docker_routing_config_mode": mode} if mode else {})))
+    issue = "sonic-integrated-frr-loader-and-fpm-review-required"
+    assert issue not in check_device("sonic", json.dumps(db)).candidate.issues
+    db["STATIC_ROUTE"] = {key: {"nexthop": "203.0.113.2", "ifname": "Ethernet4"}}
+    candidate = check_device("sonic", json.dumps(db)).candidate
+    assert candidate.round_trip
+    assert (issue in candidate.issues) == (mode == "split-unified")

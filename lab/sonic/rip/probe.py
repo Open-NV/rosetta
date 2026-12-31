@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import datetime as dt
 import hashlib
 import json
@@ -19,6 +20,8 @@ IMAGE = PIN["image_config_id"]
 CASES = Path(__file__).with_name("cases.json")
 OWNER = "opennv.rosetta.sonic.rip"
 CASES_SHA = "72b26afc7d5c0597e609d2e0a0a15be28123f096dc9fcd08aca35086a93b1fc9"
+FPM_CASES = CASES.with_name("fpm-cases.json")
+FPM_SHA = "ee562f67bfb45848264de50c6deedc52fc962d87ecde32d274d662ef270d29d4"
 GUEST = r"""
 import json,os,subprocess,sys,tempfile
 from pathlib import Path
@@ -96,9 +99,10 @@ def accepted(case, result):
     return result == {"exit": 2, "diagnostic": True, "unknown_command": True}
 
 
-def probe():
-    raw = CASES.read_bytes()
-    require(hashlib.sha256(raw).hexdigest() == CASES_SHA)
+def probe(*, fpm=False):
+    path, digest = (FPM_CASES, FPM_SHA) if fpm else (CASES, CASES_SHA)
+    raw = path.read_bytes()
+    require(hashlib.sha256(raw).hexdigest() == digest)
     cases = json.loads(raw)
     configs = [row["native"] for row in cases]
     require(
@@ -164,7 +168,7 @@ def probe():
         "build": PIN["build_label"],
         "image_config_id": IMAGE,
         "archive_sha256": PIN["artifact_sha256"],
-        "cases_sha256": CASES_SHA,
+        "cases_sha256": digest,
         "network": "none",
         "cpu_limit": 0.5,
         "memory_mib": 512,
@@ -180,8 +184,13 @@ def probe():
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--fpm", action="store_true", help="Check the fixed forwarding manager cases."
+    )
+    args = parser.parse_args()
     try:
-        report = probe()
+        report = probe(fpm=args.fpm)
     except (ValueError, KeyError, TypeError, OSError, RuntimeError, subprocess.SubprocessError):
         sys.exit("SONiC FRR dry run failed. Check the pinned image, the lab slot and isolation.")
     target = Path(

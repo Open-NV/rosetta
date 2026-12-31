@@ -10,11 +10,22 @@ module opennv-sonic-frr-rip {
      Check FRR package availability and persistence on the target SONiC build.";
 
   revision 2026-12-31 {
-    description "Add validated FRR RIP/RIPng configuration representation.";
+    description "Add validated FRR RIP/RIPng configuration and optional zebra FPM settings.";
     reference "https://docs.frrouting.org/en/stable-9.1/filter.html";
   }
 
   container rip-config {
+    container fpm {
+      presence "Explicit forwarding plane manager commands in the integrated file.";
+      must "enabled or use-next-hop-groups or use-route-replace";
+      must "(enabled = 'true' and address) or (not(enabled = 'true') and not(address or port))";
+      leaf enabled { type boolean; }
+      leaf address { type string; }
+      leaf port { type uint16 { range "1..65535"; } }
+      leaf use-next-hop-groups { type boolean; }
+      leaf use-route-replace { type boolean; }
+      reference "https://docs.frrouting.org/en/latest/zebra.html";
+    }
     list prefix-list {
       key "family name";
       ordered-by user;

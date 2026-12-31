@@ -1,0 +1,74 @@
+[
+  {
+    "id": "fpm-ipv4",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/latest/zebra.html",
+    "native": "fpm address 127.0.0.1\nrouter rip\n version 2\n network Ethernet0\n"
+  },
+  {
+    "id": "fpm-port",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/latest/zebra.html",
+    "native": "fpm address 127.0.0.1 port 2620\nrouter rip\n version 2\n network Ethernet0\n"
+  },
+  {
+    "id": "fpm-ipv6",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/latest/zebra.html",
+    "native": "fpm address ::1 port 2620\nrouter rip\n version 2\n network Ethernet0\n"
+  },
+  {
+    "id": "fpm-disable",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/latest/zebra.html",
+    "native": "no fpm address\nrouter rip\n version 2\n network Ethernet0\n"
+  },
+  {
+    "id": "fpm-nhg",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/latest/zebra.html",
+    "native": "fpm use-next-hop-groups\nrouter rip\n version 2\n network Ethernet0\n"
+  },
+  {
+    "id": "fpm-no-nhg",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/latest/zebra.html",
+    "native": "no fpm use-next-hop-groups\nrouter rip\n version 2\n network Ethernet0\n"
+  },
+  {
+    "id": "fpm-replace",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/latest/zebra.html",
+    "native": "fpm use-route-replace\nrouter rip\n version 2\n network Ethernet0\n"
+  },
+  {
+    "id": "fpm-no-replace",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/latest/zebra.html",
+    "native": "no fpm use-route-replace\nrouter rip\n version 2\n network Ethernet0\n"
+  },
+  {
+    "id": "fpm-with-extranet",
+    "expect_syntax": true,
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/platform/vs/docker-sonic-vs/frr/zebra.conf",
+    "native": "no fpm use-next-hop-groups\nfpm address 127.0.0.1\nip prefix-list PARTNER-IN seq 10 permit 198.51.100.0/24\nip prefix-list PARTNER-OUT seq 10 permit 203.0.113.0/24\nip prefix-list RIP-LOCAL-BLOCK seq 5 deny 0.0.0.0/0 le 32\nrouter rip\n version 2\n network Ethernet0\n network Ethernet4\n passive-interface Ethernet4\n timers basic 30 180 120\n distribute-list prefix PARTNER-IN in Ethernet0\n distribute-list prefix PARTNER-OUT out Ethernet0\n distribute-list prefix RIP-LOCAL-BLOCK in Ethernet4\n"
+  },
+  {
+    "id": "fpm-invalid-zero",
+    "expect_syntax": false,
+    "source": "https://docs.frrouting.org/en/latest/zebra.html",
+    "native": "fpm address 127.0.0.1 port 0\nrouter rip\n version 2\n network Ethernet0\n"
+  },
+  {
+    "id": "fpm-invalid-high",
+    "expect_syntax": false,
+    "source": "https://docs.frrouting.org/en/latest/zebra.html",
+    "native": "fpm address 127.0.0.1 port 65536\nrouter rip\n version 2\n network Ethernet0\n"
+  },
+  {
+    "id": "fpm-invalid-port",
+    "expect_syntax": false,
+    "source": "https://docs.frrouting.org/en/latest/zebra.html",
+    "native": "fpm address 127.0.0.1 2620\nrouter rip\n version 2\n network Ethernet0\n"
+  }
+]

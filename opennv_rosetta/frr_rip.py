@@ -55,9 +55,21 @@ class RipProtocol:
 
 
 @dataclass(frozen=True)
+class FpmConfig:
+    """Explicit zebra settings shared by a single integrated FRR file."""
+
+    enabled: bool | None = None
+    address: str | None = None
+    port: int | None = None
+    use_next_hop_groups: bool | None = None
+    use_route_replace: bool | None = None
+
+
+@dataclass(frozen=True)
 class FrrRipConfig:
     prefix_lists: tuple[PrefixList, ...]
     protocols: tuple[RipProtocol, ...]
+    fpm: FpmConfig | None = None
 
 
 def _bad() -> ConfigError:
@@ -89,12 +101,58 @@ def _network_or_interface(value: object, family: str) -> bool:
     return _valid_prefix(value, family) or _valid_interface(value)
 
 
+def _validate_fpm(fpm):
+    if not isinstance(fpm, FpmConfig) or fpm == FpmConfig():
+        raise _bad()
+    for flag in (fpm.enabled, fpm.use_next_hop_groups, fpm.use_route_replace):
+        if flag is not None and type(flag) is not bool:
+            raise _bad()
+    if fpm.enabled is not True:
+        if fpm.address is not None or fpm.port is not None:
+            raise _bad()
+        return
+    if not isinstance(fpm.address, str) or "%" in fpm.address:
+        raise _bad()
+    try:
+        address = ipaddress.ip_address(fpm.address)
+    except ValueError:
+        raise _bad() from None
+    if (
+        str(address) != fpm.address
+        or address.is_multicast
+        or address.is_unspecified
+        or (address.version == 4 and (address.is_reserved or int(address) < 2**24))
+        or (address.version == 6 and (address.is_link_local or address.ipv4_mapped))
+    ):
+        raise _bad()
+    if fpm.port is not None and (type(fpm.port) is not int or not 1 <= fpm.port <= 65535):
+        raise _bad()
+
+
+def _consume_fpm(line, fields):
+    if line == "no fpm address":
+        setting = {"enabled": False}
+    elif m := re.fullmatch(r"fpm address (\S+)(?: port ([1-9][0-9]{0,4}))?", line):
+        setting = {"enabled": True, "address": m[1]}
+        if m[2]:
+            setting["port"] = int(m[2])
+    elif m := re.fullmatch(r"(no )?fpm (use-next-hop-groups|use-route-replace)", line):
+        setting = {m[2].replace("-", "_"): not m[1]}
+    else:
+        raise _bad()
+    if fields.keys() & setting.keys():
+        raise _bad()
+    fields.update(setting)
+
+
 def validate_frr_rip(config: FrrRipConfig) -> FrrRipConfig:
     if not isinstance(config, FrrRipConfig):
         raise _bad()
     if not isinstance(config.prefix_lists, tuple) or not isinstance(config.protocols, tuple):
         raise _bad()
 
+    if config.fpm is not None:
+        _validate_fpm(config.fpm)
     list_index: dict[tuple[str, str], PrefixList] = {}
     for item in config.prefix_lists:
         if (
@@ -210,6 +268,7 @@ def parse_frr_rip(text: str) -> FrrRipConfig:
     current_kind: str | None = None
     current: dict[str, object] | None = None
     saw_router = False
+    fpm = {}
 
     for raw in text.splitlines():
         if not raw.strip() or raw.strip() == "!":
@@ -232,6 +291,11 @@ def parse_frr_rip(text: str) -> FrrRipConfig:
             continue
         if raw != raw.strip():
             raise _bad()
+        if raw.startswith(("fpm ", "no fpm ")):
+            if current is not None:
+                raise _bad()
+            _consume_fpm(raw, fpm)
+            continue
         if raw in {"router rip", "router ripng"}:
             if current is not None:
                 protocols.append(_build_protocol(current_kind, current))
@@ -259,7 +323,9 @@ def parse_frr_rip(text: str) -> FrrRipConfig:
         protocols.append(_build_protocol(current_kind, current))
     for (family, name), entries in list_entries.items():
         prefix_lists.append(PrefixList(family, name, tuple(entries)))
-    return validate_frr_rip(FrrRipConfig(tuple(prefix_lists), tuple(protocols)))
+    return validate_frr_rip(
+        FrrRipConfig(tuple(prefix_lists), tuple(protocols), FpmConfig(**fpm) if fpm else None)
+    )
 
 
 def _valid_prefix_range(entry: PrefixEntry, family: str) -> bool:
@@ -357,6 +423,17 @@ def render_frr_rip(config: FrrRipConfig) -> str:
     """Render the exact supported subset in stable, context-scoped form."""
     validate_frr_rip(config)
     lines: list[str] = []
+    if fpm := config.fpm:
+        if fpm.enabled is False:
+            lines.append("no fpm address")
+        for name, value in (
+            ("use-next-hop-groups", fpm.use_next_hop_groups),
+            ("use-route-replace", fpm.use_route_replace),
+        ):
+            if value is not None:
+                lines.append(("" if value else "no ") + "fpm " + name)
+        if fpm.enabled:
+            lines.append(f"fpm address {fpm.address}" + (f" port {fpm.port}" if fpm.port else ""))
     for item in config.prefix_lists:
         command = "ip" if item.family == "ipv4" else "ipv6"
         for entry in item.entries:

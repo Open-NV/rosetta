@@ -48,7 +48,8 @@ def assess(report):
             for gateway in targets
         ]
         counts = sample["counts"]
-        clean = sample["errors"] == {
+        errors = sample["errors"]
+        clean = all(type(v) is int for v in errors.values()) and errors == {
             "unexpected": 0,
             "duplicates": 0,
             "wrong_mac": 0,
@@ -65,6 +66,16 @@ def assess(report):
 
         routes = (
             control["zebra"] == installed
+            and all(
+                route[key] is True
+                for route in control["zebra"]
+                for key in ("static", "selected", "installed")
+            )
+            and all(
+                path["active"] is True and path["fib"] is True
+                for route in control["zebra"]
+                for path in route["paths"]
+            )
             and all(control[k] == targets for k in ("saved", "config_db", "running", "linux"))
             and all(x["config_db"] == x["linux"] == targets for x in states)
         )

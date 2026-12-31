@@ -15,6 +15,19 @@ The JSON root is `opennv-sonic-frr-rip:rip-config`. It contains the prefix lists
 
 For a complete IPv4 partner comparison, [supply the port configuration and FRR file separately](ethernet-wan.md#sonic-with-a-separate-frr-file).
 
+## Keep the switch connected to FRR
+
+SONiC uses a connection from FRR's routing service, Zebra, to send routes to the switch. A route can work in Linux even when that connection is down. Check the [restart and packet results](../lab/sonic/rip/startup/README.md#packet-delivery-and-switch-programming) before using a combined routing file.
+
+The [sample file](examples/extranet-sonic/frr-with-fpm.conf) includes the two forwarding plane manager (FPM) commands from [this virtual switch build](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/platform/vs/docker-sonic-vs/frr/zebra.conf). Use it to check what survives conversion. It is a fragment. Keep the target's own startup settings and confirm which service loads them.
+
+```sh
+rosetta parse-sonic-frr-rip docs/examples/extranet-sonic/frr-with-fpm.conf > partner-fpm.json
+rosetta translate-sonic-frr-rip partner-fpm.json
+```
+
+The optional `fpm` object stores a configured address, an optional port (1–65535) and the [Zebra options](https://docs.frrouting.org/en/latest/zebra.html) `use-next-hop-groups` and `use-route-replace`. An explicit `no fpm address` sets `enabled` to false. Omitting a setting leaves it unspecified. Include the same global commands in each fragment you compare. A missing or changed option appears as `startup-fpm-different` or `running-fpm-different`.
+
 ## Check RIP after a restart
 
 A saved file can match the plan even when RIP never starts. [Our SONiC VS restart test](../lab/sonic/rip/startup/README.md) caught this on both an untagged port and VLAN 217. In the [follow-up test](../lab/sonic/rip/startup/README.md#static-route-control), the static route appeared in both routing tables while RIP stayed inactive.
@@ -91,6 +104,8 @@ reject a swapped route set, a single unexpected prefix and incomplete
 observations. They replay sanitized readbacks without starting a guest.
 
 ## Evidence boundary
+
+In a [separate syntax test](../fixtures/captures/sonic/rip/fpm-syntax.json), the FRR shell accepted [nine FPM examples](../lab/sonic/rip/fpm-cases.json) including the combined partner fragment. It rejected two out-of-range ports and a missing `port` keyword. To repeat that test alone with the pinned image and no other network guest running, run `python -m lab.sonic.rip.probe --fpm`. It starts no routing services.
 
 The [regression tests](../tests/opennv/test_frr_rip.py) compare all [14 cases](../lab/sonic/rip/cases.json) with the [SONiC VS syntax results](../fixtures/captures/sonic/rip/vtysh.json). The packaged FRR shell accepted five IPv4 and five IPv6 fragments and rejected two malformed tails and two zero update timers. Those checks used Ethernet0 and Ethernet4. The combined partner example is an offline variation.
 

@@ -1,0 +1,90 @@
+{
+  "captured_utc": "2026-12-31T21:52:31.455428+00:00",
+  "results": {
+    "fpm-ipv4": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "fpm-port": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "fpm-ipv6": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "fpm-disable": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "fpm-nhg": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "fpm-no-nhg": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "fpm-replace": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "fpm-no-replace": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "fpm-with-extranet": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "fpm-invalid-zero": {
+      "exit": 2,
+      "unknown_command": true,
+      "diagnostic": true
+    },
+    "fpm-invalid-high": {
+      "exit": 2,
+      "unknown_command": true,
+      "diagnostic": true
+    },
+    "fpm-invalid-port": {
+      "exit": 2,
+      "unknown_command": true,
+      "diagnostic": true
+    }
+  },
+  "matched": true,
+  "build": "master.1318746-cbd805516",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "archive_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "cases_sha256": "ee562f67bfb45848264de50c6deedc52fc962d87ecde32d274d662ef270d29d4",
+  "network": "none",
+  "cpu_limit": 0.5,
+  "memory_mib": 512,
+  "read_only_root": true,
+  "image_user": "frr",
+  "entrypoint": "python3 isolated mode",
+  "command": "vtysh -C -f",
+  "config_db_applied": false,
+  "daemons_started": false,
+  "traffic_generated": false,
+  "daemons": {
+    "ripd": {
+      "executable": true,
+      "packaged_setting": "no"
+    },
+    "ripngd": {
+      "executable": true,
+      "packaged_setting": "no"
+    }
+  }
+}

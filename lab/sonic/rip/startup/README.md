@@ -41,6 +41,32 @@ The service queries succeeded on all twelve readings. `mgmtd`, `zebra`, `staticd
 
 An [earlier attempt](../../../../fixtures/captures/sonic/rip/startup/routing-control-incomplete/observations.json) recorded both gateways but stopped before the final restart. The test runner expected a different routing file name for the withdrawal stage even though only CONFIG_DB changed. It now verifies the file contents. Both guests were removed. The [completed](../../../../fixtures/captures/sonic/rip/startup/routing-control/provenance.json) and [incomplete](../../../../fixtures/captures/sonic/rip/startup/routing-control-incomplete/provenance.json) records identify the exact inputs and runner versions.
 
+## Packet delivery and switch programming
+
+**The packets followed the static route in both trials. Only one trial also updated the simulated switch tables.** Both used build `master.1318746-cbd805516`, the same switch settings, `split-unified` routing mode and the same three restarts. Each trial started with a fresh guest. One had the RIP fragment saved as `/etc/frr/frr.conf`. The other kept the image's individual routing files and never created a combined file.
+
+| After restart | Packets to 198.51.100.129 in each trial | [With the RIP fragment](../../../../fixtures/captures/sonic/rip/startup/traffic-integrated/observations.json) | [With the original individual files](../../../../fixtures/captures/sonic/rip/startup/traffic-per-daemon/observations.json) |
+| --- | --- | --- | --- |
+| Untagged | 8 of 8 reached the first gateway | Route absent from both switch tables | Both tables selected 203.0.113.2 |
+| VLAN 217 | 8 of 8 reached the second gateway | Route absent from both switch tables | Both tables selected 203.0.113.3 |
+| Route removed, VLAN 217 retained | 0 of 8 reached either gateway | Both tables empty for this prefix | Both tables cleared the prefix |
+
+The tables are SONiC's application database (APPL_DB) and its simulated hardware database (ASIC_DB). With the individual files, APPL_DB had the selected route before we supplied the gateway addresses and MACs. ASIC_DB showed the right gateway after that step. With the combined file, the route reached Linux and FRR while the switch tables missed it. The consumer `fpmsyncd` was running in both trials. We saw a configured forwarding plane manager (FPM) and an established connection to `127.0.0.1:2620` only with the individual files.
+
+[FRR describes how a combined file changes startup](https://docs.frrouting.org/en/latest/vtysh.html#integrated-configuration-file). This image puts [FPM settings in zebra.conf](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/platform/vs/docker-sonic-vs/frr/zebra.conf). The RIP fragment lacks those settings. Verify who loads the combined file, the live session and the route in both databases. Preserve the switch's own files. The [example with FPM](../../../../docs/frr-rip.md#keep-the-switch-connected-to-frr) passed a syntax check. Its effect on startup remains unverified.
+
+The [packet test](traffic.py) sent 120 marked IPv4 UDP packets per trial inside the isolated switch. It enabled IP forwarding and supplied fixed neighbor entries. For each restart it counted eight packets for each of five destinations or directions. All 72 direct gateway and return checks passed in each trial. All 24 packets outside the prefix stayed off the other link. The test checked arriving packets, destination MACs, the one-hop TTL change and unexpected duplicates. It cannot tell us whether real neighbors resolve, a physical switch forwards traffic or a RIP peer exchanges routes.
+
+To replay the saved results without Docker, run these commands from the repository root.
+
+```sh
+captures=fixtures/captures/sonic/rip/startup
+python -m lab.sonic.rip.startup.check_traffic "$captures/traffic-per-daemon/observations.json"
+python -m lab.sonic.rip.startup.check_traffic "$captures/traffic-integrated/observations.json"
+```
+
+The first check exits 0. The second exits 1 to flag the missing connection and route entries even though software delivery passed. Exit 2 means the checker could not evaluate the input. [Regression tests](../../../../tests/opennv/test_sonic_static_traffic.py) verify both outcomes.
+
 ## Reproduce one trial at a time
 
 Use a disposable lab host with Docker, the pinned local VS image, TUN and Rosetta installed. Stop other network OS guests first. Run from the repository root. Wait for the first command to finish and confirm that the guest was removed before starting the next.
@@ -49,11 +75,13 @@ Use a disposable lab host with Docker, the pinned local VS image, TUN and Rosett
 python -m lab.sonic.rip.startup.run
 python -m lab.sonic.rip.startup.run --split-unified
 python -m lab.sonic.rip.startup.run --routing-control
+python -m lab.sonic.rip.startup.run --traffic
+python -m lab.sonic.rip.startup.run --traffic --omit-integrated-file
 ```
 
 The [runner](run.py) uses one CPU, 3 GiB of memory, NET_ADMIN and no external network or host volume. It creates internal Ethernet pairs, starts the packaged supervisor and waits for CONFIG_DB initialization and 32 mapped ports. The [worker](guest.py) samples twice, five seconds apart, on each start. It writes only the test guest’s startup files. The [VS startup script](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/platform/vs/docker-sonic-vs/start.sh#L57-L65) loads the saved switch configuration. No lab command starts routing processes directly.
 
-Only `--routing-control` adds `SYS_ADMIN`. Use this mode on an isolated disposable lab host. The guest has its own network and process namespaces, no host mounts and no published ports. A third reading follows the second by 15 seconds. The [offline checks](../../../../tests/opennv/test_sonic_rip_startup.py) replay the stored results without Docker.
+Both `--routing-control` and `--traffic` add `SYS_ADMIN`. Use these modes on an isolated disposable lab host. The guest has its own network and process namespaces, no host mounts and no published ports. A third reading follows the second by 15 seconds. The [offline checks](../../../../tests/opennv/test_sonic_rip_startup.py) replay the stored results without Docker.
 
 Each run prints a private output directory. A completed experiment can record a routing failure. The [original](../../../../fixtures/captures/sonic/rip/startup/provenance.json) and [explicit mode](../../../../fixtures/captures/sonic/rip/startup/split-unified/provenance.json) records cover the first two trials.
 

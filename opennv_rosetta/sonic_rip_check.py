@@ -32,6 +32,7 @@ def _settings(text):
     root = parse(text)[ROOT]
     protocols = {row["kind"]: row for row in root["protocol"]}
     return {
+        "fpm": root.get("fpm"),
         "versions": {kind: p.get("version") for kind, p in protocols.items()},
         "networks": {kind: sorted(p["network"]) for kind, p in protocols.items()},
         "passive-interfaces": {
