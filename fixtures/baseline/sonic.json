@@ -15850,6 +15850,758 @@
       }
     }
   },
+  "sonic-redirect-v4-compat": {
+    "native_sha256": "4420aec58b78b8b724c82c4ef5e6146a91028364ff21c118d43d00fa6a2e7689",
+    "statements": 2,
+    "syntax_sha256": "c20460c9aa260bef0a50d1742623f3a9db9276c738ee642e577ad59cc9b1a349",
+    "typed": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "family": "ipv4",
+              "name": "EXTRANET4",
+              "native-platform": "sonic",
+              "ports": [
+                "Ethernet0"
+              ],
+              "rule": [
+                {
+                  "action": "redirect",
+                  "match": [
+                    {
+                      "kind": "source-prefix",
+                      "value": "198.51.100.0/24"
+                    },
+                    {
+                      "kind": "destination-prefix",
+                      "value": "203.0.113.64/26"
+                    }
+                  ],
+                  "native-key": "EXTRANET4|PARTNER",
+                  "priority": 2020,
+                  "sequence": 1,
+                  "sonic-redirect": {
+                    "encoding": "packet-action",
+                    "redirect-next-hop": [
+                      {
+                        "address": "192.0.2.1",
+                        "outgoing-interface": "Ethernet4",
+                        "position": 1
+                      }
+                    ]
+                  }
+                }
+              ],
+              "stage": "INGRESS",
+              "style": "extended"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-redirect-v4-group": {
+    "native_sha256": "a3e3c8f977d07f1fb3041b3d5a31eb5a45ee24c7a929b97c3fe6b36a9d1a9ebc",
+    "statements": 2,
+    "syntax_sha256": "5abddf56eb22160debda046d1803f531c7c62b3344b7f0278b616ecfd58d6654",
+    "typed": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "family": "ipv4",
+              "name": "EXTRANET4",
+              "native-platform": "sonic",
+              "ports": [
+                "Ethernet0"
+              ],
+              "rule": [
+                {
+                  "action": "redirect",
+                  "match": [
+                    {
+                      "kind": "destination-prefix",
+                      "value": "203.0.113.64/26"
+                    },
+                    {
+                      "kind": "protocol",
+                      "value": "udp"
+                    },
+                    {
+                      "kind": "destination-port-range",
+                      "value": "5000-5010"
+                    }
+                  ],
+                  "native-key": "EXTRANET4|PARTNER",
+                  "priority": 2020,
+                  "sequence": 1,
+                  "sonic-redirect": {
+                    "encoding": "redirect-action",
+                    "redirect-next-hop": [
+                      {
+                        "address": "192.0.2.1",
+                        "outgoing-interface": "Ethernet4",
+                        "position": 1
+                      },
+                      {
+                        "address": "192.0.2.5",
+                        "outgoing-interface": "Ethernet8",
+                        "position": 2
+                      }
+                    ]
+                  }
+                }
+              ],
+              "stage": "INGRESS",
+              "style": "extended"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-redirect-v4-port": {
+    "native_sha256": "6b860d7812e23247e0fb839b68831e4c360d5ea841fbfd83c52094df8ffd1b43",
+    "statements": 2,
+    "syntax_sha256": "18c4f98f6c43cc6c68e68d7cc2d7bbd9a4794187ecb828e1770a45692df88dc1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "family": "ipv4",
+              "name": "EXTRANET4",
+              "native-platform": "sonic",
+              "ports": [
+                "Ethernet0"
+              ],
+              "rule": [
+                {
+                  "action": "redirect",
+                  "match": [
+                    {
+                      "kind": "source-prefix",
+                      "value": "198.51.100.0/24"
+                    },
+                    {
+                      "kind": "destination-prefix",
+                      "value": "203.0.113.64/26"
+                    }
+                  ],
+                  "native-key": "EXTRANET4|PARTNER",
+                  "priority": 2020,
+                  "sequence": 1,
+                  "sonic-redirect": {
+                    "encoding": "redirect-action",
+                    "port": "Ethernet8"
+                  }
+                }
+              ],
+              "stage": "INGRESS",
+              "style": "extended"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-redirect-v4-resolved": {
+    "native_sha256": "b64e9938e2924d372b6b250a89cbe851db49b53bb2bcf1d8558c97d6b5bdec7d",
+    "statements": 2,
+    "syntax_sha256": "763b51f29ce25fa11aa890545fada2569747735d6b104918dcb3b97729fdb3f5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "family": "ipv4",
+              "name": "EXTRANET4",
+              "native-platform": "sonic",
+              "ports": [
+                "Ethernet0"
+              ],
+              "rule": [
+                {
+                  "action": "redirect",
+                  "match": [
+                    {
+                      "kind": "destination-prefix",
+                      "value": "203.0.113.64/26"
+                    }
+                  ],
+                  "native-key": "EXTRANET4|PARTNER",
+                  "priority": 2020,
+                  "sequence": 1,
+                  "sonic-redirect": {
+                    "encoding": "redirect-action",
+                    "redirect-next-hop": [
+                      {
+                        "address": "192.0.2.1",
+                        "position": 1
+                      }
+                    ]
+                  }
+                }
+              ],
+              "stage": "INGRESS",
+              "style": "extended"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-redirect-v4-service": {
+    "native_sha256": "7b74da62ee6cdea37bda2fa6caa7e3145319a60d4023d9cbff18cb31d515346d",
+    "statements": 3,
+    "syntax_sha256": "a7d6a66c98f3afc9caa36d826c405be6754f7d3d3d6b24c85dd2c577a26342d9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "family": "ipv4",
+              "name": "EXTRANET4",
+              "native-platform": "sonic",
+              "ports": [
+                "Ethernet0",
+                "Ethernet12"
+              ],
+              "rule": [
+                {
+                  "action": "redirect",
+                  "match": [
+                    {
+                      "kind": "source-prefix",
+                      "value": "198.51.100.0/24"
+                    },
+                    {
+                      "kind": "destination-prefix",
+                      "value": "203.0.113.64/26"
+                    },
+                    {
+                      "kind": "protocol",
+                      "value": "tcp"
+                    },
+                    {
+                      "kind": "destination-port",
+                      "value": "443"
+                    }
+                  ],
+                  "native-key": "EXTRANET4|PARTNER",
+                  "priority": 2020,
+                  "sequence": 1,
+                  "sonic-redirect": {
+                    "encoding": "redirect-action",
+                    "redirect-next-hop": [
+                      {
+                        "address": "192.0.2.1",
+                        "outgoing-interface": "PortChannel10",
+                        "position": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "action": "drop",
+                  "match": [
+                    {
+                      "kind": "source-prefix",
+                      "value": "198.51.100.0/24"
+                    }
+                  ],
+                  "native-key": "EXTRANET4|DENY",
+                  "priority": 100,
+                  "sequence": 2
+                }
+              ],
+              "stage": "INGRESS",
+              "style": "extended"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-redirect-v4-single": {
+    "native_sha256": "00b7e0834db4cdd96bae7514c67295babc0cc908ee3bffc43d5194e25a14ab94",
+    "statements": 2,
+    "syntax_sha256": "61a2fd523544579da37741efd8ac253cea7698076d80187e73efa0e740aa6dac",
+    "typed": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "family": "ipv4",
+              "name": "EXTRANET4",
+              "native-platform": "sonic",
+              "ports": [
+                "Ethernet0"
+              ],
+              "rule": [
+                {
+                  "action": "redirect",
+                  "match": [
+                    {
+                      "kind": "source-prefix",
+                      "value": "198.51.100.0/24"
+                    }
+                  ],
+                  "native-key": "EXTRANET4|PARTNER",
+                  "priority": 2020,
+                  "sequence": 1,
+                  "sonic-redirect": {
+                    "encoding": "redirect-action",
+                    "redirect-next-hop": [
+                      {
+                        "address": "192.0.2.1",
+                        "outgoing-interface": "Ethernet4",
+                        "position": 1
+                      }
+                    ]
+                  }
+                }
+              ],
+              "stage": "INGRESS",
+              "style": "standard"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-redirect-v4-svi": {
+    "native_sha256": "cd26b66b742671008cb55b254154c3abdc4c69fc19f4b648dd4270679345a408",
+    "statements": 2,
+    "syntax_sha256": "df7c0ba37d7632dc22823db08e61473fe967675b05c07ee64de545d40113f5e7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "family": "ipv4",
+              "name": "EXTRANET4",
+              "native-platform": "sonic",
+              "ports": [
+                "Ethernet0"
+              ],
+              "rule": [
+                {
+                  "action": "redirect",
+                  "match": [
+                    {
+                      "kind": "source-prefix",
+                      "value": "198.51.100.0/24"
+                    },
+                    {
+                      "kind": "protocol",
+                      "value": "udp"
+                    },
+                    {
+                      "kind": "source-port",
+                      "value": "53"
+                    }
+                  ],
+                  "native-key": "EXTRANET4|PARTNER",
+                  "priority": 2020,
+                  "sequence": 1,
+                  "sonic-redirect": {
+                    "encoding": "redirect-action",
+                    "redirect-next-hop": [
+                      {
+                        "address": "192.0.2.1",
+                        "outgoing-interface": "Vlan120",
+                        "position": 1
+                      }
+                    ]
+                  }
+                }
+              ],
+              "stage": "INGRESS",
+              "style": "extended"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-redirect-v6-compat": {
+    "native_sha256": "b2149cc0198d85f3245d1882a323c9105ed5c067031e9e9af64b50f26b426307",
+    "statements": 2,
+    "syntax_sha256": "0dfd42a80245027d9796bd0f15c51a7816446b68ef9780ae7d3f982acf4b98ed",
+    "typed": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "family": "ipv6",
+              "name": "EXTRANET6",
+              "native-platform": "sonic",
+              "ports": [
+                "Ethernet0"
+              ],
+              "rule": [
+                {
+                  "action": "redirect",
+                  "match": [
+                    {
+                      "kind": "source-prefix",
+                      "value": "2001:db8:10::/48"
+                    },
+                    {
+                      "kind": "destination-prefix",
+                      "value": "2001:db8:30::/48"
+                    }
+                  ],
+                  "native-key": "EXTRANET6|PARTNER",
+                  "priority": 2020,
+                  "sequence": 1,
+                  "sonic-redirect": {
+                    "encoding": "packet-action",
+                    "redirect-next-hop": [
+                      {
+                        "address": "2001:db8:1::1",
+                        "outgoing-interface": "Ethernet4",
+                        "position": 1
+                      }
+                    ]
+                  }
+                }
+              ],
+              "stage": "INGRESS",
+              "style": "ipv6"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-redirect-v6-group": {
+    "native_sha256": "6d2d1567d9ddcb5d17f4dd195af56f9bf2e801558edeffd2841636099b338c51",
+    "statements": 2,
+    "syntax_sha256": "e41cf394843ecd0ccbd255c8b480dec17899e40b2a5b47b78e93a8aafe47e79b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "family": "ipv6",
+              "name": "EXTRANET6",
+              "native-platform": "sonic",
+              "ports": [
+                "Ethernet0"
+              ],
+              "rule": [
+                {
+                  "action": "redirect",
+                  "match": [
+                    {
+                      "kind": "destination-prefix",
+                      "value": "2001:db8:30::/48"
+                    },
+                    {
+                      "kind": "protocol",
+                      "value": "udp"
+                    },
+                    {
+                      "kind": "destination-port-range",
+                      "value": "5000-5010"
+                    }
+                  ],
+                  "native-key": "EXTRANET6|PARTNER",
+                  "priority": 2020,
+                  "sequence": 1,
+                  "sonic-redirect": {
+                    "encoding": "redirect-action",
+                    "redirect-next-hop": [
+                      {
+                        "address": "2001:db8:1::1",
+                        "outgoing-interface": "Ethernet4",
+                        "position": 1
+                      },
+                      {
+                        "address": "2001:db8:2::1",
+                        "outgoing-interface": "Ethernet8",
+                        "position": 2
+                      }
+                    ]
+                  }
+                }
+              ],
+              "stage": "INGRESS",
+              "style": "ipv6"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-redirect-v6-link-local": {
+    "native_sha256": "1575c1bcfdb8513938fc023305fe3a2a0ba860441b46a4d18118c2f5f91797c1",
+    "statements": 2,
+    "syntax_sha256": "19f9dcd77929f3cc5c73bb7c8aac322a675eb4bfed9c110f21b8e2f5196434ad",
+    "typed": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "family": "ipv6",
+              "name": "EXTRANET6",
+              "native-platform": "sonic",
+              "ports": [
+                "Ethernet0"
+              ],
+              "rule": [
+                {
+                  "action": "redirect",
+                  "match": [
+                    {
+                      "kind": "source-prefix",
+                      "value": "2001:db8:10::/48"
+                    },
+                    {
+                      "kind": "protocol",
+                      "value": "udp"
+                    },
+                    {
+                      "kind": "source-port",
+                      "value": "53"
+                    }
+                  ],
+                  "native-key": "EXTRANET6|PARTNER",
+                  "priority": 2020,
+                  "sequence": 1,
+                  "sonic-redirect": {
+                    "encoding": "redirect-action",
+                    "redirect-next-hop": [
+                      {
+                        "address": "fe80::1",
+                        "outgoing-interface": "Ethernet4",
+                        "position": 1
+                      }
+                    ]
+                  }
+                }
+              ],
+              "stage": "INGRESS",
+              "style": "ipv6"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-redirect-v6-port": {
+    "native_sha256": "a6ca6c9e3b49526cdf9328f507f8f800f9f715388868702463fcf9352cdb4028",
+    "statements": 2,
+    "syntax_sha256": "34b0bd365d744be31d75692e6515e109cf120e8c0c426c10dd2b2f282af4708d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "family": "ipv6",
+              "name": "EXTRANET6",
+              "native-platform": "sonic",
+              "ports": [
+                "Ethernet0"
+              ],
+              "rule": [
+                {
+                  "action": "redirect",
+                  "match": [
+                    {
+                      "kind": "source-prefix",
+                      "value": "2001:db8:10::/48"
+                    },
+                    {
+                      "kind": "destination-prefix",
+                      "value": "2001:db8:30::/48"
+                    }
+                  ],
+                  "native-key": "EXTRANET6|PARTNER",
+                  "priority": 2020,
+                  "sequence": 1,
+                  "sonic-redirect": {
+                    "encoding": "redirect-action",
+                    "port": "PortChannel10"
+                  }
+                }
+              ],
+              "stage": "INGRESS",
+              "style": "ipv6"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-redirect-v6-resolved": {
+    "native_sha256": "0e8a11da13a78ec31897403d5c8b8b9c800d535bb445680309a578941fb40fd1",
+    "statements": 2,
+    "syntax_sha256": "72a6900f09d3913159a664e658016a2fcac4b15232d08e0cf9d32cddea736695",
+    "typed": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "family": "ipv6",
+              "name": "EXTRANET6",
+              "native-platform": "sonic",
+              "ports": [
+                "Ethernet0"
+              ],
+              "rule": [
+                {
+                  "action": "redirect",
+                  "match": [
+                    {
+                      "kind": "destination-prefix",
+                      "value": "2001:db8:30::/48"
+                    }
+                  ],
+                  "native-key": "EXTRANET6|PARTNER",
+                  "priority": 2020,
+                  "sequence": 1,
+                  "sonic-redirect": {
+                    "encoding": "redirect-action",
+                    "redirect-next-hop": [
+                      {
+                        "address": "2001:db8:1::1",
+                        "position": 1
+                      }
+                    ]
+                  }
+                }
+              ],
+              "stage": "INGRESS",
+              "style": "ipv6"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-redirect-v6-service": {
+    "native_sha256": "2947c5111ba956e6a400c5d849105557bead56b82484e58b7e1af3c0cceedebe",
+    "statements": 3,
+    "syntax_sha256": "9ab8dd3a3f0f0ebdc314e38e3c399860e54a8c5b3789a3ab0e2dcf4f15ffeee6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "family": "ipv6",
+              "name": "EXTRANET6",
+              "native-platform": "sonic",
+              "ports": [
+                "Ethernet0",
+                "Ethernet12"
+              ],
+              "rule": [
+                {
+                  "action": "redirect",
+                  "match": [
+                    {
+                      "kind": "source-prefix",
+                      "value": "2001:db8:10::/48"
+                    },
+                    {
+                      "kind": "destination-prefix",
+                      "value": "2001:db8:30::/48"
+                    },
+                    {
+                      "kind": "protocol",
+                      "value": "tcp"
+                    },
+                    {
+                      "kind": "destination-port",
+                      "value": "443"
+                    }
+                  ],
+                  "native-key": "EXTRANET6|PARTNER",
+                  "priority": 2020,
+                  "sequence": 1,
+                  "sonic-redirect": {
+                    "encoding": "redirect-action",
+                    "redirect-next-hop": [
+                      {
+                        "address": "2001:db8:1::1",
+                        "outgoing-interface": "PortChannel10",
+                        "position": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "action": "drop",
+                  "match": [
+                    {
+                      "kind": "source-prefix",
+                      "value": "2001:db8:10::/48"
+                    }
+                  ],
+                  "native-key": "EXTRANET6|DENY",
+                  "priority": 100,
+                  "sequence": 2
+                }
+              ],
+              "stage": "INGRESS",
+              "style": "ipv6"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-redirect-v6-single": {
+    "native_sha256": "97893de2bea7f606fde0bd7f7b36c5c38f1d2f05bd3aecdb6e233001b1c8425b",
+    "statements": 2,
+    "syntax_sha256": "83b7a511d4a8842e7d31841c40e2de22d8fb9aee422e9f5d9554600973377094",
+    "typed": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "family": "ipv6",
+              "name": "EXTRANET6",
+              "native-platform": "sonic",
+              "ports": [
+                "Ethernet0"
+              ],
+              "rule": [
+                {
+                  "action": "redirect",
+                  "match": [
+                    {
+                      "kind": "source-prefix",
+                      "value": "2001:db8:10::/48"
+                    }
+                  ],
+                  "native-key": "EXTRANET6|PARTNER",
+                  "priority": 2020,
+                  "sequence": 1,
+                  "sonic-redirect": {
+                    "encoding": "redirect-action",
+                    "redirect-next-hop": [
+                      {
+                        "address": "2001:db8:1::1",
+                        "outgoing-interface": "Ethernet4",
+                        "position": 1
+                      }
+                    ]
+                  }
+                }
+              ],
+              "stage": "INGRESS",
+              "style": "ipv6"
+            }
+          ]
+        }
+      }
+    }
+  },
   "sonic-redistribute-static-bgp": {
     "native_sha256": "4cc0e0593a24a63026f02d1dc7ef64734e0cb7e6e31d25a95ba49038d1264fe3",
     "statements": 3,

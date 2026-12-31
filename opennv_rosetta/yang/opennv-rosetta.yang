@@ -12,7 +12,8 @@ module opennv-rosetta {
        engine selection, failure action and advanced sensor rate.
        Distinguish explicit EOS replay settings and MKA session periods.
        Add managed IOS XE SD-WAN IPv4 and IPv6 ACL match fields and
-       interface access-group bindings.";
+       interface access-group bindings. Preserve SONiC ACL redirection
+       to a port, an IP next hop or an ordered group of next hops.";
   }
   revision 2026-12-30 {
     description
@@ -6576,7 +6577,25 @@ module opennv-rosetta {
             description "Exact SONiC ACL_RULE key, including ACL table name.";
           }
           leaf priority { type uint16 { range "1..65535"; } }
-          leaf action { type enumeration { enum accept; enum drop; } mandatory true; }
+          leaf action { type enumeration { enum accept; enum drop; enum redirect; } mandatory true; }
+          must "(action = 'redirect') = boolean(sonic-redirect)";
+          container sonic-redirect {
+            presence "SONiC ACL action with a specific destination.";
+            must "../../native-platform = 'sonic' and ../../stage = 'INGRESS' and not(../../sonic-type)";
+            leaf encoding {
+              type enumeration { enum redirect-action; enum packet-action; }
+              mandatory true;
+            }
+            must "boolean(port) != boolean(redirect-next-hop)";
+            leaf port { type identifier; }
+            list redirect-next-hop {
+              key "position";
+              ordered-by user;
+              leaf position { type uint16 { range "1..65535"; } }
+              leaf address { type ip-literal; mandatory true; }
+              leaf outgoing-interface { type identifier; }
+            }
+          }
           list match {
             key "kind";
             ordered-by user;

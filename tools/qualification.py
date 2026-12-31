@@ -606,8 +606,8 @@ LAB_OBJECTIVES = {
         "synchronization and holdover, SyncE lock and measured timing error"
     ),
     ("sonic", "Policy-based routing"): (
-        "Verify the target image's native policy configuration and persistence, then test "
-        "matching and nonmatching flows, next-hop failure and route precedence"
+        "Verify native ACL installation, neighbor resolution and restart persistence. Check "
+        "matching and control flows, next-hop failure, route precedence and removal."
     ),
     ("sonic", "RIP and RIPng"): (
         "Check native SONiC CONFIG_DB or CLI integration and persistence. The standalone FRR "
@@ -743,6 +743,8 @@ def classify(row, hardware):
             and not have_example
         ):
             gaps.append("native CONFIG_DB integration and persistence")
+        elif row.get("platform") == "sonic" and row.get("feature") == "Policy-based routing":
+            gaps.append("ACL programming, persistence and forwarding")
         if any(name in observations for name in ("local-mismatch", "local-rejection")):
             gaps.append("review negative evidence")
         gaps.append("deployment qualification")

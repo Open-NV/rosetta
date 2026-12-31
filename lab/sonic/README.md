@@ -2,6 +2,19 @@
 
 This runner tests synthetic CONFIG_DB fixtures against the official SONiC VS image. The archive is cached outside the repository at `~/Library/Caches/opennv-rosetta/docker-sonic-vs.gz`. Its SHA-256 is checked before inspection and load.
 
+## Ingress ACL redirection
+
+The [14 saved examples](campaign-acl-redirect-14.json) use one isolated guest with a fresh database for each input. All [supplied fields matched](../../fixtures/captures/sonic/campaigns/sonic-acl-redirect-14/manifest.json). The [traffic checks](../../docs/sonic-redirect.md#what-still-needs-a-switch) require a switch that can install the ACLs.
+
+With the verified image already loaded and an unused campaign output directory, run from the repository root.
+
+```sh
+bash lab/sonic/run.sh campaign lab/sonic/campaign-acl-redirect-14.json
+.venv/bin/python lab/sonic/compare_campaign.py lab/sonic/campaign-acl-redirect-14.json
+```
+
+For offline replay, run `.venv/bin/python -m pytest -q tests/opennv/test_sonic_redirect.py`.
+
 ## Packet exceptions
 
 The [fixed set of 16 cases](campaign-copp-traps-16.json) covers packet selection, meter rates, color actions and CPU queues. The [recorded results](../../docs/sonic-operational-controls.md#what-the-virtual-switch-accepted) distinguish storage from validation. The two checks run sequentially. Start with the matching cached image and a fresh campaign output directory.

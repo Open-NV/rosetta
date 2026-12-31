@@ -11,6 +11,8 @@ SONiC is an open network operating system built around a Redis-backed CONFIG_DB 
 
 ## Native configuration examples
 
+[Routing selected traffic to a next hop](../sonic-redirect.md) uses ingress ACLs. The examples include both address families, groups and port-only redirects. They show which fields the virtual switch saved.
+
 [`fixtures/research/sonic.json`](../../fixtures/research/sonic.json) contains CONFIG_DB JSON fragments spanning port, VLAN, LAG, L3/loopback/subinterface, IPv4/IPv6 BGP, ACL, VRF, VXLAN/EVPN, mirroring, STP, DHCP relay, NTP, telemetry, QoS, breakout and MACsec. MACsec key fields are explicit placeholders; replace them only in a controlled lab. Each `native` value is a JSON object encoded as a string, as required by the research fixture format.
 
 ## Sources

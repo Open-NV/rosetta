@@ -12,6 +12,10 @@ The [upstream ACL design](https://github.com/sonic-net/SONiC/blob/master/doc/acl
 
 The [service policy examples](sonic-feature.md) cover CONFIG_DB startup settings on the community VS image. Installation, ownership handoff, instance scope and resource isolation need an installed application and its dependencies.
 
+## Policy-based routing
+
+[Ingress ACL redirects](sonic-redirect.md) now include native CONFIG_DB examples for IPv4 and IPv6. The virtual switch returned the specified fields for twelve next-hop cases and two direct port redirects. The separate [FRR traffic trial](frr-split.md) exercised a different forwarding path. Installation, restart and data traffic for the ACL rules still need testing.
+
 ## Other unverified configuration paths
 
 | Area | Evidence and open question |
@@ -22,4 +26,3 @@ The [service policy examples](sonic-feature.md) cover CONFIG_DB startup settings
 | DHCP snooping | [Micas and Dell distribution examples](sonic-distribution.md#dhcp-snooping-on-micas-and-dell) have separate model checks. A supported community table and its binding lifecycle remain unverified. |
 | IGMP snooping | The [upstream issue](https://github.com/sonic-net/SONiC/issues/2528) discusses the feature. The pinned community index has no snooping table. Verify the actual release and its configuration interface. |
 | PTP and SyncE | The [PTP design](https://github.com/sonic-net/SONiC/blob/master/doc/ptp/ptp.md) describes LinuxPTP, hardware clocks, driver and timestamp requirements. Confirm the hardware clock, trapping and device-specific persistence. The index has no PTP or SyncE table. |
-| Policy-based routing | The [SONiC FRR guide](https://github.com/sonic-net/sonic-frr/blob/master/doc/user/pbr.rst) documents FRR commands. Check daemon availability, integrated configuration ownership, restart and actual forwarding before proposing a CONFIG_DB mapping. |

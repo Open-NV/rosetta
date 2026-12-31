@@ -1,0 +1,82 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-acl-redirect-14",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 14,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "sonic-redirect-v4-single",
+      "status": "passed",
+      "input_sha256": "00b7e0834db4cdd96bae7514c67295babc0cc908ee3bffc43d5194e25a14ab94"
+    },
+    {
+      "case_id": "sonic-redirect-v4-resolved",
+      "status": "passed",
+      "input_sha256": "b64e9938e2924d372b6b250a89cbe851db49b53bb2bcf1d8558c97d6b5bdec7d"
+    },
+    {
+      "case_id": "sonic-redirect-v4-service",
+      "status": "passed",
+      "input_sha256": "7b74da62ee6cdea37bda2fa6caa7e3145319a60d4023d9cbff18cb31d515346d"
+    },
+    {
+      "case_id": "sonic-redirect-v4-group",
+      "status": "passed",
+      "input_sha256": "a3e3c8f977d07f1fb3041b3d5a31eb5a45ee24c7a929b97c3fe6b36a9d1a9ebc"
+    },
+    {
+      "case_id": "sonic-redirect-v4-compat",
+      "status": "passed",
+      "input_sha256": "4420aec58b78b8b724c82c4ef5e6146a91028364ff21c118d43d00fa6a2e7689"
+    },
+    {
+      "case_id": "sonic-redirect-v4-svi",
+      "status": "passed",
+      "input_sha256": "cd26b66b742671008cb55b254154c3abdc4c69fc19f4b648dd4270679345a408"
+    },
+    {
+      "case_id": "sonic-redirect-v4-port",
+      "status": "passed",
+      "input_sha256": "6b860d7812e23247e0fb839b68831e4c360d5ea841fbfd83c52094df8ffd1b43"
+    },
+    {
+      "case_id": "sonic-redirect-v6-single",
+      "status": "passed",
+      "input_sha256": "97893de2bea7f606fde0bd7f7b36c5c38f1d2f05bd3aecdb6e233001b1c8425b"
+    },
+    {
+      "case_id": "sonic-redirect-v6-resolved",
+      "status": "passed",
+      "input_sha256": "0e8a11da13a78ec31897403d5c8b8b9c800d535bb445680309a578941fb40fd1"
+    },
+    {
+      "case_id": "sonic-redirect-v6-service",
+      "status": "passed",
+      "input_sha256": "2947c5111ba956e6a400c5d849105557bead56b82484e58b7e1af3c0cceedebe"
+    },
+    {
+      "case_id": "sonic-redirect-v6-group",
+      "status": "passed",
+      "input_sha256": "6d2d1567d9ddcb5d17f4dd195af56f9bf2e801558edeffd2841636099b338c51"
+    },
+    {
+      "case_id": "sonic-redirect-v6-compat",
+      "status": "passed",
+      "input_sha256": "b2149cc0198d85f3245d1882a323c9105ed5c067031e9e9af64b50f26b426307"
+    },
+    {
+      "case_id": "sonic-redirect-v6-link-local",
+      "status": "passed",
+      "input_sha256": "1575c1bcfdb8513938fc023305fe3a2a0ba860441b46a4d18118c2f5f91797c1"
+    },
+    {
+      "case_id": "sonic-redirect-v6-port",
+      "status": "passed",
+      "input_sha256": "a6ca6c9e3b49526cdf9328f507f8f800f9f715388868702463fcf9352cdb4028"
+    }
+  ]
+}

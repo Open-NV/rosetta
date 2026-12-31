@@ -12,7 +12,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos | [236](../fixtures/typed/nxos.json) | [441](../fixtures/research/nxos.json) | 414 | 0 | 148 |
 | iosxr | [185](../fixtures/typed/iosxr.json) | [536](../fixtures/research/iosxr.json) | 461 | 52 | 141 |
 | eos | [247](../fixtures/typed/eos.json) | [573](../fixtures/research/eos.json) | 552 | 0 | 164 |
-| sonic | [135](../fixtures/typed/sonic.json) | [583](../fixtures/research/sonic.json) | 580 | 0 | 184 |
+| sonic | [135](../fixtures/typed/sonic.json) | [597](../fixtures/research/sonic.json) | 594 | 0 | 186 |
 | vyos | [258](../fixtures/typed/vyos.json) | [584](../fixtures/research/vyos.json) | 573 | 0 | 174 |
 
 ## ios
@@ -3670,6 +3670,20 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-mtu-vlan-max | ethernet-mtu | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vlan.yang) |
 | sonic-mtu-vlan-tagged-bundle | ethernet-mtu | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vlan.yang) |
 | sonic-mtu-vlan-mismatch | ethernet-mtu | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vlan.yang) |
+| sonic-redirect-v4-single | acl-redirect-next-hop | Typed | [Source](https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/tests/dvslib/dvs_acl.py#L413-L443) |
+| sonic-redirect-v4-resolved | acl-redirect-next-hop | Typed | [Source](https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/orchagent/nexthopkey.h#L48-L88) |
+| sonic-redirect-v4-service | acl-redirect-next-hop | Typed | [Source](https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/orchagent/nexthopkey.h#L48-L88) |
+| sonic-redirect-v4-group | acl-redirect-next-hop | Typed | [Source](https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/orchagent/nexthopgroupkey.h#L15-L27) |
+| sonic-redirect-v4-compat | acl-redirect-next-hop | Typed | [Source](https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/orchagent/aclorch.cpp#L2219-L2247) |
+| sonic-redirect-v4-svi | acl-redirect-next-hop | Typed | [Source](https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/orchagent/nexthopkey.h#L48-L88) |
+| sonic-redirect-v4-port | acl-redirect-port | Typed | [Source](https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/tests/test_acl.py#L729-L773) |
+| sonic-redirect-v6-single | acl-redirect-next-hop | Typed | [Source](https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/tests/dvslib/dvs_acl.py#L413-L443) |
+| sonic-redirect-v6-resolved | acl-redirect-next-hop | Typed | [Source](https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/orchagent/nexthopkey.h#L48-L88) |
+| sonic-redirect-v6-service | acl-redirect-next-hop | Typed | [Source](https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/orchagent/nexthopkey.h#L48-L88) |
+| sonic-redirect-v6-group | acl-redirect-next-hop | Typed | [Source](https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/orchagent/nexthopgroupkey.h#L15-L27) |
+| sonic-redirect-v6-compat | acl-redirect-next-hop | Typed | [Source](https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/orchagent/aclorch.cpp#L2219-L2247) |
+| sonic-redirect-v6-link-local | acl-redirect-next-hop | Typed | [Source](https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/orchagent/nexthopkey.h#L48-L88) |
+| sonic-redirect-v6-port | acl-redirect-port | Typed | [Source](https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/tests/test_acl.py#L729-L773) |
 
 ## vyos
 

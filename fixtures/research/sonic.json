@@ -4079,5 +4079,103 @@
     "native": "{\n  \"VLAN\": {\n    \"Vlan200\": {\n      \"vlanid\": \"200\",\n      \"mtu\": \"9000\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"lanes\": \"0,1,2,3\",\n      \"speed\": \"100000\",\n      \"mtu\": \"1500\"\n    }\n  },\n  \"VLAN_MEMBER\": {\n    \"Vlan200|Ethernet0\": {\n      \"tagging_mode\": \"tagged\"\n    }\n  },\n  \"VLAN_INTERFACE\": {\n    \"Vlan200\": {\n      \"nd_mtu\": \"1200\"\n    }\n  }\n}\n",
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vlan.yang",
     "assumption": "Check a tagged member smaller than its VLAN and an advertised limit below the IPv6 minimum. Compare saved fields only. Verify effective limits and tag overhead separately."
+  },
+  {
+    "id": "sonic-redirect-v4-single",
+    "feature": "acl-redirect-next-hop",
+    "source": "https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/tests/dvslib/dvs_acl.py#L413-L443",
+    "assumption": "Synthetic ingress ACL derived from the pinned switch software. A selected source uses a directly attached neighbor. Check address family support, programming and traffic separately from database storage.",
+    "native": "{\n  \"ACL_TABLE\": {\n    \"EXTRANET4\": {\n      \"type\": \"L3\",\n      \"stage\": \"INGRESS\",\n      \"ports\": [\n        \"Ethernet0\"\n      ]\n    }\n  },\n  \"ACL_RULE\": {\n    \"EXTRANET4|PARTNER\": {\n      \"priority\": \"2020\",\n      \"REDIRECT_ACTION\": \"192.0.2.1@Ethernet4\",\n      \"SRC_IP\": \"198.51.100.0/24\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-redirect-v4-resolved",
+    "feature": "acl-redirect-next-hop",
+    "source": "https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/orchagent/nexthopkey.h#L48-L88",
+    "assumption": "Synthetic ingress ACL derived from the pinned switch software. The image must resolve the outgoing interface for an unqualified next hop. Check address family support, programming and traffic separately from database storage.",
+    "native": "{\n  \"ACL_TABLE\": {\n    \"EXTRANET4\": {\n      \"type\": \"L3\",\n      \"stage\": \"INGRESS\",\n      \"ports\": [\n        \"Ethernet0\"\n      ]\n    }\n  },\n  \"ACL_RULE\": {\n    \"EXTRANET4|PARTNER\": {\n      \"priority\": \"2020\",\n      \"REDIRECT_ACTION\": \"192.0.2.1\",\n      \"DST_IP\": \"203.0.113.64/26\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-redirect-v4-service",
+    "feature": "acl-redirect-next-hop",
+    "source": "https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/orchagent/nexthopkey.h#L48-L88",
+    "assumption": "Synthetic ingress ACL derived from the pinned switch software. Verify ingress on both ports, a routed bundle and the lower priority drop. Check address family support, programming and traffic separately from database storage.",
+    "native": "{\n  \"ACL_TABLE\": {\n    \"EXTRANET4\": {\n      \"type\": \"L3\",\n      \"stage\": \"INGRESS\",\n      \"ports\": [\n        \"Ethernet0\",\n        \"Ethernet12\"\n      ]\n    }\n  },\n  \"ACL_RULE\": {\n    \"EXTRANET4|PARTNER\": {\n      \"priority\": \"2020\",\n      \"REDIRECT_ACTION\": \"192.0.2.1@PortChannel10\",\n      \"SRC_IP\": \"198.51.100.0/24\",\n      \"DST_IP\": \"203.0.113.64/26\",\n      \"IP_PROTOCOL\": \"6\",\n      \"L4_DST_PORT\": \"443\"\n    },\n    \"EXTRANET4|DENY\": {\n      \"priority\": \"100\",\n      \"PACKET_ACTION\": \"DROP\",\n      \"SRC_IP\": \"198.51.100.0/24\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-redirect-v4-group",
+    "feature": "acl-redirect-next-hop",
+    "source": "https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/orchagent/nexthopgroupkey.h#L15-L27",
+    "assumption": "Synthetic ingress ACL derived from the pinned switch software. Verify that both neighbors resolve and test removal of one member. Check address family support, programming and traffic separately from database storage.",
+    "native": "{\n  \"ACL_TABLE\": {\n    \"EXTRANET4\": {\n      \"type\": \"L3\",\n      \"stage\": \"INGRESS\",\n      \"ports\": [\n        \"Ethernet0\"\n      ]\n    }\n  },\n  \"ACL_RULE\": {\n    \"EXTRANET4|PARTNER\": {\n      \"priority\": \"2020\",\n      \"REDIRECT_ACTION\": \"192.0.2.1@Ethernet4,192.0.2.5@Ethernet8\",\n      \"DST_IP\": \"203.0.113.64/26\",\n      \"IP_PROTOCOL\": \"17\",\n      \"L4_DST_PORT_RANGE\": \"5000-5010\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-redirect-v4-compat",
+    "feature": "acl-redirect-next-hop",
+    "source": "https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/orchagent/aclorch.cpp#L2219-L2247",
+    "assumption": "Synthetic ingress ACL derived from the pinned switch software. Check the compatibility form of PACKET_ACTION and the outbound interface. Check address family support, programming and traffic separately from database storage.",
+    "native": "{\n  \"ACL_TABLE\": {\n    \"EXTRANET4\": {\n      \"type\": \"L3\",\n      \"stage\": \"INGRESS\",\n      \"ports\": [\n        \"Ethernet0\"\n      ]\n    }\n  },\n  \"ACL_RULE\": {\n    \"EXTRANET4|PARTNER\": {\n      \"priority\": \"2020\",\n      \"PACKET_ACTION\": \"REDIRECT:192.0.2.1@Ethernet4\",\n      \"SRC_IP\": \"198.51.100.0/24\",\n      \"DST_IP\": \"203.0.113.64/26\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-redirect-v4-svi",
+    "feature": "acl-redirect-next-hop",
+    "source": "https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/orchagent/nexthopkey.h#L48-L88",
+    "assumption": "Synthetic ingress ACL derived from the pinned switch software. Verify VLAN membership and the routed VLAN interface. Check address family support, programming and traffic separately from database storage.",
+    "native": "{\n  \"ACL_TABLE\": {\n    \"EXTRANET4\": {\n      \"type\": \"L3\",\n      \"stage\": \"INGRESS\",\n      \"ports\": [\n        \"Ethernet0\"\n      ]\n    }\n  },\n  \"ACL_RULE\": {\n    \"EXTRANET4|PARTNER\": {\n      \"priority\": \"2020\",\n      \"REDIRECT_ACTION\": \"192.0.2.1@Vlan120\",\n      \"SRC_IP\": \"198.51.100.0/24\",\n      \"IP_PROTOCOL\": \"17\",\n      \"L4_SRC_PORT\": \"53\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-redirect-v4-port",
+    "feature": "acl-redirect-port",
+    "source": "https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/tests/test_acl.py#L729-L773",
+    "assumption": "Synthetic ingress ACL derived from the pinned switch software. Direct output to a physical port or bundle is a port redirect and supplies no IP next hop. Check address family support, programming and traffic separately from database storage.",
+    "native": "{\n  \"ACL_TABLE\": {\n    \"EXTRANET4\": {\n      \"type\": \"L3\",\n      \"stage\": \"INGRESS\",\n      \"ports\": [\n        \"Ethernet0\"\n      ]\n    }\n  },\n  \"ACL_RULE\": {\n    \"EXTRANET4|PARTNER\": {\n      \"priority\": \"2020\",\n      \"REDIRECT_ACTION\": \"Ethernet8\",\n      \"SRC_IP\": \"198.51.100.0/24\",\n      \"DST_IP\": \"203.0.113.64/26\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-redirect-v6-single",
+    "feature": "acl-redirect-next-hop",
+    "source": "https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/tests/dvslib/dvs_acl.py#L413-L443",
+    "assumption": "Synthetic ingress ACL derived from the pinned switch software. A selected source uses a directly attached neighbor. Check address family support, programming and traffic separately from database storage.",
+    "native": "{\n  \"ACL_TABLE\": {\n    \"EXTRANET6\": {\n      \"type\": \"L3V6\",\n      \"stage\": \"INGRESS\",\n      \"ports\": [\n        \"Ethernet0\"\n      ]\n    }\n  },\n  \"ACL_RULE\": {\n    \"EXTRANET6|PARTNER\": {\n      \"priority\": \"2020\",\n      \"REDIRECT_ACTION\": \"2001:db8:1::1@Ethernet4\",\n      \"SRC_IPV6\": \"2001:db8:10::/48\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-redirect-v6-resolved",
+    "feature": "acl-redirect-next-hop",
+    "source": "https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/orchagent/nexthopkey.h#L48-L88",
+    "assumption": "Synthetic ingress ACL derived from the pinned switch software. The image must resolve the outgoing interface for an unqualified next hop. Check address family support, programming and traffic separately from database storage.",
+    "native": "{\n  \"ACL_TABLE\": {\n    \"EXTRANET6\": {\n      \"type\": \"L3V6\",\n      \"stage\": \"INGRESS\",\n      \"ports\": [\n        \"Ethernet0\"\n      ]\n    }\n  },\n  \"ACL_RULE\": {\n    \"EXTRANET6|PARTNER\": {\n      \"priority\": \"2020\",\n      \"REDIRECT_ACTION\": \"2001:db8:1::1\",\n      \"DST_IPV6\": \"2001:db8:30::/48\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-redirect-v6-service",
+    "feature": "acl-redirect-next-hop",
+    "source": "https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/orchagent/nexthopkey.h#L48-L88",
+    "assumption": "Synthetic ingress ACL derived from the pinned switch software. Verify ingress on both ports, a routed bundle and the lower priority drop. Check address family support, programming and traffic separately from database storage.",
+    "native": "{\n  \"ACL_TABLE\": {\n    \"EXTRANET6\": {\n      \"type\": \"L3V6\",\n      \"stage\": \"INGRESS\",\n      \"ports\": [\n        \"Ethernet0\",\n        \"Ethernet12\"\n      ]\n    }\n  },\n  \"ACL_RULE\": {\n    \"EXTRANET6|PARTNER\": {\n      \"priority\": \"2020\",\n      \"REDIRECT_ACTION\": \"2001:db8:1::1@PortChannel10\",\n      \"SRC_IPV6\": \"2001:db8:10::/48\",\n      \"DST_IPV6\": \"2001:db8:30::/48\",\n      \"IP_PROTOCOL\": \"6\",\n      \"L4_DST_PORT\": \"443\"\n    },\n    \"EXTRANET6|DENY\": {\n      \"priority\": \"100\",\n      \"PACKET_ACTION\": \"DROP\",\n      \"SRC_IPV6\": \"2001:db8:10::/48\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-redirect-v6-group",
+    "feature": "acl-redirect-next-hop",
+    "source": "https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/orchagent/nexthopgroupkey.h#L15-L27",
+    "assumption": "Synthetic ingress ACL derived from the pinned switch software. Verify that both neighbors resolve and test removal of one member. Check address family support, programming and traffic separately from database storage.",
+    "native": "{\n  \"ACL_TABLE\": {\n    \"EXTRANET6\": {\n      \"type\": \"L3V6\",\n      \"stage\": \"INGRESS\",\n      \"ports\": [\n        \"Ethernet0\"\n      ]\n    }\n  },\n  \"ACL_RULE\": {\n    \"EXTRANET6|PARTNER\": {\n      \"priority\": \"2020\",\n      \"REDIRECT_ACTION\": \"2001:db8:1::1@Ethernet4,2001:db8:2::1@Ethernet8\",\n      \"DST_IPV6\": \"2001:db8:30::/48\",\n      \"IP_PROTOCOL\": \"17\",\n      \"L4_DST_PORT_RANGE\": \"5000-5010\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-redirect-v6-compat",
+    "feature": "acl-redirect-next-hop",
+    "source": "https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/orchagent/aclorch.cpp#L2219-L2247",
+    "assumption": "Synthetic ingress ACL derived from the pinned switch software. Check the compatibility form of PACKET_ACTION and the outbound interface. Check address family support, programming and traffic separately from database storage.",
+    "native": "{\n  \"ACL_TABLE\": {\n    \"EXTRANET6\": {\n      \"type\": \"L3V6\",\n      \"stage\": \"INGRESS\",\n      \"ports\": [\n        \"Ethernet0\"\n      ]\n    }\n  },\n  \"ACL_RULE\": {\n    \"EXTRANET6|PARTNER\": {\n      \"priority\": \"2020\",\n      \"PACKET_ACTION\": \"REDIRECT:2001:db8:1::1@Ethernet4\",\n      \"SRC_IPV6\": \"2001:db8:10::/48\",\n      \"DST_IPV6\": \"2001:db8:30::/48\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-redirect-v6-link-local",
+    "feature": "acl-redirect-next-hop",
+    "source": "https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/orchagent/nexthopkey.h#L48-L88",
+    "assumption": "Synthetic ingress ACL derived from the pinned switch software. Keep the interface scope on a link-local neighbor. Check address family support, programming and traffic separately from database storage.",
+    "native": "{\n  \"ACL_TABLE\": {\n    \"EXTRANET6\": {\n      \"type\": \"L3V6\",\n      \"stage\": \"INGRESS\",\n      \"ports\": [\n        \"Ethernet0\"\n      ]\n    }\n  },\n  \"ACL_RULE\": {\n    \"EXTRANET6|PARTNER\": {\n      \"priority\": \"2020\",\n      \"REDIRECT_ACTION\": \"fe80::1@Ethernet4\",\n      \"SRC_IPV6\": \"2001:db8:10::/48\",\n      \"IP_PROTOCOL\": \"17\",\n      \"L4_SRC_PORT\": \"53\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-redirect-v6-port",
+    "feature": "acl-redirect-port",
+    "source": "https://github.com/sonic-net/sonic-swss/blob/7bccf36f21bad27895f52c6872675f07a3640fb5/tests/test_acl.py#L729-L773",
+    "assumption": "Synthetic ingress ACL derived from the pinned switch software. Direct output to a physical port or bundle is a port redirect and supplies no IP next hop. Check address family support, programming and traffic separately from database storage.",
+    "native": "{\n  \"ACL_TABLE\": {\n    \"EXTRANET6\": {\n      \"type\": \"L3V6\",\n      \"stage\": \"INGRESS\",\n      \"ports\": [\n        \"Ethernet0\"\n      ]\n    }\n  },\n  \"ACL_RULE\": {\n    \"EXTRANET6|PARTNER\": {\n      \"priority\": \"2020\",\n      \"REDIRECT_ACTION\": \"PortChannel10\",\n      \"SRC_IPV6\": \"2001:db8:10::/48\",\n      \"DST_IPV6\": \"2001:db8:30::/48\"\n    }\n  }\n}\n"
   }
 ]

@@ -6,6 +6,7 @@ import ipaddress
 import re
 from collections.abc import Mapping
 
+from . import sonic_redirect
 from .model import ConfigError
 
 _SONIC_PROTOCOLS = {"1": "icmp", "6": "tcp", "17": "udp", "58": "icmpv6", "47": "gre", "89": "ospf"}
@@ -31,6 +32,7 @@ _SONIC_FIELDS = {
     "priority",
     "PRIORITY",
     "PACKET_ACTION",
+    "REDIRECT_ACTION",
     "SRC_IP",
     "DST_IP",
     "SRC_IPV6",
@@ -311,23 +313,19 @@ class FilterNative:
         if not _safe_name(name) or not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", row_key):
             return False
         family = self._tables.get(name, {}).get("family")
+        priority = _number(fields.get("priority", fields.get("PRIORITY")), 1, 65535)
+        if priority is None:
+            return False
+        try:
+            action = sonic_redirect.action(fields, family)
+        except ConfigError:
+            return False
         if family is None:
-            if _number(
-                fields.get("priority", fields.get("PRIORITY")), 1, 65535
-            ) is None or fields.get("PACKET_ACTION") not in {"FORWARD", "DROP"}:
-                return False
             previous = self._pending_rules.get(key)
             if previous is not None and previous != dict(fields):
                 return False
             self._pending_rules[key] = dict(fields)
             return True
-        priority = _number(fields.get("priority", fields.get("PRIORITY")), 1, 65535)
-        if priority is None:
-            return False
-        action = fields.get("PACKET_ACTION")
-        action_map = {"FORWARD": "accept", "DROP": "drop"}
-        if not isinstance(action, str) or action not in action_map:
-            return False
         matches = []
         mapping = {
             "SRC_IP": "source-prefix",
@@ -357,14 +355,14 @@ class FilterNative:
             ):
                 return False
             matches.append(converted)
-        allowed_meta = {"priority", "PRIORITY", "PACKET_ACTION"}
+        allowed_meta = {"priority", "PRIORITY", "PACKET_ACTION", "REDIRECT_ACTION"}
         if not set(fields).issubset(allowed_meta | set(mapping)) or not matches:
             return False
         rule = {
             "sequence": len(self._tables[name]["rule"]) + 1,
             "native-key": key,
             "priority": priority,
-            "action": action_map[action],
+            **action,
             "match": matches,
         }
         prior = [item for item in self._tables[name]["rule"] if item["native-key"] == key]
@@ -503,7 +501,14 @@ class FilterNative:
         if self._types and not self._tables:
             raise ConfigError("SONiC ACL type requires an associated table")
         if self._tables:
-            filters = {"access-list": list(self._tables.values())}
+            # CONFIG_DB mappings have no evaluation order. Preserve native rule
+            # keys and assign stable sequence numbers by descending priority.
+            tables = []
+            for table in self._tables.values():
+                ordered = sorted(table["rule"], key=lambda row: -row["priority"])
+                rules = [dict(row, sequence=i) for i, row in enumerate(ordered, 1)]
+                tables.append(dict(table, rule=rules))
+            filters = {"access-list": tables}
             if self._types:
                 filters["sonic-table-type"] = list(self._types.values())
             return validate_filters(filters)
@@ -568,6 +573,8 @@ def validate_filters(filters: object) -> dict:
         ):
             raise ConfigError("Invalid packet-filter style")
         if platform == "sonic":
+            if "default-action" in acl:
+                raise ConfigError("SONiC ACL tables require explicit rule actions")
             if acl.get("stage") not in {"INGRESS", "EGRESS"} or not isinstance(
                 acl.get("ports"), list
             ):
@@ -582,6 +589,7 @@ def validate_filters(filters: object) -> dict:
         if not isinstance(rules, list) or not rules:
             raise ConfigError("ACL requires at least one rule")
         priorities = set()
+        native_keys = set()
         sequences = set()
         validated_rules = []
         for rule in rules:
@@ -590,6 +598,7 @@ def validate_filters(filters: object) -> dict:
                 "native-key",
                 "priority",
                 "action",
+                "sonic-redirect",
                 "match",
             }:
                 raise ConfigError("Invalid ACL rule")
@@ -599,15 +608,20 @@ def validate_filters(filters: object) -> dict:
                 sequence is None
                 or sequence in sequences
                 or not isinstance(action, str)
-                or action not in _ACTIONS
+                or action not in _ACTIONS | {"redirect"}
             ):
                 raise ConfigError("Invalid ACL rule identity or action")
+            sonic_redirect.validate(acl, rule)
             sequences.add(sequence)
             if platform == "sonic":
-                if not isinstance(rule.get("native-key"), str) or not rule["native-key"].startswith(
-                    name + "|"
+                native_key = rule.get("native-key")
+                if (
+                    not isinstance(native_key, str)
+                    or not re.fullmatch(re.escape(name) + r"\|[A-Za-z0-9_-]{1,64}", native_key)
+                    or native_key in native_keys
                 ):
                     raise ConfigError("SONiC ACL native key is missing or mismatched")
+                native_keys.add(native_key)
                 if _number(rule.get("priority"), 1, 65535) is None:
                     raise ConfigError("Invalid SONiC ACL priority")
                 if rule["priority"] in priorities:
@@ -709,10 +723,11 @@ def render(platform: str, filters: object, db: dict | None = None) -> list[str]:
                 raise ConfigError("Conflicting SONiC ACL table")
             table_rows[acl["name"]] = table
             for rule in acl["rule"]:
-                fields = {
-                    "priority": str(rule["priority"]),
-                    "PACKET_ACTION": "FORWARD" if rule["action"] == "accept" else "DROP",
-                }
+                fields = {"priority": str(rule["priority"])}
+                if rule["action"] == "redirect":
+                    fields.update(sonic_redirect.fields(rule["sonic-redirect"], acl["family"]))
+                else:
+                    fields["PACKET_ACTION"] = "FORWARD" if rule["action"] == "accept" else "DROP"
                 for match in rule["match"]:
                     kind, value = match["kind"], match["value"]
                     field = {

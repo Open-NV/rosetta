@@ -119,7 +119,9 @@ def test_supplemental_cases_are_discoverable_with_independent_evidence_boundarie
             if row["feature"] == "SPAN and ERSPAN":
                 assert row["primary_case"] == "missing"
         if row["frr_file_examples"]:
-            assert row["platform"] == "sonic" and row["primary_case"] == "missing"
+            assert row["platform"] == "sonic"
+            expected = "typed fragment" if row["feature"] == "Policy-based routing" else "missing"
+            assert row["primary_case"] == expected
             if row["feature"] == "SR-MPLS":
                 assert row["frr_file_examples"] == "lab/sonic/segment/cases.json"
                 assert row["lab_plan"] in {"P", "?"}
@@ -149,7 +151,7 @@ def test_supplemental_cases_are_discoverable_with_independent_evidence_boundarie
                     "lab/sonic/split/pbr/policy.cfg",
                 ]
                 assert row["lab_plan"] == "P"
-                assert "native CONFIG_DB integration and persistence" in row["open_checks"]
+                assert "ACL programming, persistence and forwarding" in row["open_checks"]
                 assert {"local-readback", "local-incomplete", "local-software-forwarding"} <= set(
                     row["local_observations"].split()
                 )

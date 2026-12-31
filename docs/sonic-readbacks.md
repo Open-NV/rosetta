@@ -75,7 +75,8 @@ for a target build.
 | [Service startup](../fixtures/captures/sonic/campaigns/sonic-feature-24/manifest.json) | 22 of 24 | [Global scope booleans became strings](sonic-feature.md) |
 | [Packet exceptions](../fixtures/captures/sonic/campaigns/sonic-copp-traps-16/manifest.json) | 16 of 16 | [Trap assignments, policing groups and MTU and TTL exception rates](sonic-operational-controls.md#packet-exceptions) |
 | [Ethernet MTU](../fixtures/captures/sonic/campaigns/sonic-mtu-12/manifest.json) | 12 of 12 | [Ports, bundles, VLANs and inconsistent IPv6 advertisements](ethernet-mtu.md) |
-| Total | 555 of 561 | Six distinct input cases with type changes |
+| [Ingress ACL redirects](../fixtures/captures/sonic/campaigns/sonic-acl-redirect-14/manifest.json) | 14 of 14 | [Twelve next-hop selections and two port redirects](sonic-redirect.md). No ACL forwarding test. |
+| Total | 569 of 575 | Six distinct input cases with type changes |
 
 All manifests record the same SONiC VS build, `master.1318746-cbd805516`, and the same local image digest. The totals count each case ID once. A retry with different input types has its own ID. The suite compares each supplied row against an isolated CONFIG_DB write and read. It checks the serialized input digest, each observed field and its JSON type. The public projection omits unrelated rows. A matching port-channel reference, for instance, does not prove the port exists or that the switch can apply that queue map. This test covers database representation only. No MACsec profile, production configuration or key material was used.
 

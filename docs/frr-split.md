@@ -51,8 +51,9 @@ CONFIG_DB ownership and transit behavior remain open.
 The separate [PBR transit trial](../lab/sonic/split/pbr/) started the
 packaged policy daemon explicitly. It verified one IPv4 source match,
 a control source and return to normal routing after detaching the policy.
-The experiment leaves normal SONiC startup, native configuration ownership,
-hardware programming and next-hop failover open.
+The experiment leaves normal SONiC startup and next-hop failover open.
+[Native ACL redirects](sonic-redirect.md) have separate CONFIG_DB readbacks.
+This daemon test supplies no forwarding evidence for those ACLs.
 
 ## Modeling details
 

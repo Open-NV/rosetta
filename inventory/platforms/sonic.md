@@ -4,7 +4,7 @@
 
 Lab target — [SONiC VS](https://github.com/sonic-net/sonic-buildimage/blob/master/platform/vs/README.vsdocker.md) CONFIG_DB and software paths.
 
-Of 211 feature families, **121** have primary examples, **119** have strict offline cases and **121** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 211 feature families, **122** have primary examples, **120** have strict offline cases and **121** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -152,7 +152,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Static routes | V | [local-readback 35](#source-35) · [local-readback 310](#source-310) · [local-readback 948](#source-948) · [local-readback 986](#source-986) | [Path](../schema/search.md#match-sonic-static-routes) | [Vector 9](../../fixtures/typed/sonic.json#L645) · [Strict 17](../../fixtures/research/sonic.json#L94) | v4/v6, default, recursive, discard, distance, tag, name, numeric and BFD tracking, floating routes and VRF |
-| Policy-based routing | P | [caveat 561](#source-561) · [local-syntax 565](#source-565) · [local-incomplete 1274](#source-1274) · [local-incomplete 1275](#source-1275) · [local-incomplete 1276](#source-1276) · [local-incomplete 1277](#source-1277) · [local-readback 1278](#source-1278) · [local-software-forwarding 1279](#source-1279) | — | — | Source, destination, marks, next-hop groups, tracking and local traffic |
+| Policy-based routing | P | [caveat 561](#source-561) · [local-syntax 565](#source-565) · [local-incomplete 1274](#source-1274) · [local-incomplete 1275](#source-1275) · [local-incomplete 1276](#source-1276) · [local-incomplete 1277](#source-1277) · [local-readback 1278](#source-1278) · [local-software-forwarding 1279](#source-1279) · [local-readback 1468](#source-1468) · [local-readback 1469](#source-1469) · [local-readback 1470](#source-1470) · [local-readback 1471](#source-1471) · [local-readback 1472](#source-1472) · [local-readback 1473](#source-1473) · [local-readback 1475](#source-1475) · [local-readback 1476](#source-1476) · [local-readback 1477](#source-1477) · [local-readback 1478](#source-1478) · [local-readback 1479](#source-1479) · [local-readback 1480](#source-1480) | — | [Strict 12](../../fixtures/research/sonic.json#L4084) | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | P | [local-readback 242](#source-242) · [local-readback 631](#source-631) | [Path](../schema/search.md#match-sonic-ecmp-and-hashing) | [Strict 5](../../fixtures/research/sonic.json#L493) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
 | BFD | P | [local-readback 310](#source-310) · [local-mismatch 409](#source-409) · [local-readback 632](#source-632) · [local-readback 948](#source-948) · [caveat 1032](#source-1032) | [Path](../schema/search.md#match-sonic-bfd) | [Strict 7](../../fixtures/research/sonic.json#L913) | Single/multihop, echo, timers, demand mode, bundle members, per-family destinations, profiles, protocol binding, tracked static route withdrawal and recovery |
 | RIP and RIPng | ? | [caveat 485](#source-485) · [local-syntax 542](#source-542) · [local-readback 744](#source-744) · [local-control-plane 745](#source-745) · [local-readback 746](#source-746) · [local-control-plane 747](#source-747) · [caveat 1032](#source-1032) · [local-readback 1237](#source-1237) · [local-control-plane 1238](#source-1238) · [local-readback 1239](#source-1239) · [local-control-plane 1240](#source-1240) · [local-readback 1241](#source-1241) · [local-control-plane 1242](#source-1242) · [local-readback 1243](#source-1243) · [local-control-plane 1244](#source-1244) · [local-readback 1245](#source-1245) · [local-control-plane 1246](#source-1246) · [caveat 1293](#source-1293) · [caveat 1295](#source-1295) · [caveat 1296](#source-1296) | — | — | Versions, default origination, authentication, passive interfaces, partner prefix filters, directional route maps and policies by process and port, offsets, timers and, on managed IOS XE cEdge only, RIPng service VPNs and summaries |
@@ -235,8 +235,8 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Standard IPv4 ACLs | V | [local-readback 76](#source-76) · [local-readback 77](#source-77) | — | [Strict 2](../../fixtures/research/sonic.json#L269) | Numbered, named, wildcard, host, remark, sequence and ordered actions |
-| Extended IPv4 ACLs | V | [local-readback 31](#source-31) · [local-readback 78](#source-78) · [local-readback 79](#source-79) | — | [Strict 3](../../fixtures/research/sonic.json#L59) | Protocols, object groups, ranges, fragments, flags, logging and time windows |
-| IPv6 ACLs | V | [local-readback 39](#source-39) · [local-readback 80](#source-80) · [local-readback 81](#source-81) | — | [Strict 3](../../fixtures/research/sonic.json#L122) | Prefix, extension headers, ND/ICMPv6, ports, fragments and direction |
+| Extended IPv4 ACLs | V | [local-readback 31](#source-31) · [local-readback 78](#source-78) · [local-readback 79](#source-79) · [local-readback 1474](#source-1474) | — | [Strict 4](../../fixtures/research/sonic.json#L59) | Protocols, object groups, ranges, fragments, flags, logging and time windows |
+| IPv6 ACLs | V | [local-readback 39](#source-39) · [local-readback 80](#source-80) · [local-readback 81](#source-81) · [local-readback 1481](#source-1481) | — | [Strict 4](../../fixtures/research/sonic.json#L122) | Prefix, extension headers, ND/ICMPv6, ports, fragments and direction |
 | MAC ACLs | P | [caveat 502](#source-502) | — | [Strict 2](../../fixtures/research/sonic.json#L1690) | EtherType, VLAN, masks, port/VLAN ACLs, statistics and hardware resources |
 | ACL bindings | P | [local-readback 343](#source-343) | — | [Strict 1](../../fixtures/research/sonic.json#L1193) | Routed, bridged, management, control plane, ingress/egress and detach order |
 | Control-plane policing | P | [local-readback 282](#source-282) · [local-readback 293](#source-293) · [local-readback 634](#source-634) · [local-readback 1406](#source-1406) · [local-syntax 1407](#source-1407) · [local-rejection 1408](#source-1408) | [Path](../schema/search.md#match-sonic-control-plane-policing) | [Strict 16](../../fixtures/research/sonic.json#L773) | Class maps, system policies, ACL match, exception rates and punt paths |
@@ -2555,3 +2555,87 @@ Both trials rejected the short ip2me policer that CONFIG_DB stored. Explicit non
 **local-readback** · [SONiC VS master.1318746-cbd805516 link MTU](../../fixtures/captures/sonic/campaigns/sonic-mtu-12/manifest.json)
 
 All twelve CONFIG_DB reads matched. The image models also accepted twelve examples, including intentional conflicts, and rejected six range controls. No forwarding, link negotiation or ASIC behavior was measured.
+
+### Source 1468
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-acl-redirect-14/sonic-redirect-v4-single.json)
+
+sonic-redirect-v4-single matched all supplied table and rule fields. Switch programming, restart and forwarding were not tested.
+
+### Source 1469
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-acl-redirect-14/sonic-redirect-v4-resolved.json)
+
+sonic-redirect-v4-resolved matched all supplied table and rule fields. Switch programming, restart and forwarding were not tested.
+
+### Source 1470
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-acl-redirect-14/sonic-redirect-v4-service.json)
+
+sonic-redirect-v4-service matched all supplied table and rule fields. Switch programming, restart and forwarding were not tested.
+
+### Source 1471
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-acl-redirect-14/sonic-redirect-v4-group.json)
+
+sonic-redirect-v4-group matched all supplied table and rule fields. Switch programming, restart and forwarding were not tested.
+
+### Source 1472
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-acl-redirect-14/sonic-redirect-v4-compat.json)
+
+sonic-redirect-v4-compat matched all supplied table and rule fields. Switch programming, restart and forwarding were not tested.
+
+### Source 1473
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-acl-redirect-14/sonic-redirect-v4-svi.json)
+
+sonic-redirect-v4-svi matched all supplied table and rule fields. Switch programming, restart and forwarding were not tested.
+
+### Source 1474
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-acl-redirect-14/sonic-redirect-v4-port.json)
+
+sonic-redirect-v4-port matched all supplied table and rule fields. Switch programming, restart and forwarding were not tested.
+
+### Source 1475
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-acl-redirect-14/sonic-redirect-v6-single.json)
+
+sonic-redirect-v6-single matched all supplied table and rule fields. Switch programming, restart and forwarding were not tested.
+
+### Source 1476
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-acl-redirect-14/sonic-redirect-v6-resolved.json)
+
+sonic-redirect-v6-resolved matched all supplied table and rule fields. Switch programming, restart and forwarding were not tested.
+
+### Source 1477
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-acl-redirect-14/sonic-redirect-v6-service.json)
+
+sonic-redirect-v6-service matched all supplied table and rule fields. Switch programming, restart and forwarding were not tested.
+
+### Source 1478
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-acl-redirect-14/sonic-redirect-v6-group.json)
+
+sonic-redirect-v6-group matched all supplied table and rule fields. Switch programming, restart and forwarding were not tested.
+
+### Source 1479
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-acl-redirect-14/sonic-redirect-v6-compat.json)
+
+sonic-redirect-v6-compat matched all supplied table and rule fields. Switch programming, restart and forwarding were not tested.
+
+### Source 1480
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-acl-redirect-14/sonic-redirect-v6-link-local.json)
+
+sonic-redirect-v6-link-local matched all supplied table and rule fields. Switch programming, restart and forwarding were not tested.
+
+### Source 1481
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-acl-redirect-14/sonic-redirect-v6-port.json)
+
+sonic-redirect-v6-port matched all supplied table and rule fields. Switch programming, restart and forwarding were not tested.

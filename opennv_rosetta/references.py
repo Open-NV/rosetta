@@ -100,6 +100,22 @@ def check_references(
             ref("eos-ipsec-external-authentication-material", index, False)
     interfaces = device.get("interfaces", {}).get("interface", [])
     interface_names = {row["name"] for row in interfaces}
+    for index, acl in enumerate(device.get("packet-filters", {}).get("access-list", []), 1):
+        redirects = [rule["sonic-redirect"] for rule in acl["rule"] if "sonic-redirect" in rule]
+        if not redirects:
+            continue
+        for port in acl["ports"]:
+            ref("sonic-acl-redirect-ingress", index, port in interface_names)
+        for redirect in redirects:
+            if "port" in redirect:
+                ref("sonic-acl-redirect-port", index, redirect["port"] in interface_names)
+            for hop in redirect.get("redirect-next-hop", []):
+                if "outgoing-interface" in hop:
+                    ref(
+                        "sonic-acl-redirect-egress",
+                        index,
+                        hop["outgoing-interface"] in interface_names,
+                    )
     wan = device.get("sd-wan", {})
     local = wan.get("managed-policy", {})
     lists = {
