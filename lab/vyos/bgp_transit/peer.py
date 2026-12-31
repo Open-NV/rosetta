@@ -105,7 +105,7 @@ def serve(sessions):
         ready = select.select([*sessions.values(), sys.stdin], [], [], 0.4)[0]
         for version, sock in sessions.items():
             if sock in ready:
-                receive(version, v4.recv_message(sock), routes, withdrawing)
+                receive(version, v4.recv_message(sock), routes[version], withdrawing)
         target = empty if withdrawing else expected
         if pending and routes == target:
             print(pending, flush=True)
