@@ -1,6 +1,6 @@
 # Contributing to OpenNV Rosetta
 
-NTC's original contribution notes are preserved in [CONTRIBUTING.rst](CONTRIBUTING.rst) for historical context. For this fork use the Python environment in the [README](README.md). Run `make check` and `python -m build` before proposing a change.
+NTC's original contribution notes are preserved in [CONTRIBUTING.rst](CONTRIBUTING.rst) for historical context. For this fork use the Python environment in the [README](README.md).
 
 ## Share a production example
 
@@ -9,11 +9,32 @@ Test an authorized copy offline. Keep the file and report outside the repository
 1. Reduce the example to the few lines that demonstrate the behavior. Keep the command order and indentation. Include related definitions only when needed.
 2. Replace identifiers and addresses consistently. Use example names, documentation addresses such as `192.0.2.10` and `2001:db8::10`, and invented descriptions. Remove credentials, hashes, keys, certificates, tokens, serial numbers, customer names and other private details from input, output, logs and file names.
 3. Run the sanitized example locally to check that it still demonstrates the behavior. Review every file you intend to share and confirm you have permission to publish it.
-4. Open a pull request with the minimal example and the expected result. Include the OS and release, device family, whether the input came from hardware or a virtual lab, what Rosetta produced and how you checked the result. Examples that work are useful too.
+4. Fill out this template locally. Check the text one last time before sharing it publicly.
 
-A short example is enough to start a review. Maintainers can help turn it into an automated regression test. Keep device images, raw console transcripts and complete production files private.
+````markdown
+# Setting or feature tested
+
+- Device family and OS release
+- Rosetta version or commit, if known
+- Configuration source (physical device, virtual lab or controller)
+- What I checked (offline conversion, device readback or traffic)
+- What I expected
+- What actually happened
+
+## Smallest sanitized example
+
+```text
+Replace this line with the commands or JSON needed to reproduce the result.
+```
+````
+
+Open [Open-NV/rosetta](https://github.com/Open-NV/rosetta) in your browser. Choose **Add file** and **Create new file**, then paste your sanitized example. Give it a descriptive path such as `docs/field-reports/iosxe-wan-macsec.md`. [GitHub can create a fork for you](https://docs.github.com/en/repositories/working-with-files/managing-files/creating-new-files). When you [open a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork), choose **Open-NV/rosetta** and **main** as the base repository and branch.
+
+Successful tests help too. For example, if you checked both ends of a MACsec link, tell us whether you compared settings or also verified encrypted traffic on physical ports. Keep keys, full configurations, audit reports and raw captures private. Maintainers can turn your example into a regression test.
 
 ## Evidence workflow
+
+For code changes, run `make check` and `python -m build` before opening a pull request.
 
 1. Add the family and per-platform lab tiers in [features.psv](inventory/features.psv). Unknown is a valid entry. Include the exact release, applicable role and source link in the corresponding platform notes. Keep autonomous XE and cEdge tests separate.
 2. Add a small synthetic native example to `fixtures/research/<platform>.json`. Use a stable kebab-case ID, feature, direct upstream HTTPS source, explicit assumption and native text. Assign the case ID one primary feature in [research-map.psv](inventory/research-map.psv). Keep command order, quoting and delimiters. Mask secret material with obvious placeholders. Never commit full device dumps, vendor images or private inventory.

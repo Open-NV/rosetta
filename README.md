@@ -133,7 +133,7 @@ We developed and tested most features in virtual labs. For [165 of 211 feature f
 .venv/bin/rosetta audit eos ../leaf.cfg
 ```
 
-[Review the report](docs/audit.md#what-to-do-if-the-file-is-unsupported). Did Rosetta miss a command, change its meaning or get it right on your hardware? [Contribute a few sanitized lines in a pull request](CONTRIBUTING.md#share-a-production-example) so we can turn your example into a repeatable test. Include the device model, OS version, expected result and what happened.
+[Review the report](docs/audit.md#what-to-do-if-the-file-is-unsupported). Did Rosetta miss a command, change its meaning or get it right? **[Share a sanitized example using the short GitHub template](CONTRIBUTING.md#share-a-production-example).** A few lines from a real device can become a repeatable test. You can contribute without writing code.
 
 **Never post a full configuration, secrets or identifying details.**
 
