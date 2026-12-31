@@ -146,16 +146,53 @@ def expected(active):
     return {"config": sorted(routes(active)), "tables": tables}
 
 
-def peers(cid):
-    """Set up IPv6 after EOS startup and check both addresses on each test endpoint."""
+PEER_NS = ["nsenter", "--net=/var/run/netns/rosetta-static", "--"]
+
+
+def prepare_peers(cid):
+    """Put all five test endpoints outside EOS's own routing tables before adding addresses."""
     verify_owned_container(cid)
-    # Startup can disable IPv6 on the synthetic peers. Only change the peer
-    # ends of these three links, leaving all switch interfaces under EOS control.
     subprocess.run(
         [
             "docker",
             "exec",
             cid,
+            "sh",
+            "-ec",
+            """
+        test "$ROSETTA_EOS_STATIC_TRAFFIC" = 1
+        ip netns add rosetta-static
+        n=0
+        for peer in labdata0 labaccess2 labaccess3 labaccess4 labaccess5; do
+            n=$((n+1))
+            test "$(cat /sys/class/net/eth$n/iflink)" = "$(cat /sys/class/net/$peer/ifindex)"
+            test "$(cat /sys/class/net/eth$n/ifindex)" = "$(cat /sys/class/net/$peer/iflink)"
+            ip link set dev "$peer" netns rosetta-static
+            ip -n rosetta-static link set dev "$peer" up
+        done
+        ip -n rosetta-static link set dev lo up
+        ip -n rosetta-static addr replace 192.0.2.102/30 dev labdata0
+        ip -n rosetta-static addr replace 198.51.100.2/29 dev labaccess2
+        ip -n rosetta-static addr replace 198.51.100.10/29 dev labaccess3
+        """,
+        ],
+        capture_output=True,
+        check=True,
+        timeout=15,
+    )
+
+
+def peers(cid, forwarding=False):
+    """Set up IPv6 after EOS startup and check both addresses on each test endpoint."""
+    verify_owned_container(cid)
+    if forwarding:
+        prepare_peers(cid)
+    launch = ["docker", "exec", cid] + (PEER_NS if forwarding else [])
+    # Startup can disable IPv6 on the synthetic peers. Only change the peer
+    # ends of these three links, leaving all switch interfaces under EOS control.
+    subprocess.run(
+        [
+            *launch,
             "sh",
             "-ec",
             """
@@ -171,7 +208,7 @@ def peers(cid):
         timeout=12,
     )
     reply = subprocess.run(
-        ["docker", "exec", cid, "ip", "-o", "addr", "show"],
+        [*launch, "ip", "-o", "addr", "show"],
         capture_output=True,
         text=True,
         check=True,
@@ -294,7 +331,7 @@ def membership(cid, forwarding=False):
 def deliver(cid, stage, active):
     verify_owned_container(cid)
     reply = subprocess.run(
-        ["docker", "exec", "-i", cid, "python3", "-", str(stage)],
+        ["docker", "exec", "-i", cid, *PEER_NS, "python3", "-", str(stage)],
         input=Path(traffic.__file__).read_bytes(),
         capture_output=True,
         check=True,
@@ -317,7 +354,9 @@ def run(cid, output, mode="static-paths"):
     report = {"started": datetime.now(timezone.utc).isoformat(), "stages": [], "complete": False}
     cli = CampaignCli(cid, time.monotonic() + 360)
     try:
-        report["peers"] = peers(cid)
+        report["peers"] = peers(cid, forwarding)
+        if forwarding:
+            report["peer_namespace"] = "rosetta-static"
         cli.command("terminal length 0", "exec")
         if selected(cli.command("show running-config", "exec")):
             raise CampaignError("test prefixes already present")

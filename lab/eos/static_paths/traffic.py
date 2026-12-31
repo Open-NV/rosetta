@@ -203,17 +203,17 @@ def open_links(stack):
     if not Path("/.dockerenv").is_file() or os.environ.get("ROSETTA_EOS_STATIC_TRAFFIC") != "1":
         raise ValueError("expected isolated static routing lab")
     links, macs = {}, {}
-    root = Path("/sys/class/net")
+    # The host-side driver verifies both veth indices before separating the
+    # peer ends. Query the live network namespace, independent of the sysfs mount.
+    if {name for _, name in socket.if_nameindex()} != {"lo", *PORTS}:
+        raise ValueError("unexpected link in the isolated peer namespace")
     for i, name in enumerate(PORTS, 1):
-        a, b = root / f"eth{i}", root / name
-        if any(
-            (x / "iflink").read_text() != (y / "ifindex").read_text() for x, y in ((a, b), (b, a))
-        ):
-            raise ValueError("wrong private link")
-        macs[i] = bytes.fromhex((b / "address").read_text().strip().replace(":", ""))
         link = stack.enter_context(socket.socket(socket.AF_PACKET, socket.SOCK_RAW, 0))
         link.setsockopt(263, 23, 1)  # PACKET_IGNORE_OUTGOING
         link.bind((name, 3))  # ETH_P_ALL
+        macs[i] = link.getsockname()[4]
+        if len(macs[i]) != 6:
+            raise ValueError("missing peer address")
         links[i] = link
     if len(set(macs.values())) != len(PORTS):
         raise ValueError("duplicate endpoint address")
