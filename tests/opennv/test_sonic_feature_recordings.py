@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 
 from lab.sonic import feature_schema as worker
+from lab.sonic.recorded_runner import runner_path
 from opennv_rosetta import ConfigError, check_device, parse
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -27,7 +28,7 @@ def test_service_policy_pins():
     assert facts["input_sha256"] == sha256(worker.payload().encode()).hexdigest()
     assert facts["observations_sha256"] == sha256(RAW).hexdigest()
     for path, expected in facts["runner_sha256"].items():
-        assert sha256((ROOT / path).read_bytes()).hexdigest() == expected
+        assert sha256(runner_path(path, expected).read_bytes()).hexdigest() == expected
     assert worker.check(OBSERVED) == OBSERVED
     assert (
         OBSERVED["model_sha256"]

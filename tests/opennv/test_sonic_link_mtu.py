@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 
 from lab.sonic import mtu_schema as worker
+from lab.sonic.recorded_runner import runner_path
 from opennv_rosetta import ROOT as MODEL_ROOT
 from opennv_rosetta import ConfigError, check_device, parse, translate, validate
 from opennv_rosetta.native import decode_json
@@ -28,7 +29,7 @@ def test_image_trial_pins_inputs_models_results_and_runners():
     assert provenance["input_sha256"] == sha256(worker.payload().encode()).hexdigest()
     assert provenance["observations_sha256"] == sha256(OBSERVATION_BYTES).hexdigest()
     for path, expected in provenance["runner_sha256"].items():
-        assert sha256((ROOT / path).read_bytes()).hexdigest() == expected
+        assert sha256(runner_path(path, expected).read_bytes()).hexdigest() == expected
 
     assert worker.check(OBSERVATIONS) == OBSERVATIONS
     assert OBSERVATIONS["model_sha256"] == {

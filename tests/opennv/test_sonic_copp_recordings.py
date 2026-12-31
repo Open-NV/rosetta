@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 
 from lab.sonic import copp_schema as runner
+from lab.sonic.recorded_runner import runner_path
 from opennv_rosetta import ConfigError, check_device, parse, translate
 from opennv_rosetta.sonic_paths import validate as paths
 
@@ -47,7 +48,7 @@ def test_copp_probe_provenance_and_repeatability():
         )
         if trial == 2:
             for path, digest in provenance["runner_sha256"].items():
-                assert sha256((ROOT / path).read_bytes()).hexdigest() == digest
+                assert sha256(runner_path(path, digest).read_bytes()).hexdigest() == digest
 
 
 @pytest.mark.parametrize("name", PLAN["source_fixture_ids"])

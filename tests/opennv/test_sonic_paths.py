@@ -3,6 +3,7 @@ from pathlib import Path
 
 import pytest
 
+from opennv_rosetta import check_device
 from opennv_rosetta.model import ConfigError
 from opennv_rosetta.sonic_paths import validate
 
@@ -17,11 +18,60 @@ def _fixtures(path: Path):
     "path",
     [ROOT / "fixtures/typed/sonic.json", ROOT / "fixtures/hardware/sonic.json"],
 )
-def test_sonic_native_fixtures_use_known_tables_and_fields(path):
+def test_sonic_native_fixtures_match_the_pinned_table_and_field_coverage(path):
+    # The community path index lacks ACL_TABLE and ACL_RULE. The IPv6 next-header
+    # vectors have typed expectations, but must still raise a device review.
+    expected_acl = (
+        {
+            "hop-options": 0,
+            "tcp": 6,
+            "udp": 17,
+            "routing": 43,
+            "fragment": 44,
+            "esp": 50,
+            "control": 58,
+            "none": 59,
+            "destination-options": 60,
+            "ospf": 89,
+            "sctp": 132,
+            "upper-bound": 255,
+        }
+        if path.parent.name == "typed"
+        else {}
+    )
     for row in _fixtures(path):
         result = validate(row["native"])
-        assert result.unverified_tables == 0, row["id"]
-        assert result.unverified_fields == 0, row["id"]
+        if row["id"].startswith("acl6-sonic-next-header-"):
+            header = expected_acl.pop(row["id"].removeprefix("acl6-sonic-next-header-"))
+            extra = {
+                6: {"L4_DST_PORT": "443"},
+                17: {"L4_SRC_PORT_RANGE": "5000-5010"},
+                58: {"ICMPV6_TYPE": "128"},
+            }.get(header, {})
+            assert json.loads(row["native"]) == {
+                "ACL_RULE": {
+                    "PARTNER6|CHECK": {
+                        "NEXT_HEADER": str(header),
+                        **extra,
+                        "PACKET_ACTION": "FORWARD"
+                        if header in (6, 17, 50, 58, 89, 132)
+                        else "DROP",
+                        "SRC_IPV6": "2001:db8:10::/48",
+                        "priority": "123",
+                    }
+                },
+                "ACL_TABLE": {
+                    "PARTNER6": {"ports": ["Ethernet0"], "stage": "INGRESS", "type": "L3V6"}
+                },
+            }
+            assert result.unverified_tables == 2 and result.unverified_fields == 7 + len(extra)
+            assert check_device("sonic", row["native"]).candidate.issues == (
+                "sonic-unverified-path",
+            )
+        else:
+            assert result.unverified_tables == 0, row["id"]
+            assert result.unverified_fields == 0, row["id"]
+    assert not expected_acl
 
 
 def test_known_and_unverified_names_are_distinguished_without_echoing_input():
