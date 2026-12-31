@@ -112,3 +112,70 @@ def test_external_model_cannot_inject_client_state_or_unrenderable_settings(valu
     }
     with pytest.raises(ConfigError):
         validate(tree)
+
+
+@pytest.mark.parametrize("profile", ["ios", "iosxe"])
+@pytest.mark.parametrize(
+    "settings",
+    [
+        "ipv6 enable",
+        "no ipv6 enable",
+        "ipv6 address autoconfig",
+        "no ipv6 address autoconfig",
+        "ipv6 address autoconfig default",
+        "ipv6 address autoconfig\n ipv6 enable",
+        "ip address dhcp\n ipv6 address autoconfig default\n ipv6 enable",
+        "ipv6 address 2001:db8:2::1/64\n ipv6 enable",
+    ],
+)
+def test_ios_ipv6_autoconfiguration_is_separate_from_dhcp(profile, settings):
+    text = f"interface GigabitEthernet2\n {settings}\n!\n"
+    data = parse(profile, text)
+    output = translate(profile, data)
+    assert parse(profile, output) == data
+    for line in settings.splitlines():
+        assert output.splitlines().count(" " + line.strip()) == 1
+    result = check_device(profile, text, readback=output).candidate
+    assert result.round_trip
+    assert ("dhcp-client-address-and-default-route-review-required" in result.issues) == (
+        "dhcp" in settings
+    )
+    assert ("ipv6-autoconfig-default-route-review-required" in result.issues) == (
+        "default" in settings
+    )
+    assert (
+        "ipv6-interface-address-removal-review-required" in result.issues
+    ) == settings.startswith("no ")
+    for other in ("ios" if profile == "iosxe" else "iosxe", "iosxe_sdwan", "eos"):
+        with pytest.raises(ConfigError):
+            translate(other, data)
+
+
+@pytest.mark.parametrize(
+    "setting",
+    [
+        "ipv6 enable\n no ipv6 enable",
+        "no ipv6 enable\n ipv6 address autoconfig",
+        "ipv6 address autoconfig\n ipv6 address autoconfig default",
+        "ipv6 address autoconfig default\n no ipv6 address autoconfig",
+        "ipv6 address autoconfig default extra",
+        "no ipv6 address autoconfig default",
+        "no ipv6 address autoconfig\n ipv6 address 2001:db8:1::1/64",
+        "ipv6 address dhcp\n no ipv6 enable",
+        "switchport mode access\n ipv6 enable",
+    ],
+)
+def test_ambiguous_or_unsupported_ipv6_acquisition_fails_closed(setting):
+    with pytest.raises(ConfigError):
+        parse("ios", f"interface GigabitEthernet2\n {setting}\n!\n")
+
+
+def test_explicit_default_route_and_omission_compare_differently():
+    text = "interface GigabitEthernet2\n ipv6 address autoconfig\n!\n"
+    actual = text.replace("autoconfig", "autoconfig default")
+    assert check_device("ios", text, readback=actual).comparison == "different"
+    data = parse("ios", actual)
+    cfg = data[ROOT]["interfaces"]["interface"][0]["config"]["address-client"]
+    del cfg["autoconfig"]
+    with pytest.raises(ConfigError):
+        validate(data)

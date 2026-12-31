@@ -15,6 +15,7 @@ NAMES = {
 }
 # Some inventory rows group several protocols. Name just the part represented here.
 FEATURE_NAMES = {
+    ("ios", "Application hosting"): "[IR800 application hosting](docs/ios-ir800.md)",
     (
         "iosxe_sdwan",
         "Cloud and security integration",

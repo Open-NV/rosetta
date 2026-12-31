@@ -582,6 +582,150 @@ VSS parent syntax variation. When present, each range selects two distinct 10G m
 
 **Verification required**  Check mapped client numbers, individual fabric ports and static membership. Verify the ordinary port group independently when present, then test isolation, link failure, restoration and rollback.
 
+### ios-ir800-iox-sched-vds-10
+
+**Application hosting** · Cisco IR800 application hosting releases that support this scheduler command. Confirm the router model and software release. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/access/800/829/software/configuration/guide/b_IR800config/guestos.html)
+
+The documented scheduler value assigns 10% of one shared core to VDS and 90% to the Guest OS. This is an older IR800 guide and does not establish support on every release.
+
+**Verification required**  Check the active scheduler policy and confirm the VDS and Guest OS CPU shares on the target release.
+
+### ios-ir800-iox-sched-vds-20
+
+**Application hosting** · Cisco IR800 application hosting releases that support this scheduler command. Confirm the router model and software release. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/access/800/829/software/configuration/guide/b_IR800config/guestos.html)
+
+The documented scheduler value assigns 20% of one shared core to VDS and 80% to the Guest OS. This is an older IR800 guide and does not establish support on every release.
+
+**Verification required**  Check the active scheduler policy and confirm the VDS and Guest OS CPU shares on the target release.
+
+### ios-ir800-iox-sched-vds-30
+
+**Application hosting** · Cisco IR800 application hosting releases that support this scheduler command. Confirm the router model and software release. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/access/800/829/software/configuration/guide/b_IR800config/guestos.html)
+
+The documented scheduler value assigns 30% of one shared core to VDS and 70% to the Guest OS. This is an older IR800 guide and does not establish support on every release.
+
+**Verification required**  Check the active scheduler policy and confirm the VDS and Guest OS CPU shares on the target release.
+
+### ios-ir800-iox-sched-vds-40
+
+**Application hosting** · Cisco IR800 application hosting releases that support this scheduler command. Confirm the router model and software release. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/access/800/829/software/configuration/guide/b_IR800config/guestos.html)
+
+The documented scheduler value assigns 40% of one shared core to VDS and 60% to the Guest OS. This is an older IR800 guide and does not establish support on every release.
+
+**Verification required**  Check the active scheduler policy and confirm the VDS and Guest OS CPU shares on the target release.
+
+### ios-ir800-iox-sched-vds-50
+
+**Application hosting** · Cisco IR800 application hosting releases that support this scheduler command. Confirm the router model and software release. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/access/800/829/software/configuration/guide/b_IR800config/guestos.html)
+
+The documented scheduler value assigns 50% of one shared core to VDS and 50% to the Guest OS. This is an older IR800 guide and does not establish support on every release.
+
+**Verification required**  Check the active scheduler policy and confirm the VDS and Guest OS CPU shares on the target release.
+
+### ios-ir800-iox-sched-vds-60
+
+**Application hosting** · Cisco IR800 application hosting releases that support this scheduler command. Confirm the router model and software release. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/access/800/829/software/configuration/guide/b_IR800config/guestos.html)
+
+The documented scheduler value assigns 60% of one shared core to VDS and 40% to the Guest OS. This is an older IR800 guide and does not establish support on every release.
+
+**Verification required**  Check the active scheduler policy and confirm the VDS and Guest OS CPU shares on the target release.
+
+### ios-ir800-iox-sched-vds-70
+
+**Application hosting** · Cisco IR800 application hosting releases that support this scheduler command. Confirm the router model and software release. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/access/800/829/software/configuration/guide/b_IR800config/guestos.html)
+
+The documented scheduler value assigns 70% of one shared core to VDS and 30% to the Guest OS. This is an older IR800 guide and does not establish support on every release.
+
+**Verification required**  Check the active scheduler policy and confirm the VDS and Guest OS CPU shares on the target release.
+
+### ios-ir800-iox-sched-vds-80
+
+**Application hosting** · Cisco IR800 application hosting releases that support this scheduler command. Confirm the router model and software release. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/access/800/829/software/configuration/guide/b_IR800config/guestos.html)
+
+The documented scheduler value assigns 80% of one shared core to VDS and 20% to the Guest OS. This is an older IR800 guide and does not establish support on every release.
+
+**Verification required**  Check the active scheduler policy and confirm the VDS and Guest OS CPU shares on the target release.
+
+### ios-ir800-iox-sched-vds-90
+
+**Application hosting** · Cisco IR800 application hosting releases that support this scheduler command. Confirm the router model and software release. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/access/800/829/software/configuration/guide/b_IR800config/guestos.html)
+
+The documented scheduler value assigns 90% of one shared core to VDS and 10% to the Guest OS. This is an older IR800 guide and does not establish support on every release.
+
+**Verification required**  Check the active scheduler policy and confirm the VDS and Guest OS CPU shares on the target release.
+
+### ios-ir809-iox-client-gigabit2
+
+**Application hosting** · Cisco IR809 example. Confirm the installed software release and application hosting package. · [Reference](https://community.cisco.com/kxiwq67737/attachments/kxiwq67737/docs-iot/45/1/EI-4-IA-Test-POC.pdf#page=9)
+
+This IR809 example disables HDM and recovery before enabling the client on GigabitEthernet2. Check platform and release behavior before use.
+
+**Verification required**  Check HDM, client interface and recovery state, then confirm the guest client registers on the intended interface.
+
+### ios-ir829-iox-client-gigabit5
+
+**Application hosting** · Cisco IR829 example. Confirm the installed software release and application hosting package. · [Reference](https://community.cisco.com/t5/routing-and-sd-wan/ir829-how-to-configure-nat/td-p/3893776)
+
+This IR829 example enables the client on GigabitEthernet5 with HDM and recovery disabled. Check platform and release behavior before use.
+
+**Verification required**  Check HDM, client interface and recovery state, then confirm the guest client registers on the intended interface.
+
+### ios-ir800-iox-hdm-enable
+
+**Application hosting** · Cisco IR800 platforms and releases with supported HDM application hosting. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/access/800/829/software/configuration/guide/b_IR800config/b_guestos.html)
+
+HDM enablement requires the appropriate guest application hosting package. Confirm package and release compatibility.
+
+**Verification required**  Confirm the required package is installed and HDM becomes available as expected.
+
+### ios-ir800-iox-recovery-implicit
+
+**Application hosting** · Cisco IR800 application hosting releases that support IOx recovery. Confirm the router model and software release. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/access/800/829/software/configuration/guide/b_IR800config/b_guestos.html)
+
+The recovery option can automatically reinstall a guest when registration times out. This form uses the implicit five minute timeout. Confirm behavior on the target release.
+
+**Verification required**  Verify the configured timeout and observe registration and recovery behavior in an offline lab before production use.
+
+### ios-ir800-iox-recovery-5
+
+**Application hosting** · Cisco IR800 application hosting releases that support IOx recovery. Confirm the router model and software release. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/access/800/829/software/configuration/guide/b_IR800config/b_guestos.html)
+
+The recovery option can automatically reinstall a guest when registration times out. This form sets a five minute timeout. Confirm behavior on the target release.
+
+**Verification required**  Verify the configured timeout and observe registration and recovery behavior in an offline lab before production use.
+
+### ios-ir800-iox-recovery-15
+
+**Application hosting** · Cisco IR800 application hosting releases that support IOx recovery. Confirm the router model and software release. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/access/800/829/software/configuration/guide/b_IR800config/b_guestos.html)
+
+The recovery option can automatically reinstall a guest when registration times out. This form sets a fifteen minute timeout. Confirm behavior on the target release.
+
+**Verification required**  Verify the configured timeout and observe registration and recovery behavior in an offline lab before production use.
+
+### ios-ir800-iox-aaa-radius-local
+
+**Application hosting** · Cisco IR800 application hosting releases with compatible AAA and RADIUS configuration. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/access/800/829/software/configuration/guide/b_IR800config/b_guestos.html)
+
+This example applies a named AAA method list to IOx authentication and includes local fallback. Replace the LAB-IOX RADIUS configuration with approved lab values before use.
+
+**Verification required**  Confirm the named method list resolves to the intended RADIUS service and local fallback, then verify IOx authentication in an offline lab.
+
+### ios-ir809-iox-client-ipv4-ipv6
+
+**Application hosting** · Cisco IR809 example with an internal Ethernet client interface and IPv4 DHCP pool. Confirm model-specific syntax and addressing. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/access/800/829/software/configuration/guide/b_IR800config/b_guestos.html)
+
+Composite lab example for IR809. The TEST-NET /30 is documentation-only. Confirm the internal interface, address plan, DHCP behavior and release support before adapting.
+
+**Verification required**  In an offline lab, verify interface state, IPv4 /30 connectivity, IPv6 autoconfiguration, DHCP lease and gateway, IOx registration and disabled recovery.
+
+### ios-ir829-iox-client-ipv4-ipv6
+
+**Application hosting** · Cisco IR829 example with an internal Ethernet client interface and IPv4 DHCP pool. Confirm model-specific syntax and addressing. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/access/800/829/software/configuration/guide/b_IR800config/b_guestos.html)
+
+Composite lab example for IR829. The TEST-NET /30 is documentation-only. Confirm the internal interface, address plan, DHCP behavior and release support before adapting.
+
+**Verification required**  In an offline lab, verify interface state, IPv4 /30 connectivity, IPv6 autoconfiguration, DHCP lease and gateway, IOx registration and disabled recovery.
+
 ## [iosxe](../fixtures/hardware/iosxe.json)
 
 ### iosxe-c9300-ptp-boundary

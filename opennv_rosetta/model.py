@@ -1511,7 +1511,7 @@ def merge(candidate, running):
         if member in {"vpn-targets", "vpn-instance", "vyos-vpn"} and old != new:
             raise ConfigError("Review replacement of VPN route targets separately")
         if member == "address-client" and old != new:
-            raise ConfigError("Review DHCP client changes separately")
+            raise ConfigError("Review interface address client changes separately")
         if member in {"icmp", "ipv4-icmp"} and old != new:
             raise ConfigError("Review replacement of ICMP settings separately")
         if member == "prefix-list":

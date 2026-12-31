@@ -201,7 +201,7 @@ Platform|VyOS VPP|Dataplane selection, NIC binding, XDP, cross-connect, interfac
 Scale|Device resource behavior|TCAM, FIB, MAC and neighbor limits, policy scale, latency, churn and exhaustion|H|H|H|H|H|H|H|P
 Scale|Failure and upgrade behavior|Boot order, concurrent management, failover, restart, rollback and route convergence|P|P|C|P|P|P|P|P
 Services|Voice and SIP|Dial peers, codec ordering, SIP registration, media binding and survivability|P|P|C|-|-|-|-|-
-Services|Application hosting|Resource allocation, virtual NICs, start policy and application attachment|?|P|C|P|P|P|P|P
+Services|Application hosting|Resource allocation, virtual NICs, start policy and application attachment|H|P|C|P|P|P|P|P
 Services|TLS inspection|Trustpoint references, profile selection, exceptions and verification of consent. Autonomous XE partial coverage requires Manager-enrolled SD-Routing|?|P|C|-|-|-|-|?
 SD-WAN|Application optimization|AppQoE service nodes, TCP optimization, data redundancy elimination and clustering|-|?|C|-|-|-|-|-
 Services|Service insertion|Autonomous XE UTD traffic selection, redirect and failure action. Managed XE service chains, transport pairs, learning and health checks|-|P|C|-|-|-|-|-

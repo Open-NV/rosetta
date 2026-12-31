@@ -1,5 +1,7 @@
 # Cisco application hosting declarations
 
+For classic IOS guest network, CPU allocation, login and recovery settings, see [IR800 application hosting](ios-ir800.md).
+
 This model covers a deliberately small declaration layer for IOS XE, NX-OS, and IOS XR. It describes app IDs, selected virtual interface declarations, and IOS XR active/standby appmgr peer addresses. It does not represent app package installation, activation, start/stop, upgrades, container contents, or operational state.
 
 ## Modeled shapes

@@ -1250,6 +1250,340 @@
       }
     }
   },
+  "ios-ir800-iox-aaa-radius-local": {
+    "native_sha256": "89ac73c09707015d3fea91cbbeaf00177b74f2e75c4a2ca83afed11b5258d92d",
+    "statements": 3,
+    "syntax_sha256": "89fd8182b2f8ac37910db1d5ade57e2279cf1885af5a9bc719964660afd78f39",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "enabled": true,
+          "group": [],
+          "method-list": [
+            {
+              "kind": "authentication-login",
+              "method": [
+                "group radius",
+                "local"
+              ],
+              "name": "LAB-IOX",
+              "profile": "ios"
+            }
+          ],
+          "server": []
+        },
+        "iox": {
+          "authentication-list": "LAB-IOX",
+          "profile": "ios"
+        }
+      }
+    }
+  },
+  "ios-ir800-iox-hdm-enable": {
+    "native_sha256": "c08e0a016af7248f168745812c687a8da9356eb2f39f2f43a4a28879d8e203af",
+    "statements": 1,
+    "syntax_sha256": "4c67b7f2be6778d3e8df12c4d7a97c726aad0c47bedb4a541661749ccfbf4935",
+    "typed": {
+      "opennv-rosetta:device": {
+        "iox": {
+          "hdm-enabled": true,
+          "profile": "ios"
+        }
+      }
+    }
+  },
+  "ios-ir800-iox-recovery-15": {
+    "native_sha256": "9a6181585e31833125b8cbff824fb4461d20a5f5ea5b4177dcdd8f02ec2192b1",
+    "statements": 1,
+    "syntax_sha256": "06c635b68bd79ebe10229778c4e136bd1021045fba6f14dfa77c55441a4262cb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "iox": {
+          "profile": "ios",
+          "recovery": {
+            "enabled": true,
+            "timeout-minutes": 15
+          }
+        }
+      }
+    }
+  },
+  "ios-ir800-iox-recovery-5": {
+    "native_sha256": "51a9b34635c448595619c0a0612efb9467f41e54638b70511cab8b72319a0fb1",
+    "statements": 1,
+    "syntax_sha256": "87801c365ddb5f7a3c656b93b833db9bf7a9cb41da5df4f55caf0dba08718feb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "iox": {
+          "profile": "ios",
+          "recovery": {
+            "enabled": true,
+            "timeout-minutes": 5
+          }
+        }
+      }
+    }
+  },
+  "ios-ir800-iox-recovery-implicit": {
+    "native_sha256": "d40b65fec8b152fffb3cf6c1de2e354fae714c2d81a1ccf93062ca0f09d136c7",
+    "statements": 1,
+    "syntax_sha256": "4a2953c4368569e1ff44a7fb537f8175c9a744aa9fe5b59a543d9f19629d443d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "iox": {
+          "profile": "ios",
+          "recovery": {
+            "enabled": true
+          }
+        }
+      }
+    }
+  },
+  "ios-ir800-iox-sched-vds-10": {
+    "native_sha256": "8cfab4b7e6aad73206ffc4e39b4fb6502575dce05c3175d1ac00c393abba1789",
+    "statements": 1,
+    "syntax_sha256": "25435dd64337d1a926b30e0fddb7cf2c6ac975db0a711e65829a24149554397a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "iox": {
+          "profile": "ios",
+          "vds-cpu-percent": 10
+        }
+      }
+    }
+  },
+  "ios-ir800-iox-sched-vds-20": {
+    "native_sha256": "2cc4c33add0863b46857c70364fc04b740940a7fd439759fbce4d3827be74829",
+    "statements": 1,
+    "syntax_sha256": "575da1cf6cafc9f275d3cc66bcd584f1bfd939ae6a9d831639222e0e611652c7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "iox": {
+          "profile": "ios",
+          "vds-cpu-percent": 20
+        }
+      }
+    }
+  },
+  "ios-ir800-iox-sched-vds-30": {
+    "native_sha256": "081d5ae2590dfec5e57a82b84c490635c2d3dba79d88f66cb80a472361a274aa",
+    "statements": 1,
+    "syntax_sha256": "e93b98f1dc7dd420d3a32a276774476dd812da2700118e63e6a919e7a77904d2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "iox": {
+          "profile": "ios",
+          "vds-cpu-percent": 30
+        }
+      }
+    }
+  },
+  "ios-ir800-iox-sched-vds-40": {
+    "native_sha256": "14a28b6d1284a051f3304e842050dfa46b98d81c77a3491e9cdddfcc81c47f01",
+    "statements": 1,
+    "syntax_sha256": "ef658fb927973bf29a65825d57550f1cd5d6cf54f899abc3c704abd2f2e63bb8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "iox": {
+          "profile": "ios",
+          "vds-cpu-percent": 40
+        }
+      }
+    }
+  },
+  "ios-ir800-iox-sched-vds-50": {
+    "native_sha256": "e62ef166ff5a057569896dc9977327d6b95d992217d9fdb36d9a9b83ab30e485",
+    "statements": 1,
+    "syntax_sha256": "fe247592e356af52dcd9c13baf7eb4e053b164852099871ee49978d7af757cd5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "iox": {
+          "profile": "ios",
+          "vds-cpu-percent": 50
+        }
+      }
+    }
+  },
+  "ios-ir800-iox-sched-vds-60": {
+    "native_sha256": "5a5ac2e2e749a15c6a03aa7aeb5eb21149e89562f2e9784db96c7eb8153a5360",
+    "statements": 1,
+    "syntax_sha256": "7bcd73c9ed53c7fa3112473ff8ca671aa276029f46b48ba48e26dc1d9c862f4b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "iox": {
+          "profile": "ios",
+          "vds-cpu-percent": 60
+        }
+      }
+    }
+  },
+  "ios-ir800-iox-sched-vds-70": {
+    "native_sha256": "c0c19a9bffcc89342e512d7375353fae3e12c9d74d5a490f4113cff3be269bbf",
+    "statements": 1,
+    "syntax_sha256": "46b50d452dde85f14763d5ab6b1343df33eaa009220d0e17d0e68d041e5ef4d5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "iox": {
+          "profile": "ios",
+          "vds-cpu-percent": 70
+        }
+      }
+    }
+  },
+  "ios-ir800-iox-sched-vds-80": {
+    "native_sha256": "d532dbfd35832a356f08ba4dae65798cbc6b10f89bf662edbcdf014368020ae1",
+    "statements": 1,
+    "syntax_sha256": "7da640bfc79b1192252b3f14c8cb3ff10b4c75cd09f689f6f06c437420dd1187",
+    "typed": {
+      "opennv-rosetta:device": {
+        "iox": {
+          "profile": "ios",
+          "vds-cpu-percent": 80
+        }
+      }
+    }
+  },
+  "ios-ir800-iox-sched-vds-90": {
+    "native_sha256": "edc54d228b973eb16be34b60733beadfef1a58f58fb92fcdd0059cea7576d7c8",
+    "statements": 1,
+    "syntax_sha256": "f56c59688c7c438aef69db56cde009f4a1226feebfbfe42f8cf6180d01050190",
+    "typed": {
+      "opennv-rosetta:device": {
+        "iox": {
+          "profile": "ios",
+          "vds-cpu-percent": 90
+        }
+      }
+    }
+  },
+  "ios-ir809-iox-client-gigabit2": {
+    "native_sha256": "13b4825213bb226d6f6ad4a2d74ded0437f394e2ac268898aa4399f2f5a13613",
+    "statements": 3,
+    "syntax_sha256": "7f908bfa823bdf999d7f11df992c4da9a2d1cc587d54292c92e624b13f991a31",
+    "typed": {
+      "opennv-rosetta:device": {
+        "iox": {
+          "client-interface": "GigabitEthernet2",
+          "hdm-enabled": false,
+          "profile": "ios",
+          "recovery": {
+            "enabled": false
+          }
+        }
+      }
+    }
+  },
+  "ios-ir809-iox-client-ipv4-ipv6": {
+    "native_sha256": "0dc290b06e914d27f990e2a29fd76e38f34b653629df534d04c8b0b7c7e93c64",
+    "statements": 10,
+    "syntax_sha256": "6284d83969a59bc7423772fcfc95bc7404eb8fd0bb6dbe493a24c34369bb3984",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-dhcp": {
+          "pool": [
+            {
+              "default-router": [
+                "192.0.2.1"
+              ],
+              "name": "LAB-IOX",
+              "network": "192.0.2.0/30"
+            }
+          ],
+          "profile": "ios"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "address-client": {
+                  "autoconfig": true,
+                  "ipv6-enable": true,
+                  "profile": "ios"
+                },
+                "enabled": true,
+                "name": "GigabitEthernet2"
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        },
+        "iox": {
+          "client-interface": "GigabitEthernet2",
+          "profile": "ios",
+          "recovery": {
+            "enabled": false
+          }
+        }
+      }
+    }
+  },
+  "ios-ir829-iox-client-gigabit5": {
+    "native_sha256": "54f80e477505851dcf37ac243eb5eddd51d362d4f9b8a657b8d8729bba033eda",
+    "statements": 3,
+    "syntax_sha256": "267a57a07d51c0301761b561cf02b31aab3c67d95538c89dde7f668898f26332",
+    "typed": {
+      "opennv-rosetta:device": {
+        "iox": {
+          "client-interface": "GigabitEthernet5",
+          "hdm-enabled": false,
+          "profile": "ios",
+          "recovery": {
+            "enabled": false
+          }
+        }
+      }
+    }
+  },
+  "ios-ir829-iox-client-ipv4-ipv6": {
+    "native_sha256": "54bbfb76d5a9d2a732b5fa1a7c78c36ad648391feaa2ed65edaac4deb2130750",
+    "statements": 10,
+    "syntax_sha256": "b0d90e8fc3d5306c37f2e4759b4e35ee21fa2b29748c13d5d4e68b420235f11d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-dhcp": {
+          "pool": [
+            {
+              "default-router": [
+                "192.0.2.1"
+              ],
+              "name": "LAB-IOX",
+              "network": "192.0.2.0/30"
+            }
+          ],
+          "profile": "ios"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "address-client": {
+                  "autoconfig": true,
+                  "ipv6-enable": true,
+                  "profile": "ios"
+                },
+                "enabled": true,
+                "name": "GigabitEthernet5"
+              },
+              "name": "GigabitEthernet5"
+            }
+          ]
+        },
+        "iox": {
+          "client-interface": "GigabitEthernet5",
+          "profile": "ios",
+          "recovery": {
+            "enabled": false
+          }
+        }
+      }
+    }
+  },
   "ios-lab-hardware-bfd-interface": {
     "native_sha256": "d30f41ba50ad760c802dd7a9c71bfe75d8151b97daf8f081b0578b621c0a9a9b",
     "statements": 3,

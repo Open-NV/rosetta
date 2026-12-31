@@ -293,6 +293,12 @@ def projections(platform):
 
 
 def validate(device):
+    if (
+        "iox" in device
+        and "cisco-app-hosting" in device
+        and (device["iox"]["profile"] != device["cisco-app-hosting"]["profile"])
+    ):
+        raise ConfigError("IOx and application declarations require the same Cisco profile")
     if "xr-rsvp" in device and device.get("xr-te", {}).get("rsvp"):
         raise ConfigError("Do not combine two owners of the XR RSVP interface hierarchy")
     if "stack-members" in device and (

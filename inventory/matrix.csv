@@ -201,7 +201,7 @@ ios,Platform,VyOS VPP,-,,,,,,,
 ios,Scale,Device resource behavior,H,Catalyst 3750-X IOS 15.0(2)SE (caveat),808,,,,,ios-c3750-routing-sdm
 ios,Scale,Failure and upgrade behavior,P,,,,ios-persistent-config-archive,,,
 ios,Services,Voice and SIP,P,,,voice-peer-751 voice-peer-752 voice-peer-753,ios-sip-target-voip,,,
-ios,Services,Application hosting,?,,,,,,,
+ios,Services,Application hosting,H,"IR800 Guest OS configuration guide, scheduler (documented) / IR800 Guest OS configuration guide, client and services (documented)",1512 1513,,,,,ios-ir800-iox-aaa-radius-local ios-ir800-iox-hdm-enable ios-ir800-iox-recovery-15 ios-ir800-iox-recovery-5 ios-ir800-iox-recovery-implicit ios-ir800-iox-sched-vds-10 ios-ir800-iox-sched-vds-20 ios-ir800-iox-sched-vds-30 ios-ir800-iox-sched-vds-40 ios-ir800-iox-sched-vds-50 ios-ir800-iox-sched-vds-60 ios-ir800-iox-sched-vds-70 ios-ir800-iox-sched-vds-80 ios-ir800-iox-sched-vds-90 ios-ir809-iox-client-gigabit2 ios-ir809-iox-client-ipv4-ipv6 ios-ir829-iox-client-gigabit5 ios-ir829-iox-client-ipv4-ipv6
 ios,Services,TLS inspection,?,,,,,,,
 ios,SD-WAN,Application optimization,-,,,,,,,
 ios,Services,Service insertion,-,,,,,,,

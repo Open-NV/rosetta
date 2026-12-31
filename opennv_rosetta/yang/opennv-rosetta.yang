@@ -17,7 +17,8 @@ module opennv-rosetta {
        Distinguish the SONiC IPv6 NEXT_HEADER qualifier from IP_PROTOCOL.
        Preserve SONiC L3 and L3V6 VLAN and ICMP code ACL qualifiers.
        Retain the SONiC routing file mode and FRR management flag.
-       Model DHCP smart relay defaults and interface address selection.";
+       Model DHCP smart relay defaults and interface address selection.
+       Add classic IOS IR800 guest controls and Ethernet IPv6 autoconfiguration.";
   }
   revision 2026-12-30 {
     description
@@ -8711,12 +8712,27 @@ module opennv-rosetta {
           }
           leaf-list address { type prefix; ordered-by user; }
           container address-client {
-            presence "Request addresses from DHCP. Leases are operational data.";
+            presence "Interface address acquisition and IPv6 processing. Leases are operational data.";
             leaf profile {
               type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; enum nxos; enum iosxr; enum eos; enum vyos; }
               mandatory true;
             }
-            must "ipv4 = 'true' or ipv6 = 'true'";
+            must "ipv4 = 'true' or ipv6 = 'true' or ipv6-enable or autoconfig";
+            leaf ipv6-enable {
+              type boolean;
+              must "../profile = 'ios' or ../profile = 'iosxe'";
+              description "Explicit IPv6 processing command on an Ethernet interface.";
+            }
+            leaf autoconfig {
+              type boolean;
+              must "../profile = 'ios' or ../profile = 'iosxe'";
+              description "Explicit stateless IPv6 address autoconfiguration command.";
+            }
+            leaf autoconfig-default {
+              type boolean;
+              must ". = 'true' and ../autoconfig = 'true'";
+              description "Install a default route using the selected advertised router.";
+            }
             leaf ipv4 { type boolean; }
             leaf ipv6 { type boolean; }
             leaf rapid-commit { type boolean; description "Request the DHCPv6 two-message exchange."; }
@@ -11189,15 +11205,50 @@ module opennv-rosetta {
       }
     }
     container iox {
-      presence "Cisco IOx services are explicitly enabled on the selected IOS XE profile.";
+      presence "Explicit Cisco IOx service setting or IR800 guest controls.";
       leaf profile {
-        type enumeration { enum iosxe; enum iosxe_sdwan; }
+        type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; }
         mandatory true;
       }
-      leaf enabled {
-        type boolean;
+      choice platform-settings {
         mandatory true;
-        must ". = 'true'";
+        case ios-xe {
+          leaf enabled {
+            type boolean;
+            must ". = 'true' and ../profile != 'ios'";
+            description "IOS XE IOx service enablement.";
+          }
+        }
+        case ir800 {
+          when "profile = 'ios'";
+          leaf client-interface {
+            type enumeration { enum GigabitEthernet2; enum GigabitEthernet5; }
+            description "Internal guest Ethernet port on IR809 or IR829.";
+          }
+          leaf hdm-enabled {
+            type boolean;
+            description "Host Device Management service. Requires the package.";
+          }
+          leaf authentication-list {
+            type string { pattern '[A-Za-z0-9][A-Za-z0-9_.-]{0,63}'; }
+            description "Reference to a classic IOS AAA login method list.";
+          }
+          leaf vds-cpu-percent {
+            type uint8 { range "10 | 20 | 30 | 40 | 50 | 60 | 70 | 80 | 90"; }
+            units "percent";
+            description "VDS share of one core. The guest receives the remainder.";
+          }
+          container recovery {
+            presence "IR800 guest image recovery was explicitly configured.";
+            leaf enabled { type boolean; mandatory true; }
+            leaf timeout-minutes {
+              type uint8 { range "1..15"; }
+              units "minutes";
+              must "../enabled = 'true'";
+              description "Registration timeout before guest reinstallation. Omission uses the device default.";
+            }
+          }
+        }
       }
     }
     container vyos-ipoe {

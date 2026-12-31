@@ -1130,6 +1130,36 @@ def check_references(
                         ref("bgp-route-map", index, config[field] in route_maps)
 
     aaa = device.get("aaa-servers", {})
+    guest = device.get("iox", {})
+    if guest.get("profile") == "ios":
+        if name := guest.get("authentication-list"):
+            ref("ios-iox-aaa-new-model", 1, aaa.get("enabled") is True)
+            ref(
+                "ios-iox-login-list",
+                1,
+                any(
+                    row["profile"] == "ios"
+                    and row["kind"] == "authentication-login"
+                    and row["name"] == name
+                    for row in aaa.get("method-list", [])
+                ),
+            )
+        if port := guest.get("client-interface"):
+            cfg = next((p["config"] for p in interfaces if p["name"] == port), None)
+            ref("ios-iox-client-interface", 1, cfg is not None)
+            if cfg is not None:
+                client = cfg.get("address-client", {})
+                ref("ios-iox-client-port-active", 1, cfg.get("enabled") is not False)
+                ref(
+                    "ios-iox-client-ipv6",
+                    1,
+                    bool(
+                        client.get("ipv6-enable")
+                        or client.get("autoconfig")
+                        or client.get("ipv6")
+                        or any(":" in address for address in cfg.get("address", []))
+                    ),
+                )
     endpoints = [*aaa.get("server", []), *aaa.get("eos-endpoints", {}).get("eos-host", [])]
     configured = {
         server["protocol"]

@@ -4,16 +4,16 @@
 
 Lab target — [IOSv](https://developer.cisco.com/docs/modeling-labs/iosv/) and [IOSvL2](https://developer.cisco.com/docs/modeling-labs/iosvl2/) separately.
 
-Of 211 feature families, **154** have primary examples, **137** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 211 feature families, **155** have primary examples, **137** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
 | T | 12 | Cisco reports a passing CML test for a subset. See the image-specific references below. |
 | V | 76 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
 | P | 42 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
-| H | 18 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
+| H | 19 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
 | X | 6 | Documented limitation of the selected virtual image. This says nothing about all physical SKUs. |
-| ? | 22 | Unresolved applicability or lab path. Do not assume support. |
+| ? | 21 | Unresolved applicability or lab path. Do not assume support. |
 | - | 35 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
@@ -319,7 +319,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Voice and SIP | P | — | — | [Vector 3](../../fixtures/typed/ios.json#L397) · [Strict 1](../../fixtures/research/ios.json#L1165) | Dial peers, codec ordering, SIP registration, media binding and survivability |
-| Application hosting | ? | — | — | — | Resource allocation, virtual NICs, start policy and application attachment |
+| Application hosting | H | [documented 1512](#source-1512) · [documented 1513](#source-1513) | — | [Plan 18](../../fixtures/hardware/ios.json#L651) | Resource allocation, virtual NICs, start policy and application attachment |
 | TLS inspection | ? | — | — | — | Trustpoint references, profile selection, exceptions and verification of consent. Autonomous XE partial coverage requires Manager-enrolled SD-Routing |
 | Service insertion | - | — | — | — | Autonomous XE UTD traffic selection, redirect and failure action. Managed XE service chains, transport pairs, learning and health checks |
 
@@ -546,3 +546,15 @@ Authentication failures, guest and critical VLANs, recovery and method selection
 **documented** · [Catalyst 2960 IOS 15.0(2)EZ voice assignment](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_ez/command/reference/cr2960/cli3.html)
 
 Numeric phone VLAN, dot1p, none and untagged plus reset. Verify phone discovery and traffic tagging independently from ordinary access VLAN switching.
+
+### Source 1512
+
+**documented** · [IR800 Guest OS configuration guide, scheduler](https://www.cisco.com/c/en/us/td/docs/routers/access/800/829/software/configuration/guide/b_IR800config/guestos.html)
+
+An earlier IR800 guide documents the VDS allocation as 10 to 90 percent of a shared CPU core in steps of 10. Confirm scheduler support on the actual bundle. IOSv cannot establish guest resources on an IR800.
+
+### Source 1513
+
+**documented** · [IR800 Guest OS configuration guide, client and services](https://www.cisco.com/c/en/us/td/docs/routers/access/800/829/software/configuration/guide/b_IR800config/b_guestos.html)
+
+Classic IOS uses GigabitEthernet2 on the IR809 and GigabitEthernet5 on the IR829 for Guest OS. Verify IPv6 guest registration, login method list and Host Device Management package on that hardware. Automatic recovery may reinstall the guest.

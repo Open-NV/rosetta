@@ -1,9 +1,9 @@
-# Ethernet DHCP address clients
+# Ethernet DHCP and IPv6 address configuration
 
 Rosetta records the **request** under `interfaces/interface/config/address-client`.
 The list of static prefixes remains separate. A saved command cannot establish
 a lease, a learned gateway, DNS availability or the route installed at renewal.
-Every request keeps an explicit operational review item. The source profile
+DHCP requests keep an explicit operational review item. The source profile
 is required so a render cannot transfer a client to another dialect silently.
 
 | Profile and reference | Forms in the regression corpus | Scope to check |
@@ -22,6 +22,14 @@ forms, conflicting port modes, duplicate requests, family prerequisites,
 cross-profile rejection and missing review conditions. Same-family static and
 dynamic combinations outside VyOS remain unqualified. An unmodeled option
 requires a new test before it can be rendered safely.
+
+## IPv6 autoconfiguration on IOS and standalone IOS XE
+
+On routed Ethernet, `ipv6 enable` turns on IPv6 processing and configures a link-local address. `ipv6 address autoconfig` uses advertised prefixes to build addresses. The optional `default` keyword requests a default route through the selected router. Rosetta keeps these settings separate from DHCPv6, including when the same port receives IPv4 over DHCP.
+
+The [Cisco IPv6 command reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i1.html) warns that `no ipv6 address autoconfig` can remove all IPv6 addresses on the interface. Rosetta preserves an explicit removal, flags it for review, and rejects mixed removal and address assignment in the same configuration. Treat `no ipv6 enable` and an omitted command as different inputs.
+
+The [IR800 examples](ios-ir800.md) use both IPv6 commands on the internal guest link. The [offline tests](../tests/opennv/test_address_client.py) distinguish a configured request from actual receipt of an advertisement. Verify learned addresses, route preference and behavior when the advertised router disappears on the target release.
 
 ## Replaying the cEOS case
 

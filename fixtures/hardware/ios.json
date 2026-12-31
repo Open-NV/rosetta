@@ -646,5 +646,167 @@
     "native": "interface port-channel 118\n switchport\n switchport mode fex-fabric\n fex associate 112\ninterface range tengigabitethernet 1/2/5, 2/2/5\n switchport\n switchport mode fex-fabric\n channel-group 118 mode on\ninterface port-channel 128\n switchport\n switchport mode fex-fabric\n fex associate 115\ninterface range tengigabitethernet 1/2/6, 2/2/6\n switchport\n switchport mode fex-fabric\n channel-group 128 mode on\n",
     "scope": "Classic IOS Catalyst 6500 Supervisor 2T with eligible 10G ports and Instant Access clients. Match line cards, slot numbering and VSS member identity.",
     "verification": "Check mapped client numbers, individual fabric ports and static membership. Verify the ordinary port group independently when present, then test isolation, link failure, restoration and rollback."
+  },
+  {
+    "id": "ios-ir800-iox-sched-vds-10",
+    "feature": "Application hosting",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/access/800/829/software/configuration/guide/b_IR800config/guestos.html",
+    "assumption": "The documented scheduler value assigns 10% of one shared core to VDS and 90% to the Guest OS. This is an older IR800 guide and does not establish support on every release.",
+    "native": "iox hypervisor sched-policy 10",
+    "scope": "Cisco IR800 application hosting releases that support this scheduler command. Confirm the router model and software release.",
+    "verification": "Check the active scheduler policy and confirm the VDS and Guest OS CPU shares on the target release."
+  },
+  {
+    "id": "ios-ir800-iox-sched-vds-20",
+    "feature": "Application hosting",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/access/800/829/software/configuration/guide/b_IR800config/guestos.html",
+    "assumption": "The documented scheduler value assigns 20% of one shared core to VDS and 80% to the Guest OS. This is an older IR800 guide and does not establish support on every release.",
+    "native": "iox hypervisor sched-policy 20",
+    "scope": "Cisco IR800 application hosting releases that support this scheduler command. Confirm the router model and software release.",
+    "verification": "Check the active scheduler policy and confirm the VDS and Guest OS CPU shares on the target release."
+  },
+  {
+    "id": "ios-ir800-iox-sched-vds-30",
+    "feature": "Application hosting",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/access/800/829/software/configuration/guide/b_IR800config/guestos.html",
+    "assumption": "The documented scheduler value assigns 30% of one shared core to VDS and 70% to the Guest OS. This is an older IR800 guide and does not establish support on every release.",
+    "native": "iox hypervisor sched-policy 30",
+    "scope": "Cisco IR800 application hosting releases that support this scheduler command. Confirm the router model and software release.",
+    "verification": "Check the active scheduler policy and confirm the VDS and Guest OS CPU shares on the target release."
+  },
+  {
+    "id": "ios-ir800-iox-sched-vds-40",
+    "feature": "Application hosting",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/access/800/829/software/configuration/guide/b_IR800config/guestos.html",
+    "assumption": "The documented scheduler value assigns 40% of one shared core to VDS and 60% to the Guest OS. This is an older IR800 guide and does not establish support on every release.",
+    "native": "iox hypervisor sched-policy 40",
+    "scope": "Cisco IR800 application hosting releases that support this scheduler command. Confirm the router model and software release.",
+    "verification": "Check the active scheduler policy and confirm the VDS and Guest OS CPU shares on the target release."
+  },
+  {
+    "id": "ios-ir800-iox-sched-vds-50",
+    "feature": "Application hosting",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/access/800/829/software/configuration/guide/b_IR800config/guestos.html",
+    "assumption": "The documented scheduler value assigns 50% of one shared core to VDS and 50% to the Guest OS. This is an older IR800 guide and does not establish support on every release.",
+    "native": "iox hypervisor sched-policy 50",
+    "scope": "Cisco IR800 application hosting releases that support this scheduler command. Confirm the router model and software release.",
+    "verification": "Check the active scheduler policy and confirm the VDS and Guest OS CPU shares on the target release."
+  },
+  {
+    "id": "ios-ir800-iox-sched-vds-60",
+    "feature": "Application hosting",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/access/800/829/software/configuration/guide/b_IR800config/guestos.html",
+    "assumption": "The documented scheduler value assigns 60% of one shared core to VDS and 40% to the Guest OS. This is an older IR800 guide and does not establish support on every release.",
+    "native": "iox hypervisor sched-policy 60",
+    "scope": "Cisco IR800 application hosting releases that support this scheduler command. Confirm the router model and software release.",
+    "verification": "Check the active scheduler policy and confirm the VDS and Guest OS CPU shares on the target release."
+  },
+  {
+    "id": "ios-ir800-iox-sched-vds-70",
+    "feature": "Application hosting",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/access/800/829/software/configuration/guide/b_IR800config/guestos.html",
+    "assumption": "The documented scheduler value assigns 70% of one shared core to VDS and 30% to the Guest OS. This is an older IR800 guide and does not establish support on every release.",
+    "native": "iox hypervisor sched-policy 70",
+    "scope": "Cisco IR800 application hosting releases that support this scheduler command. Confirm the router model and software release.",
+    "verification": "Check the active scheduler policy and confirm the VDS and Guest OS CPU shares on the target release."
+  },
+  {
+    "id": "ios-ir800-iox-sched-vds-80",
+    "feature": "Application hosting",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/access/800/829/software/configuration/guide/b_IR800config/guestos.html",
+    "assumption": "The documented scheduler value assigns 80% of one shared core to VDS and 20% to the Guest OS. This is an older IR800 guide and does not establish support on every release.",
+    "native": "iox hypervisor sched-policy 80",
+    "scope": "Cisco IR800 application hosting releases that support this scheduler command. Confirm the router model and software release.",
+    "verification": "Check the active scheduler policy and confirm the VDS and Guest OS CPU shares on the target release."
+  },
+  {
+    "id": "ios-ir800-iox-sched-vds-90",
+    "feature": "Application hosting",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/access/800/829/software/configuration/guide/b_IR800config/guestos.html",
+    "assumption": "The documented scheduler value assigns 90% of one shared core to VDS and 10% to the Guest OS. This is an older IR800 guide and does not establish support on every release.",
+    "native": "iox hypervisor sched-policy 90",
+    "scope": "Cisco IR800 application hosting releases that support this scheduler command. Confirm the router model and software release.",
+    "verification": "Check the active scheduler policy and confirm the VDS and Guest OS CPU shares on the target release."
+  },
+  {
+    "id": "ios-ir809-iox-client-gigabit2",
+    "feature": "Application hosting",
+    "source": "https://community.cisco.com/kxiwq67737/attachments/kxiwq67737/docs-iot/45/1/EI-4-IA-Test-POC.pdf#page=9",
+    "assumption": "This IR809 example disables HDM and recovery before enabling the client on GigabitEthernet2. Check platform and release behavior before use.",
+    "native": "no iox hdm-enable\niox client enable interface GigabitEthernet2\nno iox recovery-enable",
+    "scope": "Cisco IR809 example. Confirm the installed software release and application hosting package.",
+    "verification": "Check HDM, client interface and recovery state, then confirm the guest client registers on the intended interface."
+  },
+  {
+    "id": "ios-ir829-iox-client-gigabit5",
+    "feature": "Application hosting",
+    "source": "https://community.cisco.com/t5/routing-and-sd-wan/ir829-how-to-configure-nat/td-p/3893776",
+    "assumption": "This IR829 example enables the client on GigabitEthernet5 with HDM and recovery disabled. Check platform and release behavior before use.",
+    "native": "no iox hdm-enable\niox client enable interface GigabitEthernet5\nno iox recovery-enable",
+    "scope": "Cisco IR829 example. Confirm the installed software release and application hosting package.",
+    "verification": "Check HDM, client interface and recovery state, then confirm the guest client registers on the intended interface."
+  },
+  {
+    "id": "ios-ir800-iox-hdm-enable",
+    "feature": "Application hosting",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/access/800/829/software/configuration/guide/b_IR800config/b_guestos.html",
+    "assumption": "HDM enablement requires the appropriate guest application hosting package. Confirm package and release compatibility.",
+    "native": "iox hdm-enable",
+    "scope": "Cisco IR800 platforms and releases with supported HDM application hosting.",
+    "verification": "Confirm the required package is installed and HDM becomes available as expected."
+  },
+  {
+    "id": "ios-ir800-iox-recovery-implicit",
+    "feature": "Application hosting",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/access/800/829/software/configuration/guide/b_IR800config/b_guestos.html",
+    "assumption": "The recovery option can automatically reinstall a guest when registration times out. This form uses the implicit five minute timeout. Confirm behavior on the target release.",
+    "native": "iox recovery-enable",
+    "scope": "Cisco IR800 application hosting releases that support IOx recovery. Confirm the router model and software release.",
+    "verification": "Verify the configured timeout and observe registration and recovery behavior in an offline lab before production use."
+  },
+  {
+    "id": "ios-ir800-iox-recovery-5",
+    "feature": "Application hosting",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/access/800/829/software/configuration/guide/b_IR800config/b_guestos.html",
+    "assumption": "The recovery option can automatically reinstall a guest when registration times out. This form sets a five minute timeout. Confirm behavior on the target release.",
+    "native": "iox recovery-enable 5",
+    "scope": "Cisco IR800 application hosting releases that support IOx recovery. Confirm the router model and software release.",
+    "verification": "Verify the configured timeout and observe registration and recovery behavior in an offline lab before production use."
+  },
+  {
+    "id": "ios-ir800-iox-recovery-15",
+    "feature": "Application hosting",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/access/800/829/software/configuration/guide/b_IR800config/b_guestos.html",
+    "assumption": "The recovery option can automatically reinstall a guest when registration times out. This form sets a fifteen minute timeout. Confirm behavior on the target release.",
+    "native": "iox recovery-enable 15",
+    "scope": "Cisco IR800 application hosting releases that support IOx recovery. Confirm the router model and software release.",
+    "verification": "Verify the configured timeout and observe registration and recovery behavior in an offline lab before production use."
+  },
+  {
+    "id": "ios-ir800-iox-aaa-radius-local",
+    "feature": "Application hosting",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/access/800/829/software/configuration/guide/b_IR800config/b_guestos.html",
+    "assumption": "This example applies a named AAA method list to IOx authentication and includes local fallback. Replace the LAB-IOX RADIUS configuration with approved lab values before use.",
+    "native": "aaa new-model\naaa authentication login LAB-IOX group radius local\niox aaa authentication LAB-IOX",
+    "scope": "Cisco IR800 application hosting releases with compatible AAA and RADIUS configuration.",
+    "verification": "Confirm the named method list resolves to the intended RADIUS service and local fallback, then verify IOx authentication in an offline lab."
+  },
+  {
+    "id": "ios-ir809-iox-client-ipv4-ipv6",
+    "feature": "Application hosting",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/access/800/829/software/configuration/guide/b_IR800config/b_guestos.html",
+    "assumption": "Composite lab example for IR809. The TEST-NET /30 is documentation-only. Confirm the internal interface, address plan, DHCP behavior and release support before adapting.",
+    "native": "interface GigabitEthernet2\n ip address 192.0.2.1 255.255.255.252\n ipv6 address autoconfig\n ipv6 enable\n no shutdown\niox client enable interface GigabitEthernet2\nno iox recovery-enable\nip dhcp pool LAB-IOX\n network 192.0.2.0 255.255.255.252\n default-router 192.0.2.1",
+    "scope": "Cisco IR809 example with an internal Ethernet client interface and IPv4 DHCP pool. Confirm model-specific syntax and addressing.",
+    "verification": "In an offline lab, verify interface state, IPv4 /30 connectivity, IPv6 autoconfiguration, DHCP lease and gateway, IOx registration and disabled recovery."
+  },
+  {
+    "id": "ios-ir829-iox-client-ipv4-ipv6",
+    "feature": "Application hosting",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/access/800/829/software/configuration/guide/b_IR800config/b_guestos.html",
+    "assumption": "Composite lab example for IR829. The TEST-NET /30 is documentation-only. Confirm the internal interface, address plan, DHCP behavior and release support before adapting.",
+    "native": "interface GigabitEthernet5\n ip address 192.0.2.1 255.255.255.252\n ipv6 address autoconfig\n ipv6 enable\n no shutdown\niox client enable interface GigabitEthernet5\nno iox recovery-enable\nip dhcp pool LAB-IOX\n network 192.0.2.0 255.255.255.252\n default-router 192.0.2.1",
+    "scope": "Cisco IR829 example with an internal Ethernet client interface and IPv4 DHCP pool. Confirm model-specific syntax and addressing.",
+    "verification": "In an offline lab, verify interface state, IPv4 /30 connectivity, IPv6 autoconfiguration, DHCP lease and gateway, IOx registration and disabled recovery."
   }
 ]

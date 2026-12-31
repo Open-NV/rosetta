@@ -144,7 +144,7 @@ Use the Rosetta name as the OS argument in each command.
 <!-- BEGIN OS TABLES -->
 | Operating system | Rosetta name | Features with examples |
 |---|---|---:|
-| Cisco IOS | `ios` | 152 |
+| Cisco IOS | `ios` | 153 |
 | Cisco IOS XE (standalone) | `iosxe` | 170 |
 | Cisco IOS XE (SD-WAN managed) | `iosxe_sdwan` | 143 |
 | Cisco NX-OS | `nxos` | 160 |
@@ -177,7 +177,7 @@ Open a table to see what Rosetta can read and write for that OS. Each entry has 
 | Access | BNG and service policies |
 | QoS | Classification · Marking and trust · Policing · Shaping and scheduling · Buffers and WRED · TCAM and hardware profiles |
 | Scale | Device resource behavior · Failure and upgrade behavior |
-| Services | Voice and SIP |
+| Services | Voice and SIP · [IR800 application hosting](docs/ios-ir800.md) |
 
 [Examples and test results for Cisco IOS](inventory/platforms/ios.md)
 

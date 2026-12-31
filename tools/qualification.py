@@ -223,6 +223,11 @@ SUPPLEMENT_FILES = {
 }
 
 LAB_OBJECTIVES = {
+    ("ios", "Application hosting"): (
+        "Use an isolated IR809 or IR829 with a matching IOS, hypervisor and guest bundle. "
+        "Confirm the internal Ethernet port, IPv6 registration, CPU allocation and login policy. "
+        "Check recovery settings offline. Enabling recovery can reinstall the guest."
+    ),
     ("iosxe", "Service insertion"): (
         "Verify UTD traffic selection on routed Ethernet, the data interface and actual sensor "
         "status. Compare selected and unselected flows on an isolated router. Check behavior "

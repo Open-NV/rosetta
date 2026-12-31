@@ -19,7 +19,6 @@ EVPN multihoming|peer|Check ESI consistency, type 1 and 4 routes, DF election an
 DC interconnect|peer|Verify the border role and site IDs. Check VNI and RT translation, split horizon and duplicate traffic during a site change.
 GENEVE and GRETAP|peer|Identify an actual tunnel endpoint for each encapsulation. Check tenant separation, decapsulation and MTU with an isolated Ethernet peer.
 Lossless Ethernet|hardware|Confirm priority mapping, PFC, ETS and queue headroom. Check pause counters, drop behavior and recovery with controlled load.
-Application hosting|image|Verify the supported application manager, sandbox resource limits and virtual interface. Check declaration, lifecycle and cleanup using an inert lab package.
 TLS inspection|peer|Check documented management mode, trustpoint references and consent exclusions using a synthetic policy preview. Keep traffic and private keys out of fixtures.
 sFlow|peer|Check agent address, sample direction and polling interval. Confirm collector receipt and interface indices under a known packet count.
 Fabric extenders|hardware|Confirm parent switch, extender model and supported host ports. Check pinning, port identity and uplink loss with a real extender.

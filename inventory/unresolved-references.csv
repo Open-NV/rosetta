@@ -118,6 +118,9 @@ ios,research,ios-wired-default-lists,aaa-radius-servers,1
 ios,research,ios-wired-default-lists,aaa-radius-servers,2
 ios,research,ios-wired-default-lists,aaa-radius-servers,3
 ios,research,ios-wired-missing-new-model,aaa-new-model,1
+ios,hardware,ios-ir800-iox-aaa-radius-local,aaa-radius-servers,1
+ios,hardware,ios-ir809-iox-client-gigabit2,ios-iox-client-interface,1
+ios,hardware,ios-ir829-iox-client-gigabit5,ios-iox-client-interface,1
 ios,hardware,ios-lab-hardware-span-session,mirror-destination-interface,1
 ios,hardware,ios-lab-hardware-span-session,mirror-source-interface,1
 iosxe,typed,aclbind-ipv4-in,interface-acl,1

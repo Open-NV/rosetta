@@ -1333,7 +1333,14 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
             issues.add("dhcp-server-allocation-and-binding-review-required")
     if "ethernet-oam" in device:
         issues.add("ethernet-oam-peer-and-hardware-review-required")
-    if any("address-client" in cfg for cfg in port_configs):
+    clients = [cfg["address-client"] for cfg in port_configs if "address-client" in cfg]
+    if any(c.get("autoconfig") for c in clients):
+        issues.add("ipv6-autoconfig-prefix-and-router-advertisement-review-required")
+    if any(c.get("autoconfig-default") for c in clients):
+        issues.add("ipv6-autoconfig-default-route-review-required")
+    if any(c.get("autoconfig") is False or c.get("ipv6-enable") is False for c in clients):
+        issues.add("ipv6-interface-address-removal-review-required")
+    if any("ipv4" in c or "ipv6" in c for c in clients):
         issues.add("dhcp-client-address-and-default-route-review-required")
         if profile == "iosxe_sdwan":
             issues.add("sdwan-dhcp-client-manager-delivery-review-required")
