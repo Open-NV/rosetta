@@ -167,7 +167,7 @@ def arguments(argv=None):
     parser.add_argument(
         "--eos",
         metavar="NAME",
-        help="A checked-in cEOS campaign, learning, lldp, license-help, ospf-paths or timed-session",
+        help="A checked-in cEOS campaign, learning, lldp, license-help, macsec-status, ospf-paths or timed-session",
     )
     parser.add_argument("--vyos", choices=VYOS)
     parser.add_argument("--iosxe", choices=IOSXE, help="A standalone Catalyst 8000V batch")
@@ -190,7 +190,15 @@ def arguments(argv=None):
             re.M,
         )
         if (
-            opts.eos not in {"learning", "lldp", "timed-session", "ospf-paths", "license-help"}
+            opts.eos
+            not in {
+                "learning",
+                "lldp",
+                "timed-session",
+                "ospf-paths",
+                "license-help",
+                "macsec-status",
+            }
             and opts.eos not in allowed
         ):
             parser.error("Unknown EOS campaign. See bash lab/eos/run.sh help")
@@ -313,6 +321,11 @@ def case_counts(job, folder):
 
         evidence = json.loads((folder / "captures/trial.json").read_bytes())
         passed, total = isolation.counts(evidence)
+    elif job.profile == "eos" and job.args == ("macsec-status",):
+        from lab.eos.macsec.status import counts
+
+        report = json.loads((folder / "captures/macsec-status/observations.json").read_bytes())
+        passed, total = counts(report)
     elif job.profile == "eos" and job.args == ("license-help",):
         from lab.eos.macsec.licensing import counts
 
