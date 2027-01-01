@@ -7,10 +7,12 @@ root=$(cd "$here/../../.." && pwd)
 iso="$HOME/Library/Caches/opennv-rosetta/vyos-2026.12.24-0014-rolling-generic-amd64.iso"
 image=opennv-rosetta-vyos-lab:local
 bundle="$here/bundle.py"
+dual_only=false
 if [[ "${1:-}" == --limits ]]; then
   bundle="$here/../bgp_limits/bundle.py"
   shift
-elif [[ "${1:-}" == --policy ]]; then
+elif [[ "${1:-}" == --policy || "${1:-}" == --policy-dual ]]; then
+  if [[ "$1" == --policy-dual ]]; then dual_only=true; fi
   bundle="$here/../bgp_limits/policy_bundle.py"
   shift
 fi
@@ -19,7 +21,11 @@ test -r "$iso" && test -r "$iso.minisig" || exit 2
 # Build the exact guest payload before creating or starting Docker.
 mkdir -m 700 "$1"
 out=$(cd "$1" && pwd)
-PYTHONPATH="$root" python3 "$bundle" "$out/probe.zip"
+if $dual_only; then
+  PYTHONPATH="$root" python3 "$bundle" "$out/probe.zip" --dual-only
+else
+  PYTHONPATH="$root" python3 "$bundle" "$out/probe.zip"
+fi
 size=$(wc -c < "$out/probe.zip" | tr -d ' ')
 sha=$(shasum -a 256 "$out/probe.zip" | awk '{print $1}')
 [[ "$size" =~ ^[1-9][0-9]{1,5}$ && "$sha" =~ ^[a-f0-9]{64}$ ]] || exit 2

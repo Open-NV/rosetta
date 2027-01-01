@@ -123,14 +123,16 @@ def session(phase, child):
     emit("step", "disconnected", phase)
 
 
-def trial():
+def trial(selected):
     base.preflight()
     require(not base.read(), "baseline")
     emit("step", "baseline")
     created = []
     try:
         previous = []
-        for phase, planned in phases().items():
+        inputs = phases()
+        for phase in selected:
+            planned = inputs[phase]
             emit("step", "phase", phase)
             configure(phase, previous, planned)
             if not previous:
@@ -156,7 +158,7 @@ def trial():
     emit("step", "cleanup")
 
 
-def main():
+def main(selected=PHASES):
     if sys.argv[1:]:
         if (
             sys.argv[1:] != ["peer"]
@@ -167,7 +169,7 @@ def main():
         return policy_peer.worker()
     print("\nROSETTA_STARTED", flush=True)
     try:
-        trial()
+        trial(selected)
         emit("pass")
         return 0
     except Failed as exc:

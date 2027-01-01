@@ -29,13 +29,16 @@ def verify():
             raise ValueError("Invalid eBGP policy case " + phase)
 
 
-def archive():
-    return bundle.archive(FILES, ENTRYPOINT)
+def archive(*, dual_only=False):
+    main = ENTRYPOINT
+    if dual_only:
+        main = b"from lab.vyos.bgp_limits.policy_probe import main\nraise SystemExit(main(('import46',)))\n"
+    return bundle.archive(FILES, main)
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
+    if len(sys.argv) not in (2, 3) or sys.argv[2:] not in ([], ["--dual-only"]):
         raise SystemExit(2)
     verify()
     with Path(sys.argv[1]).open("xb") as stream:
-        stream.write(archive())
+        stream.write(archive(dual_only=len(sys.argv) == 3))
