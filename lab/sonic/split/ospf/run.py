@@ -14,7 +14,7 @@ from opennv_rosetta import sonic_frr_routing as routing
 BASE = Path(__file__).resolve().parent
 OWNER = "opennv.rosetta.sonic.ospf.paths"
 DIGESTS = {
-    "guest.py": "a860ed242862b113a2d6b175c2f391c4deddc8a3e3ca02bba7870307dcff6cdd",
+    "guest.py": "830eedbb7adc1c2fe44991db4a6f9a416cc6b1467b6e062aa5d9ac636b96d0bc",
     "red.cfg": "2e82be8e981fcebfdb15cfbbf33a9dee752e02525b2b45187edf781c30bc8393",
     "blue.cfg": "d93189515b8331be29263efb788cabc8a1c19d89710951edd62c78308d8428fe",
 }
@@ -32,17 +32,35 @@ def arguments():
     return ["-I", "-c", files["guest.py"], base, *[files[s + ".cfg"] for s in guest.SIDES]]
 
 
-def issues(report):
-    require(report.get("phase") == "complete" and set(report["observations"]) == set(guest.STAGES))
+def issues(report, *, initial=False):
+    stages = ("two", "one", "restored") if initial else guest.STAGES
+    require(report.get("phase") == "complete" and set(report["observations"]) == set(stages))
     failures = []
+    original = report["observations"]["one"]["red"]["kernel"]
+    if not initial:
+        require(len(original) == 1 and original[0] in guest.PORTS)
+        require(
+            report["cost_changes"]
+            == {
+                "higher-cost": {"port": original[0], "cost": 40},
+                "restored": {"port": original[0], "cost": 10},
+            }
+        )
     for stage, rows in report["observations"].items():
         require(set(rows) == set(guest.SIDES))
         for side, row in rows.items():
-            number = 1 if stage == "one" and side == "red" else 2
+            number = 1 if stage in {"one", "higher-cost", "raised-limit"} and side == "red" else 2
+            limit = 1 if stage in {"one", "higher-cost"} and side == "red" else 2
+            if (
+                stage in {"higher-cost", "raised-limit"}
+                and side == "red"
+                and row["kernel"] == original
+            ):
+                failures.append(stage + "-stale-port")
             selected = row["rib"]
             if (
                 type(row["limit"]) is not int
-                or row["limit"] != number
+                or row["limit"] != limit
                 or selected != row["kernel"]
                 or len(selected) != number
                 or sorted(set(selected)) != selected

@@ -8,7 +8,7 @@ import time
 from pathlib import Path
 
 PORTS = ("Ethernet0", "Ethernet4")
-STAGES = ("two", "one", "restored")
+STAGES = ("two", "one", "higher-cost", "raised-limit", "restored")
 SIDES = ("red", "blue")
 
 
@@ -83,7 +83,32 @@ def collect(base, lab, result):
     lab.load()
     for phase in STAGES:
         result["phase"] = phase
-        if phase != "two":
+        if phase in {"higher-cost", "restored"}:
+            first = result["observations"]["one"]["red"]["kernel"]
+            require(len(first) == 1 and first[0] in PORTS)
+            value = 40 if phase == "higher-cost" else 10
+            lab.vty(
+                "red",
+                "-c",
+                "configure terminal",
+                "-c",
+                "interface " + first[0],
+                "-c",
+                f"ip ospf cost {value}",
+                "-c",
+                "end",
+            )
+            section = lab.vty("red", "-c", "show running-config")
+            active = False
+            costs = []
+            for line in section.splitlines():
+                if line and not line.startswith(" "):
+                    active = line == "interface " + first[0]
+                if active and line.strip().startswith("ip ospf cost "):
+                    costs.append(line.strip())
+            require(costs == [f"ip ospf cost {value}"])
+            result.setdefault("cost_changes", {})[phase] = {"port": first[0], "cost": value}
+        if phase in {"one", "raised-limit"}:
             lab.vty(
                 "red",
                 "-c",
@@ -97,12 +122,17 @@ def collect(base, lab, result):
             )
         result["observations"][phase] = rows = {}
         for i, s in enumerate(SIDES, 1):
-            number = 1 if phase == "one" and s == "red" else 2
+            number = 1 if phase in {"one", "higher-cost", "raised-limit"} and s == "red" else 2
             rows[s] = {"limit": settings(lab, s)}
             until = time.monotonic() + (63 if phase == "two" and s == "red" else 11)
             while True:
                 found = view(lab, s, 3 - i)
-                if len(found["kernel"]) == number and found["kernel"] == found["rib"]:
+                changed = (
+                    phase not in {"higher-cost", "raised-limit"}
+                    or s != "red"
+                    or (found["kernel"] != result["observations"]["one"]["red"]["kernel"])
+                )
+                if changed and len(found["kernel"]) == number and found["kernel"] == found["rib"]:
                     break
                 if time.monotonic() >= until:
                     break
