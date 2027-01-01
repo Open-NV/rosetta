@@ -187,7 +187,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Prefix limits | V | — | — | [Strict 7](../../fixtures/research/ios.json#L640) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
 | Origination | V | — | — | [Vector 6](../../fixtures/typed/ios.json#L2925) · [Strict 2](../../fixtures/research/ios.json#L80) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
 | Path selection | V | — | — | [Strict 3](../../fixtures/research/ios.json#L850) | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
-| Route reflection | V | — | — | [Strict 3](../../fixtures/research/ios.json#L654) | Client, cluster ID, advertise additional paths, route server and next hop |
+| Route reflection | V | — | — | [Strict 8](../../fixtures/research/ios.json#L654) | Client, cluster ID, advertise additional paths, route server and next hop |
 | RPKI | P | [caveat 787](#source-787) | — | [Strict 3](../../fixtures/research/ios.json#L1977) | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
 | BGP monitoring | P | [caveat 788](#source-788) | — | [Strict 3](../../fixtures/research/ios.json#L1998) | BMP targets, pre/post policy, initial dump, VRF and timestamps |
 | FlowSpec | P | [documented 913](#source-913) | — | [Vector 3](../../fixtures/typed/ios.json#L4610) | Match components, address families, validation, actions and TCAM distribution |

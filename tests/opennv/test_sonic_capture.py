@@ -236,6 +236,16 @@ ACL_REDIRECT = json.loads((ROOT / "lab/sonic/campaign-acl-redirect-14.json").rea
 LAG_MODES = json.loads((ROOT / "lab/sonic/campaign-lag-modes-6.json").read_text())
 OC_VLAN = json.loads((ROOT / "lab/sonic/campaign-oc-vlan-8.json").read_text())
 CAMPAIGNS = [
+    (json.loads((ROOT / "lab/sonic/campaign-dhcp-yang-20.json").read_text()), 20, 0),
+    (json.loads((ROOT / "lab/sonic/campaign-dhcp-lease-16.json").read_text()), 16, 0),
+    (json.loads((ROOT / "lab/sonic/campaign-lldp-10.json").read_text()), 10, 0),
+    (json.loads((ROOT / "lab/sonic/campaign-lldp-identity-12.json").read_text()), 12, 0),
+    (json.loads((ROOT / "lab/sonic/campaign-port-rates-7.json").read_text()), 7, 0),
+    (json.loads((ROOT / "lab/sonic/campaign-mclag-unique-12.json").read_text()), 12, 0),
+    (json.loads((ROOT / "lab/sonic/campaign-mclag-lanes-12.json").read_text()), 12, 0),
+    (json.loads((ROOT / "lab/sonic/campaign-netconf-startup-6.json").read_text()), 6, 0),
+    (json.loads((ROOT / "lab/sonic/campaign-learning-7.json").read_text()), 7, 0),
+    (json.loads((ROOT / "lab/sonic/campaign-reflector-6.json").read_text()), 6, 0),
     (LAG_MODES, 6, 0),
     (OC_VLAN, 8, 0),
     (ACL_REDIRECT, 14, 0),
@@ -447,8 +457,8 @@ def test_all_database_campaigns_are_accounted_for_without_double_counting():
         for manifest in CAPTURES.rglob("manifest.json")
         for case in json.loads(manifest.read_text())["cases"]
     ]
-    assert len(results) == len({row["case_id"] for row in results}) == 589
-    assert sum(row["status"] == "passed" for row in results) == 583
+    assert len(results) == len({row["case_id"] for row in results}) == 697
+    assert sum(row["status"] == "passed" for row in results) == 691
     assert {row["case_id"] for row in results if row["status"] == "failed"} == set(OBSERVED_TYPES)
 
 

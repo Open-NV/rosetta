@@ -1,0 +1,42 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-reflector-6",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 6,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "sonic-rr-interchange-pair",
+      "status": "passed",
+      "input_sha256": "c61aecec67272e9eabae4ac0b97e382b0a96f2e83b8a295e0e30f75c864e9952"
+    },
+    {
+      "case_id": "sonic-rr-interchange-mixed",
+      "status": "passed",
+      "input_sha256": "b3446d7b05c6acc10694d49ad2b1ae1d6a21f49b82c421c2f5616622e296d8a2"
+    },
+    {
+      "case_id": "sonic-rr-interchange-ipv6",
+      "status": "passed",
+      "input_sha256": "9af2096c96c208d04147696be4307f58dfddfd3ae5c3c95d8f9ce2e766976b1e"
+    },
+    {
+      "case_id": "sonic-rr-interchange-dual",
+      "status": "passed",
+      "input_sha256": "b97f857cecd399f2035d899eed18eb43e0db7ad7cd3636c618f94d3de8cc4534"
+    },
+    {
+      "case_id": "sonic-rr-interchange-limit",
+      "status": "passed",
+      "input_sha256": "fb93813477789ec9c4954650ae9b860d31679eeaf482529bc65ccdc25e70f091"
+    },
+    {
+      "case_id": "sonic-rr-interchange-disabled",
+      "status": "passed",
+      "input_sha256": "ae0d6602c9d0674530c6aa889e00df9781e7afeb523939d193e58e828658ec4c"
+    }
+  ]
+}

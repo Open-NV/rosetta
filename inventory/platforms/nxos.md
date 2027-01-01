@@ -187,7 +187,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Prefix limits | V | — | — | [Strict 7](../../fixtures/research/nxos.json#L444) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
 | Origination | V | — | — | [Vector 2](../../fixtures/typed/nxos.json#L2896) · [Strict 1](../../fixtures/research/nxos.json#L451) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
 | Path selection | V | — | — | [Strict 2](../../fixtures/research/nxos.json#L458) | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
-| Route reflection | V | — | — | [Strict 2](../../fixtures/research/nxos.json#L465) | Client, cluster ID, advertise additional paths, route server and next hop |
+| Route reflection | V | — | — | [Strict 7](../../fixtures/research/nxos.json#L465) | Client, cluster ID, advertise additional paths, route server and next hop |
 | RPKI | P | — | — | [Vector 4](../../fixtures/typed/nxos.json#L3293) · [Strict 3](../../fixtures/research/nxos.json#L1326) | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
 | BGP monitoring | P | — | [Path](../schema/search.md#match-nxos-bgp-monitoring) | [Strict 2](../../fixtures/research/nxos.json#L1333) | BMP targets, pre/post policy, initial dump, VRF and timestamps |
 | FlowSpec | ? | [caveat 494](#source-494) | — | — | Match components, address families, validation, actions and TCAM distribution |

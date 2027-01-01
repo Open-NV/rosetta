@@ -1,0 +1,33 @@
+{
+  "results": {
+    "sonic": {
+      "inputs": [
+        "campaign-reflector-6.json"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 46.3,
+      "passed": 6,
+      "failed": 0
+    },
+    "eos": {
+      "inputs": [
+        "bgp-reflector"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 60.3,
+      "passed": 2,
+      "failed": 0
+    }
+  },
+  "simultaneously_running": [
+    "eos",
+    "sonic"
+  ],
+  "observed_overlaps": [
+    [
+      "eos",
+      "sonic"
+    ]
+  ],
+  "elapsed_seconds": 60.5
+}

@@ -76,6 +76,8 @@ We shut down EOS before starting VyOS 2026.12.24-0014 rolling. VyOS kept the [se
 
 For a maximum number of inbound routes, see [preserving BGP prefix limits](openconfig-bgp-limits.md). Warning percentages, restart times and overflow actions depend on the target OS.
 
+For internal neighbors, see [route-reflector clients](openconfig-bgp-reflection.md) and the two-way route exchange between isolated peers.
+
 ## Where the conversion stops
 
 - The [offline tests](../tests/opennv/test_openconfig_bgp_matrix.py) translate 31 saved configurations to all eight profiles and check every result against the original OpenConfig settings. [Additional tests](../tests/opennv/test_openconfig_bgp.py) cover four-byte AS numbers, multihop, multiple peers and explicit IPv4 and IPv6 unicast activation.

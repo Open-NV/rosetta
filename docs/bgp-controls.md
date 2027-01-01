@@ -1,5 +1,7 @@
 # BGP prefix limits and route reflection
 
+[Move route-reflector clients through OpenConfig](openconfig-bgp-reflection.md) and check a translated two-client configuration against saved BGP updates.
+
 Six [IOS XR inputs](../fixtures/research/iosxr.json) combine prefix limits
 with inbound and outbound route policies. Look for the IDs beginning with
 `iosxr-bgp-rr-` and `iosxr-bgp-ebgp-`. They include two address families

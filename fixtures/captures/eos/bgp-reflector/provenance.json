@@ -1,0 +1,46 @@
+{
+  "platform": "eos",
+  "release": "4.35.8M",
+  "image": "cEOSarm-lab-4.35.8M.tar.xz",
+  "image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "runner_revision": "0d91633b6189dbe7de3dfde6f59beb29dc3f7e00",
+  "runner_sha256": {
+    "lab/batch.py": "3e6da698a96717fdb4b07f8b6533f3a7d501dc137d7b90657621959433f34c1a",
+    "lab/eos/run.sh": "4289a01394b76363d7c9336276c063747f5a01faece4183030926590c64dbf40",
+    "lab/eos/campaign/run.py": "e5ae90f3e7cd6cd71728ac46e649e57ca98ce39b01c878aad2564b0e50a60a3d",
+    "lab/sonic/run.sh": "7c1ad73029c34dae83ede36da3d96c60ca9179abc1aa8d4ae1281d09988a64c0",
+    "lab/sonic/verify_readback.py": "977566e9fa8481db86716d306493f811a855b82e32c05502a51c3bd8a6ba6f5e",
+    "lab/sonic/campaign-reflector-6.json": "868db478389d1ce749035e5a1ad1cfc850c8da37f4e089abf4299ef141afd771",
+    "lab/sonic/export_campaign.py": "49273abc865e4e5607838215e5f67534d09ec8ddbed503a8f503f45262a83a34",
+    "lab/eos/peer/reflect_session.py": "fc85c57deb536761719fd1cb6c05f9fbb200d50eba630b48fe4a3f673004fc19",
+    "lab/eos/peer/reflect_wire.py": "085923bb01f8db17f3bfef1ffe9e9e7e7beacf8c3c128415fe5cf9e6a565910a",
+    "lab/eos/peer/prepare.py": "31b70d5cd78d872070d31af94ed338aec1f40b5fd20251117d10973d051b8962",
+    "lab/eos/peer/invoke.py": "d2d5db1df3683302cb44de09cef3c57d6d284b6306ac20088e18d96d6fb7d3d4",
+    "lab/eos/peer/peer_worker.py": "d24d261d970cd6b81bb7ad309e5aa25130b238271c449c4eb3dfac870ae50cc9"
+  },
+  "conversion_sha256": {
+    "examples/iosxe-bgp-reflector.cfg": "16edb26d65ce1383536672cd1ce6b88bf94c0ac3f397ac9a1a976b963e649d78",
+    "examples/iosxe-bgp-reflector.json": "0ef504aa1731aa908e5546fc6fd40d090c9253e99337218332cf88dc3ff3937d",
+    "opennv_rosetta/openconfig_bgp.py": "91054973035c46cce60415ce3b00bad78a6f5aa2a710f9ca28c2a12fcf40c30f",
+    "opennv_rosetta/openconfig.py": "fcc6f4d7d69867b5ac61edf4f09dd9dda8248e6354e68a6dc5fa73948abec04e",
+    "ntc_rosetta/yang/openconfig/release/models/bgp/openconfig-bgp-common.yang": "658cd6684057f2b0458070990c9da28c9c7d1b8a5b89145063247587e7a91efc"
+  },
+  "resources": {
+    "network": "none",
+    "cpus": 1,
+    "memory_bytes": 3221225472
+  },
+  "artifacts": {
+    "observations.json": "140e1bdb6064086e1fe48ad87704816daf9073c50b76ae3555634c862d28e66f",
+    "observed.cfg": "9c55f3d4d1d6560c24f58880759f927b32705e911f1b235ea6060bd37c45cb9f",
+    "support.cfg": "11205ba892a951798d5bde0d7259aabb7f7c1e802f5d400b82d7743a66b7d13e",
+    "translated.cfg": "bf6c8d21c147822382a34f130934eb46ea62ae4387e11d74e40a008cf597ebbf"
+  },
+  "batch_sha256": "621094badef299636c5018e331cc0e6fc2e1e46ab930ea8488e5cafa02f9dc6b",
+  "sonic_manifest_sha256": "8a7cd2e84cca56416806caf176b07992bf16944228fb32544564767807e7833a",
+  "protocol": "IPv4 unicast iBGP",
+  "traffic_forwarding_tested": false,
+  "persistence_tested": false,
+  "cleanup_checked": true
+}

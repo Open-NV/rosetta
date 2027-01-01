@@ -17,6 +17,8 @@ Standalone trials include [SONiC fabric](sonic/README.md#priority-maps-schedulin
 
 ## Parallel lab batches
 
+[The route reflector test](../docs/openconfig-bgp-reflection.md) ran two local BGP clients on cEOS alongside six SONiC database checks in 60.5 seconds. Preview it with `python -m lab.batch --eos bgp-reflector --sonic campaign-reflector-6.json --plan`.
+
 [Arista and SONiC ran together](eos/learning/README.md) for a MAC learning test. One switch sent and received Ethernet frames while the other returned seven database examples. Both guests were removed in under three minutes.
 
 For parser changes, [replay saved snippets](../docs/snippet-replay.md) across all eight platforms without starting Docker. For live checks, run the following from a development checkout with the [cEOS](eos/README.md) and [SONiC](sonic/README.md) images already verified and cached.

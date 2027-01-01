@@ -79,7 +79,16 @@ for a target build.
 | [Ingress ACL redirects](../fixtures/captures/sonic/campaigns/sonic-acl-redirect-14/manifest.json) | 14 of 14 | [Twelve next-hop selections and two port redirects](sonic-redirect.md). No ACL forwarding test. |
 | [OpenConfig VLANs](../fixtures/captures/sonic/campaigns/sonic-oc-vlan-8/manifest.json) | 8 of 8 | [Translated access and trunk settings](openconfig.md#move-a-switched-trunk-from-eos-to-sonic) |
 | [PortChannel modes](../fixtures/captures/sonic/campaigns/sonic-lag-modes-6/manifest.json) | 6 of 6 | [Stored modes and timers](../lab/sonic/lag/README.md). The virtual host could not create the bundles. |
-| Total | 583 of 589 | Six distinct input cases with type changes |
+| [DHCP lease inputs](../fixtures/captures/sonic/campaigns/sonic-dhcp-lease-16/manifest.json) | 16 of 16 | Server and interface masks, option values and port selection |
+| [LLDP](../fixtures/captures/sonic/campaigns/sonic-lldp-10/manifest.json) | 10 of 10 | Global and per-port discovery settings |
+| [LLDP identity](../fixtures/captures/sonic/campaigns/sonic-lldp-identity-12/manifest.json) | 12 of 12 | Advertised aliases and local identity settings |
+| [Port rates](../fixtures/captures/sonic/campaigns/sonic-port-rates-7/manifest.json) | 7 of 7 | Fixed rates, negotiation and disabled ports |
+| [Multichassis link aggregation](../fixtures/captures/sonic/campaigns/sonic-mclag-unique-12/manifest.json) | 12 of 12 | Peer addressing, unique IP settings and timers |
+| [Multichassis port layouts](../fixtures/captures/sonic/campaigns/sonic-mclag-lanes-12/manifest.json) | 12 of 12 | Peer links, lane assignments and timers |
+| [NETCONF startup](../fixtures/captures/sonic/campaigns/sonic-netconf-startup-6/manifest.json) | 6 of 6 | Service enablement and local settings |
+| [MAC learning](../fixtures/captures/sonic/campaigns/sonic-learning-7/manifest.json) | 7 of 7 | Learning actions and mixed port settings |
+| [Route reflection](../fixtures/captures/sonic/campaigns/sonic-reflector-6/manifest.json) | 6 of 6 | [Two clients, mixed roles, IPv6, both families, prefix limits and explicit false](openconfig-bgp-reflection.md) |
+| Total | 691 of 697 | Six distinct input cases with type changes |
 
 All manifests record the same SONiC VS build, `master.1318746-cbd805516`, and the same local image digest. The totals count each case ID once. A retry with different input types has its own ID. The suite compares each supplied row against an isolated CONFIG_DB write and read. It checks the serialized input digest, each observed field and its JSON type. The public projection omits unrelated rows. A matching port-channel reference, for instance, does not prove the port exists or that the switch can apply that queue map. This test covers database representation only. No MACsec profile, production configuration or key material was used.
 

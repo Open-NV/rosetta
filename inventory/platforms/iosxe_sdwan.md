@@ -185,7 +185,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Prefix limits | C | [documented 116](#source-116) · [documented 862](#source-862) | [Path](../schema/search.md#match-iosxe_sdwan-prefix-limits) | [Strict 10](../../fixtures/research/iosxe_sdwan.json#L822) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L543) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
 | Origination | C | [documented 119](#source-119) | — | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L4137) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L164) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
 | Path selection | C | [documented 118](#source-118) | [Path](../schema/search.md#match-iosxe_sdwan-path-selection) | [Strict 3](../../fixtures/research/iosxe_sdwan.json#L878) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L534) | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
-| Route reflection | ? | [caveat 514](#source-514) | [Path](../schema/search.md#match-iosxe_sdwan-route-reflection) | — | Client, cluster ID, advertise additional paths, route server and next hop |
+| Route reflection | ? | [caveat 514](#source-514) · [caveat 1771](#source-1771) | [Path](../schema/search.md#match-iosxe_sdwan-route-reflection) | — | Client, cluster ID, advertise additional paths, route server and next hop |
 | RPKI | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-rpki) | — | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
 | BGP monitoring | ? | — | — | — | BMP targets, pre/post policy, initial dump, VRF and timestamps |
 | FlowSpec | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-flowspec) | — | Match components, address families, validation, actions and TCAM distribution |
@@ -1379,3 +1379,9 @@ Module documentation refers to the Catalyst switch guide. Supplemental samples e
 **documented** · [Catalyst SD-WAN VRRP interface tracking](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/vrrp-interface-tracking.html)
 
 Cisco describes Boolean and threshold lists with up to 16 members for service-side VRRP. Validate the uplink type, release, Manager delivery and gateway election on a managed pair.
+
+### Source 1771
+
+**caveat** · [Catalyst SD-WAN qualified troubleshooting reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html)
+
+One VPNv4 neighbor policy display contains the client flag. It does not establish a configurable default unicast reflector on a Manager-controlled router. Verify CLI qualification, template preview, applied configuration and reflected paths on the same release.

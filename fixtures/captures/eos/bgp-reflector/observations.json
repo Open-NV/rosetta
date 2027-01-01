@@ -1,0 +1,33 @@
+{
+  "status": "ok",
+  "sessions": [
+    "192.0.2.102",
+    "192.0.2.99"
+  ],
+  "reflections": [
+    {
+      "from": "192.0.2.102",
+      "to": "192.0.2.99",
+      "prefix": "203.0.113.0/24",
+      "originator_id": "192.0.2.102",
+      "cluster_list": [
+        "192.0.2.101"
+      ],
+      "next_hop": "192.0.2.102",
+      "local_pref": 100,
+      "withdrawal": true
+    },
+    {
+      "from": "192.0.2.99",
+      "to": "192.0.2.102",
+      "prefix": "198.51.100.0/24",
+      "originator_id": "192.0.2.99",
+      "cluster_list": [
+        "192.0.2.101"
+      ],
+      "next_hop": "192.0.2.99",
+      "local_pref": 100,
+      "withdrawal": true
+    }
+  ]
+}

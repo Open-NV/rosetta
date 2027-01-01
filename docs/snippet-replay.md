@@ -4,6 +4,7 @@ Run these commands from the [development checkout](project-guide.md#try-it-offli
 
 ```sh
 python -m tools.replay_snippets --platform iosxe --feature 'GRE and IP tunnels'
+python -m tools.replay_snippets --feature 'Route reflection'
 python -m tools.replay_snippets --feature 'Configuration transactions'
 python -m tools.replay_snippets --platform eos --feature Licensing --feature 'MACsec policy'
 python -m tools.replay_snippets --feature EIGRP

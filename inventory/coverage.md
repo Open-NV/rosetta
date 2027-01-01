@@ -6,14 +6,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [244](../fixtures/typed/ios.json) | [559](../fixtures/research/ios.json) | 550 | 0 | 161 |
-| iosxe | [286](../fixtures/typed/iosxe.json) | [783](../fixtures/research/iosxe.json) | 760 | 0 | 181 |
+| ios | [244](../fixtures/typed/ios.json) | [564](../fixtures/research/ios.json) | 555 | 0 | 162 |
+| iosxe | [286](../fixtures/typed/iosxe.json) | [788](../fixtures/research/iosxe.json) | 765 | 0 | 182 |
 | iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [334](../fixtures/research/iosxe_sdwan.json) | 324 | 0 | 105 |
-| nxos | [246](../fixtures/typed/nxos.json) | [469](../fixtures/research/nxos.json) | 443 | 0 | 150 |
-| iosxr | [192](../fixtures/typed/iosxr.json) | [589](../fixtures/research/iosxr.json) | 514 | 52 | 145 |
-| eos | [260](../fixtures/typed/eos.json) | [649](../fixtures/research/eos.json) | 628 | 0 | 168 |
-| sonic | [147](../fixtures/typed/sonic.json) | [737](../fixtures/research/sonic.json) | 725 | 0 | 195 |
-| vyos | [260](../fixtures/typed/vyos.json) | [644](../fixtures/research/vyos.json) | 633 | 0 | 179 |
+| nxos | [246](../fixtures/typed/nxos.json) | [474](../fixtures/research/nxos.json) | 448 | 0 | 151 |
+| iosxr | [192](../fixtures/typed/iosxr.json) | [594](../fixtures/research/iosxr.json) | 519 | 52 | 146 |
+| eos | [260](../fixtures/typed/eos.json) | [653](../fixtures/research/eos.json) | 632 | 0 | 169 |
+| sonic | [147](../fixtures/typed/sonic.json) | [743](../fixtures/research/sonic.json) | 731 | 0 | 196 |
+| vyos | [260](../fixtures/typed/vyos.json) | [649](../fixtures/research/vyos.json) | 638 | 0 | 180 |
 
 ## ios
 
@@ -578,6 +578,11 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-ospf-paths-8 | ecmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html) |
 | ios-ospf-paths-16 | ecmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html) |
 | ios-ospf-paths-vrf | ecmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html) |
+| ios-rr-interchange-pair | bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book.pdf#page=168) |
+| ios-rr-interchange-mixed | bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book.pdf#page=168) |
+| ios-rr-interchange-ipv6 | bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book.pdf#page=168) |
+| ios-rr-interchange-dual | bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book.pdf#page=168) |
+| ios-rr-interchange-limit | bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book.pdf#page=168) |
 
 ## iosxe
 
@@ -1366,6 +1371,11 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-device-eogre-ten-gigabit-ipv6 | eogre | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html) |
 | iosxe-device-eogre-trial-6 | eogre | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html) |
 | iosxe-device-eogre-mixed | eogre | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html) |
+| iosxe-rr-interchange-pair | bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-int-features-0.html) |
+| iosxe-rr-interchange-mixed | bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-int-features-0.html) |
+| iosxe-rr-interchange-ipv6 | bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-int-features-0.html) |
+| iosxe-rr-interchange-dual | bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-int-features-0.html) |
+| iosxe-rr-interchange-limit | bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-int-features-0.html) |
 
 ## iosxe_sdwan
 
@@ -2179,6 +2189,11 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-ospf-paths-16 | ecmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_ospfv2.html) |
 | nxos-ospf-paths-vrf | ecmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_ospfv2.html) |
 | nxos-ospf-paths-multi-vrf | ecmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_ospfv2.html) |
+| nxos-rr-interchange-pair | bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html) |
+| nxos-rr-interchange-mixed | bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html) |
+| nxos-rr-interchange-ipv6 | bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html) |
+| nxos-rr-interchange-dual | bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html) |
+| nxos-rr-interchange-limit | bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html) |
 
 ## iosxr
 
@@ -2773,6 +2788,11 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-ospf-paths-64 | ecmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/b-ncs5500-routing-cli-reference/b-ncs5500-routing-cli-reference_chapter_010.html) |
 | iosxr-ospf-paths-vrf | ecmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/b-ncs5500-routing-cli-reference/b-ncs5500-routing-cli-reference_chapter_010.html) |
 | iosxr-ospf-paths-multi-vrf | ecmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/b-ncs5500-routing-cli-reference/b-ncs5500-routing-cli-reference_chapter_010.html) |
+| iosxr-rr-interchange-pair | bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/25xx/configuration/guide/b-routing-cg-cisco8000-25xx.html) |
+| iosxr-rr-interchange-mixed | bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/25xx/configuration/guide/b-routing-cg-cisco8000-25xx.html) |
+| iosxr-rr-interchange-ipv6 | bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/25xx/configuration/guide/b-routing-cg-cisco8000-25xx.html) |
+| iosxr-rr-interchange-dual | bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/25xx/configuration/guide/b-routing-cg-cisco8000-25xx.html) |
+| iosxr-rr-interchange-limit | bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/25xx/configuration/guide/b-routing-cg-cisco8000-25xx.html) |
 
 ## eos
 
@@ -3427,6 +3447,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-macsec-status-detached | macsec-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
 | eos-macsec-status-attached | macsec-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
 | eos-macsec-status-pair | macsec-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
+| eos-rr-interchange-pair | bgp | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-rr-interchange-mixed | bgp | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-rr-interchange-ipv6 | bgp | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-rr-interchange-dual | bgp | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 
 ## sonic
 
@@ -4169,6 +4193,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-lldp-management-only | lldp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-lldp.yang) |
 | sonic-lldp-capabilities-only | lldp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-lldp.yang) |
 | sonic-lldp-identity-disabled | lldp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-lldp.yang) |
+| sonic-rr-interchange-pair | bgp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-neighbor.yang) |
+| sonic-rr-interchange-mixed | bgp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-neighbor.yang) |
+| sonic-rr-interchange-ipv6 | bgp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-neighbor.yang) |
+| sonic-rr-interchange-dual | bgp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-neighbor.yang) |
+| sonic-rr-interchange-limit | bgp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-neighbor.yang) |
+| sonic-rr-interchange-disabled | bgp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-neighbor.yang) |
 
 ## vyos
 
@@ -4818,3 +4848,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-ospf-paths-1 | ecmp | Typed | [Source](https://docs.vyos.io/en/1.5/configuration/protocols/ospf.html) |
 | vyos-ospf-paths-4 | ecmp | Typed | [Source](https://docs.vyos.io/en/1.5/configuration/protocols/ospf.html) |
 | vyos-ospf-paths-64 | ecmp | Typed | [Source](https://docs.vyos.io/en/1.5/configuration/protocols/ospf.html) |
+| vyos-rr-interchange-pair | bgp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-rr-interchange-mixed | bgp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-rr-interchange-ipv6 | bgp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-rr-interchange-dual | bgp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-rr-interchange-limit | bgp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
