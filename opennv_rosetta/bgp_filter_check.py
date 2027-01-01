@@ -5,7 +5,8 @@ from ipaddress import ip_network
 from .model import ROOT as DEVICE
 from .model import ConfigError, ip, validate
 from .openconfig import INSTANCES, to_openconfig
-from .openconfig_policy import POLICY_PLATFORMS, ROOT
+from .openconfig_bgp import attach_vyos_maps
+from .openconfig_policy import ATTACHMENTS, POLICY_PLATFORMS, ROOT, export_policy
 
 _KEYS = {"neighbor", "direction", "prefix", "expect"}
 _ACTION = {"ACCEPT_ROUTE": "permit", "REJECT_ROUTE": "deny"}
@@ -60,6 +61,79 @@ def _attachments(data):
     return bindings, limits
 
 
+def _direct_lists(device, bgp):
+    """Keep ordered native deny rules out of OpenConfig's unordered prefix sets."""
+    groups = device.get("vyos-bgp-policy", {}).get("neighbor", [])
+    if not any(
+        item["kind"] == "prefix-list" for row in groups for item in row.get("vyos-af-policy", [])
+    ):
+        return {}
+    policy = device.get("routing-policy", {})
+    if set(policy) != {"prefix-list"}:
+        raise ConfigError("Supply only direct VyOS prefix lists or only route maps")
+    definitions = {}
+    for group in policy["prefix-list"]:
+        if group.keys() != {"name", "family", "rule"} or not group["rule"]:
+            raise ConfigError("Expected explicitly numbered prefix rules")
+        rules = []
+        for row in sorted(group["rule"], key=lambda r: r["sequence"]):
+            if row.keys() - {"sequence", "action", "prefix", "ge", "le"}:
+                raise ConfigError("Unsupported native prefix list condition")
+            prefix = ip_network(row["prefix"])
+            low = row.get("ge", prefix.prefixlen)
+            high = row.get("le", prefix.max_prefixlen if "ge" in row else prefix.prefixlen)
+            rules.append((prefix, low, high, row["action"], str(row["sequence"])))
+        definitions[group["family"], group["name"]] = rules
+    known = {n["address"] for n in bgp.get("neighbor", [])}
+    direct = {}
+    for group in groups:
+        address = group["address"]
+        if group.keys() != {"address", "vyos-af-policy"} or address not in known:
+            raise ConfigError("Supply direct filters on a configured VyOS peer")
+        for item in group["vyos-af-policy"]:
+            family = item["family"].split("-")[0]
+            rules = definitions.get((family, item["name"]))
+            if item["kind"] != "prefix-list" or not rules:
+                raise ConfigError("Include the matching VyOS prefix list and family")
+            direct[address, int(family[-1]), item["direction"]] = rules
+    del device["vyos-bgp-policy"], device["routing-policy"]
+    return direct
+
+
+def _explicit_vyos_filters(device, bgp):
+    """Consume a native requirement only for local checks of direct eBGP unicast peers."""
+    cfg = bgp["config"]
+    if cfg["process-tuning"] != {"profile": "vyos", "ebgp-requires-policy": [None]}:
+        raise ConfigError("Unexpected settings alongside the VyOS eBGP policy requirement")
+    del cfg["process-tuning"]
+    direct = _direct_lists(device, bgp)
+    attach_vyos_maps(device, "vyos")
+    definitions = {}
+    if "routing-policy" in device:
+        _, definitions = export_policy(device["routing-policy"], "vyos")
+    bindings = {}
+    for peer in bgp.get("neighbor", []):
+        remote = peer["config"].get("remote-as")
+        if remote is None or remote == cfg.get("local-as"):
+            raise ConfigError("Supply direct external peers for the VyOS policy check")
+        for family in peer.get("neighbor-afi-safi", []):
+            name = family["name"]
+            if family["profile"] != "vyos" or name not in ("ipv4-unicast", "ipv6-unicast"):
+                raise ConfigError("Expected a VyOS unicast family")
+            version = 4 if name == "ipv4-unicast" else 6
+            directions = {}
+            for key, direction in ATTACHMENTS.items():
+                route_map = family["config"].pop(key, None)
+                if route_map is not None:
+                    if definitions.get((False, route_map)) != f"ipv{version}":
+                        raise ConfigError("Include the VyOS route map for this address family")
+                    directions[direction] = [route_map]
+            bindings[peer["address"], version] = directions
+    for address, version, _ in direct:
+        bindings.setdefault((address, version), {})
+    return bindings, direct
+
+
 def check_filters(platform, model, cases):
     """Check only declared test routes. No route selection or session simulation."""
     if (
@@ -77,18 +151,28 @@ def check_filters(platform, model, cases):
     for family in bgp.get("afi-safi", []):
         if "network" in family and (family.get("peer") or platform in {"iosxr", "nxos"}):
             networks += len(family.pop("network"))
+    required = platform == "vyos" and "ebgp-requires-policy" in bgp.get("config", {}).get(
+        "process-tuning", {}
+    )
+    # Preserve the native decisions separately. The public OpenConfig converter
+    # still refuses to translate away the process-wide requirement.
+    explicit, direct = _explicit_vyos_filters(candidate[DEVICE], bgp) if required else ({}, {})
     data = to_openconfig(candidate, platform=platform)
     bindings, limits = _attachments(data)
+    if required:
+        if bindings:
+            raise ConfigError("Conflicting VyOS policy scopes")
+        bindings = explicit
     if not bindings:
         raise ConfigError("Include complete BGP import and export filters")
-    policy = data[ROOT]
+    policy = data.get(ROOT, {})
     sets = {
         group["name"]: [_member(row) for row in group["prefixes"]["prefix"]]
-        for group in policy["defined-sets"]["prefix-sets"]["prefix-set"]
+        for group in policy.get("defined-sets", {}).get("prefix-sets", {}).get("prefix-set", [])
     }
     definitions = {
         row["name"]: row["statements"]["statement"]
-        for row in policy["policy-definitions"]["policy-definition"]
+        for row in policy.get("policy-definitions", {}).get("policy-definition", [])
     }
     seen = set()
     results = []
@@ -108,11 +192,25 @@ def check_filters(platform, model, cases):
         seen.add((address, direction, network))
         route = ip_network(network)
         binding = bindings.get((address, route.version))
-        if not binding:
+        if binding is None:
             raise ConfigError("Missing filters for the specified neighbor and address family")
-        name = binding[direction + "-policy"][0]
-        actual, rule = _decision(definitions[name], sets, route)
-        results.append({"case": number, "expected": expected, "actual": actual, "statement": rule})
+        missing = required and direction + "-policy" not in binding
+        if ordered := direct.get((address, route.version, direction)):
+            missing = False
+            actual, rule = "deny", None
+            for parent, low, high, action, sequence in ordered:
+                if low <= route.prefixlen <= high and route.subnet_of(parent):
+                    actual, rule = action, sequence
+                    break
+        elif missing:
+            actual, rule = "deny", None
+        else:
+            name = binding[direction + "-policy"][0]
+            actual, rule = _decision(definitions[name], sets, route)
+        row = {"case": number, "expected": expected, "actual": actual, "statement": rule}
+        if missing:
+            row["reason"] = "ebgp-requires-policy"
+        results.append(row)
     return {
         "passed": all(row["expected"] == row["actual"] for row in results),
         "network-statements-not-evaluated": networks,

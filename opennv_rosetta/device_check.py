@@ -111,6 +111,40 @@ def _changed_fields(left, right):
     return tuple(sorted(changed)) or ("CONFIG_DB",)
 
 
+def _vyos_ebgp_review(bgp, policies, issues):
+    """Review direct eBGP filters independently for each peer and address family."""
+    process = bgp.get("config", {})
+    required = "ebgp-requires-policy" in process.get("process-tuning", {})
+    if required:
+        issues.add("vyos-ebgp-policy-requirement-session-reset-review")
+    for neighbor in bgp.get("neighbor", []):
+        remote = neighbor["config"].get("remote-as")
+        if remote is None:
+            if required:
+                issues.add("vyos-ebgp-inherited-policy-review-required")
+            continue
+        if remote == process.get("local-as"):
+            continue
+        bindings = policies.get(neighbor["address"], [])
+        attached = {(item["family"], item["direction"]) for item in bindings}
+        families = {name for name, _ in attached}
+        for af in neighbor.get("neighbor-afi-safi", []):
+            name = af["name"]
+            if name not in {"ipv4-unicast", "ipv6-unicast"}:
+                continue
+            families.add(name)
+            controls = af["config"].get("peer-controls", {})
+            if "maximum-prefix" in controls and (name, "import") not in attached:
+                issues.add("vyos-ebgp-prefix-limit-without-import-filter")
+        if required:
+            if not families:
+                issues.add("vyos-ebgp-address-family-review-required")
+            for name in families:
+                for direction in ("import", "export"):
+                    if (name, direction) not in attached:
+                        issues.add(f"vyos-ebgp-{name}-{direction}-filter-missing")
+
+
 def _tracking_review(profile, device, issues):
     """Identify cross-context dependencies without assuming a complete device."""
     probes = device.get("active-probes", {})
@@ -333,10 +367,11 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         # A global network or an AF on a different peer did not activate a
         # peer-group member on the rolling image. Review inherited AFs, too.
         policy_peers = {
-            row["address"]
+            row["address"]: row["vyos-af-policy"]
             for row in device.get("vyos-bgp-policy", {}).get("neighbor", [])
             if row.get("vyos-af-policy")
         }
+        _vyos_ebgp_review(global_bgp, policy_peers, issues)
         for peer in global_bgp.get("neighbor", []):
             if (
                 peer.get("config", {}).get("inherit-session", {}).get("kind") == "peer-group"

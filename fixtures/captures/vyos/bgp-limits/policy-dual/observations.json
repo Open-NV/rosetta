@@ -1,0 +1,85 @@
+{
+  "import46": {
+    "backend": "implicit",
+    "before": {
+      "ipv4": {
+        "established": 1,
+        "updates_received": 0,
+        "accepted_prefixes": 0,
+        "missing_inbound_policy": 0,
+        "missing_outbound_policy": 1,
+        "import_map": 1,
+        "export_map": 0,
+        "bgp": "0000",
+        "kernel": "absent"
+      },
+      "ipv6": {
+        "established": 1,
+        "updates_received": 0,
+        "accepted_prefixes": 0,
+        "missing_inbound_policy": 0,
+        "missing_outbound_policy": 1,
+        "import_map": 1,
+        "export_map": 0,
+        "bgp": "0000",
+        "kernel": "absent"
+      }
+    },
+    "at-limit": {
+      "ipv4": {
+        "established": 1,
+        "updates_received": 1,
+        "accepted_prefixes": 1,
+        "missing_inbound_policy": 0,
+        "missing_outbound_policy": 1,
+        "import_map": 1,
+        "export_map": 0,
+        "bgp": "1000",
+        "kernel": "peer"
+      },
+      "ipv6": {
+        "established": 1,
+        "updates_received": 1,
+        "accepted_prefixes": 1,
+        "missing_inbound_policy": 0,
+        "missing_outbound_policy": 1,
+        "import_map": 1,
+        "export_map": 0,
+        "bgp": "1000",
+        "kernel": "peer"
+      }
+    },
+    "repeat": {
+      "ipv4": {
+        "established": 1,
+        "updates_received": 2,
+        "accepted_prefixes": 1,
+        "missing_inbound_policy": 0,
+        "missing_outbound_policy": 1,
+        "import_map": 1,
+        "export_map": 0,
+        "bgp": "1000",
+        "kernel": "peer"
+      },
+      "ipv6": {
+        "established": 1,
+        "updates_received": 2,
+        "accepted_prefixes": 1,
+        "missing_inbound_policy": 0,
+        "missing_outbound_policy": 1,
+        "import_map": 1,
+        "export_map": 0,
+        "bgp": "1000",
+        "kernel": "peer"
+      }
+    },
+    "replies": {
+      "ipv4": [
+        "empty"
+      ],
+      "ipv6": [
+        "empty"
+      ]
+    }
+  }
+}

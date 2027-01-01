@@ -181,8 +181,8 @@ Example links open the first case in each group. Vector includes independent exp
 | Address families | V | [local-readback 208](#source-208) · [local-readback 369](#source-369) · [local-readback 646](#source-646) · [local-commit 1564](#source-1564) · [local-readback 1565](#source-1565) · [local-commit 1579](#source-1579) · [local-readback 1580](#source-1580) · [local-incomplete 1581](#source-1581) · [local-commit 1582](#source-1582) · [local-readback 1583](#source-1583) · [local-control-plane 1584](#source-1584) · [local-software-forwarding 1585](#source-1585) | [Path](../schema/search.md#match-vyos-address-families) | [Strict 1](../../fixtures/research/vyos.json#L395) | IPv4/v6 unicast, multicast, VPNv4/v6, labeled unicast, activation and teardown |
 | Session protection | V | [local-readback 646](#source-646) | — | [Vector 3](../../fixtures/typed/vyos.json#L1726) · [Strict 2](../../fixtures/research/vyos.json#L402) | TTL security, multihop, password reference, update source and allowed AS |
 | Timers and restart | V | [local-readback 369](#source-369) · [local-readback 646](#source-646) · [local-commit 1564](#source-1564) · [local-readback 1565](#source-1565) | [Path](../schema/search.md#match-vyos-timers-and-restart) | [Vector 3](../../fixtures/typed/vyos.json#L1700) · [Strict 3](../../fixtures/research/vyos.json#L409) | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |
-| Policy attachment | V | [local-readback 646](#source-646) · [local-commit 1579](#source-1579) · [local-readback 1580](#source-1580) · [local-incomplete 1581](#source-1581) · [local-commit 1582](#source-1582) · [local-readback 1583](#source-1583) · [local-control-plane 1584](#source-1584) · [local-software-forwarding 1585](#source-1585) | — | [Strict 7](../../fixtures/research/vyos.json#L416) | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
-| Prefix limits | V | [local-readback 369](#source-369) · [local-readback 1022](#source-1022) · [local-readback 1617](#source-1617) · [local-incomplete 1618](#source-1618) · [local-readback 1619](#source-1619) · [local-control-plane 1620](#source-1620) | [Path](../schema/search.md#match-vyos-prefix-limits) | [Strict 9](../../fixtures/research/vyos.json#L423) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
+| Policy attachment | V | [local-readback 646](#source-646) · [local-commit 1579](#source-1579) · [local-readback 1580](#source-1580) · [local-incomplete 1581](#source-1581) · [local-commit 1582](#source-1582) · [local-readback 1583](#source-1583) · [local-control-plane 1584](#source-1584) · [local-software-forwarding 1585](#source-1585) · [documented 1623](#source-1623) · [local-incomplete 1624](#source-1624) · [local-readback 1625](#source-1625) · [local-control-plane 1626](#source-1626) · [local-readback 1627](#source-1627) · [local-control-plane 1628](#source-1628) | — | [Vector 2](../../fixtures/typed/vyos.json#L6543) · [Strict 7](../../fixtures/research/vyos.json#L416) | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
+| Prefix limits | V | [local-readback 369](#source-369) · [local-readback 1022](#source-1022) · [local-readback 1617](#source-1617) · [local-incomplete 1618](#source-1618) · [local-readback 1619](#source-1619) · [local-control-plane 1620](#source-1620) · [local-incomplete 1624](#source-1624) · [local-readback 1625](#source-1625) · [local-readback 1627](#source-1627) | [Path](../schema/search.md#match-vyos-prefix-limits) | [Strict 9](../../fixtures/research/vyos.json#L423) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
 | Origination | V | [local-readback 208](#source-208) · [local-readback 369](#source-369) · [local-commit 1582](#source-1582) · [local-readback 1583](#source-1583) · [local-control-plane 1584](#source-1584) | — | [Vector 2](../../fixtures/typed/vyos.json#L1807) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
 | Path selection | V | [local-readback 924](#source-924) · [local-readback 926](#source-926) | [Path](../schema/search.md#match-vyos-path-selection) | [Strict 2](../../fixtures/research/vyos.json#L430) | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
 | Route reflection | V | [local-readback 369](#source-369) | [Path](../schema/search.md#match-vyos-route-reflection) | [Strict 3](../../fixtures/research/vyos.json#L437) | Client, cluster ID, advertise additional paths, route server and next hop |
@@ -1679,3 +1679,39 @@ All 32 commands returned, including both receive limits and the explicit import 
 **local-control-plane** · [VyOS rolling 2026.12.24-0014 inbound route limits trial 2](../../fixtures/captures/vyos/bgp-limits/trial-2/observations.json)
 
 Each session retained one route across a repeated announcement. On a second distinct IPv4 prefix the peer received Cease 6/1 and only the IPv4 path disappeared. Repeating with IPv6 cleared the remaining route. No packet test.
+
+### Source 1623
+
+**documented** · [VyOS rolling explicit eBGP policy requirement](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html)
+
+The process setting requires an explicit policy in each direction on external sessions. A prefix limit alone is not a filter. Check the running default and both address families on each release.
+
+### Source 1624
+
+**local-incomplete** · [VyOS rolling 2026.12.24-0014 unfiltered eBGP diagnosis](../../fixtures/captures/vyos/bgp-limits/policy-first/progress.txt)
+
+Each neighbor was established before the first advertisement. The next sample showed one update received per peer and neither still established. The probe ended before the repeat. The backend did not require explicit eBGP policy.
+
+### Source 1625
+
+**local-readback** · [VyOS 2026.12.24-0014 eBGP filter comparison](../../fixtures/captures/vyos/bgp-limits/policy/progress.txt)
+
+Three complete settings readbacks match the original configuration, the explicit eBGP policy requirement and the addition of only an IPv4 import filter. The fourth phase timed out before readback.
+
+### Source 1626
+
+**local-control-plane** · [VyOS 2026.12.24-0014 eBGP filter comparison](../../fixtures/captures/vyos/bgp-limits/policy/observations.json)
+
+With the requirement off, both routes appeared and the test peer received both prefixes back. Requiring filters prevented both imports. Attaching an IPv4 import map admitted only IPv4. Both sessions received updates at each stage.
+
+### Source 1627
+
+**local-readback** · [VyOS 2026.12.24-0014 eBGP import filters on both sessions](../../fixtures/captures/vyos/bgp-limits/policy-dual/import46.set)
+
+On a fresh guest all 23 commands came back, including both import maps, the explicit eBGP policy requirement and each receive limit.
+
+### Source 1628
+
+**local-control-plane** · [VyOS 2026.12.24-0014 eBGP import filters on both sessions](../../fixtures/captures/vyos/bgp-limits/policy-dual/observations.json)
+
+Both sessions received one route and a repeat. Both routes appeared in the BGP and kernel tables. The outgoing filter requirement remained unsatisfied on both sessions. No packet delivery test here.

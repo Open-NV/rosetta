@@ -24,6 +24,10 @@ def test_guest_windows_are_sequential_and_bound_to_recorded_results():
         "vyos/bgp-limits/trial-1/provenance.json",
         "vyos/bgp-limits/trial-2/provenance.json",
         *(
+            f"vyos/bgp-limits/{trial}/provenance.json"
+            for trial in ("policy-first", "policy", "policy-boot", "policy-dual")
+        ),
+        *(
             f"eos/prefix-limits/{trial}/trial.json"
             for trial in (
                 "hard-1",

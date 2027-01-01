@@ -5833,6 +5833,58 @@ def vectors(platform):
                 **{"managed-services": {"profile": platform, "appqoe": fields}},
             )
 
+    if platform == "vyos":
+        for version, address, prefix, length in (
+            (4, "192.0.2.42", "203.0.113.0/24", 25),
+            (6, "2001:db8::42", "2001:db8:100::/48", 64),
+        ):
+            kind = "prefix-list6" if version == 6 else "prefix-list"
+            family = f"ipv{version}"
+            group = f"set policy {kind} BRANCH rule"
+            endpoint = f"set protocols bgp neighbor {address}"
+            commands = [
+                "set protocols bgp system-as 64512",
+                "set protocols bgp parameters ebgp-requires-policy",
+                f"{endpoint} remote-as 64513",
+                f"{group} 5 action deny",
+                f"{group} 5 prefix {prefix}",
+                f"{group} 20 action permit",
+                f"{group} 20 prefix {prefix}",
+                f"{group} 20 ge {length}",
+                f"{group} 20 le {length}",
+                f"{endpoint} address-family {family}-unicast prefix-list import BRANCH",
+            ]
+            rules = [
+                {"sequence": 5, "action": "deny", "prefix": prefix},
+                {"sequence": 20, "action": "permit", "prefix": prefix, "ge": length, "le": length},
+            ]
+            link = {
+                "family": f"{family}-unicast",
+                "kind": "prefix-list",
+                "direction": "import",
+                "name": "BRANCH",
+            }
+            tuning = {"profile": "vyos", "ebgp-requires-policy": [None]}
+            yield case(
+                f"policy-ebgp-required-{family}",
+                "\n".join(commands),
+                routing={
+                    "bgp": {
+                        "config": {"local-as": 64512, "process-tuning": tuning},
+                        "neighbor": [{"address": address, "config": {"remote-as": 64513}}],
+                    }
+                },
+                **{
+                    "routing-policy": {
+                        "prefix-list": [{"name": "BRANCH", "family": family, "rule": rules}]
+                    },
+                    "vyos-bgp-policy": {
+                        "profile": "vyos",
+                        "neighbor": [{"address": address, "vyos-af-policy": [link]}],
+                    },
+                },
+            )
+
 
 def eos_esi_vectors(case):
     """Keep derivation, static IDs and local election preferences distinct."""

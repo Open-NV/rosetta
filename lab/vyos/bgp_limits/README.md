@@ -21,7 +21,7 @@ peer opens two independent BGP sessions.
 [six BGP commands](../../../examples/vyos-bgp-limits.set) and two Ethernet addresses.
 All eight settings came back and both sessions opened. Neither initial route
 appeared in the last sample of the BGP and kernel routing tables. The trial
-stopped before sending a second prefix. The cause remains unconfirmed.
+stopped before sending a second prefix. See the [follow-up comparison](#why-the-unfiltered-test-lost-both-routes).
 
 [Trial 2](../../../fixtures/captures/vyos/bgp-limits/trial-2/) included import
 and export filters. All [32 commands](../../../fixtures/captures/vyos/bgp-limits/trial-2/readback.set)
@@ -40,9 +40,49 @@ in both the BGP and kernel routing tables.
 | Add the second IPv6 route | 0 | 0 | IPv6 Cease 6/1 |
 
 The [saved events](../../../fixtures/captures/vyos/bgp-limits/trial-2/progress.txt)
-show that the IPv6 path survived the IPv4 limit breach. We did not isolate
-the reason for the difference between trials. [FRR can require explicit eBGP filters](https://docs.frrouting.org/en/stable-10.7/bgp.html#clicmd-bgp-ebgp-requires-policy),
-so check the effective settings and routes on your target.
+show that the IPv6 path survived the IPv4 limit breach.
+
+## Why the unfiltered test lost both routes
+
+The [first diagnostic run](../../../fixtures/captures/vyos/bgp-limits/policy-first/progress.txt)
+used the same eight settings as trial 1. Both sessions opened. Each received
+one update, then neither session was established at the next observation.
+The routing software explicitly disabled the requirement for eBGP filters.
+This run ended early and did not capture the reason for the disconnect.
+
+With [a peer that records replies](policy_peer.py), VyOS returned both lab
+prefixes to their sender, one on each session. Both stayed installed when
+the peer kept the connections open. The [original peer](peer.py) ends both
+sessions if it receives a nonempty update. A [local replay](../../../tests/opennv/test_vyos_ebgp_comparison.py)
+reproduces that behavior for each returned prefix. This explains how the test
+could lose both routes. The original trial did not record the replies, so
+its precise sequence of events remains unknown.
+
+## Check imports independently of the prefix limit
+
+Each phase starts two fresh sessions with the same limits. Both peers send
+their first route twice. This comparison never sends the second distinct
+route. The [earlier limit test](#what-happened) covers that separately.
+
+| Settings read from VyOS | IPv4 route installed | IPv6 route installed |
+|---|---|---|
+| [Original eight settings](../../../fixtures/captures/vyos/bgp-limits/policy/default.set) | Yes | Yes |
+| [Require filters, none attached](../../../fixtures/captures/vyos/bgp-limits/policy/required.set) | No | No |
+| [Add an IPv4 import filter](../../../fixtures/captures/vyos/bgp-limits/policy/import4.set) | Yes | No |
+| [Import filters on both sessions, fresh guest](../../../fixtures/captures/vyos/bgp-limits/policy-dual/import46.set) | Yes | Yes |
+
+The [recorded counters](../../../fixtures/captures/vyos/bgp-limits/policy/observations.json)
+show updates reaching both sessions, even when the router accepted no
+routes. Rosetta checks the BGP table, kernel route and expected next hop
+independently of the session state. No export filters were attached. Once
+the policy requirement was enabled, the peer saw no returned prefixes.
+
+The [comparison run](../../../fixtures/captures/vyos/bgp-limits/policy/progress.txt)
+timed out as the final case began. The [next attempt](../../../fixtures/captures/vyos/bgp-limits/policy-boot/progress.txt)
+stopped before a recorded login. A [fresh run of the final case](../../../fixtures/captures/vyos/bgp-limits/policy-dual/observations.json)
+confirmed both imports. All 23 commands came back and both routes remained
+after the repeat. The [run ledger](../../bgp-guest-runs.json) separates
+the attempts. No packets were sent through the routes in this comparison.
 
 ## What the test requires
 
@@ -82,6 +122,19 @@ for the live CD console password. It removes the guest after the test.
 bash lab/vyos/bgp_transit/run.sh --limits "$HOME/rosetta-vyos-bgp-limit-trial"
 ```
 
-The [replay decoder](report.py) accepts the saved `progress` file contents.
+To repeat the policy comparison, select one run at a time. The second
+command runs just the final case on a fresh guest.
+
+```sh
+bash lab/vyos/bgp_transit/run.sh --policy "$HOME/rosetta-vyos-policy"
+bash lab/vyos/bgp_transit/run.sh --policy-dual "$HOME/rosetta-vyos-policy-dual"
+```
+
+[Policy replay](policy_report.py) checks session state, update counts,
+filter indicators, installed routes and replies. A partial run cannot pass
+as a finished trial. The offline [tests](../../../tests/opennv/test_vyos_ebgp_comparison.py)
+also reject altered evidence.
+
+The [limit replay decoder](report.py) accepts the saved `progress` file contents.
 It recovers the exact order and quoting from command numbers and quote
 positions. Keep the original trial directory private.

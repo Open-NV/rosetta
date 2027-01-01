@@ -1,5 +1,5 @@
 {
-  "scope": "Prefix limits and EOS community selection",
+  "scope": "Prefix limits, VyOS eBGP filter requirements and EOS community selection",
   "source": "Local UTC launch and cleanup timestamps with one-second precision. Includes interrupted trials.",
   "runs": [
     {
@@ -141,6 +141,34 @@
       "record_sha256": "99cc81978bb143244465f8a215ea4584dbd5c58cc3b1cd629a6af1be6f1faf75",
       "started_utc": "2027-01-01T01:22:27Z",
       "finished_utc": "2027-01-01T01:27:13Z"
+    },
+    {
+      "platform": "vyos",
+      "record": "fixtures/captures/vyos/bgp-limits/policy-first/provenance.json",
+      "record_sha256": "cc64815728feec5fc84b89e50abaf4837773758d7ae948669699e6df798f8234",
+      "started_utc": "2027-01-01T01:39:47Z",
+      "finished_utc": "2027-01-01T01:44:23Z"
+    },
+    {
+      "platform": "vyos",
+      "record": "fixtures/captures/vyos/bgp-limits/policy/provenance.json",
+      "record_sha256": "0a91de0ad529931243d3f12148c08596cd99c3adf6690b561d2f2c9dc596fd45",
+      "started_utc": "2027-01-01T01:45:18Z",
+      "finished_utc": "2027-01-01T02:01:05Z"
+    },
+    {
+      "platform": "vyos",
+      "record": "fixtures/captures/vyos/bgp-limits/policy-boot/provenance.json",
+      "record_sha256": "0c0e0a68bdd8ab64b5586f040676580476c52cf82389489abe2c4bf6e90c6662",
+      "started_utc": "2027-01-01T02:01:33Z",
+      "finished_utc": "2027-01-01T02:17:46Z"
+    },
+    {
+      "platform": "vyos",
+      "record": "fixtures/captures/vyos/bgp-limits/policy-dual/provenance.json",
+      "record_sha256": "251a9587b9efc9426edaf86a9b7611f0d160789a4af8c0a35f011a421b81e714",
+      "started_utc": "2027-01-01T02:45:33Z",
+      "finished_utc": "2027-01-01T02:51:18Z"
     }
   ]
 }

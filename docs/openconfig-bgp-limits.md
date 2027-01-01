@@ -78,7 +78,7 @@ BGP model to recognize the module-qualified identities in OpenConfig JSON.
 In the [filtered example](../examples/iosxe-bgp-limits-filtered.cfg), the
 import policy allows two distinct routes per session. The limit is one.
 Both routes can pass their individual policy checks and still exceed
-the limit together.
+the limit together. On VyOS, also check the [requirement for explicit eBGP filters](vyos-bgp-policy.md#when-a-session-is-up-but-no-routes-arrive).
 
 ```sh
 .venv/bin/rosetta check-bgp-filters iosxe examples/iosxe-bgp-limits-filtered.cfg --routes examples/bgp-limits-routes.json
@@ -100,5 +100,6 @@ These captures establish database storage only.
 In the [second VyOS trial](../lab/vyos/bgp_limits/), both sessions accepted
 one route and kept it when the same announcement was repeated. Sending a
 second distinct route closed that session. IPv6 stayed up when IPv4 went
-over its limit. The first trial saved the limits but showed neither route,
-so checking configuration alone would have missed the problem.
+over its limit. In the [unfiltered follow-up](../lab/vyos/bgp_limits/README.md#why-the-unfiltered-test-lost-both-routes),
+both routes stayed installed when the test peer tolerated receiving those
+prefixes back. The original peer would close both sessions on such an update.

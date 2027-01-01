@@ -1,0 +1,52 @@
+{
+  "release": "VyOS 2026.12.24-0014 rolling",
+  "runner_revision": "aab05a0fbff1e8f5014ebec828c130ce78715b64",
+  "runner_sha256": {
+    "lab/vyos/forwarding/probe.py": "cd2e537abe58ef8adad406b5abdab78edf601f7f67a9cef4a80764e4f5df380a",
+    "lab/eos/peer/peer_worker.py": "d24d261d970cd6b81bb7ad309e5aa25130b238271c449c4eb3dfac870ae50cc9",
+    "lab/eos/ipv6/peer_worker.py": "69a9e5b55360475a7cfd1ab4995b2dd14639e7ec2ac679faf23e70892b7babb1",
+    "lab/vyos/bgp_transit/probe.py": "8cdca153544ef3cf227867b8457bc7c683cbc7a09a21d008f2c9d1dca521514e",
+    "lab/vyos/bgp_transit/peer.py": "82390984e6afbf1b5d52fc43302a7fc83ca273755344bb2c5fe5a71bd9bf8787",
+    "lab/vyos/bgp_transit/traffic.py": "a234d79e8013989b09003da5e80306720f2847f370c46bf23eab39f738860493",
+    "lab/vyos/bgp_limits/peer.py": "483acca1953472c3036e60c9d0757eba3f65bd33c5909058b37101de34a6ed58",
+    "lab/vyos/bgp_limits/probe.py": "ee90645c6b13af6c2bd0659568fa0c0283002b2c105975089063a0fd6b0b699f",
+    "lab/vyos/bgp_limits/policy_probe.py": "9e141f55d34b55e8bd7eeb6b0d5f9c9d53ca08500a2f848664d6cde7d10fd88b",
+    "lab/vyos/bgp_limits/policy_peer.py": "29fc3eafa228a9dd0ab334fea18c9661126da9257d4cc36c450038b44573f67f",
+    "lab/vyos/bgp_limits/policy_bundle.py": "2c36dc89381f020ce305ee69dbab9c504a35e3178a28d3d471b5faf8eef2566f",
+    "lab/vyos/bgp_limits/bundle.py": "7a05356ce6db32cc4d271d13efa0ab8621f3948fc4296a79752c32104b96fd29",
+    "lab/vyos/bgp_transit/bundle.py": "c1a6be7a6ef9056993e272ba63f7b625850bb70cf6494c7a3236ca66b956b351",
+    "lab/vyos/bgp_transit/run.sh": "f624ce77d1428850a68e17304891ef8e8b1c5885c48fc90d428fdd6a0706d5f3",
+    "lab/vyos/bgp_transit/boot.sh": "b7da49759946f04f48f8ab31e9021f977244e75a42ed4743a46805a3848654ac",
+    "lab/vyos/macsec/run.exp": "c47194b211ba6bb5d209a7335c0fbc3e70b5922cd7ef7ca6acfcf554a49b845d",
+    "lab/vyos/Dockerfile": "79ae31e6f32916735b12bc9eb7b90ba1300f4fb9d1f589fab11d69edee76f32d"
+  },
+  "conversion_sha256": {
+    "examples/vyos-bgp-limits-filtered.set": "9dba82926e6dd5509dd30eec2ed669151fe24758bfd357bc89cf069ca70e4e2e",
+    "examples/iosxe-bgp-limits-filtered.cfg": "49b3af0c92980e66a5c02d23d71e2393798093c8e63d1ba1521ebeb84e7a2732",
+    "opennv_rosetta/openconfig_policy.py": "944d5ca3fbd549cecab98736a86423e2ec547be1cf705c07400fde6bba1ae7d1",
+    "opennv_rosetta/openconfig.py": "6dd406b31e456f890f1f2f9b0b4193df05a0aaf9340c09221a00eecb00c80267",
+    "opennv_rosetta/openconfig_bgp.py": "626f55bb035079fcabda4c8336273a5a09ffc6b39cf4cd4ccda80ae968a71ada",
+    "opennv_rosetta/bgp_controls.py": "141c95592b993086dd7b6e823e70f8a2b051a1dffe95d787181c2cf4ddf1fba6",
+    "opennv_rosetta/render.py": "b9328423f947a5f5c426523c7f450a964419165c9c761671b39635f9869c0671",
+    "ntc_rosetta/yang/openconfig/release/models/bgp/openconfig-bgp-common-multiprotocol.yang": "9a5177a9edfb797766ecf85d941eb12d04bcfeb5752bfb1194621a64743d206c",
+    "examples/vyos-bgp-limits.set": "fd3b6a996afad32335cb33168eac19bbfe018391834bd7fe22823213618136ef",
+    "opennv_rosetta/bgp_process.py": "b031edb03a3e8f3764040ac2bb2214651259c1b179fd65a0dfa9dd59d5ad5f41",
+    "opennv_rosetta/yang/opennv-rosetta.yang": "9f1e131d78b9cc1a0ed108a7fda55084c18526524ddea1a2934ed619624239b6"
+  },
+  "started_utc": "2027-01-01T02:01:33Z",
+  "finished_utc": "2027-01-01T02:17:46Z",
+  "resources": {
+    "network": "none",
+    "cpus": 1,
+    "memory_bytes": 3221225472,
+    "image_id": "sha256:5844fa41e1bff50b9983d3d56b70a46a0e1df4dbbcebb575a7e5016d602eba4f",
+    "read_only_rootfs": true
+  },
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "guest_sha256": "7e9a1c62f1b2a77fef860798302fc05d0664f563b2e0f4241cb3d45d18eb5930",
+  "exit_code": 124,
+  "artifacts": {
+    "progress.txt": "02fdedf4c88ce7b0705b937b598754356bb3cbda29c7720228d6e3b270c5aa53"
+  },
+  "scope": "Timeout before a recorded console login. The guest image passed the host-side check. No device result or configuration change was observed."
+}

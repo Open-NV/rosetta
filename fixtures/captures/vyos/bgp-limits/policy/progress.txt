@@ -1,0 +1,66 @@
+start ba20da546ed81749c246e71f7832a1f301d088e3777c5231ee3569b7061d563e
+login
+shell
+verified
+started
+step baseline
+step phase default
+read default 0-32,1-32,5-256,4-64,7-256,6-64,3-32,2-16
+step backend default 0 1 1 1
+step peer-before
+counts before 4 1 0 0 0 0 0 0
+counts before 6 1 0 0 0 0 0 0
+state before 0000 absent absent absent absent 0000 absent absent absent absent
+step peer-at-limit
+counts at-limit 4 1 1 1 0 0 0 0
+counts at-limit 6 1 1 1 0 0 0 0
+state at-limit 1000 peer absent absent absent 1000 peer absent absent absent
+step peer-repeat
+counts repeat 4 1 2 1 0 0 0 0
+counts repeat 6 1 2 1 0 0 0 0
+state repeat 1000 peer absent absent absent 1000 peer absent absent absent
+step replies-4-returned,empty
+step replies-6-returned,empty
+step peer-finish
+step disconnected default
+step phase required
+read required 0-32,1-32,5-256,4-64,7-256,6-64,8-0,3-32
+read required 2-16
+step backend required 0 0 1 1
+step peer-before
+counts before 4 1 2 0 1 1 0 0
+counts before 6 1 2 0 1 1 0 0
+state before 0000 absent absent absent absent 0000 absent absent absent absent
+step peer-at-limit
+counts at-limit 4 1 3 0 1 1 0 0
+counts at-limit 6 1 3 0 1 1 0 0
+state at-limit 0000 absent absent absent absent 0000 absent absent absent absent
+step peer-repeat
+counts repeat 4 1 4 0 1 1 0 0
+counts repeat 6 1 4 0 1 1 0 0
+state repeat 0000 absent absent absent absent 0000 absent absent absent absent
+step replies-4-empty
+step replies-6-empty
+step peer-finish
+step disconnected required
+step phase import4
+read import4 0-32,1-32,9-128,11-128,12-128,10-128,13-128,14-1024
+read import4 5-256,15-512,4-64,7-256,6-64,8-0,3-32,2-16
+step backend import4 0 0 1 1
+step peer-before
+counts before 4 1 4 0 0 1 1 0
+counts before 6 1 4 0 1 1 0 0
+state before 0000 absent absent absent absent 0000 absent absent absent absent
+step peer-at-limit
+counts at-limit 4 1 5 1 0 1 1 0
+counts at-limit 6 1 5 0 1 1 0 0
+state at-limit 1000 peer absent absent absent 0000 absent absent absent absent
+step peer-repeat
+counts repeat 4 1 6 1 0 1 1 0
+counts repeat 6 1 6 0 1 1 0 0
+state repeat 1000 peer absent absent absent 0000 absent absent absent absent
+step replies-4-empty
+step replies-6-empty
+step peer-finish
+step disconnected import4
+step phase import46

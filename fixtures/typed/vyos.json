@@ -6538,5 +6538,139 @@
         }
       }
     }
+  },
+  {
+    "id": "policy-ebgp-required-ipv4",
+    "native": "set protocols bgp system-as 64512\nset protocols bgp parameters ebgp-requires-policy\nset protocols bgp neighbor 192.0.2.42 remote-as 64513\nset policy prefix-list BRANCH rule 5 action deny\nset policy prefix-list BRANCH rule 5 prefix 203.0.113.0/24\nset policy prefix-list BRANCH rule 20 action permit\nset policy prefix-list BRANCH rule 20 prefix 203.0.113.0/24\nset policy prefix-list BRANCH rule 20 ge 25\nset policy prefix-list BRANCH rule 20 le 25\nset protocols bgp neighbor 192.0.2.42 address-family ipv4-unicast prefix-list import BRANCH\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "process-tuning": {
+                "profile": "vyos",
+                "ebgp-requires-policy": [
+                  null
+                ]
+              }
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.42",
+                "config": {
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "name": "BRANCH",
+              "family": "ipv4",
+              "rule": [
+                {
+                  "sequence": 5,
+                  "action": "deny",
+                  "prefix": "203.0.113.0/24"
+                },
+                {
+                  "sequence": 20,
+                  "action": "permit",
+                  "prefix": "203.0.113.0/24",
+                  "ge": 25,
+                  "le": 25
+                }
+              ]
+            }
+          ]
+        },
+        "vyos-bgp-policy": {
+          "profile": "vyos",
+          "neighbor": [
+            {
+              "address": "192.0.2.42",
+              "vyos-af-policy": [
+                {
+                  "family": "ipv4-unicast",
+                  "kind": "prefix-list",
+                  "direction": "import",
+                  "name": "BRANCH"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "policy-ebgp-required-ipv6",
+    "native": "set protocols bgp system-as 64512\nset protocols bgp parameters ebgp-requires-policy\nset protocols bgp neighbor 2001:db8::42 remote-as 64513\nset policy prefix-list6 BRANCH rule 5 action deny\nset policy prefix-list6 BRANCH rule 5 prefix 2001:db8:100::/48\nset policy prefix-list6 BRANCH rule 20 action permit\nset policy prefix-list6 BRANCH rule 20 prefix 2001:db8:100::/48\nset policy prefix-list6 BRANCH rule 20 ge 64\nset policy prefix-list6 BRANCH rule 20 le 64\nset protocols bgp neighbor 2001:db8::42 address-family ipv6-unicast prefix-list import BRANCH\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "process-tuning": {
+                "profile": "vyos",
+                "ebgp-requires-policy": [
+                  null
+                ]
+              }
+            },
+            "neighbor": [
+              {
+                "address": "2001:db8::42",
+                "config": {
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "name": "BRANCH",
+              "family": "ipv6",
+              "rule": [
+                {
+                  "sequence": 5,
+                  "action": "deny",
+                  "prefix": "2001:db8:100::/48"
+                },
+                {
+                  "sequence": 20,
+                  "action": "permit",
+                  "prefix": "2001:db8:100::/48",
+                  "ge": 64,
+                  "le": 64
+                }
+              ]
+            }
+          ]
+        },
+        "vyos-bgp-policy": {
+          "profile": "vyos",
+          "neighbor": [
+            {
+              "address": "2001:db8::42",
+              "vyos-af-policy": [
+                {
+                  "family": "ipv6-unicast",
+                  "kind": "prefix-list",
+                  "direction": "import",
+                  "name": "BRANCH"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   }
 ]
