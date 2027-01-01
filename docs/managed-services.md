@@ -5,11 +5,12 @@ router-local service chains and selected SSL proxy settings. These examples
 cover configuration saved on an edge device. Keep Manager templates, central
 policies and certificate provisioning separate.
 
-The autonomous XE inventory keeps application optimization and service
-insertion open. The [CSR and ASR AppNav-XE guide](https://www.cisco.com/c/en/us/td/docs/routers/access/4400/appnav/csr-asr/appnav-book/csr_detail_config.html)
+On autonomous XE, Rosetta can read and write [UTD service insertion](iosxe-utd-service.md).
+The Catalyst 8000V lab rejected those settings. Application optimization
+remains open. The [CSR and ASR AppNav-XE guide](https://www.cisco.com/c/en/us/td/docs/routers/access/4400/appnav/csr-asr/appnav-book/csr_detail_config.html)
 describes interception for WAAS. Cisco lists [WAAS software](https://www.cisco.com/c/en/us/support/routers/wide-area-application-services-waas-software/series.html)
 as out of support since October 2023. This project excludes that legacy
-path. Qualifying an autonomous implementation requires a supported service,
+path. Qualifying autonomous optimization requires a supported service,
 a release-specific configuration and an independent forwarding check.
 
 ## AppQoE TCP optimization

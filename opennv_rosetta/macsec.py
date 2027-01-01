@@ -107,6 +107,8 @@ def transport_lines(platform, settings):
 def exposure_reviews(config):
     """Flag settings whose effect depends on peer agreement or physical port capabilities."""
     reviews = set()
+    if config.get("include-sci") is False:
+        reviews.add("nxos-macsec-sci-omission-and-peer-review-required")
     if "confidentiality-offset-bytes" in config:
         reviews.add("macsec-offset-platform-and-peer-review-required")
         if config["confidentiality-offset-bytes"]:
@@ -316,8 +318,8 @@ def policy_setting(platform, line):
         if m := re.fullmatch(r"cipher-suite (GCM-AES-(?:XPN-)?(?:128|256))", line):
             return "cipher-suite", m[1]
     if platform == "nxos":
-        if line == "include-sci":
-            return "include-sci", True
+        if line in {"include-sci", "no include-sci"}:
+            return "include-sci", line == "include-sci"
         if m := re.fullmatch(r"cipher-suite enforce-peer (\S+(?: \S+){0,3})", line):
             return "allowed-peer-cipher", m[1].split()
     if platform == "iosxe_sdwan":
@@ -503,9 +505,9 @@ def policy_lines(platform, policies, eos_global=None):
                     raise ConfigError("EOS MACsec profile setting unavailable on target")
                 commands.append(command if cfg[field] else "no " + command)
         if "include-sci" in cfg:
-            if platform != "nxos" or not cfg["include-sci"]:
+            if platform != "nxos":
                 raise ConfigError("Unsupported explicit SCI setting")
-            commands.append("include-sci")
+            commands.append("include-sci" if cfg["include-sci"] else "no include-sci")
         result.extend(indent + " " + command for command in commands)
         result.append(indent + "!")
     if platform == "eos":

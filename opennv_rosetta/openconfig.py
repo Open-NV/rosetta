@@ -12,6 +12,7 @@ from . import encapsulation, ethernet, openconfig_bgp, openconfig_static, sonic,
 from . import openconfig_ethernet as media
 from . import openconfig_lag as lag
 from . import openconfig_lldp as lldp
+from . import openconfig_macsec as macsec
 from . import openconfig_policy as policy
 from . import openconfig_sonic_policy as sonic_policy
 from . import openconfig_switching as switched
@@ -45,7 +46,8 @@ def _check_schema(data):
     if (
         not isinstance(data, dict)
         or not data
-        or data.keys() - {SYSTEM, INTERFACES, INSTANCES, lag.LACP, policy.ROOT, lldp.LLDP}
+        or data.keys()
+        - {SYSTEM, INTERFACES, INSTANCES, lag.LACP, policy.ROOT, lldp.LLDP, macsec.ROOT}
     ):
         raise ConfigError(_ERROR)
     try:
@@ -217,6 +219,7 @@ def _export(
     imported_egresses=None,
     imported_groups=None,
     imported_controls=None,
+    imported_macsec=None,
 ):
     device = deepcopy(candidate[ROOT])
     lldp_controls = lldp.take_native(device, platform)
@@ -243,7 +246,11 @@ def _export(
     openconfig_bgp.attach_vyos_maps(device, platform)
     sonic_policy.prepare_source(device, platform)
     groups = lag.take_native(device, platform) if imported_groups is None else imported_groups
+    macsec_ports = (
+        macsec.take_ports(device, platform) if imported_macsec is None else imported_macsec
+    )
     if (not device and not any(lldp_controls.values())) or device.keys() - {
+        "macsec",
         "system",
         "interfaces",
         "network-instances",
@@ -254,6 +261,8 @@ def _export(
         raise ConfigError(_ERROR)
     result = {}
     policies = {}
+    if "macsec" in device or macsec_ports:
+        result[macsec.ROOT] = macsec.export(device.get("macsec", {}), macsec_ports, platform)
     if "routing-policy" in device:
         result[policy.ROOT], policies = policy.export_policy(device["routing-policy"], platform)
     if "system" in device:
@@ -597,7 +606,10 @@ def from_openconfig(data, *, platform=None, interface_map=None, vrf_tables=None)
     groups = {}
     controls = {}
     port_cfg = {}
+    macsec_ports = {}
     try:
+        if macsec.ROOT in data:
+            device["macsec"], macsec_ports = macsec.read(data[macsec.ROOT], platform)
         if policy.ROOT in data:
             device["routing-policy"] = policy.import_policy(data[policy.ROOT], platform)
         if SYSTEM in data:
@@ -651,6 +663,7 @@ def from_openconfig(data, *, platform=None, interface_map=None, vrf_tables=None)
                 imported_egresses=egresses,
                 imported_groups=groups,
                 imported_controls=controls,
+                imported_macsec=macsec_ports,
             )
         ) != _ordered(data):
             raise ConfigError(_ERROR)
@@ -662,6 +675,7 @@ def from_openconfig(data, *, platform=None, interface_map=None, vrf_tables=None)
     if platform is not None:
         _require_ipv4_roles(device, platform)
     _target_ports(device, platform, {} if interface_map is None else interface_map, clients, groups)
+    macsec.bind(device, macsec_ports, platform, interface_map or {})
     lldp.bind(device, platform, _ETHERNET)
     lag.bind(device, groups, platform, interface_map or {})
     media.bind(device, controls, platform, interface_map or {})

@@ -115,8 +115,12 @@ def test_command_removal_is_distinct_from_omission_and_on(command, field):
         for os in ["ios", "iosxe", "iosxe_sdwan", "iosxr", "nxos", "sonic", "vyos"]:
             with pytest.raises(ConfigError):
                 translate(os, candidate)
-        with pytest.raises(ConfigError):
-            to_openconfig(candidate, platform="eos")
+        if command == "sci" and value == on:
+            config = to_openconfig(candidate, platform="eos")["openconfig-macsec:macsec"]
+            assert config["mka"]["policies"]["policy"][0]["config"]["include-sci"] is True
+        else:
+            with pytest.raises(ConfigError):
+                to_openconfig(candidate, platform="eos")
         for bad in [1, 0, "false", None]:
             candidate[ROOT]["macsec"]["policy"][0]["config"][field] = bad
             with pytest.raises(ConfigError):

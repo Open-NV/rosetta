@@ -21,6 +21,7 @@ PREFIX = "opennv-rosetta-lab"
 GIB = 1024**3
 MEMORY = {
     "sonic": 3,
+    "sonic-macsec": 3,
     "sonic-ospf-paths": 0.5,
     "eos": 3,
     "vyos": 3,
@@ -70,7 +71,8 @@ class Job:
 
     @property
     def name(self):
-        return f"{PREFIX}-{self.profile}"
+        profile = "sonic" if self.profile == "sonic-macsec" else self.profile
+        return f"{PREFIX}-{profile}"
 
     @property
     def memory(self):
@@ -124,7 +126,7 @@ def waves(jobs, memory, slots):
             if (
                 len(group) < slots
                 and job.memory + sum(x.memory for x in group) <= memory
-                and all(x.profile != job.profile for x in group)
+                and all(x.name != job.name for x in group)
             ):
                 group.append(job)
                 break
@@ -168,6 +170,11 @@ def arguments(argv=None):
         help="Run the isolated five-stage SONiC FRR OSPF paths trial",
     )
     parser.add_argument(
+        "--sonic-macsec",
+        action="store_true",
+        help="Check the four fixed SONiC MACsec metadata cases in an isolated guest",
+    )
+    parser.add_argument(
         "--eos",
         action="append",
         metavar="NAME",
@@ -192,6 +199,8 @@ def arguments(argv=None):
         jobs.append(Job("sonic", tuple(opts.sonic)))
     if opts.sonic_ospf_paths:
         jobs.append(Job("sonic-ospf-paths", ("ospf-paths",)))
+    if opts.sonic_macsec:
+        jobs.append(Job("sonic-macsec", ("macsec-metadata",)))
     if opts.eos_access:
         from lab.eos.campaign.reuse import PLANS
 
@@ -221,6 +230,7 @@ def arguments(argv=None):
                 "ospf-paths",
                 "license-help",
                 "macsec-status",
+                "macsec-portable",
                 "environment",
             }
             and name not in allowed
@@ -253,9 +263,12 @@ def prepare(job, folder, cache):
         return [*command, "batch-readback", *job.args], env
     if profile == "sonic-ospf-paths":
         return [sys.executable, "-m", "lab.sonic.split.ospf.run"], env
-    if profile == "sonic":
+    if profile in {"sonic", "sonic-macsec"}:
         for file in ("docker-sonic-vs.gz", "docker-sonic-vs.gz.sha256", "sonic-image.ref"):
             (folder / file).symlink_to((cache / file).resolve(strict=True))
+        if profile == "sonic-macsec":
+            env["ROSETTA_BATCH_PROFILE"] = "sonic"
+            return ["bash", str(LAB / "sonic/run.sh"), "macsec-metadata"], env
         spec = folder / "plan.json"
         spec.write_text(json.dumps(sonic_plan(job.args), indent=2) + "\n")
         return [*command, "campaign", str(spec)], env
@@ -300,6 +313,24 @@ def eos_counts(names, captures):
 
 def case_counts(job, folder):
     """Validate complete per-case reports when the runner supports them."""
+    if job.profile == "sonic-macsec":
+        from lab.sonic.macsec.report import report as public_report
+
+        report = json.loads((folder / "macsec-metadata-result.json").read_bytes())
+        checks = report["checks"]
+        bits = [row["exact_match_in_guest"] for row in checks]
+        if not all(type(bit) is bool for bit in bits):
+            raise ValueError("Unexpected SONiC MACsec result type")
+        expected = public_report(
+            "".join("1" if bit else "0" for bit in bits),
+            report["archive_sha256"],
+            report["image_config_id"],
+            batch=True,
+        )
+        del report["observed_utc"]
+        if report != expected:
+            raise ValueError("Unexpected SONiC MACsec case report")
+        return {"passed": sum(bits), "failed": len(bits) - sum(bits)}
     if job.profile == "sonic":
         from lab.sonic.verify_readback import compare
 
@@ -390,6 +421,11 @@ def case_counts(job, folder):
         from lab.eos.environment import counts
 
         report = json.loads((folder / "captures/environment/observations.json").read_bytes())
+        passed, total = counts(report)
+    elif job.profile == "eos" and job.args == ("macsec-portable",):
+        from lab.eos.macsec.portable import counts
+
+        report = json.loads((folder / "captures/macsec-portable/observations.json").read_bytes())
         passed, total = counts(report)
     elif job.profile == "eos" and job.args == ("macsec-status",):
         from lab.eos.macsec.status import counts
@@ -534,7 +570,11 @@ def execute(group, commands, root, *, waiting=None, vyos_input=None):
             and len(job.args) > 1
             and (root / job.profile / "captures/restores.json").is_file()
         )
-        if result["exit_code"] == 0 or has_trial or complete_eos:
+        macsec_result = (
+            job.profile == "sonic-macsec"
+            and (root / job.profile / "macsec-metadata-result.json").is_file()
+        )
+        if result["exit_code"] == 0 or has_trial or complete_eos or macsec_result:
             try:
                 result.update(case_counts(job, root / job.profile))
             except (KeyError, OSError, TypeError, ValueError):

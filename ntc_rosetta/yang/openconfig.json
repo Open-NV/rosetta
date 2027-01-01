@@ -1,6 +1,6 @@
 {
   "ietf-yang-library:modules-state": {
-    "module-set-id": "9ada22f4-51dc-45a0-bea6-63a7956b03a5",
+    "module-set-id": "d4d94626-0f1d-5de3-86a1-31b308ec7822",
     "module": [
       {
         "name": "ietf-interfaces",
@@ -257,7 +257,7 @@
       },
       {
         "name": "openconfig-yang-types",
-        "revision": "2018-11-21",
+        "revision": "2024-05-30",
         "conformance-type": "import"
       },
       {
@@ -472,6 +472,26 @@
         "name": "openconfig-platform-types",
         "revision": "2018-11-21",
         "conformance-type": "implement"
+      },
+      {
+        "name": "openconfig-macsec",
+        "revision": "2026-10-28",
+        "conformance-type": "implement"
+      },
+      {
+        "name": "openconfig-macsec-types",
+        "revision": "2019-07-01",
+        "conformance-type": "import"
+      },
+      {
+        "name": "openconfig-keychain",
+        "revision": "2026-05-18",
+        "conformance-type": "implement"
+      },
+      {
+        "name": "openconfig-keychain-types",
+        "revision": "2025-12-10",
+        "conformance-type": "import"
       }
     ]
   }

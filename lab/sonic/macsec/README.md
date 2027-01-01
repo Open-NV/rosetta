@@ -4,6 +4,12 @@ Use `bash lab/sonic/run.sh macsec-metadata` after the [VS setup](../README.md).
 This is a separate campaign. The general fixture runner continues to exclude
 MACsec research inputs, which carry placeholders.
 
+Run `python -m lab.batch --sonic-macsec --eos macsec-portable` to check SONiC
+storage while cEOS reads back translated policies. The scheduler runs these
+guests together when Docker has capacity. General CONFIG_DB campaigns use the
+same container name as this probe, so the scheduler keeps them separate.
+Only the public case metadata and comparison results leave the guest.
+
 The [SONiC design](https://github.com/sonic-net/SONiC/blob/master/doc/macsec/MACsec_hld.md)
 describes the profile and port relationship. Its CAK lengths differ from the
 [pinned YANG](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-macsec.yang).
@@ -23,8 +29,8 @@ cross the container boundary.
 The [report writer](report.py) accepts only these four results and the pinned
 image identities. It reconstructs the public inputs from the probe and records
 outcomes under the local cache. Review that file before adding it to the
-repository. Do not start another guest until the named container has exited
-and been removed.
+repository. The batch runner checks that each named container has been removed
+before reusing that name.
 
 | Case | Cipher | Additional settings |
 |---|---|---|

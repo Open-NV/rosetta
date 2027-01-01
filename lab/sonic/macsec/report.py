@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import sys
 from datetime import datetime, timezone
@@ -17,7 +18,7 @@ else:
 PLAN = Path(__file__).parents[1] / "campaign-nat-4.json"
 
 
-def report(bitmap, archive, image):
+def report(bitmap, archive, image, *, batch=False):
     inputs = probe.cases()
     plan = json.loads(PLAN.read_text())
     if archive != plan["artifact_sha256"] or image != plan["image_config_id"]:
@@ -30,7 +31,10 @@ def report(bitmap, archive, image):
         "image_config_id": image,
         "build_label": plan["build_label"],
         "probe_sha256": hashlib.sha256(Path(probe.__file__).read_bytes()).hexdigest(),
-        "limits": plan["limits"],
+        "limits": {
+            **plan["limits"],
+            **({"container_name": "opennv-rosetta-lab-sonic"} if batch else {}),
+        },
         "checks": [
             {"name": name, "public_input": data, "exact_match_in_guest": bit == "1"}
             for (name, data), bit in zip(inputs.items(), bitmap)
@@ -45,7 +49,7 @@ if __name__ == "__main__":
         raise SystemExit(2)
     output = Path(sys.argv[1])
     try:
-        outcome = report(*sys.argv[2:])
+        outcome = report(*sys.argv[2:], batch=os.environ.get("ROSETTA_BATCH_PROFILE") == "sonic")
         outcome["observed_utc"] = datetime.now(timezone.utc).isoformat()
         with output.open("x", encoding="ascii") as stream:
             stream.write(json.dumps(outcome, indent=2) + "\n")

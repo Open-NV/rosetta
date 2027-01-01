@@ -53,7 +53,7 @@ def signature():
     return hashlib.sha256(json.dumps([PLAN, QUERY], separators=(",", ":")).encode()).hexdigest()
 
 
-def select(text):
+def select(text, *, allowed=frozenset({ANCHOR, SCI, FALLBACK, "no " + SCI, "no " + FALLBACK})):
     """Keep a complete, unambiguous LAB stanza only. No addresses, keys or other values."""
     root = False
     indent = 0
@@ -79,12 +79,7 @@ def select(text):
         if cmd == PROFILE and not indent:
             indent = level
             selected.append(" " + cmd)
-        elif (
-            indent
-            and level > indent
-            and cmd in {ANCHOR, SCI, FALLBACK, "no " + SCI, "no " + FALLBACK}
-            and "  " + cmd not in selected
-        ):
+        elif indent and level > indent and cmd in allowed and "  " + cmd not in selected:
             selected.append("  " + cmd)
         else:
             raise CampaignError("Unexpected MACsec line or scope")
@@ -94,6 +89,11 @@ def select(text):
 def configure(cli, block):
     if block not in PLAN.values():
         raise ValueError("Expected a fixed MACsec change")
+    return _send(cli, block)
+
+
+def _send(cli, block):
+    """Issue a previously checked, fixed block in the disposable guest."""
     cli.command("configure", "global", retries=0)
     prior = cli.hostname + "(config)#"
     outcomes = []
