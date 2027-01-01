@@ -9,6 +9,7 @@ from pathlib import Path
 from . import (
     PLATFORMS,
     ConfigError,
+    check_acl_flows,
     check_device,
     eos_license,
     eos_ztp_host,
@@ -134,6 +135,7 @@ def main():
         "validate",
         "merge",
         "check-sonic-ospf",
+        "check-acl",
         "check-sonic-acl",
         "check-sonic-redirect",
         "check-sonic-frr-rip",
@@ -142,7 +144,7 @@ def main():
         "check-device",
     ):
         cmd = commands.add_parser(name)
-        if name in {"parse", "translate", "inspect", "audit", "check-device"}:
+        if name in {"parse", "translate", "inspect", "audit", "check-device", "check-acl"}:
             cmd.add_argument("platform", choices=PLATFORMS)
         if name in _EIGRP_CONVERSIONS:
             cmd.add_argument("platform", choices=("ios", "iosxe"))
@@ -176,6 +178,17 @@ def main():
                 help="Repeat for every intended peer",
             )
         cmd.add_argument("input", type=Path)
+        if name == "check-acl":
+            cmd.add_argument(
+                "--flows",
+                type=Path,
+                required=True,
+                help="JSON array of TCP and UDP examples and expected decisions",
+            )
+            cmd.add_argument(
+                "--interface",
+                help="Also require the named ACL in the requested direction on this port",
+            )
         if name == "check-sonic-acl":
             cmd.add_argument(
                 "--status",
@@ -1035,6 +1048,14 @@ def main():
             if not report["passed_observation_checks"]:
                 raise SystemExit(1)
             return
+        if args.action == "check-acl":
+            report = check_acl_flows(
+                args.platform, text, args.flows.read_text(encoding="utf-8"), args.interface
+            )
+            print(json.dumps(report, indent=2))
+            if not report["passed_known_checks"]:
+                raise SystemExit(1)
+            return
         if args.action == "check-sonic-acl":
             from .sonic_acl_check import check_sonic_acl
 
@@ -1143,6 +1164,8 @@ def main():
             cli.error("Cannot read or validate the SONiC FRR routing files or link settings")
         if args.action in {"parse-sonic-frr-bgp", "translate-sonic-frr-bgp"}:
             cli.error("Cannot read or validate the standalone SONiC FRR BGP configuration")
+        if args.action == "check-acl":
+            cli.error("Cannot validate the ACL, traffic examples or requested binding")
         if args.action == "check-sonic-acl":
             cli.error("Cannot compare the SONiC ACL configuration and status sample")
         if args.action == "check-sonic-redirect":

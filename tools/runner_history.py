@@ -67,8 +67,15 @@ def inputs(records):
             if not isinstance(group, dict) or not group:
                 raise ValueError("Empty runner digest group")
             for name, digest in sorted(group.items()):
-                if not _path(name).startswith("lab/"):
-                    raise ValueError("Expected a lab script or input")
+                # Translation trials also pin the source configuration, converter
+                # and bundled YANG model that produced the device commands.
+                if not re.fullmatch(
+                    r"lab/.+|examples/[^/]+\.cfg|opennv_rosetta/[^/]+\.py|"
+                    r"ntc_rosetta/yang/openconfig/release/models/.+\.yang|"
+                    r"fixtures/devices/acl/(?:ordering/)?[^/]+\.(?:cfg|json)",
+                    _path(name),
+                ):
+                    raise ValueError("Expected a lab script or translation input")
                 yield record, revision, name, _digest(digest)
     if not seen:
         raise ValueError("No archived trials")

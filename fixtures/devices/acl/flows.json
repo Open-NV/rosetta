@@ -1,0 +1,182 @@
+[
+  {
+    "acl": "WEB4",
+    "direction": "ingress",
+    "protocol": "udp",
+    "source": "192.0.2.53",
+    "source-port": 41001,
+    "destination": "198.51.100.10",
+    "destination-port": 5299,
+    "expected": "deny"
+  },
+  {
+    "acl": "WEB4",
+    "direction": "ingress",
+    "protocol": "udp",
+    "source": "192.0.2.53",
+    "source-port": 41005,
+    "destination": "198.51.100.10",
+    "destination-port": 5300,
+    "expected": "permit"
+  },
+  {
+    "acl": "WEB4",
+    "direction": "ingress",
+    "protocol": "udp",
+    "source": "192.0.2.53",
+    "source-port": 41009,
+    "destination": "198.51.100.10",
+    "destination-port": 5305,
+    "expected": "permit"
+  },
+  {
+    "acl": "WEB4",
+    "direction": "ingress",
+    "protocol": "udp",
+    "source": "192.0.2.53",
+    "source-port": 41013,
+    "destination": "198.51.100.10",
+    "destination-port": 5310,
+    "expected": "permit"
+  },
+  {
+    "acl": "WEB4",
+    "direction": "ingress",
+    "protocol": "udp",
+    "source": "192.0.2.53",
+    "source-port": 41017,
+    "destination": "198.51.100.10",
+    "destination-port": 5311,
+    "expected": "deny"
+  },
+  {
+    "acl": "WEB4",
+    "direction": "ingress",
+    "protocol": "tcp",
+    "source": "192.0.2.53",
+    "source-port": 41021,
+    "destination": "198.51.100.10",
+    "destination-port": 443,
+    "expected": "permit"
+  },
+  {
+    "acl": "WEB4",
+    "direction": "ingress",
+    "protocol": "tcp",
+    "source": "192.0.2.53",
+    "source-port": 41025,
+    "destination": "198.51.100.10",
+    "destination-port": 444,
+    "expected": "deny"
+  },
+  {
+    "acl": "WEB4",
+    "direction": "ingress",
+    "protocol": "udp",
+    "source": "192.0.2.54",
+    "source-port": 41029,
+    "destination": "198.51.100.10",
+    "destination-port": 5305,
+    "expected": "deny"
+  },
+  {
+    "acl": "WEB4",
+    "direction": "ingress",
+    "protocol": "tcp",
+    "source": "192.0.2.53",
+    "source-port": 41033,
+    "destination": "198.51.100.11",
+    "destination-port": 443,
+    "expected": "deny"
+  },
+  {
+    "acl": "WEB6",
+    "direction": "egress",
+    "protocol": "udp",
+    "source": "2001:db8:1::53",
+    "source-port": 41001,
+    "destination": "2001:db8:2::10",
+    "destination-port": 5299,
+    "expected": "deny"
+  },
+  {
+    "acl": "WEB6",
+    "direction": "egress",
+    "protocol": "udp",
+    "source": "2001:db8:1::53",
+    "source-port": 41005,
+    "destination": "2001:db8:2::10",
+    "destination-port": 5300,
+    "expected": "permit"
+  },
+  {
+    "acl": "WEB6",
+    "direction": "egress",
+    "protocol": "udp",
+    "source": "2001:db8:1::53",
+    "source-port": 41009,
+    "destination": "2001:db8:2::10",
+    "destination-port": 5305,
+    "expected": "permit"
+  },
+  {
+    "acl": "WEB6",
+    "direction": "egress",
+    "protocol": "udp",
+    "source": "2001:db8:1::53",
+    "source-port": 41013,
+    "destination": "2001:db8:2::10",
+    "destination-port": 5310,
+    "expected": "permit"
+  },
+  {
+    "acl": "WEB6",
+    "direction": "egress",
+    "protocol": "udp",
+    "source": "2001:db8:1::53",
+    "source-port": 41017,
+    "destination": "2001:db8:2::10",
+    "destination-port": 5311,
+    "expected": "deny"
+  },
+  {
+    "acl": "WEB6",
+    "direction": "egress",
+    "protocol": "tcp",
+    "source": "2001:db8:1::53",
+    "source-port": 41021,
+    "destination": "2001:db8:2::10",
+    "destination-port": 443,
+    "expected": "permit"
+  },
+  {
+    "acl": "WEB6",
+    "direction": "egress",
+    "protocol": "tcp",
+    "source": "2001:db8:1::53",
+    "source-port": 41025,
+    "destination": "2001:db8:2::10",
+    "destination-port": 444,
+    "expected": "deny"
+  },
+  {
+    "acl": "WEB6",
+    "direction": "egress",
+    "protocol": "udp",
+    "source": "2001:db8:1::54",
+    "source-port": 41029,
+    "destination": "2001:db8:2::10",
+    "destination-port": 5305,
+    "expected": "deny"
+  },
+  {
+    "acl": "WEB6",
+    "direction": "egress",
+    "protocol": "tcp",
+    "source": "2001:db8:1::53",
+    "source-port": 41033,
+    "destination": "2001:db8:2::11",
+    "destination-port": 443,
+    "expected": "deny"
+  }
+]

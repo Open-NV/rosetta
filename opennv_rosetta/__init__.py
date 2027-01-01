@@ -1,5 +1,6 @@
 """OpenNV Rosetta offline interface."""
 
+from .acl_flow_check import check_acl_flows
 from .addon import parse_cli_addon, render_cli_addon
 from .device_check import check_device
 from .eos_session import EOSSession, audit_eos_session, parse_eos_session, render_eos_session
@@ -22,6 +23,7 @@ __all__ = [
     "audit_preview",
     "audit_readbacks",
     "check_device",
+    "check_acl_flows",
     "check_sonic_acl",
     "check_sonic_redirect",
     "merge",

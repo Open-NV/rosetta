@@ -38,6 +38,7 @@ COPY evc.psv evc-explicit.psv run-c8000v-evc.exp /lab/
 COPY bfd.cfg run-c8000v-bfd.exp /lab/
 COPY bfd-static.cfg run-c8000v-bfd-static.exp /lab/
 COPY bfd_path.py bfd_wire.py rip_peer.py /peer/lab/c8000v/
+COPY acl_portable_peer.py acl-portable.psv run-c8000v-acl-portable.exp /lab/
 COPY acl6_peer.py acl6.psv acl6-messages.psv run-c8000v-acl6.exp /lab/
 COPY probe.psv run-c8000v-probe.exp /lab/
 COPY run-c8000v-utd.exp run-c8000v-secondary.exp /lab/

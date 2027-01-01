@@ -219,6 +219,16 @@ if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = accounting ]; t
     exit 0
 fi
 
+if [ "${ROSETTA_C8000V_READBACK:-}" = acl-portable ]; then
+    target=/captures/c8000v-acl-portable.psv
+    test ! -e "$target"
+    echo '339a33a6fb7e63c3b5b3f0460cefb02be13f19bf9e8e4d5c081b6e78629cb6b3  /lab/acl-portable.psv' | sha256sum -c - >/dev/null
+    export ROSETTA_C8000V_SETTLE=1
+    timeout --signal=TERM --kill-after=30s 50m expect -f /lab/run-c8000v.exp "$image" "$target"
+    test -s "$target"
+    exit 0
+fi
+
 if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = acl6 ]; then
     target=/captures/c8000v-acl6.psv
     echo '85d047a80346483034eab9b002052da6c619dc399a857a72207310f87ab1630b  /lab/acl6-messages.psv' | sha256sum -c - >/dev/null

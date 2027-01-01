@@ -1,0 +1,121 @@
+# Save only known synthetic strings. A truncated or unfamiliar section
+# must never become evidence that the policy was absent or complete.
+proc portable_rule {family line} {
+    if {$family == 4} {
+        set rules {10 {permit tcp 192.0.2.0 0.0.0.255 host 198.51.100.10 eq 443} 20 {permit udp host 192.0.2.53 any range 5300 5310} 90 {deny ip any any}}
+    } else {
+        set rules {10 {permit tcp 2001:db8:1::/64 host 2001:db8:2::10 eq 443} 20 {permit udp host 2001:db8:1::53 any range 5300 5310} 90 {deny ipv6 any any}}
+    }
+    regsub -all { +} [string trim $line] " " text
+    foreach {number rule} $rules {
+        foreach body [list $rule [string map {"eq 443" "eq https"} $rule]] {
+            foreach form [list $body "$number $body" "sequence $number $body" "$body sequence $number"] {
+                if {[string equal -nocase $text $form]} { return 1 }
+            }
+        }
+    }
+    return 0
+}
+
+proc portable_read {out phase} {
+    global terms_prompt_pattern readback_timeout_seconds timeout
+    set_stage_timeout "portable ACL read" $readback_timeout_seconds $phase
+    set selected {}
+    set section ""
+    set count 0
+    set end 0
+    set status ok
+    send -- "show running-config\r"
+    expect {
+        -nocase -re $terms_prompt_pattern { exit 2 }
+        -re {([^\r\n]*)[\r\n]+} {
+            if {[incr count] > 4096} { exit 1 }
+            if {[catch {full_clean_line $expect_out(1,string)} line] ||
+                [regexp -nocase -- {--more--|press any key|^ *%|^ *banner |unknown command} $line]} {
+                set status invalid
+            } elseif {$line ne "" && $status eq "ok"} {
+                if {![regexp {^[ \t]} $line]} {
+                    set section ""
+                    if {$line eq "end"} { set end 1 }
+                    if {$line in {{ip access-list extended WEB4} {ipv6 access-list WEB6}}} {
+                        set section [string index $line end]
+                        if {[info exists seen($section)]} { set status invalid }
+                        set seen($section) 1
+                        lappend selected "head|$line"
+                    } elseif {$line in {{interface GigabitEthernet1} {interface GigabitEthernet2}}} {
+                        set section [string index $line end]
+                    } elseif {[regexp -nocase {^ipv?6? access-list .*WEB[46]\M} $line]} {
+                        set status invalid
+                    }
+                } elseif {$section in {4 6}} {
+                    if {[string length $line] > 130 || ![portable_rule $section $line]} {
+                        set status invalid
+                    } else {
+                        lappend selected "ace|$line"
+                    }
+                } elseif {$section in {1 2} && [regexp {^ +(ip access-group|ipv6 traffic-filter) } $line]} {
+                    if {$line in {{ ip access-group WEB4 in} { ipv6 traffic-filter WEB6 out}}} {
+                        lappend selected "bind|$section|$line"
+                    } else {
+                        set status invalid
+                    }
+                }
+            }
+            exp_continue -continue_timer
+        }
+        -re {ROSETTA-C8000V# *$} {
+            if {!$end} { set status invalid }
+            if {$status ne "ok"} { set selected {} }
+            puts $out "read|$phase|$status"
+            foreach item $selected { puts $out $item }
+            flush $out
+            if {$phase eq "before" && ($status ne "ok" || [llength $selected])} {
+                puts stderr "C8000V stage: portable ACL preflight failed"
+                exit 1
+            }
+        }
+        timeout { puts stderr "C8000V stage: portable ACL read timed out"; exit 124 }
+        eof { qemu_failure "portable ACL read" }
+    }
+}
+
+proc portable_run {} {
+    global capture
+    set f [open [file join [file dirname [info script]] acl-portable.psv] r]
+    set rows [split [string trimright [read $f] "\n"] "\n"]
+    close $f
+    # run-container.sh checks the complete plan digest before booting.
+    if {[llength $rows] != 26} { exit 1 }
+    foreach row $rows {
+        lassign [split $row "|"] stage id parent command
+        if {[llength [split $row "|"]] != 4 || $stage ni {unbound attached detached reapplied} ||
+            ![regexp {^[a-z0-9-]+$} $id] || [info exists seen($id)] ||
+            ![regexp {^[a-zA-Z0-9:. /-]+$} $command] ||
+            $parent ni {{} {interface GigabitEthernet1} {interface GigabitEthernet2} {ip access-list extended WEB4} {ipv6 access-list WEB6}}} { exit 1 }
+        set seen($id) 1
+    }
+    set exec {ROSETTA-C8000V# *$}
+    checked_command end $exec "leave portable ACL setup"
+    checked_command "terminal length 0" $exec "disable pagination"
+    checked_command "terminal width 200" $exec "avoid line wrapping"
+    eogre_settle 30 acl-portable
+    set out [open $capture {WRONLY CREAT EXCL} 0600]
+    puts $out "version|1"
+    portable_read $out before
+    foreach stage {unbound attached detached reapplied} {
+        probe_apply $out $rows $stage
+        eogre_settle 10 acl-portable
+        portable_read $out $stage
+        if {[catch {exec timeout 65 python3 -I /lab/acl_portable_peer.py $stage} result] ||
+            ![regexp {^traffic\|(unbound|attached|detached|reapplied)\|[01](\|[0-3]){20}\|[01]$} $result] ||
+            [lindex [split $result "|"] 1] ne $stage} {
+            puts $out "traffic|$stage|incomplete"
+        } else {
+            puts $out $result
+        }
+        flush $out
+        portable_read $out "$stage-late"
+        puts stderr "C8000V stage: portable ACL $stage recorded"
+    }
+    close $out
+}

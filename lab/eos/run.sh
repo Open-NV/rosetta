@@ -43,6 +43,7 @@ Commands:
   macsec-status  compare switch status with a detached MACsec profile
   license-help   check licensing command help and keyless hardware entropy selection
   ospf-paths     verify OSPF equal-cost path limits across two routing contexts
+  acl-traffic    test translated IPv4 and IPv6 rules across two isolated Ethernet links
   acl-portable   read back dual-stack filters and Ethernet1 bindings
   pause-priority check whether priority rules survive PFC mode changes on Ethernet1
   pause-link     compare flow control settings and operational state on Ethernet1
@@ -320,6 +321,13 @@ run_configuration() {
     return 0
   fi
   case "$mode" in
+    acl-traffic)
+      local acl_dir="$CAPTURE_DIR/$mode"
+      mkdir -m700 "$acl_dir" || return 1
+      run_bounded 360 "$acl_dir/session.log" python3 "$SCRIPT_DIR/link/acl_traffic.py" "$cid" "$acl_dir/observations.json" || return $?
+      test -s "$acl_dir/observations.json"
+      return $?
+      ;;
     bgp-reflector)
       local rr_dir="$CAPTURE_DIR/bgp-reflector"
       mkdir -m 700 "$rr_dir" || return 1
@@ -975,8 +983,8 @@ run_configuration() {
 
 start_container() {
   local mode="${1:-baseline}" scenario="${1:-baseline}"
-  # Both static tests use the same base guest and upstream links.
-  if [[ "$scenario" == static-traffic ]]; then mode=static-paths; fi
+  # These tests share the isolated routing guest and private Ethernet links.
+  if [[ "$scenario" == static-traffic || "$scenario" == acl-traffic ]]; then mode=static-paths; fi
   # Use the same isolated switch as the view check. No network peer is needed.
   if [[ "$scenario" == macsec || "$scenario" == macsec-portable || "$scenario" == environment ]]; then mode=views; fi
   if [[ "$scenario" == learning ]]; then mode=fdb; fi
@@ -1125,7 +1133,7 @@ exec /sbin/init "$@"'
     campaign_env+=(--env ROSETTA_EOS_ACCESS=1 --env ROSETTA_EOS_RIP_TAGGED=1)
   elif [[ "$mode" == 'static-paths' ]]; then
     campaign_env+=(--env ROSETTA_EOS_ACCESS=1 --env ROSETTA_EOS_STATIC_PATHS=1)
-    if [[ "$scenario" == static-traffic ]]; then
+    if [[ "$scenario" == static-traffic || "$scenario" == acl-traffic ]]; then
       campaign_env+=(--env ROSETTA_EOS_STATIC_TRAFFIC=1)
     fi
   elif [[ "$mode" == 'client-lease' ]]; then
@@ -1247,6 +1255,7 @@ case "$command_name" in
   vlan-restart|vlan-path|ethernet-security|source-guard|views|secondary|smart-relay|client-lease|static-paths|management|transactions|timed-session|license-help|macsec-status|macsec-portable|ospf-paths|fdb|fdb-context|bfd-static|bfd-auto|bfd-distance|bfd-help|declarations|repositories|hierarchy|repo-update) start_container "$command_name" ;;
   fdb-openconfig) start_container fdb-context ;;
   static-traffic) start_container static-traffic ;;
+  acl-traffic) start_container acl-traffic ;;
   environment) start_container environment ;;
   macsec) start_container macsec ;;
   dcbx) start_container dcbx ;;

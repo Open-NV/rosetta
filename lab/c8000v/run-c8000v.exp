@@ -61,13 +61,14 @@ set bfd_static [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA
 set partner hubport,id=isolated0,hubid=1
 set lan hubport,id=isolated1,hubid=2
 set acl6 [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "acl6"}]
+set portable [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "acl-portable"}]
 set mac0 ""
 set mac1 ""
-if {$acl6} {
+if {$acl6 || $portable} {
     set mac0 ",mac=52:54:00:12:34:56"
     set mac1 ",mac=52:54:00:12:34:57"
 }
-if {$rip_peer || $bfd_static || $acl6} {
+if {$rip_peer || $bfd_static || $acl6 || $portable} {
     set partner socket,id=isolated0,udp=127.0.0.1:21701,localaddr=127.0.0.1:21711
     set lan socket,id=isolated1,udp=127.0.0.1:21702,localaddr=127.0.0.1:21712
 }
@@ -349,7 +350,7 @@ if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) 
     accounting_run
     exit 0
 }
-if {$acl6 || ([info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) in {probe utd secondary})} {
+if {$acl6 || $portable || ([info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) in {probe utd secondary})} {
     source [file join [file dirname [info script]] run-c8000v-full-readback.exp]
     source [file join [file dirname [info script]] run-c8000v-eogre.exp]
     source [file join [file dirname [info script]] run-c8000v-handoff.exp]
@@ -364,7 +365,10 @@ if {$acl6 || ([info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_
         utd_run
         exit 0
     }
-    if {$acl6} {
+    if {$portable} {
+        source [file join [file dirname [info script]] run-c8000v-acl-portable.exp]
+        portable_run
+    } elseif {$acl6} {
         source [file join [file dirname [info script]] run-c8000v-acl6.exp]
         acl6_run
     } else {
