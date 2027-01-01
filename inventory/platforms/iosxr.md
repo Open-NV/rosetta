@@ -78,7 +78,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Ethernet identity | V | — | — | [Vector 3](../../fixtures/typed/iosxr.json#L1600) | Aliases, slot/port/lane, description, subinterface naming and ranges |
 | Administrative state | V | — | — | [Vector 2](../../fixtures/typed/iosxr.json#L1657) | Shutdown, no shutdown, disable, absence, inherited defaults |
 | Frame size | P | [documented 1437](#source-1437) | [Path](../schema/search.md#match-iosxr-frame-size) | [Vector 3](../../fixtures/typed/iosxr.json#L1543) · [Strict 12](../../fixtures/research/iosxr.json#L3671) | System MTU, L2/L3 MTU, jumbo, MSS, DF and encapsulation overhead |
-| Port speed and duplex | H | — | — | [Plan 1](../../fixtures/hardware/iosxr.json#L48) | Autonegotiation, advertise sets, forced mode and partner mismatch |
+| Port speed and duplex | H | [documented 1636](#source-1636) | — | [Plan 5](../../fixtures/hardware/iosxr.json#L48) | Autonegotiation, advertise sets, forced mode and partner mismatch |
 | Optics and PHY | H | — | [Path](../schema/search.md#match-iosxr-optics-and-phy) | [Plan 1](../../fixtures/hardware/iosxr.json#L21) | Media type, DOM, laser controls, FEC, polarity and signal loss |
 | Ethernet pause | H | — | — | [Plan 1](../../fixtures/hardware/iosxr.json#L111) | Transmit and receive control, advertisement, peer response and pause counters |
 | NIC offload | ? | — | — | — | Checksum, segmentation, merging, switchdev, driver capability and packet captures |
@@ -647,3 +647,9 @@ The inside VRF can check TCP sequence numbers against CGN session state and filt
 **caveat** · [ASR 9000 IOS XR 26.x VSM NAT44](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/cgnat/configuration/guide/b-cgnat-cg-asr9k-26xx.pdf#page=54)
 
 Cisco describes a service module. Confirm the VSM, release, numeric TCP window and counter behavior on hardware. XRd and XRv configuration acceptance cannot establish this behavior.
+
+### Source 1636
+
+**documented** · [ASR 9000 IOS XR Gigabit Ethernet](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/interfaces/command/reference/b-interfaces-hardware-component-cr-asr9000/ethernet-interface-commands.html)
+
+Explicit negotiation on and off. Combining a manual speed and disabled negotiation assumes a supported copper module. Check the line card and software release before use.

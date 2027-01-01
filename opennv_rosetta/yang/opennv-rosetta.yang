@@ -8537,6 +8537,11 @@ module opennv-rosetta {
               description "Exact EOS interface speed choice, including any lane count. No optical or negotiation outcome is inferred.";
             }
             leaf speed-auto { type boolean; must ". = 'true'"; }
+            leaf-list advertised-speeds-mbps {
+              type uint16 { range "10 | 100 | 1000"; }
+              ordered-by user;
+              description "Explicit copper speed choices for Cisco negotiation.";
+            }
             container poe {
               presence "Explicit port power configuration.";
               description
@@ -8720,6 +8725,14 @@ module opennv-rosetta {
           leaf sonic-fast-linkup { type boolean; }
           leaf sonic-link-training { type boolean; }
           leaf sonic-autonegotiation { type boolean; }
+          leaf-list sonic-advertised-speeds {
+            type union {
+              type uint32 { range "1..1600000"; }
+              type enumeration { enum all; }
+            }
+            ordered-by user;
+            description "SONiC PORT advertised rates in Mbit/s, or all as the only entry.";
+          }
           leaf speed-mbps { type uint32 { range "1..1600000"; } }
           leaf fec { type enumeration { enum rs; enum fc; enum none; enum auto; } }
           leaf min-links { type uint16 { range "1..1024"; } }

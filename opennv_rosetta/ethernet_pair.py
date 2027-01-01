@@ -6,7 +6,7 @@ import re
 from dataclasses import dataclass
 
 from . import cisco_pause
-from .ethernet import CATALYST, PORTS, XR_MTU, xr_mtu_review, xr_payload
+from .ethernet import CATALYST, PORTS, XR_MTU, paired_negotiation, xr_mtu_review, xr_payload
 from .model import ROOT, ConfigError
 from .parsers import parse
 from .render import normalized, translate
@@ -166,6 +166,12 @@ def _endpoint(profile, text, selected):
     values = dict(config.get("ethernet", {}))
     values["port-name"] = ports[0]["name"]
     values["switching"] = _vlans(profile, model[ROOT], config)
+    if profile == "nxos" and values.get("autonegotiation") is False:
+        # The negative form disables negotiation without fixing a line rate.
+        values.pop("speed-mbps", None)
+    if "advertised-speeds-mbps" in values:
+        values["advertisements"] = values["advertised-speeds-mbps"]
+        values["autonegotiation"] = True
     if profile == "sonic":
         for field, key in (
             ("speed-mbps", "speed-mbps"),
@@ -174,6 +180,12 @@ def _endpoint(profile, text, selected):
         ):
             if field in config:
                 values[key] = config[field]
+        # PORT.speed can be dormant when autoneg is on. It does not
+        # substitute for an explicit list of advertised rates.
+        auto = values.get("autonegotiation")
+        if auto is True or (auto is None and "sonic-advertised-speeds" in config):
+            values.pop("speed-mbps", None)
+            values["advertisements"] = config.get("sonic-advertised-speeds", [])
     if values.get("disable-flow-control"):
         values["send-pause"] = values["receive-pause"] = False
     for key in ("enabled", "mtu", "routed", *XR_MTU):
@@ -188,6 +200,31 @@ def _endpoint(profile, text, selected):
             "iosxr-mtu-platform-and-encapsulation-review-required"
         }
     return values
+
+
+def _compare_speeds(a, b, issues, reviews, compared):
+    """Require a common explicit offer before accepting a negotiation match."""
+    offers = []
+    for port in (a, b):
+        rates = port.get("advertisements")
+        if rates is not None:
+            if not rates or "all" in rates or port.get("autonegotiation") is not True:
+                reviews.add("advertised-speeds-unknown")
+                return
+        elif (
+            "speed-mbps" in port
+            and port.get("autonegotiation") is True
+            and port.get("profile") in {"nxos", "eos"}
+        ):
+            rates = [port["speed-mbps"]]
+        else:
+            reviews.add("advertised-speeds-not-explicit-on-both")
+            return
+        offers.append(set(rates))
+    compared.add("advertised-speeds")
+    if not offers[0].intersection(offers[1]):
+        issues.add("no-common-advertised-speed")
+    reviews.add("negotiated-rate-unverified")
 
 
 def _compare_mtu(left, a, right, b, issues, reviews, compared):
@@ -280,12 +317,20 @@ def check_ethernet_pair(
         reviews.add("link-detection-disabled")
 
     for field in ("speed-mbps", "duplex", "autonegotiation"):
+        if field == "speed-mbps" and ("advertisements" in a or "advertisements" in b):
+            _compare_speeds(a, b, issues, reviews, compared)
+            continue
         if field not in a or field not in b or "auto" in (a.get(field), b.get(field)):
             reviews.add(field + "-not-explicit-on-both")
         else:
             compared.add(field)
             if a[field] != b[field]:
                 issues.add(field + "-mismatch")
+
+    if "autonegotiation" not in compared:
+        modes = [paired_negotiation(port["port-name"], port) for port in (a, b)]
+        if None not in modes and modes[0] != modes[1]:
+            issues.add("autonegotiation-mismatch")
 
     # FEC tokens are not interchangeable across vendor, optics and PHY profiles.
     if "fec" in a or "fec" in b:
@@ -323,7 +368,8 @@ def check_ethernet_pair(
     # An automatic or absent speed leaves the essential rate comparison open.
     mtu_checked = _compare_mtu(left_profile, a, right_profile, b, issues, reviews, compared)
     vlans_checked = _compare_vlans(a, b, issues, reviews, compared)
-    passed = mtu_checked and vlans_checked and not issues and "speed-mbps" in compared
+    rate_checked = bool(compared & {"speed-mbps", "advertised-speeds"})
+    passed = mtu_checked and vlans_checked and not issues and rate_checked
     return EthernetPairResult(
         passed, tuple(sorted(issues)), tuple(sorted(reviews)), tuple(sorted(compared))
     )

@@ -79,7 +79,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Ethernet identity | V | — | — | [Vector 3](../../fixtures/typed/ios.json#L1916) | Aliases, slot/port/lane, description, subinterface naming and ranges |
 | Administrative state | V | — | — | [Vector 2](../../fixtures/typed/ios.json#L1973) | Shutdown, no shutdown, disable, absence, inherited defaults |
 | Frame size | P | — | — | [Vector 3](../../fixtures/typed/ios.json#L1859) | System MTU, L2/L3 MTU, jumbo, MSS, DF and encapsulation overhead |
-| Port speed and duplex | H | — | — | [Plan 2](../../fixtures/hardware/ios.json#L30) | Autonegotiation, advertise sets, forced mode and partner mismatch |
+| Port speed and duplex | H | [documented 1633](#source-1633) | — | [Plan 5](../../fixtures/hardware/ios.json#L30) | Autonegotiation, advertise sets, forced mode and partner mismatch |
 | Optics and PHY | H | [caveat 62](#source-62) | — | [Plan 1](../../fixtures/hardware/ios.json#L147) | Media type, DOM, laser controls, FEC, polarity and signal loss |
 | Ethernet pause | H | [documented 1631](#source-1631) | — | [Plan 7](../../fixtures/hardware/ios.json#L102) | Transmit and receive control, advertisement, peer response and pause counters |
 | NIC offload | ? | — | — | — | Checksum, segmentation, merging, switchdev, driver capability and packet captures |
@@ -564,3 +564,9 @@ Classic IOS uses GigabitEthernet2 on the IR809 and GigabitEthernet5 on the IR829
 **documented** · [Catalyst 6500 IOS 15.4SY](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup6T/15_3_sy_swcg_6T/configuring_interfaces.html)
 
 Gigabit Ethernet send and receive each permit on, off and desired. A negotiated request alone cannot prove active pause behavior.
+
+### Source 1633
+
+**documented** · [Catalyst 2960 IOS 15.2(3)E](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_3_e/command/reference/cr_2960/cli3.pdf#page=74)
+
+Restrict speed negotiation to one or more supported copper rates. Confirm the partner offers a common speed.

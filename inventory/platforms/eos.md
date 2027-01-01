@@ -77,9 +77,9 @@ Example links open the first case in each group. Vector includes independent exp
 | Ethernet identity | V | [local-readback 904](#source-904) | [Path](../schema/search.md#match-eos-ethernet-identity) | [Vector 3](../../fixtures/typed/eos.json#L2185) | Aliases, slot/port/lane, description, subinterface naming and ranges |
 | Administrative state | V | [local-mismatch 313](#source-313) · [local-readback 904](#source-904) | [Path](../schema/search.md#match-eos-administrative-state) | [Vector 2](../../fixtures/typed/eos.json#L2242) | Shutdown, no shutdown, disable, absence, inherited defaults |
 | Frame size | P | [documented 1429](#source-1429) · [local-readback 1431](#source-1431) · [local-readback 1433](#source-1433) · [local-mismatch 1434](#source-1434) · [local-software-forwarding 1435](#source-1435) | [Path](../schema/search.md#match-eos-frame-size) | [Vector 7](../../fixtures/typed/eos.json#L2052) · [Strict 7](../../fixtures/research/eos.json#L3909) | System MTU, L2/L3 MTU, jumbo, MSS, DF and encapsulation overhead |
-| Port speed and duplex | H | [local-rejection 510](#source-510) · [local-readback 518](#source-518) | [Path](../schema/search.md#match-eos-port-speed-and-duplex) | [Plan 82](../../fixtures/hardware/eos.json#L84) | Autonegotiation, advertise sets, forced mode and partner mismatch |
+| Port speed and duplex | H | [local-rejection 510](#source-510) · [local-readback 518](#source-518) · [local-readback 1637](#source-1637) | [Path](../schema/search.md#match-eos-port-speed-and-duplex) | [Plan 82](../../fixtures/hardware/eos.json#L84) | Autonegotiation, advertise sets, forced mode and partner mismatch |
 | Optics and PHY | H | — | [Path](../schema/search.md#match-eos-optics-and-phy) | [Plan 1](../../fixtures/hardware/eos.json#L48) | Media type, DOM, laser controls, FEC, polarity and signal loss |
-| Ethernet pause | H | [local-readback 508](#source-508) | — | [Plan 2](../../fixtures/hardware/eos.json#L66) | Transmit and receive control, advertisement, peer response and pause counters |
+| Ethernet pause | H | [local-readback 508](#source-508) · [local-readback 1637](#source-1637) | — | [Plan 2](../../fixtures/hardware/eos.json#L66) | Transmit and receive control, advertisement, peer response and pause counters |
 | NIC offload | ? | — | — | — | Checksum, segmentation, merging, switchdev, driver capability and packet captures |
 | Hardware flow offload | ? | — | — | — | Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback |
 | Breakout and lanes | H | — | [Path](../schema/search.md#match-eos-breakout-and-lanes) | [Plan 2](../../fixtures/hardware/eos.json#L39) | Profile selection, child interfaces, naming, reload and dependency order |
@@ -2752,3 +2752,9 @@ The LACP system ID entered from the segment prompt did not stay in that mode or 
 **local-readback** · [cEOSarm-lab 4.35.8M Ethernet segment trial 2](../../fixtures/captures/eos/esi/trial-2/report.json)
 
 Eight cases matched. Both LACP system IDs appeared at port-channel scope. Static and automatic IDs, single-active mode, preference 10000 with no preemption and replacements at 0 and 65535 were retained. No peer election or traffic test.
+
+### Source 1637
+
+**local-readback** · [cEOSarm-lab 4.35.8M link trial 4](../../fixtures/captures/eos/link/trial-4.json)
+
+Four ports retained fixed and advertised 100 Mbps full-duplex forms and both symmetric pause choices. No link partner, physical negotiation or traffic test.

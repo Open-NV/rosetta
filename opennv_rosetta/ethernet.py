@@ -50,11 +50,12 @@ PORTS = {
 }
 CATALYST = r"(?:Ethernet|FastEthernet|GigabitEthernet|TenGigabitEthernet|TwentyFiveGigE|FortyGigabitEthernet|HundredGigE)[0-9]+(?:/[0-9]+){0,3}"
 XR_MTU = {"xr-frame-mtu": "mtu", "xr-ipv4-mtu": "ipv4 mtu", "xr-ipv6-mtu": "ipv6 mtu"}
-SONIC_SWITCHES = {
+SONIC_FIELDS = {
     "sonic-mpls-enabled",
     "sonic-fast-linkup",
     "sonic-link-training",
     "sonic-autonegotiation",
+    "sonic-advertised-speeds",
 }
 GROUP = r"[A-Za-z0-9][A-Za-z0-9_-]{0,31}"
 
@@ -164,9 +165,30 @@ def global_lines(system):
     return result
 
 
+def paired_negotiation(name, settings):
+    """Interpret complete speed/duplex pairs only for known command forms."""
+    if "autonegotiation" in settings or settings.get("port-settings"):
+        return settings.get("autonegotiation")
+    profile = settings.get("profile")
+    duplex = settings.get("duplex")
+    copper = re.fullmatch(r"(?:Fast|Gigabit)Ethernet[0-9]+(?:/[0-9]+){0,3}", name, re.IGNORECASE)
+    if profile in IOS and not copper:
+        return None
+    if settings.get("speed-auto") and (duplex == "auto" or profile == "eos"):
+        return True
+    if duplex in {"full", "half"} and "speed-mbps" in settings:
+        if profile == "vyos" or (profile in IOS | {"eos"} and settings["speed-mbps"] in (10, 100)):
+            return False
+    return None
+
+
 def _decode(profile, cmd):
     if cmd in FEC.get(profile, {}).values():
         return {"fec": cmd.split()[-1]}
+    if profile in IOS and (
+        m := re.fullmatch(r"speed auto ((?:10|100|1000)(?: (?:10|100|1000)){0,2})", cmd)
+    ):
+        return {"advertised-speeds-mbps": [int(s) for s in m[1].split()]}
     if profile in SPEEDS and (m := re.fullmatch(r"speed (auto|[1-9][0-9]{1,5})", cmd)):
         if m[1] == "auto" and profile != "iosxr":
             return {"speed-auto": True}
@@ -190,12 +212,14 @@ def _decode(profile, cmd):
         }
     if profile in {"iosxe", "iosxe_sdwan"} and cmd.startswith("port-settings "):
         m = re.fullmatch(
-            r"port-settings(?: speed ([1-9][0-9]{1,4}))?(?: duplex (auto|full|half))?(?: autoneg (enable|disable))?",
+            r"port-settings(?: speed (auto-list (?:10|100|1000)(?: (?:10|100|1000)){0,2}|[1-9][0-9]{1,4}))?(?: duplex (auto|full|half))?(?: autoneg (enable|disable))?",
             cmd,
         )
         _require(m and any(m.groups()))
         options = {"port-settings": True}
-        if m[1]:
+        if m[1] and m[1].startswith("auto-list "):
+            options["advertised-speeds-mbps"] = [int(s) for s in m[1].split()[1:]]
+        elif m[1]:
             allowed = {10, 100, 1000} if profile == "iosxe_sdwan" else SPEEDS[profile]
             _require(int(m[1]) in allowed)
             options["speed-mbps"] = int(m[1])
@@ -207,7 +231,10 @@ def _decode(profile, cmd):
         return options
     if profile == "iosxe_sdwan" and cmd == "no negotiation":
         return {"autonegotiation": False}
-    if profile in {"iosxe", "iosxe_sdwan"} and cmd in {"negotiation auto", "no negotiation auto"}:
+    if profile in {"iosxe", "iosxe_sdwan", "iosxr"} and cmd in {
+        "negotiation auto",
+        "no negotiation auto",
+    }:
         return {"autonegotiation": cmd == "negotiation auto"}
     if profile == "eos":
         if cmd == "speed auto":
@@ -316,7 +343,13 @@ def consume(profile, name, command, config):
     timers = {"carrier-up-ms", "carrier-down-ms"}
     _require(not (timers & target.keys() and timers & values.keys()))
     if "port-settings" in target or "port-settings" in values:
-        standard = {"speed-mbps", "speed-auto", "duplex", "autonegotiation"}
+        standard = {
+            "speed-mbps",
+            "speed-auto",
+            "advertised-speeds-mbps",
+            "duplex",
+            "autonegotiation",
+        }
         if profile == "iosxe_sdwan" and "port-settings" in target and "port-settings" in values:
             # The second request leaves unspecified values unchanged.
             # _add still rejects duplicate or contradictory fields.
@@ -350,6 +383,9 @@ def lines(settings):
             options.append(f"speed {speed}")
         if settings.get("speed-auto"):
             options.append("speed auto")
+        if "advertised-speeds-mbps" in settings:
+            prefix = "speed auto-list " if settings.get("port-settings") else "speed auto "
+            options.append(prefix + " ".join(map(str, settings["advertised-speeds-mbps"])))
         if duplex:
             options.append("duplex " + duplex)
         if settings.get("port-settings"):
@@ -452,9 +488,13 @@ def validate(system, interfaces):
                 and xr_interfaces.normalize_name(name) == name
             )
             profiles.add("iosxr")
-        if SONIC_SWITCHES & cfg.keys():
+        if SONIC_FIELDS & cfg.keys():
             _require(re.fullmatch(r"Ethernet[0-9]+", name))
             profiles.add("sonic")
+        if "sonic-advertised-speeds" in cfg:
+            rates = cfg["sonic-advertised-speeds"]
+            _require(rates and len(rates) == len(set(rates)))
+            _require(rates == ["all"] or all(type(rate) is int for rate in rates))
         if "ethernet" not in cfg:
             continue
         settings = cfg["ethernet"]
@@ -466,6 +506,15 @@ def validate(system, interfaces):
             )
         )
         gigabit = re.fullmatch(r"GigabitEthernet[0-9]+(?:/[0-9]+){0,3}", name, re.IGNORECASE)
+        if "advertised-speeds-mbps" in settings:
+            offers = settings["advertised-speeds-mbps"]
+            _require(profile in IOS | {"iosxe_sdwan"} and gigabit)
+            _require(offers and len(set(offers)) == len(offers))
+            _require(not ({"speed-mbps", "speed-auto"} & settings.keys()))
+            _require(settings.get("autonegotiation") is not False)
+            _require(settings.get("duplex") != "half" or 1000 not in offers)
+        if profile == "iosxr" and "autonegotiation" in settings:
+            _require(gigabit)
         if profile in IOS and (
             "send-pause" in settings or settings.get("receive-pause") == "desired"
         ):
@@ -588,5 +637,5 @@ def require_profile(platform, system, interfaces):
             raise ConfigError("Review IOS XR frame and IP MTUs before changing platforms")
         if "mtu" in cfg and platform == "iosxr":
             raise ConfigError("Choose an explicit IOS XR frame or IP MTU before translating")
-        if SONIC_SWITCHES & cfg.keys():
+        if SONIC_FIELDS & cfg.keys():
             _require(platform == "sonic")

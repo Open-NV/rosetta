@@ -547,6 +547,84 @@
       }
     }
   },
+  "ios-gigabit-offers-one": {
+    "native_sha256": "147b26fb3bcff313262d241f8926661592e1f14f449c9f864df584df86ac67fa",
+    "statements": 2,
+    "syntax_sha256": "c87693d463dc5116600251d55536267ddd8824385d7516d488a23922426836bb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "advertised-speeds-mbps": [
+                    100
+                  ],
+                  "profile": "ios"
+                },
+                "name": "GigabitEthernet0/1"
+              },
+              "name": "GigabitEthernet0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-gigabit-offers-three": {
+    "native_sha256": "add4ff651e96dc236dc09aeb4bd7bc3de1a6569f377bff8701f286d6734501a0",
+    "statements": 2,
+    "syntax_sha256": "1e262bfd1f5ebd943af3ab783b42aa602873db1ebaaa10f6717e9d0d50ff803b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "advertised-speeds-mbps": [
+                    10,
+                    100,
+                    1000
+                  ],
+                  "profile": "ios"
+                },
+                "name": "GigabitEthernet0/1"
+              },
+              "name": "GigabitEthernet0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-gigabit-offers-two": {
+    "native_sha256": "b0cd89cb8fdd0566de5ad6ba999e355e0638e214a41a89623fc05a35125fe1e1",
+    "statements": 2,
+    "syntax_sha256": "9a891d45436d2499ce67f5befe49da1f0f12019df71e4eec21a733c09f9fb04b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "advertised-speeds-mbps": [
+                    10,
+                    100
+                  ],
+                  "profile": "ios"
+                },
+                "name": "GigabitEthernet0/1"
+              },
+              "name": "GigabitEthernet0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
   "ios-gigabit-pause-both-desired": {
     "native_sha256": "756e1c5b9a024dac6c5b36337a308e77745c06d8573cc7eac2f1e121977f667b",
     "statements": 3,

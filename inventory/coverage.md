@@ -12,7 +12,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos | [246](../fixtures/typed/nxos.json) | [443](../fixtures/research/nxos.json) | 416 | 0 | 148 |
 | iosxr | [192](../fixtures/typed/iosxr.json) | [551](../fixtures/research/iosxr.json) | 476 | 52 | 142 |
 | eos | [260](../fixtures/typed/eos.json) | [579](../fixtures/research/eos.json) | 558 | 0 | 165 |
-| sonic | [147](../fixtures/typed/sonic.json) | [624](../fixtures/research/sonic.json) | 621 | 0 | 191 |
+| sonic | [147](../fixtures/typed/sonic.json) | [631](../fixtures/research/sonic.json) | 628 | 0 | 192 |
 | vyos | [260](../fixtures/typed/vyos.json) | [584](../fixtures/research/vyos.json) | 573 | 0 | 174 |
 
 ## ios
@@ -3740,6 +3740,13 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-lag-mode-static | port-aggregation | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-portchannel.yang#L80-L150) |
 | sonic-lag-mode-implicit-fast | lacp-port-channel | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-portchannel.yang#L80-L150) |
 | sonic-lag-mode-implicit-slow | lacp-port-channel | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-portchannel.yang#L80-L150) |
+| sonic-port-rates-fixed-25g | port-speed | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/port_auto_neg/port-auto-negotiation-design.md) |
+| sonic-port-rates-single-25g | port-speed | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/port_auto_neg/port-auto-negotiation-design.md) |
+| sonic-port-rates-multi | port-speed | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/port_auto_neg/port-auto-negotiation-design.md) |
+| sonic-port-rates-ordered | port-speed | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/port_auto_neg/port-auto-negotiation-design.md) |
+| sonic-port-rates-any | port-speed | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/port_auto_neg/port-auto-negotiation-design.md) |
+| sonic-port-rates-fallback | port-speed | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/port_auto_neg/port-auto-negotiation-design.md) |
+| sonic-port-rates-dormant | port-speed | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/port_auto_neg/port-auto-negotiation-design.md) |
 
 ## vyos
 

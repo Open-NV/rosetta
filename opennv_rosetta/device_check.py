@@ -1489,7 +1489,13 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         "ethernet" in system
         or "eos-track" in system
         or any(
-            {"ethernet", "sonic-autonegotiation", "sonic-fast-linkup", "sonic-link-training"}
+            {
+                "ethernet",
+                "sonic-autonegotiation",
+                "sonic-fast-linkup",
+                "sonic-link-training",
+                "sonic-advertised-speeds",
+            }
             & cfg.keys()
             for cfg in port_configs
         )

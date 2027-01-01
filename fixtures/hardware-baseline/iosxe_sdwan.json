@@ -661,6 +661,90 @@
       }
     }
   },
+  "iosxe-sdwan-gigabit-offers-one": {
+    "native_sha256": "b5980b7a27dc9f6b58158f6cf644faf4b026d7abeb6dd9586ca82e8a1c8442aa",
+    "statements": 2,
+    "syntax_sha256": "c6c28aecf6947b58f8fcfbd582d01a8f16028fe19775559a317f6d667a47e1fe",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "advertised-speeds-mbps": [
+                    100
+                  ],
+                  "autonegotiation": true,
+                  "port-settings": true,
+                  "profile": "iosxe_sdwan"
+                },
+                "name": "GigabitEthernet0/1/7"
+              },
+              "name": "GigabitEthernet0/1/7"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-gigabit-offers-three": {
+    "native_sha256": "0c2467e49dae85dce16b75067f051b238b722b5e17507de3e7c49f082a81948b",
+    "statements": 2,
+    "syntax_sha256": "adac084754aa7a87799690c7dc83a98abd13136a45c921954870599cfe636cd5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "advertised-speeds-mbps": [
+                    10,
+                    100,
+                    1000
+                  ],
+                  "autonegotiation": true,
+                  "port-settings": true,
+                  "profile": "iosxe_sdwan"
+                },
+                "name": "GigabitEthernet0/1/7"
+              },
+              "name": "GigabitEthernet0/1/7"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-gigabit-offers-two": {
+    "native_sha256": "3e30019616d925861903c05bcaa24dbe00a3631b9a063c95b9489e2c7b7411c9",
+    "statements": 2,
+    "syntax_sha256": "966aa860301a58aa68d6d02e0dc60a823170691b10e80272925d128c7c86abf0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "advertised-speeds-mbps": [
+                    10,
+                    100
+                  ],
+                  "autonegotiation": true,
+                  "port-settings": true,
+                  "profile": "iosxe_sdwan"
+                },
+                "name": "GigabitEthernet0/1/7"
+              },
+              "name": "GigabitEthernet0/1/7"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-sdwan-gigabit-pause-advertise": {
     "native_sha256": "aa123ce6eb49b063adbb63b86d63cbdc1f2b657dd598a5cae1353d4067a55dca",
     "statements": 2,

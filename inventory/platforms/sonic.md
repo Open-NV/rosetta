@@ -4,7 +4,7 @@
 
 Lab target — [SONiC VS](https://github.com/sonic-net/sonic-buildimage/blob/master/platform/vs/README.vsdocker.md) CONFIG_DB and software paths.
 
-Of 211 feature families, **123** have primary examples, **121** have strict offline cases and **124** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 211 feature families, **123** have primary examples, **121** have strict offline cases and **125** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -78,7 +78,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Ethernet identity | V | [local-readback 920](#source-920) | [Path](../schema/search.md#match-sonic-ethernet-identity) | [Vector 3](../../fixtures/typed/sonic.json#L1300) · [Strict 4](../../fixtures/research/sonic.json#L2740) | Aliases, slot/port/lane, description, subinterface naming and ranges |
 | Administrative state | V | [local-readback 23](#source-23) | [Path](../schema/search.md#match-sonic-administrative-state) | [Vector 2](../../fixtures/typed/sonic.json#L1357) · [Strict 1](../../fixtures/research/sonic.json#L3) | Shutdown, no shutdown, disable, absence, inherited defaults |
 | Frame size | P | [local-readback 1436](#source-1436) | [Path](../schema/search.md#match-sonic-frame-size) | [Vector 3](../../fixtures/typed/sonic.json#L1243) · [Strict 12](../../fixtures/research/sonic.json#L4000) | System MTU, L2/L3 MTU, jumbo, MSS, DF and encapsulation overhead |
-| Port speed and duplex | H | — | [Path](../schema/search.md#match-sonic-port-speed-and-duplex) | [Vector 6](../../fixtures/typed/sonic.json#L24) · [Plan 2](../../fixtures/hardware/sonic.json#L30) | Autonegotiation, advertise sets, forced mode and partner mismatch |
+| Port speed and duplex | H | [local-readback 1638](#source-1638) | [Path](../schema/search.md#match-sonic-port-speed-and-duplex) | [Vector 6](../../fixtures/typed/sonic.json#L24) · [Strict 7](../../fixtures/research/sonic.json#L4371) · [Plan 2](../../fixtures/hardware/sonic.json#L30) | Autonegotiation, advertise sets, forced mode and partner mismatch |
 | Optics and PHY | H | — | [Path](../schema/search.md#match-sonic-optics-and-phy) | [Vector 4](../../fixtures/typed/sonic.json#L138) · [Plan 1](../../fixtures/hardware/sonic.json#L39) | Media type, DOM, laser controls, FEC, polarity and signal loss |
 | Ethernet pause | N | [platform-limit 54](#source-54) | — | — | Transmit and receive control, advertisement, peer response and pause counters |
 | NIC offload | ? | — | — | — | Checksum, segmentation, merging, switchdev, driver capability and packet captures |
@@ -2951,3 +2951,9 @@ FRR again returned both FlowSpec families and link-state activation. Fabric expo
 **local-control-plane** · [SONiC VS cbd805516 FRR 10.7.1 trial 3](../../fixtures/captures/sonic/split/bgp/trial-3/trial.json)
 
 Independent FlowSpec withdrawals repeated. A peer saw one node and three links in domain 100 and matched all four withdrawals. Local type extraction returned no entries. No packet action or hardware test.
+
+### Source 1638
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 port rates](../../fixtures/captures/sonic/campaigns/sonic-port-rates-7/manifest.json)
+
+Seven PORT rows matched in CONFIG_DB, including fixed, advertised, ordered, all, fallback and dormant values. Storage only. Physical capability and peer negotiation are untested.

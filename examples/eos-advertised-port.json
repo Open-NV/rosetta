@@ -1,0 +1,20 @@
+{
+  "openconfig-interfaces:interfaces": {
+    "interface": [
+      {
+        "name": "Ethernet2",
+        "config": {
+          "name": "Ethernet2",
+          "type": "iana-if-type:ethernetCsmacd"
+        },
+        "openconfig-if-ethernet:ethernet": {
+          "config": {
+            "auto-negotiate": true,
+            "port-speed": "openconfig-if-ethernet:SPEED_100MB",
+            "duplex-mode": "FULL"
+          }
+        }
+      }
+    ]
+  }
+}

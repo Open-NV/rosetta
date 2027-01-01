@@ -4274,3 +4274,10 @@ iosxe-sdwan-appqoe-integrated|Application optimization
 iosxe-sdwan-appqoe-external-node|Application optimization
 iosxe-sdwan-appqoe-external-node-b|Application optimization
 iosxe-sdwan-appqoe-external-node-v6|Application optimization
+sonic-port-rates-fixed-25g|Port speed and duplex
+sonic-port-rates-single-25g|Port speed and duplex
+sonic-port-rates-multi|Port speed and duplex
+sonic-port-rates-ordered|Port speed and duplex
+sonic-port-rates-any|Port speed and duplex
+sonic-port-rates-fallback|Port speed and duplex
+sonic-port-rates-dormant|Port speed and duplex

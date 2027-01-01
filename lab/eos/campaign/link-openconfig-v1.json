@@ -1,0 +1,60 @@
+{
+  "case_set_id": "eos-link-openconfig-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "speed 100full",
+    "speed auto 100full",
+    "flowcontrol receive on",
+    "flowcontrol send on",
+    "flowcontrol receive off",
+    "flowcontrol send off"
+  ],
+  "cases": [
+    {
+      "id": "ethernet1-speed-100full",
+      "source": "https://www.arista.com/en/um-eos/eos-ethernet-ports",
+      "assumption": "A matching line confirms the setting on detached cEOS. Check physical capability and negotiation with a real peer.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "interface Ethernet1", "mode": "interface"},
+        {"command": "speed 100full", "mode": "interface"}
+      ],
+      "expected": ["interface Ethernet1", "speed 100full"]
+    },
+    {
+      "id": "ethernet2-speed-auto-100full",
+      "source": "https://www.arista.com/en/um-eos/eos-ethernet-ports",
+      "assumption": "A matching line confirms the setting on detached cEOS. Check physical capability and negotiation with a real peer.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "interface Ethernet2", "mode": "interface"},
+        {"command": "speed auto 100full", "mode": "interface"}
+      ],
+      "expected": ["interface Ethernet2", "speed auto 100full"]
+    },
+    {
+      "id": "ethernet3-flowcontrol-on",
+      "source": "https://www.arista.com/en/um-eos/eos-ethernet-ports",
+      "assumption": "Check the two saved directions on detached cEOS. Confirm pause behavior under load on physical ports.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "interface Ethernet3", "mode": "interface"},
+        {"command": "flowcontrol receive on", "mode": "interface"},
+        {"command": "flowcontrol send on", "mode": "interface"}
+      ],
+      "expected": ["interface Ethernet3", "flowcontrol receive on", "flowcontrol send on"]
+    },
+    {
+      "id": "ethernet4-flowcontrol-off",
+      "source": "https://www.arista.com/en/um-eos/eos-ethernet-ports",
+      "assumption": "Check the two saved directions on detached cEOS. Confirm pause behavior under load on physical ports.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "interface Ethernet4", "mode": "interface"},
+        {"command": "flowcontrol receive off", "mode": "interface"},
+        {"command": "flowcontrol send off", "mode": "interface"}
+      ],
+      "expected": ["interface Ethernet4", "flowcontrol receive off", "flowcontrol send off"]
+    }
+  ]
+}

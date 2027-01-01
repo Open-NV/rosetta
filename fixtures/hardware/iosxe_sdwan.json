@@ -1582,5 +1582,32 @@
     "native": "interface GigabitEthernet 0/0/5\n no negotiation\n",
     "scope": "Cisco IOS XE Catalyst SD-WAN qualified CLI template, 17.2.1v or supported successor with a supported Gigabit Ethernet port and isolated physical partner.",
     "verification": "On an isolated physical pair, compare Manager preview and both device configuration views. Record advertised pause, active directions, speed and duplex and per-end pause counters before and after a controlled test."
+  },
+  {
+    "id": "iosxe-sdwan-gigabit-offers-one",
+    "feature": "Port speed and duplex",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html",
+    "assumption": "Check Manager 26.2.1 preview and the RJ45 port. Space-separated values follow the Catalyst 9400 spelling. Confirm the saved YANG form and the peer advertisement.",
+    "native": "interface GigabitEthernet0/1/7\n port-settings speed auto-list 100 autoneg enable\n!\n",
+    "scope": "Cisco Catalyst SD-WAN 26.2.1, Manager-controlled RJ45 Gigabit Ethernet port",
+    "verification": "Preview the generated commands in Manager and compare the deployed YANG settings. Confirm the saved speed list and reported partner capabilities. Test a peer with one common rate and a peer with no common rate."
+  },
+  {
+    "id": "iosxe-sdwan-gigabit-offers-two",
+    "feature": "Port speed and duplex",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html",
+    "assumption": "Check Manager 26.2.1 preview and the RJ45 port. Space-separated values follow the Catalyst 9400 spelling. Confirm the saved YANG form and the peer advertisement.",
+    "native": "interface GigabitEthernet0/1/7\n port-settings speed auto-list 10 100 autoneg enable\n!\n",
+    "scope": "Cisco Catalyst SD-WAN 26.2.1, Manager-controlled RJ45 Gigabit Ethernet port",
+    "verification": "Preview the generated commands in Manager and compare the deployed YANG settings. Confirm the saved speed list and reported partner capabilities. Test a peer with one common rate and a peer with no common rate."
+  },
+  {
+    "id": "iosxe-sdwan-gigabit-offers-three",
+    "feature": "Port speed and duplex",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html",
+    "assumption": "Check Manager 26.2.1 preview and the RJ45 port. Space-separated values follow the Catalyst 9400 spelling. Confirm the saved YANG form and the peer advertisement.",
+    "native": "interface GigabitEthernet0/1/7\n port-settings speed auto-list 10 100 1000 autoneg enable\n!\n",
+    "scope": "Cisco Catalyst SD-WAN 26.2.1, Manager-controlled RJ45 Gigabit Ethernet port",
+    "verification": "Preview the generated commands in Manager and compare the deployed YANG settings. Confirm the saved speed list and reported partner capabilities. Test a peer with one common rate and a peer with no common rate."
   }
 ]

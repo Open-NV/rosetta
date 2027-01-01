@@ -1294,6 +1294,100 @@
       }
     }
   },
+  "iosxr-gigabit-negotiation-disable": {
+    "native_sha256": "82802a37fc49e4274e6a36c09476e09eaffd7e4a9aa3eab3707e5461757b97b0",
+    "statements": 2,
+    "syntax_sha256": "100128de00c4892e95505988a047b48bfb7f1aaadb913a0f63c38aa139480623",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "autonegotiation": false,
+                  "profile": "iosxr"
+                },
+                "name": "GigabitEthernet0/0/0/1"
+              },
+              "name": "GigabitEthernet0/0/0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-gigabit-negotiation-enable": {
+    "native_sha256": "ad11d053eba46077122822b5671be027c5cc2ae80403d31f1928e9c3e0b9d47a",
+    "statements": 2,
+    "syntax_sha256": "9045f7aa45c0c8d48ebd76c6c5e999e07162102bbd9a16883e24aed596ace30a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "autonegotiation": true,
+                  "profile": "iosxr"
+                },
+                "name": "GigabitEthernet0/0/0/1"
+              },
+              "name": "GigabitEthernet0/0/0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-gigabit-negotiation-fixed-10": {
+    "native_sha256": "e7291514628db0a47b5fa822f55ece725e4b0dc6a824ff34fca15dfe5d97fd3e",
+    "statements": 3,
+    "syntax_sha256": "94ef66bc37d886777c5ed7cc9788f3954603721579931beac6eb9200dc895eb5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "autonegotiation": false,
+                  "profile": "iosxr",
+                  "speed-mbps": 10
+                },
+                "name": "GigabitEthernet0/0/0/1"
+              },
+              "name": "GigabitEthernet0/0/0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-gigabit-negotiation-fixed-100": {
+    "native_sha256": "17a7a8ef41d3a738e8c6121dd60adb650646fa63b04ae6f46adf2682dfda6c56",
+    "statements": 3,
+    "syntax_sha256": "056ae4e34c4e21624164d0aafd12a2363e9ee3d21a744c887f3ee0554aaf5053",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "autonegotiation": false,
+                  "profile": "iosxr",
+                  "speed-mbps": 100
+                },
+                "name": "GigabitEthernet0/0/0/1"
+              },
+              "name": "GigabitEthernet0/0/0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxr-iccp-attachment-1": {
     "native_sha256": "9b40f7fb06d3d91708f2a8268d8e67dd9bf105a8701233e410455b57d7fa3d31",
     "statements": 23,

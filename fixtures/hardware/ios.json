@@ -853,5 +853,32 @@
     "native": "interface GigabitEthernet3/7\n flowcontrol receive desired\n",
     "scope": "Catalyst 6500 running IOS 15.4SY with a supported Gigabit Ethernet port and isolated physical partner.",
     "verification": "Compare the saved commands with administrative and operational pause settings at both ends. Record receive and transmit counter changes for each direction under controlled load, then restore the original settings."
+  },
+  {
+    "id": "ios-gigabit-offers-one",
+    "feature": "Port speed and duplex",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_3_e/command/reference/cr_2960/cli3.pdf#page=74",
+    "assumption": "Assume copper RJ45 with every selected rate supported. Check the advertised set and peer capabilities before testing the negotiated rate.",
+    "native": "interface GigabitEthernet0/1\n speed auto 100\n!\n",
+    "scope": "Cisco Catalyst 2960, IOS 15.2(3)E Gigabit copper port",
+    "verification": "Confirm the saved speed list and reported partner capabilities. Test a peer with one common rate and a peer with no common rate."
+  },
+  {
+    "id": "ios-gigabit-offers-two",
+    "feature": "Port speed and duplex",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_3_e/command/reference/cr_2960/cli3.pdf#page=74",
+    "assumption": "Assume copper RJ45 with every selected rate supported. Check the advertised set and peer capabilities before testing the negotiated rate.",
+    "native": "interface GigabitEthernet0/1\n speed auto 10 100\n!\n",
+    "scope": "Cisco Catalyst 2960, IOS 15.2(3)E Gigabit copper port",
+    "verification": "Confirm the saved speed list and reported partner capabilities. Test a peer with one common rate and a peer with no common rate."
+  },
+  {
+    "id": "ios-gigabit-offers-three",
+    "feature": "Port speed and duplex",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_3_e/command/reference/cr_2960/cli3.pdf#page=74",
+    "assumption": "Assume copper RJ45 with every selected rate supported. Check the advertised set and peer capabilities before testing the negotiated rate.",
+    "native": "interface GigabitEthernet0/1\n speed auto 10 100 1000\n!\n",
+    "scope": "Cisco Catalyst 2960, IOS 15.2(3)E Gigabit copper port",
+    "verification": "Confirm the saved speed list and reported partner capabilities. Test a peer with one common rate and a peer with no common rate."
   }
 ]

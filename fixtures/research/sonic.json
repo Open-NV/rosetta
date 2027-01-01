@@ -4366,5 +4366,54 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-portchannel.yang#L80-L150",
     "assumption": "Two existing Ethernet ports in the same aggregate. Verify that the switch implements the requested runner and timer. An omitted type or timer stays unspecified. CONFIG_DB alone cannot establish negotiation or forwarding.",
     "native": "{\n  \"PORTCHANNEL\": {\n    \"PortChannel10\": {\n      \"description\": \"LAB-LAG\",\n      \"fast_rate\": \"false\"\n    }\n  },\n  \"PORTCHANNEL_MEMBER\": {\n    \"PortChannel10|Ethernet0\": {},\n    \"PortChannel10|Ethernet4\": {}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-port-rates-fixed-25g",
+    "feature": "port-speed",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/port_auto_neg/port-auto-negotiation-design.md",
+    "assumption": "Set a fixed 25 Gbit/s rate. Verify that the target port supports it with negotiation off.",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"autoneg\": \"off\",\n      \"speed\": \"25000\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-port-rates-single-25g",
+    "feature": "port-speed",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/port_auto_neg/port-auto-negotiation-design.md",
+    "assumption": "Offer only 25 Gbit/s. Compare advertised capabilities on the peer before testing traffic.",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"autoneg\": \"on\",\n      \"adv_speeds\": \"25000\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-port-rates-multi",
+    "feature": "port-speed",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/port_auto_neg/port-auto-negotiation-design.md",
+    "assumption": "Offer three rates. Check which are available on the physical port and the negotiation partner.",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"autoneg\": \"on\",\n      \"adv_speeds\": \"10000,25000,100000\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-port-rates-ordered",
+    "feature": "port-speed",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/port_auto_neg/port-auto-negotiation-design.md",
+    "assumption": "Retain input order. The listed order does not imply a negotiation preference.",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"autoneg\": \"on\",\n      \"adv_speeds\": \"100000,25000,50000\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-port-rates-any",
+    "feature": "port-speed",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/port_auto_neg/port-auto-negotiation-design.md",
+    "assumption": "Explicitly advertise all available rates. Inspect the actual list on the selected module.",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"autoneg\": \"on\",\n      \"adv_speeds\": \"all\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-port-rates-fallback",
+    "feature": "port-speed",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/port_auto_neg/port-auto-negotiation-design.md",
+    "assumption": "Keep the configured fixed rate separate from the active advertisement. Check the upgrade history and effective port settings.",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"autoneg\": \"on\",\n      \"speed\": \"100000\",\n      \"adv_speeds\": \"10000,25000\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-port-rates-dormant",
+    "feature": "port-speed",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/port_auto_neg/port-auto-negotiation-design.md",
+    "assumption": "Keep a dormant offer alongside the forced rate. Verify the switch uses the fixed rate with negotiation off.",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"autoneg\": \"off\",\n      \"speed\": \"25000\",\n      \"adv_speeds\": \"100000\"\n    }\n  }\n}\n"
   }
 ]

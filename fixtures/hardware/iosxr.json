@@ -1159,5 +1159,41 @@
     "native": "service cgn LAB-CGN\n service-type nat44 LAB-NAT\n  inside-vrf LAB-IN\n   map outside-vrf LAB-OUT outsideServiceApp ServiceApp2 address-pool 198.51.100.0/24\n   filter-policy\n   firewall protocol tcp\n    sequence-check 10",
     "scope": "Cisco ASR 9000, IOS XR 26.x CGv6 guide, NAT44 on a physical VSM. Requires an isolated service and inside VRF.",
     "verification": "Read back the complete VRF hierarchy. Match NAT44 session entries, return-filter counters and TCP delivery to each VRF and confirm removal restores the lab baseline."
+  },
+  {
+    "id": "iosxr-gigabit-negotiation-enable",
+    "feature": "Port speed and duplex",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/interfaces/command/reference/b-interfaces-hardware-component-cr-asr9000/ethernet-interface-commands.html",
+    "assumption": "Confirm support for the installed 1GE optic and check the actual negotiated rate at both ends.",
+    "native": "interface GigabitEthernet0/0/0/1\n negotiation auto\n!\n",
+    "scope": "Cisco ASR 9000 IOS XR Gigabit Ethernet with compatible hardware",
+    "verification": "Compare the saved negotiation state and actual port speed on both ends. Test the link after a restart with compatible media."
+  },
+  {
+    "id": "iosxr-gigabit-negotiation-disable",
+    "feature": "Port speed and duplex",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/interfaces/command/reference/b-interfaces-hardware-component-cr-asr9000/ethernet-interface-commands.html",
+    "assumption": "Check that the installed module supports disabling negotiation and that the peer has a compatible manual mode.",
+    "native": "interface GigabitEthernet0/0/0/1\n no negotiation auto\n!\n",
+    "scope": "Cisco ASR 9000 IOS XR Gigabit Ethernet with compatible hardware",
+    "verification": "Compare the saved negotiation state and actual port speed on both ends. Test the link after a restart with compatible media."
+  },
+  {
+    "id": "iosxr-gigabit-negotiation-fixed-100",
+    "feature": "Port speed and duplex",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/interfaces/command/reference/b-interfaces-hardware-component-cr-asr9000/ethernet-interface-commands.html",
+    "assumption": "Assume a supported 1GE copper SFP and speed command. Confirm the card, PHY, port type, forced rate and matching peer. Do not apply to an optical port.",
+    "native": "interface GigabitEthernet0/0/0/1\n speed 100\n no negotiation auto\n!\n",
+    "scope": "Cisco ASR 9000 IOS XR Gigabit Ethernet with compatible hardware",
+    "verification": "Compare the saved negotiation state and actual port speed on both ends. Test the link after a restart with compatible media."
+  },
+  {
+    "id": "iosxr-gigabit-negotiation-fixed-10",
+    "feature": "Port speed and duplex",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/interfaces/command/reference/b-interfaces-hardware-component-cr-asr9000/ethernet-interface-commands.html",
+    "assumption": "Requires a compatible copper SFP and low-speed partner. Confirm speed support on the line card before trying this combination.",
+    "native": "interface GigabitEthernet0/0/0/1\n speed 10\n no negotiation auto\n!\n",
+    "scope": "Cisco ASR 9000 IOS XR Gigabit Ethernet with compatible hardware",
+    "verification": "Compare the saved negotiation state and actual port speed on both ends. Test the link after a restart with compatible media."
   }
 ]

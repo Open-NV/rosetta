@@ -16640,6 +16640,172 @@
       }
     }
   },
+  "sonic-port-rates-any": {
+    "native_sha256": "c396115f72d774d75b16146ebaa1846219045c79bd699b40855871347535e41a",
+    "statements": 1,
+    "syntax_sha256": "3e29046f3055ae016e086a27f546e9db083255ae6e6fef2961ac6b179839e1a5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet0",
+                "sonic-advertised-speeds": [
+                  "all"
+                ],
+                "sonic-autonegotiation": true
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-port-rates-dormant": {
+    "native_sha256": "fbecd86ab1d9ba37dd1fc2cfd987e75d9ad4ba59ff248d7aef8f690a8c21909e",
+    "statements": 1,
+    "syntax_sha256": "1d5e9fb2b3abf21ca652e155d24f45fadf43396afc6ce27a1e2ceea2bb392952",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet0",
+                "sonic-advertised-speeds": [
+                  100000
+                ],
+                "sonic-autonegotiation": false,
+                "speed-mbps": 25000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-port-rates-fallback": {
+    "native_sha256": "a9e92e60fe87661e4155a3725e2592b227c5a67a9037822459568e52735d4c4d",
+    "statements": 1,
+    "syntax_sha256": "c6a2cb9f483ddb65f4e451bd30418a333d79ecd05da36cff2c94b74c72458973",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet0",
+                "sonic-advertised-speeds": [
+                  10000,
+                  25000
+                ],
+                "sonic-autonegotiation": true,
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-port-rates-fixed-25g": {
+    "native_sha256": "dd5a44dd187b8529d2e3811345803602b3d38c0b0dc877c79082beb079bd4bb8",
+    "statements": 1,
+    "syntax_sha256": "2b1425c7f3d241b2276236c0e8d8e24c39bf431c9703324a17294402956cc683",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet0",
+                "sonic-autonegotiation": false,
+                "speed-mbps": 25000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-port-rates-multi": {
+    "native_sha256": "c87378354e6c11416bfee3e305b7b9c265aa354de3febafb395d966eccc46d31",
+    "statements": 1,
+    "syntax_sha256": "2ef352eec7bee6ad2b179d123ca6840f5566d17cf3351aef8744bea454cc751a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet0",
+                "sonic-advertised-speeds": [
+                  10000,
+                  25000,
+                  100000
+                ],
+                "sonic-autonegotiation": true
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-port-rates-ordered": {
+    "native_sha256": "f3acb551ca03d571382d37cd30abd1afc448f9d755dc683a05f7247339b3a93c",
+    "statements": 1,
+    "syntax_sha256": "5927059eea27b05d43cb2334b3db9733ad22eb2f9dda40325157ca35c94be537",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet0",
+                "sonic-advertised-speeds": [
+                  100000,
+                  25000,
+                  50000
+                ],
+                "sonic-autonegotiation": true
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-port-rates-single-25g": {
+    "native_sha256": "633b1f14d743965b00e3ccbc14d4d173eb0ddd8c1618975fcd12638b79f944e0",
+    "statements": 1,
+    "syntax_sha256": "cdb05b1b4462f7c5f5ad90cbbda6628682212669b28a4d63e3afcf9767f2c046",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet0",
+                "sonic-advertised-speeds": [
+                  25000
+                ],
+                "sonic-autonegotiation": true
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        }
+      }
+    }
+  },
   "sonic-portchannel-address": {
     "native_sha256": "1b3ceb775fc7d950af37d3bfa30b89ae3af81f0c201a54c42f00e4578a37c55b",
     "statements": 1,

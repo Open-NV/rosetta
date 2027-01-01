@@ -17,6 +17,7 @@ PORT_FIELDS = {
     "admin_status": "enabled",
     "macsec": "macsec",
     "speed": "speed-mbps",
+    "adv_speeds": "sonic-advertised-speeds",
     "fast_linkup": "sonic-fast-linkup",
     "autoneg": "sonic-autonegotiation",
     "link_training": "sonic-link-training",
@@ -97,6 +98,35 @@ def link_mtu(table, value):
     ):
         raise ConfigError("Invalid SONiC link MTU")
     return int(value)
+
+
+def advertised_speeds(value):
+    """Decode SONiC PORT.adv_speeds as `all` or canonical ordered integers."""
+    if not isinstance(value, str):
+        raise ConfigError("Invalid SONiC advertised speeds")
+    if value == "all":
+        return ["all"]
+    parts = value.split(",")
+    if any(not re.fullmatch(r"[1-9][0-9]{0,6}", part) for part in parts):
+        raise ConfigError("Invalid SONiC advertised speeds")
+    speeds = [int(part) for part in parts]
+    if any(speed > 1_600_000 for speed in speeds) or len(set(speeds)) != len(speeds):
+        raise ConfigError("Invalid SONiC advertised speeds")
+    return speeds
+
+
+def advertised_speeds_config(value):
+    """Validate typed model representation and render SONiC's comma string."""
+    if value == ["all"]:
+        return "all"
+    if (
+        not isinstance(value, list)
+        or not value
+        or any(type(speed) is not int or not 1 <= speed <= 1_600_000 for speed in value)
+        or len(set(value)) != len(value)
+    ):
+        raise ConfigError("Invalid SONiC advertised speeds")
+    return ",".join(str(speed) for speed in value)
 
 
 def validate_portchannel_settings(settings):
@@ -214,6 +244,9 @@ def port_config(table, key, fields):
     aliases = PORT_FIELDS if table == "PORT" else LAG_FIELDS
     cfg = {}
     for field, value in fields.items():
+        if table == "PORT" and field == "adv_speeds":
+            cfg[PORT_FIELDS[field]] = advertised_speeds(value)
+            continue
         if not isinstance(value, str):
             raise ConfigError("Unsupported SONiC port field or type")
         if field == "mtu":
@@ -352,7 +385,9 @@ def write_interface(result, row):
         if field not in cfg:
             continue
         value = cfg[field]
-        if db in PORT_SWITCHES:
+        if db == "adv_speeds":
+            value = advertised_speeds_config(value)
+        elif db in PORT_SWITCHES:
             value = PORT_SWITCHES[db][value]
         elif db == "macsec":
             value = value["policy"]

@@ -78,7 +78,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Ethernet identity | V | [local-readback 927](#source-927) | [Path](../schema/search.md#match-iosxe-ethernet-identity) | [Vector 3](../../fixtures/typed/iosxe.json#L2214) | Aliases, slot/port/lane, description, subinterface naming and ranges |
 | Administrative state | V | [local-incomplete 221](#source-221) · [local-incomplete 306](#source-306) · [local-incomplete 370](#source-370) · [local-readback 1352](#source-1352) | [Path](../schema/search.md#match-iosxe-administrative-state) | [Vector 2](../../fixtures/typed/iosxe.json#L2271) | Shutdown, no shutdown, disable, absence, inherited defaults |
 | Frame size | P | — | [Path](../schema/search.md#match-iosxe-frame-size) | [Vector 3](../../fixtures/typed/iosxe.json#L2157) | System MTU, L2/L3 MTU, jumbo, MSS, DF and encapsulation overhead |
-| Port speed and duplex | H | — | [Path](../schema/search.md#match-iosxe-port-speed-and-duplex) | [Plan 3](../../fixtures/hardware/iosxe.json#L21) | Autonegotiation, advertise sets, forced mode and partner mismatch |
+| Port speed and duplex | H | [documented 1634](#source-1634) | [Path](../schema/search.md#match-iosxe-port-speed-and-duplex) | [Plan 6](../../fixtures/hardware/iosxe.json#L21) | Autonegotiation, advertise sets, forced mode and partner mismatch |
 | Optics and PHY | H | [caveat 63](#source-63) | [Path](../schema/search.md#match-iosxe-optics-and-phy) | [Plan 2](../../fixtures/hardware/iosxe.json#L129) | Media type, DOM, laser controls, FEC, polarity and signal loss |
 | Ethernet pause | H | [documented 1632](#source-1632) | [Path](../schema/search.md#match-iosxe-ethernet-pause) | [Plan 6](../../fixtures/hardware/iosxe.json#L93) | Transmit and receive control, advertisement, peer response and pause counters |
 | NIC offload | ? | — | — | — | Checksum, segmentation, merging, switchdev, driver capability and packet captures |
@@ -1805,3 +1805,9 @@ Physical Ethernet EAPoL mappings, parent tag visibility and subinterface key-cha
 **documented** · [Catalyst 4500 IOS XE 3.11.xE](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst4500/XE3-11-0E/command/reference/xe-311-cmd/ch2a_ins.html)
 
 Directional pause controls include desired. Defaults depend on the module and port. Check other Catalyst families separately.
+
+### Source 1634
+
+**documented** · [Catalyst 9400 IOS XE 26.x](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9400/software/release/26-x/command_reference/b_26x_9400_cr/interface_and_hardware_commands.html)
+
+The combined speed auto-list form and legacy speed auto form select rates to offer. Verify media and module capabilities.

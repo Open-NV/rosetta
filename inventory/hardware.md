@@ -766,6 +766,30 @@ Preserve negotiated reception separately from an explicit on or off. A supported
 
 **Verification required**  Compare the saved commands with administrative and operational pause settings at both ends. Record receive and transmit counter changes for each direction under controlled load, then restore the original settings.
 
+### ios-gigabit-offers-one
+
+**Port speed and duplex** · Cisco Catalyst 2960, IOS 15.2(3)E Gigabit copper port · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_3_e/command/reference/cr_2960/cli3.pdf#page=74)
+
+Assume copper RJ45 with every selected rate supported. Check the advertised set and peer capabilities before testing the negotiated rate.
+
+**Verification required**  Confirm the saved speed list and reported partner capabilities. Test a peer with one common rate and a peer with no common rate.
+
+### ios-gigabit-offers-two
+
+**Port speed and duplex** · Cisco Catalyst 2960, IOS 15.2(3)E Gigabit copper port · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_3_e/command/reference/cr_2960/cli3.pdf#page=74)
+
+Assume copper RJ45 with every selected rate supported. Check the advertised set and peer capabilities before testing the negotiated rate.
+
+**Verification required**  Confirm the saved speed list and reported partner capabilities. Test a peer with one common rate and a peer with no common rate.
+
+### ios-gigabit-offers-three
+
+**Port speed and duplex** · Cisco Catalyst 2960, IOS 15.2(3)E Gigabit copper port · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_3_e/command/reference/cr_2960/cli3.pdf#page=74)
+
+Assume copper RJ45 with every selected rate supported. Check the advertised set and peer capabilities before testing the negotiated rate.
+
+**Verification required**  Confirm the saved speed list and reported partner capabilities. Test a peer with one common rate and a peer with no common rate.
+
 ## [iosxe](../fixtures/hardware/iosxe.json)
 
 ### iosxe-c9300-ptp-boundary
@@ -1303,6 +1327,30 @@ Leave local receive behavior unspecified. Negotiated transmission depends on pee
 Preserve negotiated reception separately from an explicit on or off. A supported full-duplex port is assumed.
 
 **Verification required**  Compare the saved commands with administrative and operational pause settings at both ends. Record receive and transmit counter changes for each direction under controlled load, then restore the original settings.
+
+### iosxe-gigabit-offers-one
+
+**Port speed and duplex** · Cisco Catalyst 9400, IOS XE 26.x copper port · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9400/software/release/26-x/command_reference/b_26x_9400_cr/interface_and_hardware_commands.html)
+
+Assume copper RJ45 with every selected rate supported. Check the advertised set and peer capabilities before testing the negotiated rate.
+
+**Verification required**  Confirm the saved speed list and reported partner capabilities. Test a peer with one common rate and a peer with no common rate.
+
+### iosxe-gigabit-offers-two
+
+**Port speed and duplex** · Cisco Catalyst 9400, IOS XE 26.x copper port · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9400/software/release/26-x/command_reference/b_26x_9400_cr/interface_and_hardware_commands.html)
+
+Assume copper RJ45 with every selected rate supported. Check the advertised set and peer capabilities before testing the negotiated rate.
+
+**Verification required**  Confirm the saved speed list and reported partner capabilities. Test a peer with one common rate and a peer with no common rate.
+
+### iosxe-gigabit-offers-three
+
+**Port speed and duplex** · Cisco Catalyst 9400, IOS XE 26.x copper port · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9400/software/release/26-x/command_reference/b_26x_9400_cr/interface_and_hardware_commands.html)
+
+Assume copper RJ45 with every selected rate supported. Check the advertised set and peer capabilities before testing the negotiated rate.
+
+**Verification required**  Confirm the saved speed list and reported partner capabilities. Test a peer with one common rate and a peer with no common rate.
 
 ## [iosxe_sdwan](../fixtures/hardware/iosxe_sdwan.json)
 
@@ -2713,6 +2761,30 @@ Explicitly disable automatic negotiation on a supported port. The peer, media, s
 Short negative form from the optional auto syntax. Rosetta emits the full negative form. Confirm the Manager preview and device meaning agree.
 
 **Verification required**  On an isolated physical pair, compare Manager preview and both device configuration views. Record advertised pause, active directions, speed and duplex and per-end pause counters before and after a controlled test.
+
+### iosxe-sdwan-gigabit-offers-one
+
+**Port speed and duplex** · Cisco Catalyst SD-WAN 26.2.1, Manager-controlled RJ45 Gigabit Ethernet port · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html)
+
+Check Manager 26.2.1 preview and the RJ45 port. Space-separated values follow the Catalyst 9400 spelling. Confirm the saved YANG form and the peer advertisement.
+
+**Verification required**  Preview the generated commands in Manager and compare the deployed YANG settings. Confirm the saved speed list and reported partner capabilities. Test a peer with one common rate and a peer with no common rate.
+
+### iosxe-sdwan-gigabit-offers-two
+
+**Port speed and duplex** · Cisco Catalyst SD-WAN 26.2.1, Manager-controlled RJ45 Gigabit Ethernet port · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html)
+
+Check Manager 26.2.1 preview and the RJ45 port. Space-separated values follow the Catalyst 9400 spelling. Confirm the saved YANG form and the peer advertisement.
+
+**Verification required**  Preview the generated commands in Manager and compare the deployed YANG settings. Confirm the saved speed list and reported partner capabilities. Test a peer with one common rate and a peer with no common rate.
+
+### iosxe-sdwan-gigabit-offers-three
+
+**Port speed and duplex** · Cisco Catalyst SD-WAN 26.2.1, Manager-controlled RJ45 Gigabit Ethernet port · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html)
+
+Check Manager 26.2.1 preview and the RJ45 port. Space-separated values follow the Catalyst 9400 spelling. Confirm the saved YANG form and the peer advertisement.
+
+**Verification required**  Preview the generated commands in Manager and compare the deployed YANG settings. Confirm the saved speed list and reported partner capabilities. Test a peer with one common rate and a peer with no common rate.
 
 ## [nxos](../fixtures/hardware/nxos.json)
 
@@ -4293,6 +4365,38 @@ The remote address still matters when matching the remote port is disabled.
 Combines separate mapping, filter and sequence examples. Verify compatibility on the exact build with an existing service application and isolated Ethernet peers.
 
 **Verification required**  Read back the complete VRF hierarchy. Match NAT44 session entries, return-filter counters and TCP delivery to each VRF and confirm removal restores the lab baseline.
+
+### iosxr-gigabit-negotiation-enable
+
+**Port speed and duplex** · Cisco ASR 9000 IOS XR Gigabit Ethernet with compatible hardware · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/interfaces/command/reference/b-interfaces-hardware-component-cr-asr9000/ethernet-interface-commands.html)
+
+Confirm support for the installed 1GE optic and check the actual negotiated rate at both ends.
+
+**Verification required**  Compare the saved negotiation state and actual port speed on both ends. Test the link after a restart with compatible media.
+
+### iosxr-gigabit-negotiation-disable
+
+**Port speed and duplex** · Cisco ASR 9000 IOS XR Gigabit Ethernet with compatible hardware · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/interfaces/command/reference/b-interfaces-hardware-component-cr-asr9000/ethernet-interface-commands.html)
+
+Check that the installed module supports disabling negotiation and that the peer has a compatible manual mode.
+
+**Verification required**  Compare the saved negotiation state and actual port speed on both ends. Test the link after a restart with compatible media.
+
+### iosxr-gigabit-negotiation-fixed-100
+
+**Port speed and duplex** · Cisco ASR 9000 IOS XR Gigabit Ethernet with compatible hardware · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/interfaces/command/reference/b-interfaces-hardware-component-cr-asr9000/ethernet-interface-commands.html)
+
+Assume a supported 1GE copper SFP and speed command. Confirm the card, PHY, port type, forced rate and matching peer. Do not apply to an optical port.
+
+**Verification required**  Compare the saved negotiation state and actual port speed on both ends. Test the link after a restart with compatible media.
+
+### iosxr-gigabit-negotiation-fixed-10
+
+**Port speed and duplex** · Cisco ASR 9000 IOS XR Gigabit Ethernet with compatible hardware · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/interfaces/command/reference/b-interfaces-hardware-component-cr-asr9000/ethernet-interface-commands.html)
+
+Requires a compatible copper SFP and low-speed partner. Confirm speed support on the line card before trying this combination.
+
+**Verification required**  Compare the saved negotiation state and actual port speed on both ends. Test the link after a restart with compatible media.
 
 ## [eos](../fixtures/hardware/eos.json)
 

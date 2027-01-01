@@ -1,0 +1,20 @@
+{
+  "openconfig-interfaces:interfaces": {
+    "interface": [
+      {
+        "name": "GigabitEthernet1/0/1",
+        "config": {
+          "name": "GigabitEthernet1/0/1",
+          "type": "iana-if-type:ethernetCsmacd"
+        },
+        "openconfig-if-ethernet:ethernet": {
+          "config": {
+            "auto-negotiate": false,
+            "port-speed": "openconfig-if-ethernet:SPEED_100MB",
+            "duplex-mode": "FULL"
+          }
+        }
+      }
+    ]
+  }
+}

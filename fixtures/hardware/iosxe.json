@@ -601,5 +601,32 @@
     "native": "interface GigabitEthernet3/7\n flowcontrol receive desired\n",
     "scope": "Catalyst 4500 running autonomous IOS XE 3.11.xE with a supported Gigabit Ethernet port and isolated physical partner.",
     "verification": "Compare the saved commands with administrative and operational pause settings at both ends. Record receive and transmit counter changes for each direction under controlled load, then restore the original settings."
+  },
+  {
+    "id": "iosxe-gigabit-offers-one",
+    "feature": "Port speed and duplex",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9400/software/release/26-x/command_reference/b_26x_9400_cr/interface_and_hardware_commands.html",
+    "assumption": "Assume copper RJ45 with every selected rate supported. Check the advertised set and peer capabilities before testing the negotiated rate.",
+    "native": "interface GigabitEthernet1/0/1\n speed auto 100\n!\n",
+    "scope": "Cisco Catalyst 9400, IOS XE 26.x copper port",
+    "verification": "Confirm the saved speed list and reported partner capabilities. Test a peer with one common rate and a peer with no common rate."
+  },
+  {
+    "id": "iosxe-gigabit-offers-two",
+    "feature": "Port speed and duplex",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9400/software/release/26-x/command_reference/b_26x_9400_cr/interface_and_hardware_commands.html",
+    "assumption": "Assume copper RJ45 with every selected rate supported. Check the advertised set and peer capabilities before testing the negotiated rate.",
+    "native": "interface GigabitEthernet1/0/1\n port-settings speed auto-list 10 100 autoneg enable\n!\n",
+    "scope": "Cisco Catalyst 9400, IOS XE 26.x copper port",
+    "verification": "Confirm the saved speed list and reported partner capabilities. Test a peer with one common rate and a peer with no common rate."
+  },
+  {
+    "id": "iosxe-gigabit-offers-three",
+    "feature": "Port speed and duplex",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9400/software/release/26-x/command_reference/b_26x_9400_cr/interface_and_hardware_commands.html",
+    "assumption": "Assume copper RJ45 with every selected rate supported. Check the advertised set and peer capabilities before testing the negotiated rate.",
+    "native": "interface GigabitEthernet1/0/1\n port-settings speed auto-list 10 100 1000 autoneg enable\n!\n",
+    "scope": "Cisco Catalyst 9400, IOS XE 26.x copper port",
+    "verification": "Confirm the saved speed list and reported partner capabilities. Test a peer with one common rate and a peer with no common rate."
   }
 ]

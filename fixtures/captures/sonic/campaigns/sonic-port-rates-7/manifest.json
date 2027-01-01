@@ -1,0 +1,47 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-port-rates-7",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 7,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "sonic-port-rates-fixed-25g",
+      "status": "passed",
+      "input_sha256": "dd5a44dd187b8529d2e3811345803602b3d38c0b0dc877c79082beb079bd4bb8"
+    },
+    {
+      "case_id": "sonic-port-rates-single-25g",
+      "status": "passed",
+      "input_sha256": "633b1f14d743965b00e3ccbc14d4d173eb0ddd8c1618975fcd12638b79f944e0"
+    },
+    {
+      "case_id": "sonic-port-rates-multi",
+      "status": "passed",
+      "input_sha256": "c87378354e6c11416bfee3e305b7b9c265aa354de3febafb395d966eccc46d31"
+    },
+    {
+      "case_id": "sonic-port-rates-ordered",
+      "status": "passed",
+      "input_sha256": "f3acb551ca03d571382d37cd30abd1afc448f9d755dc683a05f7247339b3a93c"
+    },
+    {
+      "case_id": "sonic-port-rates-any",
+      "status": "passed",
+      "input_sha256": "c396115f72d774d75b16146ebaa1846219045c79bd699b40855871347535e41a"
+    },
+    {
+      "case_id": "sonic-port-rates-fallback",
+      "status": "passed",
+      "input_sha256": "a9e92e60fe87661e4155a3725e2592b227c5a67a9037822459568e52735d4c4d"
+    },
+    {
+      "case_id": "sonic-port-rates-dormant",
+      "status": "passed",
+      "input_sha256": "fbecd86ab1d9ba37dd1fc2cfd987e75d9ad4ba59ff248d7aef8f690a8c21909e"
+    }
+  ]
+}

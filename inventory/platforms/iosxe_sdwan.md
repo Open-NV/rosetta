@@ -77,7 +77,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Ethernet identity | C | [documented 138](#source-138) | [Path](../schema/search.md#match-iosxe_sdwan-ethernet-identity) | [Vector 3](../../fixtures/typed/iosxe_sdwan.json#L3510) | Aliases, slot/port/lane, description, subinterface naming and ranges |
 | Administrative state | C | — | [Path](../schema/search.md#match-iosxe_sdwan-administrative-state) | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L3567) | Shutdown, no shutdown, disable, absence, inherited defaults |
 | Frame size | C | [documented 140](#source-140) | [Path](../schema/search.md#match-iosxe_sdwan-frame-size) | [Vector 3](../../fixtures/typed/iosxe_sdwan.json#L3453) | System MTU, L2/L3 MTU, jumbo, MSS, DF and encapsulation overhead |
-| Port speed and duplex | H | [documented 139](#source-139) · [documented 763](#source-763) | [Path](../schema/search.md#match-iosxe_sdwan-port-speed-and-duplex) | [Plan 8](../../fixtures/hardware/iosxe_sdwan.json#L48) | Autonegotiation, advertise sets, forced mode and partner mismatch |
+| Port speed and duplex | H | [documented 139](#source-139) · [documented 763](#source-763) · [documented 1635](#source-1635) | [Path](../schema/search.md#match-iosxe_sdwan-port-speed-and-duplex) | [Plan 11](../../fixtures/hardware/iosxe_sdwan.json#L48) | Autonegotiation, advertise sets, forced mode and partner mismatch |
 | Optics and PHY | H | — | [Path](../schema/search.md#match-iosxe_sdwan-optics-and-phy) | [Plan 3](../../fixtures/hardware/iosxe_sdwan.json#L1533) | Media type, DOM, laser controls, FEC, polarity and signal loss |
 | Ethernet pause | H | [documented 1629](#source-1629) · [caveat 1630](#source-1630) | [Path](../schema/search.md#match-iosxe_sdwan-ethernet-pause) | [Plan 3](../../fixtures/hardware/iosxe_sdwan.json#L1560) | Transmit and receive control, advertisement, peer response and pause counters |
 | NIC offload | ? | — | — | — | Checksum, segmentation, merging, switchdev, driver capability and packet captures |
@@ -1354,3 +1354,9 @@ Gigabit Ethernet negotiation advertises flow control with speed and duplex. The 
 **caveat** · [Cisco managed Gigabit Ethernet with a physical link partner](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html)
 
 The advertised capabilities and traffic response require physical ports. Check the Manager template and actual status. Separate directional flowcontrol commands remain unqualified on this profile.
+
+### Source 1635
+
+**documented** · [Catalyst SD-WAN IOS XE 26.2.1](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html)
+
+The qualified interface command distinguishes fixed rates from advertised lists. Verify Manager preview and the space-separated spelling for multiple speeds on the actual RJ45 port.

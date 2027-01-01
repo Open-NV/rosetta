@@ -1187,6 +1187,88 @@
       }
     }
   },
+  "iosxe-gigabit-offers-one": {
+    "native_sha256": "cded3567a8433c6d6d6ab5c4fe9e8ec49f585bfbe0330bdbbee7050c82eaf991",
+    "statements": 2,
+    "syntax_sha256": "816b61969a5ed19763561fdac779b4fb7c9db0b86ef047aac61188c84f98ef83",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "advertised-speeds-mbps": [
+                    100
+                  ],
+                  "profile": "iosxe"
+                },
+                "name": "GigabitEthernet1/0/1"
+              },
+              "name": "GigabitEthernet1/0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-gigabit-offers-three": {
+    "native_sha256": "a3d9c0ed7be128beece266142e5e41a4638cd332df47aba538c820ee8c90630c",
+    "statements": 2,
+    "syntax_sha256": "a06c3edda95dbc1a5c5139a63a028c865e4e5377cce45898cee37f2875af5823",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "advertised-speeds-mbps": [
+                    10,
+                    100,
+                    1000
+                  ],
+                  "autonegotiation": true,
+                  "port-settings": true,
+                  "profile": "iosxe"
+                },
+                "name": "GigabitEthernet1/0/1"
+              },
+              "name": "GigabitEthernet1/0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-gigabit-offers-two": {
+    "native_sha256": "18a7010ce6f2231a449a95276f52d2dfd657587c156c3279b03f4a4eb5dfb0d0",
+    "statements": 2,
+    "syntax_sha256": "96a3342330a1f0f862e299b84f25d72c4e6fa0f9a1c7258b50a5d1e704c51895",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "advertised-speeds-mbps": [
+                    10,
+                    100
+                  ],
+                  "autonegotiation": true,
+                  "port-settings": true,
+                  "profile": "iosxe"
+                },
+                "name": "GigabitEthernet1/0/1"
+              },
+              "name": "GigabitEthernet1/0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-gigabit-pause-both-desired": {
     "native_sha256": "756e1c5b9a024dac6c5b36337a308e77745c06d8573cc7eac2f1e121977f667b",
     "statements": 3,

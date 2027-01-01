@@ -9,6 +9,7 @@ from yangson.enumerations import ContentType
 from yangson.exceptions import YangsonException
 
 from . import encapsulation, ethernet, openconfig_bgp, openconfig_static, sonic, xr_interfaces
+from . import openconfig_ethernet as media
 from . import openconfig_lag as lag
 from . import openconfig_policy as policy
 from . import openconfig_sonic_policy as sonic_policy
@@ -140,7 +141,7 @@ def _export_vrfs(instances):
     return result
 
 
-def _export_ports(interfaces, vrfs, platform, groups):
+def _export_ports(interfaces, vrfs, platform, groups, controls):
     if interfaces.keys() != {"interface"} or not interfaces["interface"]:
         raise ConfigError(_ERROR)
     ports = {}
@@ -184,7 +185,7 @@ def _export_ports(interfaces, vrfs, platform, groups):
             raise ConfigError("Include the member interfaces of this aggregate")
         if not index:
             port["config"].update(_settings(cfg))
-            if cfg.keys() == {"name"}:
+            if cfg.keys() == {"name"} and parent not in controls:
                 bare.add(parent)
         if index or "address" in cfg or "vrf" in cfg or "address-client" in cfg:
             units = port.setdefault("subinterfaces", {"subinterface": []})["subinterface"]
@@ -208,7 +209,13 @@ def _export_ports(interfaces, vrfs, platform, groups):
 
 
 def _export(
-    candidate, platform=None, *, imported_clients=None, imported_egresses=None, imported_groups=None
+    candidate,
+    platform=None,
+    *,
+    imported_clients=None,
+    imported_egresses=None,
+    imported_groups=None,
+    imported_controls=None,
 ):
     device = deepcopy(candidate[ROOT])
     for row in device.get("interfaces", {}).get("interface", []):
@@ -227,6 +234,9 @@ def _export(
                 # A routed DHCP unit on these switch ports has a mandatory native prerequisite.
                 if cfg.pop("routed", None) is not True:
                     raise ConfigError("Include no switchport for this DHCP client")
+    controls = (
+        media.take_native(device, platform) if imported_controls is None else imported_controls
+    )
     switched.prepare_source(device, platform)
     openconfig_bgp.attach_vyos_maps(device, platform)
     sonic_policy.prepare_source(device, platform)
@@ -269,9 +279,10 @@ def _export(
     if instances:
         result[INSTANCES] = {"network-instance": list(instances.values())}
     if "interfaces" in device:
-        ports = _export_ports(device["interfaces"], vrfs, platform, groups)
+        ports = _export_ports(device["interfaces"], vrfs, platform, groups, controls)
         result[INTERFACES] = {"interface": ports}
         lag.emit(groups, ports, result)
+        media.emit(controls, ports)
     return result
 
 
@@ -406,8 +417,11 @@ def _import_ip(unit, cfg, clients):
                 cfg.setdefault("address", []).append(f"{address['ip']}/{prefix}")
 
 
-def _import_port(item, bindings, clients):
+def _import_port(item, bindings, clients, controls):
     parent = item["name"]
+    media.read(item, controls)
+    if parent in controls and not _ETHERNET.fullmatch(parent):
+        raise ConfigError("Ethernet controls require a physical port")
     base = {"name": parent, **_settings(item["config"])}
     if any(
         switched.SWITCHED in item.get(key, {}) for key in (switched.ETHERNET, switched.AGGREGATION)
@@ -439,7 +453,7 @@ def _import_port(item, bindings, clients):
         _import_ip(unit, cfg, clients)
         if index:
             rows.append({"name": cfg["name"], "config": cfg})
-    if not units or base.keys() != {"name"} or parent in clients:
+    if not units or base.keys() != {"name"} or parent in clients or parent in controls:
         rows.insert(0, {"name": parent, "config": base})
     return rows
 
@@ -570,6 +584,7 @@ def from_openconfig(data, *, platform=None, interface_map=None, vrf_tables=None)
     clients = {}
     egresses = {}
     groups = {}
+    controls = {}
     try:
         if policy.ROOT in data:
             device["routing-policy"] = policy.import_policy(data[policy.ROOT], platform)
@@ -583,12 +598,14 @@ def from_openconfig(data, *, platform=None, interface_map=None, vrf_tables=None)
                 "interface": [
                     row
                     for item in data[INTERFACES]["interface"]
-                    for row in _import_port(item, bindings, clients)
+                    for row in _import_port(item, bindings, clients, controls)
                 ]
             }
         if platform == "sonic":
             sonic_policy.prepare_target(device)
         candidate = validate({ROOT: device})
+        if controls and platform is None:
+            raise ConfigError("Specify a target platform for Ethernet controls")
         if groups and platform is None:
             raise ConfigError("Specify a target platform for link aggregation")
         if clients and platform is None:
@@ -601,6 +618,7 @@ def from_openconfig(data, *, platform=None, interface_map=None, vrf_tables=None)
                 imported_clients=clients,
                 imported_egresses=egresses,
                 imported_groups=groups,
+                imported_controls=controls,
             )
         ) != _ordered(data):
             raise ConfigError(_ERROR)
@@ -613,6 +631,7 @@ def from_openconfig(data, *, platform=None, interface_map=None, vrf_tables=None)
         _require_ipv4_roles(device, platform)
     _target_ports(device, platform, {} if interface_map is None else interface_map, clients, groups)
     lag.bind(device, groups, platform, interface_map or {})
+    media.bind(device, controls, platform, interface_map or {})
     openconfig_static.bind_egresses(device, egresses, platform, interface_map or {})
     switched.prepare_target(device, platform)
     return validate({ROOT: device})
