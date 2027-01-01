@@ -1044,6 +1044,20 @@ def check_references(
     exports = device.get("sonic-redistribution", {})
     definitions = {r["name"] for r in exports.get("route-map-set", [])}
     rules = {r["name"] for r in exports.get("route-map-statement", [])}
+    sonic_sets = {
+        group["name"]: group.get("mode", "IPv4")
+        for group in device.get("sonic-prefix-sets", {}).get("prefix-set", [])
+        if group.get("sequenced-prefix") or group.get("unsequenced-prefix")
+    }
+    for index, rule in enumerate(exports.get("route-map-statement", []), 1):
+        if "match-prefix-set" in rule:
+            ref("sonic-route-map-prefix-set", index, rule["match-prefix-set"] in sonic_sets)
+        if "match-ipv6-prefix-set" in rule:
+            ref(
+                "sonic-route-map-ipv6-prefix-set",
+                index,
+                sonic_sets.get(rule["match-ipv6-prefix-set"]) == "IPv6",
+            )
     for index, rule in enumerate(exports.get("redistribution", []), 1):
         ref("redistribution-vrf", index, rule["vrf"] in vrfs | {"default"})
         if "route-map" in rule:

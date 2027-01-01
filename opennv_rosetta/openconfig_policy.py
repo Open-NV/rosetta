@@ -8,7 +8,7 @@ from .model import ConfigError
 from .policy import LIST_PLATFORMS, decimal, validate_rule
 
 ROOT = "openconfig-routing-policy:routing-policy"
-POLICY_PLATFORMS = LIST_PLATFORMS | {"vyos", "iosxr"}
+POLICY_PLATFORMS = LIST_PLATFORMS | {"vyos", "iosxr", "sonic"}
 SESSION_PLATFORMS = {"ios", "iosxe", "eos"}
 ATTACHMENTS = {"route-map-in": "import-policy", "route-map-out": "export-policy"}
 XR_ATTACHMENTS = {"route-policy-in": "import-policy", "route-policy-out": "export-policy"}

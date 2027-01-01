@@ -19,15 +19,13 @@ BASE = Path(__file__).resolve().parents[2]
 def test_ipv6_transport_uses_the_same_import_and_export_filters_across_profiles():
     data, rendered = restart.candidate()
     assert restart.SOURCE == BASE / "examples/iosxe-bgp-ipv6-filters.cfg"
-    for platform in ("ios", "iosxe", "iosxe_sdwan", "nxos", "eos", "vyos", "iosxr"):
+    for platform in ("ios", "iosxe", "iosxe_sdwan", "nxos", "eos", "vyos", "iosxr", "sonic"):
         model = from_openconfig(data, platform=platform)
         assert not check_references(model)
         cli = translate(platform, model)
         assert to_openconfig(parse(platform, cli), platform=platform) == data
         if platform == "eos":
             assert cli == rendered
-    with pytest.raises(ConfigError):
-        from_openconfig(data, platform="sonic")
 
 
 def test_only_the_reviewed_translation_can_be_submitted():

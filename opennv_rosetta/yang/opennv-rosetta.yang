@@ -8,7 +8,8 @@ module opennv-rosetta {
      identify resources. Omitted configuration is unspecified.";
   revision 2026-12-31 {
     description
-      "Keep first-match IOS XR destination branches and their fallback disposition.
+      "Keep SONiC route-map prefix references and their native field choice.
+       Keep first-match IOS XR destination branches and their fallback disposition.
        Preserve autonomous IOS XE UTD inspection scope, sensor handoff,
        engine selection, failure action and advanced sensor rate.
        Distinguish explicit EOS replay settings and MKA session periods.
@@ -3310,6 +3311,13 @@ module opennv-rosetta {
         leaf action { type enumeration { enum permit; enum deny; } mandatory true; }
         leaf match-protocol {
           type enumeration { enum bgp; enum connected; enum ospf; enum ospf3; enum static; }
+        }
+        choice prefix-match {
+          description
+            "SONiC frrcfgd selects IPv4 or IPv6 from the referenced set for
+             match_prefix_set. Preserve the separate IPv6 leaf for review.";
+          leaf match-prefix-set { type string { pattern '[A-Za-z0-9_.:-]{1,128}'; } }
+          leaf match-ipv6-prefix-set { type string { pattern '[A-Za-z0-9_.:-]{1,128}'; } }
         }
         leaf local-preference { type uint32; }
         uses sonic-policy-actions;

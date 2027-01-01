@@ -1,0 +1,116 @@
+{
+  "BGP_GLOBALS": {
+    "default": {
+      "local_asn": "64512",
+      "router_id": "192.0.2.101"
+    }
+  },
+  "BGP_NEIGHBOR": {
+    "default|192.0.2.102": {
+      "asn": "64513"
+    },
+    "default|2001:db8:1::2": {
+      "asn": "64513"
+    }
+  },
+  "BGP_NEIGHBOR_AF": {
+    "default|192.0.2.102|ipv4_unicast": {
+      "admin_status": "up",
+      "route_map_in": [
+        "FROM-PARTNER"
+      ],
+      "route_map_out": [
+        "TO-PARTNER"
+      ]
+    },
+    "default|2001:db8:1::2|ipv6_unicast": {
+      "admin_status": "up",
+      "route_map_in": [
+        "FROM-PARTNER-V6"
+      ],
+      "route_map_out": [
+        "TO-PARTNER-V6"
+      ]
+    }
+  },
+  "ROUTE_MAP_SET": {
+    "FROM-PARTNER": {
+      "name": "FROM-PARTNER"
+    },
+    "TO-PARTNER": {
+      "name": "TO-PARTNER"
+    },
+    "FROM-PARTNER-V6": {
+      "name": "FROM-PARTNER-V6"
+    },
+    "TO-PARTNER-V6": {
+      "name": "TO-PARTNER-V6"
+    }
+  },
+  "ROUTE_MAP": {
+    "FROM-PARTNER|10": {
+      "route_operation": "deny",
+      "match_prefix_set": "BLOCKED"
+    },
+    "FROM-PARTNER|20": {
+      "route_operation": "permit",
+      "match_prefix_set": "PARTNER"
+    },
+    "TO-PARTNER|10": {
+      "route_operation": "permit",
+      "match_prefix_set": "LOCAL"
+    },
+    "FROM-PARTNER-V6|10": {
+      "route_operation": "deny",
+      "match_prefix_set": "BLOCKED-V6"
+    },
+    "FROM-PARTNER-V6|20": {
+      "route_operation": "permit",
+      "match_prefix_set": "PARTNER-V6"
+    },
+    "TO-PARTNER-V6|10": {
+      "route_operation": "permit",
+      "match_prefix_set": "LOCAL-V6"
+    }
+  },
+  "PREFIX_SET": {
+    "BLOCKED": {
+      "mode": "IPv4"
+    },
+    "PARTNER": {
+      "mode": "IPv4"
+    },
+    "LOCAL": {
+      "mode": "IPv4"
+    },
+    "BLOCKED-V6": {
+      "mode": "IPv6"
+    },
+    "PARTNER-V6": {
+      "mode": "IPv6"
+    },
+    "LOCAL-V6": {
+      "mode": "IPv6"
+    }
+  },
+  "PREFIX": {
+    "BLOCKED|10|203.0.113.128/25|25..32": {
+      "action": "permit"
+    },
+    "PARTNER|10|203.0.113.0/24|25..26": {
+      "action": "permit"
+    },
+    "LOCAL|10|198.51.100.0/25|exact": {
+      "action": "permit"
+    },
+    "BLOCKED-V6|10|2001:db8:111::/48|48..128": {
+      "action": "permit"
+    },
+    "PARTNER-V6|10|2001:db8:110::/47|64..72": {
+      "action": "permit"
+    },
+    "LOCAL-V6|10|2001:db8:210::/64|exact": {
+      "action": "permit"
+    }
+  }
+}

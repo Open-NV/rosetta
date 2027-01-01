@@ -597,10 +597,15 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         for policy in device.get("routing-policy", {}).get("route-map", [])
         for statement in policy["statement"]
     ) or any(
-        {"local-preference", "sonic-actions"}.intersection(statement)
+        {"local-preference", "sonic-actions", "match-prefix-set"}.intersection(statement)
         for statement in device.get("sonic-redistribution", {}).get("route-map-statement", [])
     ):
         issues.add("sonic-route-map-attachment-and-advertisement-review-required")
+    if any(
+        "match-ipv6-prefix-set" in statement
+        for statement in device.get("sonic-redistribution", {}).get("route-map-statement", [])
+    ):
+        issues.add("sonic-ipv6-prefix-field-renderer-support-unverified")
     if system.get("ntp-ptp"):
         issues.add("vyos-ntp-transport-and-timestamp-review-required")
     if settings := device.get("control-plane-rates"):

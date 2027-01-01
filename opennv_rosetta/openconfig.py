@@ -11,6 +11,7 @@ from yangson.exceptions import YangsonException
 from . import encapsulation, ethernet, openconfig_bgp, openconfig_static, sonic, xr_interfaces
 from . import openconfig_lag as lag
 from . import openconfig_policy as policy
+from . import openconfig_sonic_policy as sonic_policy
 from . import openconfig_switching as switched
 from .model import PLATFORMS, ROOT, ConfigError, validate
 from .openconfig_system import expand_default_ports, export_system, import_system
@@ -228,6 +229,7 @@ def _export(
                     raise ConfigError("Include no switchport for this DHCP client")
     switched.prepare_source(device, platform)
     openconfig_bgp.attach_vyos_maps(device, platform)
+    sonic_policy.prepare_source(device, platform)
     groups = lag.take_native(device, platform) if imported_groups is None else imported_groups
     if not device or device.keys() - {
         "system",
@@ -576,6 +578,8 @@ def from_openconfig(data, *, platform=None, interface_map=None, vrf_tables=None)
                     for row in _import_port(item, bindings, clients)
                 ]
             }
+        if platform == "sonic":
+            sonic_policy.prepare_target(device)
         candidate = validate({ROOT: device})
         if groups and platform is None:
             raise ConfigError("Specify a target platform for link aggregation")

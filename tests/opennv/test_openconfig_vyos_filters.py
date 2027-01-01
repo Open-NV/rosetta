@@ -36,7 +36,7 @@ def test_lab_plan_is_an_exact_reconstruction_of_both_examples():
     data = to_openconfig(model, platform="vyos")
     assert model == original
     assert not check_references(model)
-    for target in ("vyos", "ios", "iosxe", "iosxe_sdwan", "nxos", "eos", "iosxr"):
+    for target in ("vyos", "ios", "iosxe", "iosxe_sdwan", "nxos", "eos", "iosxr", "sonic"):
         new = from_openconfig(data, platform=target)
         assert not check_references(new)
         text = translate(target, new)
@@ -47,8 +47,6 @@ def test_lab_plan_is_an_exact_reconstruction_of_both_examples():
             assert V4 + "\n" not in text
             assert V6 + " route-map import 'FROM-PARTNER-V6'" in text
             assert V6 + " route-map export 'TO-PARTNER-V6'" in text
-    with pytest.raises(ConfigError):
-        from_openconfig(data, platform="sonic")
     with pytest.raises(ConfigError):
         to_openconfig(model, platform="iosxe")
 

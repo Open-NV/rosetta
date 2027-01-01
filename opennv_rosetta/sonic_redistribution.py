@@ -12,6 +12,10 @@ from .native import Statement
 
 PROFILES = {"sonic"}
 TABLES = {"ROUTE_REDISTRIBUTE", "ROUTE_MAP_SET", "ROUTE_MAP"}
+_PREFIX_FIELDS = {
+    "match_prefix_set": "match-prefix-set",
+    "match_ipv6_prefix_set": "match-ipv6-prefix-set",
+}
 _PROTOCOLS = {"bgp", "connected", "ospf", "ospf3", "static"}
 _NAME = re.compile(r"[A-Za-z0-9_.:-]{1,128}\Z", re.ASCII)
 
@@ -141,7 +145,8 @@ class Projection:
             sequence = _uint(sequence_text, 1, 65535)
             _fields(
                 fields,
-                {"route_operation", "match_protocol"} | sonic_policy_actions.NATIVE,
+                {"route_operation", "match_protocol", *_PREFIX_FIELDS}
+                | sonic_policy_actions.NATIVE,
                 {"route_operation"},
             )
             action = fields["route_operation"]
@@ -153,6 +158,9 @@ class Projection:
                 if not isinstance(protocol, str) or protocol not in _PROTOCOLS:
                     _fail()
                 row["match-protocol"] = protocol
+            for field, key in _PREFIX_FIELDS.items():
+                if field in fields:
+                    row[key] = _name(fields[field])
             sonic_policy_actions.consume(row, fields)
             _insert(
                 self.config.setdefault("route-map-statement", []),
@@ -219,6 +227,7 @@ def validate(data):
             "sequence",
             "action",
             "match-protocol",
+            *_PREFIX_FIELDS.values(),
             "sonic-actions",
             "local-preference",
         }:
@@ -234,6 +243,11 @@ def validate(data):
         rule_names.add(name)
         if not isinstance(row.get("action"), str) or row["action"] not in {"permit", "deny"}:
             _fail()
+        matches = row.keys() & _PREFIX_FIELDS.values()
+        if matches:
+            if len(matches) != 1 or name not in set_names:
+                _fail()
+            _name(row[next(iter(matches))])
         if {"local-preference", "sonic-actions"}.intersection(row):
             if name not in set_names:
                 _fail()
@@ -290,6 +304,7 @@ def config_db(data):
             f"{row['name']}|{row['sequence']}": {
                 **{"route_operation": row["action"]},
                 **({"match_protocol": row["match-protocol"]} if "match-protocol" in row else {}),
+                **{field: row[leaf] for field, leaf in _PREFIX_FIELDS.items() if leaf in row},
                 **sonic_policy_actions.render(row),
             }
             for row in data["route-map-statement"]
