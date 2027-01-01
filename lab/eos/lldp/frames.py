@@ -1,11 +1,12 @@
-"""Count outgoing LLDP multicast frames on the fixed private cEOS link."""
+"""Exchange discovery frames at the isolated peer end of the cEOS link."""
 
 import json
 import select
 import socket
+import sys
 import time
 
-DEVICE = "eth1"
+DEVICE = "labdata0"
 LLDP_DEST = bytes.fromhex("0180c200000e")
 LLDP_TYPE = b"\x88\xcc"
 WINDOW = 12
@@ -29,19 +30,40 @@ def ttl(frame):
     return None
 
 
+def beacon(phase):
+    """Use a different locally administered neighbor on each trial step."""
+    if phase not in (1, 2, 3, 4):
+        raise ValueError("Unknown discovery phase")
+    mac = bytes([2, 0, 0, 0, 4, phase])
+
+    def tlv(kind, data):
+        return ((kind << 9) | len(data)).to_bytes(2, "big") + data
+
+    packet = LLDP_DEST + mac + LLDP_TYPE
+    packet += tlv(1, bytes([4]) + mac) + tlv(2, bytes([5]) + b"Ethernet1")
+    packet += tlv(3, bytes([0, 20])) + tlv(5, f"labpeer{phase}".encode("ascii"))
+    return (packet + bytes(2)).ljust(60, bytes(1))
+
+
 def main():
     counts, ttls = 0, set()
     with socket.socket(socket.AF_PACKET, socket.SOCK_RAW, socket.htons(3)) as sock:
         sock.bind((DEVICE, 0))
-        deadline = time.monotonic() + WINDOW
+        data = beacon(int(sys.argv[1]))
+        next_beacon = time.monotonic()
+        deadline = next_beacon + WINDOW
         while time.monotonic() < deadline:
+            if time.monotonic() >= next_beacon:
+                if sock.send(data) != len(data):
+                    raise RuntimeError("Incomplete discovery frame")
+                next_beacon += 3
             ready, _, _ = select.select(
                 [sock], [], [], max(0.0, min(0.5, deadline - time.monotonic()))
             )
             if not ready:
                 continue
             frame, address = sock.recvfrom(2048)
-            if len(address) > 2 and address[2] == socket.PACKET_OUTGOING:
+            if len(address) > 2 and address[2] != socket.PACKET_OUTGOING:
                 value = ttl(frame)
                 if value is not None:
                     counts += 1

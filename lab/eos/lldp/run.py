@@ -84,10 +84,10 @@ def read_config(cli, *, tx_off=False, rx_off=False) -> list[str]:
     return lines
 
 
-def frame_window(cid: str) -> dict:
+def frame_window(cid: str, phase: int) -> dict:
     verify_owned_container(cid)
     result = subprocess.run(
-        ["docker", "exec", "-i", cid, "python3", "-"],
+        ["docker", "exec", "-i", cid, "python3", "-", str(phase)],
         input=WORKER.read_bytes(),
         capture_output=True,
         timeout=20,
@@ -109,6 +109,7 @@ def counts(report: dict) -> tuple[int, int]:
         or report["failure"] is not None
         or report["worker_sha256"] != hashlib.sha256(WORKER.read_bytes()).hexdigest()
         or set(report["states"]) != phases
+        or set(report["neighbors"]) != phases
         or set(report["windows"]) != phases
     ):
         raise CampaignError("Incomplete LLDP observations")
@@ -121,6 +122,8 @@ def counts(report: dict) -> tuple[int, int]:
             raise CampaignError("Unexpected LLDP readback")
         sent = window["frames"] >= 2 and window["ttls"] == [37]
         silent = window == {"frames": 0, "ttls": []}
+        if report["neighbors"][phase] is not (phase != "receive_disabled"):
+            continue
         if state_matches(lines, tx_off=tx_off, rx_off=phase == "receive_disabled") and (
             silent if tx_off else sent
         ):
@@ -138,48 +141,43 @@ def run(cid: str, output_dir: Path) -> None:
         "worker_sha256": hashlib.sha256(WORKER.read_bytes()).hexdigest(),
         "states": {},
         "windows": {},
+        "neighbors": {},
         "failure": None,
     }
     cli = CampaignCli(cid, time.monotonic() + 290)
     try:
         cli.command("terminal length 0", "exec")
-        configure(cli, list(GLOBAL) + [INTERFACE, "lldp transmit", "lldp receive"])
-        report["states"]["configured"] = read_config(cli)
-        report["windows"]["configured"] = frame_window(cid)
-        if report["windows"]["configured"]["frames"] < 2 or report["windows"]["configured"][
-            "ttls"
-        ] != [37]:
-            raise CampaignError("configured LLDP timer or TTL was not observed")
-
-        configure(cli, [INTERFACE, NEG_TX])
-        report["states"]["transmit_disabled"] = read_config(cli, tx_off=True)
-        report["windows"]["transmit_disabled"] = frame_window(cid)
-        if report["windows"]["transmit_disabled"]["frames"] != 0:
-            raise CampaignError("LLDP frames continued with transmit disabled")
-
-        configure(cli, [INTERFACE, "lldp transmit", NEG_RX])
-        report["states"]["receive_disabled"] = read_config(cli, rx_off=True)
-        report["windows"]["receive_disabled"] = frame_window(cid)
-        if report["windows"]["receive_disabled"]["frames"] < 2 or report["windows"][
-            "receive_disabled"
-        ]["ttls"] != [37]:
-            raise CampaignError("LLDP transmit changed while receive was disabled")
-
-        configure(cli, [INTERFACE, "lldp transmit", "lldp receive"])
-        report["states"]["restored"] = read_config(cli)
-        report["windows"]["restored"] = frame_window(cid)
-        if report["windows"]["restored"]["frames"] < 2 or report["windows"]["restored"]["ttls"] != [
-            37
-        ]:
-            raise CampaignError("LLDP behavior did not recover after restoration")
+        for number, (phase, commands) in enumerate(
+            (
+                (
+                    "configured",
+                    [*GLOBAL, INTERFACE, "no shutdown", "lldp transmit", "lldp receive"],
+                ),
+                ("transmit_disabled", [INTERFACE, NEG_TX]),
+                ("receive_disabled", [INTERFACE, "lldp transmit", NEG_RX]),
+                ("restored", [INTERFACE, "lldp transmit", "lldp receive"]),
+            ),
+            1,
+        ):
+            configure(cli, commands)
+            report["states"][phase] = read_config(
+                cli, tx_off=phase == "transmit_disabled", rx_off=phase == "receive_disabled"
+            )
+            # Let the configured reinitialization delay and a transmit period elapse.
+            time.sleep(8)
+            report["windows"][phase] = frame_window(cid, number)
+            neighbors = cli.command("show lldp neighbors", "exec")
+            report["neighbors"][phase] = f"labpeer{number}" in neighbors.split()
         report["complete"] = True
+        if counts(report) != (4, 4):
+            raise CampaignError("LLDP port behavior differed from the requested state")
     except Exception as exc:
         report["failure"] = str(exc) if isinstance(exc, CampaignError) else "trial_error"
     finally:
         cli.close()
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    if not report["complete"]:
+    if report["failure"] or not report["complete"]:
         raise CampaignError(report["failure"] or "LLDP trial failed")
 
 
