@@ -4,15 +4,15 @@
 
 Lab target — [SONiC VS](https://github.com/sonic-net/sonic-buildimage/blob/master/platform/vs/README.vsdocker.md) CONFIG_DB and software paths.
 
-Of 212 feature families, **124** have primary examples, **122** have strict offline cases and **126** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 212 feature families, **124** have primary examples, **122** have strict offline cases and **127** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
 | V | 57 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
-| P | 63 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
+| P | 64 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
 | H | 12 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
 | N | 1 | The cited platform source expressly limits support. Check the exact vendor distribution and release. |
-| ? | 37 | Unresolved applicability or lab path. Do not assume support. |
+| ? | 36 | Unresolved applicability or lab path. Do not assume support. |
 | - | 42 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
@@ -157,7 +157,7 @@ Example links open the first case in each group. Vector includes independent exp
 | ECMP and hashing | P | [local-readback 242](#source-242) · [local-readback 631](#source-631) | [Path](../schema/search.md#match-sonic-ecmp-and-hashing) | [Strict 5](../../fixtures/research/sonic.json#L493) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
 | BFD | P | [local-readback 310](#source-310) · [local-mismatch 409](#source-409) · [local-readback 632](#source-632) · [local-readback 948](#source-948) · [caveat 1032](#source-1032) | [Path](../schema/search.md#match-sonic-bfd) | [Strict 7](../../fixtures/research/sonic.json#L913) | Single/multihop, echo, timers, demand mode, bundle members, per-family destinations, profiles, protocol binding, tracked static route withdrawal and recovery |
 | RIP and RIPng | P | [caveat 485](#source-485) · [local-syntax 542](#source-542) · [local-readback 744](#source-744) · [local-control-plane 745](#source-745) · [local-readback 746](#source-746) · [local-control-plane 747](#source-747) · [caveat 1032](#source-1032) · [local-readback 1237](#source-1237) · [local-control-plane 1238](#source-1238) · [local-readback 1239](#source-1239) · [local-control-plane 1240](#source-1240) · [local-readback 1241](#source-1241) · [local-control-plane 1242](#source-1242) · [local-readback 1243](#source-1243) · [local-control-plane 1244](#source-1244) · [local-readback 1245](#source-1245) · [local-control-plane 1246](#source-1246) · [caveat 1293](#source-1293) · [caveat 1295](#source-1295) · [caveat 1296](#source-1296) · [local-readback 1497](#source-1497) · [local-control-plane 1498](#source-1498) · [local-incomplete 1500](#source-1500) · [local-incomplete 1502](#source-1502) · [local-incomplete 1544](#source-1544) · [local-syntax 1550](#source-1550) · [local-control-plane 1708](#source-1708) · [local-reachability 1710](#source-1710) | — | — | Versions, default origination, authentication, passive interfaces, partner prefix filters, directional route maps and policies by process and port, offsets, timers and, on managed IOS XE cEdge only, RIPng service VPNs and summaries. SONiC VS tests use the packaged FRR processes directly |
-| EIGRP | ? | — | — | — | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
+| EIGRP | P | [local-syntax 1723](#source-1723) · [local-incomplete 1724](#source-1724) · [local-readback 1725](#source-1725) · [local-rejection 1726](#source-1726) · [local-control-plane 1727](#source-1727) · [local-reachability 1728](#source-1728) · [local-mismatch 1729](#source-1729) | — | — | Classic/named, AS, stub, variance, metrics, passive, summary and authentication. SONiC VS tests start the packaged FRR processes directly |
 | OSPFv2 | V | [local-readback 315](#source-315) · [local-readback 316](#source-316) · [local-readback 317](#source-317) · [local-readback 322](#source-322) · [local-readback 323](#source-323) · [local-readback 332](#source-332) · [local-readback 333](#source-333) · [local-mismatch 341](#source-341) · [local-readback 401](#source-401) · [local-readback 402](#source-402) · [local-readback 403](#source-403) · [local-readback 404](#source-404) · [local-readback 405](#source-405) · [local-readback 406](#source-406) · [local-readback 407](#source-407) · [local-readback 408](#source-408) · [local-mismatch 410](#source-410) | — | [Strict 15](../../fixtures/research/sonic.json#L1011) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
 | OSPFv3 | P | [caveat 561](#source-561) · [local-syntax 565](#source-565) · [local-syntax 748](#source-748) · [local-incomplete 750](#source-750) · [local-readback 751](#source-751) · [local-control-plane 752](#source-752) · [local-reachability 753](#source-753) · [local-incomplete 1545](#source-1545) · [local-syntax 1682](#source-1682) · [local-control-plane 1683](#source-1683) · [local-reachability 1684](#source-1684) · [documented 1717](#source-1717) · [documented 1718](#source-1718) · [local-incomplete 1719](#source-1719) · [local-control-plane 1720](#source-1720) · [local-reachability 1721](#source-1721) | — | — | IPv4 and IPv6 families, instances, areas, link cost, network type, timers, priority, inheritance, passive, MTU, BFD and IPsec authentication |
 | OSPF areas | P | [local-readback 324](#source-324) · [local-readback 325](#source-325) · [local-readback 326](#source-326) · [local-readback 327](#source-327) · [local-readback 328](#source-328) · [local-readback 329](#source-329) · [local-readback 330](#source-330) · [local-readback 331](#source-331) · [local-mismatch 342](#source-342) | — | [Strict 8](../../fixtures/research/sonic.json#L1074) | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
@@ -3162,3 +3162,45 @@ Two FRR peers with translated settings lost full adjacency and both remote host 
 **local-reachability** · [SONiC VS 10.7.1 OSPFv3 translation trial 2](../../fixtures/captures/sonic/split/dell-ospfv3/trial-2.json)
 
 All 18 IPv6 endpoint echoes succeeded across the three connected stages. Both peers reported unreachable destinations for each fault. Neither transit forwarding nor CONFIG_DB persistence was tested.
+
+### Source 1723
+
+**local-syntax** · [SONiC VS FRR 10.7.1 EIGRP syntax](../../fixtures/captures/sonic/split/eigrp/syntax.json)
+
+The packaged vtysh parser accepted 30 standalone EIGRP files. It rejected an interface used as a network selector and a Cisco-style timer. No routing process started in this check.
+
+### Source 1724
+
+**local-incomplete** · [SONiC VS FRR 10.7.1 EIGRP trials 1 to 4](../../fixtures/captures/sonic/split/eigrp/provenance.json)
+
+The first four trials stopped at a command rejection, file validation, passive interface ordering or a path without a current neighbor. Each partial result and the runner revision are retained.
+
+### Source 1725
+
+**local-readback** · [SONiC VS FRR 10.7.1 EIGRP trial 5 restricted](../../fixtures/captures/sonic/split/eigrp/run-5.json)
+
+The running process returned both exact IPv4 selectors and router IDs. The returned settings matched again after the second link was removed from EIGRP. The image disabled eigrpd by default.
+
+### Source 1726
+
+**local-rejection** · [SONiC VS FRR 10.7.1 EIGRP trial 5 validation](../../fixtures/captures/sonic/split/eigrp/run-5.json)
+
+Both routers rejected the passive default interactively. Each file load returned zero and reported validation failure. Both rejected the named passive port before the network was added.
+
+### Source 1727
+
+**local-control-plane** · [SONiC VS FRR 10.7.1 EIGRP trial 5 neighbors](../../fixtures/captures/sonic/split/eigrp/run-5.json)
+
+Each peer learned the remote IPv4 host route over Ethernet0. Adding a second network before marking Ethernet4 passive left both neighbor relationships active.
+
+### Source 1728
+
+**local-reachability** · [SONiC VS FRR 10.7.1 EIGRP trial 5 endpoint pings](../../fixtures/captures/sonic/split/eigrp/run-5.json)
+
+All 24 loopback pings succeeded over four stages. These were endpoints and the pings do not identify which next hop carried a packet.
+
+### Source 1729
+
+**local-mismatch** · [SONiC VS FRR 10.7.1 EIGRP trial 5 extra path](../../fixtures/captures/sonic/split/eigrp/run-5.json)
+
+Both routers returned a passive setting yet still used Ethernet4 as an installed next hop. At least 18 seconds after removing its network, the Ethernet4 neighbor was gone but FRR and Linux still listed that hop.

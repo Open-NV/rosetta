@@ -1,0 +1,194 @@
+{
+  "sonic-frr-eigrp-default-minimal": {
+    "sha256": "092658b15980a9443ddd73d8f4c5b0f43329ae47f4637253abd0e1e0c47c7aac",
+    "exit": 0,
+    "clean": true,
+    "unknown": false
+  },
+  "sonic-frr-eigrp-router-id": {
+    "sha256": "1cacfb885c490d7c4ac4a8a9c59accda5cfbef42cf3f9477322d8cf1a2c258c7",
+    "exit": 0,
+    "clean": true,
+    "unknown": false
+  },
+  "sonic-frr-eigrp-passive-default": {
+    "sha256": "dd0bd1ad5b0171e03b7b0f2ddd26df820b26a95b8c909ad0a647111b335950a5",
+    "exit": 0,
+    "clean": true,
+    "unknown": false
+  },
+  "sonic-frr-eigrp-no-passive-default": {
+    "sha256": "f723e677d1993bcf918a3c43839261cf4c6be725ee5d8f5ddc72c4f43cb8eebe",
+    "exit": 0,
+    "clean": true,
+    "unknown": false
+  },
+  "sonic-frr-eigrp-passive-interface": {
+    "sha256": "ce28c20a5205d92b53607285a532adb70b934f6034b5afb408d86c41b4ba2ce6",
+    "exit": 0,
+    "clean": true,
+    "unknown": false
+  },
+  "sonic-frr-eigrp-no-passive-interface": {
+    "sha256": "27e39d504cf503e80942736355d799aec4d42899038d0f63e3f6867492574fac",
+    "exit": 0,
+    "clean": true,
+    "unknown": false
+  },
+  "sonic-frr-eigrp-multiple-passive-interfaces": {
+    "sha256": "6beda68f41b5109004f5ca050972093b78f6488470e63eb3460e44457a35a9ea",
+    "exit": 0,
+    "clean": true,
+    "unknown": false
+  },
+  "sonic-frr-eigrp-variance-two": {
+    "sha256": "3950e81a023ac70d0cbf60e12b96c1ca8c9636049f9962def72fc9e2250e63b9",
+    "exit": 0,
+    "clean": true,
+    "unknown": false
+  },
+  "sonic-frr-eigrp-variance-maximum": {
+    "sha256": "be10412d9df2972be03871a6057f2a8faea1801fd4b78627ded05f81df4f1c27",
+    "exit": 0,
+    "clean": true,
+    "unknown": false
+  },
+  "sonic-frr-eigrp-maximum-paths-one": {
+    "sha256": "7f4ff69eaae6b8cfbb998b77998ad8c1e972caf04f0226ee44742d5547da017e",
+    "exit": 0,
+    "clean": true,
+    "unknown": false
+  },
+  "sonic-frr-eigrp-maximum-paths-eight": {
+    "sha256": "89df37ceb0fd1775b7e36b2b7824ca67ea516d43ef73b1c46c56a5305e67f780",
+    "exit": 0,
+    "clean": true,
+    "unknown": false
+  },
+  "sonic-frr-eigrp-network-host": {
+    "sha256": "965e4789e32f170ebee77f2d867854b39b3f2f2629c6cc1e95e6eeb5e59311b8",
+    "exit": 0,
+    "clean": true,
+    "unknown": false
+  },
+  "sonic-frr-eigrp-network-prefixes": {
+    "sha256": "9cb50ffc72c2c44ad85637e2d5dc7430fa44de980e286a0dc4db7b2fa53b43d8",
+    "exit": 0,
+    "clean": true,
+    "unknown": false
+  },
+  "sonic-frr-eigrp-redistribute-connected": {
+    "sha256": "89995cb68337d61e7fd319ede328928e74a3b5eff470e0ffc81a8fbe8ba5ecf3",
+    "exit": 0,
+    "clean": true,
+    "unknown": false
+  },
+  "sonic-frr-eigrp-redistribute-static-metric": {
+    "sha256": "94a07b448b51f0d9f1f98a83620e2b17ddc6f99456e296de4fe27a348b1753e8",
+    "exit": 0,
+    "clean": true,
+    "unknown": false
+  },
+  "sonic-frr-eigrp-redistribute-ospf": {
+    "sha256": "1c02769590cd2d4b5a78a7a83c1b0ea91fbbe2876aa7b7a5d17c7f90b0da86d3",
+    "exit": 0,
+    "clean": true,
+    "unknown": false
+  },
+  "sonic-frr-eigrp-redistribute-bgp-metric": {
+    "sha256": "e2902f8237e1dd588d2eca8cb3c120f17ccbfaafd2fe5a1a662d56a1b2503b30",
+    "exit": 0,
+    "clean": true,
+    "unknown": false
+  },
+  "sonic-frr-eigrp-lab-red": {
+    "sha256": "a67f2c51481c5d80dbe55c039336e3a78b8865dceff2448a6406fbcbe6efdfb3",
+    "exit": 0,
+    "clean": true,
+    "unknown": false
+  },
+  "sonic-frr-eigrp-lab-blue": {
+    "sha256": "5584626c28adec051f692ad46131b5c57d7c70a4b61b477dfdcf4352b3e563df",
+    "exit": 0,
+    "clean": true,
+    "unknown": false
+  },
+  "sonic-frr-eigrp-combined-options": {
+    "sha256": "ea3f5c4c304ce65a9dc3320cdc1ea862b07f964970e6859b548a5aa7388c41f7",
+    "exit": 0,
+    "clean": true,
+    "unknown": false
+  },
+  "sonic-frr-eigrp-blue-vrf": {
+    "sha256": "46f772c50ffd45e738b4e03bdf61583e1e4839a2e4459818a12f4a0909b003ed",
+    "exit": 0,
+    "clean": true,
+    "unknown": false
+  },
+  "sonic-frr-eigrp-default-red": {
+    "sha256": "5dc7f6132d3a5e8c0e207c6c806b544646797a64b3f214e9682908a43bb593fb",
+    "exit": 0,
+    "clean": true,
+    "unknown": false
+  },
+  "sonic-frr-eigrp-named-red": {
+    "sha256": "f51b79fdee5b24fd64edb137b830c02ed6baa1ae87271da93956c91559fc1474",
+    "exit": 0,
+    "clean": true,
+    "unknown": false
+  },
+  "sonic-frr-eigrp-default-blue": {
+    "sha256": "36bbd27dbf075ca93f1ea17bdf19c322fa5e59ad4203752831925664b0fbb15d",
+    "exit": 0,
+    "clean": true,
+    "unknown": false
+  },
+  "sonic-frr-eigrp-named-blue": {
+    "sha256": "2128e8bcf41072fbd425ddf05789e6ad0b0e6eb00609dd65e09c89c04502d41c",
+    "exit": 0,
+    "clean": true,
+    "unknown": false
+  },
+  "sonic-frr-eigrp-timers": {
+    "sha256": "f88ca43eca89c5d5cff76702dc869a7d356bece108f4b897413c3afbbd18e9d3",
+    "exit": 0,
+    "clean": true,
+    "unknown": false
+  },
+  "sonic-frr-eigrp-bandwidth": {
+    "sha256": "73bd0573daac6c395893552973533adc9c775cbf9fb7f473e82109c51cdb50e7",
+    "exit": 0,
+    "clean": true,
+    "unknown": false
+  },
+  "sonic-frr-eigrp-summary": {
+    "sha256": "3951b0c733a55502377e15db5aaeb0e0c3704a6c3d02ecf5a05817c348d6e7eb",
+    "exit": 0,
+    "clean": true,
+    "unknown": false
+  },
+  "sonic-frr-eigrp-filter-export": {
+    "sha256": "ddd21b73d03ded87fc529451983ddefdfe9ee1ced4d1b9f8f39c3a4234f2bacc",
+    "exit": 0,
+    "clean": true,
+    "unknown": false
+  },
+  "sonic-frr-eigrp-filter-import": {
+    "sha256": "d62cedf72e3932674682bea4066b42c91fbc9c2f433555f7080ff8cf5d26bb38",
+    "exit": 0,
+    "clean": true,
+    "unknown": false
+  },
+  "reject-interface-selector": {
+    "sha256": "4967cceab1a53087be28b06d686073f4323c42cb9f7f0a494717d767b607c896",
+    "exit": 2,
+    "clean": false,
+    "unknown": true
+  },
+  "reject-ios-timer": {
+    "sha256": "5a4ae57a8a6f1a90ef7f310c3b90b0db7a54f7276c5bf99f7bde4df95a331205",
+    "exit": 2,
+    "clean": false,
+    "unknown": true
+  }
+}

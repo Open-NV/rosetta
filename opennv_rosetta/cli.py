@@ -20,6 +20,7 @@ from . import (
     sonic_dell_ospfv3,
     sonic_dell_poe,
     sonic_frr_bgp,
+    sonic_frr_eigrp,
     sonic_frr_routing,
     translate,
     validate,
@@ -57,7 +58,13 @@ _OSPFV3_CONVERSIONS = {
     "dell-ospfv3-to-frr": sonic_dell_ospfv3.to_frr,
     "frr-to-dell-ospfv3": sonic_dell_ospfv3.from_frr,
 }
+_EIGRP_CONVERSIONS = {
+    "cisco-eigrp-to-frr": sonic_frr_eigrp.to_frr,
+    "frr-eigrp-to-cisco": sonic_frr_eigrp.from_frr,
+}
 _FILE_COMMANDS = {
+    "parse-sonic-frr-eigrp": sonic_frr_eigrp,
+    "translate-sonic-frr-eigrp": sonic_frr_eigrp,
     **_DISTRIBUTION_COMMANDS,
     "parse-sonic-frr-routing": sonic_frr_routing,
     "translate-sonic-frr-routing": sonic_frr_routing,
@@ -99,6 +106,8 @@ def main():
         "translate-iosxe-eogre",
         "parse-sonic-frr-rip",
         "translate-sonic-frr-rip",
+        *_EIGRP_CONVERSIONS,
+        "check-sonic-frr-eigrp",
         *_FILE_COMMANDS,
         *_OSPFV3_CONVERSIONS,
         "check-eos-ztp",
@@ -129,6 +138,32 @@ def main():
         cmd = commands.add_parser(name)
         if name in {"parse", "translate", "inspect", "audit", "check-device"}:
             cmd.add_argument("platform", choices=PLATFORMS)
+        if name in _EIGRP_CONVERSIONS:
+            cmd.add_argument("platform", choices=("ios", "iosxe"))
+        if name == "check-sonic-frr-eigrp":
+            cmd.add_argument("--prefix", help="Exact IPv4 prefix to check with --routes")
+            cmd.add_argument(
+                "--routes", type=Path, help="Saved ip -4 -j route show exact PREFIX output"
+            )
+            cmd.add_argument(
+                "--running",
+                type=Path,
+                required=True,
+                help="Saved EIGRP process and related interface settings",
+            )
+            cmd.add_argument(
+                "--neighbors",
+                type=Path,
+                required=True,
+                help="Complete show ip eigrp neighbor output",
+            )
+            cmd.add_argument(
+                "--expect-neighbor",
+                action="append",
+                required=True,
+                metavar="PORT=IP",
+                help="Repeat for every intended peer",
+            )
         cmd.add_argument("input", type=Path)
         if name == "check-eos-ztp":
             cmd.add_argument(
@@ -627,6 +662,23 @@ def main():
             if not report["passed_offline_checks"]:
                 raise SystemExit(1)
             return
+        if args.action in _EIGRP_CONVERSIONS:
+            convert = _EIGRP_CONVERSIONS[args.action]
+            sys.stdout.write(convert(args.platform, _read_routing_file(args.input)))
+            return
+        if args.action == "check-sonic-frr-eigrp":
+            result = sonic_frr_eigrp.check(
+                _read_routing_file(args.input),
+                _read_routing_file(args.running),
+                _read_routing_file(args.neighbors),
+                args.expect_neighbor,
+                prefix=args.prefix,
+                routes=_read_routing_file(args.routes) if args.routes is not None else None,
+            )
+            print(json.dumps(result, indent=2))
+            if not result["matched"]:
+                raise SystemExit(1)
+            return
         if args.action in _OSPFV3_CONVERSIONS:
             convert = _OSPFV3_CONVERSIONS[args.action]
             sys.stdout.write(convert(_read_routing_file(args.input), interface_map=ports))
@@ -968,6 +1020,10 @@ def main():
             result = validate(decode_json(text))
         print(json.dumps(result, indent=2, ensure_ascii=False))
     except (ConfigError, OSError, UnicodeError) as exc:
+        if args.action in _EIGRP_CONVERSIONS or args.action.endswith("sonic-frr-eigrp"):
+            cli.error(
+                "Cannot verify or convert this EIGRP input. Check networks, passive settings and profile."
+            )
         if args.action == "check-netconf-read":
             cli.error("Cannot read or validate the saved NETCONF exchange and configuration")
         if args.action == "check-bgp-filters":

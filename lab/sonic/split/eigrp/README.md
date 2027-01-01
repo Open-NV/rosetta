@@ -1,0 +1,40 @@
+# EIGRP on two Ethernet links
+
+**An extra path remained installed after its neighbor disappeared.** In [trial 5](../../../../fixtures/captures/sonic/split/eigrp/run-5.json) both routers again showed the original configuration and just the intended Ethernet0 neighbor. FRR and the Linux routing table still listed Ethernet4 as a second next hop to the remote loopback. The first check started just over 18 seconds after the change. Repeated checks around three pings in each direction agreed. We did not measure when the extra path finally disappeared.
+
+The [offline checker](../../../../docs/sonic-frr-eigrp.md) accepts the intended process, running settings, a neighbor table and the installed route. It flags this condition even if the configuration matches. A check without a route file leaves the next hops unverified.
+
+## What the image did
+
+The isolated SONiC VS image contains FRR 10.7.1. EIGRP was disabled in its daemon settings. The [guest program](guest.py) started two independent instances of zebra, mgmtd and eigrpd inside private network namespaces. Each had an Ethernet0 address in 203.0.113.0/30, an Ethernet4 address in 203.0.113.4/30 and a separate 192.0.2.1 or 192.0.2.2 loopback. Both links stayed up. Only Ethernet0 was supposed to form neighbors.
+
+| Stage | What was requested | Observed on both routers |
+|---|---|---|
+| Restricted | Select the loopback and Ethernet0 subnet | One neighbor and one installed next hop, both on Ethernet0 |
+| Default | Make ports passive by default, exempt Ethernet0 and include both networks | The interactive default failed validation. The file command returned zero while reporting that it rejected the transaction. Both routers retained the original settings. |
+| Explicit | Mark Ethernet4 passive by name and select its network | The named setting failed before selecting the network. In this disposable guest we tested the reverse order. The returned settings showed Ethernet4 as passive. Both ports nevertheless had neighbors and installed paths. |
+| Restored | Remove the second network and its passive setting | The extra neighbor disappeared. The second installed path remained at both reads. |
+
+All 24 loopback pings in this completed trial succeeded. The checks establish endpoint reachability. They do not establish which link carried each packet, switch hardware behavior, transit forwarding, boot persistence, CONFIG_DB support or interoperability with a live Cisco router. Avoid using the sequence as a deployment procedure.
+
+## Reproduce the checks
+
+Run these commands from the checkout with the [pinned VS image](../../README.md) available locally. Both use a temporary guest with no outside network, a read-only root, half a CPU and 512 MiB of memory. Each guest is removed after its run.
+
+```sh
+python -m lab.sonic.split.eigrp.syntax
+python -m lab.sonic.split.eigrp.run
+```
+
+The [syntax check](syntax.py) accepted all [30 file examples](../../../../fixtures/supplements/sonic-frr-eigrp.json) and rejected two invalid controls. The [record](../../../../fixtures/captures/sonic/split/eigrp/syntax.json) includes a digest for each input. No protocol service starts in this step.
+
+For the [live test](run.py), exit 0 means the measured expectations matched. Exit 1 means the comparison found a problem, as it did in trial 5. Exit 2 means the experiment stopped before completing its measurements. The launcher keeps raw command output private and returns selected lab values only. The [automated tests](../../../../tests/opennv/test_sonic_frr_eigrp.py) check that Rosetta reports the recorded problems.
+
+| Earlier attempt | Why it stopped |
+|---|---|
+| [1](../../../../fixtures/captures/sonic/split/eigrp/run-1.json) | The combined interactive change returned an error. |
+| [2](../../../../fixtures/captures/sonic/split/eigrp/run-2.json) | The individual default command failed validation. The strict reader also stopped at the file response. |
+| [3](../../../../fixtures/captures/sonic/split/eigrp/run-3.json) | The file response showed a rejected transaction on both endpoints. The named setting then failed before the network was selected. |
+| [4](../../../../fixtures/captures/sonic/split/eigrp/run-4.json) | Both peers used the requested passive port. The old check required every installed path to have a current neighbor and stopped during restoration. Trial 5 preserved both observations and reported the difference. |
+
+The [image and runner records](../../../../fixtures/captures/sonic/split/eigrp/provenance.json) identify each revision. Offline tests compare the [IOS example](red-ios.cfg) and [IOS XE example](blue-iosxe.cfg) to the exact [first](red-frr.cfg) and [second](blue-frr.cfg) FRR inputs used here.

@@ -1,0 +1,71 @@
+{
+  "phase": "explicit",
+  "observations": {
+    "restricted": {
+      "settled_ms": 18009,
+      "red": {
+        "neighbors": {
+          "Ethernet0": "203.0.113.2"
+        },
+        "installed_paths": {
+          "Ethernet0": "203.0.113.2"
+        },
+        "config": "router eigrp 100\n eigrp router-id 192.0.2.1\n network 192.0.2.1/32\n network 203.0.113.0/30\n!\n",
+        "repeated": true,
+        "replies": 3
+      },
+      "blue": {
+        "neighbors": {
+          "Ethernet0": "203.0.113.1"
+        },
+        "installed_paths": {
+          "Ethernet0": "203.0.113.1"
+        },
+        "config": "router eigrp 100\n eigrp router-id 192.0.2.2\n network 192.0.2.2/32\n network 203.0.113.0/30\n!\n",
+        "repeated": true,
+        "replies": 3
+      }
+    },
+    "default": {
+      "settled_ms": 18007,
+      "red": {
+        "neighbors": {
+          "Ethernet0": "203.0.113.2"
+        },
+        "installed_paths": {
+          "Ethernet0": "203.0.113.2"
+        },
+        "config": "router eigrp 100\n eigrp router-id 192.0.2.1\n network 192.0.2.1/32\n network 203.0.113.0/30\n!\n",
+        "repeated": true,
+        "replies": 3
+      },
+      "blue": {
+        "neighbors": {
+          "Ethernet0": "203.0.113.1"
+        },
+        "installed_paths": {
+          "Ethernet0": "203.0.113.1"
+        },
+        "config": "router eigrp 100\n eigrp router-id 192.0.2.2\n network 192.0.2.2/32\n network 203.0.113.0/30\n!\n",
+        "repeated": true,
+        "replies": 3
+      }
+    }
+  },
+  "interactive_default": {
+    "red": "validation-rejected",
+    "blue": "validation-rejected"
+  },
+  "file_default": {
+    "red": {
+      "exit": 0,
+      "outcome": "validation-rejected"
+    },
+    "blue": {
+      "exit": 0,
+      "outcome": "validation-rejected"
+    }
+  },
+  "error": "CalledProcessError",
+  "error_line": 571
+}

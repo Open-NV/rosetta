@@ -10,6 +10,8 @@ Rosetta keeps the dialect and process ID under `routing/eigrp-process`. Families
 | [NX-OS](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-eigrp-93x.html) | Feature enablement, instance AS, IPv4 and IPv6 interface membership and passive settings, unicast family, static redistribution by route map | A named process needs an AS to come up. Verify per-family activation, L3 port and license |
 | [IOS XR](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/routing/configuration/guide/b-routing-cg-asr9000-26xx/implementing-eigrp.html) | Numeric process, global and VRF IPv4 families, per-VRF AS, router ID, interface timers, passive and bandwidth percent | Validate exact release, line card, interface and process capabilities |
 
+Classic IOS and autonomous IOS XE can exchange a [restricted set of EIGRP settings with FRR](sonic-frr-eigrp.md). The virtual SONiC experiment found an unexpected neighbor and installed route on a requested passive port. Rosetta rejects cross-platform conversions of passive settings.
+
 ## Differences that matter
 
 - An omitted wildcard and an explicit all-zero wildcard stay distinct. Rosetta records the former as `implicit` without calculating a classful prefix.
@@ -18,4 +20,4 @@ Rosetta keeps the dialect and process ID under `routing/eigrp-process`. Families
 - A Nexus passive setting is attached to its interface in these examples. An earlier process-level assumption is retained as a rejected case in [the regression tests](../tests/opennv/test_eigrp.py).
 - Rendering preserves configuration intent within the modeled subset. It may normalize spacing and add explicit submode exits. Use the lossless inspection API for original text.
 
-No live EIGRP adjacency, successor change, route installation, authentication, convergence, split-horizon behavior, filter effect or redistribution was tested here. Verify expected and prohibited routes in both directions with representative peers before deployment.
+The [two FRR peers](../lab/sonic/split/eigrp/README.md) checked adjacency and route installation. Cisco peer interoperability, authentication, convergence, split-horizon behavior, filter effects and redistribution still need live checks. Verify expected and prohibited routes in both directions with representative peers before deployment.

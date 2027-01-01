@@ -120,6 +120,11 @@ CONTROLLER_EXAMPLES = {
     "Central control policy": ("omp", "variants/joint"),
 }
 FRR_EXAMPLES = {
+    "EIGRP": (
+        "fixtures/supplements/sonic-frr-eigrp.json",
+        "lab/sonic/split/eigrp/red-frr.cfg",
+        "lab/sonic/split/eigrp/blue-frr.cfg",
+    ),
     "FlowSpec": ("lab/sonic/split/bgp/flowspec.cfg",),
     "Link state": ("lab/sonic/split/bgp/link-state.cfg", "lab/sonic/split/bgp/fabric.cfg"),
     "RPKI": ("lab/sonic/split/bgp/rpki.cfg",),
@@ -745,6 +750,10 @@ LAB_OBJECTIVES = {
     ("sonic", "MACsec policy"): (
         "Verify PORT references, profile metadata and backend service state. CONFIG_DB "
         "readback alone cannot prove key provisioning or packet protection"
+    ),
+    ("sonic", "EIGRP"): (
+        "Verify SONiC startup and persistence. Check each intended and forbidden "
+        "EIGRP neighbor and installed path before and after removing a network"
     ),
     ("sonic", "OSPFv3"): (
         "Verify native SONiC configuration delivery and persistence before testing IPv6 "

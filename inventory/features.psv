@@ -100,7 +100,7 @@ Routing|Policy-based routing|Source, destination, marks, next-hop groups, tracki
 Routing|ECMP and hashing|Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys|P|P|C|P|P|P|P|P
 Routing|BFD|Single/multihop, echo, timers, demand mode, bundle members, per-family destinations, profiles, protocol binding, tracked static route withdrawal and recovery|X|V|C|P|V|V|P|V
 Routing|RIP and RIPng|Versions, default origination, authentication, passive interfaces, partner prefix filters, directional route maps and policies by process and port, offsets, timers and, on managed IOS XE cEdge only, RIPng service VPNs and summaries. SONiC VS tests use the packaged FRR processes directly|V|V|C|P|V|V|P|V
-Routing|EIGRP|Classic/named, AS, stub, variance, metrics, passive, summary and authentication|V|V|C|V|P|?|?|-
+Routing|EIGRP|Classic/named, AS, stub, variance, metrics, passive, summary and authentication. SONiC VS tests start the packaged FRR processes directly|V|V|C|V|P|?|P|-
 Routing|OSPFv2|Process, router ID, network wildcard, interface mode, area ID and passive defaults|T|T|C|V|V|V|V|V
 Routing|OSPFv3|IPv4 and IPv6 families, instances, areas, link cost, network type, timers, priority, inheritance, passive, MTU, BFD and IPsec authentication|V|V|C|V|V|V|P|V
 Routing|OSPF areas|Stub/NSSA, no-summary, translation, virtual links, range cost and filters|V|V|C|V|V|V|P|V

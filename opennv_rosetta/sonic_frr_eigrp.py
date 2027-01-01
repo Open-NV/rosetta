@@ -232,14 +232,17 @@ def _classic(profile, text):
     from .render import translate
 
     _require(profile in ("ios", "iosxe"))
+    _require(isinstance(text, str) and len(text) <= 65536)
     device = device_parse(profile, text)
-    # Never discard an unrecognized control or unrelated interface setting.
-    _require(
-        [s.strip() for s in text.splitlines() if s.strip() not in ("", "!")]
-        == [
-            s.strip() for s in translate(profile, device).splitlines() if s.strip() not in ("", "!")
-        ]
-    )
+
+    # Only the unordered settings in the common subset below can cross.
+    # Verify the complete command multiset to catch ignored or repeated lines.
+    def commands(source):
+        rows = [s.strip() for s in source.splitlines() if s.strip() not in ("", "!")]
+        _require(rows and rows[0].startswith("router eigrp "))
+        return rows[0], sorted(rows[1:])
+
+    _require(commands(text) == commands(translate(profile, device)))
     body = device[DEVICE]
     _require(set(body) == {"routing"} and set(body["routing"]) == {"eigrp-process"})
     processes = body["routing"]["eigrp-process"]
@@ -257,7 +260,7 @@ def _classic(profile, text):
         wildcard = item["wildcard"]
         _require(wildcard != "implicit")
         bits = int(ipaddress.IPv4Address(wildcard))
-        _require(not bits & (bits + 1))
+        _require((bits & (bits + 1)) == 0)
         prefix_length = 32 - bits.bit_length()
         value = f"{item['address']}/{prefix_length}"
         try:
@@ -322,6 +325,7 @@ def _peer(port, address):
 def neighbors(text, asn):
     """Read an unfiltered single-AS FRR 10.7.1 IPv4 neighbor table."""
     _require(isinstance(text, str) and len(text) <= 65536)
+    _require(re.fullmatch(r"[ -~\t\n]+", text.replace("\r\n", "\n")))
     lines = [line.split() for line in text.replace("\r\n", "\n").split("\n") if line.strip()]
     _require(len(lines) >= 3 and lines[0] == ["EIGRP", "neighbors", "for", f"AS({asn})"])
     _require(lines[1] == "H Address Interface Hold Uptime SRTT RTO Q Seq".split())
@@ -339,7 +343,50 @@ def neighbors(text, asn):
     return result
 
 
-def check(intended, running, table, expected):
+def _paths(prefix, routes):
+    """Inspect all next hops in a saved ip -4 -j route show exact PREFIX result."""
+    from .native import decode_json
+
+    _require(isinstance(prefix, str) and isinstance(routes, str) and len(routes) <= 65536)
+    try:
+        net = _prefix(prefix)
+    except ValueError:
+        raise ConfigError(ERROR) from None
+    rows = decode_json(routes)
+    _require(type(rows) is list and len(rows) <= 1)
+    if not rows:
+        return set()
+    row = rows[0]
+    _require(isinstance(row, dict) and row.get("protocol") == "eigrp")
+    _require(row.get("type", "unicast") == "unicast" and row.get("table", "main") in ("main", 254))
+    _require(
+        row.get("flags") == []
+        and row.get("dst")
+        == (
+            str(net.network_address)
+            if net.prefixlen == 32
+            else "default"
+            if net.prefixlen == 0
+            else prefix
+        )
+    )
+    if "nexthops" in row:
+        _require(not ({"dev", "gateway"} & set(row)))
+        hops = row["nexthops"]
+    else:
+        hops = [row]
+    _require(type(hops) is list and hops)
+    result = set()
+    for hop in hops:
+        _require(isinstance(hop, dict) and hop.get("flags") == [])
+        _require(isinstance(hop.get("dev"), str) and isinstance(hop.get("gateway"), str))
+        _require(not ({"via", "encap", "newdst"} & set(hop)))
+        result.add(_peer(hop["dev"], hop["gateway"]))
+    _require(len(result) == len(hops))
+    return result
+
+
+def check(intended, running, table, expected, *, prefix=None, routes=None):
     """Compare saved settings and all peers without printing addresses or port names."""
     wanted = parse(intended)[ROOT]
     current = parse(running)[ROOT]
@@ -358,6 +405,15 @@ def check(intended, running, table, expected):
         issues.append("unexpected-neighbor")
     if targets - actual:
         issues.append("expected-neighbor-missing")
+    paths = None
+    if prefix is not None or routes is not None:
+        paths = _paths(prefix, routes)
+        if not paths:
+            issues.append("missing-installed-route")
+        if paths - actual:
+            issues.append("path-without-neighbor")
+        if paths - targets:
+            issues.append("unexpected-installed-path")
     for settings in (wanted, current):
         specific = {item["name"]: item["passive"] for item in settings.get("passive-interface", [])}
         if any(specific.get(port, settings.get("passive-default", False)) for port, _ in actual):
@@ -367,6 +423,7 @@ def check(intended, running, table, expected):
         "matched": not issues,
         "expected_neighbors": len(targets),
         "observed_neighbors": len(actual),
+        "installed_paths": None if paths is None else len(paths),
         "issues": issues,
         "deployment_blocked": True,
     }

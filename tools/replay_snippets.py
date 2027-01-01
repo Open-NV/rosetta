@@ -168,14 +168,19 @@ def select(
                             entry["workflow"] = workflows[key]
                             entry["inventory_field"] = field
                     selected[key] = entry
-    if not platforms or "eos" in platforms:
-        for case in load("eos", "sessions").values():
+    for profile, collection, filename, folder in (
+        ("eos", "sessions", "eos", "sessions"),
+        ("sonic", "FRR", "sonic-frr-eigrp", "supplements"),
+    ):
+        if platforms and profile not in platforms:
+            continue
+        for case in load(filename, folder).values():
             if (case_ids and case["id"] not in case_ids) or (
                 features and case["feature"] not in features
             ):
                 continue
-            selected[("eos", "sessions", case["id"])] = dict(
-                case, platform="eos", collection="sessions"
+            selected[(profile, collection, case["id"])] = dict(
+                case, platform=profile, collection=collection
             )
             if case["feature"] in features:
                 matched.add(case["feature"])
@@ -207,6 +212,13 @@ def select(
 def replay(case: dict) -> list[str]:
     platform, native = case["platform"], case["native"]
     try:
+        if case["collection"] == "FRR":
+            from opennv_rosetta import sonic_frr_eigrp
+
+            model = sonic_frr_eigrp.parse(native)
+            if model != case["expected"]:
+                return ["typed-model"]
+            return [] if sonic_frr_eigrp.render(model) == native else ["render-roundtrip"]
         if case["collection"] == "sessions":
             from opennv_rosetta.eos_session import parse_eos_session, render_eos_session
 
@@ -277,7 +289,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"replay-snippets: {exc}", file=sys.stderr)
         return 2
     counts = {"OK": 0, "MISMATCH": 0, "CANDIDATE-ONLY": 0, "INSPECT-ONLY": 0}
-    extra_counts = {key: {"OK": 0, "MISMATCH": 0} for key in ("distribution", "sessions")}
+    extra_counts = {key: {"OK": 0, "MISMATCH": 0} for key in ("distribution", "sessions", "FRR")}
     examples = []
     workflows_passed = 0
     for case, mismatches in zip(cases, ordered_results(replay, cases, args.jobs), strict=True):

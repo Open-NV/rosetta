@@ -125,6 +125,16 @@ def test_supplemental_cases_are_discoverable_with_independent_evidence_boundarie
             if row["feature"] == "SR-MPLS":
                 assert row["frr_file_examples"] == "lab/sonic/segment/cases.json"
                 assert row["lab_plan"] in {"P", "?"}
+            elif row["feature"] == "EIGRP":
+                assert row["lab_plan"] == "P"
+                assert "native CONFIG_DB integration and persistence" in row["open_checks"]
+                assert {
+                    "local-readback",
+                    "local-control-plane",
+                    "local-reachability",
+                    "local-rejection",
+                } <= set(row["local_observations"].split())
+                assert "local-software-forwarding" not in row["local_observations"]
             elif row["feature"] == "RIP and RIPng":
                 assert row["lab_plan"] == "P"
                 assert "native CONFIG_DB integration and persistence" in row["open_checks"]
@@ -179,6 +189,9 @@ def test_supplemental_cases_are_discoverable_with_independent_evidence_boundarie
     }
     assert distribution == {(r["feature"], r["id"]) for r in distribution_cases()}
     assert frr == {
+        "fixtures/supplements/sonic-frr-eigrp.json",
+        "lab/sonic/split/eigrp/red-frr.cfg",
+        "lab/sonic/split/eigrp/blue-frr.cfg",
         "lab/sonic/rip/cases.json",
         "lab/sonic/rip/dual-stack-partner.cfg",
         "lab/sonic/rip/partner/partner-a.cfg",

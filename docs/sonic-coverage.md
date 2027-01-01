@@ -2,6 +2,10 @@
 
 The [SONiC cases](../fixtures/research/sonic.json) identify their sources and assumptions. Check the distribution, build, configuration plane and ASIC before applying any example.
 
+## EIGRP
+
+The [standalone FRR file checker](sonic-frr-eigrp.md) compares intended settings, returned settings, neighbors and optional installed paths. On the tested build, the shell could return success after rejecting a file. The experiment used directly started processes and leaves SONiC startup and CONFIG_DB integration open.
+
 ## IPv6 routing
 
 [Dell Enterprise SONiC OSPFv3](sonic-dell-ospfv3.md) has its own CLI. The community VS trial used the translated FRR configuration. Neither proves that upstream CONFIG_DB can store and activate these settings.
