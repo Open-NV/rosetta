@@ -43,6 +43,7 @@ Commands:
   bfd-auto     repeat static route tracking without a manually declared peer
   bfd-distance use distance 25 on both BFD-tracked primary routes
   bfd-static   measure direct static BFD withdrawal and floating route recovery
+  lldp      check discovery advertisements and directional controls
   learning  check port and VLAN MAC learning with private Ethernet frames
   fdb-context  measure static unicast access and trunk transitions
   fdb  measure static MAC destinations and link status settings on private ports
@@ -513,6 +514,12 @@ run_configuration() {
     echo "Extranet trial finished. Review the recorded route and reachability checks."
     return 0
   fi
+  if [[ "$mode" == lldp ]]; then
+    local lldp_dir="$CAPTURE_DIR/lldp"
+    mkdir -m 700 "$lldp_dir" || return 1
+    run_bounded 340 "$lldp_dir/session.log" python3 "$SCRIPT_DIR/lldp/run.py" "$cid" "$lldp_dir" || return $?
+    return 0
+  fi
   if [[ "$mode" == 'rip-peer' ]]; then
     local rip_dir="$CAPTURE_DIR/rip"
     mkdir -p "$rip_dir"
@@ -913,7 +920,7 @@ start_container() {
   # Use the same isolated switch as the view check. No network peer is needed.
   if [[ "$scenario" == macsec ]]; then mode=views; fi
   if [[ "$scenario" == learning ]]; then mode=fdb; fi
-  if [[ "$scenario" == extranet || "$scenario" == extranet-offset ]]; then mode=rip-peer; fi
+  if [[ "$scenario" == lldp || "$scenario" == extranet || "$scenario" == extranet-offset ]]; then mode=rip-peer; fi
   if [[ "$scenario" == l2_forwarding ]]; then mode=ethernet-security; fi
   if [[ "$scenario" == bgp-openconfig ]]; then mode=peer; fi
   if [[ "$scenario" == policy-openconfig ]]; then mode=policy; fi
@@ -1172,6 +1179,7 @@ case "$command_name" in
   vlan-restart|vlan-path|ethernet-security|source-guard|views|secondary|smart-relay|client-lease|static-paths|management|transactions|fdb|fdb-context|bfd-static|bfd-auto|bfd-distance|bfd-help|declarations|repositories|hierarchy|repo-update) start_container "$command_name" ;;
   static-traffic) start_container static-traffic ;;
   macsec) start_container macsec ;;
+  lldp) start_container lldp ;;
   learning) start_container learning ;;
   l2-forwarding) start_container l2_forwarding ;;
   bindings) start_container bindings ;;

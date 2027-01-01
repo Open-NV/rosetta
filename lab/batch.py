@@ -151,7 +151,7 @@ def arguments(argv=None):
         help="Combine compatible CONFIG_DB campaigns in one guest",
     )
     parser.add_argument(
-        "--eos", metavar="NAME", help="A checked-in cEOS campaign or learning trial"
+        "--eos", metavar="NAME", help="A checked-in cEOS campaign, learning or lldp"
     )
     parser.add_argument("--vyos", choices=VYOS)
     parser.add_argument("--iosxe", choices=IOSXE, help="A standalone Catalyst 8000V batch")
@@ -171,7 +171,7 @@ def arguments(argv=None):
             (LAB / "eos/run.sh").read_text(),
             re.M,
         )
-        if opts.eos != "learning" and opts.eos not in allowed:
+        if opts.eos not in {"learning", "lldp"} and opts.eos not in allowed:
             parser.error("Unknown EOS campaign. See bash lab/eos/run.sh help")
         jobs.append(Job("eos", (opts.eos,)))
     if opts.vyos:
@@ -270,6 +270,11 @@ def case_counts(job, folder):
 
         evidence = json.loads((folder / "captures/trial.json").read_bytes())
         passed, total = isolation.counts(evidence)
+    elif job.profile == "eos" and job.args == ("lldp",):
+        from lab.eos.lldp.run import counts
+
+        report = json.loads((folder / "captures/lldp/observations.json").read_bytes())
+        passed, total = counts(report)
     elif job.profile == "eos" and job.args == ("learning",):
         from lab.eos.learning.probe import counts
 

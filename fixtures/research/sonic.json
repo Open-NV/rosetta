@@ -5003,5 +5003,75 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/pull/28531",
     "assumption": "Physical port learning mode in the proposed SONiC YANG enumeration. Check the installed schema, switch software and ASIC support separately. Database storage alone cannot establish forwarding behavior.",
     "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"admin_status\": \"up\",\n      \"learn_mode\": \"disable\"\n    },\n    \"Ethernet8\": {\n      \"learn_mode\": \"hardware\"\n    },\n    \"Ethernet12\": {\n      \"description\": \"lab control\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-lldp-global-off",
+    "feature": "lldp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-lldp.yang",
+    "assumption": "Use CONFIG_DB string values and the upstream LLDP schema. Ethernet0 is a synthetic port. Check the effective mode, timing and any global versus port precedence on the target separately.",
+    "native": "{\n  \"LLDP\": {\n    \"GLOBAL\": {\n      \"enabled\": \"false\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-lldp-fast",
+    "feature": "lldp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-lldp.yang",
+    "assumption": "Use CONFIG_DB string values and the upstream LLDP schema. Ethernet0 is a synthetic port. Check the effective mode, timing and any global versus port precedence on the target separately.",
+    "native": "{\n  \"LLDP\": {\n    \"GLOBAL\": {\n      \"enabled\": \"true\",\n      \"hello_time\": \"5\",\n      \"multiplier\": \"2\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-lldp-long",
+    "feature": "lldp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-lldp.yang",
+    "assumption": "Use CONFIG_DB string values and the upstream LLDP schema. Ethernet0 is a synthetic port. Check the effective mode, timing and any global versus port precedence on the target separately.",
+    "native": "{\n  \"LLDP\": {\n    \"GLOBAL\": {\n      \"hello_time\": \"254\",\n      \"multiplier\": \"10\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-lldp-port-off",
+    "feature": "lldp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-lldp.yang",
+    "assumption": "Use CONFIG_DB string values and the upstream LLDP schema. Ethernet0 is a synthetic port. Check the effective mode, timing and any global versus port precedence on the target separately.",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"admin_status\": \"up\"\n    }\n  },\n  \"LLDP\": {\n    \"GLOBAL\": {\n      \"enabled\": \"true\"\n    }\n  },\n  \"LLDP_PORT\": {\n    \"Ethernet0\": {\n      \"enabled\": \"false\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-lldp-port-on",
+    "feature": "lldp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-lldp.yang",
+    "assumption": "Use CONFIG_DB string values and the upstream LLDP schema. Ethernet0 is a synthetic port. Check the effective mode, timing and any global versus port precedence on the target separately.",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"admin_status\": \"up\"\n    }\n  },\n  \"LLDP\": {\n    \"GLOBAL\": {\n      \"enabled\": \"true\",\n      \"hello_time\": \"15\"\n    }\n  },\n  \"LLDP_PORT\": {\n    \"Ethernet0\": {\n      \"enabled\": \"true\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-lldp-global-rx",
+    "feature": "lldp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-lldp.yang",
+    "assumption": "Use CONFIG_DB string values and the upstream LLDP schema. Ethernet0 is a synthetic port. Check the effective mode, timing and any global versus port precedence on the target separately.",
+    "native": "{\n  \"LLDP\": {\n    \"GLOBAL\": {\n      \"mode\": \"RECEIVE\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-lldp-global-tx",
+    "feature": "lldp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-lldp.yang",
+    "assumption": "Use CONFIG_DB string values and the upstream LLDP schema. Ethernet0 is a synthetic port. Check the effective mode, timing and any global versus port precedence on the target separately.",
+    "native": "{\n  \"LLDP\": {\n    \"GLOBAL\": {\n      \"mode\": \"TRANSMIT\",\n      \"enabled\": \"true\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-lldp-port-rx",
+    "feature": "lldp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-lldp.yang",
+    "assumption": "Use CONFIG_DB string values and the upstream LLDP schema. Ethernet0 is a synthetic port. Check the effective mode, timing and any global versus port precedence on the target separately.",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"admin_status\": \"up\"\n    }\n  },\n  \"LLDP_PORT\": {\n    \"Ethernet0\": {\n      \"mode\": \"RECEIVE\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-lldp-port-tx",
+    "feature": "lldp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-lldp.yang",
+    "assumption": "Use CONFIG_DB string values and the upstream LLDP schema. Ethernet0 is a synthetic port. Check the effective mode, timing and any global versus port precedence on the target separately.",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"admin_status\": \"up\"\n    }\n  },\n  \"LLDP_PORT\": {\n    \"Ethernet0\": {\n      \"mode\": \"TRANSMIT\",\n      \"enabled\": \"true\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-lldp-mixed",
+    "feature": "lldp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-lldp.yang",
+    "assumption": "Use CONFIG_DB string values and the upstream LLDP schema. Ethernet0 is a synthetic port. Check the effective mode, timing and any global versus port precedence on the target separately.",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"admin_status\": \"up\"\n    }\n  },\n  \"LLDP\": {\n    \"GLOBAL\": {\n      \"enabled\": \"true\",\n      \"mode\": \"RECEIVE\",\n      \"hello_time\": \"10\"\n    }\n  },\n  \"LLDP_PORT\": {\n    \"Ethernet0\": {\n      \"mode\": \"TRANSMIT\"\n    }\n  }\n}\n"
   }
 ]
