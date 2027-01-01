@@ -1,0 +1,45 @@
+{
+  "release": "VyOS 2026.12.24-0014 rolling",
+  "runner_revision": "d71c568b6700ea9441730c6ad225bdd617a0ed96",
+  "runner_sha256": {
+    "lab/vyos/forwarding/probe.py": "cd2e537abe58ef8adad406b5abdab78edf601f7f67a9cef4a80764e4f5df380a",
+    "lab/eos/peer/peer_worker.py": "d24d261d970cd6b81bb7ad309e5aa25130b238271c449c4eb3dfac870ae50cc9",
+    "lab/eos/ipv6/peer_worker.py": "69a9e5b55360475a7cfd1ab4995b2dd14639e7ec2ac679faf23e70892b7babb1",
+    "lab/vyos/bgp_transit/probe.py": "8cdca153544ef3cf227867b8457bc7c683cbc7a09a21d008f2c9d1dca521514e",
+    "lab/vyos/bgp_transit/peer.py": "82390984e6afbf1b5d52fc43302a7fc83ca273755344bb2c5fe5a71bd9bf8787",
+    "lab/vyos/bgp_transit/traffic.py": "a234d79e8013989b09003da5e80306720f2847f370c46bf23eab39f738860493",
+    "lab/vyos/bgp_limits/peer.py": "e90db1e32e70fe05233a7ee61f41e8dc3be543f84ca86d21153997a1b55b6bd8",
+    "lab/vyos/bgp_limits/probe.py": "d229bf8928a6a37ffbd48fc1872ef28bc8fbf2dd9071f6b8d0d1af4e5d7a6890",
+    "lab/vyos/bgp_limits/bundle.py": "17085e615b4da7b049dc5e592263e4606d24bacbd1f39c5d69cbd4161114b306",
+    "lab/vyos/bgp_transit/bundle.py": "c1a6be7a6ef9056993e272ba63f7b625850bb70cf6494c7a3236ca66b956b351",
+    "lab/vyos/bgp_transit/run.sh": "aafb29e2fea22d1e8abbf1a3959cfb25f91d0710a2a71bc84d4607178cb58767",
+    "lab/vyos/bgp_transit/boot.sh": "b7da49759946f04f48f8ab31e9021f977244e75a42ed4743a46805a3848654ac",
+    "lab/vyos/macsec/run.exp": "c47194b211ba6bb5d209a7335c0fbc3e70b5922cd7ef7ca6acfcf554a49b845d",
+    "lab/vyos/Dockerfile": "79ae31e6f32916735b12bc9eb7b90ba1300f4fb9d1f589fab11d69edee76f32d"
+  },
+  "conversion_sha256": {
+    "examples/vyos-bgp-limits.set": "fd3b6a996afad32335cb33168eac19bbfe018391834bd7fe22823213618136ef",
+    "examples/iosxe-bgp-limits.cfg": "4c54a2971e869fd584eaa923be096bd1e511702753bb78383b080ef4871f9f2c",
+    "examples/iosxe-bgp-limits.json": "c6203754604e4b851501f64695f86ff83e03d09bbe4a2146ded4e50eb46d90b7",
+    "opennv_rosetta/openconfig.py": "21396b1878484b8ff4c2d0a67914a85614fd98a543c3b239c5517af4926b02fa",
+    "opennv_rosetta/openconfig_bgp.py": "626f55bb035079fcabda4c8336273a5a09ffc6b39cf4cd4ccda80ae968a71ada",
+    "opennv_rosetta/bgp_controls.py": "141c95592b993086dd7b6e823e70f8a2b051a1dffe95d787181c2cf4ddf1fba6",
+    "opennv_rosetta/render.py": "b9328423f947a5f5c426523c7f450a964419165c9c761671b39635f9869c0671",
+    "ntc_rosetta/yang/openconfig/release/models/bgp/openconfig-bgp-common-multiprotocol.yang": "5cff0f379b2073175ad3bb4b0749ac2137436ee3ff6b4b407bf53f834c45ab00"
+  },
+  "started_utc": "2027-01-01T01:16:35Z",
+  "finished_utc": "2027-01-01T01:21:30Z",
+  "resources": {
+    "network": "none",
+    "cpus": 1,
+    "memory_bytes": 3221225472,
+    "image_id": "sha256:5844fa41e1bff50b9983d3d56b70a46a0e1df4dbbcebb575a7e5016d602eba4f",
+    "read_only_rootfs": true
+  },
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "guest_sha256": "3914077f66a20026b1013a1a010fd5b54aad240882df95c0e1d9636466a9aafd",
+  "artifacts": {
+    "progress.txt": "4e8b52fe1ac872b618ea2a255a28cb3971a995abedd896d02b75834e9e029ba3"
+  },
+  "scope": "Two connected test peers. VyOS retained the limits but the first advertised IPv4 and IPv6 routes were absent after the observation period. Neither withdrawal nor overflow was tested."
+}

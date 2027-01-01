@@ -45,6 +45,8 @@ def _receive_active(version, sock):
         # VyOS may send empty EoR markers; these do not add a route.
         return
     if kind == 3:
+        if len(payload) >= 2:
+            raise Failure(f"unexpected-notification-{version}-{payload[0]}-{payload[1]}")
         raise Failure("unexpected-notification")
     raise Failure("session-message")
 
@@ -61,7 +63,9 @@ def wait_notification(sessions, version, timeout=TIMEOUT):
                 if sock is not None:
                     sock.sendall(v4.encode_message(4))
             next_keepalive = now + KEEPALIVE_INTERVAL
-        active = [(other_version, sock) for other_version, sock in sessions.items() if sock is not None]
+        active = [
+            (other_version, sock) for other_version, sock in sessions.items() if sock is not None
+        ]
         ready = select.select([sock for _, sock in active], [], [], min(0.4, deadline - now))[0]
         for other_version, sock in active:
             if sock not in ready:

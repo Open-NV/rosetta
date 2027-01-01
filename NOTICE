@@ -16,6 +16,9 @@ identity string used by Yangson for routed VLAN interface type checks.
 OpenNV aligned the openconfig-network-instance routing conditions with
 the qualified openconfig-policy-types:STATIC and openconfig-policy-types:BGP
 identities.
+OpenNV aligned the openconfig-bgp-types prefix in the bundled
+openconfig-bgp-common-multiprotocol submodule with the module-qualified
+identity strings used by Yangson for BGP address family checks.
 OpenNV updated openconfig-if-ip, openconfig-inet-types and openconfig-extensions
 for IPv4 address roles from OpenConfig public revision 5c3a90c948f933626acf95148a34936e47d0a722.
 The internal compatibility copy of Yangify 0.1.3 by David Barroso

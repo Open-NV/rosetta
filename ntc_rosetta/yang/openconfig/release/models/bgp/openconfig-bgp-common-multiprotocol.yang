@@ -5,7 +5,8 @@ submodule openconfig-bgp-common-multiprotocol {
   }
 
   import openconfig-extensions { prefix oc-ext; }
-  import openconfig-bgp-types { prefix oc-bgp-types; }
+  // OpenNV uses the JSON module name as prefix so identity comparisons also work in Yangson.
+  import openconfig-bgp-types { prefix openconfig-bgp-types; }
   import openconfig-routing-policy { prefix oc-rpol; }
   import openconfig-types { prefix oc-types; }
 
@@ -107,7 +108,7 @@ submodule openconfig-bgp-common-multiprotocol {
 
     leaf afi-safi-name {
       type identityref {
-        base oc-bgp-types:AFI_SAFI_TYPE;
+        base openconfig-bgp-types:AFI_SAFI_TYPE;
       }
       description "AFI,SAFI";
     }
@@ -149,7 +150,6 @@ submodule openconfig-bgp-common-multiprotocol {
       "Group for IPv4 Unicast configuration options";
 
     container ipv4-unicast {
-      // OpenNV matches the module-qualified identity used by JSON and Yangson.
       when "../afi-safi-name = 'openconfig-bgp-types:IPV4_UNICAST'" {
         description
           "Include this container for IPv4 Unicast specific
@@ -170,7 +170,6 @@ submodule openconfig-bgp-common-multiprotocol {
       "Group for IPv6 Unicast configuration options";
 
     container ipv6-unicast {
-      // OpenNV matches the module-qualified identity used by JSON and Yangson.
       when "../afi-safi-name = 'openconfig-bgp-types:IPV6_UNICAST'" {
         description
           "Include this container for IPv6 Unicast specific
@@ -192,7 +191,7 @@ submodule openconfig-bgp-common-multiprotocol {
       "Group for IPv4 Labeled Unicast configuration options";
 
     container ipv4-labeled-unicast {
-      when "../afi-safi-name = 'oc-bgp-types:IPV4_LABELED_UNICAST'" {
+      when "../afi-safi-name = 'openconfig-bgp-types:IPV4_LABELED_UNICAST'" {
         description
           "Include this container for IPv4 Labeled Unicast specific
           configuration";
@@ -212,7 +211,7 @@ submodule openconfig-bgp-common-multiprotocol {
       "Group for IPv6 Labeled Unicast configuration options";
 
     container ipv6-labeled-unicast {
-      when "../afi-safi-name = 'oc-bgp-types:IPV6_LABELED_UNICAST'" {
+      when "../afi-safi-name = 'openconfig-bgp-types:IPV6_LABELED_UNICAST'" {
         description
           "Include this container for IPv6 Labeled Unicast specific
           configuration";
@@ -232,7 +231,7 @@ submodule openconfig-bgp-common-multiprotocol {
       "Group for IPv4 Unicast L3VPN configuration options";
 
     container l3vpn-ipv4-unicast {
-      when "../afi-safi-name = 'oc-bgp-types:L3VPN_IPV4_UNICAST'" {
+      when "../afi-safi-name = 'openconfig-bgp-types:L3VPN_IPV4_UNICAST'" {
         description
           "Include this container for IPv4 Unicast L3VPN specific
           configuration";
@@ -252,7 +251,7 @@ submodule openconfig-bgp-common-multiprotocol {
       "Group for IPv6 Unicast L3VPN configuration options";
 
     container l3vpn-ipv6-unicast {
-      when "../afi-safi-name = 'oc-bgp-types:L3VPN_IPV6_UNICAST'" {
+      when "../afi-safi-name = 'openconfig-bgp-types:L3VPN_IPV6_UNICAST'" {
         description
           "Include this container for unicast IPv6 L3VPN specific
           configuration";
@@ -273,7 +272,7 @@ submodule openconfig-bgp-common-multiprotocol {
       "Group for IPv4 L3VPN multicast configuration options";
 
     container l3vpn-ipv4-multicast {
-      when "../afi-safi-name = 'oc-bgp-types:L3VPN_IPV4_MULTICAST'" {
+      when "../afi-safi-name = 'openconfig-bgp-types:L3VPN_IPV4_MULTICAST'" {
         description
           "Include this container for multicast IPv6 L3VPN specific
           configuration";
@@ -294,7 +293,7 @@ submodule openconfig-bgp-common-multiprotocol {
       "Group for IPv6 L3VPN multicast configuration options";
 
     container l3vpn-ipv6-multicast {
-      when "../afi-safi-name = 'oc-bgp-types:L3VPN_IPV6_MULTICAST'" {
+      when "../afi-safi-name = 'openconfig-bgp-types:L3VPN_IPV6_MULTICAST'" {
         description
           "Include this container for multicast IPv6 L3VPN specific
           configuration";
@@ -315,7 +314,7 @@ submodule openconfig-bgp-common-multiprotocol {
       "Group for BGP-signalled VPLS configuration options";
 
     container l2vpn-vpls {
-      when "../afi-safi-name = 'oc-bgp-types:L2VPN_VPLS'" {
+      when "../afi-safi-name = 'openconfig-bgp-types:L2VPN_VPLS'" {
         description
           "Include this container for BGP-signalled VPLS specific
           configuration";
@@ -336,7 +335,7 @@ submodule openconfig-bgp-common-multiprotocol {
       "Group for BGP EVPN configuration options";
 
     container l2vpn-evpn {
-      when "../afi-safi-name = 'oc-bgp-types:L2VPN_EVPN'" {
+      when "../afi-safi-name = 'openconfig-bgp-types:L2VPN_EVPN'" {
         description
           "Include this container for BGP EVPN specific
           configuration";
@@ -437,7 +436,7 @@ submodule openconfig-bgp-common-multiprotocol {
       "Grouping for SR-TE for AFI 1";
 
     container srte-policy-ipv4 {
-      when "../afi-safi-name = 'oc-bgp-types:SRTE_POLICY_IPV4'" {
+      when "../afi-safi-name = 'openconfig-bgp-types:SRTE_POLICY_IPV4'" {
         description
           "Only include this container when the address family is
           specified to be SR-TE Policy SAFI for the IPv4 unicast
@@ -457,7 +456,7 @@ submodule openconfig-bgp-common-multiprotocol {
       "Grouping for SR-TE for AFI 2";
 
     container srte-policy-ipv6 {
-      when "../afi-safi-name = 'oc-bgp-types:SRTE_POLICY_IPV6'" {
+      when "../afi-safi-name = 'openconfig-bgp-types:SRTE_POLICY_IPV6'" {
         description
           "Only include this container when the address family is
           specified to be SR-TE Policy SAFI for the IPv6 unicast

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 import select
 import shlex
@@ -29,7 +30,7 @@ STATES = {
 
 
 def commands():
-    path = "examples/vyos-bgp-limits.set"
+    path = "examples/vyos-bgp-limits-filtered.set"
     if sys.argv[0] == IMAGE:
         with zipfile.ZipFile(IMAGE) as archive:
             native = archive.read(path).decode("ascii")
@@ -65,7 +66,48 @@ def configure():
         "exit",
     ]
     require("ROSETTA_DONE" in base.console(rows, "configure", 140), "commit")
-    emit("read", "initial", readback(base.read()))
+    masks = readback(base.read()).split(",")
+    for offset in range(0, len(masks), 8):
+        emit("read", "initial", ",".join(masks[offset : offset + 8]))
+    active = run(["vtysh", "-c", "show running-config"], "backend")
+    count = {"4": 0, "6": 0}
+    for line in active.splitlines():
+        match = re.fullmatch(
+            r"neighbor (192\.0\.2\.102|2001:db8:1::2) maximum-prefix 1(?: .*|)", line.strip()
+        )
+        if match:
+            count["6" if ":" in match[1] else "4"] += 1
+    emit("step", "backend", count["4"], count["6"])
+
+
+def diagnostic(child):
+    if child.poll() is not None:
+        text = child.stdout.readline(80).decode("ascii").strip()
+        if re.fullmatch(r"fail-[a-z0-9-]{1,52}", text):
+            emit("step", text)
+        else:
+            emit("step", "peer-ended")
+    for version, address in ((4, "192.0.2.102"), (6, "2001:db8:1::2")):
+        try:
+            table = json.loads(
+                run(["vtysh", "-c", "show bgp neighbors " + address + " json"], "diag")
+            )
+            row = table[address]
+            state = row["bgpState"].lower()
+            allowed = {"connect", "active", "idle", "established", "opensent", "openconfirm"}
+            af = row.get("addressFamilyInfo", {}).get(f"ipv{version}Unicast", {})
+            received = int(row["messageStats"]["updatesRecv"])
+            accepted = int(af.get("acceptedPrefixCounter", 0))
+            emit(
+                "step",
+                "diag",
+                version,
+                state if state in allowed else "unknown",
+                received,
+                accepted,
+            )
+        except Exception:
+            emit("step", "diag", version, "unavailable")
 
 
 def expected(stage):
@@ -102,6 +144,7 @@ def exercise(child):
                 break
             if time.monotonic() >= deadline:
                 emit("state", stage, *values)
+                diagnostic(child)
                 raise Failed("routes-" + stage)
             previous = values
             time.sleep(1)
