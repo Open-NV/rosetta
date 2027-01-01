@@ -15,7 +15,7 @@ from lab.sonic.split.eigrp.guest import PORTS, STEPS
 BASE = Path(__file__).resolve().parent
 OWNER = "opennv.rosetta.sonic.eigrp"
 SOURCES = {
-    "guest.py": "d18fc2bf480971ee8db0f72487aed46145007595a50a1e34f07c31c0292d12a4",
+    "guest.py": "b7d34d6922d6e8c24d8e14c80e7da10e0426288d7d22fc3937bb729d9fd66486",
     "../interior/guest.py": "00f078f820da1a0575a97d92bce985c8a353edfcd13067bb86efa0e724d63607",
     "red-frr.cfg": "a67f2c51481c5d80dbe55c039336e3a78b8865dceff2448a6406fbcbe6efdfb3",
     "blue-frr.cfg": "5584626c28adec051f692ad46131b5c57d7c70a4b61b477dfdcf4352b3e563df",
@@ -44,6 +44,13 @@ def issues(report):
         for side, n in (("red", 1), ("blue", 2)):
             sample = phase[side]
             require(sample["repeated"] is True and sample["replies"] == 3)
+            if name == "default":
+                if report["interactive_default"][side] == "validation-rejected":
+                    findings.append(f"default-{side}-interactive-rejected")
+                if report["file_default"][side]["outcome"] == "validation-rejected":
+                    findings.append(f"default-{side}-file-rejected")
+            if name == "explicit" and " passive-interface Ethernet4\n" not in sample["config"]:
+                findings.append(f"explicit-{side}-passive-missing")
             peers = sample["neighbors"]
             paths = sample["installed_paths"]
             require(peers["Ethernet0"] == f"203.0.113.{3 - n}")

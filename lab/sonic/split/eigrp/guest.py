@@ -181,9 +181,48 @@ def measure(base, lab, result):
                         ]
                     )
                 )
-                lab.vty(side, "-f", str(f))
+                attempt = base["command"](
+                    [
+                        *lab.ns[side],
+                        "vtysh",
+                        "--config_dir",
+                        "/tmp/" + side,
+                        "--vty_socket",
+                        path,
+                        "-f",
+                        str(f),
+                    ],
+                    check=False,
+                )
+                messages = [
+                    line
+                    for line in (attempt.stdout + "\n" + attempt.stderr).splitlines()
+                    if line
+                    and not re.fullmatch(
+                        r"\[\d+\|(?:zebra|mgmtd|eigrpd)\] (?:sending configuration|done)", line
+                    )
+                    and line != "Waiting for children to finish applying config..."
+                ]
+                rejection = [
+                    "% Configuration failed.",
+                    "Error type: validation",
+                    "The following commands were dynamically grouped into the same transaction and rejected:",
+                    *("- " + line for line in f.read_text().splitlines() if line != "!"),
+                ]
+                require(messages in ([], rejection) and attempt.returncode in (0, 1))
+                require(messages or attempt.returncode == 0)
+                result.setdefault("file_default", {})[side] = {
+                    "exit": attempt.returncode,
+                    "outcome": "validation-rejected" if messages else "accepted",
+                }
             elif changes:
-                opts = [item for cmd in changes for item in ("-c", cmd)]
+                apply = changes
+                if (
+                    stage == "explicit"
+                    and result["file_default"][side]["outcome"] == "validation-rejected"
+                ):
+                    apply = ("passive-interface Ethernet4", "network 203.0.113.4/30")
+                opts = [item for cmd in apply for item in ("-c", cmd)]
                 lab.vty(side, "-c", "configure terminal", "-c", "router eigrp 100", *opts)
         start = time.monotonic()
         time.sleep(18)
