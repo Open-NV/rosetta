@@ -12706,6 +12706,81 @@
       }
     }
   },
+  "vyos-ospf-ethernet-cost": {
+    "native_sha256": "88f0041cc4f51f201e2ce7b27ddda47b6438eb4f835504ffcbbabd765550137f",
+    "statements": 4,
+    "syntax_sha256": "55ad176f05208fe2f28530b7b07ccd3ce8da892b2e158e2e35e98dbed09a09cb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "203.0.113.1/30"
+                ],
+                "name": "eth1"
+              },
+              "name": "eth1"
+            }
+          ]
+        },
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "default",
+              "router-id": "192.0.2.1",
+              "vyos-ospf-interface": [
+                {
+                  "area": 7,
+                  "cost": 90,
+                  "name": "eth1"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-ospf-ethernet-point": {
+    "native_sha256": "856e07da0cf9c88846c3b0d60c528994269568d36a1dbdf3f98877051d9348b8",
+    "statements": 5,
+    "syntax_sha256": "c091ac56531c526608b7d5635ed0c38d1a2d7e601effb40d3c1f3039fd594dcb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "203.0.113.1/30"
+                ],
+                "name": "eth1"
+              },
+              "name": "eth1"
+            }
+          ]
+        },
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "default",
+              "router-id": "192.0.2.1",
+              "vyos-ospf-interface": [
+                {
+                  "area": 0,
+                  "cost": 45,
+                  "name": "eth1",
+                  "point-to-point": true
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
   "vyos-ospf-paths-1": {
     "native_sha256": "618b14465d4f7669378482022ec569e59df63b81e0b670c722ebb1c3b6b2e62f",
     "statements": 2,

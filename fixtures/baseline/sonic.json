@@ -22865,6 +22865,95 @@
       }
     }
   },
+  "sonic-ospf-ethernet-cost": {
+    "native_sha256": "b2985985917eacb93c7be0a85aab721566f77e3ad8c2fb9d02c28919340fdc5c",
+    "statements": 4,
+    "syntax_sha256": "4e75bb6aafd21efe9aa6baf03a7637e150bdf2b3e55f8edec72dc50c01c0751b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "203.0.113.1/30"
+                ],
+                "name": "Ethernet0"
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "routing": {
+          "sonic-frr": {
+            "sonic-ospf-link": [
+              {
+                "address": "0.0.0.0",
+                "config": {
+                  "area-id": "0.0.0.7",
+                  "metric": 90
+                },
+                "interface": "Ethernet0"
+              }
+            ],
+            "sonic-ospf-router": [
+              {
+                "config": {
+                  "router-id": "192.0.2.1"
+                },
+                "vrf": "default"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "sonic-ospf-ethernet-point": {
+    "native_sha256": "41bbfbfc168fd51d63735450cebf8ae317bbfae793acfdf0dcb2984a32fbcf22",
+    "statements": 4,
+    "syntax_sha256": "8231335f2061cb9867654a40c9868476e1a8ce34d425843cd63f7cec90c7120b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "203.0.113.1/30"
+                ],
+                "name": "Ethernet0"
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "routing": {
+          "sonic-frr": {
+            "sonic-ospf-link": [
+              {
+                "address": "0.0.0.0",
+                "config": {
+                  "area-id": "0.0.0.0",
+                  "metric": 45,
+                  "network-type": "POINT_TO_POINT_NETWORK"
+                },
+                "interface": "Ethernet0"
+              }
+            ],
+            "sonic-ospf-router": [
+              {
+                "config": {
+                  "router-id": "192.0.2.1"
+                },
+                "vrf": "default"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "sonic-ospf-scope-area-1": {
     "native_sha256": "0b0f4bc8a6dfb23cbeaeb0fd62b309ea86fbcd5ac8635965cfb455026a20f238",
     "statements": 2,

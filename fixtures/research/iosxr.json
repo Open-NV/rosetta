@@ -4156,5 +4156,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/25xx/configuration/guide/b-routing-cg-cisco8000-25xx.html",
     "assumption": "Only the first client has an explicit address-family receive limit. Check BGP adjacency, reflected paths, loop prevention and withdrawal separately.",
     "native": "router bgp 64512\n bgp router-id 192.0.2.101\n neighbor 192.0.2.102\n  remote-as 64512\n  address-family ipv4 unicast\n   maximum-prefix 407\n   route-reflector-client\n neighbor 192.0.2.99\n  remote-as 64512\n  address-family ipv4 unicast\n   route-reflector-client\n!\n"
+  },
+  {
+    "id": "iosxr-ospf-ethernet-point",
+    "feature": "ospfv2-interface",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/77x/b-routing-cg-77x-ncs540/implementing-ospf.html",
+    "assumption": "Synthetic Ethernet link with backbone membership, cost 45 and explicit point-to-point mode. The area owns the interface, including any explicit cost or network type. Verify adjacency on the intended release.",
+    "native": "router ospf 42\n router-id 192.0.2.1\n area 0.0.0.0\n  interface GigabitEthernet0/0/0/1\n   cost 45\n   network point-to-point\n!\ninterface GigabitEthernet0/0/0/1\n ipv4 address 203.0.113.1 255.255.255.252\n!\n"
+  },
+  {
+    "id": "iosxr-ospf-ethernet-cost",
+    "feature": "ospfv2-interface",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/77x/b-routing-cg-77x-ncs540/implementing-ospf.html",
+    "assumption": "Synthetic Ethernet link with area 7 and cost 90. Leave the network type unspecified. The area owns the interface, including any explicit cost or network type. Verify adjacency on the intended release.",
+    "native": "router ospf 42\n router-id 192.0.2.1\n area 0.0.0.7\n  interface GigabitEthernet0/0/0/1\n   cost 90\n!\ninterface GigabitEthernet0/0/0/1\n ipv4 address 203.0.113.1 255.255.255.252\n!\n"
   }
 ]

@@ -15,6 +15,7 @@ from . import openconfig_isis as isis
 from . import openconfig_lag as lag
 from . import openconfig_lldp as lldp
 from . import openconfig_macsec as macsec
+from . import openconfig_ospf as ospf
 from . import openconfig_policy as policy
 from . import openconfig_sonic_policy as sonic_policy
 from . import openconfig_switching as switched
@@ -228,8 +229,12 @@ def _export(
     imported_controls=None,
     imported_macsec=None,
     imported_fdb=None,
+    imported_ospf=None,
 ):
     device = deepcopy(candidate[ROOT])
+    ospf_protocol = (
+        imported_ospf.protocol() if imported_ospf else ospf.take_native(device, platform, _ETHERNET)
+    )
     isis_protocol = isis.take_native(device, platform, _ETHERNET)
     entries = fdb.take_native(device, platform) if imported_fdb is None else imported_fdb
     lldp_controls = lldp.take_native(device, platform)
@@ -305,11 +310,13 @@ def _export(
             default["protocols"] = {"protocol": [protocol]}
         if routing or not device["routing"]:
             openconfig_static.export_routes(routing, instances, ports, platform, imported_egresses)
-    if isis_protocol:
+    for protocol in (isis_protocol, ospf_protocol):
+        if protocol is None:
+            continue
         default = instances.setdefault(
             "default", {"name": "default", "config": dict(switched.DEFAULT)}
         )
-        default.setdefault("protocols", {"protocol": []})["protocol"].append(isis_protocol)
+        default.setdefault("protocols", {"protocol": []})["protocol"].append(protocol)
     if instances:
         result[INSTANCES] = {"network-instance": list(instances.values())}
     if "interfaces" in device:
@@ -400,6 +407,7 @@ def _import_tags(unit):
 
 
 def _import_vrfs(instances, bindings, device, egresses, platform, entries):
+    process = None
     rows = []
     for vrf in instances["network-instance"]:
         for protocol in vrf.pop("protocols", {}).get("protocol", []):
@@ -411,8 +419,14 @@ def _import_vrfs(instances, bindings, device, egresses, platform, entries):
                 protocol["config"].get("identifier") == isis.IDENTIFIER and vrf["name"] == "default"
             ):
                 isis.read(protocol, platform, device)
+            elif (
+                protocol["config"].get("identifier") == ospf.IDENTIFIER and vrf["name"] == "default"
+            ):
+                if platform is None or process is not None:
+                    raise ConfigError("Specify a target platform and a single OSPFv2 process")
+                process = ospf.read(protocol)
             else:
-                raise ConfigError("Expected STATIC or default-instance BGP or IS-IS")
+                raise ConfigError("Expected STATIC or default-instance BGP, IS-IS or OSPFv2")
         if vrf["name"] == "default":
             if "fdb" in vrf:
                 entries.extend(fdb.read(vrf.pop("fdb"), platform, device))
@@ -429,6 +443,7 @@ def _import_vrfs(instances, bindings, device, egresses, platform, entries):
             bindings[key] = name
     if rows:
         device["network-instances"] = {"network-instance": rows}
+    return process
 
 
 def _ipv4_primary_first(rows):
@@ -551,6 +566,8 @@ def _ordered(data):
         for protocol in protocols:
             if "isis" in protocol:
                 isis.normalize(protocol["isis"])
+            if "ospfv2" in protocol:
+                ospf.normalize(protocol["ospfv2"])
             if "bgp" in protocol:
                 openconfig_bgp.normalize_neighbors(protocol["bgp"])
             if "static-routes" in protocol:
@@ -631,7 +648,13 @@ def _target_ports(device, platform, interface_map, clients, groups):
 
 
 def from_openconfig(
-    data, *, platform=None, interface_map=None, vrf_tables=None, isis_instance=None
+    data,
+    *,
+    platform=None,
+    interface_map=None,
+    vrf_tables=None,
+    isis_instance=None,
+    ospf_instance=None,
 ):
     """Check losslessness before adapting port names and tag syntax for a target."""
     if platform is not None and platform not in PLATFORMS:
@@ -647,6 +670,7 @@ def from_openconfig(
     port_cfg = {}
     macsec_ports = {}
     entries = []
+    ospf_process = None
     try:
         if macsec.ROOT in data:
             device["macsec"], macsec_ports = macsec.read(data[macsec.ROOT], platform)
@@ -662,7 +686,9 @@ def from_openconfig(
                     global_cfg
                 )
         if INSTANCES in data:
-            _import_vrfs(deepcopy(data[INSTANCES]), bindings, device, egresses, platform, entries)
+            ospf_process = _import_vrfs(
+                deepcopy(data[INSTANCES]), bindings, device, egresses, platform, entries
+            )
         if INTERFACES in data:
             groups = lag.read(data[INTERFACES]["interface"], data)
             device["interfaces"] = {
@@ -707,17 +733,22 @@ def from_openconfig(
                 imported_controls=controls,
                 imported_macsec=macsec_ports,
                 imported_fdb=entries,
+                imported_ospf=ospf_process,
             )
         ) != _ordered(data):
             raise ConfigError(_ERROR)
     except (KeyError, IndexError, TypeError, AttributeError):
         raise ConfigError(_ERROR) from None
+    if ospf_instance is not None and ospf_process is None:
+        raise ConfigError("--ospf-instance requires an OSPFv2 process")
     _vrf_settings(device, platform, vrf_tables, exporting=False)
     if interface_map is None and platform is None:
         return candidate
     if platform is not None:
         _require_ipv4_roles(device, platform)
     _target_ports(device, platform, {} if interface_map is None else interface_map, clients, groups)
+    if ospf_process:
+        ospf.bind(device, ospf_process, platform, interface_map or {}, _ETHERNET, ospf_instance)
     isis.bind(device, interface_map or {})
     macsec.bind(device, macsec_ports, platform, interface_map or {})
     lldp.bind(device, platform, _ETHERNET)

@@ -1,0 +1,5 @@
+set interfaces ethernet eth1 address '203.0.113.1/30'
+set protocols ospf interface eth1 area 0
+set protocols ospf interface eth1 cost 45
+set protocols ospf interface eth1 network point-to-point
+set protocols ospf parameters router-id '192.0.2.1'

@@ -668,6 +668,7 @@ def validate(candidate):
             or "nxos-ospf-passive" in cfg
             or "nxos-ospf-timers" in cfg
             or "ospfv2" in cfg
+            or "ospfv2-controls" in cfg
             or "ios-ospf-lfa" in cfg
             or "ios-nat64-interface" in cfg
             or "xe-utd-enabled" in cfg

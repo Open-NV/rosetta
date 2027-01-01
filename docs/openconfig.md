@@ -44,6 +44,10 @@ For a dual-stack link on a VyOS router, [convert nested configuration to OpenCon
 
 [Translate SONiC static routes to EOS or VyOS](static-routes.md). The example uses the same two destinations in separate routing tables. It shows how Rosetta keeps multiple gateways together and how to check which paths the switch installed. The virtual switch installed the expected IPv4 and IPv6 paths in both tables after we corrected the lab setup. The [seven routing checks](static-routes.md#what-the-switch-installed) cover installation and withdrawal. See [the packet tests](static-routes.md#which-network-received-the-packets) for traffic to those same destinations.
 
+## Move an OSPFv2 Ethernet link
+
+[Convert a link between any two of the eight OS profiles](openconfig-ospf.md). The example keeps the router ID, area, cost and point-to-point setting, and updates the port reference.
+
 ## Move an IS-IS link between routers
 
 [Convert an IOS XE point-to-point link to EOS](openconfig-isis.md). See how the switch formed a neighbor relationship and then removed it when the peer went silent.
@@ -209,6 +213,7 @@ Use the native model for member priority, fallback, hash policy, LACP keys and o
 | [LLDP](../ntc_rosetta/yang/openconfig/release/models/lldp/openconfig-lldp.yang) | [Discovery settings](lldp.md) including the global switch, hello timer and paired transmit and receive settings on Ethernet ports. Profile limits apply. |
 | [Ethernet](../ntc_rosetta/yang/openconfig/release/models/interfaces/openconfig-if-ethernet.yang) | [Fixed and negotiated port speeds](openconfig-ethernet.md), duplex and symmetric pause settings. See the platform table for port and media limits. |
 | [Link aggregation](../ntc_rosetta/yang/openconfig/release/models/interfaces/openconfig-if-aggregate.yang) and [LACP](../ntc_rosetta/yang/openconfig/release/models/lacp/openconfig-lacp.yang) | Member references, static or dynamic operation, minimum links, active or passive mode and shared timer settings |
+| [OSPFv2](../ntc_rosetta/yang/openconfig/release/models/ospf/openconfig-ospfv2.yang) | [One default-table process](openconfig-ospf.md), router ID, explicit Ethernet area membership, cost and point-to-point mode |
 | [IS-IS](../ntc_rosetta/yang/openconfig/release/models/isis/openconfig-isis.yang) | [Routed Ethernet](openconfig-isis.md), process NETs, levels, link costs, point-to-point and supported passive settings, selected XR and NX-OS dual-stack links |
 | [BGP](../ntc_rosetta/yang/openconfig/release/models/bgp/openconfig-bgp.yang) | [Default routing table peers](openconfig-bgp.md) with explicit AS numbers, optional router ID, descriptions, timers, multihop TTL, IPv4 or IPv6 unicast activation, [inbound prefix limits](openconfig-bgp-limits.md) and [paired prefix filters](openconfig-bgp-filters.md#supported-combinations) on selected systems. |
 | [Layer 2 forwarding](../ntc_rosetta/yang/openconfig/release/models/network-instance/openconfig-network-instance-l2.yang) | [Static unicast entries and global MAC aging](openconfig-fdb.md) in the default instance. |

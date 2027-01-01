@@ -1,0 +1,27 @@
+{
+  "revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "command": "sonic-cfggen -d -T /tmp/ospfd -t /tmp/ospfd/ospfd.conf.j2",
+  "cases": {
+    "sonic-ospf-ethernet-point": {
+      "status": "match",
+      "lines": [
+        "router ospf vrf default",
+        "ospf router-id 192.0.2.1",
+        "interface Ethernet0",
+        "ip ospf area 0.0.0.0",
+        "ip ospf network point-to-point",
+        "ip ospf cost 45"
+      ]
+    },
+    "sonic-ospf-ethernet-cost": {
+      "status": "match",
+      "lines": [
+        "router ospf vrf default",
+        "ospf router-id 192.0.2.1",
+        "interface Ethernet0",
+        "ip ospf area 0.0.0.7",
+        "ip ospf cost 90"
+      ]
+    }
+  }
+}

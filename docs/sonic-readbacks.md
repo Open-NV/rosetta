@@ -45,6 +45,7 @@ for a target build.
 | [NAT](../fixtures/captures/sonic/campaigns/sonic-nat-4/manifest.json) | 4 of 4 | None |
 | [DHCPv6, PAC and scalar retries](../fixtures/captures/sonic/campaigns/sonic-relay-pac-8/manifest.json) | 6 of 8 | Two PAC cases returned strings for both numeric fields |
 | [OSPF interface scope](../fixtures/captures/sonic/campaigns/sonic-ospf-scope-8/manifest.json) | 8 of 8 | Two of four [input pairs](sonic-frr.md#interface-scope-comparisons) produced indistinguishable static commands |
+| [Portable OSPF templates](../fixtures/captures/sonic/campaigns/sonic-ospf-portable-2/manifest.json) | 2 of 2 | CONFIG_DB storage and portable template rendering only; no daemon or adjacency claim |
 | [Flexible counters](../fixtures/captures/sonic/campaigns/sonic-flex-30/manifest.json) | 30 of 30 | 26 groups and four additional cases |
 | [Ethernet handoffs](../fixtures/captures/sonic/campaigns/sonic-wan-6/manifest.json) | 6 of 6 | Routed and tagged, /31 and /127, VRFs and admin state |
 | [VXLAN mappings](../fixtures/captures/sonic/campaigns/sonic-fabric-6/manifest.json) | 6 of 6 | Explicit VLAN names, TTL modes, IPv6 and NVO references |
@@ -91,7 +92,7 @@ for a target build.
 | [Sensor polling boundaries](../fixtures/captures/sonic/campaigns/sonic-thermal-4/manifest.json) | 4 of 4 | Interval alone or paired with the administrative setting. [Hardware checks](environmental-controls.md) remain open. |
 | [Outbound telemetry and client settings](../fixtures/captures/sonic/campaigns/sonic-telemetry-20/manifest.json) | 20 of 20 | Collector order, timers, certificate references and high-frequency counter groups |
 | [NTP servers and pools](../fixtures/captures/sonic/campaigns/sonic-ntp-8/manifest.json) | 8 of 8 | Named and numeric sources, explicit and omitted association types, pool membership and burst settings |
-| Total | 723 of 729 | Six distinct input cases with type changes |
+| Total | 725 of 731 | Six distinct input cases with type changes |
 
 All manifests record the same SONiC VS build, `master.1318746-cbd805516`, and the same local image digest. The totals count each case ID once. A retry with different input types has its own ID. The suite compares each supplied row against an isolated CONFIG_DB write and read. It checks the serialized input digest, each observed field and its JSON type. The public projection omits unrelated rows. A matching port-channel reference, for instance, does not prove the port exists or that the switch can apply that queue map. This test covers database representation only. No MACsec profile, production configuration or key material was used.
 

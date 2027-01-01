@@ -15845,6 +15845,205 @@
     "syntax_sha256": "2e37945af1256b512238a485e7e158c8c9968e574c6f454baad300d95208887a",
     "typed": null
   },
+  "eos-ospf-ethernet-cost": {
+    "native_sha256": "bf9a63fb455d885d3e24e2eb2c7e98778e295eb056185b271fecba8699681150",
+    "statements": 7,
+    "syntax_sha256": "c1586600705d61ff082972970e5de0cfd409aea27e765ae612b21eb7312bbb7b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "203.0.113.1/30"
+                ],
+                "name": "Ethernet1",
+                "ospfv2": {
+                  "area": 7
+                },
+                "ospfv2-controls": {
+                  "cost": 90
+                },
+                "routed": true
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "42",
+              "router-id": "192.0.2.1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-ospf-ethernet-initial": {
+    "native_sha256": "acb564e2d5a56d8c5024e389ee8458b07c2045bdc1d7a58df4cd721bc7cea619",
+    "statements": 9,
+    "syntax_sha256": "ae55bb78a4d7e41c2996242d805543719b2ac994c32432bd83d91e72581e84fe",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "203.0.113.1/30"
+                ],
+                "name": "Ethernet1",
+                "ospfv2": {
+                  "area": 0
+                },
+                "ospfv2-controls": {
+                  "cost": 45,
+                  "point-to-point": true
+                },
+                "routed": true
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "routing": {
+          "ospfv2-process": [
+            {
+              "eos-max-lsa": {
+                "maximum-lsa": 12000
+              },
+              "id": "42",
+              "router-id": "192.0.2.1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-ospf-ethernet-override": {
+    "native_sha256": "0182c36e5f14a11f030428c741bab1a5629a9a9ca99c423c447212fb81a07dd0",
+    "statements": 9,
+    "syntax_sha256": "02c279ca6168373b6db4e2dc39253fc7daad93d52fd5f7527fff975fb700b950",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "203.0.113.1/30"
+                ],
+                "name": "Ethernet1",
+                "ospfv2": {
+                  "area": 0
+                },
+                "ospfv2-controls": {
+                  "cost": 45,
+                  "point-to-point": true
+                },
+                "routed": true
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "routing": {
+          "ospfv2-process": [
+            {
+              "eos-max-lsa": {
+                "ignore-count": 3,
+                "ignore-time": 6,
+                "maximum-lsa": 8000,
+                "reset-time": 20,
+                "warning-percent": 40
+              },
+              "id": "42",
+              "router-id": "192.0.2.1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-ospf-ethernet-point": {
+    "native_sha256": "bc3a6aa1cd3aa1987d70844cff8ad4ff07cf04a5f9cdb76cfe1ad7c6b4451f19",
+    "statements": 8,
+    "syntax_sha256": "d02ecf46be324e7cdb78098f541bf2bc46124f9dce872c90058d29a22356dd0b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "203.0.113.1/30"
+                ],
+                "name": "Ethernet1",
+                "ospfv2": {
+                  "area": 0
+                },
+                "ospfv2-controls": {
+                  "cost": 45,
+                  "point-to-point": true
+                },
+                "routed": true
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "42",
+              "router-id": "192.0.2.1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-ospf-ethernet-remove-membership": {
+    "native_sha256": "d7ec6ec31b76a91c0f6737c83d67b069a6e8dc665604f3427d95fcd7e2416c81",
+    "statements": 8,
+    "syntax_sha256": "d2beec4a87ab3dea035db54aca5e5ade1a77f854ad8624d28f90e3024515e4fa",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "203.0.113.1/30"
+                ],
+                "name": "Ethernet1",
+                "ospfv2-controls": {
+                  "cost": 90,
+                  "point-to-point": true
+                },
+                "routed": true
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "routing": {
+          "ospfv2-process": [
+            {
+              "eos-max-lsa": {
+                "maximum-lsa": 12000
+              },
+              "id": "42",
+              "router-id": "192.0.2.1"
+            }
+          ]
+        }
+      }
+    }
+  },
   "eos-ospf-interface": {
     "native_sha256": "383f6232f5e265ea0aaa63fc0b997b54e344ffbc4e46ab9afb21af286bd2a894",
     "statements": 4,

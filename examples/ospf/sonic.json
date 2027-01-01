@@ -1,0 +1,18 @@
+{
+  "INTERFACE": {
+    "Ethernet0": {},
+    "Ethernet0|203.0.113.1/30": {}
+  },
+  "OSPFV2_ROUTER": {
+    "default": {
+      "router-id": "192.0.2.1"
+    }
+  },
+  "OSPFV2_INTERFACE": {
+    "Ethernet0|0.0.0.0": {
+      "area-id": "0.0.0.0",
+      "metric": "45",
+      "network-type": "POINT_TO_POINT_NETWORK"
+    }
+  }
+}

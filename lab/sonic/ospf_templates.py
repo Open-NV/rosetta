@@ -35,14 +35,14 @@ def prepare(cache):
         (target / name).write_bytes(data)
 
 
-def check_render(case, output):
+def check_render(case, output, *, portable=False):
     # A complete match is required. Never export unrecognized command text.
     lines = [
         " ".join(row.split())
         for row in output.splitlines()
         if row.strip() and not row.lstrip().startswith("!")
     ]
-    spec = SPEC["cases"][case]
+    spec = SPEC["portable_cases" if portable else "cases"][case]
     known = set(spec["expected"])
     if spec.get("hazard") == "passive-presence":
         known.add("passive-interface default")
@@ -115,20 +115,21 @@ def compare_scope(cache):
     }
 
 
-def summarize(cache):
+def summarize(cache, *, portable=False):
     results = {}
-    for case in SPEC["cases"]:
+    for case in SPEC["portable_cases" if portable else "cases"]:
         path = cache / f"{case}.ospf"
         if not path.is_file() or (cache / f"{case}.error").exists():
             results[case] = {"status": "render-failed"}
             continue
-        results[case] = check_render(case, path.read_text())
+        results[case] = check_render(case, path.read_text(), portable=portable)
     report = {
         "revision": SPEC["revision"],
         "command": "sonic-cfggen -d -T /tmp/ospfd -t /tmp/ospfd/ospfd.conf.j2",
         "cases": results,
     }
-    with (cache / "ospf-render.json").open("x") as handle:
+    filename = "ospf-portable-render.json" if portable else "ospf-render.json"
+    with (cache / filename).open("x") as handle:
         json.dump(report, handle, indent=2)
         handle.write("\n")
     failed = sum(r["status"] != "match" for r in results.values())
@@ -140,14 +141,16 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("mode", choices=("prepare", "summarize"))
     parser.add_argument("cache", type=Path)
-    parser.add_argument("--scope", action="store_true")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--scope", action="store_true")
+    group.add_argument("--portable", action="store_true")
     args = parser.parse_args()
     if args.mode == "prepare":
         prepare(args.cache)
         ids = (
             [case for pair in SPEC["scope_pairs"].values() for case in pair]
             if args.scope
-            else SPEC["cases"]
+            else SPEC["portable_cases" if args.portable else "cases"]
         )
         (args.cache / "ospf-ids").write_text("\n".join(ids) + "\n")
     elif args.scope:
@@ -161,4 +164,4 @@ if __name__ == "__main__":
             int(any(pair["status"] != "distinct" for pair in result["pairs"].values()))
         )
     else:
-        raise SystemExit(summarize(args.cache))
+        raise SystemExit(summarize(args.cache, portable=args.portable))

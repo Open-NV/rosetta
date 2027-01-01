@@ -3330,5 +3330,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/command-reference/config/b_n9k_config_commands_104x/m_i_cmds.html",
     "assumption": "The source interface and server-facing egress are independent. Confirm that the egress reaches the server and that the return route reaches the selected loopback.",
     "native": "feature dhcp\ninterface Loopback12\n ipv6 address 2001:db8:12::1/128\ninterface Ethernet1/7\n no switchport\n ipv6 address 2001:db8:7::1/64\ninterface Ethernet1/6\n no switchport\n ipv6 address 2001:db8:6::1/64\n ipv6 dhcp relay address 2001:db8:7::53 interface Ethernet 1/7\n ipv6 dhcp relay source-interface Loopback12\n"
+  },
+  {
+    "id": "nxos-ospf-ethernet-point",
+    "feature": "ospfv2-interface",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_ospfv2.html",
+    "assumption": "Synthetic Ethernet link with backbone membership, cost 45 and explicit point-to-point mode. Requires the OSPF feature and a routed switch port. Verify adjacency on the intended release.",
+    "native": "feature ospf\nrouter ospf 42\n router-id 192.0.2.1\n!\ninterface Ethernet1/1\n no switchport\n ip address 203.0.113.1/30\n ip router ospf 42 area 0.0.0.0\n ip ospf cost 45\n ip ospf network point-to-point\n!\n"
+  },
+  {
+    "id": "nxos-ospf-ethernet-cost",
+    "feature": "ospfv2-interface",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_ospfv2.html",
+    "assumption": "Synthetic Ethernet link with area 7 and cost 90. Leave the network type unspecified. Requires the OSPF feature and a routed switch port. Verify adjacency on the intended release.",
+    "native": "feature ospf\nrouter ospf 42\n router-id 192.0.2.1\n!\ninterface Ethernet1/1\n no switchport\n ip address 203.0.113.1/30\n ip router ospf 42 area 0.0.0.7\n ip ospf cost 90\n!\n"
   }
 ]

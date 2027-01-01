@@ -1,0 +1,51 @@
+{
+  "complete": true,
+  "network_mode": "none",
+  "setup": [
+    "ip routing"
+  ],
+  "source": "examples/ospf/iosxe.cfg",
+  "translated": [
+    "interface Ethernet1",
+    "no switchport",
+    "ip address 203.0.113.1/30",
+    "ip ospf area 0.0.0.0",
+    "ip ospf cost 45",
+    "ip ospf network point-to-point",
+    "router ospf 42",
+    "router-id 192.0.2.1"
+  ],
+  "stages": {
+    "initial": "interface Ethernet1\n   no switchport\n   ip address 203.0.113.1/30\n   ip ospf cost 45\n   ip ospf network point-to-point\n   ip ospf area 0.0.0.0\nrouter ospf 42\n   router-id 192.0.2.1\n   max-lsa 12000\n",
+    "cost_90": "interface Ethernet1\n   no switchport\n   ip address 203.0.113.1/30\n   ip ospf cost 90\n   ip ospf network point-to-point\n   ip ospf area 0.0.0.0\nrouter ospf 42\n   router-id 192.0.2.1\n   max-lsa 12000\n",
+    "short_removal": "interface Ethernet1\n   no switchport\n   ip address 203.0.113.1/30\n   ip ospf cost 90\n   ip ospf network point-to-point\n   ip ospf area 0.0.0.0\nrouter ospf 42\n   router-id 192.0.2.1\n   max-lsa 12000\n",
+    "remove_membership": "interface Ethernet1\n   no switchport\n   ip address 203.0.113.1/30\n   ip ospf cost 90\n   ip ospf network point-to-point\nrouter ospf 42\n   router-id 192.0.2.1\n   max-lsa 12000\n",
+    "restore": "interface Ethernet1\n   no switchport\n   ip address 203.0.113.1/30\n   ip ospf cost 45\n   ip ospf network point-to-point\n   ip ospf area 0.0.0.0\nrouter ospf 42\n   router-id 192.0.2.1\n   max-lsa 12000\n",
+    "override": "interface Ethernet1\n   no switchport\n   ip address 203.0.113.1/30\n   ip ospf cost 45\n   ip ospf network point-to-point\n   ip ospf area 0.0.0.0\nrouter ospf 42\n   router-id 192.0.2.1\n   max-lsa 8000 40 ignore-time 6 ignore-count 3 reset-time 20\n",
+    "reset": "interface Ethernet1\n   no switchport\n   ip address 203.0.113.1/30\n   ip ospf cost 45\n   ip ospf network point-to-point\n   ip ospf area 0.0.0.0\nrouter ospf 42\n   router-id 192.0.2.1\n   max-lsa 12000\n"
+  },
+  "peer": {
+    "initial": {
+      "type": "OSPFv2 Hello",
+      "source": "203.0.113.1",
+      "destination": "224.0.0.5",
+      "router-id": "192.0.2.1",
+      "area": "0.0.0.0",
+      "hello": 10,
+      "dead": 40
+    },
+    "remove_membership": {
+      "seconds_without_ospf": 22
+    },
+    "restore": {
+      "type": "OSPFv2 Hello",
+      "source": "203.0.113.1",
+      "destination": "224.0.0.5",
+      "router-id": "192.0.2.1",
+      "area": "0.0.0.0",
+      "hello": 10,
+      "dead": 40
+    }
+  },
+  "short_removal": "incomplete_command"
+}

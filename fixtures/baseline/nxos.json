@@ -9939,6 +9939,97 @@
       }
     }
   },
+  "nxos-ospf-ethernet-cost": {
+    "native_sha256": "3c12cf81febf0b3e0ee30d1f97731a8a546a46fd30fce3bcd8a30a2585f5a84f",
+    "statements": 8,
+    "syntax_sha256": "fe47885ab0466c4fedf5a590a212aeedc216d28c20d8ddcd0ebd1f2dc72a7b88",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "203.0.113.1/30"
+                ],
+                "name": "Ethernet1/1",
+                "ospfv2": {
+                  "area": 7,
+                  "process": "42"
+                },
+                "ospfv2-controls": {
+                  "cost": 90
+                },
+                "routed": true
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        },
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "42",
+              "router-id": "192.0.2.1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "ospf"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-ospf-ethernet-point": {
+    "native_sha256": "481b43c2593e85d87b2adbfae11e3a8372e0963132a91f9ac37dbd17b615dfad",
+    "statements": 9,
+    "syntax_sha256": "b25e30675a7e66746df2e2ceeac6e761d960f0205ae3a90ebc856e6ec92b2661",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "203.0.113.1/30"
+                ],
+                "name": "Ethernet1/1",
+                "ospfv2": {
+                  "area": 0,
+                  "process": "42"
+                },
+                "ospfv2-controls": {
+                  "cost": 45,
+                  "point-to-point": true
+                },
+                "routed": true
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        },
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "42",
+              "router-id": "192.0.2.1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "ospf"
+            ]
+          }
+        }
+      }
+    }
+  },
   "nxos-ospf-feature": {
     "native_sha256": "8e969d183ab0bad80cc7e8dc429bb58ab0ebe3925969b6ac180785486bff9303",
     "statements": 5,

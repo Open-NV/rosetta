@@ -6,14 +6,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [256](../fixtures/typed/ios.json) | [580](../fixtures/research/ios.json) | 572 | 0 | 165 |
-| iosxe | [303](../fixtures/typed/iosxe.json) | [804](../fixtures/research/iosxe.json) | 781 | 0 | 185 |
-| iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [334](../fixtures/research/iosxe_sdwan.json) | 324 | 0 | 105 |
-| nxos | [249](../fixtures/typed/nxos.json) | [476](../fixtures/research/nxos.json) | 451 | 0 | 151 |
-| iosxr | [192](../fixtures/typed/iosxr.json) | [594](../fixtures/research/iosxr.json) | 519 | 52 | 146 |
-| eos | [274](../fixtures/typed/eos.json) | [675](../fixtures/research/eos.json) | 655 | 0 | 172 |
-| sonic | [147](../fixtures/typed/sonic.json) | [771](../fixtures/research/sonic.json) | 759 | 0 | 211 |
-| vyos | [260](../fixtures/typed/vyos.json) | [679](../fixtures/research/vyos.json) | 668 | 0 | 188 |
+| ios | [256](../fixtures/typed/ios.json) | [582](../fixtures/research/ios.json) | 574 | 0 | 166 |
+| iosxe | [303](../fixtures/typed/iosxe.json) | [806](../fixtures/research/iosxe.json) | 783 | 0 | 186 |
+| iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [336](../fixtures/research/iosxe_sdwan.json) | 326 | 0 | 106 |
+| nxos | [249](../fixtures/typed/nxos.json) | [478](../fixtures/research/nxos.json) | 453 | 0 | 152 |
+| iosxr | [192](../fixtures/typed/iosxr.json) | [596](../fixtures/research/iosxr.json) | 521 | 52 | 147 |
+| eos | [274](../fixtures/typed/eos.json) | [680](../fixtures/research/eos.json) | 660 | 0 | 174 |
+| sonic | [147](../fixtures/typed/sonic.json) | [773](../fixtures/research/sonic.json) | 761 | 0 | 212 |
+| vyos | [260](../fixtures/typed/vyos.json) | [681](../fixtures/research/vyos.json) | 670 | 0 | 189 |
 
 ## ios
 
@@ -599,6 +599,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-eigrp-ethernet-variance | eigrp-path-selection | Typed | [Source](https://www.cisco.com/en/US/docs/ios-xml/ios/iproute_eigrp/configuration/15-1s/config-eigrp.html) |
 | ios-eigrp-ethernet-variance-only | eigrp-path-selection | Typed | [Source](https://www.cisco.com/en/US/docs/ios-xml/ios/iproute_eigrp/configuration/15-1s/config-eigrp.html) |
 | ios-eigrp-ethernet-explicit-minimum | eigrp-path-selection | Typed | [Source](https://www.cisco.com/en/US/docs/ios-xml/ios/iproute_eigrp/configuration/15-1s/config-eigrp.html) |
+| ios-ospf-ethernet-point | ospfv2-interface | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/configuration/15-sy/iro-15-sy-book/iro-cfg.pdf) |
+| ios-ospf-ethernet-cost | ospfv2-interface | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/configuration/15-sy/iro-15-sy-book/iro-cfg.pdf) |
 
 ## iosxe
 
@@ -1408,6 +1410,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-eigrp-ethernet-variance | eigrp-path-selection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ire-enhanced-igrp.html) |
 | iosxe-eigrp-ethernet-variance-only | eigrp-path-selection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ire-enhanced-igrp.html) |
 | iosxe-eigrp-ethernet-explicit-minimum | eigrp-path-selection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ire-enhanced-igrp.html) |
+| iosxe-ospf-ethernet-point | ospfv2-interface | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iro-cfg-0.html) |
+| iosxe-ospf-ethernet-cost | ospfv2-interface | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iro-cfg-0.html) |
 
 ## iosxe_sdwan
 
@@ -1747,6 +1751,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-lldp-send | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/config-groups/configuration-group-guide/m-system-profile-config-group.html) |
 | iosxe-sdwan-lldp-silent | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/config-groups/configuration-group-guide/m-system-profile-config-group.html) |
 | iosxe-sdwan-lldp-duplex | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/config-groups/configuration-group-guide/m-system-profile-config-group.html) |
+| iosxe-sdwan-ospf-ethernet-point | ospfv2-interface | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-ospf-commands.html) |
+| iosxe-sdwan-ospf-ethernet-cost | ospfv2-interface | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-ospf-commands.html) |
 
 ## nxos
 
@@ -2228,6 +2234,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-rr-interchange-limit | bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html) |
 | nxos-dhcpv6-inherit-and-override | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
 | nxos-dhcpv6-explicit-source-egress | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/command-reference/config/b_n9k_config_commands_104x/m_i_cmds.html) |
+| nxos-ospf-ethernet-point | ospfv2-interface | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_ospfv2.html) |
+| nxos-ospf-ethernet-cost | ospfv2-interface | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_ospfv2.html) |
 
 ## iosxr
 
@@ -2827,6 +2835,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-rr-interchange-ipv6 | bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/25xx/configuration/guide/b-routing-cg-cisco8000-25xx.html) |
 | iosxr-rr-interchange-dual | bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/25xx/configuration/guide/b-routing-cg-cisco8000-25xx.html) |
 | iosxr-rr-interchange-limit | bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/25xx/configuration/guide/b-routing-cg-cisco8000-25xx.html) |
+| iosxr-ospf-ethernet-point | ospfv2-interface | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/77x/b-routing-cg-77x-ncs540/implementing-ospf.html) |
+| iosxr-ospf-ethernet-cost | ospfv2-interface | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/77x/b-routing-cg-77x-ncs540/implementing-ospf.html) |
 
 ## eos
 
@@ -3507,6 +3517,11 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-dcbx-mode-none | dcbx | Typed | [Source](https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control) |
 | eos-storage-iscsi-port | iscsi-priority | Typed | [Source](https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control) |
 | eos-storage-iscsi-split | iscsi-priority | Typed | [Source](https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control) |
+| eos-ospf-ethernet-point | ospfv2-interface | Typed | [Source](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2) |
+| eos-ospf-ethernet-cost | ospfv2-interface | Typed | [Source](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2) |
+| eos-ospf-ethernet-initial | ospfv2-ethernet-readback | Typed | [Source](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2) |
+| eos-ospf-ethernet-override | ospfv2-ethernet-readback | Typed | [Source](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2) |
+| eos-ospf-ethernet-remove-membership | ospfv2-ethernet-readback | Typed | [Source](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2) |
 
 ## sonic
 
@@ -4283,6 +4298,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-ntp-named-burst | ntp-association | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ntp.yang) |
 | sonic-ntp-two-pools | ntp-association | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ntp.yang) |
 | sonic-ntp-numeric-burst | ntp-association | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ntp.yang) |
+| sonic-ospf-ethernet-point | ospfv2-interface | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.interface.j2) |
+| sonic-ospf-ethernet-cost | ospfv2-interface | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.interface.j2) |
 
 ## vyos
 
@@ -4967,3 +4984,5 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-ntp-filter-none-child | ntp-hardware-timestamp | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_ntp.xml.in) |
 | vyos-ntp-filter-all-wildcard | ntp-hardware-timestamp | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_ntp.xml.in) |
 | vyos-ntp-filtered-transport | ntp-over-ptp | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_ntp.xml.in) |
+| vyos-ospf-ethernet-point | ospfv2-interface | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html) |
+| vyos-ospf-ethernet-cost | ospfv2-interface | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html) |

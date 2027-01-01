@@ -5395,5 +5395,19 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ntp.yang",
     "assumption": "Check each NTP_SERVER association and any explicit burst or version choice in CONFIG_DB. The service must also load it and resolve any names. Synchronization requires reachable time sources.",
     "native": "{\n  \"NTP_SERVER\": {\n    \"192.0.2.123\": {\n      \"iburst\": \"on\",\n      \"version\": \"4\"\n    },\n    \"2001:db8::123\": {\n      \"iburst\": \"off\",\n      \"version\": \"3\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-ospf-ethernet-point",
+    "feature": "ospfv2-interface",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.interface.j2",
+    "assumption": "Synthetic Ethernet link with backbone membership, cost 45 and explicit point-to-point mode. The zero-address key selects the entire interface. Check the pinned template separately from protocol operation. Verify adjacency on the intended release.",
+    "native": "{\n  \"INTERFACE\": {\n    \"Ethernet0\": {},\n    \"Ethernet0|203.0.113.1/30\": {}\n  },\n  \"OSPFV2_ROUTER\": {\n    \"default\": {\n      \"router-id\": \"192.0.2.1\"\n    }\n  },\n  \"OSPFV2_INTERFACE\": {\n    \"Ethernet0|0.0.0.0\": {\n      \"area-id\": \"0.0.0.0\",\n      \"metric\": \"45\",\n      \"network-type\": \"POINT_TO_POINT_NETWORK\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-ospf-ethernet-cost",
+    "feature": "ospfv2-interface",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.interface.j2",
+    "assumption": "Synthetic Ethernet link with area 7 and cost 90. Leave the network type unspecified. The zero-address key selects the entire interface. Check the pinned template separately from protocol operation. Verify adjacency on the intended release.",
+    "native": "{\n  \"INTERFACE\": {\n    \"Ethernet0\": {},\n    \"Ethernet0|203.0.113.1/30\": {}\n  },\n  \"OSPFV2_ROUTER\": {\n    \"default\": {\n      \"router-id\": \"192.0.2.1\"\n    }\n  },\n  \"OSPFV2_INTERFACE\": {\n    \"Ethernet0|0.0.0.0\": {\n      \"area-id\": \"0.0.0.7\",\n      \"metric\": \"90\"\n    }\n  }\n}\n"
   }
 ]

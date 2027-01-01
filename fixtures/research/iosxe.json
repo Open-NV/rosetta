@@ -5626,5 +5626,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ire-enhanced-igrp.html",
     "assumption": "Preserve explicit settings even when a target release might omit them from the running configuration. Verify peer selection and forwarding on the intended Cisco image.",
     "native": "router eigrp 100\n eigrp router-id 192.0.2.2\n network 192.0.2.2 0.0.0.0\n network 203.0.113.0 0.0.0.3\n network 203.0.113.4 0.0.0.3\n variance 1\n maximum-paths 1\n no auto-summary\n!\n"
+  },
+  {
+    "id": "iosxe-ospf-ethernet-point",
+    "feature": "ospfv2-interface",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iro-cfg-0.html",
+    "assumption": "Synthetic Ethernet link with backbone membership, cost 45 and explicit point-to-point mode. Verify adjacency on the intended release.",
+    "native": "router ospf 42\n router-id 192.0.2.1\n!\ninterface GigabitEthernet1\n ip address 203.0.113.1 255.255.255.252\n ip ospf 42 area 0\n ip ospf cost 45\n ip ospf network point-to-point\n!\n"
+  },
+  {
+    "id": "iosxe-ospf-ethernet-cost",
+    "feature": "ospfv2-interface",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iro-cfg-0.html",
+    "assumption": "Synthetic Ethernet link with area 7 and cost 90. Leave the network type unspecified. Verify adjacency on the intended release.",
+    "native": "router ospf 42\n router-id 192.0.2.1\n!\ninterface GigabitEthernet1\n ip address 203.0.113.1 255.255.255.252\n ip ospf 42 area 7\n ip ospf cost 90\n!\n"
   }
 ]

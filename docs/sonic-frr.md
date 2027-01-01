@@ -21,6 +21,8 @@ Use the literal `default` or a named `Vrf...` instance. Key components use the n
 
 ## Configuration and template checks
 
+The [portable Ethernet example](openconfig-ospf.md) checks two additional inputs. The [database results](../fixtures/captures/sonic/campaigns/sonic-ospf-portable-2/manifest.json) and [rendered routing commands](../fixtures/captures/sonic/templates/ospf-portable-render.json) agree on the area and cost. Only the input that explicitly requests point-to-point mode produces that command.
+
 The [26 cases](../lab/sonic/campaign-frr-26.json) reference synthetic [source fragments](../fixtures/research/sonic.json) with per-case assumptions. CI checks same-platform round trips, independently specified key and type expectations, invalid rows and merge behavior. The native string representation of numbers and booleans matters. An omitted attribute is different from `"false"`.
 
 For a fresh, verified VS cache, run `bash lab/sonic/run.sh campaign lab/sonic/campaign-frr-26.json` from the checkout. It fetches seven upstream templates by immutable commit and verifies each SHA-256 before starting a single isolated container. For the twenty OSPF cases the runner also renders the database through the pinned OSPF template. The local `ospf-render.json` reports differences against [independent expectations](../lab/sonic/ospf-templates.json). Unexpected command text is withheld. Template mismatches produce a nonzero exit even when every database row matched.

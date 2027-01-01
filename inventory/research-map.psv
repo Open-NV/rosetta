@@ -4912,3 +4912,22 @@ eos-dcbx-mode-cee|Lossless Ethernet
 eos-dcbx-mode-none|Lossless Ethernet
 eos-storage-iscsi-port|Storage Ethernet
 eos-storage-iscsi-split|Storage Ethernet
+ios-ospf-ethernet-point|OSPFv2
+ios-ospf-ethernet-cost|OSPF convergence
+iosxe-ospf-ethernet-point|OSPFv2
+iosxe-ospf-ethernet-cost|OSPF convergence
+iosxe-sdwan-ospf-ethernet-point|OSPFv2
+iosxe-sdwan-ospf-ethernet-cost|OSPF convergence
+nxos-ospf-ethernet-point|OSPFv2
+nxos-ospf-ethernet-cost|OSPF convergence
+iosxr-ospf-ethernet-point|OSPFv2
+iosxr-ospf-ethernet-cost|OSPF convergence
+eos-ospf-ethernet-point|OSPFv2
+eos-ospf-ethernet-cost|OSPF convergence
+vyos-ospf-ethernet-point|OSPFv2
+vyos-ospf-ethernet-cost|OSPF convergence
+sonic-ospf-ethernet-point|OSPFv2
+sonic-ospf-ethernet-cost|OSPF convergence
+eos-ospf-ethernet-initial|OSPF convergence
+eos-ospf-ethernet-override|OSPF convergence
+eos-ospf-ethernet-remove-membership|OSPF convergence

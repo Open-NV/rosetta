@@ -8,7 +8,9 @@ module opennv-rosetta {
      identify resources. Omitted configuration is unspecified.";
   revision 2027-01-01 {
     description
-      "Model autonomous IOS XE SD-Routing enrollment and TLS proxy settings.
+      "Model OSPFv2 Ethernet cost, point-to-point settings and VyOS interface areas.
+       Preserve EOS OSPFv2 link-state database limits and overload timers.
+       Model autonomous IOS XE SD-Routing enrollment and TLS proxy settings.
        Model EOS DCBX application priorities, ETS and per-port modes.
        Record LLDP timers, advertisement choices and port direction settings.
        Distinguish Cisco physical carrier timers, tracking delays and
@@ -9397,6 +9399,12 @@ module opennv-rosetta {
             presence "Explicit Nexus interface timer overrides, independent of process attachment.";
             uses ospfv2-intervals;
           }
+          container ospfv2-controls {
+            presence "OSPFv2 Ethernet link overrides.";
+            leaf cost { type uint16 { range "1..65535"; } }
+            leaf point-to-point { type boolean; must ". = 'true'"; }
+            must "cost or point-to-point";
+          }
           container ospfv2 {
             presence "Explicit interface attachment. Process selection can be implicit on EOS.";
             leaf process { type identifier; }
@@ -11394,6 +11402,32 @@ module opennv-rosetta {
       list ospfv2-process {
         uses igp-exports;
         uses ospfv2-path-limit;
+        container eos-max-lsa {
+          presence "EOS OSPFv2 LSA overload protection.";
+          leaf maximum-lsa {
+            type uint32 { range "0..100000"; }
+            mandatory true;
+            description "Maximum LSAs allowed in an EOS OSPFv2 LSDB. Zero disables the limit.";
+          }
+          leaf warning-percent {
+            type uint8 { range "25..99"; }
+            description "EOS warning threshold as a percentage of maximum-lsa.";
+          }
+          leaf ignore-time {
+            type uint8 { range "1..60"; }
+            units minutes;
+            description "EOS temporary OSPF shutdown duration after the LSA limit is exceeded.";
+          }
+          leaf ignore-count {
+            type uint8 { range "1..20"; }
+            description "EOS temporary shutdown count before permanent OSPF shutdown.";
+          }
+          leaf reset-time {
+            type uint8 { range "1..60"; }
+            units minutes;
+            description "EOS duration below the LSA limit required to reset the shutdown count.";
+          }
+        }
         must "not(iosxe-maximum-paths and path-limit)";
         list ospf-path-vrf {
           key "name";
@@ -11471,6 +11505,8 @@ module opennv-rosetta {
         list vyos-ospf-interface {
           key "name";
           leaf name { type identifier; }
+          leaf area { type uint32; }
+          leaf point-to-point { type boolean; must ". = 'true'"; }
           uses ospfv2-intervals;
           leaf cost { type uint16 { range "1..65535"; } }
         }

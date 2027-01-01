@@ -15197,6 +15197,89 @@
       }
     }
   },
+  "iosxr-ospf-ethernet-cost": {
+    "native_sha256": "177b936bfb6003856493939362ae36d7a058017623cd07283375c6a253ffe4e3",
+    "statements": 7,
+    "syntax_sha256": "3593f55da763bc3407708a5fe7d2b230573d39b4f8832951ef7071ef467044c3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "203.0.113.1/30"
+                ],
+                "name": "GigabitEthernet0/0/0/1"
+              },
+              "name": "GigabitEthernet0/0/0/1"
+            }
+          ]
+        },
+        "routing": {
+          "ospfv2-process": [
+            {
+              "area": [
+                {
+                  "area-interface": [
+                    {
+                      "cost": 90,
+                      "name": "GigabitEthernet0/0/0/1"
+                    }
+                  ],
+                  "id": 7
+                }
+              ],
+              "id": "42",
+              "router-id": "192.0.2.1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-ospf-ethernet-point": {
+    "native_sha256": "36d33f49622631dd933a8a4cdf5c99c005a708f6cf78ed339bbc9c2997b23d59",
+    "statements": 8,
+    "syntax_sha256": "fd7e1224a2e8bb162cdd737b33ed3507c8213e5a018daf14c53133d64c754d92",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "203.0.113.1/30"
+                ],
+                "name": "GigabitEthernet0/0/0/1"
+              },
+              "name": "GigabitEthernet0/0/0/1"
+            }
+          ]
+        },
+        "routing": {
+          "ospfv2-process": [
+            {
+              "area": [
+                {
+                  "area-interface": [
+                    {
+                      "cost": 45,
+                      "name": "GigabitEthernet0/0/0/1",
+                      "point-to-point": true
+                    }
+                  ],
+                  "id": 0
+                }
+              ],
+              "id": "42",
+              "router-id": "192.0.2.1"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxr-ospf-fast-reroute-lfa": {
     "native_sha256": "612272e303cb7af82c4404e9e85328f30d0730b007bd9e2f8fe3c93d29c7a63d",
     "statements": 4,

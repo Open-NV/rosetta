@@ -4751,5 +4751,19 @@
     "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_ntp.xml.in",
     "assumption": "A timestamp-capable Ethernet port and a peer supporting NTP over PTP are required to measure accuracy.",
     "native": "set service ntp ptp\nset service ntp timestamp interface eth0 receive-filter ptp\nset service ntp server 192.0.2.123 ptp"
+  },
+  {
+    "id": "vyos-ospf-ethernet-point",
+    "feature": "ospfv2-interface",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html",
+    "assumption": "Synthetic Ethernet link with backbone membership, cost 45 and explicit point-to-point mode. Assumes rolling CLI support for direct interface membership without a network statement. Verify adjacency on the intended release.",
+    "native": "set interfaces ethernet eth1 address '203.0.113.1/30'\nset protocols ospf interface eth1 area 0\nset protocols ospf interface eth1 cost 45\nset protocols ospf interface eth1 network point-to-point\nset protocols ospf parameters router-id '192.0.2.1'\n"
+  },
+  {
+    "id": "vyos-ospf-ethernet-cost",
+    "feature": "ospfv2-interface",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html",
+    "assumption": "Synthetic Ethernet link with area 7 and cost 90. Leave the network type unspecified. Assumes rolling CLI support for direct interface membership without a network statement. Verify adjacency on the intended release.",
+    "native": "set interfaces ethernet eth1 address '203.0.113.1/30'\nset protocols ospf interface eth1 area 7\nset protocols ospf interface eth1 cost 90\nset protocols ospf parameters router-id '192.0.2.1'\n"
   }
 ]

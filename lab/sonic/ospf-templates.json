@@ -175,6 +175,27 @@
       ]
     }
   },
+  "portable_cases": {
+    "sonic-ospf-ethernet-point": {
+      "expected": [
+        "router ospf vrf default",
+        "ospf router-id 192.0.2.1",
+        "interface Ethernet0",
+        "ip ospf area 0.0.0.0",
+        "ip ospf network point-to-point",
+        "ip ospf cost 45"
+      ]
+    },
+    "sonic-ospf-ethernet-cost": {
+      "expected": [
+        "router ospf vrf default",
+        "ospf router-id 192.0.2.1",
+        "interface Ethernet0",
+        "ip ospf area 0.0.0.7",
+        "ip ospf cost 90"
+      ]
+    }
+  },
   "scope_pairs": {
     "cost": {
       "sonic-ospf-scope-cost-1": {

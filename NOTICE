@@ -14,8 +14,8 @@ to recognize the configured interface type in configuration-only documents.
 OpenNV aligned the iana-if-type prefix in openconfig-vlan with the canonical
 identity string used by Yangson for routed VLAN interface type checks.
 OpenNV aligned the openconfig-network-instance routing conditions with
-the qualified openconfig-policy-types:STATIC and openconfig-policy-types:BGP
-identities.
+the qualified openconfig-policy-types identities for STATIC, BGP, ISIS and
+OSPF in configuration-only documents.
 OpenNV aligned the openconfig-bgp-types prefix in the bundled
 openconfig-bgp-common-multiprotocol submodule with the module-qualified
 identity strings used by Yangson for BGP address family checks.

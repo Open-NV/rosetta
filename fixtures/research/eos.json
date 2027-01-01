@@ -4723,5 +4723,40 @@
     "source": "https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control",
     "assumption": "The two iSCSI ports deliberately use different priorities. Verify both tuples at the peer. Keeping one common priority would lose a setting.",
     "native": "lldp run\ndcbx application tcp-sctp 860 priority 3\ndcbx application tcp-sctp 3260 priority 4\ninterface Ethernet1\n lldp transmit\n lldp receive\n dcbx mode ieee\n!\n"
+  },
+  {
+    "id": "eos-ospf-ethernet-point",
+    "feature": "ospfv2-interface",
+    "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2",
+    "assumption": "Synthetic Ethernet link with backbone membership, cost 45 and explicit point-to-point mode. A single OSPF process owns this routed switch port. Verify adjacency on the intended release.",
+    "native": "router ospf 42\n router-id 192.0.2.1\n!\ninterface Ethernet1\n no switchport\n ip address 203.0.113.1/30\n ip ospf area 0.0.0.0\n ip ospf cost 45\n ip ospf network point-to-point\n!\n"
+  },
+  {
+    "id": "eos-ospf-ethernet-cost",
+    "feature": "ospfv2-interface",
+    "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2",
+    "assumption": "Synthetic Ethernet link with area 7 and cost 90. Leave the network type unspecified. A single OSPF process owns this routed switch port. Verify adjacency on the intended release.",
+    "native": "router ospf 42\n router-id 192.0.2.1\n!\ninterface Ethernet1\n no switchport\n ip address 203.0.113.1/30\n ip ospf area 0.0.0.7\n ip ospf cost 90\n!\n"
+  },
+  {
+    "id": "eos-ospf-ethernet-initial",
+    "feature": "ospfv2-ethernet-readback",
+    "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2",
+    "assumption": "The lab switch supplied its default of 12000 LSAs. Selected cEOS 4.35.8M configuration. The lab did not trigger overload or establish a neighbor relationship.",
+    "native": "interface Ethernet1\n   no switchport\n   ip address 203.0.113.1/30\n   ip ospf cost 45\n   ip ospf network point-to-point\n   ip ospf area 0.0.0.0\nrouter ospf 42\n   router-id 192.0.2.1\n   max-lsa 12000\n"
+  },
+  {
+    "id": "eos-ospf-ethernet-override",
+    "feature": "ospfv2-ethernet-readback",
+    "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2",
+    "assumption": "A limit of 8000 LSAs with an explicit warning percentage and shutdown settings was read back. Selected cEOS 4.35.8M configuration. The lab did not trigger overload or establish a neighbor relationship.",
+    "native": "interface Ethernet1\n   no switchport\n   ip address 203.0.113.1/30\n   ip ospf cost 45\n   ip ospf network point-to-point\n   ip ospf area 0.0.0.0\nrouter ospf 42\n   router-id 192.0.2.1\n   max-lsa 8000 40 ignore-time 6 ignore-count 3 reset-time 20\n"
+  },
+  {
+    "id": "eos-ospf-ethernet-remove-membership",
+    "feature": "ospfv2-ethernet-readback",
+    "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2",
+    "assumption": "The area was removed. The previously configured cost and network type remained on the port. Selected cEOS 4.35.8M configuration. The lab did not trigger overload or establish a neighbor relationship.",
+    "native": "interface Ethernet1\n   no switchport\n   ip address 203.0.113.1/30\n   ip ospf cost 90\n   ip ospf network point-to-point\nrouter ospf 42\n   router-id 192.0.2.1\n   max-lsa 12000\n"
   }
 ]

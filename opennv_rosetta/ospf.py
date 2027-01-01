@@ -78,6 +78,37 @@ def process_name(platform, value):
     return value
 
 
+_LSA_KEYS = ("maximum-lsa", "warning-percent", "ignore-time", "ignore-count", "reset-time")
+
+
+def eos_max_lsa(process, line):
+    """Preserve explicit options. The model validates the range of each field."""
+    match = re.fullmatch(
+        r"max-lsa (0|[1-9][0-9]{0,5})(?: ([1-9][0-9]?))?"
+        r"(?: ignore-time ([1-9][0-9]?))?"
+        r"(?: ignore-count ([1-9][0-9]?))?"
+        r"(?: reset-time ([1-9][0-9]?))?",
+        line,
+    )
+    if not match:
+        raise ConfigError("Invalid EOS OSPF max-lsa command")
+    settings = {k: int(v) for k, v in zip(_LSA_KEYS, match.groups(), strict=True) if v is not None}
+    insert(process, "eos-max-lsa", settings)
+
+
+def eos_max_lsa_line(platform, process):
+    if platform != "eos":
+        raise ConfigError("OSPF max-lsa protection requires EOS")
+    settings = process["eos-max-lsa"]
+    parts = [" max-lsa", str(settings["maximum-lsa"])]
+    if "warning-percent" in settings:
+        parts.append(str(settings["warning-percent"]))
+    for name in _LSA_KEYS[2:]:
+        if name in settings:
+            parts.extend([name, str(settings[name])])
+    return " ".join(parts)
+
+
 def insert(row, key, value):
     if key in row:
         raise ConfigError("Duplicate OSPF setting")
@@ -139,16 +170,49 @@ def lfa_lines(platform, cfg):
 
 
 def interface_option(platform, cfg, line):
-    if platform != "nxos":
+    platforms = IOS | {"nxos", "eos"}
+    if platform not in platforms:
         return False
-    if line in {"ip ospf passive-interface", "no ip ospf passive-interface"}:
+    if platform == "nxos" and line in {"ip ospf passive-interface", "no ip ospf passive-interface"}:
         insert(cfg, "nxos-ospf-passive", not line.startswith("no "))
         return True
-    match = re.fullmatch(r"ip ospf (hello-interval|dead-interval) ([1-9][0-9]{0,4})", line)
-    if not match:
-        return False
-    insert(cfg.setdefault("nxos-ospf-timers", {}), match[1], int(match[2]))
-    return True
+    if platform == "nxos":
+        match = re.fullmatch(r"ip ospf (hello-interval|dead-interval) ([1-9][0-9]{0,4})", line)
+        if match:
+            insert(cfg.setdefault("nxos-ospf-timers", {}), match[1], int(match[2]))
+            return True
+    match = re.fullmatch(r"ip ospf cost ([1-9][0-9]{0,4})", line)
+    if match:
+        cost = int(match[1])
+        if cost > 65535:
+            raise ConfigError("OSPF interface cost must be between 1 and 65535")
+        insert(cfg.setdefault("ospfv2-controls", {}), "cost", cost)
+        return True
+    if line == "ip ospf network point-to-point":
+        insert(cfg.setdefault("ospfv2-controls", {}), "point-to-point", True)
+        return True
+    return False
+
+
+def interface_control_lines(platform, cfg):
+    controls = cfg.get("ospfv2-controls", {})
+    if not controls:
+        return []
+    if platform not in IOS | {"nxos", "eos"}:
+        raise ConfigError("OSPFv2 interface controls require IOS, IOS XE, NX-OS, or EOS")
+    if set(controls) - {"cost", "point-to-point"}:
+        raise ConfigError("Unknown OSPFv2 interface control")
+    lines = []
+    if "cost" in controls:
+        cost = controls["cost"]
+        if type(cost) is not int or not 1 <= cost <= 65535:
+            raise ConfigError("OSPF interface cost must be between 1 and 65535")
+        lines.append(f" ip ospf cost {cost}")
+    if "point-to-point" in controls:
+        if controls["point-to-point"] is not True:
+            raise ConfigError("Invalid OSPF point-to-point control")
+        lines.append(" ip ospf network point-to-point")
+    return lines
 
 
 def timer_lines(cfg):
@@ -288,6 +352,10 @@ def convergence_lines(platform, process):
     for row in process.get("vyos-ospf-interface", []):
         if platform != "vyos":
             raise ConfigError("VyOS interface settings require VyOS")
+        if "area" in row:
+            yield f"set protocols ospf interface {row['name']} area {row['area']}"
+        if row.get("point-to-point"):
+            yield f"set protocols ospf interface {row['name']} network point-to-point"
         for setting in timer_lines(row):
             yield f"set protocols ospf interface {row['name']} {setting}"
 
@@ -304,6 +372,11 @@ def cli(platform, processes, statement):
     if not tail:
         if match[2]:
             process["vrf"] = match[2]
+        return True
+    if len(tail) == 1 and tail[0].startswith("max-lsa"):
+        if platform != "eos":
+            raise ConfigError("OSPF max-lsa syntax requires EOS")
+        eos_max_lsa(process, tail[0])
         return True
     if path_limit(platform, process, tail):
         return True
@@ -374,6 +447,16 @@ def attachment(platform, line):
     return None
 
 
+def _vyos_link(process, name):
+    rows = process.setdefault("vyos-ospf-interface", [])
+    for row in rows:
+        if row["name"] == name:
+            return row
+    row = {"name": name}
+    rows.append(row)
+    return row
+
+
 def vyos(processes, fields):
     process = processes.setdefault("default", {"id": "default"})
     if fields and fields[0] == "redistribute":
@@ -387,6 +470,10 @@ def vyos(processes, fields):
             insert(process, "router-id", ip(address, family=4))
         case ("area", area_id, "network", prefix):
             network(process, prefix, area_id)
+        case ("interface", name, "area", area_id):
+            insert(_vyos_link(process, name), "area", area(area_id))
+        case ("interface", name, "network", "point-to-point"):
+            insert(_vyos_link(process, name), "point-to-point", True)
         case ("passive-interface", "default"):
             passive(process, "default", True)
         case ("interface", name, "passive", "disable"):
@@ -394,12 +481,7 @@ def vyos(processes, fields):
         case ("interface", name, "hello-interval" | "dead-interval" | "cost" as field, value):
             if not re.fullmatch(r"[1-9][0-9]{0,4}", value):
                 raise ConfigError("Expected a positive OSPF timer or cost")
-            rows = process.setdefault("vyos-ospf-interface", [])
-            row = next((r for r in rows if r["name"] == name), None)
-            if row is None:
-                row = {"name": name}
-                rows.append(row)
-            insert(row, field, int(value))
+            insert(_vyos_link(process, name), field, int(value))
         case _:
             return False
     return True
@@ -433,6 +515,8 @@ def settings(platform, processes, *, xr_repairs=()):
             )
         if "path-limit" in process:
             lines.append(path_line(platform, process))
+        if "eos-max-lsa" in process:
+            lines.append(eos_max_lsa_line(platform, process))
         if "iosxe-maximum-paths" in process:
             if platform != "iosxe":
                 raise ConfigError("This OSPF path limit requires autonomous IOS XE")

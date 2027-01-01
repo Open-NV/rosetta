@@ -592,8 +592,9 @@ PY_CAMPAIGN_PLAN
   )" || return 1
   [[ -n "$ids" ]] || { echo 'Campaign has no fixture IDs.' >&2; return 1; }
   mkdir -p "$CASE_ROOT"
-  if [[ "$campaign_id" == sonic-frr-26 || "$campaign_id" == sonic-ospf-scope-8 ]]; then
+  if [[ "$campaign_id" == sonic-frr-26 || "$campaign_id" == sonic-ospf-scope-8 || "$campaign_id" == sonic-ospf-portable-2 ]]; then
     if [[ "$campaign_id" == sonic-ospf-scope-8 ]]; then OSPF_ARGS=(--scope); fi
+    if [[ "$campaign_id" == sonic-ospf-portable-2 ]]; then OSPF_ARGS=(--portable); fi
     OSPF_RENDER=1
     python3 lab/sonic/ospf_templates.py prepare "$CASE_ROOT" ${OSPF_ARGS[@]+"${OSPF_ARGS[@]}"}
   fi

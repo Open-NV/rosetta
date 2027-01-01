@@ -15187,6 +15187,81 @@
       }
     }
   },
+  "ios-ospf-ethernet-cost": {
+    "native_sha256": "c27e7a6bffd6b11be3434b6ddd98f2b2a1f63c9fb7dfc6953a507da51e4cfd5c",
+    "statements": 6,
+    "syntax_sha256": "c36836fd004221435935afbb8f24eb8cf59c6c7588703a67ab4396bf75b562c3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "203.0.113.1/30"
+                ],
+                "name": "GigabitEthernet1",
+                "ospfv2": {
+                  "area": 7,
+                  "process": "42"
+                },
+                "ospfv2-controls": {
+                  "cost": 90
+                }
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        },
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "42",
+              "router-id": "192.0.2.1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-ospf-ethernet-point": {
+    "native_sha256": "43e3ada1a8019235a460042780415ce89280506e664c509ae3b74c43d4885107",
+    "statements": 7,
+    "syntax_sha256": "133cea0031411c1d2a0869a66ff5e947ee6830f1c6159fc9914cc963a25d4067",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "203.0.113.1/30"
+                ],
+                "name": "GigabitEthernet1",
+                "ospfv2": {
+                  "area": 0,
+                  "process": "42"
+                },
+                "ospfv2-controls": {
+                  "cost": 45,
+                  "point-to-point": true
+                }
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        },
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "42",
+              "router-id": "192.0.2.1"
+            }
+          ]
+        }
+      }
+    }
+  },
   "ios-ospf-lfa-area-remote": {
     "native_sha256": "ef1dc5b7ea90cc66c0f6fff847e199245a93ce93284922056eee86a09ff5632b",
     "statements": 3,

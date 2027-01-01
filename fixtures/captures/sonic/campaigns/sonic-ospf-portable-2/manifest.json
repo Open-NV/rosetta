@@ -1,0 +1,22 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-ospf-portable-2",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 2,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "sonic-ospf-ethernet-point",
+      "status": "passed",
+      "input_sha256": "41bbfbfc168fd51d63735450cebf8ae317bbfae793acfdf0dcb2984a32fbcf22"
+    },
+    {
+      "case_id": "sonic-ospf-ethernet-cost",
+      "status": "passed",
+      "input_sha256": "b2985985917eacb93c7be0a85aab721566f77e3ad8c2fb9d02c28919340fdc5c"
+    }
+  ]
+}

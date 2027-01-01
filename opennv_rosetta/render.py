@@ -359,19 +359,6 @@ def _cli(
         lines.extend(lldp.port_lines(os, row["name"], cfg))
 
         lines.extend(eigrp.interface_lines(cfg))
-        if "nxos-ospf-passive" in cfg:
-            if os != "nxos":
-                raise ConfigError("Nexus OSPF interface override requires NX-OS")
-            prefix = " " if cfg["nxos-ospf-passive"] else " no "
-            lines.append(prefix + "ip ospf passive-interface")
-        if "nxos-ospf-timers" in cfg:
-            if os != "nxos":
-                raise ConfigError("NX-OS interface timers require NX-OS")
-            lines.extend(
-                " ip ospf " + option for option in ospf.timer_lines(cfg["nxos-ospf-timers"])
-            )
-        if "ospfv2" in cfg:
-            lines.append(ospf.interface_line(os, cfg["ospfv2"]))
         if "ios-ospf-lfa" in cfg:
             if os != "ios":
                 raise ConfigError("Classic OSPF LFA interface settings require IOS")
@@ -515,6 +502,20 @@ def _cli(
                 command = "ipv4" if xr else "ip"
                 lines.append(f" {command} address {pair}" + (" secondary" if seen else ""))
                 seen = True
+        if "nxos-ospf-passive" in cfg:
+            if os != "nxos":
+                raise ConfigError("Nexus OSPF interface override requires NX-OS")
+            prefix = " " if cfg["nxos-ospf-passive"] else " no "
+            lines.append(prefix + "ip ospf passive-interface")
+        if "nxos-ospf-timers" in cfg:
+            if os != "nxos":
+                raise ConfigError("NX-OS interface timers require NX-OS")
+            lines.extend(
+                " ip ospf " + option for option in ospf.timer_lines(cfg["nxos-ospf-timers"])
+            )
+        if "ospfv2" in cfg:
+            lines.append(ospf.interface_line(os, cfg["ospfv2"]))
+        lines.extend(ospf.interface_control_lines(os, cfg))
         if member := cfg.get("zone-member"):
             lines.append(" zone-member security " + member["zone"])
         if "xe-utd-enabled" in cfg:

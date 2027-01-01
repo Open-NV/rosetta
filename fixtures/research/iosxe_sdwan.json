@@ -2336,5 +2336,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/config-groups/configuration-group-guide/m-system-profile-config-group.html",
     "assumption": "The system profile exposes LLDP. The commands represent candidate Ethernet CLI fragments. Verify template ownership and the allowed CLI list on an onboarded cEdge before use.",
     "native": "lldp run\ninterface GigabitEthernet0/0/1\n lldp transmit\n lldp receive\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-ospf-ethernet-point",
+    "feature": "ospfv2-interface",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-ospf-commands.html",
+    "assumption": "Synthetic Ethernet link with backbone membership, cost 45 and explicit point-to-point mode. Requires a qualified CLI template and controller approval. This is only the device-side configuration. Verify adjacency on the intended release.",
+    "native": "router ospf 42\n router-id 192.0.2.1\n!\ninterface GigabitEthernet1\n ip address 203.0.113.1 255.255.255.252\n ip ospf 42 area 0\n ip ospf cost 45\n ip ospf network point-to-point\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-ospf-ethernet-cost",
+    "feature": "ospfv2-interface",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-ospf-commands.html",
+    "assumption": "Synthetic Ethernet link with area 7 and cost 90. Leave the network type unspecified. Requires a qualified CLI template and controller approval. This is only the device-side configuration. Verify adjacency on the intended release.",
+    "native": "router ospf 42\n router-id 192.0.2.1\n!\ninterface GigabitEthernet1\n ip address 203.0.113.1 255.255.255.252\n ip ospf 42 area 7\n ip ospf cost 90\n!\n"
   }
 ]

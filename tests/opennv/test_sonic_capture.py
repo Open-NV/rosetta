@@ -6,12 +6,16 @@ from pathlib import Path
 
 import pytest
 
+from lab.sonic import ospf_templates
+
 ROOT = Path(__file__).parents[2]
 FIXTURES = ROOT / "fixtures" / "research" / "sonic.json"
 CAPTURES = ROOT / "fixtures" / "captures" / "sonic"
 READBACK_MODULE = ROOT / "lab" / "sonic" / "verify_readback.py"
 ETHERNET_CAMPAIGN = ROOT / "lab" / "sonic" / "campaign-ethernet-22.json"
 ETHERNET_CAPTURES = CAPTURES / "campaigns" / "sonic-ethernet-22"
+OSPF_PORTABLE_CAMPAIGN = ROOT / "lab" / "sonic" / "campaign-ospf-portable-2.json"
+OSPF_PORTABLE_RENDER = CAPTURES / "templates" / "ospf-portable-render.json"
 
 _SPEC = importlib.util.spec_from_file_location("verify_readback", READBACK_MODULE)
 assert _SPEC is not None and _SPEC.loader is not None
@@ -235,6 +239,7 @@ LINK_MTU = json.loads((ROOT / "lab/sonic/campaign-mtu-12.json").read_text())
 ACL_REDIRECT = json.loads((ROOT / "lab/sonic/campaign-acl-redirect-14.json").read_text())
 LAG_MODES = json.loads((ROOT / "lab/sonic/campaign-lag-modes-6.json").read_text())
 OC_VLAN = json.loads((ROOT / "lab/sonic/campaign-oc-vlan-8.json").read_text())
+OSPF_PORTABLE = json.loads(OSPF_PORTABLE_CAMPAIGN.read_text())
 CAMPAIGNS = [
     (json.loads((ROOT / "lab/sonic/campaign-dhcp-yang-20.json").read_text()), 20, 0),
     (json.loads((ROOT / "lab/sonic/campaign-dhcp-lease-16.json").read_text()), 16, 0),
@@ -279,6 +284,7 @@ CAMPAIGNS = [
     (WAN, 6, 0),
     (FLEX, 30, 0),
     (OSPF_SCOPE, 8, 0),
+    (OSPF_PORTABLE, 2, 0),
     (RELAY_PAC, 8, 2),
     (RESTART_EVENTS, 14, 0),
     (PASSWH, 9, 0),
@@ -460,9 +466,31 @@ def test_all_database_campaigns_are_accounted_for_without_double_counting():
         for manifest in CAPTURES.rglob("manifest.json")
         for case in json.loads(manifest.read_text())["cases"]
     ]
-    assert len(results) == len({row["case_id"] for row in results}) == 729
-    assert sum(row["status"] == "passed" for row in results) == 723
+    assert len(results) == len({row["case_id"] for row in results}) == 731
+    assert sum(row["status"] == "passed" for row in results) == 725
     assert {row["case_id"] for row in results if row["status"] == "failed"} == set(OBSERVED_TYPES)
+
+
+def test_portable_ospf_template_capture_matches_expected_and_rejects_unknown_commands():
+    report = json.loads(OSPF_PORTABLE_RENDER.read_text())
+    spec = ospf_templates.SPEC
+    assert report["revision"] == spec["revision"]
+    assert set(report["cases"]) == set(spec["portable_cases"])
+
+    for case, result in report["cases"].items():
+        output = "\n".join(result["lines"])
+        assert result["status"] == "match"
+        assert result["lines"] == spec["portable_cases"][case]["expected"]
+        assert ospf_templates.check_render(case, output, portable=True) == {
+            "status": "match",
+            "lines": spec["portable_cases"][case]["expected"],
+        }
+        assert (
+            ospf_templates.check_render(case, output + "\nrouter ospf unexpected", portable=True)[
+                "status"
+            ]
+            == "unrecognized"
+        )
 
 
 @pytest.mark.parametrize("key", RELAY_PAC["source_fixture_ids"][:2])

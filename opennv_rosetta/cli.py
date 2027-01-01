@@ -258,7 +258,7 @@ def main():
             cmd.add_argument(
                 "--openconfig",
                 action="store_true",
-                help="Use OpenConfig JSON for supported system, interface, VRF and static route settings",
+                help="Use OpenConfig JSON for supported system, interface, switching and routing settings",
             )
         if name == "translate":
             cmd.add_argument(
@@ -267,6 +267,9 @@ def main():
         if name in {"translate", "validate"}:
             cmd.add_argument(
                 "--isis-instance", help="Explicit target name for one OpenConfig IS-IS process"
+            )
+            cmd.add_argument(
+                "--ospf-instance", help="Explicit target name for one OpenConfig OSPFv2 process"
             )
         if name in {"translate", "validate"} or name in _OSPFV3_CONVERSIONS:
             cmd.add_argument(
@@ -443,6 +446,8 @@ def main():
     try:
         if getattr(args, "isis_instance", None) is not None and not args.openconfig:
             raise ConfigError("--isis-instance requires --openconfig")
+        if getattr(args, "ospf_instance", None) is not None and not args.openconfig:
+            raise ConfigError("--ospf-instance requires --openconfig")
         if args.action == "validate" and args.platform and not args.openconfig:
             raise ConfigError("--target requires --openconfig")
         ports = {}
@@ -1060,6 +1065,7 @@ def main():
                     platform=args.platform,
                     interface_map=ports or None,
                     isis_instance=args.isis_instance,
+                    ospf_instance=args.ospf_instance,
                     vrf_tables=tables or None,
                 )
             if args.vyos_tree:
@@ -1080,6 +1086,7 @@ def main():
                 platform=args.platform,
                 interface_map=ports or None,
                 isis_instance=args.isis_instance,
+                ospf_instance=args.ospf_instance,
                 vrf_tables=tables or None,
             )
             if args.platform:
