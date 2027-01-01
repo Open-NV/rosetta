@@ -134,12 +134,14 @@ The [per-trial ledger](../inventory/eos-campaigns.psv) pins each report digest, 
 
 | Recorded result | Checks | What to investigate |
 |---|---:|---|
-| Selected lines matched | 560 | Confirm dependencies and behavior before using any setting. |
+| Selected lines matched | 577 | Confirm dependencies and behavior before using any setting. |
 | CLI rejected a command | 59 | Check image, interface type, mode and release prerequisites. |
-| Unexpected prompt | 45 | Verify the runner recognized the right mode before interpreting acceptance. |
+| Unexpected prompt | 46 | Verify the runner recognized the right mode before interpreting acceptance. |
 | Expected lines missing after accepted commands | 50 | Inspect scope, defaults, syntax normalization and active state. |
 
-The second comparison covers 560 matches. Of those, 409 were identical, 114 had equivalent typed models and 37 lacked a complete standalone comparison. Of the matched cases, 282 passed all offline checks. The results cover 714 attempts in 122 reports, including repeat attempts.
+The archive covers 732 attempts in 125 reports, including repeats. Of the 577 matches, 418 were identical, 120 produced equivalent structured data and 39 lacked a complete standalone comparison. Of the matched cases, 284 passed all offline checks.
+
+The [shared switch trial](../lab/README.md#reuse-one-arista-switch-for-several-checks) repeated 75 of these checks in one boot. All 75 outcomes matched the original reports, including eight failures. The totals above count only the original reports.
 
 Each of the six [IS-IS passive trials](../lab/eos/isis/passive/README.md) contributes two initial CLI cases. The peer observation files record subsequent adjacency changes and point back to the corresponding baseline digest. [Peer replay](../tests/opennv/test_eos_isis_passive_capture.py) checks those transitions separately. An initial match can coexist with a later recovery failure.
 

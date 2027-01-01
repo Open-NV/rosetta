@@ -168,8 +168,14 @@ def arguments(argv=None):
     )
     parser.add_argument(
         "--eos",
+        action="append",
         metavar="NAME",
-        help="A checked-in cEOS campaign, bgp-reflector, learning, lldp, license-help, macsec-status, ospf-paths or timed-session",
+        help="A cEOS check. Repeat for compatible access switch readbacks in one boot",
+    )
+    parser.add_argument(
+        "--eos-access",
+        action="store_true",
+        help="Replay all compatible cEOS access campaigns in one boot",
     )
     parser.add_argument("--vyos", choices=VYOS)
     parser.add_argument("--iosxe", choices=IOSXE, help="A standalone Catalyst 8000V batch")
@@ -185,14 +191,27 @@ def arguments(argv=None):
         jobs.append(Job("sonic", tuple(opts.sonic)))
     if opts.sonic_ospf_paths:
         jobs.append(Job("sonic-ospf-paths", ("ospf-paths",)))
+    if opts.eos_access:
+        from lab.eos.campaign.reuse import PLANS
+
+        if opts.eos:
+            parser.error("Select --eos-access or specific --eos campaigns")
+        opts.eos = list(PLANS)
     if opts.eos:
         allowed = re.findall(
             r"^  (campaign(?:-[a-z0-9-]+)?)\) start_container ",
             (LAB / "eos/run.sh").read_text(),
             re.M,
         )
-        if (
-            opts.eos
+        if len(opts.eos) > 1:
+            from lab.eos.campaign.reuse import plan
+
+            try:
+                plan(opts.eos)
+            except ValueError as error:
+                parser.error(str(error))
+        if any(
+            name
             not in {
                 "bgp-reflector",
                 "learning",
@@ -202,10 +221,11 @@ def arguments(argv=None):
                 "license-help",
                 "macsec-status",
             }
-            and opts.eos not in allowed
+            and name not in allowed
+            for name in opts.eos
         ):
             parser.error("Unknown EOS campaign. See bash lab/eos/run.sh help")
-        jobs.append(Job("eos", (opts.eos,)))
+        jobs.append(Job("eos", tuple(opts.eos)))
     if opts.vyos:
         jobs.append(Job("vyos", (opts.vyos,)))
     if opts.iosxe:
@@ -227,6 +247,8 @@ def prepare(job, folder, cache):
         "PATH": str(Path(sys.executable).parent) + os.pathsep + os.environ["PATH"],
     }
     command = ["bash", str(LAB / profile / "run.sh")]
+    if profile == "eos" and len(job.args) > 1:
+        return [*command, "batch-readback", *job.args], env
     if profile == "sonic-ospf-paths":
         return [sys.executable, "-m", "lab.sonic.split.ospf.run"], env
     if profile == "sonic":
@@ -258,6 +280,20 @@ def prepare(job, folder, cache):
 
 def active_names():
     return set(docker("ps", "--format", "{{.Names}}", "--filter", "name=^/" + PREFIX).splitlines())
+
+
+def eos_counts(names, captures):
+    # One interpreter for all reports. Owner validation uses the runner environment.
+    checked = subprocess.run(
+        [sys.executable, "-m", "lab.eos.campaign.compare", str(captures), *names],
+        cwd=ROOT,
+        env={**os.environ, "ROSETTA_BATCH_PROFILE": "eos"},
+        capture_output=True,
+        timeout=60,
+    )
+    if checked.returncode:
+        raise ValueError("Invalid cEOS campaign report")
+    return json.loads(checked.stdout)
 
 
 def case_counts(job, folder):
@@ -377,20 +413,7 @@ def case_counts(job, folder):
         report = json.loads((folder / "captures/learning/observations.json").read_bytes())
         passed, total = counts(report)
     elif job.profile == "eos":
-        (report,) = (folder / "captures/campaign").glob("campaign-*.json")
-        # The validator checks the exact owner name at import time. Use the
-        # same isolated environment as the campaign without changing the host.
-        checked = subprocess.run(
-            [sys.executable, str(LAB / "eos/campaign/validate_report.py"), str(report)],
-            env={**os.environ, "ROSETTA_BATCH_PROFILE": "eos"},
-            stdout=subprocess.DEVNULL,
-            timeout=60,
-        )
-        if checked.returncode:
-            raise ValueError("Invalid cEOS campaign report")
-        cases = json.loads(report.read_bytes())["cases"]
-        passed = sum(row["status"] == "passed" for row in cases)
-        total = len(cases)
+        return eos_counts(job.args, folder / "captures")
     else:
         # VM exit codes describe execution. Each phase has its own acceptance checks.
         return {}
@@ -492,7 +515,12 @@ def execute(group, commands, root, *, waiting=None, vyos_input=None):
             and result["exit_code"] == 1
             and (root / job.profile / "runner.log").is_file()
         )
-        if result["exit_code"] == 0 or has_trial:
+        complete_eos = (
+            job.profile == "eos"
+            and len(job.args) > 1
+            and (root / job.profile / "captures/restores.json").is_file()
+        )
+        if result["exit_code"] == 0 or has_trial or complete_eos:
             try:
                 result.update(case_counts(job, root / job.profile))
             except (KeyError, OSError, TypeError, ValueError):
@@ -561,7 +589,7 @@ def run_groups(groups, cache):
         print(json.dumps(result), flush=True)
     return int(
         any(
-            r["exit_code"] or r.get("invalid_report") or r.get("failed")
+            r["exit_code"] or r.get("invalid_report") or r.get("failed") or r.get("changed_cases")
             for wave in reports
             for r in wave["results"].values()
         )

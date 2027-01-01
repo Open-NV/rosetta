@@ -33,6 +33,7 @@ Remove `--plan` to start the guests. Docker runs independent systems together wh
 | Option | Example | Memory limit per guest |
 | --- | --- | ---: |
 | `--eos` | `campaign-link-openconfig`, [learning](eos/learning/README.md) or [lldp](eos/lldp/README.md) | 3 GiB |
+| `--eos-access` | [All 13 access switch groups in one boot](#reuse-one-arista-switch-for-several-checks) | 3 GiB |
 | `--sonic` | `campaign-port-rates-7.json` or `campaign-lldp-10.json` | 3 GiB |
 | `--sonic-ospf-paths` | [Two Ethernet links with changing OSPF costs](../docs/ospf-paths.md) | 512 MiB |
 | `--vyos` | `extra`, `bridgeisolation`, `bridgeproxy`, [packet capture](../docs/vyos-monitor-traffic.md) with `packet-directions` or [CDP and LLDP](discovery/README.md) with `cdp-wire` | 3 GiB |
@@ -44,6 +45,30 @@ Each guest uses at most one CPU. The planner subtracts current container memory 
 For batches that include VyOS, use an interactive terminal. The runner asks for the live ISO console password once before booting any guest and sends it through a private pipe to the VyOS launcher. The other runners get no console input. The `--plan` option skips this prompt.
 
 Each run prints its private directory under the lab cache. Check `summary.json` for observed overlap, elapsed time, runner exit codes and validated counts for EOS, SONiC, the IOS XE EoGRE check and the VyOS bridge tests. EoGRE report validation replays the fixed capture and counts exact settings present in both reads. The [local proxy ARP test](vyos/bridgeproxy/README.md) repeats the pings in both orders and compares the clients' neighbor entries. A completed traffic trial with a mismatch shows the counts and retains its failing exit code. For other VM tests, check the phase report for the actual outcome. A completed VM process alone says nothing about which commands worked. Keep raw logs, credentials and images private.
+
+### Reuse one Arista switch for several checks
+
+Repeat `--eos` to select [compatible access switch tests](eos/campaign/reuse.py). The following command ran seven Arista configuration checks and eight SONiC database checks in two guests. All 15 passed in 58.9 seconds.
+
+```sh
+python -m lab.batch --eos campaign-standard-acl --eos campaign-pvlan \
+  --sonic campaign-oc-vlan-8.json
+```
+
+To repeat all 13 Arista groups alongside 20 SONiC examples, use the command below. Add `--plan` to see which guests can start together.
+
+```sh
+python -m lab.batch --eos-access \
+  --sonic campaign-route-map-actions-6.json --sonic campaign-acl-redirect-14.json
+```
+
+**Expect a nonzero exit on cEOSarm 4.35.8M.** This set includes deliberately invalid and alternative spellings. In the [recorded run](../fixtures/captures/batch/access-readbacks.json), all 75 Arista results matched the earlier tests on fresh guests. Of those, 67 matched the requested settings, three commands were rejected and five returned different configuration text. The rejections cover a separate plus or minus sign in a route metric and a zero percentage for a BGP warning. The different readbacks cover a zero route count and ICMPv6 message names. All 20 SONiC examples matched CONFIG_DB. This checks storage only.
+
+Read `changed_cases` in the EOS result in `summary.json` to see which outcomes differ from the [earlier tests](eos/campaign/compare.py). An empty list means even the rejections repeated. The comparison checks each command, its status, the selected running configuration and any missing lines. It ignores retry counts. The runner also reports how many times the switch returned to its initial configuration.
+
+The runner saves the starting configuration on the disposable guest. After each group it [restores that configuration](https://www.arista.com/en/um-eos/eos-session-management-commands) and compares the complete running configuration to the original. A failed restore or interrupted CLI session stops the run. A rejected test command remains a failure and the next group can proceed after a verified restore. A restored configuration does not guarantee that all dynamic state has reset. Traffic tests and tests with different links use separate guests.
+
+The first attempt stopped on the third group's rejected metric. The repeat ran all 13 groups in one Arista boot and checked all 13 restores. Arista took 80.4 seconds, SONiC took 124.5 seconds, and the complete run including report checks took 131 seconds. Both guests were removed.
 
 ### Reproduce the three-system check
 

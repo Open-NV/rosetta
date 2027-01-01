@@ -24,6 +24,22 @@ def test_captured_reports_are_complete_and_replayable():
     assert ledger(records) == (ROOT / "inventory/eos-campaigns.psv").read_text(encoding="utf-8")
     totals = summary(records)
     assert totals["checks"] >= 478
+    guide = (ROOT / "docs/recorded-readbacks.md").read_text()
+    for label, key in (
+        ("Selected lines matched", "passed"),
+        ("CLI rejected a command", "cli_rejected"),
+        ("Unexpected prompt", "prompt_mismatch"),
+        ("Expected lines missing after accepted commands", "readback_mismatch"),
+    ):
+        assert f"| {label} | {totals['status'][key]} |" in guide
+    assert f"{totals['checks']} attempts in {len(records)} reports" in guide
+    assert f"{totals['offline_pass']} passed all offline checks" in guide
+    for key, phrase in (
+        ("identical", "were identical"),
+        ("equivalent-model", "produced equivalent structured data"),
+        ("unavailable", "lacked a complete standalone comparison"),
+    ):
+        assert f"{totals['comparison'][key]} {phrase}" in guide
     assert sum(totals["comparison"].values()) == totals["status"]["passed"]
     assert (
         totals["offline_pass"]

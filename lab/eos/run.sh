@@ -293,6 +293,11 @@ load_image() {
 run_configuration() {
   local cid="$1" mode="${2:-baseline}"
   need_cmd python3
+  if [[ "$command_name" == batch-readback ]]; then
+    run_bounded 960 "$CACHE_ROOT/readback.log" python3 "$SCRIPT_DIR/campaign/reuse.py" \
+      "$cid" "${readback_groups[@]}" || return $?
+    return 0
+  fi
   case "$mode" in
     bgp-reflector)
       local rr_dir="$CAPTURE_DIR/bgp-reflector"
@@ -1186,6 +1191,12 @@ case "$command_name" in
   verify)
     need_cmd shasum
     verify_image
+    ;;
+  batch-readback)
+    [[ "${ROSETTA_BATCH_PROFILE:-}" == eos && "$#" -ge 3 ]] || exit 2
+    shift
+    readback_groups=("$@")
+    start_container campaign-standard-acl
     ;;
   load) load_image ;;
   start) start_container baseline ;;

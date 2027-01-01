@@ -1,0 +1,263 @@
+{
+  "initial": {
+    "run": {
+      "results": {
+        "eos": {
+          "inputs": [
+            "campaign-standard-acl",
+            "campaign-pvlan",
+            "campaign-route-metric-2"
+          ],
+          "exit_code": 1,
+          "elapsed_seconds": 50.3
+        },
+        "sonic": {
+          "inputs": [
+            "campaign-oc-vlan-8.json",
+            "campaign-port-rates-7.json"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 88.4,
+          "passed": 15,
+          "failed": 0
+        }
+      },
+      "simultaneously_running": [
+        "eos",
+        "sonic"
+      ],
+      "observed_overlaps": [
+        [
+          "eos",
+          "sonic"
+        ]
+      ],
+      "elapsed_seconds": 88.4
+    },
+    "eos_comparison": {
+      "eos-standard-acl-v1": {
+        "standalone": "standard-acl/trial-1.json",
+        "outcomes_sha256": "1982fc25baea36511dd0e3f32824f3b41fa1d5d59a3f20eaea2a71e1366f1448",
+        "counts": {
+          "passed": 1
+        }
+      },
+      "eos-pvlan-v1": {
+        "standalone": "pvlan/trial-1.json",
+        "outcomes_sha256": "578f6e02462063e9783a3c04bd90d7fdfa27b52df548445abaf179c0ddc5b3bf",
+        "counts": {
+          "passed": 6
+        }
+      },
+      "eos-route-metric-v2": {
+        "standalone": "route-metric/trial-2.json",
+        "outcomes_sha256": "8c07f1ed72951b96560d122a70d3bf6d37ca18f47264fd4ee64d4aa4edd991aa",
+        "counts": {
+          "passed": 5,
+          "cli_rejected": 1
+        }
+      }
+    }
+  },
+  "full": {
+    "run": {
+      "results": {
+        "eos": {
+          "inputs": [
+            "campaign-standard-acl",
+            "campaign-route-metric-2",
+            "campaign-pvlan",
+            "campaign-rip-filters",
+            "campaign-ospfv3",
+            "campaign-icmp6-neighbors",
+            "campaign-prefix-limits-2",
+            "campaign-pbr",
+            "campaign-pbr-numbered",
+            "campaign-route-metric",
+            "campaign-prefix-limits",
+            "campaign-icmp6",
+            "campaign-icmp6-names"
+          ],
+          "exit_code": 1,
+          "elapsed_seconds": 80.4,
+          "passed": 67,
+          "failed": 8,
+          "verified_restores": 13
+        },
+        "sonic": {
+          "inputs": [
+            "campaign-route-map-actions-6.json",
+            "campaign-acl-redirect-14.json"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 124.5,
+          "passed": 20,
+          "failed": 0
+        }
+      },
+      "simultaneously_running": [
+        "eos",
+        "sonic"
+      ],
+      "observed_overlaps": [
+        [
+          "eos",
+          "sonic"
+        ]
+      ],
+      "elapsed_seconds": 131.0
+    },
+    "eos_comparison": {
+      "eos-standard-acl-v1": {
+        "standalone": "standard-acl/trial-1.json",
+        "outcomes_sha256": "1982fc25baea36511dd0e3f32824f3b41fa1d5d59a3f20eaea2a71e1366f1448",
+        "counts": {
+          "passed": 1
+        }
+      },
+      "eos-route-metric-v2": {
+        "standalone": "route-metric/trial-2.json",
+        "outcomes_sha256": "8c07f1ed72951b96560d122a70d3bf6d37ca18f47264fd4ee64d4aa4edd991aa",
+        "counts": {
+          "passed": 5,
+          "cli_rejected": 1
+        }
+      },
+      "eos-pvlan-v1": {
+        "standalone": "pvlan/trial-1.json",
+        "outcomes_sha256": "578f6e02462063e9783a3c04bd90d7fdfa27b52df548445abaf179c0ddc5b3bf",
+        "counts": {
+          "passed": 6
+        }
+      },
+      "eos-rip-filters-v2": {
+        "standalone": "rip-filters/trial-2.json",
+        "outcomes_sha256": "dd17931be6e6e8a79f95d3259ccf04b08cee6bc546090401a6043771e24ef9cb",
+        "counts": {
+          "passed": 9
+        }
+      },
+      "eos-ospfv3-v2": {
+        "standalone": "ospfv3/trial-4.json",
+        "outcomes_sha256": "a10b444410d5b3b2c5337765a48e87b7dc15f5a6b2816e920af2f37596ff1850",
+        "counts": {
+          "passed": 8
+        }
+      },
+      "eos-icmp6-v3": {
+        "standalone": "icmp6/trial-3/observations.json",
+        "outcomes_sha256": "6ff056fdd0e2e94da627058932dfc62139d2dad15414a8968dfe971dcd36e212",
+        "counts": {
+          "passed": 6
+        }
+      },
+      "eos-prefix-limits-v2": {
+        "standalone": "prefix-boundaries/trial-2.json",
+        "outcomes_sha256": "f47356a56d97d0ec3e0e46a17569010c65113eef3a7db6f1ed5cb2487038b30a",
+        "counts": {
+          "passed": 8
+        }
+      },
+      "eos-pbr-v2": {
+        "standalone": "pbr/trial-4.json",
+        "outcomes_sha256": "884a21eedbf5bd68986dfd465acde61609c99871b53317611c6ee2de2eeff48b",
+        "counts": {
+          "passed": 3
+        }
+      },
+      "eos-pbr-numbered-v1": {
+        "standalone": "pbr/trial-5.json",
+        "outcomes_sha256": "72ecbb4cbe998aceaf8ef75545b7dd400cffa3ef1c39d2c7419cc43f421ef448",
+        "counts": {
+          "passed": 3
+        }
+      },
+      "eos-route-metric-v1": {
+        "standalone": "route-metric/trial-1.json",
+        "outcomes_sha256": "8c7181e5a01a54e7fd812ab309a96bd657d14e3a10071fe9e5772911cca94cff",
+        "counts": {
+          "cli_rejected": 1
+        }
+      },
+      "eos-prefix-limits-v1": {
+        "standalone": "prefix-boundaries/trial-1.json",
+        "outcomes_sha256": "dbab38a4820e30611adce96e36a609ec2172551b6641be7875efeca7067aecc8",
+        "counts": {
+          "readback_mismatch": 1,
+          "passed": 10,
+          "cli_rejected": 1
+        }
+      },
+      "eos-icmp6-v1": {
+        "standalone": "icmp6/trial-1/observations.json",
+        "outcomes_sha256": "c4123f501e3bbe9b03f3029b46c7e244a5f4c02ac2703c453d01b0ccd21bf3fb",
+        "counts": {
+          "readback_mismatch": 3,
+          "passed": 3
+        }
+      },
+      "eos-icmp6-v2": {
+        "standalone": "icmp6/trial-2/observations.json",
+        "outcomes_sha256": "624acf85f45335e2f3335520d814ac3c04ce92489c8a2db517ad9aa26a9780e6",
+        "counts": {
+          "readback_mismatch": 1,
+          "passed": 5
+        }
+      }
+    }
+  },
+  "quick": {
+    "run": {
+      "results": {
+        "eos": {
+          "inputs": [
+            "campaign-standard-acl",
+            "campaign-pvlan"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 56.3,
+          "passed": 7,
+          "failed": 0,
+          "verified_restores": 2,
+          "changed_cases": []
+        },
+        "sonic": {
+          "inputs": [
+            "campaign-oc-vlan-8.json"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 58.3,
+          "passed": 8,
+          "failed": 0
+        }
+      },
+      "simultaneously_running": [
+        "eos",
+        "sonic"
+      ],
+      "observed_overlaps": [
+        [
+          "eos",
+          "sonic"
+        ]
+      ],
+      "elapsed_seconds": 58.9
+    },
+    "eos_comparison": {
+      "eos-standard-acl-v1": {
+        "standalone": "standard-acl/trial-1.json",
+        "outcomes_sha256": "1982fc25baea36511dd0e3f32824f3b41fa1d5d59a3f20eaea2a71e1366f1448",
+        "counts": {
+          "passed": 1
+        }
+      },
+      "eos-pvlan-v1": {
+        "standalone": "pvlan/trial-1.json",
+        "outcomes_sha256": "578f6e02462063e9783a3c04bd90d7fdfa27b52df548445abaf179c0ddc5b3bf",
+        "counts": {
+          "passed": 6
+        }
+      }
+    }
+  }
+}

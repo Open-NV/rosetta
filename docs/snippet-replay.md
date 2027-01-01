@@ -4,6 +4,7 @@ Run these commands from the [development checkout](project-guide.md#try-it-offli
 
 ```sh
 python -m tools.replay_snippets --platform iosxe --feature 'GRE and IP tunnels'
+python -m tools.replay_snippets --feature 'Route maps' --feature 'IPv6 ACLs' --feature 'RIP and RIPng' --jobs 4
 python -m tools.replay_snippets --feature 'Route reflection'
 python -m tools.replay_snippets --platform vyos --feature 'Packet capture'
 python -m tools.replay_snippets --feature 'Configuration transactions'
@@ -20,6 +21,8 @@ python -m tools.replay_snippets --feature NETCONF --feature 'Static routes'
 python -m tools.replay_snippets --platform ios --platform iosxe --feature routing-static
 python -m tools.replay_snippets --case-id ios-static-route --case-id ios-named-standard-acl
 ```
+
+The route map, IPv6 ACL and RIP selection covered all eight platforms in 1.21 seconds on the development laptop. It checked 282 configurations, three examples that Rosetta can only inspect and five distribution examples. To check which spellings a switch accepts, [reuse one cEOS guest](../lab/README.md#reuse-one-arista-switch-for-several-checks) while SONiC runs its own examples.
 
 The [VyOS capture check](vyos-monitor-traffic.md) replays 24 temporary commands. It reports these separately so a working capture command never counts as a saved router setting.
 
