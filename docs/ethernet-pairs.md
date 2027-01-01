@@ -7,7 +7,9 @@ rosetta check-pair eos left.cfg right.cfg
 rosetta check-pair nxos first.cfg second.cfg
 ```
 
-To try both examples without preparing files, run the following in the repository root.
+For EVPN multihoming, try the [Arista EOS segment comparison](eos-vxlan.md#compare-two-switches-on-the-same-ethernet-segment) or the [Nexus segment comparison](cisco-nve.md#compare-two-nexus-switches-on-the-same-ethernet-segment). Rosetta selects the check from the configuration.
+
+To try the MLAG and vPC examples without preparing files, run the following in the repository root.
 
 ```python
 from pathlib import Path

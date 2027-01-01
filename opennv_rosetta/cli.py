@@ -211,7 +211,7 @@ def main():
     )
     pair = commands.add_parser(
         "check-pair",
-        help="Compare NX-OS vPC or ESI, EOS MLAG, XR mLACP or managed XE firewall HA peers",
+        help="Compare NX-OS vPC or ESI, EOS MLAG or ESI, XR mLACP or managed XE firewall HA peers",
     )
     pair.add_argument("platform", choices=("eos", "nxos", "iosxr", "iosxe_sdwan"))
     pair.add_argument("input", type=Path)

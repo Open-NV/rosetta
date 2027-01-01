@@ -177,16 +177,36 @@ def validate(data: dict) -> None:
     for row in data.get("ethernet-segment", []):
         _require(
             isinstance(row, dict)
-            and set(row) <= {"interface", "identifier", "route-target-import", "redundancy"}
+            and set(row)
+            <= {
+                "interface",
+                "identifier",
+                "auto-lacp",
+                "route-target-import",
+                "redundancy",
+                "df-preference",
+                "dont-preempt",
+            }
         )
-        _require({"interface", "identifier", "route-target-import"} <= set(row))
-        name, identifier, rt = row["interface"], row["identifier"], row["route-target-import"]
+        _require({"interface", "route-target-import"} <= set(row))
+        name, rt = row["interface"], row["route-target-import"]
         _require(isinstance(name, str) and _IFACE.fullmatch(name) is not None)
-        _require(isinstance(identifier, str) and _ESI.fullmatch(identifier) is not None)
         _require(isinstance(rt, str) and _ES_RT.fullmatch(rt) is not None)
-        _require(name.lower() not in esi_interfaces and identifier.lower() not in esi_ids)
+        _require(name.lower() not in esi_interfaces)
         esi_interfaces.add(name.lower())
-        esi_ids.add(identifier.lower())
+        if "auto-lacp" in row:
+            _require("identifier" not in row and row["auto-lacp"] == [None])
+            _require(name.lower().startswith("port-channel"))
+        else:
+            identifier = row.get("identifier")
+            _require(isinstance(identifier, str) and _ESI.fullmatch(identifier) is not None)
+            _require(identifier.lower() not in esi_ids)
+            esi_ids.add(identifier.lower())
+        if "df-preference" in row:
+            value = row["df-preference"]
+            _require(type(value) is int and 0 <= value <= 65535)
+        if "dont-preempt" in row:
+            _require("df-preference" in row and row["dont-preempt"] == [None])
         _require(row.get("redundancy", "all-active") in {"single-active", "all-active"})
         if row.get("redundancy") == "all-active":
             raise ConfigError("EOS all-active is the default; omit it")
@@ -301,6 +321,17 @@ class Projection:
                 r"interface ((?:Ethernet|Port-Channel).+)", parents[0], re.IGNORECASE
             ):
                 row = self._esi(match[1])
+                if line == "identifier auto lacp":
+                    _one(row, "auto-lacp", [None])
+                    return True
+                if match := re.fullmatch(
+                    r"designated-forwarder election algorithm preference (0|[1-9][0-9]{0,4})( dont-preempt)?",
+                    line,
+                ):
+                    _one(row, "df-preference", int(match[1]))
+                    if match[2]:
+                        _one(row, "dont-preempt", [None])
+                    return True
                 if match := re.fullmatch(r"identifier (\S+)", line):
                     _one(row, "identifier", match[1])
                     return True
@@ -388,15 +419,17 @@ def interface_lines(profile: str, name: str, data: dict) -> list[str]:
     for row in data.get("ethernet-segment", []):
         if row["interface"].lower() != name.lower():
             continue
-        lines.extend(
-            [
-                "evpn ethernet-segment",
-                f" identifier {row['identifier']}",
-                f" route-target import {row['route-target-import']}",
-            ]
-        )
+        lines.append("evpn ethernet-segment")
+        identifier = "auto lacp" if "auto-lacp" in row else row["identifier"]
+        lines.append(f" identifier {identifier}")
         if row.get("redundancy") == "single-active":
             lines.append(" redundancy single-active")
+        if "df-preference" in row:
+            suffix = " dont-preempt" if "dont-preempt" in row else ""
+            lines.append(
+                f" designated-forwarder election algorithm preference {row['df-preference']}{suffix}"
+            )
+        lines.append(f" route-target import {row['route-target-import']}")
     return lines
 
 

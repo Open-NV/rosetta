@@ -6404,5 +6404,184 @@
         }
       }
     }
+  },
+  {
+    "id": "esi-manual-lacp",
+    "native": "interface Ethernet1\n channel-group 10 mode active\ninterface Port-Channel10\n lacp system-id 0200.0000.0010\n evpn ethernet-segment\n  identifier 0000:0000:0000:0000:0010\n  route-target import 02:00:00:00:00:10\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1",
+              "config": {
+                "name": "Ethernet1",
+                "channel-group": {
+                  "id": 10,
+                  "mode": "active"
+                }
+              }
+            },
+            {
+              "name": "Port-Channel10",
+              "config": {
+                "name": "Port-Channel10",
+                "lacp": {
+                  "profile": "eos",
+                  "system-id": "0200.0000.0010"
+                }
+              }
+            }
+          ]
+        },
+        "eos-vxlan": {
+          "profile": "eos",
+          "ethernet-segment": [
+            {
+              "interface": "Port-Channel10",
+              "route-target-import": "02:00:00:00:00:10",
+              "identifier": "0000:0000:0000:0000:0010"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "esi-auto-lacp",
+    "native": "interface Ethernet1\n channel-group 10 mode active\ninterface Port-Channel10\n lacp system-id 0200.0000.0010\n evpn ethernet-segment\n  identifier auto lacp\n  route-target import 02:00:00:00:00:10\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1",
+              "config": {
+                "name": "Ethernet1",
+                "channel-group": {
+                  "id": 10,
+                  "mode": "active"
+                }
+              }
+            },
+            {
+              "name": "Port-Channel10",
+              "config": {
+                "name": "Port-Channel10",
+                "lacp": {
+                  "profile": "eos",
+                  "system-id": "0200.0000.0010"
+                }
+              }
+            }
+          ]
+        },
+        "eos-vxlan": {
+          "profile": "eos",
+          "ethernet-segment": [
+            {
+              "interface": "Port-Channel10",
+              "route-target-import": "02:00:00:00:00:10",
+              "auto-lacp": [
+                null
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "esi-df-low",
+    "native": "interface Port-Channel10\n evpn ethernet-segment\n  identifier 0000:0000:0000:0000:0010\n  redundancy single-active\n  designated-forwarder election algorithm preference 0\n  route-target import 02:00:00:00:00:10\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Port-Channel10",
+              "config": {
+                "name": "Port-Channel10"
+              }
+            }
+          ]
+        },
+        "eos-vxlan": {
+          "profile": "eos",
+          "ethernet-segment": [
+            {
+              "interface": "Port-Channel10",
+              "route-target-import": "02:00:00:00:00:10",
+              "identifier": "0000:0000:0000:0000:0010",
+              "redundancy": "single-active",
+              "df-preference": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "esi-df-sticky",
+    "native": "interface Port-Channel10\n evpn ethernet-segment\n  identifier 0000:0000:0000:0000:0010\n  redundancy single-active\n  designated-forwarder election algorithm preference 10000 dont-preempt\n  route-target import 02:00:00:00:00:10\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Port-Channel10",
+              "config": {
+                "name": "Port-Channel10"
+              }
+            }
+          ]
+        },
+        "eos-vxlan": {
+          "profile": "eos",
+          "ethernet-segment": [
+            {
+              "interface": "Port-Channel10",
+              "route-target-import": "02:00:00:00:00:10",
+              "identifier": "0000:0000:0000:0000:0010",
+              "redundancy": "single-active",
+              "df-preference": 10000,
+              "dont-preempt": [
+                null
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "esi-df-high",
+    "native": "interface Port-Channel10\n evpn ethernet-segment\n  identifier 0000:0000:0000:0000:0010\n  redundancy single-active\n  designated-forwarder election algorithm preference 65535\n  route-target import 02:00:00:00:00:10\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Port-Channel10",
+              "config": {
+                "name": "Port-Channel10"
+              }
+            }
+          ]
+        },
+        "eos-vxlan": {
+          "profile": "eos",
+          "ethernet-segment": [
+            {
+              "interface": "Port-Channel10",
+              "route-target-import": "02:00:00:00:00:10",
+              "identifier": "0000:0000:0000:0000:0010",
+              "redundancy": "single-active",
+              "df-preference": 65535
+            }
+          ]
+        }
+      }
+    }
   }
 ]

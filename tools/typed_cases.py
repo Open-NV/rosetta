@@ -5754,6 +5754,64 @@ def vectors(platform):
 
     if platform == "nxos":
         yield from nxos_esi_vectors(case)
+    if platform == "eos":
+        yield from eos_esi_vectors(case)
+
+
+def eos_esi_vectors(case):
+    """Keep derivation, static IDs and local election preferences distinct."""
+    for label, automatic, preference, no_preempt in (
+        ("manual-lacp", False, None, False),
+        ("auto-lacp", True, None, False),
+        ("df-low", False, 0, False),
+        ("df-sticky", False, 10000, True),
+        ("df-high", False, 65535, False),
+    ):
+        name = "Port-Channel10"
+        identifier = "0000:0000:0000:0000:0010"
+        segment = {"interface": name, "route-target-import": "02:00:00:00:00:10"}
+        config = {"name": name}
+        interfaces = [{"name": name, "config": config}]
+        commands = [f"interface {name}"]
+        if preference is None:
+            interfaces.insert(
+                0,
+                {
+                    "name": "Ethernet1",
+                    "config": {
+                        "name": "Ethernet1",
+                        "channel-group": {"id": 10, "mode": "active"},
+                    },
+                },
+            )
+            commands[:0] = ["interface Ethernet1", " channel-group 10 mode active"]
+            config["lacp"] = {"profile": "eos", "system-id": "0200.0000.0010"}
+            commands.append(" lacp system-id 0200.0000.0010")
+        commands.append(" evpn ethernet-segment")
+        if automatic:
+            segment["auto-lacp"] = [None]
+            commands.append("  identifier auto lacp")
+        else:
+            segment["identifier"] = identifier
+            commands.append(f"  identifier {identifier}")
+        if preference is not None:
+            segment["redundancy"] = "single-active"
+            segment["df-preference"] = preference
+            commands.append("  redundancy single-active")
+            suffix = ""
+            if no_preempt:
+                segment["dont-preempt"] = [None]
+                suffix = " dont-preempt"
+            commands.append(
+                f"  designated-forwarder election algorithm preference {preference}{suffix}"
+            )
+        commands.append("  route-target import 02:00:00:00:00:10")
+        yield case(
+            "esi-" + label,
+            "\n".join(commands),
+            interfaces={"interface": interfaces},
+            **{"eos-vxlan": {"profile": "eos", "ethernet-segment": [segment]}},
+        )
 
 
 def nxos_esi_vectors(case):

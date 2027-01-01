@@ -4037,5 +4037,19 @@
     "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
     "assumption": "The explicit no form requests removal. Confirm the resulting switch configuration and peer behavior after removing the permission. Synthetic Ethernet peer with keys omitted. Only detached profile changes were checked on cEOS. Confirm card support and behavior on hardware.",
     "native": "mac security\n profile SITE-B\n  cipher aes256-gcm-xpn\n  mka key-server priority 32\n  mka session rekey-period 600\n  replay protection window 100\n  no traffic unprotected allow\n  sci\n !\n!\ninterface Ethernet2/1\n mac security profile SITE-B\n no shutdown\n!\n"
+  },
+  {
+    "id": "eos-esi-leaf-a",
+    "feature": "evpn-multihoming",
+    "source": "https://www.arista.com/en/um-eos/eos-vxlan-configuration",
+    "assumption": "Synthetic EOS leaf A with an active LACP port channel and a separate single-active trunk. Compare static identifiers and import targets. Local preferences differ intentionally. The fabric, partner keys, VLAN forwarding and failover need independent checks.",
+    "native": "vlan 120\n!\nvlan 130\n!\ninterface Ethernet1\n no shutdown\n channel-group 10 mode active\n!\ninterface Port-Channel10\n no shutdown\n switchport mode access\n switchport access vlan 120\n lacp system-id 0200.0000.0010\n evpn ethernet-segment\n  identifier 0000:0000:0000:0000:0010\n  route-target import 02:00:00:00:00:10\n!\ninterface Ethernet2\n no shutdown\n switchport mode trunk\n switchport trunk allowed vlan 120,130\n evpn ethernet-segment\n  identifier 0000:0000:0000:0000:0050\n  redundancy single-active\n  designated-forwarder election algorithm preference 10000 dont-preempt\n  route-target import 02:00:00:00:00:50\n!\n"
+  },
+  {
+    "id": "eos-esi-leaf-b",
+    "feature": "evpn-multihoming",
+    "source": "https://www.arista.com/en/um-eos/eos-vxlan-configuration",
+    "assumption": "Synthetic EOS leaf B with an active LACP port channel and a separate single-active trunk. Compare static identifiers and import targets. Local preferences differ intentionally. The fabric, partner keys, VLAN forwarding and failover need independent checks.",
+    "native": "vlan 120\n!\nvlan 130\n!\ninterface Ethernet5\n no shutdown\n channel-group 10 mode active\n!\ninterface Port-Channel10\n no shutdown\n switchport mode access\n switchport access vlan 120\n lacp system-id 0200.0000.0010\n evpn ethernet-segment\n  identifier 0000:0000:0000:0000:0010\n  route-target import 02:00:00:00:00:10\n!\ninterface Ethernet6\n no shutdown\n switchport mode trunk\n switchport trunk allowed vlan 120,130\n evpn ethernet-segment\n  identifier 0000:0000:0000:0000:0050\n  redundancy single-active\n  designated-forwarder election algorithm preference 5000 dont-preempt\n  route-target import 02:00:00:00:00:50\n!\n"
   }
 ]

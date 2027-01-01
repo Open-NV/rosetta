@@ -12,6 +12,7 @@ from collections import Counter
 from .model import ConfigError
 
 PROFILES = {"ios", "iosxe", "nxos", "eos"}
+_SYSTEM_ID = re.compile(r"[0-9a-fA-F][02468aAcCeE][0-9a-fA-F]{2}(?:\.[0-9a-fA-F]{4}){2}")
 _CHANNEL = re.compile(r"(?ai)port-channel *([1-9][0-9]{0,4})")
 _CATALYST = re.compile(
     r"(?ai)(?:Ethernet|FastEthernet|GigabitEthernet|TenGigabitEthernet|"
@@ -74,6 +75,7 @@ def _commands(profile, scope, name=None):
         # EOS documents platform-dependent minimum-link limits. This is the
         # model storage bound. A review flag requires checking the actual SKU.
         yield "min-links", _GROUP["min-links"], (0, 65535)
+        yield "system-id", "lacp system-id", _SYSTEM_ID
         yield "fallback-mode", _GROUP["fallback-mode"], ("individual", "static")
         yield "fallback-timeout", _GROUP["fallback-timeout"], (1, 300)
     else:
@@ -86,6 +88,8 @@ def _commands(profile, scope, name=None):
 def _check(field, value, domain):
     if domain is bool:
         valid = type(value) is bool
+    elif domain is _SYSTEM_ID:
+        valid = isinstance(value, str) and domain.fullmatch(value) and value != "0000.0000.0000"
     elif isinstance(domain[0], int):
         valid = type(value) is int and domain[0] <= value <= domain[1]
     else:
@@ -113,7 +117,7 @@ def _consume(profile, line, config, scope, name=None):
             if not line.startswith(keyword + " "):
                 continue
             value = line[len(keyword) + 1 :]
-            if isinstance(domain[0], int):
+            if domain is not _SYSTEM_ID and isinstance(domain[0], int):
                 if not re.fullmatch(r"(?:0|[1-9][0-9]{0,4})", value):
                     raise ConfigError("Invalid LACP decimal value")
                 value = int(value)

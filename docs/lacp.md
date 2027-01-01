@@ -22,6 +22,8 @@ The table draws on [EOS 4.37.1F Port Channels and LACP](https://www.arista.com/e
 
 The words *fast* and *short* refer to faster LACP PDU timing, usually a one-second interval. Traffic recovery can take longer. Detection also depends on partner behavior, physical link detection, state-machine timing, platform scheduling and data-plane programming. In EOS, the normal receive interval is 30 seconds once synchronized and one second during synchronization. Its fast interval is one second.
 
+On EOS, Rosetta preserves an explicit `lacp system-id` on a port channel as a dotted, nonzero unicast MAC address. The [EVPN pair example](eos-vxlan.md#compare-two-switches-on-the-same-ethernet-segment) checks that both switches present the same identity to the attached device.
+
 ## Minimum links, priorities and recovery
 
 Minimum-links keeps the logical interface from being operational unless the configured number of eligible members is active. This protects a service from running below its intended bandwidth or redundancy threshold. It can also cause the entire logical interface to go down after a member failure. Configure peer thresholds consistently where the platform recommends it, and test both directions. Cisco IOS XE syntax differs by platform. The cited Catalyst 9200 guide uses `port-channel min-links`, while the ASR 920 guide uses `lacp min-bundle`.

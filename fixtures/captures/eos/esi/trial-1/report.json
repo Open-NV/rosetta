@@ -1,0 +1,462 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-esi-v1",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "access-bundle",
+      "expected_readback": [
+        "vlan 120",
+        "interface Port-Channel10",
+        "   switchport access vlan 120",
+        "interface Ethernet1",
+        "   channel-group 10 mode active"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "vlan 120",
+          "mode": "vlan",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "exit",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "interface Port-Channel10",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "switchport access vlan 120",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "exit",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 7,
+          "command": "channel-group 10 mode active",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 8,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "vlan 120",
+        "interface Port-Channel10",
+        "   switchport access vlan 120",
+        "interface Ethernet1",
+        "   channel-group 10 mode active"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "manual-actor-interface",
+      "expected_readback": [
+        "interface Port-Channel10",
+        "   evpn ethernet-segment",
+        "      identifier 0000:0000:0000:0000:0010",
+        "      route-target import 02:00:00:00:00:10",
+        "   lacp system-id 0200.0000.0010"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Port-Channel10",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "evpn ethernet-segment",
+          "mode": "fabric-es",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "identifier 0000:0000:0000:0000:0010",
+          "mode": "fabric-es",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "route-target import 02:00:00:00:00:10",
+          "mode": "fabric-es",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "exit",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "lacp system-id 0200.0000.0010",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 7,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Port-Channel10",
+        "   evpn ethernet-segment",
+        "      identifier 0000:0000:0000:0000:0010",
+        "      route-target import 02:00:00:00:00:10",
+        "   lacp system-id 0200.0000.0010"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "manual-actor-segment",
+      "expected_readback": [
+        "interface Port-Channel20",
+        "   evpn ethernet-segment",
+        "      identifier 0000:0000:0000:0000:0020",
+        "      route-target import 02:00:00:00:00:20",
+        "      lacp system-id 0200.0000.0020"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Port-Channel20",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "evpn ethernet-segment",
+          "mode": "fabric-es",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "identifier 0000:0000:0000:0000:0020",
+          "mode": "fabric-es",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "route-target import 02:00:00:00:00:20",
+          "mode": "fabric-es",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "lacp system-id 0200.0000.0020",
+          "mode": "fabric-es",
+          "status": "unexpected_prompt",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "unexpected_prompt",
+      "readback": [
+        "interface Port-Channel20",
+        "   evpn ethernet-segment",
+        "      identifier 0000:0000:0000:0000:0020",
+        "      route-target import 02:00:00:00:00:20"
+      ],
+      "missing": [
+        "      lacp system-id 0200.0000.0020"
+      ],
+      "failed_command_index": 5,
+      "failed_command": "lacp system-id 0200.0000.0020",
+      "failure_category": "unexpected_prompt",
+      "status": "prompt_mismatch"
+    },
+    {
+      "id": "automatic-identifier",
+      "expected_readback": [
+        "interface Port-Channel30",
+        "   evpn ethernet-segment",
+        "      identifier auto lacp",
+        "      route-target import 02:00:00:00:00:30"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Port-Channel30",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "evpn ethernet-segment",
+          "mode": "fabric-es",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "identifier auto lacp",
+          "mode": "fabric-es",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "route-target import 02:00:00:00:00:30",
+          "mode": "fabric-es",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Port-Channel30",
+        "   evpn ethernet-segment",
+        "      identifier auto lacp",
+        "      route-target import 02:00:00:00:00:30"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "single-active",
+      "expected_readback": [
+        "interface Port-Channel40",
+        "   evpn ethernet-segment",
+        "      identifier 0000:0000:0000:0000:0040",
+        "      route-target import 02:00:00:00:00:40",
+        "      redundancy single-active"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Port-Channel40",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "evpn ethernet-segment",
+          "mode": "fabric-es",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "identifier 0000:0000:0000:0000:0040",
+          "mode": "fabric-es",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "route-target import 02:00:00:00:00:40",
+          "mode": "fabric-es",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "redundancy single-active",
+          "mode": "fabric-es",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Port-Channel40",
+        "   evpn ethernet-segment",
+        "      identifier 0000:0000:0000:0000:0040",
+        "      redundancy single-active",
+        "      route-target import 02:00:00:00:00:40"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "preferred-forwarder",
+      "expected_readback": [
+        "interface Port-Channel50",
+        "   evpn ethernet-segment",
+        "      identifier 0000:0000:0000:0000:0050",
+        "      route-target import 02:00:00:00:00:50",
+        "      redundancy single-active",
+        "      designated-forwarder election algorithm preference 10000 dont-preempt"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Port-Channel50",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "evpn ethernet-segment",
+          "mode": "fabric-es",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "identifier 0000:0000:0000:0000:0050",
+          "mode": "fabric-es",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "route-target import 02:00:00:00:00:50",
+          "mode": "fabric-es",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "redundancy single-active",
+          "mode": "fabric-es",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "designated-forwarder election algorithm preference 10000 dont-preempt",
+          "mode": "fabric-es",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 7,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Port-Channel50",
+        "   evpn ethernet-segment",
+        "      identifier 0000:0000:0000:0000:0050",
+        "      redundancy single-active",
+        "      designated-forwarder election algorithm preference 10000 dont-preempt",
+        "      route-target import 02:00:00:00:00:50"
+      ],
+      "missing": [],
+      "status": "passed"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "mismatches",
+  "captured_utc": "2027-01-01T00:43:26.046477+00:00"
+}

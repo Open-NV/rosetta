@@ -6,7 +6,7 @@ import re
 from dataclasses import dataclass
 from ipaddress import ip_address, ip_interface
 
-from . import nxos_esi
+from . import eos_esi, nxos_esi
 from .device_check import check_device
 from .managed_ha_pair import check_managed_ha_pair
 from .model import ROOT, ConfigError
@@ -163,6 +163,15 @@ def _side(platform, text, issues, reviews):
     if report.unresolved:
         issues.add("unresolved-local-reference")
     device = parse(platform, text)[ROOT]
+    if platform == "eos" and device.get("eos-vxlan", {}).get("ethernet-segment"):
+        advisory = {
+            "fabric-underlay-and-forwarding-review-required",
+            "lacp-peer-and-platform-review-required",
+        }
+        reviews.update(advisory.intersection(report.issues))
+        reviews.add("eos-esi-election-and-failover-review-required")
+        issues.update(set(report.issues) - advisory)
+        return eos_esi.endpoint(device, issues)
     if platform == "nxos" and "evpn-multihoming" in device.get("cisco-nve", {}):
         advisory = {
             "fabric-underlay-and-forwarding-review-required",
@@ -270,6 +279,11 @@ def check_pair(platform: str, left: str, right: str, *, topology: dict | None = 
     except (ConfigError, TypeError, ValueError, KeyError, IndexError, RecursionError):
         issues.add("invalid-or-incomplete-peer")
     else:
+        if isinstance(a, eos_esi.Endpoint) or isinstance(b, eos_esi.Endpoint):
+            eos_esi.compare(a, b, issues)
+            return ReviewedPeerCheck(
+                platform, not issues, tuple(sorted(issues)), tuple(sorted(reviews))
+            )
         if isinstance(a, _EsiEndpoint) or isinstance(b, _EsiEndpoint):
             if not isinstance(a, _EsiEndpoint) or not isinstance(b, _EsiEndpoint):
                 issues.add("nxos-esi-vpc-peer-mismatch")

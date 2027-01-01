@@ -1,0 +1,16 @@
+{
+  "release": "cEOSarm-lab 4.35.8M",
+  "runner_revision": "7cdb71dc7f92a5069d18cb1b457fcf77831120c4",
+  "runner_sha256": {
+    "lab/eos/run.sh": "8cf7d29d79350f45f8486b90b2222c22ae9c855a61fbd40469563b211b652298",
+    "lab/eos/campaign/run.py": "d2aebca9c8a621af23c5d27bf73602b80acacc863e6b71661cdb2606925f53d7",
+    "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+    "lab/eos/campaign/esi-v1.json": "83ef56477dee46a48e756d2ad6388b7b4b1ed59b8b58e2ffc4ecd604a0518cae"
+  },
+  "command": "bash lab/eos/run.sh campaign-esi-replay",
+  "captured_utc": "2027-01-01T00:44:54.578924+00:00",
+  "artifacts": {
+    "report.json": "7af6ab6eaece759dc6054b62786dc266b4c668fd5e74179d3ecda4a4747e32ff"
+  },
+  "scope": "One isolated guest. Configuration readback only. No remote switch, LACP negotiation, election or traffic test."
+}

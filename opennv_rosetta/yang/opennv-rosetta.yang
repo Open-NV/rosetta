@@ -6,6 +6,11 @@ module opennv-rosetta {
   description
     "An offline, explicitly scoped candidate configuration. List keys
      identify resources. Omitted configuration is unspecified.";
+  revision 2027-01-01 {
+    description
+      "Retain EOS port-channel LACP system identity, automatic Ethernet
+       segment derivation and designated forwarder preferences.";
+  }
   revision 2026-12-31 {
     description
       "Preserve native NX-OS Ethernet segment types, forwarder election and core tracking.
@@ -2774,7 +2779,16 @@ module opennv-rosetta {
       list ethernet-segment {
         key "interface";
         leaf interface { type string; }
-        leaf identifier { type string { pattern '[0-9a-fA-F]{4}(:[0-9a-fA-F]{4}){4}'; } mandatory true; }
+        choice identification {
+          mandatory true;
+          leaf identifier { type string { pattern '[0-9a-fA-F]{4}(:[0-9a-fA-F]{4}){4}'; } }
+          leaf auto-lacp {
+            type empty;
+            must "starts-with(translate(../interface, 'PORTCHANNEL', 'portchannel'), 'port-channel')";
+          }
+        }
+        leaf df-preference { type uint16; }
+        leaf dont-preempt { type empty; must "../df-preference"; }
         leaf route-target-import { type string { pattern '[0-9a-fA-F]{2}(:[0-9a-fA-F]{2}){5}'; } mandatory true; }
         leaf redundancy { type enumeration { enum single-active; } }
       }
@@ -9116,6 +9130,10 @@ module opennv-rosetta {
               must "not(../min-links) or ../min-links < . or (../profile = 'nxos' and ../min-links = .)";
             }
             leaf suspend-individual { type boolean; must "../profile = 'nxos'"; }
+            leaf system-id {
+              type string { pattern '[0-9a-fA-F][02468aAcCeE][0-9a-fA-F]{2}(\.[0-9a-fA-F]{4}){2}'; }
+              must "../profile = 'eos' and . != '0000.0000.0000'";
+            }
             leaf fallback-mode {
               type enumeration { enum static; enum individual; }
               must "../profile = 'eos'";
@@ -9125,8 +9143,8 @@ module opennv-rosetta {
               units seconds;
               must "../profile = 'eos'";
             }
-            must "port-priority or rate or min-links or max-bundle or suspend-individual or fallback-mode or fallback-timeout";
-            must "not((port-priority or rate) and (min-links or max-bundle or suspend-individual or fallback-mode or fallback-timeout))";
+            must "port-priority or rate or min-links or max-bundle or system-id or suspend-individual or fallback-mode or fallback-timeout";
+            must "not((port-priority or rate) and (min-links or max-bundle or system-id or suspend-individual or fallback-mode or fallback-timeout))";
             must "not(../channel-group) or ((port-priority or rate) and ../channel-group/mode != 'on')";
             must "(port-priority or rate) or"
                + " (re-match(translate(../name, 'PORTCHANNEL', 'portchannel'), 'port-channel *[1-9][0-9]{0,4}')"
