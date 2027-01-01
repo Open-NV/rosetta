@@ -41,7 +41,7 @@ def observe(base, decoder, timeout):
         sock.bind(("peer0", 0))
         membership = struct.pack("=IHH8s", socket.if_nametoindex("peer0"), 0, 6, DESTINATION)
         sock.setsockopt(263, 1, membership)
-        base.launch("lldpcli", "update")
+        # Observe periodic frames without asking the sender to transmit.
         until = time.monotonic() + timeout
         for _ in range(256):
             remaining = until - time.monotonic()
@@ -134,7 +134,7 @@ def measure(result, base, decoder, inputs, processes):
     # Stand in for the port initialization messages a full switch normally supplies.
     for key in ("PortInitDone", "PortConfigDone"):
         app.hset("PORT_TABLE:" + key, "count", "1")
-    for i, (case, native) in enumerate(inputs.items()):
+    for i, (case, native) in enumerate(reversed(inputs.items())):
         result["phase"] = "control"
         require(all(p.poll() is None for p in processes))
         cfg.delete(KEY)
@@ -160,7 +160,7 @@ def measure(result, base, decoder, inputs, processes):
         result["phase"] = "configuration"
         cfg.hset(KEY, mapping=fields)
         require(cfg.hgetall(KEY) == fields)
-        time.sleep(2.2)
+        time.sleep(12 if fields.get("enabled") == "false" else 2.2)
         result["phase"] = "observation"
         compare(row, baseline, observe(base, decoder, 4), fields)
         require(cfg.hgetall(KEY) == fields and all(p.poll() is None for p in processes))
@@ -172,6 +172,7 @@ def measure(result, base, decoder, inputs, processes):
     last = observe(base, decoder, 4)
     require(last is not None and last["name"] == b"control-end")
     result["final_control"] = True
+    result["sampling"] = "periodic"
     result["phase"] = "complete"
 
 
