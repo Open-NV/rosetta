@@ -120,6 +120,7 @@ def main():
         "check-sonic-redirect",
         "check-sonic-frr-rip",
         "check-sonic-frr-link",
+        "plan-sonic-ospf6-link",
         "check-device",
     ):
         cmd = commands.add_parser(name)
@@ -130,6 +131,9 @@ def main():
             cmd.add_argument(
                 "--status", type=Path, required=True, help="Saved show zerotouch output"
             )
+        if name == "plan-sonic-ospf6-link":
+            cmd.add_argument("desired", type=Path, help="Complete desired FRR OSPFv3 sections")
+            cmd.add_argument("--interface", required=True)
         if name == "check-sonic-frr-link":
             cmd.add_argument("peer", type=Path, help="FRR configuration from the other endpoint")
             cmd.add_argument("--protocol", choices=("ospf6", "isis"), required=True)
@@ -590,6 +594,14 @@ def main():
             if not result["matches"]:
                 raise SystemExit(1)
             return
+        if args.action == "plan-sonic-ospf6-link":
+            from .sonic_frr_link import plan_ospf6_link
+
+            report = plan_ospf6_link(
+                _read_routing_file(args.input), _read_routing_file(args.desired), args.interface
+            )
+            print(json.dumps(report, indent=2))
+            return
         if args.action == "check-sonic-frr-link":
             from .sonic_frr_link import check_link
 
@@ -927,6 +939,7 @@ def main():
             "parse-sonic-frr-routing",
             "translate-sonic-frr-routing",
             "check-sonic-frr-link",
+            "plan-sonic-ospf6-link",
         }:
             cli.error("Cannot read or validate the SONiC FRR routing files or link settings")
         if args.action in {"parse-sonic-frr-bgp", "translate-sonic-frr-bgp"}:

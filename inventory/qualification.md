@@ -25,7 +25,7 @@ Missing, native only and typed example partition the working set. The CSV indexe
 A `local-operation` observation records a diagnostic command with a measured result. Check the linked evidence for the exact operation. A one-time command can work even when there is no corresponding saved setting. These observations leave the primary example, configuration readback and forwarding counts unchanged.
 
 - [eos · Zero-touch provisioning](platforms/eos.md) · [source rows 390 1576 1577 1578](virtual-evidence.psv)
-- [sonic · ICMP and path discovery](platforms/sonic.md) · [source rows 753 756 861 1365 1366 1406 1407 1684 1686 1710](virtual-evidence.psv)
+- [sonic · ICMP and path discovery](platforms/sonic.md) · [source rows 753 756 861 1365 1366 1406 1407 1684 1686 1710 1721](virtual-evidence.psv)
 - [vyos · Packet capture](platforms/vyos.md) · [source rows 1225 1231 1236 1364](virtual-evidence.psv)
 
 Each unresolved row has a [proposed acceptance check](qualification-targets.psv) and a platform-specific prerequisite in the CSV and explorer. A single-image test checks configuration. A peer test may use a host, protocol implementation or external service alongside one guest. A physical test targets behavior a software image cannot establish. For managed XE, every path also requires a matching Controller and enrolled device. These proposals leave applicability unresolved.
@@ -33,6 +33,24 @@ Each unresolved row has a [proposed acceptance check](qualification-targets.psv)
 The supplemental_files column identifies [DHCP address selection examples](../docs/dhcp-address-selection.md), [managed C8000V upgrade plans](../fixtures/supplements/iosxe-sdwan-upgrade.json), [C-NIM storm control candidates](../docs/managed-cnim-storm-control.md), [C-NIM DHCP snooping candidates](../docs/managed-cnim-snooping.md), [IOS XE Ethernet over GRE examples](../docs/iosxe-eogre.md), [SM-X local SPAN examples](../fixtures/supplements/iosxe-smx-span.json), [Cisco EPC procedure models](../docs/cisco-ethernet-capture.md), [VyOS packet capture procedures](../docs/vyos-monitor-traffic.md), [VyOS filter and port controls](../docs/vyos-ethernet-protection-limits.md) and [SONiC proposal rejection cases](../fixtures/proposals/sonic/vlan-stacking/README.md). These supplements receive no primary configuration credit. The remaining supplemental CSV columns point to [MACsec policy variants](../docs/macsec-variants.md), [standalone Controller policy files](../docs/controller-policy.md), [Manager preview examples](../fixtures/manager/), [Cyber Vision profiles and bindings](../docs/cybervision.md), vendor-specific SONiC CLI examples under [distribution fixtures](../fixtures/distribution/) and FRR files for [RIP](../docs/frr-rip.md), [OSPFv3, IS-IS and PBR](../docs/frr-split.md), [FlowSpec, BGP-LS and an RPKI rejection](../lab/sonic/split/bgp/) or [experimental IS-IS SR-MPLS](../lab/sonic/segment/). Distribution examples remain separate from upstream SONiC CONFIG_DB evidence, readbacks and support claims. These files include negative cases. Their presence alone gives no readback credit. The [RIP partners](../lab/sonic/rip/partner/), [OSPFv3 and IS-IS endpoints](../lab/sonic/split/interior/) and [PBR transit test](../lab/sonic/split/pbr/) used the packaged daemons directly. Their readbacks and route checks leave native SONiC integration open. The local-reachability filter records endpoint replies separately from transit forwarding. It adds no forwarding credit. Use the linked tests to check the expected outcome.
 
 Local columns overlap each other and the example counts. A local syntax check exercises the packaged CLI parser only and leaves native device support open. An incomplete lab attempt records a reached step or timeout and contributes no readback. A local commit alone leaves readback open. Software forwarding covers measured traffic on a virtual link and leaves hardware validation open. A configuration readback may be limited to a database row. A control-plane check may cover just one peer and family. Negative history retains mismatches and rejections even after later trials succeed. Evidence lines point to the original records. A readback from one example and a typed result from another cannot be combined into an end-to-end claim.
+
+## SONiC distribution examples
+
+Rosetta also checks 147 examples from specific SONiC distributions. A distribution can have a CLI command even when the community switch has no matching CONFIG_DB setting. These examples are counted separately from the primary table. See the [distribution guide](../docs/sonic-distribution.md) and [offline replay instructions](../docs/snippet-replay.md).
+
+| Distribution | Feature | Examples and assumptions |
+|---|---|---:|
+| AsterNOS | ARP inspection and IP source guard | [18](../fixtures/distribution/sonic-asternos-source-guard.json) |
+| AsterNOS | IPv6 first-hop security | [21](../fixtures/distribution/sonic-asternos-raguard.json) |
+| AsterNOS | QinQ and EVC | [14](../fixtures/distribution/sonic-asternos-qinq.json) |
+| AsterNOS | RIP and RIPng | [5](../fixtures/distribution/sonic-asternos-rip.json) |
+| AsterNOS | Reverse path validation | [3](../fixtures/distribution/sonic-asternos.json) |
+| Dell Enterprise SONiC | DHCP snooping | [2](../fixtures/distribution/sonic-dell.json) |
+| Dell Enterprise SONiC | OSPFv3 | [21](../fixtures/distribution/sonic-dell-ospfv3.json) |
+| Dell Enterprise SONiC | PTP and SyncE | [2](../fixtures/distribution/sonic-dell.json) |
+| Dell Enterprise SONiC | PoE | [13](../fixtures/distribution/sonic-dell-poe.json) |
+| Micas | DHCP snooping | [16](../fixtures/distribution/sonic-micas.json) |
+| Supermicro | Snooping | [32](../fixtures/distribution/sonic-supermicro.json) |
 
 ## Schema matches with unresolved applicability
 

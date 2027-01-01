@@ -9,7 +9,7 @@ import pytest
 from opennv_rosetta import ConfigError, cli, parse
 
 DIR = Path(__file__).parents[2] / "fixtures/distribution"
-PROFILES = ("dell-poe", "asternos-qinq", "asternos-raguard", "asternos-source-guard")
+PROFILES = ("dell-ospfv3", "dell-poe", "asternos-qinq", "asternos-raguard", "asternos-source-guard")
 ROWS = [
     pytest.param(profile, row, id=row["id"])
     for profile in PROFILES

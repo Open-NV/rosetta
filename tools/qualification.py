@@ -179,7 +179,7 @@ def distribution_cases():
             if not item["source"].startswith(("https://", "http://")):
                 raise ValueError(f"Invalid distribution source for {item['id']}")
             identifiers.add(item["id"])
-            result.append({"vendor": vendor, **item})
+            result.append({**item, "vendor": vendor, "fixture": path.name})
     return result
 
 
@@ -897,7 +897,12 @@ def build(csv_data, operations=None, hints=None):
     for case in json.loads((BASE / "fixtures/macsec-variants/variants.json").read_text()):
         macsec[case["profile"]].append(case["id"])
     distribution = defaultdict(list)
+    vendor_examples = Counter()
     for item in distribution_cases():
+        vendor = {"asternos": "AsterNOS", "dell": "Dell Enterprise SONiC"}.get(
+            item["vendor"], item["vendor"].capitalize()
+        )
+        vendor_examples[vendor, item["feature"], item["fixture"]] += 1
         distribution[("sonic", item["feature"])].append(item["id"])
     plans = {}
     stats = defaultdict(Counter)
@@ -1007,6 +1012,20 @@ def build(csv_data, operations=None, hints=None):
             "The supplemental_files column identifies [DHCP address selection examples](../docs/dhcp-address-selection.md), [managed C8000V upgrade plans](../fixtures/supplements/iosxe-sdwan-upgrade.json), [C-NIM storm control candidates](../docs/managed-cnim-storm-control.md), [C-NIM DHCP snooping candidates](../docs/managed-cnim-snooping.md), [IOS XE Ethernet over GRE examples](../docs/iosxe-eogre.md), [SM-X local SPAN examples](../fixtures/supplements/iosxe-smx-span.json), [Cisco EPC procedure models](../docs/cisco-ethernet-capture.md), [VyOS packet capture procedures](../docs/vyos-monitor-traffic.md), [VyOS filter and port controls](../docs/vyos-ethernet-protection-limits.md) and [SONiC proposal rejection cases](../fixtures/proposals/sonic/vlan-stacking/README.md). These supplements receive no primary configuration credit. The remaining supplemental CSV columns point to [MACsec policy variants](../docs/macsec-variants.md), [standalone Controller policy files](../docs/controller-policy.md), [Manager preview examples](../fixtures/manager/), [Cyber Vision profiles and bindings](../docs/cybervision.md), vendor-specific SONiC CLI examples under [distribution fixtures](../fixtures/distribution/) and FRR files for [RIP](../docs/frr-rip.md), [OSPFv3, IS-IS and PBR](../docs/frr-split.md), [FlowSpec, BGP-LS and an RPKI rejection](../lab/sonic/split/bgp/) or [experimental IS-IS SR-MPLS](../lab/sonic/segment/). Distribution examples remain separate from upstream SONiC CONFIG_DB evidence, readbacks and support claims. These files include negative cases. Their presence alone gives no readback credit. The [RIP partners](../lab/sonic/rip/partner/), [OSPFv3 and IS-IS endpoints](../lab/sonic/split/interior/) and [PBR transit test](../lab/sonic/split/pbr/) used the packaged daemons directly. Their readbacks and route checks leave native SONiC integration open. The local-reachability filter records endpoint replies separately from transit forwarding. It adds no forwarding credit. Use the linked tests to check the expected outcome.",
             "",
             "Local columns overlap each other and the example counts. A local syntax check exercises the packaged CLI parser only and leaves native device support open. An incomplete lab attempt records a reached step or timeout and contributes no readback. A local commit alone leaves readback open. Software forwarding covers measured traffic on a virtual link and leaves hardware validation open. A configuration readback may be limited to a database row. A control-plane check may cover just one peer and family. Negative history retains mismatches and rejections even after later trials succeed. Evidence lines point to the original records. A readback from one example and a typed result from another cannot be combined into an end-to-end claim.",
+            "",
+            "## SONiC distribution examples",
+            "",
+            f"Rosetta also checks {sum(vendor_examples.values())} examples from specific SONiC distributions. "
+            "A distribution can have a CLI command even when the community switch has no matching "
+            "CONFIG_DB setting. These examples are counted separately from the primary table. "
+            "See the [distribution guide](../docs/sonic-distribution.md) and [offline replay instructions](../docs/snippet-replay.md).",
+            "",
+            "| Distribution | Feature | Examples and assumptions |",
+            "|---|---|---:|",
+            *[
+                f"| {vendor} | {feature} | [{number}](../fixtures/distribution/{filename}) |"
+                for (vendor, feature, filename), number in sorted(vendor_examples.items())
+            ],
             "",
             *unresolved_paths(rows, hints or {}),
             "## Before using a target configuration",

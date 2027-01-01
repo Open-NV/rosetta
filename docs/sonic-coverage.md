@@ -2,6 +2,10 @@
 
 The [SONiC cases](../fixtures/research/sonic.json) identify their sources and assumptions. Check the distribution, build, configuration plane and ASIC before applying any example.
 
+## IPv6 routing
+
+[Dell Enterprise SONiC OSPFv3](sonic-dell-ospfv3.md) has its own CLI. The community VS trial used the translated FRR configuration. Neither proves that upstream CONFIG_DB can store and activate these settings.
+
 ## MAC ACLs
 
 [Netberg’s guide](https://netbergtw.com/top-support/netberg-sonic/access-control-lists-acls/) lists source and destination MAC qualifiers on L3 and L3V6 ACL tables for Aurora 721 running `sonic-broadcom-202311.n0`. Two synthetic cases combine them with IP type selection on an ingress port. Verify rule installation, direction, priority and hardware counters with matching and nonmatching packets. These examples cover MAC qualifiers on IP traffic. Non-IP Ethernet frames require separate tests.

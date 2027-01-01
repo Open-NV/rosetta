@@ -9,7 +9,22 @@ import sys
 from functools import lru_cache
 from pathlib import Path
 
-from opennv_rosetta import PLATFORMS, ConfigError, parse, translate
+from opennv_rosetta import (
+    PLATFORMS,
+    ConfigError,
+    parse,
+    sonic_asternos_qinq,
+    sonic_asternos_raguard,
+    sonic_asternos_rip,
+    sonic_asternos_source_guard,
+    sonic_asternos_urpf,
+    sonic_dell_ospfv3,
+    sonic_dell_poe,
+    sonic_dell_ptp,
+    sonic_dhcp_snooping,
+    sonic_snooping,
+    translate,
+)
 from tools.case_workers import ordered_results
 from tools.syntax_baseline import fingerprint
 
@@ -21,6 +36,62 @@ REFERENCE_FIELDS = {
     "inspect_only_research": "research",
     "hardware_or_controller_cases": "hardware",
 }
+_DISTRIBUTION_ADAPTERS = {
+    "sonic-asternos-qinq": ({"asternos-enterprise-v6"}, sonic_asternos_qinq, False, False),
+    "sonic-asternos-raguard": (
+        {"asternos-routing-gateway-v6.1"},
+        sonic_asternos_raguard,
+        False,
+        False,
+    ),
+    "sonic-asternos-rip": ({"asternos-routing-gateway"}, sonic_asternos_rip, True, False),
+    "sonic-asternos-source-guard": (
+        {"asternos-enterprise-v6"},
+        sonic_asternos_source_guard,
+        False,
+        False,
+    ),
+    "sonic-asternos": (
+        {"asternos-enterprise-v5", "asternos-enterprise-v6"},
+        sonic_asternos_urpf,
+        True,
+        False,
+    ),
+    "sonic-dell-ospfv3": ({"dell-enterprise"}, sonic_dell_ospfv3, False, False),
+    "sonic-dell-poe": ({"dell-enterprise"}, sonic_dell_poe, False, False),
+    "sonic-dell": ({"dell-enterprise"}, None, True, False),
+    "sonic-micas": ({"micas-4.4.0"}, sonic_dhcp_snooping, True, False),
+    "sonic-supermicro": ({"supermicro-enterprise-advanced"}, sonic_snooping, False, True),
+}
+
+
+def _distribution_adapter(case: dict):
+    filename = case["distribution_file"]
+    expected_root = next(iter(case["expected"].values()), {})
+    profile = case.get("profile", expected_root.get("profile"))
+    if filename not in _DISTRIBUTION_ADAPTERS:
+        raise ValueError(f"unknown distribution fixture: {filename}")
+    profiles, adapter, takes_profile, trailing_newline = _DISTRIBUTION_ADAPTERS[filename]
+    if profile not in profiles:
+        raise ValueError(f"unknown distribution profile for {case['id']}: {profile!r}")
+    if "profile" in case and expected_root.get("profile") not in (None, profile):
+        raise ValueError(f"distribution profile mismatch for {case['id']}")
+    if filename == "sonic-dell":
+        if case["feature"] == "PTP and SyncE":
+            return sonic_dell_ptp, False, False
+        if case["feature"] == "DHCP snooping":
+            return sonic_dhcp_snooping, True, False
+        raise ValueError(f"unknown Dell distribution feature for {case['id']}")
+    return adapter, takes_profile, trailing_newline
+
+
+def _distribution_parse(case: dict, native: str) -> dict:
+    adapter, takes_profile, trailing_newline = _distribution_adapter(case)
+    if trailing_newline:
+        native += "\n" if not native.endswith("\n") else ""
+    if takes_profile:
+        return adapter.parse(native, case["profile"])
+    return adapter.parse(native)
 
 
 def read_inventory(root: Path) -> list[dict[str, str]]:
@@ -85,6 +156,21 @@ def select(
                             )
                         entry["expected"] = baseline[case_id]
                     selected[key] = entry
+    if not platforms or "sonic" in platforms:
+        for filename in _DISTRIBUTION_ADAPTERS:
+            for case in load(filename, "distribution").values():
+                direct = case.get("feature") in features
+                if case_ids and case["id"] not in case_ids:
+                    continue
+                if features and not direct:
+                    continue
+                entry = dict(
+                    case, platform="sonic", collection="distribution", distribution_file=filename
+                )
+                _distribution_adapter(entry)  # Reject unknown profile selections before replay.
+                selected[("sonic", "distribution", case["id"])] = entry
+                if direct:
+                    matched.add(case["feature"])
     missing = case_ids - {case["id"] for case in selected.values()}
     if missing:
         raise ValueError("unknown case ID for selection: " + ", ".join(sorted(missing)))
@@ -98,6 +184,14 @@ def select(
 def replay(case: dict) -> list[str]:
     platform, native = case["platform"], case["native"]
     try:
+        if case["collection"] == "distribution":
+            model = _distribution_parse(case, native)
+            if model != case["expected"]:
+                return ["typed-model"]
+            adapter, _, _ = _distribution_adapter(case)
+            rendered = adapter.render(model)
+            reparsed = _distribution_parse(case, rendered)
+            return [] if reparsed == model else ["render-roundtrip"]
         if case["collection"] == "typed":
             model = parse(platform, native)
             # translate also re-parses its output and checks normalized equality.
@@ -144,8 +238,14 @@ def main(argv: list[str] | None = None) -> int:
         print(f"replay-snippets: {exc}", file=sys.stderr)
         return 2
     counts = {"OK": 0, "MISMATCH": 0, "CANDIDATE-ONLY": 0, "INSPECT-ONLY": 0}
+    distribution_counts = {"OK": 0, "MISMATCH": 0}
     examples = []
     for case, mismatches in zip(cases, ordered_results(replay, cases, args.jobs), strict=True):
+        if case["collection"] == "distribution":
+            distribution_counts["MISMATCH" if mismatches else "OK"] += 1
+            if mismatches and len(examples) < 12:
+                examples.append(f"{case['platform']}/{case['id']}={','.join(mismatches)}")
+            continue
         if mismatches:
             counts["MISMATCH"] += 1
             if len(examples) < 12:
@@ -158,12 +258,18 @@ def main(argv: list[str] | None = None) -> int:
         else:
             counts["OK"] += 1
     print(
-        f"replayed {len(cases)} snippets: "
+        f"replayed {len(cases) - sum(distribution_counts.values())} snippets: "
         + " ".join(f"{name}={count}" for name, count in counts.items())
     )
+    if any(case["collection"] == "distribution" for case in cases):
+        total = sum(distribution_counts.values())
+        print(
+            f"replayed {total} distribution snippets: "
+            + " ".join(f"{name}={count}" for name, count in distribution_counts.items())
+        )
     if examples:
         print("mismatches: " + "; ".join(examples))
-    return 1 if counts["MISMATCH"] else 0
+    return 1 if counts["MISMATCH"] or distribution_counts["MISMATCH"] else 0
 
 
 if __name__ == "__main__":

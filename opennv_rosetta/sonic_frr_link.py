@@ -138,3 +138,64 @@ def check_link(
         "passed_offline_checks": not issues,
         "issues": sorted(issues),
     }
+
+
+def plan_ospf6_link(current: str, desired: str, interface: str) -> dict:
+    """Preview changes between complete OSPF6 sections for one Ethernet link.
+
+    Compare all supplied settings, including settings outside the edited port.
+    Only produce actions for changes checked in the SONiC VS link trials.
+    """
+    import re
+    from dataclasses import replace
+
+    if not isinstance(interface, str) or not re.fullmatch(r"Ethernet(?:0|[1-9][0-9]*)", interface):
+        raise _invalid()
+
+    def link(text):
+        config = _parse(text)
+        by_name = {port.name: port for port in config.ospf6_interfaces}
+        if (
+            interface not in by_name
+            or config.ospf6_router is None
+            or replace(config, ospf6_router=None, ospf6_interfaces=()) != FrrSplitConfig()
+        ):
+            raise _invalid()
+        port = by_name.pop(interface)
+        if not port.area or port.network != "point-to-point":
+            raise _invalid()
+        return (config.ospf6_router, by_name), port
+
+    before, old = link(current)
+    after, new = link(desired)
+    if before != after or old.cost != new.cost:
+        raise ConfigError("Unrelated OSPFv3 settings changed")
+    if old == new:
+        return {"interface": interface, "change": None, "forward": [], "rollback": []}
+    changed = [
+        k
+        for k in ("area", "passive", "hello_interval", "dead_interval")
+        if getattr(old, k) != getattr(new, k)
+    ]
+    if len(changed) != 1 or replace(old, **{changed[0]: getattr(new, changed[0])}) != new:
+        raise ConfigError("Review one OSPFv3 link change at a time")
+    key = changed[0]
+
+    def commands(a, b):
+        if key == "passive":
+            return [(" " if b.passive else " no ") + "ipv6 ospf6 passive"]
+        if key == "area":
+            return [f" no ipv6 ospf6 area {a.area}", f" ipv6 ospf6 area {b.area}"]
+        if getattr(a, key) is None or getattr(b, key) is None:
+            raise ConfigError("Both saved timer values must be explicit")
+        return [f" ipv6 ospf6 {key.replace('_', '-')} {getattr(b, key)}"]
+
+    def stanza(a, b):
+        return [f"interface {interface}", *commands(a, b), "!"]
+
+    return {
+        "interface": interface,
+        "change": key.replace("_", "-"),
+        "forward": stanza(old, new),
+        "rollback": stanza(new, old),
+    }

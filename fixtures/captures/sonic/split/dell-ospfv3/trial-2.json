@@ -1,0 +1,91 @@
+{
+  "phase": "complete",
+  "image": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "sha256": "b73833b36b3adf77f045f770052f61efa9d25c40a4bacfb479e5c29985356848",
+  "result": {
+    "phase": "complete",
+    "results": [
+      {
+        "stage": "baseline",
+        "no_change_note": false,
+        "scoped": {
+          "red": "interface Ethernet0\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 cost 30\n ipv6 ospf6 dead-interval 8\n ipv6 ospf6 hello-interval 2\n ipv6 ospf6 network point-to-point\ninterface Loopback0\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 passive\nrouter ospf6\n ospf6 router-id 192.0.2.1\n",
+          "blue": "interface Ethernet0\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 cost 30\n ipv6 ospf6 dead-interval 8\n ipv6 ospf6 hello-interval 2\n ipv6 ospf6 network point-to-point\ninterface Loopback0\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 passive\nrouter ospf6\n ospf6 router-id 192.0.2.2\n"
+        },
+        "carrier": [
+          "red",
+          "blue"
+        ],
+        "measurements": {
+          "red-ipv6": "3/3",
+          "blue-ipv6": "3/3"
+        }
+      },
+      {
+        "stage": "passive",
+        "no_change_note": true,
+        "scoped": {
+          "red": "interface Ethernet0\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 cost 30\n ipv6 ospf6 dead-interval 8\n ipv6 ospf6 hello-interval 2\n ipv6 ospf6 network point-to-point\ninterface Loopback0\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 passive\nrouter ospf6\n ospf6 router-id 192.0.2.1\n",
+          "blue": "interface Ethernet0\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 cost 30\n ipv6 ospf6 dead-interval 8\n ipv6 ospf6 hello-interval 2\n ipv6 ospf6 network point-to-point\n ipv6 ospf6 passive\ninterface Loopback0\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 passive\nrouter ospf6\n ospf6 router-id 192.0.2.2\n"
+        },
+        "carrier": [
+          "red",
+          "blue"
+        ],
+        "measurements": {
+          "red-ipv6": "unreachable",
+          "blue-ipv6": "unreachable"
+        }
+      },
+      {
+        "stage": "active",
+        "no_change_note": true,
+        "scoped": {
+          "red": "interface Ethernet0\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 cost 30\n ipv6 ospf6 dead-interval 8\n ipv6 ospf6 hello-interval 2\n ipv6 ospf6 network point-to-point\ninterface Loopback0\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 passive\nrouter ospf6\n ospf6 router-id 192.0.2.1\n",
+          "blue": "interface Ethernet0\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 cost 30\n ipv6 ospf6 dead-interval 8\n ipv6 ospf6 hello-interval 2\n ipv6 ospf6 network point-to-point\ninterface Loopback0\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 passive\nrouter ospf6\n ospf6 router-id 192.0.2.2\n"
+        },
+        "carrier": [
+          "red",
+          "blue"
+        ],
+        "measurements": {
+          "red-ipv6": "3/3",
+          "blue-ipv6": "3/3"
+        }
+      },
+      {
+        "stage": "area-mismatch",
+        "no_change_note": true,
+        "scoped": {
+          "red": "interface Ethernet0\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 cost 30\n ipv6 ospf6 dead-interval 8\n ipv6 ospf6 hello-interval 2\n ipv6 ospf6 network point-to-point\ninterface Loopback0\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 passive\nrouter ospf6\n ospf6 router-id 192.0.2.1\n",
+          "blue": "interface Ethernet0\n ipv6 ospf6 area 0.0.0.1\n ipv6 ospf6 cost 30\n ipv6 ospf6 dead-interval 8\n ipv6 ospf6 hello-interval 2\n ipv6 ospf6 network point-to-point\ninterface Loopback0\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 passive\nrouter ospf6\n ospf6 router-id 192.0.2.2\n"
+        },
+        "carrier": [
+          "red",
+          "blue"
+        ],
+        "measurements": {
+          "red-ipv6": "unreachable",
+          "blue-ipv6": "unreachable"
+        }
+      },
+      {
+        "stage": "area-restored",
+        "no_change_note": true,
+        "scoped": {
+          "red": "interface Ethernet0\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 cost 30\n ipv6 ospf6 dead-interval 8\n ipv6 ospf6 hello-interval 2\n ipv6 ospf6 network point-to-point\ninterface Loopback0\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 passive\nrouter ospf6\n ospf6 router-id 192.0.2.1\n",
+          "blue": "interface Ethernet0\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 cost 30\n ipv6 ospf6 dead-interval 8\n ipv6 ospf6 hello-interval 2\n ipv6 ospf6 network point-to-point\ninterface Loopback0\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 passive\nrouter ospf6\n ospf6 router-id 192.0.2.2\n"
+        },
+        "carrier": [
+          "red",
+          "blue"
+        ],
+        "measurements": {
+          "red-ipv6": "3/3",
+          "blue-ipv6": "3/3"
+        }
+      }
+    ]
+  },
+  "captured_utc": "2027-01-01T07:23:20.430156+00:00"
+}

@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 import pytest
@@ -92,3 +93,66 @@ def test_all_uses_the_same_inventory_for_every_platform(monkeypatch):
     assert main(["--all"]) == 0
     with pytest.raises(SystemExit):
         main(["--all", "--feature", "NETCONF"])
+
+
+def test_distribution_cases_select_by_feature_case_id_and_sonic_platform():
+    ospfv3 = select(ROOT, ["OSPFv3"], [], [])
+    assert {case["id"] for case in ospfv3 if case["collection"] == "distribution"} == {
+        case["id"]
+        for case in select(ROOT, ["OSPFv3"], [], ["sonic"])
+        if case["collection"] == "distribution"
+    }
+    red = select(ROOT, [], ["sonic-dell-ospfv3-red"], [])
+    assert len(red) == 1 and red[0]["collection"] == "distribution"
+    sonic = select(ROOT, [], [], ["sonic"])
+    files = list((ROOT / "fixtures/distribution").glob("sonic-*.json"))
+    ids = {case["id"] for f in files for case in json.loads(f.read_bytes())}
+    assert {
+        case["distribution_file"] for case in sonic if case["collection"] == "distribution"
+    } == {path.stem for path in files}
+    assert {c["id"] for c in sonic if c["collection"] == "distribution"} == ids
+    from opennv_rosetta import PLATFORMS
+
+    all_platforms = select(ROOT, [], [], list(PLATFORMS))
+    assert {case["id"] for case in all_platforms if case["collection"] == "distribution"} == ids
+
+
+def test_distribution_replay_checks_typed_model_and_render_roundtrip():
+    cases = select(ROOT, ["OSPFv3"], [], ["sonic"])
+    assert len(cases) == 21
+    assert all(replay(case) == [] for case in cases)
+    cases[0]["expected"] = {}
+    assert replay(cases[0]) == ["typed-model"]
+
+
+def test_distribution_selection_rejects_unknown_profile(monkeypatch):
+    from tools import replay_snippets
+
+    original = replay_snippets.json.loads
+
+    def altered(payload):
+        result = original(payload)
+        if (
+            isinstance(result, list)
+            and result
+            and result[0].get("id") == "sonic-dell-ospfv3-router-id-default"
+        ):
+            result[0]["profile"] = "unknown-profile"
+        return result
+
+    monkeypatch.setattr(replay_snippets.json, "loads", altered)
+    with pytest.raises(ValueError, match="unknown distribution profile"):
+        select(ROOT, ["OSPFv3"], [], ["sonic"])
+
+
+def test_distribution_mismatch_affects_exit_code_and_counts(monkeypatch, capsys):
+    from tools import replay_snippets
+
+    case = select(ROOT, [], ["sonic-dell-ospfv3-red"], [])[0]
+    case["expected"] = {}
+    monkeypatch.setattr(replay_snippets, "select", lambda *args: [case])
+    assert main(["--case-id", case["id"], "--jobs", "1"]) == 1
+    output = capsys.readouterr().out
+    assert "replayed 0 snippets:" in output
+    assert "replayed 1 distribution snippets: OK=0 MISMATCH=1" in output
+    assert "sonic/sonic-dell-ospfv3-red=typed-model" in output

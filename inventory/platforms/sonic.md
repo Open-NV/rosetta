@@ -146,7 +146,7 @@ Example links open the first case in each group. Vector includes independent exp
 | NAT64 and NPTv6 | ? | [caveat 800](#source-800) · [caveat 801](#source-801) | — | — | Stateful/stateless translation, prefix, DNS64 and route interactions |
 | Carrier-grade NAT | ? | — | — | — | Paired-address pooling, port blocks, deterministic mappings, HA, session logging and scale |
 | Reverse path validation | ? | [caveat 704](#source-704) · [caveat 1081](#source-1081) | — | — | Strict/loose, default exception, VRF and asymmetric path tests |
-| ICMP and path discovery | V | [local-reachability 753](#source-753) · [local-reachability 756](#source-756) · [caveat 861](#source-861) · [local-incomplete 1365](#source-1365) · [local-operation 1366](#source-1366) · [local-readback 1406](#source-1406) · [local-syntax 1407](#source-1407) · [local-reachability 1684](#source-1684) · [local-reachability 1686](#source-1686) · [local-reachability 1710](#source-1710) | — | [Strict 4](../../fixtures/research/sonic.json#L3888) | Redirects, unreachables, rate limits, fragmentation and PMTUD. SONiC CONFIG_DB examples cover MTU and TTL exception rates only. |
+| ICMP and path discovery | V | [local-reachability 753](#source-753) · [local-reachability 756](#source-756) · [caveat 861](#source-861) · [local-incomplete 1365](#source-1365) · [local-operation 1366](#source-1366) · [local-readback 1406](#source-1406) · [local-syntax 1407](#source-1407) · [local-reachability 1684](#source-1684) · [local-reachability 1686](#source-1686) · [local-reachability 1710](#source-1710) · [local-reachability 1721](#source-1721) | — | [Strict 4](../../fixtures/research/sonic.json#L3888) | Redirects, unreachables, rate limits, fragmentation and PMTUD. SONiC CONFIG_DB examples cover MTU and TTL exception rates only. |
 
 ## Routing
 
@@ -159,7 +159,7 @@ Example links open the first case in each group. Vector includes independent exp
 | RIP and RIPng | P | [caveat 485](#source-485) · [local-syntax 542](#source-542) · [local-readback 744](#source-744) · [local-control-plane 745](#source-745) · [local-readback 746](#source-746) · [local-control-plane 747](#source-747) · [caveat 1032](#source-1032) · [local-readback 1237](#source-1237) · [local-control-plane 1238](#source-1238) · [local-readback 1239](#source-1239) · [local-control-plane 1240](#source-1240) · [local-readback 1241](#source-1241) · [local-control-plane 1242](#source-1242) · [local-readback 1243](#source-1243) · [local-control-plane 1244](#source-1244) · [local-readback 1245](#source-1245) · [local-control-plane 1246](#source-1246) · [caveat 1293](#source-1293) · [caveat 1295](#source-1295) · [caveat 1296](#source-1296) · [local-readback 1497](#source-1497) · [local-control-plane 1498](#source-1498) · [local-incomplete 1500](#source-1500) · [local-incomplete 1502](#source-1502) · [local-incomplete 1544](#source-1544) · [local-syntax 1550](#source-1550) · [local-control-plane 1708](#source-1708) · [local-reachability 1710](#source-1710) | — | — | Versions, default origination, authentication, passive interfaces, partner prefix filters, directional route maps and policies by process and port, offsets, timers and, on managed IOS XE cEdge only, RIPng service VPNs and summaries. SONiC VS tests use the packaged FRR processes directly |
 | EIGRP | ? | — | — | — | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
 | OSPFv2 | V | [local-readback 315](#source-315) · [local-readback 316](#source-316) · [local-readback 317](#source-317) · [local-readback 322](#source-322) · [local-readback 323](#source-323) · [local-readback 332](#source-332) · [local-readback 333](#source-333) · [local-mismatch 341](#source-341) · [local-readback 401](#source-401) · [local-readback 402](#source-402) · [local-readback 403](#source-403) · [local-readback 404](#source-404) · [local-readback 405](#source-405) · [local-readback 406](#source-406) · [local-readback 407](#source-407) · [local-readback 408](#source-408) · [local-mismatch 410](#source-410) | — | [Strict 15](../../fixtures/research/sonic.json#L1011) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
-| OSPFv3 | P | [caveat 561](#source-561) · [local-syntax 565](#source-565) · [local-syntax 748](#source-748) · [local-incomplete 750](#source-750) · [local-readback 751](#source-751) · [local-control-plane 752](#source-752) · [local-reachability 753](#source-753) · [local-incomplete 1545](#source-1545) · [local-syntax 1682](#source-1682) · [local-control-plane 1683](#source-1683) · [local-reachability 1684](#source-1684) | — | — | IPv4 and IPv6 families, instances, areas, link cost, network type, timers, priority, inheritance, passive, MTU, BFD and IPsec authentication |
+| OSPFv3 | P | [caveat 561](#source-561) · [local-syntax 565](#source-565) · [local-syntax 748](#source-748) · [local-incomplete 750](#source-750) · [local-readback 751](#source-751) · [local-control-plane 752](#source-752) · [local-reachability 753](#source-753) · [local-incomplete 1545](#source-1545) · [local-syntax 1682](#source-1682) · [local-control-plane 1683](#source-1683) · [local-reachability 1684](#source-1684) · [documented 1717](#source-1717) · [documented 1718](#source-1718) · [local-incomplete 1719](#source-1719) · [local-control-plane 1720](#source-1720) · [local-reachability 1721](#source-1721) | — | — | IPv4 and IPv6 families, instances, areas, link cost, network type, timers, priority, inheritance, passive, MTU, BFD and IPsec authentication |
 | OSPF areas | P | [local-readback 324](#source-324) · [local-readback 325](#source-325) · [local-readback 326](#source-326) · [local-readback 327](#source-327) · [local-readback 328](#source-328) · [local-readback 329](#source-329) · [local-readback 330](#source-330) · [local-readback 331](#source-331) · [local-mismatch 342](#source-342) | — | [Strict 8](../../fixtures/research/sonic.json#L1074) | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
 | OSPF convergence | P | [local-readback 318](#source-318) · [local-readback 319](#source-319) · [local-readback 320](#source-320) · [local-readback 321](#source-321) · [local-readback 334](#source-334) · [local-mismatch 409](#source-409) | — | [Strict 5](../../fixtures/research/sonic.json#L1032) | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
 | IS-IS | P | [caveat 561](#source-561) · [local-syntax 565](#source-565) · [local-syntax 748](#source-748) · [local-rejection 749](#source-749) · [local-incomplete 750](#source-750) · [local-readback 754](#source-754) · [local-control-plane 755](#source-755) · [local-reachability 756](#source-756) · [local-incomplete 1545](#source-1545) · [local-syntax 1682](#source-1682) · [local-control-plane 1685](#source-1685) · [local-reachability 1686](#source-1686) · [local-mismatch 1687](#source-1687) | — | — | NET, levels, topology, circuit type, wide metrics, authentication and overload |
@@ -3132,3 +3132,33 @@ Three source-specific echo replies before interruption and three after recovery 
 **local-readback** · [SONiC VS master.1318746-cbd805516 LLDP](../../fixtures/captures/sonic/campaigns/sonic-lldp-10/manifest.json)
 
 All ten examples matched in CONFIG_DB. These cover global and port controls, timers, multipliers and one-way modes. No service or packet check.
+
+### Source 1717
+
+**documented** · [Dell Enterprise SONiC OSPFv3 router settings](https://docs.ansible.com/projects/ansible/15/collections/dellemc/enterprise_sonic/sonic_ospfv3_module.html)
+
+Dell's Ansible collection shows the CLI for router IDs, named VRFs, distances, write multiplier, SPF timers and redistribution. The VRF and route map need separate configuration.
+
+### Source 1718
+
+**documented** · [Dell Enterprise SONiC OSPFv3 interface settings](https://docs.ansible.com/projects/ansible/15/collections/dellemc/enterprise_sonic/sonic_ospfv3_interfaces_module.html)
+
+Ethernet examples show area, network type, cost, timers, prefix advertisement, BFD, priority, passive and MTU settings. Check local interface naming and any loopback support on the target.
+
+### Source 1719
+
+**local-incomplete** · [SONiC VS 10.7.1 OSPFv3 translation trial 1](../../fixtures/captures/sonic/split/dell-ospfv3/trial-1.json)
+
+Translated Dell examples exchanged all six baseline echoes. Directly replacing the area stopped at configuration. The saved report does not establish the reason.
+
+### Source 1720
+
+**local-control-plane** · [SONiC VS 10.7.1 OSPFv3 translation trial 2](../../fixtures/captures/sonic/split/dell-ospfv3/trial-2.json)
+
+Two FRR peers with translated settings lost full adjacency and both remote host routes during passive mode and a mismatched area. Both recovered. Ethernet carrier stayed up. This does not test Dell CLI acceptance.
+
+### Source 1721
+
+**local-reachability** · [SONiC VS 10.7.1 OSPFv3 translation trial 2](../../fixtures/captures/sonic/split/dell-ospfv3/trial-2.json)
+
+All 18 IPv6 endpoint echoes succeeded across the three connected stages. Both peers reported unreachable destinations for each fault. Neither transit forwarding nor CONFIG_DB persistence was tested.

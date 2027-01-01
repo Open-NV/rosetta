@@ -2,6 +2,12 @@
 
 The offline inventory separates vendor CLI examples from upstream CONFIG_DB. For VLAN IGMP snooping, see the [Supermicro profile](sonic-supermicro.md). Dell examples cover DHCP snooping, PTP and [Power over Ethernet](sonic-dell-poe.md). The [AsterNOS profile](sonic-asternos-urpf.md) handles version-specific source validation. Two competing [VLAN stacking proposals](../fixtures/proposals/sonic/vlan-stacking/README.md) are retained as negative tests for community SONiC.
 
+[Compare examples by distribution](../inventory/qualification.md#sonic-distribution-examples). Run `python -m tools.replay_snippets --feature OSPFv3` to check both primary and vendor examples.
+
+## Dell Enterprise SONiC routing
+
+[Convert OSPFv3 settings between Dell and FRR](sonic-dell-ospfv3.md). The saved examples cover router settings for named VRFs, redistribution and Ethernet controls. The virtual test uses only the default routing instance.
+
 ## AsterNOS product lines
 
 | CLI profile | Example scope | What remains to test |

@@ -1,0 +1,44 @@
+{
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "artifact_sha256": {
+    "trial-1.json": "290c5d5a53da394ae5cfed6caa0c27e74656c3a27db0d0f2389e556ce559d16f",
+    "trial-2.json": "b7723f33890eec405233886db9ac985b15ceed290f70ec5157f409ae228acb9f"
+  },
+  "runner_revision": "2b4e08cd1c161be7785941aae518cc9c5e09a5bc",
+  "scope": "Two isolated Ethernet peers using directly started FRR in one SONiC VS container. No Dell switch, CONFIG_DB persistence, transit, hardware or restart check.",
+  "attempts": [
+    {
+      "trial": 1,
+      "started_utc": "2027-01-01T07:20:38Z",
+      "finished_utc": "2027-01-01T07:21:04Z",
+      "phase": "area-mismatch-configure",
+      "guest_arguments_sha256": "9ac7726c8b5b445164cb7550a5dbd5700330cf441c79a10dea6c41911988d987",
+      "scope": "The original direct area reassignment stopped at configuration. The host wrapper was being formatted and its exact revision is unverified. The pinned guest arguments and completed baseline are reproducible."
+    },
+    {
+      "trial": 2,
+      "started_utc": "2027-01-01T07:22:00Z",
+      "finished_utc": "2027-01-01T07:23:20Z",
+      "phase": "complete",
+      "guest_arguments_sha256": "b73833b36b3adf77f045f770052f61efa9d25c40a4bacfb479e5c29985356848",
+      "scope": "The pinned runner applies passive and active states, then removes the old area before each reassignment. It verifies both endpoint configurations, route status and reachability."
+    }
+  ],
+  "runner_sha256": {
+    "lab/sonic/frr_lab.py": "896ee7a094a20d2c15f9590758c4f8486c92fa12b8292df3c11d3be2727c18a8",
+    "lab/sonic/rip/probe.py": "deb5546c0b7d49c887c7a39d629cc5993a0d2ec4ad66fd30205750744156daa3",
+    "lab/sonic/split/dell_ospfv3/run.py": "fae062ab5521409c85d49d9eea97acec8b0d56cf47a0b6b0319f919d021a23c2",
+    "lab/sonic/split/link/guest.py": "4cf4966fa927289a6ecd1ed368e3af7d5d6361cdfff4eb304ac04eef4a4f983b",
+    "lab/sonic/split/interior/guest.py": "00f078f820da1a0575a97d92bce985c8a353edfcd13067bb86efa0e724d63607",
+    "lab/sonic/split/interior/ospf6-red.cfg": "3294ee5a0e76a52911ea6cdc69ad971bd8858af0640e3fc4ac249f3c2a4189ae",
+    "lab/sonic/split/interior/ospf6-blue.cfg": "0bb67e5a8f8728c0a9c78380dce8c6bc8df6b11942324be54ab4c2fcb044711c"
+  },
+  "translation_sha256": {
+    "fixtures/distribution/sonic-dell-ospfv3.json": "54cf682e3e585fc00bd3a3061c8356cfb6274854d1182c85a2846f51949a9c63",
+    "opennv_rosetta/sonic_dell_ospfv3.py": "bd50773c24652c65d02ade287ec1c04ea72beba66798e2bd9569f435e00eab03",
+    "opennv_rosetta/sonic_frr_routing.py": "d0ba7bc67d9d73a8bf433a1c9cd30a1c179768c5134abf75bc3b3b4b56c4b44b",
+    "opennv_rosetta/frr_split.py": "d0e8cef08687a4fcd46f92217707c3af7fc18fd86da00af39aee08c965696d68",
+    "opennv_rosetta/sonic_frr_link.py": "b95962669dd25b478abe727a38016e48e4ff3798c4a0e79425fa6ae230b0b2cf"
+  }
+}

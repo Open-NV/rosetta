@@ -3,6 +3,7 @@
 Run these commands from the [development checkout](project-guide.md#try-it-offline). They use saved configurations and never start a guest or connect to a device.
 
 ```sh
+python -m tools.replay_snippets --feature OSPFv3
 python -m tools.replay_snippets --feature LLDP
 python -m tools.replay_snippets --feature ethernet-tracking
 python -m tools.replay_snippets --feature mac-learning
@@ -17,6 +18,8 @@ The [MAC learning examples](mac-learning.md) cover IOS, standalone IOS XE, EOS a
 Use `python -m tools.replay_snippets --all` to check every indexed configuration snippet in one run. For a faster check, use a feature name from the [inventory](../inventory/matrix.csv), a fixture label such as `routing-static`, a case ID or a platform. Repeat a filter to include several choices. Combining different filters narrows the selection. With no platform filter, Rosetta checks every platform that has a matching example. Missing examples in the inventory stay open.
 
 Small selections run in one process. Larger ones use up to eight CPU cores automatically. Add `--jobs 1` to use a single worker, or choose a number from 1 to 8. The same option works with `python -m tools.case_review --check` for the [per-example report](../inventory/case-review.md) and `python tools/inventory.py --check` for the [inventory](../inventory/README.md). Docker is independent of this setting.
+
+A matching [SONiC distribution example](../inventory/qualification.md#sonic-distribution-examples) runs through its own parser and renderer. The second result line counts these separately from primary examples. A mismatch in either group fails the run.
 
 The runner reads the saved input and expected result once per collection. It checks the parser, the generated configuration and the structured data after parsing it again. It also checks recorded syntax and input fingerprints for research and hardware examples. Output includes counts and up to 12 mismatch IDs. Configuration values stay private.
 

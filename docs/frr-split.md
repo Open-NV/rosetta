@@ -5,6 +5,8 @@ routing settings in separate FRR files, convert those files separately.
 Confirm which process loads them at boot and whether a subsequent
 CONFIG_DB change replaces them.
 
+For Dell Enterprise SONiC, [convert OSPFv3 settings and preview link changes](sonic-dell-ospfv3.md). The preview shows the forward commands and the rollback for a single Ethernet link.
+
 ## Convert a routing file
 
 From the [development checkout](project-guide.md#try-it-offline), try the
