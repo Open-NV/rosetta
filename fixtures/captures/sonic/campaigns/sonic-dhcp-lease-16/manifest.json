@@ -1,0 +1,92 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-dhcp-lease-16",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 16,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "sonic-dhcp4-lease-mask-conflict",
+      "status": "passed",
+      "input_sha256": "cb21a5f0bfd15eb08fcd64fed708371252eac7f05ed8f846780336abeb56ae86"
+    },
+    {
+      "case_id": "sonic-dhcp4-lease-subnet-25",
+      "status": "passed",
+      "input_sha256": "924f80aa0d63bd60bd8ac3bdc8fb33f596c944404ca8808e4f2a1f1e20614a46"
+    },
+    {
+      "case_id": "sonic-dhcp4-lease-short-lease",
+      "status": "passed",
+      "input_sha256": "8890c9e3c4db074ccfc8e1564ae72f563719f343f216377fb198f2acce1d5724"
+    },
+    {
+      "case_id": "sonic-dhcp4-lease-other-router",
+      "status": "passed",
+      "input_sha256": "91d03c6170ecf2f48de0dfe36c0b88dc15fa76d1d957235db366a38c23a58a73"
+    },
+    {
+      "case_id": "sonic-dhcp4-lease-dns",
+      "status": "passed",
+      "input_sha256": "267b79b776ac71d7ce638c503d143516325e13339b0da236b8c815aef0f49aa5"
+    },
+    {
+      "case_id": "sonic-dhcp4-lease-dns-inferred",
+      "status": "passed",
+      "input_sha256": "b3b2ed3fa4d85d3a034bc674c4e9db034beec82f5a359b110a2f18053d07e0f2"
+    },
+    {
+      "case_id": "sonic-dhcp4-lease-dns-override",
+      "status": "passed",
+      "input_sha256": "a8973ee55f3cc7ef119b161b2fd79e6a7e36b582489ef98f3bfeec88fffbc9fe"
+    },
+    {
+      "case_id": "sonic-dhcp4-lease-dns-invalid",
+      "status": "passed",
+      "input_sha256": "7e1659a9db6c677b2881a3ccde6804fbb8158e13a08b1c1b4ae4fab06c9f2635"
+    },
+    {
+      "case_id": "sonic-dhcp4-lease-time-server",
+      "status": "passed",
+      "input_sha256": "e87c82e3f73952366fadb97a5d231842861726a3adb24b645616d6a0f2c12554"
+    },
+    {
+      "case_id": "sonic-dhcp4-lease-custom-requested",
+      "status": "passed",
+      "input_sha256": "c6266d5865cf0f83c15620b1f24933d1e47b5f9e202e616629ddf6b7cdbd09d6"
+    },
+    {
+      "case_id": "sonic-dhcp4-lease-custom-always",
+      "status": "passed",
+      "input_sha256": "d60f0a69006ff56d7dc5a03655ceaaa2e904b79fe3dfaf6ad0b2c24bae97d0fe"
+    },
+    {
+      "case_id": "sonic-dhcp4-lease-custom-uint16",
+      "status": "passed",
+      "input_sha256": "516485f450bb84578d4ba97d7b0aeecb50d02a9a4d0deeb5f8a6931baff812ad"
+    },
+    {
+      "case_id": "sonic-dhcp4-lease-custom-uint32",
+      "status": "passed",
+      "input_sha256": "b4e09ba748683f106c39bb25c862f7fb02368cf262f5456403c214eaeae82eed"
+    },
+    {
+      "case_id": "sonic-dhcp4-lease-unsupported-domain",
+      "status": "passed",
+      "input_sha256": "106532ceac7bae00747b6035f351cc343899491ec543d475278b9ee2c9a34e30"
+    },
+    {
+      "case_id": "sonic-dhcp4-lease-default-router-option",
+      "status": "passed",
+      "input_sha256": "3cdfaeb2c3834234f718c8f7438df5201deb9f4206614542ad40f146492e53c7"
+    },
+    {
+      "case_id": "sonic-dhcp4-lease-port-alias",
+      "status": "passed",
+      "input_sha256": "bf7b924a0e3f50166b681a531fb2e76c78ec47b8554e573bc2c72ba61aaa39a7"
+    }
+  ]
+}

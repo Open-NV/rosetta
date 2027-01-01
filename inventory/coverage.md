@@ -12,7 +12,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos | [246](../fixtures/typed/nxos.json) | [453](../fixtures/research/nxos.json) | 426 | 0 | 149 |
 | iosxr | [192](../fixtures/typed/iosxr.json) | [574](../fixtures/research/iosxr.json) | 499 | 52 | 144 |
 | eos | [260](../fixtures/typed/eos.json) | [579](../fixtures/research/eos.json) | 558 | 0 | 165 |
-| sonic | [147](../fixtures/typed/sonic.json) | [692](../fixtures/research/sonic.json) | 680 | 0 | 194 |
+| sonic | [147](../fixtures/typed/sonic.json) | [708](../fixtures/research/sonic.json) | 696 | 0 | 194 |
 | vyos | [260](../fixtures/typed/vyos.json) | [616](../fixtures/research/vyos.json) | 605 | 0 | 178 |
 
 ## ios
@@ -3891,6 +3891,22 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-dhcp4-risk-off-subnet | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-dhcp-utilities/dhcp_utilities/dhcpservd/dhcp_cfggen.py) |
 | sonic-dhcp4-risk-overlapping-prefixes | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-dhcp-utilities/dhcp_utilities/dhcpservd/dhcp_cfggen.py) |
 | sonic-dhcp4-risk-multi-prefix | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-dhcp-utilities/dhcp_utilities/dhcpservd/dhcp_cfggen.py) |
+| sonic-dhcp4-lease-mask-conflict | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-dhcp-utilities/dhcp_utilities/dhcpservd/dhcp_cfggen.py) |
+| sonic-dhcp4-lease-subnet-25 | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-dhcp-utilities/dhcp_utilities/dhcpservd/dhcp_cfggen.py) |
+| sonic-dhcp4-lease-short-lease | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-dhcp-utilities/dhcp_utilities/dhcpservd/dhcp_cfggen.py) |
+| sonic-dhcp4-lease-other-router | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-dhcp-utilities/dhcp_utilities/dhcpservd/dhcp_cfggen.py) |
+| sonic-dhcp4-lease-dns | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-dhcp-utilities/dhcp_utilities/dhcpservd/dhcp_cfggen.py) |
+| sonic-dhcp4-lease-dns-inferred | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-dhcp-utilities/dhcp_utilities/dhcpservd/dhcp_cfggen.py) |
+| sonic-dhcp4-lease-dns-override | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-dhcp-utilities/dhcp_utilities/dhcpservd/dhcp_cfggen.py) |
+| sonic-dhcp4-lease-dns-invalid | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-dhcp-utilities/dhcp_utilities/dhcpservd/dhcp_cfggen.py) |
+| sonic-dhcp4-lease-time-server | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-dhcp-utilities/dhcp_utilities/dhcpservd/dhcp_cfggen.py) |
+| sonic-dhcp4-lease-custom-requested | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-dhcp-utilities/dhcp_utilities/dhcpservd/dhcp_cfggen.py) |
+| sonic-dhcp4-lease-custom-always | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-dhcp-utilities/dhcp_utilities/dhcpservd/dhcp_cfggen.py) |
+| sonic-dhcp4-lease-custom-uint16 | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-dhcp-utilities/dhcp_utilities/dhcpservd/dhcp_cfggen.py) |
+| sonic-dhcp4-lease-custom-uint32 | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-dhcp-utilities/dhcp_utilities/dhcpservd/dhcp_cfggen.py) |
+| sonic-dhcp4-lease-unsupported-domain | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-dhcp-utilities/dhcp_utilities/dhcpservd/dhcp_cfggen.py) |
+| sonic-dhcp4-lease-default-router-option | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-dhcp-utilities/dhcp_utilities/dhcpservd/dhcp_cfggen.py) |
+| sonic-dhcp4-lease-port-alias | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-dhcp-utilities/dhcp_utilities/dhcpservd/dhcp_cfggen.py) |
 
 ## vyos
 

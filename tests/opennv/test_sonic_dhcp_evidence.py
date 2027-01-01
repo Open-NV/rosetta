@@ -99,7 +99,9 @@ def test_storage_schema_and_generation_are_independent(key):
     model = parse("sonic", json.dumps(candidate))
     assert not check_references(model)
     assert json.loads(translate("sonic", model)) == candidate
-    assert not risk_codes(candidate)
+    # The database, schema and pool checks all miss the option catalog restriction.
+    expected = {"option-unsupported"} if key.endswith("-custom-port") else set()
+    assert risk_codes(candidate) == expected
     generated = GEN["results"][key]
     assert (generated["pools"] == 0) == key.endswith("-disabled")
     assert generated["exclusion"] == ("fallback" in key)

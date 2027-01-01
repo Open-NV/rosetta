@@ -3,6 +3,7 @@
 from collections import defaultdict
 from ipaddress import IPv4Address, IPv4Interface
 
+from . import sonic_dhcp_options
 from .dhcp_intervals import has_overlap
 
 
@@ -107,6 +108,7 @@ def issues(device):
     problems = set()
     hostname = device.get("system", {}).get("config", {}).get("hostname")
     for name, server in servers.items():
+        problems.update(sonic_dhcp_options.issues(cfg, server))
         networks = prefixes[name]
         if not networks:
             problems.add("sonic-dhcp-server-ipv4-interface-missing")

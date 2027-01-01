@@ -77,11 +77,47 @@ endpoints. A binding selects either explicit addresses or named ranges.
 [Repeat the checks](../lab/sonic/README.md#dhcp-server-and-binding-combinations)
 on the pinned build. The pool check exercised upstream Python functions in
 the isolated image. It bypassed the running database connector, option catalog,
-template rendering and Kea startup. Verify service availability, relay option
-82 values, lease assignment, renewal, exhaustion and recovery with real clients.
+template rendering and Kea startup. The separate client test below uses the generated server configuration.
 SmartSwitch midplane and DPU allocations remain outside this profile.
 
 The [server YANG](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang),
 [relay target YANG](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server.yang)
 and [pool generator](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-dhcp-utilities/dhcp_utilities/dhcpservd/dhcp_cfggen.py)
 document the separation between stored tables, typed fields and generated pools.
+
+## What reached the clients
+
+A DHCP server can issue a valid address and still leave a client without
+DNS. In the [DNS example with an invalid value](../fixtures/captures/sonic/campaigns/sonic-dhcp-lease-16/sonic-dhcp4-lease-dns-invalid.json),
+the switch stored `resolver.example` as a string. The generator expects an
+IPv4 address for option 6. Kea acknowledged the lease without a DNS server.
+With `203.0.113.53`, the client received that address.
+
+All [36 outputs passed the packaged schema](../fixtures/captures/sonic/dhcp/lease-schema.json).
+The [relay test](../fixtures/captures/sonic/dhcp/leases.json) recorded 45
+successful allocations and 45 successful rebinding requests. Eleven negative
+cases each sent two discoveries. The server counted all 22 and sent no offers
+for them. In the single-address test, the second client received an offer
+only after the first released the lease.
+
+| Setting | Observed result |
+| --- | --- |
+| Server mask of /25 on a /24 VLAN interface | The client received /24. A matching /25 VLAN and server produced /25. |
+| Port and vendor class together | The specific rule won over the class-only fallback in both rule orders. The other port received the fallback address. |
+| Port alias | The configured alias matched. Using the physical name instead got no offer. |
+| Options 3, 15 and 224 as custom entries | The generator ignored those entries. The server gateway still supplied the router address. |
+| Option 147 | With `always_send` off, only the client requesting the option received it. With it on, both clients received it. |
+| Options 148 and 149 | The clients received the configured two-byte and four-byte integers in network byte order. |
+
+Run `rosetta check-device sonic config.json` to flag conflicting masks,
+unsupported option codes, values that the generator cannot encode, type
+overrides and duplicate option codes within a server. The
+[pinned catalog](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-dhcp-utilities/dhcp_utilities/dhcpservd/dhcp_option.csv)
+can differ on other releases. The custom option numbers are lab examples.
+
+The [lab](../lab/sonic/leases/README.md) ran the upstream generator with
+Rosetta's rendered tables and a separately installed Kea 2.2.0 inside an
+isolated SONiC VS guest. It used a synthetic relay. The database readback,
+schema check and lease test ran separately. We still need to verify live
+switch integration, real relay identifiers, direct unicast renewal, expiry
+and lease database recovery after restart.

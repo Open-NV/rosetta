@@ -302,7 +302,10 @@ Pass that directory to `python -m lab.sonic.dhcp_schema --source /path/to/files`
 The runner verifies both digests and executes only the pool checks in an
 unprivileged networkless guest. Compare the [saved generator results](../../fixtures/captures/sonic/dhcp/dhcp-gen.json)
 with the [separate validator results](../../fixtures/captures/sonic/dhcp/dhcp-schema.json).
-The experiment did not start a DHCP service or issue leases.
+The pool experiment stopped before starting the server. The separate
+[lease lab](leases/README.md) runs Kea and checks which options reached
+clients, whether a second client received an address during exhaustion and
+whether the server reused that address after release.
 
 ## Management and telemetry
 

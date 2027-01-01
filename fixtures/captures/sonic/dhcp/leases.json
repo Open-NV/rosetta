@@ -1,0 +1,2035 @@
+{
+  "schema": "opennv.sonic.dhcp-lease.v1",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "network": "none",
+  "source_sha256": {
+    "utils.py": "012528d3badb0cef21ae668e6f4081a8a2e56be31b4e78914242bbbb616e855c",
+    "dhcp_cfggen.py": "772b519c9d6015b6b75ca62f2075488925dcad7004d94ae613b82597d40c0a08",
+    "kea-dhcp4.conf.j2": "95cb4da06fa28333276daea5f7be1495227adde06fa0409b46791bad8ab863cb",
+    "dhcp_option.csv": "057f9dde35900424879674164638b354c5616cebc2000241f15280803bbf3fd3"
+  },
+  "package_sha256": {
+    "kea-common_2.2.0-6_amd64.deb": "3878389ad8d40d0fe13b54b2ea6643685863b5d9513edbc7863bf59b557442a9",
+    "kea-dhcp4-server_2.2.0-6_amd64.deb": "2951a28672927e3bbb22299e9d1842aeb756866c6fcec5597f3789945c131a85",
+    "liblog4cplus-2.0.5_2.0.8-1_amd64.deb": "f33a6fa06ceac7bbc159820b565687a7cf1c56c9861ed66e63b9d7ef10b527d9",
+    "libmariadb3_1%3a10.11.18-0+deb12u1_amd64.deb": "85a6c4f9aa64a1878a494c7c54419a543a0568d5333a90f55bd28e5e8d73bff2",
+    "libpq5_15.18-0+deb12u1_amd64.deb": "baef57c288d7d8c09c84cd461da35d28f981aa71c60448c1d95b52110cc9faf9",
+    "mariadb-common_1%3a10.11.18-0+deb12u1_all.deb": "9c6218e7a85f388dfab90660a2ba089fb798b72116f1693534547fcd20b429c6",
+    "mysql-common_5.8+1.1.0_all.deb": "4ed466bda89528440ba41f46dbac4336aef2a0fcc074645c3320d82b114a2741"
+  },
+  "cases_sha256": "2f1f53182bd5117c13b374ae2505fc183a16be08a1544351a53588371f8559a1",
+  "probe_sha256": "2eea9335973ad2da02d0176ab6687290d4b45d6b9ce73492565adfbf45d54e11",
+  "launch_sha256": "54ddb983b48a66a01b39c80a62eb93794847f5c2976cb6c239a9ae6df3e2ae1a",
+  "database": "rendered fixture tables",
+  "lease_update_script": "/bin/true",
+  "version": "2.2.0",
+  "results": {
+    "port-ips": {
+      "config_sha256": "637a0d46803eb4d46436f95fd14713022f1ae309c0b26f1e15bab6a9d8aa3fe1",
+      "clients": [
+        {
+          "offer": {
+            "message": 2,
+            "address": "192.0.2.51",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "ack": {
+            "message": 5,
+            "address": "192.0.2.51",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "rebind": {
+            "message": 5,
+            "address": "192.0.2.51",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          }
+        },
+        {
+          "offer": null
+        }
+      ],
+      "counts": {
+        "discover-received": 3,
+        "offer-sent": 1,
+        "ack-sent": 2,
+        "release-received": 0
+      },
+      "last_lifetimes": [
+        [
+          "192.0.2.51",
+          3600
+        ]
+      ]
+    },
+    "port-ranges": {
+      "config_sha256": "d87a0654d3b091754e1159de90f3f6d48da9115b68b49e4fc7566ab0e787e8f4",
+      "clients": [
+        {
+          "offer": {
+            "message": 2,
+            "address": "192.0.2.100",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "ack": {
+            "message": 5,
+            "address": "192.0.2.100",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "rebind": {
+            "message": 5,
+            "address": "192.0.2.100",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          }
+        }
+      ],
+      "counts": {
+        "discover-received": 1,
+        "offer-sent": 1,
+        "ack-sent": 2,
+        "release-received": 0
+      },
+      "last_lifetimes": [
+        [
+          "192.0.2.100",
+          3600
+        ]
+      ]
+    },
+    "option60-address": {
+      "config_sha256": "635d60efd37ddc53ba5869dd6d4bd9508932969a8c1d5624b49dcfb128ebe789",
+      "clients": [
+        {
+          "offer": null
+        },
+        {
+          "offer": {
+            "message": 2,
+            "address": "192.0.2.60",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "ack": {
+            "message": 5,
+            "address": "192.0.2.60",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "rebind": {
+            "message": 5,
+            "address": "192.0.2.60",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          }
+        }
+      ],
+      "counts": {
+        "discover-received": 3,
+        "offer-sent": 1,
+        "ack-sent": 2,
+        "release-received": 0
+      },
+      "last_lifetimes": [
+        [
+          "192.0.2.60",
+          3600
+        ]
+      ]
+    },
+    "and-ranges": {
+      "config_sha256": "d3955453b54842ab9a78ae587de5f444d13c8d205ed3dfd1419e9767204b8408",
+      "clients": [
+        {
+          "offer": {
+            "message": 2,
+            "address": "192.0.2.100",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "ack": {
+            "message": 5,
+            "address": "192.0.2.100",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "rebind": {
+            "message": 5,
+            "address": "192.0.2.100",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          }
+        },
+        {
+          "offer": null
+        },
+        {
+          "offer": null
+        },
+        {
+          "offer": null
+        }
+      ],
+      "counts": {
+        "discover-received": 7,
+        "offer-sent": 1,
+        "ack-sent": 2,
+        "release-received": 0
+      },
+      "last_lifetimes": [
+        [
+          "192.0.2.100",
+          3600
+        ]
+      ]
+    },
+    "circuit-range": {
+      "config_sha256": "79959a7b4b3c05f90ac90cf0ba582dc11e1e9aee52a5d31041f13cb9312a3d0f",
+      "clients": [
+        {
+          "offer": {
+            "message": 2,
+            "address": "192.0.2.140",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "ack": {
+            "message": 5,
+            "address": "192.0.2.140",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "rebind": {
+            "message": 5,
+            "address": "192.0.2.140",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          }
+        },
+        {
+          "offer": {
+            "message": 2,
+            "address": "192.0.2.141",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "ack": {
+            "message": 5,
+            "address": "192.0.2.141",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "rebind": {
+            "message": 5,
+            "address": "192.0.2.141",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          }
+        },
+        {
+          "offer": null
+        }
+      ],
+      "counts": {
+        "discover-received": 4,
+        "offer-sent": 2,
+        "ack-sent": 4,
+        "release-received": 0
+      },
+      "last_lifetimes": [
+        [
+          "192.0.2.140",
+          3600
+        ],
+        [
+          "192.0.2.141",
+          3600
+        ]
+      ]
+    },
+    "custom-port": {
+      "config_sha256": "a37af4f50ea717b71acf3ff5a44ed2e415f8c1b44d4ab230425f5127f8ed931a",
+      "clients": [
+        {
+          "offer": {
+            "message": 2,
+            "address": "192.0.2.55",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "ack": {
+            "message": 5,
+            "address": "192.0.2.55",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "rebind": {
+            "message": 5,
+            "address": "192.0.2.55",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          }
+        },
+        {
+          "offer": null
+        }
+      ],
+      "after_release": {
+        "offer": {
+          "message": 2,
+          "address": "192.0.2.55",
+          "relay": "192.0.2.1",
+          "lifetime": 3600,
+          "mask": "255.255.255.0",
+          "server": "192.0.2.1",
+          "3": "c0000201"
+        },
+        "ack": {
+          "message": 5,
+          "address": "192.0.2.55",
+          "relay": "192.0.2.1",
+          "lifetime": 3600,
+          "mask": "255.255.255.0",
+          "server": "192.0.2.1",
+          "3": "c0000201"
+        },
+        "rebind": {
+          "message": 5,
+          "address": "192.0.2.55",
+          "relay": "192.0.2.1",
+          "lifetime": 3600,
+          "mask": "255.255.255.0",
+          "server": "192.0.2.1",
+          "3": "c0000201"
+        }
+      },
+      "counts": {
+        "discover-received": 4,
+        "offer-sent": 2,
+        "ack-sent": 4,
+        "release-received": 1
+      },
+      "last_lifetimes": [
+        [
+          "192.0.2.55",
+          3600
+        ]
+      ],
+      "released": true,
+      "changed_client": true
+    },
+    "port-disabled": {
+      "config_sha256": "a15b8d7cb7b7d1f89285542b5d9b80f0696d62caf25dd398f7f8b2163ee429d1",
+      "clients": [
+        {
+          "offer": null
+        }
+      ],
+      "counts": {
+        "discover-received": 2,
+        "offer-sent": 0,
+        "ack-sent": 0,
+        "release-received": 0
+      },
+      "last_lifetimes": []
+    },
+    "match-disabled": {
+      "config_sha256": "a15b8d7cb7b7d1f89285542b5d9b80f0696d62caf25dd398f7f8b2163ee429d1",
+      "clients": [
+        {
+          "offer": null
+        }
+      ],
+      "counts": {
+        "discover-received": 2,
+        "offer-sent": 0,
+        "ack-sent": 0,
+        "release-received": 0
+      },
+      "last_lifetimes": []
+    },
+    "no-gateway": {
+      "config_sha256": "23cdcc3e823b42020332c263a1405d640bdb446c41cd2cf52eb52d9ee4f1adc0",
+      "clients": [
+        {
+          "offer": {
+            "message": 2,
+            "address": "192.0.2.51",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1"
+          },
+          "ack": {
+            "message": 5,
+            "address": "192.0.2.51",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1"
+          },
+          "rebind": {
+            "message": 5,
+            "address": "192.0.2.51",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1"
+          }
+        }
+      ],
+      "counts": {
+        "discover-received": 1,
+        "offer-sent": 1,
+        "ack-sent": 2,
+        "release-received": 0
+      },
+      "last_lifetimes": [
+        [
+          "192.0.2.51",
+          3600
+        ]
+      ]
+    },
+    "one-range": {
+      "config_sha256": "3bf52c92aa2d66932709072cd2cfa4f536db54f2dfa551127f1acc2c3e0424cf",
+      "clients": [
+        {
+          "offer": {
+            "message": 2,
+            "address": "192.0.2.50",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "ack": {
+            "message": 5,
+            "address": "192.0.2.50",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "rebind": {
+            "message": 5,
+            "address": "192.0.2.50",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          }
+        }
+      ],
+      "counts": {
+        "discover-received": 1,
+        "offer-sent": 1,
+        "ack-sent": 2,
+        "release-received": 0
+      },
+      "last_lifetimes": [
+        [
+          "192.0.2.50",
+          3600
+        ]
+      ]
+    },
+    "alias": {
+      "config_sha256": "a72708ed0365054a51f3fd04bc3b434e187481162df51991247c6d00fbc2fdd7",
+      "clients": [
+        {
+          "offer": {
+            "message": 2,
+            "address": "192.0.2.100",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "ack": {
+            "message": 5,
+            "address": "192.0.2.100",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "rebind": {
+            "message": 5,
+            "address": "192.0.2.100",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          }
+        },
+        {
+          "offer": null
+        }
+      ],
+      "counts": {
+        "discover-received": 3,
+        "offer-sent": 1,
+        "ack-sent": 2,
+        "release-received": 0
+      },
+      "last_lifetimes": [
+        [
+          "192.0.2.100",
+          3600
+        ]
+      ]
+    },
+    "fallback": {
+      "config_sha256": "5643712110b8ffd9e414aef99da8b7414076bf62115571899e080c73f1252479",
+      "clients": [
+        {
+          "offer": {
+            "message": 2,
+            "address": "192.0.2.100",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "ack": {
+            "message": 5,
+            "address": "192.0.2.100",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "rebind": {
+            "message": 5,
+            "address": "192.0.2.100",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          }
+        },
+        {
+          "offer": {
+            "message": 2,
+            "address": "192.0.2.70",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "ack": {
+            "message": 5,
+            "address": "192.0.2.70",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "rebind": {
+            "message": 5,
+            "address": "192.0.2.70",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          }
+        }
+      ],
+      "counts": {
+        "discover-received": 2,
+        "offer-sent": 2,
+        "ack-sent": 4,
+        "release-received": 0
+      },
+      "last_lifetimes": [
+        [
+          "192.0.2.100",
+          3600
+        ],
+        [
+          "192.0.2.70",
+          3600
+        ]
+      ]
+    },
+    "fallback-reversed": {
+      "config_sha256": "5643712110b8ffd9e414aef99da8b7414076bf62115571899e080c73f1252479",
+      "clients": [
+        {
+          "offer": {
+            "message": 2,
+            "address": "192.0.2.100",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "ack": {
+            "message": 5,
+            "address": "192.0.2.100",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "rebind": {
+            "message": 5,
+            "address": "192.0.2.100",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          }
+        },
+        {
+          "offer": {
+            "message": 2,
+            "address": "192.0.2.70",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "ack": {
+            "message": 5,
+            "address": "192.0.2.70",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "rebind": {
+            "message": 5,
+            "address": "192.0.2.70",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          }
+        }
+      ],
+      "counts": {
+        "discover-received": 2,
+        "offer-sent": 2,
+        "ack-sent": 4,
+        "release-received": 0
+      },
+      "last_lifetimes": [
+        [
+          "192.0.2.100",
+          3600
+        ],
+        [
+          "192.0.2.70",
+          3600
+        ]
+      ]
+    },
+    "shared-pool": {
+      "config_sha256": "f299fcf5aa32e2c5b9b87aaf283a2223b6309fc051ddac3e22b6b0944346d295",
+      "clients": [
+        {
+          "offer": {
+            "message": 2,
+            "address": "192.0.2.100",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "ack": {
+            "message": 5,
+            "address": "192.0.2.100",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "rebind": {
+            "message": 5,
+            "address": "192.0.2.100",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          }
+        },
+        {
+          "offer": {
+            "message": 2,
+            "address": "192.0.2.101",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "ack": {
+            "message": 5,
+            "address": "192.0.2.101",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "rebind": {
+            "message": 5,
+            "address": "192.0.2.101",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          }
+        }
+      ],
+      "counts": {
+        "discover-received": 2,
+        "offer-sent": 2,
+        "ack-sent": 4,
+        "release-received": 0
+      },
+      "last_lifetimes": [
+        [
+          "192.0.2.100",
+          3600
+        ],
+        [
+          "192.0.2.101",
+          3600
+        ]
+      ]
+    },
+    "independent-classes": {
+      "config_sha256": "9ff4f92d41c35296b7f3ab8df6263c57e1fd8071f9adca62cd88eb1bea647901",
+      "clients": [
+        {
+          "offer": {
+            "message": 2,
+            "address": "192.0.2.60",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "ack": {
+            "message": 5,
+            "address": "192.0.2.60",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "rebind": {
+            "message": 5,
+            "address": "192.0.2.60",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          }
+        },
+        {
+          "offer": {
+            "message": 2,
+            "address": "192.0.2.62",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "ack": {
+            "message": 5,
+            "address": "192.0.2.62",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "rebind": {
+            "message": 5,
+            "address": "192.0.2.62",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          }
+        }
+      ],
+      "counts": {
+        "discover-received": 2,
+        "offer-sent": 2,
+        "ack-sent": 4,
+        "release-received": 0
+      },
+      "last_lifetimes": [
+        [
+          "192.0.2.60",
+          3600
+        ],
+        [
+          "192.0.2.62",
+          3600
+        ]
+      ]
+    },
+    "two-access-ports": {
+      "config_sha256": "f3cecfa9e9eacf1d810dd36c2f81867d8583399f302518dac265b92ae94f8ce6",
+      "clients": [
+        {
+          "offer": {
+            "message": 2,
+            "address": "192.0.2.51",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "ack": {
+            "message": 5,
+            "address": "192.0.2.51",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "rebind": {
+            "message": 5,
+            "address": "192.0.2.51",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          }
+        },
+        {
+          "offer": {
+            "message": 2,
+            "address": "192.0.2.64",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "ack": {
+            "message": 5,
+            "address": "192.0.2.64",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "rebind": {
+            "message": 5,
+            "address": "192.0.2.64",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          }
+        }
+      ],
+      "counts": {
+        "discover-received": 2,
+        "offer-sent": 2,
+        "ack-sent": 4,
+        "release-received": 0
+      },
+      "last_lifetimes": [
+        [
+          "192.0.2.51",
+          3600
+        ],
+        [
+          "192.0.2.64",
+          3600
+        ]
+      ]
+    },
+    "two-circuits": {
+      "config_sha256": "abf2b68ae138a5bd765381fda46bdec2826b19da0613f0fcd5439b147de9cc5c",
+      "clients": [
+        {
+          "offer": {
+            "message": 2,
+            "address": "192.0.2.60",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "ack": {
+            "message": 5,
+            "address": "192.0.2.60",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "rebind": {
+            "message": 5,
+            "address": "192.0.2.60",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          }
+        },
+        {
+          "offer": {
+            "message": 2,
+            "address": "192.0.2.64",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "ack": {
+            "message": 5,
+            "address": "192.0.2.64",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "rebind": {
+            "message": 5,
+            "address": "192.0.2.64",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          }
+        }
+      ],
+      "counts": {
+        "discover-received": 2,
+        "offer-sent": 2,
+        "ack-sent": 4,
+        "release-received": 0
+      },
+      "last_lifetimes": [
+        [
+          "192.0.2.60",
+          3600
+        ],
+        [
+          "192.0.2.64",
+          3600
+        ]
+      ]
+    },
+    "two-vlans": {
+      "config_sha256": "8f9c1175c32acb6c571555257a4098f2a5c7194fb366dc6f523b516e54d2cd62",
+      "clients": [
+        {
+          "offer": {
+            "message": 2,
+            "address": "192.0.2.60",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "ack": {
+            "message": 5,
+            "address": "192.0.2.60",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "rebind": {
+            "message": 5,
+            "address": "192.0.2.60",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          }
+        },
+        {
+          "offer": {
+            "message": 2,
+            "address": "198.51.100.51",
+            "relay": "198.51.100.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "198.51.100.1",
+            "3": "c6336401"
+          },
+          "ack": {
+            "message": 5,
+            "address": "198.51.100.51",
+            "relay": "198.51.100.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "198.51.100.1",
+            "3": "c6336401"
+          },
+          "rebind": {
+            "message": 5,
+            "address": "198.51.100.51",
+            "relay": "198.51.100.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "198.51.100.1",
+            "3": "c6336401"
+          }
+        }
+      ],
+      "counts": {
+        "discover-received": 2,
+        "offer-sent": 2,
+        "ack-sent": 4,
+        "release-received": 0
+      },
+      "last_lifetimes": [
+        [
+          "192.0.2.60",
+          3600
+        ],
+        [
+          "198.51.100.51",
+          3600
+        ]
+      ]
+    },
+    "boundary-ranges": {
+      "config_sha256": "3011b9fb9735146c58cd108c4c739ee7113663ca254661315822adc32348dbc8",
+      "clients": [
+        {
+          "offer": {
+            "message": 2,
+            "address": "192.0.2.2",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "ack": {
+            "message": 5,
+            "address": "192.0.2.2",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "rebind": {
+            "message": 5,
+            "address": "192.0.2.2",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          }
+        }
+      ],
+      "counts": {
+        "discover-received": 1,
+        "offer-sent": 1,
+        "ack-sent": 2,
+        "release-received": 0
+      },
+      "last_lifetimes": [
+        [
+          "192.0.2.2",
+          3600
+        ]
+      ]
+    },
+    "multi-address": {
+      "config_sha256": "637a0d46803eb4d46436f95fd14713022f1ae309c0b26f1e15bab6a9d8aa3fe1",
+      "clients": [
+        {
+          "offer": {
+            "message": 2,
+            "address": "192.0.2.51",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "ack": {
+            "message": 5,
+            "address": "192.0.2.51",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "rebind": {
+            "message": 5,
+            "address": "192.0.2.51",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          }
+        }
+      ],
+      "counts": {
+        "discover-received": 1,
+        "offer-sent": 1,
+        "ack-sent": 2,
+        "release-received": 0
+      },
+      "last_lifetimes": [
+        [
+          "192.0.2.51",
+          3600
+        ]
+      ]
+    },
+    "mask-conflict": {
+      "config_sha256": "637a0d46803eb4d46436f95fd14713022f1ae309c0b26f1e15bab6a9d8aa3fe1",
+      "clients": [
+        {
+          "offer": {
+            "message": 2,
+            "address": "192.0.2.51",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "ack": {
+            "message": 5,
+            "address": "192.0.2.51",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "rebind": {
+            "message": 5,
+            "address": "192.0.2.51",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          }
+        }
+      ],
+      "counts": {
+        "discover-received": 1,
+        "offer-sent": 1,
+        "ack-sent": 2,
+        "release-received": 0
+      },
+      "last_lifetimes": [
+        [
+          "192.0.2.51",
+          3600
+        ]
+      ]
+    },
+    "subnet-25": {
+      "config_sha256": "b89e219126b6ed4dd84161ec6eab5f79afb053bf0617298d66f0e4c95a09b2db",
+      "clients": [
+        {
+          "offer": {
+            "message": 2,
+            "address": "192.0.2.51",
+            "relay": "192.0.2.1",
+            "lifetime": 240,
+            "mask": "255.255.255.128",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "ack": {
+            "message": 5,
+            "address": "192.0.2.51",
+            "relay": "192.0.2.1",
+            "lifetime": 240,
+            "mask": "255.255.255.128",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "rebind": {
+            "message": 5,
+            "address": "192.0.2.51",
+            "relay": "192.0.2.1",
+            "lifetime": 240,
+            "mask": "255.255.255.128",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          }
+        }
+      ],
+      "counts": {
+        "discover-received": 1,
+        "offer-sent": 1,
+        "ack-sent": 2,
+        "release-received": 0
+      },
+      "last_lifetimes": [
+        [
+          "192.0.2.51",
+          240
+        ]
+      ]
+    },
+    "short-lease": {
+      "config_sha256": "21ee4900bc8c153e37fb6738709c4308d558aba0f85a253d1e2722d6b4fdf873",
+      "clients": [
+        {
+          "offer": {
+            "message": 2,
+            "address": "192.0.2.51",
+            "relay": "192.0.2.1",
+            "lifetime": 120,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "ack": {
+            "message": 5,
+            "address": "192.0.2.51",
+            "relay": "192.0.2.1",
+            "lifetime": 120,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "rebind": {
+            "message": 5,
+            "address": "192.0.2.51",
+            "relay": "192.0.2.1",
+            "lifetime": 120,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          }
+        }
+      ],
+      "counts": {
+        "discover-received": 1,
+        "offer-sent": 1,
+        "ack-sent": 2,
+        "release-received": 0
+      },
+      "last_lifetimes": [
+        [
+          "192.0.2.51",
+          120
+        ]
+      ]
+    },
+    "other-router": {
+      "config_sha256": "4c30f11cee20e53e1a191ef823e402904f1f49748192997cf35adc5bbe441d2d",
+      "clients": [
+        {
+          "offer": {
+            "message": 2,
+            "address": "192.0.2.51",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c00002fe"
+          },
+          "ack": {
+            "message": 5,
+            "address": "192.0.2.51",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c00002fe"
+          },
+          "rebind": {
+            "message": 5,
+            "address": "192.0.2.51",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c00002fe"
+          }
+        }
+      ],
+      "counts": {
+        "discover-received": 1,
+        "offer-sent": 1,
+        "ack-sent": 2,
+        "release-received": 0
+      },
+      "last_lifetimes": [
+        [
+          "192.0.2.51",
+          3600
+        ]
+      ]
+    },
+    "dns": {
+      "config_sha256": "ce5863e65766a857d6bf3eb6c2e6e4b1ed63dc76082088a904d25dfd2c58ccf8",
+      "clients": [
+        {
+          "offer": {
+            "message": 2,
+            "address": "192.0.2.55",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201",
+            "6": "cb007135"
+          },
+          "ack": {
+            "message": 5,
+            "address": "192.0.2.55",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201",
+            "6": "cb007135"
+          },
+          "rebind": {
+            "message": 5,
+            "address": "192.0.2.55",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201",
+            "6": "cb007135"
+          }
+        }
+      ],
+      "counts": {
+        "discover-received": 1,
+        "offer-sent": 1,
+        "ack-sent": 2,
+        "release-received": 0
+      },
+      "last_lifetimes": [
+        [
+          "192.0.2.55",
+          3600
+        ]
+      ]
+    },
+    "dns-inferred": {
+      "config_sha256": "ce5863e65766a857d6bf3eb6c2e6e4b1ed63dc76082088a904d25dfd2c58ccf8",
+      "clients": [
+        {
+          "offer": {
+            "message": 2,
+            "address": "192.0.2.55",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201",
+            "6": "cb007135"
+          },
+          "ack": {
+            "message": 5,
+            "address": "192.0.2.55",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201",
+            "6": "cb007135"
+          },
+          "rebind": {
+            "message": 5,
+            "address": "192.0.2.55",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201",
+            "6": "cb007135"
+          }
+        }
+      ],
+      "counts": {
+        "discover-received": 1,
+        "offer-sent": 1,
+        "ack-sent": 2,
+        "release-received": 0
+      },
+      "last_lifetimes": [
+        [
+          "192.0.2.55",
+          3600
+        ]
+      ]
+    },
+    "dns-override": {
+      "config_sha256": "ce5863e65766a857d6bf3eb6c2e6e4b1ed63dc76082088a904d25dfd2c58ccf8",
+      "clients": [
+        {
+          "offer": {
+            "message": 2,
+            "address": "192.0.2.55",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201",
+            "6": "cb007135"
+          },
+          "ack": {
+            "message": 5,
+            "address": "192.0.2.55",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201",
+            "6": "cb007135"
+          },
+          "rebind": {
+            "message": 5,
+            "address": "192.0.2.55",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201",
+            "6": "cb007135"
+          }
+        }
+      ],
+      "counts": {
+        "discover-received": 1,
+        "offer-sent": 1,
+        "ack-sent": 2,
+        "release-received": 0
+      },
+      "last_lifetimes": [
+        [
+          "192.0.2.55",
+          3600
+        ]
+      ]
+    },
+    "dns-invalid": {
+      "config_sha256": "a37af4f50ea717b71acf3ff5a44ed2e415f8c1b44d4ab230425f5127f8ed931a",
+      "clients": [
+        {
+          "offer": {
+            "message": 2,
+            "address": "192.0.2.55",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "ack": {
+            "message": 5,
+            "address": "192.0.2.55",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "rebind": {
+            "message": 5,
+            "address": "192.0.2.55",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          }
+        }
+      ],
+      "counts": {
+        "discover-received": 1,
+        "offer-sent": 1,
+        "ack-sent": 2,
+        "release-received": 0
+      },
+      "last_lifetimes": [
+        [
+          "192.0.2.55",
+          3600
+        ]
+      ]
+    },
+    "time-server": {
+      "config_sha256": "778f19faa57afa0030936d9f30a4269b68674d943624bccb9377b6393eeb46de",
+      "clients": [
+        {
+          "offer": {
+            "message": 2,
+            "address": "192.0.2.55",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201",
+            "42": "cb00717b"
+          },
+          "ack": {
+            "message": 5,
+            "address": "192.0.2.55",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201",
+            "42": "cb00717b"
+          },
+          "rebind": {
+            "message": 5,
+            "address": "192.0.2.55",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201",
+            "42": "cb00717b"
+          }
+        }
+      ],
+      "counts": {
+        "discover-received": 1,
+        "offer-sent": 1,
+        "ack-sent": 2,
+        "release-received": 0
+      },
+      "last_lifetimes": [
+        [
+          "192.0.2.55",
+          3600
+        ]
+      ]
+    },
+    "custom-requested": {
+      "config_sha256": "20eeb382b4a6dd1ab946898c9096e132e5d3058290b96ed5ddd969fc8219de05",
+      "clients": [
+        {
+          "offer": {
+            "message": 2,
+            "address": "192.0.2.55",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201",
+            "147": "6c61622d76616c7565"
+          },
+          "ack": {
+            "message": 5,
+            "address": "192.0.2.55",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201",
+            "147": "6c61622d76616c7565"
+          },
+          "rebind": {
+            "message": 5,
+            "address": "192.0.2.55",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201",
+            "147": "6c61622d76616c7565"
+          }
+        },
+        {
+          "offer": {
+            "message": 2,
+            "address": "192.0.2.56",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "ack": {
+            "message": 5,
+            "address": "192.0.2.56",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "rebind": {
+            "message": 5,
+            "address": "192.0.2.56",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          }
+        }
+      ],
+      "counts": {
+        "discover-received": 2,
+        "offer-sent": 2,
+        "ack-sent": 4,
+        "release-received": 0
+      },
+      "last_lifetimes": [
+        [
+          "192.0.2.55",
+          3600
+        ],
+        [
+          "192.0.2.56",
+          3600
+        ]
+      ]
+    },
+    "custom-always": {
+      "config_sha256": "772603a9e9353ceea9d8bd81918d3550c6608246baba97f3f1f364853282e003",
+      "clients": [
+        {
+          "offer": {
+            "message": 2,
+            "address": "192.0.2.55",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201",
+            "147": "6c61622d76616c7565"
+          },
+          "ack": {
+            "message": 5,
+            "address": "192.0.2.55",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201",
+            "147": "6c61622d76616c7565"
+          },
+          "rebind": {
+            "message": 5,
+            "address": "192.0.2.55",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201",
+            "147": "6c61622d76616c7565"
+          }
+        },
+        {
+          "offer": {
+            "message": 2,
+            "address": "192.0.2.56",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201",
+            "147": "6c61622d76616c7565"
+          },
+          "ack": {
+            "message": 5,
+            "address": "192.0.2.56",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201",
+            "147": "6c61622d76616c7565"
+          },
+          "rebind": {
+            "message": 5,
+            "address": "192.0.2.56",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201",
+            "147": "6c61622d76616c7565"
+          }
+        }
+      ],
+      "counts": {
+        "discover-received": 2,
+        "offer-sent": 2,
+        "ack-sent": 4,
+        "release-received": 0
+      },
+      "last_lifetimes": [
+        [
+          "192.0.2.55",
+          3600
+        ],
+        [
+          "192.0.2.56",
+          3600
+        ]
+      ]
+    },
+    "custom-uint16": {
+      "config_sha256": "be572032359115baa35d213f8ac29aa97bb3758de7da7ef96cf3e0806d89cda9",
+      "clients": [
+        {
+          "offer": {
+            "message": 2,
+            "address": "192.0.2.55",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201",
+            "148": "03e8"
+          },
+          "ack": {
+            "message": 5,
+            "address": "192.0.2.55",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201",
+            "148": "03e8"
+          },
+          "rebind": {
+            "message": 5,
+            "address": "192.0.2.55",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201",
+            "148": "03e8"
+          }
+        }
+      ],
+      "counts": {
+        "discover-received": 1,
+        "offer-sent": 1,
+        "ack-sent": 2,
+        "release-received": 0
+      },
+      "last_lifetimes": [
+        [
+          "192.0.2.55",
+          3600
+        ]
+      ]
+    },
+    "custom-uint32": {
+      "config_sha256": "f5f290237893873f1362db194092b553b9bdf7b6586de70b42b176b812f0e2ec",
+      "clients": [
+        {
+          "offer": {
+            "message": 2,
+            "address": "192.0.2.55",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201",
+            "149": "00010001"
+          },
+          "ack": {
+            "message": 5,
+            "address": "192.0.2.55",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201",
+            "149": "00010001"
+          },
+          "rebind": {
+            "message": 5,
+            "address": "192.0.2.55",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201",
+            "149": "00010001"
+          }
+        }
+      ],
+      "counts": {
+        "discover-received": 1,
+        "offer-sent": 1,
+        "ack-sent": 2,
+        "release-received": 0
+      },
+      "last_lifetimes": [
+        [
+          "192.0.2.55",
+          3600
+        ]
+      ]
+    },
+    "unsupported-domain": {
+      "config_sha256": "a37af4f50ea717b71acf3ff5a44ed2e415f8c1b44d4ab230425f5127f8ed931a",
+      "clients": [
+        {
+          "offer": {
+            "message": 2,
+            "address": "192.0.2.55",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "ack": {
+            "message": 5,
+            "address": "192.0.2.55",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "rebind": {
+            "message": 5,
+            "address": "192.0.2.55",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          }
+        }
+      ],
+      "counts": {
+        "discover-received": 1,
+        "offer-sent": 1,
+        "ack-sent": 2,
+        "release-received": 0
+      },
+      "last_lifetimes": [
+        [
+          "192.0.2.55",
+          3600
+        ]
+      ]
+    },
+    "default-router-option": {
+      "config_sha256": "a37af4f50ea717b71acf3ff5a44ed2e415f8c1b44d4ab230425f5127f8ed931a",
+      "clients": [
+        {
+          "offer": {
+            "message": 2,
+            "address": "192.0.2.55",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "ack": {
+            "message": 5,
+            "address": "192.0.2.55",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "rebind": {
+            "message": 5,
+            "address": "192.0.2.55",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          }
+        }
+      ],
+      "counts": {
+        "discover-received": 1,
+        "offer-sent": 1,
+        "ack-sent": 2,
+        "release-received": 0
+      },
+      "last_lifetimes": [
+        [
+          "192.0.2.55",
+          3600
+        ]
+      ]
+    },
+    "port-alias": {
+      "config_sha256": "d188d5f7f8d9439c2d255acd88b803adead3ec90a8eedf8105edbeda8734447c",
+      "clients": [
+        {
+          "offer": {
+            "message": 2,
+            "address": "192.0.2.51",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "ack": {
+            "message": 5,
+            "address": "192.0.2.51",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          },
+          "rebind": {
+            "message": 5,
+            "address": "192.0.2.51",
+            "relay": "192.0.2.1",
+            "lifetime": 3600,
+            "mask": "255.255.255.0",
+            "server": "192.0.2.1",
+            "3": "c0000201"
+          }
+        },
+        {
+          "offer": null
+        }
+      ],
+      "counts": {
+        "discover-received": 3,
+        "offer-sent": 1,
+        "ack-sent": 2,
+        "release-received": 0
+      },
+      "last_lifetimes": [
+        [
+          "192.0.2.51",
+          3600
+        ]
+      ]
+    }
+  },
+  "captured_utc": "2027-01-01T04:57:07.400892+00:00"
+}

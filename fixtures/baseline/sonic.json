@@ -4368,6 +4368,1260 @@
     "syntax_sha256": "2240d7e309fe88a3df8613151f86948cff23124f0f6744d08015690ba51a8e21",
     "typed": null
   },
+  "sonic-dhcp4-lease-custom-always": {
+    "native_sha256": "d60f0a69006ff56d7dc5a03655ceaaa2e904b79fe3dfaf6ad0b2c24bae97d0fe",
+    "statements": 8,
+    "syntax_sha256": "e67d689af9aa04b7e33503edcf93aaa957b023453780cd4abbc53ecc8098febd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "Vlan100"
+              },
+              "name": "Vlan100"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "lanes": "0,1,2,3",
+                "name": "Ethernet0",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "sonic-dhcp": {
+          "custom-option": [
+            {
+              "always-send": true,
+              "id": 147,
+              "name": "LAB-OPT",
+              "type": "string",
+              "value": "lab-value"
+            }
+          ],
+          "port-binding": [
+            {
+              "ips": [
+                "192.0.2.55",
+                "192.0.2.56"
+              ],
+              "name": "Vlan100",
+              "port": "Ethernet0"
+            }
+          ],
+          "profile": "sonic",
+          "vlan-server": [
+            {
+              "customized-options": [
+                "LAB-OPT"
+              ],
+              "gateway": "192.0.2.1",
+              "lease-time": 3600,
+              "mode": "PORT",
+              "name": "Vlan100",
+              "netmask": "255.255.255.0",
+              "state": "enabled"
+            }
+          ]
+        },
+        "vlans": {
+          "member": [
+            {
+              "interface": "Ethernet0",
+              "tagging-mode": "untagged",
+              "vlan-id": 100
+            }
+          ],
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 100
+              },
+              "vlan-id": 100
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-dhcp4-lease-custom-requested": {
+    "native_sha256": "c6266d5865cf0f83c15620b1f24933d1e47b5f9e202e616629ddf6b7cdbd09d6",
+    "statements": 8,
+    "syntax_sha256": "9773f8d17e7dba00b5a5d01e9d3db3616c59cd0987f792de80eb1e7a595ec8fc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "Vlan100"
+              },
+              "name": "Vlan100"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "lanes": "0,1,2,3",
+                "name": "Ethernet0",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "sonic-dhcp": {
+          "custom-option": [
+            {
+              "always-send": false,
+              "id": 147,
+              "name": "LAB-OPT",
+              "type": "string",
+              "value": "lab-value"
+            }
+          ],
+          "port-binding": [
+            {
+              "ips": [
+                "192.0.2.55",
+                "192.0.2.56"
+              ],
+              "name": "Vlan100",
+              "port": "Ethernet0"
+            }
+          ],
+          "profile": "sonic",
+          "vlan-server": [
+            {
+              "customized-options": [
+                "LAB-OPT"
+              ],
+              "gateway": "192.0.2.1",
+              "lease-time": 3600,
+              "mode": "PORT",
+              "name": "Vlan100",
+              "netmask": "255.255.255.0",
+              "state": "enabled"
+            }
+          ]
+        },
+        "vlans": {
+          "member": [
+            {
+              "interface": "Ethernet0",
+              "tagging-mode": "untagged",
+              "vlan-id": 100
+            }
+          ],
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 100
+              },
+              "vlan-id": 100
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-dhcp4-lease-custom-uint16": {
+    "native_sha256": "516485f450bb84578d4ba97d7b0aeecb50d02a9a4d0deeb5f8a6931baff812ad",
+    "statements": 8,
+    "syntax_sha256": "4c3dc69b0b0c355f685307270db3c4aeccca84f8c9fb519d1e0c558fb3b0f441",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "Vlan100"
+              },
+              "name": "Vlan100"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "lanes": "0,1,2,3",
+                "name": "Ethernet0",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "sonic-dhcp": {
+          "custom-option": [
+            {
+              "always-send": true,
+              "id": 148,
+              "name": "LAB-OPT",
+              "type": "uint16",
+              "value": "1000"
+            }
+          ],
+          "port-binding": [
+            {
+              "ips": [
+                "192.0.2.55"
+              ],
+              "name": "Vlan100",
+              "port": "Ethernet0"
+            }
+          ],
+          "profile": "sonic",
+          "vlan-server": [
+            {
+              "customized-options": [
+                "LAB-OPT"
+              ],
+              "gateway": "192.0.2.1",
+              "lease-time": 3600,
+              "mode": "PORT",
+              "name": "Vlan100",
+              "netmask": "255.255.255.0",
+              "state": "enabled"
+            }
+          ]
+        },
+        "vlans": {
+          "member": [
+            {
+              "interface": "Ethernet0",
+              "tagging-mode": "untagged",
+              "vlan-id": 100
+            }
+          ],
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 100
+              },
+              "vlan-id": 100
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-dhcp4-lease-custom-uint32": {
+    "native_sha256": "b4e09ba748683f106c39bb25c862f7fb02368cf262f5456403c214eaeae82eed",
+    "statements": 8,
+    "syntax_sha256": "8ab4438ef8a50da0e207f7d2596696827a381d3210d36457a6297b759b9aa07c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "Vlan100"
+              },
+              "name": "Vlan100"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "lanes": "0,1,2,3",
+                "name": "Ethernet0",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "sonic-dhcp": {
+          "custom-option": [
+            {
+              "always-send": true,
+              "id": 149,
+              "name": "LAB-OPT",
+              "type": "uint32",
+              "value": "65537"
+            }
+          ],
+          "port-binding": [
+            {
+              "ips": [
+                "192.0.2.55"
+              ],
+              "name": "Vlan100",
+              "port": "Ethernet0"
+            }
+          ],
+          "profile": "sonic",
+          "vlan-server": [
+            {
+              "customized-options": [
+                "LAB-OPT"
+              ],
+              "gateway": "192.0.2.1",
+              "lease-time": 3600,
+              "mode": "PORT",
+              "name": "Vlan100",
+              "netmask": "255.255.255.0",
+              "state": "enabled"
+            }
+          ]
+        },
+        "vlans": {
+          "member": [
+            {
+              "interface": "Ethernet0",
+              "tagging-mode": "untagged",
+              "vlan-id": 100
+            }
+          ],
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 100
+              },
+              "vlan-id": 100
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-dhcp4-lease-default-router-option": {
+    "native_sha256": "3cdfaeb2c3834234f718c8f7438df5201deb9f4206614542ad40f146492e53c7",
+    "statements": 8,
+    "syntax_sha256": "a2e3975480117d2cc9de88944aa537d4abc38791232199ee85b2c5c8313457b0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "Vlan100"
+              },
+              "name": "Vlan100"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "lanes": "0,1,2,3",
+                "name": "Ethernet0",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "sonic-dhcp": {
+          "custom-option": [
+            {
+              "id": 3,
+              "name": "LAB-OPT",
+              "type": "ipv4-address",
+              "value": "192.0.2.254"
+            }
+          ],
+          "port-binding": [
+            {
+              "ips": [
+                "192.0.2.55"
+              ],
+              "name": "Vlan100",
+              "port": "Ethernet0"
+            }
+          ],
+          "profile": "sonic",
+          "vlan-server": [
+            {
+              "customized-options": [
+                "LAB-OPT"
+              ],
+              "gateway": "192.0.2.1",
+              "lease-time": 3600,
+              "mode": "PORT",
+              "name": "Vlan100",
+              "netmask": "255.255.255.0",
+              "state": "enabled"
+            }
+          ]
+        },
+        "vlans": {
+          "member": [
+            {
+              "interface": "Ethernet0",
+              "tagging-mode": "untagged",
+              "vlan-id": 100
+            }
+          ],
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 100
+              },
+              "vlan-id": 100
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-dhcp4-lease-dns": {
+    "native_sha256": "267b79b776ac71d7ce638c503d143516325e13339b0da236b8c815aef0f49aa5",
+    "statements": 8,
+    "syntax_sha256": "8d3fa5b7d5a6c782a5a1a1ec529d7f531d5feb2adc7257741f749d23bf4ced4e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "Vlan100"
+              },
+              "name": "Vlan100"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "lanes": "0,1,2,3",
+                "name": "Ethernet0",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "sonic-dhcp": {
+          "custom-option": [
+            {
+              "always-send": true,
+              "id": 6,
+              "name": "LAB-OPT",
+              "type": "ipv4-address",
+              "value": "203.0.113.53"
+            }
+          ],
+          "port-binding": [
+            {
+              "ips": [
+                "192.0.2.55"
+              ],
+              "name": "Vlan100",
+              "port": "Ethernet0"
+            }
+          ],
+          "profile": "sonic",
+          "vlan-server": [
+            {
+              "customized-options": [
+                "LAB-OPT"
+              ],
+              "gateway": "192.0.2.1",
+              "lease-time": 3600,
+              "mode": "PORT",
+              "name": "Vlan100",
+              "netmask": "255.255.255.0",
+              "state": "enabled"
+            }
+          ]
+        },
+        "vlans": {
+          "member": [
+            {
+              "interface": "Ethernet0",
+              "tagging-mode": "untagged",
+              "vlan-id": 100
+            }
+          ],
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 100
+              },
+              "vlan-id": 100
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-dhcp4-lease-dns-inferred": {
+    "native_sha256": "b3b2ed3fa4d85d3a034bc674c4e9db034beec82f5a359b110a2f18053d07e0f2",
+    "statements": 8,
+    "syntax_sha256": "604f23b43fa2d4b7faad5a50c0e24b99df07da17ca3f019213ed5ada23668482",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "Vlan100"
+              },
+              "name": "Vlan100"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "lanes": "0,1,2,3",
+                "name": "Ethernet0",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "sonic-dhcp": {
+          "custom-option": [
+            {
+              "id": 6,
+              "name": "LAB-OPT",
+              "value": "203.0.113.53"
+            }
+          ],
+          "port-binding": [
+            {
+              "ips": [
+                "192.0.2.55"
+              ],
+              "name": "Vlan100",
+              "port": "Ethernet0"
+            }
+          ],
+          "profile": "sonic",
+          "vlan-server": [
+            {
+              "customized-options": [
+                "LAB-OPT"
+              ],
+              "gateway": "192.0.2.1",
+              "lease-time": 3600,
+              "mode": "PORT",
+              "name": "Vlan100",
+              "netmask": "255.255.255.0",
+              "state": "enabled"
+            }
+          ]
+        },
+        "vlans": {
+          "member": [
+            {
+              "interface": "Ethernet0",
+              "tagging-mode": "untagged",
+              "vlan-id": 100
+            }
+          ],
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 100
+              },
+              "vlan-id": 100
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-dhcp4-lease-dns-invalid": {
+    "native_sha256": "7e1659a9db6c677b2881a3ccde6804fbb8158e13a08b1c1b4ae4fab06c9f2635",
+    "statements": 8,
+    "syntax_sha256": "46175b40eef15319592c59c170df4a9c73c38e0c78ccff940148f99125e1aff2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "Vlan100"
+              },
+              "name": "Vlan100"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "lanes": "0,1,2,3",
+                "name": "Ethernet0",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "sonic-dhcp": {
+          "custom-option": [
+            {
+              "id": 6,
+              "name": "LAB-OPT",
+              "type": "string",
+              "value": "resolver.example"
+            }
+          ],
+          "port-binding": [
+            {
+              "ips": [
+                "192.0.2.55"
+              ],
+              "name": "Vlan100",
+              "port": "Ethernet0"
+            }
+          ],
+          "profile": "sonic",
+          "vlan-server": [
+            {
+              "customized-options": [
+                "LAB-OPT"
+              ],
+              "gateway": "192.0.2.1",
+              "lease-time": 3600,
+              "mode": "PORT",
+              "name": "Vlan100",
+              "netmask": "255.255.255.0",
+              "state": "enabled"
+            }
+          ]
+        },
+        "vlans": {
+          "member": [
+            {
+              "interface": "Ethernet0",
+              "tagging-mode": "untagged",
+              "vlan-id": 100
+            }
+          ],
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 100
+              },
+              "vlan-id": 100
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-dhcp4-lease-dns-override": {
+    "native_sha256": "a8973ee55f3cc7ef119b161b2fd79e6a7e36b582489ef98f3bfeec88fffbc9fe",
+    "statements": 8,
+    "syntax_sha256": "9e6aee39e5676425b64ca1c14e4e05155a7160a22c7affaca674e4333abc2bb4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "Vlan100"
+              },
+              "name": "Vlan100"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "lanes": "0,1,2,3",
+                "name": "Ethernet0",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "sonic-dhcp": {
+          "custom-option": [
+            {
+              "id": 6,
+              "name": "LAB-OPT",
+              "type": "string",
+              "value": "203.0.113.53"
+            }
+          ],
+          "port-binding": [
+            {
+              "ips": [
+                "192.0.2.55"
+              ],
+              "name": "Vlan100",
+              "port": "Ethernet0"
+            }
+          ],
+          "profile": "sonic",
+          "vlan-server": [
+            {
+              "customized-options": [
+                "LAB-OPT"
+              ],
+              "gateway": "192.0.2.1",
+              "lease-time": 3600,
+              "mode": "PORT",
+              "name": "Vlan100",
+              "netmask": "255.255.255.0",
+              "state": "enabled"
+            }
+          ]
+        },
+        "vlans": {
+          "member": [
+            {
+              "interface": "Ethernet0",
+              "tagging-mode": "untagged",
+              "vlan-id": 100
+            }
+          ],
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 100
+              },
+              "vlan-id": 100
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-dhcp4-lease-mask-conflict": {
+    "native_sha256": "cb21a5f0bfd15eb08fcd64fed708371252eac7f05ed8f846780336abeb56ae86",
+    "statements": 7,
+    "syntax_sha256": "9ba3be30f4bb74170ebb996ec41368e485028486a72ccc150fbac092deb8171a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "Vlan100"
+              },
+              "name": "Vlan100"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "lanes": "0,1,2,3",
+                "name": "Ethernet0",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "sonic-dhcp": {
+          "port-binding": [
+            {
+              "ips": [
+                "192.0.2.51",
+                "192.0.2.52"
+              ],
+              "name": "Vlan100",
+              "port": "Ethernet0"
+            }
+          ],
+          "profile": "sonic",
+          "vlan-server": [
+            {
+              "gateway": "192.0.2.1",
+              "lease-time": 3600,
+              "mode": "PORT",
+              "name": "Vlan100",
+              "netmask": "255.255.255.128",
+              "state": "enabled"
+            }
+          ]
+        },
+        "vlans": {
+          "member": [
+            {
+              "interface": "Ethernet0",
+              "tagging-mode": "untagged",
+              "vlan-id": 100
+            }
+          ],
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 100
+              },
+              "vlan-id": 100
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-dhcp4-lease-other-router": {
+    "native_sha256": "91d03c6170ecf2f48de0dfe36c0b88dc15fa76d1d957235db366a38c23a58a73",
+    "statements": 7,
+    "syntax_sha256": "30ef3471448c55300f5753767941950e7b2b209393f9b8a71ab35dd7d8c131f1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "Vlan100"
+              },
+              "name": "Vlan100"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "lanes": "0,1,2,3",
+                "name": "Ethernet0",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "sonic-dhcp": {
+          "port-binding": [
+            {
+              "ips": [
+                "192.0.2.51",
+                "192.0.2.52"
+              ],
+              "name": "Vlan100",
+              "port": "Ethernet0"
+            }
+          ],
+          "profile": "sonic",
+          "vlan-server": [
+            {
+              "gateway": "192.0.2.254",
+              "lease-time": 3600,
+              "mode": "PORT",
+              "name": "Vlan100",
+              "netmask": "255.255.255.0",
+              "state": "enabled"
+            }
+          ]
+        },
+        "vlans": {
+          "member": [
+            {
+              "interface": "Ethernet0",
+              "tagging-mode": "untagged",
+              "vlan-id": 100
+            }
+          ],
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 100
+              },
+              "vlan-id": 100
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-dhcp4-lease-port-alias": {
+    "native_sha256": "bf7b924a0e3f50166b681a531fb2e76c78ec47b8554e573bc2c72ba61aaa39a7",
+    "statements": 7,
+    "syntax_sha256": "36a1c7042d8845235ecd8d50e0cde6b16578de082c17767d74c84bea9def03f3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "Vlan100"
+              },
+              "name": "Vlan100"
+            },
+            {
+              "config": {
+                "alias": "Et1",
+                "enabled": true,
+                "lanes": "0,1,2,3",
+                "name": "Ethernet0",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "sonic-dhcp": {
+          "port-binding": [
+            {
+              "ips": [
+                "192.0.2.51",
+                "192.0.2.52"
+              ],
+              "name": "Vlan100",
+              "port": "Ethernet0"
+            }
+          ],
+          "profile": "sonic",
+          "vlan-server": [
+            {
+              "gateway": "192.0.2.1",
+              "lease-time": 3600,
+              "mode": "PORT",
+              "name": "Vlan100",
+              "netmask": "255.255.255.0",
+              "state": "enabled"
+            }
+          ]
+        },
+        "vlans": {
+          "member": [
+            {
+              "interface": "Ethernet0",
+              "tagging-mode": "untagged",
+              "vlan-id": 100
+            }
+          ],
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 100
+              },
+              "vlan-id": 100
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-dhcp4-lease-short-lease": {
+    "native_sha256": "8890c9e3c4db074ccfc8e1564ae72f563719f343f216377fb198f2acce1d5724",
+    "statements": 7,
+    "syntax_sha256": "d41472e11bbba0e1ac269761841a6f413eb763cf1cf9523228718ad95b19ca84",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "Vlan100"
+              },
+              "name": "Vlan100"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "lanes": "0,1,2,3",
+                "name": "Ethernet0",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "sonic-dhcp": {
+          "port-binding": [
+            {
+              "ips": [
+                "192.0.2.51",
+                "192.0.2.52"
+              ],
+              "name": "Vlan100",
+              "port": "Ethernet0"
+            }
+          ],
+          "profile": "sonic",
+          "vlan-server": [
+            {
+              "gateway": "192.0.2.1",
+              "lease-time": 120,
+              "mode": "PORT",
+              "name": "Vlan100",
+              "netmask": "255.255.255.0",
+              "state": "enabled"
+            }
+          ]
+        },
+        "vlans": {
+          "member": [
+            {
+              "interface": "Ethernet0",
+              "tagging-mode": "untagged",
+              "vlan-id": 100
+            }
+          ],
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 100
+              },
+              "vlan-id": 100
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-dhcp4-lease-subnet-25": {
+    "native_sha256": "924f80aa0d63bd60bd8ac3bdc8fb33f596c944404ca8808e4f2a1f1e20614a46",
+    "statements": 7,
+    "syntax_sha256": "afbca30f10f09fc958f0602a82f3a9308cb79a7c2d1b433df4007bd9d86c8e6f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/25"
+                ],
+                "name": "Vlan100"
+              },
+              "name": "Vlan100"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "lanes": "0,1,2,3",
+                "name": "Ethernet0",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "sonic-dhcp": {
+          "port-binding": [
+            {
+              "ips": [
+                "192.0.2.51",
+                "192.0.2.52"
+              ],
+              "name": "Vlan100",
+              "port": "Ethernet0"
+            }
+          ],
+          "profile": "sonic",
+          "vlan-server": [
+            {
+              "gateway": "192.0.2.1",
+              "lease-time": 240,
+              "mode": "PORT",
+              "name": "Vlan100",
+              "netmask": "255.255.255.128",
+              "state": "enabled"
+            }
+          ]
+        },
+        "vlans": {
+          "member": [
+            {
+              "interface": "Ethernet0",
+              "tagging-mode": "untagged",
+              "vlan-id": 100
+            }
+          ],
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 100
+              },
+              "vlan-id": 100
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-dhcp4-lease-time-server": {
+    "native_sha256": "e87c82e3f73952366fadb97a5d231842861726a3adb24b645616d6a0f2c12554",
+    "statements": 8,
+    "syntax_sha256": "0c2f89bac85d0b68a0dd3d07e4720f02a53e7701db6fd6d220510ab4cd64f6f3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "Vlan100"
+              },
+              "name": "Vlan100"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "lanes": "0,1,2,3",
+                "name": "Ethernet0",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "sonic-dhcp": {
+          "custom-option": [
+            {
+              "always-send": false,
+              "id": 42,
+              "name": "LAB-OPT",
+              "type": "ipv4-address",
+              "value": "203.0.113.123"
+            }
+          ],
+          "port-binding": [
+            {
+              "ips": [
+                "192.0.2.55"
+              ],
+              "name": "Vlan100",
+              "port": "Ethernet0"
+            }
+          ],
+          "profile": "sonic",
+          "vlan-server": [
+            {
+              "customized-options": [
+                "LAB-OPT"
+              ],
+              "gateway": "192.0.2.1",
+              "lease-time": 3600,
+              "mode": "PORT",
+              "name": "Vlan100",
+              "netmask": "255.255.255.0",
+              "state": "enabled"
+            }
+          ]
+        },
+        "vlans": {
+          "member": [
+            {
+              "interface": "Ethernet0",
+              "tagging-mode": "untagged",
+              "vlan-id": 100
+            }
+          ],
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 100
+              },
+              "vlan-id": 100
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-dhcp4-lease-unsupported-domain": {
+    "native_sha256": "106532ceac7bae00747b6035f351cc343899491ec543d475278b9ee2c9a34e30",
+    "statements": 8,
+    "syntax_sha256": "17b58643f3183a311264b7c2265bc8a31eca8d31f004f1c2f9eb647bfcb1cf0b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "Vlan100"
+              },
+              "name": "Vlan100"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "lanes": "0,1,2,3",
+                "name": "Ethernet0",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "sonic-dhcp": {
+          "custom-option": [
+            {
+              "id": 15,
+              "name": "LAB-OPT",
+              "type": "string",
+              "value": "example.org"
+            }
+          ],
+          "port-binding": [
+            {
+              "ips": [
+                "192.0.2.55"
+              ],
+              "name": "Vlan100",
+              "port": "Ethernet0"
+            }
+          ],
+          "profile": "sonic",
+          "vlan-server": [
+            {
+              "customized-options": [
+                "LAB-OPT"
+              ],
+              "gateway": "192.0.2.1",
+              "lease-time": 3600,
+              "mode": "PORT",
+              "name": "Vlan100",
+              "netmask": "255.255.255.0",
+              "state": "enabled"
+            }
+          ]
+        },
+        "vlans": {
+          "member": [
+            {
+              "interface": "Ethernet0",
+              "tagging-mode": "untagged",
+              "vlan-id": 100
+            }
+          ],
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 100
+              },
+              "vlan-id": 100
+            }
+          ]
+        }
+      }
+    }
+  },
   "sonic-dhcp4-option60-address": {
     "native_sha256": "445e2ea4343b0c2305ced047f74d01c4271ed854fe4f9f00374a6b8cd7aef747",
     "statements": 4,
