@@ -1,0 +1,45 @@
+{
+  "eos_image": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "eos_release": "cEOSarm-lab 4.35.8M",
+  "sonic_image": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "sonic_build": "master.1318746-cbd805516",
+  "frr_release": "10.7.1",
+  "started_utc": "2027-01-01T06:56:18Z",
+  "finished_utc": "2027-01-01T06:58:55Z",
+  "runner_revision": "940f1b2270c79ba98376f0dfd6fcd11572306aa9",
+  "runner_sha256": {
+    "lab/extranet/link.py": "59e72b6bb91bd4d02adc2887b6d67bf01c850c732cc7fa90ed085cb1f3c1a830",
+    "lab/extranet/review.py": "6db4ed528fbdf37439f9e8e46e70968bfb3e3578a49b9052899efdc9503c484b",
+    "lab/extranet/run.py": "c18c2e951328a78b81b595c861808c9d13783c574abeefe109c1c3fb971b2430",
+    "lab/extranet/sonic.py": "965438b3a75ddd2a0f7208af58f5abe7c12d9f5dcfdcb8c5e661f60fedf5f8da",
+    "lab/extranet/sonic_guest.py": "3a340b27cf53d7d04f0dd5fba43b5b49aa81f87533c32333e4e84f18cabb0f0f",
+    "lab/extranet/wire.py": "8fbdf952549bf464e14f9b082b0aa56ae54a78cc07b027f54ff65c9e572adce8",
+    "lab/extranet/frr.cfg": "df5d6140ccb70948daf609bd5b3b3cf02e573c0e3c4cb7dcf6d26280ff297f74",
+    "lab/sonic/frr_lab.py": "896ee7a094a20d2c15f9590758c4f8486c92fa12b8292df3c11d3be2727c18a8",
+    "lab/sonic/rip/partner/guest.py": "2df05d7807143d839d39677e2c216e1680d3fb0d93b2f8fa62df601d6ff53e93",
+    "lab/sonic/rip/probe.py": "deb5546c0b7d49c887c7a39d629cc5993a0d2ec4ad66fd30205750744156daa3",
+    "lab/eos/run.sh": "6e38a576f449c37b839a6e65fc39f7822c979baf27a1797c82f55ab7e76a17da",
+    "lab/eos/campaign/run.py": "e5ae90f3e7cd6cd71728ac46e649e57ca98ce39b01c878aad2564b0e50a60a3d",
+    "lab/eos/campaign/rip-partner-a-v1.json": "e8691f0205976181a2a078a8168796217ed54f7b142beb7b94eae0fe5fa7d2c0",
+    "lab/eos/campaign/validate_report.py": "ed615afceee843de619c51e8d990aa70c40b1bc2ed29863f4c1eb633754b1553",
+    "lab/eos/peer/invoke.py": "d2d5db1df3683302cb44de09cef3c57d6d284b6306ac20088e18d96d6fb7d3d4",
+    "lab/eos/peer/prepare.py": "31b70d5cd78d872070d31af94ed338aec1f40b5fd20251117d10973d051b8962",
+    "lab/eos/rip/invoke.py": "201a17442111348205370fd362f0ef55fe96660cc7d6018f05584ce9973da23f"
+  },
+  "artifact_sha256": {
+    "eos.json": "cf534d6ec509460fc4f037fc511401690915ab79aa9ca253a21172ae5f95f43e",
+    "eos.cfg": "e3955e561fafc410eb598216d8da53c1f4e368979dbc1feadaf67136549cf1e9",
+    "frr.cfg": "9c65f48bd80b5da913ccd1ea284fd4c5409c4919f9296c1bf3acd5baecf614fa",
+    "observations.json": "150b459dee1ac6703f9226a9fc0a565eff4f39130b439ba3202cbb407e9fd6c0"
+  },
+  "status": "complete",
+  "exit_code": 0,
+  "scope": "Two isolated network namespaces and a filtered Ethernet link. Manually started FRR on SONiC VS. Peer routes and ICMP reachability only. No SONiC CONFIG_DB delivery, ASIC, persistence, physical link or transit forwarding claim.",
+  "intent_sha256": {
+    "docs/examples/extranet-eos-sonic/agreement.json": "779a2a01ee63022cdd5e3d40271ae66f796e2ac66de8eb3e1d5d7afee317b7ee",
+    "docs/examples/extranet-eos-sonic/config_db.json": "8ef5d246494c105f805369c2a8b4687fd31ff570a96232e21cbe5fa92becc9fb",
+    "docs/examples/extranet-eos-sonic/eos.cfg": "5c69b960631366ab9f59e431627a01df5d9982b4f3f139fbcba362390c89adc8",
+    "docs/examples/extranet-eos-sonic/frr.conf": "80ada6686862284d96ca5b72de5a04226628616fc9a773559da00c17c645a47f",
+    "opennv_rosetta/extranet.py": "7fa27bc9058c032461e07a478ebd6439f25be950167d23e31e6a385f6d265f50"
+  }
+}

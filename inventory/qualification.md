@@ -16,16 +16,16 @@ The table counts each platform and feature pair separately. The working set excl
 | [nxos](platforms/nxos.md) | 175 | 13 | 14 | 1 | 160 | 0 | 0 | 0 | 0 |
 | [iosxr](platforms/iosxr.md) | 173 | 12 | 13 | 1 | 159 | 0 | 0 | 0 | 0 |
 | [eos](platforms/eos.md) | 173 | 16 | 18 | 1 | 154 | 124 | 24 | 29 | 68 |
-| [sonic](platforms/sonic.md) | 169 | 37 | 45 | 0 | 124 | 126 | 19 | 10 | 28 |
+| [sonic](platforms/sonic.md) | 169 | 37 | 45 | 0 | 124 | 126 | 20 | 10 | 28 |
 | [vyos](platforms/vyos.md) | 161 | 15 | 17 | 0 | 144 | 122 | 22 | 28 | 16 |
-| Total | 1404 | 162 | 182 | 10 | 1212 | 454 | 72 | 72 | 155 |
+| Total | 1404 | 162 | 182 | 10 | 1212 | 454 | 73 | 72 | 155 |
 
 Missing, native only and typed example partition the working set. The CSV indexes [SONiC PAC setup commands](../docs/sonic-pac.md), [SONiC host files](../docs/sonic-host.md), [IOS XR ZTP host files](../docs/iosxr-host.md), [EOS flash and USB ZTP inputs](../docs/eos-host.md), [VyOS cloud-init](../docs/vyos-cloud.md) and operational commands separately. These do not close a native configuration gap. A typed example requires a primary vector, a strict research fragment or a hardware/controller fragment with a typed round trip. The [platform pages](README.md#platform-and-image-references) count hardware/controller cases separately as plans. [Native only](../docs/audit.md#what-to-do-if-the-file-is-unsupported) includes separate checks for operations, transactions and Controller policies as well as deliberate rejections. Some cases in a family can remain unsupported even when one is typed.
 
 A `local-operation` observation records a diagnostic command with a measured result. Check the linked evidence for the exact operation. A one-time command can work even when there is no corresponding saved setting. These observations leave the primary example, configuration readback and forwarding counts unchanged.
 
 - [eos · Zero-touch provisioning](platforms/eos.md) · [source rows 390 1576 1577 1578](virtual-evidence.psv)
-- [sonic · ICMP and path discovery](platforms/sonic.md) · [source rows 753 756 861 1365 1366 1406 1407 1684 1686](virtual-evidence.psv)
+- [sonic · ICMP and path discovery](platforms/sonic.md) · [source rows 753 756 861 1365 1366 1406 1407 1684 1686 1710](virtual-evidence.psv)
 - [vyos · Packet capture](platforms/vyos.md) · [source rows 1225 1231 1236 1364](virtual-evidence.psv)
 
 Each unresolved row has a [proposed acceptance check](qualification-targets.psv) and a platform-specific prerequisite in the CSV and explorer. A single-image test checks configuration. A peer test may use a host, protocol implementation or external service alongside one guest. A physical test targets behavior a software image cannot establish. For managed XE, every path also requires a matching Controller and enrolled device. These proposals leave applicability unresolved.

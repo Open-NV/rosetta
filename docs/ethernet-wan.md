@@ -149,6 +149,20 @@ Use `--left-frr` for SONiC on the left. Supply both options when both sides are 
 
 The examples follow the interface behavior measured in FRR 10.7.1 in SONiC VS. [FRR’s RIP guide](https://docs.frrouting.org/en/latest/ripd.html) describes passive interfaces as the default. Check that the partner port actually sends updates in your build. The offline comparison cannot verify running processes, default behavior, which file owns routing configuration, or persistence. We started both RIP processes directly in the virtual lab. The two-file examples and tagged links still need testing through a switch’s normal startup procedure.
 
+### Keep a connected network private
+
+The [EOS and SONiC example](examples/extranet-eos-sonic/agreement.json) has two connected networks on each side. Each company agrees to advertise just one. The optional `local_only` list names the other connected networks. Rosetta checks both import and export filters against the smaller `export` list. An exact match to the wrong network, a broader permit or a missing local network fails the check.
+
+```sh
+pair=docs/examples/extranet-eos-sonic
+rosetta check-extranet "$pair/agreement.json" "$pair/eos.cfg" "$pair/config_db.json" \
+  --right-frr "$pair/frr.conf"
+```
+
+An EOS entry in `local_only` must be a connected loopback host route. Keep it in the RIP network list so the outbound policy is responsible for excluding it. A SONiC entry must be a connected IPv4 subnet on a local Ethernet port. Two subnets can share that passive port. The handoff still requires one address. All prefixes must be distinct and non-overlapping across both sides and the handoff.
+
+Compare the [two-guest trial](../lab/extranet/README.md) with the offline result. A ping can succeed in spite of mismatched timers or a missing receive filter.
+
 ### Peer timers
 
 The checker compares both directions. Each receiving router needs a route timeout of at least three of its partner's periodic update intervals. A five-second timeout can expire before a neighbor sends its next 30-second update. Rosetta flags the receiving side and reports any unequal update or timeout values for review. Two identical but unsafe configurations also fail. This is an offline agreement check. It cannot establish convergence, timer jitter or tolerance to packet loss.

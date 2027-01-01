@@ -224,6 +224,7 @@ These standalone commands share the same container name. Wait for cleanup before
 | --- | --- |
 | [SONiC VS OSPFv3 and IS-IS](sonic/split/interior/) | A private endpoint pair learned routes, lost them during an Ethernet outage and exchanged 36 successful echo probes across initial and restored states. Manual IPv6 restoration was required. |
 | [SONiC VS packaged FRR](sonic/rip/partner/) | Two isolated starts verified RIPv2 and RIPng import, export and withdrawal under opposite Ethernet permit lists. Normal startup and CONFIG_DB remain open. |
+| `lab/eos/run.sh extranet` | [Arista and SONiC FRR](extranet/README.md) run together on an isolated Ethernet link. Check advertised prefixes, both route tables, echo replies, loss of updates and recovery. |
 | `lab/eos/run.sh rip-peer` | [Isolated RIPv2 exchange](../fixtures/captures/eos/rip/) verified route selection, advertisement and withdrawal on the third trial. |
 | [Catalyst 8000V Ethernet probes](c8000v/README.md) | [Trial 9](../fixtures/captures/iosxe/c8000v-trial-9/result.json) confirmed strict IPv4 uRPF on the /31 handoff and separately rejected interface MPLS and the LDP router identifier. |
 | [cEOS policy trials](eos/campaign/README.md#ceosarm-4358m-trials) | [Trials 4 and 5](../fixtures/captures/eos/pbr/) matched IPv4 and IPv6 ingress policies with automatic and explicit sequences. The first three trials preserve prompt and readback mismatches. |
