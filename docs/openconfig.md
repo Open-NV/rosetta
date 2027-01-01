@@ -4,6 +4,10 @@
 
 Omit the flag to use Rosetta’s broader model, whose top-level key is `opennv-rosetta:device`. Rosetta stops if it cannot represent the whole input. For example, translating a complete router configuration that includes RIP through this OpenConfig subset will fail. Use the broader model for RIP.
 
+## Move IPv4 and IPv6 access lists
+
+[Translate ordered rules and Ethernet bindings](openconfig-acl.md) and compare what SONiC saved with which rules it activated. The examples include separate VyOS rulesets and native Nexus port filters.
+
 ## Move a tagged Ethernet link from IOS XE to EOS
 
 The IOS XE router calls this link `GigabitEthernet0/0/0.17`. Its local subinterface number is **17**, but the VLAN carried on the wire is **410**. Replacing the router with an EOS switch changes the port name. It should leave those two numbers, the IPv4 and IPv6 addresses, DNS and NTP unchanged.

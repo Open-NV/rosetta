@@ -9,7 +9,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios | [256](../fixtures/typed/ios.json) | [582](../fixtures/research/ios.json) | 574 | 0 | 166 |
 | iosxe | [303](../fixtures/typed/iosxe.json) | [806](../fixtures/research/iosxe.json) | 783 | 0 | 186 |
 | iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [336](../fixtures/research/iosxe_sdwan.json) | 326 | 0 | 106 |
-| nxos | [249](../fixtures/typed/nxos.json) | [478](../fixtures/research/nxos.json) | 453 | 0 | 152 |
+| nxos | [249](../fixtures/typed/nxos.json) | [482](../fixtures/research/nxos.json) | 458 | 0 | 152 |
 | iosxr | [192](../fixtures/typed/iosxr.json) | [596](../fixtures/research/iosxr.json) | 521 | 52 | 147 |
 | eos | [274](../fixtures/typed/eos.json) | [680](../fixtures/research/eos.json) | 661 | 0 | 174 |
 | sonic | [147](../fixtures/typed/sonic.json) | [773](../fixtures/research/sonic.json) | 761 | 0 | 212 |
@@ -1849,7 +1849,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-dhcp-snooping-alternate | dhcp-snooping | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
 | nxos-dai-ipsg | arp-inspection-and-ip-source-guard | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dai.html) |
 | nxos-ra-guard | ipv6-first-hop-security | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-ipv6-first-hop-security.html) |
-| nxos-pacl-bind | acl-bindings | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-ip-acls.html) |
+| nxos-pacl-bind | acl-bindings | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-ip-acls.html) |
 | nxos-port-security | port-security | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-port-security.html) |
 | nxos-qos-classification | classification | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configuring-marking/marking-configurations.html) |
 | nxos-qos-marking | marking-and-trust | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configuring-marking/marking-configurations.html) |
@@ -2236,6 +2236,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-dhcpv6-explicit-source-egress | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/command-reference/config/b_n9k_config_commands_104x/m_i_cmds.html) |
 | nxos-ospf-ethernet-point | ospfv2-interface | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_ospfv2.html) |
 | nxos-ospf-ethernet-cost | ospfv2-interface | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_ospfv2.html) |
+| nxos-pacl-ipv4-ethernet | acl-bindings | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-105x/m-configuring-ip-acls.html) |
+| nxos-pacl-ipv4-port-channel | acl-bindings | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-105x/m-configuring-ip-acls.html) |
+| nxos-pacl-ipv6-ethernet | acl-bindings | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-105x/m-configuring-ip-acls.html) |
+| nxos-pacl-ipv6-port-channel | acl-bindings | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-105x/m-configuring-ip-acls.html) |
 
 ## iosxr
 

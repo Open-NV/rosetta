@@ -9,6 +9,7 @@ from yangson.enumerations import ContentType
 from yangson.exceptions import YangsonException
 
 from . import encapsulation, ethernet, openconfig_bgp, openconfig_static, sonic, xr_interfaces
+from . import openconfig_acl as access
 from . import openconfig_ethernet as media
 from . import openconfig_fdb as fdb
 from . import openconfig_isis as isis
@@ -55,7 +56,16 @@ def _check_schema(data):
         not isinstance(data, dict)
         or not data
         or data.keys()
-        - {SYSTEM, INTERFACES, INSTANCES, lag.LACP, policy.ROOT, lldp.LLDP, macsec.ROOT}
+        - {
+            SYSTEM,
+            INTERFACES,
+            INSTANCES,
+            lag.LACP,
+            policy.ROOT,
+            lldp.LLDP,
+            macsec.ROOT,
+            access.ROOT,
+        }
     ):
         raise ConfigError(_ERROR)
     try:
@@ -230,8 +240,10 @@ def _export(
     imported_macsec=None,
     imported_fdb=None,
     imported_ospf=None,
+    imported_acl_platform=None,
 ):
     device = deepcopy(candidate[ROOT])
+    access_lists = access.take_native(device, imported_acl_platform or platform, _ETHERNET)
     ospf_protocol = (
         imported_ospf.protocol() if imported_ospf else ospf.take_native(device, platform, _ETHERNET)
     )
@@ -264,7 +276,7 @@ def _export(
     macsec_ports = (
         macsec.take_ports(device, platform) if imported_macsec is None else imported_macsec
     )
-    if (not device and not any(lldp_controls.values())) or device.keys() - {
+    if (not device and not any(lldp_controls.values()) and not access_lists) or device.keys() - {
         "macsec",
         "mac-aging",
         "system",
@@ -277,6 +289,8 @@ def _export(
         raise ConfigError(_ERROR)
     result = {}
     policies = {}
+    if access_lists:
+        result[access.ROOT] = access_lists
     if "macsec" in device or macsec_ports:
         result[macsec.ROOT] = macsec.export(device.get("macsec", {}), macsec_ports, platform)
     if "routing-policy" in device:
@@ -698,6 +712,8 @@ def from_openconfig(
                     for row in _import_port(item, bindings, clients, controls)
                 ]
             }
+        if access.ROOT in data:
+            access.read(data[access.ROOT], device, platform, _ETHERNET)
         isis.prepare_ports(device, _ETHERNET)
         if port_cfg:
             present = {row["name"] for row in device.get("interfaces", {}).get("interface", [])}
@@ -734,6 +750,7 @@ def from_openconfig(
                 imported_macsec=macsec_ports,
                 imported_fdb=entries,
                 imported_ospf=ospf_process,
+                imported_acl_platform=platform if access.ROOT in data else None,
             )
         ) != _ordered(data):
             raise ConfigError(_ERROR)
@@ -747,6 +764,8 @@ def from_openconfig(
     if platform is not None:
         _require_ipv4_roles(device, platform)
     _target_ports(device, platform, {} if interface_map is None else interface_map, clients, groups)
+    if access.ROOT in data and platform == "sonic":
+        access.bind_sonic(device, interface_map or {})
     if ospf_process:
         ospf.bind(device, ospf_process, platform, interface_map or {}, _ETHERNET, ospf_instance)
     isis.bind(device, interface_map or {})

@@ -1,0 +1,65 @@
+{
+  "ACL_TABLE": {
+    "WEB4": {
+      "type": "L3",
+      "stage": "INGRESS",
+      "ports": [
+        "Ethernet0"
+      ]
+    },
+    "WEB6": {
+      "type": "L3V6",
+      "stage": "EGRESS",
+      "ports": [
+        "Ethernet0"
+      ]
+    }
+  },
+  "ACL_RULE": {
+    "WEB4|RULE_10": {
+      "priority": "3",
+      "PACKET_ACTION": "FORWARD",
+      "SRC_IP": "192.0.2.0/24",
+      "DST_IP": "198.51.100.10/32",
+      "IP_PROTOCOL": "6",
+      "L4_DST_PORT": "443"
+    },
+    "WEB4|RULE_20": {
+      "priority": "2",
+      "PACKET_ACTION": "FORWARD",
+      "SRC_IP": "192.0.2.53/32",
+      "IP_PROTOCOL": "17",
+      "L4_DST_PORT_RANGE": "5300-5310"
+    },
+    "WEB4|RULE_90": {
+      "priority": "1",
+      "PACKET_ACTION": "DROP",
+      "SRC_IP": "0.0.0.0/0"
+    },
+    "WEB6|RULE_10": {
+      "priority": "3",
+      "PACKET_ACTION": "FORWARD",
+      "SRC_IPV6": "2001:db8:1::/64",
+      "DST_IPV6": "2001:db8:2::10/128",
+      "NEXT_HEADER": "6",
+      "L4_DST_PORT": "443"
+    },
+    "WEB6|RULE_20": {
+      "priority": "2",
+      "PACKET_ACTION": "FORWARD",
+      "SRC_IPV6": "2001:db8:1::53/128",
+      "NEXT_HEADER": "17",
+      "L4_DST_PORT_RANGE": "5300-5310"
+    },
+    "WEB6|RULE_90": {
+      "priority": "1",
+      "PACKET_ACTION": "DROP",
+      "SRC_IPV6": "::/0"
+    }
+  },
+  "PORT": {
+    "Ethernet0": {
+      "description": "ROSETTA-ACL"
+    }
+  }
+}

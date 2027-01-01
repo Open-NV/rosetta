@@ -1,5 +1,9 @@
 # SONiC VS CONFIG_DB lab
 
+## Check translated ACL priorities
+
+With the pinned VS image available locally, run `python -m lab.sonic.acl_portable.run "$HOME/rosetta-acl-trial" --linked` from the repository root using a new output directory. The runner checks the IOS translation against the reviewed [SONiC input](../../fixtures/devices/acl/sonic.json). A disposable switch with private Ethernet links tests two priority assignments and repeats the compact assignment after removal. See the [saved status report and interpretation](../../docs/openconfig-acl.md#check-what-the-switch-actually-installed).
+
 [Compare eight time server configurations](../../docs/vyos-ntp.md) with the stored rows and convert a named pool between SONiC and VyOS.
 
 This runner tests synthetic CONFIG_DB fixtures against the official SONiC VS image. The archive is cached outside the repository at `~/Library/Caches/opennv-rosetta/docker-sonic-vs.gz`. Its SHA-256 is checked before inspection and load.

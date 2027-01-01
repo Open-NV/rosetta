@@ -403,6 +403,12 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         # The 17.18.05 guest rejected the combined command. Keep the
         # documented syntax parseable for target-specific review.
         issues.add("iosxe-ipv6-udp-fragments-log-input-c8000v-review-required")
+    if profile == "nxos" and any(
+        binding.get("scope") == "port"
+        for port in device.get("interfaces", {}).get("interface", [])
+        for binding in port["config"].get("access-group", [])
+    ):
+        issues.add("nxos-port-acl-layer2-and-hardware-review-required")
     if profile == "nxos" and "qos" in device:
         qos = device["qos"]
         types = (

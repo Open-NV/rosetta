@@ -311,7 +311,7 @@ def validate(candidate):
         vyos_macsec,
         xr_gateway,
     )
-    from .acl import validate_lists
+    from .acl import validate_lists, validate_port_scope
     from .bgp import validate_bgp
     from .encapsulation import validate as validate_tags
     from .filter_native import validate_filters
@@ -659,6 +659,7 @@ def validate(candidate):
         for addr in cfg.get("address", []):
             if ip(addr, "interface") != addr:
                 raise ConfigError("Use canonical interface addresses")
+        validate_port_scope(row["name"], cfg)
         if "nxos-ospf-timers" in cfg and not cfg["nxos-ospf-timers"]:
             raise ConfigError("Expected an explicit NX-OS OSPF timer")
         if (
@@ -679,6 +680,7 @@ def validate(candidate):
             or "ospfv3" in cfg
         ) and (
             cfg.get("routed") is False
+            or any(binding.get("scope") == "port" for binding in cfg.get("access-group", []))
             or {
                 "mode",
                 "port-isolation",
@@ -1651,6 +1653,12 @@ def merge(candidate, running):
                 raise ConfigError("Review replacement of native packet filters separately")
         if member == "filter-rule" and old != new:
             raise ConfigError("Review replacement of ordered BGP filters separately")
+        if (
+            member == "access-group"
+            and new != old
+            and any(binding.get("scope") == "port" for binding in (*old, *new))
+        ):
+            raise ConfigError("Review Layer 2 port ACL changes as a unit")
         if member == "access-entry" and new != old:
             raise ConfigError("Review a complete replacement of ordered access entries separately")
         if (

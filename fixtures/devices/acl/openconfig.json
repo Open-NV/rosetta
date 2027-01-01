@@ -1,0 +1,209 @@
+{
+  "openconfig-acl:acl": {
+    "acl-sets": {
+      "acl-set": [
+        {
+          "name": "WEB4",
+          "type": "openconfig-acl:ACL_IPV4",
+          "config": {
+            "name": "WEB4",
+            "type": "openconfig-acl:ACL_IPV4"
+          },
+          "acl-entries": {
+            "acl-entry": [
+              {
+                "sequence-id": 10,
+                "config": {
+                  "sequence-id": 10
+                },
+                "ipv4": {
+                  "config": {
+                    "source-address": "192.0.2.0/24",
+                    "destination-address": "198.51.100.10/32",
+                    "protocol": 6
+                  }
+                },
+                "actions": {
+                  "config": {
+                    "forwarding-action": "openconfig-acl:ACCEPT"
+                  }
+                },
+                "transport": {
+                  "config": {
+                    "destination-port": 443
+                  }
+                }
+              },
+              {
+                "sequence-id": 20,
+                "config": {
+                  "sequence-id": 20
+                },
+                "ipv4": {
+                  "config": {
+                    "source-address": "192.0.2.53/32",
+                    "destination-address": "0.0.0.0/0",
+                    "protocol": 17
+                  }
+                },
+                "actions": {
+                  "config": {
+                    "forwarding-action": "openconfig-acl:ACCEPT"
+                  }
+                },
+                "transport": {
+                  "config": {
+                    "destination-port": "5300..5310"
+                  }
+                }
+              },
+              {
+                "sequence-id": 90,
+                "config": {
+                  "sequence-id": 90
+                },
+                "ipv4": {
+                  "config": {
+                    "source-address": "0.0.0.0/0",
+                    "destination-address": "0.0.0.0/0"
+                  }
+                },
+                "actions": {
+                  "config": {
+                    "forwarding-action": "openconfig-acl:DROP"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "WEB6",
+          "type": "openconfig-acl:ACL_IPV6",
+          "config": {
+            "name": "WEB6",
+            "type": "openconfig-acl:ACL_IPV6"
+          },
+          "acl-entries": {
+            "acl-entry": [
+              {
+                "sequence-id": 10,
+                "config": {
+                  "sequence-id": 10
+                },
+                "ipv6": {
+                  "config": {
+                    "source-address": "2001:db8:1::/64",
+                    "destination-address": "2001:db8:2::10/128",
+                    "protocol": 6
+                  }
+                },
+                "actions": {
+                  "config": {
+                    "forwarding-action": "openconfig-acl:ACCEPT"
+                  }
+                },
+                "transport": {
+                  "config": {
+                    "destination-port": 443
+                  }
+                }
+              },
+              {
+                "sequence-id": 20,
+                "config": {
+                  "sequence-id": 20
+                },
+                "ipv6": {
+                  "config": {
+                    "source-address": "2001:db8:1::53/128",
+                    "destination-address": "::/0",
+                    "protocol": 17
+                  }
+                },
+                "actions": {
+                  "config": {
+                    "forwarding-action": "openconfig-acl:ACCEPT"
+                  }
+                },
+                "transport": {
+                  "config": {
+                    "destination-port": "5300..5310"
+                  }
+                }
+              },
+              {
+                "sequence-id": 90,
+                "config": {
+                  "sequence-id": 90
+                },
+                "ipv6": {
+                  "config": {
+                    "source-address": "::/0",
+                    "destination-address": "::/0"
+                  }
+                },
+                "actions": {
+                  "config": {
+                    "forwarding-action": "openconfig-acl:DROP"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "interfaces": {
+      "interface": [
+        {
+          "id": "GigabitEthernet0/1",
+          "config": {
+            "id": "GigabitEthernet0/1"
+          },
+          "interface-ref": {
+            "config": {
+              "interface": "GigabitEthernet0/1"
+            }
+          },
+          "ingress-acl-sets": {
+            "ingress-acl-set": [
+              {
+                "set-name": "WEB4",
+                "type": "openconfig-acl:ACL_IPV4",
+                "config": {
+                  "set-name": "WEB4",
+                  "type": "openconfig-acl:ACL_IPV4"
+                }
+              }
+            ]
+          },
+          "egress-acl-sets": {
+            "egress-acl-set": [
+              {
+                "set-name": "WEB6",
+                "type": "openconfig-acl:ACL_IPV6",
+                "config": {
+                  "set-name": "WEB6",
+                  "type": "openconfig-acl:ACL_IPV6"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "openconfig-interfaces:interfaces": {
+    "interface": [
+      {
+        "name": "GigabitEthernet0/1",
+        "config": {
+          "name": "GigabitEthernet0/1",
+          "type": "iana-if-type:ethernetCsmacd",
+          "description": "ROSETTA-ACL"
+        }
+      }
+    ]
+  }
+}

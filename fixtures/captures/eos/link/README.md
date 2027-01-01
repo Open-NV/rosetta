@@ -15,6 +15,10 @@ Run `python lab/eos/campaign/validate_report.py fixtures/captures/eos/link/trial
 
 Trial 4 used one fresh cEOS guest with one CPU and `--network none`. Each speed and flow-control variant used its own Ethernet port. The `off` case was explicitly entered and read back. All four cases matched the running configuration. Physical negotiation and the response to pause frames remain untested. Run `python lab/eos/campaign/validate_report.py fixtures/captures/eos/link/trial-4.json` to validate the report.
 
+## IP access lists
+
+The [dual-stack ACL trial](acl.json) saved the translated ingress and egress bindings. Ethernet1 was explicitly prepared as a routed lab port. The unbound service-list check recorded the [numeric inputs and returned names](../../../../docs/openconfig-acl.md#other-lab-results-and-remaining-tests) separately.
+
 ## Per-priority settings
 
 The [priority trial](priority.json) tested both command orders on a fresh cEOSarm-lab 4.35.8M switch. The test description appeared every time. Neither PFC command appeared on the port. EOS reported a possible hardware limitation or forwarding agent startup delay on all four attempts. [Rosetta keeps an incomplete priority rule separate from enablement](../../../../docs/pfc.md). This remains a physical test case.

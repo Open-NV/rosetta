@@ -11,8 +11,8 @@ def transcript(plan):
         "row\tset system config-management commit-revisions '100'",
         "end\tbaseline",
     ]
-    if plan == "filter_review":
-        rows.pop(1)  # Only BGP and policy rows are read for this plan.
+    if plan in {"filter_review", "acl_review"}:
+        rows.pop(1)  # Both plans only read their matching policy rows.
     for stage, indices in PLANS[plan].items():
         for index in indices:
             rows.append(f"set\t{stage}\t{index}\tprompt")
@@ -30,7 +30,7 @@ def test_only_known_statements_are_kept(name):
     modified = original.replace(
         "end\tbaseline", "row\t" + candidate[-1] + "\nrow\tunexpected private value\nend\tbaseline"
     )
-    if name == "filter_review":
+    if name in {"filter_review", "acl_review"}:
         assert sanitize(name, original)["baseline"] == {"selected": [], "unknown": 0}
         with pytest.raises(ValueError):
             sanitize(name, modified)

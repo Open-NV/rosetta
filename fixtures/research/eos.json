@@ -570,7 +570,7 @@
     "id": "eos-mac-acl-binding",
     "feature": "acl-bindings",
     "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
-    "assumption": "EOS interface attachment example for a separately defined MAC ACL. cEOS campaign trials rejected SVI IPv4 ACL attachment. This Ethernet MAC ACL form is a separate candidate and needs target-platform readback.",
+    "assumption": "This fragment requires the eos-mac-acl definition. The paired form matches the cEOSarm-lab 4.35.8M Ethernet1 readback with a different synthetic list name. Verify rule matches and TCAM on hardware.",
     "native": "interface Ethernet1\n   mac access-group LAB-MAC in\n"
   },
   {

@@ -236,10 +236,10 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Standard IPv4 ACLs | V | [local-readback 76](#source-76) · [local-readback 77](#source-77) | — | [Strict 2](../../fixtures/research/sonic.json#L269) | Numbered, named, wildcard, host, remark, sequence and ordered actions |
-| Extended IPv4 ACLs | V | [local-readback 31](#source-31) · [local-readback 78](#source-78) · [local-readback 79](#source-79) · [local-readback 1474](#source-1474) · [local-control-plane 1482](#source-1482) · [local-control-plane 1485](#source-1485) · [local-readback 1489](#source-1489) · [local-control-plane 1490](#source-1490) | — | [Strict 5](../../fixtures/research/sonic.json#L59) | Protocols, object groups, ranges, fragments, flags, logging and time windows |
-| IPv6 ACLs | V | [local-readback 39](#source-39) · [local-readback 80](#source-80) · [local-readback 81](#source-81) · [local-readback 1481](#source-1481) · [local-control-plane 1482](#source-1482) · [local-readback 1484](#source-1484) · [local-control-plane 1485](#source-1485) · [documented 1487](#source-1487) · [local-readback 1489](#source-1489) · [local-control-plane 1490](#source-1490) | — | [Vector 12](../../fixtures/typed/sonic.json#L2074) · [Strict 5](../../fixtures/research/sonic.json#L122) | Prefix, extension headers, ND/ICMPv6, ports, fragments and direction |
+| Extended IPv4 ACLs | V | [local-readback 31](#source-31) · [local-readback 78](#source-78) · [local-readback 79](#source-79) · [local-readback 1474](#source-1474) · [local-control-plane 1482](#source-1482) · [local-control-plane 1485](#source-1485) · [local-readback 1489](#source-1489) · [local-control-plane 1490](#source-1490) · [local-rejection 1831](#source-1831) · [local-control-plane 1832](#source-1832) | — | [Strict 5](../../fixtures/research/sonic.json#L59) | Protocols, object groups, ranges, fragments, flags, logging and time windows |
+| IPv6 ACLs | V | [local-readback 39](#source-39) · [local-readback 80](#source-80) · [local-readback 81](#source-81) · [local-readback 1481](#source-1481) · [local-control-plane 1482](#source-1482) · [local-readback 1484](#source-1484) · [local-control-plane 1485](#source-1485) · [documented 1487](#source-1487) · [local-readback 1489](#source-1489) · [local-control-plane 1490](#source-1490) · [local-rejection 1831](#source-1831) · [local-control-plane 1832](#source-1832) | — | [Vector 12](../../fixtures/typed/sonic.json#L2074) · [Strict 5](../../fixtures/research/sonic.json#L122) | Prefix, extension headers, ND/ICMPv6, ports, fragments and direction |
 | MAC ACLs | P | [caveat 502](#source-502) | — | [Strict 2](../../fixtures/research/sonic.json#L1690) | EtherType, VLAN, masks, port/VLAN ACLs, statistics and hardware resources |
-| ACL bindings | P | [local-readback 343](#source-343) | — | [Strict 1](../../fixtures/research/sonic.json#L1193) | Routed, bridged, management, control plane, ingress/egress and detach order |
+| ACL bindings | P | [local-readback 343](#source-343) · [local-control-plane 1832](#source-1832) | — | [Strict 1](../../fixtures/research/sonic.json#L1193) | Routed, bridged, management, control plane, ingress/egress and detach order |
 | Control-plane policing | P | [local-readback 282](#source-282) · [local-readback 293](#source-293) · [local-readback 634](#source-634) · [local-readback 1406](#source-1406) · [local-syntax 1407](#source-1407) · [local-rejection 1408](#source-1408) | [Path](../schema/search.md#match-sonic-control-plane-policing) | [Strict 16](../../fixtures/research/sonic.json#L773) | Class maps, system policies, ACL match, exception rates and punt paths |
 | Firewall | ? | — | — | — | Zones, pairs, state, inspect, default actions, groups, logs, session timeouts, CGN TCP sequence checks and return filters |
 | Threat and content policy | - | — | — | — | IDS/IPS, URL filtering, app classification, update feeds and inspection |
@@ -3468,3 +3468,15 @@ sonic-ospf-ethernet-cost. Area 7, cost 90, no explicit network type. Storage onl
 **local-syntax** · [Docker VS master.1318746-cbd805516 static ospfd template](../../fixtures/captures/sonic/templates/ospf-portable-render.json)
 
 Both Ethernet inputs rendered the expected router, area and cost. Only the first emitted point-to-point. No daemon, neighbor or route test.
+
+### Source 1831
+
+**local-rejection** · [SONiC VS master.1318746-cbd805516 high ACL priorities](../../fixtures/captures/sonic/acl-portable/trial.json)
+
+Both tables were Active and CONFIG_DB returned all six rules, but all six were Inactive with priorities 65526, 65516 and 65446. No simulated entries appeared. The observed result does not establish a universal hardware limit.
+
+### Source 1832
+
+**local-control-plane** · [SONiC VS master.1318746-cbd805516 compact ACL priorities](../../fixtures/captures/sonic/acl-portable/trial.json)
+
+The translated configuration used priorities 3, 2 and 1. All six rules became Active with six matching simulated entries and counters. Removal and reinstallation reproduced the result. No forwarding test.

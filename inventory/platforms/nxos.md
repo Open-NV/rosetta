@@ -240,7 +240,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Extended IPv4 ACLs | V | — | — | [Vector 4](../../fixtures/typed/nxos.json#L3) · [Strict 5](../../fixtures/research/nxos.json#L269) | Protocols, object groups, ranges, fragments, flags, logging and time windows |
 | IPv6 ACLs | V | — | — | [Vector 4](../../fixtures/typed/nxos.json#L200) · [Strict 5](../../fixtures/research/nxos.json#L304) | Prefix, extension headers, ND/ICMPv6, ports, fragments and direction |
 | MAC ACLs | P | — | — | [Vector 2](../../fixtures/typed/nxos.json#L3801) · [Strict 1](../../fixtures/research/nxos.json#L605) | EtherType, VLAN, masks, port/VLAN ACLs, statistics and hardware resources |
-| ACL bindings | P | — | — | [Vector 4](../../fixtures/typed/nxos.json#L148) · [Strict 1](../../fixtures/research/nxos.json#L52) · [Inspect 1](../../fixtures/research/nxos.json#L640) | Routed, bridged, management, control plane, ingress/egress and detach order |
+| ACL bindings | P | [documented 1834](#source-1834) | — | [Vector 4](../../fixtures/typed/nxos.json#L148) · [Strict 6](../../fixtures/research/nxos.json#L52) | Routed, bridged, management, control plane, ingress/egress and detach order |
 | Control-plane policing | P | — | [Path](../schema/search.md#match-nxos-control-plane-policing) | [Strict 1](../../fixtures/research/nxos.json#L612) | Class maps, system policies, ACL match, exception rates and punt paths |
 | Firewall | ? | — | — | — | Zones, pairs, state, inspect, default actions, groups, logs, session timeouts, CGN TCP sequence checks and return filters |
 | Threat and content policy | - | — | — | — | IDS/IPS, URL filtering, app classification, update feeds and inspection |
@@ -589,3 +589,9 @@ The physical-IP design needs a unique Layer 2 fast-reroute source per leaf and c
 **documented** · [Nexus 9000 NX-OS 10.7 switchport blocking](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-switchport-blocking.html)
 
 Applies across VLANs forwarding on the port and across a switched port channel. Check the specific hardware, VLAN membership and forwarding behavior.
+
+### Source 1834
+
+**documented** · [Nexus 9000 10.5(x) port ACLs](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-105x/m-configuring-ip-acls.html)
+
+Ingress IPv4 and IPv6 port ACLs have distinct syntax from routed filters. Check platform, TCAM and forwarding on each targeted interface or port channel.

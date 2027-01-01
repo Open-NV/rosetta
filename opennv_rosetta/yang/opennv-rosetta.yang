@@ -8,7 +8,8 @@ module opennv-rosetta {
      identify resources. Omitted configuration is unspecified.";
   revision 2027-01-01 {
     description
-      "Model OSPFv2 Ethernet cost, point-to-point settings and VyOS interface areas.
+      "Preserve ingress NX-OS port ACLs separately from routed filters.
+       Model OSPFv2 Ethernet cost, point-to-point settings and VyOS interface areas.
        Preserve EOS OSPFv2 link-state database limits and overload timers.
        Model autonomous IOS XE SD-Routing enrollment and TLS proxy settings.
        Model EOS DCBX application priorities, ETS and per-port modes.
@@ -9420,6 +9421,12 @@ module opennv-rosetta {
             leaf direction { type enumeration { enum in; enum out; } }
             leaf platform { type cli-profile; mandatory true; }
             leaf name { type identifier; mandatory true; }
+            leaf scope {
+              type enumeration { enum port; }
+              must "../platform = 'nxos' and ../direction = 'in'";
+              description
+                "Explicit Layer 2 port ACL on NX-OS. Omit for a routed binding.";
+            }
           }
           leaf routed { type boolean; }
           leaf nbar-protocol-discovery {

@@ -352,7 +352,8 @@ def _cli(
             lines.append(" ip nat " + cfg["nat44-role"]["side"])
         lines.extend(managed_nat.interface_lines(cfg))
         lines.extend(managed_lan.interface_lines(cfg))
-        lines.extend(acl.attachments(os, cfg))
+        if "routed" not in cfg:
+            lines.extend(acl.attachments(os, cfg))
         if "cdp-enabled" in cfg:
             cdp_command = management.cdp_interface_command(os, row["name"])
             lines.append((" " if cfg["cdp-enabled"] else " no ") + cdp_command)
@@ -387,6 +388,7 @@ def _cli(
             lines.append(" macsec")
         if "routed" in cfg:
             lines.append(" no switchport" if cfg["routed"] else " switchport")
+            lines.extend(acl.attachments(os, cfg))
         lines.extend(nxos_fabric.interface_lines(os, cfg))
         if row["name"] in flow_ports:
             lines.append(" flow-spec ipv4 ipv6")

@@ -414,6 +414,8 @@ MODES = {
     "acl6-names": r"\(config-ipv6-acl-EDGE-NAMES\)#",
     "acl6-size": r"\(config-ipv6-acl-EDGE-SIZE\)#",
     "std-acl-plan": r"\(config-std-acl-EOS-PLAN-STD-ACL\)#",
+    "portable-acl4": r"\(config-acl-WEB4\)#",
+    "portable-acl6": r"\(config-ipv6-acl-WEB6\)#",
     "acl4": r"\(config-acl-CAMPAIGN-ACL4\)#",
     "acl4-routing": r"\(config-acl-EOS-NAT44-SOURCES\)#",
     "acl6": r"\(config-ipv6-acl-CAMPAIGN-ACL6\)#",

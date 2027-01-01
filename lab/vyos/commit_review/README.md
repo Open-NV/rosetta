@@ -112,3 +112,14 @@ retain completed configuration reads with an explicit incomplete monitor
 status. The offline [observation tests](../../../tests/opennv/test_vyos_review_observations.py)
 pin the outcomes. Use `python3 -I tools/runner_history.py` from a full
 checkout to verify the exact historical runner files.
+
+## Replay unbound firewall rules from IOS
+
+Use the same signed live image and console login as above. The [preflight](../acl_review/preflight.py) translates the IPv4 and IPv6 definitions and compares all 22 statements with the [reviewed input](../../../fixtures/devices/acl/vyos.cfg). The probe commits each family separately. It never attaches the rules to a live interface.
+
+```sh
+bash lab/vyos/commit_review/run.sh "$HOME/rosetta-acl-review" acl_review
+python3 lab/vyos/commit_review/sanitize.py acl_review "$HOME/rosetta-acl-review/observed.tsv"
+```
+
+[Both final reads](../../../fixtures/captures/vyos/acl-review/observations.json) map back to the [same OpenConfig definitions](../../../docs/openconfig-acl.md).

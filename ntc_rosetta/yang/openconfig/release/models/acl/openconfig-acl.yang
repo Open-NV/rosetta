@@ -1,6 +1,8 @@
 module openconfig-acl {
 
-  yang-version "1";
+  // OpenNV compatibility change: identity values have a module prefix in
+  // RFC 7951 JSON. Use YANG 1.1 identity tests for the match conditions.
+  yang-version "1.1";
 
   // namespace
   namespace "http://openconfig.net/yang/acl";
@@ -385,28 +387,28 @@ module openconfig-acl {
         }
 
         uses oc-match:ethernet-header-top {
-          when "../../config/type='ACL_L2'" {
+          when "derived-from-or-self(../../config/type, 'oc-acl:ACL_L2')" {
             description
               "MAC-layer fields are valid when the ACL type is L2";
           }
         }
         uses oc-match:ipv4-protocol-fields-top {
-          when "../../config/type='ACL_IPV4'" {
+          when "derived-from-or-self(../../config/type, 'oc-acl:ACL_IPV4')" {
             description
               "IPv4-layer fields are valid when the ACL type is
               IPv4";
           }
         }
         uses oc-match:ipv6-protocol-fields-top {
-          when "../../config/type='ACL_IPV6'" {
+          when "derived-from-or-self(../../config/type, 'oc-acl:ACL_IPV6')" {
             description
               "IPv6-layer fields are valid when the ACL type is
               IPv6";
           }
         }
         uses oc-match:transport-fields-top {
-          when "../../config/type='ACL_IPV6' or " +
-            "../../config/type='ACL_IPV4'" {
+          when "derived-from-or-self(../../config/type, 'oc-acl:ACL_IPV6') or " +
+            "derived-from-or-self(../../config/type, 'oc-acl:ACL_IPV4')" {
             description
               "Transport-layer fields are valid when specifying
               L3 ACL types";

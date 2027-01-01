@@ -139,13 +139,59 @@ def address(words, family, platform):
     raise ConfigError("Unsupported access list address")
 
 
-def port_match(words):
+# cEOSarm-lab 4.35.8M rewrote numeric ports in show running-config.
+# Keep the observed names protocol-specific and independent of /etc/services.
+_EOS_SERVICE_PORTS = {
+    "tcp": {
+        "ftp-data": 20,
+        "ftp": 21,
+        "ssh": 22,
+        "telnet": 23,
+        "smtp": 25,
+        "tacacs": 49,
+        "domain": 53,
+        "www": 80,
+        "pop3": 110,
+        "imap": 143,
+        "bgp": 179,
+        "https": 443,
+        "ldaps": 636,
+        "imaps": 993,
+        "pop3s": 995,
+    },
+    "udp": {
+        "tacacs": 49,
+        "domain": 53,
+        "bootps": 67,
+        "bootpc": 68,
+        "tftp": 69,
+        "ntp": 123,
+        "snmp": 161,
+        "snmptrap": 162,
+        "isakmp": 500,
+        "syslog": 514,
+        "rip": 520,
+        "dhcpv6-client": 546,
+        "dhcpv6-server": 547,
+        "radius": 1812,
+        "radius-acct": 1813,
+    },
+}
+
+
+def port_match(words, platform, protocol):
+    def port():
+        value = pop(words)
+        if platform == "eos" and value in _EOS_SERVICE_PORTS[protocol]:
+            return _EOS_SERVICE_PORTS[protocol][value]
+        return decimal(value, 65535)
+
     if not words or words[0] not in OPERATORS:
         return None
     op = pop(words)
-    data = {"operator": op, "first": decimal(pop(words), 65535)}
+    data = {"operator": op, "first": port()}
     if op == "range":
-        data["last"] = decimal(pop(words), 65535)
+        data["last"] = port()
         if data["last"] < data["first"]:
             raise ConfigError("Descending access list port range")
     return data
@@ -196,10 +242,10 @@ def ace(platform, group, line):
     entry["source"] = address(words, family, platform)
     if extended:
         transport = proto in {"tcp", "udp"}
-        if transport and (match := port_match(words)):
+        if transport and (match := port_match(words, platform, proto)):
             entry["source-port"] = match
         entry["destination"] = address(words, family, platform)
-        if transport and (match := port_match(words)):
+        if transport and (match := port_match(words, platform, proto)):
             entry["destination-port"] = match
     ios6 = family == 6 and platform in {"ios", "iosxe"}
     xr6 = family == 6 and platform == "iosxr"
@@ -462,7 +508,35 @@ def bind_cmd(platform, family):
     return "ipv6 access-group" if platform == "eos" else "ipv6 traffic-filter"
 
 
+_PACL = {"ipv4": "ip port access-group", "ipv6": "ipv6 port traffic-filter"}
+
+
+def validate_port_scope(name, cfg):
+    bindings = cfg.get("access-group", [])
+    if not any("scope" in binding for binding in bindings):
+        return
+    if (
+        not re.fullmatch(
+            r"(?:Ethernet[1-9][0-9]*/[1-9][0-9]*(?:/[1-9][0-9]*)?|port-channel[1-9][0-9]{0,3})",
+            name,
+        )
+        or "channel-group" in cfg
+        or len(bindings) != 1
+    ):
+        raise ConfigError("Expected a Layer 2 Nexus port or port channel with ingress port ACLs")
+
+
 def attachment(platform, line):
+    if platform == "nxos":
+        for family, prefix in _PACL.items():
+            if match := re.fullmatch(prefix + r" (\S+) in", line):
+                return {
+                    "family": family,
+                    "platform": platform,
+                    "name": match[1],
+                    "direction": "in",
+                    "scope": "port",
+                }
     for family in ("ipv4", "ipv6"):
         prefix = bind_cmd(platform, family)
         if m := re.fullmatch(prefix + r" (\S+) (\S+)", line):
@@ -488,6 +562,11 @@ def attachments(platform, cfg):
         if platform != group["platform"]:
             raise ConfigError("ACL attachments require the original target")
         direction = group["direction"]
+        if group.get("scope") == "port":
+            if platform != "nxos" or direction != "in":
+                raise ConfigError("NX-OS port ACLs require ingress")
+            lines.append(f" {_PACL[group['family']]} {group['name']} in")
+            continue
         if platform == "iosxr":
             direction = {"in": "ingress", "out": "egress"}[direction]
         lines.append(f" {bind_cmd(platform, group['family'])} {group['name']} {direction}")

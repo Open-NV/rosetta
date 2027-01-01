@@ -43,6 +43,7 @@ Commands:
   macsec-status  compare switch status with a detached MACsec profile
   license-help   check licensing command help and keyless hardware entropy selection
   ospf-paths     verify OSPF equal-cost path limits across two routing contexts
+  acl-portable   read back dual-stack filters and Ethernet1 bindings
   pause-priority check whether priority rules survive PFC mode changes on Ethernet1
   pause-link     compare flow control settings and operational state on Ethernet1
   ospf-portable  replay a fixed isolated OSPFv2 interface CLI sequence
@@ -302,10 +303,11 @@ load_image() {
 run_configuration() {
   local cid="$1" mode="${2:-baseline}"
   need_cmd python3
-  if [[ "$mode" == 'ospf-portable' || "$mode" == 'pause-link' || "$mode" == 'pause-priority' ]]; then
+  if [[ "$mode" == 'ospf-portable' || "$mode" == 'pause-link' || "$mode" == 'pause-priority' || "$mode" == 'acl-portable' ]]; then
     local observation_dir="$CAPTURE_DIR/$mode" probe_file=ospf/portable.py
     if [[ "$mode" == 'pause-link' ]]; then probe_file=link/pause.py; fi
     if [[ "$mode" == 'pause-priority' ]]; then probe_file=link/priority.py; fi
+    if [[ "$mode" == 'acl-portable' ]]; then probe_file=link/acl.py; fi
     mkdir -p "$observation_dir" || return 1
     chmod 700 "$observation_dir"
     run_bounded 300 "$observation_dir/session.log" python3 "$SCRIPT_DIR/$probe_file" \
@@ -979,7 +981,7 @@ start_container() {
   if [[ "$scenario" == macsec || "$scenario" == macsec-portable || "$scenario" == environment ]]; then mode=views; fi
   if [[ "$scenario" == learning ]]; then mode=fdb; fi
   if [[ "$scenario" == isis-exchange ]]; then mode=isis-peer; fi
-  if [[ "$scenario" == ospf-portable || "$scenario" == pause-link || "$scenario" == pause-priority ]]; then mode=rip-peer; fi
+  if [[ "$scenario" == ospf-portable || "$scenario" == pause-link || "$scenario" == pause-priority || "$scenario" == acl-portable ]]; then mode=rip-peer; fi
   if [[ "$scenario" == dcbx || "$scenario" == lldp || "$scenario" == extranet || "$scenario" == extranet-offset ]]; then mode=rip-peer; fi
   if [[ "$scenario" == l2_forwarding ]]; then mode=ethernet-security; fi
   if [[ "$scenario" == bgp-openconfig || "$scenario" == bgp-reflector ]]; then mode=peer; fi
@@ -1249,7 +1251,7 @@ case "$command_name" in
   macsec) start_container macsec ;;
   dcbx) start_container dcbx ;;
   lldp) start_container lldp ;;
-  ospf-portable|pause-link|pause-priority) start_container "$command_name" ;;
+  ospf-portable|pause-link|pause-priority|acl-portable) start_container "$command_name" ;;
   learning) start_container learning ;;
   l2-forwarding) start_container l2_forwarding ;;
   bindings) start_container bindings ;;

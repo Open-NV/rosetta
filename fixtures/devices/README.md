@@ -1,5 +1,7 @@
 # Combined device configurations
 
+[Compare dual-stack access lists](../../docs/openconfig-acl.md) across [all eight operating profiles](acl/). Each example is an isolated test input. The final deny can interrupt control traffic.
+
 The [dual-stack Catalyst case](iosxe-routing/candidate.cfg) ties a synthetic
 BGP and OSPF configuration to a [fixed lab plan](../../docs/iosxe-routing.md)
 and [expected typed model](iosxe-routing/model.json).

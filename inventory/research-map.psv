@@ -4931,3 +4931,7 @@ sonic-ospf-ethernet-cost|OSPF convergence
 eos-ospf-ethernet-initial|OSPF convergence
 eos-ospf-ethernet-override|OSPF convergence
 eos-ospf-ethernet-remove-membership|OSPF convergence
+nxos-pacl-ipv4-ethernet|ACL bindings
+nxos-pacl-ipv4-port-channel|ACL bindings
+nxos-pacl-ipv6-ethernet|ACL bindings
+nxos-pacl-ipv6-port-channel|ACL bindings

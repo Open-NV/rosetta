@@ -11,6 +11,8 @@ The ntc_rosetta package includes the upstream OpenConfig and NTC models
 and their licenses, plus IETF modules with individual copyright notices.
 OpenNV updated the bundled OpenConfig Ethernet and aggregation conditions
 to recognize the configured interface type in configuration-only documents.
+OpenNV corrected the bundled OpenConfig ACL identity checks for qualified
+JSON values and the endpoint range pattern in openconfig-packet-match-types.
 OpenNV aligned the iana-if-type prefix in openconfig-vlan with the canonical
 identity string used by Yangson for routed VLAN interface type checks.
 OpenNV aligned the openconfig-network-instance routing conditions with

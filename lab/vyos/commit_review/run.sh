@@ -9,8 +9,10 @@ image=opennv-rosetta-vyos-lab:local
 test -r "$iso" && test -r "$iso.minisig" || exit 2
 test "$#" -ge 1 && test "$#" -le 2 && test ! -e "$1" && test ! -L "$1" || exit 2
 plan=${2:-commit_review}
-case "$plan" in commit_review|access_review|bgp_review|filter_review|ntp_review|ntp_recovery) ;; *) exit 2 ;; esac
+case "$plan" in commit_review|access_review|bgp_review|filter_review|acl_review|ntp_review|ntp_recovery) ;; *) exit 2 ;; esac
 candidate="$here/../$plan"
+commands="$candidate/candidate.set"
+if [[ "$plan" == acl_review ]]; then commands="$root/fixtures/devices/acl/vyos.cfg"; fi
 PYTHONPATH="$root" python3 "$candidate/preflight.py"
 running=$(docker ps -a --format '{{.Image}} {{.Names}}')
 container_name=${ROSETTA_BATCH_CONTAINER_NAME:-opennv-rosetta-lab}
@@ -37,7 +39,7 @@ cid=$(docker create --pull=never --interactive --name "$container_name" --networ
   --mount "type=bind,src=$iso,dst=/inputs/live.iso,readonly" \
   --mount "type=bind,src=$iso.minisig,dst=/inputs/live.iso.minisig,readonly" \
   --mount "type=bind,src=$here,dst=/review,readonly" \
-  --mount "type=bind,src=$candidate/candidate.set,dst=/inputs/candidate.set,readonly" \
+  --mount "type=bind,src=$commands,dst=/inputs/candidate.set,readonly" \
   --mount "type=bind,src=$out,dst=/scratch" --entrypoint /bin/sh "$image_id" /review/boot.sh "$plan")
 [[ "$cid" =~ ^[0-9a-f]{64}$ ]] || exit 2
 echo "$cid" > "$out/container.id"

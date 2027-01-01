@@ -11092,7 +11092,330 @@
     "native_sha256": "20d8e65b8c511c4a143b20372cd1bb917bced9e1951fe0b1b7544668bac42e70",
     "statements": 5,
     "syntax_sha256": "bc2f759c0a1061ed4d4c41afd49ce3ed3a5f8477d63c9d9db7ab37508e8a5f44",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 1,
+                  "protocol": "ip",
+                  "sequence": 10,
+                  "source": {
+                    "prefix": "198.51.100.0/24"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-PORT",
+              "platform": "nxos",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "in",
+                    "family": "ipv4",
+                    "name": "LAB-PORT",
+                    "platform": "nxos",
+                    "scope": "port"
+                  }
+                ],
+                "name": "Ethernet1/10",
+                "routed": false
+              },
+              "name": "Ethernet1/10"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-pacl-ipv4-ethernet": {
+    "native_sha256": "2f3e309b673a4de8043bca726da4a975a3926240ce07297029c21842c3cd41ee",
+    "statements": 6,
+    "syntax_sha256": "3ebf91690dee123217fd9469d7ec93d5b51ab1d5045ffe33e9b720701b8c9515",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "destination-port": {
+                    "first": 443,
+                    "operator": "eq"
+                  },
+                  "position": 1,
+                  "protocol": "tcp",
+                  "sequence": 10,
+                  "source": {
+                    "prefix": "198.51.100.0/24"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 2,
+                  "protocol": "ip",
+                  "sequence": 90,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "PACL4",
+              "platform": "nxos",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "in",
+                    "family": "ipv4",
+                    "name": "PACL4",
+                    "platform": "nxos",
+                    "scope": "port"
+                  }
+                ],
+                "name": "Ethernet1/11",
+                "routed": false
+              },
+              "name": "Ethernet1/11"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-pacl-ipv4-port-channel": {
+    "native_sha256": "ee19a5673f6fa577d6b7a04ebbcc9c8ed89407a36e84405f50b3f893b6f4b7ee",
+    "statements": 6,
+    "syntax_sha256": "ed98738cb6fea26daf05e261e7c2384e921e25ec4e2021636624d0cb60248c79",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "destination-port": {
+                    "first": 443,
+                    "operator": "eq"
+                  },
+                  "position": 1,
+                  "protocol": "tcp",
+                  "sequence": 10,
+                  "source": {
+                    "prefix": "198.51.100.0/24"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 2,
+                  "protocol": "ip",
+                  "sequence": 90,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "PACL4",
+              "platform": "nxos",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "in",
+                    "family": "ipv4",
+                    "name": "PACL4",
+                    "platform": "nxos",
+                    "scope": "port"
+                  }
+                ],
+                "name": "port-channel10",
+                "routed": false
+              },
+              "name": "port-channel10"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-pacl-ipv6-ethernet": {
+    "native_sha256": "558b2c4da4c6a2014189a32216334c2747100c7362c419057c8147174a9a49fa",
+    "statements": 6,
+    "syntax_sha256": "757474c84f6d98085718ed721e68ca113e621b2f6be8a5b9cf27e112dea1a253",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "destination-port": {
+                    "first": 443,
+                    "operator": "eq"
+                  },
+                  "position": 1,
+                  "protocol": "tcp",
+                  "sequence": 10,
+                  "source": {
+                    "prefix": "2001:db8:20::/64"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 2,
+                  "protocol": "ipv6",
+                  "sequence": 90,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "PACL6",
+              "platform": "nxos",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "in",
+                    "family": "ipv6",
+                    "name": "PACL6",
+                    "platform": "nxos",
+                    "scope": "port"
+                  }
+                ],
+                "name": "Ethernet1/11",
+                "routed": false
+              },
+              "name": "Ethernet1/11"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-pacl-ipv6-port-channel": {
+    "native_sha256": "2dd1296c24ce0c9d389ab469c15e14c93776bc9ec28a345aace36860c20176d7",
+    "statements": 6,
+    "syntax_sha256": "9e1d237f7fe034a121cc87043bcbefdb5a20265fb84706aa0469670d25173442",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "destination-port": {
+                    "first": 443,
+                    "operator": "eq"
+                  },
+                  "position": 1,
+                  "protocol": "tcp",
+                  "sequence": 10,
+                  "source": {
+                    "prefix": "2001:db8:20::/64"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 2,
+                  "protocol": "ipv6",
+                  "sequence": 90,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "PACL6",
+              "platform": "nxos",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "in",
+                    "family": "ipv6",
+                    "name": "PACL6",
+                    "platform": "nxos",
+                    "scope": "port"
+                  }
+                ],
+                "name": "port-channel10",
+                "routed": false
+              },
+              "name": "port-channel10"
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-partner-ospf-connected": {
     "native_sha256": "9b7973fcb6da064ca5f22bc4e5c606b6285ef2715fb0453403f2178b10c8d8d4",

@@ -134,6 +134,7 @@ def main():
         "validate",
         "merge",
         "check-sonic-ospf",
+        "check-sonic-acl",
         "check-sonic-redirect",
         "check-sonic-frr-rip",
         "check-sonic-frr-link",
@@ -175,6 +176,13 @@ def main():
                 help="Repeat for every intended peer",
             )
         cmd.add_argument("input", type=Path)
+        if name == "check-sonic-acl":
+            cmd.add_argument(
+                "--status",
+                type=Path,
+                required=True,
+                help="Saved ACL readback and table and rule state",
+            )
         if name == "check-iosxe-eogre":
             cmd.add_argument(
                 "--status", type=Path, required=True, help="Saved show interface Tunnel output"
@@ -1027,6 +1035,14 @@ def main():
             if not report["passed_observation_checks"]:
                 raise SystemExit(1)
             return
+        if args.action == "check-sonic-acl":
+            from .sonic_acl_check import check_sonic_acl
+
+            report = check_sonic_acl(text, args.status.read_text(encoding="utf-8"))
+            print(json.dumps(report, indent=2))
+            if not report["passed_known_checks"]:
+                raise SystemExit(1)
+            return
         if args.action in {"check-sonic-ospf", "check-sonic-redirect"}:
             from .sonic_redirect_check import check_sonic_redirect
 
@@ -1127,6 +1143,8 @@ def main():
             cli.error("Cannot read or validate the SONiC FRR routing files or link settings")
         if args.action in {"parse-sonic-frr-bgp", "translate-sonic-frr-bgp"}:
             cli.error("Cannot read or validate the standalone SONiC FRR BGP configuration")
+        if args.action == "check-sonic-acl":
+            cli.error("Cannot compare the SONiC ACL configuration and status sample")
         if args.action == "check-sonic-redirect":
             cli.error("Cannot read or validate the SONiC redirect observation")
         if args.action == "audit-macsec-template":

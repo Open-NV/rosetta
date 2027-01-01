@@ -19,6 +19,9 @@ if {$plan eq "commit_review" && [llength $lines]==10} {
 } elseif {$plan eq "bgp_review" && [llength $lines]==9} {
     set groups {ipv4 0 6 ipv6 7 8}
     set peer 192.0.2.102
+} elseif {$plan eq "acl_review" && [llength $lines] == 22} {
+    set groups {ipv4 0 10 ipv6 11 21}
+    set peer 192.0.2.10
 } elseif {$plan eq "filter_review" && [llength $lines] == 38} {
     set groups {ipv4 0 19 ipv6 20 37}
     set peer 192.0.2.102
@@ -80,6 +83,14 @@ proc snapshot {tag} {
             if {[string match "set protocols bgp *" $line]} {
                 lappend rows $line
             } elseif {[string match "*set protocols bgp*" $line]} {
+                incr suspect
+            }
+            continue
+        }
+        if {$plan eq "acl_review"} {
+            if {[regexp {^set firewall ipv[46] name( |$)} $line]} {
+                lappend rows $line
+            } elseif {[regexp {set firewall ipv[46] name} $line]} {
                 incr suspect
             }
             continue
