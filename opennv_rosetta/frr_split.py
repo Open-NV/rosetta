@@ -38,6 +38,20 @@ class Ospf6Router:
 
 
 @dataclass(frozen=True)
+class OspfInterface:
+    name: str
+    area: str
+    cost: int | None = None
+
+
+@dataclass(frozen=True)
+class OspfRouter:
+    router_id: str
+    maximum_paths: int | None = None
+    passive_interfaces: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
 class IsisInterface:
     name: str
     process: str
@@ -122,10 +136,12 @@ class FrrSplitConfig:
     nexthop_groups: tuple[NexthopGroup, ...] = ()
     pbr_maps: tuple[PbrMap, ...] = ()
     pbr_attachments: tuple[PbrAttachment, ...] = ()
+    ospf_interfaces: tuple[OspfInterface, ...] = ()
+    ospf_router: OspfRouter | None = None
 
 
 def _bad() -> ConfigError:
-    return ConfigError("Invalid or unsupported FRR OSPFv3/IS-IS/PBR configuration")
+    return ConfigError("Invalid or unsupported FRR OSPF/IS-IS/PBR configuration")
 
 
 def _valid_name(value: object) -> bool:
@@ -210,6 +226,7 @@ def validate_frr_split(config: FrrSplitConfig) -> FrrSplitConfig:
     if not isinstance(config, FrrSplitConfig):
         raise _bad()
     fields = (
+        config.ospf_interfaces,
         config.ospf6_interfaces,
         config.isis_interfaces,
         config.nexthop_groups,
@@ -220,11 +237,44 @@ def validate_frr_split(config: FrrSplitConfig) -> FrrSplitConfig:
         raise _bad()
 
     ospf_names: set[str] = set()
+    for item in config.ospf_interfaces:
+        if (
+            not isinstance(item, OspfInterface)
+            or not _valid_interface(item.name)
+            or item.name in ospf_names
+            or not _valid_ip(item.area, 4)
+            or (
+                item.cost is not None
+                and (type(item.cost) is not int or not 1 <= item.cost <= 65535)
+            )
+        ):
+            raise _bad()
+        ospf_names.add(item.name)
+    if config.ospf_router is not None:
+        router = config.ospf_router
+        if (
+            not isinstance(router, OspfRouter)
+            or not _valid_ip(router.router_id, 4)
+            or (
+                router.maximum_paths is not None
+                and (type(router.maximum_paths) is not int or not 1 <= router.maximum_paths <= 64)
+            )
+            or not isinstance(router.passive_interfaces, tuple)
+            or any(not _valid_interface(name) for name in router.passive_interfaces)
+            or len(set(router.passive_interfaces)) != len(router.passive_interfaces)
+            or any(name not in ospf_names for name in router.passive_interfaces)
+            or not config.ospf_interfaces
+        ):
+            raise _bad()
+    elif config.ospf_interfaces:
+        raise _bad()
+
+    ospf6_names: set[str] = set()
     for item in config.ospf6_interfaces:
         if (
             not isinstance(item, Ospf6Interface)
             or not _valid_interface(item.name)
-            or item.name in ospf_names
+            or item.name in ospf6_names
             or (item.area is not None and not _valid_ip(item.area, 4))
             or (
                 item.cost is not None
@@ -249,7 +299,7 @@ def validate_frr_split(config: FrrSplitConfig) -> FrrSplitConfig:
             )
         ):
             raise _bad()
-        ospf_names.add(item.name)
+        ospf6_names.add(item.name)
     if config.ospf6_router is not None:
         if not isinstance(config.ospf6_router, Ospf6Router) or not _valid_ip(
             config.ospf6_router.router_id, 4
@@ -474,7 +524,7 @@ def validate_frr_split(config: FrrSplitConfig) -> FrrSplitConfig:
         ):
             raise _bad()
         attachment_names.add(attachment.interface)
-    if not any((config.ospf6_router, config.isis_router, config.pbr_maps)):
+    if not any((config.ospf_router, config.ospf6_router, config.isis_router, config.pbr_maps)):
         raise _bad()
     return config
 
@@ -489,9 +539,11 @@ def parse_frr_split(text: str) -> FrrSplitConfig:
         raise _bad()
 
     ospf_interfaces: dict[str, dict[str, object]] = {}
+    ospfv2_interfaces: dict[str, dict[str, object]] = {}
     isis_interfaces: dict[str, dict[str, object]] = {}
     pbr_attachments: dict[str, str] = {}
     ospf_router: dict[str, object] | None = None
+    ospfv2_router: dict[str, object] | None = None
     isis_router: dict[str, object] | None = None
     groups: dict[str, list[tuple[str, str]]] = {}
     maps: dict[tuple[str, int], dict[str, object]] = {}
@@ -515,6 +567,10 @@ def parse_frr_split(text: str) -> FrrSplitConfig:
                 if current_name in ospf_interfaces:
                     raise _bad()
                 ospf_interfaces[current_name] = current.copy()
+            if current.keys() & {"ospfv2_area", "ospfv2_cost"}:
+                if current_name in ospfv2_interfaces or "ospfv2_area" not in current:
+                    raise _bad()
+                ospfv2_interfaces[current_name] = current.copy()
             if "point_to_point" in current or any(k.startswith("isis_") for k in current):
                 if "isis_name" not in current or current_name in isis_interfaces:
                     raise _bad()
@@ -525,6 +581,9 @@ def parse_frr_split(text: str) -> FrrSplitConfig:
                 pbr_attachments[current_name] = str(current["pbr"])
         if current_type == "router-ospf6" and isinstance(current, dict):
             if set(current) != {"router_id"}:
+                raise _bad()
+        if current_type == "router-ospf" and isinstance(current, dict):
+            if "router_id" not in current:
                 raise _bad()
         if current_type == "router-isis" and isinstance(current, dict):
             if "net" not in current:
@@ -558,6 +617,18 @@ def parse_frr_split(text: str) -> FrrSplitConfig:
                 assert isinstance(current, dict)
                 if parts == ["ipv6", "ospf6", "passive"] and "ospf6" not in current:
                     current["ospf6"] = True
+                elif len(parts) == 4 and parts[:3] == ["ip", "ospf", "area"]:
+                    if "ospfv2_area" in current or not _valid_ip(parts[3], 4):
+                        raise _bad()
+                    current["ospfv2_area"] = parts[3]
+                elif len(parts) == 4 and parts[:3] == ["ip", "ospf", "cost"]:
+                    if (
+                        "ospfv2_cost" in current
+                        or not _UINT.fullmatch(parts[3])
+                        or not 1 <= int(parts[3]) <= 65535
+                    ):
+                        raise _bad()
+                    current["ospfv2_cost"] = int(parts[3])
                 elif (
                     len(parts) == 4
                     and parts[:3] == ["ipv6", "ospf6", "network"]
@@ -639,6 +710,29 @@ def parse_frr_split(text: str) -> FrrSplitConfig:
                 if not _valid_ip(parts[2], 4):
                     raise _bad()
                 current["router_id"] = parts[2]
+            elif current_type == "router-ospf":
+                assert isinstance(current, dict)
+                if len(parts) == 3 and parts[:2] == ["ospf", "router-id"]:
+                    if "router_id" in current or not _valid_ip(parts[2], 4):
+                        raise _bad()
+                    current["router_id"] = parts[2]
+                elif len(parts) == 2 and parts[0] == "maximum-paths":
+                    if (
+                        "maximum_paths" in current
+                        or not _UINT.fullmatch(parts[1])
+                        or not 1 <= int(parts[1]) <= 64
+                    ):
+                        raise _bad()
+                    current["maximum_paths"] = int(parts[1])
+                elif len(parts) == 2 and parts[0] == "passive-interface":
+                    if not _valid_interface(parts[1]):
+                        raise _bad()
+                    passive = current.setdefault("passive_interfaces", [])
+                    if not isinstance(passive, list) or parts[1] in passive:
+                        raise _bad()
+                    passive.append(parts[1])
+                else:
+                    raise _bad()
             elif current_type == "router-isis":
                 assert isinstance(current, dict)
                 if len(parts) == 2 and parts[0] == "net" and "net" not in current:
@@ -794,6 +888,11 @@ def parse_frr_split(text: str) -> FrrSplitConfig:
                 raise _bad()
             ospf_router = {}
             current_type, current = "router-ospf6", ospf_router
+        elif raw == "router ospf":
+            if ospfv2_router is not None:
+                raise _bad()
+            ospfv2_router = {}
+            current_type, current = "router-ospf", ospfv2_router
         elif len(parts) == 3 and parts[:2] == ["router", "isis"] and _valid_name(parts[2]):
             if isis_router is not None:
                 raise _bad()
@@ -836,6 +935,17 @@ def parse_frr_split(text: str) -> FrrSplitConfig:
     if ospf_router is not None and set(ospf_router) != {"router_id"}:
         raise _bad()
     ospf_typed = Ospf6Router(str(ospf_router["router_id"])) if ospf_router is not None else None
+    ospfv2_items = tuple(
+        OspfInterface(name, str(data["ospfv2_area"]), data.get("ospfv2_cost"))
+        for name, data in sorted(ospfv2_interfaces.items())
+    )
+    ospfv2_typed = None
+    if ospfv2_router is not None:
+        ospfv2_typed = OspfRouter(
+            str(ospfv2_router["router_id"]),
+            ospfv2_router.get("maximum_paths"),
+            tuple(sorted(ospfv2_router.get("passive_interfaces", []))),
+        )
 
     isis_typed = None
     if isis_router is not None:
@@ -892,7 +1002,15 @@ def parse_frr_split(text: str) -> FrrSplitConfig:
     )
     return validate_frr_split(
         FrrSplitConfig(
-            ospf_items, ospf_typed, isis_items, isis_typed, group_items, map_items, attachment_items
+            ospf_items,
+            ospf_typed,
+            isis_items,
+            isis_typed,
+            group_items,
+            map_items,
+            attachment_items,
+            ospfv2_items,
+            ospfv2_typed,
         )
     )
 
@@ -901,6 +1019,19 @@ def render_frr_split(config: FrrSplitConfig) -> str:
     """Render a validated config in deterministic canonical order."""
     validate_frr_split(config)
     lines: list[str] = []
+    for item in config.ospf_interfaces:
+        lines.append(f"interface {item.name}")
+        lines.append(f" ip ospf area {item.area}")
+        if item.cost is not None:
+            lines.append(f" ip ospf cost {item.cost}")
+        lines.append("!")
+    if config.ospf_router is not None:
+        router = config.ospf_router
+        lines.extend(("router ospf", f" ospf router-id {router.router_id}"))
+        if router.maximum_paths is not None:
+            lines.append(f" maximum-paths {router.maximum_paths}")
+        lines.extend(f" passive-interface {name}" for name in router.passive_interfaces)
+        lines.append("!")
     for item in config.ospf6_interfaces:
         lines.append(f"interface {item.name}")
         if item.area is not None:

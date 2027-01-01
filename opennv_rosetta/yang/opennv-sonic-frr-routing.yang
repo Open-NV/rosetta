@@ -3,7 +3,7 @@ module opennv-sonic-frr-routing {
   namespace "urn:opennv:sonic-frr-routing";
   prefix osfr;
   organization "OpenNV";
-  description "Typed standalone SONiC FRR OSPFv3, IS-IS, SR and PBR subset.";
+  description "Typed standalone SONiC FRR OSPFv2/v3, IS-IS, SR and PBR subset.";
   revision 2027-01-01 { description "Initial strict structured routing profile."; }
 
   typedef ifname {
@@ -22,6 +22,17 @@ module opennv-sonic-frr-routing {
   typedef net { type string { pattern '[0-9A-Fa-f]{2}(\.[0-9A-Fa-f]{2,4})+\.00'; } }
 
   container routing-config {
+    list ospf-interface {
+      key "name";
+      leaf name { type ifname; }
+      leaf area { type ipv4; mandatory true; }
+      leaf cost { type uint16 { range "1..65535"; } }
+    }
+    container ospf-router { presence "OSPFv2 router stanza";
+      leaf router-id { type ipv4; mandatory true; }
+      leaf maximum-paths { type uint8 { range "1..64"; } }
+      leaf-list passive-interfaces { type ifname; }
+    }
     list ospf6-interface {
       key "name";
       leaf name { type ifname; }

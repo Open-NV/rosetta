@@ -19,6 +19,8 @@ from .frr_split import (
     NexthopGroup,
     Ospf6Interface,
     Ospf6Router,
+    OspfInterface,
+    OspfRouter,
     PbrAttachment,
     PbrMap,
     parse_frr_split,
@@ -53,6 +55,7 @@ def _leaves(record, *, omit=()):
 def _to_json(config: FrrSplitConfig) -> dict:
     body = {
         "ospf6-interface": [_leaves(x) for x in config.ospf6_interfaces],
+        "ospf-interface": [_leaves(x) for x in config.ospf_interfaces],
         "isis-interface": [_leaves(x) for x in config.isis_interfaces],
         "nexthop-group": [
             {
@@ -69,6 +72,8 @@ def _to_json(config: FrrSplitConfig) -> dict:
     }
     if config.ospf6_router:
         body["ospf6-router"] = _leaves(config.ospf6_router)
+    if config.ospf_router:
+        body["ospf-router"] = _leaves(config.ospf_router)
     if config.isis_router:
         router = config.isis_router
         row = _leaves(router, omit=("prefix_sids",))
@@ -85,6 +90,11 @@ def _params(row):
 def _from_json(candidate: dict) -> FrrSplitConfig:
     body = candidate[ROOT]
     isis = None
+    ospf_router = None
+    if "ospf-router" in body:
+        router = _params(body["ospf-router"])
+        router["passive_interfaces"] = tuple(router.get("passive_interfaces", ()))
+        ospf_router = OspfRouter(**router)
     if "isis-router" in body:
         router = _params(body["isis-router"])
         sids = tuple(IsisPrefixSid(**sid) for sid in router.pop("prefix_sid", ()))
@@ -99,6 +109,10 @@ def _from_json(candidate: dict) -> FrrSplitConfig:
         fields.setdefault("ipv4", False)
         interfaces.append(IsisInterface(**fields))
     return FrrSplitConfig(
+        ospf_interfaces=tuple(
+            OspfInterface(**_params(item)) for item in body.get("ospf-interface", ())
+        ),
+        ospf_router=ospf_router,
         ospf6_interfaces=tuple(
             Ospf6Interface(**_params(item)) for item in body.get("ospf6-interface", ())
         ),
