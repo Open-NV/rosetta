@@ -231,6 +231,7 @@ def arguments(argv=None):
                 "license-help",
                 "macsec-status",
                 "macsec-portable",
+                "fdb-openconfig",
                 "environment",
             }
             and name not in allowed
@@ -422,6 +423,13 @@ def case_counts(job, folder):
 
         report = json.loads((folder / "captures/environment/observations.json").read_bytes())
         passed, total = counts(report)
+    elif job.profile == "eos" and job.args == ("fdb-openconfig",):
+        from lab.eos.fdb.context.probe import WORKER
+        from lab.eos.fdb.context.verify_report import validate_report
+
+        report = json.loads((folder / "captures/fdb-openconfig/observations.json").read_bytes())
+        validate_report(report, WORKER, portable=True)
+        passed = total = len(report["phases"])
     elif job.profile == "eos" and job.args == ("macsec-portable",):
         from lab.eos.macsec.portable import counts
 

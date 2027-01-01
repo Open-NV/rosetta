@@ -269,17 +269,26 @@ def check_phase(phase: str, readback: dict, fdb_table: dict, frames: dict) -> No
         raise CampaignError("forwarding observation mismatch")
 
 
-def run(cid: str, output: Path) -> None:
+def run(cid: str, output: Path, *, portable: bool = False) -> None:
     if not re.fullmatch(r"[0-9a-f]{64}", cid) or output.exists():
         raise ValueError("expected immutable guest ID and new report path")
     verify_owned_container(cid)
     worker_bytes = WORKER.read_bytes()
-    report = {
-        "plan_sha256": signature(PHASES),
-        "worker_sha256": hashlib.sha256(worker_bytes).hexdigest(),
-        "complete": False,
-        "phases": {},
-    }
+    phases = PHASES
+    report = {}
+    if portable:
+        from lab.eos.ethernet_security.probe import status as switchport_status
+        from lab.eos.fdb.context.portable import QUERIES, build
+
+        phases, report["conversions"] = build(PHASES)
+    report.update(
+        {
+            "plan_sha256": signature(phases),
+            "worker_sha256": hashlib.sha256(worker_bytes).hexdigest(),
+            "complete": False,
+            "phases": {},
+        }
+    )
     cli = CampaignCli(cid, time.monotonic() + 360)
     try:
         _command(cli, "exec", "terminal length 0")
@@ -289,7 +298,7 @@ def run(cid: str, output: Path) -> None:
         ):
             raise CampaignError("context collision in fresh guest")
         report["preflight"] = True
-        for phase, paths in PHASES.items():
+        for phase, paths in phases.items():
             result = {"commands": []}
             report["phases"][phase] = result
             _command(cli, "global", "configure")
@@ -307,6 +316,8 @@ def run(cid: str, output: Path) -> None:
                 raw = cli.command("show running-config", "exec", retries=0)
                 projection = project(raw)
                 result[attempt] = {"config": projection}
+                if portable:
+                    result[attempt]["ports"] = switchport_status(cli, QUERIES)
                 result[attempt]["table"] = table(
                     cli.command("show mac address-table static", "exec", retries=0)
                 )
@@ -321,6 +332,6 @@ def run(cid: str, output: Path) -> None:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
+    if len(sys.argv) < 3 or sys.argv[3:] not in ([], ["--openconfig"]):
         raise SystemExit(2)
-    run(sys.argv[1], Path(sys.argv[2]))
+    run(sys.argv[1], Path(sys.argv[2]), portable=len(sys.argv) == 4)

@@ -18,13 +18,21 @@ PHASE_NAMES = ("baseline", "access-pinned", "access-removed", "trunk-pinned", "t
 TOP = {"plan_sha256", "worker_sha256", "complete", "preflight", "phases"}
 
 
-def validate_report(report: object, worker_path: Path | None = None) -> dict:
-    if type(report) is not dict or set(report) != TOP:
+def validate_report(report: object, worker_path: Path | None = None, *, portable=False) -> dict:
+    expected = TOP | {"conversions"} if portable else TOP
+    if type(report) is not dict or set(report) != expected:
         raise ValueError("invalid report fields")
     for key in ("plan_sha256", "worker_sha256"):
         if not isinstance(report[key], str) or not re.fullmatch(r"[0-9a-f]{64}", report[key]):
             raise ValueError("invalid report digest")
-    if report["plan_sha256"] != signature(PHASES):
+    plan = PHASES
+    if portable:
+        from lab.eos.fdb.context.portable import build, verify_readback
+
+        plan, conversions = build(PHASES)
+        if report["conversions"] != conversions:
+            raise ValueError("static MAC translations changed")
+    if report["plan_sha256"] != signature(plan):
         raise ValueError("plan digest mismatch")
     if (
         worker_path
@@ -44,23 +52,28 @@ def validate_report(report: object, worker_path: Path | None = None) -> dict:
             raise ValueError("transition command was not accepted")
         for attempt in ("first", "repeat"):
             state = row[attempt]
-            if type(state) is not dict or set(state) != {"config", "table", "frames"}:
+            fields = {"config", "table", "frames"}
+            if portable:
+                fields.add("ports")
+            if type(state) is not dict or set(state) != fields:
                 raise ValueError("invalid observation fields")
             check_phase(name, state["config"], state["table"], state["frames"])
+            if portable:
+                verify_readback(state, conversions, name)
         if row["first"] != row["repeat"]:
             raise ValueError("inconsistent observations")
     return report
 
 
-def main(path: str) -> int:
+def main(path: str, *, portable=False) -> int:
     report_path = Path(path)
     report = json.loads(report_path.read_text(encoding="utf-8"))
-    validate_report(report, Path(__file__).with_name("frames.py"))
+    validate_report(report, Path(__file__).with_name("frames.py"), portable=portable)
     print("validated EOS FDB context transition report")
     return 0
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
+    if len(sys.argv) < 2 or sys.argv[2:] not in ([], ["--openconfig"]):
         raise SystemExit(2)
-    raise SystemExit(main(sys.argv[1]))
+    raise SystemExit(main(sys.argv[1], portable=len(sys.argv) == 3))

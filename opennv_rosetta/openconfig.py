@@ -10,6 +10,7 @@ from yangson.exceptions import YangsonException
 
 from . import encapsulation, ethernet, openconfig_bgp, openconfig_static, sonic, xr_interfaces
 from . import openconfig_ethernet as media
+from . import openconfig_fdb as fdb
 from . import openconfig_lag as lag
 from . import openconfig_lldp as lldp
 from . import openconfig_macsec as macsec
@@ -220,8 +221,10 @@ def _export(
     imported_groups=None,
     imported_controls=None,
     imported_macsec=None,
+    imported_fdb=None,
 ):
     device = deepcopy(candidate[ROOT])
+    entries = fdb.take_native(device, platform) if imported_fdb is None else imported_fdb
     lldp_controls = lldp.take_native(device, platform)
     for row in device.get("interfaces", {}).get("interface", []):
         cfg = row["config"]
@@ -273,6 +276,10 @@ def _export(
     instances = dict(vrfs)
     if "vlans" in device:
         instances["default"] = switched.export_vlans(device["vlans"])
+    if entries:
+        if "vlans" not in device:
+            raise ConfigError("Include the VLANs referenced by static MAC entries")
+        instances["default"]["fdb"] = fdb.export(entries)
     if "routing" in device:
         ports = {
             item["name"]: item["config"]
@@ -375,7 +382,7 @@ def _import_tags(unit):
     raise ConfigError("Expected one exact OpenConfig VLAN match")
 
 
-def _import_vrfs(instances, bindings, device, egresses, platform):
+def _import_vrfs(instances, bindings, device, egresses, platform, entries):
     rows = []
     for vrf in instances["network-instance"]:
         for protocol in vrf.pop("protocols", {}).get("protocol", []):
@@ -386,6 +393,8 @@ def _import_vrfs(instances, bindings, device, egresses, platform):
             else:
                 raise ConfigError("Expected STATIC or default-instance BGP")
         if vrf["name"] == "default":
+            if "fdb" in vrf:
+                entries.extend(fdb.read(vrf.pop("fdb"), platform))
             if "vlans" in vrf:
                 device["vlans"] = switched.import_vlans(vrf)
             continue
@@ -512,6 +521,10 @@ def _ordered(data):
                 # The explicit primary and the schema default are equivalent.
                 group["address"][0]["config"].pop("type", None)
     for vrf in result.get(INSTANCES, {}).get("network-instance", []):
+        if "fdb" in vrf:
+            for row in vrf["fdb"]["mac-table"]["entries"]["entry"]:
+                row["mac-address"] = row["mac-address"].lower()
+                row["config"]["mac-address"] = row["config"]["mac-address"].lower()
         protocols = vrf.get("protocols", {}).get("protocol", [])
         protocols.sort(key=lambda row: (row["identifier"], row["name"]))
         for protocol in protocols:
@@ -607,6 +620,7 @@ def from_openconfig(data, *, platform=None, interface_map=None, vrf_tables=None)
     controls = {}
     port_cfg = {}
     macsec_ports = {}
+    entries = []
     try:
         if macsec.ROOT in data:
             device["macsec"], macsec_ports = macsec.read(data[macsec.ROOT], platform)
@@ -621,7 +635,7 @@ def from_openconfig(data, *, platform=None, interface_map=None, vrf_tables=None)
                     global_cfg
                 )
         if INSTANCES in data:
-            _import_vrfs(deepcopy(data[INSTANCES]), bindings, device, egresses, platform)
+            _import_vrfs(deepcopy(data[INSTANCES]), bindings, device, egresses, platform, entries)
         if INTERFACES in data:
             groups = lag.read(data[INTERFACES]["interface"], data)
             device["interfaces"] = {
@@ -664,6 +678,7 @@ def from_openconfig(data, *, platform=None, interface_map=None, vrf_tables=None)
                 imported_groups=groups,
                 imported_controls=controls,
                 imported_macsec=macsec_ports,
+                imported_fdb=entries,
             )
         ) != _ordered(data):
             raise ConfigError(_ERROR)
@@ -680,5 +695,6 @@ def from_openconfig(data, *, platform=None, interface_map=None, vrf_tables=None)
     lag.bind(device, groups, platform, interface_map or {})
     media.bind(device, controls, platform, interface_map or {})
     openconfig_static.bind_egresses(device, egresses, platform, interface_map or {})
+    fdb.bind(device, entries, platform, interface_map or {})
     switched.prepare_target(device, platform)
     return validate({ROOT: device})

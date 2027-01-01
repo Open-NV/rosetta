@@ -179,6 +179,7 @@ def confirm_eos_ports(device, observations):
             ):
                 raise ConfigError("Trunk VLANs do not match the EOS readback")
         cfg["mode"] = mode
+        cfg["routed"] = False
 
 
 def prepare_source(device, platform):

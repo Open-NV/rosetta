@@ -11,7 +11,10 @@ module openconfig-network-instance {
   //import ietf-inet-types { prefix inet; }
   import ietf-yang-types { prefix "yang"; }
   import ietf-inet-types { prefix "inet"; }
-  import openconfig-network-instance-types { prefix "oc-ni-types"; }
+  // Match the RFC 7951 identity strings compared by Yangson.
+  import openconfig-network-instance-types {
+    prefix "openconfig-network-instance-types";
+  }
   import openconfig-policy-types { prefix "openconfig-policy-types"; }
   import openconfig-routing-policy { prefix "oc-rpol"; }
   import openconfig-local-routing { prefix "oc-loc-rt"; }
@@ -208,8 +211,11 @@ module openconfig-network-instance {
         }
 
         uses l2ni-instance {
-            when "config/type = 'L2VSI' or config/type = 'L2P2P'" +
-                 " or config/type = 'L2L3' or config/type = 'DEFAULT_INSTANCE'" {
+            // OpenNV follows the qualified network-instance identities in OpenConfig.
+            when "./config/type = 'openconfig-network-instance-types:L2VSI'" +
+                 " or ./config/type = 'openconfig-network-instance-types:L2P2P'" +
+                 " or ./config/type = 'openconfig-network-instance-types:L2L3'" +
+                 " or ./config/type = 'openconfig-network-instance-types:DEFAULT_INSTANCE'" {
                     description
                       "Layer 2 configuration parameters included when
                       a network instance is a Layer 2 instance or a
@@ -393,7 +399,9 @@ module openconfig-network-instance {
         }
 
         uses oc-ni-l3:l3ni-route-limit-structural {
-          when "type = 'L3VRF' or type = 'L2L3'" {
+          // As for the FDB, the instance type is a configured identity.
+          when "./config/type = 'openconfig-network-instance-types:L3VRF'" +
+               " or ./config/type = 'openconfig-network-instance-types:L2L3'" {
             description
               "Layer 3 VRF or L2/L3 instances can have route limits
               applied. This is not supported for the default instance.";
@@ -807,7 +815,7 @@ module openconfig-network-instance {
 
     leaf type {
       type identityref {
-        base "oc-ni-types:ENDPOINT_TYPE";
+        base "openconfig-network-instance-types:ENDPOINT_TYPE";
       }
       description
         "The type of endpoint that is referred to by the current
@@ -984,7 +992,7 @@ module openconfig-network-instance {
 
     leaf type {
       type identityref {
-        base "oc-ni-types:NETWORK_INSTANCE_TYPE";
+        base "openconfig-network-instance-types:NETWORK_INSTANCE_TYPE";
       }
       description
         "The type of network instance. The value of this leaf
@@ -1020,7 +1028,7 @@ module openconfig-network-instance {
     }
 
     leaf route-distinguisher {
-      type oc-ni-types:route-distinguisher;
+      type openconfig-network-instance-types:route-distinguisher;
       description
         "The route distinguisher that should be used for the local
         VRF or VSI instance when it is signalled via BGP.";
@@ -1100,7 +1108,7 @@ module openconfig-network-instance {
 
     leaf encapsulation-type {
       type identityref {
-        base oc-ni-types:ENCAPSULATION;
+        base openconfig-network-instance-types:ENCAPSULATION;
       }
       description
         "The on-the-wire encapsulation that should be used when
@@ -1112,7 +1120,7 @@ module openconfig-network-instance {
     // move to L3. (TODO)
     leaf label-allocation-mode {
       type identityref {
-        base oc-ni-types:LABEL_ALLOCATION_MODE;
+        base openconfig-network-instance-types:LABEL_ALLOCATION_MODE;
       }
       description
         "The label allocation mode to be used for L3 entries

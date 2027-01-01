@@ -51,6 +51,7 @@ Commands:
   bfd-static   measure direct static BFD withdrawal and floating route recovery
   lldp      check discovery advertisements and directional controls
   learning  check port and VLAN MAC learning with private Ethernet frames
+  fdb-openconfig  translate Cisco static MAC entries and measure access and trunk forwarding
   fdb-context  measure static unicast access and trunk transitions
   fdb  measure static MAC destinations and link status settings on private ports
   repo-update  compare a nested repository before and after changing its URL
@@ -425,10 +426,11 @@ run_configuration() {
       return 0
       ;;
     fdb-context)
-      local context_dir="$CAPTURE_DIR/$mode"
+      local context_dir="$CAPTURE_DIR/$command_name" option=''
+      if [[ "$command_name" == fdb-openconfig ]]; then option=--openconfig; fi
       mkdir -m700 "$context_dir" || return 1
-      run_bounded 420 "$context_dir/session.log" python3 "$SCRIPT_DIR/fdb/context/probe.py" "$cid" "$context_dir/observations.json" || return $?
-      python3 "$SCRIPT_DIR/fdb/context/verify_report.py" "$context_dir/observations.json" || return $?
+      run_bounded 420 "$context_dir/session.log" python3 "$SCRIPT_DIR/fdb/context/probe.py" "$cid" "$context_dir/observations.json" ${option:+"$option"} || return $?
+      python3 "$SCRIPT_DIR/fdb/context/verify_report.py" "$context_dir/observations.json" ${option:+"$option"} || return $?
       ;;
     fdb)
       local fdb_dir="$CAPTURE_DIR/$mode"
@@ -1209,6 +1211,7 @@ case "$command_name" in
   apis) start_container apis ;;
   banners) start_container banners ;;
   vlan-restart|vlan-path|ethernet-security|source-guard|views|secondary|smart-relay|client-lease|static-paths|management|transactions|timed-session|license-help|macsec-status|macsec-portable|ospf-paths|fdb|fdb-context|bfd-static|bfd-auto|bfd-distance|bfd-help|declarations|repositories|hierarchy|repo-update) start_container "$command_name" ;;
+  fdb-openconfig) start_container fdb-context ;;
   static-traffic) start_container static-traffic ;;
   environment) start_container environment ;;
   macsec) start_container macsec ;;
