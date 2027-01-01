@@ -3,7 +3,7 @@
 import re
 
 from . import openconfig_policy as policy
-from .bgp import PEER_ACTIVATION
+from .bgp import IOS, PEER_ACTIVATION
 from .model import ConfigError
 
 PROTOCOL = {"identifier": "openconfig-policy-types:BGP", "name": "BGP"}
@@ -82,16 +82,70 @@ def _export_neighbor(peer, platform, policies):
     return row
 
 
-def _activate(neighbor, name, config, policies):
+_LIMIT_PLATFORMS = IOS | _NESTED
+_LIMIT_LEAVES = {
+    "maximum-prefix": "max-prefixes",
+    "threshold-percent": "warning-threshold-pct",
+    "warning-only": "prevent-teardown",
+}
+
+
+def _export_limit(controls, platform):
+    """Project only the receive limit on this peer and address family."""
+    profile = controls["profile"]
+    if (
+        profile not in _LIMIT_PLATFORMS
+        or platform not in (None, profile)
+        or "maximum-prefix" not in controls
+        or controls.keys() - {"profile", *_LIMIT_LEAVES, "restart-minutes", "restart-seconds"}
+    ):
+        raise ConfigError("Cannot preserve the BGP limit scope or overflow action")
+    config = {oc: controls[key] for key, oc in _LIMIT_LEAVES.items() if key in controls}
+    if "restart-minutes" in controls:
+        config["restart-timer"] = f"{controls['restart-minutes'] * 60}.0"
+    if "restart-seconds" in controls:
+        config["restart-timer"] = f"{controls['restart-seconds']}.0"
+    return {"prefix-limit": {"config": config}}
+
+
+def _import_limit(family, platform):
+    if platform not in _LIMIT_PLATFORMS:
+        raise ConfigError("Target needs a per-neighbor address-family prefix limit")
+    config = family["prefix-limit"]["config"]
+    if "max-prefixes" not in config or not config["max-prefixes"]:
+        raise ConfigError("Expected a positive inbound prefix limit")
+    controls = {"profile": platform}
+    for key, oc in _LIMIT_LEAVES.items():
+        if oc in config:
+            controls[key] = config[oc]
+    if "restart-timer" in config:
+        timer = config["restart-timer"]
+        if not re.fullmatch(r"[1-9][0-9]{0,6}\.0", timer):
+            raise ConfigError("Prefix restart requires positive whole seconds")
+        seconds = int(timer[:-2])
+        if platform == "sonic":
+            controls["restart-seconds"] = seconds
+        elif seconds % 60:
+            raise ConfigError("Target prefix restart requires whole minutes")
+        else:
+            controls["restart-minutes"] = seconds // 60
+    return controls
+
+
+def _activate(neighbor, name, config, policies, platform):
     if name not in _FAMILIES or config.get("activate") is not True:
         raise ConfigError("Expected explicit BGP unicast activation")
-    if "apply-policy" in neighbor and (name != "ipv4-unicast" or len(config) > 1):
+    filters = {
+        key: value for key, value in config.items() if key not in {"activate", "peer-controls"}
+    }
+    if "apply-policy" in neighbor and (name != "ipv4-unicast" or filters):
         raise ConfigError("Cannot mix session-level IPv4 filters and additional family settings")
     af = _FAMILIES[name]
     rows = neighbor.setdefault("afi-safis", {"afi-safi": []})["afi-safi"]
     row = {"afi-safi-name": af, "config": {"afi-safi-name": af, "enabled": True}}
-    if len(config) > 1:
-        filters = {key: value for key, value in config.items() if key != "activate"}
+    if "peer-controls" in config:
+        row[name] = _export_limit(config["peer-controls"], platform)
+    if filters:
         row["apply-policy"] = policy.apply_policy(filters, name.split("-")[0], policies)
     rows.append(row)
 
@@ -117,7 +171,7 @@ def export_bgp(bgp, platform, policies):
         for family in peer.get("neighbor-afi-safi", []):
             if family["profile"] not in _NESTED or platform not in (None, family["profile"]):
                 raise ConfigError("BGP neighbor family requires its matching source platform")
-            _activate(row, family["name"], family["config"], policies)
+            _activate(row, family["name"], family["config"], policies, platform)
     global_families = []
     for family in bgp.get("afi-safi", []):
         # A process-level family in XR and NX-OS is independent of any
@@ -141,7 +195,9 @@ def export_bgp(bgp, platform, policies):
         for peer in family["peer"]:
             if peer.keys() != {"address", "config"} or peer["address"] not in neighbors:
                 raise ConfigError("Expected BGP activation for a configured neighbor")
-            _activate(neighbors[peer["address"]], family["name"], peer["config"], policies)
+            _activate(
+                neighbors[peer["address"]], family["name"], peer["config"], policies, platform
+            )
     settings = {
         "global": {"config": global_config},
         "neighbors": {"neighbor": list(neighbors.values())},
@@ -196,6 +252,8 @@ def import_bgp(bgp, platform, device):
             if not name or af["config"].get("enabled") is not True:
                 raise ConfigError("Only explicitly enabled BGP unicast families are supported")
             activation = {"activate": True}
+            if name in af:
+                activation["peer-controls"] = _import_limit(af[name], platform)
             if "apply-policy" in af:
                 if platform not in policy.POLICY_PLATFORMS:
                     raise ConfigError("Target cannot preserve address-family route maps")
@@ -210,8 +268,10 @@ def import_bgp(bgp, platform, device):
                                 "name": maps[key],
                             }
                         )
-                    continue
-                activation.update(maps)
+                    if "peer-controls" not in activation:
+                        continue
+                else:
+                    activation.update(maps)
             if platform in _NESTED:
                 peer.setdefault("neighbor-afi-safi", []).append(
                     {"name": name, "profile": platform, "config": activation}

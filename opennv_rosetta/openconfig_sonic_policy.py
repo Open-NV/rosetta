@@ -7,6 +7,7 @@ PREFIXES = "sonic-prefix-sets"
 MAPS = "sonic-redistribution"
 BGP = "sonic-bgp"
 SESSION = ("remote-as", "description", "keepalive", "hold-time")
+_LIMITS = {"maximum-prefix", "threshold-percent", "warning-only", "restart-seconds"}
 
 
 def _require(ok):
@@ -76,8 +77,13 @@ def _peers(data):
         _require(
             row["vrf"] == "default" and row["address"] in peers and row.get("admin-status") == "up"
         )
-        _require(row.keys() <= {"vrf", "address", "family", "admin-status", *ATTACHMENTS})
+        _require(row.keys() <= {"vrf", "address", "family", "admin-status", *ATTACHMENTS, *_LIMITS})
         config = {"activate": True, **{key: row[key] for key in ATTACHMENTS if key in row}}
+        if row.keys() & _LIMITS:
+            config["peer-controls"] = {
+                "profile": "sonic",
+                **{k: row[k] for k in _LIMITS if k in row},
+            }
         peers[row["address"]].setdefault("neighbor-afi-safi", []).append(
             {"profile": "sonic", "name": row["family"], "config": config}
         )
@@ -139,14 +145,18 @@ def _move_peers(device):
             _require(
                 item["profile"] == "sonic"
                 and cfg.get("activate") is True
-                and cfg.keys() <= {"activate", *ATTACHMENTS}
+                and cfg.keys() <= {"activate", "peer-controls", *ATTACHMENTS}
             )
+            limits = dict(cfg.get("peer-controls", {}))
+            if limits:
+                _require(limits.pop("profile") == "sonic" and limits.keys() <= _LIMITS)
             families.append(
                 {
                     **key,
                     "family": item["name"],
                     "admin-status": "up",
                     **{k: cfg[k] for k in ATTACHMENTS if k in cfg},
+                    **limits,
                 }
             )
     if sessions:

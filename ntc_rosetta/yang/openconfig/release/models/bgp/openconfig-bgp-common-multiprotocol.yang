@@ -149,7 +149,8 @@ submodule openconfig-bgp-common-multiprotocol {
       "Group for IPv4 Unicast configuration options";
 
     container ipv4-unicast {
-      when "../afi-safi-name = 'oc-bgp-types:IPV4_UNICAST'" {
+      // OpenNV matches the module-qualified identity used by JSON and Yangson.
+      when "../afi-safi-name = 'openconfig-bgp-types:IPV4_UNICAST'" {
         description
           "Include this container for IPv4 Unicast specific
           configuration";
@@ -169,7 +170,8 @@ submodule openconfig-bgp-common-multiprotocol {
       "Group for IPv6 Unicast configuration options";
 
     container ipv6-unicast {
-      when "../afi-safi-name = 'oc-bgp-types:IPV6_UNICAST'" {
+      // OpenNV matches the module-qualified identity used by JSON and Yangson.
+      when "../afi-safi-name = 'openconfig-bgp-types:IPV6_UNICAST'" {
         description
           "Include this container for IPv6 Unicast specific
           configuration";

@@ -38,9 +38,9 @@ def verify():
         raise ValueError("Incomplete or changed VyOS candidate")
 
 
-def archive():
-    contents = {"__main__.py": ENTRYPOINT}
-    for name in FILES:
+def archive(files=FILES, entrypoint=ENTRYPOINT):
+    contents = {"__main__.py": entrypoint}
+    for name in files:
         for directory in Path(name).parents:
             if directory != Path("."):
                 contents.setdefault(directory.as_posix() + "/__init__.py", b"")
