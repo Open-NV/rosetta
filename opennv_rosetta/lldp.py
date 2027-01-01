@@ -27,7 +27,15 @@ EOS_TLVS = {
 DIRECTIONS = ("transmit", "receive")
 PORT_KEYS = {"lldp-" + action for action in DIRECTIONS}
 VYOS = {"vyos-lldp-service", "vyos-lldp-cdp", "lldp-interface", "vyos-lldp-mode"}
-SONIC = {"lldp-port", "lldp-multiplier", "lldp-mode"}
+SONIC = {
+    "lldp-port",
+    "lldp-multiplier",
+    "lldp-mode",
+    "lldp-system-name",
+    "lldp-system-description",
+    "lldp-suppress-mgmt-address-tlv",
+    "lldp-suppress-system-capabilities-tlv",
+}
 
 
 def check_timer(platform, key, value):

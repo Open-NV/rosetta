@@ -5073,5 +5073,89 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-lldp.yang",
     "assumption": "Use CONFIG_DB string values and the upstream LLDP schema. Ethernet0 is a synthetic port. Check the effective mode, timing and any global versus port precedence on the target separately.",
     "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"admin_status\": \"up\"\n    }\n  },\n  \"LLDP\": {\n    \"GLOBAL\": {\n      \"enabled\": \"true\",\n      \"mode\": \"RECEIVE\",\n      \"hello_time\": \"10\"\n    }\n  },\n  \"LLDP_PORT\": {\n    \"Ethernet0\": {\n      \"mode\": \"TRANSMIT\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-lldp-alias",
+    "feature": "lldp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-lldp.yang",
+    "assumption": "LLDP GLOBAL on the pinned community VS image. A true suppression flag requests omission of that TLV. Verify daemon delivery and actual advertisements separately from stored values.",
+    "native": "{\n  \"LLDP\": {\n    \"GLOBAL\": {\n      \"system_name\": \"leaf-23.lab.example\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-lldp-description",
+    "feature": "lldp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-lldp.yang",
+    "assumption": "LLDP GLOBAL on the pinned community VS image. A true suppression flag requests omission of that TLV. Verify daemon delivery and actual advertisements separately from stored values.",
+    "native": "{\n  \"LLDP\": {\n    \"GLOBAL\": {\n      \"system_description\": \"Floor 2, rack 3 (East)\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-lldp-identity",
+    "feature": "lldp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-lldp.yang",
+    "assumption": "LLDP GLOBAL on the pinned community VS image. A true suppression flag requests omission of that TLV. Verify daemon delivery and actual advertisements separately from stored values.",
+    "native": "{\n  \"LLDP\": {\n    \"GLOBAL\": {\n      \"system_name\": \"edge-07\",\n      \"system_description\": \"Extranet WAN edge\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-lldp-hide-management",
+    "feature": "lldp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-lldp.yang",
+    "assumption": "LLDP GLOBAL on the pinned community VS image. A true suppression flag requests omission of that TLV. Verify daemon delivery and actual advertisements separately from stored values.",
+    "native": "{\n  \"LLDP\": {\n    \"GLOBAL\": {\n      \"supp_mgmt_address_tlv\": \"true\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-lldp-show-management",
+    "feature": "lldp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-lldp.yang",
+    "assumption": "LLDP GLOBAL on the pinned community VS image. A true suppression flag requests omission of that TLV. Verify daemon delivery and actual advertisements separately from stored values.",
+    "native": "{\n  \"LLDP\": {\n    \"GLOBAL\": {\n      \"supp_mgmt_address_tlv\": \"false\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-lldp-hide-capabilities",
+    "feature": "lldp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-lldp.yang",
+    "assumption": "LLDP GLOBAL on the pinned community VS image. A true suppression flag requests omission of that TLV. Verify daemon delivery and actual advertisements separately from stored values.",
+    "native": "{\n  \"LLDP\": {\n    \"GLOBAL\": {\n      \"supp_system_capabilities_tlv\": \"true\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-lldp-show-capabilities",
+    "feature": "lldp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-lldp.yang",
+    "assumption": "LLDP GLOBAL on the pinned community VS image. A true suppression flag requests omission of that TLV. Verify daemon delivery and actual advertisements separately from stored values.",
+    "native": "{\n  \"LLDP\": {\n    \"GLOBAL\": {\n      \"supp_system_capabilities_tlv\": \"false\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-lldp-hide-both",
+    "feature": "lldp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-lldp.yang",
+    "assumption": "LLDP GLOBAL on the pinned community VS image. A true suppression flag requests omission of that TLV. Verify daemon delivery and actual advertisements separately from stored values.",
+    "native": "{\n  \"LLDP\": {\n    \"GLOBAL\": {\n      \"supp_mgmt_address_tlv\": \"true\",\n      \"supp_system_capabilities_tlv\": \"true\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-lldp-show-both",
+    "feature": "lldp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-lldp.yang",
+    "assumption": "LLDP GLOBAL on the pinned community VS image. A true suppression flag requests omission of that TLV. Verify daemon delivery and actual advertisements separately from stored values.",
+    "native": "{\n  \"LLDP\": {\n    \"GLOBAL\": {\n      \"supp_mgmt_address_tlv\": \"false\",\n      \"supp_system_capabilities_tlv\": \"false\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-lldp-management-only",
+    "feature": "lldp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-lldp.yang",
+    "assumption": "LLDP GLOBAL on the pinned community VS image. A true suppression flag requests omission of that TLV. Verify daemon delivery and actual advertisements separately from stored values.",
+    "native": "{\n  \"LLDP\": {\n    \"GLOBAL\": {\n      \"supp_mgmt_address_tlv\": \"false\",\n      \"supp_system_capabilities_tlv\": \"true\",\n      \"enabled\": \"true\",\n      \"hello_time\": \"15\",\n      \"multiplier\": \"4\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-lldp-capabilities-only",
+    "feature": "lldp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-lldp.yang",
+    "assumption": "LLDP GLOBAL on the pinned community VS image. A true suppression flag requests omission of that TLV. Verify daemon delivery and actual advertisements separately from stored values.",
+    "native": "{\n  \"LLDP\": {\n    \"GLOBAL\": {\n      \"supp_mgmt_address_tlv\": \"true\",\n      \"supp_system_capabilities_tlv\": \"false\",\n      \"enabled\": \"true\",\n      \"mode\": \"TRANSMIT\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-lldp-identity-disabled",
+    "feature": "lldp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-lldp.yang",
+    "assumption": "LLDP GLOBAL on the pinned community VS image. A true suppression flag requests omission of that TLV. Verify daemon delivery and actual advertisements separately from stored values.",
+    "native": "{\n  \"LLDP\": {\n    \"GLOBAL\": {\n      \"system_name\": \"access-13\",\n      \"system_description\": \"Spare Ethernet switch\",\n      \"enabled\": \"false\",\n      \"supp_mgmt_address_tlv\": \"true\",\n      \"supp_system_capabilities_tlv\": \"true\"\n    }\n  }\n}\n"
   }
 ]

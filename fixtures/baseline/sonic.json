@@ -16382,6 +16382,51 @@
       }
     }
   },
+  "sonic-lldp-alias": {
+    "native_sha256": "b5abc0b2ce552726da755a56cf97b2e3db8391db12da9a93804d5c56aa822df3",
+    "statements": 1,
+    "syntax_sha256": "d8e2c6fe915254f07951fea04dbc846849ad184889b499cb8e30928034a30074",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-system-name": "leaf-23.lab.example"
+          }
+        }
+      }
+    }
+  },
+  "sonic-lldp-capabilities-only": {
+    "native_sha256": "9c76b1bf141984fefdec398d8494bb73c51018a2cf9d72d6e0fad9b82ad63194",
+    "statements": 1,
+    "syntax_sha256": "8d01f7903a6b916c6e62a5c21b9e0985b4d049184ed344435fdb30955e98117c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-enabled": true,
+            "lldp-mode": "TRANSMIT",
+            "lldp-suppress-mgmt-address-tlv": true,
+            "lldp-suppress-system-capabilities-tlv": false
+          }
+        }
+      }
+    }
+  },
+  "sonic-lldp-description": {
+    "native_sha256": "9f3da967cf393da4d763aae6bdf590cfedcccc3f17f181a909b72c664174d960",
+    "statements": 1,
+    "syntax_sha256": "780c31ea4c0f442d5a718d811a5cbc8c3d4a74c845d6ea9bde64b72b3c2c6dd6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-system-description": "Floor 2, rack 3 (East)"
+          }
+        }
+      }
+    }
+  },
   "sonic-lldp-fast": {
     "native_sha256": "f3532c99b7aa2d6d915c6ea4c0cc02266289e1078d7c2e00f55c479c163cb85d",
     "statements": 1,
@@ -16441,6 +16486,82 @@
       }
     }
   },
+  "sonic-lldp-hide-both": {
+    "native_sha256": "896d740420a1fe48967189122e58b97ca817181e776b3768e26bb01dc55cd644",
+    "statements": 1,
+    "syntax_sha256": "829426f9da98354a25895a01ba3d9f330ffeb56d8cd333beb9dc0dc8e634b843",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-suppress-mgmt-address-tlv": true,
+            "lldp-suppress-system-capabilities-tlv": true
+          }
+        }
+      }
+    }
+  },
+  "sonic-lldp-hide-capabilities": {
+    "native_sha256": "3e53661f99808184efd21d24d2a485ad2e701b0f377d16ee29b8fdf80fab3034",
+    "statements": 1,
+    "syntax_sha256": "f4a6b40c6b46acaafa4598574ef7f6ffa3cf72d26dec00c786befd5d6f45be58",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-suppress-system-capabilities-tlv": true
+          }
+        }
+      }
+    }
+  },
+  "sonic-lldp-hide-management": {
+    "native_sha256": "ca37c1e950bb5810185364e99908e4a9d6abe981c26350b1cfa52f631e1d0889",
+    "statements": 1,
+    "syntax_sha256": "1c59ee0625b76d457dd9697e41ff3308c4969df1625eff981f5a4b0b0ca38c72",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-suppress-mgmt-address-tlv": true
+          }
+        }
+      }
+    }
+  },
+  "sonic-lldp-identity": {
+    "native_sha256": "ef05b37dd6572dae72f8817ecc58df8b564afa6d055c5293a9555a6c8d13d49f",
+    "statements": 1,
+    "syntax_sha256": "93e034efe1a04ff9f4f3e96bbd0d6fe5a7742dfd39f64419c966499e3eb9a5f6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-system-description": "Extranet WAN edge",
+            "lldp-system-name": "edge-07"
+          }
+        }
+      }
+    }
+  },
+  "sonic-lldp-identity-disabled": {
+    "native_sha256": "5c49e500c2c1d214aa0a5fcab1ce1f7b996d33c8300e647886236a67a6db4802",
+    "statements": 1,
+    "syntax_sha256": "1654a890b58bcf568d4c5e9a02886e440813183a078406b4c30f0e75d1d87fc0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-enabled": false,
+            "lldp-suppress-mgmt-address-tlv": true,
+            "lldp-suppress-system-capabilities-tlv": true,
+            "lldp-system-description": "Spare Ethernet switch",
+            "lldp-system-name": "access-13"
+          }
+        }
+      }
+    }
+  },
   "sonic-lldp-long": {
     "native_sha256": "a6f38d16b54ce510275fc39c9e60be8efba85c0d4d6b06b6ac8d4e6a8c60fb87",
     "statements": 1,
@@ -16451,6 +16572,24 @@
           "config": {
             "lldp-multiplier": 10,
             "lldp-timer": 254
+          }
+        }
+      }
+    }
+  },
+  "sonic-lldp-management-only": {
+    "native_sha256": "260316616496f68945c1976634940723d16de2354d8a9a6e960beb9180e6bfa3",
+    "statements": 1,
+    "syntax_sha256": "9d5e2d8adbbd947887574f53d75ea29fa59374c219210ae8b197aab778dfe99e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-enabled": true,
+            "lldp-multiplier": 4,
+            "lldp-suppress-mgmt-address-tlv": false,
+            "lldp-suppress-system-capabilities-tlv": true,
+            "lldp-timer": 15
           }
         }
       }
@@ -16608,6 +16747,49 @@
                 "name": "Ethernet0"
               }
             ]
+          }
+        }
+      }
+    }
+  },
+  "sonic-lldp-show-both": {
+    "native_sha256": "fb2accd6984da45cc672b4f35a2366106f1b6c60f0dd9a8d32aa12ae08497313",
+    "statements": 1,
+    "syntax_sha256": "300c17a6eb439a52462e758045aa62ed24904ad91fbf35a436a1342729e5d0cf",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-suppress-mgmt-address-tlv": false,
+            "lldp-suppress-system-capabilities-tlv": false
+          }
+        }
+      }
+    }
+  },
+  "sonic-lldp-show-capabilities": {
+    "native_sha256": "aa3d58f730d4a1992150d4655d112ff9edce97f319541a17529966c18cbc03ae",
+    "statements": 1,
+    "syntax_sha256": "f8501de4767bdb09aa369a52dbc41e33eae43de217bb10b3542761dfcbe6fed2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-suppress-system-capabilities-tlv": false
+          }
+        }
+      }
+    }
+  },
+  "sonic-lldp-show-management": {
+    "native_sha256": "4969e97a0fae9425081d5a3e0ffce299f3b238da3bc7c4921f474c08ed42d9eb",
+    "statements": 1,
+    "syntax_sha256": "422bab3518a4acae33e5ca2a6d1d1fd16671e602381e7f4ab0c0b7b4569a943e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-suppress-mgmt-address-tlv": false
           }
         }
       }

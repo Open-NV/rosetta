@@ -7543,6 +7543,10 @@ module opennv-rosetta {
         }
         leaf lldp-multiplier { type uint8 { range "1..10"; } }
         leaf lldp-mode { type enumeration { enum RECEIVE; enum TRANSMIT; } }
+        leaf lldp-system-name { type string; }
+        leaf lldp-system-description { type string; }
+        leaf lldp-suppress-mgmt-address-tlv { type boolean; }
+        leaf lldp-suppress-system-capabilities-tlv { type boolean; }
         list lldp-port {
           key "name";
           must "enabled or mode";

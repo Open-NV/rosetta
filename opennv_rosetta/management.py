@@ -2,6 +2,7 @@
 
 import re
 import shlex
+import unicodedata
 
 from . import lldp, nexus_mgmt_vrf, sonic_resolver
 from .model import ConfigError, ip, text_value
@@ -695,6 +696,12 @@ def sonic_uint(value, low, high):
     return parsed
 
 
+def sonic_lldp_text(value):
+    if not isinstance(value, str) or any(unicodedata.category(char) == "Cc" for char in value):
+        raise ConfigError("Invalid SONiC LLDP text value")
+    return value
+
+
 def sonic(cfg, table, key, fields):
     if table == "DNS_NAMESERVER" and not fields:
         append_unique(cfg, "name-server", ip(key))
@@ -720,7 +727,17 @@ def sonic(cfg, table, key, fields):
         table == "LLDP"
         and key == "GLOBAL"
         and fields
-        and not fields.keys() - {"enabled", "hello_time", "multiplier", "mode"}
+        and not fields.keys()
+        - {
+            "enabled",
+            "hello_time",
+            "multiplier",
+            "mode",
+            "system_name",
+            "system_description",
+            "supp_mgmt_address_tlv",
+            "supp_system_capabilities_tlv",
+        }
     ):
         for k, v in fields.items():
             if k == "enabled":
@@ -729,7 +746,18 @@ def sonic(cfg, table, key, fields):
                 v = sonic_uint(v, 5, 254)
             elif k == "multiplier":
                 v = sonic_uint(v, 1, 10)
-            store(cfg, "lldp-" + ("timer" if k == "hello_time" else k), v)
+            elif k in {"system_name", "system_description"}:
+                v = sonic_lldp_text(v)
+            elif k in {"supp_mgmt_address_tlv", "supp_system_capabilities_tlv"}:
+                v = lldp_boolean(v)
+            internal = {
+                "hello_time": "lldp-timer",
+                "system_name": "lldp-system-name",
+                "system_description": "lldp-system-description",
+                "supp_mgmt_address_tlv": "lldp-suppress-mgmt-address-tlv",
+                "supp_system_capabilities_tlv": "lldp-suppress-system-capabilities-tlv",
+            }.get(k, "lldp-" + k)
+            store(cfg, internal, v)
     elif table == "LLDP_PORT" and fields and set(fields) <= {"enabled", "mode"}:
         port = {"name": key, **fields}
         if "enabled" in port:
@@ -777,6 +805,10 @@ def sonic_db(cfg, db):
         ("lldp-mode", "mode"),
         ("lldp-timer", "hello_time"),
         ("lldp-multiplier", "multiplier"),
+        ("lldp-system-name", "system_name"),
+        ("lldp-system-description", "system_description"),
+        ("lldp-suppress-mgmt-address-tlv", "supp_mgmt_address_tlv"),
+        ("lldp-suppress-system-capabilities-tlv", "supp_system_capabilities_tlv"),
     ):
         if key in cfg:
             db.setdefault("LLDP", {}).setdefault("GLOBAL", {})[native] = cfg[key]
