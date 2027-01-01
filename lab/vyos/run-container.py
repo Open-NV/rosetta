@@ -64,6 +64,7 @@ def main() -> int:
         "bgpedge",
         "macsec",
         "packet-monitor",
+        "packet-directions",
         "vpn-policy",
         "vpn-role",
         "macsec-policy",
@@ -224,6 +225,9 @@ def main() -> int:
     phase_args = [] if phase == "basic" else [phase]
     if phase == "ethernet-tunnels":
         guest_probe = "ethernet_tunnels"
+    if phase == "packet-directions":
+        guest_probe = "packet_directions"
+        phase_args = ["packet-monitor"]
     if phase == "packet-monitor":
         guest_probe = "packet_monitor"
     if phase in {"vpn-policy", "vpn-role"}:
@@ -295,6 +299,7 @@ def main() -> int:
                 check=True,
             )
         if guest_probe in {
+            "packet_directions",
             "ethernet_tunnels",
             "lacp",
             "pref64_wire",
@@ -567,13 +572,15 @@ def main() -> int:
             f"{scratch_dir}:/scratch:rw",
             *(
                 bridge_launch_options()
-                if phase in {"bridgeisolation", "bridgeproxy", "cdp-wire", "ospfpaths"}
+                if phase
+                in {"bridgeisolation", "bridgeproxy", "cdp-wire", "ospfpaths", "packet-directions"}
                 else []
             ),
             image_name,
             *(
                 ["/lab/run-container.sh"]
-                if phase in {"bridgeisolation", "bridgeproxy", "cdp-wire", "ospfpaths"}
+                if phase
+                in {"bridgeisolation", "bridgeproxy", "cdp-wire", "ospfpaths", "packet-directions"}
                 else []
             ),
             *phase_args,

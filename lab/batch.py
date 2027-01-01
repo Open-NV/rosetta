@@ -40,6 +40,7 @@ VYOS = (
     "bridgeproxy",
     "cdp-wire",
     "ospfpaths",
+    "packet-directions",
 )
 IOSXE = (
     "eogre",
@@ -312,6 +313,12 @@ def case_counts(job, folder):
         matched = report["counts"].get("matched", 0)
         total = sum(report["counts"].values())
         return {"passed": matched, "failed": total - matched}
+    elif job.profile == "vyos" and job.args == ("packet-directions",):
+        from lab.vyos.packet_directions.report import counts
+
+        capture = folder / "captures"
+        result = json.loads((capture / "result.json").read_bytes())
+        passed, total = counts((capture / "progress.txt").read_text("ascii"), result["exit_code"])
     elif job.profile == "vyos" and job.args == ("ospfpaths",):
         from lab.vyos.ospfpaths.report import counts
 
