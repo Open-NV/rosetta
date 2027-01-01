@@ -348,8 +348,11 @@ def validate(candidate):
         if "eos-isis-passive" in r["config"]
     }
     if passive_ports:
-        if any(not re.fullmatch(r"Ethernet[0-9]+(?:/[0-9]+){0,2}", name) for name in passive_ports):
-            raise ConfigError("Expected passive EOS Ethernet ports")
+        if any(
+            not re.fullmatch(r"(?:Ethernet[0-9]+(?:/[0-9]+){0,2}|Loopback[0-9]+)", name)
+            for name in passive_ports
+        ):
+            raise ConfigError("Expected a passive EOS Ethernet or loopback interface")
         if any(
             proc["profile"] != "eos"
             or any(link["name"] in passive_ports for link in proc.get("interface", []))

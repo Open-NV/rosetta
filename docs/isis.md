@@ -6,6 +6,8 @@ A combined interface block carries its IP, IS-IS and BFD commands together. Ambi
 
 The parser uses the native statement tree, so commands are accepted only under a recognized `router isis` process, its documented address-family/interface scopes, or the exact VyOS `set protocols isis` path. Unrecognized commands under these scopes remain errors. To move a routed link between platforms, use the [OpenConfig conversion and live neighbor example](openconfig-isis.md). The native model retains the original profile.
 
+On EOS, a passive setting can remain on an Ethernet or loopback interface after its IS-IS activation disappears. The [withdrawal capture](../fixtures/captures/extranet/isis/withdrawn.cfg) shows this on Loopback0. The native model stores `eos-isis-passive` on the interface and leaves the loopback out of the process. See the [two-router exchange](../lab/extranet/isis/) for the routing and reachability checks.
+
 ### IOS XR Ethernet candidates
 
 The four [IS-IS candidates](../fixtures/research/iosxr.json) beginning `iosxr-pure-isis-` cover a level-2 point-to-point port, a dual-stack bundle with an active Ethernet member, an IPv6 attachment and a two-link transit router. They follow the [Cisco 8000 routing guide](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/25xx/configuration/guide/b-routing-cg-cisco8000-25xx.pdf#page=95). The current projection includes an IPv4 process family even in the IPv6 attachment example. A dual-stack link omits per-family metrics because the model has one metric per link. Verify adjacency formation, MTUs, levels, learned routes, and recovery on the target.

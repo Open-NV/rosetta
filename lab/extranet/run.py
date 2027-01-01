@@ -122,22 +122,7 @@ def preflight(aligned):
     return cfg
 
 
-def trial(cid, root, mode):
-    require(
-        re.fullmatch("[0-9a-f]{64}", cid)
-        and root.is_dir()
-        and not (root / "observations.json").exists()
-    )
-    require(docker("inspect", "--format", "{{.Image}}", cid) == GUEST)
-    require(mode in {"extranet", "extranet-offset"})
-    aligned = mode == "extranet"
-    original = preflight(aligned)
-    cfg = plan()
-    print("Configuring Arista", flush=True)
-    code, report = campaign.run_campaign(cid, PLAN)
-    require(code == 0 and report and validate_report(report))
-    (root / "eos.json").write_bytes(report.read_bytes())
-    (root / "eos.cfg").write_text(cfg)
+def prepare_link(cid):
     prepare.prepare(cid)
     peer.verify_container(cid)
     endpoint = peer.peer_command(cid, sonic.source("wire.py"))
@@ -159,6 +144,26 @@ def trial(cid, root, mode):
             "exec", cid, "ip", "-n", "rosetta-peer", "-4", "-o", "addr", "show", "dev", "labdata0"
         )
     )
+    return endpoint
+
+
+def trial(cid, root, mode):
+    require(
+        re.fullmatch("[0-9a-f]{64}", cid)
+        and root.is_dir()
+        and not (root / "observations.json").exists()
+    )
+    require(docker("inspect", "--format", "{{.Image}}", cid) == GUEST)
+    require(mode in {"extranet", "extranet-offset"})
+    aligned = mode == "extranet"
+    original = preflight(aligned)
+    cfg = plan()
+    print("Configuring Arista", flush=True)
+    code, report = campaign.run_campaign(cid, PLAN)
+    require(code == 0 and report and validate_report(report))
+    (root / "eos.json").write_bytes(report.read_bytes())
+    (root / "eos.cfg").write_text(cfg)
+    endpoint = prepare_link(cid)
     print("Starting FRR", flush=True)
     record = {
         "eos_image": GUEST,

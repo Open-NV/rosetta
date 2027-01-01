@@ -1,4 +1,4 @@
-"""OpenConfig IS-IS for unicast on routed Ethernet in the default table."""
+"""OpenConfig IS-IS for routed Ethernet and passive IPv4 loopbacks."""
 
 import re
 from copy import deepcopy
@@ -17,6 +17,7 @@ _NAMES = {"level-1": "LEVEL_1", "level-2-only": "LEVEL_2", "level-1-2": "LEVEL_1
 _EXPLICIT = {"nxos", "eos", "iosxr"}
 _SWITCH = {"nxos", "eos"}
 _IOS = {"ios", "iosxe"}
+_LOOPBACK = re.compile(r"Loopback[0-9]+")
 _ERROR = "Outside the supported OpenConfig IS-IS subset"
 
 
@@ -97,6 +98,22 @@ def _port(device, proc, link, ethernet):
     )
     families = _link_families(proc, link)
     addresses = cfg.get("address", []) if cfg else []
+    if _LOOPBACK.fullmatch(name):
+        passive = link.get("passive") or name in proc.get("passive-interface", [])
+        if (
+            proc["profile"] not in {"ios", "iosxe", "eos"}
+            or not passive
+            or "network-type" in link
+            or not cfg
+            or "vrf" in cfg
+            or "address-client" in cfg
+            or families != [_V4]
+            or len(addresses) != 1
+            or ":" in addresses[0]
+            or not addresses[0].endswith("/32")
+        ):
+            raise ConfigError("IS-IS loopbacks need a passive IPv4 /32 without a network type")
+        return cfg
     if (
         not cfg
         or not (ethernet.fullmatch(name) or openconfig_lag.logical(name))
@@ -215,7 +232,11 @@ def take_native(device, platform, ethernet):
     ports = []
     for link in proc["interface"]:
         cfg = _port(device, proc, link, ethernet)
-        if source in _SWITCH and not openconfig_lag.logical(link["name"]):
+        if (
+            source in _SWITCH
+            and not openconfig_lag.logical(link["name"])
+            and not _LOOPBACK.fullmatch(link["name"])
+        ):
             if cfg.pop("routed", None) is not True:
                 raise ConfigError("Include no switchport on each IS-IS Ethernet link")
         ports.append(_export_link(proc, link))
@@ -326,7 +347,11 @@ def prepare_ports(device, ethernet):
     for proc in device.get("routing", {}).get("isis-process", []):
         for link in proc["interface"]:
             cfg = _port(device, proc, link, ethernet)
-            if proc["profile"] in _SWITCH and not openconfig_lag.logical(link["name"]):
+            if (
+                proc["profile"] in _SWITCH
+                and not openconfig_lag.logical(link["name"])
+                and not _LOOPBACK.fullmatch(link["name"])
+            ):
                 _need("routed" not in cfg)
                 cfg["routed"] = True
 

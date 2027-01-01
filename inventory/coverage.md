@@ -6,12 +6,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [256](../fixtures/typed/ios.json) | [575](../fixtures/research/ios.json) | 567 | 0 | 163 |
-| iosxe | [303](../fixtures/typed/iosxe.json) | [799](../fixtures/research/iosxe.json) | 776 | 0 | 183 |
+| ios | [256](../fixtures/typed/ios.json) | [576](../fixtures/research/ios.json) | 568 | 0 | 164 |
+| iosxe | [303](../fixtures/typed/iosxe.json) | [800](../fixtures/research/iosxe.json) | 777 | 0 | 184 |
 | iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [334](../fixtures/research/iosxe_sdwan.json) | 324 | 0 | 105 |
 | nxos | [249](../fixtures/typed/nxos.json) | [476](../fixtures/research/nxos.json) | 451 | 0 | 151 |
 | iosxr | [192](../fixtures/typed/iosxr.json) | [594](../fixtures/research/iosxr.json) | 519 | 52 | 146 |
-| eos | [274](../fixtures/typed/eos.json) | [659](../fixtures/research/eos.json) | 639 | 0 | 169 |
+| eos | [274](../fixtures/typed/eos.json) | [660](../fixtures/research/eos.json) | 640 | 0 | 170 |
 | sonic | [147](../fixtures/typed/sonic.json) | [771](../fixtures/research/sonic.json) | 759 | 0 | 211 |
 | vyos | [260](../fixtures/typed/vyos.json) | [679](../fixtures/research/vyos.json) | 668 | 0 | 188 |
 
@@ -594,6 +594,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-isis-p2p-reordered | isis-ethernet-point-to-point | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_isis/command/irs-cr-book.pdf#page=73) |
 | ios-isis-p2p-alternate-net | isis-ethernet-point-to-point | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_isis/command/irs-cr-book.pdf#page=73) |
 | ios-isis-p2p-untuned | isis-ethernet-point-to-point | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_isis/command/irs-cr-book.pdf#page=73) |
+| ios-isis-p2p-passive-loopback | isis-passive-loopback | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/ip/integrated-intermediate-system-to-intermediate-system-is-is/13795-is-is-ip-config.pdf#page=3) |
 
 ## iosxe
 
@@ -1398,6 +1399,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-isis-p2p-reordered | isis-ethernet-point-to-point | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.pdf#page=1253) |
 | iosxe-isis-p2p-alternate-net | isis-ethernet-point-to-point | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.pdf#page=1253) |
 | iosxe-isis-p2p-untuned | isis-ethernet-point-to-point | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.pdf#page=1253) |
+| iosxe-isis-p2p-passive-loopback | isis-passive-loopback | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.pdf#page=2379) |
 
 ## iosxe_sdwan
 
@@ -3481,6 +3483,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-cooling-fixed-speed-monitor | environmental-alarms | Typed | [Source](https://www.arista.com/en/um-eos/eos-environment-commands) |
 | eos-cooling-fault-overrides | environmental-alarms | Typed | [Source](https://www.arista.com/en/um-eos/eos-environment-commands) |
 | eos-cooling-mixed-fan-fault | environmental-alarms | Typed | [Source](https://www.arista.com/en/um-eos/eos-environment-commands) |
+| eos-isis-p2p-passive-loopback | isis-passive-loopback | Typed | [Source](https://www.arista.com/en/um-eos/eos-is-is) |
 
 ## sonic
 

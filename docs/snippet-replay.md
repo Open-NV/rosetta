@@ -8,6 +8,7 @@ python -m tools.replay_snippets --feature 'Route maps' --feature 'IPv6 ACLs' --f
 python -m tools.replay_snippets --feature 'Route reflection'
 python -m tools.replay_snippets --feature NTP --jobs 4
 python -m tools.replay_snippets --feature IS-IS --jobs 4
+python -m pytest -q tests/opennv/test_isis_exchange.py
 python -m tools.replay_snippets --platform vyos --feature 'Packet capture'
 python -m tools.replay_snippets --platform iosxe --feature 'TLS inspection'
 python -m tools.replay_snippets --feature 'Configuration transactions'

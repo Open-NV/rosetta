@@ -4886,3 +4886,6 @@ iosxe-isis-p2p-passive|IS-IS
 iosxe-isis-p2p-reordered|IS-IS
 iosxe-isis-p2p-alternate-net|IS-IS
 iosxe-isis-p2p-untuned|IS-IS
+ios-isis-p2p-passive-loopback|IS-IS
+iosxe-isis-p2p-passive-loopback|IS-IS
+eos-isis-p2p-passive-loopback|IS-IS

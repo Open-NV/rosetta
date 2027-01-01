@@ -1,0 +1,354 @@
+{
+  "started_utc": "2027-01-01T21:37:22.972107+00:00",
+  "eos_image": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "sonic_image": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "network": "none",
+  "config_db_applied": false,
+  "phases": {
+    "before": {
+      "eos": {
+        "192.0.2.100/30": {
+          "routeType": "connected",
+          "interface": "Ethernet1"
+        },
+        "198.51.100.1/32": {
+          "routeType": "connected",
+          "interface": "Loopback0"
+        }
+      },
+      "frr": {},
+      "kernel": [
+        {
+          "dst": "192.0.2.100/30",
+          "protocol": "kernel",
+          "dev": "Ethernet0"
+        }
+      ],
+      "neighbor_up": false,
+      "frr_neighbor_up": false,
+      "seconds": 0.4,
+      "unreachable": true
+    },
+    "learned": {
+      "eos": {
+        "192.0.2.100/30": {
+          "routeType": "connected",
+          "interface": "Ethernet1"
+        },
+        "198.51.100.1/32": {
+          "routeType": "connected",
+          "interface": "Loopback0"
+        },
+        "203.0.113.1/32": {
+          "routeType": "ISISLevel2",
+          "metric": 55,
+          "preference": 115,
+          "interface": "Ethernet1",
+          "nexthopAddr": "192.0.2.102"
+        }
+      },
+      "frr": {
+        "protocol": "isis",
+        "selected": true,
+        "installed": true,
+        "distance": 115,
+        "metric": 40,
+        "ip": "192.0.2.101",
+        "interfaceName": "Ethernet0",
+        "active": true,
+        "fib": true
+      },
+      "kernel": [
+        {
+          "dst": "192.0.2.100/30",
+          "protocol": "kernel",
+          "dev": "Ethernet0"
+        },
+        {
+          "dst": "198.51.100.1",
+          "gateway": "192.0.2.101",
+          "protocol": "isis",
+          "dev": "Ethernet0"
+        }
+      ],
+      "neighbor_up": true,
+      "frr_neighbor_up": true,
+      "seconds": 26.43,
+      "echo_replies": 3,
+      "frames": {
+        "eos": {
+          "hello": 5,
+          "csnp": 5,
+          "lsp": 2,
+          "arp": 1,
+          "psnp": 2,
+          "echo-reply": 3
+        },
+        "sonic": {
+          "hello": 12,
+          "csnp": 4,
+          "lsp": 3,
+          "psnp": 1,
+          "arp": 1,
+          "echo-request": 3
+        }
+      }
+    },
+    "cost": {
+      "eos": {
+        "192.0.2.100/30": {
+          "routeType": "connected",
+          "interface": "Ethernet1"
+        },
+        "198.51.100.1/32": {
+          "routeType": "connected",
+          "interface": "Loopback0"
+        },
+        "203.0.113.1/32": {
+          "routeType": "ISISLevel2",
+          "metric": 75,
+          "preference": 115,
+          "interface": "Ethernet1",
+          "nexthopAddr": "192.0.2.102"
+        }
+      },
+      "frr": {
+        "protocol": "isis",
+        "selected": true,
+        "installed": true,
+        "distance": 115,
+        "metric": 40,
+        "ip": "192.0.2.101",
+        "interfaceName": "Ethernet0",
+        "active": true,
+        "fib": true
+      },
+      "kernel": [
+        {
+          "dst": "192.0.2.100/30",
+          "protocol": "kernel",
+          "dev": "Ethernet0"
+        },
+        {
+          "dst": "198.51.100.1",
+          "gateway": "192.0.2.101",
+          "protocol": "isis",
+          "dev": "Ethernet0"
+        }
+      ],
+      "neighbor_up": true,
+      "frr_neighbor_up": true,
+      "seconds": 0.36,
+      "echo_replies": 3,
+      "frames": {
+        "eos": {
+          "hello": 5,
+          "csnp": 5,
+          "lsp": 3,
+          "arp": 2,
+          "psnp": 2,
+          "echo-reply": 6
+        },
+        "sonic": {
+          "hello": 13,
+          "csnp": 4,
+          "lsp": 3,
+          "psnp": 2,
+          "arp": 2,
+          "echo-request": 6
+        }
+      }
+    },
+    "withdrawn": {
+      "eos": {
+        "192.0.2.100/30": {
+          "routeType": "connected",
+          "interface": "Ethernet1"
+        },
+        "198.51.100.1/32": {
+          "routeType": "connected",
+          "interface": "Loopback0"
+        },
+        "203.0.113.1/32": {
+          "routeType": "ISISLevel2",
+          "metric": 75,
+          "preference": 115,
+          "interface": "Ethernet1",
+          "nexthopAddr": "192.0.2.102"
+        }
+      },
+      "frr": {},
+      "kernel": [
+        {
+          "dst": "192.0.2.100/30",
+          "protocol": "kernel",
+          "dev": "Ethernet0"
+        }
+      ],
+      "neighbor_up": true,
+      "frr_neighbor_up": true,
+      "seconds": 0.33,
+      "unreachable": true,
+      "frames": {
+        "eos": {
+          "hello": 5,
+          "csnp": 5,
+          "lsp": 4,
+          "arp": 2,
+          "psnp": 2,
+          "echo-reply": 6
+        },
+        "sonic": {
+          "hello": 14,
+          "csnp": 4,
+          "lsp": 3,
+          "psnp": 3,
+          "arp": 2,
+          "echo-request": 6
+        }
+      }
+    },
+    "restored": {
+      "eos": {
+        "192.0.2.100/30": {
+          "routeType": "connected",
+          "interface": "Ethernet1"
+        },
+        "198.51.100.1/32": {
+          "routeType": "connected",
+          "interface": "Loopback0"
+        },
+        "203.0.113.1/32": {
+          "routeType": "ISISLevel2",
+          "metric": 75,
+          "preference": 115,
+          "interface": "Ethernet1",
+          "nexthopAddr": "192.0.2.102"
+        }
+      },
+      "frr": {
+        "protocol": "isis",
+        "selected": true,
+        "installed": true,
+        "distance": 115,
+        "metric": 40,
+        "ip": "192.0.2.101",
+        "interfaceName": "Ethernet0",
+        "active": true,
+        "fib": true
+      },
+      "kernel": [
+        {
+          "dst": "192.0.2.100/30",
+          "protocol": "kernel",
+          "dev": "Ethernet0"
+        },
+        {
+          "dst": "198.51.100.1",
+          "gateway": "192.0.2.101",
+          "protocol": "isis",
+          "dev": "Ethernet0"
+        }
+      ],
+      "neighbor_up": true,
+      "frr_neighbor_up": true,
+      "seconds": 0.32,
+      "echo_replies": 3,
+      "frames": {
+        "eos": {
+          "hello": 6,
+          "csnp": 6,
+          "lsp": 5,
+          "arp": 2,
+          "psnp": 2,
+          "echo-reply": 9
+        },
+        "sonic": {
+          "hello": 15,
+          "csnp": 5,
+          "lsp": 3,
+          "psnp": 4,
+          "arp": 2,
+          "echo-request": 9
+        }
+      }
+    },
+    "original": {
+      "eos": {
+        "192.0.2.100/30": {
+          "routeType": "connected",
+          "interface": "Ethernet1"
+        },
+        "198.51.100.1/32": {
+          "routeType": "connected",
+          "interface": "Loopback0"
+        },
+        "203.0.113.1/32": {
+          "routeType": "ISISLevel2",
+          "metric": 55,
+          "preference": 115,
+          "interface": "Ethernet1",
+          "nexthopAddr": "192.0.2.102"
+        }
+      },
+      "frr": {
+        "protocol": "isis",
+        "selected": true,
+        "installed": true,
+        "distance": 115,
+        "metric": 40,
+        "ip": "192.0.2.101",
+        "interfaceName": "Ethernet0",
+        "active": true,
+        "fib": true
+      },
+      "kernel": [
+        {
+          "dst": "192.0.2.100/30",
+          "protocol": "kernel",
+          "dev": "Ethernet0"
+        },
+        {
+          "dst": "198.51.100.1",
+          "gateway": "192.0.2.101",
+          "protocol": "isis",
+          "dev": "Ethernet0"
+        }
+      ],
+      "neighbor_up": true,
+      "frr_neighbor_up": true,
+      "seconds": 1.77,
+      "echo_replies": 3,
+      "frames": {
+        "eos": {
+          "hello": 6,
+          "csnp": 6,
+          "lsp": 6,
+          "arp": 2,
+          "psnp": 2,
+          "echo-reply": 12
+        },
+        "sonic": {
+          "hello": 17,
+          "csnp": 5,
+          "lsp": 3,
+          "psnp": 5,
+          "arp": 2,
+          "echo-request": 12
+        }
+      }
+    }
+  },
+  "finished_utc": "2027-01-01T21:38:41.399268+00:00",
+  "sha256": {
+    "eos.json": "2e1838eec0e28227478c1928098507371f47075b1266df39e56c3fcc65a090ea",
+    "translation.json": "156086fd72f69d4c8e98b90a59c3558f8f3702eab42861d1a9735d483e814d50",
+    "frr.cfg": "208ae55d5ea66be6fe542242eaa7b00a784d3a53122134c87abed0604ffb2711",
+    "before.cfg": "c8e6d701163d776b3d333633f5270eda491f0507920064ffe888894f7104dc38",
+    "learned.cfg": "c8e6d701163d776b3d333633f5270eda491f0507920064ffe888894f7104dc38",
+    "cost.cfg": "c549f471e171b66cde3d5dee454fd8a26a9d74db5a61a63561670e958b2f2eea",
+    "withdrawn.cfg": "2baf19070b1ac99f8e8fa16868f8ca34771af8ebecd501c0a8f4c16660a92efe",
+    "restored.cfg": "c549f471e171b66cde3d5dee454fd8a26a9d74db5a61a63561670e958b2f2eea",
+    "original.cfg": "c8e6d701163d776b3d333633f5270eda491f0507920064ffe888894f7104dc38"
+  }
+}

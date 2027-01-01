@@ -149,6 +149,46 @@ def test_two_ports_passive_rename_and_coexisting_routes():
     assert "ip route 203.0.113.0/24 192.0.2.102" in output
 
 
+@pytest.mark.parametrize("platform", ["ios", "iosxe"])
+@pytest.mark.parametrize("number", ["0", "41"])
+def test_passive_loopback_rename_and_return(platform, number):
+    native = (EXAMPLES / "iosxe-loopback.cfg").read_text()
+    source = parse(platform, native)
+    name = "Loopback" + number
+    target = from_openconfig(
+        to_openconfig(source, platform=platform),
+        platform="eos",
+        interface_map={"GigabitEthernet1": "Ethernet1", "Loopback0": name},
+    )
+    output = translate("eos", target)
+    block = output.split("interface " + name + "\n")[1].split("!")[0]
+    assert set(block.splitlines()) == {
+        " ip address 198.51.100.1/32",
+        " isis enable EOS-ISIS-LAB",
+        " isis passive",
+    }
+    restored = from_openconfig(
+        to_openconfig(parse("eos", output), platform="eos"),
+        platform=platform,
+        interface_map={"Ethernet1": "GigabitEthernet1", name: "Loopback0"},
+    )
+    assert restored == source
+
+
+@pytest.mark.parametrize(
+    ("old", "new"),
+    [
+        (" passive-interface Loopback0\n", ""),
+        ("255.255.255.255", "255.255.255.0"),
+        ("interface Loopback0\n", "interface Loopback0\n isis network point-to-point\n"),
+    ],
+)
+def test_loopback_isis_requires_passive_host_route(old, new):
+    native = (EXAMPLES / "iosxe-loopback.cfg").read_text().replace(old, new)
+    with pytest.raises(ConfigError):
+        to_openconfig(parse("iosxe", native), platform="iosxe")
+
+
 @pytest.mark.parametrize(
     "bad",
     [

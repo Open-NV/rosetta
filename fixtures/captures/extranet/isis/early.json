@@ -1,0 +1,129 @@
+{
+  "started_utc": "2027-01-01T21:34:47.254498+00:00",
+  "finished_utc": "2027-01-01T21:36:03.684541+00:00",
+  "network": "none",
+  "config_db_applied": false,
+  "eos_image": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "sonic_image": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "status": "incomplete",
+  "exit_code": 1,
+  "reason": "Rosetta rejected the retained passive command on a detached loopback. The first route sample after restoring cost 45 still had cost 75.",
+  "observations_sha256": "6e03b5c54355c0ed3172f3f178e69857fac39864a7fe5dc4d4e6594c3d5038c1",
+  "withdrawn": {
+    "config": "interface Ethernet1\n   no switchport\n   ip address 192.0.2.101/30\n   isis enable EOS-ISIS-LAB\n   isis metric 65\n   isis network point-to-point\ninterface Loopback0\n   ip address 198.51.100.1/32\n   isis passive\nrouter isis EOS-ISIS-LAB\n   net 49.0001.0000.0000.0101.00\n   is-type level-2\n   address-family ipv4 unicast\n",
+    "sample": {
+      "eos": {
+        "192.0.2.100/30": {
+          "routeType": "connected",
+          "interface": "Ethernet1"
+        },
+        "198.51.100.1/32": {
+          "routeType": "connected",
+          "interface": "Loopback0"
+        },
+        "203.0.113.1/32": {
+          "routeType": "ISISLevel2",
+          "metric": 75,
+          "preference": 115,
+          "interface": "Ethernet1",
+          "nexthopAddr": "192.0.2.102"
+        }
+      },
+      "frr": {},
+      "kernel": [
+        {
+          "dst": "192.0.2.100/30",
+          "protocol": "kernel",
+          "dev": "Ethernet0"
+        }
+      ],
+      "neighbor_up": true,
+      "seconds": 0.33,
+      "frames": {
+        "eos": {
+          "hello": 5,
+          "csnp": 6,
+          "lsp": 4,
+          "arp": 2,
+          "psnp": 2,
+          "echo-reply": 6
+        },
+        "sonic": {
+          "hello": 13,
+          "csnp": 4,
+          "lsp": 3,
+          "psnp": 3,
+          "arp": 2,
+          "echo-request": 6
+        }
+      }
+    }
+  },
+  "original": {
+    "config": "interface Ethernet1\n   no switchport\n   ip address 192.0.2.101/30\n   isis enable EOS-ISIS-LAB\n   isis metric 45\n   isis network point-to-point\ninterface Loopback0\n   ip address 198.51.100.1/32\n   isis enable EOS-ISIS-LAB\n   isis passive\nrouter isis EOS-ISIS-LAB\n   net 49.0001.0000.0000.0101.00\n   is-type level-2\n   address-family ipv4 unicast\n",
+    "sample": {
+      "eos": {
+        "192.0.2.100/30": {
+          "routeType": "connected",
+          "interface": "Ethernet1"
+        },
+        "198.51.100.1/32": {
+          "routeType": "connected",
+          "interface": "Loopback0"
+        },
+        "203.0.113.1/32": {
+          "routeType": "ISISLevel2",
+          "metric": 75,
+          "preference": 115,
+          "interface": "Ethernet1",
+          "nexthopAddr": "192.0.2.102"
+        }
+      },
+      "frr": {
+        "protocol": "isis",
+        "selected": true,
+        "installed": true,
+        "distance": 115,
+        "metric": 40,
+        "ip": "192.0.2.101",
+        "interfaceName": "Ethernet0",
+        "active": true,
+        "fib": true
+      },
+      "kernel": [
+        {
+          "dst": "192.0.2.100/30",
+          "protocol": "kernel",
+          "dev": "Ethernet0"
+        },
+        {
+          "dst": "198.51.100.1",
+          "gateway": "192.0.2.101",
+          "protocol": "isis",
+          "dev": "Ethernet0"
+        }
+      ],
+      "neighbor_up": true,
+      "seconds": 0.34,
+      "echo_replies": 3,
+      "frames": {
+        "eos": {
+          "hello": 6,
+          "csnp": 6,
+          "lsp": 6,
+          "arp": 2,
+          "psnp": 2,
+          "echo-reply": 12
+        },
+        "sonic": {
+          "hello": 16,
+          "csnp": 5,
+          "lsp": 3,
+          "psnp": 5,
+          "arp": 2,
+          "echo-request": 12
+        }
+      }
+    }
+  }
+}

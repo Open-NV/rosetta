@@ -15910,6 +15910,64 @@
       }
     }
   },
+  "iosxe-isis-p2p-passive-loopback": {
+    "native_sha256": "5c5748beb4dae4447131f12d5a45829113c5ee92a9f591e624374132a61f7c1b",
+    "statements": 12,
+    "syntax_sha256": "92c296301ddc292eb8c059650ef889a2ee2ab3ff87e52e25e7bbc70028d963f9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.101/30"
+                ],
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/32"
+                ],
+                "name": "Loopback0"
+              },
+              "name": "Loopback0"
+            }
+          ]
+        },
+        "routing": {
+          "isis-process": [
+            {
+              "id": "EOS-ISIS-LAB",
+              "interface": [
+                {
+                  "enabled": true,
+                  "metric": 45,
+                  "name": "GigabitEthernet1",
+                  "network-type": "point-to-point"
+                },
+                {
+                  "enabled": true,
+                  "name": "Loopback0"
+                }
+              ],
+              "level": "level-2-only",
+              "net": [
+                "49.0001.0000.0000.0101.00"
+              ],
+              "passive-interface": [
+                "Loopback0"
+              ],
+              "profile": "iosxe"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-isis-p2p-reordered": {
     "native_sha256": "77bcb147acd9f1087a4f2432b405c24c2acb363bec4a9c063f439c3f887056ac",
     "statements": 8,

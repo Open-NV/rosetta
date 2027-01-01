@@ -1,5 +1,7 @@
 # RIPv2 between Arista EOS and SONiC FRR
 
+For a point-to-point routing example with cost changes and a single host route withdrawal, see the [IS-IS lab](isis/).
+
 Two independent routers exchange routes over one isolated Ethernet link. Each has two connected networks behind it. Only one route from each side should appear in its partner's table. The first test is whether the two companies' configurations match their written [agreement](../../docs/examples/extranet-eos-sonic/agreement.json).
 
 | Side | Transit | Advertise | Keep local |

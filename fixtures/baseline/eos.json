@@ -9895,6 +9895,66 @@
       }
     }
   },
+  "eos-isis-p2p-passive-loopback": {
+    "native_sha256": "1e04fa530ac3f5cd43930bc642878eb02e45c4f6d23a4539796c70f9e2d55bbb",
+    "statements": 14,
+    "syntax_sha256": "cb5b1619b4395dd62ad59a4a3f659efad4e7add06ba988d193d166f5f1fae022",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.101/30"
+                ],
+                "name": "Ethernet1",
+                "routed": true
+              },
+              "name": "Ethernet1"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/32"
+                ],
+                "name": "Loopback0"
+              },
+              "name": "Loopback0"
+            }
+          ]
+        },
+        "routing": {
+          "isis-process": [
+            {
+              "address-family": [
+                "ipv4-unicast"
+              ],
+              "id": "EOS-ISIS-LAB",
+              "interface": [
+                {
+                  "enabled": true,
+                  "metric": 45,
+                  "name": "Ethernet1",
+                  "network-type": "point-to-point"
+                },
+                {
+                  "enabled": true,
+                  "name": "Loopback0",
+                  "passive": true
+                }
+              ],
+              "level": "level-2-only",
+              "net": [
+                "49.0001.0000.0000.0101.00"
+              ],
+              "profile": "eos"
+            }
+          ]
+        }
+      }
+    }
+  },
   "eos-isis-passive-interface": {
     "native_sha256": "b3b3b377be7fcf24571f185be00daeab7b17ee141e08613c0bc3b9ba1b279e75",
     "statements": 2,

@@ -8424,7 +8424,7 @@ module opennv-rosetta {
           leaf eos-isis-passive {
             type boolean;
             must ". = 'true'";
-            description "Passive EOS Ethernet port without explicit IS-IS activation.";
+            description "Passive EOS Ethernet or loopback interface without explicit IS-IS activation.";
           }
           container irb-gateway {
             presence "Explicit routed bridge MAC or BDI VLAN.";

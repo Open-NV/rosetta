@@ -65,6 +65,19 @@ The [selected running configuration](../fixtures/captures/eos/isis/portable/conf
 
 The Cisco input was synthetic. The test established adjacency and expiry on EOS. Route exchange, traffic forwarding, physical equipment and persistence across a reboot remain open. [Run details and file hashes](../fixtures/captures/eos/isis/portable/provenance.json) identify the exact guest and runner.
 
+## Exchange routes between two virtual routers
+
+The [second IOS XE example](../examples/isis/iosxe-loopback.cfg) adds a passive loopback. The router advertises that address to its Ethernet neighbor. It does not look for a neighbor on the loopback.
+
+```sh
+rosetta parse iosxe examples/isis/iosxe-loopback.cfg --openconfig > link.json
+rosetta translate eos link.json --openconfig --rename-interface GigabitEthernet1=Ethernet1
+```
+
+Compare the [input, OpenConfig and EOS commands](../fixtures/captures/extranet/isis/translation.json) with the [configuration EOS returned](../fixtures/captures/extranet/isis/learned.cfg). The [two-router lab](../lab/extranet/isis/) checks the learned route in both directions, changes the path cost, withdraws one host address and restores the original settings. The second router uses the FRR software in SONiC VS.
+
+For IOS, standalone IOS XE and EOS, use a numbered loopback with one IPv4 /32, explicit IS-IS activation and an explicit passive setting. If you remove activation on EOS, the interface can keep `isis passive`. Rosetta preserves this standalone setting in native EOS output. It rejects an OpenConfig conversion that would lose it or attach the loopback to a process.
+
 ## Other platforms and limitations
 
 The [automated tests](../tests/opennv/test_openconfig_isis.py) exercise all 36 source and target pairs, including same-platform conversions, for the one-link example.

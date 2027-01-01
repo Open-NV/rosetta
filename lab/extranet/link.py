@@ -45,7 +45,8 @@ def complete_udp(frame):
 
 
 class Cable:
-    def __init__(self, workers):
+    def __init__(self, workers, protocol="rip"):
+        self.protocol = protocol
         self.workers = workers
         self.counts = {s: Counter() for s in workers}
         self.prefixes = {s: Counter() for s in workers}
@@ -71,7 +72,7 @@ class Cable:
                         partial, line = line[:1], line[1:]
                         require(partial in (b"0", b"1"))
                         frame = bytes.fromhex(line.decode("ascii"))
-                        kind = classify(frame, s)
+                        kind = classify(frame, s, self.protocol)
                         require(kind and frame.hex().encode() == line)
                         if partial == b"1":
                             require(kind == "rip")
@@ -107,9 +108,10 @@ def ready(p):
 
 
 @contextmanager
-def connect(eos_worker, sonic_id):
+def connect(eos_worker, sonic_id, protocol="rip"):
+    require(protocol in {"rip", "isis"})
     commands = {
-        "eos": [*eos_worker, "eos"],
+        "eos": [*eos_worker, "eos", protocol],
         "sonic": [
             "docker",
             "exec",
@@ -120,6 +122,7 @@ def connect(eos_worker, sonic_id):
             "-c",
             source("wire.py"),
             "sonic",
+            protocol,
         ],
     }
     workers = {}
@@ -130,7 +133,7 @@ def connect(eos_worker, sonic_id):
                 cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, bufsize=0
             )
             ready(workers[side])
-        cable = Cable(workers)
+        cable = Cable(workers, protocol)
         cable.thread.start()
         yield cable
         cable.check()

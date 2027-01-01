@@ -1,0 +1,162 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-isis-peer-v1",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "isis-peer-process",
+      "expected_readback": [
+        "ip routing",
+        "router isis EOS-ISIS-LAB",
+        "   net 49.0001.0000.0000.0101.00",
+        "   is-type level-2",
+        "   address-family ipv4 unicast"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ip routing",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "router isis EOS-ISIS-LAB",
+          "mode": "isis",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "net 49.0001.0000.0000.0101.00",
+          "mode": "isis",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "is-type level-2",
+          "mode": "isis",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "address-family ipv4 unicast",
+          "mode": "isis-af",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "ip routing",
+        "router isis EOS-ISIS-LAB",
+        "   net 49.0001.0000.0000.0101.00",
+        "   is-type level-2",
+        "   address-family ipv4 unicast"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "isis-peer-link",
+      "expected_readback": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   ip address 192.0.2.101/30",
+        "   isis enable EOS-ISIS-LAB",
+        "   isis network point-to-point",
+        "   isis metric 45"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "no switchport",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "ip address 192.0.2.101/30",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "isis enable EOS-ISIS-LAB",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "isis network point-to-point",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "isis metric 45",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 7,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   ip address 192.0.2.101/30",
+        "   isis enable EOS-ISIS-LAB",
+        "   isis metric 45",
+        "   isis network point-to-point"
+      ],
+      "missing": [],
+      "status": "passed"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "passed",
+  "captured_utc": "2027-01-01T21:37:45.460998+00:00"
+}

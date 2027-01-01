@@ -15,6 +15,8 @@ inheritance, both unicast families, prefix limits and redistribution.
 
 Standalone trials include [SONiC fabric](sonic/README.md#priority-maps-scheduling-and-vxlan), [SONiC CONFIG_DB](sonic/README.md#ethernet-and-multihop-ebgp), [VyOS bridge VLAN](vyos/bridgevlans/README.md) and [cEOS interface and SNMP](../docs/eos-access-edge.md) checks.
 
+The [two-router IS-IS lab](extranet/isis/) runs Arista and SONiC FRR together. A single pair of guests covers route learning, cost changes, withdrawal and recovery. Run `bash lab/eos/run.sh isis-exchange` with a fresh private cache as described in the guide.
+
 ## Parallel lab batches
 
 [Time service and recovery](../docs/vyos-ntp.md) runs a VyOS router alongside eight SONiC database checks. Use `python -m lab.batch --vyos ntp-recovery --sonic campaign-ntp-8.json`. Two saved configurations left chrony unresponsive in the virtual router. The test checks that removing each setting restores it.

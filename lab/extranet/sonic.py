@@ -17,7 +17,9 @@ PINS = {
     ALIGNED: "80ada6686862284d96ca5b72de5a04226628616fc9a773559da00c17c645a47f",
     "frr.cfg": "df5d6140ccb70948daf609bd5b3b3cf02e573c0e3c4cb7dcf6d26280ff297f74",
     "sonic_guest.py": "3a340b27cf53d7d04f0dd5fba43b5b49aa81f87533c32333e4e84f18cabb0f0f",
-    "wire.py": "8fbdf952549bf464e14f9b082b0aa56ae54a78cc07b027f54ff65c9e572adce8",
+    "isis/sonic_guest.py": "1dcd6d6e34ecea21684e0ff527b9f0c909ae5627ae05accc16b57eafd7ee2a98",
+    "isis/frr.cfg": "fec34570de407173f024d7987131314cc5a8c940e9f1a861c9464b2b53d582c3",
+    "wire.py": "391407833cdbb43f29a1f6a1bcd8fb1270caa375139d39a6d8018326e28af4e9",
     "../sonic/rip/partner/guest.py": "2df05d7807143d839d39677e2c216e1680d3fb0d93b2f8fa62df601d6ff53e93",
 }
 LOADER = """import sys, types
@@ -49,7 +51,13 @@ def arguments(aligned=True):
 
 @contextmanager
 def routing_stack(aligned=True):
-    args = arguments(aligned)
+    with supervised(arguments(aligned), parse_frr_rip) as pair:
+        yield pair
+
+
+@contextmanager
+def supervised(args, parser):
+    """Run one fixed FRR plan and require matching initial and final readbacks."""
     with frr_lab.created(args, LABEL) as (cid, owner):
         docker("start", cid)
         deadline = time.monotonic() + 55
@@ -65,7 +73,7 @@ def routing_stack(aligned=True):
             except RuntimeError:
                 time.sleep(0.5)
                 continue
-            require(parse_frr_rip(ready) == parse_frr_rip(args[-1]))
+            require(parser(ready) == parser(args[-1]))
             break
         else:
             raise TimeoutError("FRR did not return a configuration")

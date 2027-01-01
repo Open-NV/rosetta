@@ -4611,5 +4611,12 @@
     "source": "https://www.arista.com/en/um-eos/eos-environment-commands",
     "assumption": "Synthetic audit case with only one automatic shutdown overridden. Check that the order of independent controls does not swap the two actions. Do not apply this example to hardware.",
     "native": "environment insufficient-fans action ignore\nenvironment overheat action shutdown\n"
+  },
+  {
+    "id": "eos-isis-p2p-passive-loopback",
+    "feature": "isis-passive-loopback",
+    "source": "https://www.arista.com/en/um-eos/eos-is-is",
+    "assumption": "Use a passive loopback to advertise a host address over an active Level 2 Ethernet link. The lab enables global IP routing separately.",
+    "native": "interface Ethernet1\n no switchport\n isis enable EOS-ISIS-LAB\n isis network point-to-point\n isis metric 45\n ip address 192.0.2.101/30\n!\ninterface Loopback0\n isis enable EOS-ISIS-LAB\n isis passive\n ip address 198.51.100.1/32\n!\nrouter isis EOS-ISIS-LAB\n  net 49.0001.0000.0000.0101.00\n  is-type level-2\n  address-family ipv4 unicast\n"
   }
 ]

@@ -4023,5 +4023,12 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_isis/command/irs-cr-book.pdf#page=73",
     "assumption": "The source leaves the cost implicit. Check the effective cost on both systems before moving traffic.",
     "native": "router isis EOS-ISIS-LAB\n net 49.0001.0000.0000.0101.00\n is-type level-2-only\ninterface GigabitEthernet0/1\n ip address 192.0.2.101 255.255.255.252\n ip router isis EOS-ISIS-LAB\n isis network point-to-point\n"
+  },
+  {
+    "id": "ios-isis-p2p-passive-loopback",
+    "feature": "isis-passive-loopback",
+    "source": "https://www.cisco.com/c/en/us/support/docs/ip/integrated-intermediate-system-to-intermediate-system-is-is/13795-is-is-ip-config.pdf#page=3",
+    "assumption": "Synthetic numbered loopback with explicit process activation and passive-interface. Verify native behavior on the chosen Cisco release.",
+    "native": "router isis EOS-ISIS-LAB\n net 49.0001.0000.0000.0101.00\n is-type level-2-only\n passive-interface Loopback41\ninterface GigabitEthernet0/1\n ip address 192.0.2.101 255.255.255.252\n ip router isis EOS-ISIS-LAB\n isis metric 45\n isis network point-to-point\ninterface Loopback41\n ip address 198.51.100.1 255.255.255.255\n ip router isis EOS-ISIS-LAB\n"
   }
 ]
