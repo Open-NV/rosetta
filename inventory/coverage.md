@@ -6,8 +6,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [256](../fixtures/typed/ios.json) | [576](../fixtures/research/ios.json) | 568 | 0 | 164 |
-| iosxe | [303](../fixtures/typed/iosxe.json) | [800](../fixtures/research/iosxe.json) | 777 | 0 | 184 |
+| ios | [256](../fixtures/typed/ios.json) | [580](../fixtures/research/ios.json) | 572 | 0 | 165 |
+| iosxe | [303](../fixtures/typed/iosxe.json) | [804](../fixtures/research/iosxe.json) | 781 | 0 | 185 |
 | iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [334](../fixtures/research/iosxe_sdwan.json) | 324 | 0 | 105 |
 | nxos | [249](../fixtures/typed/nxos.json) | [476](../fixtures/research/nxos.json) | 451 | 0 | 151 |
 | iosxr | [192](../fixtures/typed/iosxr.json) | [594](../fixtures/research/iosxr.json) | 519 | 52 | 146 |
@@ -595,6 +595,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-isis-p2p-alternate-net | isis-ethernet-point-to-point | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_isis/command/irs-cr-book.pdf#page=73) |
 | ios-isis-p2p-untuned | isis-ethernet-point-to-point | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_isis/command/irs-cr-book.pdf#page=73) |
 | ios-isis-p2p-passive-loopback | isis-passive-loopback | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/ip/integrated-intermediate-system-to-intermediate-system-is-is/13795-is-is-ip-config.pdf#page=3) |
+| ios-eigrp-ethernet-limit | eigrp-path-selection | Typed | [Source](https://www.cisco.com/en/US/docs/ios-xml/ios/iproute_eigrp/configuration/15-1s/config-eigrp.html) |
+| ios-eigrp-ethernet-variance | eigrp-path-selection | Typed | [Source](https://www.cisco.com/en/US/docs/ios-xml/ios/iproute_eigrp/configuration/15-1s/config-eigrp.html) |
+| ios-eigrp-ethernet-variance-only | eigrp-path-selection | Typed | [Source](https://www.cisco.com/en/US/docs/ios-xml/ios/iproute_eigrp/configuration/15-1s/config-eigrp.html) |
+| ios-eigrp-ethernet-explicit-minimum | eigrp-path-selection | Typed | [Source](https://www.cisco.com/en/US/docs/ios-xml/ios/iproute_eigrp/configuration/15-1s/config-eigrp.html) |
 
 ## iosxe
 
@@ -1400,6 +1404,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-isis-p2p-alternate-net | isis-ethernet-point-to-point | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.pdf#page=1253) |
 | iosxe-isis-p2p-untuned | isis-ethernet-point-to-point | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.pdf#page=1253) |
 | iosxe-isis-p2p-passive-loopback | isis-passive-loopback | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.pdf#page=2379) |
+| iosxe-eigrp-ethernet-limit | eigrp-path-selection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ire-enhanced-igrp.html) |
+| iosxe-eigrp-ethernet-variance | eigrp-path-selection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ire-enhanced-igrp.html) |
+| iosxe-eigrp-ethernet-variance-only | eigrp-path-selection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ire-enhanced-igrp.html) |
+| iosxe-eigrp-ethernet-explicit-minimum | eigrp-path-selection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ire-enhanced-igrp.html) |
 
 ## iosxe_sdwan
 

@@ -218,7 +218,11 @@ def render(candidate):
 def _portable(row):
     # A narrower network selector is not equivalent to a passive port: it can
     # also withdraw a previously advertised connected prefix.
-    _require(set(row) == {"autonomous-system", "router-id", "network"} and row["network"])
+    _require(
+        {"autonomous-system", "router-id", "network"} <= set(row)
+        and set(row) <= {"autonomous-system", "router-id", "network", "variance", "maximum-paths"}
+        and row["network"]
+    )
     networks = []
     for value in row["network"]:
         net = _prefix(value)
@@ -249,13 +253,18 @@ def _classic(profile, text):
     _require(len(processes) == 1 and processes[0]["syntax"] == "classic")
     cfg = processes[0].get("config", {})
     _require(
-        set(cfg) == {"router-id", "eigrp-network", "auto-summary"} and cfg["auto-summary"] is False
+        {"router-id", "eigrp-network", "auto-summary"} <= set(cfg)
+        and set(cfg) <= {"router-id", "eigrp-network", "auto-summary", "variance", "maximum-paths"}
+        and cfg["auto-summary"] is False
     )
     row = {
         "autonomous-system": int(processes[0]["id"]),
         "router-id": cfg["router-id"],
         "network": [],
     }
+    for key in ("variance", "maximum-paths"):
+        if key in cfg:
+            row[key] = cfg[key]
     for item in cfg["eigrp-network"]:
         wildcard = item["wildcard"]
         _require(wildcard != "implicit")
@@ -292,6 +301,9 @@ def from_frr(profile, text):
             {"address": str(n.network_address), "wildcard": str(n.hostmask)} for n in networks
         ],
     }
+    for key in ("variance", "maximum-paths"):
+        if key in row:
+            cfg[key] = row[key]
     proc = {
         "profile": profile,
         "id": str(row["autonomous-system"]),
@@ -303,12 +315,17 @@ def from_frr(profile, text):
     return result
 
 
-def _peer(port, address):
+def _port(port):
     _require(
         re.fullmatch(r"(?:Ethernet|PortChannel|Vlan|eth)(?:0|[1-9][0-9]*)(?:\.[1-9][0-9]*)?", port)
         and len(port) <= 15
     )
     _require("." not in port or int(port.split(".")[1]) <= 4094)
+    return port
+
+
+def _peer(port, address):
+    _port(port)
     try:
         ip = ipaddress.IPv4Address(address)
         _require(
@@ -343,7 +360,7 @@ def neighbors(text, asn):
     return result
 
 
-def _paths(prefix, routes):
+def _paths(prefix, routes, frr_paths):
     """Inspect all next hops in a saved ip -4 -j route show exact PREFIX result."""
     from .native import decode_json
 
@@ -379,15 +396,22 @@ def _paths(prefix, routes):
     result = set()
     for hop in hops:
         _require(isinstance(hop, dict) and hop.get("flags") == [])
-        _require(isinstance(hop.get("dev"), str) and isinstance(hop.get("gateway"), str))
+        _require(isinstance(hop.get("dev"), str))
         _require(not ({"via", "encap", "newdst"} & set(hop)))
-        result.add(_peer(hop["dev"], hop["gateway"]))
+        if "gateway" not in hop:
+            # A missing field alone does not establish a directly connected hop.
+            direct = (_port(hop["dev"]), None)
+            _require("nexthops" in row and frr_paths and direct in frr_paths)
+            result.add(direct)
+        else:
+            _require(isinstance(hop["gateway"], str))
+            result.add(_peer(hop["dev"], hop["gateway"]))
     _require(len(result) == len(hops))
     return result
 
 
-def _frr_paths(prefix, routes):
-    """Read active, installed paths from saved FRR ``show ip route ... json``."""
+def _frr_paths(prefix, routes, issues):
+    """Read FRR's claimed installed paths, retaining contradictory observations."""
     from .native import decode_json
 
     _require(isinstance(prefix, str) and isinstance(routes, str) and len(routes) <= 65536)
@@ -419,19 +443,43 @@ def _frr_paths(prefix, routes):
     )
     paths = set()
     seen = set()
+    active_count = 0
+    counters = {"internalNextHopNum", "internalNextHopActiveNum", "internalNextHopFibInstalledNum"}
     for hop in row["nexthops"]:
-        _require(isinstance(hop, dict) and type(hop.get("fib")) is bool)
-        _require(hop.get("afi", "ipv4") == "ipv4" and type(hop.get("active")) is bool)
-        _require(isinstance(hop.get("interfaceName"), str) and isinstance(hop.get("ip"), str))
-        peer = _peer(hop["interfaceName"], hop["ip"])
+        _require(isinstance(hop, dict) and hop.get("afi", "ipv4") == "ipv4")
+        # FRR 10.7.1 can omit false booleans. Only accept that form with
+        # independently checkable flags and all three route totals.
+        if "active" not in hop or "fib" not in hop:
+            _require("flags" in hop and counters <= row.keys())
+        active, fib = hop.get("active", False), hop.get("fib", False)
+        _require(type(active) is bool and type(fib) is bool)
+        if "flags" in hop:
+            _require(type(hop["flags"]) is int and hop["flags"] == int(active) + 2 * int(fib))
+        active_count += int(active)
+        _require(isinstance(hop.get("interfaceName"), str))
+        if hop.get("directlyConnected") is True:
+            _require("ip" not in hop and active and fib and counters <= row.keys())
+            peer = (_port(hop["interfaceName"]), None)
+            if "frr-direct-next-hop" not in issues:
+                issues.append("frr-direct-next-hop")
+        else:
+            _require(
+                hop.get("directlyConnected", False) is False and isinstance(hop.get("ip"), str)
+            )
+            peer = _peer(hop["interfaceName"], hop["ip"])
         _require(peer not in seen)
         seen.add(peer)
-        if hop["fib"]:
-            _require(hop["active"])
+        if fib:
+            if not active:
+                _require("flags" in hop and counters <= row.keys())
+                if "frr-inactive-installed-path" not in issues:
+                    issues.append("frr-inactive-installed-path")
             paths.add(peer)
+        if hop.get("ip", "").startswith("0.") and "frr-invalid-next-hop" not in issues:
+            issues.append("frr-invalid-next-hop")
     for key, count in (
         ("internalNextHopNum", len(seen)),
-        ("internalNextHopActiveNum", sum(h["active"] for h in row["nexthops"])),
+        ("internalNextHopActiveNum", active_count),
         ("internalNextHopFibInstalledNum", len(paths)),
     ):
         _require(key not in row or (type(row[key]) is int and row[key] == count))
@@ -461,19 +509,23 @@ def check(intended, running, table, expected, *, prefix=None, routes=None, frr_r
     frr_paths = None
     if prefix is not None or routes is not None or frr_route is not None:
         _require(prefix is not None and routes is not None)
-        paths = _paths(prefix, routes)
+        if frr_route is not None:
+            frr_paths = _frr_paths(prefix, frr_route, issues)
+        paths = _paths(prefix, routes, frr_paths)
         if not paths:
             issues.append("missing-installed-route")
         if paths - actual:
             issues.append("path-without-neighbor")
         if paths - targets:
             issues.append("unexpected-installed-path")
-        if frr_route is not None:
-            frr_paths = _frr_paths(prefix, frr_route)
+        if frr_paths is not None:
             if paths - frr_paths:
                 issues.append("frr-path-missing")
             if frr_paths - paths:
                 issues.append("frr-unexpected-path")
+        count = max(len(paths), len(frr_paths or ()))
+        if any(count > cfg["maximum-paths"] for cfg in (wanted, current) if "maximum-paths" in cfg):
+            issues.append("maximum-paths-exceeded")
     for settings in (wanted, current):
         specific = {item["name"]: item["passive"] for item in settings.get("passive-interface", [])}
         if any(specific.get(port, settings.get("passive-default", False)) for port, _ in actual):

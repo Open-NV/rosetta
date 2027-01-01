@@ -4030,5 +4030,33 @@
     "source": "https://www.cisco.com/c/en/us/support/docs/ip/integrated-intermediate-system-to-intermediate-system-is-is/13795-is-is-ip-config.pdf#page=3",
     "assumption": "Synthetic numbered loopback with explicit process activation and passive-interface. Verify native behavior on the chosen Cisco release.",
     "native": "router isis EOS-ISIS-LAB\n net 49.0001.0000.0000.0101.00\n is-type level-2-only\n passive-interface Loopback41\ninterface GigabitEthernet0/1\n ip address 192.0.2.101 255.255.255.252\n ip router isis EOS-ISIS-LAB\n isis metric 45\n isis network point-to-point\ninterface Loopback41\n ip address 198.51.100.1 255.255.255.255\n ip router isis EOS-ISIS-LAB\n"
+  },
+  {
+    "id": "ios-eigrp-ethernet-limit",
+    "feature": "eigrp-path-selection",
+    "source": "https://www.cisco.com/en/US/docs/ios-xml/ios/iproute_eigrp/configuration/15-1s/config-eigrp.html",
+    "assumption": "Limit to a single path without specifying a preferred peer. Verify peer selection and forwarding on the intended Cisco image.",
+    "native": "router eigrp 100\n eigrp router-id 192.0.2.1\n network 192.0.2.1 0.0.0.0\n network 203.0.113.0 0.0.0.3\n network 203.0.113.4 0.0.0.3\n maximum-paths 1\n no auto-summary\n!\n"
+  },
+  {
+    "id": "ios-eigrp-ethernet-variance",
+    "feature": "eigrp-path-selection",
+    "source": "https://www.cisco.com/en/US/docs/ios-xml/ios/iproute_eigrp/configuration/15-1s/config-eigrp.html",
+    "assumption": "The multiplier can admit feasible alternatives. The two simulated Ethernet links have the same cost. Verify peer selection and forwarding on the intended Cisco image.",
+    "native": "router eigrp 100\n eigrp router-id 192.0.2.1\n network 192.0.2.1 0.0.0.0\n network 203.0.113.0 0.0.0.3\n network 203.0.113.4 0.0.0.3\n maximum-paths 2\n variance 2\n no auto-summary\n!\n"
+  },
+  {
+    "id": "ios-eigrp-ethernet-variance-only",
+    "feature": "eigrp-path-selection",
+    "source": "https://www.cisco.com/en/US/docs/ios-xml/ios/iproute_eigrp/configuration/15-1s/config-eigrp.html",
+    "assumption": "Keep the parallel path limit implicit, as the device default varies. Verify peer selection and forwarding on the intended Cisco image.",
+    "native": "router eigrp 100\n eigrp router-id 192.0.2.1\n network 192.0.2.1 0.0.0.0\n network 203.0.113.0 0.0.0.3\n network 203.0.113.4 0.0.0.3\n variance 3\n no auto-summary\n!\n"
+  },
+  {
+    "id": "ios-eigrp-ethernet-explicit-minimum",
+    "feature": "eigrp-path-selection",
+    "source": "https://www.cisco.com/en/US/docs/ios-xml/ios/iproute_eigrp/configuration/15-1s/config-eigrp.html",
+    "assumption": "Preserve explicit settings even when a target release might omit them from the running configuration. Verify peer selection and forwarding on the intended Cisco image.",
+    "native": "router eigrp 100\n eigrp router-id 192.0.2.1\n network 192.0.2.1 0.0.0.0\n network 203.0.113.0 0.0.0.3\n network 203.0.113.4 0.0.0.3\n variance 1\n maximum-paths 1\n no auto-summary\n!\n"
   }
 ]

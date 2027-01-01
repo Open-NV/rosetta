@@ -54,8 +54,6 @@ def test_original_cisco_to_both_lab_files_and_back(source, profile):
         "passive-interface GigabitEthernet1",
         "no passive-interface GigabitEthernet2",
         "eigrp stub",
-        "maximum-paths 2",
-        "variance 2",
         "network 203.0.113.0 0.0.0.7",
         "network 10.0.0.0",
         "network 192.0.2.0 0.0.5.255",

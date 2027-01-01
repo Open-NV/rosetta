@@ -33,6 +33,9 @@ def container_name(label):
     for variant in ("passive", "both-active"):
         if label == "opennv.rosetta.sonic.eigrp.recovery." + variant:
             return NAME + "-eigrp-" + variant
+    for variant in ("limit", "reverse", "late", "variance", "delay", "before", "after"):
+        if label == "opennv.rosetta.sonic.eigrp.withdraw." + variant:
+            return NAME + "-eigrp-" + variant
     # The two link trials have independent endpoint namespaces and ownership.
     for protocol in ("ospf6", "isis"):
         if label == "opennv.rosetta.sonic.link." + protocol:

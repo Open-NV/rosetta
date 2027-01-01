@@ -4889,3 +4889,11 @@ iosxe-isis-p2p-untuned|IS-IS
 ios-isis-p2p-passive-loopback|IS-IS
 iosxe-isis-p2p-passive-loopback|IS-IS
 eos-isis-p2p-passive-loopback|IS-IS
+ios-eigrp-ethernet-limit|EIGRP
+ios-eigrp-ethernet-variance|EIGRP
+ios-eigrp-ethernet-variance-only|EIGRP
+ios-eigrp-ethernet-explicit-minimum|EIGRP
+iosxe-eigrp-ethernet-limit|EIGRP
+iosxe-eigrp-ethernet-variance|EIGRP
+iosxe-eigrp-ethernet-variance-only|EIGRP
+iosxe-eigrp-ethernet-explicit-minimum|EIGRP

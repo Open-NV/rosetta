@@ -1,0 +1,1403 @@
+[
+  {
+    "limit": {
+      "phase": "complete",
+      "started_utc": "2027-01-01T21:54:13.170410+00:00",
+      "finished_utc": "2027-01-01T21:55:50.396265+00:00",
+      "image": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+      "network": "none",
+      "sources": {
+        "withdraw_guest.py": "8bef5e470bb42f29e6f0dab0a532c79f03fedbbd3f7c8eebe4a2cf83931ff405",
+        "continuity.py": "542808db9fe77b9dc55af9b3c408c2d5c0743495b66a59badf3bb962ae47b22c",
+        "paths_guest.py": "4354bdcd4b554f2046e5c79adc18fb0bc8f66b64a24cbff50668a275ac8db0ed",
+        "guest.py": "6c6c653de81e89fa6af2251ecef0bf59f61d98a21f0e0830602119ac8cd6d9e0",
+        "../interior/guest.py": "00f078f820da1a0575a97d92bce985c8a353edfcd13067bb86efa0e724d63607",
+        "red-frr.cfg": "a67f2c51481c5d80dbe55c039336e3a78b8865dceff2448a6406fbcbe6efdfb3",
+        "blue-frr.cfg": "5584626c28adec051f692ad46131b5c57d7c70a4b61b477dfdcf4352b3e563df"
+      },
+      "continuity": {
+        "red": {
+          "running_at_stop": true,
+          "sent": 234,
+          "received": 234,
+          "elapsed_ms": 48697
+        },
+        "blue": {
+          "running_at_stop": true,
+          "sent": 234,
+          "received": 234,
+          "elapsed_ms": 48701
+        }
+      },
+      "stages": {
+        "baseline": {
+          "red": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": []
+          },
+          "blue": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": []
+          }
+        },
+        "both": {
+          "red": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": []
+          },
+          "blue": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": []
+          }
+        },
+        "first": {
+          "red": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": [
+              "maximum-paths-exceeded"
+            ]
+          },
+          "blue": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": [
+              "maximum-paths-exceeded"
+            ]
+          }
+        },
+        "second": {
+          "red": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": []
+          },
+          "blue": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": []
+          }
+        },
+        "restored": {
+          "red": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": []
+          },
+          "blue": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": []
+          }
+        },
+        "settled": {
+          "red": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": []
+          },
+          "blue": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": []
+          }
+        }
+      }
+    },
+    "variance": {
+      "phase": "complete",
+      "started_utc": "2027-01-01T21:54:13.167854+00:00",
+      "finished_utc": "2027-01-01T21:55:50.488565+00:00",
+      "image": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+      "network": "none",
+      "sources": {
+        "withdraw_guest.py": "8bef5e470bb42f29e6f0dab0a532c79f03fedbbd3f7c8eebe4a2cf83931ff405",
+        "continuity.py": "542808db9fe77b9dc55af9b3c408c2d5c0743495b66a59badf3bb962ae47b22c",
+        "paths_guest.py": "4354bdcd4b554f2046e5c79adc18fb0bc8f66b64a24cbff50668a275ac8db0ed",
+        "guest.py": "6c6c653de81e89fa6af2251ecef0bf59f61d98a21f0e0830602119ac8cd6d9e0",
+        "../interior/guest.py": "00f078f820da1a0575a97d92bce985c8a353edfcd13067bb86efa0e724d63607",
+        "red-frr.cfg": "a67f2c51481c5d80dbe55c039336e3a78b8865dceff2448a6406fbcbe6efdfb3",
+        "blue-frr.cfg": "5584626c28adec051f692ad46131b5c57d7c70a4b61b477dfdcf4352b3e563df"
+      },
+      "continuity": {
+        "red": {
+          "running_at_stop": true,
+          "sent": 234,
+          "received": 234,
+          "elapsed_ms": 48721
+        },
+        "blue": {
+          "running_at_stop": true,
+          "sent": 234,
+          "received": 234,
+          "elapsed_ms": 48724
+        }
+      },
+      "stages": {
+        "baseline": {
+          "red": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": []
+          },
+          "blue": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": []
+          }
+        },
+        "both": {
+          "red": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": []
+          },
+          "blue": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": []
+          }
+        },
+        "first": {
+          "red": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": []
+          },
+          "blue": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": []
+          }
+        },
+        "second": {
+          "red": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": [
+              "path-without-neighbor",
+              "unexpected-installed-path",
+              "traffic-on-removed-path"
+            ]
+          },
+          "blue": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": [
+              "path-without-neighbor",
+              "unexpected-installed-path",
+              "traffic-on-removed-path"
+            ]
+          }
+        },
+        "restored": {
+          "red": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": [
+              "path-without-neighbor",
+              "unexpected-installed-path",
+              "traffic-on-removed-path"
+            ]
+          },
+          "blue": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": [
+              "path-without-neighbor",
+              "unexpected-installed-path",
+              "traffic-on-removed-path"
+            ]
+          }
+        },
+        "settled": {
+          "red": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": [
+              "path-without-neighbor",
+              "unexpected-installed-path",
+              "traffic-on-removed-path"
+            ]
+          },
+          "blue": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": [
+              "path-without-neighbor",
+              "unexpected-installed-path",
+              "traffic-on-removed-path"
+            ]
+          }
+        }
+      }
+    },
+    "delay": {
+      "phase": "restored",
+      "started_utc": "2027-01-01T21:54:13.170770+00:00",
+      "finished_utc": "2027-01-01T21:55:22.329752+00:00",
+      "image": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+      "network": "none",
+      "sources": {
+        "withdraw_guest.py": "8bef5e470bb42f29e6f0dab0a532c79f03fedbbd3f7c8eebe4a2cf83931ff405",
+        "continuity.py": "542808db9fe77b9dc55af9b3c408c2d5c0743495b66a59badf3bb962ae47b22c",
+        "paths_guest.py": "4354bdcd4b554f2046e5c79adc18fb0bc8f66b64a24cbff50668a275ac8db0ed",
+        "guest.py": "6c6c653de81e89fa6af2251ecef0bf59f61d98a21f0e0830602119ac8cd6d9e0",
+        "../interior/guest.py": "00f078f820da1a0575a97d92bce985c8a353edfcd13067bb86efa0e724d63607",
+        "red-frr.cfg": "a67f2c51481c5d80dbe55c039336e3a78b8865dceff2448a6406fbcbe6efdfb3",
+        "blue-frr.cfg": "5584626c28adec051f692ad46131b5c57d7c70a4b61b477dfdcf4352b3e563df"
+      },
+      "continuity": {
+        "red": {
+          "running_at_stop": true,
+          "sent": 98,
+          "received": 98,
+          "elapsed_ms": 20395
+        },
+        "blue": {
+          "running_at_stop": true,
+          "sent": 98,
+          "received": 98,
+          "elapsed_ms": 20398
+        }
+      },
+      "error": "ValueError",
+      "frames": [
+        [
+          "main",
+          153
+        ],
+        [
+          "measure",
+          126
+        ],
+        [
+          "checkpoint",
+          91
+        ],
+        [
+          "vty",
+          230
+        ],
+        [
+          "text",
+          173
+        ],
+        [
+          "require",
+          40
+        ]
+      ],
+      "stages": {
+        "baseline": {
+          "red": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": []
+          },
+          "blue": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": []
+          }
+        },
+        "both": {
+          "red": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": []
+          },
+          "blue": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": []
+          }
+        },
+        "first": {
+          "red": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": [
+              "frr-invalid-next-hop"
+            ]
+          },
+          "blue": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": [
+              "frr-invalid-next-hop"
+            ]
+          }
+        },
+        "second": {
+          "red": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": [
+              "frr-invalid-next-hop"
+            ]
+          },
+          "blue": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": [
+              "frr-invalid-next-hop"
+            ]
+          }
+        }
+      }
+    },
+    "before": {
+      "phase": "restored",
+      "started_utc": "2027-01-01T21:54:13.168108+00:00",
+      "finished_utc": "2027-01-01T21:55:22.174293+00:00",
+      "image": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+      "network": "none",
+      "sources": {
+        "withdraw_guest.py": "8bef5e470bb42f29e6f0dab0a532c79f03fedbbd3f7c8eebe4a2cf83931ff405",
+        "continuity.py": "542808db9fe77b9dc55af9b3c408c2d5c0743495b66a59badf3bb962ae47b22c",
+        "paths_guest.py": "4354bdcd4b554f2046e5c79adc18fb0bc8f66b64a24cbff50668a275ac8db0ed",
+        "guest.py": "6c6c653de81e89fa6af2251ecef0bf59f61d98a21f0e0830602119ac8cd6d9e0",
+        "../interior/guest.py": "00f078f820da1a0575a97d92bce985c8a353edfcd13067bb86efa0e724d63607",
+        "red-frr.cfg": "a67f2c51481c5d80dbe55c039336e3a78b8865dceff2448a6406fbcbe6efdfb3",
+        "blue-frr.cfg": "5584626c28adec051f692ad46131b5c57d7c70a4b61b477dfdcf4352b3e563df"
+      },
+      "continuity": {
+        "red": {
+          "running_at_stop": true,
+          "sent": 99,
+          "received": 99,
+          "elapsed_ms": 20515
+        },
+        "blue": {
+          "running_at_stop": true,
+          "sent": 98,
+          "received": 98,
+          "elapsed_ms": 20517
+        }
+      },
+      "error": "ValueError",
+      "frames": [
+        [
+          "main",
+          153
+        ],
+        [
+          "measure",
+          126
+        ],
+        [
+          "checkpoint",
+          91
+        ],
+        [
+          "vty",
+          230
+        ],
+        [
+          "text",
+          173
+        ],
+        [
+          "require",
+          40
+        ]
+      ],
+      "stages": {
+        "baseline": {
+          "red": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": []
+          },
+          "blue": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": []
+          }
+        },
+        "both": {
+          "red": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": []
+          },
+          "blue": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": []
+          }
+        },
+        "first": {
+          "red": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": [
+              "frr-inactive-installed-path",
+              "frr-unexpected-path"
+            ]
+          },
+          "blue": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": [
+              "frr-inactive-installed-path",
+              "frr-unexpected-path"
+            ]
+          }
+        },
+        "second": {
+          "red": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": [
+              "frr-inactive-installed-path",
+              "frr-unexpected-path"
+            ]
+          },
+          "blue": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": [
+              "frr-inactive-installed-path",
+              "frr-unexpected-path"
+            ]
+          }
+        }
+      }
+    },
+    "after": {
+      "phase": "restored",
+      "started_utc": "2027-01-01T21:54:13.170664+00:00",
+      "finished_utc": "2027-01-01T21:55:22.170622+00:00",
+      "image": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+      "network": "none",
+      "sources": {
+        "withdraw_guest.py": "8bef5e470bb42f29e6f0dab0a532c79f03fedbbd3f7c8eebe4a2cf83931ff405",
+        "continuity.py": "542808db9fe77b9dc55af9b3c408c2d5c0743495b66a59badf3bb962ae47b22c",
+        "paths_guest.py": "4354bdcd4b554f2046e5c79adc18fb0bc8f66b64a24cbff50668a275ac8db0ed",
+        "guest.py": "6c6c653de81e89fa6af2251ecef0bf59f61d98a21f0e0830602119ac8cd6d9e0",
+        "../interior/guest.py": "00f078f820da1a0575a97d92bce985c8a353edfcd13067bb86efa0e724d63607",
+        "red-frr.cfg": "a67f2c51481c5d80dbe55c039336e3a78b8865dceff2448a6406fbcbe6efdfb3",
+        "blue-frr.cfg": "5584626c28adec051f692ad46131b5c57d7c70a4b61b477dfdcf4352b3e563df"
+      },
+      "continuity": {
+        "red": {
+          "running_at_stop": true,
+          "sent": 98,
+          "received": 98,
+          "elapsed_ms": 20495
+        },
+        "blue": {
+          "running_at_stop": true,
+          "sent": 98,
+          "received": 98,
+          "elapsed_ms": 20498
+        }
+      },
+      "error": "ValueError",
+      "frames": [
+        [
+          "main",
+          153
+        ],
+        [
+          "measure",
+          126
+        ],
+        [
+          "checkpoint",
+          91
+        ],
+        [
+          "vty",
+          230
+        ],
+        [
+          "text",
+          173
+        ],
+        [
+          "require",
+          40
+        ]
+      ],
+      "stages": {
+        "baseline": {
+          "red": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": []
+          },
+          "blue": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": []
+          }
+        },
+        "both": {
+          "red": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": []
+          },
+          "blue": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": []
+          }
+        },
+        "first": {
+          "red": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": [
+              "path-without-neighbor",
+              "unexpected-installed-path",
+              "traffic-on-removed-path"
+            ]
+          },
+          "blue": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": [
+              "path-without-neighbor",
+              "unexpected-installed-path",
+              "traffic-on-removed-path"
+            ]
+          }
+        },
+        "second": {
+          "red": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": [
+              "frr-inactive-installed-path",
+              "frr-unexpected-path"
+            ]
+          },
+          "blue": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": [
+              "frr-inactive-installed-path",
+              "frr-unexpected-path"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "limit": {
+      "phase": "complete",
+      "started_utc": "2027-01-01T21:58:22.500065+00:00",
+      "finished_utc": "2027-01-01T22:00:00.351213+00:00",
+      "image": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+      "network": "none",
+      "sources": {
+        "withdraw_guest.py": "c378834a51bf840da03217033ac28a3d2c2bd13521bf353438604b688068cfc0",
+        "continuity.py": "542808db9fe77b9dc55af9b3c408c2d5c0743495b66a59badf3bb962ae47b22c",
+        "paths_guest.py": "4354bdcd4b554f2046e5c79adc18fb0bc8f66b64a24cbff50668a275ac8db0ed",
+        "guest.py": "6c6c653de81e89fa6af2251ecef0bf59f61d98a21f0e0830602119ac8cd6d9e0",
+        "../interior/guest.py": "00f078f820da1a0575a97d92bce985c8a353edfcd13067bb86efa0e724d63607",
+        "red-frr.cfg": "a67f2c51481c5d80dbe55c039336e3a78b8865dceff2448a6406fbcbe6efdfb3",
+        "blue-frr.cfg": "5584626c28adec051f692ad46131b5c57d7c70a4b61b477dfdcf4352b3e563df"
+      },
+      "continuity": {
+        "red": {
+          "running_at_stop": true,
+          "sent": 235,
+          "received": 235,
+          "elapsed_ms": 48983
+        },
+        "blue": {
+          "running_at_stop": true,
+          "sent": 235,
+          "received": 235,
+          "elapsed_ms": 48985
+        }
+      },
+      "stages": {
+        "baseline": {
+          "red": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": []
+          },
+          "blue": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": []
+          }
+        },
+        "both": {
+          "red": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": []
+          },
+          "blue": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": []
+          }
+        },
+        "first": {
+          "red": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": [
+              "maximum-paths-exceeded"
+            ]
+          },
+          "blue": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": [
+              "maximum-paths-exceeded"
+            ]
+          }
+        },
+        "second": {
+          "red": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": []
+          },
+          "blue": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": []
+          }
+        },
+        "restored": {
+          "red": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": []
+          },
+          "blue": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": []
+          }
+        },
+        "settled": {
+          "red": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": []
+          },
+          "blue": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": []
+          }
+        }
+      }
+    },
+    "late": {
+      "phase": "complete",
+      "started_utc": "2027-01-01T21:58:22.509809+00:00",
+      "finished_utc": "2027-01-01T22:00:00.432936+00:00",
+      "image": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+      "network": "none",
+      "sources": {
+        "withdraw_guest.py": "c378834a51bf840da03217033ac28a3d2c2bd13521bf353438604b688068cfc0",
+        "continuity.py": "542808db9fe77b9dc55af9b3c408c2d5c0743495b66a59badf3bb962ae47b22c",
+        "paths_guest.py": "4354bdcd4b554f2046e5c79adc18fb0bc8f66b64a24cbff50668a275ac8db0ed",
+        "guest.py": "6c6c653de81e89fa6af2251ecef0bf59f61d98a21f0e0830602119ac8cd6d9e0",
+        "../interior/guest.py": "00f078f820da1a0575a97d92bce985c8a353edfcd13067bb86efa0e724d63607",
+        "red-frr.cfg": "a67f2c51481c5d80dbe55c039336e3a78b8865dceff2448a6406fbcbe6efdfb3",
+        "blue-frr.cfg": "5584626c28adec051f692ad46131b5c57d7c70a4b61b477dfdcf4352b3e563df"
+      },
+      "continuity": {
+        "red": {
+          "running_at_stop": true,
+          "sent": 235,
+          "received": 235,
+          "elapsed_ms": 48983
+        },
+        "blue": {
+          "running_at_stop": true,
+          "sent": 235,
+          "received": 235,
+          "elapsed_ms": 48936
+        }
+      },
+      "stages": {
+        "baseline": {
+          "red": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": []
+          },
+          "blue": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": []
+          }
+        },
+        "both": {
+          "red": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": []
+          },
+          "blue": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": []
+          }
+        },
+        "first": {
+          "red": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": [
+              "path-without-neighbor",
+              "unexpected-installed-path",
+              "traffic-on-removed-path"
+            ]
+          },
+          "blue": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": [
+              "path-without-neighbor",
+              "unexpected-installed-path",
+              "traffic-on-removed-path"
+            ]
+          }
+        },
+        "second": {
+          "red": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": [
+              "path-without-neighbor",
+              "unexpected-installed-path",
+              "maximum-paths-exceeded",
+              "traffic-on-removed-path"
+            ]
+          },
+          "blue": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": [
+              "path-without-neighbor",
+              "unexpected-installed-path",
+              "maximum-paths-exceeded",
+              "traffic-on-removed-path"
+            ]
+          }
+        },
+        "restored": {
+          "red": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": [
+              "path-without-neighbor",
+              "unexpected-installed-path",
+              "traffic-on-removed-path"
+            ]
+          },
+          "blue": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": [
+              "path-without-neighbor",
+              "unexpected-installed-path",
+              "traffic-on-removed-path"
+            ]
+          }
+        },
+        "settled": {
+          "red": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": [
+              "path-without-neighbor",
+              "unexpected-installed-path",
+              "traffic-on-removed-path"
+            ]
+          },
+          "blue": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": [
+              "path-without-neighbor",
+              "unexpected-installed-path",
+              "traffic-on-removed-path"
+            ]
+          }
+        }
+      }
+    },
+    "variance": {
+      "phase": "complete",
+      "started_utc": "2027-01-01T21:58:22.503257+00:00",
+      "finished_utc": "2027-01-01T22:00:00.382035+00:00",
+      "image": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+      "network": "none",
+      "sources": {
+        "withdraw_guest.py": "c378834a51bf840da03217033ac28a3d2c2bd13521bf353438604b688068cfc0",
+        "continuity.py": "542808db9fe77b9dc55af9b3c408c2d5c0743495b66a59badf3bb962ae47b22c",
+        "paths_guest.py": "4354bdcd4b554f2046e5c79adc18fb0bc8f66b64a24cbff50668a275ac8db0ed",
+        "guest.py": "6c6c653de81e89fa6af2251ecef0bf59f61d98a21f0e0830602119ac8cd6d9e0",
+        "../interior/guest.py": "00f078f820da1a0575a97d92bce985c8a353edfcd13067bb86efa0e724d63607",
+        "red-frr.cfg": "a67f2c51481c5d80dbe55c039336e3a78b8865dceff2448a6406fbcbe6efdfb3",
+        "blue-frr.cfg": "5584626c28adec051f692ad46131b5c57d7c70a4b61b477dfdcf4352b3e563df"
+      },
+      "continuity": {
+        "red": {
+          "running_at_stop": true,
+          "sent": 235,
+          "received": 235,
+          "elapsed_ms": 48920
+        },
+        "blue": {
+          "running_at_stop": true,
+          "sent": 235,
+          "received": 235,
+          "elapsed_ms": 48974
+        }
+      },
+      "stages": {
+        "baseline": {
+          "red": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": []
+          },
+          "blue": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": []
+          }
+        },
+        "both": {
+          "red": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": []
+          },
+          "blue": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": []
+          }
+        },
+        "first": {
+          "red": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": []
+          },
+          "blue": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": []
+          }
+        },
+        "second": {
+          "red": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": [
+              "path-without-neighbor",
+              "unexpected-installed-path",
+              "traffic-on-removed-path"
+            ]
+          },
+          "blue": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": [
+              "path-without-neighbor",
+              "unexpected-installed-path",
+              "traffic-on-removed-path"
+            ]
+          }
+        },
+        "restored": {
+          "red": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": [
+              "path-without-neighbor",
+              "unexpected-installed-path",
+              "traffic-on-removed-path"
+            ]
+          },
+          "blue": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": [
+              "path-without-neighbor",
+              "unexpected-installed-path",
+              "traffic-on-removed-path"
+            ]
+          }
+        },
+        "settled": {
+          "red": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": [
+              "path-without-neighbor",
+              "unexpected-installed-path",
+              "traffic-on-removed-path"
+            ]
+          },
+          "blue": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": [
+              "path-without-neighbor",
+              "unexpected-installed-path",
+              "traffic-on-removed-path"
+            ]
+          }
+        }
+      }
+    },
+    "delay": {
+      "phase": "complete",
+      "started_utc": "2027-01-01T21:58:22.509377+00:00",
+      "finished_utc": "2027-01-01T22:00:00.466316+00:00",
+      "image": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+      "network": "none",
+      "sources": {
+        "withdraw_guest.py": "c378834a51bf840da03217033ac28a3d2c2bd13521bf353438604b688068cfc0",
+        "continuity.py": "542808db9fe77b9dc55af9b3c408c2d5c0743495b66a59badf3bb962ae47b22c",
+        "paths_guest.py": "4354bdcd4b554f2046e5c79adc18fb0bc8f66b64a24cbff50668a275ac8db0ed",
+        "guest.py": "6c6c653de81e89fa6af2251ecef0bf59f61d98a21f0e0830602119ac8cd6d9e0",
+        "../interior/guest.py": "00f078f820da1a0575a97d92bce985c8a353edfcd13067bb86efa0e724d63607",
+        "red-frr.cfg": "a67f2c51481c5d80dbe55c039336e3a78b8865dceff2448a6406fbcbe6efdfb3",
+        "blue-frr.cfg": "5584626c28adec051f692ad46131b5c57d7c70a4b61b477dfdcf4352b3e563df"
+      },
+      "continuity": {
+        "red": {
+          "running_at_stop": true,
+          "sent": 235,
+          "received": 235,
+          "elapsed_ms": 48982
+        },
+        "blue": {
+          "running_at_stop": true,
+          "sent": 235,
+          "received": 235,
+          "elapsed_ms": 48984
+        }
+      },
+      "restore": {
+        "red": {
+          "exit": 0,
+          "diagnostic": true
+        },
+        "blue": {
+          "exit": 0,
+          "diagnostic": true
+        }
+      },
+      "stages": {
+        "baseline": {
+          "red": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": []
+          },
+          "blue": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": []
+          }
+        },
+        "both": {
+          "red": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": []
+          },
+          "blue": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": []
+          }
+        },
+        "first": {
+          "red": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": [
+              "frr-invalid-next-hop"
+            ]
+          },
+          "blue": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": [
+              "frr-invalid-next-hop"
+            ]
+          }
+        },
+        "second": {
+          "red": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": [
+              "frr-invalid-next-hop"
+            ]
+          },
+          "blue": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": [
+              "frr-invalid-next-hop"
+            ]
+          }
+        },
+        "restored": {
+          "red": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": [
+              "unexpected-neighbor",
+              "unexpected-installed-path",
+              "traffic-on-removed-path"
+            ]
+          },
+          "blue": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": [
+              "path-without-neighbor",
+              "unexpected-installed-path",
+              "traffic-on-removed-path"
+            ]
+          }
+        },
+        "settled": {
+          "red": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": [
+              "unexpected-neighbor",
+              "unexpected-installed-path",
+              "traffic-on-removed-path"
+            ]
+          },
+          "blue": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": [
+              "path-without-neighbor",
+              "unexpected-installed-path",
+              "traffic-on-removed-path"
+            ]
+          }
+        }
+      }
+    },
+    "before": {
+      "phase": "complete",
+      "started_utc": "2027-01-01T21:58:22.500444+00:00",
+      "finished_utc": "2027-01-01T22:00:00.409149+00:00",
+      "image": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+      "network": "none",
+      "sources": {
+        "withdraw_guest.py": "c378834a51bf840da03217033ac28a3d2c2bd13521bf353438604b688068cfc0",
+        "continuity.py": "542808db9fe77b9dc55af9b3c408c2d5c0743495b66a59badf3bb962ae47b22c",
+        "paths_guest.py": "4354bdcd4b554f2046e5c79adc18fb0bc8f66b64a24cbff50668a275ac8db0ed",
+        "guest.py": "6c6c653de81e89fa6af2251ecef0bf59f61d98a21f0e0830602119ac8cd6d9e0",
+        "../interior/guest.py": "00f078f820da1a0575a97d92bce985c8a353edfcd13067bb86efa0e724d63607",
+        "red-frr.cfg": "a67f2c51481c5d80dbe55c039336e3a78b8865dceff2448a6406fbcbe6efdfb3",
+        "blue-frr.cfg": "5584626c28adec051f692ad46131b5c57d7c70a4b61b477dfdcf4352b3e563df"
+      },
+      "continuity": {
+        "red": {
+          "running_at_stop": true,
+          "sent": 235,
+          "received": 235,
+          "elapsed_ms": 48927
+        },
+        "blue": {
+          "running_at_stop": true,
+          "sent": 235,
+          "received": 235,
+          "elapsed_ms": 48930
+        }
+      },
+      "restore": {
+        "red": {
+          "exit": 0,
+          "diagnostic": true
+        },
+        "blue": {
+          "exit": 0,
+          "diagnostic": true
+        }
+      },
+      "stages": {
+        "baseline": {
+          "red": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": []
+          },
+          "blue": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": []
+          }
+        },
+        "both": {
+          "red": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": []
+          },
+          "blue": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": []
+          }
+        },
+        "first": {
+          "red": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": [
+              "frr-inactive-installed-path",
+              "frr-unexpected-path"
+            ]
+          },
+          "blue": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": [
+              "frr-inactive-installed-path",
+              "frr-unexpected-path"
+            ]
+          }
+        },
+        "second": {
+          "red": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": [
+              "frr-inactive-installed-path",
+              "frr-unexpected-path"
+            ]
+          },
+          "blue": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": [
+              "frr-inactive-installed-path",
+              "frr-unexpected-path"
+            ]
+          }
+        },
+        "restored": {
+          "red": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": [
+              "unexpected-neighbor",
+              "unexpected-installed-path",
+              "traffic-on-removed-path"
+            ]
+          },
+          "blue": {
+            "Ethernet0": 8,
+            "Ethernet4": 16,
+            "issues": [
+              "unexpected-neighbor",
+              "frr-direct-next-hop",
+              "path-without-neighbor",
+              "unexpected-installed-path",
+              "traffic-on-removed-path"
+            ]
+          }
+        },
+        "settled": {
+          "red": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": [
+              "unexpected-neighbor",
+              "unexpected-installed-path",
+              "traffic-on-removed-path"
+            ]
+          },
+          "blue": {
+            "Ethernet0": 8,
+            "Ethernet4": 16,
+            "issues": [
+              "unexpected-neighbor",
+              "frr-direct-next-hop",
+              "path-without-neighbor",
+              "unexpected-installed-path",
+              "traffic-on-removed-path"
+            ]
+          }
+        }
+      }
+    },
+    "after": {
+      "phase": "complete",
+      "started_utc": "2027-01-01T21:58:22.500477+00:00",
+      "finished_utc": "2027-01-01T22:00:00.383977+00:00",
+      "image": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+      "network": "none",
+      "sources": {
+        "withdraw_guest.py": "c378834a51bf840da03217033ac28a3d2c2bd13521bf353438604b688068cfc0",
+        "continuity.py": "542808db9fe77b9dc55af9b3c408c2d5c0743495b66a59badf3bb962ae47b22c",
+        "paths_guest.py": "4354bdcd4b554f2046e5c79adc18fb0bc8f66b64a24cbff50668a275ac8db0ed",
+        "guest.py": "6c6c653de81e89fa6af2251ecef0bf59f61d98a21f0e0830602119ac8cd6d9e0",
+        "../interior/guest.py": "00f078f820da1a0575a97d92bce985c8a353edfcd13067bb86efa0e724d63607",
+        "red-frr.cfg": "a67f2c51481c5d80dbe55c039336e3a78b8865dceff2448a6406fbcbe6efdfb3",
+        "blue-frr.cfg": "5584626c28adec051f692ad46131b5c57d7c70a4b61b477dfdcf4352b3e563df"
+      },
+      "continuity": {
+        "red": {
+          "running_at_stop": true,
+          "sent": 235,
+          "received": 235,
+          "elapsed_ms": 48929
+        },
+        "blue": {
+          "running_at_stop": true,
+          "sent": 235,
+          "received": 235,
+          "elapsed_ms": 48931
+        }
+      },
+      "restore": {
+        "red": {
+          "exit": 0,
+          "diagnostic": true
+        },
+        "blue": {
+          "exit": 0,
+          "diagnostic": true
+        }
+      },
+      "stages": {
+        "baseline": {
+          "red": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": []
+          },
+          "blue": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": []
+          }
+        },
+        "both": {
+          "red": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": []
+          },
+          "blue": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": []
+          }
+        },
+        "first": {
+          "red": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": [
+              "path-without-neighbor",
+              "unexpected-installed-path",
+              "traffic-on-removed-path"
+            ]
+          },
+          "blue": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": [
+              "path-without-neighbor",
+              "unexpected-installed-path",
+              "traffic-on-removed-path"
+            ]
+          }
+        },
+        "second": {
+          "red": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": [
+              "frr-inactive-installed-path",
+              "frr-unexpected-path"
+            ]
+          },
+          "blue": {
+            "Ethernet0": 24,
+            "Ethernet4": 0,
+            "issues": [
+              "frr-inactive-installed-path",
+              "frr-unexpected-path"
+            ]
+          }
+        },
+        "restored": {
+          "red": {
+            "Ethernet0": 8,
+            "Ethernet4": 16,
+            "issues": [
+              "unexpected-neighbor",
+              "frr-direct-next-hop",
+              "path-without-neighbor",
+              "unexpected-installed-path",
+              "traffic-on-removed-path"
+            ]
+          },
+          "blue": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": [
+              "unexpected-neighbor",
+              "unexpected-installed-path",
+              "traffic-on-removed-path"
+            ]
+          }
+        },
+        "settled": {
+          "red": {
+            "Ethernet0": 8,
+            "Ethernet4": 16,
+            "issues": [
+              "unexpected-neighbor",
+              "frr-direct-next-hop",
+              "path-without-neighbor",
+              "unexpected-installed-path",
+              "traffic-on-removed-path"
+            ]
+          },
+          "blue": {
+            "Ethernet0": 11,
+            "Ethernet4": 13,
+            "issues": [
+              "unexpected-neighbor",
+              "unexpected-installed-path",
+              "traffic-on-removed-path"
+            ]
+          }
+        }
+      }
+    }
+  }
+]

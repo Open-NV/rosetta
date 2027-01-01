@@ -10,7 +10,7 @@ Rosetta keeps the dialect and process ID under `routing/eigrp-process`. Families
 | [NX-OS](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-eigrp-93x.html) | Feature enablement, instance AS, IPv4 and IPv6 interface membership and passive settings, unicast family, static redistribution by route map | A named process needs an AS to come up. Verify per-family activation, L3 port and license |
 | [IOS XR](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/routing/configuration/guide/b-routing-cg-asr9000-26xx/implementing-eigrp.html) | Numeric process, global and VRF IPv4 families, per-VRF AS, router ID, interface timers, passive and bandwidth percent | Validate exact release, line card, interface and process capabilities |
 
-Classic IOS and autonomous IOS XE can exchange a [restricted set of EIGRP settings with FRR](sonic-frr-eigrp.md). The virtual SONiC experiment found an unexpected neighbor and installed route on a requested passive port. Rosetta rejects cross-platform conversions of passive settings.
+Classic IOS and autonomous IOS XE can exchange a [restricted set of EIGRP settings with FRR](sonic-frr-eigrp.md), including optional [path limits and variance](sonic-frr-eigrp.md#preserve-path-limits-and-variance). The virtual SONiC experiment found an unexpected neighbor and installed route on a requested passive port. Rosetta rejects cross-platform conversions of passive settings.
 
 ## Differences that matter
 

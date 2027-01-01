@@ -203,3 +203,66 @@ def test_cli_reads_frr_route_and_compares_it_with_linux(monkeypatch, capsys, tmp
     main()
     report = json.loads(capsys.readouterr().out)
     assert report["matched"] and report["frr_installed_paths"] == 1
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"flags": True},
+        {"flags": 2},
+        {"flags": 7},
+        {"flags": 0, "fib": False, "active": False},
+        {"flags": 2, "active": False},
+    ],
+)
+def test_flags_need_consistent_booleans_and_sparse_rows_need_counts(changes):
+    path = {**hop(), **changes}
+    if path["flags"] == 0:
+        del path["active"]
+    with pytest.raises(ConfigError):
+        check(route=frr(path))
+
+
+@pytest.mark.parametrize("field", ["fib", "active"])
+def test_flags_cannot_supply_missing_positive_state(field):
+    path = {**hop(), "flags": 3}
+    del path[field]
+    row = json.loads(frr(path))
+    row[PREFIX][0].update(
+        internalNextHopNum=1,
+        internalNextHopActiveNum=1,
+        internalNextHopFibInstalledNum=1,
+    )
+    with pytest.raises(ConfigError):
+        check(route=json.dumps(row))
+
+
+@pytest.mark.parametrize(
+    "field", ["internalNextHopNum", "internalNextHopActiveNum", "internalNextHopFibInstalledNum"]
+)
+def test_omitted_false_flag_requires_all_counters(field):
+    candidate = {"interfaceName": "Ethernet4", "ip": "203.0.113.6", "flags": 0}
+    table = json.loads(frr(hop(), candidate))
+    row = table[PREFIX][0]
+    row.update(internalNextHopNum=2, internalNextHopActiveNum=1, internalNextHopFibInstalledNum=1)
+    assert check(route=json.dumps(table))["matched"]
+    del row[field]
+    with pytest.raises(ConfigError):
+        check(route=json.dumps(table))
+
+
+def test_directly_connected_path_cannot_claim_a_gateway():
+    route = frr({**hop(), "directlyConnected": True})
+    with pytest.raises(ConfigError):
+        check(route=route)
+
+
+def test_linux_device_only_route_is_not_a_complete_peer():
+    route = {
+        "dst": "192.0.2.2",
+        "protocol": "eigrp",
+        "flags": [],
+        "nexthops": [LINUX_PATH, {"dev": "Ethernet4", "flags": []}],
+    }
+    with pytest.raises(ConfigError):
+        check(routes=json.dumps([route]))

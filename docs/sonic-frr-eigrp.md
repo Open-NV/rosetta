@@ -52,9 +52,42 @@ The JSON file records the EIGRP process and both selectors.
 }
 ```
 
-The reverse conversion writes a numbered process with `no auto-summary`. The two conversion commands accept classic IOS and autonomous IOS XE only. They require one IPv4 process, an explicit router ID and disjoint, aligned network selectors with explicit contiguous masks. They reject a catch-all selector, implicit masks, automatic summarization and extra settings. A passive port can still advertise a connected network. Dropping that network from the configuration could change what an upstream router learns, so Rosetta refuses this conversion.
+The reverse conversion writes a numbered process with `no auto-summary`. The two conversion commands accept classic IOS and autonomous IOS XE only. They require one IPv4 process, an explicit router ID and disjoint, aligned network selectors with explicit contiguous masks. They reject a catch-all selector, implicit masks, automatic summarization and settings outside this subset. A passive port can still advertise a connected network. Dropping that network from the configuration could change what an upstream router learns, so Rosetta refuses this conversion.
 
 Cisco documents [classic EIGRP](https://www.cisco.com/en/US/docs/ios-xml/ios/iproute_eigrp/configuration/15-1s/config-eigrp.html) and [IOS XE network selectors](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ire-enhanced-igrp.html). The [FRR guide](https://docs.frrouting.org/en/latest/eigrpd.html) describes interface selection and passive mode. The [FRR 10.7.1 command definitions](https://github.com/FRRouting/frr/blob/frr-10.7.1/eigrpd/eigrp_cli.c) and [YANG module](https://github.com/FRRouting/frr/blob/frr-10.7.1/yang/frr-eigrpd.yang) provide version-specific syntax and ranges.
+
+## Preserve path limits and variance
+
+For classic IOS and standalone IOS XE, both conversion directions preserve
+`maximum-paths` and `variance` when present. An omitted setting stays omitted.
+For example, the [IOS XE two-link configuration](../examples/eigrp/iosxe-variance.cfg)
+allows up to two paths and sets the variance multiplier to two.
+
+```sh
+rosetta cisco-eigrp-to-frr iosxe examples/eigrp/iosxe-variance.cfg > paths.cfg
+rosetta frr-eigrp-to-cisco ios paths.cfg
+```
+
+The first command produces this FRR file.
+
+```text
+router eigrp 100
+ eigrp router-id 192.0.2.2
+ variance 2
+ maximum-paths 2
+ network 192.0.2.2/32
+ network 203.0.113.0/30
+ network 203.0.113.4/30
+!
+```
+
+The [one-path IOS example](../examples/eigrp/ios-limit.cfg) leaves variance
+unspecified. A limit of one does not choose a preferred port. Variance
+can admit additional feasible paths based on their metrics.
+[The Cisco command guide](https://www.cisco.com/c/en/us/td/docs/ios/iproute_eigrp/command/reference/ire_book/ire_s1.html)
+explains eligibility. Rosetta accepts 1–32 paths and variance 1–128 in this
+conversion, following the shared model and the [FRR command definitions](https://github.com/FRRouting/frr/blob/frr-10.7.1/eigrpd/eigrp_cli.c).
+Check the supported limits and defaults for the target hardware and release.
 
 ## Check a saved neighbor table
 
@@ -102,6 +135,29 @@ No addresses or port names appear in the summary.
 The comparison covers the default IPv4 table and one EIGRP destination.
 It cannot tell which link a packet used. For that, see the [paired Ethernet
 tests](../lab/sonic/split/eigrp/README.md#what-happens-after-withdrawal).
+
+### Check path limits during a change
+
+A matching configuration and a successful ping can still hide a route through
+the wrong port. With route files supplied, Rosetta reports `maximum-paths-exceeded`
+if either table lists more installed paths than an explicit intended or running
+limit. A limit is a ceiling. Rosetta does not require every eligible peer to
+be used.
+
+The [FRR 10.7.1 status bits](https://github.com/FRRouting/frr/blob/frr-10.7.1/lib/nexthop.h)
+identify active and installed paths. Some replies omit a false value. Rosetta
+checks the flags and all three next-hop totals before interpreting that form.
+
+| Finding | What to investigate |
+|---|---|
+| `frr-inactive-installed-path` | FRR marks a path as installed even though it is inactive. Check what Linux actually installed. |
+| `frr-invalid-next-hop` | A reported next hop is in 0.0.0.0/8. Check the route and interface state before using it. |
+| `frr-direct-next-hop` | FRR lists a port without a gateway. Rosetta counts a Linux multipath entry without a gateway only when FRR explicitly confirms the direct path. It cannot match a numbered neighbor. |
+
+Replay the [two-link experiments](../lab/sonic/split/eigrp/README.md#does-the-order-of-changes-matter)
+from the checkout with `python -m lab.sonic.split.eigrp.withdraw_review`.
+The command needs no switch or Docker guest. It returns 1 for the recorded
+mismatches, including problems seen only during an intermediate step.
 
 ## Other FRR settings
 

@@ -12215,6 +12215,156 @@
       }
     }
   },
+  "iosxe-eigrp-ethernet-explicit-minimum": {
+    "native_sha256": "5059a16e8b0de29d6ce85308611a4182ca0d1687f8a8d1ccda62378559d76804",
+    "statements": 8,
+    "syntax_sha256": "4897f93e9e8b51dfb05f6ed41415f8366b7503a988f1ecb186f6d6fe1e881a3b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "eigrp-process": [
+            {
+              "config": {
+                "auto-summary": false,
+                "eigrp-network": [
+                  {
+                    "address": "192.0.2.2",
+                    "wildcard": "0.0.0.0"
+                  },
+                  {
+                    "address": "203.0.113.0",
+                    "wildcard": "0.0.0.3"
+                  },
+                  {
+                    "address": "203.0.113.4",
+                    "wildcard": "0.0.0.3"
+                  }
+                ],
+                "maximum-paths": 1,
+                "router-id": "192.0.2.2",
+                "variance": 1
+              },
+              "id": "100",
+              "profile": "iosxe",
+              "syntax": "classic"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-eigrp-ethernet-limit": {
+    "native_sha256": "93ff9dd7609c20d2cbd21cdbecbcbc5db946dd40c5d0335fd262454cd6eb2237",
+    "statements": 7,
+    "syntax_sha256": "90209ee978c1e4fafc44df430f3a2f42faed3f27b0312091df4869cd741a6324",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "eigrp-process": [
+            {
+              "config": {
+                "auto-summary": false,
+                "eigrp-network": [
+                  {
+                    "address": "192.0.2.2",
+                    "wildcard": "0.0.0.0"
+                  },
+                  {
+                    "address": "203.0.113.0",
+                    "wildcard": "0.0.0.3"
+                  },
+                  {
+                    "address": "203.0.113.4",
+                    "wildcard": "0.0.0.3"
+                  }
+                ],
+                "maximum-paths": 1,
+                "router-id": "192.0.2.2"
+              },
+              "id": "100",
+              "profile": "iosxe",
+              "syntax": "classic"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-eigrp-ethernet-variance": {
+    "native_sha256": "0f087b86a4ef5c651d1053800e3284bb724b9873470ca53140edae00c0bfe6f6",
+    "statements": 8,
+    "syntax_sha256": "80084d41af283f34a0455403f2080c6d6495c030ead13f36af9fc5b02249c59b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "eigrp-process": [
+            {
+              "config": {
+                "auto-summary": false,
+                "eigrp-network": [
+                  {
+                    "address": "192.0.2.2",
+                    "wildcard": "0.0.0.0"
+                  },
+                  {
+                    "address": "203.0.113.0",
+                    "wildcard": "0.0.0.3"
+                  },
+                  {
+                    "address": "203.0.113.4",
+                    "wildcard": "0.0.0.3"
+                  }
+                ],
+                "maximum-paths": 2,
+                "router-id": "192.0.2.2",
+                "variance": 2
+              },
+              "id": "100",
+              "profile": "iosxe",
+              "syntax": "classic"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-eigrp-ethernet-variance-only": {
+    "native_sha256": "e57fc22775f2bf19c79a7000ccd8136b0b3e05da53107ef38d1603be141892f7",
+    "statements": 7,
+    "syntax_sha256": "d27a1af055e89fe9dbede6e0b9d17ac3f9c3f3a35306cd176d466c6d35e5748c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "eigrp-process": [
+            {
+              "config": {
+                "auto-summary": false,
+                "eigrp-network": [
+                  {
+                    "address": "192.0.2.2",
+                    "wildcard": "0.0.0.0"
+                  },
+                  {
+                    "address": "203.0.113.0",
+                    "wildcard": "0.0.0.3"
+                  },
+                  {
+                    "address": "203.0.113.4",
+                    "wildcard": "0.0.0.3"
+                  }
+                ],
+                "router-id": "192.0.2.2",
+                "variance": 3
+              },
+              "id": "100",
+              "profile": "iosxe",
+              "syntax": "classic"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-eigrp-named": {
     "native_sha256": "ff3c69a2d050d0c7ab2868ecd5a05c9f08bf01b456f8917aca2555a8713fecf0",
     "statements": 5,

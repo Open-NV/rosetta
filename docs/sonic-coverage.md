@@ -6,7 +6,7 @@ The [SONiC cases](../fixtures/research/sonic.json) identify their sources and as
 
 The [standalone FRR file checker](sonic-frr-eigrp.md) compares intended settings, returned settings, neighbors and optional installed paths. On the tested build, the shell could return success after rejecting a file. The experiment used directly started processes and leaves SONiC startup and CONFIG_DB integration open.
 
-In two [rollback tests](../lab/sonic/split/eigrp/README.md#which-link-carried-the-packets), the removed path still carried packets after two minutes. Check the route and traffic as well as the settings and neighbor list.
+In two [rollback tests](../lab/sonic/split/eigrp/README.md#which-link-carried-the-packets), the removed path still carried packets after two minutes. Check the route and traffic as well as the settings and neighbor list. The [parallel path tests](../lab/sonic/split/eigrp/README.md#does-the-order-of-changes-matter) show why the order of changes matters, even when all pings succeed.
 
 ## IS-IS backup paths
 

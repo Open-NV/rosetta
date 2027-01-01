@@ -1,0 +1,1343 @@
+{
+  "phase": "complete",
+  "variant": "variance",
+  "observations": {
+    "baseline": {
+      "red": {
+        "config": "router eigrp 100\n eigrp router-id 192.0.2.1\n network 192.0.2.1/32\n network 203.0.113.0/30\n!\n",
+        "up": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "neighbors": "\nEIGRP neighbors for AS(100)\n\nH   Address           Interface            Hold   Uptime   SRTT   RTO   Q     Seq  \n                                           (sec)           (ms)        Cnt    Num   \n0   203.0.113.2       Ethernet0            10     0        0      2    0      2\n",
+        "rib": {
+          "192.0.2.2/32": [
+            {
+              "protocol": "eigrp",
+              "selected": true,
+              "destSelected": true,
+              "distance": 90,
+              "metric": 30720,
+              "installed": true,
+              "nexthopGroupId": 16,
+              "vrfId": 0,
+              "vrfName": "default",
+              "uptime": "00:00:20",
+              "prefix": "192.0.2.2/32",
+              "prefixLen": 32,
+              "table": 254,
+              "internalStatus": 16,
+              "internalFlags": 8,
+              "internalNextHopNum": 1,
+              "internalNextHopActiveNum": 1,
+              "internalNextHopFibInstalledNum": 1,
+              "installedNexthopGroupId": 16,
+              "receivedNexthopGroupId": 16,
+              "nexthops": [
+                {
+                  "flags": 3,
+                  "fib": true,
+                  "ip": "203.0.113.2",
+                  "afi": "ipv4",
+                  "interfaceIndex": 12,
+                  "interfaceName": "Ethernet0",
+                  "active": true,
+                  "weight": 1
+                }
+              ],
+              "flags": 8,
+              "status": 16
+            }
+          ]
+        },
+        "kernel": [
+          {
+            "dst": "192.0.2.2",
+            "nhid": 16,
+            "gateway": "203.0.113.2",
+            "dev": "Ethernet0",
+            "protocol": "eigrp",
+            "metric": 20,
+            "flags": []
+          }
+        ],
+        "elapsed_ms": 18424,
+        "received": {
+          "Ethernet0": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "Ethernet4": []
+        }
+      },
+      "blue": {
+        "config": "router eigrp 100\n eigrp router-id 192.0.2.2\n network 192.0.2.2/32\n network 203.0.113.0/30\n!\n",
+        "up": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "neighbors": "\nEIGRP neighbors for AS(100)\n\nH   Address           Interface            Hold   Uptime   SRTT   RTO   Q     Seq  \n                                           (sec)           (ms)        Cnt    Num   \n0   203.0.113.1       Ethernet0            14     0        0      2    0      2\n",
+        "rib": {
+          "192.0.2.1/32": [
+            {
+              "protocol": "eigrp",
+              "selected": true,
+              "destSelected": true,
+              "distance": 90,
+              "metric": 30720,
+              "installed": true,
+              "nexthopGroupId": 16,
+              "vrfId": 0,
+              "vrfName": "default",
+              "uptime": "00:00:20",
+              "prefix": "192.0.2.1/32",
+              "prefixLen": 32,
+              "table": 254,
+              "internalStatus": 16,
+              "internalFlags": 8,
+              "internalNextHopNum": 1,
+              "internalNextHopActiveNum": 1,
+              "internalNextHopFibInstalledNum": 1,
+              "installedNexthopGroupId": 16,
+              "receivedNexthopGroupId": 16,
+              "nexthops": [
+                {
+                  "flags": 3,
+                  "fib": true,
+                  "ip": "203.0.113.1",
+                  "afi": "ipv4",
+                  "interfaceIndex": 11,
+                  "interfaceName": "Ethernet0",
+                  "active": true,
+                  "weight": 1
+                }
+              ],
+              "flags": 8,
+              "status": 16
+            }
+          ]
+        },
+        "kernel": [
+          {
+            "dst": "192.0.2.1",
+            "nhid": 16,
+            "gateway": "203.0.113.1",
+            "dev": "Ethernet0",
+            "protocol": "eigrp",
+            "metric": 20,
+            "flags": []
+          }
+        ],
+        "elapsed_ms": 19012,
+        "received": {
+          "Ethernet0": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "Ethernet4": []
+        }
+      }
+    },
+    "both": {
+      "red": {
+        "config": "router eigrp 100\n eigrp router-id 192.0.2.1\n network 192.0.2.1/32\n network 203.0.113.0/30\n network 203.0.113.4/30\n!\n",
+        "up": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "neighbors": "\nEIGRP neighbors for AS(100)\n\nH   Address           Interface            Hold   Uptime   SRTT   RTO   Q     Seq  \n                                           (sec)           (ms)        Cnt    Num   \n0   203.0.113.2       Ethernet0            11     0        0      2    0      3\n0   203.0.113.6       Ethernet4            11     0        0      2    0      3\n",
+        "rib": {
+          "192.0.2.2/32": [
+            {
+              "protocol": "eigrp",
+              "selected": true,
+              "destSelected": true,
+              "distance": 90,
+              "metric": 30720,
+              "installed": true,
+              "nexthopGroupId": 25,
+              "vrfId": 0,
+              "vrfName": "default",
+              "uptime": "00:00:16",
+              "prefix": "192.0.2.2/32",
+              "prefixLen": 32,
+              "table": 254,
+              "internalStatus": 16,
+              "internalFlags": 8,
+              "internalNextHopNum": 2,
+              "internalNextHopActiveNum": 2,
+              "internalNextHopFibInstalledNum": 2,
+              "installedNexthopGroupId": 25,
+              "receivedNexthopGroupId": 25,
+              "nexthops": [
+                {
+                  "flags": 3,
+                  "fib": true,
+                  "ip": "203.0.113.2",
+                  "afi": "ipv4",
+                  "interfaceIndex": 12,
+                  "interfaceName": "Ethernet0",
+                  "active": true,
+                  "weight": 1
+                },
+                {
+                  "flags": 3,
+                  "fib": true,
+                  "ip": "203.0.113.6",
+                  "afi": "ipv4",
+                  "interfaceIndex": 15,
+                  "interfaceName": "Ethernet4",
+                  "active": true,
+                  "weight": 1
+                }
+              ],
+              "flags": 8,
+              "status": 16
+            }
+          ]
+        },
+        "kernel": [
+          {
+            "dst": "192.0.2.2",
+            "nhid": 25,
+            "protocol": "eigrp",
+            "metric": 20,
+            "flags": [],
+            "nexthops": [
+              {
+                "gateway": "203.0.113.2",
+                "dev": "Ethernet0",
+                "weight": 1,
+                "flags": []
+              },
+              {
+                "gateway": "203.0.113.6",
+                "dev": "Ethernet4",
+                "weight": 1,
+                "flags": []
+              }
+            ]
+          }
+        ],
+        "elapsed_ms": 18430,
+        "received": {
+          "Ethernet0": [
+            2,
+            3,
+            4,
+            7,
+            8,
+            9,
+            10,
+            15,
+            16,
+            18,
+            24
+          ],
+          "Ethernet4": [
+            1,
+            5,
+            6,
+            11,
+            12,
+            13,
+            14,
+            17,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        }
+      },
+      "blue": {
+        "config": "router eigrp 100\n eigrp router-id 192.0.2.2\n network 192.0.2.2/32\n network 203.0.113.0/30\n network 203.0.113.4/30\n!\n",
+        "up": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "neighbors": "\nEIGRP neighbors for AS(100)\n\nH   Address           Interface            Hold   Uptime   SRTT   RTO   Q     Seq  \n                                           (sec)           (ms)        Cnt    Num   \n0   203.0.113.1       Ethernet0            10     0        0      2    0      2\n0   203.0.113.5       Ethernet4            11     0        0      2    0      3\n",
+        "rib": {
+          "192.0.2.1/32": [
+            {
+              "protocol": "eigrp",
+              "selected": true,
+              "destSelected": true,
+              "distance": 90,
+              "metric": 30720,
+              "installed": true,
+              "nexthopGroupId": 25,
+              "vrfId": 0,
+              "vrfName": "default",
+              "uptime": "00:00:16",
+              "prefix": "192.0.2.1/32",
+              "prefixLen": 32,
+              "table": 254,
+              "internalStatus": 16,
+              "internalFlags": 8,
+              "internalNextHopNum": 2,
+              "internalNextHopActiveNum": 2,
+              "internalNextHopFibInstalledNum": 2,
+              "installedNexthopGroupId": 25,
+              "receivedNexthopGroupId": 25,
+              "nexthops": [
+                {
+                  "flags": 3,
+                  "fib": true,
+                  "ip": "203.0.113.1",
+                  "afi": "ipv4",
+                  "interfaceIndex": 11,
+                  "interfaceName": "Ethernet0",
+                  "active": true,
+                  "weight": 1
+                },
+                {
+                  "flags": 3,
+                  "fib": true,
+                  "ip": "203.0.113.5",
+                  "afi": "ipv4",
+                  "interfaceIndex": 14,
+                  "interfaceName": "Ethernet4",
+                  "active": true,
+                  "weight": 1
+                }
+              ],
+              "flags": 8,
+              "status": 16
+            }
+          ]
+        },
+        "kernel": [
+          {
+            "dst": "192.0.2.1",
+            "nhid": 25,
+            "protocol": "eigrp",
+            "metric": 20,
+            "flags": [],
+            "nexthops": [
+              {
+                "gateway": "203.0.113.1",
+                "dev": "Ethernet0",
+                "weight": 1,
+                "flags": []
+              },
+              {
+                "gateway": "203.0.113.5",
+                "dev": "Ethernet4",
+                "weight": 1,
+                "flags": []
+              }
+            ]
+          }
+        ],
+        "elapsed_ms": 19006,
+        "received": {
+          "Ethernet0": [
+            1,
+            4,
+            5,
+            6,
+            8,
+            12,
+            13,
+            15,
+            16,
+            18,
+            20
+          ],
+          "Ethernet4": [
+            2,
+            3,
+            7,
+            9,
+            10,
+            11,
+            14,
+            17,
+            19,
+            21,
+            22,
+            23,
+            24
+          ]
+        }
+      }
+    },
+    "first": {
+      "red": {
+        "config": "router eigrp 100\n eigrp router-id 192.0.2.1\n variance 2\n maximum-paths 2\n network 192.0.2.1/32\n network 203.0.113.0/30\n network 203.0.113.4/30\n!\n",
+        "up": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "neighbors": "\nEIGRP neighbors for AS(100)\n\nH   Address           Interface            Hold   Uptime   SRTT   RTO   Q     Seq  \n                                           (sec)           (ms)        Cnt    Num   \n0   203.0.113.2       Ethernet0            10     0        0      2    0      3\n0   203.0.113.6       Ethernet4            10     0        0      2    0      3\n",
+        "rib": {
+          "192.0.2.2/32": [
+            {
+              "protocol": "eigrp",
+              "selected": true,
+              "destSelected": true,
+              "distance": 90,
+              "metric": 30720,
+              "installed": true,
+              "nexthopGroupId": 25,
+              "vrfId": 0,
+              "vrfName": "default",
+              "uptime": "00:00:27",
+              "prefix": "192.0.2.2/32",
+              "prefixLen": 32,
+              "table": 254,
+              "internalStatus": 16,
+              "internalFlags": 8,
+              "internalNextHopNum": 2,
+              "internalNextHopActiveNum": 2,
+              "internalNextHopFibInstalledNum": 2,
+              "installedNexthopGroupId": 25,
+              "receivedNexthopGroupId": 25,
+              "nexthops": [
+                {
+                  "flags": 3,
+                  "fib": true,
+                  "ip": "203.0.113.2",
+                  "afi": "ipv4",
+                  "interfaceIndex": 12,
+                  "interfaceName": "Ethernet0",
+                  "active": true,
+                  "weight": 1
+                },
+                {
+                  "flags": 3,
+                  "fib": true,
+                  "ip": "203.0.113.6",
+                  "afi": "ipv4",
+                  "interfaceIndex": 15,
+                  "interfaceName": "Ethernet4",
+                  "active": true,
+                  "weight": 1
+                }
+              ],
+              "flags": 8,
+              "status": 16
+            }
+          ]
+        },
+        "kernel": [
+          {
+            "dst": "192.0.2.2",
+            "nhid": 25,
+            "protocol": "eigrp",
+            "metric": 20,
+            "flags": [],
+            "nexthops": [
+              {
+                "gateway": "203.0.113.2",
+                "dev": "Ethernet0",
+                "weight": 1,
+                "flags": []
+              },
+              {
+                "gateway": "203.0.113.6",
+                "dev": "Ethernet4",
+                "weight": 1,
+                "flags": []
+              }
+            ]
+          }
+        ],
+        "elapsed_ms": 8411,
+        "received": {
+          "Ethernet0": [
+            2,
+            3,
+            4,
+            7,
+            8,
+            9,
+            10,
+            15,
+            16,
+            18,
+            24
+          ],
+          "Ethernet4": [
+            1,
+            5,
+            6,
+            11,
+            12,
+            13,
+            14,
+            17,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        }
+      },
+      "blue": {
+        "config": "router eigrp 100\n eigrp router-id 192.0.2.2\n variance 2\n maximum-paths 2\n network 192.0.2.2/32\n network 203.0.113.0/30\n network 203.0.113.4/30\n!\n",
+        "up": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "neighbors": "\nEIGRP neighbors for AS(100)\n\nH   Address           Interface            Hold   Uptime   SRTT   RTO   Q     Seq  \n                                           (sec)           (ms)        Cnt    Num   \n0   203.0.113.1       Ethernet0            14     0        0      2    0      2\n0   203.0.113.5       Ethernet4            14     0        0      2    0      3\n",
+        "rib": {
+          "192.0.2.1/32": [
+            {
+              "protocol": "eigrp",
+              "selected": true,
+              "destSelected": true,
+              "distance": 90,
+              "metric": 30720,
+              "installed": true,
+              "nexthopGroupId": 25,
+              "vrfId": 0,
+              "vrfName": "default",
+              "uptime": "00:00:28",
+              "prefix": "192.0.2.1/32",
+              "prefixLen": 32,
+              "table": 254,
+              "internalStatus": 16,
+              "internalFlags": 8,
+              "internalNextHopNum": 2,
+              "internalNextHopActiveNum": 2,
+              "internalNextHopFibInstalledNum": 2,
+              "installedNexthopGroupId": 25,
+              "receivedNexthopGroupId": 25,
+              "nexthops": [
+                {
+                  "flags": 3,
+                  "fib": true,
+                  "ip": "203.0.113.1",
+                  "afi": "ipv4",
+                  "interfaceIndex": 11,
+                  "interfaceName": "Ethernet0",
+                  "active": true,
+                  "weight": 1
+                },
+                {
+                  "flags": 3,
+                  "fib": true,
+                  "ip": "203.0.113.5",
+                  "afi": "ipv4",
+                  "interfaceIndex": 14,
+                  "interfaceName": "Ethernet4",
+                  "active": true,
+                  "weight": 1
+                }
+              ],
+              "flags": 8,
+              "status": 16
+            }
+          ]
+        },
+        "kernel": [
+          {
+            "dst": "192.0.2.1",
+            "nhid": 25,
+            "protocol": "eigrp",
+            "metric": 20,
+            "flags": [],
+            "nexthops": [
+              {
+                "gateway": "203.0.113.1",
+                "dev": "Ethernet0",
+                "weight": 1,
+                "flags": []
+              },
+              {
+                "gateway": "203.0.113.5",
+                "dev": "Ethernet4",
+                "weight": 1,
+                "flags": []
+              }
+            ]
+          }
+        ],
+        "elapsed_ms": 9424,
+        "received": {
+          "Ethernet0": [
+            1,
+            4,
+            5,
+            6,
+            8,
+            12,
+            13,
+            15,
+            16,
+            18,
+            20
+          ],
+          "Ethernet4": [
+            2,
+            3,
+            7,
+            9,
+            10,
+            11,
+            14,
+            17,
+            19,
+            21,
+            22,
+            23,
+            24
+          ]
+        }
+      }
+    },
+    "second": {
+      "red": {
+        "config": "router eigrp 100\n eigrp router-id 192.0.2.1\n variance 2\n maximum-paths 2\n network 192.0.2.1/32\n network 203.0.113.0/30\n!\n",
+        "up": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "neighbors": "\nEIGRP neighbors for AS(100)\n\nH   Address           Interface            Hold   Uptime   SRTT   RTO   Q     Seq  \n                                           (sec)           (ms)        Cnt    Num   \n0   203.0.113.2       Ethernet0            10     0        0      2    0      3\n",
+        "rib": {
+          "192.0.2.2/32": [
+            {
+              "protocol": "eigrp",
+              "selected": true,
+              "destSelected": true,
+              "distance": 90,
+              "metric": 30720,
+              "installed": true,
+              "nexthopGroupId": 25,
+              "vrfId": 0,
+              "vrfName": "default",
+              "uptime": "00:00:08",
+              "prefix": "192.0.2.2/32",
+              "prefixLen": 32,
+              "table": 254,
+              "internalStatus": 16,
+              "internalFlags": 8,
+              "internalNextHopNum": 2,
+              "internalNextHopActiveNum": 2,
+              "internalNextHopFibInstalledNum": 2,
+              "installedNexthopGroupId": 25,
+              "receivedNexthopGroupId": 25,
+              "nexthops": [
+                {
+                  "flags": 3,
+                  "fib": true,
+                  "ip": "203.0.113.2",
+                  "afi": "ipv4",
+                  "interfaceIndex": 12,
+                  "interfaceName": "Ethernet0",
+                  "active": true,
+                  "weight": 1
+                },
+                {
+                  "flags": 3,
+                  "fib": true,
+                  "ip": "203.0.113.6",
+                  "afi": "ipv4",
+                  "interfaceIndex": 15,
+                  "interfaceName": "Ethernet4",
+                  "active": true,
+                  "weight": 1
+                }
+              ],
+              "flags": 8,
+              "status": 16
+            }
+          ]
+        },
+        "kernel": [
+          {
+            "dst": "192.0.2.2",
+            "nhid": 25,
+            "protocol": "eigrp",
+            "metric": 20,
+            "flags": [],
+            "nexthops": [
+              {
+                "gateway": "203.0.113.2",
+                "dev": "Ethernet0",
+                "weight": 1,
+                "flags": []
+              },
+              {
+                "gateway": "203.0.113.6",
+                "dev": "Ethernet4",
+                "weight": 1,
+                "flags": []
+              }
+            ]
+          }
+        ],
+        "elapsed_ms": 8386,
+        "received": {
+          "Ethernet0": [
+            2,
+            3,
+            4,
+            7,
+            8,
+            9,
+            10,
+            15,
+            16,
+            18,
+            24
+          ],
+          "Ethernet4": [
+            1,
+            5,
+            6,
+            11,
+            12,
+            13,
+            14,
+            17,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        }
+      },
+      "blue": {
+        "config": "router eigrp 100\n eigrp router-id 192.0.2.2\n variance 2\n maximum-paths 2\n network 192.0.2.2/32\n network 203.0.113.0/30\n!\n",
+        "up": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "neighbors": "\nEIGRP neighbors for AS(100)\n\nH   Address           Interface            Hold   Uptime   SRTT   RTO   Q     Seq  \n                                           (sec)           (ms)        Cnt    Num   \n0   203.0.113.1       Ethernet0            14     0        0      2    0      2\n",
+        "rib": {
+          "192.0.2.1/32": [
+            {
+              "protocol": "eigrp",
+              "selected": true,
+              "destSelected": true,
+              "distance": 90,
+              "metric": 30720,
+              "installed": true,
+              "nexthopGroupId": 25,
+              "vrfId": 0,
+              "vrfName": "default",
+              "uptime": "00:00:08",
+              "prefix": "192.0.2.1/32",
+              "prefixLen": 32,
+              "table": 254,
+              "internalStatus": 16,
+              "internalFlags": 8,
+              "internalNextHopNum": 2,
+              "internalNextHopActiveNum": 2,
+              "internalNextHopFibInstalledNum": 2,
+              "installedNexthopGroupId": 25,
+              "receivedNexthopGroupId": 25,
+              "nexthops": [
+                {
+                  "flags": 3,
+                  "fib": true,
+                  "ip": "203.0.113.1",
+                  "afi": "ipv4",
+                  "interfaceIndex": 11,
+                  "interfaceName": "Ethernet0",
+                  "active": true,
+                  "weight": 1
+                },
+                {
+                  "flags": 3,
+                  "fib": true,
+                  "ip": "203.0.113.5",
+                  "afi": "ipv4",
+                  "interfaceIndex": 14,
+                  "interfaceName": "Ethernet4",
+                  "active": true,
+                  "weight": 1
+                }
+              ],
+              "flags": 8,
+              "status": 16
+            }
+          ]
+        },
+        "kernel": [
+          {
+            "dst": "192.0.2.1",
+            "nhid": 25,
+            "protocol": "eigrp",
+            "metric": 20,
+            "flags": [],
+            "nexthops": [
+              {
+                "gateway": "203.0.113.1",
+                "dev": "Ethernet0",
+                "weight": 1,
+                "flags": []
+              },
+              {
+                "gateway": "203.0.113.5",
+                "dev": "Ethernet4",
+                "weight": 1,
+                "flags": []
+              }
+            ]
+          }
+        ],
+        "elapsed_ms": 8902,
+        "received": {
+          "Ethernet0": [
+            1,
+            4,
+            5,
+            6,
+            8,
+            12,
+            13,
+            15,
+            16,
+            18,
+            20
+          ],
+          "Ethernet4": [
+            2,
+            3,
+            7,
+            9,
+            10,
+            11,
+            14,
+            17,
+            19,
+            21,
+            22,
+            23,
+            24
+          ]
+        }
+      }
+    },
+    "restored": {
+      "red": {
+        "config": "router eigrp 100\n eigrp router-id 192.0.2.1\n network 192.0.2.1/32\n network 203.0.113.0/30\n!\n",
+        "up": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "neighbors": "\nEIGRP neighbors for AS(100)\n\nH   Address           Interface            Hold   Uptime   SRTT   RTO   Q     Seq  \n                                           (sec)           (ms)        Cnt    Num   \n0   203.0.113.2       Ethernet0            11     0        0      2    0      3\n",
+        "rib": {
+          "192.0.2.2/32": [
+            {
+              "protocol": "eigrp",
+              "selected": true,
+              "destSelected": true,
+              "distance": 90,
+              "metric": 30720,
+              "installed": true,
+              "nexthopGroupId": 25,
+              "vrfId": 0,
+              "vrfName": "default",
+              "uptime": "00:00:17",
+              "prefix": "192.0.2.2/32",
+              "prefixLen": 32,
+              "table": 254,
+              "internalStatus": 16,
+              "internalFlags": 8,
+              "internalNextHopNum": 2,
+              "internalNextHopActiveNum": 2,
+              "internalNextHopFibInstalledNum": 2,
+              "installedNexthopGroupId": 25,
+              "receivedNexthopGroupId": 25,
+              "nexthops": [
+                {
+                  "flags": 3,
+                  "fib": true,
+                  "ip": "203.0.113.2",
+                  "afi": "ipv4",
+                  "interfaceIndex": 12,
+                  "interfaceName": "Ethernet0",
+                  "active": true,
+                  "weight": 1
+                },
+                {
+                  "flags": 3,
+                  "fib": true,
+                  "ip": "203.0.113.6",
+                  "afi": "ipv4",
+                  "interfaceIndex": 15,
+                  "interfaceName": "Ethernet4",
+                  "active": true,
+                  "weight": 1
+                }
+              ],
+              "flags": 8,
+              "status": 16
+            }
+          ]
+        },
+        "kernel": [
+          {
+            "dst": "192.0.2.2",
+            "nhid": 25,
+            "protocol": "eigrp",
+            "metric": 20,
+            "flags": [],
+            "nexthops": [
+              {
+                "gateway": "203.0.113.2",
+                "dev": "Ethernet0",
+                "weight": 1,
+                "flags": []
+              },
+              {
+                "gateway": "203.0.113.6",
+                "dev": "Ethernet4",
+                "weight": 1,
+                "flags": []
+              }
+            ]
+          }
+        ],
+        "elapsed_ms": 8417,
+        "received": {
+          "Ethernet0": [
+            2,
+            3,
+            4,
+            7,
+            8,
+            9,
+            10,
+            15,
+            16,
+            18,
+            24
+          ],
+          "Ethernet4": [
+            1,
+            5,
+            6,
+            11,
+            12,
+            13,
+            14,
+            17,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        }
+      },
+      "blue": {
+        "config": "router eigrp 100\n eigrp router-id 192.0.2.2\n network 192.0.2.2/32\n network 203.0.113.0/30\n!\n",
+        "up": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "neighbors": "\nEIGRP neighbors for AS(100)\n\nH   Address           Interface            Hold   Uptime   SRTT   RTO   Q     Seq  \n                                           (sec)           (ms)        Cnt    Num   \n0   203.0.113.1       Ethernet0            10     0        0      2    0      2\n",
+        "rib": {
+          "192.0.2.1/32": [
+            {
+              "protocol": "eigrp",
+              "selected": true,
+              "destSelected": true,
+              "distance": 90,
+              "metric": 30720,
+              "installed": true,
+              "nexthopGroupId": 25,
+              "vrfId": 0,
+              "vrfName": "default",
+              "uptime": "00:00:18",
+              "prefix": "192.0.2.1/32",
+              "prefixLen": 32,
+              "table": 254,
+              "internalStatus": 16,
+              "internalFlags": 8,
+              "internalNextHopNum": 2,
+              "internalNextHopActiveNum": 2,
+              "internalNextHopFibInstalledNum": 2,
+              "installedNexthopGroupId": 25,
+              "receivedNexthopGroupId": 25,
+              "nexthops": [
+                {
+                  "flags": 3,
+                  "fib": true,
+                  "ip": "203.0.113.1",
+                  "afi": "ipv4",
+                  "interfaceIndex": 11,
+                  "interfaceName": "Ethernet0",
+                  "active": true,
+                  "weight": 1
+                },
+                {
+                  "flags": 3,
+                  "fib": true,
+                  "ip": "203.0.113.5",
+                  "afi": "ipv4",
+                  "interfaceIndex": 14,
+                  "interfaceName": "Ethernet4",
+                  "active": true,
+                  "weight": 1
+                }
+              ],
+              "flags": 8,
+              "status": 16
+            }
+          ]
+        },
+        "kernel": [
+          {
+            "dst": "192.0.2.1",
+            "nhid": 25,
+            "protocol": "eigrp",
+            "metric": 20,
+            "flags": [],
+            "nexthops": [
+              {
+                "gateway": "203.0.113.1",
+                "dev": "Ethernet0",
+                "weight": 1,
+                "flags": []
+              },
+              {
+                "gateway": "203.0.113.5",
+                "dev": "Ethernet4",
+                "weight": 1,
+                "flags": []
+              }
+            ]
+          }
+        ],
+        "elapsed_ms": 8989,
+        "received": {
+          "Ethernet0": [
+            1,
+            4,
+            5,
+            6,
+            8,
+            12,
+            13,
+            15,
+            16,
+            18,
+            20
+          ],
+          "Ethernet4": [
+            2,
+            3,
+            7,
+            9,
+            10,
+            11,
+            14,
+            17,
+            19,
+            21,
+            22,
+            23,
+            24
+          ]
+        }
+      }
+    },
+    "settled": {
+      "red": {
+        "config": "router eigrp 100\n eigrp router-id 192.0.2.1\n network 192.0.2.1/32\n network 203.0.113.0/30\n!\n",
+        "up": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "neighbors": "\nEIGRP neighbors for AS(100)\n\nH   Address           Interface            Hold   Uptime   SRTT   RTO   Q     Seq  \n                                           (sec)           (ms)        Cnt    Num   \n0   203.0.113.2       Ethernet0            12     0        0      2    0      3\n",
+        "rib": {
+          "192.0.2.2/32": [
+            {
+              "protocol": "eigrp",
+              "selected": true,
+              "destSelected": true,
+              "distance": 90,
+              "metric": 30720,
+              "installed": true,
+              "nexthopGroupId": 25,
+              "vrfId": 0,
+              "vrfName": "default",
+              "uptime": "00:00:36",
+              "prefix": "192.0.2.2/32",
+              "prefixLen": 32,
+              "table": 254,
+              "internalStatus": 16,
+              "internalFlags": 8,
+              "internalNextHopNum": 2,
+              "internalNextHopActiveNum": 2,
+              "internalNextHopFibInstalledNum": 2,
+              "installedNexthopGroupId": 25,
+              "receivedNexthopGroupId": 25,
+              "nexthops": [
+                {
+                  "flags": 3,
+                  "fib": true,
+                  "ip": "203.0.113.2",
+                  "afi": "ipv4",
+                  "interfaceIndex": 12,
+                  "interfaceName": "Ethernet0",
+                  "active": true,
+                  "weight": 1
+                },
+                {
+                  "flags": 3,
+                  "fib": true,
+                  "ip": "203.0.113.6",
+                  "afi": "ipv4",
+                  "interfaceIndex": 15,
+                  "interfaceName": "Ethernet4",
+                  "active": true,
+                  "weight": 1
+                }
+              ],
+              "flags": 8,
+              "status": 16
+            }
+          ]
+        },
+        "kernel": [
+          {
+            "dst": "192.0.2.2",
+            "nhid": 25,
+            "protocol": "eigrp",
+            "metric": 20,
+            "flags": [],
+            "nexthops": [
+              {
+                "gateway": "203.0.113.2",
+                "dev": "Ethernet0",
+                "weight": 1,
+                "flags": []
+              },
+              {
+                "gateway": "203.0.113.6",
+                "dev": "Ethernet4",
+                "weight": 1,
+                "flags": []
+              }
+            ]
+          }
+        ],
+        "elapsed_ms": 18414,
+        "received": {
+          "Ethernet0": [
+            2,
+            3,
+            4,
+            7,
+            8,
+            9,
+            10,
+            15,
+            16,
+            18,
+            24
+          ],
+          "Ethernet4": [
+            1,
+            5,
+            6,
+            11,
+            12,
+            13,
+            14,
+            17,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        }
+      },
+      "blue": {
+        "config": "router eigrp 100\n eigrp router-id 192.0.2.2\n network 192.0.2.2/32\n network 203.0.113.0/30\n!\n",
+        "up": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "neighbors": "\nEIGRP neighbors for AS(100)\n\nH   Address           Interface            Hold   Uptime   SRTT   RTO   Q     Seq  \n                                           (sec)           (ms)        Cnt    Num   \n0   203.0.113.1       Ethernet0            11     0        0      2    0      2\n",
+        "rib": {
+          "192.0.2.1/32": [
+            {
+              "protocol": "eigrp",
+              "selected": true,
+              "destSelected": true,
+              "distance": 90,
+              "metric": 30720,
+              "installed": true,
+              "nexthopGroupId": 25,
+              "vrfId": 0,
+              "vrfName": "default",
+              "uptime": "00:00:37",
+              "prefix": "192.0.2.1/32",
+              "prefixLen": 32,
+              "table": 254,
+              "internalStatus": 16,
+              "internalFlags": 8,
+              "internalNextHopNum": 2,
+              "internalNextHopActiveNum": 2,
+              "internalNextHopFibInstalledNum": 2,
+              "installedNexthopGroupId": 25,
+              "receivedNexthopGroupId": 25,
+              "nexthops": [
+                {
+                  "flags": 3,
+                  "fib": true,
+                  "ip": "203.0.113.1",
+                  "afi": "ipv4",
+                  "interfaceIndex": 11,
+                  "interfaceName": "Ethernet0",
+                  "active": true,
+                  "weight": 1
+                },
+                {
+                  "flags": 3,
+                  "fib": true,
+                  "ip": "203.0.113.5",
+                  "afi": "ipv4",
+                  "interfaceIndex": 14,
+                  "interfaceName": "Ethernet4",
+                  "active": true,
+                  "weight": 1
+                }
+              ],
+              "flags": 8,
+              "status": 16
+            }
+          ]
+        },
+        "kernel": [
+          {
+            "dst": "192.0.2.1",
+            "nhid": 25,
+            "protocol": "eigrp",
+            "metric": 20,
+            "flags": [],
+            "nexthops": [
+              {
+                "gateway": "203.0.113.1",
+                "dev": "Ethernet0",
+                "weight": 1,
+                "flags": []
+              },
+              {
+                "gateway": "203.0.113.5",
+                "dev": "Ethernet4",
+                "weight": 1,
+                "flags": []
+              }
+            ]
+          }
+        ],
+        "elapsed_ms": 18927,
+        "received": {
+          "Ethernet0": [
+            1,
+            4,
+            5,
+            6,
+            8,
+            12,
+            13,
+            15,
+            16,
+            18,
+            20
+          ],
+          "Ethernet4": [
+            2,
+            3,
+            7,
+            9,
+            10,
+            11,
+            14,
+            17,
+            19,
+            21,
+            22,
+            23,
+            24
+          ]
+        }
+      }
+    }
+  },
+  "continuity": {
+    "red": {
+      "running_at_stop": true,
+      "sent": 236,
+      "received": 236,
+      "elapsed_ms": 49129
+    },
+    "blue": {
+      "running_at_stop": true,
+      "sent": 236,
+      "received": 236,
+      "elapsed_ms": 49131
+    }
+  },
+  "started_utc": "2027-01-01T22:01:03.027996+00:00",
+  "finished_utc": "2027-01-01T22:02:41.111763+00:00",
+  "image": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "network": "none",
+  "sources": {
+    "withdraw_guest.py": "b36072a370443e24c911b5c4eb3c558cd3e529c5d26e16e92c693bff066652a1",
+    "continuity.py": "542808db9fe77b9dc55af9b3c408c2d5c0743495b66a59badf3bb962ae47b22c",
+    "paths_guest.py": "4354bdcd4b554f2046e5c79adc18fb0bc8f66b64a24cbff50668a275ac8db0ed",
+    "guest.py": "6c6c653de81e89fa6af2251ecef0bf59f61d98a21f0e0830602119ac8cd6d9e0",
+    "../interior/guest.py": "00f078f820da1a0575a97d92bce985c8a353edfcd13067bb86efa0e724d63607",
+    "red-frr.cfg": "a67f2c51481c5d80dbe55c039336e3a78b8865dceff2448a6406fbcbe6efdfb3",
+    "blue-frr.cfg": "5584626c28adec051f692ad46131b5c57d7c70a4b61b477dfdcf4352b3e563df"
+  }
+}

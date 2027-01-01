@@ -77,3 +77,47 @@ For the [live test](run.py), exit 0 means the measured expectations matched. Exi
 | [4](../../../../fixtures/captures/sonic/split/eigrp/run-4.json) | Both peers used the requested passive port. The old check required every installed path to have a current neighbor and stopped during restoration. Trial 5 preserved both observations and reported the difference. |
 
 The [image and runner records](../../../../fixtures/captures/sonic/split/eigrp/provenance.json) identify each revision. Offline tests compare the [IOS example](red-ios.cfg) and [IOS XE example](blue-iosxe.cfg) to the exact [first](red-frr.cfg) and [second](blue-frr.cfg) FRR inputs used here.
+
+## Does the order of changes matter?
+
+**Check the port that actually received each packet.** A ping can succeed while the wrong link carries traffic. The [saved trials](../../../../fixtures/captures/sonic/split/eigrp-withdrawal) start two FRR 10.7.1 peers inside each isolated SONiC VS guest. Rosetta converts a classic [IOS configuration](red-ios.cfg) and an autonomous [IOS XE configuration](blue-iosxe.cfg) into the two starting files. The lab runs FRR on both ends. A Cisco router, the SONiC database and physical switch hardware are outside this test.
+
+Every pair starts with Ethernet0, adds Ethernet4, then changes one setting at a time on both ends. At each step the lab records the selected configuration, link state, neighbors, FRR and Linux routes, and which port received each of 24 numbered UDP packets per direction. The lab sends a ping every 0.2 seconds in both directions from before the first change until the last sample. Both links must have carried packets during the two-link control.
+
+**All 6,243 pings succeeded in the seven-pair run. Five pairs still used the removed link at the final check.** The counts below give the number of packets out of 24 that arrived on that link, first from red, then from blue. The last wait starts after the temporary settings were removed, following an earlier eight-second sample. The first three tests waited two minutes and the other four waited 18 seconds.
+
+| Trial | Order of changes after enabling both links | Final packets on the removed link |
+|---|---|---|
+| [limit](../../../../fixtures/captures/sonic/split/eigrp-withdrawal/limit.json) | Limit paths to one, remove the Ethernet4 network, restore the default | 0, 0 |
+| [reverse](../../../../fixtures/captures/sonic/split/eigrp-withdrawal/reverse.json) | Limit paths to one, remove the Ethernet0 network, restore the default | 0, 0 |
+| [late](../../../../fixtures/captures/sonic/split/eigrp-withdrawal/late.json) | Remove the Ethernet4 network, then set and clear the same limit | 13, 13 |
+| [variance](../../../../fixtures/captures/sonic/split/eigrp-withdrawal/variance.json) | Set maximum paths and variance to two, remove the Ethernet4 network, clear both settings | 13, 13 |
+| [delay](../../../../fixtures/captures/sonic/split/eigrp-withdrawal/delay.json) | Raise the delay on Ethernet4, remove its network, clear the delay | 13, 13 |
+| [before](../../../../fixtures/captures/sonic/split/eigrp-withdrawal/before.json) | Shut Ethernet4, remove its network, restore the port | 13, 13 |
+| [after](../../../../fixtures/captures/sonic/split/eigrp-withdrawal/after.json) | Remove the Ethernet4 network, shut the port, restore the port | 16, 13 |
+
+**The one-path setting alone did not drain either link.** In both early-limit trials, eight seconds after FRR displayed `maximum-paths 1`, both tables still listed two installed paths and both ports still received traffic. Only after removing a network did the observed paths match the intended outcome. This is a lab finding. Keep automatic rollout blocked.
+
+While Ethernet4 was shut, FRR counted an inactive path as installed and Linux reported only one path. Increasing delay produced a separate inactive entry with the address `0.100.0.0`. The restored port and delay settings looked correct even when traffic and neighbors disagreed. The variance trial used equal-cost links and cannot establish how unequal-cost paths behave.
+
+The [earlier attempts](../../../../fixtures/captures/sonic/split/eigrp-withdrawal/earlier.json) include three first-run stops when the interface commands returned a diagnostic. The next run kept the exit status and presence of output, then checked both endpoints. The [device-only route](../../../../fixtures/captures/sonic/split/eigrp-withdrawal/direct.json) shows why a third path without a gateway must remain visible in the comparison.
+
+### Replay without a guest
+
+```sh
+python -m lab.sonic.split.eigrp.withdraw_review
+python -m pytest -q tests/opennv/test_sonic_eigrp_withdrawal.py
+```
+
+The first command reports the final packet counts by sender and any problems seen throughout the trial. A return code of 1 indicates an observed mismatch. The automated tests pass when Rosetta correctly detects those mismatches. Code 2 indicates incomplete or invalid measurements.
+
+### Run fresh pairs
+
+With the [pinned image](../../README.md) already in Docker, save the combined results outside the checkout and review them offline.
+
+```sh
+python -m lab.sonic.split.eigrp.withdraw > "$HOME/rosetta-withdrawal.json"
+python -m lab.sonic.split.eigrp.withdraw_review "$HOME/rosetta-withdrawal.json"
+```
+
+The live command defaults to seven concurrent guests. Each gets half a CPU, 512 MiB, a read-only root, no external network and a separate name for cleanup. Use `--jobs 2` for a smaller machine or `--variant limit --variant late` to compare just two sequences. Recheck production behavior independently. These trials cannot prove uninterrupted forwarding between probes, behavior after restarting the switch or the effect of a global path limit on unrelated destinations.
