@@ -41,7 +41,15 @@ def decode(progress, status):
     rest = lines[len(pre) :]
     result = {"archive_sha256": digest, "phase": "incomplete", "readbacks": [], "observations": {}}
     for stage in STEPS:
-        if stage != "version1":
+        if stage == "removed":
+            if not rest or not rest[0].startswith("CDP_RESTORE "):
+                break
+            reason = rest.pop(0).removeprefix("CDP_RESTORE ")
+            require(reason in {"clean", "empty-parent", "still-enabled", "other"})
+            result["rollback"] = reason
+            if reason == "clean":
+                result["readbacks"].append(stage)
+        elif stage != "version1":
             if not rest or rest[0] != f"CDP_CONFIG {stage}":
                 break
             result["readbacks"].append(stage)
@@ -63,7 +71,13 @@ def decode(progress, status):
         else:
             require(v[9:] == [0, 0])
         result["observations"][stage] = row
+    if rest and rest[0].startswith("CDP_OPTIONS "):
+        option = rest.pop(0).removeprefix("CDP_OPTIONS ")
+        require(option in {"exact", "with-port-parent", "skipped", "changed"})
+        require(list(result["observations"]) == list(STEPS))
+        result["location_and_management"] = option
     if status == 0:
+        require("location_and_management" in result)
         require(rest == ["done", "exit 0"] and list(result["observations"]) == list(STEPS))
         result["phase"] = "complete"
     else:

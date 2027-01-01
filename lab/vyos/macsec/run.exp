@@ -757,7 +757,15 @@ if {$phase eq "pref64"} {
 if {$phase eq "cdp-wire"} {
     set timeout 350
     expect {
-        -re {(^|\n)(CDP_CONFIG (plain|version2|removed))\r*\n} {
+        -re {(^|\n)(CDP_RESTORE (clean|empty-parent|still-enabled|other))\r*\n} {
+            puts $out $expect_out(2,string)
+            exp_continue -continue_timer
+        }
+        -re {(^|\n)(CDP_OPTIONS (exact|with-port-parent|skipped|changed))\r*\n} {
+            puts $out $expect_out(2,string)
+            exp_continue -continue_timer
+        }
+        -re {(^|\n)(CDP_CONFIG (plain|version2))\r*\n} {
             puts $out $expect_out(2,string)
             exp_continue -continue_timer
         }

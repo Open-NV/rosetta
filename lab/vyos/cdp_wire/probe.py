@@ -15,7 +15,16 @@ CDP = "set service lldp legacy-protocols cdp"
 STEPS = ("plain", "version2", "version1", "removed")
 
 
-def change(initial, commands, enabled):
+MED = """set interfaces ethernet eth0 address 192.0.2.45/24
+set service lldp management-address 192.0.2.45
+set service lldp interface eth0 location coordinate-based latitude 12.125N
+set service lldp interface eth0 location coordinate-based longitude 21.0125E
+set service lldp interface eth0 location coordinate-based altitude 12
+set service lldp interface eth0 location coordinate-based datum NAD83
+"""
+
+
+def apply(commands):
     script = [
         "unset HISTFILE",
         "set +o history",
@@ -34,12 +43,37 @@ def change(initial, commands, enabled):
     )
     if "ROSETTA_COMMITTED" not in text:
         raise fixed.Failed("commit")
+
+
+def classify(initial, current):
+    """Classify only allowlisted differences. Never report general device settings."""
     expected = [*initial, tuple(PORT.split())]
-    if enabled:
-        expected.append(tuple(CDP.split()))
-    if sorted(fixed.read_config()) != sorted(expected):
-        raise fixed.Failed("readback")
-    time.sleep(3)
+    extra = {
+        "clean": [],
+        "empty-parent": [tuple(CDP.split()[:-1])],
+        "still-enabled": [tuple(CDP.split())],
+    }
+    for reason, rows in extra.items():
+        if sorted(current) == sorted(expected + rows):
+            return reason
+    return "other"
+
+
+def final_options(initial, status):
+    commands = MED.splitlines()
+    if status == "empty-parent":
+        commands.insert(0, "delete service lldp legacy-protocols")
+    elif status != "clean":
+        return "skipped"
+    apply(commands)
+    baseline = [r for r in initial if r != ("set", "interfaces", "ethernet", "eth0")]
+    expected = baseline + fixed.rows(MED)
+    returned = fixed.read_config()
+    if sorted(expected) == sorted(returned):
+        return "exact"
+    if sorted(returned) == sorted(initial + fixed.rows(MED)):
+        return "with-port-parent"
+    return "changed"
 
 
 def run():
@@ -53,8 +87,15 @@ def run():
             line = {"plain": PORT, "version2": CDP, "removed": CDP.replace("set ", "delete ", 1)}[
                 name
             ]
-            change(initial, [line], enabled)
-            print(f"CDP_CONFIG {name}", flush=True)
+            apply([line])
+            state = classify(initial, fixed.read_config())
+            if name == "removed":
+                print("CDP_RESTORE", state, flush=True)
+            elif state != ("still-enabled" if enabled else "clean"):
+                raise fixed.Failed("readback")
+            else:
+                print(f"CDP_CONFIG {name}", flush=True)
+            time.sleep(3)
         obs = exchange.observe(
             "eth0",
             "eth1",
@@ -69,6 +110,8 @@ def run():
             [int(obs["learned"]), obs.get("age_seconds", 0), int(obs.get("still_present", False))]
         )
         print("CDP_SAMPLE", name, ",".join(map(str, fields)), flush=True)
+
+    print("CDP_OPTIONS", final_options(initial, state), flush=True)
 
 
 def main():

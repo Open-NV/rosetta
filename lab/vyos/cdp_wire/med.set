@@ -1,0 +1,6 @@
+set interfaces ethernet eth0 address 192.0.2.45/24
+set service lldp management-address 192.0.2.45
+set service lldp interface eth0 location coordinate-based latitude 12.125N
+set service lldp interface eth0 location coordinate-based longitude 21.0125E
+set service lldp interface eth0 location coordinate-based altitude 12
+set service lldp interface eth0 location coordinate-based datum NAD83
