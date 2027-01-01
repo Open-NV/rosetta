@@ -1,0 +1,24 @@
+set service ntp server 192.0.2.123 ptp
+set service ntp ptp port 10319
+set service ntp server 192.0.2.123 ptp
+set service ntp server 192.0.2.123 interleave
+set service ntp server 192.0.2.123 prefer
+set service ntp server 192.0.2.123 minpoll 4
+set service ntp server 192.0.2.123 maxpoll 8
+set service ntp server 192.0.2.123 presend 5
+set service ntp server 192.0.2.123 extfield-f323
+set service ntp server pool.example.org pool
+set service ntp server pool.example.org noselect
+set service ntp server time.example.org nts
+set service ntp server 2001:db8::123
+set service ntp leap-second ignore
+set service ntp local-stratum 8
+set service ntp allow-client address 192.0.2.0/24
+set service ntp allow-client address 2001:db8:10::/64
+set service ntp listen-address 127.0.0.1
+set service ntp source-address 127.0.0.1
+set service ntp timestamp interface eth0
+set service ntp timestamp interface eth0 receive-filter none
+set service ntp timestamp interface eth0 receive-filter ptp
+set service ntp timestamp interface eth0 receive-filter ntp
+set service ntp timestamp interface all receive-filter all

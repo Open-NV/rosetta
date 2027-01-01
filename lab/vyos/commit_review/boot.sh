@@ -8,6 +8,7 @@ case "$1" in
     access_review) expected=2bfe74c2809ed92564266bb09cf843bce9d1747c574d691bd26e761d523f4320 ;;
     bgp_review) expected=4a814a2caec75b251179b962bd51dae73976f1ae93e081e79e33698f62c8e833 ;;
     filter_review) expected=820663ac22ed3a8555ac99ab3567d58a0a792c11eb0e84dbe2e345a17f836303 ;;
+    ntp_review) expected=c6934b77a0f24182ffd568f7f0e8dbcc47473db5da55bb53d244f81ac2e25bc1 ;;
     *) exit 2 ;;
 esac
 sha256sum -c - <<CHECK
