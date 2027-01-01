@@ -1,0 +1,8 @@
+{
+  "ietf-yang-library:modules-state": {
+    "module-set-id": "opennv-sonic-frr-routing-2027-01-01",
+    "module": [
+      { "name": "opennv-sonic-frr-routing", "revision": "2027-01-01", "conformance-type": "implement" }
+    ]
+  }
+}

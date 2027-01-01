@@ -25,7 +25,7 @@ Missing, native only and typed example partition the working set. The CSV indexe
 A `local-operation` observation records a diagnostic command with a measured result. Check the linked evidence for the exact operation. A one-time command can work even when there is no corresponding saved setting. These observations leave the primary example, configuration readback and forwarding counts unchanged.
 
 - [eos · Zero-touch provisioning](platforms/eos.md) · [source rows 390 1576 1577 1578](virtual-evidence.psv)
-- [sonic · ICMP and path discovery](platforms/sonic.md) · [source rows 753 756 861 1365 1366 1406 1407](virtual-evidence.psv)
+- [sonic · ICMP and path discovery](platforms/sonic.md) · [source rows 753 756 861 1365 1366 1406 1407 1684 1686](virtual-evidence.psv)
 - [vyos · Packet capture](platforms/vyos.md) · [source rows 1225 1231 1236 1364](virtual-evidence.psv)
 
 Each unresolved row has a [proposed acceptance check](qualification-targets.psv) and a platform-specific prerequisite in the CSV and explorer. A single-image test checks configuration. A peer test may use a host, protocol implementation or external service alongside one guest. A physical test targets behavior a software image cannot establish. For managed XE, every path also requires a matching Controller and enrolled device. These proposals leave applicability unresolved.

@@ -121,13 +121,23 @@ def test_invalid_typed_profiles_are_rejected():
             validate_frr_split(config)
 
 
-@pytest.mark.parametrize("name", ["Serial0", "ATM0", "pppoe0", "Ethernet0.1", "eth01", "eth1/1"])
+@pytest.mark.parametrize("name", ["Serial0", "ATM0", "pppoe0", "Ethernet0.0", "eth01", "eth1/1"])
 def test_interface_subset_excludes_legacy_or_unprobed_media(name):
     with pytest.raises(ConfigError):
         parse_frr_split(
             f"interface {name}\n ipv6 ospf6 area 0.0.0.0\n!\n"
             "router ospf6\n ospf6 router-id 192.0.2.1\n!\n"
         )
+
+
+def test_lowest_tagged_ethernet_interface_round_trips():
+    source = (
+        "interface Ethernet0.1\n ipv6 ospf6 area 0.0.0.0\n!\n"
+        "router ospf6\n ospf6 router-id 192.0.2.1\n!\n"
+    )
+    config = parse_frr_split(source)
+    assert config.ospf6_interfaces[0].name == "Ethernet0.1"
+    assert parse_frr_split(render_frr_split(config)) == config
 
 
 def test_unbound_point_to_point_is_not_lost_in_an_ospf_stanza():

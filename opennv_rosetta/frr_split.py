@@ -14,7 +14,11 @@ from .model import ConfigError
 
 _NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_.-]{0,63}\Z")
 _UINT = re.compile(r"(?:0|[1-9][0-9]{0,9})\Z")
-_IFNAME = re.compile(r"(?:Ethernet|Loopback|eth|lo)(?:0|[1-9][0-9]{0,7})\Z")
+_IFNAME = re.compile(r"(?:Ethernet|Loopback|eth|lo)(?:0|[1-9][0-9]{0,7})|PortChannel[0-9]{1,4}")
+_TAGGED = re.compile(
+    r"(?:Vlan|(?:(?:Ethernet|Eth)(?:0|[1-9][0-9]{0,7})|(?:PortChannel|Po)[0-9]{1,4})\.)"
+    r"([1-9][0-9]{0,3})"
+)
 
 
 @dataclass(frozen=True)
@@ -127,7 +131,12 @@ def _valid_name(value: object) -> bool:
 
 
 def _valid_interface(value: object) -> bool:
-    return isinstance(value, str) and bool(_IFNAME.fullmatch(value))
+    if not isinstance(value, str) or len(value) > 15:
+        return False
+    if _IFNAME.fullmatch(value):
+        return True
+    tagged = _TAGGED.fullmatch(value)
+    return tagged is not None and int(tagged[1]) <= 4094
 
 
 def _valid_ip(value: object, version: int | None = None) -> bool:

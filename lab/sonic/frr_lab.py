@@ -22,9 +22,17 @@ TMPFS = {
 }
 
 
+def container_name(label):
+    # The two link trials have independent endpoint namespaces and ownership.
+    for protocol in ("ospf6", "isis"):
+        if label == "opennv.rosetta.sonic.link." + protocol:
+            return NAME + "-" + protocol
+    return NAME
+
+
 def owned(cid, owner, label):
     (row,) = json.loads(docker("inspect", cid))
-    require(row["Id"] == cid and row["Name"] == "/" + NAME)
+    require(row["Id"] == cid and row["Name"] == "/" + container_name(label))
     require(row["Config"]["Labels"].get(label) == owner)
     return row
 
@@ -76,7 +84,8 @@ def verify(row, args, *, pbr=False, bgp_replay=False):
 
 
 def execute(args, label, *, timeout=85, pbr=False, bgp_replay=False):
-    require(not docker("ps", "--all", "--filter", "name=^/" + NAME + "$", "--format", "{{.ID}}"))
+    name = container_name(label)
+    require(not docker("ps", "--all", "--filter", "name=^/" + name + "$", "--format", "{{.ID}}"))
     owner = uuid.uuid4().hex
     options = []
     sysctls, tmpfs = settings(pbr, bgp_replay)
@@ -89,7 +98,7 @@ def execute(args, label, *, timeout=85, pbr=False, bgp_replay=False):
     cid = docker(
         "create",
         "--name",
-        NAME,
+        name,
         "--label",
         label + "=" + owner,
         "--pull",

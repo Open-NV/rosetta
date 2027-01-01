@@ -1,0 +1,155 @@
+{
+  "captured_utc": "2027-01-01T05:04:04.069568+00:00",
+  "results": {
+    "ospf6-vlan100": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "isis-vlan100": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "policy-vlan100": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "ospf6-vlan4094": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "isis-vlan4094": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "policy-vlan4094": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "ospf6-portchannel10": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "isis-portchannel10": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "policy-portchannel10": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "ospf6-portchannel0001": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "isis-portchannel0001": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "policy-portchannel0001": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "ospf6-ethernet0-100": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "isis-ethernet0-100": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "policy-ethernet0-100": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "ospf6-eth128-4094": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "isis-eth128-4094": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "policy-eth128-4094": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "ospf6-portchannel1-20": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "isis-portchannel1-20": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "policy-portchannel1-20": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "ospf6-po1000-2000": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "isis-po1000-2000": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "policy-po1000-2000": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    }
+  },
+  "matched": true,
+  "build": "master.1318746-cbd805516",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "archive_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "cases_sha256": "a9f798d6ef09d072598005f1c41e71bd08358b2702bf5f77e187a6b619580e25",
+  "network": "none",
+  "cpu_limit": 0.5,
+  "memory_mib": 512,
+  "read_only_root": true,
+  "image_user": "frr",
+  "entrypoint": "python3 isolated mode",
+  "command": "vtysh -C -f",
+  "mode": "frr-ethernet-attachments",
+  "config_db_applied": false,
+  "routing_daemons_started": false,
+  "traffic_generated": false,
+  "daemons": {
+    "ospf6d": {
+      "executable": true,
+      "packaged_setting": "no"
+    },
+    "isisd": {
+      "executable": true,
+      "packaged_setting": "no"
+    },
+    "pbrd": {
+      "executable": true,
+      "packaged_setting": "no"
+    }
+  }
+}

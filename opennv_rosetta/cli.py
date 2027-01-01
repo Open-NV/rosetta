@@ -19,6 +19,7 @@ from . import (
     sonic_asternos_source_guard,
     sonic_dell_poe,
     sonic_frr_bgp,
+    sonic_frr_routing,
     translate,
     validate,
 )
@@ -52,11 +53,21 @@ _DISTRIBUTION_COMMANDS = {
 }
 _FILE_COMMANDS = {
     **_DISTRIBUTION_COMMANDS,
+    "parse-sonic-frr-routing": sonic_frr_routing,
+    "translate-sonic-frr-routing": sonic_frr_routing,
     "parse-sonic-frr-bgp": sonic_frr_bgp,
     "translate-sonic-frr-bgp": sonic_frr_bgp,
     "parse-eos-ztp": eos_ztp_host,
     "translate-eos-ztp": eos_ztp_host,
 }
+
+
+def _read_routing_file(path):
+    with path.open("rb") as stream:
+        payload = stream.read(65537)
+    if len(payload) > 65536:
+        raise ConfigError("Oversized configuration file input")
+    return payload.decode("ascii")
 
 
 def main():
@@ -101,6 +112,7 @@ def main():
         "check-sonic-ospf",
         "check-sonic-redirect",
         "check-sonic-frr-rip",
+        "check-sonic-frr-link",
         "check-device",
     ):
         cmd = commands.add_parser(name)
@@ -111,6 +123,11 @@ def main():
             cmd.add_argument(
                 "--status", type=Path, required=True, help="Saved show zerotouch output"
             )
+        if name == "check-sonic-frr-link":
+            cmd.add_argument("peer", type=Path, help="FRR configuration from the other endpoint")
+            cmd.add_argument("--protocol", choices=("ospf6", "isis"), required=True)
+            cmd.add_argument("--interface", required=True)
+            cmd.add_argument("--peer-interface", required=True)
         if name == "check-sonic-frr-rip":
             cmd.add_argument("--startup", type=Path, required=True, help="Saved FRR RIP sections")
             cmd.add_argument("--running", type=Path, required=True, help="Active FRR RIP sections")
@@ -554,13 +571,23 @@ def main():
             if not result["matches"]:
                 raise SystemExit(1)
             return
+        if args.action == "check-sonic-frr-link":
+            from .sonic_frr_link import check_link
+
+            report = check_link(
+                args.protocol,
+                _read_routing_file(args.input),
+                args.interface,
+                _read_routing_file(args.peer),
+                args.peer_interface,
+            )
+            print(json.dumps(report, indent=2))
+            if not report["passed_offline_checks"]:
+                raise SystemExit(1)
+            return
         if args.action in _FILE_COMMANDS:
             adapter = _FILE_COMMANDS[args.action]
-            with args.input.open("rb") as stream:
-                payload = stream.read(65537)
-            if len(payload) > 65536:
-                raise ConfigError("Oversized configuration file input")
-            text = payload.decode("ascii")
+            text = _read_routing_file(args.input)
             if args.action.startswith("parse-"):
                 print(json.dumps(adapter.parse(text), indent=2))
             else:
@@ -865,6 +892,12 @@ def main():
             )
         if args.action in {"parse-sonic-frr-rip", "translate-sonic-frr-rip", "check-sonic-frr-rip"}:
             cli.error("Cannot read or validate the separate SONiC FRR RIP configuration")
+        if args.action in {
+            "parse-sonic-frr-routing",
+            "translate-sonic-frr-routing",
+            "check-sonic-frr-link",
+        }:
+            cli.error("Cannot read or validate the SONiC FRR routing files or link settings")
         if args.action in {"parse-sonic-frr-bgp", "translate-sonic-frr-bgp"}:
             cli.error("Cannot read or validate the standalone SONiC FRR BGP configuration")
         if args.action == "check-sonic-redirect":

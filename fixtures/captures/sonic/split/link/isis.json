@@ -1,0 +1,81 @@
+{
+  "protocol": "isis",
+  "image": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "sha256": "182981d4fd1b7d3d2c708fd79db416a01369ac3f0a6f043a5dc0a30112ef3208",
+  "captured_utc": "2027-01-01T05:03:30.853457+00:00",
+  "phase": "complete",
+  "results": [
+    {
+      "stage": "different-area",
+      "no_change_note": false,
+      "scoped": {
+        "red": "interface Ethernet0\n ip router isis LAB\n ipv6 router isis LAB\n isis hello-interval 2\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 30\n isis network point-to-point\ninterface Loopback0\n ip router isis LAB\n ipv6 router isis LAB\n isis passive\nrouter isis LAB\n is-type level-2-only\n net 49.0001.0000.0000.0001.00\n lsp-timers gen-interval 2 refresh-interval 900 max-lifetime 1200\n topology ipv6-unicast\n",
+        "blue": "interface Ethernet0\n ip router isis LAB\n ipv6 router isis LAB\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 30\n isis network point-to-point\ninterface Loopback0\n ip router isis LAB\n ipv6 router isis LAB\n isis passive\nrouter isis LAB\n is-type level-2-only\n net 49.0020.0000.0000.0002.00\n lsp-timers gen-interval 2 refresh-interval 900 max-lifetime 1200\n topology ipv6-unicast\n"
+      },
+      "carrier": [
+        "red",
+        "blue"
+      ],
+      "measurements": {
+        "red-ipv4": "3/3",
+        "red-ipv6": "3/3",
+        "blue-ipv4": "3/3",
+        "blue-ipv6": "3/3"
+      }
+    },
+    {
+      "stage": "shorter-hello",
+      "no_change_note": true,
+      "scoped": {
+        "red": "interface Ethernet0\n ip router isis LAB\n ipv6 router isis LAB\n isis hello-interval 2\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 30\n isis network point-to-point\ninterface Loopback0\n ip router isis LAB\n ipv6 router isis LAB\n isis passive\nrouter isis LAB\n is-type level-2-only\n net 49.0001.0000.0000.0001.00\n lsp-timers gen-interval 2 refresh-interval 900 max-lifetime 1200\n topology ipv6-unicast\n",
+        "blue": "interface Ethernet0\n ip router isis LAB\n ipv6 router isis LAB\n isis hello-interval 1\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 30\n isis network point-to-point\ninterface Loopback0\n ip router isis LAB\n ipv6 router isis LAB\n isis passive\nrouter isis LAB\n is-type level-2-only\n net 49.0020.0000.0000.0002.00\n lsp-timers gen-interval 2 refresh-interval 900 max-lifetime 1200\n topology ipv6-unicast\n"
+      },
+      "carrier": [
+        "red",
+        "blue"
+      ],
+      "measurements": {
+        "red-ipv4": "3/3",
+        "red-ipv6": "3/3",
+        "blue-ipv4": "3/3",
+        "blue-ipv6": "3/3"
+      }
+    },
+    {
+      "stage": "passive",
+      "no_change_note": true,
+      "scoped": {
+        "red": "interface Ethernet0\n ip router isis LAB\n ipv6 router isis LAB\n isis hello-interval 2\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 30\n isis network point-to-point\ninterface Loopback0\n ip router isis LAB\n ipv6 router isis LAB\n isis passive\nrouter isis LAB\n is-type level-2-only\n net 49.0001.0000.0000.0001.00\n lsp-timers gen-interval 2 refresh-interval 900 max-lifetime 1200\n topology ipv6-unicast\n",
+        "blue": "interface Ethernet0\n ip router isis LAB\n ipv6 router isis LAB\n isis hello-interval 1\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 30\n isis network point-to-point\n isis passive\ninterface Loopback0\n ip router isis LAB\n ipv6 router isis LAB\n isis passive\nrouter isis LAB\n is-type level-2-only\n net 49.0020.0000.0000.0002.00\n lsp-timers gen-interval 2 refresh-interval 900 max-lifetime 1200\n topology ipv6-unicast\n"
+      },
+      "carrier": [
+        "red",
+        "blue"
+      ],
+      "measurements": {
+        "red-ipv4": "unreachable",
+        "red-ipv6": "unreachable",
+        "blue-ipv4": "unreachable",
+        "blue-ipv6": "unreachable"
+      }
+    },
+    {
+      "stage": "active",
+      "no_change_note": true,
+      "scoped": {
+        "red": "interface Ethernet0\n ip router isis LAB\n ipv6 router isis LAB\n isis hello-interval 2\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 30\n isis network point-to-point\ninterface Loopback0\n ip router isis LAB\n ipv6 router isis LAB\n isis passive\nrouter isis LAB\n is-type level-2-only\n net 49.0001.0000.0000.0001.00\n lsp-timers gen-interval 2 refresh-interval 900 max-lifetime 1200\n topology ipv6-unicast\n",
+        "blue": "interface Ethernet0\n ip router isis LAB\n ipv6 router isis LAB\n isis hello-interval 1\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 30\n isis network point-to-point\ninterface Loopback0\n ip router isis LAB\n ipv6 router isis LAB\n isis passive\nrouter isis LAB\n is-type level-2-only\n net 49.0020.0000.0000.0002.00\n lsp-timers gen-interval 2 refresh-interval 900 max-lifetime 1200\n topology ipv6-unicast\n"
+      },
+      "carrier": [
+        "red",
+        "blue"
+      ],
+      "measurements": {
+        "red-ipv4": "3/3",
+        "red-ipv6": "3/3",
+        "blue-ipv4": "3/3",
+        "blue-ipv6": "3/3"
+      }
+    }
+  ]
+}

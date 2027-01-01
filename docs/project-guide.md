@@ -266,7 +266,7 @@ Review [tracked static routes on IOS and IOS XE](tracked-static-routes.md), [man
 - [Classic IOS FlowSpec](ios-flowspec-rr.md) covers the IOS 15S route-reflector role. Each client activation remains scoped to one address family.
 - [MACsec support](macsec.md) separates named policies, port bindings and physical acceptance checks.
 - [SONiC warm restart](sonic-warm.md) and [event-driven diagnostic settings](sonic-techsupport.md) cover process timers, collection triggers and storage limits.
-- [Standalone FRR configuration](frr-split.md) covers OSPFv3, IS-IS and policy-based routing files separately from CONFIG_DB. [Ethernet link failure and recovery](../lab/sonic/split/interior/) checks OSPFv3 and dual-stack IS-IS routes and reachability.
+- [Standalone FRR configuration](frr-split.md) covers OSPFv3, IS-IS and policy-based routing files separately from CONFIG_DB. [Peer checks](frr-split.md#check-both-ends-of-a-link) compare timers, area, level and passive settings before a change. [Ethernet link failure and recovery](../lab/sonic/split/interior/) checks OSPFv3 and dual-stack IS-IS routes and reachability.
 - [FRR RIP and RIPng files](frr-rip.md) replay fourteen packaged-parser cases. [Two Ethernet partner policies](../lab/sonic/rip/partner/) also verify dual-stack import, export and withdrawal with FRR started directly inside SONiC VS.
 - [SONiC OSPFv2, PIM and IGMP](sonic-frr.md) separates database storage, template checks and direct IGMP daemon state.
 - [VyOS cloud-init](vyos-cloud.md) preserves ordered provisioning commands and validates their paths offline.

@@ -1,0 +1,194 @@
+[
+  {
+    "id": "ospf6-vlan100",
+    "feature": "OSPFv3",
+    "expect_syntax": true,
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan.yang",
+    "assumption": "Synthetic Vlan100 attachment on the existing OSPFv3 example. Validate FRR file syntax independently from interface creation, VLAN tagging and service ownership.",
+    "native": "interface Vlan100\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 network point-to-point\n ipv6 ospf6 cost 30\n ipv6 ospf6 hello-interval 2\n ipv6 ospf6 dead-interval 8\n!\ninterface Loopback0\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 passive\n!\nrouter ospf6\n ospf6 router-id 192.0.2.1\n!\n"
+  },
+  {
+    "id": "isis-vlan100",
+    "feature": "IS-IS",
+    "expect_syntax": true,
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan.yang",
+    "assumption": "Synthetic Vlan100 attachment on the existing IS-IS example. Validate FRR file syntax independently from interface creation, VLAN tagging and service ownership.",
+    "native": "interface Vlan100\n ip router isis LAB\n ipv6 router isis LAB\n isis network point-to-point\n isis hello-interval 2\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 30\n!\ninterface Loopback0\n ip router isis LAB\n ipv6 router isis LAB\n isis passive\n!\nrouter isis LAB\n net 49.0001.0000.0000.0001.00\n is-type level-2-only\n lsp-gen-interval 2\n topology ipv6-unicast\n!\n"
+  },
+  {
+    "id": "policy-vlan100",
+    "feature": "Policy-based routing",
+    "expect_syntax": true,
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan.yang",
+    "assumption": "Synthetic Vlan100 attachment on the existing Policy-based routing example. Validate FRR file syntax independently from interface creation, VLAN tagging and service ownership.",
+    "native": "nexthop-group LAB-B\n nexthop 203.0.113.6 PortChannel20\n!\npbr-map LAB-IN seq 10\n match src-ip 198.51.100.10/32\n set nexthop-group LAB-B\n!\ninterface Vlan100\n pbr-policy LAB-IN\n!\n"
+  },
+  {
+    "id": "ospf6-vlan4094",
+    "feature": "OSPFv3",
+    "expect_syntax": true,
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan.yang",
+    "assumption": "Synthetic Vlan4094 attachment on the existing OSPFv3 example. Validate FRR file syntax independently from interface creation, VLAN tagging and service ownership.",
+    "native": "interface Vlan4094\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 network point-to-point\n ipv6 ospf6 cost 30\n ipv6 ospf6 hello-interval 2\n ipv6 ospf6 dead-interval 8\n!\ninterface Loopback0\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 passive\n!\nrouter ospf6\n ospf6 router-id 192.0.2.1\n!\n"
+  },
+  {
+    "id": "isis-vlan4094",
+    "feature": "IS-IS",
+    "expect_syntax": true,
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan.yang",
+    "assumption": "Synthetic Vlan4094 attachment on the existing IS-IS example. Validate FRR file syntax independently from interface creation, VLAN tagging and service ownership.",
+    "native": "interface Vlan4094\n ip router isis LAB\n ipv6 router isis LAB\n isis network point-to-point\n isis hello-interval 2\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 30\n!\ninterface Loopback0\n ip router isis LAB\n ipv6 router isis LAB\n isis passive\n!\nrouter isis LAB\n net 49.0001.0000.0000.0001.00\n is-type level-2-only\n lsp-gen-interval 2\n topology ipv6-unicast\n!\n"
+  },
+  {
+    "id": "policy-vlan4094",
+    "feature": "Policy-based routing",
+    "expect_syntax": true,
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan.yang",
+    "assumption": "Synthetic Vlan4094 attachment on the existing Policy-based routing example. Validate FRR file syntax independently from interface creation, VLAN tagging and service ownership.",
+    "native": "nexthop-group LAB-B\n nexthop 203.0.113.6 PortChannel20\n!\npbr-map LAB-IN seq 10\n match src-ip 198.51.100.10/32\n set nexthop-group LAB-B\n!\ninterface Vlan4094\n pbr-policy LAB-IN\n!\n"
+  },
+  {
+    "id": "ospf6-portchannel10",
+    "feature": "OSPFv3",
+    "expect_syntax": true,
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-portchannel.yang",
+    "assumption": "Synthetic PortChannel10 attachment on the existing OSPFv3 example. Validate FRR file syntax independently from interface creation, VLAN tagging and service ownership.",
+    "native": "interface PortChannel10\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 network point-to-point\n ipv6 ospf6 cost 30\n ipv6 ospf6 hello-interval 2\n ipv6 ospf6 dead-interval 8\n!\ninterface Loopback0\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 passive\n!\nrouter ospf6\n ospf6 router-id 192.0.2.1\n!\n"
+  },
+  {
+    "id": "isis-portchannel10",
+    "feature": "IS-IS",
+    "expect_syntax": true,
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-portchannel.yang",
+    "assumption": "Synthetic PortChannel10 attachment on the existing IS-IS example. Validate FRR file syntax independently from interface creation, VLAN tagging and service ownership.",
+    "native": "interface PortChannel10\n ip router isis LAB\n ipv6 router isis LAB\n isis network point-to-point\n isis hello-interval 2\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 30\n!\ninterface Loopback0\n ip router isis LAB\n ipv6 router isis LAB\n isis passive\n!\nrouter isis LAB\n net 49.0001.0000.0000.0001.00\n is-type level-2-only\n lsp-gen-interval 2\n topology ipv6-unicast\n!\n"
+  },
+  {
+    "id": "policy-portchannel10",
+    "feature": "Policy-based routing",
+    "expect_syntax": true,
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-portchannel.yang",
+    "assumption": "Synthetic PortChannel10 attachment on the existing Policy-based routing example. Validate FRR file syntax independently from interface creation, VLAN tagging and service ownership.",
+    "native": "nexthop-group LAB-B\n nexthop 203.0.113.6 PortChannel20\n!\npbr-map LAB-IN seq 10\n match src-ip 198.51.100.10/32\n set nexthop-group LAB-B\n!\ninterface PortChannel10\n pbr-policy LAB-IN\n!\n"
+  },
+  {
+    "id": "ospf6-portchannel0001",
+    "feature": "OSPFv3",
+    "expect_syntax": true,
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-portchannel.yang",
+    "assumption": "Synthetic PortChannel0001 attachment on the existing OSPFv3 example. Validate FRR file syntax independently from interface creation, VLAN tagging and service ownership.",
+    "native": "interface PortChannel0001\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 network point-to-point\n ipv6 ospf6 cost 30\n ipv6 ospf6 hello-interval 2\n ipv6 ospf6 dead-interval 8\n!\ninterface Loopback0\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 passive\n!\nrouter ospf6\n ospf6 router-id 192.0.2.1\n!\n"
+  },
+  {
+    "id": "isis-portchannel0001",
+    "feature": "IS-IS",
+    "expect_syntax": true,
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-portchannel.yang",
+    "assumption": "Synthetic PortChannel0001 attachment on the existing IS-IS example. Validate FRR file syntax independently from interface creation, VLAN tagging and service ownership.",
+    "native": "interface PortChannel0001\n ip router isis LAB\n ipv6 router isis LAB\n isis network point-to-point\n isis hello-interval 2\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 30\n!\ninterface Loopback0\n ip router isis LAB\n ipv6 router isis LAB\n isis passive\n!\nrouter isis LAB\n net 49.0001.0000.0000.0001.00\n is-type level-2-only\n lsp-gen-interval 2\n topology ipv6-unicast\n!\n"
+  },
+  {
+    "id": "policy-portchannel0001",
+    "feature": "Policy-based routing",
+    "expect_syntax": true,
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-portchannel.yang",
+    "assumption": "Synthetic PortChannel0001 attachment on the existing Policy-based routing example. Validate FRR file syntax independently from interface creation, VLAN tagging and service ownership.",
+    "native": "nexthop-group LAB-B\n nexthop 203.0.113.6 PortChannel20\n!\npbr-map LAB-IN seq 10\n match src-ip 198.51.100.10/32\n set nexthop-group LAB-B\n!\ninterface PortChannel0001\n pbr-policy LAB-IN\n!\n"
+  },
+  {
+    "id": "ospf6-ethernet0-100",
+    "feature": "OSPFv3",
+    "expect_syntax": true,
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan-sub-interface.yang",
+    "assumption": "Synthetic Ethernet0.100 attachment on the existing OSPFv3 example. Validate FRR file syntax independently from interface creation, VLAN tagging and service ownership.",
+    "native": "interface Ethernet0.100\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 network point-to-point\n ipv6 ospf6 cost 30\n ipv6 ospf6 hello-interval 2\n ipv6 ospf6 dead-interval 8\n!\ninterface Loopback0\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 passive\n!\nrouter ospf6\n ospf6 router-id 192.0.2.1\n!\n"
+  },
+  {
+    "id": "isis-ethernet0-100",
+    "feature": "IS-IS",
+    "expect_syntax": true,
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan-sub-interface.yang",
+    "assumption": "Synthetic Ethernet0.100 attachment on the existing IS-IS example. Validate FRR file syntax independently from interface creation, VLAN tagging and service ownership.",
+    "native": "interface Ethernet0.100\n ip router isis LAB\n ipv6 router isis LAB\n isis network point-to-point\n isis hello-interval 2\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 30\n!\ninterface Loopback0\n ip router isis LAB\n ipv6 router isis LAB\n isis passive\n!\nrouter isis LAB\n net 49.0001.0000.0000.0001.00\n is-type level-2-only\n lsp-gen-interval 2\n topology ipv6-unicast\n!\n"
+  },
+  {
+    "id": "policy-ethernet0-100",
+    "feature": "Policy-based routing",
+    "expect_syntax": true,
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan-sub-interface.yang",
+    "assumption": "Synthetic Ethernet0.100 attachment on the existing Policy-based routing example. Validate FRR file syntax independently from interface creation, VLAN tagging and service ownership.",
+    "native": "nexthop-group LAB-B\n nexthop 203.0.113.6 PortChannel20\n!\npbr-map LAB-IN seq 10\n match src-ip 198.51.100.10/32\n set nexthop-group LAB-B\n!\ninterface Ethernet0.100\n pbr-policy LAB-IN\n!\n"
+  },
+  {
+    "id": "ospf6-eth128-4094",
+    "feature": "OSPFv3",
+    "expect_syntax": true,
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan-sub-interface.yang",
+    "assumption": "Synthetic Eth128.4094 attachment on the existing OSPFv3 example. Validate FRR file syntax independently from interface creation, VLAN tagging and service ownership.",
+    "native": "interface Eth128.4094\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 network point-to-point\n ipv6 ospf6 cost 30\n ipv6 ospf6 hello-interval 2\n ipv6 ospf6 dead-interval 8\n!\ninterface Loopback0\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 passive\n!\nrouter ospf6\n ospf6 router-id 192.0.2.1\n!\n"
+  },
+  {
+    "id": "isis-eth128-4094",
+    "feature": "IS-IS",
+    "expect_syntax": true,
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan-sub-interface.yang",
+    "assumption": "Synthetic Eth128.4094 attachment on the existing IS-IS example. Validate FRR file syntax independently from interface creation, VLAN tagging and service ownership.",
+    "native": "interface Eth128.4094\n ip router isis LAB\n ipv6 router isis LAB\n isis network point-to-point\n isis hello-interval 2\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 30\n!\ninterface Loopback0\n ip router isis LAB\n ipv6 router isis LAB\n isis passive\n!\nrouter isis LAB\n net 49.0001.0000.0000.0001.00\n is-type level-2-only\n lsp-gen-interval 2\n topology ipv6-unicast\n!\n"
+  },
+  {
+    "id": "policy-eth128-4094",
+    "feature": "Policy-based routing",
+    "expect_syntax": true,
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan-sub-interface.yang",
+    "assumption": "Synthetic Eth128.4094 attachment on the existing Policy-based routing example. Validate FRR file syntax independently from interface creation, VLAN tagging and service ownership.",
+    "native": "nexthop-group LAB-B\n nexthop 203.0.113.6 PortChannel20\n!\npbr-map LAB-IN seq 10\n match src-ip 198.51.100.10/32\n set nexthop-group LAB-B\n!\ninterface Eth128.4094\n pbr-policy LAB-IN\n!\n"
+  },
+  {
+    "id": "ospf6-portchannel1-20",
+    "feature": "OSPFv3",
+    "expect_syntax": true,
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan-sub-interface.yang",
+    "assumption": "Synthetic PortChannel1.20 attachment on the existing OSPFv3 example. Validate FRR file syntax independently from interface creation, VLAN tagging and service ownership.",
+    "native": "interface PortChannel1.20\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 network point-to-point\n ipv6 ospf6 cost 30\n ipv6 ospf6 hello-interval 2\n ipv6 ospf6 dead-interval 8\n!\ninterface Loopback0\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 passive\n!\nrouter ospf6\n ospf6 router-id 192.0.2.1\n!\n"
+  },
+  {
+    "id": "isis-portchannel1-20",
+    "feature": "IS-IS",
+    "expect_syntax": true,
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan-sub-interface.yang",
+    "assumption": "Synthetic PortChannel1.20 attachment on the existing IS-IS example. Validate FRR file syntax independently from interface creation, VLAN tagging and service ownership.",
+    "native": "interface PortChannel1.20\n ip router isis LAB\n ipv6 router isis LAB\n isis network point-to-point\n isis hello-interval 2\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 30\n!\ninterface Loopback0\n ip router isis LAB\n ipv6 router isis LAB\n isis passive\n!\nrouter isis LAB\n net 49.0001.0000.0000.0001.00\n is-type level-2-only\n lsp-gen-interval 2\n topology ipv6-unicast\n!\n"
+  },
+  {
+    "id": "policy-portchannel1-20",
+    "feature": "Policy-based routing",
+    "expect_syntax": true,
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan-sub-interface.yang",
+    "assumption": "Synthetic PortChannel1.20 attachment on the existing Policy-based routing example. Validate FRR file syntax independently from interface creation, VLAN tagging and service ownership.",
+    "native": "nexthop-group LAB-B\n nexthop 203.0.113.6 PortChannel20\n!\npbr-map LAB-IN seq 10\n match src-ip 198.51.100.10/32\n set nexthop-group LAB-B\n!\ninterface PortChannel1.20\n pbr-policy LAB-IN\n!\n"
+  },
+  {
+    "id": "ospf6-po1000-2000",
+    "feature": "OSPFv3",
+    "expect_syntax": true,
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan-sub-interface.yang",
+    "assumption": "Synthetic Po1000.2000 attachment on the existing OSPFv3 example. Validate FRR file syntax independently from interface creation, VLAN tagging and service ownership.",
+    "native": "interface Po1000.2000\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 network point-to-point\n ipv6 ospf6 cost 30\n ipv6 ospf6 hello-interval 2\n ipv6 ospf6 dead-interval 8\n!\ninterface Loopback0\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 passive\n!\nrouter ospf6\n ospf6 router-id 192.0.2.1\n!\n"
+  },
+  {
+    "id": "isis-po1000-2000",
+    "feature": "IS-IS",
+    "expect_syntax": true,
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan-sub-interface.yang",
+    "assumption": "Synthetic Po1000.2000 attachment on the existing IS-IS example. Validate FRR file syntax independently from interface creation, VLAN tagging and service ownership.",
+    "native": "interface Po1000.2000\n ip router isis LAB\n ipv6 router isis LAB\n isis network point-to-point\n isis hello-interval 2\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 30\n!\ninterface Loopback0\n ip router isis LAB\n ipv6 router isis LAB\n isis passive\n!\nrouter isis LAB\n net 49.0001.0000.0000.0001.00\n is-type level-2-only\n lsp-gen-interval 2\n topology ipv6-unicast\n!\n"
+  },
+  {
+    "id": "policy-po1000-2000",
+    "feature": "Policy-based routing",
+    "expect_syntax": true,
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan-sub-interface.yang",
+    "assumption": "Synthetic Po1000.2000 attachment on the existing Policy-based routing example. Validate FRR file syntax independently from interface creation, VLAN tagging and service ownership.",
+    "native": "nexthop-group LAB-B\n nexthop 203.0.113.6 PortChannel20\n!\npbr-map LAB-IN seq 10\n match src-ip 198.51.100.10/32\n set nexthop-group LAB-B\n!\ninterface Po1000.2000\n pbr-policy LAB-IN\n!\n"
+  }
+]
