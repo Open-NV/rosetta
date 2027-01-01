@@ -44,6 +44,7 @@ def diagnostic(proc):
         "exit": proc.returncode,
         "unknown": "unknown command" in text,
         "diagnostic": bool(text.strip()),
+        "no_change_note": "no changes found to be committed" in text,
         "line_numbers": [int(n) for n in re.findall(r"\bline\s+(\d+)", text)],
     }
 
@@ -202,6 +203,43 @@ def trial():
             .get("bgpState")
             == "Established"
         )
+        require(report["ls_established"] and report["peer"]["link_state"] == "negotiated")
+        report["topology"] = {}
+        setting = "distribute bgp-fabric-link-state instance-id 100"
+        for name, cmd in (
+            ("baseline", None),
+            ("export", setting),
+            ("remove", "no distribute bgp-fabric-link-state"),
+        ):
+            report["phase"] = name
+            row = report["topology"][name] = {}
+            if cmd:
+                row["apply"] = diagnostic(
+                    command(
+                        "vtysh",
+                        "-c",
+                        "configure terminal",
+                        "-c",
+                        "router bgp 64512",
+                        "-c",
+                        "address-family link-state link-state",
+                        "-c",
+                        cmd,
+                    )
+                )
+            row["configured"] = "  " + setting in vty("show running-config").splitlines()
+            peer.stdin.write(name + "\n")
+            peer.stdin.flush()
+            row["received"] = peer_status(peer)
+            local = vty("show bgp link-state link-state")
+            row["local_types"] = [
+                int(value) for value in re.findall(r"(?m)^[ *i>]+\[(\d+)\]\[", local)
+            ]
+            require(row["received"].get("stage") == name)
+        before, active, after = report["topology"].values()
+        require(not before["configured"] and not before["received"]["active"])
+        require(active["configured"] and active["received"]["active"] > 0)
+        require(not after["configured"] and not after["received"]["active"])
         report["phase"] = "complete"
     except Exception as exc:
         report["error"] = type(exc).__name__

@@ -2,6 +2,7 @@
 
 import ipaddress
 import json
+import select
 import socket
 import struct
 import sys
@@ -69,6 +70,64 @@ def connect(version):
     raise ValueError("connection-failed")
 
 
+def topology(payload):
+    """Decode just the RFC 9552 type, protocol and domain ID on the fixed peer."""
+    if len(payload) < 4 or payload[:2] != b"\0\0":
+        raise ValueError("unexpected UPDATE")
+    size = int.from_bytes(payload[2:4], "big")
+    if size != len(payload) - 4:
+        raise ValueError("unexpected path attributes")
+    data = payload[4:]
+    while data:
+        if len(data) < 3:
+            raise ValueError("missing attribute")
+        flags, code = data[:2]
+        start = 4 if flags & 16 else 3
+        end = start + int.from_bytes(data[2:start], "big")
+        if end > len(data):
+            raise ValueError("incomplete attribute")
+        attr, data = data[start:end], data[end:]
+        if code not in (14, 15):
+            continue
+        if attr[:3] != struct.pack("!HB", 16388, 71):
+            raise ValueError("unexpected address family")
+        offset = 3 if code == 15 else 5 + attr[3]
+        if offset > len(attr):
+            raise ValueError("missing next hop")
+        entries = attr[offset:]
+        while entries:
+            kind, length = struct.unpack("!HH", entries[:4])
+            if length < 9 or length + 4 > len(entries):
+                raise ValueError("incomplete topology entry")
+            key = entries[: length + 4]
+            yield code == 14, kind, key[4], int.from_bytes(key[5:13], "big"), key
+            entries = entries[length + 4 :]
+
+
+def collect(sock, active, stage):
+    """Match withdrawals on all NLRI bytes and retain only aggregate counts."""
+    result = {"events": [], "stage": stage}
+    deadline = time.monotonic() + (1 if stage == "baseline" else 8)
+    while time.monotonic() < deadline:
+        if not select.select([sock], [], [], 0.4)[0]:
+            if result["events"] and (stage == "export" or not active):
+                break
+            continue
+        kind, raw = recv_message(sock)
+        if kind == 4:
+            continue
+        if kind != 2:
+            raise ValueError("session ended")
+        for add, kind, protocol, identifier, key in topology(raw):
+            if add:
+                active.add(key)
+            else:
+                active.remove(key)
+            result["events"].append(["add" if add else "remove", kind, protocol, identifier])
+    result["active"] = len(active)
+    return result
+
+
 def serve():
     sessions = {}
     try:
@@ -80,8 +139,13 @@ def serve():
         except (OSError, ValueError, BgpError) as exc:
             ls = type(exc).__name__
         print(json.dumps({"negotiated": [4, 6], "link_state": ls}), flush=True)
+        active = set()
         for line in sys.stdin:
             command = line.strip()
+            if command in ("baseline", "export", "remove"):
+                sessions["ls"].sendall(encode_message(4))
+                print(json.dumps(collect(sessions["ls"], active, command)), flush=True)
+                continue
             if command == "finish":
                 break
             for version in (4, 6):

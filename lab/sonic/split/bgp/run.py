@@ -12,6 +12,7 @@ from lab.sonic.rip.probe import IMAGE, PIN, ROOT, require
 BASE = Path(__file__).resolve().parent
 LABEL = "opennv.rosetta.sonic.split.bgp"
 FILES = {
+    "fabric": "06851183decf436515e172a14e7040d0d51750c3819adba36e8a614cd5d7fb69",
     "flowspec": "bf89365c6d0c9b718df4473dcb2499b9a26bfa33a5a9459a9cd32b62257e34f4",
     "link-state": "6b085a6f9bef2c6eeeb11a1ede26b8c257a73d8dcf1bd5a76f0a63917df67611",
     "rpki": "a39778f7cea17b9364eeed2625aa08184912f4ebba5c1a950dffa8812e248bc1",
