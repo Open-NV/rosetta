@@ -22,6 +22,44 @@ LOCAL = {4: ("198.51.100.0/25", "198.51.100.128/25"), 6: ("2001:db8:210::/64", "
 REMOTE = {4: ("203.0.113.0/25", "203.0.113.128/25"), 6: ("2001:db8:110::/64", "2001:db8:111::/64")}
 
 
+# Reviewed FRR output for this one input. Check both statement order and family
+# scope before the peer starts, even when vtysh returned a successful exit code.
+EXPECTED_ACTIVE = """\
+ip prefix-list BLOCKED seq 10 permit 203.0.113.128/25 le 32
+ip prefix-list LOCAL seq 10 permit 198.51.100.0/25
+ip prefix-list PARTNER seq 10 permit 203.0.113.0/24 ge 25 le 26
+ipv6 prefix-list BLOCKED-V6 seq 10 permit 2001:db8:111::/48 le 128
+ipv6 prefix-list LOCAL-V6 seq 10 permit 2001:db8:210::/64
+ipv6 prefix-list PARTNER-V6 seq 10 permit 2001:db8:110::/47 ge 64 le 72
+route-map FROM-PARTNER deny 10
+match ip address prefix-list BLOCKED
+route-map FROM-PARTNER permit 20
+match ip address prefix-list PARTNER
+route-map FROM-PARTNER-V6 deny 10
+match ipv6 address prefix-list BLOCKED-V6
+route-map FROM-PARTNER-V6 permit 20
+match ipv6 address prefix-list PARTNER-V6
+route-map TO-PARTNER permit 10
+match ip address prefix-list LOCAL
+route-map TO-PARTNER-V6 permit 10
+match ipv6 address prefix-list LOCAL-V6
+router bgp 64512
+bgp router-id 192.0.2.101
+neighbor 192.0.2.102 remote-as 64513
+neighbor 2001:db8:1::2 remote-as 64513
+address-family ipv4 unicast
+neighbor 192.0.2.102 activate
+neighbor 192.0.2.102 route-map FROM-PARTNER in
+neighbor 192.0.2.102 route-map TO-PARTNER out
+exit-address-family
+address-family ipv6 unicast
+neighbor 2001:db8:1::2 activate
+neighbor 2001:db8:1::2 route-map FROM-PARTNER-V6 in
+neighbor 2001:db8:1::2 route-map TO-PARTNER-V6 out
+exit-address-family""".splitlines()
+NOTE = "% Configuration applied with notes:\nNo changes found to be committed!\n"
+
+
 def require(ok):
     if not ok:
         raise ValueError("Unexpected isolated BGP trial state")
@@ -131,6 +169,16 @@ class Trial:
             run("redis-cli", "-s", sock, "-n", "4", "SET", "CONFIG_DB_INITIALIZED", "1").strip()
             == "OK"
         )
+        self.report["phase"] = "metadata"
+        self.metadata = {
+            "localhost": {
+                "frr_mgmt_framework_config": "true",
+                "docker_routing_config_mode": "unified",
+            }
+        }
+        metadata = Path("/tmp/metadata.json")
+        metadata.write_text(json.dumps({"DEVICE_METADATA": self.metadata}))
+        run("sonic-cfggen", "-j", str(metadata), "--write-to-db")
         ROOT.mkdir(mode=0o755)
         os.chown(ROOT, pwd.getpwnam("frr").pw_uid, grp.getgrnam("frr").gr_gid)
         for daemon in ("zebra", "mgmtd", "bgpd"):
@@ -165,7 +213,12 @@ class Trial:
         proc = subprocess.run(
             command, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=12
         )
-        success = proc.returncode == 0 and not re.search(r"(?m)^\s*%", proc.stdout + proc.stderr)
+        # This build reports an empty transaction when the route-map context
+        # is re-entered. Retain the note and verify the actual match below.
+        noted = table == "ROUTE_MAP" and command[-1].startswith("match ") and proc.stdout == NOTE
+        if noted:
+            self.report.setdefault("notes", []).append([command[-1], proc.stdout])
+        success = proc.returncode == 0 and not proc.stderr and (not proc.stdout or noted)
         self.report["dispatch"].append([table, command[2::2], success])
         return success
 
@@ -176,6 +229,7 @@ class Trial:
         run("sonic-cfggen", "-j", str(name), "--write-to-db")
         self.report["phase"] = "read"
         saved = json.loads(run("sonic-cfggen", "-d", "--print-data"))
+        require(saved.pop("DEVICE_METADATA") == self.metadata)
         require(saved == json.loads(sys.argv[1]))
         self.report["database"] = saved
         for table, handler in daemon.table_handler_list:
@@ -204,7 +258,10 @@ class Trial:
                 )
             )
         ]
-        require(all(row[2] for row in self.report["dispatch"]))
+        require(
+            len(self.report["dispatch"]) == 28 and all(row[2] for row in self.report["dispatch"])
+        )
+        require(self.report["active"] == EXPECTED_ACTIVE)
 
     def originate(self, add, all_routes=False):
         for version, prefixes in LOCAL.items():
