@@ -34,9 +34,12 @@ def selected(text):
                 raise ValueError("Unexpected OSPF process")
         elif current in PROCESSES:
             value = line.strip()
+            if not value.startswith(("router-id", "maximum-paths", "no maximum-paths")):
+                continue  # Skip unrelated settings added by the image.
             if not re.fullmatch(r"router-id 192\.0\.2\.2[78]|maximum-paths [1-9][0-9]{0,3}", value):
                 raise ValueError("Unexpected OSPF setting")
             result[current].append(value)
+            result[current].sort(key=lambda item: not item.startswith("router-id"))
     return result
 
 
