@@ -35,7 +35,9 @@ def main():
         sock.bind((DEVICE, 0))
         deadline = time.monotonic() + WINDOW
         while time.monotonic() < deadline:
-            ready, _, _ = select.select([sock], [], [], min(0.5, deadline - time.monotonic()))
+            ready, _, _ = select.select(
+                [sock], [], [], max(0.0, min(0.5, deadline - time.monotonic()))
+            )
             if not ready:
                 continue
             frame, address = sock.recvfrom(2048)

@@ -7,12 +7,13 @@ import hashlib
 import json
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
-from lab.eos.campaign.run import CampaignError, verify_owned_container
+from lab.eos.campaign.run import CampaignCli, CampaignError, verify_owned_container
 
 WORKER = Path(__file__).with_name("frames.py")
 GLOBAL = ("lldp run", "lldp timer 5", "lldp hold-time 37", "lldp timer reinitialization 3")
@@ -63,31 +64,20 @@ def validate_window(value) -> dict:
     return {"frames": value["frames"], "ttls": sorted(set(value["ttls"]))}
 
 
-def cli(cid: str, command: str) -> str:
-    verify_owned_container(cid)
-    result = subprocess.run(
-        ["docker", "exec", cid, "Cli", "-p", "15", "-c", command],
-        check=False,
-        capture_output=True,
-        text=True,
-        timeout=20,
-    )
-    if result.returncode or any(
-        token in result.stdout.lower()
-        for token in ("% invalid", "% incomplete", "% unrecognized", "error:")
-    ):
-        raise CampaignError("EOS command failed")
-    return result.stdout
+def configure(cli: CampaignCli, commands: list[str]) -> None:
+    cli.command("configure", "global")
+    mode = "global"
+    for command in commands:
+        if command == INTERFACE:
+            mode = "interface"
+        cli.command(command, mode)
+    cli.command("end", "exec")
 
 
-def configure(cid: str, commands: list[str]) -> None:
-    cli(cid, "\n".join(["configure", *commands, "end"]))
-
-
-def read_config(cid: str, *, tx_off=False, rx_off=False) -> list[str]:
-    lines = project_config(cli(cid, "show running-config"))
+def read_config(cli, *, tx_off=False, rx_off=False) -> list[str]:
+    lines = project_config(cli.command("show running-config", "exec"))
     if not state_matches(lines, tx_off=tx_off, rx_off=rx_off):
-        raise CampaignError("selected LLDP readback did not match requested state")
+        raise CampaignError("selected LLDP readback mismatch. Present commands " + repr(lines))
     return lines
 
 
@@ -147,31 +137,33 @@ def run(cid: str, output_dir: Path) -> None:
         "windows": {},
         "failure": None,
     }
+    cli = CampaignCli(cid, time.monotonic() + 290)
     try:
-        configure(cid, list(GLOBAL) + [INTERFACE, "lldp transmit", "lldp receive"])
-        report["states"]["configured"] = read_config(cid)
+        cli.command("terminal length 0", "exec")
+        configure(cli, list(GLOBAL) + [INTERFACE, "lldp transmit", "lldp receive"])
+        report["states"]["configured"] = read_config(cli)
         report["windows"]["configured"] = frame_window(cid)
         if report["windows"]["configured"]["frames"] < 2 or report["windows"]["configured"][
             "ttls"
         ] != [37]:
             raise CampaignError("configured LLDP timer or TTL was not observed")
 
-        configure(cid, [INTERFACE, NEG_TX])
-        report["states"]["transmit_disabled"] = read_config(cid, tx_off=True)
+        configure(cli, [INTERFACE, NEG_TX])
+        report["states"]["transmit_disabled"] = read_config(cli, tx_off=True)
         report["windows"]["transmit_disabled"] = frame_window(cid)
         if report["windows"]["transmit_disabled"]["frames"] != 0:
             raise CampaignError("LLDP frames continued with transmit disabled")
 
-        configure(cid, [INTERFACE, "lldp transmit", NEG_RX])
-        report["states"]["receive_disabled"] = read_config(cid, rx_off=True)
+        configure(cli, [INTERFACE, "lldp transmit", NEG_RX])
+        report["states"]["receive_disabled"] = read_config(cli, rx_off=True)
         report["windows"]["receive_disabled"] = frame_window(cid)
         if report["windows"]["receive_disabled"]["frames"] < 2 or report["windows"][
             "receive_disabled"
         ]["ttls"] != [37]:
             raise CampaignError("LLDP transmit changed while receive was disabled")
 
-        configure(cid, [INTERFACE, "lldp transmit", "lldp receive"])
-        report["states"]["restored"] = read_config(cid)
+        configure(cli, [INTERFACE, "lldp transmit", "lldp receive"])
+        report["states"]["restored"] = read_config(cli)
         report["windows"]["restored"] = frame_window(cid)
         if report["windows"]["restored"]["frames"] < 2 or report["windows"]["restored"]["ttls"] != [
             37
@@ -181,6 +173,7 @@ def run(cid: str, output_dir: Path) -> None:
     except Exception as exc:
         report["failure"] = str(exc) if isinstance(exc, CampaignError) else "trial_error"
     finally:
+        cli.close()
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     if not report["complete"]:
