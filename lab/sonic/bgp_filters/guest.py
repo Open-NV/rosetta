@@ -59,7 +59,24 @@ class Trial:
     def prepare(self):
         require(os.getpid() == 1 and os.geteuid() == 0 and Path("/.dockerenv").exists())
         require(os.statvfs("/").f_flag & os.ST_RDONLY)
-        require({row["ifname"] for row in json.loads(run("ip", "-j", "link", "show"))} == {"lo"})
+        links = json.loads(run("ip", "-j", "link", "show"))
+        require({row["ifname"] for row in links if "UP" in row["flags"]} == {"lo"})
+        # Docker can expose inactive Linux fallback tunnel devices even with network none.
+        require(
+            {row["ifname"] for row in links}
+            <= {
+                "lo",
+                "tunl0",
+                "gre0",
+                "gretap0",
+                "erspan0",
+                "ip_vti0",
+                "ip6_vti0",
+                "sit0",
+                "ip6tnl0",
+                "ip6gre0",
+            }
+        )
         for family in ("-4", "-6"):
             require(not json.loads(run("ip", family, "-j", "route", "show", "default")))
         require(hashlib.sha256(sys.argv[1].encode("ascii")).hexdigest() == SOURCE)
@@ -260,6 +277,11 @@ class Trial:
             self.exchange()
         except Exception as error:
             self.report["error"] = type(error).__name__
+            trace = error.__traceback__
+            while trace and trace.tb_frame.f_code.co_name not in {"require", "run", "vty"}:
+                if trace.tb_frame.f_code.co_filename == "<string>":
+                    self.report["guest_line"] = trace.tb_lineno
+                trace = trace.tb_next
         finally:
             for child in reversed(self.children):
                 if child.poll() is None:
