@@ -599,6 +599,35 @@ def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str
         case["expected"].insert(0, "ip routing")
         validate_cases(cases)
         return case_set_id, cases, markers
+    if case_set_id == "eos-esi-v2":
+        _, cases, markers = get_case_set("eos-esi-v1")
+        # Replay the same command from the segment prompt. Check the resulting
+        # prompt and the stored command independently at interface scope.
+        actor = next(case for case in cases if case["id"] == "manual-actor-segment")
+        actor["steps"][-1]["mode"] = "interface"
+        actor["expected"][-1] = "   " + actor["steps"][-1]["command"]
+        for value in (0, 65535):
+            command = f"designated-forwarder election algorithm preference {value}"
+            cases.append(
+                {
+                    "id": f"forwarder-preference-{value}",
+                    "source": "https://www.arista.com/en/um-eos/eos-vxlan-configuration",
+                    "assumption": "Replace the preference on the same segment without dont-preempt.",
+                    "steps": _steps(
+                        ("configure", "global"),
+                        ("interface Port-Channel50", "interface"),
+                        ("evpn ethernet-segment", "fabric-es"),
+                        (command, "fabric-es"),
+                    ),
+                    "expected": [
+                        "interface Port-Channel50",
+                        "   evpn ethernet-segment",
+                        "      " + command,
+                    ],
+                }
+            )
+        validate_cases(cases)
+        return case_set_id, cases, markers
     if case_set_id == "eos-fabric-canonical-v1":
         _, cases, markers = get_case_set("eos-fabric-v1")
         # Keep the original input commands and strict readback ancestry.
@@ -1274,6 +1303,7 @@ def run_campaign(
             "eos-fabric-v1",
             "eos-fabric-canonical-v1",
             "eos-esi-v1",
+            "eos-esi-v2",
             "eos-access-v1",
         }
         for case in cases:
