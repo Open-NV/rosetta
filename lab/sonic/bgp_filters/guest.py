@@ -103,7 +103,11 @@ class Trial:
             run(*prefix, "ip", "addr", "add", address4 + "/30", "dev", dev)
             run(*prefix, "ip", "-6", "addr", "add", address6 + "/64", "dev", dev, "nodad")
         self.report["phase"] = "redis"
-        Path("/run/redis").mkdir()
+        database = Path("/run/redis/sonic-db")
+        database.mkdir(parents=True)
+        (database / "database_config.json").write_bytes(
+            Path("/etc/default/sonic-db/database_config.json").read_bytes()
+        )
         sock = "/run/redis/redis.sock"
         self.spawn(
             "redis-server",
@@ -278,8 +282,11 @@ class Trial:
         except Exception as error:
             self.report["error"] = type(error).__name__
             trace = error.__traceback__
-            while trace and trace.tb_frame.f_code.co_name not in {"require", "run", "vty"}:
-                if trace.tb_frame.f_code.co_filename == "<string>":
+            while trace:
+                if (
+                    trace.tb_frame.f_code.co_filename == "<string>"
+                    and trace.tb_frame.f_code.co_name not in {"require", "run", "vty"}
+                ):
                     self.report["guest_line"] = trace.tb_lineno
                 trace = trace.tb_next
         finally:
