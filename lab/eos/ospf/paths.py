@@ -77,6 +77,8 @@ def collect(cli, report):
 
     send = cli.command
     send("terminal length 0", "exec")
+    # The CLI prompt can appear before the initial running configuration is available.
+    time.sleep(12)
     record("initial")
     if any(report["observations"]["initial"][k] for k in ("first", "repeat")):
         raise CampaignError("Expected an unused guest")
