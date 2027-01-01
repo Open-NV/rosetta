@@ -153,6 +153,93 @@ FRR_EXAMPLES = {
     },
 }
 
+# Native-only examples with a separate workflow or a deliberate rejection.
+# Selection comes from the current classified rows below, so removed rows
+# disappear and newly classified rows receive a cautious generic explanation.
+NATIVE_ONLY_NOTES = {
+    ("ios", "Packet capture"): (
+        "Separate workflow",
+        "Rosetta reads the capture setup. The target router still needs to run it.",
+        "../docs/cisco-ethernet-capture.md",
+    ),
+    ("ios", "OTV"): (
+        "Negative example",
+        "The IOSv lab image excludes OTV. The IOS XE examples apply to a different system.",
+        "hardware.md#ios-lab-iosv-otv-unsupported-command",
+    ),
+    ("iosxe", "Packet capture"): (
+        "Separate workflow",
+        "The virtual router returned some capture settings. We could not verify the entire setup.",
+        "../docs/capture-plan.md",
+    ),
+    ("iosxe_sdwan", "Configuration transactions"): (
+        "Separate workflow",
+        "Rosetta tracks pending and committed changes. Manager and device results still need comparison.",
+        "../tests/opennv/test_sdwan_session.py",
+    ),
+    ("iosxe_sdwan", "Packet capture"): (
+        "Separate workflow",
+        "The capture checks cover IPv4 and IPv6 filters. A managed router still needs to run them.",
+        "../tests/opennv/test_capture_plan.py",
+    ),
+    ("iosxe_sdwan", "Reverse path validation"): (
+        "Negative example",
+        "This example reproduces a reported issue. We need an approved command and proof the edge keeps it.",
+        "../docs/managed-urpf.md",
+    ),
+    ("iosxe_sdwan", "Central data policy"): (
+        "Separate workflow",
+        "Rosetta checks the Controller policy separately. We still need to verify its effect on the edge.",
+        "../docs/controller-policy.md",
+    ),
+    ("nxos", "Configuration transactions"): (
+        "Separate workflow",
+        "Rosetta reads a checkpoint command and rejects the invalid name. Actual rollback remains unverified.",
+        "../docs/change-marker.md#nx-os-checkpoint-creation",
+    ),
+    ("iosxr", "Configuration transactions"): (
+        "Separate workflow",
+        "Rosetta tracks an explicit commit. The router still needs to confirm what changed.",
+        "../tests/opennv/test_session.py",
+    ),
+    ("eos", "Configuration transactions"): (
+        "Separate workflow",
+        "Virtual EOS showed how a stale session can erase another edit. We also tested timed rollback and confirmation.",
+        "../docs/eos-session.md",
+    ),
+}
+
+
+def native_only_section(rows):
+    """Show what each native-only pair covers without crediting persistent settings."""
+    examples = sorted(
+        (r["platform"], r["feature"])
+        for r in rows
+        if r["primary_case"] == "native example" and r.get("lab_plan") not in {"N", "-"}
+    )
+    if not examples:
+        return []
+    lines = [
+        "## Examples outside normal device configuration",
+        "",
+        "The Native only column includes commands that have their own checks and examples that "
+        "record a limitation. Follow a feature link for the evidence.",
+        "",
+        "| Platform | Feature | Kind | What we know |",
+        "|---|---|---|---|",
+    ]
+    for platform, feature in examples:
+        kind, note, path = NATIVE_ONLY_NOTES.get(
+            (platform, feature),
+            (
+                "Separate review",
+                "Review the saved example before claiming support.",
+                "case-review.csv",
+            ),
+        )
+        lines.append(f"| {platform} | [{feature}]({path}) | {kind} | {note} |")
+    return [*lines, ""]
+
 
 def distribution_cases():
     """Load separate vendor SONiC CLI examples without promoting their evidence."""
@@ -909,6 +996,7 @@ def build(csv_data, operations=None, hints=None):
     families = set()
     readbacks = set()
     traffic = set()
+    native_rows = []
     rows = list(csv.DictReader(io.StringIO(csv_data)))
     for row in rows:
         platform = row["platform"]
@@ -917,6 +1005,15 @@ def build(csv_data, operations=None, hints=None):
                 (BASE / f"fixtures/hardware-baseline/{platform}.json").read_text()
             )
         grade, strict_plan, observations, gaps = classify(row, plans[platform])
+        if grade == "native example":
+            native_rows.append(
+                dict(
+                    platform=platform,
+                    feature=row["feature"],
+                    primary_case=grade,
+                    lab_plan=row["lab_plan"],
+                )
+            )
         code = row["lab_plan"]
         writer.writerow(
             (
@@ -1013,6 +1110,7 @@ def build(csv_data, operations=None, hints=None):
             "",
             "Local columns overlap each other and the example counts. A local syntax check exercises the packaged CLI parser only and leaves native device support open. An incomplete lab attempt records a reached step or timeout and contributes no readback. A local commit alone leaves readback open. Software forwarding covers measured traffic on a virtual link and leaves hardware validation open. A configuration readback may be limited to a database row. A control-plane check may cover just one peer and family. Negative history retains mismatches and rejections even after later trials succeed. Evidence lines point to the original records. A readback from one example and a typed result from another cannot be combined into an end-to-end claim.",
             "",
+            *native_only_section(native_rows),
             "## SONiC distribution examples",
             "",
             f"Rosetta also checks {sum(vendor_examples.values())} examples from specific SONiC distributions. "

@@ -156,3 +156,45 @@ def test_distribution_mismatch_affects_exit_code_and_counts(monkeypatch, capsys)
     assert "replayed 0 snippets:" in output
     assert "replayed 1 distribution snippets: OK=0 MISMATCH=1" in output
     assert "sonic/sonic-dell-ospfv3-red=typed-model" in output
+
+
+def test_named_sessions_are_independent_of_persistent_examples(monkeypatch, capsys):
+    from tools import replay_snippets
+
+    cases = select(ROOT, ["Configuration transactions"], [], ["eos"])
+    sessions = [c for c in cases if c["collection"] == "sessions"]
+    assert len(sessions) == 18
+    assert all(replay(c) == [] for c in sessions)
+    (case,) = select(ROOT, [], ["eos-session-expiry"], [])
+    assert case["expected"]["follow_up"] is None
+    case["expected"]["follow_up"] = "commit"
+    assert replay(case) == ["typed-model"]
+    monkeypatch.setattr(replay_snippets, "select", lambda *args: [case])
+    assert main(["--case-id", case["id"], "--jobs", "1"]) == 1
+    assert "replayed 1 session snippets: OK=0 MISMATCH=1" in capsys.readouterr().out
+
+
+def test_workflow_checks_fail_even_when_the_ordinary_syntax_fingerprint_matches(monkeypatch):
+    from tools import case_review
+
+    cases = select(
+        ROOT, ["Configuration transactions", "Packet capture", "Central data policy"], [], []
+    )
+    workflows = [c for c in cases if c.get("workflow")]
+    assert len({(c["platform"], c["workflow"]) for c in workflows}) == 8
+    assert {c["workflow"] for c in workflows} == {
+        "SD-WAN transaction",
+        "XR transaction",
+        "Change marker",
+        "Capture setup",
+        "Controller policy",
+    }
+    assert all(replay(case) == [] for case in workflows)
+    monkeypatch.setattr(case_review, "check_special", lambda *_: "")
+    assert replay(workflows[0]) == ["workflow-type"]
+
+    def reject(*args):
+        raise ValueError("synthetic failure")
+
+    monkeypatch.setattr(case_review, "check_special", reject)
+    assert replay(workflows[0]) == ["workflow-check"]

@@ -2,6 +2,7 @@
 
 from .addon import parse_cli_addon, render_cli_addon
 from .device_check import check_device
+from .eos_session import EOSSession, audit_eos_session, parse_eos_session, render_eos_session
 from .manager import audit_preview, audit_readbacks
 from .model import PLATFORMS, ROOT, ConfigError, merge, validate
 from .native import inspect
@@ -27,6 +28,10 @@ __all__ = [
     "render_cli_addon",
     "parse_xr_admin",
     "render_xr_admin",
+    "EOSSession",
+    "audit_eos_session",
+    "parse_eos_session",
+    "render_eos_session",
     "SDWANSession",
     "SDWANStage",
     "parse_sdwan_session",

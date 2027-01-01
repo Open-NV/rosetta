@@ -41,7 +41,7 @@ Example links open the first case in each group. Vector includes independent exp
 | File services | V | [local-rejection 1220](#source-1220) · [local-rejection 1224](#source-1224) · [local-rejection 1387](#source-1387) · [local-readback 1388](#source-1388) · [local-rejection 1389](#source-1389) | — | [Vector 3](../../fixtures/typed/eos.json#L5753) · [Strict 2](../../fixtures/research/eos.json#L1228) | SCP, SFTP and TFTP source, VRF and permissions |
 | Redundancy | H | — | — | [Plan 8](../../fixtures/hardware/eos.json#L111) | Standby supervisor, SSO, NSF, BGP NSR, switchover, redundant power feeds and managed application HA |
 | Boot and upgrade | P | — | — | [Strict 5](../../fixtures/research/eos.json#L1242) | Image variables, install/boot modes, rollback, ISSU, warm restart, automatic firmware upgrades and line-card reloads |
-| Configuration transactions | V | [local-readback 1121](#source-1121) · [local-readback 1122](#source-1122) | — | [Inspect 1](../../fixtures/research/eos.json#L724) | Archive, checkpoint, rollback, commit confirmed and persistence |
+| Configuration transactions | V | [local-readback 1121](#source-1121) · [local-readback 1122](#source-1122) · [local-readback 1722](#source-1722) | — | [Inspect 1](../../fixtures/research/eos.json#L724) | Archive, checkpoint, rollback, commit confirmed and persistence |
 | Event automation | V | [local-readback 1108](#source-1108) | — | [Vector 3](../../fixtures/typed/eos.json#L5807) · [Strict 3](../../fixtures/research/eos.json#L1095) | Applet, scheduler, event trigger, on-box script and restricted runtime |
 | Zero-touch provisioning | P | [documented 390](#source-390) · [local-incomplete 1576](#source-1576) · [local-readback 1577](#source-1577) · [local-operation 1578](#source-1578) | — | — | DHCP options, identity, bootstrap, template assignment, image drift |
 | Licensing | P | — | — | — | Entitlements, evaluation tags, feature gates and offline registration |
@@ -2903,3 +2903,9 @@ All four states preserved a 5 second interval, 37 second lifetime and 3 second r
 **local-control-plane** · [cEOSarm-lab 4.35.8M LLDP trial 4](../../fixtures/captures/eos/lldp/trial-4/observations.json)
 
 The isolated peer saw 3, 0, 2 and 3 advertisements across four windows. Each advertised 37 seconds. EOS learned fresh neighbors in all phases except when receive was disabled. No hardware or expiry test.
+
+### Source 1722
+
+**local-readback** · [cEOSarm 4.35.8M timed session trial 1](../../fixtures/captures/eos/timed-session/trial-1/provenance.json)
+
+Ethernet6 reverted after a 30-second timer expired. A second change confirmed by name stayed in place after the deadline. Both Ethernet7 reads matched at each step and cleanup restored the initial descriptions.

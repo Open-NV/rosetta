@@ -28,6 +28,7 @@ Some files contain a one-time operation, a saved editing session or a policy for
 |---|---|---|
 | `separate-capture-setup` | [Packet capture settings](capture-plan.md) | `rosetta audit-operation capture-setup iosxe input.cfg` |
 | `separate-change-marker` | [An EOS session opener or NX-OS checkpoint](change-marker.md) | `rosetta audit-operation change-marker eos input.cfg` |
+| `separate-eos-session` | [A named EOS session with edits and an explicit ending](eos-session.md) | `rosetta audit-eos-session input.cfg` |
 | `separate-xr-session` | An IOS XR configuration ending with one plain `commit` | `rosetta audit-xr-session input.cfg` |
 | `separate-sdwan-session` | [A managed IOS XE editing session](managed-bootstrap.md) | `rosetta audit-sdwan-session input.cfg` |
 | `separate-controller-policy` | [A Catalyst SD-WAN Controller policy](controller-policy.md) | `rosetta audit-controller input.cfg` |

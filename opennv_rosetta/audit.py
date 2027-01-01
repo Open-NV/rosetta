@@ -160,6 +160,15 @@ def _unsupported_issues(snapshot: Snapshot) -> tuple[str, ...]:
         if platform in {"ios", "iosxe", "iosxe_sdwan"} and first.startswith("monitor capture "):
             audit_operation("capture-setup", platform, text)
             return ("separate-capture-setup",)
+        if (
+            platform == "eos"
+            and first.startswith("configure session ")
+            and len(snapshot.statements) > 1
+        ):
+            from .eos_session import audit_eos_session
+
+            audit_eos_session(text)
+            return ("separate-eos-session",)
         if (platform == "nxos" and first.split()[0] == "checkpoint") or (
             platform == "eos" and first.split()[:2] == ["configure", "session"]
         ):

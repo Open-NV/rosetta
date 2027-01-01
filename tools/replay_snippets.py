@@ -6,6 +6,7 @@ import argparse
 import csv
 import json
 import sys
+from dataclasses import asdict
 from functools import lru_cache
 from pathlib import Path
 
@@ -109,6 +110,14 @@ def select(
     rows = read_inventory(root)
     features, case_ids = set(features), set(case_ids)
     aliases = features - {row["feature"] for row in rows}
+    # A successful syntax fingerprint alone cannot catch a regression in a
+    # session, Controller, capture or template parser. Keep those checks distinct.
+    with (root / "inventory/case-review.csv").open(encoding="utf-8", newline="") as stream:
+        workflows = {
+            (r["platform"], r["collection"], r["id"]): r["special_handling"]
+            for r in csv.DictReader(stream)
+            if r["special_handling"]
+        }
 
     @lru_cache(None)
     def load(platform, collection):
@@ -155,7 +164,21 @@ def select(
                                 f"missing {directory} baseline for {platform}/{case_id}"
                             )
                         entry["expected"] = baseline[case_id]
+                        if key in workflows:
+                            entry["workflow"] = workflows[key]
+                            entry["inventory_field"] = field
                     selected[key] = entry
+    if not platforms or "eos" in platforms:
+        for case in load("eos", "sessions").values():
+            if (case_ids and case["id"] not in case_ids) or (
+                features and case["feature"] not in features
+            ):
+                continue
+            selected[("eos", "sessions", case["id"])] = dict(
+                case, platform="eos", collection="sessions"
+            )
+            if case["feature"] in features:
+                matched.add(case["feature"])
     if not platforms or "sonic" in platforms:
         for filename in _DISTRIBUTION_ADAPTERS:
             for case in load(filename, "distribution").values():
@@ -184,6 +207,13 @@ def select(
 def replay(case: dict) -> list[str]:
     platform, native = case["platform"], case["native"]
     try:
+        if case["collection"] == "sessions":
+            from opennv_rosetta.eos_session import parse_eos_session, render_eos_session
+
+            session = parse_eos_session(native)
+            if asdict(session) != case["expected"]:
+                return ["typed-model"]
+            return [] if render_eos_session(session) == native else ["render-roundtrip"]
         if case["collection"] == "distribution":
             model = _distribution_parse(case, native)
             if model != case["expected"]:
@@ -197,6 +227,15 @@ def replay(case: dict) -> list[str]:
             # translate also re-parses its output and checks normalized equality.
             translate(platform, model)
             return [] if model == case["expected"] else ["typed-model"]
+        if "workflow" in case:
+            from tools.case_review import check_special
+
+            try:
+                actual_workflow = check_special(platform, case["inventory_field"], case)
+            except ValueError:
+                return ["workflow-check"]
+            if actual_workflow != case["workflow"]:
+                return ["workflow-type"]
         actual = fingerprint(platform, native)
     except ConfigError:
         return ["parse-or-render"]
@@ -238,11 +277,14 @@ def main(argv: list[str] | None = None) -> int:
         print(f"replay-snippets: {exc}", file=sys.stderr)
         return 2
     counts = {"OK": 0, "MISMATCH": 0, "CANDIDATE-ONLY": 0, "INSPECT-ONLY": 0}
-    distribution_counts = {"OK": 0, "MISMATCH": 0}
+    extra_counts = {key: {"OK": 0, "MISMATCH": 0} for key in ("distribution", "sessions")}
     examples = []
+    workflows_passed = 0
     for case, mismatches in zip(cases, ordered_results(replay, cases, args.jobs), strict=True):
-        if case["collection"] == "distribution":
-            distribution_counts["MISMATCH" if mismatches else "OK"] += 1
+        if "workflow" in case and not mismatches:
+            workflows_passed += 1
+        if case["collection"] in extra_counts:
+            extra_counts[case["collection"]]["MISMATCH" if mismatches else "OK"] += 1
             if mismatches and len(examples) < 12:
                 examples.append(f"{case['platform']}/{case['id']}={','.join(mismatches)}")
             continue
@@ -258,18 +300,21 @@ def main(argv: list[str] | None = None) -> int:
         else:
             counts["OK"] += 1
     print(
-        f"replayed {len(cases) - sum(distribution_counts.values())} snippets: "
+        f"replayed {sum(counts.values())} snippets: "
         + " ".join(f"{name}={count}" for name, count in counts.items())
     )
-    if any(case["collection"] == "distribution" for case in cases):
-        total = sum(distribution_counts.values())
-        print(
-            f"replayed {total} distribution snippets: "
-            + " ".join(f"{name}={count}" for name, count in distribution_counts.items())
-        )
+    if workflows_passed:
+        print(f"separate workflow checks passed for {workflows_passed} of the snippets above")
+    for collection, totals in extra_counts.items():
+        total = sum(totals.values())
+        if total:
+            print(
+                f"replayed {total} {collection.removesuffix('s')} snippets: "
+                + " ".join(f"{name}={count}" for name, count in totals.items())
+            )
     if examples:
         print("mismatches: " + "; ".join(examples))
-    return 1 if counts["MISMATCH"] or distribution_counts["MISMATCH"] else 0
+    return int(bool(counts["MISMATCH"]) or any(t["MISMATCH"] for t in extra_counts.values()))
 
 
 if __name__ == "__main__":

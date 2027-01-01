@@ -6,6 +6,8 @@ Supported markers are an EOS configuration-session opener and an NX-OS checkpoin
 
 ## EOS configuration session
 
+For a complete named session with edits, use the [EOS session checker](eos-session.md). The opener alone carries no edits or decision.
+
 Two [cEOSarm 4.35.8M trials](../lab/eos/transactions/README.md) reproduced stale snapshot replacement. A named commit changed the intended Ethernet6 description and also removed the Ethernet7 description set after the session opened. Review all intervening changes and rebuild the candidate on a changed baseline.
 
 EOS 4.37.1F documents `configure session [session_name] [abort | commit | [description description]]`. The model supports these opener forms.

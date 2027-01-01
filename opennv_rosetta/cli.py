@@ -88,6 +88,9 @@ def main():
         "audit-controller",
         "audit-sdwan-session",
         "audit-xr-session",
+        "audit-eos-session",
+        "parse-eos-session",
+        "translate-eos-session",
         "parse-supermicro-igmp",
         "translate-supermicro-igmp",
         "parse-sonic-dhcp-snooping",
@@ -144,6 +147,14 @@ def main():
             cmd.add_argument("--running", type=Path, required=True, help="Active FRR RIP sections")
             cmd.add_argument(
                 "--daemons", type=Path, required=True, help="Output of vtysh show daemons"
+            )
+        if name == "audit-eos-session":
+            cmd.add_argument(
+                "--snapshots",
+                nargs=2,
+                type=Path,
+                metavar=("ORIGINAL", "CURRENT"),
+                help="Compare two complete saved running configurations byte for byte",
             )
         if name == "audit-preview":
             cmd.add_argument(
@@ -699,6 +710,36 @@ def main():
             if not result["matches"]:
                 raise SystemExit(1)
             return
+        if args.action in {"parse-eos-session", "translate-eos-session", "audit-eos-session"}:
+            from .eos_session import (
+                EOSSession,
+                audit_eos_session,
+                parse_eos_session,
+                render_eos_session,
+            )
+
+            if args.action == "translate-eos-session":
+                data = decode_json(args.input.read_bytes().decode())
+                if not isinstance(data, dict) or set(data) != set(EOSSession.__dataclass_fields__):
+                    raise ConfigError("Expected the complete EOS session record")
+                sys.stdout.write(render_eos_session(EOSSession(**data)))
+            elif args.action == "parse-eos-session":
+                print(
+                    json.dumps(asdict(parse_eos_session(_read_routing_file(args.input))), indent=2)
+                )
+            else:
+                snapshots = (
+                    [path.read_bytes() for path in args.snapshots]
+                    if args.snapshots
+                    else [None, None]
+                )
+                result = audit_eos_session(
+                    _read_routing_file(args.input), baseline=snapshots[0], current=snapshots[1]
+                )
+                print(json.dumps(result, indent=2))
+                if result["running_snapshot"] == "changed":
+                    raise SystemExit(1)
+            return
         text = args.input.read_bytes().decode()
         if args.action in {"parse-sonic-frr-rip", "translate-sonic-frr-rip"}:
             from . import sonic_frr_rip
@@ -983,6 +1024,8 @@ def main():
             cli.error("Cannot read or validate an offline SD-WAN upgrade plan")
         if args.action in {"audit", "audit-preview"}:
             cli.error("Cannot read or audit the configuration input")
+        if args.action in {"parse-eos-session", "translate-eos-session", "audit-eos-session"}:
+            cli.error("Cannot read or validate the saved EOS session or snapshots")
         if args.action == "audit-xr-session":
             cli.error("Cannot read or validate the saved IOS XR transaction")
         if args.action == "audit-sdwan-session":

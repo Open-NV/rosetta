@@ -103,7 +103,7 @@ def test_distribution_cli_pane_keeps_vendor_examples_out_of_primary_evidence():
     data = payload()
     source = Path(__file__).resolve().parents[2] / "fixtures/distribution"
     fixtures = {
-        case["id"]: (case["id"].split("-")[1], case)
+        case["id"]: (case["id"].split("-")[1], {"fixture": path.name, **case})
         for path in sorted(source.glob("sonic-*.json"))
         for case in json.loads(path.read_text(encoding="utf-8"))
     }
@@ -119,6 +119,7 @@ def test_distribution_cli_pane_keeps_vendor_examples_out_of_primary_evidence():
         if vendor == "asternos" and row["feature"] == "RIP and RIPng"
     ]
     assert rip and all(r["profile"] == "asternos-routing-gateway" for r in rip)
+    seen = set()
     for row in data["rows"]:
         if row["p"] != "sonic":
             assert not row["distribution_examples"]
@@ -127,9 +128,12 @@ def test_distribution_cli_pane_keeps_vendor_examples_out_of_primary_evidence():
         assert {case["id"] for case in examples} == set(row["distribution_cases"])
         assert all(case["id"] in fixtures for case in examples)
         for case in examples:
+            assert case["id"] not in seen
+            seen.add(case["id"])
             vendor, original = fixtures[case["id"]]
             assert case == {"vendor": vendor, **original}
             assert case["id"] not in {primary["id"] for primary in row["examples"]}
+    assert seen == set(fixtures)
 
     html = render(data)
     encoded = html.partition('type="application/json">')[2].partition("</script>")[0]

@@ -3,6 +3,7 @@
 Run these commands from the [development checkout](project-guide.md#try-it-offline). They use saved configurations and never start a guest or connect to a device.
 
 ```sh
+python -m tools.replay_snippets --feature 'Configuration transactions'
 python -m tools.replay_snippets --feature OSPFv3
 python -m tools.replay_snippets --feature LLDP
 python -m tools.replay_snippets --feature ethernet-tracking
@@ -19,14 +20,16 @@ Use `python -m tools.replay_snippets --all` to check every indexed configuration
 
 Small selections run in one process. Larger ones use up to eight CPU cores automatically. Add `--jobs 1` to use a single worker, or choose a number from 1 to 8. The same option works with `python -m tools.case_review --check` for the [per-example report](../inventory/case-review.md) and `python tools/inventory.py --check` for the [inventory](../inventory/README.md). Docker is independent of this setting.
 
-A matching [SONiC distribution example](../inventory/qualification.md#sonic-distribution-examples) runs through its own parser and renderer. The second result line counts these separately from primary examples. A mismatch in either group fails the run.
+The runner also repeats the [separate checks](../inventory/qualification.md#examples-outside-normal-device-configuration) listed in the case review. For instance, it checks the saved checkpoint name and verifies that a pending SD-WAN change stays pending. These checks overlap the primary examples.
+
+Matching [EOS session transcripts](eos-session.md) and [SONiC distribution examples](../inventory/qualification.md#sonic-distribution-examples) each have their own parser, renderer and result line. A mismatch in any group fails the run.
 
 The runner reads the saved input and expected result once per collection. It checks the parser, the generated configuration and the structured data after parsing it again. It also checks recorded syntax and input fingerprints for research and hardware examples. Output includes counts and up to 12 mismatch IDs. Configuration values stay private.
 
 | Result | Meaning |
 | --- | --- |
 | OK | The structured result and conversion matched expectations. |
-| INSPECT-ONLY | Rosetta still recognizes the syntax but cannot convert the example. |
+| INSPECT-ONLY | The ordinary device parser recognizes the syntax only. A separate workflow may handle the example. |
 | CANDIDATE-ONLY | An IOS XR editing session produced the expected candidate. |
 | MISMATCH | The observed behavior changed. Review the case before updating its expected result. |
 

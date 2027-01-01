@@ -1,0 +1,584 @@
+[
+  {
+    "id": "eos-session-expiry",
+    "feature": "Configuration transactions",
+    "native": "configure session LAB-EXPIRE\ninterface Ethernet6\ndescription LAB-SESSION-STAGED\nexit\ncommit timer 00:00:30\n",
+    "expected": {
+      "opener": {
+        "profile": "eos",
+        "marker": "config-session-opener",
+        "session-name": "LAB-EXPIRE"
+      },
+      "candidate": {
+        "opennv-rosetta:device": {
+          "interfaces": {
+            "interface": [
+              {
+                "name": "Ethernet6",
+                "config": {
+                  "name": "Ethernet6",
+                  "description": "LAB-SESSION-STAGED"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "boundary": "commit-timer",
+      "timer_seconds": 30,
+      "follow_up": null,
+      "end_in_submode": false
+    }
+  },
+  {
+    "id": "eos-session-confirm",
+    "feature": "Configuration transactions",
+    "native": "configure session LAB-KEEP\ninterface Ethernet6\ndescription LAB-SESSION-COMMITTED\nexit\ncommit timer 00:00:30\nconfigure session LAB-KEEP commit\n",
+    "expected": {
+      "opener": {
+        "profile": "eos",
+        "marker": "config-session-opener",
+        "session-name": "LAB-KEEP"
+      },
+      "candidate": {
+        "opennv-rosetta:device": {
+          "interfaces": {
+            "interface": [
+              {
+                "name": "Ethernet6",
+                "config": {
+                  "name": "Ethernet6",
+                  "description": "LAB-SESSION-COMMITTED"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "boundary": "commit-timer",
+      "timer_seconds": 30,
+      "follow_up": "commit",
+      "end_in_submode": false
+    }
+  },
+  {
+    "id": "eos-session-discard",
+    "feature": "Configuration transactions",
+    "native": "configure session LAB-CHECK description documentation-only\ninterface Ethernet6\ndescription LAB-SESSION-STAGED\nend\nconfigure session LAB-CHECK abort\n",
+    "expected": {
+      "opener": {
+        "profile": "eos",
+        "marker": "config-session-opener",
+        "session-name": "LAB-CHECK",
+        "description": "documentation-only"
+      },
+      "candidate": {
+        "opennv-rosetta:device": {
+          "interfaces": {
+            "interface": [
+              {
+                "name": "Ethernet6",
+                "config": {
+                  "name": "Ethernet6",
+                  "description": "LAB-SESSION-STAGED"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "boundary": "end",
+      "timer_seconds": null,
+      "follow_up": "abort",
+      "end_in_submode": true
+    }
+  },
+  {
+    "id": "eos-session-apply",
+    "feature": "Configuration transactions",
+    "native": "configure session LAB-COMMIT\ninterface Ethernet6\ndescription LAB-SESSION-COMMITTED\nend\nconfigure session LAB-COMMIT commit\n",
+    "expected": {
+      "opener": {
+        "profile": "eos",
+        "marker": "config-session-opener",
+        "session-name": "LAB-COMMIT"
+      },
+      "candidate": {
+        "opennv-rosetta:device": {
+          "interfaces": {
+            "interface": [
+              {
+                "name": "Ethernet6",
+                "config": {
+                  "name": "Ethernet6",
+                  "description": "LAB-SESSION-COMMITTED"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "boundary": "end",
+      "timer_seconds": null,
+      "follow_up": "commit",
+      "end_in_submode": true
+    }
+  },
+  {
+    "id": "eos-session-stale",
+    "feature": "Configuration transactions",
+    "native": "configure session LAB-STALE\ninterface Ethernet6\ndescription LAB-SESSION-SNAPSHOT\nend\nconfigure session LAB-STALE commit\n",
+    "expected": {
+      "opener": {
+        "profile": "eos",
+        "marker": "config-session-opener",
+        "session-name": "LAB-STALE"
+      },
+      "candidate": {
+        "opennv-rosetta:device": {
+          "interfaces": {
+            "interface": [
+              {
+                "name": "Ethernet6",
+                "config": {
+                  "name": "Ethernet6",
+                  "description": "LAB-SESSION-SNAPSHOT"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "boundary": "end",
+      "timer_seconds": null,
+      "follow_up": "commit",
+      "end_in_submode": true
+    }
+  },
+  {
+    "id": "eos-session-leave",
+    "feature": "Configuration transactions",
+    "native": "configure session BRANCH\ninterface Ethernet3\ndescription Branch uplink\nexit\nend\n",
+    "expected": {
+      "opener": {
+        "profile": "eos",
+        "marker": "config-session-opener",
+        "session-name": "BRANCH"
+      },
+      "candidate": {
+        "opennv-rosetta:device": {
+          "interfaces": {
+            "interface": [
+              {
+                "name": "Ethernet3",
+                "config": {
+                  "name": "Ethernet3",
+                  "description": "Branch uplink"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "boundary": "end",
+      "timer_seconds": null,
+      "follow_up": null,
+      "end_in_submode": false
+    }
+  },
+  {
+    "id": "eos-session-abort",
+    "feature": "Configuration transactions",
+    "native": "configure session BACKOUT\ninterface Ethernet4\nshutdown\nexit\nabort\n",
+    "expected": {
+      "opener": {
+        "profile": "eos",
+        "marker": "config-session-opener",
+        "session-name": "BACKOUT"
+      },
+      "candidate": {
+        "opennv-rosetta:device": {
+          "interfaces": {
+            "interface": [
+              {
+                "name": "Ethernet4",
+                "config": {
+                  "name": "Ethernet4",
+                  "enabled": false
+                }
+              }
+            ]
+          }
+        }
+      },
+      "boundary": "abort",
+      "timer_seconds": null,
+      "follow_up": null,
+      "end_in_submode": false
+    }
+  },
+  {
+    "id": "eos-session-commit",
+    "feature": "Configuration transactions",
+    "native": "configure session BRANCH2\ninterface Ethernet4\nno shutdown\nexit\ncommit\n",
+    "expected": {
+      "opener": {
+        "profile": "eos",
+        "marker": "config-session-opener",
+        "session-name": "BRANCH2"
+      },
+      "candidate": {
+        "opennv-rosetta:device": {
+          "interfaces": {
+            "interface": [
+              {
+                "name": "Ethernet4",
+                "config": {
+                  "name": "Ethernet4",
+                  "enabled": true
+                }
+              }
+            ]
+          }
+        }
+      },
+      "boundary": "commit",
+      "timer_seconds": null,
+      "follow_up": null,
+      "end_in_submode": false
+    }
+  },
+  {
+    "id": "eos-session-multi",
+    "feature": "Configuration transactions",
+    "native": "configure session PARTNERS\ninterface Ethernet3\ndescription Partner handoff\nexit\ninterface Ethernet4\ndescription Backup handoff\nexit\ncommit timer 00:05:00\n",
+    "expected": {
+      "opener": {
+        "profile": "eos",
+        "marker": "config-session-opener",
+        "session-name": "PARTNERS"
+      },
+      "candidate": {
+        "opennv-rosetta:device": {
+          "interfaces": {
+            "interface": [
+              {
+                "name": "Ethernet3",
+                "config": {
+                  "name": "Ethernet3",
+                  "description": "Partner handoff"
+                }
+              },
+              {
+                "name": "Ethernet4",
+                "config": {
+                  "name": "Ethernet4",
+                  "description": "Backup handoff"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "boundary": "commit-timer",
+      "timer_seconds": 300,
+      "follow_up": null,
+      "end_in_submode": false
+    }
+  },
+  {
+    "id": "eos-session-vlan",
+    "feature": "Configuration transactions",
+    "native": "configure session CAMPUS\nvlan 110\nname USERS\nexit\ncommit timer 00:10:00\n",
+    "expected": {
+      "opener": {
+        "profile": "eos",
+        "marker": "config-session-opener",
+        "session-name": "CAMPUS"
+      },
+      "candidate": {
+        "opennv-rosetta:device": {
+          "vlans": {
+            "vlan": [
+              {
+                "vlan-id": 110,
+                "config": {
+                  "vlan-id": 110,
+                  "name": "USERS"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "boundary": "commit-timer",
+      "timer_seconds": 600,
+      "follow_up": null,
+      "end_in_submode": false
+    }
+  },
+  {
+    "id": "eos-session-routed",
+    "feature": "Configuration transactions",
+    "native": "configure session ROUTED\ninterface Ethernet5\ndescription Routed handoff\nno switchport\nip address 192.0.2.1/30\nexit\ncommit timer 00:02:30\n",
+    "expected": {
+      "opener": {
+        "profile": "eos",
+        "marker": "config-session-opener",
+        "session-name": "ROUTED"
+      },
+      "candidate": {
+        "opennv-rosetta:device": {
+          "interfaces": {
+            "interface": [
+              {
+                "name": "Ethernet5",
+                "config": {
+                  "name": "Ethernet5",
+                  "description": "Routed handoff",
+                  "routed": true,
+                  "address": [
+                    "192.0.2.1/30"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      },
+      "boundary": "commit-timer",
+      "timer_seconds": 150,
+      "follow_up": null,
+      "end_in_submode": false
+    }
+  },
+  {
+    "id": "eos-session-bgp",
+    "feature": "Configuration transactions",
+    "native": "configure session PARTNER\nrouter bgp 64512\nneighbor 192.0.2.2 remote-as 64513\nexit\ncommit timer 00:10:30\n",
+    "expected": {
+      "opener": {
+        "profile": "eos",
+        "marker": "config-session-opener",
+        "session-name": "PARTNER"
+      },
+      "candidate": {
+        "opennv-rosetta:device": {
+          "routing": {
+            "bgp": {
+              "config": {
+                "local-as": 64512
+              },
+              "neighbor": [
+                {
+                  "address": "192.0.2.2",
+                  "config": {
+                    "remote-as": 64513
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "boundary": "commit-timer",
+      "timer_seconds": 630,
+      "follow_up": null,
+      "end_in_submode": false
+    }
+  },
+  {
+    "id": "eos-session-access",
+    "feature": "Configuration transactions",
+    "native": "configure session ACCESS\ninterface Ethernet8\nswitchport mode access\nswitchport access vlan 110\nexit\nend\n",
+    "expected": {
+      "opener": {
+        "profile": "eos",
+        "marker": "config-session-opener",
+        "session-name": "ACCESS"
+      },
+      "candidate": {
+        "opennv-rosetta:device": {
+          "interfaces": {
+            "interface": [
+              {
+                "name": "Ethernet8",
+                "config": {
+                  "name": "Ethernet8",
+                  "mode": "access",
+                  "access-vlan": 110
+                }
+              }
+            ]
+          }
+        }
+      },
+      "boundary": "end",
+      "timer_seconds": null,
+      "follow_up": null,
+      "end_in_submode": false
+    }
+  },
+  {
+    "id": "eos-session-trunk",
+    "feature": "Configuration transactions",
+    "native": "configure session TRUNK\ninterface Ethernet9\nswitchport mode trunk\nswitchport trunk allowed vlan 110,120\nexit\ncommit timer 00:01:30\n",
+    "expected": {
+      "opener": {
+        "profile": "eos",
+        "marker": "config-session-opener",
+        "session-name": "TRUNK"
+      },
+      "candidate": {
+        "opennv-rosetta:device": {
+          "interfaces": {
+            "interface": [
+              {
+                "name": "Ethernet9",
+                "config": {
+                  "name": "Ethernet9",
+                  "mode": "trunk",
+                  "trunk-allowed": "110,120"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "boundary": "commit-timer",
+      "timer_seconds": 90,
+      "follow_up": null,
+      "end_in_submode": false
+    }
+  },
+  {
+    "id": "eos-session-address6",
+    "feature": "Configuration transactions",
+    "native": "configure session PARTNER6\ninterface Ethernet10\nno switchport\nipv6 address 2001:db8:1::1/64\nexit\ncommit timer 00:10:00\n",
+    "expected": {
+      "opener": {
+        "profile": "eos",
+        "marker": "config-session-opener",
+        "session-name": "PARTNER6"
+      },
+      "candidate": {
+        "opennv-rosetta:device": {
+          "interfaces": {
+            "interface": [
+              {
+                "name": "Ethernet10",
+                "config": {
+                  "name": "Ethernet10",
+                  "routed": true,
+                  "address": [
+                    "2001:db8:1::1/64"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      },
+      "boundary": "commit-timer",
+      "timer_seconds": 600,
+      "follow_up": null,
+      "end_in_submode": false
+    }
+  },
+  {
+    "id": "eos-session-vlan-and-interface",
+    "feature": "Configuration transactions",
+    "native": "configure session NEWUSER\nvlan 110\nname USERS\nexit\ninterface Ethernet11\nswitchport mode access\nswitchport access vlan 110\nexit\ncommit timer 00:10:00\n",
+    "expected": {
+      "opener": {
+        "profile": "eos",
+        "marker": "config-session-opener",
+        "session-name": "NEWUSER"
+      },
+      "candidate": {
+        "opennv-rosetta:device": {
+          "interfaces": {
+            "interface": [
+              {
+                "name": "Ethernet11",
+                "config": {
+                  "name": "Ethernet11",
+                  "mode": "access",
+                  "access-vlan": 110
+                }
+              }
+            ]
+          },
+          "vlans": {
+            "vlan": [
+              {
+                "vlan-id": 110,
+                "config": {
+                  "vlan-id": 110,
+                  "name": "USERS"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "boundary": "commit-timer",
+      "timer_seconds": 600,
+      "follow_up": null,
+      "end_in_submode": false
+    }
+  },
+  {
+    "id": "eos-session-route",
+    "feature": "Configuration transactions",
+    "native": "configure session ROUTE\nip route 198.51.100.0/24 192.0.2.2\nend\n",
+    "expected": {
+      "opener": {
+        "profile": "eos",
+        "marker": "config-session-opener",
+        "session-name": "ROUTE"
+      },
+      "candidate": {
+        "opennv-rosetta:device": {
+          "routing": {
+            "static-route": [
+              {
+                "prefix": "198.51.100.0/24",
+                "next-hop": "192.0.2.2"
+              }
+            ]
+          }
+        }
+      },
+      "boundary": "end",
+      "timer_seconds": null,
+      "follow_up": null,
+      "end_in_submode": false
+    }
+  },
+  {
+    "id": "eos-session-global",
+    "feature": "Configuration transactions",
+    "native": "configure session BRANCH1\nhostname edge01\nend\nconfigure session BRANCH1 abort\n",
+    "expected": {
+      "opener": {
+        "profile": "eos",
+        "marker": "config-session-opener",
+        "session-name": "BRANCH1"
+      },
+      "candidate": {
+        "opennv-rosetta:device": {
+          "system": {
+            "config": {
+              "hostname": "edge01"
+            }
+          }
+        }
+      },
+      "boundary": "end",
+      "timer_seconds": null,
+      "follow_up": "abort",
+      "end_in_submode": false
+    }
+  }
+]
