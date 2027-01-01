@@ -1,0 +1,97 @@
+{
+  "complete": true,
+  "network_mode": "none",
+  "command": "show flowcontrol interface ethernet 1",
+  "observations": {
+    "both_on": {
+      "input": "ios",
+      "selected": "interface Ethernet1\n   flowcontrol send on\n   flowcontrol receive on\n",
+      "before": {
+        "table": "Port Send FlowControl Receive FlowControl RxPause TxPause\nadmin oper admin oper\n---------- -------- -------- -------- -------- ------------- -------------\nEt1 on unknown on unknown 0 0\n",
+        "rx": 0,
+        "tx": 0
+      },
+      "peer": {
+        "transmitted": 3,
+        "seen": 3,
+        "pause_quanta": 0
+      },
+      "after": {
+        "table": "Port Send FlowControl Receive FlowControl RxPause TxPause\nadmin oper admin oper\n---------- -------- -------- -------- -------- ------------- -------------\nEt1 on unknown on unknown 0 0\n",
+        "rx": 0,
+        "tx": 0
+      }
+    },
+    "send_only": {
+      "input": "eos",
+      "selected": "interface Ethernet1\n   flowcontrol send on\n   flowcontrol receive off\n",
+      "before": {
+        "table": "Port Send FlowControl Receive FlowControl RxPause TxPause\nadmin oper admin oper\n---------- -------- -------- -------- -------- ------------- -------------\nEt1 on unknown off unknown 0 0\n",
+        "rx": 0,
+        "tx": 0
+      },
+      "after": {
+        "table": "Port Send FlowControl Receive FlowControl RxPause TxPause\nadmin oper admin oper\n---------- -------- -------- -------- -------- ------------- -------------\nEt1 on unknown off unknown 0 0\n",
+        "rx": 0,
+        "tx": 0
+      }
+    },
+    "both_off": {
+      "input": "iosxe",
+      "selected": "interface Ethernet1\n   flowcontrol send off\n   flowcontrol receive off\n",
+      "before": {
+        "table": "Port Send FlowControl Receive FlowControl RxPause TxPause\nadmin oper admin oper\n---------- -------- -------- -------- -------- ------------- -------------\nEt1 off unknown off unknown 0 0\n",
+        "rx": 0,
+        "tx": 0
+      },
+      "peer": {
+        "transmitted": 3,
+        "seen": 3,
+        "pause_quanta": 0
+      },
+      "after": {
+        "table": "Port Send FlowControl Receive FlowControl RxPause TxPause\nadmin oper admin oper\n---------- -------- -------- -------- -------- ------------- -------------\nEt1 off unknown off unknown 0 0\n",
+        "rx": 0,
+        "tx": 0
+      }
+    },
+    "receive_only": {
+      "input": "eos",
+      "selected": "interface Ethernet1\n   flowcontrol send off\n   flowcontrol receive on\n",
+      "before": {
+        "table": "Port Send FlowControl Receive FlowControl RxPause TxPause\nadmin oper admin oper\n---------- -------- -------- -------- -------- ------------- -------------\nEt1 off unknown on unknown 0 0\n",
+        "rx": 0,
+        "tx": 0
+      },
+      "after": {
+        "table": "Port Send FlowControl Receive FlowControl RxPause TxPause\nadmin oper admin oper\n---------- -------- -------- -------- -------- ------------- -------------\nEt1 off unknown on unknown 0 0\n",
+        "rx": 0,
+        "tx": 0
+      }
+    },
+    "restore": {
+      "input": "ios",
+      "selected": "interface Ethernet1\n   flowcontrol send on\n   flowcontrol receive on\n",
+      "before": {
+        "table": "Port Send FlowControl Receive FlowControl RxPause TxPause\nadmin oper admin oper\n---------- -------- -------- -------- -------- ------------- -------------\nEt1 on unknown on unknown 0 0\n",
+        "rx": 0,
+        "tx": 0
+      },
+      "peer": {
+        "transmitted": 3,
+        "seen": 3,
+        "pause_quanta": 0
+      },
+      "after": {
+        "table": "Port Send FlowControl Receive FlowControl RxPause TxPause\nadmin oper admin oper\n---------- -------- -------- -------- -------- ------------- -------------\nEt1 on unknown on unknown 0 0\n",
+        "rx": 0,
+        "tx": 0
+      }
+    }
+  },
+  "initial": {
+    "table": "Port Send FlowControl Receive FlowControl RxPause TxPause\nadmin oper admin oper\n---------- -------- -------- -------- -------- ------------- -------------\nEt1 off unknown off unknown 0 0\n",
+    "rx": 0,
+    "tx": 0
+  }
+}

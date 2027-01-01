@@ -1292,6 +1292,8 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         issues.update(eos_dcbx.review(device))
     if "pfc" in device:
         issues.add("pfc-queue-and-peer-review-required")
+        if profile == "eos" and any("mode" not in row for row in device["pfc"]["interface"]):
+            issues.add("eos-pfc-enablement-unspecified")
     if "xr-trustsec" in device:
         issues.add("xr-trustsec-line-card-and-tag-propagation-review-required")
     if "xr-linux-protection" in device:
@@ -1676,6 +1678,12 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
             for cfg in port_configs
         ):
             issues.add("cisco-pause-negotiated-direction-review-required")
+        if profile in ethernet.IOS and any(
+            ethernet.CATALYST_10G.fullmatch(cfg["name"])
+            and {"send-pause", "receive-pause"}.intersection(cfg.get("ethernet", {}))
+            for cfg in port_configs
+        ):
+            issues.add("catalyst-10g-pause-module-and-traffic-review-required")
         if profile == "iosxe_sdwan" and any(
             port["name"].lower().startswith("gigabitethernet")
             and "autonegotiation" in port["config"].get("ethernet", {})

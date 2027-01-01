@@ -18074,7 +18074,34 @@
     "native_sha256": "342b7d59cccbe33e24498304bcef663184cde3b4873c378d2a29c4b48ae0b1a5",
     "statements": 2,
     "syntax_sha256": "a205f0d219b30792da9c3f0a5036a349dd23202e6c7826a35e3063dcac1afd23",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "pfc": {
+          "profile": "eos",
+          "interface": [
+            {
+              "name": "Ethernet1",
+              "priority": [
+                {
+                  "id": 5,
+                  "disposition": "no-drop"
+                }
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1",
+              "config": {
+                "name": "Ethernet1"
+              }
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-qos-police": {
     "native_sha256": "fb192b0bdea3bc04d192ee605ae1e4b837a3f7619246c3a49027d03da460c882",

@@ -116,9 +116,13 @@ def validate(data: dict) -> None:
             "nxos": _NXOS_MODES,
             "iosxr": _XR_MODES,
         }[profile]
-        _require(isinstance(mode, str) and mode in allowed_modes)
         priorities = row.get("priority", [])
         _require(isinstance(priorities, list))
+        if "mode" in row:
+            _require(isinstance(mode, str) and mode in allowed_modes)
+        else:
+            # A priority fragment cannot tell us whether the port enables PFC.
+            _require(profile == "eos" and bool(priorities))
         if profile != "eos":
             _require(not priorities and "priority" not in row)
         priority_ids = set()
@@ -133,8 +137,6 @@ def validate(data: dict) -> None:
             )
             _require(priority["id"] not in priority_ids)
             priority_ids.add(priority["id"])
-        if profile == "eos" and priorities:
-            _require(mode == "on")
 
 
 def validate_pause_conflicts(data: dict, interface_rows: list[dict]) -> None:
@@ -166,7 +168,8 @@ def validate_pause_conflicts(data: dict, interface_rows: list[dict]) -> None:
 def _lines(profile, row):
     lines = []
     if profile == "eos":
-        lines.append("priority-flow-control on")
+        if "mode" in row:
+            lines.append("priority-flow-control on")
         for priority in row.get("priority", []):
             lines.append(
                 f"priority-flow-control priority {priority['id']} {priority['disposition']}"

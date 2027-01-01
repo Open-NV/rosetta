@@ -619,7 +619,7 @@
     "id": "eos-qos-pfc",
     "feature": "lossless-ethernet",
     "source": "https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control",
-    "assumption": "EOS PFC candidate enables no-drop behavior for priority 5. PFC requires matching peer, QoS classification, buffer, and DCBX settings. Use only on supported lossless traffic paths.",
+    "assumption": "This fragment sets the priority 5 disposition only. The guide enables PFC separately. cEOSarm-lab 4.35.8M returned neither setting in the running configuration. Verify persistence, enablement, peer, classification, buffers and DCBX on suitable hardware.",
     "native": "interface Ethernet1\n   priority-flow-control priority 5 no-drop\n"
   },
   {

@@ -4,16 +4,16 @@
 
 Lab target — [IOSv](https://developer.cisco.com/docs/modeling-labs/iosv/) and [IOSvL2](https://developer.cisco.com/docs/modeling-labs/iosvl2/) separately.
 
-Of 212 feature families, **156** have primary examples, **138** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 212 feature families, **157** have primary examples, **138** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
 | T | 12 | Cisco reports a passing CML test for a subset. See the image-specific references below. |
 | V | 76 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
 | P | 42 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
-| H | 20 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
+| H | 21 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
 | X | 6 | Documented limitation of the selected virtual image. This says nothing about all physical SKUs. |
-| ? | 21 | Unresolved applicability or lab path. Do not assume support. |
+| ? | 20 | Unresolved applicability or lab path. Do not assume support. |
 | - | 35 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
@@ -81,7 +81,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Frame size | P | — | — | [Vector 3](../../fixtures/typed/ios.json#L1859) | System MTU, L2/L3 MTU, jumbo, MSS, DF and encapsulation overhead |
 | Port speed and duplex | H | [documented 1633](#source-1633) | — | [Plan 5](../../fixtures/hardware/ios.json#L30) | Autonegotiation, advertise sets, forced mode and partner mismatch |
 | Optics and PHY | H | [caveat 62](#source-62) | — | [Plan 1](../../fixtures/hardware/ios.json#L147) | Media type, DOM, laser controls, FEC, polarity and signal loss |
-| Ethernet pause | H | [documented 1631](#source-1631) | — | [Plan 7](../../fixtures/hardware/ios.json#L102) | Transmit and receive control, advertisement, peer response and pause counters |
+| Ethernet pause | H | [documented 1631](#source-1631) · [documented 1824](#source-1824) | — | [Plan 9](../../fixtures/hardware/ios.json#L102) | Transmit and receive control, advertisement, peer response and pause counters |
 | NIC offload | ? | — | — | — | Checksum, segmentation, merging, switchdev, driver capability and packet captures |
 | Hardware flow offload | ? | — | — | — | Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback |
 | Breakout and lanes | H | [documented 1125](#source-1125) · [documented 1126](#source-1126) | — | [Plan 7](../../fixtures/hardware/ios.json#L444) | Profile selection, child interfaces, naming, reload and dependency order |
@@ -267,7 +267,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Policing | P | — | — | [Strict 1](../../fixtures/research/ios.json#L787) | Single/two rate, burst, units, color actions, counters and service hierarchy |
 | Shaping and scheduling | P | — | — | [Strict 1](../../fixtures/research/ios.json#L794) · [Plan 1](../../fixtures/hardware/ios.json#L39) | Hierarchy, weighted queues, priority, WFQ, rates, attachment and fairness |
 | Buffers and WRED | H | — | — | [Strict 3](../../fixtures/research/ios.json#L1711) · [Plan 1](../../fixtures/hardware/ios.json#L174) | Pool allocation, headroom, thresholds, ECN, color profiles and microbursts |
-| Lossless Ethernet | ? | — | — | — | PFC, watchdog actions and timers, pause, DCBX, ETS, RoCEv2 congestion and packet loss |
+| Lossless Ethernet | H | [documented 1824](#source-1824) | — | [Plan 4](../../fixtures/hardware/ios.json#L1011) | PFC, watchdog actions and timers, link-wide pause, DCBX, ETS, RoCEv2 congestion and packet loss |
 | TCAM and hardware profiles | H | [caveat 808](#source-808) | — | [Plan 7](../../fixtures/hardware/ios.json#L12) | Region carving, ACL slices, scale templates, NPU limits, reload and exhaustion |
 
 ## SD-WAN
@@ -595,3 +595,9 @@ Per-VLAN static router ports and immediate leave. Check active receivers on each
 **documented** · [IOS IS-IS point-to-point Ethernet](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_isis/command/irs-cr-book.pdf#page=73)
 
 The interface command selects point-to-point operation on a two-router Ethernet link. Verify matching settings and adjacency on the selected Cisco platform.
+
+### Source 1824
+
+**documented** · [Catalyst 6500 IOS 15.4SY fixed 10G fiber](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup2T/15_2_sy_swcg_2T/configuring_interfaces.html)
+
+Explicit send and receive on or off. Verify the module, partner behavior and buffer limits on physical ports. The whole link pauses. No per-class guarantee.

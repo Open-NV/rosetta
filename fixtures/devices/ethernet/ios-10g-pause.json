@@ -1,0 +1,18 @@
+{
+  "openconfig-interfaces:interfaces": {
+    "interface": [
+      {
+        "config": {
+          "name": "TenGigabitEthernet1/2",
+          "type": "iana-if-type:ethernetCsmacd"
+        },
+        "name": "TenGigabitEthernet1/2",
+        "openconfig-if-ethernet:ethernet": {
+          "config": {
+            "enable-flow-control": true
+          }
+        }
+      }
+    ]
+  }
+}

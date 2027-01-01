@@ -14,3 +14,11 @@ All commands, prompt outcomes and missing expected lines remain in the reports. 
 Run `python lab/eos/campaign/validate_report.py fixtures/captures/eos/link/trial-3.json` to verify the fixed command sequence and result classifications. To repeat the trials, run the [documented campaigns](../../../../lab/eos/campaign/) serially. A nonzero campaign exit on a mismatch is expected and still produces the filtered report. No LDP adjacency, packet delivery, traffic policing, MAC/PHY negotiation, pause behavior or tracking-client reaction was measured.
 
 Trial 4 used one fresh cEOS guest with one CPU and `--network none`. Each speed and flow-control variant used its own Ethernet port. The `off` case was explicitly entered and read back. All four cases matched the running configuration. Physical negotiation and the response to pause frames remain untested. Run `python lab/eos/campaign/validate_report.py fixtures/captures/eos/link/trial-4.json` to validate the report.
+
+## Per-priority settings
+
+The [priority trial](priority.json) tested both command orders on a fresh cEOSarm-lab 4.35.8M switch. The test description appeared every time. Neither PFC command appeared on the port. EOS reported a possible hardware limitation or forwarding agent startup delay on all four attempts. [Rosetta keeps an incomplete priority rule separate from enablement](../../../../docs/pfc.md). This remains a physical test case.
+
+## Pause settings and counters
+
+The [separate pause trial](pause.json) compared five settings on Ethernet1. All nine zero-time resume frames reached the virtual interface. The switch reported zero in both counters and marked both operating directions unknown. See [the test procedure and remaining physical checks](../../../../docs/ethernet-pause.md).

@@ -280,7 +280,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Policing | P | P | C | P | P | P | P | V | Single/two rate, burst, units, color actions, counters and service hierarchy |
 | Shaping and scheduling | P | P | C | P | P | P | P | V | Hierarchy, weighted queues, priority, WFQ, rates, attachment and fairness |
 | Buffers and WRED | H | H | H | H | H | H | H | P | Pool allocation, headroom, thresholds, ECN, color profiles and microbursts |
-| Lossless Ethernet | ? | H | ? | H | H | H | P | ? | PFC, watchdog actions and timers, pause, DCBX, ETS, RoCEv2 congestion and packet loss |
+| Lossless Ethernet | H | H | ? | H | H | H | P | ? | PFC, watchdog actions and timers, link-wide pause, DCBX, ETS, RoCEv2 congestion and packet loss |
 | TCAM and hardware profiles | H | H | ? | H | H | H | H | - | Region carving, ACL slices, scale templates, NPU limits, reload and exhaustion |
 
 ## SD-WAN

@@ -15,6 +15,8 @@ NAMES = {
 }
 # Some inventory rows group several protocols. Name just the part represented here.
 FEATURE_NAMES = {
+    ("ios", "Lossless Ethernet"): "[10G link pause](docs/ethernet-pause.md)",
+    ("iosxe", "Lossless Ethernet"): "[Link pause](docs/ethernet-pause.md)",
     **{
         (p, "Route reflection"): "[Route reflection](docs/openconfig-bgp-reflection.md)"
         for p in ("ios", "iosxe", "iosxr", "nxos", "eos", "sonic", "vyos")

@@ -267,7 +267,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Policing | P | — | [Path](../schema/search.md#match-nxos-policing) | [Strict 1](../../fixtures/research/nxos.json#L668) | Single/two rate, burst, units, color actions, counters and service hierarchy |
 | Shaping and scheduling | P | [caveat 946](#source-946) | [Path](../schema/search.md#match-nxos-shaping-and-scheduling) | [Strict 2](../../fixtures/research/nxos.json#L675) | Hierarchy, weighted queues, priority, WFQ, rates, attachment and fairness |
 | Buffers and WRED | H | [caveat 946](#source-946) | — | [Strict 9](../../fixtures/research/nxos.json#L689) · [Plan 1](../../fixtures/hardware/nxos.json#L30) | Pool allocation, headroom, thresholds, ECN, color profiles and microbursts |
-| Lossless Ethernet | H | [caveat 945](#source-945) | — | [Strict 11](../../fixtures/research/nxos.json#L682) · [Plan 2](../../fixtures/hardware/nxos.json#L3) | PFC, watchdog actions and timers, pause, DCBX, ETS, RoCEv2 congestion and packet loss |
+| Lossless Ethernet | H | [caveat 945](#source-945) | — | [Strict 11](../../fixtures/research/nxos.json#L682) · [Plan 2](../../fixtures/hardware/nxos.json#L3) | PFC, watchdog actions and timers, link-wide pause, DCBX, ETS, RoCEv2 congestion and packet loss |
 | TCAM and hardware profiles | H | [caveat 810](#source-810) | — | [Plan 7](../../fixtures/hardware/nxos.json#L21) | Region carving, ACL slices, scale templates, NPU limits, reload and exhaustion |
 
 ## SD-WAN

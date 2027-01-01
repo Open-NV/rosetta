@@ -11,7 +11,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [336](../fixtures/research/iosxe_sdwan.json) | 326 | 0 | 106 |
 | nxos | [249](../fixtures/typed/nxos.json) | [478](../fixtures/research/nxos.json) | 453 | 0 | 152 |
 | iosxr | [192](../fixtures/typed/iosxr.json) | [596](../fixtures/research/iosxr.json) | 521 | 52 | 147 |
-| eos | [274](../fixtures/typed/eos.json) | [680](../fixtures/research/eos.json) | 660 | 0 | 174 |
+| eos | [274](../fixtures/typed/eos.json) | [680](../fixtures/research/eos.json) | 661 | 0 | 174 |
 | sonic | [147](../fixtures/typed/sonic.json) | [773](../fixtures/research/sonic.json) | 761 | 0 | 212 |
 | vyos | [260](../fixtures/typed/vyos.json) | [681](../fixtures/research/vyos.json) | 670 | 0 | 189 |
 
@@ -2930,7 +2930,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-qos-police | policing | Typed | [Source](https://www.arista.com/en/um-eos/eos-quality-of-service) |
 | eos-qos-port-shaping | shaping-and-scheduling | Typed | [Source](https://www.arista.com/en/um-eos/eos-quality-of-service) |
 | eos-qos-queue-shaping | buffers-and-wred | Typed | [Source](https://www.arista.com/en/um-eos/eos-quality-of-service) |
-| eos-qos-pfc | lossless-ethernet | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control) |
+| eos-qos-pfc | lossless-ethernet | Typed | [Source](https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control) |
 | eos-management-vrf-http-api | management-vrf | Typed | [Source](https://anta.arista.com/v1.11.0/getting-started/) |
 | eos-console-ssh-idle-timeout | console-and-vty | Typed | [Source](https://www.arista.com/en/um-eos/eos-connection-management) |
 | eos-custom-role-lab-observer-basic | local-users-and-rbac | Typed | [Source](https://www.arista.com/en/um-eos/eos-user-security#role-based-authorization) |

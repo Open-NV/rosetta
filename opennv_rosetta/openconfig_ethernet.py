@@ -191,7 +191,11 @@ def _cli_target(platform, name, fields):
         if platform == "vyos" and not pause:
             opts["disable-flow-control"] = True
         else:
-            _require(platform == "eos" or platform in ethernet.IOS and GIGABIT.fullmatch(name))
+            _require(
+                platform == "eos"
+                or platform in ethernet.IOS
+                and (GIGABIT.fullmatch(name) or ethernet.CATALYST_10G.fullmatch(name))
+            )
             opts["receive-pause"] = opts["send-pause"] = pause
     if AUTO not in fields:
         return opts

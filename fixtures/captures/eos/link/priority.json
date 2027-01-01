@@ -1,0 +1,50 @@
+{
+  "complete": true,
+  "network_mode": "none",
+  "observations": {
+    "initial": {
+      "command": null,
+      "selected": "",
+      "description_seen": true
+    },
+    "priority_only": {
+      "command": "priority-flow-control priority 5 no-drop",
+      "notice": "hardware_or_initialization",
+      "selected": "",
+      "description_seen": true
+    },
+    "enabled": {
+      "command": "priority-flow-control on",
+      "notice": "hardware_or_initialization",
+      "selected": "",
+      "description_seen": true
+    },
+    "disable": {
+      "command": "no priority-flow-control on",
+      "selected": "",
+      "description_seen": true
+    },
+    "reset": {
+      "command": "no priority-flow-control",
+      "selected": "",
+      "description_seen": true
+    },
+    "mode_first": {
+      "command": "priority-flow-control on",
+      "notice": "hardware_or_initialization",
+      "selected": "",
+      "description_seen": true
+    },
+    "documented_order": {
+      "command": "priority-flow-control priority 5 no-drop",
+      "notice": "hardware_or_initialization",
+      "selected": "",
+      "description_seen": true
+    },
+    "restore": {
+      "command": "no priority-flow-control",
+      "selected": "",
+      "description_seen": true
+    }
+  }
+}

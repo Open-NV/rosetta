@@ -79,7 +79,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Frame size | P | [documented 1429](#source-1429) · [local-readback 1431](#source-1431) · [local-readback 1433](#source-1433) · [local-mismatch 1434](#source-1434) · [local-software-forwarding 1435](#source-1435) | [Path](../schema/search.md#match-eos-frame-size) | [Vector 7](../../fixtures/typed/eos.json#L2052) · [Strict 7](../../fixtures/research/eos.json#L3909) | System MTU, L2/L3 MTU, jumbo, MSS, DF and encapsulation overhead |
 | Port speed and duplex | H | [local-rejection 510](#source-510) · [local-readback 518](#source-518) · [local-readback 1637](#source-1637) | [Path](../schema/search.md#match-eos-port-speed-and-duplex) | [Plan 82](../../fixtures/hardware/eos.json#L84) | Autonegotiation, advertise sets, forced mode and partner mismatch |
 | Optics and PHY | H | — | [Path](../schema/search.md#match-eos-optics-and-phy) | [Plan 1](../../fixtures/hardware/eos.json#L48) | Media type, DOM, laser controls, FEC, polarity and signal loss |
-| Ethernet pause | H | [local-readback 508](#source-508) · [local-readback 1637](#source-1637) | — | [Plan 2](../../fixtures/hardware/eos.json#L66) | Transmit and receive control, advertisement, peer response and pause counters |
+| Ethernet pause | H | [local-readback 508](#source-508) · [local-readback 1637](#source-1637) · [local-readback 1827](#source-1827) · [local-incomplete 1828](#source-1828) | — | [Plan 2](../../fixtures/hardware/eos.json#L66) | Transmit and receive control, advertisement, peer response and pause counters |
 | NIC offload | ? | — | — | — | Checksum, segmentation, merging, switchdev, driver capability and packet captures |
 | Hardware flow offload | ? | — | — | — | Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback |
 | Breakout and lanes | H | — | [Path](../schema/search.md#match-eos-breakout-and-lanes) | [Plan 2](../../fixtures/hardware/eos.json#L39) | Profile selection, child interfaces, naming, reload and dependency order |
@@ -265,7 +265,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Policing | P | — | [Path](../schema/search.md#match-eos-policing) | [Strict 1](../../fixtures/research/eos.json#L598) | Single/two rate, burst, units, color actions, counters and service hierarchy |
 | Shaping and scheduling | P | [local-readback 416](#source-416) | [Path](../schema/search.md#match-eos-shaping-and-scheduling) | [Strict 1](../../fixtures/research/eos.json#L605) | Hierarchy, weighted queues, priority, WFQ, rates, attachment and fairness |
 | Buffers and WRED | H | [local-mismatch 714](#source-714) · [local-rejection 715](#source-715) · [local-rejection 716](#source-716) | [Path](../schema/search.md#match-eos-buffers-and-wred) | [Strict 7](../../fixtures/research/eos.json#L612) · [Plan 1](../../fixtures/hardware/eos.json#L138) | Pool allocation, headroom, thresholds, ECN, color profiles and microbursts |
-| Lossless Ethernet | H | [documented 1813](#source-1813) · [local-readback 1814](#source-1814) · [local-readback 1815](#source-1815) · [local-control-plane 1816](#source-1816) · [local-mismatch 1817](#source-1817) | [Path](../schema/search.md#match-eos-lossless-ethernet) | [Strict 13](../../fixtures/research/eos.json#L4623) · [Inspect 1](../../fixtures/research/eos.json#L619) · [Plan 2](../../fixtures/hardware/eos.json#L12) | PFC, watchdog actions and timers, pause, DCBX, ETS, RoCEv2 congestion and packet loss |
+| Lossless Ethernet | H | [documented 1813](#source-1813) · [local-readback 1814](#source-1814) · [local-readback 1815](#source-1815) · [local-control-plane 1816](#source-1816) · [local-mismatch 1817](#source-1817) · [local-readback 1827](#source-1827) · [local-incomplete 1828](#source-1828) · [local-mismatch 1829](#source-1829) | [Path](../schema/search.md#match-eos-lossless-ethernet) | [Strict 14](../../fixtures/research/eos.json#L619) · [Plan 2](../../fixtures/hardware/eos.json#L12) | PFC, watchdog actions and timers, link-wide pause, DCBX, ETS, RoCEv2 congestion and packet loss |
 | TCAM and hardware profiles | H | [caveat 814](#source-814) | — | [Plan 4](../../fixtures/hardware/eos.json#L21) | Region carving, ACL slices, scale templates, NPU limits, reload and exhaustion |
 
 ## SD-WAN
@@ -3071,3 +3071,21 @@ The image reported no ip ospf area as incomplete. Adding the area ID removed mem
 **local-control-plane** · [cEOSarm-lab 4.35.8M Ethernet peer](../../fixtures/captures/eos/ospf/portable.json)
 
 The peer observed the translated backbone Hello, 22 seconds without matching multicast during removal and a matching Hello after restoration. No adjacency or forwarding claim.
+
+### Source 1827
+
+**local-readback** · [cEOSarm-lab 4.35.8M Ethernet pause directions](../../fixtures/captures/eos/link/pause.json)
+
+All five steps matched the running configuration and both administrative fields. Includes translated Cisco IOS and IOS XE symmetric settings, two native asymmetric cases and restoration.
+
+### Source 1828
+
+**local-incomplete** · [cEOSarm-lab 4.35.8M Ethernet pause counters](../../fixtures/captures/eos/link/pause.json)
+
+All nine zero-quanta resume frames arrived at the guest Ethernet veth. EOS still showed zero pause counters and unknown operation. No queue pressure, positive pause duration or physical port test.
+
+### Source 1829
+
+**local-mismatch** · [cEOSarm-lab 4.35.8M PFC priority 5](../../fixtures/captures/eos/link/priority.json)
+
+The test description appeared in all eight Ethernet1 readings. Neither PFC setting appeared in either order. EOS warned about hardware support or forwarding agent startup. Verify on hardware.

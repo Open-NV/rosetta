@@ -266,7 +266,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Policing | P | [documented 865](#source-865) | [Path](../schema/search.md#match-iosxr-policing) | [Vector 1](../../fixtures/typed/iosxr.json#L3223) · [Strict 2](../../fixtures/research/iosxr.json#L1158) | Single/two rate, burst, units, color actions, counters and service hierarchy |
 | Shaping and scheduling | P | [documented 865](#source-865) | [Path](../schema/search.md#match-iosxr-shaping-and-scheduling) | [Vector 1](../../fixtures/typed/iosxr.json#L3174) · [Strict 2](../../fixtures/research/iosxr.json#L766) | Hierarchy, weighted queues, priority, WFQ, rates, attachment and fairness |
 | Buffers and WRED | H | — | [Path](../schema/search.md#match-iosxr-buffers-and-wred) | [Strict 12](../../fixtures/research/iosxr.json#L2089) · [Plan 1](../../fixtures/hardware/iosxr.json#L93) | Pool allocation, headroom, thresholds, ECN, color profiles and microbursts |
-| Lossless Ethernet | H | — | [Path](../schema/search.md#match-iosxr-lossless-ethernet) | [Plan 2](../../fixtures/hardware/iosxr.json#L30) | PFC, watchdog actions and timers, pause, DCBX, ETS, RoCEv2 congestion and packet loss |
+| Lossless Ethernet | H | — | [Path](../schema/search.md#match-iosxr-lossless-ethernet) | [Plan 2](../../fixtures/hardware/iosxr.json#L30) | PFC, watchdog actions and timers, link-wide pause, DCBX, ETS, RoCEv2 congestion and packet loss |
 | TCAM and hardware profiles | H | [caveat 812](#source-812) · [caveat 1421](#source-1421) | [Path](../schema/search.md#match-iosxr-tcam-and-hardware-profiles) | [Plan 4](../../fixtures/hardware/iosxr.json#L102) | Region carving, ACL slices, scale templates, NPU limits, reload and exhaustion |
 
 ## SD-WAN

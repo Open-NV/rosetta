@@ -80,7 +80,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Frame size | P | — | [Path](../schema/search.md#match-iosxe-frame-size) | [Vector 3](../../fixtures/typed/iosxe.json#L2157) | System MTU, L2/L3 MTU, jumbo, MSS, DF and encapsulation overhead |
 | Port speed and duplex | H | [documented 1634](#source-1634) | [Path](../schema/search.md#match-iosxe-port-speed-and-duplex) | [Plan 6](../../fixtures/hardware/iosxe.json#L21) | Autonegotiation, advertise sets, forced mode and partner mismatch |
 | Optics and PHY | H | [caveat 63](#source-63) | [Path](../schema/search.md#match-iosxe-optics-and-phy) | [Plan 2](../../fixtures/hardware/iosxe.json#L129) | Media type, DOM, laser controls, FEC, polarity and signal loss |
-| Ethernet pause | H | [documented 1632](#source-1632) | [Path](../schema/search.md#match-iosxe-ethernet-pause) | [Plan 6](../../fixtures/hardware/iosxe.json#L93) | Transmit and receive control, advertisement, peer response and pause counters |
+| Ethernet pause | H | [documented 1632](#source-1632) · [documented 1825](#source-1825) · [documented 1826](#source-1826) | [Path](../schema/search.md#match-iosxe-ethernet-pause) | [Plan 8](../../fixtures/hardware/iosxe.json#L93) | Transmit and receive control, advertisement, peer response and pause counters |
 | NIC offload | ? | — | — | — | Checksum, segmentation, merging, switchdev, driver capability and packet captures |
 | Hardware flow offload | ? | — | — | — | Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback |
 | Breakout and lanes | H | — | [Path](../schema/search.md#match-iosxe-breakout-and-lanes) | [Plan 4](../../fixtures/hardware/iosxe.json#L30) | Profile selection, child interfaces, naming, reload and dependency order |
@@ -266,7 +266,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Policing | P | [documented 1266](#source-1266) · [local-rejection 1268](#source-1268) · [local-readback 1270](#source-1270) | [Path](../schema/search.md#match-iosxe-policing) | [Strict 10](../../fixtures/research/iosxe.json#L913) | Single/two rate, burst, units, color actions, counters and service hierarchy |
 | Shaping and scheduling | P | — | [Path](../schema/search.md#match-iosxe-shaping-and-scheduling) | [Strict 1](../../fixtures/research/iosxe.json#L920) | Hierarchy, weighted queues, priority, WFQ, rates, attachment and fairness |
 | Buffers and WRED | H | — | [Path](../schema/search.md#match-iosxe-buffers-and-wred) | [Strict 5](../../fixtures/research/iosxe.json#L2075) · [Plan 2](../../fixtures/hardware/iosxe.json#L48) | Pool allocation, headroom, thresholds, ECN, color profiles and microbursts |
-| Lossless Ethernet | H | — | — | [Plan 1](../../fixtures/hardware/iosxe.json#L165) | PFC, watchdog actions and timers, pause, DCBX, ETS, RoCEv2 congestion and packet loss |
+| Lossless Ethernet | H | [documented 1825](#source-1825) | — | [Plan 5](../../fixtures/hardware/iosxe.json#L165) | PFC, watchdog actions and timers, link-wide pause, DCBX, ETS, RoCEv2 congestion and packet loss |
 | TCAM and hardware profiles | H | [caveat 809](#source-809) | — | [Plan 2](../../fixtures/hardware/iosxe.json#L147) | Region carving, ACL slices, scale templates, NPU limits, reload and exhaustion |
 
 ## SD-WAN
@@ -1914,3 +1914,15 @@ The server attachment on GigabitEthernet1 matched only on the second read. Both 
 **documented** · [IOS XE 17.x IS-IS point-to-point Ethernet](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.pdf#page=1253)
 
 Eight native variations were converted offline. The EOS guest exercised the translated Level 2 configuration. Native XE adjacency remains untested.
+
+### Source 1825
+
+**documented** · [Catalyst 4500 IOS XE 3.11.xE fixed 10G fiber](https://www.cisco.com/c/dam/en/us/td/docs/switches/lan/catalyst4500/XE3-11-0E/configuration/guide/xe-311-cg.pdf#page=466)
+
+The guide distinguishes 10G defaults and excludes desired. Its explicit send example uses a Gigabit port. Verify send support on the selected 10G module.
+
+### Source 1826
+
+**documented** · [Catalyst 4500 IOS XE 3.10.xE show flowcontrol](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst4500/XE3-10-0E/command/reference/xe-310-cmd/show1.html)
+
+The sample has separate 10G administrative and operational fields with receive on and operation off. Keep both values when comparing peers.

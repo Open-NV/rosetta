@@ -67,7 +67,6 @@ def test_existing_pfc_hardware_fixture_commands_are_covered():
     ("profile", "native"),
     [
         ("eos", "interface Ethernet1\n priority-flow-control mode on\n"),
-        ("eos", "interface Ethernet1\n priority-flow-control priority 3 no-drop\n"),
         ("eos", "interface Ethernet1\n priority-flow-control priority 8 no-drop\n"),
         ("eos", "interface Ethernet1\n priority-flow-control priority 3 keep\n"),
         ("eos", "interface Ethernet1\n priority-flow-control on\n priority-flow-control on\n"),
@@ -96,6 +95,10 @@ def test_unmodeled_or_invalid_native_fails_closed(profile, native):
         {"profile": "ios", "interface": [{"name": "Ethernet1", "mode": "on"}]},
         {"profile": "nxos", "interface": [{"name": "Ethernet1/1", "mode": "on", "priority": []}]},
         {"profile": "eos", "interface": [{"name": "Ethernet1", "mode": "off"}]},
+        {"profile": "eos", "interface": [{"name": "Ethernet1"}]},
+        {"profile": "eos", "interface": [{"name": "Ethernet1", "priority": []}]},
+        {"profile": "nxos", "interface": [{"name": "Ethernet1/1"}]},
+        {"profile": "iosxr", "interface": [{"name": "HundredGigE0/0/0/0"}]},
         {"profile": "iosxr", "interface": [{"name": "HundredGigE0/0/0/0", "mode": "off"}]},
         {
             "profile": "eos",
@@ -187,3 +190,40 @@ def test_single_interface_stanza_per_port_including_unsorted_priorities():
     output = translate("eos", model)
     assert output.count("interface Ethernet") == 2
     assert parse("eos", output) == model
+
+
+@pytest.mark.parametrize("priority", range(8))
+@pytest.mark.parametrize("disposition", ["drop", "no-drop"])
+def test_priority_only_is_a_fragment_and_never_enables_eos_pfc(priority, disposition):
+    from opennv_rosetta import check_device, parse, translate
+
+    command = f"priority-flow-control priority {priority} {disposition}"
+    native = f"interface Ethernet1\n {command}\n"
+    model = parse("eos", native)
+    row = model["opennv-rosetta:device"]["pfc"]["interface"][0]
+    assert row == {"name": "Ethernet1", "priority": [{"id": priority, "disposition": disposition}]}
+    output = translate("eos", model)
+    assert output == native + "!\n"
+    assert parse("eos", output) == model
+    result = check_device("eos", native, readback=output)
+    assert not result.passed_offline_checks
+    for item in (result.candidate, result.readback):
+        assert "eos-pfc-enablement-unspecified" in item.issues
+        assert "pfc-queue-and-peer-review-required" in item.issues
+    row["mode"] = None
+    with pytest.raises(ConfigError):
+        translate("eos", model)
+
+
+def test_explicit_pfc_mode_is_scoped_to_its_own_port():
+    from opennv_rosetta import check_device, parse, translate
+
+    fragment = "interface Ethernet1\n priority-flow-control priority 5 no-drop\n"
+    enabled = "interface Ethernet2\n priority-flow-control on\n priority-flow-control priority 5 no-drop\n"
+    for text in (fragment + enabled, enabled + fragment):
+        model = parse("eos", text)
+        result = translate("eos", model)
+        assert result.count("priority-flow-control on") == 1
+        assert fragment in result and enabled in result
+        assert "eos-pfc-enablement-unspecified" in check_device("eos", text).candidate.issues
+    assert "eos-pfc-enablement-unspecified" not in check_device("eos", enabled).candidate.issues

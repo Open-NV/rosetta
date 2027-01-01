@@ -222,3 +222,9 @@ The client subscribes over loopback only. The runner changes and restores a synt
 After cleanup, `bash lab/eos/run.sh hierarchy` checks the file and flash targets and whether a named repository opens its own submode. It uses a reserved invalid hostname. It never invokes package installation, file transfer or a guest VM. Both modes save selected configuration paths, command outcomes and counts of unrecognized lines. Check both reads and their parent scopes before accepting a result.
 
 Run `bash lab/eos/run.sh repo-update` separately to try `type yum` on its own and compare the URL and label before and after restoration. The flash target is used only to inspect the available subcommands.
+
+## Ethernet pause readback
+
+Run `bash lab/eos/run.sh pause-priority` to compare both orders of the [PFC settings](../../docs/pfc.md) on a fresh Ethernet1. Every reading must contain the test description. Only selected settings and results go into `captures/pause-priority/observations.json` in the private cache.
+
+Run `bash lab/eos/run.sh pause-link` on an isolated guest to replay [the translated and native pause settings](../../docs/ethernet-pause.md). The test keeps Ethernet1 on the private veth and sends only zero-time resume frames. Check the operating modes and counters independently of the saved configuration. The runner writes selected observations under `captures/pause-link` in the private cache.

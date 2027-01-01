@@ -902,6 +902,54 @@ The Catalyst example omits the id keyword used in the syntax table. Retain that 
 
 **Verification required**  Check acceptance of the bare synthetic ID on this exact release and compare the displayed configuration.
 
+### ios-10g-fiber-pause-both-on
+
+**Lossless Ethernet** · Catalyst 6500, Cisco IOS 15.4SY, fixed-rate 10G fiber Ethernet port · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup2T/15_2_sy_swcg_2T/configuring_interfaces.html)
+
+IEEE 802.3x pause applies to the entire link. Only explicit directions are requested. Verify the exact optic and line card. This does not configure PFC.
+
+**Verification required**  Use isolated bursts in both directions. Check each pair of transmit and receive counters and measure packet loss independently.
+
+### ios-10g-fiber-pause-both-off
+
+**Lossless Ethernet** · Catalyst 6500, Cisco IOS 15.4SY, fixed-rate 10G fiber Ethernet port · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup2T/15_2_sy_swcg_2T/configuring_interfaces.html)
+
+IEEE 802.3x pause applies to the entire link. Only explicit directions are requested. Verify the exact optic and line card. This does not configure PFC.
+
+**Verification required**  Verify both administrative and operational modes. Confirm that the switch no longer sends pause when the queue fills.
+
+### ios-10g-fiber-pause-sender
+
+**Lossless Ethernet** · Catalyst 6500, Cisco IOS 15.4SY, fixed-rate 10G fiber Ethernet port · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup2T/15_2_sy_swcg_2T/configuring_interfaces.html)
+
+IEEE 802.3x pause applies to the entire link. Only explicit directions are requested. Verify the exact optic and line card. This does not configure PFC.
+
+**Verification required**  Burst toward the port, then check whether transmit pause increments match the far-end receive increments.
+
+### ios-10g-fiber-pause-receiver
+
+**Lossless Ethernet** · Catalyst 6500, Cisco IOS 15.4SY, fixed-rate 10G fiber Ethernet port · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup2T/15_2_sy_swcg_2T/configuring_interfaces.html)
+
+IEEE 802.3x pause applies to the entire link. Only explicit directions are requested. Verify the exact optic and line card. This does not configure PFC.
+
+**Verification required**  Send controlled pause requests from the peer. Observe the queue drain and resumed traffic on the local port.
+
+### ios-10g-fiber-pause-send-unspecified
+
+**Ethernet pause** · Catalyst 6500, Cisco IOS 15.4SY, fixed-rate 10G fiber Ethernet port · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup2T/15_2_sy_swcg_2T/configuring_interfaces.html)
+
+IEEE 802.3x pause applies to the entire link. Only explicit directions are requested. Verify the exact optic and line card. This does not configure PFC.
+
+**Verification required**  Capture the existing send setting before and after enabling receive. Confirm the other direction did not change.
+
+### ios-10g-fiber-pause-receive-unspecified
+
+**Ethernet pause** · Catalyst 6500, Cisco IOS 15.4SY, fixed-rate 10G fiber Ethernet port · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup2T/15_2_sy_swcg_2T/configuring_interfaces.html)
+
+IEEE 802.3x pause applies to the entire link. Only explicit directions are requested. Verify the exact optic and line card. This does not configure PFC.
+
+**Verification required**  Capture the existing receive setting before and after enabling send. Confirm the other direction did not change.
+
 ## [iosxe](../fixtures/hardware/iosxe.json)
 
 ### iosxe-c9300-ptp-boundary
@@ -1711,6 +1759,54 @@ A deliberately permissive example preserves certificate exceptions for review. I
 Different certificate outcomes must survive independent selection. No traffic or certificate material is used.
 
 **Verification required**  Compare each certificate decision in the preview. Confirm exceptions have been explicitly authorized.
+
+### iosxe-10g-fiber-pause-both-on
+
+**Lossless Ethernet** · Catalyst 4500, standalone IOS XE 3.11.xE, fixed-rate 10G fiber Ethernet port · [Reference](https://www.cisco.com/c/dam/en/us/td/docs/switches/lan/catalyst4500/XE3-11-0E/configuration/guide/xe-311-cg.pdf#page=466)
+
+IEEE 802.3x pause applies to the entire link. Only explicit directions are requested. Verify the exact optic and line card. This does not configure PFC. The 4500 guide describes 10G defaults and shows both directions active. Applying the send command on this module still needs device confirmation.
+
+**Verification required**  Use isolated bursts in both directions. Check each pair of transmit and receive counters and measure packet loss independently.
+
+### iosxe-10g-fiber-pause-both-off
+
+**Lossless Ethernet** · Catalyst 4500, standalone IOS XE 3.11.xE, fixed-rate 10G fiber Ethernet port · [Reference](https://www.cisco.com/c/dam/en/us/td/docs/switches/lan/catalyst4500/XE3-11-0E/configuration/guide/xe-311-cg.pdf#page=466)
+
+IEEE 802.3x pause applies to the entire link. Only explicit directions are requested. Verify the exact optic and line card. This does not configure PFC. The 4500 guide describes 10G defaults and shows both directions active. Applying the send command on this module still needs device confirmation.
+
+**Verification required**  Verify both administrative and operational modes. Confirm that the switch no longer sends pause when the queue fills.
+
+### iosxe-10g-fiber-pause-sender
+
+**Lossless Ethernet** · Catalyst 4500, standalone IOS XE 3.11.xE, fixed-rate 10G fiber Ethernet port · [Reference](https://www.cisco.com/c/dam/en/us/td/docs/switches/lan/catalyst4500/XE3-11-0E/configuration/guide/xe-311-cg.pdf#page=466)
+
+IEEE 802.3x pause applies to the entire link. Only explicit directions are requested. Verify the exact optic and line card. This does not configure PFC. The 4500 guide describes 10G defaults and shows both directions active. Applying the send command on this module still needs device confirmation.
+
+**Verification required**  Burst toward the port, then check whether transmit pause increments match the far-end receive increments.
+
+### iosxe-10g-fiber-pause-receiver
+
+**Lossless Ethernet** · Catalyst 4500, standalone IOS XE 3.11.xE, fixed-rate 10G fiber Ethernet port · [Reference](https://www.cisco.com/c/dam/en/us/td/docs/switches/lan/catalyst4500/XE3-11-0E/configuration/guide/xe-311-cg.pdf#page=466)
+
+IEEE 802.3x pause applies to the entire link. Only explicit directions are requested. Verify the exact optic and line card. This does not configure PFC. The 4500 guide describes 10G defaults and shows both directions active. Applying the send command on this module still needs device confirmation.
+
+**Verification required**  Send controlled pause requests from the peer. Observe the queue drain and resumed traffic on the local port.
+
+### iosxe-10g-fiber-pause-send-unspecified
+
+**Ethernet pause** · Catalyst 4500, standalone IOS XE 3.11.xE, fixed-rate 10G fiber Ethernet port · [Reference](https://www.cisco.com/c/dam/en/us/td/docs/switches/lan/catalyst4500/XE3-11-0E/configuration/guide/xe-311-cg.pdf#page=466)
+
+IEEE 802.3x pause applies to the entire link. Only explicit directions are requested. Verify the exact optic and line card. This does not configure PFC. The 4500 guide describes 10G defaults and shows both directions active. Applying the send command on this module still needs device confirmation.
+
+**Verification required**  Capture the existing send setting before and after enabling receive. Confirm the other direction did not change.
+
+### iosxe-10g-fiber-pause-receive-unspecified
+
+**Ethernet pause** · Catalyst 4500, standalone IOS XE 3.11.xE, fixed-rate 10G fiber Ethernet port · [Reference](https://www.cisco.com/c/dam/en/us/td/docs/switches/lan/catalyst4500/XE3-11-0E/configuration/guide/xe-311-cg.pdf#page=466)
+
+IEEE 802.3x pause applies to the entire link. Only explicit directions are requested. Verify the exact optic and line card. This does not configure PFC. The 4500 guide describes 10G defaults and shows both directions active. Applying the send command on this module still needs device confirmation.
+
+**Verification required**  Capture the existing receive setting before and after enabling send. Confirm the other direction did not change.
 
 ## [iosxe_sdwan](../fixtures/hardware/iosxe_sdwan.json)
 

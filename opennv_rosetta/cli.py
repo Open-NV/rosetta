@@ -416,8 +416,15 @@ def main():
     ethernet.add_argument("peer", type=Path, metavar="right")
     ethernet.add_argument("--left-port", help="Exact modeled left interface name")
     ethernet.add_argument("--right-port", help="Exact modeled right interface name")
-    ethernet.add_argument("--left-flowcontrol", type=Path, help="Saved left Cisco pause table")
-    ethernet.add_argument("--right-flowcontrol", type=Path, help="Saved right Cisco pause table")
+    for side in ("left", "right"):
+        ethernet.add_argument(
+            f"--{side}-flowcontrol", type=Path, help=f"Saved {side} Cisco or EOS pause table"
+        )
+        ethernet.add_argument(
+            f"--{side}-flowcontrol-before",
+            type=Path,
+            help=f"Earlier {side} pause table. Supply both earlier and both later tables to compare counter changes.",
+        )
     vpn = commands.add_parser(
         "check-vpn-pair", help="Compare literal import and export route targets for two VRFs"
     )
@@ -977,12 +984,16 @@ def main():
                     peer,
                     left_port=args.left_port,
                     right_port=args.right_port,
-                    left_flowcontrol=args.left_flowcontrol.read_text(encoding="utf-8")
-                    if args.left_flowcontrol
-                    else None,
-                    right_flowcontrol=args.right_flowcontrol.read_text(encoding="utf-8")
-                    if args.right_flowcontrol
-                    else None,
+                    **{
+                        name: getattr(args, name).read_text(encoding="utf-8")
+                        for name in (
+                            "left_flowcontrol",
+                            "right_flowcontrol",
+                            "left_flowcontrol_before",
+                            "right_flowcontrol_before",
+                        )
+                        if getattr(args, name)
+                    },
                 )
             else:
                 result = check_macsec_pair(args.platform, text, args.peer_platform, peer)

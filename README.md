@@ -182,7 +182,7 @@ Use the Rosetta name as the OS argument in each command. For SONiC, use `sonic` 
 <!-- BEGIN OS TABLES -->
 | Operating system | Rosetta name | Features with examples |
 |---|---|---:|
-| Cisco IOS | `ios` | 154 |
+| Cisco IOS | `ios` | 155 |
 | Cisco IOS XE (standalone) | `iosxe` | 172 |
 | Cisco IOS XE (SD-WAN managed) | `iosxe_sdwan` | 146 |
 | Cisco NX-OS | `nxos` | 160 |
@@ -213,7 +213,7 @@ Open a table to see what Rosetta can read and write for that OS. Each entry has 
 | Overlay | GRE and IP tunnels · DMVPN and NHRP · [LISP ingress settings](docs/lisp-itr.md) |
 | Security | Standard IPv4 ACLs · Extended IPv4 ACLs · IPv6 ACLs · MAC ACLs · ACL bindings · Control-plane policing · Firewall · Threat and content policy · MACsec policy · MACsec forwarding · IPsec and IKE · Remote access · TrustSec |
 | Access | BNG and service policies |
-| QoS | Classification · Marking and trust · Policing · Shaping and scheduling · Buffers and WRED · TCAM and hardware profiles |
+| QoS | Classification · Marking and trust · Policing · Shaping and scheduling · Buffers and WRED · [10G link pause](docs/ethernet-pause.md) · TCAM and hardware profiles |
 | Scale | Device resource behavior · Failure and upgrade behavior |
 | Services | Voice and SIP · [IR800 application hosting](docs/ios-ir800.md) |
 
@@ -239,7 +239,7 @@ Open a table to see what Rosetta can read and write for that OS. Each entry has 
 | Overlay | [Routed GRE and Ethernet over GRE](docs/iosxe-eogre.md) · DMVPN and NHRP · VXLAN · EVPN · EVPN multihoming · DC interconnect · [LISP ingress settings](docs/lisp-itr.md) · OTV |
 | Security | Standard IPv4 ACLs · Extended IPv4 ACLs · IPv6 ACLs · MAC ACLs · ACL bindings · Control-plane policing · Firewall · Threat and content policy · MACsec policy · MACsec forwarding · IPsec and IKE · Remote access · TrustSec |
 | Access | BNG and service policies |
-| QoS | Classification · Marking and trust · Policing · Shaping and scheduling · Buffers and WRED · Lossless Ethernet · TCAM and hardware profiles |
+| QoS | Classification · Marking and trust · Policing · Shaping and scheduling · Buffers and WRED · [Link pause](docs/ethernet-pause.md) · TCAM and hardware profiles |
 | Scale | Device resource behavior · Failure and upgrade behavior |
 | Services | Voice and SIP · Application hosting · [TLS proxy (Manager-enrolled SD-Routing only)](docs/xe-sd-routing-scope.md) · [UTD traffic redirection (offline only)](docs/iosxe-utd-service.md) |
 

@@ -4958,8 +4958,12 @@ module opennv-rosetta {
             enum on;
             enum off;
           }
-          mandatory true;
+          description
+            "An omitted mode on an EOS priority fragment conveys no enablement.";
         }
+        must "mode or (../profile = 'eos' and priority)";
+        must "../profile = 'eos' or not(priority)";
+        must "../profile = 'nxos' or not(mode) or mode = 'on'";
         list priority {
           key "id";
           leaf id {

@@ -1006,5 +1006,59 @@
     "native": "interface GigabitEthernet1/0/1\n switchport mode trunk\n rep segment 64 edge primary\n rep block port 0001020000000042 vlan all\n!\n",
     "scope": "Catalyst 3750, IOS 15.0(2)SE",
     "verification": "Check acceptance of the bare synthetic ID on this exact release and compare the displayed configuration."
+  },
+  {
+    "id": "ios-10g-fiber-pause-both-on",
+    "feature": "Lossless Ethernet",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup2T/15_2_sy_swcg_2T/configuring_interfaces.html",
+    "assumption": "IEEE 802.3x pause applies to the entire link. Only explicit directions are requested. Verify the exact optic and line card. This does not configure PFC.",
+    "native": "interface TenGigabitEthernet1/2\n flowcontrol send on\n flowcontrol receive on\n",
+    "scope": "Catalyst 6500, Cisco IOS 15.4SY, fixed-rate 10G fiber Ethernet port",
+    "verification": "Use isolated bursts in both directions. Check each pair of transmit and receive counters and measure packet loss independently."
+  },
+  {
+    "id": "ios-10g-fiber-pause-both-off",
+    "feature": "Lossless Ethernet",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup2T/15_2_sy_swcg_2T/configuring_interfaces.html",
+    "assumption": "IEEE 802.3x pause applies to the entire link. Only explicit directions are requested. Verify the exact optic and line card. This does not configure PFC.",
+    "native": "interface TenGigabitEthernet1/2\n flowcontrol send off\n flowcontrol receive off\n",
+    "scope": "Catalyst 6500, Cisco IOS 15.4SY, fixed-rate 10G fiber Ethernet port",
+    "verification": "Verify both administrative and operational modes. Confirm that the switch no longer sends pause when the queue fills."
+  },
+  {
+    "id": "ios-10g-fiber-pause-sender",
+    "feature": "Lossless Ethernet",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup2T/15_2_sy_swcg_2T/configuring_interfaces.html",
+    "assumption": "IEEE 802.3x pause applies to the entire link. Only explicit directions are requested. Verify the exact optic and line card. This does not configure PFC.",
+    "native": "interface TenGigabitEthernet1/2\n flowcontrol send on\n flowcontrol receive off\n",
+    "scope": "Catalyst 6500, Cisco IOS 15.4SY, fixed-rate 10G fiber Ethernet port",
+    "verification": "Burst toward the port, then check whether transmit pause increments match the far-end receive increments."
+  },
+  {
+    "id": "ios-10g-fiber-pause-receiver",
+    "feature": "Lossless Ethernet",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup2T/15_2_sy_swcg_2T/configuring_interfaces.html",
+    "assumption": "IEEE 802.3x pause applies to the entire link. Only explicit directions are requested. Verify the exact optic and line card. This does not configure PFC.",
+    "native": "interface TenGigabitEthernet1/2\n flowcontrol send off\n flowcontrol receive on\n",
+    "scope": "Catalyst 6500, Cisco IOS 15.4SY, fixed-rate 10G fiber Ethernet port",
+    "verification": "Send controlled pause requests from the peer. Observe the queue drain and resumed traffic on the local port."
+  },
+  {
+    "id": "ios-10g-fiber-pause-send-unspecified",
+    "feature": "Ethernet pause",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup2T/15_2_sy_swcg_2T/configuring_interfaces.html",
+    "assumption": "IEEE 802.3x pause applies to the entire link. Only explicit directions are requested. Verify the exact optic and line card. This does not configure PFC.",
+    "native": "interface TenGigabitEthernet1/2\n flowcontrol receive on\n",
+    "scope": "Catalyst 6500, Cisco IOS 15.4SY, fixed-rate 10G fiber Ethernet port",
+    "verification": "Capture the existing send setting before and after enabling receive. Confirm the other direction did not change."
+  },
+  {
+    "id": "ios-10g-fiber-pause-receive-unspecified",
+    "feature": "Ethernet pause",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup2T/15_2_sy_swcg_2T/configuring_interfaces.html",
+    "assumption": "IEEE 802.3x pause applies to the entire link. Only explicit directions are requested. Verify the exact optic and line card. This does not configure PFC.",
+    "native": "interface TenGigabitEthernet1/2\n flowcontrol send on\n",
+    "scope": "Catalyst 6500, Cisco IOS 15.4SY, fixed-rate 10G fiber Ethernet port",
+    "verification": "Capture the existing receive setting before and after enabling send. Confirm the other direction did not change."
   }
 ]

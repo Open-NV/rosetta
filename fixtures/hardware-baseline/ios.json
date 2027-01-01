@@ -1,4 +1,146 @@
 {
+  "ios-10g-fiber-pause-both-off": {
+    "native_sha256": "bce2ea75804c5e4298d3d2588a0d6109d226c5bac9218a58fdabdd80ac28d87e",
+    "statements": 3,
+    "syntax_sha256": "b3995902c023b216afc9f862f12b07c2b6a1f4b678bf63250109315431c77459",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "profile": "ios",
+                  "receive-pause": false,
+                  "send-pause": false
+                },
+                "name": "TenGigabitEthernet1/2"
+              },
+              "name": "TenGigabitEthernet1/2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-10g-fiber-pause-both-on": {
+    "native_sha256": "da9c77910345653d8a57e71f44c9186679d7a6b60bc1de4a187e55a70be36b4e",
+    "statements": 3,
+    "syntax_sha256": "40f24dbc27a6e208b4706f56138f5060bcf493bc06b27dd78d4709aecbd5557b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "profile": "ios",
+                  "receive-pause": true,
+                  "send-pause": true
+                },
+                "name": "TenGigabitEthernet1/2"
+              },
+              "name": "TenGigabitEthernet1/2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-10g-fiber-pause-receive-unspecified": {
+    "native_sha256": "9c3ba1bf4cc36fe38add3dc731d3468a5d4ac14039aa688ecfdc4a84242e1a4c",
+    "statements": 2,
+    "syntax_sha256": "9836cfda26ffe47e1ee89d3a119062191f7cd513d6249905f12db85487209e94",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "profile": "ios",
+                  "send-pause": true
+                },
+                "name": "TenGigabitEthernet1/2"
+              },
+              "name": "TenGigabitEthernet1/2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-10g-fiber-pause-receiver": {
+    "native_sha256": "660707fb486a5ccbc424ab2a01361b47d2c8ae1e02566f51c640315b387d57b4",
+    "statements": 3,
+    "syntax_sha256": "459ade372e4a8a6ef79ae7e4a4514970824abafc41fabe9602fda13d7991f91f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "profile": "ios",
+                  "receive-pause": true,
+                  "send-pause": false
+                },
+                "name": "TenGigabitEthernet1/2"
+              },
+              "name": "TenGigabitEthernet1/2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-10g-fiber-pause-send-unspecified": {
+    "native_sha256": "c3e8edc4311af36031d73c360c0a4606d1d01b98d78828d140c71061428fb81f",
+    "statements": 2,
+    "syntax_sha256": "2e8c4da60305300c830b68f249d69d359bafea2667c216e921eb5eee7ef303cd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "profile": "ios",
+                  "receive-pause": true
+                },
+                "name": "TenGigabitEthernet1/2"
+              },
+              "name": "TenGigabitEthernet1/2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-10g-fiber-pause-sender": {
+    "native_sha256": "d2459a31dfe80325cfbb06222e66f2b80c3bef745aea6557d15cba57a5e87571",
+    "statements": 3,
+    "syntax_sha256": "471eed147d8d03b3b11dcaff7368fa3d28a519e9abbd863387d0143841b98352",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "profile": "ios",
+                  "receive-pause": false,
+                  "send-pause": true
+                },
+                "name": "TenGigabitEthernet1/2"
+              },
+              "name": "TenGigabitEthernet1/2"
+            }
+          ]
+        }
+      }
+    }
+  },
   "ios-3750x-egress-queue-shape": {
     "native_sha256": "93f5ddf02193e48e91b10997f2a451af594de97283a2fdb234a7dcb59e419fac",
     "statements": 2,

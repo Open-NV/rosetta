@@ -49,6 +49,7 @@ PORTS = {
     "iosxr": r"(?:GigabitEthernet|TenGigE|HundredGigE|FortyGigE|FourHundredGigE)[0-9]+(?:/[0-9]+){3}",
 }
 CATALYST = r"(?:Ethernet|FastEthernet|GigabitEthernet|TenGigabitEthernet|TwentyFiveGigE|FortyGigabitEthernet|HundredGigE)[0-9]+(?:/[0-9]+){0,3}"
+CATALYST_10G = re.compile(r"TenGigabitEthernet[0-9]+/[0-9]+")
 XR_MTU = {"xr-frame-mtu": "mtu", "xr-ipv4-mtu": "ipv4 mtu", "xr-ipv6-mtu": "ipv6 mtu"}
 SONIC_FIELDS = {
     "sonic-mpls-enabled",
@@ -68,6 +69,24 @@ def _require(condition):
 def _add(settings, values):
     _require(not (settings.keys() & values.keys()))
     settings.update(values)
+
+
+def _validate_catalyst_10g(name, settings):
+    """The documented fixed 10G fiber cases use explicit pause modes."""
+    if CATALYST_10G.fullmatch(name):
+        _require(
+            not {
+                "speed-mbps",
+                "speed-auto",
+                "advertised-speeds-mbps",
+                "duplex",
+                "autonegotiation",
+                "port-settings",
+            }.intersection(settings)
+        )
+        _require(
+            settings.get("receive-pause") != "desired" and settings.get("send-pause") != "desired"
+        )
 
 
 def global_command(profile, stmt, system):
@@ -524,10 +543,13 @@ def validate(system, interfaces):
             _require(settings.get("duplex") != "half" or 1000 not in offers)
         if profile == "iosxr" and "autonegotiation" in settings:
             _require(gigabit)
-        if profile in IOS and (
-            "send-pause" in settings or settings.get("receive-pause") == "desired"
-        ):
-            _require(gigabit)
+        if profile in IOS:
+            # Retain receive-only coverage on other modules with configurable speeds.
+            if settings.get("receive-pause") == "desired":
+                _require(gigabit)
+            if "send-pause" in settings:
+                _require(gigabit or CATALYST_10G.fullmatch(name))
+                _validate_catalyst_10g(name, settings)
         if (
             profile == "iosxe_sdwan"
             and not settings.get("port-settings")

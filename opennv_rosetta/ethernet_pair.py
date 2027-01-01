@@ -295,8 +295,10 @@ def check_ethernet_pair(
     right_port=None,
     left_flowcontrol=None,
     right_flowcontrol=None,
+    left_flowcontrol_before=None,
+    right_flowcontrol_before=None,
 ):
-    """Compare saved intent and optional Cisco pause observations without exposing inputs."""
+    """Compare saved intent and optional pause observations without exposing inputs."""
     reviews = {"physical-link-and-negotiated-state-unverified"}
     issues = set()
     compared = set()
@@ -307,19 +309,15 @@ def check_ethernet_pair(
         return EthernetPairResult(False, ("invalid-or-ambiguous-endpoint",), tuple(reviews), ())
 
     rep_checked = cisco_rep.compare(a, b, issues, reviews, compared)
-    for side, profile, settings, text in (
-        ("left", left_profile, a, left_flowcontrol),
-        ("right", right_profile, b, right_flowcontrol),
-    ):
-        if text is None:
-            continue
-        try:
-            table = cisco_pause.read_table(profile, settings["port-name"], text)
-        except ConfigError:
-            issues.add(f"pause-{side}-invalid-observation")
-            continue
-        settings["observed-pause"] = table
-        cisco_pause.compare(side, settings, table, issues, reviews, compared)
+    cisco_pause.compare_observations(
+        (
+            ("left", left_profile, a, left_flowcontrol, left_flowcontrol_before),
+            ("right", right_profile, b, right_flowcontrol, right_flowcontrol_before),
+        ),
+        issues,
+        reviews,
+        compared,
+    )
 
     if a.get("enabled") is False or b.get("enabled") is False:
         issues.add("port-administratively-disabled")
@@ -363,7 +361,7 @@ def check_ethernet_pair(
         if "observed-pause" in sender and "observed-pause" in receiver:
             tx = sender["observed-pause"]["send"][1]
             rx = receiver["observed-pause"]["receive"][1]
-            if "disagree" not in (tx, rx):
+            if tx in {"on", "off"} and rx in {"on", "off"}:
                 compared.add("pause-" + direction + "-operational")
                 if tx == "on" and rx == "off":
                     issues.add("pause-" + direction + "-active-receiver-disabled")
