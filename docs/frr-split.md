@@ -4,6 +4,12 @@ Use the optional `opennv_rosetta.frr_split` parser for standalone FRR
 files. The ordinary SONiC parser takes CONFIG_DB JSON. The two inputs
 have different ownership and persistence requirements.
 
+For [FlowSpec and BGP-LS](../lab/sonic/split/bgp/), use the dedicated
+`parse-sonic-frr-bgp` and `translate-sonic-frr-bgp` commands. The example
+files configure peers, IPv4 and IPv6 FlowSpec reception, local installation
+interfaces and optional BGP topology export. The pinned routing package
+rejected the RPKI example.
+
 | Family | Modeled configuration |
 | --- | --- |
 | [OSPFv3](https://github.com/FRRouting/frr/blob/master/doc/user/ospf6d.rst) | Router ID, interface area, cost, passive setting, hello and dead intervals and three network types |

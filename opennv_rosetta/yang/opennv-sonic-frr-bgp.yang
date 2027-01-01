@@ -1,0 +1,82 @@
+module opennv-sonic-frr-bgp {
+  yang-version 1.1;
+  namespace "urn:opennv:sonic-frr-bgp";
+  prefix osfb;
+
+  organization "OpenNV";
+  description
+    "A standalone FRRouting BGP file for FlowSpec reception and BGP-LS
+     fabric export. The SONiC configuration database is managed separately.";
+
+  revision 2027-01-01 {
+    description "Add selected IPv4 and IPv6 FlowSpec and BGP-LS controls.";
+    reference "https://docs.frrouting.org/en/stable-10.7/bgp.html";
+  }
+
+  typedef as-number {
+    type uint32 {
+      range "1..4294967295";
+    }
+  }
+
+  container bgp-config {
+    leaf local-as {
+      type as-number;
+      mandatory true;
+    }
+    leaf router-id {
+      type string;
+      description "An IPv4 router ID in dotted decimal notation.";
+    }
+    leaf default-ipv4-unicast {
+      type boolean;
+    }
+    list neighbor {
+      key "address";
+      min-elements 1;
+      leaf address {
+        type string;
+        description "A canonical IPv4 or IPv6 peer address.";
+      }
+      leaf remote-as {
+        type as-number;
+        mandatory true;
+      }
+      leaf passive {
+        type boolean;
+      }
+    }
+    list afi-safi {
+      key "name";
+      min-elements 1;
+      leaf name {
+        type enumeration {
+          enum ipv4-flowspec;
+          enum ipv6-flowspec;
+          enum link-state;
+        }
+      }
+      leaf-list activate {
+        type leafref {
+          path "../../neighbor/address";
+        }
+        min-elements 1;
+      }
+      leaf-list local-install {
+        when "../name != 'link-state'";
+        type string {
+          pattern 'any|Ethernet(0|[1-9][0-9]{0,6})';
+        }
+        description "Select any interface or an explicit list of Ethernet ports.";
+      }
+      container fabric {
+        when "../name = 'link-state'";
+        presence "Advertise topology derived from the BGP fabric.";
+        leaf instance-id {
+          type uint64;
+          description "The BGP-LS identifier encoded as a decimal string in JSON.";
+        }
+      }
+    }
+  }
+}

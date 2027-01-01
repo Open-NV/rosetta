@@ -128,6 +128,17 @@ def test_supplemental_cases_are_discoverable_with_independent_evidence_boundarie
             elif row["feature"] == "RIP and RIPng":
                 assert row["lab_plan"] == "P"
                 assert "native CONFIG_DB integration and persistence" in row["open_checks"]
+            elif row["feature"] in {"FlowSpec", "Link state", "RPKI"}:
+                observed = set(row["local_observations"].split())
+                assert "local-software-forwarding" not in observed
+                if row["feature"] == "RPKI":
+                    assert row["lab_plan"] == "?"
+                    assert observed == {"local-rejection"}
+                    assert "disables RPKI" in row["lab_objective"]
+                else:
+                    assert row["lab_plan"] == "P"
+                    assert {"local-readback", "local-control-plane"} <= observed
+                    assert "native CONFIG_DB integration and persistence" in row["open_checks"]
             elif row["feature"] in ("OSPFv3", "IS-IS"):
                 proto = "ospf6" if row["feature"] == "OSPFv3" else "isis"
                 assert row["frr_file_examples"].split() == [
@@ -185,6 +196,10 @@ def test_supplemental_cases_are_discoverable_with_independent_evidence_boundarie
         "docs/examples/extranet-sonic/frr-tagged.conf",
         "lab/sonic/split/cases.json",
         "lab/sonic/segment/cases.json",
+        "lab/sonic/split/bgp/flowspec.cfg",
+        "lab/sonic/split/bgp/link-state.cfg",
+        "lab/sonic/split/bgp/fabric.cfg",
+        "lab/sonic/split/bgp/rpki.cfg",
         "lab/sonic/split/pbr/policy.cfg",
         "lab/sonic/split/interior/cases.json",
         *(

@@ -4,15 +4,15 @@
 
 Lab target — [SONiC VS](https://github.com/sonic-net/sonic-buildimage/blob/master/platform/vs/README.vsdocker.md) CONFIG_DB and software paths.
 
-Of 211 feature families, **123** have primary examples, **121** have strict offline cases and **122** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 211 feature families, **123** have primary examples, **121** have strict offline cases and **124** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
 | V | 57 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
-| P | 60 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
+| P | 62 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
 | H | 12 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
 | N | 1 | The cited platform source expressly limits support. Check the exact vendor distribution and release. |
-| ? | 40 | Unresolved applicability or lab path. Do not assume support. |
+| ? | 38 | Unresolved applicability or lab path. Do not assume support. |
 | - | 41 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
@@ -186,10 +186,10 @@ Example links open the first case in each group. Vector includes independent exp
 | Origination | V | [local-readback 253](#source-253) · [local-readback 632](#source-632) · [local-readback 634](#source-634) | [Path](../schema/search.md#match-sonic-origination) | [Strict 7](../../fixtures/research/sonic.json#L570) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
 | Path selection | V | [local-readback 252](#source-252) · [local-readback 632](#source-632) | — | [Strict 4](../../fixtures/research/sonic.json#L563) | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
 | Route reflection | V | [local-readback 255](#source-255) · [local-readback 362](#source-362) · [local-readback 363](#source-363) · [local-readback 632](#source-632) | — | [Strict 4](../../fixtures/research/sonic.json#L584) | Client, cluster ID, advertise additional paths, route server and next hop |
-| RPKI | ? | — | — | — | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
+| RPKI | ? | [documented 1610](#source-1610) · [local-rejection 1614](#source-1614) | — | — | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
 | BGP monitoring | V | [local-readback 245](#source-245) · [local-readback 310](#source-310) | [Path](../schema/search.md#match-sonic-bgp-monitoring) | [Strict 2](../../fixtures/research/sonic.json#L514) | BMP targets, pre/post policy, initial dump, VRF and timestamps |
-| FlowSpec | ? | — | — | — | Match components, address families, validation, actions and TCAM distribution |
-| Link state | ? | — | — | — | BGP-LS, topology export, traffic engineering attributes and policy |
+| FlowSpec | P | [caveat 1609](#source-1609) · [documented 1610](#source-1610) · [local-incomplete 1611](#source-1611) · [local-readback 1612](#source-1612) · [local-control-plane 1613](#source-1613) · [local-readback 1615](#source-1615) · [local-control-plane 1616](#source-1616) | — | — | Match components, address families, validation, actions and TCAM distribution |
+| Link state | P | [caveat 1609](#source-1609) · [documented 1610](#source-1610) · [local-readback 1612](#source-1612) · [local-control-plane 1613](#source-1613) · [local-readback 1615](#source-1615) · [local-control-plane 1616](#source-1616) | — | — | BGP-LS, topology export, traffic engineering attributes and policy |
 
 ## Multicast
 
@@ -2903,3 +2903,51 @@ Adding two sequence 5 deny clauses through CONFIG_DB withdrew both previously pe
 **local-software-forwarding** · [SONiC VS master.1318746-cbd805516 live export hold](../../fixtures/captures/sonic/bgp-startup/export-hold/trial.json)
 
 Before changing exports, repeated the two-family import test. The peer received 64 controls, 32 permitted packets and zero blocked packets. Only BGP messages and local tables were checked during the subsequent export change.
+
+### Source 1609
+
+**caveat** · [SONiC VS master.1318746-cbd805516 split routing](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/frrcfgd/frrcfgd.py#L2143)
+
+The pinned frrcfgd address-family mapping lists unicast and EVPN. The separate FRR files below do not establish a CONFIG_DB mapping.
+
+### Source 1610
+
+**documented** · [FRR 10.7 BGP routing files](https://docs.frrouting.org/en/stable-10.7/bgp.html)
+
+The FRR guide documents FlowSpec reception, BGP fabric export and optional RPKI cache commands. Check build options before assuming availability.
+
+### Source 1611
+
+**local-incomplete** · [SONiC VS cbd805516 FRR 10.7.1 trial 1](../../fixtures/captures/sonic/split/bgp/trial-1/trial.json)
+
+The selected running configuration lines appeared but peer startup ended with BgpError before any negotiation was recorded.
+
+### Source 1612
+
+**local-readback** · [SONiC VS cbd805516 FRR 10.7.1 trial 2](../../fixtures/captures/sonic/split/bgp/trial-2/trial.json)
+
+Selected lines returned both FlowSpec families with Ethernet0 and a separate link-state neighbor. Load commands returned zero with diagnostic text. No restart test.
+
+### Source 1613
+
+**local-control-plane** · [SONiC VS cbd805516 FRR 10.7.1 trial 2](../../fixtures/captures/sonic/split/bgp/trial-2/trial.json)
+
+Three peers established sessions. The TCP 443 rules appeared for both families. Withdrawing IPv4 left IPv6 present until its own withdrawal. Link-state negotiation only in this run.
+
+### Source 1614
+
+**local-rejection** · [SONiC VS cbd805516 FRR 10.7.1 trial 3](../../fixtures/captures/sonic/split/bgp/trial-3/trial.json)
+
+The binary reported --disable-rpki, the module was absent and the polling and TCP cache commands failed syntax checks. Other builds need separate validation.
+
+### Source 1615
+
+**local-readback** · [SONiC VS cbd805516 FRR 10.7.1 trial 3](../../fixtures/captures/sonic/split/bgp/trial-3/trial.json)
+
+FRR again returned both FlowSpec families and link-state activation. Fabric export for instance 100 appeared only while enabled.
+
+### Source 1616
+
+**local-control-plane** · [SONiC VS cbd805516 FRR 10.7.1 trial 3](../../fixtures/captures/sonic/split/bgp/trial-3/trial.json)
+
+Independent FlowSpec withdrawals repeated. A peer saw one node and three links in domain 100 and matched all four withdrawals. Local type extraction returned no entries. No packet action or hardware test.

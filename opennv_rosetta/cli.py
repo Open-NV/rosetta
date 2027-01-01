@@ -18,6 +18,7 @@ from . import (
     sonic_asternos_raguard,
     sonic_asternos_source_guard,
     sonic_dell_poe,
+    sonic_frr_bgp,
     translate,
     validate,
 )
@@ -51,6 +52,8 @@ _DISTRIBUTION_COMMANDS = {
 }
 _FILE_COMMANDS = {
     **_DISTRIBUTION_COMMANDS,
+    "parse-sonic-frr-bgp": sonic_frr_bgp,
+    "translate-sonic-frr-bgp": sonic_frr_bgp,
     "parse-eos-ztp": eos_ztp_host,
     "translate-eos-ztp": eos_ztp_host,
 }
@@ -830,6 +833,8 @@ def main():
             )
         if args.action in {"parse-sonic-frr-rip", "translate-sonic-frr-rip", "check-sonic-frr-rip"}:
             cli.error("Cannot read or validate the separate SONiC FRR RIP configuration")
+        if args.action in {"parse-sonic-frr-bgp", "translate-sonic-frr-bgp"}:
+            cli.error("Cannot read or validate the standalone SONiC FRR BGP configuration")
         if args.action == "check-sonic-redirect":
             cli.error("Cannot read or validate the SONiC redirect observation")
         if args.action == "audit-macsec-template":

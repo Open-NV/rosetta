@@ -4,7 +4,7 @@ Rosetta checks network configuration files and translates supported settings bet
 
 **Pre-alpha.** Review the output and test it in a lab before deploying it.
 
-**Help test Rosetta with real production configs.** We developed and tested most features in virtual labs. [Test an authorized copy offline](#help-test-rosetta-on-real-networks) and [contribute a sanitized example](CONTRIBUTING.md#share-a-production-example). We welcome both successful conversions and cases where Rosetta missed or changed a setting.
+**Help test Rosetta with real production configs.** We developed and tested most features in virtual labs. [Try an authorized copy offline](#help-test-rosetta-on-real-networks) and [contribute a sanitized example](CONTRIBUTING.md#share-a-production-example). Tell us what worked, what changed or what Rosetta missed. Keep the original file private.
 
 OpenNV Rosetta is a fork of [NTC Rosetta](https://github.com/networktocode/ntc-rosetta) by **Network to Code**. [Credits](NOTICE) · [Apache 2.0 license](LICENSE)
 
@@ -161,7 +161,7 @@ Try [a BGP neighbor on EOS or VyOS](docs/openconfig-bgp.md), [a tagged IOS XE li
 
 ## Help test Rosetta on real networks
 
-For [165 of 211 feature families](inventory/qualification.md), we confirmed that a virtual device kept at least one setting. We checked traffic forwarding for 39. A test on one OS covers only the settings we tried. Examples from physical switches, WAN routers and SD-WAN controllers help us find differences across models and software releases.
+For [165 of 211 feature families](inventory/qualification.md), we confirmed that a virtual device kept at least one setting. We checked traffic forwarding for 39. A test on one OS covers only the settings we tried. We especially need examples from Cisco IOS, NX-OS, IOS XR and SD-WAN managed IOS XE. For hardware features such as MACsec, tell us whether you checked the settings or also verified encryption on the wire.
 
 **Test locally.** Use a copy you have permission to test. Keep the file and report outside the repository. For an Arista EOS file in the parent directory, run the command below. For another OS, replace `eos` with its [Rosetta name](#supported-operating-systems).
 

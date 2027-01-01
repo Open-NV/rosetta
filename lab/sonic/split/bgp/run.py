@@ -66,5 +66,8 @@ def run(target):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("target", type=Path)
-    if run(cli.parse_args().target)["phase"] != "complete":
-        raise SystemExit(1)
+    from lab.sonic.split.bgp.report import check
+
+    destination = cli.parse_args().target
+    run(destination)
+    check(json.loads((destination / "trial.json").read_bytes()))

@@ -8,7 +8,10 @@ import struct
 import sys
 import time
 
-from peer_worker import BgpError, encode_message, recv_message
+if __package__:
+    from lab.eos.peer.peer_worker import BgpError, encode_message, recv_message
+else:
+    from peer_worker import BgpError, encode_message, recv_message
 
 TRANSPORT = {
     "ls": ("192.0.2.106", "192.0.2.105", "192.0.2.106"),
@@ -91,11 +94,15 @@ def topology(payload):
             continue
         if attr[:3] != struct.pack("!HB", 16388, 71):
             raise ValueError("unexpected address family")
+        if code == 14 and len(attr) < 5:
+            raise ValueError("missing next hop")
         offset = 3 if code == 15 else 5 + attr[3]
         if offset > len(attr):
             raise ValueError("missing next hop")
         entries = attr[offset:]
         while entries:
+            if len(entries) < 4:
+                raise ValueError("missing topology header")
             kind, length = struct.unpack("!HH", entries[:4])
             if length < 9 or length + 4 > len(entries):
                 raise ValueError("incomplete topology entry")

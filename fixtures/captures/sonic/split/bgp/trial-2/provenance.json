@@ -1,0 +1,23 @@
+{
+  "runner_revision": "638c5bb9babb3b50e0da0fc3dd519d1a908bb334",
+  "runner_sha256": {
+    "lab/sonic/split/bgp/run.py": "3942f4ebd2b347f496e3e1ac8f6b65690f9f737064b75f6ef6893cc1a4f5cf80",
+    "lab/sonic/split/bgp/guest.py": "85b1e73918ed9e3c133d526a791b9cab669d78abefa09b2afeca0183e416f100",
+    "lab/sonic/split/bgp/peer.py": "dccb14100c44391a20fd1c3a360b4bfba9e79429af7d3a92029a0ca0f33f7691",
+    "lab/eos/peer/peer_worker.py": "d24d261d970cd6b81bb7ad309e5aa25130b238271c449c4eb3dfac870ae50cc9",
+    "lab/sonic/rip/probe.py": "deb5546c0b7d49c887c7a39d629cc5993a0d2ec4ad66fd30205750744156daa3",
+    "lab/sonic/frr_lab.py": "a31416aa6de653b25defeabac526133673dad7b0d5359622f3971997974205e1",
+    "lab/sonic/campaign-wan-6.json": "a1e7f9366da9b287fa9988021702cf0f76dd1d29d83ac813253526fb7a1a1e86",
+    "lab/sonic/split/bgp/flowspec.cfg": "bf89365c6d0c9b718df4473dcb2499b9a26bfa33a5a9459a9cd32b62257e34f4",
+    "lab/sonic/split/bgp/link-state.cfg": "6b085a6f9bef2c6eeeb11a1ede26b8c257a73d8dcf1bd5a76f0a63917df67611",
+    "lab/sonic/split/bgp/rpki.cfg": "a39778f7cea17b9364eeed2625aa08184912f4ebba5c1a950dffa8812e248bc1",
+    "lab/sonic/split/bgp/bad-family.cfg": "cdc4dd9eb84cb9b9d7778c50f9749bc83564fe2e8f29c9393873a20090582450"
+  },
+  "artifacts": {
+    "trial.json": "f529a7a88ff1825b4ccf524353b5ff0feb3e19ca7e3fe3ddf5da46fcfb13befb"
+  },
+  "scope": "Dual-stack FlowSpec updates and withdrawals, plus link-state session negotiation.",
+  "release": "master.1318746-cbd805516",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f"
+}

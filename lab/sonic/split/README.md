@@ -37,3 +37,5 @@ matched all nine expectations on build `master.1318746-cbd805516`.
 
 All three packaged daemon binaries were executable and the startup file
 selected `no` for each. Check generated startup state on the target device.
+
+The [BGP trials](bgp/) cover FlowSpec table updates and BGP-LS topology export on the pinned build.
