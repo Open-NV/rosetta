@@ -4,7 +4,7 @@
 
 Lab target — [IOSv](https://developer.cisco.com/docs/modeling-labs/iosv/) and [IOSvL2](https://developer.cisco.com/docs/modeling-labs/iosvl2/) separately.
 
-Of 212 feature families, **156** have primary examples, **137** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 212 feature families, **156** have primary examples, **138** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -68,7 +68,7 @@ Example links open the first case in each group. Vector includes independent exp
 | sFlow | H | [caveat 427](#source-427) | — | [Strict 2](../../fixtures/research/ios.json#L1389) | Collectors, polling, agent ID, ingress/egress and sample rates |
 | SPAN and ERSPAN | X | [excluded 11](#source-11) | — | [Strict 1](../../fixtures/research/ios.json#L1536) · [Plan 1](../../fixtures/hardware/ios.json#L75) | Local, remote, tunnel session ID, filtering, truncation and replication |
 | Packet capture | P | [caveat 1086](#source-1086) | — | [Inspect 1](../../fixtures/research/ios.json#L1137) | Embedded capture, direction, circular buffer, ACL and export |
-| Active probes | V | [documented 3](#source-3) | — | [Strict 7](../../fixtures/research/ios.json#L206) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
+| Active probes | V | [documented 3](#source-3) | — | [Strict 10](../../fixtures/research/ios.json#L206) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
 | Counters and thresholds | P | — | — | [Strict 2](../../fixtures/research/ios.json#L1144) | Counter width, refresh, clear, link transitions, rates and storms |
 | Environmental alarms | H | — | — | [Plan 2](../../fixtures/hardware/ios.json#L111) | Power budget, sensors, fan thresholds and failure notifications |
 
@@ -87,7 +87,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Breakout and lanes | H | [documented 1125](#source-1125) · [documented 1126](#source-1126) | — | [Plan 7](../../fixtures/hardware/ios.json#L444) | Profile selection, child interfaces, naming, reload and dependency order |
 | PoE | H | — | — | [Plan 4](../../fixtures/hardware/ios.json#L21) | Inline power, class, policing, negotiation and fault recovery |
 | Chassis and stacking | H | — | — | [Strict 13](../../fixtures/research/ios.json#L3146) · [Plan 3](../../fixtures/hardware/ios.json#L3) | Stack member IDs, priorities, virtual chassis, SVL and dual-active detection, VDC, slot power, processor power profiles, feed redundancy and module provisioning |
-| Link detection | P | — | — | [Plan 1](../../fixtures/hardware/ios.json#L48) | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
+| Link detection | P | — | — | [Strict 16](../../fixtures/research/ios.json#L3664) · [Plan 1](../../fixtures/hardware/ios.json#L48) | Carrier delay, debounce, dampening, UDLD, errdisable, recovery and Ethernet line-protocol tracking. Managed XE covers individual and grouped link tracking |
 | Loopback | V | — | — | [Strict 1](../../fixtures/research/ios.json#L885) | Numbered, host routes, secondary addresses, VRF, source use |
 | Ethernet WAN | V | [documented 434](#source-434) | — | [Strict 1](../../fixtures/research/ios.json#L1417) | Routed and tagged handoffs, /31 and /127 endpoints, service VRFs, MTU, edge policy and link protection |
 | Routed Ethernet | T | [vendor-pass 10](#source-10) | — | [Strict 1](../../fixtures/research/ios.json#L507) | No switchport, unnumbered, v4/v6, VRF, secondary address |
@@ -153,7 +153,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Static routes | V | — | — | [Vector 9](../../fixtures/typed/ios.json#L2210) · [Strict 15](../../fixtures/research/ios.json#L3) | v4/v6, default, recursive, discard, distance, tag, name, numeric and BFD tracking, floating routes and VRF |
+| Static routes | V | — | — | [Vector 9](../../fixtures/typed/ios.json#L2210) · [Strict 17](../../fixtures/research/ios.json#L3) | v4/v6, default, recursive, discard, distance, tag, name, numeric and BFD tracking, floating routes and VRF |
 | Policy-based routing | V | — | — | [Vector 2](../../fixtures/typed/ios.json#L3568) · [Strict 1](../../fixtures/research/ios.json#L514) | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | P | — | — | [Strict 1](../../fixtures/research/ios.json#L563) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
 | BFD | X | [excluded 8](#source-8) | — | [Strict 10](../../fixtures/research/ios.json#L584) · [Plan 1](../../fixtures/hardware/ios.json#L93) | Single/multihop, echo, timers, demand mode, bundle members, per-family destinations, profiles, protocol binding, tracked static route withdrawal and recovery |

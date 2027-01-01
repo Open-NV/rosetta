@@ -3,6 +3,7 @@
 Run these commands from the [development checkout](project-guide.md#try-it-offline). They use saved configurations and never start a guest or connect to a device.
 
 ```sh
+python -m tools.replay_snippets --feature ethernet-tracking
 python -m tools.replay_snippets --feature mac-learning
 python -m tools.replay_snippets --feature 'Port speed and duplex'
 python -m tools.replay_snippets --feature NETCONF --feature 'Static routes'

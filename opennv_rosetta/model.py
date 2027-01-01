@@ -288,6 +288,7 @@ def validate(candidate):
         nat64_checks,
         nbar,
         neighbor_discovery,
+        object_tracking,
         ospfv3,
         redistribution,
         sonic,
@@ -532,10 +533,7 @@ def validate(candidate):
             if row["profile"] == "sonic" and row["interface"] not in vlan_names:
                 raise ConfigError("SONiC DHCPv6 relay interface must reference a configured VLAN")
     fhrp.validate_system(system)
-    if {row["id"] for row in system.get("interface-track", [])} & {
-        row["id"] for row in device.get("active-probes", {}).get("track", [])
-    }:
-        raise ConfigError("A tracking object cannot have multiple sources")
+    object_tracking.validate(device)
     if "packet-filters" in device:
         validate_filters(device["packet-filters"])
     validate_lists(device.get("access-lists", {}).get("cli-acl", []))
@@ -1165,6 +1163,9 @@ KEYS = {
     "pbr-hop": ("address",),
     "pbr-attachment": ("family",),
     "interface-track": ("id",),
+    "track-list": ("id",),
+    "route-track": ("id",),
+    "track-member": ("id",),
     "priority-track": ("object",),
     "vrrp-group": ("name",),
     "lldp-port": ("name",),
@@ -1488,6 +1489,8 @@ def merge(candidate, running):
             raise ConfigError(
                 "Supply a complete SONiC PFC watchdog table instead of merging partial controls"
             )
+        if member in {"cisco-carrier", "track-list", "route-track"} and old != new:
+            raise ConfigError("Review changes to Ethernet timers and tracking lists as a unit")
         if member == "mac-learning" and old != new:
             raise ConfigError("Review MAC learning changes as a unit")
         if member == "mac-aging" and old != new:

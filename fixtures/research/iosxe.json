@@ -5045,5 +5045,194 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9600/software/release/26-x/configuration_guide/sys_mgmt/b_26x_sys_mgmt_9600_cg/administering_the_device.html",
     "assumption": "Catalyst 9600 26.x documents VLAN 4093 as the upper limit. Other releases may differ. An explicit enable can be omitted from saved text.",
     "native": "vlan 4093\nmac address-table learning vlan 4093\n"
+  },
+  {
+    "id": "iosxe-links-and",
+    "feature": "ethernet-tracking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iap-eot-xe.html",
+    "assumption": "Line state and IPv4 routing availability are separate inputs to the same decision.",
+    "native": "interface GigabitEthernet1\n ip address 192.0.2.1 255.255.255.252\ninterface GigabitEthernet2\n ip address 198.51.100.1 255.255.255.252\ntrack 11 interface GigabitEthernet1 line-protocol\ntrack 12 interface GigabitEthernet2 ip routing\ntrack 91 list boolean and\n object 11\n object 12\n"
+  },
+  {
+    "id": "iosxe-links-either",
+    "feature": "ethernet-tracking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iap-eot-xe.html",
+    "assumption": "Use the OR form when either tracked input can keep the group up.",
+    "native": "interface GigabitEthernet1\n ip address 192.0.2.1 255.255.255.252\ninterface GigabitEthernet2\n ip address 198.51.100.1 255.255.255.252\ntrack 11 interface GigabitEthernet1 line-protocol\ntrack 12 interface GigabitEthernet2 ip routing\ntrack 92 list boolean or\n object 11\n object 12\n"
+  },
+  {
+    "id": "iosxe-links-inverted",
+    "feature": "ethernet-tracking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iap-eot-xe.html",
+    "assumption": "Invert only the second member. This list represents a primary path with the backup unavailable.",
+    "native": "interface GigabitEthernet1\n ip address 192.0.2.1 255.255.255.252\ninterface GigabitEthernet2\n ip address 198.51.100.1 255.255.255.252\ntrack 11 interface GigabitEthernet1 line-protocol\ntrack 12 interface GigabitEthernet2 ip routing\ntrack 93 list boolean and\n object 11\n object 12 not\n"
+  },
+  {
+    "id": "iosxe-links-weight",
+    "feature": "ethernet-tracking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iap-eot-xe.html",
+    "assumption": "Only the higher weight can reach 30 on its own. Keep the separate recovery and loss thresholds.",
+    "native": "interface GigabitEthernet1\n ip address 192.0.2.1 255.255.255.252\ninterface GigabitEthernet2\n ip address 198.51.100.1 255.255.255.252\ntrack 11 interface GigabitEthernet1 line-protocol\ntrack 12 interface GigabitEthernet2 ip routing\ntrack 94 list threshold weight\n object 11 weight 30\n object 12 weight 10\n threshold weight up 30 down 15\n"
+  },
+  {
+    "id": "iosxe-links-percentage",
+    "feature": "ethernet-tracking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iap-eot-xe.html",
+    "assumption": "Use member count, with both inputs needed for recovery at 75 percent. Check actual rounding on the router.",
+    "native": "interface GigabitEthernet1\n ip address 192.0.2.1 255.255.255.252\ninterface GigabitEthernet2\n ip address 198.51.100.1 255.255.255.252\ntrack 11 interface GigabitEthernet1 line-protocol\ntrack 12 interface GigabitEthernet2 ip routing\ntrack 95 list threshold percentage\n object 11\n object 12\n threshold percentage up 75 down 25\n"
+  },
+  {
+    "id": "iosxe-links-spaced-name",
+    "feature": "ethernet-tracking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iap-eot-xe.html",
+    "assumption": "The space between Ethernet type and slot can appear in running configuration. Keep the subinterface number.",
+    "native": "interface GigabitEthernet1/0/1.77\n encapsulation dot1Q 77\n ip address 192.0.2.5 255.255.255.252\ntrack 43 interface GigabitEthernet 1/0/1.77 ip routing\n"
+  },
+  {
+    "id": "iosxe-links-ipv6",
+    "feature": "ethernet-tracking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iap-eot-xe.html",
+    "assumption": "Preserve address family on a numbered Ethernet port. The last object number depends on release.",
+    "native": "interface GigabitEthernet1\n ipv6 address 2001:db8:1::1/64\ntrack 1000 interface GigabitEthernet 1 ipv6 routing\n"
+  },
+  {
+    "id": "iosxe-links-vrrp-default",
+    "feature": "ethernet-tracking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/command/fhp-cr-book.pdf#page=130",
+    "assumption": "Leave the default reduction unspecified.",
+    "native": "fhrp version vrrp v3\ninterface GigabitEthernet1\n ip address 192.0.2.1 255.255.255.252\ninterface GigabitEthernet2\n ip address 198.51.100.1 255.255.255.252\ntrack 11 interface GigabitEthernet1 line-protocol\ntrack 12 interface GigabitEthernet2 ip routing\ntrack 92 list boolean or\n object 11\n object 12\ninterface GigabitEthernet3\n ip address 203.0.113.2 255.255.255.0\n vrrp 10 address-family ipv4\n  address 203.0.113.1 primary\n  priority 125\n  track 92\n"
+  },
+  {
+    "id": "iosxe-links-vrrp-priority",
+    "feature": "ethernet-tracking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/command/fhp-cr-book.pdf#page=130",
+    "assumption": "Reduce priority from 125 to 85 when the group goes down.",
+    "native": "fhrp version vrrp v3\ninterface GigabitEthernet1\n ip address 192.0.2.1 255.255.255.252\ninterface GigabitEthernet2\n ip address 198.51.100.1 255.255.255.252\ntrack 11 interface GigabitEthernet1 line-protocol\ntrack 12 interface GigabitEthernet2 ip routing\ntrack 92 list boolean or\n object 11\n object 12\ninterface GigabitEthernet3\n ip address 203.0.113.2 255.255.255.0\n vrrp 10 address-family ipv4\n  address 203.0.113.1 primary\n  priority 125\n  track 92 decrement 40\n"
+  },
+  {
+    "id": "iosxe-links-vrrp-shutdown",
+    "feature": "ethernet-tracking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/command/fhp-cr-book.pdf#page=130",
+    "assumption": "Track a group and request shutdown on failure. A peer is needed to observe handoff.",
+    "native": "fhrp version vrrp v3\ninterface GigabitEthernet1\n ip address 192.0.2.1 255.255.255.252\ninterface GigabitEthernet2\n ip address 198.51.100.1 255.255.255.252\ntrack 11 interface GigabitEthernet1 line-protocol\ntrack 12 interface GigabitEthernet2 ip routing\ntrack 92 list boolean or\n object 11\n object 12\ninterface GigabitEthernet3\n ip address 203.0.113.2 255.255.255.0\n vrrp 10 address-family ipv4\n  address 203.0.113.1 primary\n  priority 125\n  track 92 shutdown\n"
+  },
+  {
+    "id": "iosxe-links-carrier-immediate",
+    "feature": "ethernet-tracking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-c1.html",
+    "assumption": "An explicit zero disables the carrier hold.",
+    "native": "interface GigabitEthernet0/0\n carrier-delay 0\n"
+  },
+  {
+    "id": "iosxe-links-carrier-seconds",
+    "feature": "ethernet-tracking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-c1.html",
+    "assumption": "Preserve the upper seconds value where supported.",
+    "native": "interface GigabitEthernet0/0\n carrier-delay 60\n"
+  },
+  {
+    "id": "iosxe-links-carrier-milliseconds",
+    "feature": "ethernet-tracking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-c1.html",
+    "assumption": "Keep the millisecond unit even when the value equals a whole second.",
+    "native": "interface GigabitEthernet0/0\n carrier-delay msec 1000\n"
+  },
+  {
+    "id": "iosxe-links-timer-layers",
+    "feature": "ethernet-tracking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp/command/iap-cr-book/iap-a1.html",
+    "assumption": "An interface carrier timer, the tracker waiting for that timer and a client notification delay are distinct.",
+    "native": "interface GigabitEthernet1\n carrier-delay msec 250\ntrack 11 interface GigabitEthernet1 line-protocol\n carrier-delay\n delay up 30 down 3\n"
+  },
+  {
+    "id": "iosxe-links-list-delay",
+    "feature": "ethernet-tracking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp/command/iap-cr-book/iap-a1.html",
+    "assumption": "On recovery, wait for the tracked group as well as the underlying link. A zero down timer remains explicit.",
+    "native": "interface GigabitEthernet1\n ip address 192.0.2.1 255.255.255.252\ninterface GigabitEthernet2\n ip address 198.51.100.1 255.255.255.252\ntrack 11 interface GigabitEthernet1 line-protocol\n delay down 0 up 8\ntrack 12 interface GigabitEthernet2 ip routing\ntrack 91 list boolean and\n object 11\n object 12\n delay up 20\n"
+  },
+  {
+    "id": "iosxe-links-backup",
+    "feature": "ethernet-tracking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iap-eot-xe.html",
+    "assumption": "The primary route refers to an AND list. Keep the backup administrative distance independent.",
+    "native": "interface GigabitEthernet1\n ip address 192.0.2.1 255.255.255.252\ninterface GigabitEthernet2\n ip address 198.51.100.1 255.255.255.252\ntrack 11 interface GigabitEthernet1 line-protocol\ntrack 12 interface GigabitEthernet2 ip routing\ntrack 91 list boolean and\n object 11\n object 12\nip route 203.0.113.0 255.255.255.0 192.0.2.2 track 91\nip route 203.0.113.0 255.255.255.0 198.51.100.2 230\n"
+  },
+  {
+    "id": "iosxe-links-nested",
+    "feature": "ethernet-tracking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp/command/iap-cr-book/iap-t1.html",
+    "assumption": "An OR group feeds another list with a routing check. Confirm nested list support on the target release.",
+    "native": "interface GigabitEthernet1\n ip address 192.0.2.1 255.255.255.252\ninterface GigabitEthernet2\n ip address 198.51.100.1 255.255.255.252\ntrack 11 interface GigabitEthernet1 line-protocol\ntrack 12 interface GigabitEthernet2 ip routing\ntrack 92 list boolean or\n object 11\n object 12\ntrack 13 interface GigabitEthernet1 ip routing\ntrack 91 list boolean and\n object 92\n object 13\nip route 203.0.113.0 255.255.255.0 192.0.2.2 track 91\nip route 203.0.113.0 255.255.255.0 198.51.100.2 230\n"
+  },
+  {
+    "id": "iosxe-links-weight-default",
+    "feature": "ethernet-tracking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/ipapp/command/reference/iap_l1.html",
+    "assumption": "Store an omitted member weight without assuming a platform default or successful recovery.",
+    "native": "interface GigabitEthernet1\n ip address 192.0.2.1 255.255.255.252\ninterface GigabitEthernet2\n ip address 198.51.100.1 255.255.255.252\ntrack 11 interface GigabitEthernet1 line-protocol\ntrack 12 interface GigabitEthernet2 ip routing\ntrack 96 list threshold weight\n object 11\n object 12 weight 25\n threshold weight up 20\n"
+  },
+  {
+    "id": "iosxe-links-prefix",
+    "feature": "ethernet-tracking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp/command/iap-cr-book/iap-t1.html",
+    "assumption": "Require both line state and an exact IPv4 route. A missing route may be learned dynamically.",
+    "native": "interface GigabitEthernet1\n ip address 192.0.2.1 255.255.255.252\ninterface GigabitEthernet2\n ip address 198.51.100.1 255.255.255.252\ntrack 11 interface GigabitEthernet1 line-protocol\ntrack 41 ip route 198.51.100.0/30 reachability\n delay down 10\ntrack 91 list boolean and\n object 11\n object 41\nip route 203.0.113.0 255.255.255.0 192.0.2.2 track 91\nip route 203.0.113.0 255.255.255.0 198.51.100.2 230\n"
+  },
+  {
+    "id": "iosxe-links-vrf-metric",
+    "feature": "ethernet-tracking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp/command/iap-cr-book/iap-t1.html",
+    "assumption": "Track the scaled metric inside VRF 101. The lower threshold restores eligibility.",
+    "native": "vrf definition 101\n address-family ipv4\n exit-address-family\n!\ntrack 42 ip route 192.0.2.0/24 metric threshold\n ip vrf 101\n threshold metric down 220 up 190\n delay up 30 down 5\n"
+  },
+  {
+    "id": "iosxe-links-ipv6-metric",
+    "feature": "ethernet-tracking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-addressing/ip-addressing/m_iap-ipv6-route-track.html",
+    "assumption": "Check IPv6 route metric independently of Ethernet line state. Preserve the high and low values.",
+    "native": "track 51 ipv6 route 2001:db8:100::/48 metric threshold\n threshold metric up 200 down 240\n delay up 5\n"
+  },
+  {
+    "id": "iosxe-links-ipv6-vrf",
+    "feature": "ethernet-tracking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-addressing/ip-addressing/m_iap-ipv6-route-track.html",
+    "assumption": "The route lookup selects the IPv6 VRF under the tracked object.",
+    "native": "vrf definition BLUE\n address-family ipv6\n exit-address-family\n!\ntrack 52 ipv6 route 2001:db8::/32 reachability\n ipv6 vrf BLUE\n"
+  },
+  {
+    "id": "iosxe-links-sla-state",
+    "feature": "ethernet-tracking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp/command/iap-cr-book/iap-t1.html",
+    "assumption": "Track the operation state. The operation and its tracking number differ. Both inputs feed the primary route.",
+    "native": "interface GigabitEthernet1\n ip address 192.0.2.1 255.255.255.252\ninterface GigabitEthernet2\n ip address 198.51.100.1 255.255.255.252\ntrack 11 interface GigabitEthernet1 line-protocol\nip sla 101\n icmp-echo 192.0.2.2 source-interface GigabitEthernet1\n frequency 10\n timeout 1000\nip sla schedule 101 life forever start-time now\ntrack 31 ip sla 101 state\n delay up 10 down 5\ntrack 91 list boolean and\n object 11\n object 31\nip route 203.0.113.0 255.255.255.0 192.0.2.2 track 91\nip route 203.0.113.0 255.255.255.0 198.51.100.2 230\n"
+  },
+  {
+    "id": "iosxe-links-sla-default",
+    "feature": "ethernet-tracking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp/command/iap-cr-book/iap-t1.html",
+    "assumption": "Keep the implicit tracking mode unresolved. The operation and its tracking number differ. Both inputs feed the primary route.",
+    "native": "interface GigabitEthernet1\n ip address 192.0.2.1 255.255.255.252\ninterface GigabitEthernet2\n ip address 198.51.100.1 255.255.255.252\ntrack 11 interface GigabitEthernet1 line-protocol\nip sla 101\n icmp-echo 192.0.2.2 source-interface GigabitEthernet1\n frequency 10\n timeout 1000\nip sla schedule 101 life forever start-time now\ntrack 31 ip sla 101\n delay up 10 down 5\ntrack 91 list boolean and\n object 11\n object 31\nip route 203.0.113.0 255.255.255.0 192.0.2.2 track 91\nip route 203.0.113.0 255.255.255.0 198.51.100.2 230\n"
+  },
+  {
+    "id": "iosxe-links-sla-reachability",
+    "feature": "ethernet-tracking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp/command/iap-cr-book/iap-t1.html",
+    "assumption": "Track reachability separately from line state. The operation and its tracking number differ. Both inputs feed the primary route.",
+    "native": "interface GigabitEthernet1\n ip address 192.0.2.1 255.255.255.252\ninterface GigabitEthernet2\n ip address 198.51.100.1 255.255.255.252\ntrack 11 interface GigabitEthernet1 line-protocol\nip sla 101\n icmp-echo 192.0.2.2 source-interface GigabitEthernet1\n frequency 10\n timeout 1000\nip sla schedule 101 life forever start-time now\ntrack 31 ip sla 101 reachability\n delay up 10 down 5\ntrack 91 list boolean and\n object 11\n object 31\nip route 203.0.113.0 255.255.255.0 192.0.2.2 track 91\nip route 203.0.113.0 255.255.255.0 198.51.100.2 230\n"
+  },
+  {
+    "id": "iosxe-links-asymmetric",
+    "feature": "ethernet-tracking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-c1.html",
+    "assumption": "Both directional commands were rejected on Catalyst 8000V 17.18.5. Keep the documented syntax for other platforms and check port support.",
+    "native": "interface GigabitEthernet2\n carrier-delay up 5\n carrier-delay down msec 50\n"
+  },
+  {
+    "id": "iosxe-links-directional-zero",
+    "feature": "ethernet-tracking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-c1.html",
+    "assumption": "Set only the down delay, leaving recovery unspecified.",
+    "native": "interface TenGigabitEthernet0/1/0\n carrier-delay down msec 0\n"
   }
 ]

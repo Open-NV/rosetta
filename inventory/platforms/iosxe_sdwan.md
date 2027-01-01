@@ -4,14 +4,14 @@
 
 Lab target — [Catalyst 8000V SD-WAN](https://software.cisco.com/download/home/286327102/type) plus managed lab.
 
-Of 212 feature families, **149** have primary examples, **119** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 212 feature families, **150** have primary examples, **120** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
 | P | 2 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
-| C | 138 | Controller-managed. Use an onboarded virtual cEdge and compatible Manager and control components. A standalone CLI cannot prove policy delivery. |
+| C | 139 | Controller-managed. Use an onboarded virtual cEdge and compatible Manager and control components. A standalone CLI cannot prove policy delivery. |
 | H | 14 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
-| ? | 42 | Unresolved applicability or lab path. Do not assume support. |
+| ? | 41 | Unresolved applicability or lab path. Do not assume support. |
 | - | 16 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
@@ -85,7 +85,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Breakout and lanes | H | [documented 144](#source-144) | [Path](../schema/search.md#match-iosxe_sdwan-breakout-and-lanes) | [Plan 3](../../fixtures/hardware/iosxe_sdwan.json#L93) | Profile selection, child interfaces, naming, reload and dependency order |
 | PoE | H | [documented 610](#source-610) · [caveat 611](#source-611) | [Path](../schema/search.md#match-iosxe_sdwan-poe) | [Plan 3](../../fixtures/hardware/iosxe_sdwan.json#L624) | Inline power, class, policing, negotiation and fault recovery |
 | Chassis and stacking | H | [documented 650](#source-650) · [documented 743](#source-743) | [Path](../schema/search.md#match-iosxe_sdwan-chassis-and-stacking) | — | Stack member IDs, priorities, virtual chassis, SVL and dual-active detection, VDC, slot power, processor power profiles, feed redundancy and module provisioning |
-| Link detection | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-link-detection) | — | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
+| Link detection | C | [documented 1702](#source-1702) | [Path](../schema/search.md#match-iosxe_sdwan-link-detection) | [Strict 9](../../fixtures/research/iosxe_sdwan.json#L2208) | Carrier delay, debounce, dampening, UDLD, errdisable, recovery and Ethernet line-protocol tracking. Managed XE covers individual and grouped link tracking |
 | Loopback | C | — | [Path](../schema/search.md#match-iosxe_sdwan-loopback) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L640) | Numbered, host routes, secondary addresses, VRF, source use |
 | Ethernet WAN | C | [documented 437](#source-437) | [Path](../schema/search.md#match-iosxe_sdwan-ethernet-wan) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L962) | Routed and tagged handoffs, /31 and /127 endpoints, service VRFs, MTU, edge policy and link protection |
 | Routed Ethernet | C | — | — | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L647) | No switchport, unnumbered, v4/v6, VRF, secondary address |
@@ -138,7 +138,7 @@ Example links open the first case in each group. Vector includes independent exp
 | DHCPv6 | C | [documented 151](#source-151) | [Path](../schema/search.md#match-iosxe_sdwan-dhcpv6) | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L6324) · [Strict 2](../../fixtures/research/iosxe_sdwan.json#L899) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L471) | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
 | DNS proxy and forwarding | C | [documented 153](#source-153) | — | [Strict 4](../../fixtures/research/iosxe_sdwan.json#L1207) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L444) | Listen addresses, conditional forwarding, cache and static mappings |
 | FHRP HSRP | C | [caveat 98](#source-98) · [documented 102](#source-102) | [Path](../schema/search.md#match-iosxe_sdwan-fhrp-hsrp) | [Vector 4](../../fixtures/typed/iosxe_sdwan.json#L2984) · [Strict 2](../../fixtures/research/iosxe_sdwan.json#L381) | v1/v2, group ID, authentication, preempt, timers, virtual MAC and tracking |
-| FHRP VRRP | C | [documented 99](#source-99) · [documented 148](#source-148) | [Path](../schema/search.md#match-iosxe_sdwan-fhrp-vrrp) | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L3104) · [Strict 2](../../fixtures/research/iosxe_sdwan.json#L367) | v2/v3, VRID, owner, sync group, authentication and preemption |
+| FHRP VRRP | C | [documented 99](#source-99) · [documented 148](#source-148) · [documented 1702](#source-1702) | [Path](../schema/search.md#match-iosxe_sdwan-fhrp-vrrp) | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L3104) · [Strict 7](../../fixtures/research/iosxe_sdwan.json#L367) | v2/v3, VRID, owner, sync group, authentication and preemption |
 | FHRP GLBP | ? | [caveat 98](#source-98) · [caveat 897](#source-897) | [Path](../schema/search.md#match-iosxe_sdwan-fhrp-glbp) | — | Weighting, forwarder preempt, load balancing, timers and tracking |
 | Anycast gateway | ? | — | — | — | VARP, distributed gateway, virtual MAC, local route and peer synchronization |
 | NAT44 | C | — | [Path](../schema/search.md#match-iosxe_sdwan-nat44) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L122) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
@@ -1373,3 +1373,9 @@ The managed guide shows optional switchport protection after enabling port secur
 **caveat** · [C8300 C-NIM-8T IGMP snooping](https://www.cisco.com/c/en/us/td/docs/routers/cloud_edge/c8300/Interface_Module_SCG/c-nim-4x-8m-8t/b-c-nim-4x-8m-8t-scg-book/m-c-nim-4x-c-nim-8t-module-cg.html)
 
 Module documentation refers to the Catalyst switch guide. Supplemental samples exercise standalone syntax only. Confirm Manager availability and actual switch behavior on the selected pair of releases.
+
+### Source 1702
+
+**documented** · [Catalyst SD-WAN VRRP interface tracking](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/vrrp-interface-tracking.html)
+
+Cisco describes Boolean and threshold lists with up to 16 members for service-side VRRP. Validate the uplink type, release, Manager delivery and gateway election on a managed pair.

@@ -49,6 +49,7 @@ from . import (
     nbar,
     neighbor_discovery,
     netconf,
+    object_tracking,
     ospf,
     ospfv3,
     pbr,
@@ -907,6 +908,8 @@ class Projection:
             assign(self.system, management.eos_banner_leaf(kind, text), text)
             return True
         if not s.parents and os == "eos" and eos_tracking.consume(line, self.system):
+            return True
+        if object_tracking.consume(os, self.system, s):
             return True
         if not s.parents and fhrp.global_command(os, self.system, line):
             return True

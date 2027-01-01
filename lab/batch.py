@@ -249,6 +249,11 @@ def case_counts(job, folder):
             for row, key in zip(report["cases"], ids, strict=True)
         )
         total = len(ids)
+    elif job.profile == "c8000v" and job.args == ("links",):
+        from lab.c8000v.routing_report import summary
+
+        report = summary(folder / "captures/c8000v-links.psv", links=True)
+        return {"confirmed": report["confirmed"], "grades": report["counts"]}
     elif job.profile == "c8000v" and job.args == ("levels",):
         from lab.c8000v.survey_report import levels
 

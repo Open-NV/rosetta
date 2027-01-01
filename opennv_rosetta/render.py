@@ -54,6 +54,7 @@ from . import (
     netconf,
     nxos_fabric,
     nxos_l2vpn,
+    object_tracking,
     ospf,
     ospfv3,
     pbr,
@@ -212,6 +213,13 @@ def _cli(
         lines.extend(icmp.global_lines(os, system))
     lines.extend(ethernet.global_lines(system))
     lines.extend(eos_tracking.lines(system))
+    vrf_lines = instances(os, vrfs, routing.get("vrf-static-route", []))
+    # A prefix tracker needs its VRF before the tracker. Route maps and scoped
+    # routes can in turn depend on a tracker. Preserve the usual order otherwise.
+    if any("vrf" in row for row in system.get("route-track", [])):
+        lines.extend(vrf_lines)
+        vrf_lines = []
+    lines.extend(object_tracking.lines(system))
     lines.extend(fhrp.global_lines(os, system))
     lines.extend(acl.render(os, lists))
     if firewall:
@@ -269,7 +277,7 @@ def _cli(
     lines.extend(policy_lines(os, policies, eos_security))
     lines.extend(policy.render(os, rules))
     lines.extend(route_map.render(os, rules))
-    lines.extend(instances(os, vrfs, routing.get("vrf-static-route", [])))
+    lines.extend(vrf_lines)
     if servers := system.get("ntp-server"):
         if xr:
             lines.append("ntp")
@@ -1029,6 +1037,7 @@ def translate(platform, candidate):
     nxos_fabric.require_profile(platform, device)
     nbar.validate_device(platform, device.get("interfaces", {}).get("interface", []))
     system_config = device.get("system", {}).get("config", {})
+    object_tracking.require_profile(platform, system_config)
     if platform != "nxos" and (
         "nxos-name-server" in system_config
         or any(row.keys() & {"severity", "facility"} for row in system_config.get("log-server", []))

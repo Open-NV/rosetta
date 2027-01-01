@@ -2203,5 +2203,103 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-configure-port-security.html",
     "assumption": "Cisco documents optional port protection after enabling port security on listed SM-X modules. Validate the exact Manager and cEdge releases, interface numbering and generated configuration before relying on it.",
     "native": "interface GigabitEthernet1/0/1\n switchport port-security\n switchport port-security mac-address sticky\n switchport protected\n"
+  },
+  {
+    "id": "iosxe-sdwan-links-and",
+    "feature": "ethernet-tracking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.pdf#page=986",
+    "assumption": "Line state and IPv4 routing availability are separate inputs to the same decision.",
+    "native": "interface GigabitEthernet1\n ip address 192.0.2.1 255.255.255.252\ninterface GigabitEthernet2\n ip address 198.51.100.1 255.255.255.252\ntrack 11 interface GigabitEthernet1 line-protocol\ntrack 12 interface GigabitEthernet2 ip routing\ntrack 91 list boolean and\n object 11\n object 12\n"
+  },
+  {
+    "id": "iosxe-sdwan-links-either",
+    "feature": "ethernet-tracking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.pdf#page=986",
+    "assumption": "Use the OR form when either tracked input can keep the group up.",
+    "native": "interface GigabitEthernet1\n ip address 192.0.2.1 255.255.255.252\ninterface GigabitEthernet2\n ip address 198.51.100.1 255.255.255.252\ntrack 11 interface GigabitEthernet1 line-protocol\ntrack 12 interface GigabitEthernet2 ip routing\ntrack 92 list boolean or\n object 11\n object 12\n"
+  },
+  {
+    "id": "iosxe-sdwan-links-inverted",
+    "feature": "ethernet-tracking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.pdf#page=986",
+    "assumption": "Invert only the second member. This list represents a primary path with the backup unavailable.",
+    "native": "interface GigabitEthernet1\n ip address 192.0.2.1 255.255.255.252\ninterface GigabitEthernet2\n ip address 198.51.100.1 255.255.255.252\ntrack 11 interface GigabitEthernet1 line-protocol\ntrack 12 interface GigabitEthernet2 ip routing\ntrack 93 list boolean and\n object 11\n object 12 not\n"
+  },
+  {
+    "id": "iosxe-sdwan-links-weight",
+    "feature": "ethernet-tracking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.pdf#page=986",
+    "assumption": "Only the higher weight can reach 30 on its own. Keep the separate recovery and loss thresholds.",
+    "native": "interface GigabitEthernet1\n ip address 192.0.2.1 255.255.255.252\ninterface GigabitEthernet2\n ip address 198.51.100.1 255.255.255.252\ntrack 11 interface GigabitEthernet1 line-protocol\ntrack 12 interface GigabitEthernet2 ip routing\ntrack 94 list threshold weight\n object 11 weight 30\n object 12 weight 10\n threshold weight up 30 down 15\n"
+  },
+  {
+    "id": "iosxe-sdwan-links-percentage",
+    "feature": "ethernet-tracking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.pdf#page=986",
+    "assumption": "Use member count, with both inputs needed for recovery at 75 percent. Check actual rounding on the router.",
+    "native": "interface GigabitEthernet1\n ip address 192.0.2.1 255.255.255.252\ninterface GigabitEthernet2\n ip address 198.51.100.1 255.255.255.252\ntrack 11 interface GigabitEthernet1 line-protocol\ntrack 12 interface GigabitEthernet2 ip routing\ntrack 95 list threshold percentage\n object 11\n object 12\n threshold percentage up 75 down 25\n"
+  },
+  {
+    "id": "iosxe-sdwan-links-spaced-name",
+    "feature": "ethernet-tracking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.pdf#page=986",
+    "assumption": "Review case only. Keep the subinterface number, then flag it because managed VRRP tracking calls for a physical uplink or a supported tunnel.",
+    "native": "interface GigabitEthernet1/0/1.77\n encapsulation dot1Q 77\n ip address 192.0.2.5 255.255.255.252\ntrack 43 interface GigabitEthernet 1/0/1.77 ip routing\n"
+  },
+  {
+    "id": "iosxe-sdwan-links-ipv6",
+    "feature": "ethernet-tracking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.pdf#page=986",
+    "assumption": "Preserve address family on a numbered Ethernet port. The last object number depends on release.",
+    "native": "interface GigabitEthernet1\n ipv6 address 2001:db8:1::1/64\ntrack 1000 interface GigabitEthernet 1 ipv6 routing\n"
+  },
+  {
+    "id": "iosxe-sdwan-links-vrrp-default",
+    "feature": "ethernet-tracking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.pdf#page=986",
+    "assumption": "Leave the default reduction unspecified.",
+    "native": "vrf definition 101\n address-family ipv4\n exit-address-family\n!\ninterface GigabitEthernet1\n ip address 192.0.2.1 255.255.255.252\ninterface GigabitEthernet2\n ip address 198.51.100.1 255.255.255.252\ntrack 11 interface GigabitEthernet1 line-protocol\ntrack 12 interface GigabitEthernet2 ip routing\ntrack 92 list boolean or\n object 11\n object 12\ninterface GigabitEthernet3\n vrf forwarding 101\n ip address 203.0.113.2 255.255.255.0\n vrrp 10 address-family ipv4\n  address 203.0.113.1 primary\n  priority 125\n  track 92\n"
+  },
+  {
+    "id": "iosxe-sdwan-links-vrrp-priority",
+    "feature": "ethernet-tracking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.pdf#page=986",
+    "assumption": "Reduce priority from 125 to 85 when the group goes down.",
+    "native": "vrf definition 101\n address-family ipv4\n exit-address-family\n!\ninterface GigabitEthernet1\n ip address 192.0.2.1 255.255.255.252\ninterface GigabitEthernet2\n ip address 198.51.100.1 255.255.255.252\ntrack 11 interface GigabitEthernet1 line-protocol\ntrack 12 interface GigabitEthernet2 ip routing\ntrack 92 list boolean or\n object 11\n object 12\ninterface GigabitEthernet3\n vrf forwarding 101\n ip address 203.0.113.2 255.255.255.0\n vrrp 10 address-family ipv4\n  address 203.0.113.1 primary\n  priority 125\n  track 92 decrement 40\n"
+  },
+  {
+    "id": "iosxe-sdwan-links-vrrp-shutdown",
+    "feature": "ethernet-tracking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.pdf#page=986",
+    "assumption": "Track a group and request shutdown on failure. A peer is needed to observe handoff.",
+    "native": "vrf definition 101\n address-family ipv4\n exit-address-family\n!\ninterface GigabitEthernet1\n ip address 192.0.2.1 255.255.255.252\ninterface GigabitEthernet2\n ip address 198.51.100.1 255.255.255.252\ntrack 11 interface GigabitEthernet1 line-protocol\ntrack 12 interface GigabitEthernet2 ip routing\ntrack 92 list boolean or\n object 11\n object 12\ninterface GigabitEthernet3\n vrf forwarding 101\n ip address 203.0.113.2 255.255.255.0\n vrrp 10 address-family ipv4\n  address 203.0.113.1 primary\n  priority 125\n  track 92 shutdown\n"
+  },
+  {
+    "id": "iosxe-sdwan-links-service-global",
+    "feature": "ethernet-tracking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.pdf#page=986",
+    "assumption": "Track the secure Internet gateway service for a service VPN. Confirm both service configuration and Manager support.",
+    "native": "vrf definition 101\n address-family ipv4\n exit-address-family\n!\ntrack 35 service global\ninterface GigabitEthernet3\n vrf forwarding 101\n ip address 203.0.113.2 255.255.255.0\n vrrp 10 address-family ipv4\n  address 203.0.113.1 primary\n  priority 125\n  track 35 decrement 60\n"
+  },
+  {
+    "id": "iosxe-sdwan-links-tloc",
+    "feature": "ethernet-tracking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.pdf#page=986",
+    "assumption": "Allow one VRRP group to raise the transport preference on the active edge. Check competing site policies.",
+    "native": "vrf definition 101\n address-family ipv4\n exit-address-family\n!\ninterface GigabitEthernet1\n ip address 192.0.2.1 255.255.255.252\ninterface GigabitEthernet2\n ip address 198.51.100.1 255.255.255.252\ntrack 11 interface GigabitEthernet1 line-protocol\ntrack 12 interface GigabitEthernet2 ip routing\ntrack 91 list boolean and\n object 11\n object 12\ninterface GigabitEthernet3\n vrf forwarding 101\n ip address 203.0.113.2 255.255.255.0\n vrrp 10 address-family ipv4\n  address 203.0.113.1 primary\n  priority 125\n  track 91 decrement 35\n  tloc-change increase-preference 10\n"
+  },
+  {
+    "id": "iosxe-sdwan-links-service-or-link",
+    "feature": "ethernet-tracking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.pdf#page=986",
+    "assumption": "A global service and a tracked link feed one list. Confirm this combination in a Manager preview before use.",
+    "native": "vrf definition 101\n address-family ipv4\n exit-address-family\n!\ninterface GigabitEthernet1\n ip address 192.0.2.1 255.255.255.252\ninterface GigabitEthernet2\n ip address 198.51.100.1 255.255.255.252\ntrack 11 interface GigabitEthernet1 line-protocol\ntrack 36 service global\ntrack 99 list boolean or\n object 11\n object 36\ninterface GigabitEthernet3\n vrf forwarding 101\n ip address 203.0.113.2 255.255.255.0\n vrrp 10 address-family ipv4\n  address 203.0.113.1 primary\n  priority 125\n  track 99 shutdown\n"
+  },
+  {
+    "id": "iosxe-sdwan-links-sixteen",
+    "feature": "ethernet-tracking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/vrrp-interface-tracking.html",
+    "assumption": "Exercise the documented service VPN membership limit using distinct Ethernet objects. Actual port count varies.",
+    "native": "interface GigabitEthernet1/0/1\ntrack 1 interface GigabitEthernet1/0/1 line-protocol\ninterface GigabitEthernet1/0/2\ntrack 2 interface GigabitEthernet1/0/2 line-protocol\ninterface GigabitEthernet1/0/3\ntrack 3 interface GigabitEthernet1/0/3 line-protocol\ninterface GigabitEthernet1/0/4\ntrack 4 interface GigabitEthernet1/0/4 line-protocol\ninterface GigabitEthernet1/0/5\ntrack 5 interface GigabitEthernet1/0/5 line-protocol\ninterface GigabitEthernet1/0/6\ntrack 6 interface GigabitEthernet1/0/6 line-protocol\ninterface GigabitEthernet1/0/7\ntrack 7 interface GigabitEthernet1/0/7 line-protocol\ninterface GigabitEthernet1/0/8\ntrack 8 interface GigabitEthernet1/0/8 line-protocol\ninterface GigabitEthernet1/0/9\ntrack 9 interface GigabitEthernet1/0/9 line-protocol\ninterface GigabitEthernet1/0/10\ntrack 10 interface GigabitEthernet1/0/10 line-protocol\ninterface GigabitEthernet1/0/11\ntrack 11 interface GigabitEthernet1/0/11 line-protocol\ninterface GigabitEthernet1/0/12\ntrack 12 interface GigabitEthernet1/0/12 line-protocol\ninterface GigabitEthernet1/0/13\ntrack 13 interface GigabitEthernet1/0/13 line-protocol\ninterface GigabitEthernet1/0/14\ntrack 14 interface GigabitEthernet1/0/14 line-protocol\ninterface GigabitEthernet1/0/15\ntrack 15 interface GigabitEthernet1/0/15 line-protocol\ninterface GigabitEthernet1/0/16\ntrack 16 interface GigabitEthernet1/0/16 line-protocol\ntrack 50 list boolean or\n object 1\n object 2\n object 3\n object 4\n object 5\n object 6\n object 7\n object 8\n object 9\n object 10\n object 11\n object 12\n object 13\n object 14\n object 15\n object 16\n"
   }
 ]

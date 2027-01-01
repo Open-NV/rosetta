@@ -29,14 +29,6 @@ def add(row, field, value):
 def global_command(platform, system, line):
     if platform == "iosxe" and line == "fhrp version vrrp v3":
         put(system, "vrrp-version-3", True)
-    elif platform in TRACK and (
-        m := re.fullmatch(r"track ([0-9]+) interface (\S+) (ip routing|line-protocol)", line)
-    ):
-        add(
-            system,
-            "interface-track",
-            {"id": decimal(m[1], 1000), "interface": m[2], "mode": m[3].replace(" ", "-")},
-        )
     else:
         return False
     return True
@@ -165,6 +157,18 @@ def command(platform, interfaces, s):
         add(row, "additional-address", ip(m[1], "interface", 6))
     elif not (af or eos) and (m := re.fullmatch(r"ip (\S+)", line)):
         put(row, family + "-address", ip(m[1], family=int(family[-1])))
+    elif (
+        af
+        and platform == "iosxe_sdwan"
+        and (m := re.fullmatch(r"tloc-change increase-preference ([0-9]+)", line))
+    ):
+        put(row, "tloc-preference-increase", decimal(m[1], 4294967295))
+    elif (
+        af
+        and platform in {"iosxe", "iosxe_sdwan"}
+        and (m := re.fullmatch(r"track ([1-9][0-9]{0,2}|1000)( shutdown)?", line))
+    ):
+        add(row, "shutdown-track" if m[2] else "priority-track", {"object": m[1]})
     elif eos and (m := re.fullmatch(r"tracked-object (\S+) shutdown", line)):
         add(row, "shutdown-track", {"object": m[1]})
     elif m := re.fullmatch(tracking_label(row) + r" (\S+) decrement ([0-9]+)", line):
@@ -338,21 +342,23 @@ def validate_interface(cfg):
             if not af or family != "ipv6" or p == "nxos":
                 raise ConfigError("Unexpected additional virtual address")
             unicast(addr, 6, True)
+        xe_vrrp = af and p in {"iosxe", "iosxe_sdwan"} and proto == "vrrp"
         for track in row.get("priority-track", []):
-            if p != "eos" and decimal(track["object"], 1000) == 0:
-                raise ConfigError("Invalid tracking reference")
-        if "shutdown-track" in row and p != "eos":
-            raise ConfigError("Tracked shutdown requires an EOS VRRP group")
+            if "decrement" not in track and not xe_vrrp:
+                raise ConfigError("An explicit decrement is required for this gateway")
+        if "shutdown-track" in row and p != "eos" and not xe_vrrp:
+            raise ConfigError("Unsupported tracked shutdown")
+        if p != "eos":
+            seen = set()
+            for track in row.get("priority-track", []) + row.get("shutdown-track", []):
+                number = decimal(track["object"], 1000)
+                if not number or number in seen:
+                    raise ConfigError("Invalid or conflicting tracking reference")
+                seen.add(number)
 
 
 def global_lines(platform, system):
     output = []
-    for row in system.get("interface-track", []):
-        if platform not in TRACK:
-            raise ConfigError("Interface tracking is not mapped here")
-        output.append(
-            f"track {row['id']} interface {row['interface']} {row['mode'].replace('ip-routing', 'ip routing')}"
-        )
     if system.get("vrrp-version-3"):
         if platform != "iosxe":
             raise ConfigError("Global VRRPv3 requires autonomous XE")
@@ -430,13 +436,12 @@ def interface_lines(platform, cfg):
         if w := row.get("weighting"):
             out.append(lead + f"weighting {w['maximum']} lower {w['lower']} upper {w['upper']}")
         for track in row.get("priority-track", []):
-            out.append(
-                lead + f"{tracking_label(row)} {track['object']} decrement {track['decrement']}"
-            )
+            suffix = f" decrement {track['decrement']}" if "decrement" in track else ""
+            out.append(lead + f"{tracking_label(row)} {track['object']}" + suffix)
         for track in row.get("shutdown-track", []):
-            if platform != "eos":
-                raise ConfigError("Tracked shutdown requires EOS")
-            out.append(lead + f"tracked-object {track['object']} shutdown")
+            out.append(lead + f"{tracking_label(row)} {track['object']} shutdown")
+        if "tloc-preference-increase" in row:
+            out.append(lead + f"tloc-change increase-preference {row['tloc-preference-increase']}")
         for fam in ("ipv4", "ipv6"):
             if value := row.get(fam + "-address"):
                 if af:

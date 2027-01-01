@@ -7,6 +7,7 @@ from . import (
     chassis_control,
     cisco_app_hosting,
     cisco_boot,
+    cisco_carrier,
     cisco_dhcp,
     cisco_l2vpn,
     cisco_licensing,
@@ -161,6 +162,7 @@ FEATURES = {
     "xr-linux-protection": xr_linux_protection,
     "cisco-app-hosting": cisco_app_hosting,
     "cisco-boot": cisco_boot,
+    "cisco-carrier": cisco_carrier,
     "cisco-provisioning": cisco_provisioning,
     "event-registration": event_registration,
     "eos-file-systems": eos_file_systems,
@@ -322,7 +324,7 @@ def validate(device):
                 ios_cgn.validate(device[key])
                 ios_cgn.validate_mappings(device[key], device.get("nat44", {}))
                 continue
-            if key in {"flowspec", "mac-learning"}:
+            if key in {"flowspec", "mac-learning", "cisco-carrier"}:
                 module.validate_device(device[key], device)
                 continue
             if key in {"nxos-fex", "ios-instant-access", "xr-satellite"}:
@@ -394,6 +396,7 @@ def validate(device):
 # stanzas. VyOS emits a flat command set through render() as usual.
 EMBEDDED = (
     "stackwise-ports",
+    "cisco-carrier",
     "managed-ha",
     "ios-te",
     "cisco-l2vpn",
@@ -478,6 +481,14 @@ def render(profile, device, native):
                 native = "".join(base + sections[cut:])
             else:
                 native += services
+            continue
+        if (
+            key == "active-probes"
+            and data.get("track")
+            and device.get("system", {}).get("config", {}).get("track-list")
+        ):
+            # IOS requires a tracked object before its inclusion in a list.
+            native = module.render(profile, data) + native
             continue
         if key == "xr-reactions" and "active-probes" in device:
             # Both syntaxes own one XR IP SLA root. Keep the operation first.

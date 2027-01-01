@@ -8,7 +8,9 @@ module opennv-rosetta {
      identify resources. Omitted configuration is unspecified.";
   revision 2027-01-01 {
     description
-      "Track explicit Catalyst VLAN and EOS port and VLAN learning settings.
+      "Distinguish Cisco physical carrier timers, tracking delays and
+       Boolean or threshold lists of tracked Ethernet objects.
+       Track explicit Catalyst VLAN and EOS port and VLAN learning settings.
        Retain physical SONiC port learning modes.
        Keep EOS switch-wide EAPoL settings separate from MACsec profiles.
        Track immediate key retirement in Arista EOS MACsec profiles.
@@ -608,6 +610,12 @@ module opennv-rosetta {
   grouping ios-ospf-repair {
     leaf prefix-priority { type enumeration { enum high; enum low; } }
     leaf remote-tunnel { type enumeration { enum mpls-ldp; } }
+  }
+
+  grouping tracking-delays {
+    description "Explicit delays before a tracking object announces a state change.";
+    leaf delay-up { type uint8 { range "0..180"; } units seconds; }
+    leaf delay-down { type uint8 { range "0..180"; } units seconds; }
   }
 
   container device {
@@ -2378,7 +2386,8 @@ module opennv-rosetta {
             key "id";
             leaf id { type uint16 { range "1..1000"; } }
             leaf operation-id { type uint32 { range "1..2147483647"; } mandatory true; }
-            leaf mode { type enumeration { enum reachability; } mandatory true; }
+            leaf mode { type enumeration { enum reachability; enum state; } }
+            uses tracking-delays;
         }
     }
     container vyos-bridge-filter {
@@ -5141,6 +5150,25 @@ module opennv-rosetta {
         leaf bulk-size { type uint32 { range "1..4294967295"; } }
       }
     }
+    container cisco-carrier {
+      presence "Explicit main-interface link transition timers.";
+      leaf profile { type enumeration { enum ios; enum iosxe; } mandatory true; }
+      list interface {
+        key "name";
+        min-elements 1;
+        leaf name { type identifier; }
+        must "not(timer[direction='both']) or count(timer) = 1";
+        list timer {
+          key "direction";
+          min-elements 1;
+          leaf direction { type enumeration { enum both; enum up; enum down; } }
+          leaf unit { type enumeration { enum seconds; enum milliseconds; } mandatory true; }
+          leaf value { type uint16 { range "0..1000"; } mandatory true; }
+          must "unit != 'seconds' or value <= 60";
+          must "direction = 'both' or ../../profile = 'iosxe'";
+        }
+      }
+    }
     container mac-learning {
       presence "Explicit source MAC learning controls.";
       must "vlan or interface";
@@ -7443,7 +7471,51 @@ module opennv-rosetta {
           key "id";
           leaf id { type uint16 { range "1..1000"; } }
           leaf interface { type identifier; mandatory true; }
-          leaf mode { type enumeration { enum ip-routing; enum line-protocol; } mandatory true; }
+          leaf mode { type enumeration { enum ip-routing; enum ipv6-routing; enum line-protocol; } mandatory true; }
+          leaf carrier-delay {
+            type boolean;
+            must ". = 'true'";
+            description "Wait for the interface carrier timer when tracking its state.";
+          }
+          uses tracking-delays;
+        }
+        list route-track {
+          key "id";
+          leaf id { type uint16 { range "1..1000"; } }
+          leaf profile { type enumeration { enum ios; enum iosxe; } mandatory true; }
+          leaf prefix { type prefix; mandatory true; }
+          leaf mode { type enumeration { enum reachability; enum metric-threshold; } mandatory true; }
+          leaf vrf { type identifier; }
+          leaf metric-up { type uint8; }
+          leaf metric-down { type uint8; }
+          must "mode = 'metric-threshold' or not(metric-up or metric-down)";
+          must "not(metric-up and metric-down) or metric-up < metric-down";
+          uses tracking-delays;
+        }
+        leaf-list service-track {
+          type uint16 { range "1..1000"; }
+          description "Managed IOS XE global secure Internet gateway service tracking objects.";
+        }
+        list track-list {
+          key "id";
+          leaf id { type uint16 { range "1..1000"; } }
+          leaf profile { type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; } mandatory true; }
+          leaf mode { type enumeration { enum and; enum or; enum weight; enum percentage; } mandatory true; }
+          list track-member {
+            key "id";
+            min-elements 1;
+            leaf id { type uint16 { range "1..1000"; } }
+            leaf negate { type boolean; must ". = 'true'"; }
+            leaf weight { type uint8 { range "1..255"; } }
+            must "not(negate) or ../mode = 'and' or ../mode = 'or'";
+            must "not(weight) or ../mode = 'weight'";
+          }
+          leaf up { type uint8 { range "1..255"; } }
+          leaf down { type uint8 { range "0..254"; } }
+          must "not(up) or mode = 'weight' or (mode = 'percentage' and up <= 100)";
+          must "not(down) or (up and down < up)";
+          must "profile != 'iosxe_sdwan' or count(track-member) <= 16";
+          uses tracking-delays;
         }
         list vrrp-group {
           key "name";
@@ -8209,6 +8281,11 @@ module opennv-rosetta {
               mandatory true;
             }
             leaf address-family-mode { type boolean; }
+            leaf tloc-preference-increase {
+              type uint32 { range "1..4294967295"; }
+              must "../profile = 'iosxe_sdwan' and ../protocol = 'vrrp' and ../address-family-mode = 'true'";
+              description "Preference increase on a managed primary VRRP router.";
+            }
             leaf disabled { type boolean; description "Explicit administrative stop of an EOS VRRP group."; }
             leaf ipv4-version { type uint8 { range "2..3"; } }
             leaf ipv4-address { type ip-literal; }
@@ -8241,14 +8318,15 @@ module opennv-rosetta {
             }
             list shutdown-track {
               key "object";
-              must "../profile = 'eos'";
+              must "../profile = 'eos' or ((../profile = 'iosxe' or ../profile = 'iosxe_sdwan') and ../protocol = 'vrrp' and ../address-family-mode = 'true')";
               leaf object { type identifier; }
               description "Stop VRRP participation when the tracked object fails.";
             }
             list priority-track {
               key "object";
               leaf object { type identifier; }
-              leaf decrement { type uint8 { range "1..255"; } mandatory true; }
+              leaf decrement { type uint8 { range "1..255"; } }
+              must "decrement or ((../profile = 'iosxe' or ../profile = 'iosxe_sdwan') and ../protocol = 'vrrp' and ../address-family-mode = 'true')";
             }
           }
           container dot1x {

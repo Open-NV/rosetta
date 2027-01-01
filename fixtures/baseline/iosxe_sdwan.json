@@ -4784,6 +4784,1210 @@
       }
     }
   },
+  "iosxe-sdwan-links-and": {
+    "native_sha256": "41f1f5751abbb8e99c3840dd752781b28bea68cd3b722ebe7bcebffbec5a605d",
+    "statements": 9,
+    "syntax_sha256": "768b2ac3ea1bc260c7b1a93ce6d779a72ed1febbc49de2d9c3943e7bcaa51671",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "name": "GigabitEthernet2"
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "interface-track": [
+              {
+                "id": 11,
+                "interface": "GigabitEthernet1",
+                "mode": "line-protocol"
+              },
+              {
+                "id": 12,
+                "interface": "GigabitEthernet2",
+                "mode": "ip-routing"
+              }
+            ],
+            "track-list": [
+              {
+                "id": 91,
+                "mode": "and",
+                "profile": "iosxe_sdwan",
+                "track-member": [
+                  {
+                    "id": 11
+                  },
+                  {
+                    "id": 12
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-links-either": {
+    "native_sha256": "aa295055209ede11adce768ca0423ed57dddca55382dc6b4b93238c55dac4499",
+    "statements": 9,
+    "syntax_sha256": "671ee12239fb0a3820576166942b2e836d47948c9159b61ed86a609ffcabf5eb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "name": "GigabitEthernet2"
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "interface-track": [
+              {
+                "id": 11,
+                "interface": "GigabitEthernet1",
+                "mode": "line-protocol"
+              },
+              {
+                "id": 12,
+                "interface": "GigabitEthernet2",
+                "mode": "ip-routing"
+              }
+            ],
+            "track-list": [
+              {
+                "id": 92,
+                "mode": "or",
+                "profile": "iosxe_sdwan",
+                "track-member": [
+                  {
+                    "id": 11
+                  },
+                  {
+                    "id": 12
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-links-inverted": {
+    "native_sha256": "77cc4f33865b4d53af77eb94f5e20f6ab165c38220e4253565059cc7c9b8b8da",
+    "statements": 9,
+    "syntax_sha256": "a47af8fbcf0c79a092b84885211ec9edf14276d388ffcd6e87957fbdecc8671f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "name": "GigabitEthernet2"
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "interface-track": [
+              {
+                "id": 11,
+                "interface": "GigabitEthernet1",
+                "mode": "line-protocol"
+              },
+              {
+                "id": 12,
+                "interface": "GigabitEthernet2",
+                "mode": "ip-routing"
+              }
+            ],
+            "track-list": [
+              {
+                "id": 93,
+                "mode": "and",
+                "profile": "iosxe_sdwan",
+                "track-member": [
+                  {
+                    "id": 11
+                  },
+                  {
+                    "id": 12,
+                    "negate": true
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-links-ipv6": {
+    "native_sha256": "6b54b41f8f631371a3b9c8f531058c975d055c7db927a0d1d1386b52c624bc80",
+    "statements": 3,
+    "syntax_sha256": "49c8e5cc933bb00ab1c4dd1c750d80a7217be6f2489e1b6af368df72d156db63",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::1/64"
+                ],
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "interface-track": [
+              {
+                "id": 1000,
+                "interface": "GigabitEthernet1",
+                "mode": "ipv6-routing"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-links-percentage": {
+    "native_sha256": "b0631c04b83efd4ba88e2eb908831b3c99db1356165b2e23c68e0bfdacf48d6e",
+    "statements": 10,
+    "syntax_sha256": "3ddc918e7060c0bfc0938bd330e6356548599cc94328bd373b1e5785210cdfa8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "name": "GigabitEthernet2"
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "interface-track": [
+              {
+                "id": 11,
+                "interface": "GigabitEthernet1",
+                "mode": "line-protocol"
+              },
+              {
+                "id": 12,
+                "interface": "GigabitEthernet2",
+                "mode": "ip-routing"
+              }
+            ],
+            "track-list": [
+              {
+                "down": 25,
+                "id": 95,
+                "mode": "percentage",
+                "profile": "iosxe_sdwan",
+                "track-member": [
+                  {
+                    "id": 11
+                  },
+                  {
+                    "id": 12
+                  }
+                ],
+                "up": 75
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-links-service-global": {
+    "native_sha256": "96190274887cab3017e470f8dc604fe8650c165be9f411cfbe2d52b37fe6a4cc",
+    "statements": 11,
+    "syntax_sha256": "d011dbd49e047f495ac164d33a64c543c9925b783b2714cbd2e5a64b43df0f4c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "203.0.113.2/24"
+                ],
+                "gateway-group": [
+                  {
+                    "address-family-mode": true,
+                    "family": "ipv4",
+                    "group-id": 10,
+                    "ipv4-address": "203.0.113.1",
+                    "priority": 125,
+                    "priority-track": [
+                      {
+                        "decrement": 60,
+                        "object": "35"
+                      }
+                    ],
+                    "profile": "iosxe_sdwan",
+                    "protocol": "vrrp"
+                  }
+                ],
+                "name": "GigabitEthernet3",
+                "vrf": "101"
+              },
+              "name": "GigabitEthernet3"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "101"
+              },
+              "name": "101"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "service-track": [
+              35
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-links-service-or-link": {
+    "native_sha256": "0f8227c44e2def65b4ec33dea5e8c2bb8eac163ec3f3eaddf0fb668176f0da38",
+    "statements": 19,
+    "syntax_sha256": "ee03390bc1038192a4d20d4cbde9f890948933045eaa6a9f5d4d84f6cf33d890",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "name": "GigabitEthernet2"
+              },
+              "name": "GigabitEthernet2"
+            },
+            {
+              "config": {
+                "address": [
+                  "203.0.113.2/24"
+                ],
+                "gateway-group": [
+                  {
+                    "address-family-mode": true,
+                    "family": "ipv4",
+                    "group-id": 10,
+                    "ipv4-address": "203.0.113.1",
+                    "priority": 125,
+                    "profile": "iosxe_sdwan",
+                    "protocol": "vrrp",
+                    "shutdown-track": [
+                      {
+                        "object": "99"
+                      }
+                    ]
+                  }
+                ],
+                "name": "GigabitEthernet3",
+                "vrf": "101"
+              },
+              "name": "GigabitEthernet3"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "101"
+              },
+              "name": "101"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "interface-track": [
+              {
+                "id": 11,
+                "interface": "GigabitEthernet1",
+                "mode": "line-protocol"
+              }
+            ],
+            "service-track": [
+              36
+            ],
+            "track-list": [
+              {
+                "id": 99,
+                "mode": "or",
+                "profile": "iosxe_sdwan",
+                "track-member": [
+                  {
+                    "id": 11
+                  },
+                  {
+                    "id": 36
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-links-sixteen": {
+    "native_sha256": "a57b85b826152e02fd652015adc3302b3d4884b1f6627d8ec97a39dccc3ad7e3",
+    "statements": 49,
+    "syntax_sha256": "5f7acc28c03a151a239cf466545f446c7c127f862feba65e760c0800def7b198",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet1/0/1"
+              },
+              "name": "GigabitEthernet1/0/1"
+            },
+            {
+              "config": {
+                "name": "GigabitEthernet1/0/2"
+              },
+              "name": "GigabitEthernet1/0/2"
+            },
+            {
+              "config": {
+                "name": "GigabitEthernet1/0/3"
+              },
+              "name": "GigabitEthernet1/0/3"
+            },
+            {
+              "config": {
+                "name": "GigabitEthernet1/0/4"
+              },
+              "name": "GigabitEthernet1/0/4"
+            },
+            {
+              "config": {
+                "name": "GigabitEthernet1/0/5"
+              },
+              "name": "GigabitEthernet1/0/5"
+            },
+            {
+              "config": {
+                "name": "GigabitEthernet1/0/6"
+              },
+              "name": "GigabitEthernet1/0/6"
+            },
+            {
+              "config": {
+                "name": "GigabitEthernet1/0/7"
+              },
+              "name": "GigabitEthernet1/0/7"
+            },
+            {
+              "config": {
+                "name": "GigabitEthernet1/0/8"
+              },
+              "name": "GigabitEthernet1/0/8"
+            },
+            {
+              "config": {
+                "name": "GigabitEthernet1/0/9"
+              },
+              "name": "GigabitEthernet1/0/9"
+            },
+            {
+              "config": {
+                "name": "GigabitEthernet1/0/10"
+              },
+              "name": "GigabitEthernet1/0/10"
+            },
+            {
+              "config": {
+                "name": "GigabitEthernet1/0/11"
+              },
+              "name": "GigabitEthernet1/0/11"
+            },
+            {
+              "config": {
+                "name": "GigabitEthernet1/0/12"
+              },
+              "name": "GigabitEthernet1/0/12"
+            },
+            {
+              "config": {
+                "name": "GigabitEthernet1/0/13"
+              },
+              "name": "GigabitEthernet1/0/13"
+            },
+            {
+              "config": {
+                "name": "GigabitEthernet1/0/14"
+              },
+              "name": "GigabitEthernet1/0/14"
+            },
+            {
+              "config": {
+                "name": "GigabitEthernet1/0/15"
+              },
+              "name": "GigabitEthernet1/0/15"
+            },
+            {
+              "config": {
+                "name": "GigabitEthernet1/0/16"
+              },
+              "name": "GigabitEthernet1/0/16"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "interface-track": [
+              {
+                "id": 1,
+                "interface": "GigabitEthernet1/0/1",
+                "mode": "line-protocol"
+              },
+              {
+                "id": 2,
+                "interface": "GigabitEthernet1/0/2",
+                "mode": "line-protocol"
+              },
+              {
+                "id": 3,
+                "interface": "GigabitEthernet1/0/3",
+                "mode": "line-protocol"
+              },
+              {
+                "id": 4,
+                "interface": "GigabitEthernet1/0/4",
+                "mode": "line-protocol"
+              },
+              {
+                "id": 5,
+                "interface": "GigabitEthernet1/0/5",
+                "mode": "line-protocol"
+              },
+              {
+                "id": 6,
+                "interface": "GigabitEthernet1/0/6",
+                "mode": "line-protocol"
+              },
+              {
+                "id": 7,
+                "interface": "GigabitEthernet1/0/7",
+                "mode": "line-protocol"
+              },
+              {
+                "id": 8,
+                "interface": "GigabitEthernet1/0/8",
+                "mode": "line-protocol"
+              },
+              {
+                "id": 9,
+                "interface": "GigabitEthernet1/0/9",
+                "mode": "line-protocol"
+              },
+              {
+                "id": 10,
+                "interface": "GigabitEthernet1/0/10",
+                "mode": "line-protocol"
+              },
+              {
+                "id": 11,
+                "interface": "GigabitEthernet1/0/11",
+                "mode": "line-protocol"
+              },
+              {
+                "id": 12,
+                "interface": "GigabitEthernet1/0/12",
+                "mode": "line-protocol"
+              },
+              {
+                "id": 13,
+                "interface": "GigabitEthernet1/0/13",
+                "mode": "line-protocol"
+              },
+              {
+                "id": 14,
+                "interface": "GigabitEthernet1/0/14",
+                "mode": "line-protocol"
+              },
+              {
+                "id": 15,
+                "interface": "GigabitEthernet1/0/15",
+                "mode": "line-protocol"
+              },
+              {
+                "id": 16,
+                "interface": "GigabitEthernet1/0/16",
+                "mode": "line-protocol"
+              }
+            ],
+            "track-list": [
+              {
+                "id": 50,
+                "mode": "or",
+                "profile": "iosxe_sdwan",
+                "track-member": [
+                  {
+                    "id": 1
+                  },
+                  {
+                    "id": 2
+                  },
+                  {
+                    "id": 3
+                  },
+                  {
+                    "id": 4
+                  },
+                  {
+                    "id": 5
+                  },
+                  {
+                    "id": 6
+                  },
+                  {
+                    "id": 7
+                  },
+                  {
+                    "id": 8
+                  },
+                  {
+                    "id": 9
+                  },
+                  {
+                    "id": 10
+                  },
+                  {
+                    "id": 11
+                  },
+                  {
+                    "id": 12
+                  },
+                  {
+                    "id": 13
+                  },
+                  {
+                    "id": 14
+                  },
+                  {
+                    "id": 15
+                  },
+                  {
+                    "id": 16
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-links-spaced-name": {
+    "native_sha256": "486f5b22245bc2996a61be0f9c3ac0478b416c6770a748c2f3209366bf7e2622",
+    "statements": 4,
+    "syntax_sha256": "13e9e339e3de804e3e38323067cf74f40c0ce487531b0a1ec9e329774d78637b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.5/30"
+                ],
+                "dot1q": {
+                  "outer-id": 77
+                },
+                "name": "GigabitEthernet1/0/1.77"
+              },
+              "name": "GigabitEthernet1/0/1.77"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "interface-track": [
+              {
+                "id": 43,
+                "interface": "GigabitEthernet1/0/1.77",
+                "mode": "ip-routing"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-links-tloc": {
+    "native_sha256": "af36369bfdc0b1f0b8675521338a656d410d6c18472f25ed2dfad18d024fa7f0",
+    "statements": 20,
+    "syntax_sha256": "edf9977426e088f4e13cba66d41c00005cc91dd4424923d7f2709c0573beca5c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "name": "GigabitEthernet2"
+              },
+              "name": "GigabitEthernet2"
+            },
+            {
+              "config": {
+                "address": [
+                  "203.0.113.2/24"
+                ],
+                "gateway-group": [
+                  {
+                    "address-family-mode": true,
+                    "family": "ipv4",
+                    "group-id": 10,
+                    "ipv4-address": "203.0.113.1",
+                    "priority": 125,
+                    "priority-track": [
+                      {
+                        "decrement": 35,
+                        "object": "91"
+                      }
+                    ],
+                    "profile": "iosxe_sdwan",
+                    "protocol": "vrrp",
+                    "tloc-preference-increase": 10
+                  }
+                ],
+                "name": "GigabitEthernet3",
+                "vrf": "101"
+              },
+              "name": "GigabitEthernet3"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "101"
+              },
+              "name": "101"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "interface-track": [
+              {
+                "id": 11,
+                "interface": "GigabitEthernet1",
+                "mode": "line-protocol"
+              },
+              {
+                "id": 12,
+                "interface": "GigabitEthernet2",
+                "mode": "ip-routing"
+              }
+            ],
+            "track-list": [
+              {
+                "id": 91,
+                "mode": "and",
+                "profile": "iosxe_sdwan",
+                "track-member": [
+                  {
+                    "id": 11
+                  },
+                  {
+                    "id": 12
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-links-vrrp-default": {
+    "native_sha256": "ef6932960da98b9f9b20efa765d89fb06263bb0f554c452358a87177782d5648",
+    "statements": 19,
+    "syntax_sha256": "cdc7bb2b61e47b88bfff1965d8df86b919e37c439d9d5fe933bfe7ca7f9f82a7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "name": "GigabitEthernet2"
+              },
+              "name": "GigabitEthernet2"
+            },
+            {
+              "config": {
+                "address": [
+                  "203.0.113.2/24"
+                ],
+                "gateway-group": [
+                  {
+                    "address-family-mode": true,
+                    "family": "ipv4",
+                    "group-id": 10,
+                    "ipv4-address": "203.0.113.1",
+                    "priority": 125,
+                    "priority-track": [
+                      {
+                        "object": "92"
+                      }
+                    ],
+                    "profile": "iosxe_sdwan",
+                    "protocol": "vrrp"
+                  }
+                ],
+                "name": "GigabitEthernet3",
+                "vrf": "101"
+              },
+              "name": "GigabitEthernet3"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "101"
+              },
+              "name": "101"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "interface-track": [
+              {
+                "id": 11,
+                "interface": "GigabitEthernet1",
+                "mode": "line-protocol"
+              },
+              {
+                "id": 12,
+                "interface": "GigabitEthernet2",
+                "mode": "ip-routing"
+              }
+            ],
+            "track-list": [
+              {
+                "id": 92,
+                "mode": "or",
+                "profile": "iosxe_sdwan",
+                "track-member": [
+                  {
+                    "id": 11
+                  },
+                  {
+                    "id": 12
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-links-vrrp-priority": {
+    "native_sha256": "a2101b43356e0a78de51f36ba234e4fe803ed4b7d698174f25cc07a4c2ddfc40",
+    "statements": 19,
+    "syntax_sha256": "a8d4460f275205426784f8ae6052e58113fff382c8f77361e6dc3e338e1d5f34",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "name": "GigabitEthernet2"
+              },
+              "name": "GigabitEthernet2"
+            },
+            {
+              "config": {
+                "address": [
+                  "203.0.113.2/24"
+                ],
+                "gateway-group": [
+                  {
+                    "address-family-mode": true,
+                    "family": "ipv4",
+                    "group-id": 10,
+                    "ipv4-address": "203.0.113.1",
+                    "priority": 125,
+                    "priority-track": [
+                      {
+                        "decrement": 40,
+                        "object": "92"
+                      }
+                    ],
+                    "profile": "iosxe_sdwan",
+                    "protocol": "vrrp"
+                  }
+                ],
+                "name": "GigabitEthernet3",
+                "vrf": "101"
+              },
+              "name": "GigabitEthernet3"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "101"
+              },
+              "name": "101"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "interface-track": [
+              {
+                "id": 11,
+                "interface": "GigabitEthernet1",
+                "mode": "line-protocol"
+              },
+              {
+                "id": 12,
+                "interface": "GigabitEthernet2",
+                "mode": "ip-routing"
+              }
+            ],
+            "track-list": [
+              {
+                "id": 92,
+                "mode": "or",
+                "profile": "iosxe_sdwan",
+                "track-member": [
+                  {
+                    "id": 11
+                  },
+                  {
+                    "id": 12
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-links-vrrp-shutdown": {
+    "native_sha256": "4fb63a427dce75fd73517e4ddae16950569d78aa96edb95943933c52ce283e59",
+    "statements": 19,
+    "syntax_sha256": "b67da589677c10c9b7527095ce85a328ca2c5f53b31109ca7bc10f365a6eda97",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "name": "GigabitEthernet2"
+              },
+              "name": "GigabitEthernet2"
+            },
+            {
+              "config": {
+                "address": [
+                  "203.0.113.2/24"
+                ],
+                "gateway-group": [
+                  {
+                    "address-family-mode": true,
+                    "family": "ipv4",
+                    "group-id": 10,
+                    "ipv4-address": "203.0.113.1",
+                    "priority": 125,
+                    "profile": "iosxe_sdwan",
+                    "protocol": "vrrp",
+                    "shutdown-track": [
+                      {
+                        "object": "92"
+                      }
+                    ]
+                  }
+                ],
+                "name": "GigabitEthernet3",
+                "vrf": "101"
+              },
+              "name": "GigabitEthernet3"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "101"
+              },
+              "name": "101"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "interface-track": [
+              {
+                "id": 11,
+                "interface": "GigabitEthernet1",
+                "mode": "line-protocol"
+              },
+              {
+                "id": 12,
+                "interface": "GigabitEthernet2",
+                "mode": "ip-routing"
+              }
+            ],
+            "track-list": [
+              {
+                "id": 92,
+                "mode": "or",
+                "profile": "iosxe_sdwan",
+                "track-member": [
+                  {
+                    "id": 11
+                  },
+                  {
+                    "id": 12
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-links-weight": {
+    "native_sha256": "f9bda133fcfebebd5fb7337ae0827b46fefa50cdd2d35c3c50603168b2ddec70",
+    "statements": 10,
+    "syntax_sha256": "4022d1cad1bfa9921e626546f662589e017daf704eeddd8af6085be23254b828",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "name": "GigabitEthernet2"
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "interface-track": [
+              {
+                "id": 11,
+                "interface": "GigabitEthernet1",
+                "mode": "line-protocol"
+              },
+              {
+                "id": 12,
+                "interface": "GigabitEthernet2",
+                "mode": "ip-routing"
+              }
+            ],
+            "track-list": [
+              {
+                "down": 15,
+                "id": 94,
+                "mode": "weight",
+                "profile": "iosxe_sdwan",
+                "track-member": [
+                  {
+                    "id": 11,
+                    "weight": 30
+                  },
+                  {
+                    "id": 12,
+                    "weight": 10
+                  }
+                ],
+                "up": 30
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "iosxe-sdwan-lisp-omp-advertise-ipv4": {
     "native_sha256": "7c61ed28e7951f22757f24780bb252facfea0265cdc764b907b346dea74ea659",
     "statements": 4,

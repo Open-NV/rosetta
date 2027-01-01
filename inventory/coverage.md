@@ -6,9 +6,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [244](../fixtures/typed/ios.json) | [523](../fixtures/research/ios.json) | 514 | 0 | 159 |
-| iosxe | [286](../fixtures/typed/iosxe.json) | [721](../fixtures/research/iosxe.json) | 698 | 0 | 178 |
-| iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [315](../fixtures/research/iosxe_sdwan.json) | 305 | 0 | 104 |
+| ios | [244](../fixtures/typed/ios.json) | [544](../fixtures/research/ios.json) | 535 | 0 | 160 |
+| iosxe | [286](../fixtures/typed/iosxe.json) | [748](../fixtures/research/iosxe.json) | 725 | 0 | 179 |
+| iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [329](../fixtures/research/iosxe_sdwan.json) | 319 | 0 | 105 |
 | nxos | [246](../fixtures/typed/nxos.json) | [453](../fixtures/research/nxos.json) | 426 | 0 | 149 |
 | iosxr | [192](../fixtures/typed/iosxr.json) | [574](../fixtures/research/iosxr.json) | 499 | 52 | 144 |
 | eos | [260](../fixtures/typed/eos.json) | [608](../fixtures/research/eos.json) | 587 | 0 | 166 |
@@ -542,6 +542,27 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-mac-learning-unresolved | mac-learning | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_5_e/command_reference/b_1525e_consolidated_2960x_cr/b_1525e_consolidated_2960x_cr_chapter_01011.pdf#page=62) |
 | ios-mac-learning-edge | mac-learning | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_5_e/command_reference/b_1525e_consolidated_2960x_cr/b_1525e_consolidated_2960x_cr_chapter_01011.pdf#page=62) |
 | ios-mac-learning-two-ports | mac-learning | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_5_e/command_reference/b_1525e_consolidated_2960x_cr/b_1525e_consolidated_2960x_cr_chapter_01011.pdf#page=62) |
+| ios-links-and | ethernet-tracking | Typed | [Source](https://www.cisco.com/en/US/docs/ios-xml/ios/ipapp/configuration/15-0s/iap-eot.html) |
+| ios-links-either | ethernet-tracking | Typed | [Source](https://www.cisco.com/en/US/docs/ios-xml/ios/ipapp/configuration/15-0s/iap-eot.html) |
+| ios-links-inverted | ethernet-tracking | Typed | [Source](https://www.cisco.com/en/US/docs/ios-xml/ios/ipapp/configuration/15-0s/iap-eot.html) |
+| ios-links-weight | ethernet-tracking | Typed | [Source](https://www.cisco.com/en/US/docs/ios-xml/ios/ipapp/configuration/15-0s/iap-eot.html) |
+| ios-links-percentage | ethernet-tracking | Typed | [Source](https://www.cisco.com/en/US/docs/ios-xml/ios/ipapp/configuration/15-0s/iap-eot.html) |
+| ios-links-spaced-name | ethernet-tracking | Typed | [Source](https://www.cisco.com/en/US/docs/ios-xml/ios/ipapp/configuration/15-0s/iap-eot.html) |
+| ios-links-ipv6 | ethernet-tracking | Typed | [Source](https://www.cisco.com/en/US/docs/ios-xml/ios/ipapp/configuration/15-0s/iap-eot.html) |
+| ios-links-carrier-immediate | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-c1.html) |
+| ios-links-carrier-seconds | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-c1.html) |
+| ios-links-carrier-milliseconds | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-c1.html) |
+| ios-links-timer-layers | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp/command/iap-cr-book/iap-a1.html) |
+| ios-links-list-delay | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp/command/iap-cr-book/iap-a1.html) |
+| ios-links-backup | ethernet-tracking | Typed | [Source](https://www.cisco.com/en/US/docs/ios-xml/ios/ipapp/configuration/15-0s/iap-eot.html) |
+| ios-links-nested | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp/command/iap-cr-book/iap-t1.html) |
+| ios-links-weight-default | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/ipapp/command/reference/iap_l1.html) |
+| ios-links-prefix | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp/command/iap-cr-book/iap-t1.html) |
+| ios-links-vrf-metric | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp/command/iap-cr-book/iap-t1.html) |
+| ios-links-ipv6-metric | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-addressing/ip-addressing/m_iap-ipv6-route-track.html) |
+| ios-links-sla-state | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp/command/iap-cr-book/iap-t1.html) |
+| ios-links-sla-default | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp/command/iap-cr-book/iap-t1.html) |
+| ios-links-sla-reachability | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp/command/iap-cr-book/iap-t1.html) |
 
 ## iosxe
 
@@ -1268,6 +1289,33 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-mac-learning-edge | mac-learning | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/17-9/configuration_guide/sys_mgmt/b_179_sys_mgmt_9200_cg.pdf#page=51) |
 | iosxe-mac-learning-two-ports | mac-learning | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/17-9/configuration_guide/sys_mgmt/b_179_sys_mgmt_9200_cg.pdf#page=51) |
 | iosxe-mac-learning-9600-release | mac-learning | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9600/software/release/26-x/configuration_guide/sys_mgmt/b_26x_sys_mgmt_9600_cg/administering_the_device.html) |
+| iosxe-links-and | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iap-eot-xe.html) |
+| iosxe-links-either | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iap-eot-xe.html) |
+| iosxe-links-inverted | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iap-eot-xe.html) |
+| iosxe-links-weight | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iap-eot-xe.html) |
+| iosxe-links-percentage | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iap-eot-xe.html) |
+| iosxe-links-spaced-name | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iap-eot-xe.html) |
+| iosxe-links-ipv6 | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iap-eot-xe.html) |
+| iosxe-links-vrrp-default | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/command/fhp-cr-book.pdf#page=130) |
+| iosxe-links-vrrp-priority | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/command/fhp-cr-book.pdf#page=130) |
+| iosxe-links-vrrp-shutdown | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/command/fhp-cr-book.pdf#page=130) |
+| iosxe-links-carrier-immediate | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-c1.html) |
+| iosxe-links-carrier-seconds | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-c1.html) |
+| iosxe-links-carrier-milliseconds | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-c1.html) |
+| iosxe-links-timer-layers | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp/command/iap-cr-book/iap-a1.html) |
+| iosxe-links-list-delay | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp/command/iap-cr-book/iap-a1.html) |
+| iosxe-links-backup | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iap-eot-xe.html) |
+| iosxe-links-nested | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp/command/iap-cr-book/iap-t1.html) |
+| iosxe-links-weight-default | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/ipapp/command/reference/iap_l1.html) |
+| iosxe-links-prefix | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp/command/iap-cr-book/iap-t1.html) |
+| iosxe-links-vrf-metric | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp/command/iap-cr-book/iap-t1.html) |
+| iosxe-links-ipv6-metric | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-addressing/ip-addressing/m_iap-ipv6-route-track.html) |
+| iosxe-links-ipv6-vrf | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-addressing/ip-addressing/m_iap-ipv6-route-track.html) |
+| iosxe-links-sla-state | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp/command/iap-cr-book/iap-t1.html) |
+| iosxe-links-sla-default | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp/command/iap-cr-book/iap-t1.html) |
+| iosxe-links-sla-reachability | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp/command/iap-cr-book/iap-t1.html) |
+| iosxe-links-asymmetric | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-c1.html) |
+| iosxe-links-directional-zero | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-c1.html) |
 
 ## iosxe_sdwan
 
@@ -1588,6 +1636,20 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-appqoe-external-node-v6 | application-optimization | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/appqoe/ios-xe-17/appqoe-book-xe.pdf#page=44) |
 | iosxe-sdwan-isolation-enable | protected-ports | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-configure-port-security.html) |
 | iosxe-sdwan-isolation-sticky | protected-ports | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-configure-port-security.html) |
+| iosxe-sdwan-links-and | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.pdf#page=986) |
+| iosxe-sdwan-links-either | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.pdf#page=986) |
+| iosxe-sdwan-links-inverted | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.pdf#page=986) |
+| iosxe-sdwan-links-weight | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.pdf#page=986) |
+| iosxe-sdwan-links-percentage | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.pdf#page=986) |
+| iosxe-sdwan-links-spaced-name | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.pdf#page=986) |
+| iosxe-sdwan-links-ipv6 | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.pdf#page=986) |
+| iosxe-sdwan-links-vrrp-default | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.pdf#page=986) |
+| iosxe-sdwan-links-vrrp-priority | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.pdf#page=986) |
+| iosxe-sdwan-links-vrrp-shutdown | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.pdf#page=986) |
+| iosxe-sdwan-links-service-global | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.pdf#page=986) |
+| iosxe-sdwan-links-tloc | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.pdf#page=986) |
+| iosxe-sdwan-links-service-or-link | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.pdf#page=986) |
+| iosxe-sdwan-links-sixteen | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/vrrp-interface-tracking.html) |
 
 ## nxos
 

@@ -99,6 +99,18 @@ A zero exit means the capture completed. Check each command outcome in the
 The projection retains only fixed command IDs and result codes. Neither
 test saves startup configuration or measures packets or counters.
 
+## Ethernet link tracking
+
+The [link trial](../../docs/cisco-link-tracking.md) applies [42 settings under two existing ports and global configuration](links.psv) on a single standalone router. One baseline and two subsequent reads distinguish existing configuration, stable changes, rejections and missing results. An accepted command alone earns no confirmation.
+
+```sh
+bash lab/c8000v/run.sh build
+python -m lab.batch --iosxe links --plan
+python -m lab.batch --iosxe links
+```
+
+The batch writes a private summary. The [offline reader](routing_report.py) takes the private `c8000v/captures/c8000v-links.psv` path with `links=True`. Only predefined setting IDs, status labels and exact matches to known command spellings are eligible for the public record.
+
 ## Routing
 
 [Dual-stack BGP and OSPF export](../../docs/iosxe-routing.md) tests 31

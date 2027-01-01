@@ -5,10 +5,14 @@ from __future__ import annotations
 import ipaddress
 import re
 
+from . import object_tracking
 from .model import ConfigError
 from .native import Statement
 
 PROFILES = {"ios", "iosxe", "iosxe_sdwan", "iosxr", "nxos", "eos", "vyos"}
+_TRACK = re.compile(
+    r"track ([1-9][0-9]{0,2}|1000) ip sla ([1-9][0-9]{0,9})(?: (reachability|state))?"
+)
 _IFACE = r"(?:Loopback|Ethernet|GigabitEthernet|TenGigabitEthernet|FastEthernet|Port-channel|Vlan|Management)[0-9]+(?:/[0-9]+){0,3}(?:\.[0-9]+)?"
 
 
@@ -193,14 +197,23 @@ class Projection:
                 if m_id:
                     raise ConfigError("Unsupported IOS XR active probe operation command")
 
+        if p in {"ios", "iosxe"} and len(parents) == 1 and (m := _TRACK.fullmatch(parents[0])):
+            rows = self.config.get("track", [])
+            if not rows or rows[-1]["id"] != int(m[1]):
+                _fail()
+            object_tracking.delay(rows[-1], line)
+            return True
         if p in {"ios", "iosxe"} and not parents:
-            if m := re.fullmatch(r"track ([0-9]+) ip sla ([0-9]+) reachability", line):
+            if m := _TRACK.fullmatch(line):
                 rows = self.config.setdefault("track", [])
                 if any(row["id"] == int(m[1]) for row in rows):
                     raise ConfigError("Duplicate active probe track")
-                rows.append({"id": int(m[1]), "operation-id": int(m[2]), "mode": "reachability"})
+                row = {"id": int(m[1]), "operation-id": int(m[2])}
+                if m[3]:
+                    row["mode"] = m[3]
+                rows.append(row)
                 return True
-            # Leave numeric interface tracking to the FHRP parser.
+            # Leave numeric interface tracking to the object tracking parser.
             if re.match(r"track [0-9]+ interface ", line):
                 return False
             if re.match(r"track [0-9]+ ip sla(?: |$)", line):
@@ -374,10 +387,13 @@ def validate(data: dict) -> None:
     for row in tracks:
         if (
             not isinstance(row, dict)
-            or set(row) != {"id", "operation-id", "mode"}
+            or not {"id", "operation-id"}
+            <= set(row)
+            <= {"id", "operation-id", "mode", "delay-up", "delay-down"}
+            or any(not _number(row[k], 0, 180) for k in ("delay-up", "delay-down") if k in row)
             or not _number(row["id"], 1, 1000)
             or not _number(row["operation-id"], 1, 2_147_483_647)
-            or row["mode"] != "reachability"
+            or ("mode" in row and row["mode"] not in ("reachability", "state"))
             or row["id"] in track_ids
         ):
             _fail()
@@ -493,5 +509,7 @@ def render(profile: str, data: dict) -> str:
                     f"ip sla schedule {row['id']} life {schedule['life']} start-time {schedule['start']}"
                 )
     for row in data.get("track", []):
-        lines.append(f"track {row['id']} ip sla {row['operation-id']} reachability")
+        mode = " " + row["mode"] if "mode" in row else ""
+        lines.append(f"track {row['id']} ip sla {row['operation-id']}{mode}")
+        lines.extend(object_tracking.delay_lines(row))
     return "".join(line + "\n" for line in lines)

@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V](https://developer.cisco.com/docs/modeling-labs/cat-8000v/) for routing. Check Catalyst hardware for switching.
 
-Of 212 feature families, **172** have primary examples, **156** have strict offline cases and **81** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 212 feature families, **172** have primary examples, **156** have strict offline cases and **82** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -67,7 +67,7 @@ Example links open the first case in each group. Vector includes independent exp
 | sFlow | ? | [caveat 1033](#source-1033) | — | — | Collectors, polling, agent ID, ingress/egress and sample rates |
 | SPAN and ERSPAN | P | — | [Path](../schema/search.md#match-iosxe-span-and-erspan) | [Strict 3](../../fixtures/research/iosxe.json#L479) | Local, remote, tunnel session ID, filtering, truncation and replication |
 | Packet capture | V | [caveat 1087](#source-1087) · [local-mismatch 1400](#source-1400) · [documented 1424](#source-1424) · [caveat 1425](#source-1425) · [local-mismatch 1427](#source-1427) | — | [Inspect 1](../../fixtures/research/iosxe.json#L472) | Embedded capture, direction, circular buffer, ACL and export |
-| Active probes | V | [local-readback 927](#source-927) · [caveat 951](#source-951) | [Path](../schema/search.md#match-iosxe-active-probes) | [Strict 7](../../fixtures/research/iosxe.json#L458) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
+| Active probes | V | [local-readback 927](#source-927) · [caveat 951](#source-951) · [local-readback 1703](#source-1703) · [local-mismatch 1705](#source-1705) | [Path](../schema/search.md#match-iosxe-active-probes) | [Strict 10](../../fixtures/research/iosxe.json#L458) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
 | Counters and thresholds | P | — | — | [Strict 3](../../fixtures/research/iosxe.json#L465) | Counter width, refresh, clear, link transitions, rates and storms |
 | Environmental alarms | H | — | [Path](../schema/search.md#match-iosxe-environmental-alarms) | [Plan 2](../../fixtures/hardware/iosxe.json#L84) | Power budget, sensors, fan thresholds and failure notifications |
 
@@ -86,7 +86,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Breakout and lanes | H | — | [Path](../schema/search.md#match-iosxe-breakout-and-lanes) | [Plan 4](../../fixtures/hardware/iosxe.json#L30) | Profile selection, child interfaces, naming, reload and dependency order |
 | PoE | H | — | [Path](../schema/search.md#match-iosxe-poe) | [Plan 4](../../fixtures/hardware/iosxe.json#L12) | Inline power, class, policing, negotiation and fault recovery |
 | Chassis and stacking | H | [caveat 782](#source-782) | [Path](../schema/search.md#match-iosxe-chassis-and-stacking) | [Strict 18](../../fixtures/research/iosxe.json#L3958) · [Plan 5](../../fixtures/hardware/iosxe.json#L39) | Stack member IDs, priorities, virtual chassis, SVL and dual-active detection, VDC, slot power, processor power profiles, feed redundancy and module provisioning |
-| Link detection | P | — | [Path](../schema/search.md#match-iosxe-link-detection) | [Strict 1](../../fixtures/research/iosxe.json#L647) | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
+| Link detection | P | [local-readback 1703](#source-1703) · [local-rejection 1704](#source-1704) · [local-mismatch 1705](#source-1705) | [Path](../schema/search.md#match-iosxe-link-detection) | [Strict 20](../../fixtures/research/iosxe.json#L647) | Carrier delay, debounce, dampening, UDLD, errdisable, recovery and Ethernet line-protocol tracking. Managed XE covers individual and grouped link tracking |
 | Loopback | V | [local-incomplete 221](#source-221) · [local-incomplete 306](#source-306) · [local-incomplete 370](#source-370) · [local-readback 383](#source-383) · [local-readback 530](#source-530) · [local-readback 591](#source-591) · [local-readback 709](#source-709) · [local-readback 1152](#source-1152) · [local-readback 1193](#source-1193) | [Path](../schema/search.md#match-iosxe-loopback) | [Strict 1](../../fixtures/research/iosxe.json#L962) | Numbered, host routes, secondary addresses, VRF, source use |
 | Ethernet WAN | V | [documented 435](#source-435) · [documented 436](#source-436) · [local-incomplete 497](#source-497) · [local-readback 504](#source-504) · [local-readback 530](#source-530) · [local-readback 591](#source-591) · [documented 1257](#source-1257) · [documented 1258](#source-1258) · [local-readback 1267](#source-1267) · [local-readback 1270](#source-1270) · [local-readback 1271](#source-1271) · [local-control-plane 1272](#source-1272) · [local-software-forwarding 1273](#source-1273) | [Path](../schema/search.md#match-iosxe-ethernet-wan) | [Strict 7](../../fixtures/research/iosxe.json#L1571) | Routed and tagged handoffs, /31 and /127 endpoints, service VRFs, MTU, edge policy and link protection |
 | Routed Ethernet | V | [local-readback 504](#source-504) · [local-readback 530](#source-530) · [local-readback 591](#source-591) · [local-readback 602](#source-602) · [local-readback 612](#source-612) · [local-incomplete 613](#source-613) · [local-readback 619](#source-619) · [local-readback 709](#source-709) · [local-readback 1271](#source-1271) · [local-control-plane 1507](#source-1507) | — | [Strict 1](../../fixtures/research/iosxe.json#L1067) | No switchport, unnumbered, v4/v6, VRF, secondary address |
@@ -139,7 +139,7 @@ Example links open the first case in each group. Vector includes independent exp
 | DHCPv6 | V | [local-readback 1164](#source-1164) · [local-readback 1204](#source-1204) | [Path](../schema/search.md#match-iosxe-dhcpv6) | [Strict 16](../../fixtures/research/iosxe.json#L633) | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
 | DNS proxy and forwarding | V | [local-readback 1396](#source-1396) | — | [Strict 3](../../fixtures/research/iosxe.json#L640) | Listen addresses, conditional forwarding, cache and static mappings |
 | FHRP HSRP | T | [vendor-pass 12](#source-12) | [Path](../schema/search.md#match-iosxe-fhrp-hsrp) | [Vector 4](../../fixtures/typed/iosxe.json#L1471) · [Strict 2](../../fixtures/research/iosxe.json#L381) | v1/v2, group ID, authentication, preempt, timers, virtual MAC and tracking |
-| FHRP VRRP | V | [local-mismatch 1161](#source-1161) · [local-mismatch 1201](#source-1201) · [local-readback 1355](#source-1355) | [Path](../schema/search.md#match-iosxe-fhrp-vrrp) | [Vector 2](../../fixtures/typed/iosxe.json#L1675) · [Strict 2](../../fixtures/research/iosxe.json#L395) | v2/v3, VRID, owner, sync group, authentication and preemption |
+| FHRP VRRP | V | [local-mismatch 1161](#source-1161) · [local-mismatch 1201](#source-1201) · [local-readback 1355](#source-1355) | [Path](../schema/search.md#match-iosxe-fhrp-vrrp) | [Vector 2](../../fixtures/typed/iosxe.json#L1675) · [Strict 5](../../fixtures/research/iosxe.json#L395) | v2/v3, VRID, owner, sync group, authentication and preemption |
 | FHRP GLBP | P | — | [Path](../schema/search.md#match-iosxe-fhrp-glbp) | [Vector 3](../../fixtures/typed/iosxe.json#L1591) · [Strict 2](../../fixtures/research/iosxe.json#L409) | Weighting, forwarder preempt, load balancing, timers and tracking |
 | Anycast gateway | P | — | [Path](../schema/search.md#match-iosxe-anycast-gateway) | [Strict 2](../../fixtures/research/iosxe.json#L1158) | VARP, distributed gateway, virtual MAC, local route and peer synchronization |
 | NAT44 | T | [vendor-pass 12](#source-12) | [Path](../schema/search.md#match-iosxe-nat44) | [Strict 4](../../fixtures/research/iosxe.json#L38) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
@@ -152,7 +152,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Static routes | V | [local-incomplete 221](#source-221) · [local-incomplete 306](#source-306) · [local-incomplete 370](#source-370) · [local-readback 383](#source-383) · [local-readback 927](#source-927) · [local-readback 1298](#source-1298) · [local-control-plane 1299](#source-1299) · [local-software-forwarding 1300](#source-1300) | [Path](../schema/search.md#match-iosxe-static-routes) | [Vector 9](../../fixtures/typed/iosxe.json#L2572) · [Strict 15](../../fixtures/research/iosxe.json#L178) | v4/v6, default, recursive, discard, distance, tag, name, numeric and BFD tracking, floating routes and VRF |
+| Static routes | V | [local-incomplete 221](#source-221) · [local-incomplete 306](#source-306) · [local-incomplete 370](#source-370) · [local-readback 383](#source-383) · [local-readback 927](#source-927) · [local-readback 1298](#source-1298) · [local-control-plane 1299](#source-1299) · [local-software-forwarding 1300](#source-1300) · [local-readback 1703](#source-1703) | [Path](../schema/search.md#match-iosxe-static-routes) | [Vector 9](../../fixtures/typed/iosxe.json#L2572) · [Strict 17](../../fixtures/research/iosxe.json#L178) | v4/v6, default, recursive, discard, distance, tag, name, numeric and BFD tracking, floating routes and VRF |
 | Policy-based routing | V | [local-mismatch 1151](#source-1151) · [local-readback 1191](#source-1191) · [local-mismatch 1192](#source-1192) | [Path](../schema/search.md#match-iosxe-policy-based-routing) | [Vector 3](../../fixtures/typed/iosxe.json#L3977) · [Strict 2](../../fixtures/research/iosxe.json#L45) | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | P | — | — | [Strict 5](../../fixtures/research/iosxe.json#L682) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
 | BFD | V | [local-mismatch 1172](#source-1172) · [local-mismatch 1211](#source-1211) · [local-readback 1291](#source-1291) · [local-mismatch 1292](#source-1292) · [local-readback 1298](#source-1298) · [local-control-plane 1299](#source-1299) · [local-software-forwarding 1300](#source-1300) | [Path](../schema/search.md#match-iosxe-bfd) | [Strict 10](../../fixtures/research/iosxe.json#L689) | Single/multihop, echo, timers, demand mode, bundle members, per-family destinations, profiles, protocol binding, tracked static route withdrawal and recovery |
@@ -1842,3 +1842,21 @@ The router reached the privileged prompt. The shared setup timed out before eith
 **local-incomplete** · [Catalyst 8000V 17.18.05 software levels trial 2](../../fixtures/captures/iosxe/c8000v-levels/trial-2/provenance.json)
 
 Two version and usage checks on one autonomous guest matched. The summary reported no licenses in use. The reader could not verify the active and next software packages. No settings were saved or licenses changed.
+
+### Source 1703
+
+**local-readback** · [Catalyst 8000V 17.18.5 Ethernet tracking](../../fixtures/captures/iosxe/c8000v-links/trial-1/provenance.json)
+
+Two reads confirmed 33 of 42 settings including the symmetric carrier timer, line and IP routing checks, Boolean lists, inversion, nested dependencies, tracked primary and floating backup. No failover or traffic test.
+
+### Source 1704
+
+**local-rejection** · [Catalyst 8000V 17.18.5 Ethernet tracking](../../fixtures/captures/iosxe/c8000v-links/trial-1/provenance.json)
+
+The second port rejected separate carrier-delay up 5 and carrier-delay down msec 50. The first retained carrier-delay msec 250.
+
+### Source 1705
+
+**local-mismatch** · [Catalyst 8000V 17.18.5 Ethernet tracking](../../fixtures/captures/iosxe/c8000v-links/trial-1/provenance.json)
+
+Three accepted settings did not appear in the filtered output and four member lines appeared only once. Weight, percentage and object 1000 membership remain incomplete.

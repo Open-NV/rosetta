@@ -155,6 +155,10 @@ def test_sensitive_material_and_images_are_not_in_new_fixtures():
             assert not re.search(
                 r"(?i)<!DOCTYPE|<!ENTITY|password|private-key|secret|token", path.read_text()
             )
+        elif path == FIXTURES / "captures/iosxe/c8000v-levels/trial-2/levels.psv":
+            from lab.c8000v.survey_report import levels
+
+            assert levels(path)["matched_platform_and_release"]
         else:
             assert path.suffix in {".json", ".md", ".cfg", ".txt", ".sha256", ".set"}
         assert path.stat().st_size < 2_000_000

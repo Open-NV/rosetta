@@ -157,3 +157,24 @@ def test_duplicate_classifier_match_is_not_silently_dropped(profile, case_id):
     match = next(line for line in source.splitlines() if line.lstrip().startswith("match "))
     with pytest.raises(ConfigError):
         parse(profile, source.replace(match, match + "\n" + match))
+
+
+def test_route_map_uses_group_after_its_vrf_and_tracking_sources():
+    raw = (
+        "vrf definition BLUE\n address-family ipv4\n exit-address-family\n!\n"
+        "track 41 ip route 192.0.2.0/24 reachability\n ip vrf BLUE\n"
+        "track 102 interface GigabitEthernet1 line-protocol\n"
+        "track 101 list boolean and\n object 41\n object 102\n" + ACL + HOPS + ATTACH
+    )
+    model = parse("iosxe", raw)
+    assert not check_references(model)
+    rendered = translate("iosxe", model)
+    expected = (
+        "vrf definition BLUE",
+        "track 41 ip route",
+        "track 101 list",
+        "route-map WAN permit",
+        "ip policy route-map",
+    )
+    positions = [rendered.index(line) for line in expected]
+    assert positions == sorted(positions)

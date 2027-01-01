@@ -87,7 +87,9 @@ ios,research,ios-dhcp-vrf-pool-reference,dhcp-server-vrf,1
 ios,research,ios-dmvpn-nhrp-mgre-base,gre-source-interface,1
 ios,research,ios-dot1x-authenticator,dot1x-default-authentication,1
 ios,research,ios-explicit-deny-sequence,route-map-prefix-list,1
+ios,research,ios-glbp-weighted-tracking,tracked-interface,1
 ios,research,ios-gre,gre-source-interface,1
+ios,research,ios-hsrp-v1-interface-track,tracked-interface,1
 ios,research,ios-igmp-router-change,snooping-vlan,1
 ios,research,ios-igmp-router-dual,snooping-vlan,1
 ios,research,ios-igmp-router-leave,snooping-vlan,1
@@ -128,6 +130,7 @@ ios,research,ios-tacacs-command-authorization-policy,aaa-tacacs-servers,1
 ios,research,ios-te-rsvp-tunnel-explicit,ios-te-unnumbered-source,1
 ios,research,ios-v4-local-preference,route-map-prefix-list,1
 ios,research,ios-v6-add-community,route-map-prefix-list,1
+ios,research,ios-vrrp-route-tracking,tracked-interface,1
 ios,research,ios-wired-default-lists,aaa-radius-servers,1
 ios,research,ios-wired-default-lists,aaa-radius-servers,2
 ios,research,ios-wired-default-lists,aaa-radius-servers,3
@@ -241,6 +244,7 @@ iosxe,research,iosxe-bgp-vrf,bgp-vrf,1
 iosxe,research,iosxe-bgp-vrf-prefix-limit-restart,bgp-vrf,1
 iosxe,research,iosxe-continue-clause,route-map-prefix-list,1
 iosxe,research,iosxe-continue-clause,route-map-prefix-list,2
+iosxe,research,iosxe-counters-threshold-track,tracked-sla-operation,1
 iosxe,research,iosxe-dhcp-vrf-pool-exclusion,dhcp-server-vrf,1
 iosxe,research,iosxe-dot1x-access-port,dot1x-default-authentication,1
 iosxe,research,iosxe-dot1x-radius,aaa-radius-servers,1
@@ -250,11 +254,13 @@ iosxe,research,iosxe-ethernet-wan-evc-qos,ethernet-service-evc,1
 iosxe,research,iosxe-evpn-distributed-anycast-gateway,interface-vrf,1
 iosxe,research,iosxe-evpn-mpls,evpn-peer,1
 iosxe,research,iosxe-explicit-deny-sequence,route-map-prefix-list,1
+iosxe,research,iosxe-glbp-weighted-forwarder-track,tracked-interface,1
 iosxe,research,iosxe-gnmi-disable-plain,iosxe-gnxi-trustpoint,1
 iosxe,research,iosxe-gnmi-secure-client,iosxe-gnxi-trustpoint,1
 iosxe,research,iosxe-gnmi-secure-without-auth,iosxe-gnxi-trustpoint,1
 iosxe,research,iosxe-gre-tunnel,gre-source-interface,1
 iosxe,research,iosxe-host-app-management,iosxe-hosting-iox-service,1
+iosxe,research,iosxe-hsrp-track-routing,tracked-interface,1
 iosxe,research,iosxe-igmp-router-change,snooping-vlan,1
 iosxe,research,iosxe-igmp-router-dual,snooping-vlan,1
 iosxe,research,iosxe-igmp-router-leave,snooping-vlan,1
@@ -660,6 +666,7 @@ nxos,research,nxos-fabric-mtu-eight-queues,qos-policy-class-map,2
 nxos,research,nxos-fabric-mtu-eight-queues,qos-policy-class-map,3
 nxos,research,nxos-fabric-system-default,qos-service-policy,1
 nxos,research,nxos-fabric-system-eight-queues,qos-service-policy,1
+nxos,research,nxos-hsrp-uplink-track,tracked-interface,1
 nxos,research,nxos-igmp-snooping-vlan,snooping-vlan,1
 nxos,research,nxos-ipv4-rip-redistribute-connected,rip-nxos-feature,1
 nxos,research,nxos-ipv4-rip-redistribute-connected,rip-route-map,1
@@ -734,6 +741,7 @@ nxos,research,nxos-ssh-client-mgmt-vrf,interface-vrf,1
 nxos,research,nxos-ssh-source-management,nxos-ssh-source-interface,1
 nxos,research,nxos-v4-local-preference,route-map-prefix-list,1
 nxos,research,nxos-v6-add-community,route-map-prefix-list,1
+nxos,research,nxos-vrrpv3-tracked-uplink,tracked-interface,1
 nxos,research,nxos-vxlan-nve,nve-bgp-evpn,1
 nxos,research,nxos-vxlan-nve,nve-source-interface,1
 nxos,research,nxos-vxlan-nve,nve-vlan-mapping,1

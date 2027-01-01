@@ -24,7 +24,7 @@ def assemble(overrides, *, transport=False, links=False):
     """Keep only the declarations supplied for each scope. Skip absent subtrees."""
 
     steps = plan(transport=transport, links=links)
-    exits = TRANSPORT_EXITS if transport else EXITS
+    exits = {} if links else TRANSPORT_EXITS if transport else EXITS
 
     def walk(parent, depth):
         for name, context, kind, command, _ in steps:
@@ -54,6 +54,37 @@ def selected(path, *, transport=False, links=False):
         ):
             del chosen[port]
     return assemble(chosen, transport=transport, links=links)
+
+
+def complete_link_subset(path):
+    """Extract independent settings for replay. Keep the full projection separately.
+
+    The fixed plan places each referenced tracker before its clients. Require all
+    planned children for each tracker, including any thresholds or delays.
+    """
+    observations = replay(path, links=True)
+    steps = plan(links=True)
+    chosen = {name: row["observed"] for name, row in observations.items()}
+    confirmed = set()
+    for name, parent, _, command, _ in steps:
+        if parent != "-":
+            continue
+        children = [key for key, owner, *_ in steps if owner == name]
+        if name in {"wan", "lan"}:
+            if observations[name]["grade"] == "preexisting" and any(chosen[c] for c in children):
+                chosen[name] = command
+        elif command.startswith("track "):
+            if chosen[name] and all(
+                chosen[c]
+                and (not chosen[c].startswith("object ") or chosen[c].split()[1] in confirmed)
+                for c in children
+            ):
+                confirmed.add(command.split()[1])
+            else:
+                chosen[name] = None
+        elif " track " in command and command.split()[-1] not in confirmed:
+            chosen[name] = None
+    return assemble(chosen, links=True)
 
 
 def summary(path, *, transport=False, links=False):

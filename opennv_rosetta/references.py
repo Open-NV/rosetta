@@ -840,8 +840,23 @@ def check_references(
     for index, row in enumerate(forwarding.get("route", []), 1):
         for name in row["interface"]:
             ref("pbr-interface", index, name in interface_names)
-    tracks = {row["id"] for row in device.get("active-probes", {}).get("track", [])}
-    tracks.update(row["id"] for row in system.get("interface-track", []))
+    probes = device.get("active-probes", {})
+    ops = {op["id"] for op in probes.get("operation", [])}
+    tracks = set()
+    for index, track in enumerate(probes.get("track", []), 1):
+        tracks.add(track["id"])
+        ref("tracked-sla-operation", index, track["operation-id"] in ops)
+    for index, row in enumerate(system.get("interface-track", []), 1):
+        tracks.add(row["id"])
+        ref("tracked-interface", index, row["interface"].casefold() in cli_interfaces)
+    for index, row in enumerate(system.get("route-track", []), 1):
+        tracks.add(row["id"])
+        if "vrf" in row:
+            ref("tracked-prefix-vrf", index, row["vrf"] in vrfs)
+    tracks.update(system.get("service-track", []))
+    tracks.update(row["id"] for row in system.get("track-list", []))
+    for index, row in enumerate(system.get("track-list", []), 1):
+        ref("track-list-member", index, all(m["id"] in tracks for m in row["track-member"]))
     # SONiC ifname and nexthop-vrf are positional ECMP columns. Check
     # every path in its own list even when the destination VRF resolves.
     interface_vrfs = {i["name"]: i["config"].get("vrf") for i in interfaces}
@@ -1667,6 +1682,9 @@ def check_references(
             if gateway.get("profile") == "eos":
                 for track in gateway.get("priority-track", []) + gateway.get("shutdown-track", []):
                     ref("eos-gateway-track", index, track["object"] in object_names)
+            elif gateway.get("profile") in {"ios", "iosxe", "iosxe_sdwan", "nxos"}:
+                for track in gateway.get("priority-track", []) + gateway.get("shutdown-track", []):
+                    ref("gateway-track", index, int(track["object"]) in tracks)
         if source := config.get("vyos-ethernet-tunnel", {}).get("source-address"):
             ref("gretap-local-source", index, source in local_addresses)
         if source := config.get("ip-tunnel", {}).get("source-interface"):

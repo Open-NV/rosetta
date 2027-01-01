@@ -45,7 +45,7 @@ Interfaces|Hardware flow offload|Flow table attachment, NIC acceleration, eligib
 Interfaces|Breakout and lanes|Profile selection, child interfaces, naming, reload and dependency order|H|H|H|H|H|H|H|?
 Interfaces|PoE|Inline power, class, policing, negotiation and fault recovery|H|H|H|H|?|H|?|-
 Interfaces|Chassis and stacking|Stack member IDs, priorities, virtual chassis, SVL and dual-active detection, VDC, slot power, processor power profiles, feed redundancy and module provisioning|H|H|H|H|H|H|H|-
-Interfaces|Link detection|Carrier delay, debounce, dampening, UDLD, errdisable and recovery|P|P|?|P|P|P|P|P
+Interfaces|Link detection|Carrier delay, debounce, dampening, UDLD, errdisable, recovery and Ethernet line-protocol tracking. Managed XE covers individual and grouped link tracking|P|P|C|P|P|P|P|P
 Interfaces|Loopback|Numbered, host routes, secondary addresses, VRF, source use|V|V|C|T|V|V|V|V
 Interfaces|Ethernet WAN|Routed and tagged handoffs, /31 and /127 endpoints, service VRFs, MTU, edge policy and link protection|V|V|C|P|P|V|P|V
 Interfaces|Routed Ethernet|No switchport, unnumbered, v4/v6, VRF, secondary address|T|V|C|T|V|V|V|V

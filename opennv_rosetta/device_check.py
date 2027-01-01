@@ -170,6 +170,68 @@ def _tracking_review(profile, device, issues):
             for peer in setting.get("static-neighbor", []):
                 if (setting["interface"], peer) not in exits:
                     issues.add("bfd-static-peer-without-explicit-exit-route-review-required")
+    system = device.get("system", {}).get("config", {})
+    groups = system.get("track-list", [])
+    sources = system.get("interface-track", [])
+    if "cisco-carrier" in device:
+        issues.add("carrier-delay-interface-and-platform-review-required")
+        if profile == "iosxe" and any(
+            timer["direction"] != "both"
+            for port in device["cisco-carrier"]["interface"]
+            for timer in port["timer"]
+        ):
+            issues.add("iosxe-asymmetric-carrier-delay-rejected-on-c8000v-17-18-5")
+    prefixes = {r["id"]: r for r in system.get("route-track", [])}
+    if prefixes:
+        issues.add("tracking-route-resolution-and-metric-review-required")
+    if any("mode" not in row for row in probes.get("track", [])):
+        issues.add("tracking-sla-default-mode-unconfirmed")
+    timed = (*sources, *groups, *prefixes.values(), *probes.get("track", []))
+    if any({"delay-up", "delay-down", "carrier-delay"} & r.keys() for r in timed):
+        issues.add("tracking-notification-timing-review-required")
+    if groups:
+        issues.add("tracking-list-failover-review-required")
+        group_ids = {g["id"] for g in groups}
+        for row in groups:
+            members = row["track-member"]
+            if any(m["id"] in group_ids for m in members):
+                issues.add("tracking-list-nesting-support-unverified")
+            if row["mode"] in {"weight", "percentage"} and "up" not in row:
+                issues.add("tracking-list-threshold-unspecified")
+            if row["mode"] == "weight":
+                if any("weight" not in m for m in members):
+                    issues.add("tracking-list-member-weight-unspecified")
+                elif sum(m["weight"] for m in members) < row.get("up", 0):
+                    issues.add("tracking-list-up-threshold-unreachable")
+    if any(
+        "tloc-preference-increase" in group
+        for port in device.get("interfaces", {}).get("interface", [])
+        for group in port["config"].get("gateway-group", [])
+    ):
+        issues.add("sdwan-vrrp-tloc-preference-and-site-policy-review-required")
+    gateways = [
+        group
+        for port in device.get("interfaces", {}).get("interface", [])
+        for group in port["config"].get("gateway-group", [])
+        if group.get("shutdown-track") or group.get("priority-track")
+    ]
+    if gateways:
+        issues.add("gateway-tracking-election-and-failover-review-required")
+        if any(g.get("shutdown-track") for g in gateways):
+            issues.add("vrrp-tracking-shutdown-review-required")
+        if any("decrement" not in t for g in gateways for t in g.get("priority-track", [])):
+            issues.add("vrrp-default-track-decrement-unconfirmed")
+    if profile == "iosxe_sdwan" and (sources or groups or gateways or system.get("service-track")):
+        issues.add("sdwan-tracking-manager-preview-and-readback-required")
+        if any("." in r["interface"] for r in sources):
+            issues.add("sdwan-tracking-physical-uplink-or-tunnel-review-required")
+        for port in device.get("interfaces", {}).get("interface", []):
+            config = port["config"]
+            if any(
+                g["protocol"] == "vrrp" and (g.get("shutdown-track") or g.get("priority-track"))
+                for g in config.get("gateway-group", [])
+            ) and config.get("vrf") in {None, "0", "512"}:
+                issues.add("sdwan-vrrp-service-vpn-unconfirmed")
     if not probes and not routes:
         return
     if routes:
@@ -192,17 +254,28 @@ def _tracking_review(profile, device, issues):
         if "source-ip" in op and (op.get("vrf"), op["source-ip"]) not in owners:
             issues.add("probe-source-ip-in-routing-context-unconfirmed")
     tracked = {row["id"]: row["operation-id"] for row in probes.get("track", [])}
-    links = {
-        row["id"]: row["interface"]
-        for row in device.get("system", {}).get("config", {}).get("interface-track", [])
-    }
+    links = {row["id"]: row["interface"].casefold() for row in sources}
+    link_vrfs = {name.casefold(): cfg.get("vrf") for name, cfg in ports.items()}
+    lists = {g["id"]: [m["id"] for m in g["track-member"]] for g in groups}
+    # Reuse each dependency check when many routes share a tracking object.
+    seen = set()
     for route in routes:
-        probe = operations.get(tracked.get(route["track"]))
-        if probe and probe.get("vrf") != route.get("vrf"):
-            issues.add("tracked-route-and-probe-vrf-review-required")
-        source = links.get(route["track"])
-        if source in ports and ports[source].get("vrf") != route.get("vrf"):
-            issues.add("tracked-route-and-interface-vrf-review-required")
+        vrf = route.get("vrf")
+        pending = [route["track"]]
+        while pending:
+            obj = pending.pop()
+            if (obj, vrf) in seen:
+                continue
+            seen.add((obj, vrf))
+            pending.extend(lists.get(obj, ()))
+            if obj in prefixes and prefixes[obj].get("vrf") != vrf:
+                issues.add("tracked-route-and-prefix-vrf-review-required")
+            probe = operations.get(tracked.get(obj))
+            if probe and probe.get("vrf") != vrf:
+                issues.add("tracked-route-and-probe-vrf-review-required")
+            source = links.get(obj)
+            if source in link_vrfs and link_vrfs[source] != vrf:
+                issues.add("tracked-route-and-interface-vrf-review-required")
 
 
 def _compare_eos_secondaries(cfg):
