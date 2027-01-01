@@ -1,5 +1,7 @@
 # Static FDB entries
 
+[Move a static MAC through OpenConfig](openconfig-fdb.md) between IOS, standalone IOS XE, NX-OS and EOS. The example follows actual frames through the translated configuration.
+
 See [MAC address learning](mac-learning.md) for dynamic source addresses, VLAN overrides and traffic tests.
 
 The unicast part of the typed `static-fdb` subset models an explicit static unicast destination MAC, one existing VLAN, and either one existing Layer 2 access or trunk interface or an explicit drop action for IOS, IOS XE, NX-OS, and EOS. It uses Cisco dotted hexadecimal MAC notation and stores the canonical lowercase form.

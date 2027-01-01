@@ -17,6 +17,8 @@ Standalone trials include [SONiC fabric](sonic/README.md#priority-maps-schedulin
 
 ## Parallel lab batches
 
+[Static MAC translation](../docs/openconfig-fdb.md) checks the EOS port status, MAC table and traffic after adding and removing IOS XE access and NX-OS trunk entries. Run `python -m lab.batch --eos fdb-openconfig`. The [recording](../fixtures/captures/eos/fdb/openconfig/) includes both Cisco inputs, the OpenConfig data and EOS commands.
+
 [MACsec policy checks](../docs/openconfig-macsec.md) run seven Cisco translations on one cEOS switch alongside four SONiC database comparisons. Run `python -m lab.batch --eos macsec-portable --sonic-macsec`. Add `--plan` to check capacity without starting guests.
 
 [The route reflector test](../docs/openconfig-bgp-reflection.md) ran two local BGP clients on cEOS alongside six SONiC database checks in 60.5 seconds. Preview it with `python -m lab.batch --eos bgp-reflector --sonic campaign-reflector-6.json --plan`.

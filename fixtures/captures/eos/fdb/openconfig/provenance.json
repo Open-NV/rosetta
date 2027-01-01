@@ -1,0 +1,55 @@
+{
+  "platform": "eos",
+  "version": "cEOSarm-lab 4.35.8M",
+  "docker_image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "container": {
+    "network": "none",
+    "cpu_limit": 1,
+    "memory_limit_bytes": 3221225472,
+    "mounts": 0
+  },
+  "runner_revision": "53559e4094ce5ad1a2bf99ad3f3f83e1df03d311",
+  "runner_sha256": {
+    "lab/batch.py": "64df1fa6ca78bef9f9633e7497e1973f8c5b6262180099111fe21f30993b8328",
+    "lab/eos/run.sh": "3c33dcdd484c41222fcfe92e8f89dbbdcf2fe2ce46538c93a3ce491368eeed7d",
+    "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+    "lab/eos/campaign/run.py": "e5ae90f3e7cd6cd71728ac46e649e57ca98ce39b01c878aad2564b0e50a60a3d",
+    "lab/eos/ethernet_security/probe.py": "147dab01816d63b6dbe409cebc5db605a4ccf5abc8ca7029b0154903cd04a0d4",
+    "lab/eos/apis/probe.py": "feaabd9d8d4095427d90a760f20123ced240d8c4244ff62b48019fbc74b2e675",
+    "lab/eos/fdb/context/probe.py": "bb55342bf55dc7b7ed86a0333ee312672cb9f4e377b5bb701387e4ac70cf33b7",
+    "lab/eos/fdb/context/frames.py": "529f2b8589e9cc09ff66bcee5bcddb1bf26b2acc5dbdd462c3e4b86f2f93e9af",
+    "lab/eos/fdb/context/portable.py": "aec73dde11325e6e9f191ece2b26bbcaadc95e0312761c08f97f7b16d9332043",
+    "lab/eos/fdb/context/verify_report.py": "8e1eede500adcf2f1119794b9383a35caac1a87335515d4f068152affed30e10",
+    "examples/iosxe-fdb-access.cfg": "f9be409ef47b7499a9edee6ac412887d709e66c20607d6478cf866294c04ad9f",
+    "examples/nxos-fdb-trunk.cfg": "b3fae45c684438501503baf2b898723576db06423ab4d72b4e3a26afbf1528f6",
+    "opennv_rosetta/openconfig.py": "82f16b3869640687e9087743e919090360dd876a2b2eaa1d88ba677de243a75f",
+    "opennv_rosetta/openconfig_fdb.py": "988f660f0cdede6429034914ae54d1850efbe1550cc32e5998226c7abc9485f5",
+    "opennv_rosetta/openconfig_switching.py": "2e7763daef7d367dc903c69048e253f33cf89916fe5a37339ae11743cf6e5f51",
+    "opennv_rosetta/static_fdb.py": "e4330a7bd5d49e88a500edd9c89ea930eb232ae7929a5b1ca3050d16595d114d",
+    "ntc_rosetta/yang/openconfig/release/models/network-instance/openconfig-network-instance.yang": "9fddf2b0b09ae4797ecc748134c4fb52451b160630c2355340ed181d16005b29"
+  },
+  "started_utc": "2027-01-01T20:43:31Z",
+  "finished_utc": "2027-01-01T20:46:29Z",
+  "batch": {
+    "results": {
+      "eos": {
+        "inputs": [
+          "fdb-openconfig"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 176.2,
+        "passed": 5,
+        "failed": 0
+      }
+    },
+    "simultaneously_running": [],
+    "observed_overlaps": [],
+    "elapsed_seconds": 177.5
+  },
+  "removed": true,
+  "artifact_sha256": {
+    "observations.json": "e79c259f7d2457868d73200945eeb47736b632341df90417b600b44d6e43c6ec"
+  },
+  "scope": "Two synthetic Cisco configurations translated offline. One isolated cEOS switch. Two reads and two samples per step. No Cisco guest, physical ASIC, restart or scale test."
+}

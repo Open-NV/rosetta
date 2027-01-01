@@ -15,6 +15,8 @@ and platforms can differ. Vendor defaults are 300 seconds for IOS, IOS XE,
 and EOS, and 1,800 seconds for NX-OS 9K 10.3. Defaults are not emitted by this
 projection.
 
+[OpenConfig conversion](openconfig-fdb.md#when-to-keep-the-native-settings) preserves positive global timers through 65,535 seconds when both platforms support the value.
+
 ### IOS example
 
 ```text

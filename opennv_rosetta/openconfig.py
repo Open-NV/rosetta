@@ -254,6 +254,7 @@ def _export(
     )
     if (not device and not any(lldp_controls.values())) or device.keys() - {
         "macsec",
+        "mac-aging",
         "system",
         "interfaces",
         "network-instances",
@@ -276,10 +277,13 @@ def _export(
     instances = dict(vrfs)
     if "vlans" in device:
         instances["default"] = switched.export_vlans(device["vlans"])
-    if entries:
-        if "vlans" not in device:
+    if entries or "mac-aging" in device:
+        if entries and "vlans" not in device:
             raise ConfigError("Include the VLANs referenced by static MAC entries")
-        instances["default"]["fdb"] = fdb.export(entries)
+        default = instances.setdefault(
+            "default", {"name": "default", "config": dict(switched.DEFAULT)}
+        )
+        default["fdb"] = fdb.export(entries, device.get("mac-aging"))
     if "routing" in device:
         ports = {
             item["name"]: item["config"]
@@ -394,7 +398,7 @@ def _import_vrfs(instances, bindings, device, egresses, platform, entries):
                 raise ConfigError("Expected STATIC or default-instance BGP")
         if vrf["name"] == "default":
             if "fdb" in vrf:
-                entries.extend(fdb.read(vrf.pop("fdb"), platform))
+                entries.extend(fdb.read(vrf.pop("fdb"), platform, device))
             if "vlans" in vrf:
                 device["vlans"] = switched.import_vlans(vrf)
             continue
@@ -521,7 +525,7 @@ def _ordered(data):
                 # The explicit primary and the schema default are equivalent.
                 group["address"][0]["config"].pop("type", None)
     for vrf in result.get(INSTANCES, {}).get("network-instance", []):
-        if "fdb" in vrf:
+        if "mac-table" in vrf.get("fdb", {}):
             for row in vrf["fdb"]["mac-table"]["entries"]["entry"]:
                 row["mac-address"] = row["mac-address"].lower()
                 row["config"]["mac-address"] = row["config"]["mac-address"].lower()

@@ -1,0 +1,1251 @@
+{
+  "conversions": {
+    "access-pinned": {
+      "platform": "iosxe",
+      "source": "vlan 100\nvlan 101\nvlan 999\ninterface GigabitEthernet1/0/2\n switchport\n switchport mode access\n switchport access vlan 100\ninterface GigabitEthernet1/0/3\n switchport\n switchport mode access\n switchport access vlan 100\ninterface GigabitEthernet1/0/4\n switchport\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 100,999\ninterface GigabitEthernet1/0/5\n switchport\n switchport mode access\n switchport access vlan 101\n!\nmac address-table static 0200.0000.0010 vlan 100 interface GigabitEthernet1/0/3\n",
+      "openconfig": {
+        "openconfig-network-instance:network-instances": {
+          "network-instance": [
+            {
+              "name": "default",
+              "config": {
+                "name": "default",
+                "type": "openconfig-network-instance-types:DEFAULT_INSTANCE"
+              },
+              "vlans": {
+                "vlan": [
+                  {
+                    "vlan-id": 100,
+                    "config": {
+                      "vlan-id": 100
+                    }
+                  },
+                  {
+                    "vlan-id": 101,
+                    "config": {
+                      "vlan-id": 101
+                    }
+                  },
+                  {
+                    "vlan-id": 999,
+                    "config": {
+                      "vlan-id": 999
+                    }
+                  }
+                ]
+              },
+              "fdb": {
+                "mac-table": {
+                  "entries": {
+                    "entry": [
+                      {
+                        "mac-address": "02:00:00:00:00:10",
+                        "vlan": 100,
+                        "config": {
+                          "mac-address": "02:00:00:00:00:10",
+                          "vlan": 100
+                        },
+                        "interface": {
+                          "interface-ref": {
+                            "config": {
+                              "interface": "GigabitEthernet1/0/3"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "openconfig-interfaces:interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet1/0/2",
+              "config": {
+                "name": "GigabitEthernet1/0/2",
+                "type": "iana-if-type:ethernetCsmacd"
+              },
+              "openconfig-if-ethernet:ethernet": {
+                "openconfig-vlan:switched-vlan": {
+                  "config": {
+                    "interface-mode": "ACCESS",
+                    "access-vlan": 100
+                  }
+                }
+              }
+            },
+            {
+              "name": "GigabitEthernet1/0/3",
+              "config": {
+                "name": "GigabitEthernet1/0/3",
+                "type": "iana-if-type:ethernetCsmacd"
+              },
+              "openconfig-if-ethernet:ethernet": {
+                "openconfig-vlan:switched-vlan": {
+                  "config": {
+                    "interface-mode": "ACCESS",
+                    "access-vlan": 100
+                  }
+                }
+              }
+            },
+            {
+              "name": "GigabitEthernet1/0/4",
+              "config": {
+                "name": "GigabitEthernet1/0/4",
+                "type": "iana-if-type:ethernetCsmacd"
+              },
+              "openconfig-if-ethernet:ethernet": {
+                "openconfig-vlan:switched-vlan": {
+                  "config": {
+                    "interface-mode": "TRUNK",
+                    "native-vlan": 999,
+                    "trunk-vlans": [
+                      100,
+                      999
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "GigabitEthernet1/0/5",
+              "config": {
+                "name": "GigabitEthernet1/0/5",
+                "type": "iana-if-type:ethernetCsmacd"
+              },
+              "openconfig-if-ethernet:ethernet": {
+                "openconfig-vlan:switched-vlan": {
+                  "config": {
+                    "interface-mode": "ACCESS",
+                    "access-vlan": 101
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "rename": {
+        "GigabitEthernet1/0/2": "Ethernet2",
+        "GigabitEthernet1/0/3": "Ethernet3",
+        "GigabitEthernet1/0/4": "Ethernet4",
+        "GigabitEthernet1/0/5": "Ethernet5"
+      },
+      "target": "vlan 100\n!\nvlan 101\n!\nvlan 999\n!\ninterface Ethernet2\n switchport\n switchport mode access\n switchport access vlan 100\n!\ninterface Ethernet3\n switchport\n switchport mode access\n switchport access vlan 100\n!\ninterface Ethernet4\n switchport\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 100,999\n!\ninterface Ethernet5\n switchport\n switchport mode access\n switchport access vlan 101\n!\nmac address-table static 0200.0000.0010 vlan 100 interface Ethernet3\n"
+    },
+    "trunk-pinned": {
+      "platform": "nxos",
+      "source": "vlan 100\nvlan 101\nvlan 999\ninterface Ethernet1/2\n switchport\n switchport mode access\n switchport access vlan 100\ninterface Ethernet1/3\n switchport\n switchport mode access\n switchport access vlan 100\ninterface Ethernet1/4\n switchport\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 100,999\ninterface Ethernet1/5\n switchport\n switchport mode access\n switchport access vlan 101\n!\nmac address-table static 0200.0000.0010 vlan 100 interface ethernet 1/4\n",
+      "openconfig": {
+        "openconfig-network-instance:network-instances": {
+          "network-instance": [
+            {
+              "name": "default",
+              "config": {
+                "name": "default",
+                "type": "openconfig-network-instance-types:DEFAULT_INSTANCE"
+              },
+              "vlans": {
+                "vlan": [
+                  {
+                    "vlan-id": 100,
+                    "config": {
+                      "vlan-id": 100
+                    }
+                  },
+                  {
+                    "vlan-id": 101,
+                    "config": {
+                      "vlan-id": 101
+                    }
+                  },
+                  {
+                    "vlan-id": 999,
+                    "config": {
+                      "vlan-id": 999
+                    }
+                  }
+                ]
+              },
+              "fdb": {
+                "mac-table": {
+                  "entries": {
+                    "entry": [
+                      {
+                        "mac-address": "02:00:00:00:00:10",
+                        "vlan": 100,
+                        "config": {
+                          "mac-address": "02:00:00:00:00:10",
+                          "vlan": 100
+                        },
+                        "interface": {
+                          "interface-ref": {
+                            "config": {
+                              "interface": "Ethernet1/4"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "openconfig-interfaces:interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1/2",
+              "config": {
+                "name": "Ethernet1/2",
+                "type": "iana-if-type:ethernetCsmacd"
+              },
+              "openconfig-if-ethernet:ethernet": {
+                "openconfig-vlan:switched-vlan": {
+                  "config": {
+                    "interface-mode": "ACCESS",
+                    "access-vlan": 100
+                  }
+                }
+              }
+            },
+            {
+              "name": "Ethernet1/3",
+              "config": {
+                "name": "Ethernet1/3",
+                "type": "iana-if-type:ethernetCsmacd"
+              },
+              "openconfig-if-ethernet:ethernet": {
+                "openconfig-vlan:switched-vlan": {
+                  "config": {
+                    "interface-mode": "ACCESS",
+                    "access-vlan": 100
+                  }
+                }
+              }
+            },
+            {
+              "name": "Ethernet1/4",
+              "config": {
+                "name": "Ethernet1/4",
+                "type": "iana-if-type:ethernetCsmacd"
+              },
+              "openconfig-if-ethernet:ethernet": {
+                "openconfig-vlan:switched-vlan": {
+                  "config": {
+                    "interface-mode": "TRUNK",
+                    "native-vlan": 999,
+                    "trunk-vlans": [
+                      100,
+                      999
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "Ethernet1/5",
+              "config": {
+                "name": "Ethernet1/5",
+                "type": "iana-if-type:ethernetCsmacd"
+              },
+              "openconfig-if-ethernet:ethernet": {
+                "openconfig-vlan:switched-vlan": {
+                  "config": {
+                    "interface-mode": "ACCESS",
+                    "access-vlan": 101
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "rename": {
+        "Ethernet1/2": "Ethernet2",
+        "Ethernet1/3": "Ethernet3",
+        "Ethernet1/4": "Ethernet4",
+        "Ethernet1/5": "Ethernet5"
+      },
+      "target": "vlan 100\n!\nvlan 101\n!\nvlan 999\n!\ninterface Ethernet2\n switchport\n switchport mode access\n switchport access vlan 100\n!\ninterface Ethernet3\n switchport\n switchport mode access\n switchport access vlan 100\n!\ninterface Ethernet4\n switchport\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 100,999\n!\ninterface Ethernet5\n switchport\n switchport mode access\n switchport access vlan 101\n!\nmac address-table static 0200.0000.0010 vlan 100 interface Ethernet4\n"
+    }
+  },
+  "plan_sha256": "9ea5d3bb761b6ad2911893645386952240de9382567ae051c95c493abf3bd585",
+  "worker_sha256": "529f2b8589e9cc09ff66bcee5bcddb1bf26b2acc5dbdd462c3e4b86f2f93e9af",
+  "complete": true,
+  "phases": {
+    "baseline": {
+      "commands": [
+        [
+          "accepted"
+        ]
+      ],
+      "first": {
+        "config": {
+          "lines": [
+            "vlan 100-101,999",
+            "interface Ethernet2",
+            "   switchport access vlan 100",
+            "interface Ethernet3",
+            "   switchport access vlan 100",
+            "interface Ethernet4",
+            "   switchport trunk native vlan 999",
+            "   switchport trunk allowed vlan 100,999",
+            "   switchport mode trunk",
+            "interface Ethernet5",
+            "   switchport access vlan 101"
+          ],
+          "unexpected": 0
+        },
+        "ports": {
+          "show interfaces Ethernet2 switchport": {
+            "Administrative Mode": "static access",
+            "Operational Mode": "static access",
+            "Access Mode VLAN": "100 (vlan0100)",
+            "Trunking Native Mode VLAN": "1 (default)",
+            "Trunking VLANs Enabled": "all"
+          },
+          "show interfaces Ethernet3 switchport": {
+            "Administrative Mode": "static access",
+            "Operational Mode": "static access",
+            "Access Mode VLAN": "100 (vlan0100)",
+            "Trunking Native Mode VLAN": "1 (default)",
+            "Trunking VLANs Enabled": "all"
+          },
+          "show interfaces Ethernet4 switchport": {
+            "Administrative Mode": "trunk",
+            "Operational Mode": "trunk",
+            "Access Mode VLAN": "1 (default)",
+            "Trunking Native Mode VLAN": "999 (vlan0999)",
+            "Trunking VLANs Enabled": "100,999"
+          },
+          "show interfaces Ethernet5 switchport": {
+            "Administrative Mode": "static access",
+            "Operational Mode": "static access",
+            "Access Mode VLAN": "101 (vlan0101)",
+            "Trunking Native Mode VLAN": "1 (default)",
+            "Trunking VLANs Enabled": "all"
+          }
+        },
+        "table": {
+          "matches": 0,
+          "ports": []
+        },
+        "frames": {
+          "sent_per_destination": 4,
+          "unexpected": 0,
+          "received": {
+            "target": {
+              "labsw3": {
+                "untagged": 4,
+                "vlan100": 0,
+                "other_tagged": 0
+              },
+              "labsw4": {
+                "untagged": 0,
+                "vlan100": 4,
+                "other_tagged": 0
+              },
+              "labsw5": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              }
+            },
+            "control": {
+              "labsw3": {
+                "untagged": 4,
+                "vlan100": 0,
+                "other_tagged": 0
+              },
+              "labsw4": {
+                "untagged": 0,
+                "vlan100": 4,
+                "other_tagged": 0
+              },
+              "labsw5": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              }
+            }
+          }
+        }
+      },
+      "repeat": {
+        "config": {
+          "lines": [
+            "vlan 100-101,999",
+            "interface Ethernet2",
+            "   switchport access vlan 100",
+            "interface Ethernet3",
+            "   switchport access vlan 100",
+            "interface Ethernet4",
+            "   switchport trunk native vlan 999",
+            "   switchport trunk allowed vlan 100,999",
+            "   switchport mode trunk",
+            "interface Ethernet5",
+            "   switchport access vlan 101"
+          ],
+          "unexpected": 0
+        },
+        "ports": {
+          "show interfaces Ethernet2 switchport": {
+            "Administrative Mode": "static access",
+            "Operational Mode": "static access",
+            "Access Mode VLAN": "100 (vlan0100)",
+            "Trunking Native Mode VLAN": "1 (default)",
+            "Trunking VLANs Enabled": "all"
+          },
+          "show interfaces Ethernet3 switchport": {
+            "Administrative Mode": "static access",
+            "Operational Mode": "static access",
+            "Access Mode VLAN": "100 (vlan0100)",
+            "Trunking Native Mode VLAN": "1 (default)",
+            "Trunking VLANs Enabled": "all"
+          },
+          "show interfaces Ethernet4 switchport": {
+            "Administrative Mode": "trunk",
+            "Operational Mode": "trunk",
+            "Access Mode VLAN": "1 (default)",
+            "Trunking Native Mode VLAN": "999 (vlan0999)",
+            "Trunking VLANs Enabled": "100,999"
+          },
+          "show interfaces Ethernet5 switchport": {
+            "Administrative Mode": "static access",
+            "Operational Mode": "static access",
+            "Access Mode VLAN": "101 (vlan0101)",
+            "Trunking Native Mode VLAN": "1 (default)",
+            "Trunking VLANs Enabled": "all"
+          }
+        },
+        "table": {
+          "matches": 0,
+          "ports": []
+        },
+        "frames": {
+          "sent_per_destination": 4,
+          "unexpected": 0,
+          "received": {
+            "target": {
+              "labsw3": {
+                "untagged": 4,
+                "vlan100": 0,
+                "other_tagged": 0
+              },
+              "labsw4": {
+                "untagged": 0,
+                "vlan100": 4,
+                "other_tagged": 0
+              },
+              "labsw5": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              }
+            },
+            "control": {
+              "labsw3": {
+                "untagged": 4,
+                "vlan100": 0,
+                "other_tagged": 0
+              },
+              "labsw4": {
+                "untagged": 0,
+                "vlan100": 4,
+                "other_tagged": 0
+              },
+              "labsw5": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "access-pinned": {
+      "commands": [
+        [
+          "accepted"
+        ]
+      ],
+      "first": {
+        "config": {
+          "lines": [
+            "vlan 100-101,999",
+            "interface Ethernet2",
+            "   switchport access vlan 100",
+            "interface Ethernet3",
+            "   switchport access vlan 100",
+            "interface Ethernet4",
+            "   switchport trunk native vlan 999",
+            "   switchport trunk allowed vlan 100,999",
+            "   switchport mode trunk",
+            "interface Ethernet5",
+            "   switchport access vlan 101",
+            "mac address-table static 0200.0000.0010 vlan 100 interface Ethernet3"
+          ],
+          "unexpected": 0
+        },
+        "ports": {
+          "show interfaces Ethernet2 switchport": {
+            "Administrative Mode": "static access",
+            "Operational Mode": "static access",
+            "Access Mode VLAN": "100 (vlan0100)",
+            "Trunking Native Mode VLAN": "1 (default)",
+            "Trunking VLANs Enabled": "all"
+          },
+          "show interfaces Ethernet3 switchport": {
+            "Administrative Mode": "static access",
+            "Operational Mode": "static access",
+            "Access Mode VLAN": "100 (vlan0100)",
+            "Trunking Native Mode VLAN": "1 (default)",
+            "Trunking VLANs Enabled": "all"
+          },
+          "show interfaces Ethernet4 switchport": {
+            "Administrative Mode": "trunk",
+            "Operational Mode": "trunk",
+            "Access Mode VLAN": "1 (default)",
+            "Trunking Native Mode VLAN": "999 (vlan0999)",
+            "Trunking VLANs Enabled": "100,999"
+          },
+          "show interfaces Ethernet5 switchport": {
+            "Administrative Mode": "static access",
+            "Operational Mode": "static access",
+            "Access Mode VLAN": "101 (vlan0101)",
+            "Trunking Native Mode VLAN": "1 (default)",
+            "Trunking VLANs Enabled": "all"
+          }
+        },
+        "table": {
+          "matches": 1,
+          "ports": [
+            "Ethernet3"
+          ]
+        },
+        "frames": {
+          "sent_per_destination": 4,
+          "unexpected": 0,
+          "received": {
+            "target": {
+              "labsw3": {
+                "untagged": 4,
+                "vlan100": 0,
+                "other_tagged": 0
+              },
+              "labsw4": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              },
+              "labsw5": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              }
+            },
+            "control": {
+              "labsw3": {
+                "untagged": 4,
+                "vlan100": 0,
+                "other_tagged": 0
+              },
+              "labsw4": {
+                "untagged": 0,
+                "vlan100": 4,
+                "other_tagged": 0
+              },
+              "labsw5": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              }
+            }
+          }
+        }
+      },
+      "repeat": {
+        "config": {
+          "lines": [
+            "vlan 100-101,999",
+            "interface Ethernet2",
+            "   switchport access vlan 100",
+            "interface Ethernet3",
+            "   switchport access vlan 100",
+            "interface Ethernet4",
+            "   switchport trunk native vlan 999",
+            "   switchport trunk allowed vlan 100,999",
+            "   switchport mode trunk",
+            "interface Ethernet5",
+            "   switchport access vlan 101",
+            "mac address-table static 0200.0000.0010 vlan 100 interface Ethernet3"
+          ],
+          "unexpected": 0
+        },
+        "ports": {
+          "show interfaces Ethernet2 switchport": {
+            "Administrative Mode": "static access",
+            "Operational Mode": "static access",
+            "Access Mode VLAN": "100 (vlan0100)",
+            "Trunking Native Mode VLAN": "1 (default)",
+            "Trunking VLANs Enabled": "all"
+          },
+          "show interfaces Ethernet3 switchport": {
+            "Administrative Mode": "static access",
+            "Operational Mode": "static access",
+            "Access Mode VLAN": "100 (vlan0100)",
+            "Trunking Native Mode VLAN": "1 (default)",
+            "Trunking VLANs Enabled": "all"
+          },
+          "show interfaces Ethernet4 switchport": {
+            "Administrative Mode": "trunk",
+            "Operational Mode": "trunk",
+            "Access Mode VLAN": "1 (default)",
+            "Trunking Native Mode VLAN": "999 (vlan0999)",
+            "Trunking VLANs Enabled": "100,999"
+          },
+          "show interfaces Ethernet5 switchport": {
+            "Administrative Mode": "static access",
+            "Operational Mode": "static access",
+            "Access Mode VLAN": "101 (vlan0101)",
+            "Trunking Native Mode VLAN": "1 (default)",
+            "Trunking VLANs Enabled": "all"
+          }
+        },
+        "table": {
+          "matches": 1,
+          "ports": [
+            "Ethernet3"
+          ]
+        },
+        "frames": {
+          "sent_per_destination": 4,
+          "unexpected": 0,
+          "received": {
+            "target": {
+              "labsw3": {
+                "untagged": 4,
+                "vlan100": 0,
+                "other_tagged": 0
+              },
+              "labsw4": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              },
+              "labsw5": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              }
+            },
+            "control": {
+              "labsw3": {
+                "untagged": 4,
+                "vlan100": 0,
+                "other_tagged": 0
+              },
+              "labsw4": {
+                "untagged": 0,
+                "vlan100": 4,
+                "other_tagged": 0
+              },
+              "labsw5": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "access-removed": {
+      "commands": [
+        [
+          "accepted"
+        ]
+      ],
+      "first": {
+        "config": {
+          "lines": [
+            "vlan 100-101,999",
+            "interface Ethernet2",
+            "   switchport access vlan 100",
+            "interface Ethernet3",
+            "   switchport access vlan 100",
+            "interface Ethernet4",
+            "   switchport trunk native vlan 999",
+            "   switchport trunk allowed vlan 100,999",
+            "   switchport mode trunk",
+            "interface Ethernet5",
+            "   switchport access vlan 101"
+          ],
+          "unexpected": 0
+        },
+        "ports": {
+          "show interfaces Ethernet2 switchport": {
+            "Administrative Mode": "static access",
+            "Operational Mode": "static access",
+            "Access Mode VLAN": "100 (vlan0100)",
+            "Trunking Native Mode VLAN": "1 (default)",
+            "Trunking VLANs Enabled": "all"
+          },
+          "show interfaces Ethernet3 switchport": {
+            "Administrative Mode": "static access",
+            "Operational Mode": "static access",
+            "Access Mode VLAN": "100 (vlan0100)",
+            "Trunking Native Mode VLAN": "1 (default)",
+            "Trunking VLANs Enabled": "all"
+          },
+          "show interfaces Ethernet4 switchport": {
+            "Administrative Mode": "trunk",
+            "Operational Mode": "trunk",
+            "Access Mode VLAN": "1 (default)",
+            "Trunking Native Mode VLAN": "999 (vlan0999)",
+            "Trunking VLANs Enabled": "100,999"
+          },
+          "show interfaces Ethernet5 switchport": {
+            "Administrative Mode": "static access",
+            "Operational Mode": "static access",
+            "Access Mode VLAN": "101 (vlan0101)",
+            "Trunking Native Mode VLAN": "1 (default)",
+            "Trunking VLANs Enabled": "all"
+          }
+        },
+        "table": {
+          "matches": 0,
+          "ports": []
+        },
+        "frames": {
+          "sent_per_destination": 4,
+          "unexpected": 0,
+          "received": {
+            "target": {
+              "labsw3": {
+                "untagged": 4,
+                "vlan100": 0,
+                "other_tagged": 0
+              },
+              "labsw4": {
+                "untagged": 0,
+                "vlan100": 4,
+                "other_tagged": 0
+              },
+              "labsw5": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              }
+            },
+            "control": {
+              "labsw3": {
+                "untagged": 4,
+                "vlan100": 0,
+                "other_tagged": 0
+              },
+              "labsw4": {
+                "untagged": 0,
+                "vlan100": 4,
+                "other_tagged": 0
+              },
+              "labsw5": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              }
+            }
+          }
+        }
+      },
+      "repeat": {
+        "config": {
+          "lines": [
+            "vlan 100-101,999",
+            "interface Ethernet2",
+            "   switchport access vlan 100",
+            "interface Ethernet3",
+            "   switchport access vlan 100",
+            "interface Ethernet4",
+            "   switchport trunk native vlan 999",
+            "   switchport trunk allowed vlan 100,999",
+            "   switchport mode trunk",
+            "interface Ethernet5",
+            "   switchport access vlan 101"
+          ],
+          "unexpected": 0
+        },
+        "ports": {
+          "show interfaces Ethernet2 switchport": {
+            "Administrative Mode": "static access",
+            "Operational Mode": "static access",
+            "Access Mode VLAN": "100 (vlan0100)",
+            "Trunking Native Mode VLAN": "1 (default)",
+            "Trunking VLANs Enabled": "all"
+          },
+          "show interfaces Ethernet3 switchport": {
+            "Administrative Mode": "static access",
+            "Operational Mode": "static access",
+            "Access Mode VLAN": "100 (vlan0100)",
+            "Trunking Native Mode VLAN": "1 (default)",
+            "Trunking VLANs Enabled": "all"
+          },
+          "show interfaces Ethernet4 switchport": {
+            "Administrative Mode": "trunk",
+            "Operational Mode": "trunk",
+            "Access Mode VLAN": "1 (default)",
+            "Trunking Native Mode VLAN": "999 (vlan0999)",
+            "Trunking VLANs Enabled": "100,999"
+          },
+          "show interfaces Ethernet5 switchport": {
+            "Administrative Mode": "static access",
+            "Operational Mode": "static access",
+            "Access Mode VLAN": "101 (vlan0101)",
+            "Trunking Native Mode VLAN": "1 (default)",
+            "Trunking VLANs Enabled": "all"
+          }
+        },
+        "table": {
+          "matches": 0,
+          "ports": []
+        },
+        "frames": {
+          "sent_per_destination": 4,
+          "unexpected": 0,
+          "received": {
+            "target": {
+              "labsw3": {
+                "untagged": 4,
+                "vlan100": 0,
+                "other_tagged": 0
+              },
+              "labsw4": {
+                "untagged": 0,
+                "vlan100": 4,
+                "other_tagged": 0
+              },
+              "labsw5": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              }
+            },
+            "control": {
+              "labsw3": {
+                "untagged": 4,
+                "vlan100": 0,
+                "other_tagged": 0
+              },
+              "labsw4": {
+                "untagged": 0,
+                "vlan100": 4,
+                "other_tagged": 0
+              },
+              "labsw5": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "trunk-pinned": {
+      "commands": [
+        [
+          "accepted"
+        ]
+      ],
+      "first": {
+        "config": {
+          "lines": [
+            "vlan 100-101,999",
+            "interface Ethernet2",
+            "   switchport access vlan 100",
+            "interface Ethernet3",
+            "   switchport access vlan 100",
+            "interface Ethernet4",
+            "   switchport trunk native vlan 999",
+            "   switchport trunk allowed vlan 100,999",
+            "   switchport mode trunk",
+            "interface Ethernet5",
+            "   switchport access vlan 101",
+            "mac address-table static 0200.0000.0010 vlan 100 interface Ethernet4"
+          ],
+          "unexpected": 0
+        },
+        "ports": {
+          "show interfaces Ethernet2 switchport": {
+            "Administrative Mode": "static access",
+            "Operational Mode": "static access",
+            "Access Mode VLAN": "100 (vlan0100)",
+            "Trunking Native Mode VLAN": "1 (default)",
+            "Trunking VLANs Enabled": "all"
+          },
+          "show interfaces Ethernet3 switchport": {
+            "Administrative Mode": "static access",
+            "Operational Mode": "static access",
+            "Access Mode VLAN": "100 (vlan0100)",
+            "Trunking Native Mode VLAN": "1 (default)",
+            "Trunking VLANs Enabled": "all"
+          },
+          "show interfaces Ethernet4 switchport": {
+            "Administrative Mode": "trunk",
+            "Operational Mode": "trunk",
+            "Access Mode VLAN": "1 (default)",
+            "Trunking Native Mode VLAN": "999 (vlan0999)",
+            "Trunking VLANs Enabled": "100,999"
+          },
+          "show interfaces Ethernet5 switchport": {
+            "Administrative Mode": "static access",
+            "Operational Mode": "static access",
+            "Access Mode VLAN": "101 (vlan0101)",
+            "Trunking Native Mode VLAN": "1 (default)",
+            "Trunking VLANs Enabled": "all"
+          }
+        },
+        "table": {
+          "matches": 1,
+          "ports": [
+            "Ethernet4"
+          ]
+        },
+        "frames": {
+          "sent_per_destination": 4,
+          "unexpected": 0,
+          "received": {
+            "target": {
+              "labsw3": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              },
+              "labsw4": {
+                "untagged": 0,
+                "vlan100": 4,
+                "other_tagged": 0
+              },
+              "labsw5": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              }
+            },
+            "control": {
+              "labsw3": {
+                "untagged": 4,
+                "vlan100": 0,
+                "other_tagged": 0
+              },
+              "labsw4": {
+                "untagged": 0,
+                "vlan100": 4,
+                "other_tagged": 0
+              },
+              "labsw5": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              }
+            }
+          }
+        }
+      },
+      "repeat": {
+        "config": {
+          "lines": [
+            "vlan 100-101,999",
+            "interface Ethernet2",
+            "   switchport access vlan 100",
+            "interface Ethernet3",
+            "   switchport access vlan 100",
+            "interface Ethernet4",
+            "   switchport trunk native vlan 999",
+            "   switchport trunk allowed vlan 100,999",
+            "   switchport mode trunk",
+            "interface Ethernet5",
+            "   switchport access vlan 101",
+            "mac address-table static 0200.0000.0010 vlan 100 interface Ethernet4"
+          ],
+          "unexpected": 0
+        },
+        "ports": {
+          "show interfaces Ethernet2 switchport": {
+            "Administrative Mode": "static access",
+            "Operational Mode": "static access",
+            "Access Mode VLAN": "100 (vlan0100)",
+            "Trunking Native Mode VLAN": "1 (default)",
+            "Trunking VLANs Enabled": "all"
+          },
+          "show interfaces Ethernet3 switchport": {
+            "Administrative Mode": "static access",
+            "Operational Mode": "static access",
+            "Access Mode VLAN": "100 (vlan0100)",
+            "Trunking Native Mode VLAN": "1 (default)",
+            "Trunking VLANs Enabled": "all"
+          },
+          "show interfaces Ethernet4 switchport": {
+            "Administrative Mode": "trunk",
+            "Operational Mode": "trunk",
+            "Access Mode VLAN": "1 (default)",
+            "Trunking Native Mode VLAN": "999 (vlan0999)",
+            "Trunking VLANs Enabled": "100,999"
+          },
+          "show interfaces Ethernet5 switchport": {
+            "Administrative Mode": "static access",
+            "Operational Mode": "static access",
+            "Access Mode VLAN": "101 (vlan0101)",
+            "Trunking Native Mode VLAN": "1 (default)",
+            "Trunking VLANs Enabled": "all"
+          }
+        },
+        "table": {
+          "matches": 1,
+          "ports": [
+            "Ethernet4"
+          ]
+        },
+        "frames": {
+          "sent_per_destination": 4,
+          "unexpected": 0,
+          "received": {
+            "target": {
+              "labsw3": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              },
+              "labsw4": {
+                "untagged": 0,
+                "vlan100": 4,
+                "other_tagged": 0
+              },
+              "labsw5": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              }
+            },
+            "control": {
+              "labsw3": {
+                "untagged": 4,
+                "vlan100": 0,
+                "other_tagged": 0
+              },
+              "labsw4": {
+                "untagged": 0,
+                "vlan100": 4,
+                "other_tagged": 0
+              },
+              "labsw5": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "trunk-removed": {
+      "commands": [
+        [
+          "accepted"
+        ]
+      ],
+      "first": {
+        "config": {
+          "lines": [
+            "vlan 100-101,999",
+            "interface Ethernet2",
+            "   switchport access vlan 100",
+            "interface Ethernet3",
+            "   switchport access vlan 100",
+            "interface Ethernet4",
+            "   switchport trunk native vlan 999",
+            "   switchport trunk allowed vlan 100,999",
+            "   switchport mode trunk",
+            "interface Ethernet5",
+            "   switchport access vlan 101"
+          ],
+          "unexpected": 0
+        },
+        "ports": {
+          "show interfaces Ethernet2 switchport": {
+            "Administrative Mode": "static access",
+            "Operational Mode": "static access",
+            "Access Mode VLAN": "100 (vlan0100)",
+            "Trunking Native Mode VLAN": "1 (default)",
+            "Trunking VLANs Enabled": "all"
+          },
+          "show interfaces Ethernet3 switchport": {
+            "Administrative Mode": "static access",
+            "Operational Mode": "static access",
+            "Access Mode VLAN": "100 (vlan0100)",
+            "Trunking Native Mode VLAN": "1 (default)",
+            "Trunking VLANs Enabled": "all"
+          },
+          "show interfaces Ethernet4 switchport": {
+            "Administrative Mode": "trunk",
+            "Operational Mode": "trunk",
+            "Access Mode VLAN": "1 (default)",
+            "Trunking Native Mode VLAN": "999 (vlan0999)",
+            "Trunking VLANs Enabled": "100,999"
+          },
+          "show interfaces Ethernet5 switchport": {
+            "Administrative Mode": "static access",
+            "Operational Mode": "static access",
+            "Access Mode VLAN": "101 (vlan0101)",
+            "Trunking Native Mode VLAN": "1 (default)",
+            "Trunking VLANs Enabled": "all"
+          }
+        },
+        "table": {
+          "matches": 0,
+          "ports": []
+        },
+        "frames": {
+          "sent_per_destination": 4,
+          "unexpected": 0,
+          "received": {
+            "target": {
+              "labsw3": {
+                "untagged": 4,
+                "vlan100": 0,
+                "other_tagged": 0
+              },
+              "labsw4": {
+                "untagged": 0,
+                "vlan100": 4,
+                "other_tagged": 0
+              },
+              "labsw5": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              }
+            },
+            "control": {
+              "labsw3": {
+                "untagged": 4,
+                "vlan100": 0,
+                "other_tagged": 0
+              },
+              "labsw4": {
+                "untagged": 0,
+                "vlan100": 4,
+                "other_tagged": 0
+              },
+              "labsw5": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              }
+            }
+          }
+        }
+      },
+      "repeat": {
+        "config": {
+          "lines": [
+            "vlan 100-101,999",
+            "interface Ethernet2",
+            "   switchport access vlan 100",
+            "interface Ethernet3",
+            "   switchport access vlan 100",
+            "interface Ethernet4",
+            "   switchport trunk native vlan 999",
+            "   switchport trunk allowed vlan 100,999",
+            "   switchport mode trunk",
+            "interface Ethernet5",
+            "   switchport access vlan 101"
+          ],
+          "unexpected": 0
+        },
+        "ports": {
+          "show interfaces Ethernet2 switchport": {
+            "Administrative Mode": "static access",
+            "Operational Mode": "static access",
+            "Access Mode VLAN": "100 (vlan0100)",
+            "Trunking Native Mode VLAN": "1 (default)",
+            "Trunking VLANs Enabled": "all"
+          },
+          "show interfaces Ethernet3 switchport": {
+            "Administrative Mode": "static access",
+            "Operational Mode": "static access",
+            "Access Mode VLAN": "100 (vlan0100)",
+            "Trunking Native Mode VLAN": "1 (default)",
+            "Trunking VLANs Enabled": "all"
+          },
+          "show interfaces Ethernet4 switchport": {
+            "Administrative Mode": "trunk",
+            "Operational Mode": "trunk",
+            "Access Mode VLAN": "1 (default)",
+            "Trunking Native Mode VLAN": "999 (vlan0999)",
+            "Trunking VLANs Enabled": "100,999"
+          },
+          "show interfaces Ethernet5 switchport": {
+            "Administrative Mode": "static access",
+            "Operational Mode": "static access",
+            "Access Mode VLAN": "101 (vlan0101)",
+            "Trunking Native Mode VLAN": "1 (default)",
+            "Trunking VLANs Enabled": "all"
+          }
+        },
+        "table": {
+          "matches": 0,
+          "ports": []
+        },
+        "frames": {
+          "sent_per_destination": 4,
+          "unexpected": 0,
+          "received": {
+            "target": {
+              "labsw3": {
+                "untagged": 4,
+                "vlan100": 0,
+                "other_tagged": 0
+              },
+              "labsw4": {
+                "untagged": 0,
+                "vlan100": 4,
+                "other_tagged": 0
+              },
+              "labsw5": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              }
+            },
+            "control": {
+              "labsw3": {
+                "untagged": 4,
+                "vlan100": 0,
+                "other_tagged": 0
+              },
+              "labsw4": {
+                "untagged": 0,
+                "vlan100": 4,
+                "other_tagged": 0
+              },
+              "labsw5": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "preflight": true
+}
