@@ -5199,5 +5199,33 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-neighbor.yang",
     "assumption": "The second SONiC peer explicitly disables the client flag. Omission is different. Check BGP adjacency, reflected paths, loop prevention and withdrawal separately.",
     "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.101\"\n    }\n  },\n  \"BGP_NEIGHBOR_AF\": {\n    \"default|192.0.2.102|ipv4_unicast\": {\n      \"admin_status\": \"up\",\n      \"rrclient\": \"true\"\n    },\n    \"default|192.0.2.99|ipv4_unicast\": {\n      \"admin_status\": \"up\",\n      \"rrclient\": \"false\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|192.0.2.102\": {\n      \"asn\": \"64512\"\n    },\n    \"default|192.0.2.99\": {\n      \"asn\": \"64512\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-chassis-thermal-fast-disabled",
+    "feature": "sonic-asic-sensors",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-asic-sensors.yang",
+    "assumption": "Boundary polling intervals are valid at the declared YANG range endpoints (1 and 999 seconds). Exercise both explicit administrative states at each endpoint and confirm sensor availability and cadence on physical silicon separately.",
+    "native": "{\n  \"ASIC_SENSORS\": {\n    \"ASIC_SENSORS_POLLER_INTERVAL\": {\n      \"interval\": \"1\"\n    },\n    \"ASIC_SENSORS_POLLER_STATUS\": {\n      \"admin_status\": \"disable\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-chassis-thermal-slow-enabled",
+    "feature": "sonic-asic-sensors",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-asic-sensors.yang",
+    "assumption": "Boundary polling intervals are valid at the declared YANG range endpoints (1 and 999 seconds). Exercise both explicit administrative states at each endpoint and confirm sensor availability and cadence on physical silicon separately.",
+    "native": "{\n  \"ASIC_SENSORS\": {\n    \"ASIC_SENSORS_POLLER_INTERVAL\": {\n      \"interval\": \"999\"\n    },\n    \"ASIC_SENSORS_POLLER_STATUS\": {\n      \"admin_status\": \"enable\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-chassis-thermal-min-interval",
+    "feature": "sonic-asic-sensors",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-asic-sensors.yang",
+    "assumption": "Boundary polling intervals are valid at the declared YANG range endpoints (1 and 999 seconds). Exercise both explicit administrative states at each endpoint and confirm sensor availability and cadence on physical silicon separately.",
+    "native": "{\n  \"ASIC_SENSORS\": {\n    \"ASIC_SENSORS_POLLER_INTERVAL\": {\n      \"interval\": \"1\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-chassis-thermal-max-interval",
+    "feature": "sonic-asic-sensors",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-asic-sensors.yang",
+    "assumption": "Boundary polling intervals are valid at the declared YANG range endpoints (1 and 999 seconds). Exercise both explicit administrative states at each endpoint and confirm sensor availability and cadence on physical silicon separately.",
+    "native": "{\n  \"ASIC_SENSORS\": {\n    \"ASIC_SENSORS_POLLER_INTERVAL\": {\n      \"interval\": \"999\"\n    }\n  }\n}"
   }
 ]

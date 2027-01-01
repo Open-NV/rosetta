@@ -38,6 +38,7 @@ Commands:
   macsec   check SCI and fallback settings on a detached keyless profile
   views    compare isolated SNMP view rules without credentials or clients
   management  compare a detached role, local methods and a crash file declaration
+  environment  check simulated cooling settings and their reset forms
   macsec-status  compare switch status with a detached MACsec profile
   license-help   check licensing command help and keyless hardware entropy selection
   ospf-paths     verify OSPF equal-cost path limits across two routing contexts
@@ -391,11 +392,12 @@ run_configuration() {
       run_bounded 420 "$management_dir/session.log" python3 "$SCRIPT_DIR/management/probe.py" "$cid" "$management_dir/observations.json" || return $?
       return 0
       ;;
-    transactions|timed-session|license-help|macsec-status|ospf-paths)
+    transactions|timed-session|license-help|macsec-status|ospf-paths|environment)
       local probe=transactions/probe.py
       if [[ "$mode" == timed-session ]]; then probe=transactions/timed.py; fi
       if [[ "$mode" == ospf-paths ]]; then probe=ospf/paths.py; fi
       if [[ "$mode" == license-help ]]; then probe=macsec/licensing.py; fi
+      if [[ "$mode" == environment ]]; then probe=environment.py; fi
       if [[ "$mode" == macsec-status ]]; then probe=macsec/status.py; fi
       local txn_dir="$CAPTURE_DIR/$mode"
       mkdir -m700 "$txn_dir" || return 1
@@ -940,7 +942,7 @@ start_container() {
   # Both static tests use the same base guest and upstream links.
   if [[ "$scenario" == static-traffic ]]; then mode=static-paths; fi
   # Use the same isolated switch as the view check. No network peer is needed.
-  if [[ "$scenario" == macsec ]]; then mode=views; fi
+  if [[ "$scenario" == macsec || "$scenario" == environment ]]; then mode=views; fi
   if [[ "$scenario" == learning ]]; then mode=fdb; fi
   if [[ "$scenario" == lldp || "$scenario" == extranet || "$scenario" == extranet-offset ]]; then mode=rip-peer; fi
   if [[ "$scenario" == l2_forwarding ]]; then mode=ethernet-security; fi
@@ -1206,6 +1208,7 @@ case "$command_name" in
   banners) start_container banners ;;
   vlan-restart|vlan-path|ethernet-security|source-guard|views|secondary|smart-relay|client-lease|static-paths|management|transactions|timed-session|license-help|macsec-status|ospf-paths|fdb|fdb-context|bfd-static|bfd-auto|bfd-distance|bfd-help|declarations|repositories|hierarchy|repo-update) start_container "$command_name" ;;
   static-traffic) start_container static-traffic ;;
+  environment) start_container environment ;;
   macsec) start_container macsec ;;
   lldp) start_container lldp ;;
   learning) start_container learning ;;

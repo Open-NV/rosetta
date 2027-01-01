@@ -221,6 +221,7 @@ def arguments(argv=None):
                 "ospf-paths",
                 "license-help",
                 "macsec-status",
+                "environment",
             }
             and name not in allowed
             for name in opts.eos
@@ -385,6 +386,11 @@ def case_counts(job, folder):
 
         evidence = json.loads((folder / "captures/trial.json").read_bytes())
         passed, total = isolation.counts(evidence)
+    elif job.profile == "eos" and job.args == ("environment",):
+        from lab.eos.environment import counts
+
+        report = json.loads((folder / "captures/environment/observations.json").read_bytes())
+        passed, total = counts(report)
     elif job.profile == "eos" and job.args == ("macsec-status",):
         from lab.eos.macsec.status import counts
 
