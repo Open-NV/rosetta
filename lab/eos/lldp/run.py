@@ -20,7 +20,7 @@ GLOBAL = ("lldp run", "lldp timer 5", "lldp hold-time 37", "lldp timer reinitial
 INTERFACE = "interface Ethernet1"
 NEG_TX = "no lldp transmit"
 NEG_RX = "no lldp receive"
-SELECTED = set(GLOBAL) | {INTERFACE, NEG_TX, NEG_RX}
+SELECTED = set(GLOBAL) | {INTERFACE, NEG_TX, NEG_RX, "no lldp run"}
 
 
 def project_config(text: str) -> list[str]:
@@ -34,7 +34,7 @@ def project_config(text: str) -> list[str]:
             found.append(stripped)
         elif row and not row[0].isspace():
             context = None
-            if stripped in GLOBAL:
+            if stripped in GLOBAL or stripped == "no lldp run":
                 found.append(stripped)
         elif context == INTERFACE and stripped in {NEG_TX, NEG_RX}:
             found.append(stripped)
@@ -44,7 +44,10 @@ def project_config(text: str) -> list[str]:
 def state_matches(lines: list[str], *, tx_off=False, rx_off=False) -> bool:
     values = set(lines)
     return (
-        all(item in values for item in GLOBAL)
+        # This image omits the enabled default. The live frame windows
+        # establish transmission independently of the printed configuration.
+        "no lldp run" not in values
+        and set(GLOBAL[1:]) <= values
         and INTERFACE in values
         and (NEG_TX in values) == tx_off
         and (NEG_RX in values) == rx_off
