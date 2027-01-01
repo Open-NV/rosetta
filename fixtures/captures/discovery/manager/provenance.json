@@ -1,0 +1,48 @@
+{
+  "scope": "Packaged lldpmgrd and lldpd on an isolated pair inside SONiC VS. Private Redis, synthetic port initialization, manual service startup, no full supervisor stack or physical switch.",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "build_label": "master.1318746-cbd805516",
+  "inputs": "lab/sonic/campaign-lldp-identity-12.json",
+  "trials": [
+    {
+      "file": "run-1.json",
+      "sha256": "f926860f9e0bb5ee0c0a210de9f6daf9ad25835efbdd9dee5da82838b3c93446",
+      "runner_revision": "769ecd31f9620a296931f2b307467313e0faff90",
+      "runner_sha256": {
+        "lab/sonic/cdp/run.py": "6a86037c51d1ef05ecd3a362ae99bb3e3a24f062231844524a8c027e624d66f5",
+        "lab/sonic/cdp/guest.py": "5d62f6168782ab8528ea9aace9ab357beeff7e93206ab6782012b15d72f32c41",
+        "lab/sonic/rip/probe.py": "deb5546c0b7d49c887c7a39d629cc5993a0d2ec4ad66fd30205750744156daa3",
+        "lab/sonic/lldp_manager/run.py": "aea3c7a492b63d8e37d919bbe702c3a1dceda7dc96a0528195604222616593b9",
+        "lab/sonic/lldp_manager/guest.py": "5248d3845bb5077da3e94f553d2a42a51dcac7e03ecb02465be3ab40724dd191",
+        "lab/discovery/lldp.py": "574b39781b4bf112d3df7ae123aa0f957c4fcbdb12d925358c56f9af765b3f8d",
+        "lab/sonic/campaign-lldp-identity-12.json": "084cf23db2acfa7e00f78c2e9af90422ef93e335af4fa0c0c92707fcbc69c9cd"
+      },
+      "started_utc": "2027-01-01T08:29:13Z",
+      "finished_utc": "2027-01-01T08:29:55Z",
+      "exit_status": 0,
+      "sampling": "requested update",
+      "status_meaning": "Collection finished. Offline comparison found mismatches."
+    },
+    {
+      "file": "run-2.json",
+      "sha256": "800e2e170659a37a122dedc4babce1b51f0645984589bb544d4e8903f40ac8e6",
+      "runner_revision": "ab45260d3bbdaaf4905aac93454d2d2a4506edf3",
+      "runner_sha256": {
+        "lab/sonic/cdp/run.py": "6a86037c51d1ef05ecd3a362ae99bb3e3a24f062231844524a8c027e624d66f5",
+        "lab/sonic/cdp/guest.py": "5d62f6168782ab8528ea9aace9ab357beeff7e93206ab6782012b15d72f32c41",
+        "lab/sonic/rip/probe.py": "deb5546c0b7d49c887c7a39d629cc5993a0d2ec4ad66fd30205750744156daa3",
+        "lab/sonic/lldp_manager/run.py": "a8fe7b09c4ce67f246f7f226e6f790fc275e6fdd9897c286940114221ae7123d",
+        "lab/sonic/lldp_manager/guest.py": "be0af3d6fbc457644204f01259186cd8a3d03f54c47494caa8b8b55224ef5f41",
+        "lab/sonic/lldp_manager/check.py": "a20e81ef62c4187a3436a243806d9bb81317e15f1acdb9113c28e7799cded174",
+        "lab/discovery/lldp.py": "574b39781b4bf112d3df7ae123aa0f957c4fcbdb12d925358c56f9af765b3f8d",
+        "lab/sonic/campaign-lldp-identity-12.json": "084cf23db2acfa7e00f78c2e9af90422ef93e335af4fa0c0c92707fcbc69c9cd"
+      },
+      "started_utc": "2027-01-01T08:30:07Z",
+      "finished_utc": "2027-01-01T08:31:38Z",
+      "exit_status": 1,
+      "sampling": "periodic, reverse order",
+      "status_meaning": "Collection finished and the integrated comparison reported mismatches."
+    }
+  ]
+}

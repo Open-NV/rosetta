@@ -30,8 +30,32 @@ The following [six commands](../vyos/cdp_wire/med.set) set an Ethernet address, 
 ## What SONiC stored and what it advertised
 
 1. [Twelve CONFIG_DB examples](../../fixtures/captures/sonic/campaigns/sonic-lldp-identity-12/manifest.json) covered the name, description and explicit settings for advertising a management address or system capabilities. All twelve read back correctly. The [LLDP model for this build](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-lldp.yang) defines the fields.
-2. With identical synthetic device metadata, `sonic-cfggen` generated the same combined output from the two shipped LLDP startup templates for all twelve examples and the baseline. This leaves delivery through the running SONiC manager unverified. [Rosetta's device check](../../docs/lldp.md) flags these fields for review.
+2. With identical synthetic device metadata, `sonic-cfggen` generated the same combined output from the two shipped LLDP startup templates for all twelve examples and the baseline. The [separate manager trial](#sonic-kept-advertising-its-management-address) tested delivery on a private Ethernet link. [Rosetta's device check](../../docs/lldp.md) flags these fields for review.
 3. The packet test used only the baseline templates. It launched the packaged `lldpd` 1.0.16 afresh for each stage, adding [the daemon's CDP option](https://manpages.debian.org/bookworm/lldpd/lldpd.8.en.html) only for the two enabled stages. The test shortened the transmit interval to two seconds and set the hold multiplier to three. The monitor reported running as root in this restricted container on every launch. These are lab conditions. No production startup files were changed.
+
+## SONiC kept advertising its management address
+
+**Check the wire before relying on these settings for privacy.** On SONiC VS build `master.1318746-cbd805516`, the peer continued seeing the management address and system capabilities when the configuration asked to hide them. It even saw an advertisement after the test requested `enabled=false` along with the identity and suppression settings. Rosetta flags a request to disable LLDP for independent review even when the database matches.
+
+| Requested change | Examples | Peer observation in each trial |
+| --- | ---: | --- |
+| Change the system name, description or both | 3 | The peer kept seeing the control name and original description |
+| Hide one or both fields, including combinations with explicit advertisement settings | 5 | Both fields stayed visible |
+| Disable LLDP and change identity and advertisement settings | 1 | The peer still saw an advertisement |
+| Allow fields already present | 3 | No change needed, so these do not demonstrate delivery |
+
+### How the service was tested
+
+Both runs used the image's own `lldpmgrd`, `lldpd` and a private Redis instance. The test launched the processes directly and supplied synthetic port initialization events. A private pair connected `Ethernet0` to the observer. For each example the test cleared the previous global LLDP entry and assigned a different hostname through `DEVICE_METADATA`. The peer saw all twelve control names in turn and a final control name after cleanup. This confirmed the service could deliver a change to the wire.
+
+The test then wrote the corresponding [LLDP fields](../sonic/campaign-lldp-identity-12.json) directly to the Redis key `LLDP|GLOBAL` in CONFIG_DB. It compared every stored field before and after sampling. Both runs used a two-second transmit interval and a hold multiplier of three for the baseline.
+
+- The [first run](../../fixtures/captures/discovery/manager/run-1.json) requested an update after 2.2 seconds. Its exit code records collection only.
+- The [repeat](../../fixtures/captures/discovery/manager/run-2.json) used a fresh guest and reversed the order. It waited 12 seconds for the disabled case and 2.2 seconds for the others. The peer then listened up to four seconds for an unsolicited advertisement. The runner exited with status 1 because the comparisons found differences.
+
+[Revisions and image checksums](../../fixtures/captures/discovery/manager/provenance.json) identify both runs. This test checks the first matching frame in each window. It does not establish long-term behavior, restart persistence, timer accuracy, receive mode or behavior on another build. The complete switch supervisor and physical ports remain untested. A full switch trial should trace which component consumes the LLDP table and verify advertisements after a cold start.
+
+Run `python -m lab.sonic.lldp_manager.run` for the periodic test. To replay both saved results offline use `python -m pytest -q tests/opennv/test_sonic_lldp_manager.py tests/opennv/test_discovery_lldp.py`.
 
 ## Repeat the checks
 

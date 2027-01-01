@@ -111,7 +111,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Cisco REP | - | — | — | — | Ethernet ring segment IDs, edge roles, link timers, topology change notices, administrative VLANs, alternate ports and preemption |
 | Storm control | P | [local-readback 233](#source-233) · [local-readback 234](#source-234) | — | [Strict 2](../../fixtures/research/sonic.json#L430) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
 | CDP | P | [local-control-plane 1739](#source-1739) | — | — | Version, timers, holdtime, global and per-interface overrides |
-| LLDP | V | [local-mismatch 86](#source-86) · [local-readback 398](#source-398) · [local-readback 1711](#source-1711) · [local-readback 1737](#source-1737) · [local-mismatch 1738](#source-1738) | [Path](../schema/search.md#match-sonic-lldp) | [Vector 2](../../fixtures/typed/sonic.json#L1118) · [Strict 24](../../fixtures/research/sonic.json#L339) | Transmit/receive, timers, optional TLVs, management addresses and MED |
+| LLDP | V | [local-mismatch 86](#source-86) · [local-readback 398](#source-398) · [local-readback 1711](#source-1711) · [local-readback 1737](#source-1737) · [local-mismatch 1738](#source-1738) · [local-control-plane 1744](#source-1744) · [local-mismatch 1745](#source-1745) · [local-mismatch 1746](#source-1746) | [Path](../schema/search.md#match-sonic-lldp) | [Vector 2](../../fixtures/typed/sonic.json#L1118) · [Strict 24](../../fixtures/research/sonic.json#L339) | Transmit/receive, timers, optional TLVs, management addresses and MED |
 | Multichassis aggregation | P | [local-readback 236](#source-236) · [local-readback 676](#source-676) · [local-readback 677](#source-677) · [caveat 1662](#source-1662) · [local-readback 1663](#source-1663) · [local-rejection 1664](#source-1664) · [local-readback 1665](#source-1665) · [local-syntax 1666](#source-1666) | [Path](../schema/search.md#match-sonic-multichassis-aggregation) | [Strict 25](../../fixtures/research/sonic.json#L451) | vPC domain, peer link, keepalive, MLAG, ICCP, mLACP, isolation timers and peer consistency checks |
 | Fabric extenders | - | — | — | — | FEX IDs, pinning, parent fabric, host ports, dual homing and XR nV satellite links |
 | TRILL and FabricPath | - | — | — | — | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
@@ -3264,3 +3264,21 @@ Neither startup template changed for any of the 12 inputs with the same device m
 **local-control-plane** · [SONiC VS lldpd 1.0.16 manual launch](../../fixtures/captures/discovery/sonic-1.json)
 
 Only the manual -c runs learned and answered a private Ethernet peer for CDPv1 and CDPv2. Both entries were absent at the 22 second check. SONiC service control and restart persistence remain open.
+
+### Source 1744
+
+**local-control-plane** · [SONiC VS master.1318746-cbd805516 LLDP manager and Ethernet peer](../../fixtures/captures/discovery/manager/provenance.json)
+
+The peer saw each of twelve distinct control hostnames delivered through DEVICE_METADATA plus a final control in each run. The packaged manager and daemon used synthetic port initialization in a private guest.
+
+### Source 1745
+
+**local-mismatch** · [SONiC VS master.1318746-cbd805516 LLDP requested updates](../../fixtures/captures/discovery/manager/run-1.json)
+
+Nine of twelve LLDP GLOBAL examples disagreed with a requested advertisement. The other three requested fields already present. All twelve matched CONFIG_DB before and after observation.
+
+### Source 1746
+
+**local-mismatch** · [SONiC VS master.1318746-cbd805516 LLDP periodic frames](../../fixtures/captures/discovery/manager/run-2.json)
+
+The reverse-order repeat saw the same nine discrepancies without requesting an update. Both fields stayed visible and a periodic frame arrived after the disabled example had been stored for 12 seconds.

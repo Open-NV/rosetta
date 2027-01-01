@@ -73,7 +73,7 @@ Rosetta checks accepted timer ranges when parsing and again for the destination.
 
 ## Hide the management address on SONiC and EOS
 
-This SONiC CONFIG_DB entry asks LLDP to omit the management address.
+This SONiC CONFIG_DB entry asks LLDP to omit the management address. **On the tested SONiC VS build, the peer still saw the address.** Review the [two Ethernet trials](../lab/discovery/README.md#sonic-kept-advertising-its-management-address) before relying on the setting.
 
 ```json
 {"LLDP":{"GLOBAL":{"supp_mgmt_address_tlv":"true"}}}
@@ -103,6 +103,6 @@ An explicit `false` tells SONiC to allow an advertisement. An omitted OpenConfig
 
 ## What ran in the lab
 
-The [isolated cEOS trial](../lab/eos/lldp/README.md) tested both directions using real discovery frames. [SONiC VS](../fixtures/captures/sonic/campaigns/sonic-lldp-10/manifest.json) stored and returned ten configurations. That test ends at the database. A [previous VyOS trial](../fixtures/captures/vyos/discovery/) checked service settings. The [Ethernet peer tests](../lab/discovery/README.md) show what happened when VyOS enabled and removed CDP. They also explain why the 12 new SONiC database checks leave a question about advertisements on the wire.
+The [isolated cEOS trial](../lab/eos/lldp/README.md) tested both directions using real discovery frames. [SONiC VS](../fixtures/captures/sonic/campaigns/sonic-lldp-10/manifest.json) stored and returned ten configurations. That test ends at the database. A [previous VyOS trial](../fixtures/captures/vyos/discovery/) checked service settings. The [Ethernet peer tests](../lab/discovery/README.md) show what happened when VyOS enabled and removed CDP. On SONiC VS, all 12 database examples read back correctly. Nine disagreed with the advertisements. The remaining three already matched the original advertisements.
 
 To help test other releases, share a short sanitized configuration, the platform and release, and the discovery behavior observed from both ends. Remove identifying addresses, names, serial numbers and credentials. Avoid attaching complete device configurations or packet captures.

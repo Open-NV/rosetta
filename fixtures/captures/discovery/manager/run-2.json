@@ -1,0 +1,152 @@
+{
+  "phase": "complete",
+  "cases": {
+    "sonic-lldp-show-management": {
+      "control_name_seen": true,
+      "baseline_management": true,
+      "baseline_capabilities": true,
+      "advertised": true,
+      "control_name_retained": true,
+      "description_unchanged": true,
+      "capabilities": true,
+      "management": true,
+      "database_match": true
+    },
+    "sonic-lldp-show-capabilities": {
+      "control_name_seen": true,
+      "baseline_management": true,
+      "baseline_capabilities": true,
+      "advertised": true,
+      "control_name_retained": true,
+      "description_unchanged": true,
+      "capabilities": true,
+      "management": true,
+      "database_match": true
+    },
+    "sonic-lldp-show-both": {
+      "control_name_seen": true,
+      "baseline_management": true,
+      "baseline_capabilities": true,
+      "advertised": true,
+      "control_name_retained": true,
+      "description_unchanged": true,
+      "capabilities": true,
+      "management": true,
+      "database_match": true
+    },
+    "sonic-lldp-management-only": {
+      "control_name_seen": true,
+      "baseline_management": true,
+      "baseline_capabilities": true,
+      "advertised": true,
+      "control_name_retained": true,
+      "description_unchanged": true,
+      "capabilities": true,
+      "management": true,
+      "database_match": true
+    },
+    "sonic-lldp-identity-disabled": {
+      "control_name_seen": true,
+      "baseline_management": true,
+      "baseline_capabilities": true,
+      "advertised": true,
+      "control_name_retained": true,
+      "description_unchanged": true,
+      "capabilities": true,
+      "management": true,
+      "system_name_matches": false,
+      "system_description_matches": false,
+      "database_match": true
+    },
+    "sonic-lldp-identity": {
+      "control_name_seen": true,
+      "baseline_management": true,
+      "baseline_capabilities": true,
+      "advertised": true,
+      "control_name_retained": true,
+      "description_unchanged": true,
+      "capabilities": true,
+      "management": true,
+      "system_name_matches": false,
+      "system_description_matches": false,
+      "database_match": true
+    },
+    "sonic-lldp-hide-management": {
+      "control_name_seen": true,
+      "baseline_management": true,
+      "baseline_capabilities": true,
+      "advertised": true,
+      "control_name_retained": true,
+      "description_unchanged": true,
+      "capabilities": true,
+      "management": true,
+      "database_match": true
+    },
+    "sonic-lldp-hide-capabilities": {
+      "control_name_seen": true,
+      "baseline_management": true,
+      "baseline_capabilities": true,
+      "advertised": true,
+      "control_name_retained": true,
+      "description_unchanged": true,
+      "capabilities": true,
+      "management": true,
+      "database_match": true
+    },
+    "sonic-lldp-hide-both": {
+      "control_name_seen": true,
+      "baseline_management": true,
+      "baseline_capabilities": true,
+      "advertised": true,
+      "control_name_retained": true,
+      "description_unchanged": true,
+      "capabilities": true,
+      "management": true,
+      "database_match": true
+    },
+    "sonic-lldp-description": {
+      "control_name_seen": true,
+      "baseline_management": true,
+      "baseline_capabilities": true,
+      "advertised": true,
+      "control_name_retained": true,
+      "description_unchanged": true,
+      "capabilities": true,
+      "management": true,
+      "system_description_matches": false,
+      "database_match": true
+    },
+    "sonic-lldp-capabilities-only": {
+      "control_name_seen": true,
+      "baseline_management": true,
+      "baseline_capabilities": true,
+      "advertised": true,
+      "control_name_retained": true,
+      "description_unchanged": true,
+      "capabilities": true,
+      "management": true,
+      "database_match": true
+    },
+    "sonic-lldp-alias": {
+      "control_name_seen": true,
+      "baseline_management": true,
+      "baseline_capabilities": true,
+      "advertised": true,
+      "control_name_retained": true,
+      "description_unchanged": true,
+      "capabilities": true,
+      "management": true,
+      "system_name_matches": false,
+      "database_match": true
+    }
+  },
+  "sources": {
+    "/usr/sbin/lldpd": "24650ca3e9d8fc9eb9c7b070fa8f72984069c04f143d7b5d3dd89f2272cbe958",
+    "/usr/bin/lldpmgrd": "02c5e516a6a417c67c2c9026e419e1aa5cdb339cac8d5f28ca756d6186494b49",
+    "/usr/local/yang-models/sonic-lldp.yang": "a7c9b3993685afb7276abeef24ceb76ce5604b13e0a26677d00b9716218f2ecd",
+    "/usr/share/sonic/templates/lldpd.conf.j2": "b77cc193953ea77494f5677a35fb94babacd40ecab67d47a3322b4629dfe4515",
+    "/usr/share/sonic/templates/lldpdSysDescr.conf.j2": "ef54ff2debdb4f08e088fc97ef768900a66e1436859ecc7d6cc7df4c405b0bb4"
+  },
+  "final_control": true,
+  "sampling": "periodic"
+}

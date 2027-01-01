@@ -1301,14 +1301,15 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
             issues.add("vyos-lldp-management-address-assignment-review-required")
         if system.get("vyos-lldp-location"):
             issues.add("vyos-lldp-med-location-and-advertisement-review-required")
-    if profile == "sonic" and any(
-        key in system
-        for key in (
+    if profile == "sonic" and (
+        system.get("lldp-enabled") is False
+        or {
             "lldp-system-name",
             "lldp-system-description",
             "lldp-suppress-mgmt-address-tlv",
             "lldp-suppress-system-capabilities-tlv",
-        )
+        }
+        & system.keys()
     ):
         issues.add("sonic-lldp-daemon-delivery-and-advertisement-review-required")
     if firewall := device.get("vyos-firewall-base"):

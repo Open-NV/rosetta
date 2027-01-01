@@ -2,6 +2,10 @@
 
 This runner tests synthetic CONFIG_DB fixtures against the official SONiC VS image. The archive is cached outside the repository at `~/Library/Caches/opennv-rosetta/docker-sonic-vs.gz`. Its SHA-256 is checked before inspection and load.
 
+## Check LLDP advertisements on the wire
+
+[The discovery manager trials](../discovery/README.md#sonic-kept-advertising-its-management-address) found nine differences in twelve examples even though the database matched every request. The peer still saw the management address when the settings asked to hide it.
+
 ## IPv4 and IPv6 BGP filters
 
 **The packaged supervisor kept the configuration but did not load the filters.** [Compare the restart and explicit routing service tests](bgp_startup/README.md), including actual packet counts and live changes to export rules.
