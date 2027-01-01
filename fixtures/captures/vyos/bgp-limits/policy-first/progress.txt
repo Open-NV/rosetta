@@ -1,0 +1,18 @@
+start d61baa808cafa1151f730e093f16f06285341a7827ef5d256210ef5ef9eb35c0
+login
+shell
+verified
+started
+step baseline
+step phase default
+read default 0-32,1-32,5-256,4-64,7-256,6-64,3-32,2-16
+step backend default 0 1 1 1
+step peer-before
+counts before 4 1 0 0 0 0 0 0
+counts before 6 1 0 0 0 0 0 0
+state before 0000 absent absent absent absent 0000 absent absent absent absent
+step peer-at-limit
+counts at-limit 4 0 1 0 0 0 0 0
+counts at-limit 6 0 1 0 0 0 0 0
+state at-limit 0000 absent absent absent absent 0000 absent absent absent absent
+fail internal

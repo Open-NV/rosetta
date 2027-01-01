@@ -1,0 +1,51 @@
+{
+  "release": "VyOS 2026.12.24-0014 rolling",
+  "runner_revision": "a1d2c4c5aadbe494c3e7af0e62f9eb1871fd1f58",
+  "runner_sha256": {
+    "lab/vyos/forwarding/probe.py": "cd2e537abe58ef8adad406b5abdab78edf601f7f67a9cef4a80764e4f5df380a",
+    "lab/eos/peer/peer_worker.py": "d24d261d970cd6b81bb7ad309e5aa25130b238271c449c4eb3dfac870ae50cc9",
+    "lab/eos/ipv6/peer_worker.py": "69a9e5b55360475a7cfd1ab4995b2dd14639e7ec2ac679faf23e70892b7babb1",
+    "lab/vyos/bgp_transit/probe.py": "8cdca153544ef3cf227867b8457bc7c683cbc7a09a21d008f2c9d1dca521514e",
+    "lab/vyos/bgp_transit/peer.py": "82390984e6afbf1b5d52fc43302a7fc83ca273755344bb2c5fe5a71bd9bf8787",
+    "lab/vyos/bgp_transit/traffic.py": "a234d79e8013989b09003da5e80306720f2847f370c46bf23eab39f738860493",
+    "lab/vyos/bgp_limits/peer.py": "483acca1953472c3036e60c9d0757eba3f65bd33c5909058b37101de34a6ed58",
+    "lab/vyos/bgp_limits/probe.py": "ee90645c6b13af6c2bd0659568fa0c0283002b2c105975089063a0fd6b0b699f",
+    "lab/vyos/bgp_limits/policy_probe.py": "7dece5e815015b9b410b5ffbc1f30f9c13e61bccfee6a3728fc0a12cd1598c5d",
+    "lab/vyos/bgp_limits/policy_bundle.py": "69f90a5fee6b1fc85b060f567810845fa64bc203c640444612988dc3d102edb5",
+    "lab/vyos/bgp_limits/bundle.py": "7a05356ce6db32cc4d271d13efa0ab8621f3948fc4296a79752c32104b96fd29",
+    "lab/vyos/bgp_transit/bundle.py": "c1a6be7a6ef9056993e272ba63f7b625850bb70cf6494c7a3236ca66b956b351",
+    "lab/vyos/bgp_transit/run.sh": "9d02d50871598234bc5f4b42b6256c59a2cfaa0d67698486f4b62222042ceaeb",
+    "lab/vyos/bgp_transit/boot.sh": "b7da49759946f04f48f8ab31e9021f977244e75a42ed4743a46805a3848654ac",
+    "lab/vyos/macsec/run.exp": "c47194b211ba6bb5d209a7335c0fbc3e70b5922cd7ef7ca6acfcf554a49b845d",
+    "lab/vyos/Dockerfile": "79ae31e6f32916735b12bc9eb7b90ba1300f4fb9d1f589fab11d69edee76f32d"
+  },
+  "conversion_sha256": {
+    "examples/vyos-bgp-limits-filtered.set": "9dba82926e6dd5509dd30eec2ed669151fe24758bfd357bc89cf069ca70e4e2e",
+    "examples/iosxe-bgp-limits-filtered.cfg": "49b3af0c92980e66a5c02d23d71e2393798093c8e63d1ba1521ebeb84e7a2732",
+    "opennv_rosetta/openconfig_policy.py": "944d5ca3fbd549cecab98736a86423e2ec547be1cf705c07400fde6bba1ae7d1",
+    "opennv_rosetta/openconfig.py": "6dd406b31e456f890f1f2f9b0b4193df05a0aaf9340c09221a00eecb00c80267",
+    "opennv_rosetta/openconfig_bgp.py": "626f55bb035079fcabda4c8336273a5a09ffc6b39cf4cd4ccda80ae968a71ada",
+    "opennv_rosetta/bgp_controls.py": "141c95592b993086dd7b6e823e70f8a2b051a1dffe95d787181c2cf4ddf1fba6",
+    "opennv_rosetta/render.py": "b9328423f947a5f5c426523c7f450a964419165c9c761671b39635f9869c0671",
+    "ntc_rosetta/yang/openconfig/release/models/bgp/openconfig-bgp-common-multiprotocol.yang": "9a5177a9edfb797766ecf85d941eb12d04bcfeb5752bfb1194621a64743d206c",
+    "examples/vyos-bgp-limits.set": "fd3b6a996afad32335cb33168eac19bbfe018391834bd7fe22823213618136ef",
+    "opennv_rosetta/bgp_process.py": "b031edb03a3e8f3764040ac2bb2214651259c1b179fd65a0dfa9dd59d5ad5f41",
+    "opennv_rosetta/yang/opennv-rosetta.yang": "9f1e131d78b9cc1a0ed108a7fda55084c18526524ddea1a2934ed619624239b6"
+  },
+  "started_utc": "2027-01-01T01:39:47Z",
+  "finished_utc": "2027-01-01T01:44:23Z",
+  "resources": {
+    "network": "none",
+    "cpus": 1,
+    "memory_bytes": 3221225472,
+    "image_id": "sha256:5844fa41e1bff50b9983d3d56b70a46a0e1df4dbbcebb575a7e5016d602eba4f",
+    "read_only_rootfs": true
+  },
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "guest_sha256": "d61baa808cafa1151f730e093f16f06285341a7827ef5d256210ef5ef9eb35c0",
+  "artifacts": {
+    "progress.txt": "b7caf60539c808507a9395811757c3e1585ae6ed7f5b91df4eef708ec30f1184",
+    "default.set": "e87bf6c7c1564c766a854e86bc7bce9a42c11cf00b00483371a7c1b74c4ab4e8"
+  },
+  "scope": "Baseline only. Both sessions began established and the backend showed no bgp ebgp-requires-policy. After one update on each, neither session remained established. The probe ended before the repeated announcements. The disconnect reason was not captured."
+}

@@ -10,7 +10,7 @@ import sys
 import time
 from pathlib import Path
 
-from lab.vyos.bgp_limits import peer, probe
+from lab.vyos.bgp_limits import policy_peer, probe
 from lab.vyos.bgp_transit import probe as base
 from lab.vyos.bgp_transit.probe import IMAGE, NAMES, Failed, emit, require, run
 
@@ -112,8 +112,13 @@ def session(phase, child):
     base.signal(child, "repeat")
     time.sleep(8)
     observe("repeat")
-    base.signal(child, "finish")
-    require(child.wait(timeout=10) == 0, "peer-exit")
+    output, _ = child.communicate(b"finish\n", timeout=15)
+    events = output.decode("ascii").splitlines()
+    require(child.returncode == 0 and len(events) == 3 and events[-1] == "finish", "peer-exit")
+    for version, line in zip((4, 6), events[:2], strict=True):
+        require(re.fullmatch(f"replies-{version}-[a-z0-9,-]{{1,138}}", line), "reply-format")
+        emit("step", line)
+    emit("step", "peer-finish")
     settle_empty()
     emit("step", "disconnected", phase)
 
@@ -159,7 +164,7 @@ def main():
             or not Path("/proc/self/ns/net").samefile("/run/netns/" + NAMES[0])
         ):
             return 2
-        return peer.worker()
+        return policy_peer.worker()
     print("\nROSETTA_STARTED", flush=True)
     try:
         trial()

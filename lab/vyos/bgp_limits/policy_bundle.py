@@ -7,7 +7,7 @@ from lab.vyos.bgp_limits import bundle as limits
 from lab.vyos.bgp_limits import policy_probe
 from lab.vyos.bgp_transit import bundle
 
-FILES = (*limits.FILES, "lab/vyos/bgp_limits/policy_probe.py")
+FILES = (*limits.FILES, "lab/vyos/bgp_limits/policy_probe.py", "lab/vyos/bgp_limits/policy_peer.py")
 ENTRYPOINT = b"from lab.vyos.bgp_limits.policy_probe import main\nraise SystemExit(main())\n"
 
 
