@@ -3,6 +3,7 @@
 import json
 import re
 import uuid
+from contextlib import contextmanager
 
 from lab.sonic.rip.probe import IMAGE, NAME, docker, require
 
@@ -23,6 +24,8 @@ TMPFS = {
 
 
 def container_name(label):
+    if label == "opennv.rosetta.sonic.extranet":
+        return NAME + "-extranet"
     # The two link trials have independent endpoint namespaces and ownership.
     for protocol in ("ospf6", "isis"):
         if label == "opennv.rosetta.sonic.link." + protocol:
@@ -83,7 +86,9 @@ def verify(row, args, *, pbr=False, bgp_replay=False):
     require(host["Memory"] == host["MemorySwap"] == 512 * 1024**2)
 
 
-def execute(args, label, *, timeout=85, pbr=False, bgp_replay=False):
+@contextmanager
+def created(args, label, *, pbr=False, bgp_replay=False):
+    """Reserve one verified guest and remove only the container this run created."""
     name = container_name(label)
     require(not docker("ps", "--all", "--filter", "name=^/" + name + "$", "--format", "{{.ID}}"))
     owner = uuid.uuid4().hex
@@ -135,10 +140,15 @@ def execute(args, label, *, timeout=85, pbr=False, bgp_replay=False):
     require(re.fullmatch("[a-f0-9]{64}", cid))
     try:
         verify(owned(cid, owner, label), args, pbr=pbr, bgp_replay=bgp_replay)
+        yield cid, owner
+    finally:
+        owned(cid, owner, label)
+        docker("rm", "--force", cid)
+
+
+def execute(args, label, *, timeout=85, pbr=False, bgp_replay=False):
+    with created(args, label, pbr=pbr, bgp_replay=bgp_replay) as (cid, owner):
         raw = docker("start", "--attach", cid, timeout=timeout)
         state = owned(cid, owner, label)["State"]
         require(state["Status"] == "exited" and state["ExitCode"] == 0 and not state["OOMKilled"])
         return json.loads(raw)
-    finally:
-        owned(cid, owner, label)
-        docker("rm", "--force", cid)
