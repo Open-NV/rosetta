@@ -1284,7 +1284,9 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         if sig := device.get("managed-sig"):
             issues.update(managed_sig.review(sig))
         if services := device.get("managed-services"):
-            issues.update(managed_services.review(services))
+            issues.update(
+                managed_services.review(services, device.get("interfaces", {}).get("interface", []))
+            )
         if local := device.get("sd-wan", {}).get("managed-policy"):
             issues.update(managed_policy.review(local))
             issues.add("managed-release-template-ownership-and-rollback-review-required")

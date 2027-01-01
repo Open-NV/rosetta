@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 
+from . import managed_appqoe
 from .model import ConfigError, ip
 
 PROFILES = {"iosxe_sdwan"}
@@ -72,7 +73,7 @@ class Projection:
         if profile not in PROFILES:
             _fail("Managed services require IOS XE Catalyst SD-WAN")
         self.profile = profile
-        self.appqoe = None
+        self.appqoe = managed_appqoe.Projection()
         self.ssl = None
         self.chains = {}
         self._chain = None
@@ -81,15 +82,17 @@ class Projection:
 
     def consume(self, stmt):
         parents, line = stmt.parents, stmt.command
+        if self.appqoe.consume(parents, line):
+            return True
         if parents in {(), ("sdwan",)}:
             if (parents and line == "sslproxy") or (
                 not parents and line.startswith(("appqoe ", "no appqoe ", "service-chain "))
             ):
                 _fail("Incorrect managed service context")
-            if line in {"appqoe tcpopt enable", "no appqoe tcpopt enable"}:
-                if self.appqoe is not None:
-                    _fail("Repeated AppQoE TCP optimization setting")
-                self.appqoe = line == "appqoe tcpopt enable"
+            if not parents and line in {"sslproxy enable", "no sslproxy enable"}:
+                if self.ssl is not None:
+                    _fail("Repeated SSL proxy context")
+                self.ssl = {"enabled": line == "sslproxy enable"}
                 return True
             if line == "sslproxy":
                 if self.ssl is not None:
@@ -208,11 +211,12 @@ class Projection:
         return False
 
     def data(self):
-        if self.appqoe is None and self.ssl is None and not self.chains:
+        app = self.appqoe.data()
+        if not app and self.ssl is None and not self.chains:
             return None
         data = {"profile": self.profile}
-        if self.appqoe is not None:
-            data["appqoe"] = {"tcp-optimization": self.appqoe}
+        if app:
+            data["appqoe"] = app
         if self.ssl is not None:
             data["ssl-proxy"] = self.ssl
         if self.chains:
@@ -229,13 +233,7 @@ def validate(data):
     if set(data) == {"profile"} or set(data) - {"profile", "appqoe", "ssl-proxy", "service-chain"}:
         _fail("Unsupported managed service field")
     if "appqoe" in data:
-        app = data["appqoe"]
-        if (
-            not isinstance(app, dict)
-            or set(app) != {"tcp-optimization"}
-            or type(app["tcp-optimization"]) is not bool
-        ):
-            _fail("Invalid AppQoE TCP optimization state")
+        managed_appqoe.validate(data["appqoe"])
     ssl = data.get("ssl-proxy")
     if "ssl-proxy" in data:
         if (
@@ -363,7 +361,7 @@ def validate(data):
                 ("active", direction) not in roles for _, direction in roles
             ):
                 _fail("Each HA pair needs a single family and matching active directions")
-    if chains and data.get("appqoe", {}).get("tcp-optimization") is True:
+    if chains and managed_appqoe.active(data.get("appqoe", {})):
         _fail("IOS XE SD-WAN does not support AppQoE and service chaining on one device")
     if not chains and "service-chain" in data:
         _fail("Empty service-chain list")
@@ -374,12 +372,11 @@ def render_definitions(profile, data):
     if profile != "iosxe_sdwan":
         _fail("Managed services cannot change profile")
     lines = []
-    if "appqoe" in data or data.get("service-chain"):
+    app = data.get("appqoe", {})
+    controls = list(managed_appqoe.controls(app))
+    if controls or data.get("service-chain"):
         lines.append("sdwan")
-    if app := data.get("appqoe"):
-        lines.append(
-            " appqoe tcpopt enable" if app["tcp-optimization"] else " no appqoe tcpopt enable"
-        )
+        lines.extend(controls)
     for chain in data.get("service-chain", []):
         lines.append(f" service-chain {chain['name']}")
         if "description" in chain:
@@ -402,6 +399,7 @@ def render_definitions(profile, data):
                 if "endpoint-tracker" in ep:
                     cmd += " endpoint-tracker " + ep["endpoint-tracker"]
                 lines.append(cmd)
+    lines.extend(managed_appqoe.definitions(app))
     ssl = data.get("ssl-proxy")
     if ssl:
         lines.append("sslproxy")
@@ -414,12 +412,10 @@ def render_definitions(profile, data):
     return "\n".join(lines) + ("\n" if lines else "")
 
 
-def review(data):
+def review(data, interfaces=()):
     """Return operator checks for dependencies outside this native projection."""
     validate(data)
-    issues = set()
-    if data.get("appqoe", {}).get("tcp-optimization") is True:
-        issues.add("managed-appqoe-peer-and-traffic-policy-review-required")
+    issues = managed_appqoe.review(data.get("appqoe", {}), interfaces)
     chains = data.get("service-chain", [])
     if chains:
         issues.add("managed-service-chain-manager-policy-vpn-and-reachability-review-required")

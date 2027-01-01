@@ -8,7 +8,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 |---|---:|---:|---:|---:|---:|
 | ios | [244](../fixtures/typed/ios.json) | [492](../fixtures/research/ios.json) | 483 | 0 | 155 |
 | iosxe | [286](../fixtures/typed/iosxe.json) | [689](../fixtures/research/iosxe.json) | 666 | 0 | 174 |
-| iosxe_sdwan | [309](../fixtures/typed/iosxe_sdwan.json) | [307](../fixtures/research/iosxe_sdwan.json) | 297 | 0 | 102 |
+| iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [313](../fixtures/research/iosxe_sdwan.json) | 303 | 0 | 103 |
 | nxos | [246](../fixtures/typed/nxos.json) | [443](../fixtures/research/nxos.json) | 416 | 0 | 148 |
 | iosxr | [189](../fixtures/typed/iosxr.json) | [551](../fixtures/research/iosxr.json) | 476 | 52 | 142 |
 | eos | [260](../fixtures/typed/eos.json) | [579](../fixtures/research/eos.json) | 558 | 0 | 165 |
@@ -1517,6 +1517,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-transport-wrong-source | transport-tunnel-source | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/routers/xe-sd-wan-routers/218137-configure-basic-parameters-to-form-contr.html) |
 | iosxe-sdwan-transport-disabled | transport-tunnel-source | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/routers/xe-sd-wan-routers/218137-configure-basic-parameters-to-form-contr.html) |
 | iosxe-sdwan-transport-no-encapsulation | transport-tunnel-source | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/hardware-and-software-installation.html) |
+| iosxe-sdwan-appqoe-controller | application-optimization | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/appqoe/ios-xe-17/appqoe-book-xe.pdf#page=46) |
+| iosxe-sdwan-appqoe-controller-v6 | application-optimization | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/appqoe/ios-xe-17/appqoe-book-xe.pdf#page=46) |
+| iosxe-sdwan-appqoe-integrated | application-optimization | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/appqoe/ios-xe-17/appqoe-book-xe.pdf#page=27) |
+| iosxe-sdwan-appqoe-external-node | application-optimization | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/appqoe/ios-xe-17/appqoe-book-xe.pdf#page=44) |
+| iosxe-sdwan-appqoe-external-node-b | application-optimization | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/appqoe/ios-xe-17/appqoe-book-xe.pdf#page=44) |
+| iosxe-sdwan-appqoe-external-node-v6 | application-optimization | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/appqoe/ios-xe-17/appqoe-book-xe.pdf#page=44) |
 
 ## nxos
 

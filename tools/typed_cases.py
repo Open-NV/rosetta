@@ -5756,6 +5756,60 @@ def vectors(platform):
         yield from nxos_esi_vectors(case)
     if platform == "eos":
         yield from eos_esi_vectors(case)
+    if managed:
+        for label, body, fields in (
+            ("dre-on", "sdwan appqoe dreopt enable", {"dre-optimization": True}),
+            ("dre-off", "no sdwan appqoe dreopt enable", {"dre-optimization": False}),
+            ("submode-off", "sdwan appqoe\n no dreopt", {"dre-optimization": False}),
+            (
+                "nested",
+                "sdwan\n appqoe\n  tcpopt enable\n  dreopt enable",
+                {
+                    "tcp-optimization": True,
+                    "dre-optimization": True,
+                },
+            ),
+            (
+                "http-port",
+                "sdwan\n appqoe\n  http-connect enable server-port 8080",
+                {
+                    "http-connect": {"enabled": True, "server-port": [8080]},
+                },
+            ),
+            (
+                "http-three",
+                "sdwan\n appqoe http-connect enable server-port 8088 80 8080",
+                {
+                    "http-connect": {"enabled": True, "server-port": [8088, 80, 8080]},
+                },
+            ),
+            (
+                "http-disabled",
+                "sdwan\n no appqoe http-connect enable server-port 80",
+                {
+                    "http-connect": {"enabled": False, "server-port": [80]},
+                },
+            ),
+            (
+                "node-discovery",
+                "service-insertion service-node-group appqoe SNG-APPQOE1\n node-discovery enable",
+                {
+                    "node-group": [{"name": "SNG-APPQOE1", "node-discovery": [None]}],
+                },
+            ),
+            (
+                "named-context",
+                "service-insertion service-context appqoe EDGE\n cluster-type integrated-service-node",
+                {
+                    "service-context": {"name": "EDGE", "cluster-type": "integrated-service-node"},
+                },
+            ),
+        ):
+            yield case(
+                "appqoe-" + label,
+                body,
+                **{"managed-services": {"profile": platform, "appqoe": fields}},
+            )
 
 
 def eos_esi_vectors(case):

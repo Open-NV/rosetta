@@ -44,6 +44,7 @@ from . import (
     mac_acl,
     managed_lan,
     managed_nat,
+    managed_services,
     managed_switching,
     management,
     nat44,
@@ -218,6 +219,16 @@ def _cli(
     embedded_bgp = []
     flow_commands = []
     for module, settings in embedded:
+        if module is managed_services:
+            # Global service definitions are emitted once alongside the SD-WAN overlay.
+            for port in settings.get("appqoe", {}).get("service-interface", []):
+                command = (
+                    " service-insertion appqoe"
+                    if port["enabled"]
+                    else " no service-insertion appqoe"
+                )
+                embedded_ports.setdefault(port["name"], []).append(command)
+            continue
         if module is rpki:
             # CLI cache commands share the BGP process with peers and families.
             embedded_bgp.extend(rpki.render(os, settings).splitlines())

@@ -1181,6 +1181,415 @@
       }
     }
   },
+  "iosxe-sdwan-appqoe-controller": {
+    "native_sha256": "2972771b58c1be4cf459d8cefcb8c7387e6687969d6e85cccae1eb96318f5b37",
+    "statements": 22,
+    "syntax_sha256": "b6afb2d2d561280186de83226414b183519f135252590a8bbce8108bf28eff73",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "description": "AppQoE service network",
+                "enabled": true,
+                "name": "GigabitEthernet1",
+                "vrf": "200"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        },
+        "managed-services": {
+          "appqoe": {
+            "controller-group": {
+              "controller": "192.0.2.1",
+              "description": "Controller group",
+              "name": "ACG-EDGE",
+              "vrf": "200"
+            },
+            "node-group": [
+              {
+                "description": "External service nodes",
+                "name": "SNG-APPQOE",
+                "service-node": [
+                  "192.0.2.11",
+                  "192.0.2.12"
+                ]
+              }
+            ],
+            "service-context": {
+              "appnav-controller-group": "ACG-EDGE",
+              "cluster-type": "service-controller",
+              "enabled": true,
+              "service-node-group": "SNG-APPQOE",
+              "vrf": "default"
+            }
+          },
+          "profile": "iosxe_sdwan"
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "200"
+              },
+              "name": "200"
+            }
+          ]
+        },
+        "sd-wan": {
+          "config": {
+            "site-id": 42,
+            "system-ip": "198.51.100.100"
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-appqoe-controller-v6": {
+    "native_sha256": "87ee6852da9c78cfdc970b06e0fbf10cd019bf45c1120aa0b892b7046eb1f82c",
+    "statements": 19,
+    "syntax_sha256": "e761b7d6e98df5ced80e36aff83821033a42a949b8395b07c83e798c95c02308",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24",
+                  "2001:db8:202::1/64"
+                ],
+                "enabled": true,
+                "name": "GigabitEthernet3",
+                "vrf": "202"
+              },
+              "name": "GigabitEthernet3"
+            }
+          ]
+        },
+        "managed-services": {
+          "appqoe": {
+            "controller-group": {
+              "controller": "2001:db8:202::1",
+              "name": "ACG-V6",
+              "vrf": "202"
+            },
+            "node-group": [
+              {
+                "name": "SNG-APPQOE31",
+                "service-node": [
+                  "2001:db8:202::11"
+                ]
+              }
+            ],
+            "service-context": {
+              "appnav-controller-group": "ACG-V6",
+              "cluster-type": "service-controller",
+              "enabled": true,
+              "service-node-group": "SNG-APPQOE31",
+              "vrf": "global"
+            }
+          },
+          "profile": "iosxe_sdwan"
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "202"
+              },
+              "name": "202"
+            }
+          ]
+        },
+        "sd-wan": {
+          "config": {
+            "site-id": 52,
+            "system-ip": "198.51.100.105"
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-appqoe-external-node": {
+    "native_sha256": "db7b94e490fbc8cad9a095c3fcc607dabb89abda4aa48518cf428f272fc876a7",
+    "statements": 16,
+    "syntax_sha256": "40489bf750ecfd885d4143bebdc95aac1c4a60afb711d1d6aa9eb31f47fc250f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "enabled": true,
+                "name": "VirtualPortGroup1"
+              },
+              "name": "VirtualPortGroup1"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.11/24"
+                ],
+                "enabled": true,
+                "name": "GigabitEthernet2"
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        },
+        "managed-services": {
+          "appqoe": {
+            "node-group": [
+              {
+                "name": "SNG-APPQOE",
+                "service-node": [
+                  "198.51.100.2"
+                ],
+                "service-node-role": [
+                  null
+                ]
+              }
+            ],
+            "service-interface": [
+              {
+                "enabled": true,
+                "name": "VirtualPortGroup1"
+              }
+            ],
+            "service-plane-heavy": [
+              null
+            ],
+            "tcp-optimization": true
+          },
+          "profile": "iosxe_sdwan",
+          "ssl-proxy": {
+            "enabled": false
+          }
+        },
+        "sd-wan": {
+          "config": {
+            "site-id": 42,
+            "system-ip": "198.51.100.111"
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-appqoe-external-node-b": {
+    "native_sha256": "5f647ac4ff9444343f43c2b23f17787ea9440b8da4f04e947f61593d49f9b2e8",
+    "statements": 16,
+    "syntax_sha256": "8f45169eee1276f0110a72087f9f925017ab98335255c3cd6c1a3bd71ce24ee9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "enabled": true,
+                "name": "VirtualPortGroup1"
+              },
+              "name": "VirtualPortGroup1"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.12/24"
+                ],
+                "enabled": true,
+                "name": "GigabitEthernet2"
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        },
+        "managed-services": {
+          "appqoe": {
+            "node-group": [
+              {
+                "name": "SNG-APPQOE",
+                "service-node": [
+                  "198.51.100.2"
+                ],
+                "service-node-role": [
+                  null
+                ]
+              }
+            ],
+            "service-interface": [
+              {
+                "enabled": true,
+                "name": "VirtualPortGroup1"
+              }
+            ],
+            "service-plane-heavy": [
+              null
+            ],
+            "tcp-optimization": true
+          },
+          "profile": "iosxe_sdwan",
+          "ssl-proxy": {
+            "enabled": false
+          }
+        },
+        "sd-wan": {
+          "config": {
+            "site-id": 42,
+            "system-ip": "198.51.100.112"
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-appqoe-external-node-v6": {
+    "native_sha256": "63cc650505d9d856293ad5fea291e926d942d6681c1cb0cce19cf01e2863c1ef",
+    "statements": 17,
+    "syntax_sha256": "2b8d589c73dae52aac016257b3da2280807583f1c316b8dbf44458b5d057fd1d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "enabled": true,
+                "name": "VirtualPortGroup1"
+              },
+              "name": "VirtualPortGroup1"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.11/24",
+                  "2001:db8:202::11/64"
+                ],
+                "enabled": true,
+                "name": "GigabitEthernet2"
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        },
+        "managed-services": {
+          "appqoe": {
+            "node-group": [
+              {
+                "name": "SNG-APPQOE",
+                "service-node": [
+                  "198.51.100.2"
+                ],
+                "service-node-role": [
+                  null
+                ]
+              }
+            ],
+            "service-interface": [
+              {
+                "enabled": true,
+                "name": "VirtualPortGroup1"
+              }
+            ],
+            "service-plane-heavy": [
+              null
+            ],
+            "tcp-optimization": true
+          },
+          "profile": "iosxe_sdwan",
+          "ssl-proxy": {
+            "enabled": false
+          }
+        },
+        "sd-wan": {
+          "config": {
+            "site-id": 52,
+            "system-ip": "198.51.100.111"
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-appqoe-integrated": {
+    "native_sha256": "c112c93a1c4019a9fda469c21ad06f10554bff0000d7fcdb76cd0e80dc693119",
+    "statements": 19,
+    "syntax_sha256": "d0d4063aba62c7496e0ffd501b1a9b6e78d1f84dc9db064a95728b8b7b93c820",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "enabled": true,
+                "name": "VirtualPortGroup2"
+              },
+              "name": "VirtualPortGroup2"
+            }
+          ]
+        },
+        "managed-services": {
+          "appqoe": {
+            "controller-group": {
+              "controller": "192.0.2.1",
+              "name": "ACG-LOCAL",
+              "unqualified": [
+                null
+              ]
+            },
+            "dre-optimization": true,
+            "http-connect": {
+              "enabled": true,
+              "server-port": [
+                80,
+                8080,
+                8088
+              ]
+            },
+            "node-group": [
+              {
+                "name": "SNG-APPQOE",
+                "service-node": [
+                  "192.0.2.2"
+                ],
+                "unqualified": [
+                  null
+                ]
+              }
+            ],
+            "service-context": {
+              "appnav-controller-group": "ACG-LOCAL",
+              "cluster-type": "integrated-service-node",
+              "enabled": true,
+              "service-node-group": "SNG-APPQOE",
+              "vrf": "global"
+            },
+            "service-interface": [
+              {
+                "enabled": true,
+                "name": "VirtualPortGroup2"
+              }
+            ],
+            "tcp-optimization": true
+          },
+          "profile": "iosxe_sdwan"
+        }
+      }
+    }
+  },
   "iosxe-sdwan-aspath-filter": {
     "native_sha256": "0ee166661bd8ecc0075b8fcc89b414df96b795edd173691d29d6941fc49c60bb",
     "statements": 3,

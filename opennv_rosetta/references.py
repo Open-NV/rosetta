@@ -8,7 +8,15 @@ from dataclasses import dataclass
 from ipaddress import IPv4Address, IPv4Interface, ip_interface
 from typing import Any
 
-from . import cisco_provisioning, eos_l2_forwarding, lacp, sonic, vyos_offload, xr_sid
+from . import (
+    cisco_provisioning,
+    eos_l2_forwarding,
+    lacp,
+    managed_appqoe,
+    sonic,
+    vyos_offload,
+    xr_sid,
+)
 from .model import ROOT, ConfigError
 from .model import validate as validate_model
 from .sdwan import is_service_vpn
@@ -53,6 +61,8 @@ def check_references(
         # NX-OS provides the management VRF intrinsically; it need not be
         # redeclared in a fragment for its scoped route to resolve.
         vrfs.add("management")
+    if app := device.get("managed-services", {}).get("appqoe"):
+        managed_appqoe.references(app, vrfs, ref)
     monitoring = routing.get("bmp", {})
     if monitoring.get("profile") == "eos":
         ref("bmp-station", 1, bool(monitoring.get("bmp-target")))

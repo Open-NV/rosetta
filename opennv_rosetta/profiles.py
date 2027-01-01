@@ -378,6 +378,11 @@ def validate(device):
                 module.validate(device[key])
                 if key == "sonic-bgp":
                     sonic_bgp.validate_ownership(device)
+    app = device.get("managed-services", {}).get("appqoe", {})
+    if attachments := app.get("service-interface"):
+        names = {row["name"] for row in device.get("interfaces", {}).get("interface", [])}
+        if any(row["name"] not in names for row in attachments):
+            raise ConfigError("AppQoE service insertion requires a matching virtual port group")
     xe_utd.validate_device(device)
     if "ethernet-services" in device and "qos" in device:
         ethernet_services.validate_policies(device["ethernet-services"], device["qos"])
@@ -423,7 +428,7 @@ def embedded(profile, device):
     if profile == "iosxe" and "ethernet-services" in device and "qos" in device:
         yield qos, device["qos"]
     if profile == "iosxe_sdwan":
-        for key in ("qos", "cisco-trustsec"):
+        for key in ("qos", "cisco-trustsec", "managed-services"):
             if key in device:
                 yield FEATURES[key], device[key]
     for key in EMBEDDED:
@@ -458,9 +463,12 @@ def render(profile, device, native):
             services = module.render_definitions(profile, data)
             base = native.splitlines(keepends=True)
             if services.startswith("sdwan\n") and "sdwan\n" in base:
-                # Share the overlay header. SSL proxy is a separate global context.
+                # Only indented controls belong to the shared SD-WAN section.
                 sections = services.splitlines(keepends=True)[1:]
-                cut = sections.index("sslproxy\n") if "sslproxy\n" in sections else len(sections)
+                cut = next(
+                    (i for i, line in enumerate(sections) if not line.startswith(" ")),
+                    len(sections),
+                )
                 index = base.index("sdwan\n") + 1
                 base[index:index] = sections[:cut]
                 native = "".join(base + sections[cut:])

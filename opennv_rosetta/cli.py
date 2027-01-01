@@ -209,6 +209,12 @@ def main():
     filters.add_argument(
         "--sonic-active", type=Path, help="Also compare a scoped SONiC FRR running filter extract"
     )
+    cluster = commands.add_parser(
+        "check-appqoe",
+        help="Compare a managed IOS XE AppQoE controller and its external service nodes",
+    )
+    cluster.add_argument("input", type=Path, metavar="CONTROLLER")
+    cluster.add_argument("nodes", type=Path, nargs="+", metavar="NODE")
     pair = commands.add_parser(
         "check-pair",
         help="Compare NX-OS vPC or ESI, EOS MLAG or ESI, XR mLACP or managed XE firewall HA peers",
@@ -649,6 +655,16 @@ def main():
             if result.issues:
                 raise SystemExit(1)
             return
+        if args.action == "check-appqoe":
+            from .appqoe_cluster import check_cluster
+
+            if len(args.nodes) > 64:
+                raise ConfigError("Too many service nodes")
+            result = check_cluster(text, [path.read_bytes().decode() for path in args.nodes])
+            print(json.dumps(asdict(result), indent=2))
+            if not result.passed_cluster_checks:
+                raise SystemExit(1)
+            return
         if args.action == "check-extranet":
             result = check_extranet(
                 args.agreement.read_bytes().decode(),
@@ -860,6 +876,7 @@ def main():
         if args.action in {
             "check-device",
             "check-pair",
+            "check-appqoe",
             "check-extranet",
             "check-eos-vrf",
             "check-macsec-pair",

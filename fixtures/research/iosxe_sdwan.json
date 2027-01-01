@@ -2147,5 +2147,47 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/hardware-and-software-installation.html",
     "assumption": "Deliberately incomplete tunnel with no explicit encapsulation. Check an inherited configuration before concluding it cannot operate. Verify the exact Manager and edge releases before use.",
     "native": "interface Tunnel1\n no shutdown\n ip unnumbered GigabitEthernet0/0/0\n tunnel source GigabitEthernet0/0/0\n tunnel mode sdwan\n!\nsdwan\n interface GigabitEthernet0/0/0\n  tunnel-interface\n   color default\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-appqoe-controller",
+    "feature": "application-optimization",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/appqoe/ios-xe-17/appqoe-book-xe.pdf#page=46",
+    "assumption": "Standalone service controller. Synthetic group names deliberately match the references. The dedicated service VPN and Ethernet address must exist on this device. Verify Manager delivery, credentials, MTU and peer health separately.",
+    "native": "system\n system-ip 198.51.100.100\n site-id 42\n!\nvrf definition 200\n!\ninterface GigabitEthernet1\n description AppQoE service network\n vrf forwarding 200\n ip address 192.0.2.1 255.255.255.0\n no shutdown\n!\nservice-insertion appnav-controller-group appqoe ACG-EDGE\n description Controller group\n appnav-controller 192.0.2.1 vrf 200\n!\nservice-insertion service-node-group appqoe SNG-APPQOE\n description External service nodes\n service-node 192.0.2.11\n service-node 192.0.2.12\n!\nservice-insertion service-context appqoe/1\n appnav-controller-group ACG-EDGE\n service-node-group SNG-APPQOE\n cluster-type service-controller\n enable\n vrf default\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-appqoe-controller-v6",
+    "feature": "application-optimization",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/appqoe/ios-xe-17/appqoe-book-xe.pdf#page=46",
+    "assumption": "Standalone service controller. Synthetic group names deliberately match the references. The dedicated service VPN and Ethernet address must exist on this device. Verify Manager delivery, credentials, MTU and peer health separately. IPv6 cluster control requires IOS XE 17.14.1a and Manager 20.14.1 or later on supported releases.",
+    "native": "system\n system-ip 198.51.100.105\n site-id 52\n!\nvrf definition 202\n!\ninterface GigabitEthernet3\n vrf forwarding 202\n ip address 192.0.2.1 255.255.255.0\n ipv6 address 2001:db8:202::1/64\n no shutdown\n!\nservice-insertion service-node-group appqoe SNG-APPQOE31\n service-node 2001:db8:202::11\n!\nservice-insertion appnav-controller-group appqoe ACG-V6\n appnav-controller 2001:db8:202::1 vrf 202\n!\nservice-insertion service-context appqoe/1\n cluster-type service-controller\n appnav-controller-group ACG-V6\n service-node-group SNG-APPQOE31\n vrf global\n enable\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-appqoe-integrated",
+    "feature": "application-optimization",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/appqoe/ios-xe-17/appqoe-book-xe.pdf#page=27",
+    "assumption": "Integrated node with a matching virtual gateway and one local node. The AppQoE service context identifies the unqualified groups. HTTP CONNECT and DRE are explicit. Check resources and both ends of the optimized flow.",
+    "native": "sdwan\n appqoe\n  tcpopt enable\n  dreopt enable\n  http-connect enable server-port 80 8080 8088\n!\ninterface VirtualPortGroup2\n no shutdown\n ip address 192.0.2.1 255.255.255.0\n service-insertion appqoe\n!\nservice-insertion appnav-controller-group ACG-LOCAL\n appnav-controller 192.0.2.1\n!\nservice-insertion service-node-group SNG-APPQOE\n service-node 192.0.2.2\n!\nservice-insertion service-context appqoe/1\n appnav-controller-group ACG-LOCAL\n service-node-group SNG-APPQOE\n cluster-type integrated-service-node\n enable\n vrf global\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-appqoe-external-node",
+    "feature": "application-optimization",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/appqoe/ios-xe-17/appqoe-book-xe.pdf#page=44",
+    "assumption": "Synthetic Catalyst 8000V external service node. The virtual gateway reaches the local optimization service. The controller targets the separate Ethernet address. Confirm service-plane resources, platform role and site membership.",
+    "native": "system\n system-ip 198.51.100.111\n site-id 42\n!\nsdwan appqoe tcpopt enable\nno sslproxy enable\n!\nservice-insertion service-node-group appqoe SNG-APPQOE\n device-role service-node\n service-node 198.51.100.2\n!\ninterface VirtualPortGroup1\n no shutdown\n ip address 198.51.100.1 255.255.255.0\n service-insertion appqoe\n!\ninterface GigabitEthernet2\n ip address 192.0.2.11 255.255.255.0\n no shutdown\n!\nplatform resource service-plane-heavy\n"
+  },
+  {
+    "id": "iosxe-sdwan-appqoe-external-node-b",
+    "feature": "application-optimization",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/appqoe/ios-xe-17/appqoe-book-xe.pdf#page=44",
+    "assumption": "Synthetic Catalyst 8000V external service node. The virtual gateway reaches the local optimization service. The controller targets the separate Ethernet address. Confirm service-plane resources, platform role and site membership.",
+    "native": "system\n system-ip 198.51.100.112\n site-id 42\n!\nsdwan appqoe tcpopt enable\nno sslproxy enable\n!\nservice-insertion service-node-group appqoe SNG-APPQOE\n device-role service-node\n service-node 198.51.100.2\n!\ninterface VirtualPortGroup1\n no shutdown\n ip address 198.51.100.1 255.255.255.0\n service-insertion appqoe\n!\ninterface GigabitEthernet2\n ip address 192.0.2.12 255.255.255.0\n no shutdown\n!\nplatform resource service-plane-heavy\n"
+  },
+  {
+    "id": "iosxe-sdwan-appqoe-external-node-v6",
+    "feature": "application-optimization",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/appqoe/ios-xe-17/appqoe-book-xe.pdf#page=44",
+    "assumption": "Synthetic Catalyst 8000V external service node. The virtual gateway reaches the local optimization service. The controller targets the separate Ethernet address. Confirm service-plane resources, platform role and site membership. IPv6 cluster control requires IOS XE 17.14.1a and Manager 20.14.1 or later on supported releases.",
+    "native": "system\n system-ip 198.51.100.111\n site-id 52\n!\nsdwan appqoe tcpopt enable\nno sslproxy enable\n!\nservice-insertion service-node-group appqoe SNG-APPQOE\n device-role service-node\n service-node 198.51.100.2\n!\ninterface VirtualPortGroup1\n no shutdown\n ip address 198.51.100.1 255.255.255.0\n service-insertion appqoe\n!\ninterface GigabitEthernet2\n ip address 192.0.2.11 255.255.255.0\n ipv6 address 2001:db8:202::11/64\n no shutdown\n!\nplatform resource service-plane-heavy\n"
   }
 ]

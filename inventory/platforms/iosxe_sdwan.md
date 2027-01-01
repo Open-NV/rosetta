@@ -287,7 +287,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Configuration groups | C | [documented 295](#source-295) | — | [Strict 2](../../fixtures/research/iosxe_sdwan.json#L668) | Feature profiles, variable precedence, associated devices and deploy validation |
 | Cloud and security integration | C | [documented 177](#source-177) | — | [Vector 7](../../fixtures/typed/iosxe_sdwan.json#L4672) · [Strict 11](../../fixtures/research/iosxe_sdwan.json#L1851) · [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L563) | SIG, cloud on-ramp, tunnel services, tracker failover and entitlement |
 | Redundancy and topology | C | — | — | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L165) | Hub/spoke, regional, multitenant, service insertion, site failover and isolation |
-| Application optimization | C | [documented 107](#source-107) | — | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L4815) · [Plan 2](../../fixtures/hardware/iosxe_sdwan.json#L237) | AppQoE service nodes, TCP optimization, data redundancy elimination and clustering |
+| Application optimization | C | [documented 107](#source-107) · [documented 1606](#source-1606) · [documented 1607](#source-1607) · [caveat 1608](#source-1608) | — | [Vector 11](../../fixtures/typed/iosxe_sdwan.json#L4815) · [Strict 6](../../fixtures/research/iosxe_sdwan.json#L2152) · [Plan 2](../../fixtures/hardware/iosxe_sdwan.json#L237) | AppQoE service nodes, TCP optimization, data redundancy elimination and clustering |
 | Endpoint tracking | C | [documented 202](#source-202) | — | [Vector 8](../../fixtures/typed/iosxe_sdwan.json#L1244) · [Plan 2](../../fixtures/hardware/iosxe_sdwan.json#L201) | Named endpoint-tracker IP, DNS or API target, SLA parameters, Boolean lists and state changes. Autonomous object tracking is under Active probes |
 | Underlay transport limits | C | [documented 189](#source-189) | — | [Vector 17](../../fixtures/typed/iosxe_sdwan.json#L712) · [Plan 2](../../fixtures/hardware/iosxe_sdwan.json#L156) | Per-tunnel controller limits, port hopping, low-bandwidth and last resort circuit behavior |
 | Device identity and location | C | [documented 200](#source-200) | — | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L1080) · [Strict 5](../../fixtures/research/iosxe_sdwan.json#L1592) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L129) | Organization, site, system IP, overlay identity, geography and controller group assignment |
@@ -1324,3 +1324,21 @@ The Controller owns the tags and their member lists. Confirm enrolled release su
 **documented** · [Catalyst SD-WAN 26.x Controller tag templates](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/policies/policies-configuration-guide/c-policy-configuration-tagging/c-configure-packet-tagging-using-the-cli.html)
 
 Directional prefix and application references use separate match forms. Local IPv4 and IPv6 ACLs reference source or destination tags. No Manager or forwarding observation.
+
+### Source 1606
+
+**documented** · [Catalyst SD-WAN 17.x AppQoE service roles](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/appqoe/ios-xe-17/appqoe-book-xe.pdf#page=36)
+
+Integrated and external service nodes, controller groups, service contexts and virtual port groups. Verify exact device roles, service VPN and Manager template support before applying the examples.
+
+### Source 1607
+
+**documented** · [IOS XE 17.14.1a and Manager 20.14.1 AppQoE IPv6](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/appqoe/ios-xe-17/appqoe-book-xe.pdf#page=37)
+
+An IPv6 cluster control plane requires external service nodes. The controller must use the addresses on their service-facing interfaces. Test both data families and failure recovery separately.
+
+### Source 1608
+
+**caveat** · [AppQoE 17.x service group names in the controller example](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/appqoe/ios-xe-17/appqoe-book-xe.pdf#page=46)
+
+The IPv4 example defines Test-ACgroup and Test-SNGroup but the context refers to ACG-APPQOE and SNG-APPQOE. Check both references. Our synthetic examples use consistent names.

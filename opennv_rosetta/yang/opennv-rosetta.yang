@@ -8,7 +8,9 @@ module opennv-rosetta {
      identify resources. Omitted configuration is unspecified.";
   revision 2027-01-01 {
     description
-      "Retain EOS port-channel LACP system identity, automatic Ethernet
+      "Add managed IOS XE AppQoE service insertion, controllers, service
+       nodes, HTTP CONNECT and data redundancy elimination settings.
+       Retain EOS port-channel LACP system identity, automatic Ethernet
        segment derivation and designated forwarder preferences.";
   }
   revision 2026-12-31 {
@@ -11867,8 +11869,69 @@ module opennv-rosetta {
       presence "Explicit managed services configuration.";
       leaf profile { type enumeration { enum iosxe_sdwan; } mandatory true; }
       container appqoe {
-        presence "Explicit AppQoE TCP optimization setting.";
-        leaf tcp-optimization { type boolean; mandatory true; }
+        presence "Explicit AppQoE optimization or service insertion on a managed edge.";
+        must "tcp-optimization or dre-optimization or http-connect or service-interface or"
+           + " controller-group or node-group or service-context";
+        leaf tcp-optimization { type boolean; }
+        leaf dre-optimization { type boolean; }
+        container http-connect {
+          presence "An explicit HTTP CONNECT port selection.";
+          leaf enabled { type boolean; mandatory true; }
+          leaf-list server-port {
+            type uint16 { range "80 | 8080 | 8088"; }
+            min-elements 1;
+            max-elements 3;
+            ordered-by user;
+          }
+        }
+        list service-interface {
+          key name;
+          leaf name { type string { pattern 'VirtualPortGroup(0|[1-9][0-9]{0,3})'; } }
+          leaf enabled { type boolean; mandatory true; }
+        }
+        grouping group-properties {
+          leaf name { type string { pattern '[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}'; } mandatory true; }
+          leaf description { type string { length "1..128"; } }
+          leaf unqualified {
+            type empty;
+            description "Group header omits the AppQoE keyword and requires an AppQoE context.";
+          }
+        }
+        container controller-group {
+          presence "Local service controller and optional routing instance.";
+          uses group-properties;
+          leaf controller { type string; mandatory true; }
+          leaf vrf { type string; }
+        }
+        leaf service-plane-heavy {
+          type empty;
+          must "../node-group/service-node-role";
+        }
+        list node-group {
+          key name;
+          max-elements 32;
+          uses group-properties;
+          leaf service-node-role { type empty; }
+          leaf node-discovery { type empty; }
+          leaf-list service-node { type string; ordered-by user; max-elements 64; }
+          must "node-discovery or service-node";
+          must "not(service-node-role and (../controller-group or ../service-context))";
+        }
+        container service-context {
+          presence "AppQoE service context on this device.";
+          leaf name {
+            type string { pattern '[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}'; }
+            description "When absent this context uses the appqoe/1 syntax.";
+          }
+          leaf appnav-controller-group { type string; }
+          leaf service-node-group { type string; }
+          leaf cluster-type {
+            type enumeration { enum service-controller; enum integrated-service-node; }
+          }
+          leaf vrf { type string; }
+          leaf enabled { type boolean; must ". = 'true'"; }
+          must "appnav-controller-group or service-node-group or cluster-type or vrf or enabled";
+        }
       }
       list service-chain {
         key name;
@@ -11928,7 +11991,9 @@ module opennv-rosetta {
         leaf unsupported-protocol-versions { type enumeration { enum drop; enum no-decrypt; } }
       }
       must "appqoe or service-chain or ssl-proxy";
-      must "not(appqoe/tcp-optimization = 'true' and service-chain)" {
+      must "not(service-chain and (appqoe/tcp-optimization = 'true' or appqoe/dre-optimization = 'true' or"
+         + " appqoe/http-connect/enabled = 'true' or appqoe/controller-group or appqoe/node-group or"
+         + " appqoe/service-context or appqoe/service-interface[enabled = 'true']))" {
         error-message "AppQoE and service chains cannot coexist on one IOS XE SD-WAN device.";
       }
     }

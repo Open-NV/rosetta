@@ -4268,3 +4268,9 @@ nxos-esi-leaf-a|EVPN multihoming
 nxos-esi-leaf-b|EVPN multihoming
 eos-esi-leaf-a|EVPN multihoming
 eos-esi-leaf-b|EVPN multihoming
+iosxe-sdwan-appqoe-controller|Application optimization
+iosxe-sdwan-appqoe-controller-v6|Application optimization
+iosxe-sdwan-appqoe-integrated|Application optimization
+iosxe-sdwan-appqoe-external-node|Application optimization
+iosxe-sdwan-appqoe-external-node-b|Application optimization
+iosxe-sdwan-appqoe-external-node-v6|Application optimization

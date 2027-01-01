@@ -1,9 +1,9 @@
 # Managed IOS XE Catalyst SD-WAN services
 
-This projection is restricted to `iosxe_sdwan`. It models a narrow native
-configuration subset for AppQoE TCP optimization, router-local service-chain
-definitions, and selected SSL proxy settings. It does not model a Manager
-policy, device template, certificate, trustpoint, key, or secret.
+Use the `iosxe_sdwan` profile for AppQoE optimization, service nodes,
+router-local service chains and selected SSL proxy settings. These examples
+cover configuration saved on an edge device. Keep Manager templates, central
+policies and certificate provisioning separate.
 
 The autonomous XE inventory keeps application optimization and service
 insertion open. The [CSR and ASR AppNav-XE guide](https://www.cisco.com/c/en/us/td/docs/routers/access/4400/appnav/csr-asr/appnav-book/csr_detail_config.html)
@@ -27,6 +27,82 @@ does not define traffic matching, service-node placement, or the complete
 AppQoE deployment. Cisco documents the feature from IOS XE SD-WAN 16.12.1d and
 shows both direct and nested `appqoe` submode forms in its [AppQoE command
 reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-appqoe-commands.html).
+
+## Check an AppQoE cluster
+
+The [controller](../examples/appqoe/controller.cfg) sends traffic to two
+external service nodes at site 42. Each node has two addresses that serve
+different purposes. The controller uses the Ethernet address to reach the
+node. The node uses a separate virtual port group to reach its own local
+optimization service.
+
+Run these checks from the repository root with Rosetta installed.
+
+```sh
+rosetta check-appqoe examples/appqoe/controller.cfg \
+  examples/appqoe/external-node.cfg examples/appqoe/external-node-b.cfg
+
+rosetta check-appqoe examples/appqoe/controller-v6.cfg \
+  examples/appqoe/external-node-v6.cfg
+```
+
+The first comparison matches two nodes. The second matches one over IPv6.
+Both return `passed_cluster_checks` set to `true` and list the live checks
+under `reviews`. Omit the second node from the first command to see
+`appqoe-configured-node-missing`. The command exits with status 1 for
+a mismatch. Reports omit addresses, group names and file paths.
+
+| Check | What can go wrong |
+|---|---|
+| Group names | The context refers to a controller group or service node group that the file never defines. |
+| Site and identity | A node belongs to a different site, or two devices claim the same system IP. |
+| Service VPN | The controller address is missing from the specified VPN, or the controller uses an unsuitable VPN. |
+| Ethernet addresses | A configured node has no matching file, two files claim the same endpoint, or the address belongs to the private virtual connection. |
+| Local service | A node lacks an enabled virtual port group, the private service address falls outside its subnet, or the file omits the expected TCP and service resource settings. |
+
+**Why group names matter.** In the [Cisco 17.x IPv4 controller example](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/appqoe/ios-xe-17/appqoe-book-xe.pdf#page=46),
+the groups defined above the service context have different names from
+those referenced inside it. We used matching names in our examples and
+[kept the mismatch as a test](../tests/opennv/test_appqoe_cluster.py).
+Rosetta reports both unresolved references and leaves the input unchanged.
+
+This check expects one enabled external controller context, one explicit
+node group with 1–64 addresses, and a file for each Catalyst 8000V service
+node. It checks the service-facing Ethernet address in the controller's
+dedicated VPN and the node's VPN 0 Ethernet address. The examples specify
+`no shutdown`. Dynamic discovery, multiple groups and partial files need
+separate review. [Cisco's release restrictions](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/appqoe/ios-xe-17/appqoe-book-xe.pdf#page=37)
+require external nodes for an IPv6 control plane with IOS XE 17.14.1a and
+Manager 20.14.1 or later on supported devices. The family used to control
+the cluster is separate from the family of the traffic it optimizes.
+
+### Review a single router
+
+For [an integrated service node](../examples/appqoe/integrated.cfg), use
+the device check. It reports that peer policy, resources and deployment
+still require review. To see each setting, parse the same file.
+
+```sh
+rosetta check-device iosxe_sdwan examples/appqoe/integrated.cfg
+rosetta parse iosxe_sdwan examples/appqoe/integrated.cfg
+```
+
+Rosetta keeps explicit enable and disable settings for TCP optimization,
+data redundancy elimination (DRE) and HTTP CONNECT. It accepts the
+[qualified CLI forms](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-appqoe-commands.html) for
+ports 80, 8080 and 8088 and preserves their order. The output groups these
+controls under one `sdwan` heading. Controller and node groups stay at
+global scope. The older [integrated example](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/appqoe/ios-xe-17/appqoe-book-xe.pdf#page=27)
+omits the `appqoe` keyword in group headers. Rosetta accepts this spelling
+only when a matching AppQoE service context identifies both groups.
+
+**Evidence.** These are synthetic examples based on Cisco documentation.
+The local Catalyst 8000V image runs in autonomous mode. We have no onboarded
+managed edge for this test. Check Manager's preview, compare both device
+configuration views, verify cluster health and measure traffic optimization
+before and after a node failure. Check site membership, routing, matching
+MTUs and symmetric traffic flow as described in
+[Cisco's deployment guidance](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/appqoe/ios-xe-17/appqoe-book-xe.pdf#page=40).
 
 ## Service chains
 

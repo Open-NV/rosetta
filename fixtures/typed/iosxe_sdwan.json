@@ -6929,5 +6929,159 @@
         }
       }
     }
+  },
+  {
+    "id": "appqoe-dre-on",
+    "native": "sdwan appqoe dreopt enable\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "managed-services": {
+          "profile": "iosxe_sdwan",
+          "appqoe": {
+            "dre-optimization": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "appqoe-dre-off",
+    "native": "no sdwan appqoe dreopt enable\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "managed-services": {
+          "profile": "iosxe_sdwan",
+          "appqoe": {
+            "dre-optimization": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "appqoe-submode-off",
+    "native": "sdwan appqoe\n no dreopt\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "managed-services": {
+          "profile": "iosxe_sdwan",
+          "appqoe": {
+            "dre-optimization": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "appqoe-nested",
+    "native": "sdwan\n appqoe\n  tcpopt enable\n  dreopt enable\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "managed-services": {
+          "profile": "iosxe_sdwan",
+          "appqoe": {
+            "tcp-optimization": true,
+            "dre-optimization": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "appqoe-http-port",
+    "native": "sdwan\n appqoe\n  http-connect enable server-port 8080\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "managed-services": {
+          "profile": "iosxe_sdwan",
+          "appqoe": {
+            "http-connect": {
+              "enabled": true,
+              "server-port": [
+                8080
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "appqoe-http-three",
+    "native": "sdwan\n appqoe http-connect enable server-port 8088 80 8080\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "managed-services": {
+          "profile": "iosxe_sdwan",
+          "appqoe": {
+            "http-connect": {
+              "enabled": true,
+              "server-port": [
+                8088,
+                80,
+                8080
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "appqoe-http-disabled",
+    "native": "sdwan\n no appqoe http-connect enable server-port 80\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "managed-services": {
+          "profile": "iosxe_sdwan",
+          "appqoe": {
+            "http-connect": {
+              "enabled": false,
+              "server-port": [
+                80
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "appqoe-node-discovery",
+    "native": "service-insertion service-node-group appqoe SNG-APPQOE1\n node-discovery enable\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "managed-services": {
+          "profile": "iosxe_sdwan",
+          "appqoe": {
+            "node-group": [
+              {
+                "name": "SNG-APPQOE1",
+                "node-discovery": [
+                  null
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "appqoe-named-context",
+    "native": "service-insertion service-context appqoe EDGE\n cluster-type integrated-service-node\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "managed-services": {
+          "profile": "iosxe_sdwan",
+          "appqoe": {
+            "service-context": {
+              "name": "EDGE",
+              "cluster-type": "integrated-service-node"
+            }
+          }
+        }
+      }
+    }
   }
 ]
