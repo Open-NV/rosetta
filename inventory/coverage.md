@@ -6,14 +6,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [244](../fixtures/typed/ios.json) | [492](../fixtures/research/ios.json) | 483 | 0 | 155 |
-| iosxe | [286](../fixtures/typed/iosxe.json) | [689](../fixtures/research/iosxe.json) | 666 | 0 | 174 |
-| iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [313](../fixtures/research/iosxe_sdwan.json) | 303 | 0 | 103 |
-| nxos | [246](../fixtures/typed/nxos.json) | [443](../fixtures/research/nxos.json) | 416 | 0 | 148 |
+| ios | [244](../fixtures/typed/ios.json) | [516](../fixtures/research/ios.json) | 507 | 0 | 158 |
+| iosxe | [286](../fixtures/typed/iosxe.json) | [713](../fixtures/research/iosxe.json) | 690 | 0 | 177 |
+| iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [315](../fixtures/research/iosxe_sdwan.json) | 305 | 0 | 104 |
+| nxos | [246](../fixtures/typed/nxos.json) | [453](../fixtures/research/nxos.json) | 426 | 0 | 149 |
 | iosxr | [192](../fixtures/typed/iosxr.json) | [551](../fixtures/research/iosxr.json) | 476 | 52 | 142 |
 | eos | [260](../fixtures/typed/eos.json) | [579](../fixtures/research/eos.json) | 558 | 0 | 165 |
 | sonic | [147](../fixtures/typed/sonic.json) | [637](../fixtures/research/sonic.json) | 634 | 0 | 193 |
-| vyos | [260](../fixtures/typed/vyos.json) | [584](../fixtures/research/vyos.json) | 573 | 0 | 174 |
+| vyos | [260](../fixtures/typed/vyos.json) | [587](../fixtures/research/vyos.json) | 576 | 0 | 175 |
 
 ## ios
 
@@ -511,6 +511,30 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-campus-paired-ports | security-dot1x | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/configuration/guide/b_1522e_2960_2960c_2960s_2960sf_2960p_cg/b_1522e_2960_2960c_2960s_2960sf_2960p_cg_chapter_0110000.html) |
 | ios-campus-clear-actions | security-dot1x | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/command/reference/cr3750.pdf#page=58) |
 | ios-campus-phone-range | catalyst-voice | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_ez/command/reference/cr2960/cli3.html) |
+| ios-isolation-pair | protected-ports | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/command/reference/cr_2960/cli3.pdf#page=91) |
+| ios-isolation-off | protected-ports | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/command/reference/cr_2960/cli3.pdf#page=91) |
+| ios-isolation-channel | protected-ports | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/command/reference/cr_2960/cli3.pdf#page=91) |
+| ios-isolation-sticky | protected-ports | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/security/command_reference/b_sec_1522e_2960-x_cr.pdf#page=115) |
+| ios-isolation-flood-unicast | unknown-flooding | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_7_e/command_reference/b_1527_2960x_cr.pdf#page=129) |
+| ios-isolation-flood-multicast | unknown-flooding | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_7_e/command_reference/b_1527_2960x_cr.pdf#page=129) |
+| ios-isolation-flood-both | unknown-flooding | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_7_e/command_reference/b_1527_2960x_cr.pdf#page=129) |
+| ios-isolation-flood-reset | unknown-flooding | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_7_e/command_reference/b_1527_2960x_cr.pdf#page=129) |
+| ios-isolation-flood-channel-mixed | unknown-flooding | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_7_e/command_reference/b_1527_2960x_cr.pdf#page=129) |
+| ios-isolation-protected-flood | protected-ports | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_7_e/command_reference/b_1527_2960x_cr.pdf#page=129) |
+| ios-secure-mac-static | port-security | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/consolidated_guide/command_reference/b_consolidated_2960x_1522e_cr/b_consolidated_152ex_2960-X_cr_chapter_01011.pdf#page=89) |
+| ios-secure-mac-ordered | port-security | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/consolidated_guide/command_reference/b_consolidated_2960x_1522e_cr/b_consolidated_152ex_2960-X_cr_chapter_01011.pdf#page=89) |
+| ios-secure-mac-trunk | port-security | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/consolidated_guide/command_reference/b_consolidated_2960x_1522e_cr/b_consolidated_152ex_2960-X_cr_chapter_01011.pdf#page=89) |
+| ios-secure-mac-access | port-security | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/consolidated_guide/command_reference/b_consolidated_2960x_1522e_cr/b_consolidated_152ex_2960-X_cr_chapter_01011.pdf#page=89) |
+| ios-secure-mac-sticky | port-security | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/consolidated_guide/command_reference/b_consolidated_2960x_1522e_cr/b_consolidated_152ex_2960-X_cr_chapter_01011.pdf#page=89) |
+| ios-secure-mac-mixed | port-security | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/consolidated_guide/command_reference/b_consolidated_2960x_1522e_cr/b_consolidated_152ex_2960-X_cr_chapter_01011.pdf#page=89) |
+| ios-secure-mac-sticky-pair | port-security | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/consolidated_guide/command_reference/b_consolidated_2960x_1522e_cr/b_consolidated_152ex_2960-X_cr_chapter_01011.pdf#page=89) |
+| ios-igmp-router-physical | igmp-snooping | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_1_e/configuration/guide/scg3750x/swigmp.html) |
+| ios-igmp-router-dual | igmp-snooping | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_1_e/configuration/guide/scg3750x/swigmp.html) |
+| ios-igmp-router-remove | igmp-snooping | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_1_e/configuration/guide/scg3750x/swigmp.html) |
+| ios-igmp-router-change | igmp-snooping | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_1_e/configuration/guide/scg3750x/swigmp.html) |
+| ios-igmp-router-leave | igmp-snooping | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_1_e/configuration/guide/scg3750x/swigmp.html) |
+| ios-igmp-router-leave-off | igmp-snooping | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_1_e/configuration/guide/scg3750x/swigmp.html) |
+| ios-igmp-router-leave-mixed | igmp-snooping | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_1_e/configuration/guide/scg3750x/swigmp.html) |
 
 ## iosxe
 
@@ -1205,6 +1229,30 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-utd-insertion-global-standard | service-insertion | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_utd_integ_ids_ips.html) |
 | iosxe-utd-insertion-selected-ports | service-insertion | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_utd_integ_ids_ips.html) |
 | iosxe-utd-insertion-advanced-fail-close-rate | service-insertion | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec_data_fpwr_utd_xe.html) |
+| iosxe-isolation-pair | protected-ports | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/sec/b_179_sec_9300_cg/configuring_port_based_traffic_control.html) |
+| iosxe-isolation-off | protected-ports | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-xe-3se-3850-cr-book/show_cable_diagnostics_tdr_through_switchport_voice_vlan.pdf#page=123) |
+| iosxe-isolation-channel | protected-ports | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/sec/b_179_sec_9300_cg/configuring_port_based_traffic_control.html) |
+| iosxe-isolation-sticky | protected-ports | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/security_commands.html) |
+| iosxe-isolation-flood-unicast | unknown-flooding | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/26-x/command_reference/b_26x_9300_cr/interface_and_hardware_commands.html) |
+| iosxe-isolation-flood-multicast | unknown-flooding | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/26-x/command_reference/b_26x_9300_cr/interface_and_hardware_commands.html) |
+| iosxe-isolation-flood-both | unknown-flooding | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/26-x/command_reference/b_26x_9300_cr/interface_and_hardware_commands.html) |
+| iosxe-isolation-flood-reset | unknown-flooding | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/26-x/command_reference/b_26x_9300_cr/interface_and_hardware_commands.html) |
+| iosxe-isolation-flood-channel-mixed | unknown-flooding | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/26-x/command_reference/b_26x_9300_cr/interface_and_hardware_commands.html) |
+| iosxe-isolation-protected-flood | protected-ports | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/26-x/command_reference/b_26x_9300_cr/interface_and_hardware_commands.html) |
+| iosxe-secure-mac-static | port-security | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/security_commands.html) |
+| iosxe-secure-mac-ordered | port-security | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/security_commands.html) |
+| iosxe-secure-mac-trunk | port-security | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/security_commands.html) |
+| iosxe-secure-mac-access | port-security | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/security_commands.html) |
+| iosxe-secure-mac-sticky | port-security | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/security_commands.html) |
+| iosxe-secure-mac-mixed | port-security | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/security_commands.html) |
+| iosxe-secure-mac-sticky-pair | port-security | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/security_commands.html) |
+| iosxe-igmp-router-physical | igmp-snooping | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/ip_multicast_routing.html) |
+| iosxe-igmp-router-dual | igmp-snooping | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/ip_multicast_routing.html) |
+| iosxe-igmp-router-remove | igmp-snooping | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/ip_multicast_routing.html) |
+| iosxe-igmp-router-change | igmp-snooping | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/ip_multicast_routing.html) |
+| iosxe-igmp-router-leave | igmp-snooping | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/26-x/configuration_guide/ip_mcast_rtng/b_26x_ip_mcast_rtng_9300_cg.pdf#page=116) |
+| iosxe-igmp-router-leave-off | igmp-snooping | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/26-x/configuration_guide/ip_mcast_rtng/b_26x_ip_mcast_rtng_9300_cg.pdf#page=116) |
+| iosxe-igmp-router-leave-mixed | igmp-snooping | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/26-x/configuration_guide/ip_mcast_rtng/b_26x_ip_mcast_rtng_9300_cg.pdf#page=116) |
 
 ## iosxe_sdwan
 
@@ -1523,6 +1571,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-appqoe-external-node | application-optimization | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/appqoe/ios-xe-17/appqoe-book-xe.pdf#page=44) |
 | iosxe-sdwan-appqoe-external-node-b | application-optimization | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/appqoe/ios-xe-17/appqoe-book-xe.pdf#page=44) |
 | iosxe-sdwan-appqoe-external-node-v6 | application-optimization | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/appqoe/ios-xe-17/appqoe-book-xe.pdf#page=44) |
+| iosxe-sdwan-isolation-enable | protected-ports | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-configure-port-security.html) |
+| iosxe-sdwan-isolation-sticky | protected-ports | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-configure-port-security.html) |
 
 ## nxos
 
@@ -1971,6 +2021,16 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-acl-ipv6-fragment-range | acl-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/7-x/command_references/configuration_commands/b_N9K_Config_Commands_703i4x/b_N9K_Config_Commands_703i4x_chapter_01110.html) |
 | nxos-esi-leaf-a | evpn-multihoming | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/vxlan/cisco-n9000-series-nx-os-vxlan-configuration-guide-release-107x/m_configuring_vpc_multihoming.pdf#page=42) |
 | nxos-esi-leaf-b | evpn-multihoming | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/vxlan/cisco-n9000-series-nx-os-vxlan-configuration-guide-release-107x/m_configuring_vpc_multihoming.pdf#page=42) |
+| nxos-isolation-flood-unicast | unknown-flooding | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-switchport-blocking.html) |
+| nxos-isolation-flood-multicast | unknown-flooding | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-switchport-blocking.html) |
+| nxos-isolation-flood-both | unknown-flooding | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-switchport-blocking.html) |
+| nxos-isolation-flood-reset | unknown-flooding | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-switchport-blocking.html) |
+| nxos-isolation-flood-channel-mixed | unknown-flooding | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-switchport-blocking.html) |
+| nxos-secure-mac-static | port-security | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-port-security.html) |
+| nxos-secure-mac-ordered | port-security | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-port-security.html) |
+| nxos-secure-mac-trunk | port-security | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-port-security.html) |
+| nxos-secure-mac-short | port-security | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-port-security.html) |
+| nxos-secure-mac-boundary | port-security | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-port-security.html) |
 
 ## iosxr
 
@@ -4342,3 +4402,6 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-static-ipv6-interface-lookup-default | static-route | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/vrf/) |
 | vyos-static-ipv6-table-isolation | static-route | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/src/conf_mode/protocols_static.py) |
 | vyos-static-ipv6-tracked-vrf | static-route | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/vrf/) |
+| vyos-isolation-bridge-one | protected-ports | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bridge.xml.in) |
+| vyos-isolation-bridge-two | protected-ports | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bridge.xml.in) |
+| vyos-isolation-bridge-reverse | protected-ports | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bridge.xml.in) |

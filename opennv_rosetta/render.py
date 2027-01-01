@@ -57,6 +57,7 @@ from . import (
     ospfv3,
     pbr,
     policy,
+    port_isolation,
     port_security,
     route_map,
     rpki,
@@ -425,6 +426,7 @@ def _cli(
             lines.extend(dot1x.lines(os, row["name"], cfg).splitlines())
         if "port-security" in cfg:
             lines.extend(" " + line for line in port_security.lines(os, row["name"], cfg))
+        lines.extend(" " + line for line in port_isolation.lines(os, cfg))
         if row["name"] in mac_ports:
             lines.extend(
                 " " + line.rstrip("\n")

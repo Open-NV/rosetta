@@ -15,6 +15,11 @@ NAMES = {
 }
 # Some inventory rows group several protocols. Name just the part represented here.
 FEATURE_NAMES = {
+    (
+        "iosxe_sdwan",
+        "Private VLAN",
+    ): "[Protected switchports on SM-X modules](docs/port-isolation.md)",
+    ("vyos", "Private VLAN"): "[Bridge port isolation and local proxy ARP](docs/port-isolation.md)",
     ("sonic", "NETCONF"): "[Optional NETCONF server startup](docs/sonic-netconf.md)",
     ("iosxe_sdwan", "Ethernet pause"): (
         "[Gigabit Ethernet pause advertisement](docs/ethernet-controls.md#ethernet-pause)"

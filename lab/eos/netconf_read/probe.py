@@ -49,6 +49,7 @@ fi
 ssh-keygen -q -t ed25519 -N '' -f "$keydir/id_ed25519"
 cat "$keypub" >> "$auth"
 cleanup() {
+  if [ -n "${watcher:-}" ]; then kill "$watcher" 2>/dev/null || :; fi
   if [ "$created_auth" = 1 ]; then
     rm -f "$auth"
   elif [ -f "$auth" ] && [ -f "$keypub" ]; then
@@ -74,7 +75,23 @@ if [ "$ready" != 1 ]; then
   exit 42
 fi
 printf 'KEYSCAN_READY\n' >&3
-if ssh -T -s -i "$keydir/id_ed25519" \
+# Keep SSH output inside the guest. Only these fixed observations may leave it.
+(
+  sent=0
+  for attempt in $(seq 1 22); do
+    sleep 1
+    if [ "$sent" = 0 ] && grep -q 'Authenticated to ' "$keydir/ssh.stderr"; then
+      printf 'SSH_AUTHENTICATED\n' >&3
+      sent=1
+    fi
+    if grep -q 'subsystem request accepted' "$keydir/ssh.stderr"; then
+      printf 'SUBSYSTEM_ACCEPTED\n' >&3
+      break
+    fi
+  done
+) &
+watcher=$!
+if ssh -vv -T -s -i "$keydir/id_ed25519" \
   -o BatchMode=yes -o IdentitiesOnly=yes \
   -o PreferredAuthentications=publickey -o PasswordAuthentication=no \
   -o KbdInteractiveAuthentication=no -o NumberOfPasswordPrompts=0 \
@@ -96,10 +113,14 @@ def read_marker(stream, process, deadline: float) -> str:
         ready, _, _ = select.select([fd], [], [], max(0.0, deadline - time.monotonic()))
         if not ready:
             break
+        # This short line shares the descriptor with later SSH status events.
+        # Stop at the first newline even if the guest wrote all markers at once.
         chunk = os.read(fd, 1)
         if not chunk:
             break
         data.extend(chunk)
+        if len(data) > 32:
+            raise RuntimeError("Oversized guest readiness marker")
         if data.endswith(b"\n"):
             marker = bytes(data)
             if marker not in allowed:
@@ -110,21 +131,49 @@ def read_marker(stream, process, deadline: float) -> str:
     raise TimeoutError("Timed out waiting for keyscan readiness marker")
 
 
-def read_frame(stream, process, deadline: float) -> bytes:
+def read_frame(stream, process, deadline: float, result) -> bytes:
     data = bytearray()
     fd = stream.fileno()
+    error_fd = process.stderr.fileno() if process.stderr is not None else None
+    error_marker = bytearray()
     while time.monotonic() < deadline:
-        ready, _, _ = select.select([fd], [], [], max(0.0, deadline - time.monotonic()))
+        watched = [fd] if error_fd is None else [fd, error_fd]
+        ready, _, _ = select.select(watched, [], [], max(0.0, deadline - time.monotonic()))
         if not ready:
             break
-        chunk = os.read(fd, 1)
+        if error_fd is not None and error_fd in ready:
+            chunk = os.read(error_fd, 128)
+            if not chunk:
+                error_fd = None
+            else:
+                error_marker.extend(chunk)
+                if len(error_marker) > 192:
+                    raise RuntimeError("Guest subsystem status marker did not match")
+                while b"\n" in error_marker:
+                    line, _, error_marker = error_marker.partition(b"\n")
+                    if line == b"SSH_SUBSYSTEM_FAILED":
+                        raise RuntimeError("SSH NETCONF subsystem failed")
+                    if line == b"SSH_AUTHENTICATED":
+                        result["ssh_authenticated"] = True
+                    elif line == b"SUBSYSTEM_ACCEPTED":
+                        result["subsystem_accepted"] = True
+                    elif line != b"SSH_SUBSYSTEM_EXITED":
+                        raise RuntimeError("Unknown guest control marker")
+        if fd not in ready:
+            continue
+        chunk = os.read(fd, 65536)
         if not chunk:
             raise RuntimeError("SSH session ended before the expected NETCONF message")
         data.extend(chunk)
-        if data.endswith(DELIM):
-            return bytes(data[: -len(DELIM)])
+        if not result["hello"]["received"]:
+            result["hello"]["received_bytes"] = True
         if len(data) > 1_000_000:
             raise RuntimeError("NETCONF message exceeded the bounded read size")
+        if DELIM in data:
+            frame, _, trailing = data.partition(DELIM)
+            if trailing.strip():
+                raise RuntimeError("Unexpected additional NETCONF frame")
+            return bytes(frame)
         if process.poll() is not None:
             raise RuntimeError("SSH session ended before the expected NETCONF message")
     raise TimeoutError("Timed out waiting for a NETCONF message")
@@ -279,21 +328,24 @@ def main() -> int:
         if marker != "KEYSCAN_READY":
             raise RuntimeError("Loopback SSH host-key scan did not become ready")
         result["daemon_state"] = "ssh-keyscan-ready"
-        set_stage("netconf-hello")
-        stage_timeout = 25
-        server_hello = read_frame(ssh.stdout, ssh, time.monotonic() + stage_timeout)
-        capabilities = project_hello(server_hello)
-        result["hello"] = {"received": True, "capabilities": capabilities}
-        result["daemon_state"] = "netconf-hello-received"
+        # RFC 6242 says both peers send their first hello as soon as the
+        # subsystem is initialized; they may send simultaneously. Sending the
+        # client hello here avoids waiting for a server-first implementation.
         set_stage("netconf-client-hello")
         ssh.stdin.write(HELLO)
         ssh.stdin.flush()
+        set_stage("netconf-hello")
+        stage_timeout = 95
+        server_hello = read_frame(ssh.stdout, ssh, time.monotonic() + stage_timeout, result)
+        capabilities = project_hello(server_hello)
+        result["hello"] = {"received": True, "capabilities": capabilities}
+        result["daemon_state"] = "netconf-hello-received"
         set_stage("single-running-get-config")
         stage_timeout = 30
         ssh.stdin.write(RPC)
         ssh.stdin.flush()
         result["get_config"]["sent"] = True
-        reply = read_frame(ssh.stdout, ssh, time.monotonic() + 30)
+        reply = read_frame(ssh.stdout, ssh, time.monotonic() + stage_timeout, result)
         selected = project_reply(reply)
         result["get_config"].update(selected)
         result["get_config"]["matched"] = True

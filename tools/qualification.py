@@ -209,6 +209,7 @@ SUPPLEMENT_FILES = {
     ("iosxe_sdwan", "Boot and upgrade"): ("fixtures/supplements/iosxe-sdwan-upgrade.json",),
     ("iosxe_sdwan", "DHCP snooping"): ("fixtures/supplements/iosxe-sdwan-cnim-snooping.json",),
     ("iosxe_sdwan", "Storm control"): ("fixtures/supplements/iosxe-sdwan-cnim-storm.json",),
+    ("iosxe_sdwan", "Snooping"): ("fixtures/supplements/iosxe-sdwan-cnim-igmp.json",),
     ("ios", "Packet capture"): (
         "fixtures/operational/cisco-ethernet-capture-ios.txt",
         "fixtures/operational/cisco-ethernet-capture-ios.json",
@@ -234,6 +235,10 @@ SUPPLEMENT_FILES = {
 }
 
 LAB_OBJECTIVES = {
+    ("iosxe_sdwan", "Private VLAN"): (
+        "Review Manager preview on a supported SM-X module. Test protected peers and an ordinary "
+        "uplink in both directions. Check sticky learning separately. Full private VLAN roles remain open."
+    ),
     ("sonic", "NETCONF"): (
         "Confirm the optional server is packaged, enabled and running. Compare the advertised "
         "capabilities and a filtered Ethernet read with CONFIG_DB. Test edit, lock, discard and "

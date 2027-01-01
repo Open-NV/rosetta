@@ -1,0 +1,46 @@
+{
+  "schema": "opennv.vyos.bridge-isolation.v1",
+  "probe_sha256": "baa78d29432677542fbdf064fb0111d865aa44d2b2545de5d04413dce8dc22e1",
+  "exit_code": 0,
+  "status": "matched",
+  "last_step": "exit",
+  "expected": {
+    "baseline": [
+      1,
+      1
+    ],
+    "one_isolated": [
+      1,
+      1
+    ],
+    "both_isolated": [
+      0,
+      0
+    ],
+    "restored": [
+      1,
+      1
+    ]
+  },
+  "observations": {
+    "baseline": [
+      1,
+      1
+    ],
+    "one_isolated": [
+      1,
+      1
+    ],
+    "both_isolated": [
+      0,
+      0
+    ],
+    "restored": [
+      1,
+      1
+    ]
+  },
+  "mismatch": 0,
+  "mismatches": [],
+  "capture_time_utc": "2027-01-01T03:50:54.491801+00:00"
+}

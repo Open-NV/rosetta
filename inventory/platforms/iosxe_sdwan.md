@@ -4,14 +4,14 @@
 
 Lab target — [Catalyst 8000V SD-WAN](https://software.cisco.com/download/home/286327102/type) plus managed lab.
 
-Of 211 feature families, **148** have primary examples, **118** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 211 feature families, **149** have primary examples, **119** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
 | P | 2 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
 | C | 138 | Controller-managed. Use an onboarded virtual cEdge and compatible Manager and control components. A standalone CLI cannot prove policy delivery. |
-| H | 13 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
-| ? | 43 | Unresolved applicability or lab path. Do not assume support. |
+| H | 14 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
+| ? | 42 | Unresolved applicability or lab path. Do not assume support. |
 | - | 15 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
@@ -103,8 +103,8 @@ Example links open the first case in each group. Vector includes independent exp
 | Trunk VLANs | C | — | [Path](../schema/search.md#match-iosxe_sdwan-trunk-vlans) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L633) | Native, allowed all/none, add/remove/except, disjoint ranges and tagging |
 | SVI and IRB | C | [documented 143](#source-143) | [Path](../schema/search.md#match-iosxe_sdwan-svi-and-irb) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L157) | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
 | VTP and DTP | ? | [caveat 935](#source-935) · [caveat 936](#source-936) | [Path](../schema/search.md#match-iosxe_sdwan-vtp-and-dtp) | — | Version, domain, pruning, server/client/transparent and negotiation |
-| Private VLAN | ? | [caveat 935](#source-935) · [caveat 936](#source-936) | [Path](../schema/search.md#match-iosxe_sdwan-private-vlan) | — | Isolated, community, promiscuous, associations and trunk mapping |
-| Bridging and FDB | C | [documented 133](#source-133) | [Path](../schema/search.md#match-iosxe_sdwan-bridging-and-fdb) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L426) | Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast |
+| Private VLAN | H | [caveat 935](#source-935) · [caveat 936](#source-936) · [documented 1647](#source-1647) | [Path](../schema/search.md#match-iosxe_sdwan-private-vlan) | [Strict 2](../../fixtures/research/iosxe_sdwan.json#L2194) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L1614) | Local protected ports, isolated bridge members, isolated and community VLANs, promiscuous ports, associations and trunk mapping |
+| Bridging and FDB | C | [documented 133](#source-133) | [Path](../schema/search.md#match-iosxe_sdwan-bridging-and-fdb) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L426) | Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast and multicast flood blocking |
 | STP | C | [documented 164](#source-164) | [Path](../schema/search.md#match-iosxe_sdwan-stp) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L354) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | C | [documented 165](#source-165) | [Path](../schema/search.md#match-iosxe_sdwan-stp-edge-protection) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L363) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Storm control | ? | [caveat 897](#source-897) · [caveat 936](#source-936) · [caveat 1113](#source-1113) | [Path](../schema/search.md#match-iosxe_sdwan-storm-control) | — | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
@@ -114,7 +114,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Fabric extenders | - | — | — | — | FEX IDs, pinning, parent fabric, host ports, dual homing and XR nV satellite links |
 | TRILL and FabricPath | - | — | — | — | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
 | Storage Ethernet | - | — | — | — | FCoE, VSAN membership, vFC, FIP snooping and zoning |
-| Port security | C | [documented 192](#source-192) | [Path](../schema/search.md#match-iosxe_sdwan-port-security) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L584) | Learned MAC limits, secure MAC, aging, violation actions and recovery |
+| Port security | C | [documented 192](#source-192) · [documented 1647](#source-1647) | [Path](../schema/search.md#match-iosxe_sdwan-port-security) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L584) | Learned MAC limits, secure MAC, aging, violation actions and recovery |
 | 802.1X and MAB | C | [documented 191](#source-191) | [Path](../schema/search.md#match-iosxe_sdwan-802-1x-and-mab) | [Vector 1](../../fixtures/typed/iosxe_sdwan.json#L4316) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L577) | Authenticator, MAC authentication, host mode, order, priority, WebAuth fallback, reauthentication, guest and restricted VLANs, critical data and voice, server recovery, violations, CoA and fallback ACL |
 | DHCP snooping | ? | [caveat 1297](#source-1297) | [Path](../schema/search.md#match-iosxe_sdwan-dhcp-snooping) | — | Trust, rate limits, Option 82, bindings and persistence |
 | ARP inspection and IP source guard | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-arp-inspection-and-ip-source-guard) | — | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
@@ -195,7 +195,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | IGMP and MLD | C | [documented 160](#source-160) | [Path](../schema/search.md#match-iosxe_sdwan-igmp-and-mld) | [Vector 1](../../fixtures/typed/iosxe_sdwan.json#L4616) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L549) | Version, source filters, joins, querier, timers, last member and groups |
-| Snooping | ? | [caveat 515](#source-515) · [caveat 560](#source-560) · [caveat 897](#source-897) | [Path](../schema/search.md#match-iosxe_sdwan-snooping) | — | VLAN overrides, static router ports, fast leave, querier and flooding |
+| Snooping | ? | [caveat 515](#source-515) · [caveat 560](#source-560) · [caveat 897](#source-897) · [caveat 1657](#source-1657) | [Path](../schema/search.md#match-iosxe_sdwan-snooping) | — | VLAN overrides, static router ports, fast leave, querier and flooding |
 | PIM | C | [documented 159](#source-159) | [Path](../schema/search.md#match-iosxe_sdwan-pim) | [Strict 8](../../fixtures/research/iosxe_sdwan.json#L1235) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L489) | Sparse, dense, SSM, Bidir, RP mapping, BSR, Auto-RP, register and RPF |
 | MSDP and anycast RP | C | [documented 653](#source-653) | [Path](../schema/search.md#match-iosxe_sdwan-msdp-and-anycast-rp) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L1081) | Peers, mesh groups, SA filtering, RP fallback and source address |
 | VPN multicast | C | [documented 654](#source-654) | [Path](../schema/search.md#match-iosxe_sdwan-vpn-multicast) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L1088) | MDT, mVPN, ingress replication, P-tunnels and selective forwarding |
@@ -1360,3 +1360,15 @@ The advertised capabilities and traffic response require physical ports. Check t
 **documented** · [Catalyst SD-WAN IOS XE 26.2.1](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html)
 
 The qualified interface command distinguishes fixed rates from advertised lists. Verify Manager preview and the space-separated spelling for multiple speeds on the actual RJ45 port.
+
+### Source 1647
+
+**documented** · [Managed Catalyst 8300 SM-X port protection](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-configure-port-security.html)
+
+The managed guide shows optional switchport protection after enabling port security on listed SM-X modules. Only the enable and sticky commands are explicitly called validated for 20.3.1. Verify Manager preview, hardware and release. This is local port isolation only.
+
+### Source 1657
+
+**caveat** · [C8300 C-NIM-8T IGMP snooping](https://www.cisco.com/c/en/us/td/docs/routers/cloud_edge/c8300/Interface_Module_SCG/c-nim-4x-8m-8t/b-c-nim-4x-8m-8t-scg-book/m-c-nim-4x-c-nim-8t-module-cg.html)
+
+Module documentation refers to the Catalyst switch guide. Supplemental samples exercise standalone syntax only. Confirm Manager availability and actual switch behavior on the selected pair of releases.

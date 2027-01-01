@@ -212,6 +212,11 @@ case "${1:-basic}" in
         "$rosetta_root/.venv/bin/python" "$rosetta_root/lab/vyos/validate-extra.py" "$rosetta_root/lab/vyos/bridgeaging/candidate.set"
         capture_dir="$rosetta_root/.lab-cache/vyos-bridgeaging/$(date -u +%Y%m%dT%H%M%SZ)-$$"
         umask 077 ;;
+    bridgeisolation)
+        export PYTHONPATH="$rosetta_root"
+        "$rosetta_root/.venv/bin/python" "$rosetta_root/lab/vyos/validate-extra.py" "$rosetta_root/lab/vyos/bridgeisolation/candidate.set"
+        capture_dir="$rosetta_root/.lab-cache/vyos-bridgeisolation/$(date -u +%Y%m%dT%H%M%SZ)-$$"
+        umask 077 ;;
     observability)
         export PYTHONPATH="$rosetta_root"
         "$rosetta_root/.venv/bin/python" "$rosetta_root/lab/vyos/validate-extra.py" "$rosetta_root/lab/vyos/observability/candidate.set"

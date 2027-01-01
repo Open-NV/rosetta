@@ -3442,5 +3442,173 @@
     "native": "vlan 110\n name STAFF\n!\nvlan 210\n name PHONES\n!\ninterface range GigabitEthernet1/0/15 - 18\n switchport mode access\n switchport access vlan 110\n switchport voice vlan 210\n",
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_ez/command/reference/cr2960/cli3.html",
     "assumption": "Four adjacent access ports share one phone VLAN. Check every expanded port before use."
+  },
+  {
+    "id": "ios-isolation-pair",
+    "feature": "protected-ports",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/command/reference/cr_2960/cli3.pdf#page=91",
+    "assumption": "Use three local access ports in the same VLAN. Verify isolation between the first two and connectivity in both directions with the third. Omission alone does not establish port state.",
+    "native": "interface FastEthernet0/1\n switchport mode access\n switchport access vlan 125\n switchport protected\ninterface FastEthernet0/2\n switchport mode access\n switchport access vlan 125\n switchport protected\ninterface FastEthernet0/3\n switchport mode access\n switchport access vlan 125\n"
+  },
+  {
+    "id": "ios-isolation-off",
+    "feature": "protected-ports",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/command/reference/cr_2960/cli3.pdf#page=91",
+    "assumption": "Explicitly remove local port protection. Hardware may omit the default on readback. Compare with a protected peer before and after removal.",
+    "native": "interface FastEthernet0/3\n no switchport protected\n"
+  },
+  {
+    "id": "ios-isolation-channel",
+    "feature": "protected-ports",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/command/reference/cr_2960/cli3.pdf#page=91",
+    "assumption": "Assume an existing switched bundle. Verify that local protection covers every member and remains effective during member failure.",
+    "native": "interface Port-channel5\n switchport mode access\n switchport access vlan 125\n switchport protected\n"
+  },
+  {
+    "id": "ios-isolation-sticky",
+    "feature": "protected-ports",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/security/command_reference/b_sec_1522e_2960-x_cr.pdf#page=115",
+    "assumption": "Use separate access ports for local protection and sticky MAC learning. The Catalyst command reference excludes combining them on the same port.",
+    "native": "interface FastEthernet0/4\n switchport mode access\n switchport access vlan 125\n switchport protected\ninterface FastEthernet0/5\n switchport mode access\n switchport access vlan 125\n switchport port-security\n switchport port-security mac-address sticky\n"
+  },
+  {
+    "id": "ios-isolation-flood-unicast",
+    "feature": "unknown-flooding",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_7_e/command_reference/b_1527_2960x_cr.pdf#page=129",
+    "assumption": "Limit unknown unicast egress. Compare a learned destination, an unknown address and a broadcast in the same VLAN.",
+    "native": "interface GigabitEthernet1/0/2\n switchport mode access\n switchport access vlan 125\n switchport block unicast\n"
+  },
+  {
+    "id": "ios-isolation-flood-multicast",
+    "feature": "unknown-flooding",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_7_e/command_reference/b_1527_2960x_cr.pdf#page=129",
+    "assumption": "Check an unknown Ethernet multicast destination separately from IP multicast and IGMP snooping.",
+    "native": "interface GigabitEthernet1/0/2\n switchport mode access\n switchport access vlan 125\n switchport block multicast\n"
+  },
+  {
+    "id": "ios-isolation-flood-both",
+    "feature": "unknown-flooding",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_7_e/command_reference/b_1527_2960x_cr.pdf#page=129",
+    "assumption": "Apply both egress controls independently. Check learned traffic and a known multicast group as positive controls.",
+    "native": "interface GigabitEthernet1/0/2\n switchport mode access\n switchport access vlan 125\n switchport block multicast\n switchport block unicast\n"
+  },
+  {
+    "id": "ios-isolation-flood-reset",
+    "feature": "unknown-flooding",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_7_e/command_reference/b_1527_2960x_cr.pdf#page=129",
+    "assumption": "Remove both flood blocks explicitly. An omitted command cannot prove that forwarding has resumed.",
+    "native": "interface GigabitEthernet1/0/2\n switchport mode access\n switchport access vlan 125\n no switchport block multicast\n no switchport block unicast\n"
+  },
+  {
+    "id": "ios-isolation-flood-channel-mixed",
+    "feature": "unknown-flooding",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_7_e/command_reference/b_1527_2960x_cr.pdf#page=129",
+    "assumption": "Check the aggregate across all members. Do not infer a member-specific action or disable all multicast.",
+    "native": "interface Port-channel5\n switchport mode access\n switchport access vlan 125\n switchport block unicast\n no switchport block multicast\n"
+  },
+  {
+    "id": "ios-isolation-protected-flood",
+    "feature": "protected-ports",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_7_e/command_reference/b_1527_2960x_cr.pdf#page=129",
+    "assumption": "Local isolation and unknown-destination flooding are distinct settings. Verify both protected-to-protected and ordinary-to-protected data frames.",
+    "native": "interface GigabitEthernet1/0/5\n switchport mode access\n switchport access vlan 125\n switchport protected\n switchport block unicast\n switchport block multicast\n"
+  },
+  {
+    "id": "ios-secure-mac-static",
+    "feature": "port-security",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/consolidated_guide/command_reference/b_consolidated_2960x_1522e_cr/b_consolidated_152ex_2960-X_cr_chapter_01011.pdf#page=89",
+    "assumption": "One fixed endpoint on an access port. Check the saved address and the effect of moving the endpoint to another port.",
+    "native": "interface GigabitEthernet1/0/18\n switchport mode access\n switchport access vlan 125\n switchport port-security\n switchport port-security mac-address 0200.0000.00A1\n"
+  },
+  {
+    "id": "ios-secure-mac-ordered",
+    "feature": "port-security",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/consolidated_guide/command_reference/b_consolidated_2960x_1522e_cr/b_consolidated_152ex_2960-X_cr_chapter_01011.pdf#page=89",
+    "assumption": "The configured limit precedes the second binding. A violation rule between two addresses must keep its position. Verify restrict events independently.",
+    "native": "interface GigabitEthernet1/0/18\n switchport mode access\n switchport access vlan 125\n switchport port-security\n switchport port-security maximum 2\n switchport port-security mac-address 0200.0000.00a1\n switchport port-security violation restrict\n switchport port-security mac-address 0200.0000.00a2\n"
+  },
+  {
+    "id": "ios-secure-mac-trunk",
+    "feature": "port-security",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/consolidated_guide/command_reference/b_consolidated_2960x_1522e_cr/b_consolidated_152ex_2960-X_cr_chapter_01011.pdf#page=89",
+    "assumption": "Two explicit VLANs on a trunk. Verify the allowed list and both secure address table entries. The saved configuration cannot establish forwarding.",
+    "native": "interface GigabitEthernet1/0/18\n switchport mode trunk\n switchport trunk allowed vlan 125,126\n switchport port-security\n switchport port-security maximum 2\n switchport port-security mac-address 0200.0000.00a1 vlan 125\n switchport port-security mac-address 0200.0000.00a2 vlan 126\n"
+  },
+  {
+    "id": "ios-secure-mac-access",
+    "feature": "port-security",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/consolidated_guide/command_reference/b_consolidated_2960x_1522e_cr/b_consolidated_152ex_2960-X_cr_chapter_01011.pdf#page=89",
+    "assumption": "The access keyword follows the access VLAN configured on the port. Keep that role separate from a numeric trunk VLAN.",
+    "native": "interface GigabitEthernet1/0/18\n switchport mode access\n switchport access vlan 125\n switchport port-security\n switchport port-security mac-address 0200.0000.00a1 vlan access\n"
+  },
+  {
+    "id": "ios-secure-mac-sticky",
+    "feature": "port-security",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/consolidated_guide/command_reference/b_consolidated_2960x_1522e_cr/b_consolidated_152ex_2960-X_cr_chapter_01011.pdf#page=89",
+    "assumption": "Keep the sticky address in the running configuration after enabling learning. Check persistence after a save and reload separately.",
+    "native": "interface GigabitEthernet1/0/18\n switchport mode access\n switchport access vlan 125\n switchport port-security\n switchport port-security mac-address sticky\n switchport port-security mac-address sticky 0200.0000.00b2\n"
+  },
+  {
+    "id": "ios-secure-mac-mixed",
+    "feature": "port-security",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/consolidated_guide/command_reference/b_consolidated_2960x_1522e_cr/b_consolidated_152ex_2960-X_cr_chapter_01011.pdf#page=89",
+    "assumption": "Preserve static and sticky bindings in the same candidate. Verify both table entries and their learning types on the target release.",
+    "native": "interface GigabitEthernet1/0/18\n switchport mode access\n switchport access vlan 125\n switchport port-security\n switchport port-security maximum 2\n switchport port-security mac-address 0200.0000.00a1\n switchport port-security violation restrict\n switchport port-security mac-address sticky\n switchport port-security mac-address sticky 0200.0000.00b2\n"
+  },
+  {
+    "id": "ios-secure-mac-sticky-pair",
+    "feature": "port-security",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/consolidated_guide/command_reference/b_consolidated_2960x_1522e_cr/b_consolidated_152ex_2960-X_cr_chapter_01011.pdf#page=89",
+    "assumption": "Two synthetic sticky entries fill the configured limit. Verify the behavior of a third source and both saved bindings after restart.",
+    "native": "interface GigabitEthernet1/0/18\n switchport mode access\n switchport access vlan 125\n switchport port-security\n switchport port-security maximum 2\n switchport port-security violation protect\n switchport port-security mac-address sticky\n switchport port-security mac-address sticky 0200.0000.00b1\n switchport port-security mac-address sticky 0200.0000.00b2\n"
+  },
+  {
+    "id": "ios-igmp-router-physical",
+    "feature": "igmp-snooping",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_1_e/configuration/guide/scg3750x/swigmp.html",
+    "assumption": "Forward reports toward the fixed router port. Confirm VLAN membership and whether a second dynamic router port remains present.",
+    "native": "ip igmp snooping\nip igmp snooping vlan 125 mrouter interface GigabitEthernet1/0/2\n"
+  },
+  {
+    "id": "ios-igmp-router-dual",
+    "feature": "igmp-snooping",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_1_e/configuration/guide/scg3750x/swigmp.html",
+    "assumption": "Two different router ports serve the same VLAN. Verify the port-channel and physical port are separate and forward multicast reports.",
+    "native": "ip igmp snooping\nip igmp snooping vlan 125 mrouter interface gigabitethernet 1/0/2\nip igmp snooping vlan 125 mrouter interface Port-channel8\n"
+  },
+  {
+    "id": "ios-igmp-router-remove",
+    "feature": "igmp-snooping",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_1_e/configuration/guide/scg3750x/swigmp.html",
+    "assumption": "Removing the static declaration permits dynamic discovery. Confirm port state after a query and after group expiry.",
+    "native": "ip igmp snooping\nno ip igmp snooping vlan 125 mrouter interface GigabitEthernet1/0/2\n"
+  },
+  {
+    "id": "ios-igmp-router-change",
+    "feature": "igmp-snooping",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_1_e/configuration/guide/scg3750x/swigmp.html",
+    "assumption": "Preserve removal and addition on separate interfaces of the same VLAN. Dynamic discovery and packet loss require a live test.",
+    "native": "ip igmp snooping\nno ip igmp snooping vlan 125 mrouter interface GigabitEthernet1/0/2\nip igmp snooping vlan 125 mrouter interface GigabitEthernet1/0/3\n"
+  },
+  {
+    "id": "ios-igmp-router-leave",
+    "feature": "igmp-snooping",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_1_e/configuration/guide/scg3750x/swigmp.html",
+    "assumption": "Only one IGMPv2 listener can sit behind each receiver port in this example. Test with actual leave messages.",
+    "native": "ip igmp snooping\nip igmp snooping vlan 125 immediate-leave\n"
+  },
+  {
+    "id": "ios-igmp-router-leave-off",
+    "feature": "igmp-snooping",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_1_e/configuration/guide/scg3750x/swigmp.html",
+    "assumption": "The two VLANs have different listener topology. A shared downstream port on VLAN 126 needs normal leave processing.",
+    "native": "ip igmp snooping\nip igmp snooping vlan 125 immediate-leave\nno ip igmp snooping vlan 126 immediate-leave\n"
+  },
+  {
+    "id": "ios-igmp-router-leave-mixed",
+    "feature": "igmp-snooping",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_1_e/configuration/guide/scg3750x/swigmp.html",
+    "assumption": "Router ports and immediate leave apply independently per VLAN. Confirm joins, leaves, query forwarding and nonmember traffic.",
+    "native": "ip igmp snooping\nip igmp snooping vlan 125 mrouter interface GigabitEthernet1/0/2\nip igmp snooping vlan 125 immediate-leave\nip igmp snooping vlan 126 mrouter interface GigabitEthernet1/0/2\nno ip igmp snooping vlan 126 immediate-leave\n"
   }
 ]

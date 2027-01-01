@@ -9,6 +9,8 @@ The `iosxe_sdwan` projection recognizes the following local settings on Ethernet
 - Rapid-PVST mode, interface PortFast, BPDU guard enable and root guard.
 - Global MAC table aging time (10–1,000,000 seconds).
 
+[Local port protection](port-isolation.md#managed-ios-xe-hardware-test) adds a separate check for supported SM-X modules. Verify the Manager preview and physical forwarding on the exact module.
+
 The shared VLAN, trunk, edge-port and channel-group fields retain their
 normal representation. Newly typed managed LAN configurations also include
 a `managed-switching` container under the system or interface configuration

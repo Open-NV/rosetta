@@ -105,8 +105,8 @@ Example links open the first case in each group. Vector includes independent exp
 | Trunk VLANs | V | [excluded 9](#source-9) | — | [Vector 9](../../fixtures/typed/ios.json#L2378) · [Strict 1](../../fixtures/research/ios.json#L423) | Native, allowed all/none, add/remove/except, disjoint ranges and tagging |
 | SVI and IRB | T | [vendor-pass 10](#source-10) | — | [Strict 2](../../fixtures/research/ios.json#L45) | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
 | VTP and DTP | V | — | — | [Strict 7](../../fixtures/research/ios.json#L430) | Version, domain, pruning, server/client/transparent and negotiation |
-| Private VLAN | X | [excluded 11](#source-11) | — | [Strict 1](../../fixtures/research/ios.json#L437) · [Plan 1](../../fixtures/hardware/ios.json#L84) | Isolated, community, promiscuous, associations and trunk mapping |
-| Bridging and FDB | P | — | — | [Vector 4](../../fixtures/typed/ios.json#L3624) · [Strict 7](../../fixtures/research/ios.json#L1312) · [Inspect 1](../../fixtures/research/ios.json#L948) | Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast |
+| Private VLAN | X | [excluded 11](#source-11) · [documented 1645](#source-1645) | — | [Strict 6](../../fixtures/research/ios.json#L437) · [Plan 1](../../fixtures/hardware/ios.json#L84) | Local protected ports, isolated bridge members, isolated and community VLANs, promiscuous ports, associations and trunk mapping |
+| Bridging and FDB | P | [documented 1648](#source-1648) | — | [Vector 4](../../fixtures/typed/ios.json#L3624) · [Strict 12](../../fixtures/research/ios.json#L1312) · [Inspect 1](../../fixtures/research/ios.json#L948) | Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast and multicast flood blocking |
 | STP | T | [excluded 9](#source-9) · [vendor-pass 10](#source-10) | — | [Strict 3](../../fixtures/research/ios.json#L444) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | V | [documented 1280](#source-1280) | — | [Vector 1](../../fixtures/typed/ios.json#L2631) · [Strict 5](../../fixtures/research/ios.json#L451) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Storm control | P | — | — | [Strict 1](../../fixtures/research/ios.json#L458) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
@@ -116,7 +116,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Fabric extenders | H | [documented 1123](#source-1123) | — | [Plan 16](../../fixtures/hardware/ios.json#L507) | FEX IDs, pinning, parent fabric, host ports, dual homing and XR nV satellite links |
 | TRILL and FabricPath | - | — | — | — | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
 | Storage Ethernet | ? | — | — | — | FCoE, VSAN membership, vFC, FIP snooping and zoning |
-| Port security | T | [vendor-pass 10](#source-10) | — | [Strict 1](../../fixtures/research/ios.json#L465) | Learned MAC limits, secure MAC, aging, violation actions and recovery |
+| Port security | T | [vendor-pass 10](#source-10) | — | [Strict 8](../../fixtures/research/ios.json#L465) | Learned MAC limits, secure MAC, aging, violation actions and recovery |
 | 802.1X and MAB | P | [documented 953](#source-953) · [documented 1409](#source-1409) | — | [Vector 3](../../fixtures/typed/ios.json#L3735) · [Strict 27](../../fixtures/research/ios.json#L150) · [Inspect 1](../../fixtures/research/ios.json#L157) | Authenticator, MAC authentication, host mode, order, priority, WebAuth fallback, reauthentication, guest and restricted VLANs, critical data and voice, server recovery, violations, CoA and fallback ACL |
 | DHCP snooping | T | [vendor-pass 10](#source-10) | — | [Strict 3](../../fixtures/research/ios.json#L472) | Trust, rate limits, Option 82, bindings and persistence |
 | ARP inspection and IP source guard | V | — | — | [Strict 23](../../fixtures/research/ios.json#L479) | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
@@ -197,7 +197,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | IGMP and MLD | V | [documented 4](#source-4) | — | [Strict 2](../../fixtures/research/ios.json#L661) | Version, source filters, joins, querier, timers, last member and groups |
-| Snooping | P | — | — | [Strict 1](../../fixtures/research/ios.json#L668) | VLAN overrides, static router ports, fast leave, querier and flooding |
+| Snooping | P | [documented 1655](#source-1655) | — | [Strict 8](../../fixtures/research/ios.json#L668) | VLAN overrides, static router ports, fast leave, querier and flooding |
 | PIM | V | [documented 4](#source-4) | — | [Vector 3](../../fixtures/typed/ios.json#L4047) · [Strict 1](../../fixtures/research/ios.json#L675) | Sparse, dense, SSM, Bidir, RP mapping, BSR, Auto-RP, register and RPF |
 | MSDP and anycast RP | V | — | — | [Strict 1](../../fixtures/research/ios.json#L689) | Peers, mesh groups, SA filtering, RP fallback and source address |
 | VPN multicast | P | — | — | [Strict 1](../../fixtures/research/ios.json#L1018) | MDT, mVPN, ingress replication, P-tunnels and selective forwarding |
@@ -570,3 +570,21 @@ Gigabit Ethernet send and receive each permit on, off and desired. A negotiated 
 **documented** · [Catalyst 2960 IOS 15.2(3)E](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_3_e/command/reference/cr_2960/cli3.pdf#page=74)
 
 Restrict speed negotiation to one or more supported copper rates. Confirm the partner offers a common speed.
+
+### Source 1645
+
+**documented** · [Catalyst 2960 IOS 15.2(2)E protected ports](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/command/reference/cr_2960/cli3.pdf#page=91)
+
+Local protection on switched physical ports or port channels. Check peer isolation separately from uplink reachability and routed or control traffic.
+
+### Source 1648
+
+**documented** · [Catalyst 2960-X IOS 15.2(7)E flooding](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_7_e/command_reference/b_1527_2960x_cr.pdf#page=129)
+
+Unknown unicast and pure Layer 2 multicast flood blocks are independently configured. Check multicast carrying IP separately.
+
+### Source 1655
+
+**documented** · [Catalyst 3750-X IOS 15.2(1)E](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_1_e/configuration/guide/scg3750x/swigmp.html)
+
+Per-VLAN static router ports and immediate leave. Check active receivers on each downstream port before enabling immediate leave.

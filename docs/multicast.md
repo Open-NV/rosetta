@@ -2,6 +2,32 @@
 
 Each CLI candidate carries its source platform. A multicast instance is keyed by VRF and address family. The unqualified routing table uses the reserved name `default`. Each interface owns its listener settings and its group entries, keyed by membership kind and group address. Source-specific entries preserve all listed sources. The parser rejects unicast group addresses, multicast RP addresses, duplicate sources, conflicting RP scopes and an explicit IGMP or MLD version too old for a requested source list.
 
+## Which ports should receive IGMP messages?
+
+On a Catalyst switch, mark the port that leads to the multicast router on each
+VLAN. Enable immediate leave only where each receiver port has one listener.
+A second listener behind the same port could lose traffic when the first leaves.
+
+```text
+ip igmp snooping
+ip igmp snooping vlan 125 mrouter interface GigabitEthernet1/0/2
+ip igmp snooping vlan 125 immediate-leave
+ip igmp snooping vlan 126 mrouter interface GigabitEthernet1/0/2
+no ip igmp snooping vlan 126 immediate-leave
+```
+
+Rosetta keeps the router ports and leave behavior under each `snooping-vlan`.
+The `no` form sets `configured` to false for that static router port. Dynamic
+discovery can still learn it. Check reports, leaves, queries and nonmember
+traffic on the actual VLANs. See the [IOS switch guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_1_e/configuration/guide/scg3750x/swigmp.html),
+[IOS XE router port reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/ip_multicast_routing.html) and [IOS XE immediate leave example](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/26-x/configuration_guide/ip_mcast_rtng/b_26x_ip_mcast_rtng_9300_cg.pdf#page=116).
+
+The [C-NIM module guide](https://www.cisco.com/c/en/us/td/docs/routers/cloud_edge/c8300/Interface_Module_SCG/c-nim-4x-8m-8t/b-c-nim-4x-8m-8t-scg-book/m-c-nim-4x-c-nim-8t-module-cg.html) discusses IPv4 snooping and
+refers to a Catalyst switch guide. The [ten C-NIM test cases](../fixtures/supplements/iosxe-sdwan-cnim-igmp.json)
+use standalone IOS XE syntax for comparison. Rosetta keeps these out of the
+managed CLI until a supported Manager workflow, generated preview and actual
+module results are available.
+
 ## Coverage and sources
 
 | Profile | Modeled subset | Items to verify on target |

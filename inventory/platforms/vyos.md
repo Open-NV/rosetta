@@ -104,8 +104,8 @@ Example links open the first case in each group. Vector includes independent exp
 | Trunk VLANs | V | [local-readback 921](#source-921) | — | [Vector 3](../../fixtures/typed/vyos.json#L2969) · [Strict 2](../../fixtures/research/vyos.json#L752) | Native, allowed all/none, add/remove/except, disjoint ranges and tagging |
 | SVI and IRB | V | [local-readback 921](#source-921) | [Path](../schema/search.md#match-vyos-svi-and-irb) | [Vector 6](../../fixtures/typed/vyos.json#L2795) · [Strict 1](../../fixtures/research/vyos.json#L773) | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
 | VTP and DTP | - | — | — | — | Version, domain, pruning, server/client/transparent and negotiation |
-| Private VLAN | P | [caveat 430](#source-430) · [local-readback 446](#source-446) | — | [Strict 2](../../fixtures/research/vyos.json#L1396) | Isolated, community, promiscuous, associations and trunk mapping |
-| Bridging and FDB | V | [local-readback 529](#source-529) · [local-readback 582](#source-582) · [local-readback 620](#source-620) · [local-incomplete 1084](#source-1084) · [local-readback 1085](#source-1085) · [local-readback 1091](#source-1091) · [local-software-forwarding 1092](#source-1092) | — | [Vector 7](../../fixtures/typed/vyos.json#L2741) · [Strict 8](../../fixtures/research/vyos.json#L24) | Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast |
+| Private VLAN | P | [caveat 430](#source-430) · [local-readback 446](#source-446) · [documented 1651](#source-1651) · [local-readback 1653](#source-1653) · [local-software-forwarding 1654](#source-1654) | — | [Strict 5](../../fixtures/research/vyos.json#L1396) | Local protected ports, isolated bridge members, isolated and community VLANs, promiscuous ports, associations and trunk mapping |
+| Bridging and FDB | V | [local-readback 529](#source-529) · [local-readback 582](#source-582) · [local-readback 620](#source-620) · [local-incomplete 1084](#source-1084) · [local-readback 1085](#source-1085) · [local-readback 1091](#source-1091) · [local-software-forwarding 1092](#source-1092) · [local-readback 1653](#source-1653) · [local-software-forwarding 1654](#source-1654) | — | [Vector 7](../../fixtures/typed/vyos.json#L2741) · [Strict 8](../../fixtures/research/vyos.json#L24) | Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast and multicast flood blocking |
 | STP | V | [local-readback 921](#source-921) | [Path](../schema/search.md#match-vyos-stp) | [Vector 12](../../fixtures/typed/vyos.json#L2423) · [Strict 2](../../fixtures/research/vyos.json#L1018) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | P | — | [Path](../schema/search.md#match-vyos-stp-edge-protection) | [Vector 2](../../fixtures/typed/vyos.json#L2687) · [Strict 1](../../fixtures/research/vyos.json#L759) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Storm control | ? | [caveat 1080](#source-1080) | — | — | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
@@ -1715,3 +1715,21 @@ On a fresh guest all 23 commands came back, including both import maps, the expl
 **local-control-plane** · [VyOS 2026.12.24-0014 eBGP import filters on both sessions](../../fixtures/captures/vyos/bgp-limits/policy-dual/observations.json)
 
 Both sessions received one route and a repeat. Both routes appeared in the BGP and kernel tables. The outgoing filter requirement remained unsatisfied on both sessions. No packet delivery test here.
+
+### Source 1651
+
+**documented** · [VyOS bridge member definition](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bridge.xml.in)
+
+The isolated option belongs to an individual bridge member. It does not create Cisco primary or secondary VLAN relationships. Check live bridge flags and restore behavior after a restart.
+
+### Source 1653
+
+**local-readback** · [VyOS rolling 2026.12.24-0014 bridge isolation](../../fixtures/captures/vyos/bridgeisolation/trial-1.json)
+
+After each of four commits the guest checked br70 membership and the expected set of isolated ports before sending pings. Only per-member isolation was tested.
+
+### Source 1654
+
+**local-software-forwarding** · [VyOS rolling 2026.12.24-0014 bridge isolation](../../fixtures/captures/vyos/bridgeisolation/trial-1.json)
+
+One IPv4 ping in each direction passed with neither or just one member isolated. Both failed with two isolated members and both passed after removing isolation.

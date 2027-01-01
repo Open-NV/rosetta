@@ -3099,5 +3099,75 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/vxlan/cisco-n9000-series-nx-os-vxlan-configuration-guide-release-107x/m_configuring_vpc_multihoming.pdf#page=42",
     "assumption": "Nexus 9000 NX-OS 10.7(x), leaf B. Synthetic PIP design with one manual Type 0 and one Type 3 ESI. Assume the underlay, VXLAN, BGP EVPN, VNIs and TCAM resources already exist. Verify core tracking, DF election, per-leaf source uniqueness and forwarding on supported switches.",
     "native": "feature lacp\nvlan 110\n  name USERS-A\n!\nvlan 120\n  name USERS-B\n!\nevpn multihoming\n  system-mac 0200.0000.aa01\n  df-election mode modulo\n  df-election time 1.0\n  ead-evi route\n  ethernet-segment delay-restore time 180\n  frr anycast source-ip 203.0.113.12\n!\ninterface Ethernet1/1\n  no shutdown\n  no switchport\n  ip address 198.51.100.0/31\n  evpn multihoming core-tracking\n!\ninterface Ethernet1/2\n  no shutdown\n  no switchport\n  ip address 198.51.100.2/31\n  evpn multihoming core-tracking\n!\ninterface port-channel20\n  no shutdown\n  switchport\n  switchport mode trunk\n  switchport trunk allowed vlan 110,120\n  ethernet-segment\n    esi system-mac 10\n!\ninterface port-channel40\n  no shutdown\n  switchport\n  switchport mode trunk\n  switchport trunk allowed vlan 110,120\n  ethernet-segment\n    esi 0001.0203.0405.0607.0809\n!\ninterface Ethernet1/11\n  switchport\n  channel-group 20 mode active\n  no shutdown\n!\ninterface Ethernet1/12\n  switchport\n  channel-group 40 mode active\n  no shutdown\n!\n"
+  },
+  {
+    "id": "nxos-isolation-flood-unicast",
+    "feature": "unknown-flooding",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-switchport-blocking.html",
+    "assumption": "Limit unknown unicast egress. Compare a learned destination, an unknown address and a broadcast in the same VLAN.",
+    "native": "interface Ethernet1/2\n switchport mode access\n switchport access vlan 125\n switchport block unicast\n"
+  },
+  {
+    "id": "nxos-isolation-flood-multicast",
+    "feature": "unknown-flooding",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-switchport-blocking.html",
+    "assumption": "Check an unknown Ethernet multicast destination separately from IP multicast and IGMP snooping.",
+    "native": "interface Ethernet1/2\n switchport mode access\n switchport access vlan 125\n switchport block multicast\n"
+  },
+  {
+    "id": "nxos-isolation-flood-both",
+    "feature": "unknown-flooding",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-switchport-blocking.html",
+    "assumption": "Apply both egress controls independently. Check learned traffic and a known multicast group as positive controls.",
+    "native": "interface Ethernet1/2\n switchport mode access\n switchport access vlan 125\n switchport block multicast\n switchport block unicast\n"
+  },
+  {
+    "id": "nxos-isolation-flood-reset",
+    "feature": "unknown-flooding",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-switchport-blocking.html",
+    "assumption": "Remove both flood blocks explicitly. An omitted command cannot prove that forwarding has resumed.",
+    "native": "interface Ethernet1/2\n switchport mode access\n switchport access vlan 125\n no switchport block multicast\n no switchport block unicast\n"
+  },
+  {
+    "id": "nxos-isolation-flood-channel-mixed",
+    "feature": "unknown-flooding",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-switchport-blocking.html",
+    "assumption": "Check the aggregate across all members. Do not infer a member-specific action or disable all multicast.",
+    "native": "interface Port-channel5\n switchport mode access\n switchport access vlan 125\n switchport block unicast\n no switchport block multicast\n"
+  },
+  {
+    "id": "nxos-secure-mac-static",
+    "feature": "port-security",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-port-security.html",
+    "assumption": "One fixed endpoint on an access port. Check the saved address and the effect of moving the endpoint to another port.",
+    "native": "feature port-security\ninterface Ethernet1/18\n switchport mode access\n switchport access vlan 125\n switchport port-security\n switchport port-security mac-address 0200.0000.00A1\n"
+  },
+  {
+    "id": "nxos-secure-mac-ordered",
+    "feature": "port-security",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-port-security.html",
+    "assumption": "The configured limit precedes the second binding. A violation rule between two addresses must keep its position. Verify restrict events independently.",
+    "native": "feature port-security\ninterface Ethernet1/18\n switchport mode access\n switchport access vlan 125\n switchport port-security\n switchport port-security maximum 2\n switchport port-security mac-address 0200.0000.00a1\n switchport port-security violation restrict\n switchport port-security mac-address 0200.0000.00a2\n"
+  },
+  {
+    "id": "nxos-secure-mac-trunk",
+    "feature": "port-security",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-port-security.html",
+    "assumption": "Two explicit VLANs on a trunk. Verify the allowed list and both secure address table entries. The saved configuration cannot establish forwarding.",
+    "native": "feature port-security\ninterface Ethernet1/18\n switchport mode trunk\n switchport trunk allowed vlan 125,126\n switchport port-security\n switchport port-security maximum 2\n switchport port-security mac-address 0200.0000.00a1 vlan 125\n switchport port-security mac-address 0200.0000.00a2 vlan 126\n"
+  },
+  {
+    "id": "nxos-secure-mac-short",
+    "feature": "port-security",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-port-security.html",
+    "assumption": "Nexus examples use short dotted MAC addresses. Expand each word to four digits and verify on the actual platform.",
+    "native": "feature port-security\ninterface Ethernet1/18\n switchport mode trunk\n switchport trunk allowed vlan 125,126\n switchport port-security\n switchport port-security maximum 2\n switchport port-security mac-address 0.0.1 vlan 125\n switchport port-security mac-address 0.0.2 vlan 125\n"
+  },
+  {
+    "id": "nxos-secure-mac-boundary",
+    "feature": "port-security",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-port-security.html",
+    "assumption": "Compare a static entry followed by a shutdown policy at the single-address limit. Verify the recovery procedure in an isolated lab.",
+    "native": "feature port-security\ninterface Ethernet1/18\n switchport mode access\n switchport access vlan 125\n switchport port-security\n switchport port-security maximum 1\n switchport port-security mac-address 0200.0000.00ff\n switchport port-security violation shutdown\n"
   }
 ]

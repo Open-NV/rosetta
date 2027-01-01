@@ -4,7 +4,7 @@
 
 [Open checks by platform and feature](gaps.csv) · [Operational examples](operations.md) · [Case IDs](matrix.csv) · [Lab plan legend](README.md) · [Image, scope and source](virtual-evidence.psv) · [Live trial results](../lab/README.md)
 
-Across 211 feature families, we read back at least one setting on a virtual device for 165. We tested packet forwarding in software for 39 families. Each family counts once here, even if several operating systems passed. These checks leave other options, releases and hardware behavior open.
+Across 211 feature families, we read back at least one setting on a virtual device for 165. We tested packet forwarding in software for 40 families. Each family counts once here, even if several operating systems passed. These checks leave other options, releases and hardware behavior open.
 
 The table counts each platform and feature pair separately. The working set excludes only the N and – plans. It includes unresolved applicability and image exclusions so they stay visible. A virtual limitation leaves physical support open. The unresolved column overlaps the working set.
 
@@ -12,13 +12,13 @@ The table counts each platform and feature pair separately. The working set excl
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | [ios](platforms/ios.md) | 176 | 21 | 21 | 2 | 153 | 0 | 0 | 0 | 0 |
 | [iosxe](platforms/iosxe.md) | 179 | 7 | 8 | 1 | 170 | 81 | 7 | 5 | 41 |
-| [iosxe_sdwan](platforms/iosxe_sdwan.md) | 196 | 43 | 48 | 4 | 144 | 0 | 0 | 0 | 0 |
+| [iosxe_sdwan](platforms/iosxe_sdwan.md) | 196 | 42 | 47 | 4 | 145 | 0 | 0 | 0 | 0 |
 | [nxos](platforms/nxos.md) | 175 | 13 | 14 | 1 | 160 | 0 | 0 | 0 | 0 |
 | [iosxr](platforms/iosxr.md) | 173 | 13 | 14 | 1 | 158 | 0 | 0 | 0 | 0 |
 | [eos](platforms/eos.md) | 173 | 16 | 18 | 1 | 154 | 124 | 24 | 28 | 67 |
 | [sonic](platforms/sonic.md) | 169 | 37 | 45 | 0 | 124 | 126 | 18 | 10 | 26 |
-| [vyos](platforms/vyos.md) | 161 | 15 | 17 | 0 | 144 | 122 | 22 | 26 | 14 |
-| Total | 1402 | 165 | 185 | 10 | 1207 | 453 | 71 | 69 | 148 |
+| [vyos](platforms/vyos.md) | 161 | 15 | 17 | 0 | 144 | 122 | 22 | 27 | 14 |
+| Total | 1402 | 164 | 184 | 10 | 1208 | 453 | 71 | 70 | 148 |
 
 Missing, native only and typed example partition the working set. The CSV indexes [SONiC PAC setup commands](../docs/sonic-pac.md), [SONiC host files](../docs/sonic-host.md), [IOS XR ZTP host files](../docs/iosxr-host.md), [EOS flash and USB ZTP inputs](../docs/eos-host.md), [VyOS cloud-init](../docs/vyos-cloud.md) and operational commands separately. These do not close a native configuration gap. A typed example requires a primary vector, a strict research fragment or a hardware/controller fragment with a typed round trip. The [platform pages](README.md#platform-and-image-references) count hardware/controller cases separately as plans. [Native only](../docs/audit.md#what-to-do-if-the-file-is-unsupported) includes separate checks for operations, transactions and Controller policies as well as deliberate rejections. Some cases in a family can remain unsupported even when one is typed.
 
@@ -36,13 +36,12 @@ Local columns overlap each other and the example counts. A local syntax check ex
 
 ## Schema matches with unresolved applicability
 
-27 unresolved pairs have a [pinned search result](schema/feature-paths.csv). A related path can refer to a different function or an unavailable shared feature. The original lab plans and evidence grades remain unchanged. See [coverage limits](../docs/non-native-coverage.md) for examples.
+26 unresolved pairs have a [pinned search result](schema/feature-paths.csv). A related path can refer to a different function or an unavailable shared feature. The original lab plans and evidence grades remain unchanged. See [coverage limits](../docs/non-native-coverage.md) for examples.
 
 | Platform | Feature and source | Matched path | Next check |
 |---|---|---|---|
 | iosxe_sdwan | [Link detection](schema/search.md#match-iosxe_sdwan-link-detection) | `native/track/tracked-object/carrier-delay` | Verify qualified CLI, Manager preview and the onboarded device on the same release. |
 | iosxe_sdwan | [VTP and DTP](schema/search.md#match-iosxe_sdwan-vtp-and-dtp) | `native/vtp/file` | Verify qualified CLI, Manager preview and the onboarded device on the same release. |
-| iosxe_sdwan | [Private VLAN](schema/search.md#match-iosxe_sdwan-private-vlan) | `native/interface/Vlan/private-vlan/mapping` | Verify qualified CLI, Manager preview and the onboarded device on the same release. |
 | iosxe_sdwan | [Storm control](schema/search.md#match-iosxe_sdwan-storm-control) | `native/interface/SM/storm-control/action/trap` | Verify qualified CLI, Manager preview and the onboarded device on the same release. |
 | iosxe_sdwan | [DHCP snooping](schema/search.md#match-iosxe_sdwan-dhcp-snooping) | `native/ip/dhcp/snooping` | Verify qualified CLI, Manager preview and the onboarded device on the same release. |
 | iosxe_sdwan | [ARP inspection and IP source guard](schema/search.md#match-iosxe_sdwan-arp-inspection-and-ip-source-guard) | `native/ip/arp/inspection/vlan` | Verify qualified CLI, Manager preview and the onboarded device on the same release. |

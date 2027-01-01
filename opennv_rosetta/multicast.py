@@ -38,6 +38,30 @@ VY_LISTENER = {
 }
 
 
+_ETHERNET_NAMES = {
+    name.lower(): name
+    for name in (
+        "FastEthernet",
+        "GigabitEthernet",
+        "TenGigabitEthernet",
+        "TwentyFiveGigE",
+        "FortyGigabitEthernet",
+        "HundredGigE",
+    )
+}
+
+
+def router_port(name):
+    """Canonicalize long-form Catalyst physical and aggregate interface names."""
+    channel = re.fullmatch(r"Port-channel ?([1-9][0-9]?)", name, re.ASCII | re.I)
+    if channel and int(channel[1]) <= 48:
+        return "Port-channel" + channel[1]
+    physical = re.fullmatch(r"([a-zA-Z]+) ?([0-9]{1,3}(?:/[0-9]{1,3}){1,3})", name)
+    if not physical or physical[1].lower() not in _ETHERNET_NAMES:
+        raise ConfigError("Expected a switched Ethernet multicast router port")
+    return _ETHERNET_NAMES[physical[1].lower()] + physical[2]
+
+
 def number(value):
     return decimal(value, 4294967295)
 
@@ -265,6 +289,18 @@ class Projection:
                 QUERIER[m[2]],
                 m[3] if m[2] == "address" else number(m[3]),
             )
+        elif p in IOS and (
+            m := re.fullmatch(
+                r"(no )?ip igmp snooping vlan ([0-9]+) (?:immediate-leave|mrouter interface (.+))",
+                line,
+            )
+        ):
+            row = item(self.tree, "snooping-vlan", **{"vlan-id": number(m[2])})
+            if m[3] is None:
+                put(row, "immediate-leave", not m[1])
+            else:
+                port = item(row, "static-router-port", interface=router_port(m[3]))
+                put(port, "configured", not m[1])
         elif p != "nxos" and (
             m := re.fullmatch(r"(no )?ip igmp snooping vlan ([0-9]+)( querier)?", line)
         ):
@@ -642,6 +678,12 @@ def validate(data):
                 if "source" in g and row.get("version", 3 if v == 4 else 2) < (3 if v == 4 else 2):
                     raise ConfigError("Source-specific membership requires IGMPv3 or MLDv2")
     for v in data.get("snooping-vlan", []):
+        if {"immediate-leave", "static-router-port"} & v.keys():
+            if profile not in IOS or 1002 <= v["vlan-id"] <= 1005:
+                raise ConfigError("Unsupported Catalyst IGMP VLAN or profile")
+            for entry in v.get("static-router-port", []):
+                if router_port(entry["interface"]) != entry["interface"]:
+                    raise ConfigError("Noncanonical multicast router interface")
         if profile == "iosxe" and 1002 <= v["vlan-id"] <= 1005:
             raise ConfigError("Reserved Catalyst VLAN for snooping")
         if "querier-address" in v:
@@ -857,6 +899,14 @@ def cli_lines(platform, data):
                         + f"ip igmp snooping vlan {vid}"
                         + (" querier" if key == "querier" else "")
                     )
+            if "immediate-leave" in vlan:
+                yield (
+                    "" if vlan["immediate-leave"] else "no "
+                ) + f"ip igmp snooping vlan {vid} immediate-leave"
+            for entry in vlan.get("static-router-port", []):
+                yield (
+                    "" if entry["configured"] else "no "
+                ) + f"ip igmp snooping vlan {vid} mrouter interface {entry['interface']}"
             for cmd, key in QUERIER.items():
                 if key in vlan:
                     yield f"ip igmp snooping vlan {vid} querier {cmd} {vlan[key]}"

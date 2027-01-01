@@ -105,8 +105,8 @@ Example links open the first case in each group. Vector includes independent exp
 | Trunk VLANs | V | [documented 16](#source-16) | [Path](../schema/search.md#match-nxos-trunk-vlans) | [Vector 9](../../fixtures/typed/nxos.json#L2154) · [Strict 3](../../fixtures/research/nxos.json#L17) | Native, allowed all/none, add/remove/except, disjoint ranges and tagging |
 | SVI and IRB | T | [vendor-pass 14](#source-14) · [documented 17](#source-17) | — | [Strict 2](../../fixtures/research/nxos.json#L3) | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
 | VTP and DTP | P | [documented 296](#source-296) · [platform-limit 297](#source-297) | [Path](../schema/search.md#match-nxos-vtp-and-dtp) | [Strict 4](../../fixtures/research/nxos.json#L822) | Version, domain, pruning, server/client/transparent and negotiation |
-| Private VLAN | P | — | [Path](../schema/search.md#match-nxos-private-vlan) | [Strict 1](../../fixtures/research/nxos.json#L829) | Isolated, community, promiscuous, associations and trunk mapping |
-| Bridging and FDB | V | — | — | [Vector 3](../../fixtures/typed/nxos.json#L3690) · [Strict 7](../../fixtures/research/nxos.json#L1571) · [Inspect 1](../../fixtures/research/nxos.json#L836) | Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast |
+| Private VLAN | P | — | [Path](../schema/search.md#match-nxos-private-vlan) | [Strict 1](../../fixtures/research/nxos.json#L829) | Local protected ports, isolated bridge members, isolated and community VLANs, promiscuous ports, associations and trunk mapping |
+| Bridging and FDB | V | [documented 1650](#source-1650) | — | [Vector 3](../../fixtures/typed/nxos.json#L3690) · [Strict 12](../../fixtures/research/nxos.json#L1571) · [Inspect 1](../../fixtures/research/nxos.json#L836) | Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast and multicast flood blocking |
 | STP | T | [vendor-pass 14](#source-14) · [documented 16](#source-16) | [Path](../schema/search.md#match-nxos-stp) | [Strict 5](../../fixtures/research/nxos.json#L1207) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | V | — | [Path](../schema/search.md#match-nxos-stp-edge-protection) | [Vector 1](../../fixtures/typed/nxos.json#L2407) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Storm control | P | — | — | [Strict 1](../../fixtures/research/nxos.json#L843) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
@@ -116,7 +116,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Fabric extenders | H | [documented 830](#source-830) · [documented 835](#source-835) | [Path](../schema/search.md#match-nxos-fabric-extenders) | [Plan 6](../../fixtures/hardware/nxos.json#L93) | FEX IDs, pinning, parent fabric, host ports, dual homing and XR nV satellite links |
 | TRILL and FabricPath | H | — | — | [Vector 2](../../fixtures/typed/nxos.json#L4362) · [Plan 1](../../fixtures/hardware/nxos.json#L174) | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
 | Storage Ethernet | H | — | [Path](../schema/search.md#match-nxos-storage-ethernet) | [Vector 2](../../fixtures/typed/nxos.json#L4324) · [Plan 1](../../fixtures/hardware/nxos.json#L183) | FCoE, VSAN membership, vFC, FIP snooping and zoning |
-| Port security | T | [vendor-pass 14](#source-14) | [Path](../schema/search.md#match-nxos-port-security) | [Strict 1](../../fixtures/research/nxos.json#L647) | Learned MAC limits, secure MAC, aging, violation actions and recovery |
+| Port security | T | [vendor-pass 14](#source-14) | [Path](../schema/search.md#match-nxos-port-security) | [Strict 6](../../fixtures/research/nxos.json#L647) | Learned MAC limits, secure MAC, aging, violation actions and recovery |
 | 802.1X and MAB | P | — | [Path](../schema/search.md#match-nxos-802-1x-and-mab) | [Vector 1](../../fixtures/typed/nxos.json#L3784) · [Strict 1](../../fixtures/research/nxos.json#L1613) · [Inspect 2](../../fixtures/research/nxos.json#L87) | Authenticator, MAC authentication, host mode, order, priority, WebAuth fallback, reauthentication, guest and restricted VLANs, critical data and voice, server recovery, violations, CoA and fallback ACL |
 | DHCP snooping | P | — | — | [Strict 6](../../fixtures/research/nxos.json#L619) · [Inspect 1](../../fixtures/research/nxos.json#L73) | Trust, rate limits, Option 82, bindings and persistence |
 | ARP inspection and IP source guard | P | — | — | [Strict 18](../../fixtures/research/nxos.json#L1543) · [Inspect 1](../../fixtures/research/nxos.json#L626) | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
@@ -582,3 +582,9 @@ A Type 0 ESI uses ten bytes starting with 00. For Type 3 the system MAC can be i
 **documented** · [Nexus 9000 NX-OS 10.7(x) EVPN core-link protection](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/vxlan/cisco-n9000-series-nx-os-vxlan-configuration-guide-release-107x/m_configuring_vpc_multihoming.pdf#page=42)
 
 The physical-IP design needs a unique Layer 2 fast-reroute source per leaf and core tracking on routed spine links. Review election, EAD-EVI advertisement and recovery settings with EVPN peers. This does not demonstrate IGP fast reroute.
+
+### Source 1650
+
+**documented** · [Nexus 9000 NX-OS 10.7 switchport blocking](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-switchport-blocking.html)
+
+Applies across VLANs forwarding on the port and across a switched port channel. Check the specific hardware, VLAN membership and forwarding behavior.

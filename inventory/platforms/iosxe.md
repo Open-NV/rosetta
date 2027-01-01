@@ -104,8 +104,8 @@ Example links open the first case in each group. Vector includes independent exp
 | Trunk VLANs | P | — | [Path](../schema/search.md#match-iosxe-trunk-vlans) | [Vector 9](../../fixtures/typed/iosxe.json#L2740) · [Strict 1](../../fixtures/research/iosxe.json#L1816) | Native, allowed all/none, add/remove/except, disjoint ranges and tagging |
 | SVI and IRB | P | — | [Path](../schema/search.md#match-iosxe-svi-and-irb) | [Strict 1](../../fixtures/research/iosxe.json#L164) | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
 | VTP and DTP | P | — | [Path](../schema/search.md#match-iosxe-vtp-and-dtp) | [Strict 8](../../fixtures/research/iosxe.json#L528) | Version, domain, pruning, server/client/transparent and negotiation |
-| Private VLAN | P | — | [Path](../schema/search.md#match-iosxe-private-vlan) | [Strict 2](../../fixtures/research/iosxe.json#L542) | Isolated, community, promiscuous, associations and trunk mapping |
-| Bridging and FDB | P | — | [Path](../schema/search.md#match-iosxe-bridging-and-fdb) | [Vector 3](../../fixtures/typed/iosxe.json#L4071) · [Strict 7](../../fixtures/research/iosxe.json#L1515) · [Inspect 1](../../fixtures/research/iosxe.json#L1074) | Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast |
+| Private VLAN | P | [documented 1646](#source-1646) | [Path](../schema/search.md#match-iosxe-private-vlan) | [Strict 7](../../fixtures/research/iosxe.json#L542) | Local protected ports, isolated bridge members, isolated and community VLANs, promiscuous ports, associations and trunk mapping |
+| Bridging and FDB | P | [documented 1649](#source-1649) | [Path](../schema/search.md#match-iosxe-bridging-and-fdb) | [Vector 3](../../fixtures/typed/iosxe.json#L4071) · [Strict 12](../../fixtures/research/iosxe.json#L1515) · [Inspect 1](../../fixtures/research/iosxe.json#L1074) | Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast and multicast flood blocking |
 | STP | P | — | [Path](../schema/search.md#match-iosxe-stp) | [Strict 3](../../fixtures/research/iosxe.json#L563) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | P | [documented 1281](#source-1281) | [Path](../schema/search.md#match-iosxe-stp-edge-protection) | [Vector 1](../../fixtures/typed/iosxe.json#L2993) · [Strict 4](../../fixtures/research/iosxe.json#L3573) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Storm control | P | [documented 896](#source-896) | [Path](../schema/search.md#match-iosxe-storm-control) | [Strict 1](../../fixtures/research/iosxe.json#L556) · [Plan 3](../../fixtures/hardware/iosxe.json#L345) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
@@ -115,7 +115,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Fabric extenders | ? | — | — | — | FEX IDs, pinning, parent fabric, host ports, dual homing and XR nV satellite links |
 | TRILL and FabricPath | - | — | — | — | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
 | Storage Ethernet | ? | — | — | — | FCoE, VSAN membership, vFC, FIP snooping and zoning |
-| Port security | P | — | [Path](../schema/search.md#match-iosxe-port-security) | [Strict 1](../../fixtures/research/iosxe.json#L570) | Learned MAC limits, secure MAC, aging, violation actions and recovery |
+| Port security | P | — | [Path](../schema/search.md#match-iosxe-port-security) | [Strict 8](../../fixtures/research/iosxe.json#L570) | Learned MAC limits, secure MAC, aging, violation actions and recovery |
 | 802.1X and MAB | P | [documented 954](#source-954) · [caveat 955](#source-955) · [documented 1412](#source-1412) · [caveat 1413](#source-1413) · [caveat 1414](#source-1414) | [Path](../schema/search.md#match-iosxe-802-1x-and-mab) | [Vector 3](../../fixtures/typed/iosxe.json#L4172) · [Strict 33](../../fixtures/research/iosxe.json#L108) · [Inspect 2](../../fixtures/research/iosxe.json#L115) | Authenticator, MAC authentication, host mode, order, priority, WebAuth fallback, reauthentication, guest and restricted VLANs, critical data and voice, server recovery, violations, CoA and fallback ACL |
 | DHCP snooping | P | — | [Path](../schema/search.md#match-iosxe-dhcp-snooping) | [Strict 2](../../fixtures/research/iosxe.json#L1480) · [Inspect 2](../../fixtures/research/iosxe.json#L136) | Trust, rate limits, Option 82, bindings and persistence |
 | ARP inspection and IP source guard | P | — | [Path](../schema/search.md#match-iosxe-arp-inspection-and-ip-source-guard) | [Strict 22](../../fixtures/research/iosxe.json#L1487) · [Inspect 1](../../fixtures/research/iosxe.json#L591) | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
@@ -196,7 +196,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | IGMP and MLD | V | [local-mismatch 1162](#source-1162) · [local-mismatch 1163](#source-1163) · [local-readback 1202](#source-1202) · [local-mismatch 1203](#source-1203) | [Path](../schema/search.md#match-iosxe-igmp-and-mld) | [Strict 1](../../fixtures/research/iosxe.json#L773) | Version, source filters, joins, querier, timers, last member and groups |
-| Snooping | P | — | [Path](../schema/search.md#match-iosxe-snooping) | [Vector 3](../../fixtures/typed/iosxe.json#L4679) · [Strict 3](../../fixtures/research/iosxe.json#L1529) · [Inspect 1](../../fixtures/research/iosxe.json#L766) | VLAN overrides, static router ports, fast leave, querier and flooding |
+| Snooping | P | [documented 1656](#source-1656) | [Path](../schema/search.md#match-iosxe-snooping) | [Vector 3](../../fixtures/typed/iosxe.json#L4679) · [Strict 10](../../fixtures/research/iosxe.json#L1529) · [Inspect 1](../../fixtures/research/iosxe.json#L766) | VLAN overrides, static router ports, fast leave, querier and flooding |
 | PIM | V | [local-readback 1153](#source-1153) · [local-rejection 1154](#source-1154) · [local-mismatch 1155](#source-1155) · [local-readback 1194](#source-1194) · [local-rejection 1195](#source-1195) | [Path](../schema/search.md#match-iosxe-pim) | [Vector 3](../../fixtures/typed/iosxe.json#L4612) · [Strict 1](../../fixtures/research/iosxe.json#L780) | Sparse, dense, SSM, Bidir, RP mapping, BSR, Auto-RP, register and RPF |
 | MSDP and anycast RP | V | [local-readback 1156](#source-1156) · [local-readback 1196](#source-1196) | [Path](../schema/search.md#match-iosxe-msdp-and-anycast-rp) | [Strict 1](../../fixtures/research/iosxe.json#L787) | Peers, mesh groups, SA filtering, RP fallback and source address |
 | VPN multicast | P | — | [Path](../schema/search.md#match-iosxe-vpn-multicast) | [Strict 1](../../fixtures/research/iosxe.json#L794) | MDT, mVPN, ingress replication, P-tunnels and selective forwarding |
@@ -1811,3 +1811,21 @@ Directional pause controls include desired. Defaults depend on the module and po
 **documented** · [Catalyst 9400 IOS XE 26.x](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9400/software/release/26-x/command_reference/b_26x_9400_cr/interface_and_hardware_commands.html)
 
 The combined speed auto-list form and legacy speed auto form select rates to offer. Verify media and module capabilities.
+
+### Source 1646
+
+**documented** · [Catalyst 9300 IOS XE 17.9 protected ports](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/sec/b_179_sec_9300_cg/configuring_port_based_traffic_control.html)
+
+Protection is local to a single logical switch or stack. A protected port can still exchange traffic with ordinary ports. Verify all EtherChannel members.
+
+### Source 1649
+
+**documented** · [Catalyst 9300 IOS XE 26.x flooding](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/26-x/command_reference/b_26x_9300_cr/interface_and_hardware_commands.html)
+
+Explicit controls for unknown multicast and unicast flooding on switched egress. Test routed and IP multicast cases independently.
+
+### Source 1656
+
+**documented** · [Catalyst 9300 IOS XE 17.15](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/ip_multicast_routing.html)
+
+Add or remove a static router port per VLAN. Check dynamic discovery, group state and forwarding on the target.

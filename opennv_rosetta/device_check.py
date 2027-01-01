@@ -1682,8 +1682,18 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
             issues.add("nxos-poe-feature-missing")
     if "poe" in system.get("nxos-feature", []):
         issues.add("poe-port-budget-and-device-review-required")
+    for cfg in port_configs:
+        if isolation := cfg.get("port-isolation"):
+            if "protected" in isolation:
+                issues.add("protected-port-local-forwarding-review-required")
+            if {"block-unknown-unicast", "block-unknown-multicast"} & isolation.keys():
+                issues.add("switchport-unknown-flooding-review-required")
+            if profile == "iosxe_sdwan":
+                issues.add("managed-protected-port-module-and-preview-required")
     if any("port-security" in cfg for cfg in port_configs):
         issues.add("port-security-learning-and-violation-review-required")
+        if any("secure-address" in cfg.get("port-security", {}) for cfg in port_configs):
+            issues.add("secure-mac-binding-and-persistence-review-required")
         if profile == "nxos" and "port-security" not in system.get("nxos-feature", []):
             issues.add("nxos-port-security-feature-missing")
     if "active-probes" in device:
@@ -1813,6 +1823,11 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
     if any(entry.get("drop") for entry in device.get("static-fdb", {}).get("entry", [])):
         issues.add("static-mac-drop-traffic-impact-review-required")
     fdb = device.get("static-fdb", {}).get("entry", [])
+    for vlan in device.get("multicast", {}).get("snooping-vlan", []):
+        if vlan.get("immediate-leave"):
+            issues.add("igmp-immediate-leave-single-receiver-per-port-required")
+        if "static-router-port" in vlan:
+            issues.add("igmp-router-port-membership-and-forwarding-review-required")
     groups = {name for entry in fdb for name in entry.get("multicast-interface", [])}
     if groups:
         issues.add("static-multicast-replication-and-snooping-review-required")

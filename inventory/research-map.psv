@@ -4287,3 +4287,66 @@ sonic-netconf-startup-restart|NETCONF
 sonic-netconf-startup-manual|NETCONF
 sonic-netconf-startup-delayed|NETCONF
 sonic-netconf-startup-local|NETCONF
+ios-isolation-pair|Private VLAN
+ios-isolation-off|Private VLAN
+ios-isolation-channel|Private VLAN
+ios-isolation-sticky|Private VLAN
+iosxe-isolation-pair|Private VLAN
+iosxe-isolation-off|Private VLAN
+iosxe-isolation-channel|Private VLAN
+iosxe-isolation-sticky|Private VLAN
+ios-isolation-flood-unicast|Bridging and FDB
+ios-isolation-flood-multicast|Bridging and FDB
+ios-isolation-flood-both|Bridging and FDB
+ios-isolation-flood-reset|Bridging and FDB
+ios-isolation-flood-channel-mixed|Bridging and FDB
+ios-isolation-protected-flood|Private VLAN
+iosxe-isolation-flood-unicast|Bridging and FDB
+iosxe-isolation-flood-multicast|Bridging and FDB
+iosxe-isolation-flood-both|Bridging and FDB
+iosxe-isolation-flood-reset|Bridging and FDB
+iosxe-isolation-flood-channel-mixed|Bridging and FDB
+iosxe-isolation-protected-flood|Private VLAN
+nxos-isolation-flood-unicast|Bridging and FDB
+nxos-isolation-flood-multicast|Bridging and FDB
+nxos-isolation-flood-both|Bridging and FDB
+nxos-isolation-flood-reset|Bridging and FDB
+nxos-isolation-flood-channel-mixed|Bridging and FDB
+iosxe-sdwan-isolation-enable|Private VLAN
+iosxe-sdwan-isolation-sticky|Private VLAN
+vyos-isolation-bridge-one|Private VLAN
+vyos-isolation-bridge-two|Private VLAN
+vyos-isolation-bridge-reverse|Private VLAN
+ios-secure-mac-static|Port security
+ios-secure-mac-ordered|Port security
+ios-secure-mac-trunk|Port security
+ios-secure-mac-access|Port security
+ios-secure-mac-sticky|Port security
+ios-secure-mac-mixed|Port security
+ios-secure-mac-sticky-pair|Port security
+iosxe-secure-mac-static|Port security
+iosxe-secure-mac-ordered|Port security
+iosxe-secure-mac-trunk|Port security
+iosxe-secure-mac-access|Port security
+iosxe-secure-mac-sticky|Port security
+iosxe-secure-mac-mixed|Port security
+iosxe-secure-mac-sticky-pair|Port security
+nxos-secure-mac-static|Port security
+nxos-secure-mac-ordered|Port security
+nxos-secure-mac-trunk|Port security
+nxos-secure-mac-short|Port security
+nxos-secure-mac-boundary|Port security
+ios-igmp-router-physical|Snooping
+ios-igmp-router-dual|Snooping
+ios-igmp-router-remove|Snooping
+ios-igmp-router-change|Snooping
+ios-igmp-router-leave|Snooping
+ios-igmp-router-leave-off|Snooping
+ios-igmp-router-leave-mixed|Snooping
+iosxe-igmp-router-physical|Snooping
+iosxe-igmp-router-dual|Snooping
+iosxe-igmp-router-remove|Snooping
+iosxe-igmp-router-change|Snooping
+iosxe-igmp-router-leave|Snooping
+iosxe-igmp-router-leave-off|Snooping
+iosxe-igmp-router-leave-mixed|Snooping

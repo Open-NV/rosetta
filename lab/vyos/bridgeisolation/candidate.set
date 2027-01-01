@@ -1,0 +1,2 @@
+set interfaces bridge br70 member interface eth0
+set interfaces bridge br70 member interface eth1

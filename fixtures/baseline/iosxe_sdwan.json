@@ -4217,6 +4217,68 @@
       }
     }
   },
+  "iosxe-sdwan-isolation-enable": {
+    "native_sha256": "f8f8a0e965c0f66b3e48cc448a6272221e42e91c4557539c3ffbc0b99d2dabae",
+    "statements": 3,
+    "syntax_sha256": "d199795f1cdb81282a3fa8181036685dfef10501eadb34623b0e28e882d9f38c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet1/0/1",
+                "port-isolation": {
+                  "profile": "iosxe_sdwan",
+                  "protected": true
+                },
+                "port-security": {
+                  "command-order": [
+                    "enable"
+                  ],
+                  "enabled": true,
+                  "profile": "iosxe_sdwan"
+                }
+              },
+              "name": "GigabitEthernet1/0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-isolation-sticky": {
+    "native_sha256": "126908f2ff38c9b88193384680dd5e08fecd67a98c9868f4a4ee7e43124e478a",
+    "statements": 4,
+    "syntax_sha256": "b64172d897e2c876d2e82acb026f9cd8b940fb6c46230b75240935d0c0614075",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet1/0/1",
+                "port-isolation": {
+                  "profile": "iosxe_sdwan",
+                  "protected": true
+                },
+                "port-security": {
+                  "command-order": [
+                    "enable",
+                    "sticky"
+                  ],
+                  "enabled": true,
+                  "profile": "iosxe_sdwan",
+                  "sticky": true
+                }
+              },
+              "name": "GigabitEthernet1/0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-sdwan-l3vpn-vrf-export-only-target": {
     "native_sha256": "bdc3df10d4067974648517eac67e6cadecf4bf566356fa547a78d4745d84e11c",
     "statements": 5,

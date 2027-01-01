@@ -1038,6 +1038,16 @@ module opennv-rosetta {
         leaf vlan-id { type uint16 { range "1..4094"; } }
         leaf enabled { type boolean; }
         leaf querier { type boolean; }
+        leaf immediate-leave { type boolean; }
+        list static-router-port {
+          key "interface";
+          leaf interface { type identifier; }
+          leaf configured {
+            type boolean;
+            mandatory true;
+            description "False removes the static entry. Dynamic detection can still occur.";
+          }
+        }
         leaf querier-address { type ip-literal; }
         leaf querier-max-response-time { type uint8 { range "1..25"; } units seconds; }
         leaf querier-query-interval { type uint16 { range "1..18000"; } units seconds; }
@@ -8680,6 +8690,27 @@ module opennv-rosetta {
             }
             leaf action { type enumeration { enum trap; enum shutdown; } }
           }
+          container port-isolation {
+            presence "Explicit local protection or unknown-destination flooding policy.";
+            must "protected or block-unknown-unicast or block-unknown-multicast";
+            leaf profile {
+              type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; enum nxos; }
+              mandatory true;
+            }
+            leaf protected {
+              type boolean;
+              must "../profile != 'nxos'";
+              description "Protection between ports on the same logical switch.";
+            }
+            leaf block-unknown-unicast {
+              type boolean;
+              must "../profile != 'iosxe_sdwan'";
+            }
+            leaf block-unknown-multicast {
+              type boolean;
+              must "../profile != 'iosxe_sdwan'";
+            }
+          }
           container port-security {
             presence "Explicit Ethernet interface port-security controls.";
             leaf profile {
@@ -8703,6 +8734,32 @@ module opennv-rosetta {
             leaf violation-log {
               type boolean;
               must "../profile = 'eos' and ../violation = 'protect'";
+            }
+            list secure-address {
+              key "position";
+              ordered-by user;
+              must "../profile = 'ios' or ../profile = 'iosxe' or ../profile = 'nxos'";
+              description
+                "Configured bindings, including sticky addresses in saved configuration.
+                 Operational learned addresses are separate from these settings.";
+              leaf position {
+                type uint16 { range "2..65535"; }
+                description "One-based position among this port's port-security commands.";
+              }
+              leaf mac-address {
+                type string { pattern '[0-9a-f]{4}(\.[0-9a-f]{4}){2}'; }
+                mandatory true;
+              }
+              leaf sticky {
+                type boolean;
+                mandatory true;
+                must ". = 'false' or (../../profile != 'nxos' and ../../sticky = 'true')";
+              }
+              leaf vlan-id { type uint16 { range "1..4094"; } }
+              leaf vlan-role {
+                type enumeration { enum access; }
+                must "not(../vlan-id) and ../../profile != 'nxos'";
+              }
             }
             leaf-list command-order {
               type enumeration { enum enable; enum maximum; enum sticky; enum violation; }

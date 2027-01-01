@@ -1,0 +1,24 @@
+{
+  "experiment": "eos-netconf-read-v1",
+  "transport": "ssh-subsystem",
+  "endpoint": "guest-loopback",
+  "daemon_state": "ssh-keyscan-ready",
+  "hello": {
+    "received": false,
+    "capabilities": []
+  },
+  "get_config": {
+    "message_id": "101",
+    "source": "running",
+    "sent": false,
+    "namespace": "http://openconfig.net/yang/interfaces",
+    "interface": "Ethernet1",
+    "description": null,
+    "matched": false
+  },
+  "ssh_authenticated": true,
+  "subsystem_accepted": true,
+  "failure_stage": "netconf-hello",
+  "failure": "TimeoutError",
+  "timeout_seconds": 95
+}

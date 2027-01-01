@@ -1485,6 +1485,67 @@
       }
     }
   },
+  "iosxe-sdwan-isolation-module-pair": {
+    "native_sha256": "44224c4af3ac988968db2c123306420b3972122f5dcaf8898ae11752e3abed9d",
+    "statements": 14,
+    "syntax_sha256": "ddcd827b3b21681c9e87233b24787c3893aced79db8263e2de15cae92f8e6fb0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 125,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/1",
+                "port-isolation": {
+                  "profile": "iosxe_sdwan",
+                  "protected": true
+                },
+                "port-security": {
+                  "command-order": [
+                    "enable",
+                    "sticky"
+                  ],
+                  "enabled": true,
+                  "profile": "iosxe_sdwan",
+                  "sticky": true
+                }
+              },
+              "name": "GigabitEthernet1/0/1"
+            },
+            {
+              "config": {
+                "access-vlan": 125,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/2",
+                "port-isolation": {
+                  "profile": "iosxe_sdwan",
+                  "protected": true
+                },
+                "port-security": {
+                  "command-order": [
+                    "enable"
+                  ],
+                  "enabled": true,
+                  "profile": "iosxe_sdwan"
+                }
+              },
+              "name": "GigabitEthernet1/0/2"
+            },
+            {
+              "config": {
+                "access-vlan": 125,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/3"
+              },
+              "name": "GigabitEthernet1/0/3"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-sdwan-l2vpn-forward": {
     "native_sha256": "d77a03acef66c9a322614f3334d811fe5668201f9ad1b2631489b872e1f42c54",
     "statements": 2,

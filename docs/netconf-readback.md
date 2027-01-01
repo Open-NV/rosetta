@@ -17,7 +17,9 @@ rosetta check-netconf-read sonic sonic.json --hello hello.xml --request sonic-re
 
 ## What happened in the cEOS lab
 
-The [isolated cEOS 4.35.8M run](../fixtures/captures/eos/netconf-read/observations.json) reached the SSH host key on loopback port 830. The probe received no NETCONF server hello within 25 seconds and sent no `get-config` request. Authentication, the NETCONF subsystem and the interface data remain unverified. The timeout alone cannot identify the cause.
+The [isolated cEOS 4.35.8M run](../fixtures/captures/eos/netconf-read/observations.json) reached the SSH host key on loopback port 830. The probe received no NETCONF server hello within 25 seconds and sent no `get-config` request. In [a second instrumented check](../fixtures/captures/eos/netconf-read/ssh-trial-1.json) and [a longer repeat](../fixtures/captures/eos/netconf-read/ssh-trial-2.json), the SSH client confirmed authentication and subsystem acceptance. The server greeting still did not arrive within 25 or 95 seconds. Neither run could request interface data. The timeout alone cannot identify the cause.
+
+The probe sends the client greeting as described by [RFC 6242](https://www.rfc-editor.org/rfc/rfc6242.html#section-3.1) and uses a [named EOS SSH transport](https://aristanetworks.github.io/openmgmt/configuration/netconf/). Check the API agent and its models on the target release before repeating this test.
 
 To repeat the probe on a prepared [EOS lab](../lab/eos/README.md), run `bash lab/eos/run.sh netconf-read` from the repository root. It uses an ephemeral key inside the disposable guest. The saved result contains only fixed test fields and a status.
 

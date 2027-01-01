@@ -2189,5 +2189,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/appqoe/ios-xe-17/appqoe-book-xe.pdf#page=44",
     "assumption": "Synthetic Catalyst 8000V external service node. The virtual gateway reaches the local optimization service. The controller targets the separate Ethernet address. Confirm service-plane resources, platform role and site membership. IPv6 cluster control requires IOS XE 17.14.1a and Manager 20.14.1 or later on supported releases.",
     "native": "system\n system-ip 198.51.100.111\n site-id 52\n!\nsdwan appqoe tcpopt enable\nno sslproxy enable\n!\nservice-insertion service-node-group appqoe SNG-APPQOE\n device-role service-node\n service-node 198.51.100.2\n!\ninterface VirtualPortGroup1\n no shutdown\n ip address 198.51.100.1 255.255.255.0\n service-insertion appqoe\n!\ninterface GigabitEthernet2\n ip address 192.0.2.11 255.255.255.0\n ipv6 address 2001:db8:202::11/64\n no shutdown\n!\nplatform resource service-plane-heavy\n"
+  },
+  {
+    "id": "iosxe-sdwan-isolation-enable",
+    "feature": "protected-ports",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-configure-port-security.html",
+    "assumption": "Cisco documents optional port protection after enabling port security on listed SM-X modules. Validate the exact Manager and cEdge releases, interface numbering and generated configuration before relying on it.",
+    "native": "interface GigabitEthernet1/0/1\n switchport port-security\n switchport protected\n"
+  },
+  {
+    "id": "iosxe-sdwan-isolation-sticky",
+    "feature": "protected-ports",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-configure-port-security.html",
+    "assumption": "Cisco documents optional port protection after enabling port security on listed SM-X modules. Validate the exact Manager and cEdge releases, interface numbering and generated configuration before relying on it.",
+    "native": "interface GigabitEthernet1/0/1\n switchport port-security\n switchport port-security mac-address sticky\n switchport protected\n"
   }
 ]

@@ -30,17 +30,19 @@ Remove `--plan` to start the guests. Docker runs independent systems together wh
 | --- | --- | ---: |
 | `--eos` | `campaign-link-openconfig` | 3 GiB |
 | `--sonic` | `campaign-port-rates-7.json` | 3 GiB |
-| `--vyos` | `extra` | 3 GiB |
+| `--vyos` | `extra` or `bridgeisolation` | 3 GiB |
 | `--iosxe` | `handoff` on standalone Catalyst 8000V | 6 GiB |
 | `--nxos` | Experimental Nexus 9300v boot attempt | 6 GiB |
 
 Each guest uses at most one CPU. The planner subtracts current container memory use and reserves 1 GiB for Docker. It groups jobs that fit, then waits for each group to finish cleanup before the next. A single guest that cannot fit stops the plan. Use `python -m lab.batch --help` for the available VM checks. Repeat `--sonic` for non-overlapping CONFIG_DB campaigns on the same image. FRR template checks have their own runner.
 
-Each run prints its private directory under the lab cache. Check `summary.json` for observed overlap, elapsed time, runner exit codes and validated EOS and SONiC counts. For VM tests, check the phase report for the actual outcome. A completed VM process alone says nothing about which commands worked. Keep raw logs, credentials and images private.
+Each run prints its private directory under the lab cache. Check `summary.json` for observed overlap, elapsed time, runner exit codes and validated counts for EOS, SONiC and the four VyOS bridge isolation stages. For other VM tests, check the phase report for the actual outcome. A completed VM process alone says nothing about which commands worked. Keep raw logs, credentials and images private.
 
 Instructions elsewhere to wait between individual runs apply to standalone commands that share a container name. Standalone commands still use `opennv-rosetta-lab`. The batch runner adds an OS suffix to that name and refuses to remove a guest it does not own. These runs do not attach to production interfaces. Classic IOS, IOS XR and managed IOS XE still require a suitable image or controller lab.
 
 ## Individual lab checks
+
+[VyOS bridge isolation](vyos/bridgeisolation/README.md) checks traffic in both directions before, during and after protection. The [saved trial](../fixtures/captures/vyos/bridgeisolation/trial-1.json) includes the one-port control and the two-port block.
 
 The [Catalyst Ethernet handoff](../docs/iosxe-handoff.md) links a combined model and 99 individual configuration changes to an [isolated serial plan](c8000v/README.md#ethernet-handoff). [Two fresh guests](../docs/iosxe-handoff.md#catalyst-8000v-171805-results) matched 29 of 54 settings across all four post-change reads and rejected the same two commands.
 

@@ -58,8 +58,8 @@ Switching|Access VLAN|Untagged PVID, voice VLAN by ID or name, phone tagging, au
 Switching|Trunk VLANs|Native, allowed all/none, add/remove/except, disjoint ranges and tagging|V|P|C|V|P|V|V|V
 Switching|SVI and IRB|Autostate, bridge virtual interface, VLAN interface, anycast and VRF|T|P|C|T|P|V|V|V
 Switching|VTP and DTP|Version, domain, pruning, server/client/transparent and negotiation|V|P|?|P|?|-|-|-
-Switching|Private VLAN|Isolated, community, promiscuous, associations and trunk mapping|X|P|?|P|?|P|?|P
-Switching|Bridging and FDB|Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast|P|P|C|V|V|V|V|V
+Switching|Private VLAN|Local protected ports, isolated bridge members, isolated and community VLANs, promiscuous ports, associations and trunk mapping|X|P|H|P|?|P|?|P
+Switching|Bridging and FDB|Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast and multicast flood blocking|P|P|C|V|V|V|V|V
 Switching|STP|Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST|T|P|C|T|P|V|P|V
 Switching|STP edge protection|PortFast/edge, BPDU guard/filter, root/loop guard and recovery|V|P|C|V|P|V|P|P
 Switching|Storm control|Broadcast/multicast thresholds, pps/bps, traps and shutdown action|P|P|?|P|P|P|P|?

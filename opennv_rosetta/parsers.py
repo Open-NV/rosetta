@@ -52,6 +52,7 @@ from . import (
     ospf,
     ospfv3,
     pbr,
+    port_isolation,
     port_security,
     sdwan,
     sdwan_bfd,
@@ -1171,6 +1172,8 @@ class Projection:
             if lacp.consume(os, interface_name, line, cfg):
                 return True
             if pbr.consume_interface(os, cfg, line):
+                return True
+            if port_isolation.consume(os, line, cfg):
                 return True
             if port_security.consume(os, interface_name, line, cfg):
                 return True

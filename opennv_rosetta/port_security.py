@@ -5,6 +5,8 @@ from __future__ import annotations
 import re
 
 from .model import ConfigError
+from .static_fdb import normalize_mac
+from .switching import expand
 
 PROFILES = {"ios", "iosxe", "iosxe_sdwan", "eos", "nxos"}
 _ETHERNET = re.compile(
@@ -59,6 +61,28 @@ def _append(row: dict, key: str, value) -> None:
     row["command-order"].append(key)
 
 
+def _address(row: dict, match: re.Match) -> None:
+    profile = row["profile"]
+    sticky, mac, vlan = match.groups()
+    if profile not in {"ios", "iosxe", "nxos"}:
+        _fail("Secure addresses are not qualified for this platform")
+    if profile == "nxos":
+        if sticky or vlan == "access":
+            _fail("Nexus secure addresses require the static address form")
+        mac = ".".join(word.zfill(4) for word in mac.split("."))
+    entries = row.setdefault("secure-address", [])
+    entry = {
+        "position": len(row["command-order"]) + len(entries) + 1,
+        "mac-address": normalize_mac(mac),
+        "sticky": bool(sticky),
+    }
+    if vlan == "access":
+        entry["vlan-role"] = vlan
+    elif vlan:
+        entry["vlan-id"] = int(vlan)
+    entries.append(entry)
+
+
 def consume(profile: str, name: str, command: str, config: dict) -> bool:
     """Consume one interface child command into the full interface config."""
     if not isinstance(command, str) or not command.startswith(
@@ -110,6 +134,14 @@ def consume(profile: str, name: str, command: str, config: dict) -> bool:
             _fail("Unsupported sticky MAC command form for this profile")
         _append(row, "sticky", True)
         return True
+    address = re.fullmatch(
+        r"switchport port-security mac-address (sticky )?"
+        r"([0-9a-fA-F]{1,4}(?:\.[0-9a-fA-F]{1,4}){2})(?: vlan (access|[1-9][0-9]{0,3}))?",
+        command,
+    )
+    if address:
+        _address(row, address)
+        return True
     violation = re.fullmatch(
         r"switchport port-security violation (protect(?: log)?|restrict|shutdown)",
         command,
@@ -137,6 +169,68 @@ def _validate_maximum(profile: str, value) -> None:
         _fail("Port-security maximum out of range")
 
 
+def _validate_addresses(row: dict, config: dict) -> None:
+    if "secure-address" not in row:
+        return
+    entries = row["secure-address"]
+    nexus = row["profile"] == "nxos"
+    if (
+        row["profile"] not in {"ios", "iosxe", "nxos"}
+        or not isinstance(entries, list)
+        or not entries
+    ):
+        _fail("Invalid secure-address list for this platform")
+    if len(entries) > row.get("maximum", 1):
+        _fail("Secure address count exceeds the configured or default port maximum")
+    if config.get("mode") == "dot1q-tunnel" or (not nexus and "channel-group" in config):
+        _fail("Secure addresses require a supported switched Ethernet port")
+    trunk = config.get("mode") == "trunk" or "native-vlan" in config or "trunk-allowed" in config
+    access = config.get("mode") == "access" or "access-vlan" in config
+    allowed = expand(config.get("trunk-allowed", "all"))
+    order = row["command-order"]
+    previous = 1
+    seen = set()
+    for index, entry in enumerate(entries):
+        if not isinstance(entry, dict) or set(entry) - {
+            "position",
+            "mac-address",
+            "sticky",
+            "vlan-role",
+            "vlan-id",
+        }:
+            _fail("Malformed secure-address entry")
+        position = entry.get("position")
+        if type(position) is not int or not previous < position <= len(order) + index + 1:
+            _fail("Invalid secure-address command position")
+        previous = position
+        before = order[: position - index - 1]
+        if index and "maximum" not in before:
+            _fail("Increase the port maximum before configuring multiple addresses")
+        sticky = entry.get("sticky")
+        if type(sticky) is not bool or (sticky and (nexus or "sticky" not in before)):
+            _fail("A sticky address requires prior sticky learning on a Catalyst port")
+        mac = entry.get("mac-address")
+        if normalize_mac(mac) != mac:
+            _fail("Expected lowercase dotted secure MAC address")
+        if "vlan-role" in entry and (
+            entry["vlan-role"] != "access" or "vlan-id" in entry or nexus or trunk
+        ):
+            _fail("Invalid access role for secure address")
+        vlan = entry.get("vlan-id")
+        if "vlan-id" in entry:
+            if type(vlan) is not int or vlan not in allowed:
+                _fail("Invalid or excluded secure-address VLAN")
+            if access and (not nexus or vlan != config.get("access-vlan")):
+                _fail("Secure-address VLAN conflicts with access mode")
+        else:
+            vlan = config.get("native-vlan", 1) if trunk else config.get("access-vlan")
+            if trunk and vlan not in allowed:
+                _fail("Native VLAN is excluded from the trunk")
+        if (mac, vlan) in seen:
+            _fail("Duplicate secure MAC address on the same VLAN")
+        seen.add((mac, vlan))
+
+
 def validate(name: str, config: dict) -> None:
     """Validate the port-security subtree in a complete interface config."""
     if not isinstance(config, dict) or "port-security" not in config:
@@ -157,6 +251,7 @@ def validate(name: str, config: dict) -> None:
         "sticky",
         "violation",
         "violation-log",
+        "secure-address",
     }
     if set(row) - allowed or row.get("enabled") is not True:
         _fail("Invalid port-security shape")
@@ -205,6 +300,7 @@ def validate(name: str, config: dict) -> None:
             _fail("Violation logging requires a violation mode")
     if set(order) != expected:
         _fail("Port-security order does not match configured settings")
+    _validate_addresses(row, config)
 
 
 def lines(profile: str, name: str, config: dict) -> list[str]:
@@ -233,4 +329,14 @@ def lines(profile: str, name: str, config: dict) -> list[str]:
             if row.get("violation-log") is True:
                 suffix += " log"
             output.append(f"switchport port-security violation {suffix}")
+    for entry in row.get("secure-address", []):
+        line = "switchport port-security mac-address "
+        if entry["sticky"]:
+            line += "sticky "
+        line += entry["mac-address"]
+        if "vlan-id" in entry:
+            line += f" vlan {entry['vlan-id']}"
+        elif "vlan-role" in entry:
+            line += " vlan access"
+        output.insert(entry["position"] - 1, line)
     return output

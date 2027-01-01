@@ -2786,6 +2786,14 @@ Check Manager 26.2.1 preview and the RJ45 port. Space-separated values follow th
 
 **Verification required**  Preview the generated commands in Manager and compare the deployed YANG settings. Confirm the saved speed list and reported partner capabilities. Test a peer with one common rate and a peer with no common rate.
 
+### iosxe-sdwan-isolation-module-pair
+
+**Private VLAN** · Cisco Catalyst 8300 with SM-X-16G4M2X on managed IOS XE, 17.3.1a and Manager 20.3.1 feature introduction. Verify the specific release and module support before applying in a disposable lab. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-configure-port-security.html)
+
+Assume an existing local access VLAN 125 on one service module. Port numbers are synthetic. The third port is the ordinary uplink. Port protection has no primary or secondary VLAN mapping.
+
+**Verification required**  Review the Manager preview and device readback. Send ordinary unicast, unknown unicast, pure Ethernet multicast and broadcast frames in both directions between ports 1 and 2. Verify no cross-delivery and positive traffic controls with port 3, then verify restoration after removing protection. Repeat after a configuration save and restart.
+
 ## [nxos](../fixtures/hardware/nxos.json)
 
 ### nxos-n9k-pfc-on

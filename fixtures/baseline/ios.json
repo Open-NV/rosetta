@@ -9509,6 +9509,187 @@
       }
     }
   },
+  "ios-igmp-router-change": {
+    "native_sha256": "700805a541f113578cc083fa21494c4a478476d2570f84ead71052d455908c19",
+    "statements": 3,
+    "syntax_sha256": "aefd68e982d9d9c8a4fa157ddf0d2e1e16510004827db3f757aed4bd8baf958a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "igmp-snooping": true,
+          "profile": "ios",
+          "snooping-vlan": [
+            {
+              "static-router-port": [
+                {
+                  "configured": false,
+                  "interface": "GigabitEthernet1/0/2"
+                },
+                {
+                  "configured": true,
+                  "interface": "GigabitEthernet1/0/3"
+                }
+              ],
+              "vlan-id": 125
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-igmp-router-dual": {
+    "native_sha256": "e219b6b95a44cdd82b43420453b828c5edf206c4095bce68983719363c5c2368",
+    "statements": 3,
+    "syntax_sha256": "7b8281145c3bf30a50899e23192eb8e0114700df57e2f0bac71de6f24344ce6a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "igmp-snooping": true,
+          "profile": "ios",
+          "snooping-vlan": [
+            {
+              "static-router-port": [
+                {
+                  "configured": true,
+                  "interface": "GigabitEthernet1/0/2"
+                },
+                {
+                  "configured": true,
+                  "interface": "Port-channel8"
+                }
+              ],
+              "vlan-id": 125
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-igmp-router-leave": {
+    "native_sha256": "0f612c75f19705c9b33c98dac6eb23321b0282dc0ad2894e39db5f98e988d6e8",
+    "statements": 2,
+    "syntax_sha256": "65ba8a1e2011e6fd2bc609f39ef68277435c3c78309f70c46b283d394f75d030",
+    "typed": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "igmp-snooping": true,
+          "profile": "ios",
+          "snooping-vlan": [
+            {
+              "immediate-leave": true,
+              "vlan-id": 125
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-igmp-router-leave-mixed": {
+    "native_sha256": "50d15989835261ef7ee5b176714480306040d2502882efcd5ad45740f1ef1000",
+    "statements": 5,
+    "syntax_sha256": "b3deb5a89ac4a672e667e3481723ddcd895a350b2febd165fed247f0df0e30a0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "igmp-snooping": true,
+          "profile": "ios",
+          "snooping-vlan": [
+            {
+              "immediate-leave": true,
+              "static-router-port": [
+                {
+                  "configured": true,
+                  "interface": "GigabitEthernet1/0/2"
+                }
+              ],
+              "vlan-id": 125
+            },
+            {
+              "immediate-leave": false,
+              "static-router-port": [
+                {
+                  "configured": true,
+                  "interface": "GigabitEthernet1/0/2"
+                }
+              ],
+              "vlan-id": 126
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-igmp-router-leave-off": {
+    "native_sha256": "57472ae9a56f29c64f0a85f6095b7902a6e56c2851c4ec0f8f67be8b5e51bbb5",
+    "statements": 3,
+    "syntax_sha256": "8f8d84171636af6d5e82bcc98987ef1b01bb9d25174dbc5f0d4cbbaa78f0ee00",
+    "typed": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "igmp-snooping": true,
+          "profile": "ios",
+          "snooping-vlan": [
+            {
+              "immediate-leave": true,
+              "vlan-id": 125
+            },
+            {
+              "immediate-leave": false,
+              "vlan-id": 126
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-igmp-router-physical": {
+    "native_sha256": "1c31c3940ad7b45fe78d37f7389ef684b11baa06a66d5c6e0efaf9a34ab059c7",
+    "statements": 2,
+    "syntax_sha256": "c127bed5cc84c9c45fa1502d55b6ce66393fd885c4aa4604520f6004195c0acf",
+    "typed": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "igmp-snooping": true,
+          "profile": "ios",
+          "snooping-vlan": [
+            {
+              "static-router-port": [
+                {
+                  "configured": true,
+                  "interface": "GigabitEthernet1/0/2"
+                }
+              ],
+              "vlan-id": 125
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-igmp-router-remove": {
+    "native_sha256": "0f3227273a4a22fc772917ce171c38d3e1953ccf95d2a63bf2f4d8adfc8237d6",
+    "statements": 2,
+    "syntax_sha256": "8c9e327e460e2e38bac37340550b8f46ce8c07d5e771e5e1d9cfe1ab1a91b5e5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "igmp-snooping": true,
+          "profile": "ios",
+          "snooping-vlan": [
+            {
+              "static-router-port": [
+                {
+                  "configured": false,
+                  "interface": "GigabitEthernet1/0/2"
+                }
+              ],
+              "vlan-id": 125
+            }
+          ]
+        }
+      }
+    }
+  },
   "ios-igmp-snooping": {
     "native_sha256": "2916e46a3508997201d040719ee7d1a8e868cd24345955bf7faefc3b9e3755da",
     "statements": 1,
@@ -10116,6 +10297,296 @@
                 "49.0001.1920.0002.0001.00"
               ],
               "profile": "ios"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-isolation-channel": {
+    "native_sha256": "798f8225871a4cc5d8dae41b237e975f4c8c4dc60eaf617a91a99c9e9be710be",
+    "statements": 4,
+    "syntax_sha256": "1ddba0d33d39e7c7cf160d689f07e04f8b7d53acfe949d49365b82a4ed42f2d3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 125,
+                "mode": "access",
+                "name": "Port-channel5",
+                "port-isolation": {
+                  "profile": "ios",
+                  "protected": true
+                }
+              },
+              "name": "Port-channel5"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-isolation-flood-both": {
+    "native_sha256": "95b26c35c339fa571787212ffbc11f811fbc9ff80f56f9c64de524c8e1b4a341",
+    "statements": 5,
+    "syntax_sha256": "7da9b246e864caa0e40cbe7cf01447ac754c2b5af7c39fa1bdff1022dc184898",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 125,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/2",
+                "port-isolation": {
+                  "block-unknown-multicast": true,
+                  "block-unknown-unicast": true,
+                  "profile": "ios"
+                }
+              },
+              "name": "GigabitEthernet1/0/2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-isolation-flood-channel-mixed": {
+    "native_sha256": "a04b25d86598e1b68c5cf99757cd089c54c65a96553828f9733e55f6e11e5f0b",
+    "statements": 5,
+    "syntax_sha256": "df07ccba1ffaccba81975b015d448f512748ee30d5ba9d2e8c6d8723dc46ecee",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 125,
+                "mode": "access",
+                "name": "Port-channel5",
+                "port-isolation": {
+                  "block-unknown-multicast": false,
+                  "block-unknown-unicast": true,
+                  "profile": "ios"
+                }
+              },
+              "name": "Port-channel5"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-isolation-flood-multicast": {
+    "native_sha256": "3f0ceaf11994ab3b9472220f8f88bec384f6b14321ec89a3459eeb55db143d39",
+    "statements": 4,
+    "syntax_sha256": "182a8743a1eb72d270cf1004d2daf0aaaa84c5c0c77b3f6ef87b0b99e1c9e4e3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 125,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/2",
+                "port-isolation": {
+                  "block-unknown-multicast": true,
+                  "profile": "ios"
+                }
+              },
+              "name": "GigabitEthernet1/0/2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-isolation-flood-reset": {
+    "native_sha256": "606925172d87771798bf96c95d15ede64bed5908f941396cf0aa1b4eb1823dc5",
+    "statements": 5,
+    "syntax_sha256": "1af69931936324ed23a77b83e4792f3f60b7c2f1b6c491b1bff90fee2f4f16a5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 125,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/2",
+                "port-isolation": {
+                  "block-unknown-multicast": false,
+                  "block-unknown-unicast": false,
+                  "profile": "ios"
+                }
+              },
+              "name": "GigabitEthernet1/0/2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-isolation-flood-unicast": {
+    "native_sha256": "88bf5e1b81d53e20bcc32ece61be6c483db94af1ef7b7817f747a8092cf439fc",
+    "statements": 4,
+    "syntax_sha256": "3516104a82c8c7f2a14675a62b20c0304794ce617ecde937e316166dbae902fa",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 125,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/2",
+                "port-isolation": {
+                  "block-unknown-unicast": true,
+                  "profile": "ios"
+                }
+              },
+              "name": "GigabitEthernet1/0/2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-isolation-off": {
+    "native_sha256": "ca43befbb8eb7e1019ecf243bd2dfa7d34fa918ee7ee222f88856f6b16c57e2e",
+    "statements": 2,
+    "syntax_sha256": "16bc1a79a1e60f3ab7ee05c125c049cae15965c67ccb6449762150ae20fcf325",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "FastEthernet0/3",
+                "port-isolation": {
+                  "profile": "ios",
+                  "protected": false
+                }
+              },
+              "name": "FastEthernet0/3"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-isolation-pair": {
+    "native_sha256": "7f11896df5cd605f72bb986306f63d1357daaedc2348081836d2a7e0afcda254",
+    "statements": 11,
+    "syntax_sha256": "b45fc7caf3cae420b4a5733fe5bdd010570f07f187da9a5e7115ee1788eafaf3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 125,
+                "mode": "access",
+                "name": "FastEthernet0/1",
+                "port-isolation": {
+                  "profile": "ios",
+                  "protected": true
+                }
+              },
+              "name": "FastEthernet0/1"
+            },
+            {
+              "config": {
+                "access-vlan": 125,
+                "mode": "access",
+                "name": "FastEthernet0/2",
+                "port-isolation": {
+                  "profile": "ios",
+                  "protected": true
+                }
+              },
+              "name": "FastEthernet0/2"
+            },
+            {
+              "config": {
+                "access-vlan": 125,
+                "mode": "access",
+                "name": "FastEthernet0/3"
+              },
+              "name": "FastEthernet0/3"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-isolation-protected-flood": {
+    "native_sha256": "5e54a20e9033eabaea7f38bc699842decc6e9316fbd22aba3fcc253c91f4271e",
+    "statements": 6,
+    "syntax_sha256": "767a8f89b2b27edab96c9e7c8c701a87f76f2081fe73c206248c5b436d834695",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 125,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/5",
+                "port-isolation": {
+                  "block-unknown-multicast": true,
+                  "block-unknown-unicast": true,
+                  "profile": "ios",
+                  "protected": true
+                }
+              },
+              "name": "GigabitEthernet1/0/5"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-isolation-sticky": {
+    "native_sha256": "7413fac5544e3f53057905617712d198adbe5c0d07f5aae35ecc9633e67e282f",
+    "statements": 9,
+    "syntax_sha256": "f0030eddf75cfa93227df8610730045f415216d018c60222075ce862f12f998c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 125,
+                "mode": "access",
+                "name": "FastEthernet0/4",
+                "port-isolation": {
+                  "profile": "ios",
+                  "protected": true
+                }
+              },
+              "name": "FastEthernet0/4"
+            },
+            {
+              "config": {
+                "access-vlan": 125,
+                "mode": "access",
+                "name": "FastEthernet0/5",
+                "port-security": {
+                  "command-order": [
+                    "enable",
+                    "sticky"
+                  ],
+                  "enabled": true,
+                  "profile": "ios",
+                  "sticky": true
+                }
+              },
+              "name": "FastEthernet0/5"
             }
           ]
         }
@@ -15406,6 +15877,294 @@
         "file-services": {
           "profile": "ios",
           "scp-server-enabled": true
+        }
+      }
+    }
+  },
+  "ios-secure-mac-access": {
+    "native_sha256": "60bbf9603c6b7866e9e3aabb31e0342b9f4c74fe1eaa3dc79ad36335b14d0f1e",
+    "statements": 5,
+    "syntax_sha256": "d09510cd0fbec1a512c0e616e84150620399294889f44440a9a58a31829e39f5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 125,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/18",
+                "port-security": {
+                  "command-order": [
+                    "enable"
+                  ],
+                  "enabled": true,
+                  "profile": "ios",
+                  "secure-address": [
+                    {
+                      "mac-address": "0200.0000.00a1",
+                      "position": 2,
+                      "sticky": false,
+                      "vlan-role": "access"
+                    }
+                  ]
+                }
+              },
+              "name": "GigabitEthernet1/0/18"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-secure-mac-mixed": {
+    "native_sha256": "04f6c1083243eb0fa9ff554b2233f11c56e43c1865b939c118425e56b94b549a",
+    "statements": 9,
+    "syntax_sha256": "060bd1dcb0a76d6ee77e7c51f9e1020d966520850dc8137d2ef92163e8637d3f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 125,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/18",
+                "port-security": {
+                  "command-order": [
+                    "enable",
+                    "maximum",
+                    "violation",
+                    "sticky"
+                  ],
+                  "enabled": true,
+                  "maximum": 2,
+                  "profile": "ios",
+                  "secure-address": [
+                    {
+                      "mac-address": "0200.0000.00a1",
+                      "position": 3,
+                      "sticky": false
+                    },
+                    {
+                      "mac-address": "0200.0000.00b2",
+                      "position": 6,
+                      "sticky": true
+                    }
+                  ],
+                  "sticky": true,
+                  "violation": "restrict"
+                }
+              },
+              "name": "GigabitEthernet1/0/18"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-secure-mac-ordered": {
+    "native_sha256": "cbc95f028d96caceb41bafc41856d8af2176249939b1dc660b9023a4663a25b3",
+    "statements": 8,
+    "syntax_sha256": "2f306ae6fe5cc8180a74a8a643abb021aaab8aa90772a87fe4232da58c9f0bc5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 125,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/18",
+                "port-security": {
+                  "command-order": [
+                    "enable",
+                    "maximum",
+                    "violation"
+                  ],
+                  "enabled": true,
+                  "maximum": 2,
+                  "profile": "ios",
+                  "secure-address": [
+                    {
+                      "mac-address": "0200.0000.00a1",
+                      "position": 3,
+                      "sticky": false
+                    },
+                    {
+                      "mac-address": "0200.0000.00a2",
+                      "position": 5,
+                      "sticky": false
+                    }
+                  ],
+                  "violation": "restrict"
+                }
+              },
+              "name": "GigabitEthernet1/0/18"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-secure-mac-static": {
+    "native_sha256": "6f2de3b8f493324d39b9c6487e2f989449378847037b90cbf110a3f7d7b81a1e",
+    "statements": 5,
+    "syntax_sha256": "d6ea4a6f1cb416c7ea7c38af26dee59cfe8f664efd1e2de4f088943c5758df8e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 125,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/18",
+                "port-security": {
+                  "command-order": [
+                    "enable"
+                  ],
+                  "enabled": true,
+                  "profile": "ios",
+                  "secure-address": [
+                    {
+                      "mac-address": "0200.0000.00a1",
+                      "position": 2,
+                      "sticky": false
+                    }
+                  ]
+                }
+              },
+              "name": "GigabitEthernet1/0/18"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-secure-mac-sticky": {
+    "native_sha256": "21cc196466bdc8563ffc8548a902773339be1c5687bbadb65f5720bcf7321039",
+    "statements": 6,
+    "syntax_sha256": "eccd932c947b17df1c8bccbdfc69915b3b120e9501d12cb968745916756665ee",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 125,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/18",
+                "port-security": {
+                  "command-order": [
+                    "enable",
+                    "sticky"
+                  ],
+                  "enabled": true,
+                  "profile": "ios",
+                  "secure-address": [
+                    {
+                      "mac-address": "0200.0000.00b2",
+                      "position": 3,
+                      "sticky": true
+                    }
+                  ],
+                  "sticky": true
+                }
+              },
+              "name": "GigabitEthernet1/0/18"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-secure-mac-sticky-pair": {
+    "native_sha256": "7fe3a34df7d181da9559d83305ec10869753af9ff1136d65633ef2d99436a8df",
+    "statements": 9,
+    "syntax_sha256": "10fba85d0a0af0d61bdd728691d8ca57dfac98ce06e39261905f61346f3997ae",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 125,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/18",
+                "port-security": {
+                  "command-order": [
+                    "enable",
+                    "maximum",
+                    "violation",
+                    "sticky"
+                  ],
+                  "enabled": true,
+                  "maximum": 2,
+                  "profile": "ios",
+                  "secure-address": [
+                    {
+                      "mac-address": "0200.0000.00b1",
+                      "position": 5,
+                      "sticky": true
+                    },
+                    {
+                      "mac-address": "0200.0000.00b2",
+                      "position": 6,
+                      "sticky": true
+                    }
+                  ],
+                  "sticky": true,
+                  "violation": "protect"
+                }
+              },
+              "name": "GigabitEthernet1/0/18"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-secure-mac-trunk": {
+    "native_sha256": "2379fe61477f15d0895675be1ee6a95c8538550cc38d3ad8e3657d1ca1caa08a",
+    "statements": 7,
+    "syntax_sha256": "0c6a0008c069142fff9403bcb97c5ff32cf9629fcffa6ad52425289775ea4797",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "GigabitEthernet1/0/18",
+                "port-security": {
+                  "command-order": [
+                    "enable",
+                    "maximum"
+                  ],
+                  "enabled": true,
+                  "maximum": 2,
+                  "profile": "ios",
+                  "secure-address": [
+                    {
+                      "mac-address": "0200.0000.00a1",
+                      "position": 3,
+                      "sticky": false,
+                      "vlan-id": 125
+                    },
+                    {
+                      "mac-address": "0200.0000.00a2",
+                      "position": 4,
+                      "sticky": false,
+                      "vlan-id": 126
+                    }
+                  ]
+                },
+                "trunk-allowed": "125-126"
+              },
+              "name": "GigabitEthernet1/0/18"
+            }
+          ]
         }
       }
     }

@@ -7031,6 +7031,134 @@
       }
     }
   },
+  "nxos-isolation-flood-both": {
+    "native_sha256": "089ac0b9c113569847872d5915cf4d7dfa9bc72b9adcc1ea6faa3e9b0bc86565",
+    "statements": 5,
+    "syntax_sha256": "ce2765ef134efa63784783fbb903dd346f7d14fed7cb494cb26ee3258932590a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 125,
+                "mode": "access",
+                "name": "Ethernet1/2",
+                "port-isolation": {
+                  "block-unknown-multicast": true,
+                  "block-unknown-unicast": true,
+                  "profile": "nxos"
+                }
+              },
+              "name": "Ethernet1/2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-isolation-flood-channel-mixed": {
+    "native_sha256": "a04b25d86598e1b68c5cf99757cd089c54c65a96553828f9733e55f6e11e5f0b",
+    "statements": 5,
+    "syntax_sha256": "df07ccba1ffaccba81975b015d448f512748ee30d5ba9d2e8c6d8723dc46ecee",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 125,
+                "mode": "access",
+                "name": "port-channel5",
+                "port-isolation": {
+                  "block-unknown-multicast": false,
+                  "block-unknown-unicast": true,
+                  "profile": "nxos"
+                }
+              },
+              "name": "port-channel5"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-isolation-flood-multicast": {
+    "native_sha256": "ea8d6ccdb68bcfdd9bd777ab1965122dfc57e1da8d4d53ae8925b8e13015d364",
+    "statements": 4,
+    "syntax_sha256": "e48bcee54bfed942f5b4c79f3b38f297533f8b46fe01a876ab4653810d13028c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 125,
+                "mode": "access",
+                "name": "Ethernet1/2",
+                "port-isolation": {
+                  "block-unknown-multicast": true,
+                  "profile": "nxos"
+                }
+              },
+              "name": "Ethernet1/2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-isolation-flood-reset": {
+    "native_sha256": "32b9b3af6c050540fe7ff52121eb9a694850ace4bdf3a9e8ddc03e56d18aac53",
+    "statements": 5,
+    "syntax_sha256": "25afdc9d50e374a34e977f040c9527cd0452c968f75537a10e2f488e5e508651",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 125,
+                "mode": "access",
+                "name": "Ethernet1/2",
+                "port-isolation": {
+                  "block-unknown-multicast": false,
+                  "block-unknown-unicast": false,
+                  "profile": "nxos"
+                }
+              },
+              "name": "Ethernet1/2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-isolation-flood-unicast": {
+    "native_sha256": "1ad040d0139fb333179ac230e54481d77898107cfb744fb19b07ed883a15e885",
+    "statements": 4,
+    "syntax_sha256": "77ed76d8433ff07104e7b1f1bb90864e551e6e52d1b807a1fad570e809998f7c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 125,
+                "mode": "access",
+                "name": "Ethernet1/2",
+                "port-isolation": {
+                  "block-unknown-unicast": true,
+                  "profile": "nxos"
+                }
+              },
+              "name": "Ethernet1/2"
+            }
+          ]
+        }
+      }
+    }
+  },
   "nxos-l2-dai-boundary": {
     "native_sha256": "e171c29119e8a766fac5e1cf8d3753e5471bed5f3acd9101aa457521a1012b4a",
     "statements": 14,
@@ -13331,6 +13459,247 @@
           "config": {
             "nxos-feature": [
               "scp-server"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-secure-mac-boundary": {
+    "native_sha256": "a51cd52b2a3196687453bf080e70c7a8e9eefcaf539adfa6cc36d2590483f4ea",
+    "statements": 8,
+    "syntax_sha256": "1428d9c45b192941b3cb45439e6aabc98462f2dce925de01606c25cfe6e99286",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 125,
+                "mode": "access",
+                "name": "Ethernet1/18",
+                "port-security": {
+                  "command-order": [
+                    "enable",
+                    "maximum",
+                    "violation"
+                  ],
+                  "enabled": true,
+                  "maximum": 1,
+                  "profile": "nxos",
+                  "secure-address": [
+                    {
+                      "mac-address": "0200.0000.00ff",
+                      "position": 3,
+                      "sticky": false
+                    }
+                  ],
+                  "violation": "shutdown"
+                }
+              },
+              "name": "Ethernet1/18"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "port-security"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-secure-mac-ordered": {
+    "native_sha256": "8fc59274c5e0519daa7065ec35b3ff1c354358f018cf403d0d6d1351a3422c99",
+    "statements": 9,
+    "syntax_sha256": "ad1fe9cd9815ced200cb5ba87fb19a8eec5088be9019b323c2f8c2218e3ffe4f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 125,
+                "mode": "access",
+                "name": "Ethernet1/18",
+                "port-security": {
+                  "command-order": [
+                    "enable",
+                    "maximum",
+                    "violation"
+                  ],
+                  "enabled": true,
+                  "maximum": 2,
+                  "profile": "nxos",
+                  "secure-address": [
+                    {
+                      "mac-address": "0200.0000.00a1",
+                      "position": 3,
+                      "sticky": false
+                    },
+                    {
+                      "mac-address": "0200.0000.00a2",
+                      "position": 5,
+                      "sticky": false
+                    }
+                  ],
+                  "violation": "restrict"
+                }
+              },
+              "name": "Ethernet1/18"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "port-security"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-secure-mac-short": {
+    "native_sha256": "a4cd93618f1bb17ec98e42a14638f7446bd53c917b8c131c2b9972da29152943",
+    "statements": 8,
+    "syntax_sha256": "745ce7f37aad552f669511dcdd1db090a3921bbd556ddfe0b162aacba24260b1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Ethernet1/18",
+                "port-security": {
+                  "command-order": [
+                    "enable",
+                    "maximum"
+                  ],
+                  "enabled": true,
+                  "maximum": 2,
+                  "profile": "nxos",
+                  "secure-address": [
+                    {
+                      "mac-address": "0000.0000.0001",
+                      "position": 3,
+                      "sticky": false,
+                      "vlan-id": 125
+                    },
+                    {
+                      "mac-address": "0000.0000.0002",
+                      "position": 4,
+                      "sticky": false,
+                      "vlan-id": 125
+                    }
+                  ]
+                },
+                "trunk-allowed": "125-126"
+              },
+              "name": "Ethernet1/18"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "port-security"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-secure-mac-static": {
+    "native_sha256": "b5f9886529a42ce0d29d6ea766b317c56315906b080d25922e32316374b12be5",
+    "statements": 6,
+    "syntax_sha256": "4665f900c5c2950d1d8ffa8ced4130f7a4af9e529892d072e9a1a5dffa5c34d7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 125,
+                "mode": "access",
+                "name": "Ethernet1/18",
+                "port-security": {
+                  "command-order": [
+                    "enable"
+                  ],
+                  "enabled": true,
+                  "profile": "nxos",
+                  "secure-address": [
+                    {
+                      "mac-address": "0200.0000.00a1",
+                      "position": 2,
+                      "sticky": false
+                    }
+                  ]
+                }
+              },
+              "name": "Ethernet1/18"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "port-security"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-secure-mac-trunk": {
+    "native_sha256": "ede94749ba3fd4a7e5a60e413efe387ce2290796a93af75e9f765c2e0f525490",
+    "statements": 8,
+    "syntax_sha256": "3d36f322c9d68e6fb25cf5af0e1f86d5aa1d7c921593f0261142a217628bd9d7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Ethernet1/18",
+                "port-security": {
+                  "command-order": [
+                    "enable",
+                    "maximum"
+                  ],
+                  "enabled": true,
+                  "maximum": 2,
+                  "profile": "nxos",
+                  "secure-address": [
+                    {
+                      "mac-address": "0200.0000.00a1",
+                      "position": 3,
+                      "sticky": false,
+                      "vlan-id": 125
+                    },
+                    {
+                      "mac-address": "0200.0000.00a2",
+                      "position": 4,
+                      "sticky": false,
+                      "vlan-id": 126
+                    }
+                  ]
+                },
+                "trunk-allowed": "125-126"
+              },
+              "name": "Ethernet1/18"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "port-security"
             ]
           }
         }

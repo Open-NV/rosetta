@@ -203,6 +203,7 @@ def validate(candidate):
         lacp,
         managed_switching,
         pbr,
+        port_isolation,
         port_security,
         sdwan_bootstrap,
         storm_control,
@@ -600,6 +601,7 @@ def validate(candidate):
         if arp_config:
             sonic_proxy_arp.validate(row["name"], arp_config)
         port_security.validate(row["name"], cfg)
+        port_isolation.validate(row["name"], cfg)
         storm_control.validate(row["name"], cfg)
         if cfg.get("ios-ospf-lfa") == {}:
             raise ConfigError("Expected an explicit LFA interface role")
@@ -662,6 +664,8 @@ def validate(candidate):
             cfg.get("routed") is False
             or {
                 "mode",
+                "port-isolation",
+                "port-security",
                 "access-vlan",
                 "catalyst-voice-vlan",
                 "native-vlan",
@@ -1128,6 +1132,7 @@ KEYS = {
     "multicast-group": ("kind", "address"),
     "msdp-peer": ("address",),
     "snooping-vlan": ("vlan-id",),
+    "static-router-port": ("interface",),
     "snooping-profile": ("name",),
     "snooping-binding": ("bridge-group", "bridge-domain"),
     "snooping-bridge": ("name",),
@@ -1341,6 +1346,7 @@ def merge(candidate, running):
                 "macsec-transport",
                 "pbr-attachment",
                 "port-security",
+                "port-isolation",
                 "xr-efp",
                 "dot1x",
                 "catalyst-voice-vlan",

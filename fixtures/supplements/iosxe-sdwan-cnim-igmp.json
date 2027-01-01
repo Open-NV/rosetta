@@ -1,0 +1,75 @@
+{
+  "profile": "iosxe_sdwan",
+  "qualification_status": "unknown",
+  "hardware_scope": "C8300 with a C-NIM-8T in Layer 2 mode and two synthetic downstream VLANs",
+  "syntax_profile": "iosxe",
+  "sources": [
+    "https://www.cisco.com/c/en/us/td/docs/routers/cloud_edge/c8300/Interface_Module_SCG/c-nim-4x-8m-8t/b-c-nim-4x-8m-8t-scg-book/m-c-nim-4x-c-nim-8t-module-cg.html",
+    "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_1_e/configuration/guide/scg3750x/swigmp.html",
+    "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/ip_multicast_routing.html",
+    "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/26-x/configuration_guide/ip_mcast_rtng/b_26x_ip_mcast_rtng_9300_cg.pdf#page=116"
+  ],
+  "assumption": "The module guide describes IPv4 IGMP snooping and references a Catalyst switch guide. Standalone IOS XE syntax is only a test hypothesis. Confirm a compatible release pair, Manager preview and attachment before checking live behavior.",
+  "cases": [
+    {
+      "id": "cnim8t-igmp-global",
+      "expected_offline": true,
+      "review": "Compare the global default with the generated running configuration.",
+      "native": "ip igmp snooping\n"
+    },
+    {
+      "id": "cnim8t-igmp-vlan",
+      "expected_offline": true,
+      "review": "Verify per-VLAN state independently of global enablement.",
+      "native": "ip igmp snooping\nip igmp snooping vlan 125\nno ip igmp snooping vlan 126\n"
+    },
+    {
+      "id": "cnim8t-igmp-router",
+      "expected_offline": true,
+      "review": "Check whether reports reach the selected physical module port.",
+      "native": "ip igmp snooping\nip igmp snooping vlan 125 mrouter interface GigabitEthernet0/1/0\n"
+    },
+    {
+      "id": "cnim8t-igmp-router-pair",
+      "expected_offline": true,
+      "review": "Verify whether the module allows two static router ports on one VLAN.",
+      "native": "ip igmp snooping\nip igmp snooping vlan 125 mrouter interface GigabitEthernet0/1/0\nip igmp snooping vlan 125 mrouter interface GigabitEthernet0/1/7\n"
+    },
+    {
+      "id": "cnim8t-igmp-remove",
+      "expected_offline": true,
+      "review": "After removal, check dynamic discovery again with and without a querier.",
+      "native": "ip igmp snooping\nno ip igmp snooping vlan 125 mrouter interface GigabitEthernet0/1/0\n"
+    },
+    {
+      "id": "cnim8t-igmp-leave",
+      "expected_offline": true,
+      "review": "Use one receiver per port on VLAN 125 and two on a shared port on VLAN 126. Verify both groups after one receiver leaves.",
+      "native": "ip igmp snooping\nip igmp snooping vlan 125 immediate-leave\nno ip igmp snooping vlan 126 immediate-leave\n"
+    },
+    {
+      "id": "cnim8t-igmp-integrated",
+      "expected_offline": true,
+      "review": "Check the static router port and both forwarding tables before and after a join, leave and timeout on each VLAN.",
+      "native": "ip igmp snooping\nip igmp snooping vlan 125\nip igmp snooping vlan 125 mrouter interface GigabitEthernet0/1/0\nip igmp snooping vlan 125 immediate-leave\nip igmp snooping vlan 126\nip igmp snooping vlan 126 mrouter interface GigabitEthernet0/1/7\nno ip igmp snooping vlan 126 immediate-leave\n"
+    },
+    {
+      "id": "cnim8t-igmp-bad-svi",
+      "expected_offline": false,
+      "review": "A routed VLAN interface cannot serve as a physical module port.",
+      "native": "ip igmp snooping\nip igmp snooping vlan 125 mrouter interface Vlan125\n"
+    },
+    {
+      "id": "cnim8t-igmp-bad-vlan",
+      "expected_offline": false,
+      "review": "An invalid VLAN cannot qualify as a managed setting.",
+      "native": "ip igmp snooping\nip igmp snooping vlan 4095 immediate-leave\n"
+    },
+    {
+      "id": "cnim8t-igmp-conflict",
+      "expected_offline": false,
+      "review": "A single desired state cannot both add and remove a router port.",
+      "native": "ip igmp snooping\nip igmp snooping vlan 125 mrouter interface GigabitEthernet0/1/0\nno ip igmp snooping vlan 125 mrouter interface GigabitEthernet0/1/0\n"
+    }
+  ]
+}

@@ -7740,6 +7740,99 @@
       }
     }
   },
+  "vyos-isolation-bridge-one": {
+    "native_sha256": "67712360ae55aecd95d990f083bdca1aa26c4dbffdc02ab86dad1701e1a9be73",
+    "statements": 2,
+    "syntax_sha256": "c8c12d3beff3811be942d1a385bbcf988ed2d43dd96e7b5cda1646bc0d4258fc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "br70",
+                "vyos-bridge": {
+                  "bridge-member": [
+                    {
+                      "interface": "eth0",
+                      "isolated": true
+                    },
+                    {
+                      "explicit-member": true,
+                      "interface": "eth1"
+                    }
+                  ]
+                }
+              },
+              "name": "br70"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-isolation-bridge-reverse": {
+    "native_sha256": "808a39b87fadf4cba22c6d74ef948f853249f6b2969209d51319d09256ebc082",
+    "statements": 2,
+    "syntax_sha256": "e942511594a2790fd78f34e1a54e2331174732a21585e7e268a2a38e8d212daa",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "br70",
+                "vyos-bridge": {
+                  "bridge-member": [
+                    {
+                      "explicit-member": true,
+                      "interface": "eth0"
+                    },
+                    {
+                      "interface": "eth1",
+                      "isolated": true
+                    }
+                  ]
+                }
+              },
+              "name": "br70"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-isolation-bridge-two": {
+    "native_sha256": "313d4333ae687035a7c93bd4e4203369943b024f842042314183a4c3f4561736",
+    "statements": 2,
+    "syntax_sha256": "ee82195184b6fa10f71191fa4c7692a43305028c7c7e67c460963a54fdb6120e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "br70",
+                "vyos-bridge": {
+                  "bridge-member": [
+                    {
+                      "interface": "eth0",
+                      "isolated": true
+                    },
+                    {
+                      "interface": "eth1",
+                      "isolated": true
+                    }
+                  ]
+                }
+              },
+              "name": "br70"
+            }
+          ]
+        }
+      }
+    }
+  },
   "vyos-lacp-encap2-3-fast": {
     "native_sha256": "d208e18595528174b60b7cb46c9b94e87488eace60a58b99912fd638f6d4ec40",
     "statements": 7,

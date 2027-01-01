@@ -15,6 +15,18 @@ from contextlib import ExitStack
 from pathlib import Path
 
 
+def bridge_launch_options():
+    """Use this checkout's fixed launcher even with a cached pre-isolation runner."""
+    base = Path(__file__).resolve().parent
+    options = ["--entrypoint", "/bin/sh"]
+    for relative in ("run-container.sh", "macsec/run.exp"):
+        source = base / relative
+        if not source.is_file() or source.is_symlink() or "," in str(source):
+            raise ValueError("Invalid local bridge launcher path")
+        options.extend(["--mount", f"type=bind,src={source},dst=/lab/{relative},readonly"])
+    return options
+
+
 def main() -> int:
     cache_dir = Path(sys.argv[1]).resolve()
     capture_dir = Path(sys.argv[2]).resolve()
@@ -94,6 +106,7 @@ def main() -> int:
         "pref64-wire",
         "bridgeaging",
         "bridgepolicy",
+        "bridgeisolation",
         "observability",
         "ipfix",
         "qos-ethernet",
@@ -129,6 +142,7 @@ def main() -> int:
             "pref64",
             "bridgeaging",
             "bridgepolicy",
+            "bridgeisolation",
             "observability",
             "rpfpolicy",
             "urpf",
@@ -278,6 +292,7 @@ def main() -> int:
             "pref64_wire",
             "bridgeaging",
             "bridgepolicy",
+            "bridgeisolation",
             "observability",
             "rpfpolicy",
             "urpf",
@@ -533,7 +548,9 @@ def main() -> int:
             f"type=bind,src={sig_path},dst=/inputs/{iso_name}.minisig,readonly",
             "--volume",
             f"{scratch_dir}:/scratch:rw",
+            *(bridge_launch_options() if phase == "bridgeisolation" else []),
             image_name,
+            *(["/lab/run-container.sh"] if phase == "bridgeisolation" else []),
             *phase_args,
         ]
         container_id = subprocess.run(

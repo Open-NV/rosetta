@@ -151,7 +151,7 @@ Review [tracked static routes on IOS and IOS XE](tracked-static-routes.md), [man
 - [Managed XE application visibility](sdwan-coverage.md) covers Cloud OnRamp telemetry and documented limits.
 - [SONiC distribution scope](sonic-coverage.md) distinguishes community CONFIG_DB from vendor MAC ACLs and [Dell, Micas and AsterNOS CLI profiles](sonic-distribution.md). The [SONiC application startup tests](sonic-feature.md) compare database storage with the image’s installed YANG model.
 - [Cisco TrustSec](trustsec-adapter.md) covers manual Ethernet security group tags and selected monitoring settings.
-- [Private VLANs](private-vlan.md) cover selected Cisco and EOS domain and port configurations.
+- [Private VLANs](private-vlan.md) cover selected Cisco and EOS domain and port configurations. [Protected ports](port-isolation.md) cover local isolation and unknown-destination flooding.
 - [Priority flow control](pfc.md) and [SNMP notifications](snmp-notifications.md) cover selected physical Ethernet and chassis settings.
 - [Ethernet breakout](ethernet-breakout.md) maps selected Catalyst, Nexus, IOS XR, managed XE and Arista port settings, including both directions of classic Catalyst adapter conversion.
 - [IOS XR satellite ports](xr-satellite.md) covers ASR 9000 host associations and the 8011 MACsec restriction.

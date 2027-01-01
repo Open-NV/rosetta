@@ -19,7 +19,17 @@ LAB = ROOT / "lab"
 PREFIX = "opennv-rosetta-lab"
 GIB = 1024**3
 MEMORY = {"sonic": 3, "eos": 3, "vyos": 3, "c8000v": 6, "nxos": 6}
-VYOS = ("basic", "extra", "policy", "ospfv3", "bgpcontrols", "aflimits", "largecomm", "staticpaths")
+VYOS = (
+    "basic",
+    "extra",
+    "policy",
+    "ospfv3",
+    "bgpcontrols",
+    "aflimits",
+    "largecomm",
+    "staticpaths",
+    "bridgeisolation",
+)
 IOSXE = (
     "handoff",
     "ethernet",
@@ -219,6 +229,11 @@ def case_counts(job, folder):
             for row, key in zip(report["cases"], ids, strict=True)
         )
         total = len(ids)
+    elif job.profile == "vyos" and job.args == ("bridgeisolation",):
+        from lab.vyos.bridgeisolation import report as isolation
+
+        evidence = json.loads((folder / "captures/trial.json").read_bytes())
+        passed, total = isolation.counts(evidence)
     elif job.profile == "eos":
         (report,) = (folder / "captures/campaign").glob("campaign-*.json")
         # The validator checks the exact owner name at import time. Use the
