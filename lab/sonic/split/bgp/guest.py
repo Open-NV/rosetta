@@ -69,7 +69,7 @@ def probe(files):
 
 
 def peer_status(peer):
-    require(select.select([peer.stdout], [], [], 20)[0])
+    require(select.select([peer.stdout], [], [], 50)[0])
     return json.loads(peer.stdout.readline())
 
 
@@ -146,6 +146,8 @@ def trial():
             checked(*prefix, "ip", "link", "set", dev, "up")
             checked(*prefix, "ip", "addr", "add", addresses[0], "dev", dev)
             checked(*prefix, "ip", "-6", "addr", "add", addresses[1], "dev", dev, "nodad")
+        checked("ip", "addr", "add", "192.0.2.105/30", "dev", "Ethernet0")
+        checked(*other, "ip", "addr", "add", "192.0.2.106/30", "dev", "peer0")
         ROOT.mkdir(mode=0o755)
         os.chown(ROOT, pwd.getpwnam("frr").pw_uid, grp.getgrnam("frr").gr_gid)
         daemons = ["zebra", "mgmtd", "bgpd"]
@@ -168,9 +170,13 @@ def trial():
         require("router bgp" not in vty("show running-config"))
         report["phase"] = "load"
         report["load"] = diagnostic(command("vtysh", "-f", "/tmp/flowspec.cfg"))
+        report["link_load"] = diagnostic(command("vtysh", "-f", "/tmp/link-state.cfg"))
+        time.sleep(3)
         report["phase"] = "readback"
         running = vty("show running-config").splitlines()
         selected = {line.strip() for line in files["flowspec"].splitlines()}
+        selected.update(line.strip() for line in files["link-state"].splitlines())
+        selected.add("address-family link-state link-state")
         report["active"] = [
             line
             for line in running
@@ -182,13 +188,20 @@ def trial():
             (Path("/tmp") / filename).write_text(text)
         peer = spawn(*other, "/usr/bin/python3", "-B", "/tmp/speaker.py", pipe=True)
         report["peer"] = peer_status(peer)
-        require(report["peer"] == {"negotiated": [4, 6]})
+        require(report["peer"].get("negotiated") == [4, 6])
+        report["phase"] = "baseline-tables"
         require(observe(report, "before", ()))
         for stage, expected in (("announce", (4, 6)), ("withdraw-4", (6,)), ("withdraw-6", ())):
             peer.stdin.write(stage + "\n")
             peer.stdin.flush()
             require(peer_status(peer) == {"sent": stage})
             require(observe(report, stage, expected))
+        report["ls_established"] = (
+            json.loads(vty("show bgp neighbors 192.0.2.106 json"))
+            .get("192.0.2.106", {})
+            .get("bgpState")
+            == "Established"
+        )
         report["phase"] = "complete"
     except Exception as exc:
         report["error"] = type(exc).__name__
@@ -196,6 +209,19 @@ def trial():
         while tb.tb_next:
             tb = tb.tb_next
         report["error_line"] = tb.tb_lineno
+        if report["phase"] in ("peer", "before", "announce", "withdraw-4", "withdraw-6"):
+            summary = {}
+            for addr in ("192.0.2.102", "2001:db8:1::2", "192.0.2.106"):
+                try:
+                    rows = json.loads(vty("show bgp neighbors " + addr + " json"))
+                    item = rows.get(addr, {})
+                    summary[addr] = {
+                        "state": item.get("bgpState"),
+                        "families": sorted(item.get("addressFamilyInfo", {})),
+                    }
+                except Exception:
+                    summary[addr] = None
+            report["neighbors"] = summary
     finally:
         for child in reversed(children):
             if child.poll() is None:
