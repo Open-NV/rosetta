@@ -1490,8 +1490,18 @@ module opennv-rosetta {
         leaf source-address { type ip-literal; mandatory true; }
         leaf peer-address { type ip-literal; mandatory true; }
         leaf peer-link { type identifier; mandatory true; }
-        leaf keepalive-interval { type uint16 { range "1..60"; } mandatory true; }
-        leaf session-timeout { type uint16 { range "1..3600"; } mandatory true; }
+        leaf keepalive-interval { type uint16 { range "1..60"; } units seconds; }
+        leaf session-timeout { type uint16 { range "1..3600"; } units seconds; }
+        // Evaluate the 1s and 30s defaults without adding absent leaves.
+        must "not(session-timeout) or session-timeout >= 3";
+        must "not(keepalive-interval) or (not(session-timeout) and keepalive-interval <= 10)"
+           + " or session-timeout >= 3 * keepalive-interval";
+      }
+      list mclag-unique-ip {
+        key "vlan-id";
+        must "../mclag-domain";
+        leaf vlan-id { type uint16 { range "1..4094"; } }
+        leaf enabled { type boolean; mandatory true; must ". = 'true'"; }
       }
       list mclag-member {
         key "domain-id interface";
@@ -3331,6 +3341,8 @@ module opennv-rosetta {
         leaf-list route-target-import { type string; }
         leaf-list route-target-export { type string; }
         leaf advertise-mac { type boolean; }
+        leaf control-word-disable { type boolean; must ". = 'true'"; }
+        leaf etree-role { type enumeration { enum leaf; enum rt-leaf; } }
       }
       list ethernet-segment {
         key "interface";
@@ -3345,6 +3357,7 @@ module opennv-rosetta {
         leaf group { type identifier; }
         leaf bridge-domain { type identifier; }
         leaf evi { type uint16 { range "1..65534"; } }
+        leaf etree-role { type enumeration { enum leaf; } must "../evi"; }
         leaf member-vni { type uint32 { range "1..16777215"; } }
       }
       list nve-interface {
@@ -3695,7 +3708,8 @@ module opennv-rosetta {
         leaf-list static-mac-address { type string { pattern '[0-9a-f]{4}(\.[0-9a-f]{4}){2}'; } }
         must "kind = 'bridge' or (neighbor and pw-id)";
         must "kind = 'pseudowire' or not(neighbor or pw-id or neighbor-ipv4 or pw-class or backup)";
-        must "kind = 'bridge' or not(attachment-security or split-horizon or static-mac-address)";
+        leaf etree-role { type enumeration { enum leaf; } }
+        must "kind = 'bridge' or not(attachment-security or split-horizon or static-mac-address or etree-role)";
         container attachment-security {
           presence "Explicit IOS XR bridge attachment security settings.";
           container mac-limit {

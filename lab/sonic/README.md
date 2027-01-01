@@ -339,6 +339,18 @@ Ethernet members and PortChannels. Each peer ran independently. This
 does not test a dual-chassis system, traffic, resource exhaustion or alarms.
 MACsec templates remain outside this campaign.
 
+### Compare MCLAG port definitions
+
+The [peer checks](../../docs/sonic-mclag.md#compare-two-switches) work offline. With the pinned image cached, run both sets of twelve database checks in one guest, then use the image's model validator separately.
+
+```sh
+python -m lab.batch --sonic campaign-mclag-unique-12.json --sonic campaign-mclag-lanes-12.json
+python -m lab.sonic.mclag_schema --variant unique
+python -m lab.sonic.mclag_schema --variant lanes
+```
+
+The first set deliberately omits physical port lanes. All 24 database records matched. Only the [12 with lane assignments](../../fixtures/captures/sonic/mclag/schema-with-lanes.json) passed validation. The two schema runs each add six invalid inputs and run without network access or switching services. Check the individual results, since rejection is expected for some inputs.
+
 ## Warm restart and automatic diagnostics
 
 The [14-case plan](campaign-restart-events-14.json) produced

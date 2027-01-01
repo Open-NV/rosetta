@@ -37,6 +37,7 @@ from . import (
     vyos_paths,
     vyos_wireguard,
     xe_utd,
+    xr_etree,
 )
 from .model import PLATFORMS, ROOT, ConfigError, datamodel
 from .native import decode_json, inspect
@@ -929,6 +930,12 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
             issues.add("sonic-stp-topology-and-mode-review-required")
         if switching.get("mclag-domain") or switching.get("mclag-member"):
             issues.add("sonic-mclag-peer-and-dual-active-review-required")
+            if any(
+                cfg["name"].startswith("Ethernet") and "lanes" not in cfg for cfg in port_configs
+            ):
+                issues.add("sonic-mclag-port-lane-map-missing")
+        if switching.get("mclag-unique-ip"):
+            issues.add("sonic-mclag-unique-ip-peer-address-review-required")
     if profile == "sonic" and "fdb-sync-mode" in device.get("sonic-switching", {}):
         issues.add("sonic-fdb-sync-transport-review-required")
     if any("sonic-ra" in cfg and cfg["name"].startswith("Vlan") for cfg in port_configs):
@@ -1583,6 +1590,8 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         issues.add("xr-mstp-topology-and-recovery-review-required")
     if "xr-mab" in device:
         issues.add("dot1x-aaa-and-access-policy-review-required")
+    if profile == "iosxr":
+        issues.update(xr_etree.review(device))
     xr_services = device.get("xr-services", {})
     xr_bridge_settings = xr_services.get("xr-bridge-settings", [])
     if any("routed-interface" in row for row in xr_bridge_settings):

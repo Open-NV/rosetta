@@ -210,6 +210,7 @@ def validate(candidate):
         urpf,
         vpn,
         xr_bundle,
+        xr_etree,
         xr_services,
     )
 
@@ -371,6 +372,8 @@ def validate(candidate):
         device.get("interfaces", {}).get("interface", []), device.get("xr-services", {})
     )
     xr_services.validate_routed_pairs(device)
+    if "xr-evpn" in device:
+        xr_etree.validate_device(device)
     if "eos-chassis" in device:
         from . import eos_chassis
 
@@ -1052,6 +1055,7 @@ KEYS = {
     "session": ("name",),
     "port": ("interface",),
     "mclag-domain": ("domain-id",),
+    "mclag-unique-ip": ("vlan-id",),
     "mclag-member": ("domain-id", "interface"),
     "ipv6-port": ("interface",),
     "ike-group": ("name",),

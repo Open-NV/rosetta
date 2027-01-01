@@ -1195,5 +1195,32 @@
     "native": "interface GigabitEthernet0/0/0/1\n speed 10\n no negotiation auto\n!\n",
     "scope": "Cisco ASR 9000 IOS XR Gigabit Ethernet with compatible hardware",
     "verification": "Compare the saved negotiation state and actual port speed on both ends. Test the link after a restart with compatible media."
+  },
+  {
+    "id": "iosxr-etree-traffic-hub",
+    "feature": "Private VLAN",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l2vpn/l2vpn-config-cisco8000/layer-2-bridging-services-w/split-horizon-groups.html",
+    "assumption": "Three spokes use one optional split-horizon group and a fourth attachment reaches an unrestricted gateway.",
+    "native": "interface TenGigE0/0/0/0.611 l2transport\n encapsulation dot1q 611\n rewrite ingress tag pop 1 symmetric\ninterface TenGigE0/0/0/1.611 l2transport\n encapsulation dot1q 611\n rewrite ingress tag pop 1 symmetric\ninterface TenGigE0/0/0/2.611 l2transport\n encapsulation dot1q 611\n rewrite ingress tag pop 1 symmetric\ninterface TenGigE0/0/0/3.611 l2transport\n encapsulation dot1q 611\n rewrite ingress tag pop 1 symmetric\nl2vpn\n bridge group ACCESS\n  bridge-domain BRANCH\n   interface TenGigE0/0/0/0.611\n    split-horizon group\n   interface TenGigE0/0/0/1.611\n    split-horizon group\n   interface TenGigE0/0/0/2.611\n    split-horizon group\n   interface TenGigE0/0/0/3.611\n",
+    "scope": "Cisco 8000 with a supported line card and release for split-horizon groups.",
+    "verification": "Confirm three group 2 attachments and one group 0 port. Send known unicast, unknown unicast, multicast and broadcast from each attachment. Verify the gateway control and all six blocked spoke directions."
+  },
+  {
+    "id": "iosxr-etree-traffic-remote",
+    "feature": "EVPN",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/evpn/evpn-config-cisco8000/wrapper-evpn-e-tree-for-evpn-e-lan/e-tree-implementation-scenarios.html",
+    "assumption": "The local EVI mixes leaf and root sites. Send from both local and remote origins using a compatible peer that advertises E-Tree leaf labels.",
+    "native": "evpn\n evi 305\n  bgp\n   route-target import 64512:305\n   route-target export 64512:305\n  advertise-mac\ninterface TenGigE0/0/0/0.405 l2transport\n encapsulation dot1q 405\n rewrite ingress tag pop 1 symmetric\ninterface TenGigE0/0/0/1.405 l2transport\n encapsulation dot1q 405\n rewrite ingress tag pop 1 symmetric\ninterface TenGigE0/0/0/2.405 l2transport\n encapsulation dot1q 405\n rewrite ingress tag pop 1 symmetric\nl2vpn\n bridge group ACCESS\n  bridge-domain REMOTE\n   flooding unknown-unicast disable\n   interface TenGigE0/0/0/0.405\n    etree\n     leaf\n   interface TenGigE0/0/0/1.405\n   interface TenGigE0/0/0/2.405\n    etree\n     leaf\n   evi 305\n",
+    "scope": "Cisco IOS XR 8000 EVPN E-Tree per-attachment mode on supported line cards and software.",
+    "verification": "Confirm advertised leaf attributes and labels. Verify two-way delivery to roots, blocked local and remote leaf pairs, then remove one leaf assignment and check restored delivery."
+  },
+  {
+    "id": "iosxr-etree-traffic-irb",
+    "feature": "EVPN",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/25xx/configuration/guide/b-l2vpn-cg-ncs5500-25xx/m-configure-evpn-irb-ncs5500.html",
+    "assumption": "Routed service with two subscriber ports in a leaf EVI. The BVI remains a root. Confirm the release supports the selected IRB design.",
+    "native": "evpn\n evi 305\n  bgp\n   route-target import 64512:305\n   route-target export 64512:305\n  etree\n   leaf\n  advertise-mac\ninterface BVI405\n ipv4 address 192.0.2.1/24\ninterface TenGigE0/0/0/0.405 l2transport\n encapsulation dot1q 405\n rewrite ingress tag pop 1 symmetric\ninterface TenGigE0/0/0/1.405 l2transport\n encapsulation dot1q 405\n rewrite ingress tag pop 1 symmetric\nl2vpn\n bridge group ACCESS\n  bridge-domain IRB\n   routed interface BVI405\n   interface TenGigE0/0/0/0.405\n   interface TenGigE0/0/0/1.405\n   evi 305\n",
+    "scope": "NCS 5500 IOS XR 25.x with supported IRB and Ethernet Tree hardware. Exclude NCS57 line cards.",
+    "verification": "Confirm the EVI leaf label and both subscriber MAC advertisements. Verify ARP for the BVI, routed connectivity and blocked switched traffic between subscribers."
   }
 ]

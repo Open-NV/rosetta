@@ -1323,6 +1323,8 @@ def check_references(
                 )
 
     vlans = {r["vlan-id"] for r in device.get("vlans", {}).get("vlan", [])}
+    for index, row in enumerate(switching.get("mclag-unique-ip", []), 1):
+        ref("sonic-mclag-unique-ip-vlan", index, row["vlan-id"] in vlans)
     for index, session in enumerate(device.get("eos-chassis", {}).get("cpu-mirror-session", []), 1):
         for src in session["source"]:
             ref("mirror-source-interface", index, src["interface"].casefold() in cli_interfaces)
@@ -1564,7 +1566,25 @@ def check_references(
             )
     xr = device.get("xr-evpn", {})
     evis = {item["id"] for item in xr.get("evi", [])}
+    bound_evis = {
+        (row["group"], row["bridge-domain"]): row["evi"]
+        for row in xr.get("bridge-association", [])
+        if "evi" in row
+    }
+    attached_evis = set(bound_evis.values())
+    for index, row in enumerate(xr.get("evi", []), 1):
+        if "etree-role" in row:
+            ref("xr-etree-evi-bridge", index, row["id"] in attached_evis)
+    for index, row in enumerate(xr_services.get("ethernet-service", []), 1):
+        if "etree-role" in row:
+            ref("xr-etree-attachment-evi", index, (row["group"], row["name"]) in bound_evis)
     for index, row in enumerate(xr.get("bridge-association", []), 1):
+        if "etree-role" in row:
+            ref(
+                "xr-etree-bridge-attachment",
+                index,
+                (row["group"], row["bridge-domain"]) in xr_domains,
+            )
         if "evi" in row:
             ref("evpn-bridge-evi", index, row["evi"] in evis)
     for index, row in enumerate(xr.get("ethernet-segment", []), 1):

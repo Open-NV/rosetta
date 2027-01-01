@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import getpass
 import json
 import os
 import re
@@ -77,17 +78,31 @@ def usage_bytes(text):
     return total
 
 
-def capacity():
+def capacity(reserved=()):
+    """Count other containers at actual use and running jobs at their full limits."""
     info = json.loads(docker("info", "--format", '{"memory":{{.MemTotal}},"cpus":{{.NCPU}}}'))
-    running = docker("stats", "--no-stream", "--format", "{{.MemUsage}}")
-    # Keep one GiB for Docker and leave space for unrelated active workloads.
-    return (info["memory"] - usage_bytes(running) - GIB) // GIB, info["cpus"]
+    if reserved:
+        names = {job.name for job in reserved}
+        rows = docker("stats", "--no-stream", "--format", "{{.Name}}\t{{.MemUsage}}")
+        others = []
+        for line in rows.splitlines():
+            name, sep, usage = line.partition("\t")
+            if not sep or not name or not usage:
+                raise ValueError("Unrecognized Docker container memory reading")
+            if name not in names:
+                others.append(usage)
+        running = "\n".join(others)
+    else:
+        running = docker("stats", "--no-stream", "--format", "{{.MemUsage}}")
+    # Reserve even if a runner is still booting or no longer appears in Docker stats.
+    memory = (info["memory"] - usage_bytes(running) - GIB) // GIB
+    return memory - sum(job.memory for job in reserved), info["cpus"] - len(reserved)
 
 
 def waves(jobs, memory, slots):
-    """First fit by decreasing size. Each profile can own just one slot at a time."""
+    """Pack by memory and give the emulated VyOS boot a head start among equal sizes."""
     groups = []
-    for job in sorted(jobs, key=lambda j: -j.memory):
+    for job in sorted(jobs, key=lambda j: (-j.memory, j.profile != "vyos")):
         if job.memory > memory or slots < 1:
             raise ValueError(f"Insufficient Docker capacity for {job.profile} ({job.memory} GiB)")
         for group in groups:
@@ -255,38 +270,78 @@ def case_counts(job, folder):
     return {"passed": passed, "failed": total - passed}
 
 
-def execute(group, commands, root):
+def verify_removed(jobs):
+    leftover = set(
+        docker("ps", "--all", "--format", "{{.Names}}", "--filter", "name=^/" + PREFIX).splitlines()
+    )
+    if any(job.name in leftover for job in jobs):
+        raise RuntimeError("A named guest remains. Check the private owner log before continuing")
+
+
+def ready_jobs(pending, waiting):
+    """Start what fits alongside the unfinished jobs, preserving the plan's priority."""
+    memory, slots = capacity(pending)
+    ready = []
+    owners = {job.name for job in pending}
+    for job in waiting:
+        if slots > 0 and job.name not in owners and job.memory <= memory:
+            ready.append(job)
+            owners.add(job.name)
+            memory -= job.memory
+            slots -= 1
+    return ready
+
+
+def execute(group, commands, root, *, waiting=None, vyos_input=None):
     pending = {}
-    observed = set()
+    started_at = {}
+    overlaps = set()
     results = {}
     started = time.monotonic()
+
+    def launch(job):
+        command, env = commands[job]
+        use_pipe = job.profile == "vyos" and vyos_input is not None
+        with (root / job.profile / "runner.log").open("xb") as log:
+            started_at[job] = time.monotonic()
+            pending[job] = subprocess.Popen(
+                command,
+                env=env,
+                cwd=ROOT,
+                stdout=log,
+                stderr=subprocess.STDOUT,
+                stdin=subprocess.PIPE if use_pipe else subprocess.DEVNULL,
+            )
+            if use_pipe:
+                with pending[job].stdin as stream:
+                    stream.write(vyos_input)
+
     try:
         for job in group:
-            command, env = commands[job]
-            with (root / job.profile / "runner.log").open("xb") as log:
-                pending[job] = subprocess.Popen(
-                    command,
-                    env=env,
-                    cwd=ROOT,
-                    stdout=log,
-                    stderr=subprocess.STDOUT,
-                    stdin=subprocess.DEVNULL,
-                )
+            launch(job)
         while pending:
-            if len(pending) > 1 and len(observed) < len(pending):
+            owners = tuple(sorted(job.profile for job in pending))
+            if len(owners) > 1 and owners not in overlaps:
                 running = active_names()
-                sample = {job.profile for job in pending if job.name in running}
-                if len(sample) > len(observed):
-                    observed = sample
+                sample = tuple(sorted(job.profile for job in pending if job.name in running))
+                if len(sample) > 1:
+                    overlaps.add(sample)
+            finished = []
             for job, proc in list(pending.items()):
                 if (rc := proc.poll()) is None:
                     continue
                 results[job.profile] = {
                     "inputs": list(job.args),
                     "exit_code": rc,
-                    "elapsed_seconds": round(time.monotonic() - started, 1),
+                    "elapsed_seconds": round(time.monotonic() - started_at[job], 1),
                 }
                 del pending[job]
+                finished.append(job)
+            if finished and pending and waiting:
+                verify_removed(finished)
+                for job in ready_jobs(pending, waiting):
+                    launch(job)
+                    waiting.remove(job)
             if pending:
                 time.sleep(1)
     finally:
@@ -296,12 +351,8 @@ def execute(group, commands, root):
                 proc.terminate()
         for proc in pending.values():
             proc.wait()
-    leftover = set(
-        docker("ps", "--all", "--format", "{{.Names}}", "--filter", "name=^/" + PREFIX).splitlines()
-    )
-    if any(job.name in leftover for job in group):
-        raise RuntimeError("A named guest remains. Check the private owner log before continuing")
-    for job in group:
+    verify_removed(started_at)
+    for job in started_at:
         result = results[job.profile]
         if result["exit_code"] == 0:
             try:
@@ -310,7 +361,10 @@ def execute(group, commands, root):
                 result["invalid_report"] = True
     return {
         "results": results,
-        "simultaneously_running": sorted(observed),
+        "simultaneously_running": list(
+            max(overlaps, key=lambda item: (len(item), item), default=())
+        ),
+        "observed_overlaps": [list(row) for row in sorted(overlaps)],
         "elapsed_seconds": round(time.monotonic() - started, 1),
     }
 
@@ -342,12 +396,28 @@ def run_groups(groups, cache):
     print("Private run directory", root, flush=True)
     commands = {job: prepare(job, root / job.profile, cache) for group in groups for job in group}
     reports = []
-    for index, group in enumerate(groups):
-        if index:
-            free, cpus = capacity()
-            if sum(job.memory for job in group) > free or len(group) > cpus:
-                raise RuntimeError("Docker resources changed. Replan the remaining jobs")
-        result = execute(group, commands, root)
+    waiting = [job for group in groups for job in group]
+    vyos_input = None
+    if any(job.profile == "vyos" for job in waiting):
+        # Ask before any guests boot. Only the VyOS launcher gets the private input.
+        try:
+            value = getpass.getpass("VyOS live ISO console password (hidden input): ")
+        except EOFError:
+            raise ValueError("VyOS requires a live ISO console password") from None
+        if not value or any(c in value for c in "\r\n\0") or len(value.encode()) > 512:
+            raise ValueError("Invalid VyOS console input")
+        vyos_input = value.encode() + b"\n"
+        del value
+    while waiting:
+        if reports:
+            group = waves(waiting, *capacity())[0]
+        else:
+            group = groups[0]
+        for job in group:
+            waiting.remove(job)
+        result = execute(group, commands, root, waiting=waiting, vyos_input=vyos_input)
+        if "vyos" in result["results"]:
+            vyos_input = None
         reports.append(result)
         (root / "summary.json").write_text(json.dumps(reports, indent=2) + "\n")
         print(json.dumps(result), flush=True)

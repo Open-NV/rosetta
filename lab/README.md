@@ -34,9 +34,22 @@ Remove `--plan` to start the guests. Docker runs independent systems together wh
 | `--iosxe` | `handoff` on standalone Catalyst 8000V | 6 GiB |
 | `--nxos` | Experimental Nexus 9300v boot attempt | 6 GiB |
 
-Each guest uses at most one CPU. The planner subtracts current container memory use and reserves 1 GiB for Docker. It groups jobs that fit, then waits for each group to finish cleanup before the next. A single guest that cannot fit stops the plan. Use `python -m lab.batch --help` for the available VM checks. Repeat `--sonic` for non-overlapping CONFIG_DB campaigns on the same image. FRR template checks have their own runner.
+Each guest uses at most one CPU. The planner subtracts current container memory use and reserves 1 GiB for Docker. The plan shows which jobs fit together at startup. Among jobs with equal memory limits, VyOS starts first because it has to boot a full virtual machine. This lets shorter checks finish during that boot. When a job ends, the runner checks that its guest was removed and refreshes the available memory. The next job that fits can start while other guests continue. Each active job reserves its full memory limit, including during boot. A single guest that cannot fit stops the plan. Use `python -m lab.batch --help` for the available VM checks. Repeat `--sonic` for non-overlapping CONFIG_DB campaigns on the same image. FRR template checks have their own runner.
+
+For batches that include VyOS, use an interactive terminal. The runner asks for the live ISO console password once before booting any guest and sends it through a private pipe to the VyOS launcher. The other runners get no console input. The `--plan` option skips this prompt.
 
 Each run prints its private directory under the lab cache. Check `summary.json` for observed overlap, elapsed time, runner exit codes and validated counts for EOS, SONiC and the four VyOS bridge isolation stages. For other VM tests, check the phase report for the actual outcome. A completed VM process alone says nothing about which commands worked. Keep raw logs, credentials and images private.
+
+### Reproduce the three-system check
+
+```sh
+python -m lab.batch --eos campaign-pvlan \
+  --sonic campaign-mclag-lanes-12.json --vyos bridgeisolation
+```
+
+The [first attempt](../fixtures/captures/batch/isolation-and-mclag-1.json) ran both SONiC variants. Six Arista configuration checks and 24 SONiC database reads matched. The background VyOS process could not read its console input and exited before boot. The runner now asks up front and sends the input only to that process. See `observed_overlaps` in the report for the groups that actually ran together. The Arista traffic test has its [own separate results](../docs/private-vlan.md#ceosarm-4358m-traffic).
+
+The [repeat run](../fixtures/captures/batch/isolation-and-mclag-2.json) checked six Arista configurations, twelve SONiC database inputs with port lanes and all four [VyOS bridge isolation stages](../fixtures/captures/vyos/bridgeisolation/trial-2.json). Arista and SONiC ran together. When Arista exited, VyOS started while SONiC was still running. Elapsed time was 348.8 seconds compared with 418.7 seconds of individual runner time. The difference measures overlap. We did not run a separate sequential benchmark. The scheduler now starts VyOS first among these three jobs to cover more of the boot time.
 
 Instructions elsewhere to wait between individual runs apply to standalone commands that share a container name. Standalone commands still use `opennv-rosetta-lab`. The batch runner adds an OS suffix to that name and refuses to remove a guest it does not own. These runs do not attach to production interfaces. Classic IOS, IOS XR and managed IOS XE still require a suitable image or controller lab.
 

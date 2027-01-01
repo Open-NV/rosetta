@@ -53,6 +53,8 @@ matching configuration still requires live verification on the target line card.
 
 The [ASR 9000 Ethernet guide](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-4/interfaces/configuration/guide/b-interfaces-hardware-component-cg-asr9000-74x/b-interfaces-hardware-component-cg-asr9000-71x_chapter_0110.html) also shows subinterface index `.0`. The `iosxr-efp-zero-index` regression keeps index zero distinct from VLAN zero, which this subset rejects.
 
+See [bridge member isolation and E-Tree](xr-etree.md) for local split horizon, inherited EVPN leaf roles and mixed root and leaf sites.
+
 ## Ethernet VPWS and VPLS over MPLS
 
 The [NCS 5500 IOS XR 26.x point-to-point guide](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/26xx/configuration/guide/b-l2vpn-cg-ncs5500-26xx/configure-point-to-point-layer-2-services.html)

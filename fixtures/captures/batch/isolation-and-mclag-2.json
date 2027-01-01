@@ -1,0 +1,46 @@
+{
+  "results": {
+    "eos": {
+      "inputs": [
+        "campaign-pvlan"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 45.4,
+      "passed": 6,
+      "failed": 0
+    },
+    "sonic": {
+      "inputs": [
+        "campaign-mclag-lanes-12.json"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 72.2,
+      "passed": 12,
+      "failed": 0
+    },
+    "vyos": {
+      "inputs": [
+        "bridgeisolation"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 301.1,
+      "passed": 4,
+      "failed": 0
+    }
+  },
+  "simultaneously_running": [
+    "sonic",
+    "vyos"
+  ],
+  "observed_overlaps": [
+    [
+      "eos",
+      "sonic"
+    ],
+    [
+      "sonic",
+      "vyos"
+    ]
+  ],
+  "elapsed_seconds": 348.8
+}

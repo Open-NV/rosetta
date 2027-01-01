@@ -4,15 +4,15 @@
 
 Lab target — [IOS XRv 9000](https://developer.cisco.com/docs/modeling-labs/2-9/ios-xrv-9000/) or separately licensed XRd.
 
-Of 211 feature families, **159** have primary examples, **136** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 211 feature families, **160** have primary examples, **137** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
 | T | 2 | Cisco reports a passing CML test for a subset. See the image-specific references below. |
 | V | 86 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
-| P | 52 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
+| P | 53 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
 | H | 20 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
-| ? | 13 | Unresolved applicability or lab path. Do not assume support. |
+| ? | 12 | Unresolved applicability or lab path. Do not assume support. |
 | - | 38 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
@@ -102,10 +102,10 @@ Example links open the first case in each group. Vector includes independent exp
 | VLAN database | P | — | — | [Strict 1](../../fixtures/research/iosxr.json#L1221) | Single, list, range, name, suspension and reserved IDs |
 | Access VLAN | P | [documented 577](#source-577) | [Path](../schema/search.md#match-iosxr-access-vlan) | [Strict 1](../../fixtures/research/iosxr.json#L899) | Untagged PVID, voice VLAN by ID or name, phone tagging, auxiliary, access fallback and default VLAN |
 | Trunk VLANs | P | — | — | [Strict 1](../../fixtures/research/iosxr.json#L906) | Native, allowed all/none, add/remove/except, disjoint ranges and tagging |
-| SVI and IRB | P | — | [Path](../schema/search.md#match-iosxr-svi-and-irb) | [Strict 4](../../fixtures/research/iosxr.json#L913) | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
+| SVI and IRB | P | [documented 1660](#source-1660) | [Path](../schema/search.md#match-iosxr-svi-and-irb) | [Strict 4](../../fixtures/research/iosxr.json#L913) | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
 | VTP and DTP | ? | — | [Path](../schema/search.md#match-iosxr-vtp-and-dtp) | — | Version, domain, pruning, server/client/transparent and negotiation |
-| Private VLAN | ? | [caveat 917](#source-917) | — | — | Local protected ports, isolated bridge members, isolated and community VLANs, promiscuous ports, associations and trunk mapping |
-| Bridging and FDB | V | — | [Path](../schema/search.md#match-iosxr-bridging-and-fdb) | [Strict 5](../../fixtures/research/iosxr.json#L1830) · [Inspect 1](../../fixtures/research/iosxr.json#L920) | Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast and multicast flood blocking |
+| Private VLAN | P | [caveat 917](#source-917) · [documented 1658](#source-1658) · [documented 1659](#source-1659) | — | [Strict 12](../../fixtures/research/iosxr.json#L3860) · [Plan 1](../../fixtures/hardware/iosxr.json#L1200) | Local protected ports, isolated bridge members, XR attachment split horizon, isolated and community VLANs, promiscuous ports, associations and trunk mapping |
+| Bridging and FDB | V | [documented 1658](#source-1658) | [Path](../schema/search.md#match-iosxr-bridging-and-fdb) | [Strict 5](../../fixtures/research/iosxr.json#L1830) · [Inspect 1](../../fixtures/research/iosxr.json#L920) | Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast and multicast flood blocking |
 | STP | P | [documented 578](#source-578) | [Path](../schema/search.md#match-iosxr-stp) | [Strict 1](../../fixtures/research/iosxr.json#L927) · [Plan 1](../../fixtures/hardware/iosxr.json#L273) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | P | — | [Path](../schema/search.md#match-iosxr-stp-edge-protection) | [Plan 2](../../fixtures/hardware/iosxr.json#L192) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Storm control | P | — | [Path](../schema/search.md#match-iosxr-storm-control) | [Strict 1](../../fixtures/research/iosxr.json#L934) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
@@ -209,7 +209,7 @@ Example links open the first case in each group. Vector includes independent exp
 | LDP | V | — | [Path](../schema/search.md#match-iosxr-ldp) | [Strict 5](../../fixtures/research/iosxr.json#L395) | Router ID, discovery, sessions, targeted peers, sync, label policy and timers |
 | RSVP-TE | V | — | [Path](../schema/search.md#match-iosxr-rsvp-te) | [Strict 20](../../fixtures/research/iosxr.json#L437) · [Inspect 1](../../fixtures/research/iosxr.json#L458) | Affinity, FRR, tunnel paths, bandwidth, preemption, admission and priorities |
 | L2VPN | T | [vendor-pass 21](#source-21) | [Path](../schema/search.md#match-iosxr-l2vpn) | [Strict 5](../../fixtures/research/iosxr.json#L472) | xconnect, pseudowire class, control word, redundancy and VPWS |
-| VPLS | V | — | — | [Strict 7](../../fixtures/research/iosxr.json#L486) · [Inspect 1](../../fixtures/research/iosxr.json#L493) | VFI, autodiscovery, split horizon, mesh and bridge-domain signaling |
+| VPLS | V | [documented 1658](#source-1658) | — | [Strict 7](../../fixtures/research/iosxr.json#L486) · [Inspect 1](../../fixtures/research/iosxr.json#L493) | VFI, autodiscovery, split horizon, mesh and bridge-domain signaling |
 | L3VPN | T | [vendor-pass 21](#source-21) | — | [Vector 4](../../fixtures/typed/iosxr.json#L2446) · [Strict 31](../../fixtures/research/iosxr.json#L507) · [Inspect 2](../../fixtures/research/iosxr.json#L500) | VRF label policy, RD/RT, MP-BGP, CE routing and VPN import/export |
 | SR-MPLS | V | — | [Path](../schema/search.md#match-iosxr-sr-mpls) | [Vector 6](../../fixtures/typed/iosxr.json#L4317) · [Strict 6](../../fixtures/research/iosxr.json#L570) · [Inspect 3](../../fixtures/research/iosxr.json#L528) | SRGB, local block, prefix/adjacency SID, IGP, mapping and MSD |
 | SRv6 | V | — | [Path](../schema/search.md#match-iosxr-srv6) | [Strict 3](../../fixtures/research/iosxr.json#L577) · [Inspect 2](../../fixtures/research/iosxr.json#L584) | Locator, micro-SID, endpoint behaviors, encapsulation, VPN service and MTU |
@@ -223,8 +223,8 @@ Example links open the first case in each group. Vector includes independent exp
 | GRE and IP tunnels | V | — | [Path](../schema/search.md#match-iosxr-gre-and-ip-tunnels) | [Strict 1](../../fixtures/research/iosxr.json#L1109) | Source/destination, key, keepalives, DF, tunnel VRF, IPv6 and PMTUD |
 | DMVPN and NHRP | - | — | — | — | Hub/spoke, NHS, redirect, shortcut, multicast mapping and tunnel protection |
 | VXLAN | P | — | [Path](../schema/search.md#match-iosxr-vxlan) | [Strict 1](../../fixtures/research/iosxr.json#L1529) · [Inspect 1](../../fixtures/research/iosxr.json#L1116) | VTEP/NVE, source loopback, UDP port, VLAN/VNI, VRF/VNI, replication and flood lists |
-| EVPN | V | — | [Path](../schema/search.md#match-iosxr-evpn) | [Vector 5](../../fixtures/typed/iosxr.json#L2158) · [Strict 9](../../fixtures/research/iosxr.json#L605) | Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB and suppression |
-| EVPN multihoming | V | — | [Path](../schema/search.md#match-iosxr-evpn-multihoming) | [Strict 2](../../fixtures/research/iosxr.json#L640) · [Inspect 1](../../fixtures/research/iosxr.json#L633) | ESI, DF election, aliasing, mass withdrawal and split horizon |
+| EVPN | V | [documented 1659](#source-1659) · [documented 1660](#source-1660) · [documented 1661](#source-1661) | [Path](../schema/search.md#match-iosxr-evpn) | [Vector 5](../../fixtures/typed/iosxr.json#L2158) · [Strict 18](../../fixtures/research/iosxr.json#L605) · [Plan 2](../../fixtures/hardware/iosxr.json#L1209) | Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB, E-Tree leaf scope and suppression |
+| EVPN multihoming | V | [documented 1659](#source-1659) · [documented 1661](#source-1661) | [Path](../schema/search.md#match-iosxr-evpn-multihoming) | [Strict 4](../../fixtures/research/iosxr.json#L640) · [Inspect 1](../../fixtures/research/iosxr.json#L633) | ESI, DF election, aliasing, mass withdrawal and split horizon |
 | DC interconnect | P | — | — | [Vector 2](../../fixtures/typed/iosxr.json#L3840) · [Strict 1](../../fixtures/research/iosxr.json#L1333) | Multisite, border gateway, split horizon, VNI translation and storm control |
 | LISP and fabric access | P | [documented 1556](#source-1556) · [documented 1557](#source-1557) | [Path](../schema/search.md#match-iosxr-lisp-and-fabric-access) | [Vector 4](../../fixtures/typed/iosxr.json#L3407) · [Strict 9](../../fixtures/research/iosxr.json#L3755) | EID, RLOC, map resolver/server, instance IDs and policy groups |
 | OTV | - | — | — | — | Join interface, internal VLAN, adjacency server and AED election |
@@ -653,3 +653,27 @@ Cisco describes a service module. Confirm the VSM, release, numeric TCP window a
 **documented** · [ASR 9000 IOS XR Gigabit Ethernet](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/interfaces/command/reference/b-interfaces-hardware-component-cr-asr9000/ethernet-interface-commands.html)
 
 Explicit negotiation on and off. Combining a manual speed and disabled negotiation assumes a supported copper module. Check the line card and software release before use.
+
+### Source 1658
+
+**documented** · [Cisco 8000 split horizon](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l2vpn/l2vpn-config-cisco8000/layer-2-bridging-services-w/split-horizon-groups.html)
+
+Attachment circuits in group 2 block known and flooded frames within their group. Group 0 stays unrestricted by this mechanism. Verify the target line card. No primary or secondary VLAN mapping is implied.
+
+### Source 1659
+
+**documented** · [Cisco 8000 EVPN E-Tree](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/evpn/evpn-config-cisco8000/wrapper-evpn-e-tree-for-evpn-e-lan/e-tree-implementation-scenarios.html)
+
+Mixed leaf and root sites in one EVI use per-attachment scope. Check remote label signaling, MAC routes and unknown unicast suppression. The RT leaf mode requires separate multihoming checks.
+
+### Source 1660
+
+**documented** · [NCS 5500 IOS XR 25.x E-Tree](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/25xx/configuration/guide/b-l2vpn-cg-ncs5500-25xx/m-configure-evpn-irb-ncs5500.html)
+
+EVI or bridge leaf marking applies to eligible local attachments. Use EVI scope with IRB and verify that the BVI remains a root. NCS57 line cards are excluded from this example.
+
+### Source 1661
+
+**documented** · [NCS 5500 E-Tree command reference](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/b-ncs5500-vpn-cli-reference/m-evpn-commands.html)
+
+Leaf indication and route-target-based all-active leaf operation are separate commands. Verify release support and inspect the remote advertisements.

@@ -105,7 +105,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Trunk VLANs | V | [excluded 9](#source-9) | — | [Vector 9](../../fixtures/typed/ios.json#L2378) · [Strict 1](../../fixtures/research/ios.json#L423) | Native, allowed all/none, add/remove/except, disjoint ranges and tagging |
 | SVI and IRB | T | [vendor-pass 10](#source-10) | — | [Strict 2](../../fixtures/research/ios.json#L45) | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
 | VTP and DTP | V | — | — | [Strict 7](../../fixtures/research/ios.json#L430) | Version, domain, pruning, server/client/transparent and negotiation |
-| Private VLAN | X | [excluded 11](#source-11) · [documented 1645](#source-1645) | — | [Strict 6](../../fixtures/research/ios.json#L437) · [Plan 1](../../fixtures/hardware/ios.json#L84) | Local protected ports, isolated bridge members, isolated and community VLANs, promiscuous ports, associations and trunk mapping |
+| Private VLAN | X | [excluded 11](#source-11) · [documented 1645](#source-1645) | — | [Strict 6](../../fixtures/research/ios.json#L437) · [Plan 1](../../fixtures/hardware/ios.json#L84) | Local protected ports, isolated bridge members, XR attachment split horizon, isolated and community VLANs, promiscuous ports, associations and trunk mapping |
 | Bridging and FDB | P | [documented 1648](#source-1648) | — | [Vector 4](../../fixtures/typed/ios.json#L3624) · [Strict 12](../../fixtures/research/ios.json#L1312) · [Inspect 1](../../fixtures/research/ios.json#L948) | Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast and multicast flood blocking |
 | STP | T | [excluded 9](#source-9) · [vendor-pass 10](#source-10) | — | [Strict 3](../../fixtures/research/ios.json#L444) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | V | [documented 1280](#source-1280) | — | [Vector 1](../../fixtures/typed/ios.json#L2631) · [Strict 5](../../fixtures/research/ios.json#L451) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
@@ -224,7 +224,7 @@ Example links open the first case in each group. Vector includes independent exp
 | GRE and IP tunnels | V | [documented 5](#source-5) | — | [Strict 1](../../fixtures/research/ios.json#L696) · [Inspect 1](../../fixtures/research/ios.json#L724) | Source/destination, key, keepalives, DF, tunnel VRF, IPv6 and PMTUD |
 | DMVPN and NHRP | P | — | — | [Strict 4](../../fixtures/research/ios.json#L1025) | Hub/spoke, NHS, redirect, shortcut, multicast mapping and tunnel protection |
 | VXLAN | ? | — | — | — | VTEP/NVE, source loopback, UDP port, VLAN/VNI, VRF/VNI, replication and flood lists |
-| EVPN | ? | — | — | — | Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB and suppression |
+| EVPN | ? | — | — | — | Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB, E-Tree leaf scope and suppression |
 | EVPN multihoming | ? | — | — | — | ESI, DF election, aliasing, mass withdrawal and split horizon |
 | DC interconnect | ? | — | — | — | Multisite, border gateway, split horizon, VNI translation and storm control |
 | LISP and fabric access | P | [caveat 6](#source-6) | — | [Vector 2](../../fixtures/typed/ios.json#L4114) · [Strict 8](../../fixtures/research/ios.json#L1158) | EID, RLOC, map resolver/server, instance IDs and policy groups |

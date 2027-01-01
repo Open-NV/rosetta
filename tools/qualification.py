@@ -235,6 +235,10 @@ SUPPLEMENT_FILES = {
 }
 
 LAB_OBJECTIVES = {
+    ("iosxr", "Private VLAN"): (
+        "Verify group 2 attachment isolation and unrestricted group 0 access in a single bridge. "
+        "Test E-Tree leaf traffic between sites separately. Full private VLAN associations remain unverified."
+    ),
     ("iosxe_sdwan", "Private VLAN"): (
         "Review Manager preview on a supported SM-X module. Test protected peers and an ordinary "
         "uplink in both directions. Check sticky learning separately. Full private VLAN roles remain open."

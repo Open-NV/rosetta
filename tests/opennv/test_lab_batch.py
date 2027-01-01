@@ -46,8 +46,8 @@ def test_two_concurrent_guests_and_large_vms_on_their_own():
     assert [[j.profile for j in group] for group in batch.waves(jobs, 6, 12)] == [
         ["c8000v"],
         ["nxos"],
-        ["sonic", "eos"],
-        ["vyos"],
+        ["vyos", "sonic"],
+        ["eos"],
     ]
     assert len({job.name for job in jobs}) == len(jobs)
     assert len(batch.waves(jobs, 25, 1)) == 5
@@ -168,3 +168,149 @@ def test_parallel_capture_and_per_case_validation(tmp_path):
     report.write_text(json.dumps({"cases": cases[1:]}))
     with pytest.raises(ValueError):
         batch.case_counts(job, tmp_path)
+
+
+def test_released_memory_counts_other_jobs_at_their_limit(monkeypatch):
+    eos = batch.Job("eos", EOS)
+    sonic = batch.Job("sonic", SONIC)
+    vyos = batch.Job("vyos", ("bridgeisolation",))
+    large = batch.Job("c8000v", ("handoff",))
+
+    def docker(command, *args):
+        if command == "info":
+            return json.dumps({"memory": 8 * batch.GIB, "cpus": 3})
+        assert command == "stats"
+        return f"{eos.name}\t1.5GiB / 3GiB\nother\t1GiB / 4GiB"
+
+    monkeypatch.setattr(batch, "docker", docker)
+    assert batch.capacity([eos]) == (3, 2)
+    assert batch.ready_jobs([eos], [large, eos, vyos, sonic]) == [vyos]
+    # Even if VyOS is still booting and missing from stats, reserve all its RAM.
+    assert batch.capacity([eos, vyos]) == (0, 1)
+    assert batch.ready_jobs([eos, vyos], [sonic]) == []
+
+
+@pytest.mark.parametrize("leftover", [False, True])
+def test_sonic_can_release_its_slot_to_vyos_while_eos_runs(monkeypatch, tmp_path, leftover):
+    eos = batch.Job("eos", EOS)
+    sonic = batch.Job("sonic", SONIC)
+    vyos = batch.Job("vyos", ("bridgeisolation",))
+    jobs = (eos, sonic, vyos)
+    for job in jobs:
+        (tmp_path / job.profile).mkdir()
+    commands = {job: ([job], {}) for job in jobs}
+    active = set()
+    events = []
+    clock = [0]
+
+    class Guest:
+        def __init__(self, command, **kwargs):
+            self.job = command[0]
+            events.append(("start", self.job.profile))
+            active.add(self.job.name)
+            self.finish = {"sonic": 1, "eos": 3, "vyos": 2}[self.job.profile]
+
+        def poll(self):
+            if clock[0] >= self.finish:
+                events.append(("stop", self.job.profile))
+                active.discard(self.job.name)
+                return 0
+            return None
+
+        def terminate(self):
+            active.discard(self.job.name)
+
+        def wait(self):
+            assert self.job.name not in active
+
+    def advance(seconds):
+        clock[0] += seconds
+
+    monkeypatch.setattr(batch.time, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(batch.time, "sleep", advance)
+    monkeypatch.setattr(batch, "capacity", lambda pending: (3, 1))
+    monkeypatch.setattr(batch, "case_counts", lambda *args: {"passed": 1})
+    monkeypatch.setattr(batch, "active_names", lambda: set(active))
+    monkeypatch.setattr(
+        batch, "docker", lambda *args: sonic.name if leftover else "\n".join(active)
+    )
+    monkeypatch.setattr(subprocess, "Popen", Guest)
+    waiting = [vyos]
+    if leftover:
+        with pytest.raises(RuntimeError, match="guest remains"):
+            batch.execute([eos, sonic], commands, tmp_path, waiting=waiting)
+        assert waiting == [vyos]
+        assert ("start", "vyos") not in events
+        assert not active
+        return
+    report = batch.execute([eos, sonic], commands, tmp_path, waiting=waiting)
+    assert not waiting and not active
+    assert events == [
+        ("start", "eos"),
+        ("start", "sonic"),
+        ("stop", "sonic"),
+        ("start", "vyos"),
+        ("stop", "vyos"),
+        ("stop", "eos"),
+    ]
+    assert report["observed_overlaps"] == [["eos", "sonic"], ["eos", "vyos"]]
+    assert report["results"]["vyos"]["elapsed_seconds"] == 1
+    assert report["elapsed_seconds"] == 3
+
+
+def test_only_vyos_receives_the_console_input(monkeypatch, tmp_path):
+    eos = batch.Job("eos", EOS)
+    vyos = batch.Job("vyos", ("bridgeisolation",))
+    events = []
+
+    # Use real child pipes and a synthetic value. Nothing private goes to the log.
+    def prepare(job, folder, cache):
+        folder.mkdir()
+        script = (
+            "import sys; assert sys.stdin.buffer.read() == b'synthetic\\n'"
+            if job == vyos
+            else "import sys; assert sys.stdin.buffer.read() == b''"
+        )
+        return [batch.sys.executable, "-c", script], {}
+
+    def prompt(_):
+        events.append("prompt")
+        return "synthetic"
+
+    monkeypatch.setattr(batch, "prepare", prepare)
+    monkeypatch.setattr(batch.getpass, "getpass", prompt)
+    monkeypatch.setattr(batch, "docker", lambda *args: "")
+    monkeypatch.setattr(batch, "case_counts", lambda *args: {"passed": 1})
+    assert batch.run_groups([[eos, vyos]], tmp_path) == 0
+    assert events == ["prompt"]
+    for file in tmp_path.rglob("*"):
+        if file.is_file():
+            assert b"synthetic" not in file.read_bytes()
+
+
+def test_missing_console_input_stops_before_boot(monkeypatch, tmp_path):
+    vyos = batch.Job("vyos", ("bridgeisolation",))
+    monkeypatch.setattr(batch, "prepare", lambda *args: None)
+    monkeypatch.setattr(batch.getpass, "getpass", lambda _: "")
+    monkeypatch.setattr(batch, "execute", lambda *a, **kw: pytest.fail("unexpected guest launch"))
+    with pytest.raises(ValueError, match="console"):
+        batch.run_groups([[vyos]], tmp_path)
+
+
+def test_saved_lab_overlap_relates_each_guest_to_its_own_results():
+    root = Path(__file__).parents[2] / "fixtures/captures/batch"
+    first, second = [
+        json.loads((root / f"isolation-and-mclag-{n}.json").read_bytes()) for n in (1, 2)
+    ]
+    assert first["results"]["vyos"]["exit_code"] != 0
+    assert "passed" not in first["results"]["vyos"]
+    assert first["results"]["sonic"]["passed"] == 24
+    assert second["observed_overlaps"] == [["eos", "sonic"], ["sonic", "vyos"]]
+    rows = second["results"]
+    assert {key: r["passed"] for key, r in rows.items()} == {"eos": 6, "sonic": 12, "vyos": 4}
+    assert all(r["exit_code"] == r["failed"] == 0 for r in rows.values())
+    assert second["elapsed_seconds"] < sum(r["elapsed_seconds"] for r in rows.values())
+    from lab.vyos.bridgeisolation import report
+
+    trial = json.loads((root.parent / "vyos/bridgeisolation/trial-2.json").read_bytes())
+    assert report.counts(trial) == (4, 4)

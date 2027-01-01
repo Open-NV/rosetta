@@ -4457,5 +4457,173 @@
     "source": "https://github.com/sonic-net/sonic-utilities/blob/master/config/feature.py",
     "assumption": "A single local service owns this test instance. Verify the actual package manifest and instance scope on a multi-ASIC system.",
     "native": "{\n  \"FEATURE\": {\n    \"netconf-server\": {\n      \"state\": \"enabled\",\n      \"set_owner\": \"local\",\n      \"has_global_scope\": \"True\",\n      \"has_per_asic_scope\": \"False\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-mclag-unique-peer-a",
+    "feature": "mclag-unique-ip",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang",
+    "assumption": "Peer A has a distinct VLAN interface address and one tagged client link. Check uniqueness and ARP independently on a real pair.",
+    "native": "{\"MCLAG_DOMAIN\":{\"301\":{\"peer_ip\":\"192.0.2.12\",\"peer_link\":\"PortChannel2001\",\"source_ip\":\"192.0.2.11\"}},\"MCLAG_INTERFACE\":{\"301|PortChannel2002\":{\"if_type\":\"PortChannel\"}},\"MCLAG_UNIQUE_IP\":{\"Vlan125\":{\"unique_ip\":\"enable\"}},\"PORT\":{\"Ethernet16\":{\"admin_status\":\"up\",\"speed\":\"100000\"},\"Ethernet24\":{\"admin_status\":\"up\",\"speed\":\"100000\"}},\"PORTCHANNEL\":{\"PortChannel2001\":{\"admin_status\":\"up\",\"min_links\":\"1\"},\"PortChannel2002\":{\"admin_status\":\"up\",\"min_links\":\"1\"}},\"PORTCHANNEL_MEMBER\":{\"PortChannel2001|Ethernet16\":{},\"PortChannel2002|Ethernet24\":{}},\"VLAN\":{\"Vlan125\":{\"vlanid\":\"125\"}},\"VLAN_INTERFACE\":{\"Vlan125\":{},\"Vlan125|198.51.100.1/24\":{}},\"VLAN_MEMBER\":{\"Vlan125|PortChannel2002\":{\"tagging_mode\":\"tagged\"}}}"
+  },
+  {
+    "id": "sonic-mclag-unique-peer-b",
+    "feature": "mclag-unique-ip",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang",
+    "assumption": "Peer B reverses source and peer addresses and uses its own VLAN IP. Validate the shared domain and failover with peer A.",
+    "native": "{\"MCLAG_DOMAIN\":{\"301\":{\"peer_ip\":\"192.0.2.11\",\"peer_link\":\"PortChannel2001\",\"source_ip\":\"192.0.2.12\"}},\"MCLAG_INTERFACE\":{\"301|PortChannel2002\":{\"if_type\":\"PortChannel\"}},\"MCLAG_UNIQUE_IP\":{\"Vlan125\":{\"unique_ip\":\"enable\"}},\"PORT\":{\"Ethernet16\":{\"admin_status\":\"up\",\"speed\":\"100000\"},\"Ethernet24\":{\"admin_status\":\"up\",\"speed\":\"100000\"}},\"PORTCHANNEL\":{\"PortChannel2001\":{\"admin_status\":\"up\",\"min_links\":\"1\"},\"PortChannel2002\":{\"admin_status\":\"up\",\"min_links\":\"1\"}},\"PORTCHANNEL_MEMBER\":{\"PortChannel2001|Ethernet16\":{},\"PortChannel2002|Ethernet24\":{}},\"VLAN\":{\"Vlan125\":{\"vlanid\":\"125\"}},\"VLAN_INTERFACE\":{\"Vlan125\":{},\"Vlan125|198.51.100.2/24\":{}},\"VLAN_MEMBER\":{\"Vlan125|PortChannel2002\":{\"tagging_mode\":\"tagged\"}}}"
+  },
+  {
+    "id": "sonic-mclag-unique-minimum",
+    "feature": "mclag-unique-ip",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang",
+    "assumption": "A single enabled VLAN identifies a per-peer IP exception. Check defaults in the running MCLAG daemon.",
+    "native": "{\"MCLAG_DOMAIN\":{\"1\":{\"peer_ip\":\"192.0.2.12\",\"peer_link\":\"PortChannel2001\",\"source_ip\":\"192.0.2.11\"}},\"MCLAG_INTERFACE\":{\"1|PortChannel2002\":{\"if_type\":\"PortChannel\"}},\"MCLAG_UNIQUE_IP\":{\"Vlan125\":{\"unique_ip\":\"enable\"}},\"PORT\":{\"Ethernet16\":{\"admin_status\":\"up\",\"speed\":\"100000\"},\"Ethernet24\":{\"admin_status\":\"up\",\"speed\":\"100000\"}},\"PORTCHANNEL\":{\"PortChannel2001\":{\"admin_status\":\"up\",\"min_links\":\"1\"},\"PortChannel2002\":{\"admin_status\":\"up\",\"min_links\":\"1\"}},\"PORTCHANNEL_MEMBER\":{\"PortChannel2001|Ethernet16\":{},\"PortChannel2002|Ethernet24\":{}},\"VLAN\":{\"Vlan125\":{\"vlanid\":\"125\"}}}"
+  },
+  {
+    "id": "sonic-mclag-unique-maximum",
+    "feature": "mclag-unique-ip",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang",
+    "assumption": "Exercise the largest supported domain and VLAN identifiers independently. Check platform VLAN allocation before use.",
+    "native": "{\"MCLAG_DOMAIN\":{\"4095\":{\"peer_ip\":\"192.0.2.12\",\"peer_link\":\"PortChannel2001\",\"source_ip\":\"192.0.2.11\"}},\"MCLAG_INTERFACE\":{\"4095|PortChannel2002\":{\"if_type\":\"PortChannel\"}},\"MCLAG_UNIQUE_IP\":{\"Vlan4094\":{\"unique_ip\":\"enable\"}},\"PORT\":{\"Ethernet16\":{\"admin_status\":\"up\",\"speed\":\"100000\"},\"Ethernet24\":{\"admin_status\":\"up\",\"speed\":\"100000\"}},\"PORTCHANNEL\":{\"PortChannel2001\":{\"admin_status\":\"up\",\"min_links\":\"1\"},\"PortChannel2002\":{\"admin_status\":\"up\",\"min_links\":\"1\"}},\"PORTCHANNEL_MEMBER\":{\"PortChannel2001|Ethernet16\":{},\"PortChannel2002|Ethernet24\":{}},\"VLAN\":{\"Vlan4094\":{\"vlanid\":\"4094\"}}}"
+  },
+  {
+    "id": "sonic-mclag-unique-physical",
+    "feature": "mclag-unique-ip",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang",
+    "assumption": "The peer link is a physical Ethernet port. Confirm it is separate from the client port channel.",
+    "native": "{\"MCLAG_DOMAIN\":{\"301\":{\"peer_ip\":\"192.0.2.12\",\"peer_link\":\"Ethernet16\",\"source_ip\":\"192.0.2.11\"}},\"MCLAG_INTERFACE\":{\"301|PortChannel2002\":{\"if_type\":\"PortChannel\"}},\"MCLAG_UNIQUE_IP\":{\"Vlan125\":{\"unique_ip\":\"enable\"}},\"PORT\":{\"Ethernet16\":{\"admin_status\":\"up\",\"speed\":\"100000\"},\"Ethernet24\":{\"admin_status\":\"up\",\"speed\":\"100000\"}},\"PORTCHANNEL\":{\"PortChannel2002\":{\"admin_status\":\"up\",\"min_links\":\"1\"}},\"PORTCHANNEL_MEMBER\":{\"PortChannel2002|Ethernet24\":{}},\"VLAN\":{\"Vlan125\":{\"vlanid\":\"125\"}}}"
+  },
+  {
+    "id": "sonic-mclag-unique-two",
+    "feature": "mclag-unique-ip",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang",
+    "assumption": "Enable independent addresses on two VLANs. Check both on the remote peer and verify no other VLAN changes.",
+    "native": "{\"MCLAG_DOMAIN\":{\"301\":{\"peer_ip\":\"192.0.2.12\",\"peer_link\":\"PortChannel2001\",\"source_ip\":\"192.0.2.11\"}},\"MCLAG_INTERFACE\":{\"301|PortChannel2002\":{\"if_type\":\"PortChannel\"}},\"MCLAG_UNIQUE_IP\":{\"Vlan125\":{\"unique_ip\":\"enable\"},\"Vlan126\":{\"unique_ip\":\"enable\"}},\"PORT\":{\"Ethernet16\":{\"admin_status\":\"up\",\"speed\":\"100000\"},\"Ethernet24\":{\"admin_status\":\"up\",\"speed\":\"100000\"}},\"PORTCHANNEL\":{\"PortChannel2001\":{\"admin_status\":\"up\",\"min_links\":\"1\"},\"PortChannel2002\":{\"admin_status\":\"up\",\"min_links\":\"1\"}},\"PORTCHANNEL_MEMBER\":{\"PortChannel2001|Ethernet16\":{},\"PortChannel2002|Ethernet24\":{}},\"VLAN\":{\"Vlan125\":{\"vlanid\":\"125\"},\"Vlan126\":{\"vlanid\":\"126\"}}}"
+  },
+  {
+    "id": "sonic-mclag-unique-keepalive-only",
+    "feature": "mclag-unique-ip",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang",
+    "assumption": "Ten seconds is the highest keepalive compatible with the default thirty-second session timeout.",
+    "native": "{\"MCLAG_DOMAIN\":{\"301\":{\"keepalive_interval\":\"10\",\"peer_ip\":\"192.0.2.12\",\"peer_link\":\"PortChannel2001\",\"source_ip\":\"192.0.2.11\"}},\"MCLAG_INTERFACE\":{\"301|PortChannel2002\":{\"if_type\":\"PortChannel\"}},\"MCLAG_UNIQUE_IP\":{\"Vlan125\":{\"unique_ip\":\"enable\"}},\"PORT\":{\"Ethernet16\":{\"admin_status\":\"up\",\"speed\":\"100000\"},\"Ethernet24\":{\"admin_status\":\"up\",\"speed\":\"100000\"}},\"PORTCHANNEL\":{\"PortChannel2001\":{\"admin_status\":\"up\",\"min_links\":\"1\"},\"PortChannel2002\":{\"admin_status\":\"up\",\"min_links\":\"1\"}},\"PORTCHANNEL_MEMBER\":{\"PortChannel2001|Ethernet16\":{},\"PortChannel2002|Ethernet24\":{}},\"VLAN\":{\"Vlan125\":{\"vlanid\":\"125\"}}}"
+  },
+  {
+    "id": "sonic-mclag-unique-timeout-only",
+    "feature": "mclag-unique-ip",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang",
+    "assumption": "A three-second session timeout uses the one-second default keepalive. Verify timer handling under load.",
+    "native": "{\"MCLAG_DOMAIN\":{\"301\":{\"peer_ip\":\"192.0.2.12\",\"peer_link\":\"PortChannel2001\",\"session_timeout\":\"3\",\"source_ip\":\"192.0.2.11\"}},\"MCLAG_INTERFACE\":{\"301|PortChannel2002\":{\"if_type\":\"PortChannel\"}},\"MCLAG_UNIQUE_IP\":{\"Vlan125\":{\"unique_ip\":\"enable\"}},\"PORT\":{\"Ethernet16\":{\"admin_status\":\"up\",\"speed\":\"100000\"},\"Ethernet24\":{\"admin_status\":\"up\",\"speed\":\"100000\"}},\"PORTCHANNEL\":{\"PortChannel2001\":{\"admin_status\":\"up\",\"min_links\":\"1\"},\"PortChannel2002\":{\"admin_status\":\"up\",\"min_links\":\"1\"}},\"PORTCHANNEL_MEMBER\":{\"PortChannel2001|Ethernet16\":{},\"PortChannel2002|Ethernet24\":{}},\"VLAN\":{\"Vlan125\":{\"vlanid\":\"125\"}}}"
+  },
+  {
+    "id": "sonic-mclag-unique-explicit-defaults",
+    "feature": "mclag-unique-ip",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang",
+    "assumption": "Keep the explicit one-second keepalive and thirty-second timeout distinguishable from omitted defaults.",
+    "native": "{\"MCLAG_DOMAIN\":{\"301\":{\"keepalive_interval\":\"1\",\"peer_ip\":\"192.0.2.12\",\"peer_link\":\"PortChannel2001\",\"session_timeout\":\"30\",\"source_ip\":\"192.0.2.11\"}},\"MCLAG_INTERFACE\":{\"301|PortChannel2002\":{\"if_type\":\"PortChannel\"}},\"MCLAG_UNIQUE_IP\":{\"Vlan125\":{\"unique_ip\":\"enable\"}},\"PORT\":{\"Ethernet16\":{\"admin_status\":\"up\",\"speed\":\"100000\"},\"Ethernet24\":{\"admin_status\":\"up\",\"speed\":\"100000\"}},\"PORTCHANNEL\":{\"PortChannel2001\":{\"admin_status\":\"up\",\"min_links\":\"1\"},\"PortChannel2002\":{\"admin_status\":\"up\",\"min_links\":\"1\"}},\"PORTCHANNEL_MEMBER\":{\"PortChannel2001|Ethernet16\":{},\"PortChannel2002|Ethernet24\":{}},\"VLAN\":{\"Vlan125\":{\"vlanid\":\"125\"}}}"
+  },
+  {
+    "id": "sonic-mclag-unique-maximum-timers",
+    "feature": "mclag-unique-ip",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang",
+    "assumption": "Preserve both maximum timer values as strings. Fault detection time must be reviewed with the remote node.",
+    "native": "{\"MCLAG_DOMAIN\":{\"301\":{\"keepalive_interval\":\"60\",\"peer_ip\":\"192.0.2.12\",\"peer_link\":\"PortChannel2001\",\"session_timeout\":\"3600\",\"source_ip\":\"192.0.2.11\"}},\"MCLAG_INTERFACE\":{\"301|PortChannel2002\":{\"if_type\":\"PortChannel\"}},\"MCLAG_UNIQUE_IP\":{\"Vlan125\":{\"unique_ip\":\"enable\"}},\"PORT\":{\"Ethernet16\":{\"admin_status\":\"up\",\"speed\":\"100000\"},\"Ethernet24\":{\"admin_status\":\"up\",\"speed\":\"100000\"}},\"PORTCHANNEL\":{\"PortChannel2001\":{\"admin_status\":\"up\",\"min_links\":\"1\"},\"PortChannel2002\":{\"admin_status\":\"up\",\"min_links\":\"1\"}},\"PORTCHANNEL_MEMBER\":{\"PortChannel2001|Ethernet16\":{},\"PortChannel2002|Ethernet24\":{}},\"VLAN\":{\"Vlan125\":{\"vlanid\":\"125\"}}}"
+  },
+  {
+    "id": "sonic-mclag-unique-absent",
+    "feature": "mclag-unique-ip",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang",
+    "assumption": "No MCLAG_UNIQUE_IP entry is present. Do not synthesize an explicit disable row or implicit timer values.",
+    "native": "{\"MCLAG_DOMAIN\":{\"301\":{\"peer_ip\":\"192.0.2.12\",\"peer_link\":\"PortChannel2001\",\"source_ip\":\"192.0.2.11\"}},\"MCLAG_INTERFACE\":{\"301|PortChannel2002\":{\"if_type\":\"PortChannel\"}},\"PORT\":{\"Ethernet16\":{\"admin_status\":\"up\",\"speed\":\"100000\"},\"Ethernet24\":{\"admin_status\":\"up\",\"speed\":\"100000\"}},\"PORTCHANNEL\":{\"PortChannel2001\":{\"admin_status\":\"up\",\"min_links\":\"1\"},\"PortChannel2002\":{\"admin_status\":\"up\",\"min_links\":\"1\"}},\"PORTCHANNEL_MEMBER\":{\"PortChannel2001|Ethernet16\":{},\"PortChannel2002|Ethernet24\":{}}}"
+  },
+  {
+    "id": "sonic-mclag-unique-minimum-timers",
+    "feature": "mclag-unique-ip",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang",
+    "assumption": "A short supported keepalive and a timeout exactly three times its value. Confirm both peer settings before attachment.",
+    "native": "{\"MCLAG_DOMAIN\":{\"301\":{\"keepalive_interval\":\"2\",\"peer_ip\":\"192.0.2.12\",\"peer_link\":\"PortChannel2001\",\"session_timeout\":\"6\",\"source_ip\":\"192.0.2.11\"}},\"MCLAG_INTERFACE\":{\"301|PortChannel2002\":{\"if_type\":\"PortChannel\"}},\"MCLAG_UNIQUE_IP\":{\"Vlan125\":{\"unique_ip\":\"enable\"}},\"PORT\":{\"Ethernet16\":{\"admin_status\":\"up\",\"speed\":\"100000\"},\"Ethernet24\":{\"admin_status\":\"up\",\"speed\":\"100000\"}},\"PORTCHANNEL\":{\"PortChannel2001\":{\"admin_status\":\"up\",\"min_links\":\"1\"},\"PortChannel2002\":{\"admin_status\":\"up\",\"min_links\":\"1\"}},\"PORTCHANNEL_MEMBER\":{\"PortChannel2001|Ethernet16\":{},\"PortChannel2002|Ethernet24\":{}},\"VLAN\":{\"Vlan125\":{\"vlanid\":\"125\"}}}"
+  },
+  {
+    "id": "sonic-mclag-lanes-peer-a",
+    "feature": "mclag-unique-ip",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang",
+    "assumption": "Peer A has a distinct VLAN interface address and one tagged client link. Check uniqueness and ARP independently on a real pair. Synthetic four-lane port maps satisfy the VS schema. Replace these assignments with the exact switch port map.",
+    "native": "{\"MCLAG_DOMAIN\":{\"301\":{\"peer_ip\":\"192.0.2.12\",\"peer_link\":\"PortChannel2001\",\"source_ip\":\"192.0.2.11\"}},\"MCLAG_INTERFACE\":{\"301|PortChannel2002\":{\"if_type\":\"PortChannel\"}},\"MCLAG_UNIQUE_IP\":{\"Vlan125\":{\"unique_ip\":\"enable\"}},\"PORT\":{\"Ethernet16\":{\"admin_status\":\"up\",\"lanes\":\"16,17,18,19\",\"speed\":\"100000\"},\"Ethernet24\":{\"admin_status\":\"up\",\"lanes\":\"24,25,26,27\",\"speed\":\"100000\"}},\"PORTCHANNEL\":{\"PortChannel2001\":{\"admin_status\":\"up\",\"min_links\":\"1\"},\"PortChannel2002\":{\"admin_status\":\"up\",\"min_links\":\"1\"}},\"PORTCHANNEL_MEMBER\":{\"PortChannel2001|Ethernet16\":{},\"PortChannel2002|Ethernet24\":{}},\"VLAN\":{\"Vlan125\":{\"vlanid\":\"125\"}},\"VLAN_INTERFACE\":{\"Vlan125\":{},\"Vlan125|198.51.100.1/24\":{}},\"VLAN_MEMBER\":{\"Vlan125|PortChannel2002\":{\"tagging_mode\":\"tagged\"}}}"
+  },
+  {
+    "id": "sonic-mclag-lanes-peer-b",
+    "feature": "mclag-unique-ip",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang",
+    "assumption": "Peer B reverses source and peer addresses and uses its own VLAN IP. Validate the shared domain and failover with peer A. Synthetic four-lane port maps satisfy the VS schema. Replace these assignments with the exact switch port map.",
+    "native": "{\"MCLAG_DOMAIN\":{\"301\":{\"peer_ip\":\"192.0.2.11\",\"peer_link\":\"PortChannel2001\",\"source_ip\":\"192.0.2.12\"}},\"MCLAG_INTERFACE\":{\"301|PortChannel2002\":{\"if_type\":\"PortChannel\"}},\"MCLAG_UNIQUE_IP\":{\"Vlan125\":{\"unique_ip\":\"enable\"}},\"PORT\":{\"Ethernet16\":{\"admin_status\":\"up\",\"lanes\":\"16,17,18,19\",\"speed\":\"100000\"},\"Ethernet24\":{\"admin_status\":\"up\",\"lanes\":\"24,25,26,27\",\"speed\":\"100000\"}},\"PORTCHANNEL\":{\"PortChannel2001\":{\"admin_status\":\"up\",\"min_links\":\"1\"},\"PortChannel2002\":{\"admin_status\":\"up\",\"min_links\":\"1\"}},\"PORTCHANNEL_MEMBER\":{\"PortChannel2001|Ethernet16\":{},\"PortChannel2002|Ethernet24\":{}},\"VLAN\":{\"Vlan125\":{\"vlanid\":\"125\"}},\"VLAN_INTERFACE\":{\"Vlan125\":{},\"Vlan125|198.51.100.2/24\":{}},\"VLAN_MEMBER\":{\"Vlan125|PortChannel2002\":{\"tagging_mode\":\"tagged\"}}}"
+  },
+  {
+    "id": "sonic-mclag-lanes-minimum",
+    "feature": "mclag-unique-ip",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang",
+    "assumption": "A single enabled VLAN identifies a per-peer IP exception. Check defaults in the running MCLAG daemon. Synthetic four-lane port maps satisfy the VS schema. Replace these assignments with the exact switch port map.",
+    "native": "{\"MCLAG_DOMAIN\":{\"1\":{\"peer_ip\":\"192.0.2.12\",\"peer_link\":\"PortChannel2001\",\"source_ip\":\"192.0.2.11\"}},\"MCLAG_INTERFACE\":{\"1|PortChannel2002\":{\"if_type\":\"PortChannel\"}},\"MCLAG_UNIQUE_IP\":{\"Vlan125\":{\"unique_ip\":\"enable\"}},\"PORT\":{\"Ethernet16\":{\"admin_status\":\"up\",\"lanes\":\"16,17,18,19\",\"speed\":\"100000\"},\"Ethernet24\":{\"admin_status\":\"up\",\"lanes\":\"24,25,26,27\",\"speed\":\"100000\"}},\"PORTCHANNEL\":{\"PortChannel2001\":{\"admin_status\":\"up\",\"min_links\":\"1\"},\"PortChannel2002\":{\"admin_status\":\"up\",\"min_links\":\"1\"}},\"PORTCHANNEL_MEMBER\":{\"PortChannel2001|Ethernet16\":{},\"PortChannel2002|Ethernet24\":{}},\"VLAN\":{\"Vlan125\":{\"vlanid\":\"125\"}}}"
+  },
+  {
+    "id": "sonic-mclag-lanes-maximum",
+    "feature": "mclag-unique-ip",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang",
+    "assumption": "Exercise the largest supported domain and VLAN identifiers independently. Check platform VLAN allocation before use. Synthetic four-lane port maps satisfy the VS schema. Replace these assignments with the exact switch port map.",
+    "native": "{\"MCLAG_DOMAIN\":{\"4095\":{\"peer_ip\":\"192.0.2.12\",\"peer_link\":\"PortChannel2001\",\"source_ip\":\"192.0.2.11\"}},\"MCLAG_INTERFACE\":{\"4095|PortChannel2002\":{\"if_type\":\"PortChannel\"}},\"MCLAG_UNIQUE_IP\":{\"Vlan4094\":{\"unique_ip\":\"enable\"}},\"PORT\":{\"Ethernet16\":{\"admin_status\":\"up\",\"lanes\":\"16,17,18,19\",\"speed\":\"100000\"},\"Ethernet24\":{\"admin_status\":\"up\",\"lanes\":\"24,25,26,27\",\"speed\":\"100000\"}},\"PORTCHANNEL\":{\"PortChannel2001\":{\"admin_status\":\"up\",\"min_links\":\"1\"},\"PortChannel2002\":{\"admin_status\":\"up\",\"min_links\":\"1\"}},\"PORTCHANNEL_MEMBER\":{\"PortChannel2001|Ethernet16\":{},\"PortChannel2002|Ethernet24\":{}},\"VLAN\":{\"Vlan4094\":{\"vlanid\":\"4094\"}}}"
+  },
+  {
+    "id": "sonic-mclag-lanes-physical",
+    "feature": "mclag-unique-ip",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang",
+    "assumption": "The peer link is a physical Ethernet port. Confirm it is separate from the client port channel. Synthetic four-lane port maps satisfy the VS schema. Replace these assignments with the exact switch port map.",
+    "native": "{\"MCLAG_DOMAIN\":{\"301\":{\"peer_ip\":\"192.0.2.12\",\"peer_link\":\"Ethernet16\",\"source_ip\":\"192.0.2.11\"}},\"MCLAG_INTERFACE\":{\"301|PortChannel2002\":{\"if_type\":\"PortChannel\"}},\"MCLAG_UNIQUE_IP\":{\"Vlan125\":{\"unique_ip\":\"enable\"}},\"PORT\":{\"Ethernet16\":{\"admin_status\":\"up\",\"lanes\":\"16,17,18,19\",\"speed\":\"100000\"},\"Ethernet24\":{\"admin_status\":\"up\",\"lanes\":\"24,25,26,27\",\"speed\":\"100000\"}},\"PORTCHANNEL\":{\"PortChannel2002\":{\"admin_status\":\"up\",\"min_links\":\"1\"}},\"PORTCHANNEL_MEMBER\":{\"PortChannel2002|Ethernet24\":{}},\"VLAN\":{\"Vlan125\":{\"vlanid\":\"125\"}}}"
+  },
+  {
+    "id": "sonic-mclag-lanes-two",
+    "feature": "mclag-unique-ip",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang",
+    "assumption": "Enable independent addresses on two VLANs. Check both on the remote peer and verify no other VLAN changes. Synthetic four-lane port maps satisfy the VS schema. Replace these assignments with the exact switch port map.",
+    "native": "{\"MCLAG_DOMAIN\":{\"301\":{\"peer_ip\":\"192.0.2.12\",\"peer_link\":\"PortChannel2001\",\"source_ip\":\"192.0.2.11\"}},\"MCLAG_INTERFACE\":{\"301|PortChannel2002\":{\"if_type\":\"PortChannel\"}},\"MCLAG_UNIQUE_IP\":{\"Vlan125\":{\"unique_ip\":\"enable\"},\"Vlan126\":{\"unique_ip\":\"enable\"}},\"PORT\":{\"Ethernet16\":{\"admin_status\":\"up\",\"lanes\":\"16,17,18,19\",\"speed\":\"100000\"},\"Ethernet24\":{\"admin_status\":\"up\",\"lanes\":\"24,25,26,27\",\"speed\":\"100000\"}},\"PORTCHANNEL\":{\"PortChannel2001\":{\"admin_status\":\"up\",\"min_links\":\"1\"},\"PortChannel2002\":{\"admin_status\":\"up\",\"min_links\":\"1\"}},\"PORTCHANNEL_MEMBER\":{\"PortChannel2001|Ethernet16\":{},\"PortChannel2002|Ethernet24\":{}},\"VLAN\":{\"Vlan125\":{\"vlanid\":\"125\"},\"Vlan126\":{\"vlanid\":\"126\"}}}"
+  },
+  {
+    "id": "sonic-mclag-lanes-keepalive-only",
+    "feature": "mclag-unique-ip",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang",
+    "assumption": "Ten seconds is the highest keepalive compatible with the default thirty-second session timeout. Synthetic four-lane port maps satisfy the VS schema. Replace these assignments with the exact switch port map.",
+    "native": "{\"MCLAG_DOMAIN\":{\"301\":{\"keepalive_interval\":\"10\",\"peer_ip\":\"192.0.2.12\",\"peer_link\":\"PortChannel2001\",\"source_ip\":\"192.0.2.11\"}},\"MCLAG_INTERFACE\":{\"301|PortChannel2002\":{\"if_type\":\"PortChannel\"}},\"MCLAG_UNIQUE_IP\":{\"Vlan125\":{\"unique_ip\":\"enable\"}},\"PORT\":{\"Ethernet16\":{\"admin_status\":\"up\",\"lanes\":\"16,17,18,19\",\"speed\":\"100000\"},\"Ethernet24\":{\"admin_status\":\"up\",\"lanes\":\"24,25,26,27\",\"speed\":\"100000\"}},\"PORTCHANNEL\":{\"PortChannel2001\":{\"admin_status\":\"up\",\"min_links\":\"1\"},\"PortChannel2002\":{\"admin_status\":\"up\",\"min_links\":\"1\"}},\"PORTCHANNEL_MEMBER\":{\"PortChannel2001|Ethernet16\":{},\"PortChannel2002|Ethernet24\":{}},\"VLAN\":{\"Vlan125\":{\"vlanid\":\"125\"}}}"
+  },
+  {
+    "id": "sonic-mclag-lanes-timeout-only",
+    "feature": "mclag-unique-ip",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang",
+    "assumption": "A three-second session timeout uses the one-second default keepalive. Verify timer handling under load. Synthetic four-lane port maps satisfy the VS schema. Replace these assignments with the exact switch port map.",
+    "native": "{\"MCLAG_DOMAIN\":{\"301\":{\"peer_ip\":\"192.0.2.12\",\"peer_link\":\"PortChannel2001\",\"session_timeout\":\"3\",\"source_ip\":\"192.0.2.11\"}},\"MCLAG_INTERFACE\":{\"301|PortChannel2002\":{\"if_type\":\"PortChannel\"}},\"MCLAG_UNIQUE_IP\":{\"Vlan125\":{\"unique_ip\":\"enable\"}},\"PORT\":{\"Ethernet16\":{\"admin_status\":\"up\",\"lanes\":\"16,17,18,19\",\"speed\":\"100000\"},\"Ethernet24\":{\"admin_status\":\"up\",\"lanes\":\"24,25,26,27\",\"speed\":\"100000\"}},\"PORTCHANNEL\":{\"PortChannel2001\":{\"admin_status\":\"up\",\"min_links\":\"1\"},\"PortChannel2002\":{\"admin_status\":\"up\",\"min_links\":\"1\"}},\"PORTCHANNEL_MEMBER\":{\"PortChannel2001|Ethernet16\":{},\"PortChannel2002|Ethernet24\":{}},\"VLAN\":{\"Vlan125\":{\"vlanid\":\"125\"}}}"
+  },
+  {
+    "id": "sonic-mclag-lanes-explicit-defaults",
+    "feature": "mclag-unique-ip",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang",
+    "assumption": "Keep the explicit one-second keepalive and thirty-second timeout distinguishable from omitted defaults. Synthetic four-lane port maps satisfy the VS schema. Replace these assignments with the exact switch port map.",
+    "native": "{\"MCLAG_DOMAIN\":{\"301\":{\"keepalive_interval\":\"1\",\"peer_ip\":\"192.0.2.12\",\"peer_link\":\"PortChannel2001\",\"session_timeout\":\"30\",\"source_ip\":\"192.0.2.11\"}},\"MCLAG_INTERFACE\":{\"301|PortChannel2002\":{\"if_type\":\"PortChannel\"}},\"MCLAG_UNIQUE_IP\":{\"Vlan125\":{\"unique_ip\":\"enable\"}},\"PORT\":{\"Ethernet16\":{\"admin_status\":\"up\",\"lanes\":\"16,17,18,19\",\"speed\":\"100000\"},\"Ethernet24\":{\"admin_status\":\"up\",\"lanes\":\"24,25,26,27\",\"speed\":\"100000\"}},\"PORTCHANNEL\":{\"PortChannel2001\":{\"admin_status\":\"up\",\"min_links\":\"1\"},\"PortChannel2002\":{\"admin_status\":\"up\",\"min_links\":\"1\"}},\"PORTCHANNEL_MEMBER\":{\"PortChannel2001|Ethernet16\":{},\"PortChannel2002|Ethernet24\":{}},\"VLAN\":{\"Vlan125\":{\"vlanid\":\"125\"}}}"
+  },
+  {
+    "id": "sonic-mclag-lanes-maximum-timers",
+    "feature": "mclag-unique-ip",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang",
+    "assumption": "Preserve both maximum timer values as strings. Fault detection time must be reviewed with the remote node. Synthetic four-lane port maps satisfy the VS schema. Replace these assignments with the exact switch port map.",
+    "native": "{\"MCLAG_DOMAIN\":{\"301\":{\"keepalive_interval\":\"60\",\"peer_ip\":\"192.0.2.12\",\"peer_link\":\"PortChannel2001\",\"session_timeout\":\"3600\",\"source_ip\":\"192.0.2.11\"}},\"MCLAG_INTERFACE\":{\"301|PortChannel2002\":{\"if_type\":\"PortChannel\"}},\"MCLAG_UNIQUE_IP\":{\"Vlan125\":{\"unique_ip\":\"enable\"}},\"PORT\":{\"Ethernet16\":{\"admin_status\":\"up\",\"lanes\":\"16,17,18,19\",\"speed\":\"100000\"},\"Ethernet24\":{\"admin_status\":\"up\",\"lanes\":\"24,25,26,27\",\"speed\":\"100000\"}},\"PORTCHANNEL\":{\"PortChannel2001\":{\"admin_status\":\"up\",\"min_links\":\"1\"},\"PortChannel2002\":{\"admin_status\":\"up\",\"min_links\":\"1\"}},\"PORTCHANNEL_MEMBER\":{\"PortChannel2001|Ethernet16\":{},\"PortChannel2002|Ethernet24\":{}},\"VLAN\":{\"Vlan125\":{\"vlanid\":\"125\"}}}"
+  },
+  {
+    "id": "sonic-mclag-lanes-absent",
+    "feature": "mclag-unique-ip",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang",
+    "assumption": "No MCLAG_UNIQUE_IP entry is present. Do not synthesize an explicit disable row or implicit timer values. Synthetic four-lane port maps satisfy the VS schema. Replace these assignments with the exact switch port map.",
+    "native": "{\"MCLAG_DOMAIN\":{\"301\":{\"peer_ip\":\"192.0.2.12\",\"peer_link\":\"PortChannel2001\",\"source_ip\":\"192.0.2.11\"}},\"MCLAG_INTERFACE\":{\"301|PortChannel2002\":{\"if_type\":\"PortChannel\"}},\"PORT\":{\"Ethernet16\":{\"admin_status\":\"up\",\"lanes\":\"16,17,18,19\",\"speed\":\"100000\"},\"Ethernet24\":{\"admin_status\":\"up\",\"lanes\":\"24,25,26,27\",\"speed\":\"100000\"}},\"PORTCHANNEL\":{\"PortChannel2001\":{\"admin_status\":\"up\",\"min_links\":\"1\"},\"PortChannel2002\":{\"admin_status\":\"up\",\"min_links\":\"1\"}},\"PORTCHANNEL_MEMBER\":{\"PortChannel2001|Ethernet16\":{},\"PortChannel2002|Ethernet24\":{}}}"
+  },
+  {
+    "id": "sonic-mclag-lanes-minimum-timers",
+    "feature": "mclag-unique-ip",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang",
+    "assumption": "A short supported keepalive and a timeout exactly three times its value. Confirm both peer settings before attachment. Synthetic four-lane port maps satisfy the VS schema. Replace these assignments with the exact switch port map.",
+    "native": "{\"MCLAG_DOMAIN\":{\"301\":{\"keepalive_interval\":\"2\",\"peer_ip\":\"192.0.2.12\",\"peer_link\":\"PortChannel2001\",\"session_timeout\":\"6\",\"source_ip\":\"192.0.2.11\"}},\"MCLAG_INTERFACE\":{\"301|PortChannel2002\":{\"if_type\":\"PortChannel\"}},\"MCLAG_UNIQUE_IP\":{\"Vlan125\":{\"unique_ip\":\"enable\"}},\"PORT\":{\"Ethernet16\":{\"admin_status\":\"up\",\"lanes\":\"16,17,18,19\",\"speed\":\"100000\"},\"Ethernet24\":{\"admin_status\":\"up\",\"lanes\":\"24,25,26,27\",\"speed\":\"100000\"}},\"PORTCHANNEL\":{\"PortChannel2001\":{\"admin_status\":\"up\",\"min_links\":\"1\"},\"PortChannel2002\":{\"admin_status\":\"up\",\"min_links\":\"1\"}},\"PORTCHANNEL_MEMBER\":{\"PortChannel2001|Ethernet16\":{},\"PortChannel2002|Ethernet24\":{}},\"VLAN\":{\"Vlan125\":{\"vlanid\":\"125\"}}}"
   }
 ]

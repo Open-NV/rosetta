@@ -4350,3 +4350,50 @@ iosxe-igmp-router-change|Snooping
 iosxe-igmp-router-leave|Snooping
 iosxe-igmp-router-leave-off|Snooping
 iosxe-igmp-router-leave-mixed|Snooping
+iosxr-etree-pair|Private VLAN
+iosxr-etree-one|Private VLAN
+iosxr-etree-removed|Private VLAN
+iosxr-etree-physical|Private VLAN
+iosxr-etree-four|Private VLAN
+iosxr-etree-flood|Private VLAN
+iosxr-etree-two-bridges|Private VLAN
+iosxr-etree-hub-pw|Private VLAN
+iosxr-etree-domain-compact|EVPN
+iosxr-etree-domain-nested|EVPN
+iosxr-etree-instance-compact|EVPN
+iosxr-etree-instance-nested|EVPN
+iosxr-etree-instance-bvi|EVPN
+iosxr-etree-compact-targets|EVPN
+iosxr-etree-access|Private VLAN
+iosxr-etree-mixed|Private VLAN
+iosxr-etree-mixed-suppressed|Private VLAN
+iosxr-etree-access-compact|Private VLAN
+iosxr-etree-two-evis|EVPN
+iosxr-etree-rt-multihoming|EVPN multihoming
+iosxr-etree-rt-control-word|EVPN multihoming
+iosxr-etree-rt-root|EVPN
+iosxr-etree-only-root|EVPN
+sonic-mclag-unique-peer-a|Multichassis aggregation
+sonic-mclag-unique-peer-b|Multichassis aggregation
+sonic-mclag-unique-minimum|Multichassis aggregation
+sonic-mclag-unique-maximum|Multichassis aggregation
+sonic-mclag-unique-physical|Multichassis aggregation
+sonic-mclag-unique-two|Multichassis aggregation
+sonic-mclag-unique-keepalive-only|Multichassis aggregation
+sonic-mclag-unique-timeout-only|Multichassis aggregation
+sonic-mclag-unique-explicit-defaults|Multichassis aggregation
+sonic-mclag-unique-maximum-timers|Multichassis aggregation
+sonic-mclag-unique-absent|Multichassis aggregation
+sonic-mclag-unique-minimum-timers|Multichassis aggregation
+sonic-mclag-lanes-peer-a|Multichassis aggregation
+sonic-mclag-lanes-peer-b|Multichassis aggregation
+sonic-mclag-lanes-minimum|Multichassis aggregation
+sonic-mclag-lanes-maximum|Multichassis aggregation
+sonic-mclag-lanes-physical|Multichassis aggregation
+sonic-mclag-lanes-two|Multichassis aggregation
+sonic-mclag-lanes-keepalive-only|Multichassis aggregation
+sonic-mclag-lanes-timeout-only|Multichassis aggregation
+sonic-mclag-lanes-explicit-defaults|Multichassis aggregation
+sonic-mclag-lanes-maximum-timers|Multichassis aggregation
+sonic-mclag-lanes-absent|Multichassis aggregation
+sonic-mclag-lanes-minimum-timers|Multichassis aggregation

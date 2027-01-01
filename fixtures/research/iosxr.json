@@ -3855,5 +3855,166 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/25xx/b-routing-cg-25xx-ncs540.pdf#page=195",
     "assumption": "Only /64s under the first network qualify. The second also permits the aggregate and more specific routes through /72. Test adjacent lengths outside the interval.",
     "native": "prefix-set BRANCHES-V6\n 2001:db8:110::/48 eq 64, 2001:db8:111::/48 le 72\nend-set\nroute-policy BRANCH-V6-ONLY\n if destination in BRANCHES-V6 then\n  pass\n endif\nend-policy\n"
+  },
+  {
+    "id": "iosxr-etree-pair",
+    "feature": "bridge-port-isolation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l2vpn/l2vpn-config-cisco8000/layer-2-bridging-services-w/split-horizon-groups.html",
+    "assumption": "Two customer ports share the optional split-horizon group. The remaining port is an unrestricted uplink. Check learned unicast and flooded traffic independently.",
+    "native": "interface TenGigE0/0/0/0.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\ninterface TenGigE0/0/0/1.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\ninterface TenGigE0/0/0/2.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\nl2vpn\n bridge group ACCESS\n  bridge-domain RETAIL\n   interface TenGigE0/0/0/0.305\n   interface TenGigE0/0/0/1.305\n    split-horizon group\n   interface TenGigE0/0/0/2.305\n    split-horizon group\n"
+  },
+  {
+    "id": "iosxr-etree-one",
+    "feature": "bridge-port-isolation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l2vpn/l2vpn-config-cisco8000/layer-2-bridging-services-w/split-horizon-groups.html",
+    "assumption": "One group member can still exchange frames with an ordinary customer port. Treat this as a negative control for two-way isolation.",
+    "native": "interface TenGigE0/0/0/0.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\ninterface TenGigE0/0/0/1.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\ninterface TenGigE0/0/0/2.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\nl2vpn\n bridge group ACCESS\n  bridge-domain RETAIL\n   interface TenGigE0/0/0/0.305\n   interface TenGigE0/0/0/1.305\n    split-horizon group\n   interface TenGigE0/0/0/2.305\n"
+  },
+  {
+    "id": "iosxr-etree-removed",
+    "feature": "bridge-port-isolation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l2vpn/l2vpn-config-cisco8000/layer-2-bridging-services-w/split-horizon-groups.html",
+    "assumption": "The saved state after removing group membership has three ordinary attachment circuits. Confirm recovery before interpreting any drop.",
+    "native": "interface TenGigE0/0/0/0.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\ninterface TenGigE0/0/0/1.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\ninterface TenGigE0/0/0/2.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\nl2vpn\n bridge group ACCESS\n  bridge-domain RETAIL\n   interface TenGigE0/0/0/0.305\n   interface TenGigE0/0/0/1.305\n   interface TenGigE0/0/0/2.305\n"
+  },
+  {
+    "id": "iosxr-etree-physical",
+    "feature": "bridge-port-isolation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l2vpn/l2vpn-config-cisco8000/layer-2-bridging-services-w/split-horizon-groups.html",
+    "assumption": "Untagged physical Ethernet ports must support local Layer 2 transport on the selected line card. Verify their group numbers.",
+    "native": "interface TenGigE0/0/0/0 l2transport\ninterface TenGigE0/0/0/1 l2transport\ninterface TenGigE0/0/0/2 l2transport\nl2vpn\n bridge group ACCESS\n  bridge-domain RETAIL\n   interface TenGigE0/0/0/0\n    split-horizon group\n   interface TenGigE0/0/0/1\n    split-horizon group\n   interface TenGigE0/0/0/2\n"
+  },
+  {
+    "id": "iosxr-etree-four",
+    "feature": "bridge-port-isolation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l2vpn/l2vpn-config-cisco8000/layer-2-bridging-services-w/split-horizon-groups.html",
+    "assumption": "Two uplinks stay unrestricted. Check delivery for each customer-to-uplink pair and both directions between the protected attachments.",
+    "native": "interface TenGigE0/0/0/0.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\ninterface TenGigE0/0/0/1.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\ninterface TenGigE0/0/0/2.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\ninterface TenGigE0/0/0/3.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\nl2vpn\n bridge group ACCESS\n  bridge-domain RETAIL\n   interface TenGigE0/0/0/0.305\n   interface TenGigE0/0/0/1.305\n    split-horizon group\n   interface TenGigE0/0/0/2.305\n   interface TenGigE0/0/0/3.305\n    split-horizon group\n"
+  },
+  {
+    "id": "iosxr-etree-flood",
+    "feature": "bridge-port-isolation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l2vpn/l2vpn-config-cisco8000/layer-2-bridging-services-w/split-horizon-groups.html",
+    "assumption": "Unknown unicast suppression changes flood behavior independently of the split-horizon group. Test the learned and unknown destinations separately.",
+    "native": "interface TenGigE0/0/0/0.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\ninterface TenGigE0/0/0/1.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\ninterface TenGigE0/0/0/2.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\nl2vpn\n bridge group ACCESS\n  bridge-domain RETAIL\n   flooding unknown-unicast disable\n   interface TenGigE0/0/0/0.305\n   interface TenGigE0/0/0/1.305\n    split-horizon group\n   interface TenGigE0/0/0/2.305\n    split-horizon group\n"
+  },
+  {
+    "id": "iosxr-etree-two-bridges",
+    "feature": "bridge-port-isolation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l2vpn/l2vpn-config-cisco8000/layer-2-bridging-services-w/split-horizon-groups.html",
+    "assumption": "The same bridge-domain label in two groups refers to separate local services. Check that a singleton in the second group is visible.",
+    "native": "interface TenGigE0/0/0/0.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\ninterface TenGigE0/0/0/1.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\ninterface TenGigE0/0/0/2.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\nl2vpn\n bridge group ACCESS\n  bridge-domain RETAIL\n   interface TenGigE0/0/0/0.305\n   interface TenGigE0/0/0/1.305\n    split-horizon group\n   interface TenGigE0/0/0/2.305\n    split-horizon group\ninterface TenGigE0/0/0/0.501 l2transport\n encapsulation dot1q 501\n rewrite ingress tag pop 1 symmetric\ninterface TenGigE0/0/0/1.501 l2transport\n encapsulation dot1q 501\n rewrite ingress tag pop 1 symmetric\nl2vpn\n bridge group BUSINESS\n  bridge-domain RETAIL\n   interface TenGigE0/0/0/0.501\n   interface TenGigE0/0/0/1.501\n    split-horizon group\n"
+  },
+  {
+    "id": "iosxr-etree-hub-pw",
+    "feature": "bridge-port-isolation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l2vpn/l2vpn-config-cisco8000/layer-2-bridging-services-w/split-horizon-groups.html",
+    "assumption": "The local group includes an access pseudowire and one customer attachment. Leave the second attachment in the default group and test remote reachability independently.",
+    "native": "interface TenGigE0/0/0/0.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\ninterface TenGigE0/0/0/1.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\nl2vpn\n bridge group ACCESS\n  bridge-domain RETAIL\n   neighbor 192.0.2.40 pw-id 700\n    split-horizon group\n   interface TenGigE0/0/0/0.305\n   interface TenGigE0/0/0/1.305\n    split-horizon group\n"
+  },
+  {
+    "id": "iosxr-etree-domain-compact",
+    "feature": "evpn-etree",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/25xx/configuration/guide/b-l2vpn-cg-ncs5500-25xx/m-configure-evpn-irb-ncs5500.html",
+    "assumption": "Bridge-wide leaf designation uses the leaf label. Ordinary local attachments inherit the bridge role. Confirm remote leaf filtering and advertisements.",
+    "native": "evpn\n evi 305\n  bgp\n   route-target import 64512:305\n   route-target export 64512:305\n  advertise-mac\ninterface TenGigE0/0/0/0.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\ninterface TenGigE0/0/0/1.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\nl2vpn\n bridge group ACCESS\n  bridge-domain RETAIL\n   etree leaf\n   interface TenGigE0/0/0/0.305\n   interface TenGigE0/0/0/1.305\n   evi 305\n"
+  },
+  {
+    "id": "iosxr-etree-domain-nested",
+    "feature": "evpn-etree",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/25xx/configuration/guide/b-l2vpn-cg-ncs5500-25xx/m-configure-evpn-irb-ncs5500.html",
+    "assumption": "Bridge-wide leaf designation uses the leaf label. Ordinary local attachments inherit the bridge role. Confirm remote leaf filtering and advertisements.",
+    "native": "evpn\n evi 305\n  bgp\n   route-target import 64512:305\n   route-target export 64512:305\n  advertise-mac\ninterface TenGigE0/0/0/0.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\ninterface TenGigE0/0/0/1.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\nl2vpn\n bridge group ACCESS\n  bridge-domain RETAIL\n   etree\n    leaf\n   interface TenGigE0/0/0/0.305\n   interface TenGigE0/0/0/1.305\n   evi 305\n"
+  },
+  {
+    "id": "iosxr-etree-instance-compact",
+    "feature": "evpn-etree",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/25xx/configuration/guide/b-l2vpn-cg-ncs5500-25xx/m-configure-evpn-irb-ncs5500.html",
+    "assumption": "The EVPN instance assigns the leaf designation to the associated bridge. Compare the EVI with each locally attached circuit after commit.",
+    "native": "evpn\n evi 305\n  bgp\n   route-target import 64512:305\n   route-target export 64512:305\n  etree leaf\n  advertise-mac\ninterface TenGigE0/0/0/0.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\ninterface TenGigE0/0/0/1.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\nl2vpn\n bridge group ACCESS\n  bridge-domain RETAIL\n   interface TenGigE0/0/0/0.305\n   interface TenGigE0/0/0/1.305\n   evi 305\n"
+  },
+  {
+    "id": "iosxr-etree-instance-nested",
+    "feature": "evpn-etree",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/25xx/configuration/guide/b-l2vpn-cg-ncs5500-25xx/m-configure-evpn-irb-ncs5500.html",
+    "assumption": "The EVPN instance assigns the leaf designation to the associated bridge. Compare the EVI with each locally attached circuit after commit.",
+    "native": "evpn\n evi 305\n  bgp\n   route-target import 64512:305\n   route-target export 64512:305\n  etree\n   leaf\n  advertise-mac\ninterface TenGigE0/0/0/0.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\ninterface TenGigE0/0/0/1.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\nl2vpn\n bridge group ACCESS\n  bridge-domain RETAIL\n   interface TenGigE0/0/0/0.305\n   interface TenGigE0/0/0/1.305\n   evi 305\n"
+  },
+  {
+    "id": "iosxr-etree-instance-bvi",
+    "feature": "evpn-etree",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/25xx/configuration/guide/b-l2vpn-cg-ncs5500-25xx/m-configure-evpn-irb-ncs5500.html",
+    "assumption": "With integrated routing, configure the EVI as a leaf while the BVI remains a root. Check the routed return path and platform support.",
+    "native": "evpn\n evi 305\n  bgp\n   route-target import 64512:305\n   route-target export 64512:305\n  etree leaf\n  advertise-mac\ninterface BVI305\n ipv4 address 192.0.2.1/24\ninterface TenGigE0/0/0/0.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\ninterface TenGigE0/0/0/1.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\nl2vpn\n bridge group ACCESS\n  bridge-domain RETAIL\n   routed interface BVI305\n   interface TenGigE0/0/0/0.305\n   interface TenGigE0/0/0/1.305\n   evi 305\n"
+  },
+  {
+    "id": "iosxr-etree-compact-targets",
+    "feature": "evpn-etree",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/25xx/configuration/guide/b-l2vpn-cg-ncs5500-25xx/m-configure-evpn-irb-ncs5500.html",
+    "assumption": "Accept compact BGP import and export statements and preserve their directions when canonicalizing the running configuration.",
+    "native": "evpn\n evi 305\n  bgp route-target import 64512:305\n  bgp route-target export 64512:305\n  etree leaf\n  advertise-mac\ninterface TenGigE0/0/0/0.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\nl2vpn\n bridge group ACCESS\n  bridge-domain RETAIL\n   interface TenGigE0/0/0/0.305\n   evi 305\n"
+  },
+  {
+    "id": "iosxr-etree-access",
+    "feature": "bridge-port-isolation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/evpn/evpn-config-cisco8000/wrapper-evpn-e-tree-for-evpn-e-lan/e-tree-implementation-scenarios.html",
+    "assumption": "Only the selected circuit is a leaf. The other attachment retains the default root behavior. Check MAC advertisements for each role.",
+    "native": "evpn\n evi 305\n  bgp\n   route-target import 64512:305\n   route-target export 64512:305\n  advertise-mac\ninterface TenGigE0/0/0/0.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\ninterface TenGigE0/0/0/1.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\nl2vpn\n bridge group ACCESS\n  bridge-domain RETAIL\n   interface TenGigE0/0/0/0.305\n   interface TenGigE0/0/0/1.305\n    etree\n     leaf\n   evi 305\n"
+  },
+  {
+    "id": "iosxr-etree-mixed",
+    "feature": "bridge-port-isolation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/evpn/evpn-config-cisco8000/wrapper-evpn-e-tree-for-evpn-e-lan/e-tree-implementation-scenarios.html",
+    "assumption": "Only the first circuit remains a root. Confirm that same-device leaf-to-leaf traffic is blocked and verify unknown unicast handling on the target.",
+    "native": "evpn\n evi 305\n  bgp\n   route-target import 64512:305\n   route-target export 64512:305\n  advertise-mac\ninterface TenGigE0/0/0/0.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\ninterface TenGigE0/0/0/1.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\ninterface TenGigE0/0/0/2.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\nl2vpn\n bridge group ACCESS\n  bridge-domain RETAIL\n   interface TenGigE0/0/0/0.305\n   interface TenGigE0/0/0/1.305\n    etree\n     leaf\n   interface TenGigE0/0/0/2.305\n    etree\n     leaf\n   evi 305\n"
+  },
+  {
+    "id": "iosxr-etree-mixed-suppressed",
+    "feature": "bridge-port-isolation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/evpn/evpn-config-cisco8000/wrapper-evpn-e-tree-for-evpn-e-lan/e-tree-implementation-scenarios.html",
+    "assumption": "The domain mixes a root and two leaf ports. Suppress unknown unicast separately and verify ARP, multicast, and known unicast.",
+    "native": "evpn\n evi 305\n  bgp\n   route-target import 64512:305\n   route-target export 64512:305\n  advertise-mac\ninterface TenGigE0/0/0/0.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\ninterface TenGigE0/0/0/1.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\ninterface TenGigE0/0/0/2.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\nl2vpn\n bridge group ACCESS\n  bridge-domain RETAIL\n   flooding unknown-unicast disable\n   interface TenGigE0/0/0/0.305\n   interface TenGigE0/0/0/1.305\n    etree\n     leaf\n   interface TenGigE0/0/0/2.305\n    etree\n     leaf\n   evi 305\n"
+  },
+  {
+    "id": "iosxr-etree-access-compact",
+    "feature": "bridge-port-isolation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/evpn/evpn-config-cisco8000/wrapper-evpn-e-tree-for-evpn-e-lan/e-tree-implementation-scenarios.html",
+    "assumption": "One compact AC leaf command describes the same membership as the nested running form. Compare the emitted configuration with the native command reference.",
+    "native": "evpn\n evi 305\n  bgp\n   route-target import 64512:305\n   route-target export 64512:305\n  advertise-mac\ninterface TenGigE0/0/0/0.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\ninterface TenGigE0/0/0/1.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\ninterface TenGigE0/0/0/2.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\nl2vpn\n bridge group ACCESS\n  bridge-domain RETAIL\n   interface TenGigE0/0/0/0.305\n    etree leaf\n   interface TenGigE0/0/0/1.305\n   interface TenGigE0/0/0/2.305\n    etree leaf\n   evi 305\n"
+  },
+  {
+    "id": "iosxr-etree-two-evis",
+    "feature": "evpn-etree",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/25xx/configuration/guide/b-l2vpn-cg-ncs5500-25xx/m-configure-evpn-irb-ncs5500.html",
+    "assumption": "EVI 305 is a leaf and EVI 306 is an independent root. Keep the route targets, bridge identifiers and member assignments separate.",
+    "native": "evpn\n evi 305\n  bgp\n   route-target import 64512:305\n   route-target export 64512:305\n  etree leaf\n  advertise-mac\n evi 306\n  bgp\n   route-target import 64512:306\n   route-target export 64512:306\n  advertise-mac\ninterface TenGigE0/0/0/0.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\ninterface TenGigE0/0/0/1.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\nl2vpn\n bridge group ACCESS\n  bridge-domain RETAIL\n   interface TenGigE0/0/0/0.305\n   interface TenGigE0/0/0/1.305\n   evi 305\ninterface TenGigE0/0/0/0.306 l2transport\n encapsulation dot1q 306\n rewrite ingress tag pop 1 symmetric\ninterface TenGigE0/0/0/1.306 l2transport\n encapsulation dot1q 306\n rewrite ingress tag pop 1 symmetric\nl2vpn\n bridge group ACCESS\n  bridge-domain SECOND\n   interface TenGigE0/0/0/0.306\n   interface TenGigE0/0/0/1.306\n   evi 306\n"
+  },
+  {
+    "id": "iosxr-etree-rt-multihoming",
+    "feature": "evpn-etree",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/evpn/evpn-config-cisco8000/wrapper-evpn-e-tree-for-evpn-e-lan/e-tree-implementation-scenarios.html",
+    "assumption": "This routing policy fragment uses asymmetric targets and the all-active leaf marker. Verify both Ethernet segment peers, the root import policy and platform support before use.",
+    "native": "interface Bundle-Ether10\n description LAB-LEAF\n!\ninterface TenGigE0/0/0/7\n bundle id 10 mode active\n!\nevpn\n evi 305\n  bgp\n   route-target import 64512:305\n   route-target export 64512:5305\n  etree\n   rt-leaf\n  advertise-mac\n interface Bundle-Ether10\n  ethernet-segment\n   identifier type 0 02.00.00.00.00.00.00.00.10\n   bgp route-target 4000.0000.0010\ninterface Bundle-Ether10.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\nl2vpn\n bridge group ACCESS\n  bridge-domain RETAIL\n   interface Bundle-Ether10.305\n   evi 305\n"
+  },
+  {
+    "id": "iosxr-etree-rt-control-word",
+    "feature": "evpn-etree",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/evpn/evpn-config-cisco8000/wrapper-evpn-e-tree-for-evpn-e-lan/e-tree-implementation-scenarios.html",
+    "assumption": "A remote peer must agree on the control word. The shape retains the RT leaf marker independently of the control-word setting.",
+    "native": "interface Bundle-Ether10\n description LAB-LEAF\n!\ninterface TenGigE0/0/0/7\n bundle id 10 mode active\n!\nevpn\n evi 305\n  bgp\n   route-target import 64512:305\n   route-target export 64512:5305\n  etree rt-leaf\n  control-word-disable\n  advertise-mac\n interface Bundle-Ether10\n  ethernet-segment\n   identifier type 0 02.00.00.00.00.00.00.00.10\n   bgp route-target 4000.0000.0010\ninterface Bundle-Ether10.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\ninterface TenGigE0/0/0/1.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\nl2vpn\n bridge group ACCESS\n  bridge-domain RETAIL\n   interface Bundle-Ether10.305\n   interface TenGigE0/0/0/1.305\n   evi 305\n"
+  },
+  {
+    "id": "iosxr-etree-rt-root",
+    "feature": "evpn-etree",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/evpn/evpn-config-cisco8000/wrapper-evpn-e-tree-for-evpn-e-lan/e-tree-implementation-scenarios.html",
+    "assumption": "The root imports the route target advertised by all-active leaves and exports the target they import. Validate each end of the policy with a remote PE.",
+    "native": "evpn\n evi 305\n  bgp\n   route-target import 64512:5305\n   route-target export 64512:305\n  advertise-mac\ninterface TenGigE0/0/0/0.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\nl2vpn\n bridge group ACCESS\n  bridge-domain RETAIL\n   interface TenGigE0/0/0/0.305\n   evi 305\n"
+  },
+  {
+    "id": "iosxr-etree-only-root",
+    "feature": "evpn-etree",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/25xx/configuration/guide/b-l2vpn-cg-ncs5500-25xx/m-configure-evpn-irb-ncs5500.html",
+    "assumption": "Root peer of the leaf-label case. A missing leaf role remains omitted. Test imported MACs and both traffic directions with the leaf PE.",
+    "native": "evpn\n evi 305\n  bgp\n   route-target import 64512:305\n   route-target export 64512:305\n  advertise-mac\ninterface TenGigE0/0/0/0.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\nl2vpn\n bridge group ACCESS\n  bridge-domain RETAIL\n   interface TenGigE0/0/0/0.305\n   evi 305\n"
   }
 ]

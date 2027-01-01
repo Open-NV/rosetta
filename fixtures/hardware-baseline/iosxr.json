@@ -1077,6 +1077,288 @@
       }
     }
   },
+  "iosxr-etree-traffic-hub": {
+    "native_sha256": "cecbe6d326e1dfe8f7fad9ab8d4d107c48ca65869daf10f17f3c69ec6c5df805",
+    "statements": 22,
+    "syntax_sha256": "e3a93e7854a8b353c22e0c8e63523aca8ef749626dfe89c4be683a271d8a9fdc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "TenGigE0/0/0/0.611",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 611,
+                  "pop": 1
+                }
+              },
+              "name": "TenGigE0/0/0/0.611"
+            },
+            {
+              "config": {
+                "name": "TenGigE0/0/0/1.611",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 611,
+                  "pop": 1
+                }
+              },
+              "name": "TenGigE0/0/0/1.611"
+            },
+            {
+              "config": {
+                "name": "TenGigE0/0/0/2.611",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 611,
+                  "pop": 1
+                }
+              },
+              "name": "TenGigE0/0/0/2.611"
+            },
+            {
+              "config": {
+                "name": "TenGigE0/0/0/3.611",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 611,
+                  "pop": 1
+                }
+              },
+              "name": "TenGigE0/0/0/3.611"
+            }
+          ]
+        },
+        "xr-services": {
+          "ethernet-service": [
+            {
+              "group": "ACCESS",
+              "interface": "TenGigE0/0/0/0.611",
+              "kind": "bridge",
+              "name": "BRANCH",
+              "split-horizon": true
+            },
+            {
+              "group": "ACCESS",
+              "interface": "TenGigE0/0/0/1.611",
+              "kind": "bridge",
+              "name": "BRANCH",
+              "split-horizon": true
+            },
+            {
+              "group": "ACCESS",
+              "interface": "TenGigE0/0/0/2.611",
+              "kind": "bridge",
+              "name": "BRANCH",
+              "split-horizon": true
+            },
+            {
+              "group": "ACCESS",
+              "interface": "TenGigE0/0/0/3.611",
+              "kind": "bridge",
+              "name": "BRANCH"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-etree-traffic-irb": {
+    "native_sha256": "d399b7c74a7f65472badb80848c29c52ef7357859fe16b6bf631a6f66d887044",
+    "statements": 23,
+    "syntax_sha256": "bd689a906c6f20a0ab0ae916fe672c81a89d7ac0e8b91564a6913f0d6672d9e5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "BVI405"
+              },
+              "name": "BVI405"
+            },
+            {
+              "config": {
+                "name": "TenGigE0/0/0/0.405",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 405,
+                  "pop": 1
+                }
+              },
+              "name": "TenGigE0/0/0/0.405"
+            },
+            {
+              "config": {
+                "name": "TenGigE0/0/0/1.405",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 405,
+                  "pop": 1
+                }
+              },
+              "name": "TenGigE0/0/0/1.405"
+            }
+          ]
+        },
+        "xr-evpn": {
+          "bridge-association": [
+            {
+              "bridge-domain": "IRB",
+              "evi": 305,
+              "group": "ACCESS"
+            }
+          ],
+          "evi": [
+            {
+              "advertise-mac": true,
+              "bgp": true,
+              "etree-role": "leaf",
+              "id": 305,
+              "route-target-export": [
+                "64512:305"
+              ],
+              "route-target-import": [
+                "64512:305"
+              ]
+            }
+          ],
+          "profile": "iosxr"
+        },
+        "xr-services": {
+          "ethernet-service": [
+            {
+              "group": "ACCESS",
+              "interface": "TenGigE0/0/0/0.405",
+              "kind": "bridge",
+              "name": "IRB"
+            },
+            {
+              "group": "ACCESS",
+              "interface": "TenGigE0/0/0/1.405",
+              "kind": "bridge",
+              "name": "IRB"
+            }
+          ],
+          "profile": "iosxr",
+          "xr-bridge-settings": [
+            {
+              "bridge-domain": "IRB",
+              "group": "ACCESS",
+              "routed-interface": "BVI405"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-etree-traffic-remote": {
+    "native_sha256": "27ee068c0b20052e6e806a8a6af6cd4b948f4c4c126f9b9541a6b347d67b2733",
+    "statements": 27,
+    "syntax_sha256": "bced56031f9e20272b364ae2d73b1978d3ef150852b6da5d2e9ee076678e24ca",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "TenGigE0/0/0/0.405",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 405,
+                  "pop": 1
+                }
+              },
+              "name": "TenGigE0/0/0/0.405"
+            },
+            {
+              "config": {
+                "name": "TenGigE0/0/0/1.405",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 405,
+                  "pop": 1
+                }
+              },
+              "name": "TenGigE0/0/0/1.405"
+            },
+            {
+              "config": {
+                "name": "TenGigE0/0/0/2.405",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 405,
+                  "pop": 1
+                }
+              },
+              "name": "TenGigE0/0/0/2.405"
+            }
+          ]
+        },
+        "xr-evpn": {
+          "bridge-association": [
+            {
+              "bridge-domain": "REMOTE",
+              "evi": 305,
+              "group": "ACCESS"
+            }
+          ],
+          "evi": [
+            {
+              "advertise-mac": true,
+              "bgp": true,
+              "id": 305,
+              "route-target-export": [
+                "64512:305"
+              ],
+              "route-target-import": [
+                "64512:305"
+              ]
+            }
+          ],
+          "profile": "iosxr"
+        },
+        "xr-services": {
+          "ethernet-service": [
+            {
+              "etree-role": "leaf",
+              "group": "ACCESS",
+              "interface": "TenGigE0/0/0/0.405",
+              "kind": "bridge",
+              "name": "REMOTE"
+            },
+            {
+              "group": "ACCESS",
+              "interface": "TenGigE0/0/0/1.405",
+              "kind": "bridge",
+              "name": "REMOTE"
+            },
+            {
+              "etree-role": "leaf",
+              "group": "ACCESS",
+              "interface": "TenGigE0/0/0/2.405",
+              "kind": "bridge",
+              "name": "REMOTE"
+            }
+          ],
+          "profile": "iosxr",
+          "xr-bridge-settings": [
+            {
+              "bridge-domain": "REMOTE",
+              "flooding": "unknown-unicast-disable",
+              "group": "ACCESS"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxr-fabric-fec-monitor-disabled": {
     "native_sha256": "b8ca7017c34ac5519b5942c6f1b973dc9ccf6113d7d26fb0fc7439e32c26adf6",
     "statements": 1,

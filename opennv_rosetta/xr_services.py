@@ -3,6 +3,7 @@
 import ipaddress
 import re
 
+from . import xr_etree
 from .model import ConfigError
 from .static_fdb import normalize_mac
 from .xr_interfaces import BUNDLE, ETHERNET, SUBINTERFACE, bvi_name, normalize_name
@@ -400,7 +401,9 @@ def validate(data):
         common = {"kind", "interface", "name", "group"}
         if row["kind"] == "bridge":
             require(
-                set(row) <= common | {"attachment-security", "split-horizon", "static-mac-address"}
+                set(row)
+                <= common
+                | {"attachment-security", "split-horizon", "static-mac-address", "etree-role"}
             )
             if "static-mac-address" in row:
                 _static_entries(row["static-mac-address"], static, (row["group"], row["name"]))
@@ -408,6 +411,8 @@ def validate(data):
                 validate_attachment_security(row["attachment-security"])
             if "split-horizon" in row:
                 require(row["split-horizon"] is True)
+            if "etree-role" in row:
+                require(row["etree-role"] == "leaf")
             continue
         require(row["kind"] == "pseudowire")
         require(set(row) <= common | {"neighbor", "pw-id", "pw-class", "backup", "neighbor-ipv4"})
@@ -765,7 +770,11 @@ class Projection:
             security = bridge.get("attachment-security", {})
             base = parents[:4]
             pending_key = (bridge["group"], bridge["name"], bridge["interface"])
+            if parents == (*base, "etree"):
+                return xr_etree.consume(bridge, line, nested=True)
             if parents == base:
+                if xr_etree.consume(bridge, line):
+                    return True
                 if match := re.fullmatch(r"static-mac-address (\S+)", line):
                     bridge.setdefault("static-mac-address", []).append(_static_mac(match[1]))
                     return True
@@ -919,6 +928,7 @@ def render(profile, data):
         else:
             output.extend([f" xconnect group {row['group']}", f"  p2p {row['name']}"])
         output.append(f"   interface {row['interface']}")
+        output.extend(xr_etree.lines(row, 4))
         if row["kind"] == "bridge" and row.get("split-horizon"):
             output.append("    split-horizon group")
         if "attachment-security" in row:

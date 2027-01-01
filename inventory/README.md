@@ -118,7 +118,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Trunk VLANs | V | P | C | V | P | V | V | V | Native, allowed all/none, add/remove/except, disjoint ranges and tagging |
 | SVI and IRB | T | P | C | T | P | V | V | V | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
 | VTP and DTP | V | P | ? | P | ? | - | - | - | Version, domain, pruning, server/client/transparent and negotiation |
-| Private VLAN | X | P | H | P | ? | P | ? | P | Local protected ports, isolated bridge members, isolated and community VLANs, promiscuous ports, associations and trunk mapping |
+| Private VLAN | X | P | H | P | P | P | ? | P | Local protected ports, isolated bridge members, XR attachment split horizon, isolated and community VLANs, promiscuous ports, associations and trunk mapping |
 | Bridging and FDB | P | P | C | V | V | V | V | V | Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast and multicast flood blocking |
 | STP | T | P | C | T | P | V | P | V | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | V | P | C | V | P | V | P | P | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
@@ -237,7 +237,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | GRE and IP tunnels | V | V | C | P | V | V | P | V | Source/destination, key, keepalives, DF, tunnel VRF, IPv6 and PMTUD |
 | DMVPN and NHRP | P | V | ? | ? | - | - | - | P | Hub/spoke, NHS, redirect, shortcut, multicast mapping and tunnel protection |
 | VXLAN | ? | P | ? | V | P | V | V | V | VTEP/NVE, source loopback, UDP port, VLAN/VNI, VRF/VNI, replication and flood lists |
-| EVPN | ? | P | ? | V | V | V | P | V | Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB and suppression |
+| EVPN | ? | P | ? | V | V | V | P | V | Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB, E-Tree leaf scope and suppression |
 | EVPN multihoming | ? | P | ? | P | V | P | P | P | ESI, DF election, aliasing, mass withdrawal and split horizon |
 | DC interconnect | ? | P | ? | P | P | P | ? | ? | Multisite, border gateway, split horizon, VNI translation and storm control |
 | LISP and fabric access | P | P | C | H | P | ? | - | - | EID, RLOC, map resolver/server, instance IDs and policy groups |

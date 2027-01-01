@@ -5,6 +5,7 @@ from __future__ import annotations
 import ipaddress
 import re
 
+from . import xr_etree
 from .model import ConfigError
 from .native import Statement
 
@@ -76,7 +77,15 @@ def validate(data: dict) -> None:
         _require(
             isinstance(row, dict)
             and set(row)
-            <= {"id", "bgp", "route-target-import", "route-target-export", "advertise-mac"}
+            <= {
+                "id",
+                "bgp",
+                "route-target-import",
+                "route-target-export",
+                "advertise-mac",
+                "etree-role",
+                "control-word-disable",
+            }
         )
         evi = row.get("id")
         _require(type(evi) is int and 1 <= evi <= 65534 and evi not in evis)
@@ -90,7 +99,9 @@ def validate(data: dict) -> None:
             _require(isinstance(targets, list) and len(targets) == len(set(targets)))
             for target in targets:
                 _rt(target)
-        for flag in ("bgp", "advertise-mac"):
+        if "etree-role" in row:
+            _require(row["etree-role"] in ("leaf", "rt-leaf"))
+        for flag in ("bgp", "advertise-mac", "control-word-disable"):
             _require(flag not in row or row[flag] is True)
     used_interfaces = set()
     used_esis = set()
@@ -150,7 +161,8 @@ def validate(data: dict) -> None:
     standalone_vnis = set()
     for row in data.get("bridge-association", []):
         _require(
-            isinstance(row, dict) and set(row) <= {"group", "bridge-domain", "evi", "member-vni"}
+            isinstance(row, dict)
+            and set(row) <= {"group", "bridge-domain", "evi", "member-vni", "etree-role"}
         )
         _require({"group", "bridge-domain"} <= set(row) and bool({"evi", "member-vni"} & set(row)))
         group, bridge = row["group"], row["bridge-domain"]
@@ -162,6 +174,8 @@ def validate(data: dict) -> None:
         if "evi" in row:
             evi = row["evi"]
             _require(type(evi) is int and 1 <= evi <= 65534)
+        if "etree-role" in row:
+            _require(row["etree-role"] == "leaf" and "evi" in row)
         if "member-vni" in row:
             vni = row["member-vni"]
             _require(type(vni) is int and 1 <= vni <= 16777215)
@@ -253,9 +267,23 @@ class Projection:
                 return True
             if line.startswith(("overlay-encapsulation ", "source-interface ", "member vni ")):
                 _require(False)
+        if parents and parents[-1] == "etree":
+            if len(parents) == 3 and parents[0] == "evpn" and parents[1].startswith("evi "):
+                return xr_etree.consume(
+                    self._evi(_evi(parents[1][4:])), line, nested=True, evi=True
+                )
+            if (
+                len(parents) == 4
+                and parents[0] == "l2vpn"
+                and parents[1].startswith("bridge group ")
+                and parents[2].startswith("bridge-domain ")
+            ):
+                return xr_etree.consume(
+                    self._bridge(parents[1][13:], parents[2][14:]), line, nested=True
+                )
         if parents == ("evpn",):
             if match := re.fullmatch(r"evi ([0-9]+)", line):
-                evi = int(match[1])
+                evi = _evi(match[1])
                 row = self._evi(evi)
                 _require(evi not in self._evi_headers)
                 self._evi_headers.add(evi)
@@ -278,10 +306,16 @@ class Projection:
             if line == "bgp":
                 _once(row, "bgp", True)
                 return True
-            if line == "advertise-mac":
-                _once(row, "advertise-mac", True)
+            if line in ("advertise-mac", "control-word-disable"):
+                _once(row, line, True)
                 return True
-            return False
+            if target := re.fullmatch(r"bgp route-target (import|export) (\S+)", line):
+                row["bgp"] = True
+                values = row.setdefault("route-target-" + target[1], [])
+                _require(target[2] not in values)
+                values.append(target[2])
+                return True
+            return xr_etree.consume(row, line, evi=True)
         if (
             len(parents) == 3
             and parents[0] == "evpn"
@@ -338,9 +372,11 @@ class Projection:
             and parents[2].startswith("bridge-domain ")
         ):
             group, bridge = parents[1][13:], parents[2][14:]
+            if line == "etree" or line.startswith("etree "):
+                return xr_etree.consume(self._bridge(group, bridge), line)
             if match := re.fullmatch(r"evi ([0-9]+)", line):
                 row = self._bridge(group, bridge)
-                _once(row, "evi", int(match[1]))
+                _once(row, "evi", _evi(match[1]))
                 return True
             if match := re.fullmatch(r"member vni ([0-9]+)", line):
                 row = self._bridge(group, bridge)
@@ -372,6 +408,9 @@ def render(profile: str, data: dict) -> str:
                     lines.append(f"   route-target import {target}")
                 for target in row.get("route-target-export", []):
                     lines.append(f"   route-target export {target}")
+            lines.extend(xr_etree.lines(row, 2))
+            if row.get("control-word-disable"):
+                lines.append("  control-word-disable")
             if row.get("advertise-mac"):
                 lines.append("  advertise-mac")
         for row in data.get("ethernet-segment", []):
@@ -394,6 +433,7 @@ def render(profile: str, data: dict) -> str:
                     f"  bridge-domain {row['bridge-domain']}",
                 ]
             )
+            lines.extend(xr_etree.lines(row, 3))
             if "evi" in row:
                 lines.append(f"   evi {row['evi']}")
             if "member-vni" in row:

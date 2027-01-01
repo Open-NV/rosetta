@@ -10,9 +10,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe | [286](../fixtures/typed/iosxe.json) | [713](../fixtures/research/iosxe.json) | 690 | 0 | 177 |
 | iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [315](../fixtures/research/iosxe_sdwan.json) | 305 | 0 | 104 |
 | nxos | [246](../fixtures/typed/nxos.json) | [453](../fixtures/research/nxos.json) | 426 | 0 | 149 |
-| iosxr | [192](../fixtures/typed/iosxr.json) | [551](../fixtures/research/iosxr.json) | 476 | 52 | 142 |
+| iosxr | [192](../fixtures/typed/iosxr.json) | [574](../fixtures/research/iosxr.json) | 499 | 52 | 144 |
 | eos | [260](../fixtures/typed/eos.json) | [579](../fixtures/research/eos.json) | 558 | 0 | 165 |
-| sonic | [147](../fixtures/typed/sonic.json) | [637](../fixtures/research/sonic.json) | 634 | 0 | 193 |
+| sonic | [147](../fixtures/typed/sonic.json) | [661](../fixtures/research/sonic.json) | 658 | 0 | 194 |
 | vyos | [260](../fixtures/typed/vyos.json) | [587](../fixtures/research/vyos.json) | 576 | 0 | 175 |
 
 ## ios
@@ -2587,6 +2587,29 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-rpl-destination-permit-otherwise | routing-policy | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/25xx/b-routing-cg-25xx-ncs540.pdf#page=206) |
 | iosxr-rpl-destination-ipv4-lengths | routing-policy | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/25xx/b-routing-cg-25xx-ncs540.pdf#page=195) |
 | iosxr-rpl-destination-ipv6-lengths | routing-policy | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/25xx/b-routing-cg-25xx-ncs540.pdf#page=195) |
+| iosxr-etree-pair | bridge-port-isolation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l2vpn/l2vpn-config-cisco8000/layer-2-bridging-services-w/split-horizon-groups.html) |
+| iosxr-etree-one | bridge-port-isolation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l2vpn/l2vpn-config-cisco8000/layer-2-bridging-services-w/split-horizon-groups.html) |
+| iosxr-etree-removed | bridge-port-isolation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l2vpn/l2vpn-config-cisco8000/layer-2-bridging-services-w/split-horizon-groups.html) |
+| iosxr-etree-physical | bridge-port-isolation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l2vpn/l2vpn-config-cisco8000/layer-2-bridging-services-w/split-horizon-groups.html) |
+| iosxr-etree-four | bridge-port-isolation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l2vpn/l2vpn-config-cisco8000/layer-2-bridging-services-w/split-horizon-groups.html) |
+| iosxr-etree-flood | bridge-port-isolation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l2vpn/l2vpn-config-cisco8000/layer-2-bridging-services-w/split-horizon-groups.html) |
+| iosxr-etree-two-bridges | bridge-port-isolation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l2vpn/l2vpn-config-cisco8000/layer-2-bridging-services-w/split-horizon-groups.html) |
+| iosxr-etree-hub-pw | bridge-port-isolation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l2vpn/l2vpn-config-cisco8000/layer-2-bridging-services-w/split-horizon-groups.html) |
+| iosxr-etree-domain-compact | evpn-etree | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/25xx/configuration/guide/b-l2vpn-cg-ncs5500-25xx/m-configure-evpn-irb-ncs5500.html) |
+| iosxr-etree-domain-nested | evpn-etree | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/25xx/configuration/guide/b-l2vpn-cg-ncs5500-25xx/m-configure-evpn-irb-ncs5500.html) |
+| iosxr-etree-instance-compact | evpn-etree | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/25xx/configuration/guide/b-l2vpn-cg-ncs5500-25xx/m-configure-evpn-irb-ncs5500.html) |
+| iosxr-etree-instance-nested | evpn-etree | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/25xx/configuration/guide/b-l2vpn-cg-ncs5500-25xx/m-configure-evpn-irb-ncs5500.html) |
+| iosxr-etree-instance-bvi | evpn-etree | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/25xx/configuration/guide/b-l2vpn-cg-ncs5500-25xx/m-configure-evpn-irb-ncs5500.html) |
+| iosxr-etree-compact-targets | evpn-etree | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/25xx/configuration/guide/b-l2vpn-cg-ncs5500-25xx/m-configure-evpn-irb-ncs5500.html) |
+| iosxr-etree-access | bridge-port-isolation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/evpn/evpn-config-cisco8000/wrapper-evpn-e-tree-for-evpn-e-lan/e-tree-implementation-scenarios.html) |
+| iosxr-etree-mixed | bridge-port-isolation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/evpn/evpn-config-cisco8000/wrapper-evpn-e-tree-for-evpn-e-lan/e-tree-implementation-scenarios.html) |
+| iosxr-etree-mixed-suppressed | bridge-port-isolation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/evpn/evpn-config-cisco8000/wrapper-evpn-e-tree-for-evpn-e-lan/e-tree-implementation-scenarios.html) |
+| iosxr-etree-access-compact | bridge-port-isolation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/evpn/evpn-config-cisco8000/wrapper-evpn-e-tree-for-evpn-e-lan/e-tree-implementation-scenarios.html) |
+| iosxr-etree-two-evis | evpn-etree | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/25xx/configuration/guide/b-l2vpn-cg-ncs5500-25xx/m-configure-evpn-irb-ncs5500.html) |
+| iosxr-etree-rt-multihoming | evpn-etree | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/evpn/evpn-config-cisco8000/wrapper-evpn-e-tree-for-evpn-e-lan/e-tree-implementation-scenarios.html) |
+| iosxr-etree-rt-control-word | evpn-etree | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/evpn/evpn-config-cisco8000/wrapper-evpn-e-tree-for-evpn-e-lan/e-tree-implementation-scenarios.html) |
+| iosxr-etree-rt-root | evpn-etree | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/evpn/evpn-config-cisco8000/wrapper-evpn-e-tree-for-evpn-e-lan/e-tree-implementation-scenarios.html) |
+| iosxr-etree-only-root | evpn-etree | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/25xx/configuration/guide/b-l2vpn-cg-ncs5500-25xx/m-configure-evpn-irb-ncs5500.html) |
 
 ## eos
 
@@ -3813,6 +3836,30 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-netconf-startup-manual | netconf | Typed | [Source](https://github.com/sonic-net/sonic-utilities/blob/master/config/feature.py) |
 | sonic-netconf-startup-delayed | netconf | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/pull/19492) |
 | sonic-netconf-startup-local | netconf | Typed | [Source](https://github.com/sonic-net/sonic-utilities/blob/master/config/feature.py) |
+| sonic-mclag-unique-peer-a | mclag-unique-ip | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang) |
+| sonic-mclag-unique-peer-b | mclag-unique-ip | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang) |
+| sonic-mclag-unique-minimum | mclag-unique-ip | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang) |
+| sonic-mclag-unique-maximum | mclag-unique-ip | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang) |
+| sonic-mclag-unique-physical | mclag-unique-ip | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang) |
+| sonic-mclag-unique-two | mclag-unique-ip | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang) |
+| sonic-mclag-unique-keepalive-only | mclag-unique-ip | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang) |
+| sonic-mclag-unique-timeout-only | mclag-unique-ip | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang) |
+| sonic-mclag-unique-explicit-defaults | mclag-unique-ip | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang) |
+| sonic-mclag-unique-maximum-timers | mclag-unique-ip | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang) |
+| sonic-mclag-unique-absent | mclag-unique-ip | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang) |
+| sonic-mclag-unique-minimum-timers | mclag-unique-ip | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang) |
+| sonic-mclag-lanes-peer-a | mclag-unique-ip | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang) |
+| sonic-mclag-lanes-peer-b | mclag-unique-ip | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang) |
+| sonic-mclag-lanes-minimum | mclag-unique-ip | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang) |
+| sonic-mclag-lanes-maximum | mclag-unique-ip | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang) |
+| sonic-mclag-lanes-physical | mclag-unique-ip | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang) |
+| sonic-mclag-lanes-two | mclag-unique-ip | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang) |
+| sonic-mclag-lanes-keepalive-only | mclag-unique-ip | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang) |
+| sonic-mclag-lanes-timeout-only | mclag-unique-ip | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang) |
+| sonic-mclag-lanes-explicit-defaults | mclag-unique-ip | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang) |
+| sonic-mclag-lanes-maximum-timers | mclag-unique-ip | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang) |
+| sonic-mclag-lanes-absent | mclag-unique-ip | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang) |
+| sonic-mclag-lanes-minimum-timers | mclag-unique-ip | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang) |
 
 ## vyos
 

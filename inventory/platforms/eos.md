@@ -103,7 +103,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Trunk VLANs | V | [local-readback 214](#source-214) · [local-readback 302](#source-302) · [local-readback 395](#source-395) · [local-readback 396](#source-396) · [local-readback 500](#source-500) · [local-readback 614](#source-614) · [local-readback 658](#source-658) · [local-readback 666](#source-666) · [local-software-forwarding 667](#source-667) · [local-readback 786](#source-786) · [local-incomplete 1345](#source-1345) · [local-readback 1346](#source-1346) · [local-readback 1348](#source-1348) · [local-readback 1492](#source-1492) · [local-software-forwarding 1493](#source-1493) · [local-readback 1494](#source-1494) · [local-software-forwarding 1496](#source-1496) | [Path](../schema/search.md#match-eos-trunk-vlans) | [Vector 9](../../fixtures/typed/eos.json#L2539) · [Strict 1](../../fixtures/research/eos.json#L10) | Native, allowed all/none, add/remove/except, disjoint ranges and tagging |
 | SVI and IRB | V | [local-readback 214](#source-214) · [local-readback 302](#source-302) · [local-readback 786](#source-786) | — | [Strict 2](../../fixtures/research/eos.json#L17) | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
 | VTP and DTP | - | — | — | — | Version, domain, pruning, server/client/transparent and negotiation |
-| Private VLAN | P | [local-readback 614](#source-614) | — | [Strict 5](../../fixtures/research/eos.json#L773) | Local protected ports, isolated bridge members, isolated and community VLANs, promiscuous ports, associations and trunk mapping |
+| Private VLAN | P | [local-readback 614](#source-614) · [local-incomplete 1667](#source-1667) · [local-incomplete 1668](#source-1668) · [local-software-forwarding 1669](#source-1669) | — | [Strict 5](../../fixtures/research/eos.json#L773) | Local protected ports, isolated bridge members, XR attachment split horizon, isolated and community VLANs, promiscuous ports, associations and trunk mapping |
 | Bridging and FDB | V | [local-mismatch 394](#source-394) · [local-readback 396](#source-396) · [local-readback 868](#source-868) · [local-mismatch 1114](#source-1114) · [local-readback 1115](#source-1115) · [local-software-forwarding 1116](#source-1116) · [local-mismatch 1117](#source-1117) · [local-software-forwarding 1118](#source-1118) · [local-readback 1305](#source-1305) · [local-software-forwarding 1306](#source-1306) · [local-control-plane 1495](#source-1495) · [local-software-forwarding 1496](#source-1496) | — | [Vector 3](../../fixtures/typed/eos.json#L4425) · [Strict 16](../../fixtures/research/eos.json#L962) · [Inspect 1](../../fixtures/research/eos.json#L780) | Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast and multicast flood blocking |
 | STP | V | [local-readback 499](#source-499) · [local-readback 786](#source-786) | [Path](../schema/search.md#match-eos-stp) | [Strict 1](../../fixtures/research/eos.json#L164) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | V | [local-readback 499](#source-499) | [Path](../schema/search.md#match-eos-stp-edge-protection) | [Strict 1](../../fixtures/research/eos.json#L787) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
@@ -222,7 +222,7 @@ Example links open the first case in each group. Vector includes independent exp
 | GRE and IP tunnels | V | [caveat 789](#source-789) · [local-readback 922](#source-922) | — | [Strict 1](../../fixtures/research/eos.json#L535) | Source/destination, key, keepalives, DF, tunnel VRF, IPv6 and PMTUD |
 | DMVPN and NHRP | - | — | — | — | Hub/spoke, NHS, redirect, shortcut, multicast mapping and tunnel protection |
 | VXLAN | V | [local-mismatch 549](#source-549) · [local-readback 551](#source-551) · [caveat 789](#source-789) | [Path](../schema/search.md#match-eos-vxlan) | [Vector 3](../../fixtures/typed/eos.json#L3383) · [Strict 3](../../fixtures/research/eos.json#L80) | VTEP/NVE, source loopback, UDP port, VLAN/VNI, VRF/VNI, replication and flood lists |
-| EVPN | V | [local-readback 550](#source-550) · [local-readback 551](#source-551) | [Path](../schema/search.md#match-eos-evpn) | [Vector 5](../../fixtures/typed/eos.json#L3202) · [Strict 4](../../fixtures/research/eos.json#L129) | Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB and suppression |
+| EVPN | V | [local-readback 550](#source-550) · [local-readback 551](#source-551) | [Path](../schema/search.md#match-eos-evpn) | [Vector 5](../../fixtures/typed/eos.json#L3202) · [Strict 4](../../fixtures/research/eos.json#L129) | Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB, E-Tree leaf scope and suppression |
 | EVPN multihoming | P | [local-readback 550](#source-550) · [local-readback 551](#source-551) · [local-mismatch 1604](#source-1604) · [local-readback 1605](#source-1605) | [Path](../schema/search.md#match-eos-evpn-multihoming) | [Vector 7](../../fixtures/typed/eos.json#L3491) · [Strict 4](../../fixtures/research/eos.json#L521) | ESI, DF election, aliasing, mass withdrawal and split horizon |
 | DC interconnect | P | [local-incomplete 889](#source-889) · [local-mismatch 891](#source-891) · [local-mismatch 892](#source-892) | — | [Vector 1](../../fixtures/typed/eos.json#L4885) · [Strict 1](../../fixtures/research/eos.json#L1221) | Multisite, border gateway, split horizon, VNI translation and storm control |
 | LISP and fabric access | ? | — | — | — | EID, RLOC, map resolver/server, instance IDs and policy groups |
@@ -2770,3 +2770,21 @@ SSH host-key scanning on loopback port 830 succeeded. The probe received no serv
 **local-incomplete** · [cEOSarm 4.35.8M NETCONF SSH confirmation](../../fixtures/captures/eos/netconf-read/ssh-trial-2.json)
 
 The lab reached SSH authentication and subsystem acceptance on loopback. The server hello did not arrive in 25 or 95 seconds. Neither trial sent a get-config request. No conclusion about data access or support on another release.
+
+### Source 1667
+
+**local-incomplete** · [cEOSarm-lab 4.35.8M private VLAN traffic trial 0](../../fixtures/captures/eos/pvlan/forwarding-0.json)
+
+The initial same-VLAN traffic check failed and the guest did not finish restoring its settings. No forwarding conclusion.
+
+### Source 1668
+
+**local-incomplete** · [cEOSarm-lab 4.35.8M private VLAN traffic trial 1](../../fixtures/captures/eos/pvlan/forwarding-1.json)
+
+The initial traffic check passed. Isolated hosts received no frames from each other and the primary port path remained open. Restoration stopped before a final traffic check.
+
+### Source 1669
+
+**local-software-forwarding** · [cEOSarm-lab 4.35.8M private VLAN traffic trial 2](../../fixtures/captures/eos/pvlan/forwarding-2.json)
+
+All 32 marked broadcasts arrived before isolation. Between the two isolated ports none of 16 arrived. All 16 on the tested path to and from the primary port arrived. Removing the test settings restored all 32 deliveries. Unicast, community and physical forwarding remain open.

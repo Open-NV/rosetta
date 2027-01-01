@@ -12971,6 +12971,1027 @@
       }
     }
   },
+  "sonic-mclag-lanes-absent": {
+    "native_sha256": "b75bfbb77cf54f63911ea8cb44cd966a64d39744c454536302e9db2287f2e519",
+    "statements": 8,
+    "syntax_sha256": "b1010caef1da247c79c1bdc9ca147dffa4c72e08d46840814e44bb57a59f58f6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "aggregate-id": "PortChannel2001",
+                "enabled": true,
+                "lanes": "16,17,18,19",
+                "name": "Ethernet16",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet16"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel2002",
+                "enabled": true,
+                "lanes": "24,25,26,27",
+                "name": "Ethernet24",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet24"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2001"
+              },
+              "name": "PortChannel2001"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2002"
+              },
+              "name": "PortChannel2002"
+            }
+          ]
+        },
+        "sonic-switching": {
+          "mclag-domain": [
+            {
+              "domain-id": 301,
+              "peer-address": "192.0.2.12",
+              "peer-link": "PortChannel2001",
+              "source-address": "192.0.2.11"
+            }
+          ],
+          "mclag-member": [
+            {
+              "domain-id": 301,
+              "interface": "PortChannel2002",
+              "type": "PortChannel"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-mclag-lanes-explicit-defaults": {
+    "native_sha256": "a3bf387a87f711680d35055a7d1c7aa6b3c9c21b3500b42235d4a05fc96c36d1",
+    "statements": 10,
+    "syntax_sha256": "7a160bf4b0245c574506650c89f7176bd0878e7af95149b6b8f2171d28184e27",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "aggregate-id": "PortChannel2001",
+                "enabled": true,
+                "lanes": "16,17,18,19",
+                "name": "Ethernet16",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet16"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel2002",
+                "enabled": true,
+                "lanes": "24,25,26,27",
+                "name": "Ethernet24",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet24"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2001"
+              },
+              "name": "PortChannel2001"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2002"
+              },
+              "name": "PortChannel2002"
+            }
+          ]
+        },
+        "sonic-switching": {
+          "mclag-domain": [
+            {
+              "domain-id": 301,
+              "keepalive-interval": 1,
+              "peer-address": "192.0.2.12",
+              "peer-link": "PortChannel2001",
+              "session-timeout": 30,
+              "source-address": "192.0.2.11"
+            }
+          ],
+          "mclag-member": [
+            {
+              "domain-id": 301,
+              "interface": "PortChannel2002",
+              "type": "PortChannel"
+            }
+          ],
+          "mclag-unique-ip": [
+            {
+              "enabled": true,
+              "vlan-id": 125
+            }
+          ],
+          "profile": "sonic"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 125
+              },
+              "vlan-id": 125
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-mclag-lanes-keepalive-only": {
+    "native_sha256": "ea79b05d0b670826358fadf02100aa77d667035b1cb198d421aeb27118ce3b99",
+    "statements": 10,
+    "syntax_sha256": "35dd2348e77756c88d865e50426caeb289b749b698c84e269e8437d7268b6436",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "aggregate-id": "PortChannel2001",
+                "enabled": true,
+                "lanes": "16,17,18,19",
+                "name": "Ethernet16",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet16"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel2002",
+                "enabled": true,
+                "lanes": "24,25,26,27",
+                "name": "Ethernet24",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet24"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2001"
+              },
+              "name": "PortChannel2001"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2002"
+              },
+              "name": "PortChannel2002"
+            }
+          ]
+        },
+        "sonic-switching": {
+          "mclag-domain": [
+            {
+              "domain-id": 301,
+              "keepalive-interval": 10,
+              "peer-address": "192.0.2.12",
+              "peer-link": "PortChannel2001",
+              "source-address": "192.0.2.11"
+            }
+          ],
+          "mclag-member": [
+            {
+              "domain-id": 301,
+              "interface": "PortChannel2002",
+              "type": "PortChannel"
+            }
+          ],
+          "mclag-unique-ip": [
+            {
+              "enabled": true,
+              "vlan-id": 125
+            }
+          ],
+          "profile": "sonic"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 125
+              },
+              "vlan-id": 125
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-mclag-lanes-maximum": {
+    "native_sha256": "0f9956915fc56a51aa05c81b5b3a9852acfc6c1ed6129190157746d8c9dcecd7",
+    "statements": 10,
+    "syntax_sha256": "aeb3394e7bfa12a7c8e8508f217f8d5383bc759c3b2a658fb00da4daaaa0f724",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "aggregate-id": "PortChannel2001",
+                "enabled": true,
+                "lanes": "16,17,18,19",
+                "name": "Ethernet16",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet16"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel2002",
+                "enabled": true,
+                "lanes": "24,25,26,27",
+                "name": "Ethernet24",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet24"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2001"
+              },
+              "name": "PortChannel2001"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2002"
+              },
+              "name": "PortChannel2002"
+            }
+          ]
+        },
+        "sonic-switching": {
+          "mclag-domain": [
+            {
+              "domain-id": 4095,
+              "peer-address": "192.0.2.12",
+              "peer-link": "PortChannel2001",
+              "source-address": "192.0.2.11"
+            }
+          ],
+          "mclag-member": [
+            {
+              "domain-id": 4095,
+              "interface": "PortChannel2002",
+              "type": "PortChannel"
+            }
+          ],
+          "mclag-unique-ip": [
+            {
+              "enabled": true,
+              "vlan-id": 4094
+            }
+          ],
+          "profile": "sonic"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 4094
+              },
+              "vlan-id": 4094
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-mclag-lanes-maximum-timers": {
+    "native_sha256": "f08c5dabb861c83271119bf36ab187d1e9f907c6e31c3ca8bb7d876565b46a99",
+    "statements": 10,
+    "syntax_sha256": "c6242ce84eb6f442e68e5bc7182615558ef983c4be09ee06fd67d4ba781aa78a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "aggregate-id": "PortChannel2001",
+                "enabled": true,
+                "lanes": "16,17,18,19",
+                "name": "Ethernet16",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet16"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel2002",
+                "enabled": true,
+                "lanes": "24,25,26,27",
+                "name": "Ethernet24",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet24"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2001"
+              },
+              "name": "PortChannel2001"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2002"
+              },
+              "name": "PortChannel2002"
+            }
+          ]
+        },
+        "sonic-switching": {
+          "mclag-domain": [
+            {
+              "domain-id": 301,
+              "keepalive-interval": 60,
+              "peer-address": "192.0.2.12",
+              "peer-link": "PortChannel2001",
+              "session-timeout": 3600,
+              "source-address": "192.0.2.11"
+            }
+          ],
+          "mclag-member": [
+            {
+              "domain-id": 301,
+              "interface": "PortChannel2002",
+              "type": "PortChannel"
+            }
+          ],
+          "mclag-unique-ip": [
+            {
+              "enabled": true,
+              "vlan-id": 125
+            }
+          ],
+          "profile": "sonic"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 125
+              },
+              "vlan-id": 125
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-mclag-lanes-minimum": {
+    "native_sha256": "110075ad0818fefa1ec507023ed43b4f61ceb1d981e085953aa806d3dbc14509",
+    "statements": 10,
+    "syntax_sha256": "713fd191863351484a6e817c8cabad236943a23b0dd6666d1df0f69168b5e974",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "aggregate-id": "PortChannel2001",
+                "enabled": true,
+                "lanes": "16,17,18,19",
+                "name": "Ethernet16",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet16"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel2002",
+                "enabled": true,
+                "lanes": "24,25,26,27",
+                "name": "Ethernet24",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet24"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2001"
+              },
+              "name": "PortChannel2001"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2002"
+              },
+              "name": "PortChannel2002"
+            }
+          ]
+        },
+        "sonic-switching": {
+          "mclag-domain": [
+            {
+              "domain-id": 1,
+              "peer-address": "192.0.2.12",
+              "peer-link": "PortChannel2001",
+              "source-address": "192.0.2.11"
+            }
+          ],
+          "mclag-member": [
+            {
+              "domain-id": 1,
+              "interface": "PortChannel2002",
+              "type": "PortChannel"
+            }
+          ],
+          "mclag-unique-ip": [
+            {
+              "enabled": true,
+              "vlan-id": 125
+            }
+          ],
+          "profile": "sonic"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 125
+              },
+              "vlan-id": 125
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-mclag-lanes-minimum-timers": {
+    "native_sha256": "7b25df55aff2015c78f272f236af191169a4c82549db8d25ccbd3a9ff594cf86",
+    "statements": 10,
+    "syntax_sha256": "90c3e91a245fb2d64fc2bc35131e61ef13e81f4f88981bd8befef4548eff7166",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "aggregate-id": "PortChannel2001",
+                "enabled": true,
+                "lanes": "16,17,18,19",
+                "name": "Ethernet16",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet16"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel2002",
+                "enabled": true,
+                "lanes": "24,25,26,27",
+                "name": "Ethernet24",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet24"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2001"
+              },
+              "name": "PortChannel2001"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2002"
+              },
+              "name": "PortChannel2002"
+            }
+          ]
+        },
+        "sonic-switching": {
+          "mclag-domain": [
+            {
+              "domain-id": 301,
+              "keepalive-interval": 2,
+              "peer-address": "192.0.2.12",
+              "peer-link": "PortChannel2001",
+              "session-timeout": 6,
+              "source-address": "192.0.2.11"
+            }
+          ],
+          "mclag-member": [
+            {
+              "domain-id": 301,
+              "interface": "PortChannel2002",
+              "type": "PortChannel"
+            }
+          ],
+          "mclag-unique-ip": [
+            {
+              "enabled": true,
+              "vlan-id": 125
+            }
+          ],
+          "profile": "sonic"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 125
+              },
+              "vlan-id": 125
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-mclag-lanes-peer-a": {
+    "native_sha256": "50d99b1dcd51489ceaf660321a0778580e01d7b5597cb5bcfcf8145a6e53ce4f",
+    "statements": 13,
+    "syntax_sha256": "738102f20f75f9c0415a476208f8db774565fb1b49f3f02b1b4b80c267fdeecf",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "aggregate-id": "PortChannel2001",
+                "enabled": true,
+                "lanes": "16,17,18,19",
+                "name": "Ethernet16",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet16"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel2002",
+                "enabled": true,
+                "lanes": "24,25,26,27",
+                "name": "Ethernet24",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet24"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2001"
+              },
+              "name": "PortChannel2001"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2002"
+              },
+              "name": "PortChannel2002"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "name": "Vlan125"
+              },
+              "name": "Vlan125"
+            }
+          ]
+        },
+        "sonic-switching": {
+          "mclag-domain": [
+            {
+              "domain-id": 301,
+              "peer-address": "192.0.2.12",
+              "peer-link": "PortChannel2001",
+              "source-address": "192.0.2.11"
+            }
+          ],
+          "mclag-member": [
+            {
+              "domain-id": 301,
+              "interface": "PortChannel2002",
+              "type": "PortChannel"
+            }
+          ],
+          "mclag-unique-ip": [
+            {
+              "enabled": true,
+              "vlan-id": 125
+            }
+          ],
+          "profile": "sonic"
+        },
+        "vlans": {
+          "member": [
+            {
+              "interface": "PortChannel2002",
+              "tagging-mode": "tagged",
+              "vlan-id": 125
+            }
+          ],
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 125
+              },
+              "vlan-id": 125
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-mclag-lanes-peer-b": {
+    "native_sha256": "7b108b3a13dc0e40a1ad0e031493120b866f695255b07dd889d63fa21a04495d",
+    "statements": 13,
+    "syntax_sha256": "fb9a2628b572252875f44d0c380e36205cf62cd396d63f641c8fea6edb2b30fa",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "aggregate-id": "PortChannel2001",
+                "enabled": true,
+                "lanes": "16,17,18,19",
+                "name": "Ethernet16",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet16"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel2002",
+                "enabled": true,
+                "lanes": "24,25,26,27",
+                "name": "Ethernet24",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet24"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2001"
+              },
+              "name": "PortChannel2001"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2002"
+              },
+              "name": "PortChannel2002"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.2/24"
+                ],
+                "name": "Vlan125"
+              },
+              "name": "Vlan125"
+            }
+          ]
+        },
+        "sonic-switching": {
+          "mclag-domain": [
+            {
+              "domain-id": 301,
+              "peer-address": "192.0.2.11",
+              "peer-link": "PortChannel2001",
+              "source-address": "192.0.2.12"
+            }
+          ],
+          "mclag-member": [
+            {
+              "domain-id": 301,
+              "interface": "PortChannel2002",
+              "type": "PortChannel"
+            }
+          ],
+          "mclag-unique-ip": [
+            {
+              "enabled": true,
+              "vlan-id": 125
+            }
+          ],
+          "profile": "sonic"
+        },
+        "vlans": {
+          "member": [
+            {
+              "interface": "PortChannel2002",
+              "tagging-mode": "tagged",
+              "vlan-id": 125
+            }
+          ],
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 125
+              },
+              "vlan-id": 125
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-mclag-lanes-physical": {
+    "native_sha256": "bb2af346f5a5536bbb4f652cbfefa00704346859984cc2b9098fc566ccc68ada",
+    "statements": 8,
+    "syntax_sha256": "e5cb52aec80197c798f0873a36525465259d626535e19e10b4343c551cecfbf8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "lanes": "16,17,18,19",
+                "name": "Ethernet16",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet16"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel2002",
+                "enabled": true,
+                "lanes": "24,25,26,27",
+                "name": "Ethernet24",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet24"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2002"
+              },
+              "name": "PortChannel2002"
+            }
+          ]
+        },
+        "sonic-switching": {
+          "mclag-domain": [
+            {
+              "domain-id": 301,
+              "peer-address": "192.0.2.12",
+              "peer-link": "Ethernet16",
+              "source-address": "192.0.2.11"
+            }
+          ],
+          "mclag-member": [
+            {
+              "domain-id": 301,
+              "interface": "PortChannel2002",
+              "type": "PortChannel"
+            }
+          ],
+          "mclag-unique-ip": [
+            {
+              "enabled": true,
+              "vlan-id": 125
+            }
+          ],
+          "profile": "sonic"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 125
+              },
+              "vlan-id": 125
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-mclag-lanes-timeout-only": {
+    "native_sha256": "b9a9f8aed9f424ccf8dbd3ca9bfe51180e0027e0f142615ca54279a39e0fd356",
+    "statements": 10,
+    "syntax_sha256": "bbc2c1e5de62e27b58d6e4ba5633c93214c2f20554a6c1221f09dde27930ab79",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "aggregate-id": "PortChannel2001",
+                "enabled": true,
+                "lanes": "16,17,18,19",
+                "name": "Ethernet16",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet16"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel2002",
+                "enabled": true,
+                "lanes": "24,25,26,27",
+                "name": "Ethernet24",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet24"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2001"
+              },
+              "name": "PortChannel2001"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2002"
+              },
+              "name": "PortChannel2002"
+            }
+          ]
+        },
+        "sonic-switching": {
+          "mclag-domain": [
+            {
+              "domain-id": 301,
+              "peer-address": "192.0.2.12",
+              "peer-link": "PortChannel2001",
+              "session-timeout": 3,
+              "source-address": "192.0.2.11"
+            }
+          ],
+          "mclag-member": [
+            {
+              "domain-id": 301,
+              "interface": "PortChannel2002",
+              "type": "PortChannel"
+            }
+          ],
+          "mclag-unique-ip": [
+            {
+              "enabled": true,
+              "vlan-id": 125
+            }
+          ],
+          "profile": "sonic"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 125
+              },
+              "vlan-id": 125
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-mclag-lanes-two": {
+    "native_sha256": "a9a5eeb1e351f93235314b3b17ce19fee2457104070a8de34df84d6564e4a9a0",
+    "statements": 12,
+    "syntax_sha256": "6ceed96a6adddf68d6c7481222227cf0aa767d98eec0e8518f97326b2859e115",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "aggregate-id": "PortChannel2001",
+                "enabled": true,
+                "lanes": "16,17,18,19",
+                "name": "Ethernet16",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet16"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel2002",
+                "enabled": true,
+                "lanes": "24,25,26,27",
+                "name": "Ethernet24",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet24"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2001"
+              },
+              "name": "PortChannel2001"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2002"
+              },
+              "name": "PortChannel2002"
+            }
+          ]
+        },
+        "sonic-switching": {
+          "mclag-domain": [
+            {
+              "domain-id": 301,
+              "peer-address": "192.0.2.12",
+              "peer-link": "PortChannel2001",
+              "source-address": "192.0.2.11"
+            }
+          ],
+          "mclag-member": [
+            {
+              "domain-id": 301,
+              "interface": "PortChannel2002",
+              "type": "PortChannel"
+            }
+          ],
+          "mclag-unique-ip": [
+            {
+              "enabled": true,
+              "vlan-id": 125
+            },
+            {
+              "enabled": true,
+              "vlan-id": 126
+            }
+          ],
+          "profile": "sonic"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 125
+              },
+              "vlan-id": 125
+            },
+            {
+              "config": {
+                "vlan-id": 126
+              },
+              "vlan-id": 126
+            }
+          ]
+        }
+      }
+    }
+  },
   "sonic-mclag-portchannel-peer-a": {
     "native_sha256": "fd306c2a0f6db2075512ac6ac21e7ec35591a013f0f8d2d169d212a276e0ec89",
     "statements": 8,
@@ -13141,6 +14162,1003 @@
             }
           ],
           "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-mclag-unique-absent": {
+    "native_sha256": "885cc803eee8db413f1a60a5edaa7a12c6a46b652bd3a22615f8f12f548f28d6",
+    "statements": 8,
+    "syntax_sha256": "b0c576efcaf160902a8ead7c44e0d01db27cef521606a6c94e897ed9cb5fe30e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "aggregate-id": "PortChannel2001",
+                "enabled": true,
+                "name": "Ethernet16",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet16"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel2002",
+                "enabled": true,
+                "name": "Ethernet24",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet24"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2001"
+              },
+              "name": "PortChannel2001"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2002"
+              },
+              "name": "PortChannel2002"
+            }
+          ]
+        },
+        "sonic-switching": {
+          "mclag-domain": [
+            {
+              "domain-id": 301,
+              "peer-address": "192.0.2.12",
+              "peer-link": "PortChannel2001",
+              "source-address": "192.0.2.11"
+            }
+          ],
+          "mclag-member": [
+            {
+              "domain-id": 301,
+              "interface": "PortChannel2002",
+              "type": "PortChannel"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-mclag-unique-explicit-defaults": {
+    "native_sha256": "e84e8be5a91770b604d3b028a97daf0fd26442f156f3792a52374f7fd7d115a2",
+    "statements": 10,
+    "syntax_sha256": "e55a312c01c7096e3463306699eed4def9964466b50f532e22047ae37c22f721",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "aggregate-id": "PortChannel2001",
+                "enabled": true,
+                "name": "Ethernet16",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet16"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel2002",
+                "enabled": true,
+                "name": "Ethernet24",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet24"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2001"
+              },
+              "name": "PortChannel2001"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2002"
+              },
+              "name": "PortChannel2002"
+            }
+          ]
+        },
+        "sonic-switching": {
+          "mclag-domain": [
+            {
+              "domain-id": 301,
+              "keepalive-interval": 1,
+              "peer-address": "192.0.2.12",
+              "peer-link": "PortChannel2001",
+              "session-timeout": 30,
+              "source-address": "192.0.2.11"
+            }
+          ],
+          "mclag-member": [
+            {
+              "domain-id": 301,
+              "interface": "PortChannel2002",
+              "type": "PortChannel"
+            }
+          ],
+          "mclag-unique-ip": [
+            {
+              "enabled": true,
+              "vlan-id": 125
+            }
+          ],
+          "profile": "sonic"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 125
+              },
+              "vlan-id": 125
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-mclag-unique-keepalive-only": {
+    "native_sha256": "5248fe68e7815223aaab11f25dc5c7060d3b251ca6c6ecbd1b6c61a55e66a54a",
+    "statements": 10,
+    "syntax_sha256": "278a672e6624d6cba0a67e65011725568ed80ea2f1e746e496979d4b765876f9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "aggregate-id": "PortChannel2001",
+                "enabled": true,
+                "name": "Ethernet16",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet16"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel2002",
+                "enabled": true,
+                "name": "Ethernet24",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet24"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2001"
+              },
+              "name": "PortChannel2001"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2002"
+              },
+              "name": "PortChannel2002"
+            }
+          ]
+        },
+        "sonic-switching": {
+          "mclag-domain": [
+            {
+              "domain-id": 301,
+              "keepalive-interval": 10,
+              "peer-address": "192.0.2.12",
+              "peer-link": "PortChannel2001",
+              "source-address": "192.0.2.11"
+            }
+          ],
+          "mclag-member": [
+            {
+              "domain-id": 301,
+              "interface": "PortChannel2002",
+              "type": "PortChannel"
+            }
+          ],
+          "mclag-unique-ip": [
+            {
+              "enabled": true,
+              "vlan-id": 125
+            }
+          ],
+          "profile": "sonic"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 125
+              },
+              "vlan-id": 125
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-mclag-unique-maximum": {
+    "native_sha256": "011957989ba9701a123287899e18a8f26513e9a806d05d2ce99440d84d87dd86",
+    "statements": 10,
+    "syntax_sha256": "067d3db3d7bd73bc6ef4f54e7caa5729c9b4e703c4c8739cca245843c7ec1ae2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "aggregate-id": "PortChannel2001",
+                "enabled": true,
+                "name": "Ethernet16",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet16"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel2002",
+                "enabled": true,
+                "name": "Ethernet24",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet24"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2001"
+              },
+              "name": "PortChannel2001"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2002"
+              },
+              "name": "PortChannel2002"
+            }
+          ]
+        },
+        "sonic-switching": {
+          "mclag-domain": [
+            {
+              "domain-id": 4095,
+              "peer-address": "192.0.2.12",
+              "peer-link": "PortChannel2001",
+              "source-address": "192.0.2.11"
+            }
+          ],
+          "mclag-member": [
+            {
+              "domain-id": 4095,
+              "interface": "PortChannel2002",
+              "type": "PortChannel"
+            }
+          ],
+          "mclag-unique-ip": [
+            {
+              "enabled": true,
+              "vlan-id": 4094
+            }
+          ],
+          "profile": "sonic"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 4094
+              },
+              "vlan-id": 4094
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-mclag-unique-maximum-timers": {
+    "native_sha256": "2ac9997e359ebc1682aa3628ffa0e8ccffb4792904d6a512ba11863333e4165f",
+    "statements": 10,
+    "syntax_sha256": "4dbb211a1b0a733b8eb662cceb90b22640e4c89b0db37fdc621bd0e66a240dee",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "aggregate-id": "PortChannel2001",
+                "enabled": true,
+                "name": "Ethernet16",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet16"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel2002",
+                "enabled": true,
+                "name": "Ethernet24",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet24"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2001"
+              },
+              "name": "PortChannel2001"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2002"
+              },
+              "name": "PortChannel2002"
+            }
+          ]
+        },
+        "sonic-switching": {
+          "mclag-domain": [
+            {
+              "domain-id": 301,
+              "keepalive-interval": 60,
+              "peer-address": "192.0.2.12",
+              "peer-link": "PortChannel2001",
+              "session-timeout": 3600,
+              "source-address": "192.0.2.11"
+            }
+          ],
+          "mclag-member": [
+            {
+              "domain-id": 301,
+              "interface": "PortChannel2002",
+              "type": "PortChannel"
+            }
+          ],
+          "mclag-unique-ip": [
+            {
+              "enabled": true,
+              "vlan-id": 125
+            }
+          ],
+          "profile": "sonic"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 125
+              },
+              "vlan-id": 125
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-mclag-unique-minimum": {
+    "native_sha256": "6b15ca109199fcd2e822125f0bba107ca8e0850c3156412ad44f6d67fc1308ee",
+    "statements": 10,
+    "syntax_sha256": "a31b7c134487c4abc66632d1ad56644e3c0a352a8628e793edef40293df114e6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "aggregate-id": "PortChannel2001",
+                "enabled": true,
+                "name": "Ethernet16",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet16"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel2002",
+                "enabled": true,
+                "name": "Ethernet24",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet24"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2001"
+              },
+              "name": "PortChannel2001"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2002"
+              },
+              "name": "PortChannel2002"
+            }
+          ]
+        },
+        "sonic-switching": {
+          "mclag-domain": [
+            {
+              "domain-id": 1,
+              "peer-address": "192.0.2.12",
+              "peer-link": "PortChannel2001",
+              "source-address": "192.0.2.11"
+            }
+          ],
+          "mclag-member": [
+            {
+              "domain-id": 1,
+              "interface": "PortChannel2002",
+              "type": "PortChannel"
+            }
+          ],
+          "mclag-unique-ip": [
+            {
+              "enabled": true,
+              "vlan-id": 125
+            }
+          ],
+          "profile": "sonic"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 125
+              },
+              "vlan-id": 125
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-mclag-unique-minimum-timers": {
+    "native_sha256": "98f4eb81d5d5d6f05066f285377fc7407df3f6f65d03f05dfaf5f6b985687e77",
+    "statements": 10,
+    "syntax_sha256": "085082f5f10d5e740302643cccdd008775a0c02c2d95b61388eef1e4bb58a288",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "aggregate-id": "PortChannel2001",
+                "enabled": true,
+                "name": "Ethernet16",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet16"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel2002",
+                "enabled": true,
+                "name": "Ethernet24",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet24"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2001"
+              },
+              "name": "PortChannel2001"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2002"
+              },
+              "name": "PortChannel2002"
+            }
+          ]
+        },
+        "sonic-switching": {
+          "mclag-domain": [
+            {
+              "domain-id": 301,
+              "keepalive-interval": 2,
+              "peer-address": "192.0.2.12",
+              "peer-link": "PortChannel2001",
+              "session-timeout": 6,
+              "source-address": "192.0.2.11"
+            }
+          ],
+          "mclag-member": [
+            {
+              "domain-id": 301,
+              "interface": "PortChannel2002",
+              "type": "PortChannel"
+            }
+          ],
+          "mclag-unique-ip": [
+            {
+              "enabled": true,
+              "vlan-id": 125
+            }
+          ],
+          "profile": "sonic"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 125
+              },
+              "vlan-id": 125
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-mclag-unique-peer-a": {
+    "native_sha256": "55ad3f8e21f20eb6ab43ce6863ab07c6fe40200493fd0de363da94c6f5f35dcf",
+    "statements": 13,
+    "syntax_sha256": "604f8ca59d53818a06b44b739ba7fab51f574cd400ed8ff23265e9506a8c1eeb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "aggregate-id": "PortChannel2001",
+                "enabled": true,
+                "name": "Ethernet16",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet16"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel2002",
+                "enabled": true,
+                "name": "Ethernet24",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet24"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2001"
+              },
+              "name": "PortChannel2001"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2002"
+              },
+              "name": "PortChannel2002"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "name": "Vlan125"
+              },
+              "name": "Vlan125"
+            }
+          ]
+        },
+        "sonic-switching": {
+          "mclag-domain": [
+            {
+              "domain-id": 301,
+              "peer-address": "192.0.2.12",
+              "peer-link": "PortChannel2001",
+              "source-address": "192.0.2.11"
+            }
+          ],
+          "mclag-member": [
+            {
+              "domain-id": 301,
+              "interface": "PortChannel2002",
+              "type": "PortChannel"
+            }
+          ],
+          "mclag-unique-ip": [
+            {
+              "enabled": true,
+              "vlan-id": 125
+            }
+          ],
+          "profile": "sonic"
+        },
+        "vlans": {
+          "member": [
+            {
+              "interface": "PortChannel2002",
+              "tagging-mode": "tagged",
+              "vlan-id": 125
+            }
+          ],
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 125
+              },
+              "vlan-id": 125
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-mclag-unique-peer-b": {
+    "native_sha256": "676365152e3b8796428a167eb3855084056dbe999bfde63d05e8e5561d6fae4d",
+    "statements": 13,
+    "syntax_sha256": "8c95caaa419e1f5013131319552fd674f48051e16ad4ec59e06cdc42196f0065",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "aggregate-id": "PortChannel2001",
+                "enabled": true,
+                "name": "Ethernet16",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet16"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel2002",
+                "enabled": true,
+                "name": "Ethernet24",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet24"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2001"
+              },
+              "name": "PortChannel2001"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2002"
+              },
+              "name": "PortChannel2002"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.2/24"
+                ],
+                "name": "Vlan125"
+              },
+              "name": "Vlan125"
+            }
+          ]
+        },
+        "sonic-switching": {
+          "mclag-domain": [
+            {
+              "domain-id": 301,
+              "peer-address": "192.0.2.11",
+              "peer-link": "PortChannel2001",
+              "source-address": "192.0.2.12"
+            }
+          ],
+          "mclag-member": [
+            {
+              "domain-id": 301,
+              "interface": "PortChannel2002",
+              "type": "PortChannel"
+            }
+          ],
+          "mclag-unique-ip": [
+            {
+              "enabled": true,
+              "vlan-id": 125
+            }
+          ],
+          "profile": "sonic"
+        },
+        "vlans": {
+          "member": [
+            {
+              "interface": "PortChannel2002",
+              "tagging-mode": "tagged",
+              "vlan-id": 125
+            }
+          ],
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 125
+              },
+              "vlan-id": 125
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-mclag-unique-physical": {
+    "native_sha256": "62e6299954e99c312e8a6094995cf83acce67c101195a0b2855fb441ae3b5159",
+    "statements": 8,
+    "syntax_sha256": "ecc84229f7640cf1d241a5833110dea43769282228e5164af72d06c187241881",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "name": "Ethernet16",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet16"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel2002",
+                "enabled": true,
+                "name": "Ethernet24",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet24"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2002"
+              },
+              "name": "PortChannel2002"
+            }
+          ]
+        },
+        "sonic-switching": {
+          "mclag-domain": [
+            {
+              "domain-id": 301,
+              "peer-address": "192.0.2.12",
+              "peer-link": "Ethernet16",
+              "source-address": "192.0.2.11"
+            }
+          ],
+          "mclag-member": [
+            {
+              "domain-id": 301,
+              "interface": "PortChannel2002",
+              "type": "PortChannel"
+            }
+          ],
+          "mclag-unique-ip": [
+            {
+              "enabled": true,
+              "vlan-id": 125
+            }
+          ],
+          "profile": "sonic"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 125
+              },
+              "vlan-id": 125
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-mclag-unique-timeout-only": {
+    "native_sha256": "f534af2485926845e5239b357c6be1962705dae9d193bd7417ced60044cfaaf7",
+    "statements": 10,
+    "syntax_sha256": "e053abb543619ed63b9719a3d2d92b2e9ad33059d0875567ed6aace9ec7d361a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "aggregate-id": "PortChannel2001",
+                "enabled": true,
+                "name": "Ethernet16",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet16"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel2002",
+                "enabled": true,
+                "name": "Ethernet24",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet24"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2001"
+              },
+              "name": "PortChannel2001"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2002"
+              },
+              "name": "PortChannel2002"
+            }
+          ]
+        },
+        "sonic-switching": {
+          "mclag-domain": [
+            {
+              "domain-id": 301,
+              "peer-address": "192.0.2.12",
+              "peer-link": "PortChannel2001",
+              "session-timeout": 3,
+              "source-address": "192.0.2.11"
+            }
+          ],
+          "mclag-member": [
+            {
+              "domain-id": 301,
+              "interface": "PortChannel2002",
+              "type": "PortChannel"
+            }
+          ],
+          "mclag-unique-ip": [
+            {
+              "enabled": true,
+              "vlan-id": 125
+            }
+          ],
+          "profile": "sonic"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 125
+              },
+              "vlan-id": 125
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-mclag-unique-two": {
+    "native_sha256": "1907b3c316da9fd503aa71b0fc0c07acc18023601861316db49a216f0d06632a",
+    "statements": 12,
+    "syntax_sha256": "e2e0bca38b12da870fc82bd1c39e9a59aa841f67733dc20f1f2e5f9f0cadb2cb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "aggregate-id": "PortChannel2001",
+                "enabled": true,
+                "name": "Ethernet16",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet16"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel2002",
+                "enabled": true,
+                "name": "Ethernet24",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet24"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2001"
+              },
+              "name": "PortChannel2001"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2002"
+              },
+              "name": "PortChannel2002"
+            }
+          ]
+        },
+        "sonic-switching": {
+          "mclag-domain": [
+            {
+              "domain-id": 301,
+              "peer-address": "192.0.2.12",
+              "peer-link": "PortChannel2001",
+              "source-address": "192.0.2.11"
+            }
+          ],
+          "mclag-member": [
+            {
+              "domain-id": 301,
+              "interface": "PortChannel2002",
+              "type": "PortChannel"
+            }
+          ],
+          "mclag-unique-ip": [
+            {
+              "enabled": true,
+              "vlan-id": 125
+            },
+            {
+              "enabled": true,
+              "vlan-id": 126
+            }
+          ],
+          "profile": "sonic"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 125
+              },
+              "vlan-id": 125
+            },
+            {
+              "config": {
+                "vlan-id": 126
+              },
+              "vlan-id": 126
+            }
+          ]
         }
       }
     }

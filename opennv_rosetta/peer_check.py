@@ -6,7 +6,7 @@ import re
 from dataclasses import dataclass
 from ipaddress import ip_address, ip_interface
 
-from . import eos_esi, nxos_esi
+from . import eos_esi, nxos_esi, sonic_mclag_pair
 from .device_check import check_device
 from .managed_ha_pair import check_managed_ha_pair
 from .model import ROOT, ConfigError
@@ -262,6 +262,9 @@ def check_pair(platform: str, left: str, right: str, *, topology: dict | None = 
     """Check one documented design for the selected platform and role."""
     if topology is not None and platform != "iosxe_sdwan":
         raise ConfigError("Expected RII and tracker inventory requires managed IOS XE")
+    if platform == "sonic":
+        issues = sonic_mclag_pair.pair_issues(left, right)
+        return ReviewedPeerCheck(platform, not issues, issues, sonic_mclag_pair.REVIEWS)
     if platform in ("iosxr", "iosxe_sdwan"):
         result = (
             check_xr_iccp_pair(left, right)

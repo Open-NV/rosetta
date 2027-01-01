@@ -58,7 +58,7 @@ Switching|Access VLAN|Untagged PVID, voice VLAN by ID or name, phone tagging, au
 Switching|Trunk VLANs|Native, allowed all/none, add/remove/except, disjoint ranges and tagging|V|P|C|V|P|V|V|V
 Switching|SVI and IRB|Autostate, bridge virtual interface, VLAN interface, anycast and VRF|T|P|C|T|P|V|V|V
 Switching|VTP and DTP|Version, domain, pruning, server/client/transparent and negotiation|V|P|?|P|?|-|-|-
-Switching|Private VLAN|Local protected ports, isolated bridge members, isolated and community VLANs, promiscuous ports, associations and trunk mapping|X|P|H|P|?|P|?|P
+Switching|Private VLAN|Local protected ports, isolated bridge members, XR attachment split horizon, isolated and community VLANs, promiscuous ports, associations and trunk mapping|X|P|H|P|P|P|?|P
 Switching|Bridging and FDB|Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast and multicast flood blocking|P|P|C|V|V|V|V|V
 Switching|STP|Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST|T|P|C|T|P|V|P|V
 Switching|STP edge protection|PortFast/edge, BPDU guard/filter, root/loop guard and recovery|V|P|C|V|P|V|P|P
@@ -146,7 +146,7 @@ Transport|Ethernet OAM|CFM maintenance levels, MEP, CCM, Y.1731 delay, loss and 
 Overlay|GRE and IP tunnels|Source/destination, key, keepalives, DF, tunnel VRF, IPv6 and PMTUD|V|V|C|P|V|V|P|V
 Overlay|DMVPN and NHRP|Hub/spoke, NHS, redirect, shortcut, multicast mapping and tunnel protection|P|V|?|?|-|-|-|P
 Overlay|VXLAN|VTEP/NVE, source loopback, UDP port, VLAN/VNI, VRF/VNI, replication and flood lists|?|P|?|V|P|V|V|V
-Overlay|EVPN|Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB and suppression|?|P|?|V|V|V|P|V
+Overlay|EVPN|Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB, E-Tree leaf scope and suppression|?|P|?|V|V|V|P|V
 Overlay|EVPN multihoming|ESI, DF election, aliasing, mass withdrawal and split horizon|?|P|?|P|V|P|P|P
 Overlay|DC interconnect|Multisite, border gateway, split horizon, VNI translation and storm control|?|P|?|P|P|P|?|?
 Overlay|LISP and fabric access|EID, RLOC, map resolver/server, instance IDs and policy groups|P|P|C|H|P|?|-|-

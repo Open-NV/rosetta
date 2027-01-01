@@ -516,7 +516,13 @@ def main() -> int:
                     ],
                     check=True,
                 )
-        password = getpass.getpass("VyOS live ISO console password (hidden input): ")
+        if os.environ.get("ROSETTA_BATCH_PROFILE") == "vyos":
+            password = sys.stdin.buffer.readline(514)
+            if not password.endswith(b"\n") or len(password) < 2 or len(password) > 513:
+                raise ValueError("Missing or invalid batch console input")
+            password = password[:-1].decode("utf-8")
+        else:
+            password = getpass.getpass("VyOS live ISO console password (hidden input): ")
         fd = os.open(password_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
         with os.fdopen(fd, "w", encoding="utf-8") as secret_file:
             secret_file.write(password)

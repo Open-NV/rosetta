@@ -151,7 +151,7 @@ Review [tracked static routes on IOS and IOS XE](tracked-static-routes.md), [man
 - [Managed XE application visibility](sdwan-coverage.md) covers Cloud OnRamp telemetry and documented limits.
 - [SONiC distribution scope](sonic-coverage.md) distinguishes community CONFIG_DB from vendor MAC ACLs and [Dell, Micas and AsterNOS CLI profiles](sonic-distribution.md). The [SONiC application startup tests](sonic-feature.md) compare database storage with the image’s installed YANG model.
 - [Cisco TrustSec](trustsec-adapter.md) covers manual Ethernet security group tags and selected monitoring settings.
-- [Private VLANs](private-vlan.md) cover selected Cisco and EOS domain and port configurations. [Protected ports](port-isolation.md) cover local isolation and unknown-destination flooding.
+- [Private VLANs](private-vlan.md) cover selected Cisco and EOS domain and port configurations. [Protected ports](port-isolation.md) cover local isolation and unknown-destination flooding. [IOS XR E-Tree](xr-etree.md) covers local bridge and remote leaf isolation.
 - [Priority flow control](pfc.md) and [SNMP notifications](snmp-notifications.md) cover selected physical Ethernet and chassis settings.
 - [Ethernet breakout](ethernet-breakout.md) maps selected Catalyst, Nexus, IOS XR, managed XE and Arista port settings, including both directions of classic Catalyst adapter conversion.
 - [IOS XR satellite ports](xr-satellite.md) covers ASR 9000 host associations and the 8011 MACsec restriction.
@@ -179,7 +179,7 @@ Review [tracked static routes on IOS and IOS XE](tracked-static-routes.md), [man
 - [QinQ switchports](qinq-switchports.md) and [VyOS stacked Ethernet](vyos-qinq.md) describe tag selection and [a dual-stack forwarding test](../lab/vyos/qinq/README.md).
 - [IOS XR Ethernet interfaces](xr-ethernet-interfaces.md) documents bridge virtual interfaces, full-port attachments, bundle LACP controls and static forwarding entries.
 - [VyOS traffic policies](vyos-qos.md) covers CAKE, Fair Queue, Priority Queue and ingress policing on Ethernet ports.
-- [SONiC CRM](sonic-crm.md) and [MCLAG](sonic-mclag.md) cover threshold units and aggregation dependencies.
+- [SONiC CRM](sonic-crm.md) and [MCLAG](sonic-mclag.md) cover threshold units, aggregation dependencies and [checks across two peers](sonic-mclag.md#compare-two-switches).
 - [IOS XR Ethernet services](xr-ethernet-services.md) covers EFPs, symmetric tag removal, bridge domains, attachment security, spanning-tree regions and Ethernet pseudowires.
 - [VyOS bridges and anycast](vyos-bridge.md) covers VLAN membership, port guards, spanning tree and pseudo-Ethernet gateways.
 - [VyOS bridge filters](vyos-bridge-filter.md) and [SONiC MAC matches](sonic-mac.md) cover platform-specific filtering.

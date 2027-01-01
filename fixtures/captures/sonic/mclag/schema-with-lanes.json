@@ -1,0 +1,41 @@
+{
+  "captured_utc": "2027-01-01T04:07:55.727420+00:00",
+  "cases_sha256": "7935a19b37a71c00bc9c70df839fb9ebafadd08e0920a5a29518934d5d53b231",
+  "config_db_applied": false,
+  "daemons_started": false,
+  "guest_sha256": "e8724bf5d625aef580b680890e9fe1df063b046452ee5d7932f9bf3cbfb15c50",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "model_sha256": "4f9ba72283aae1a1e8c2ff244664f7273a0f5794fa0e1816ac32b55da2a48484",
+  "modeled_tables": {
+    "ISOLATION_GROUP_TABLE": false,
+    "MCLAG_DOMAIN": true,
+    "MCLAG_INTERFACE": true,
+    "MCLAG_UNIQUE_IP": true,
+    "PORT_ISOLATION": false,
+    "PTP": false,
+    "PTP_PORT": false,
+    "SYNCE": false
+  },
+  "network": "none",
+  "results": {
+    "control-disabled": "rejected-during-load",
+    "control-no-domain": "rejected-during-load",
+    "control-no-vlan": "rejected-during-load",
+    "control-omitted-timeout": "rejected-during-load",
+    "control-short-timeout": "rejected-during-load",
+    "control-unknown-field": "rejected-during-load",
+    "sonic-mclag-lanes-absent": "accepted",
+    "sonic-mclag-lanes-explicit-defaults": "accepted",
+    "sonic-mclag-lanes-keepalive-only": "accepted",
+    "sonic-mclag-lanes-maximum": "accepted",
+    "sonic-mclag-lanes-maximum-timers": "accepted",
+    "sonic-mclag-lanes-minimum": "accepted",
+    "sonic-mclag-lanes-minimum-timers": "accepted",
+    "sonic-mclag-lanes-peer-a": "accepted",
+    "sonic-mclag-lanes-peer-b": "accepted",
+    "sonic-mclag-lanes-physical": "accepted",
+    "sonic-mclag-lanes-timeout-only": "accepted",
+    "sonic-mclag-lanes-two": "accepted"
+  },
+  "worker_sha256": "9f1cccfabc419a230d166af8f4fb4d46c379232da8dffe105282f12c5344a319"
+}

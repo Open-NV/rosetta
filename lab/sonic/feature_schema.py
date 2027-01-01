@@ -77,9 +77,9 @@ def check(report):
     return report
 
 
-def owned(cid, token, label=LABEL):
+def owned(cid, token, label=LABEL, name=NAME):
     (row,) = json.loads(docker("inspect", cid))
-    require(row["Name"] == "/" + NAME and row["Id"] == cid)
+    require(row["Name"] == "/" + name and row["Id"] == cid)
     require(row["Config"]["Labels"].get(label) == token)
     return row
 
@@ -98,18 +98,19 @@ def verify(row, args):
     require(host["Tmpfs"] == {"/tmp": "rw,noexec,nosuid,nodev,size=16m"})
 
 
-def run_isolated(guest, case_payload, label):
+def run_isolated(guest, case_payload, label, *, name=NAME):
     """Run a fixed in-tree schema worker against the pinned image."""
     require(IMAGE == IMAGE_PIN)
+    require(name in {NAME, NAME + "-sonic"})
     worker = WORKER.read_bytes()
     require(hashlib.sha256(worker).hexdigest() == WORKER_SHA)
     args = ["-I", "-B", "-c", guest, worker.decode("utf-8"), case_payload]
-    require(not docker("ps", "--all", "--filter", "name=^/" + NAME + "$", "--format", "{{.ID}}"))
+    require(not docker("ps", "--all", "--filter", "name=^/" + name + "$", "--format", "{{.ID}}"))
     token = uuid.uuid4().hex
     cid = docker(
         "create",
         "--name",
-        NAME,
+        name,
         "--label",
         label + "=" + token,
         "--pull",
@@ -142,13 +143,13 @@ def run_isolated(guest, case_payload, label):
     )
     require(re.fullmatch("[a-f0-9]{64}", cid))
     try:
-        verify(owned(cid, token, label), args)
+        verify(owned(cid, token, label, name), args)
         raw = docker("start", "--attach", cid, timeout=300)
-        state = owned(cid, token, label)["State"]
+        state = owned(cid, token, label, name)["State"]
         require(state["Status"] == "exited" and state["ExitCode"] == 0 and not state["OOMKilled"])
         return json.loads(raw)
     finally:
-        owned(cid, token, label)
+        owned(cid, token, label, name)
         docker("rm", "--force", cid)
 
 

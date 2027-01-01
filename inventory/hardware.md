@@ -4406,6 +4406,30 @@ Requires a compatible copper SFP and low-speed partner. Confirm speed support on
 
 **Verification required**  Compare the saved negotiation state and actual port speed on both ends. Test the link after a restart with compatible media.
 
+### iosxr-etree-traffic-hub
+
+**Private VLAN** · Cisco 8000 with a supported line card and release for split-horizon groups. · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l2vpn/l2vpn-config-cisco8000/layer-2-bridging-services-w/split-horizon-groups.html)
+
+Three spokes use one optional split-horizon group and a fourth attachment reaches an unrestricted gateway.
+
+**Verification required**  Confirm three group 2 attachments and one group 0 port. Send known unicast, unknown unicast, multicast and broadcast from each attachment. Verify the gateway control and all six blocked spoke directions.
+
+### iosxr-etree-traffic-remote
+
+**EVPN** · Cisco IOS XR 8000 EVPN E-Tree per-attachment mode on supported line cards and software. · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/evpn/evpn-config-cisco8000/wrapper-evpn-e-tree-for-evpn-e-lan/e-tree-implementation-scenarios.html)
+
+The local EVI mixes leaf and root sites. Send from both local and remote origins using a compatible peer that advertises E-Tree leaf labels.
+
+**Verification required**  Confirm advertised leaf attributes and labels. Verify two-way delivery to roots, blocked local and remote leaf pairs, then remove one leaf assignment and check restored delivery.
+
+### iosxr-etree-traffic-irb
+
+**EVPN** · NCS 5500 IOS XR 25.x with supported IRB and Ethernet Tree hardware. Exclude NCS57 line cards. · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/25xx/configuration/guide/b-l2vpn-cg-ncs5500-25xx/m-configure-evpn-irb-ncs5500.html)
+
+Routed service with two subscriber ports in a leaf EVI. The BVI remains a root. Confirm the release supports the selected IRB design.
+
+**Verification required**  Confirm the EVI leaf label and both subscriber MAC advertisements. Verify ARP for the BVI, routed connectivity and blocked switched traffic between subscribers.
+
 ## [eos](../fixtures/hardware/eos.json)
 
 ### eos-7050-ptp-boundary-clock

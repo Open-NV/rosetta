@@ -1,0 +1,71 @@
+{
+  "plan_sha256": "3be9e958f850535a9fc39b9e34c195b74aa6870fa4c1b948dc231ffbdeb7b799",
+  "worker_sha256": "4aabda43f7c5b2f98e3a436dd8ab41c136cab5758ef76a4dffc096200d320bf5",
+  "complete": true,
+  "configured": [
+    "vlan 320",
+    "name LAB_PVLAN_320",
+    "private-vlan isolated primary vlan 310",
+    "vlan 330",
+    "name LAB_PVLAN_330",
+    "private-vlan community primary vlan 310",
+    "interface Ethernet2",
+    "switchport access vlan 320",
+    "interface Ethernet3",
+    "switchport access vlan 320"
+  ],
+  "positive_control_before": {
+    "isolated_a_to_b": 8,
+    "isolated_a_to_primary": 8,
+    "isolated_b_to_a": 8,
+    "primary_to_isolated_a": 8
+  },
+  "forwarding": {
+    "isolated_a_to_b": 0,
+    "isolated_a_to_primary": 8,
+    "isolated_b_to_a": 0,
+    "primary_to_isolated_a": 8
+  },
+  "positive_control_after_restore": {
+    "isolated_a_to_b": 8,
+    "isolated_a_to_primary": 8,
+    "isolated_b_to_a": 8,
+    "primary_to_isolated_a": 8
+  },
+  "restoration": {
+    "pvlan_lines_absent": true,
+    "baseline_empty": true,
+    "container_removed_by_launcher": true
+  },
+  "positive_control_before_passed": true,
+  "readback_by_context": {
+    "vlan 310": [
+      "name LAB_PVLAN_310"
+    ],
+    "vlan 320": [
+      "name LAB_PVLAN_320",
+      "private-vlan isolated primary vlan 310"
+    ],
+    "vlan 330": [
+      "name LAB_PVLAN_330",
+      "private-vlan community primary vlan 310"
+    ],
+    "interface Ethernet2": [
+      "switchport access vlan 320"
+    ],
+    "interface Ethernet3": [
+      "switchport access vlan 320"
+    ],
+    "interface Ethernet4": [
+      "switchport access vlan 310"
+    ]
+  },
+  "readback_missing_by_context": {},
+  "forwarding_complete": true,
+  "measurement_valid": true,
+  "positive_control_after_restore_passed": true,
+  "platform": "Arista cEOS 4.35.8M",
+  "raw_cli_output_retained": false,
+  "trial_status": "forwarding-measured-and-restored",
+  "captured_utc": "2027-01-01T04:17:54.046047+00:00"
+}

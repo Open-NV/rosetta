@@ -104,14 +104,14 @@ Example links open the first case in each group. Vector includes independent exp
 | Trunk VLANs | V | [local-readback 920](#source-920) · [local-readback 1491](#source-1491) | — | [Vector 2](../../fixtures/typed/sonic.json#L312) · [Strict 9](../../fixtures/research/sonic.json#L2782) | Native, allowed all/none, add/remove/except, disjoint ranges and tagging |
 | SVI and IRB | V | [local-readback 26](#source-26) · [local-readback 37](#source-37) | [Path](../schema/search.md#match-sonic-svi-and-irb) | [Vector 2](../../fixtures/typed/sonic.json#L401) · [Strict 2](../../fixtures/research/sonic.json#L24) | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
 | VTP and DTP | - | — | — | — | Version, domain, pruning, server/client/transparent and negotiation |
-| Private VLAN | ? | — | — | — | Local protected ports, isolated bridge members, isolated and community VLANs, promiscuous ports, associations and trunk mapping |
+| Private VLAN | ? | [caveat 1662](#source-1662) | — | — | Local protected ports, isolated bridge members, XR attachment split horizon, isolated and community VLANs, promiscuous ports, associations and trunk mapping |
 | Bridging and FDB | V | [local-readback 310](#source-310) | — | [Strict 1](../../fixtures/research/sonic.json#L892) | Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast and multicast flood blocking |
 | STP | P | [local-readback 42](#source-42) | [Path](../schema/search.md#match-sonic-stp) | [Strict 1](../../fixtures/research/sonic.json#L143) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | P | [local-readback 235](#source-235) | [Path](../schema/search.md#match-sonic-stp-edge-protection) | [Strict 1](../../fixtures/research/sonic.json#L444) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Storm control | P | [local-readback 233](#source-233) · [local-readback 234](#source-234) | — | [Strict 2](../../fixtures/research/sonic.json#L430) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
 | CDP | ? | — | — | — | Version, timers, holdtime, global and per-interface overrides |
 | LLDP | V | [local-mismatch 86](#source-86) · [local-readback 398](#source-398) | [Path](../schema/search.md#match-sonic-lldp) | [Vector 2](../../fixtures/typed/sonic.json#L1118) · [Strict 2](../../fixtures/research/sonic.json#L339) | Transmit/receive, timers, optional TLVs, management addresses and MED |
-| Multichassis aggregation | P | [local-readback 236](#source-236) · [local-readback 676](#source-676) · [local-readback 677](#source-677) | [Path](../schema/search.md#match-sonic-multichassis-aggregation) | [Strict 1](../../fixtures/research/sonic.json#L451) | vPC domain, peer link, keepalive, MLAG, ICCP, mLACP, isolation timers and peer consistency checks |
+| Multichassis aggregation | P | [local-readback 236](#source-236) · [local-readback 676](#source-676) · [local-readback 677](#source-677) · [caveat 1662](#source-1662) · [local-readback 1663](#source-1663) · [local-rejection 1664](#source-1664) · [local-readback 1665](#source-1665) · [local-syntax 1666](#source-1666) | [Path](../schema/search.md#match-sonic-multichassis-aggregation) | [Strict 25](../../fixtures/research/sonic.json#L451) | vPC domain, peer link, keepalive, MLAG, ICCP, mLACP, isolation timers and peer consistency checks |
 | Fabric extenders | - | — | — | — | FEX IDs, pinning, parent fabric, host ports, dual homing and XR nV satellite links |
 | TRILL and FabricPath | - | — | — | — | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
 | Storage Ethernet | ? | — | — | — | FCoE, VSAN membership, vFC, FIP snooping and zoning |
@@ -223,7 +223,7 @@ Example links open the first case in each group. Vector includes independent exp
 | GRE and IP tunnels | P | [local-readback 248](#source-248) | — | [Strict 1](../../fixtures/research/sonic.json#L535) | Source/destination, key, keepalives, DF, tunnel VRF, IPv6 and PMTUD |
 | DMVPN and NHRP | - | — | — | — | Hub/spoke, NHS, redirect, shortcut, multicast mapping and tunnel protection |
 | VXLAN | V | [local-readback 34](#source-34) · [local-readback 543](#source-543) · [local-readback 544](#source-544) · [local-readback 545](#source-545) · [local-readback 944](#source-944) · [local-syntax 1301](#source-1301) · [local-rejection 1302](#source-1302) · [local-readback 1303](#source-1303) · [local-readback 1304](#source-1304) | [Path](../schema/search.md#match-sonic-vxlan) | [Vector 2](../../fixtures/typed/sonic.json#L1843) · [Strict 15](../../fixtures/research/sonic.json#L1704) · [Inspect 1](../../fixtures/research/sonic.json#L80) | VTEP/NVE, source loopback, UDP port, VLAN/VNI, VRF/VNI, replication and flood lists |
-| EVPN | P | [local-readback 48](#source-48) · [local-readback 546](#source-546) · [local-readback 547](#source-547) · [local-readback 548](#source-548) · [local-readback 944](#source-944) · [local-syntax 1301](#source-1301) · [local-rejection 1302](#source-1302) · [local-readback 1303](#source-1303) · [local-readback 1304](#source-1304) | [Path](../schema/search.md#match-sonic-evpn) | [Vector 2](../../fixtures/typed/sonic.json#L1917) · [Strict 11](../../fixtures/research/sonic.json#L1725) · [Inspect 1](../../fixtures/research/sonic.json#L185) | Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB and suppression |
+| EVPN | P | [local-readback 48](#source-48) · [local-readback 546](#source-546) · [local-readback 547](#source-547) · [local-readback 548](#source-548) · [local-readback 944](#source-944) · [local-syntax 1301](#source-1301) · [local-rejection 1302](#source-1302) · [local-readback 1303](#source-1303) · [local-readback 1304](#source-1304) | [Path](../schema/search.md#match-sonic-evpn) | [Vector 2](../../fixtures/typed/sonic.json#L1917) · [Strict 11](../../fixtures/research/sonic.json#L1725) · [Inspect 1](../../fixtures/research/sonic.json#L185) | Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB, E-Tree leaf scope and suppression |
 | EVPN multihoming | P | [local-readback 246](#source-246) · [local-readback 554](#source-554) · [local-readback 555](#source-555) | [Path](../schema/search.md#match-sonic-evpn-multihoming) | [Strict 3](../../fixtures/research/sonic.json#L521) | ESI, DF election, aliasing, mass withdrawal and split horizon |
 | DC interconnect | ? | — | — | — | Multisite, border gateway, split horizon, VNI translation and storm control |
 | LISP and fabric access | - | — | — | — | EID, RLOC, map resolver/server, instance IDs and policy groups |
@@ -2987,3 +2987,33 @@ Installed SonicYang validated the two FEATURE states. The proposed table was unm
 **local-readback** · [SONiC VS master.1318746-cbd805516 NETCONF startup](../../fixtures/captures/sonic/campaigns/sonic-netconf-startup-6/manifest.json)
 
 Six optional netconf-server startup fragments matched in CONFIG_DB. This proves storage only. Service startup, session capabilities and RPCs were not tested on this image.
+
+### Source 1662
+
+**caveat** · [Upstream MCLAG isolation group design](https://github.com/sonic-net/SONiC/blob/master/doc/mclag/MCLAG_Enhancements_HLD.md)
+
+The producer of ISOLATION_GROUP_TABLE is MclagSyncd. Internal peer-link flood control does not establish a user-configurable port isolation table or private VLAN roles in CONFIG_DB.
+
+### Source 1663
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 MCLAG without port lanes](../../fixtures/captures/sonic/campaigns/sonic-mclag-unique-12/manifest.json)
+
+All twelve independent CONFIG_DB inputs matched storage readback. Physical lane assignments were omitted. No peer process or forwarding was tested.
+
+### Source 1664
+
+**local-rejection** · [SONiC VS master.1318746-cbd805516 MCLAG without port lanes](../../fixtures/captures/sonic/mclag/schema-without-lanes.json)
+
+The packaged YANG loader rejected all twelve inputs without port lanes despite successful storage. Six invalid controls also failed to load.
+
+### Source 1665
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 MCLAG with port lanes](../../fixtures/captures/sonic/campaigns/sonic-mclag-lanes-12/manifest.json)
+
+All twelve independent CONFIG_DB inputs with physical lane assignments matched storage readback. The peer pair was compared offline.
+
+### Source 1666
+
+**local-syntax** · [SONiC VS master.1318746-cbd805516 MCLAG with port lanes](../../fixtures/captures/sonic/mclag/schema-with-lanes.json)
+
+All twelve revised inputs passed packaged YANG validation. The loader rejected six deliberately invalid inputs. Physical lane wiring and dual-switch operation remain untested.

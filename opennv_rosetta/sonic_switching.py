@@ -1,4 +1,4 @@
-"""Strict subset of community SONiC CONFIG_DB spanning-tree configuration."""
+"""Community SONiC CONFIG_DB spanning tree, FDB and MCLAG settings."""
 
 import re
 from ipaddress import AddressValueError, IPv4Address
@@ -9,6 +9,8 @@ PROFILES = {"sonic"}
 PORT = re.compile(r"(?:Ethernet[0-9]+|PortChannel[0-9]+)")
 PORTCHANNEL = re.compile(r"PortChannel[0-9]+")
 MODES = {"pvst", "mst"}
+TIMERS = {"keepalive_interval": (1, 60), "session_timeout": (30, 3600)}
+DOMAIN_FIELDS = {"source_ip", "peer_ip", "peer_link"}
 FIELDS = {
     "enabled",
     "bpdu_guard",
@@ -104,8 +106,7 @@ def parse(tables):
             if (
                 not re.fullmatch(r"[1-9][0-9]{0,3}", name)
                 or not isinstance(fields, dict)
-                or set(fields)
-                != {"source_ip", "peer_ip", "peer_link", "keepalive_interval", "session_timeout"}
+                or not DOMAIN_FIELDS <= set(fields) <= DOMAIN_FIELDS | TIMERS.keys()
             ):
                 raise ConfigError("Unsupported SONiC MCLAG domain row")
             result["mclag-domain"].append(
@@ -114,10 +115,21 @@ def parse(tables):
                     "source-address": _ipv4(fields["source_ip"]),
                     "peer-address": _ipv4(fields["peer_ip"]),
                     "peer-link": fields["peer_link"],
-                    "keepalive-interval": _uint(fields["keepalive_interval"], 1, 60),
-                    "session-timeout": _uint(fields["session_timeout"], 1, 3600),
+                    **{
+                        key.replace("_", "-"): _uint(fields[key], 1, limit)
+                        for key, (_, limit) in TIMERS.items()
+                        if key in fields
+                    },
                 }
             )
+    unique = tables.get("MCLAG_UNIQUE_IP", {})
+    if unique:
+        result["mclag-unique-ip"] = []
+        for name, fields in unique.items():
+            vlan = re.fullmatch(r"Vlan([1-9][0-9]{0,3})", name)
+            if not vlan or fields != {"unique_ip": "enable"}:
+                raise ConfigError("Expected an enabled SONiC MCLAG unique IP VLAN")
+            result["mclag-unique-ip"].append({"vlan-id": int(vlan[1]), "enabled": True})
     members = tables.get("MCLAG_INTERFACE", {})
     if members:
         result["mclag-member"] = []
@@ -145,16 +157,33 @@ def _integer(value, low, high):
     return value
 
 
+def effective_timers(domain):
+    """Apply YANG defaults for comparison without adding them to the saved model."""
+    return {
+        key: _integer(domain.get(key.replace("_", "-"), default), 1, limit)
+        for key, (default, limit) in TIMERS.items()
+    }
+
+
 def validate(data):
     if (
         not isinstance(data, dict)
         or data.get("profile") != "sonic"
         or set(data)
-        - {"profile", "global", "port", "fdb-sync-mode", "mclag-domain", "mclag-member"}
+        - {
+            "profile",
+            "global",
+            "port",
+            "fdb-sync-mode",
+            "mclag-domain",
+            "mclag-member",
+            "mclag-unique-ip",
+        }
     ):
         raise ConfigError("Invalid SONiC switching profile")
     if len(data) == 1 or any(
-        k in data and not data[k] for k in ("port", "global", "mclag-member", "mclag-domain")
+        k in data and not data[k]
+        for k in ("port", "global", "mclag-member", "mclag-domain", "mclag-unique-ip")
     ):
         raise ConfigError("Empty SONiC switching settings")
     if "global" in data:
@@ -227,11 +256,8 @@ def validate(data):
     domain_ids = set()
     addresses = set()
     for domain in domains:
-        if not isinstance(domain, dict) or set(domain) != {
-            "domain-id",
-            "source-address",
-            "peer-address",
-            "peer-link",
+        required = {"domain-id", "source-address", "peer-address", "peer-link"}
+        if not isinstance(domain, dict) or not required <= set(domain) <= required | {
             "keepalive-interval",
             "session-timeout",
         }:
@@ -242,12 +268,26 @@ def validate(data):
             raise ConfigError("Duplicate or conflicting SONiC MCLAG peer address")
         addresses.update((source, peer))
         domain_ids.add(did)
-        if not PORT.fullmatch(domain["peer-link"]):
+        if not isinstance(domain["peer-link"], str) or not PORT.fullmatch(domain["peer-link"]):
             raise ConfigError("Invalid SONiC MCLAG peer link")
-        keepalive = _integer(domain["keepalive-interval"], 1, 60)
-        timeout = _integer(domain["session-timeout"], 1, 3600)
-        if keepalive * 3 > timeout:
+        timers = effective_timers(domain)
+        if timers["keepalive_interval"] * 3 > timers["session_timeout"]:
             raise ConfigError("SONiC MCLAG timeout must be at least three keepalive intervals")
+    unique = data.get("mclag-unique-ip", [])
+    if not isinstance(unique, list) or (unique and not domains):
+        raise ConfigError("MCLAG unique IP requires an MCLAG domain")
+    vlans = set()
+    for row in unique:
+        if (
+            not isinstance(row, dict)
+            or set(row) != {"vlan-id", "enabled"}
+            or row["enabled"] is not True
+        ):
+            raise ConfigError("Invalid MCLAG unique IP row")
+        vlan = _integer(row["vlan-id"], 1, 4094)
+        if vlan in vlans:
+            raise ConfigError("Duplicate MCLAG unique IP VLAN")
+        vlans.add(vlan)
     member_keys = set()
     member_ports = set()
     for member in data.get("mclag-member", []):
@@ -293,10 +333,17 @@ def config_db(data):
                 "source_ip": row["source-address"],
                 "peer_ip": row["peer-address"],
                 "peer_link": row["peer-link"],
-                "keepalive_interval": str(row["keepalive-interval"]),
-                "session_timeout": str(row["session-timeout"]),
+                **{
+                    key: str(row[key.replace("_", "-")])
+                    for key in TIMERS
+                    if key.replace("_", "-") in row
+                },
             }
             for row in domains
+        }
+    if unique := data.get("mclag-unique-ip"):
+        out["MCLAG_UNIQUE_IP"] = {
+            f"Vlan{row['vlan-id']}": {"unique_ip": "enable"} for row in unique
         }
     if members := data.get("mclag-member"):
         out["MCLAG_INTERFACE"] = {
@@ -328,6 +375,7 @@ class Projection:
             "FDB_SYNC",
             "MCLAG_DOMAIN",
             "MCLAG_INTERFACE",
+            "MCLAG_UNIQUE_IP",
         }:
             table = stmt.parents[0]
             rows = self.tables.setdefault(table, {})

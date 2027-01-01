@@ -120,6 +120,12 @@ Run `bash lab/eos/run.sh campaign-pvlan` in its own isolated guest. The [six fix
 
 These checks use the [EOS VLAN guide](https://www.arista.com/en/um-eos/eos-virtual-lans-vlans). Confirm role-specific hardware support, tag translation and permitted and blocked traffic on the target switch.
 
+### Private VLAN traffic
+
+Run `bash lab/eos/run.sh pvlan-forwarding` on a fresh, isolated guest. The [probe](pvlan_forwarding/probe.py) first sends eight [marked broadcasts](pvlan_forwarding/frames.py) along each of four paths on VLAN 310. It then moves Ethernet2 and Ethernet3 to isolated VLAN 320 and leaves Ethernet4 on 310. It checks the returned commands under each interface, repeats the measurements, removes the VLAN overrides and lab VLANs, then checks traffic again. The probe allows 70 seconds for switching to settle at each stage.
+
+Inspect the resulting `observations.json`. A valid isolation test requires successful before and after controls and matching configuration. During isolation, expect zero frames in both directions between Ethernet2 and Ethernet3 and eight in each direction between Ethernet2 and Ethernet4. The probe saves the counts and reports failure if recovery is incomplete or the observed traffic differs. See the [recorded trials](../../docs/private-vlan.md#ceosarm-4358m-traffic).
+
 ### IPv6 OSPF link controls
 
 Run `bash lab/eos/run.sh campaign-ospfv3` with the single lab slot free. The [current eight checks](campaign/ospfv3-v2.json) cover routing, a process and ID, interface addressing and area, cost, priority, network type and timers. Each result describes its own filtered readback. The [original command set](campaign/ospfv3-v1.json) is retained for replay of the [earlier discrepancies](../../fixtures/captures/eos/ospfv3/). See the [observed command spellings](../../docs/ospfv3.md#arista-ceosarm-lab-4358m) before interpreting an accepted command as a configuration match.

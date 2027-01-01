@@ -19,6 +19,7 @@ FEATURE_NAMES = {
         "iosxe_sdwan",
         "Private VLAN",
     ): "[Protected switchports on SM-X modules](docs/port-isolation.md)",
+    ("iosxr", "Private VLAN"): "[Bridge port isolation and E-Tree](docs/xr-etree.md)",
     ("vyos", "Private VLAN"): "[Bridge port isolation and local proxy ARP](docs/port-isolation.md)",
     ("sonic", "NETCONF"): "[Optional NETCONF server startup](docs/sonic-netconf.md)",
     ("iosxe_sdwan", "Ethernet pause"): (
