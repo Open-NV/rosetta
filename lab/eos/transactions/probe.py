@@ -88,6 +88,13 @@ def _send(cli: CampaignCli, command: str, prompt_kind: str = "exec") -> tuple[st
     """Keep raw responses in memory for the narrow interface selector only."""
     if command not in COMMANDS:
         raise ValueError("command is outside fixed probe plan")
+    return _exchange(cli, command, prompt_kind)
+
+
+def _exchange(cli: CampaignCli, command: str, prompt_kind: str) -> tuple[str, str, str]:
+    """Send a command already checked against the calling experiment's fixed plan."""
+    if prompt_kind not in {"exec", "config", "session"}:
+        raise ValueError("unknown transaction prompt")
     if time.monotonic() >= cli.deadline:
         return "deadline_expired", "", ""
     os.write(cli.pty.master, command.encode("ascii") + b"\n")
