@@ -73,6 +73,7 @@ Commands:
   rip-tagged-staged enable global routing and wait for the VRF before binding ports
   rip-tagged-global check the same RIPv2 link in the default routing table
   rip-tagged check VLAN separation, RIPv2 import and forwarding through withdrawal and recovery
+  extranet-offset compare unmatched timers on the two RIPv2 peers
   extranet exchange filtered RIPv2 routes with the SONiC VS routing stack
   rip-peer check isolated RIPv2 advertisement, learning and withdrawal
   rip-export verify isolated static RIPv2 reachability and withdrawal on a private peer
@@ -505,10 +506,10 @@ run_configuration() {
     run_bounded 390 "$tagged_dir/session.log" python3 "$SCRIPT_DIR/rip/tagged/$tagged_program" "$cid" "$tagged_dir/observations.json" "$mode" || return $?
     return 0
   fi
-  if [[ "$mode" == 'extranet' ]]; then
+  if [[ "$mode" == extranet || "$mode" == extranet-offset ]]; then
     local pair_dir="$CAPTURE_DIR/extranet"
     mkdir -m700 "$pair_dir" || return 1
-    python3 "$SCRIPT_DIR/../extranet/run.py" "$cid" "$pair_dir" > "$pair_dir/session.log" 2>&1 || return $?
+    python3 "$SCRIPT_DIR/../extranet/run.py" "$cid" "$pair_dir" "$mode" > "$pair_dir/session.log" 2>&1 || return $?
     echo "Extranet trial finished. Review the recorded route and reachability checks."
     return 0
   fi
@@ -912,7 +913,7 @@ start_container() {
   # Use the same isolated switch as the view check. No network peer is needed.
   if [[ "$scenario" == macsec ]]; then mode=views; fi
   if [[ "$scenario" == learning ]]; then mode=fdb; fi
-  if [[ "$scenario" == extranet ]]; then mode=rip-peer; fi
+  if [[ "$scenario" == extranet || "$scenario" == extranet-offset ]]; then mode=rip-peer; fi
   if [[ "$scenario" == l2_forwarding ]]; then mode=ethernet-security; fi
   if [[ "$scenario" == bgp-openconfig ]]; then mode=peer; fi
   if [[ "$scenario" == policy-openconfig ]]; then mode=policy; fi
@@ -1231,7 +1232,7 @@ case "$command_name" in
   isis-passive|isis-passive-interface-reset) start_container "$command_name" ;;
   isis-peer) start_container isis-peer ;;
   rip-tagged|rip-tagged-global|rip-tagged-staged|rip-tagged-transition) start_container "$command_name" ;;
-  extranet) start_container extranet ;;
+  extranet|extranet-offset) start_container "$command_name" ;;
   rip-peer) start_container rip-peer ;;
   rip-static) start_container rip-static ;;
   rip-export) start_container rip-export ;;

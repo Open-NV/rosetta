@@ -67,6 +67,11 @@ class _Partner:
     exports: frozenset[IPv4Network]
     vlan: int | None
     vrf: str | None
+    local_only: frozenset[IPv4Network]
+
+    @property
+    def connected(self):
+        return self.exports | self.local_only
 
 
 def _require(condition):
@@ -85,7 +90,7 @@ def _physical_pattern(platform):
 
 def _partner(data):
     keys = {"platform", "interface", "address", "export"}
-    _require(isinstance(data, dict) and keys <= data.keys() <= keys | {"vlan", "vrf"})
+    _require(isinstance(data, dict) and keys <= data.keys() <= keys | {"vlan", "vrf", "local_only"})
     vrf = data.get("vrf")
     if "vrf" in data:
         _require(
@@ -125,16 +130,25 @@ def _partner(data):
         link.network.prefixlen == 31
         or link.ip not in (link.network.network_address, link.network.broadcast_address)
     )
-    values = data["export"]
-    _require(isinstance(values, list) and values)
-    exports = frozenset(IPv4Network(x) for x in values)
-    _require(len(exports) == len(values) and {str(n) for n in exports} == set(values))
-    if data["platform"] == "eos":
-        # No other multiaccess link should receive RIP on this profile.
-        _require(all(n.prefixlen == 32 for n in exports))
-    else:
-        _require(all(8 <= n.prefixlen <= 31 for n in exports))
-    return _Partner(data["platform"], data["interface"], link, exports, vlan, vrf)
+
+    def prefixes(values):
+        _require(isinstance(values, list) and values)
+        networks = frozenset(IPv4Network(x) for x in values)
+        _require(len(networks) == len(values) and {str(n) for n in networks} == set(values))
+        if data["platform"] == "eos":
+            # No other multiaccess link should receive RIP on this profile.
+            _require(all(n.prefixlen == 32 for n in networks))
+        else:
+            _require(all(8 <= n.prefixlen <= 31 for n in networks))
+        return networks
+
+    exports = prefixes(data["export"])
+    local_only = frozenset()
+    if "local_only" in data:
+        _require(data["platform"] in {"eos", "sonic"})
+        local_only = prefixes(data["local_only"])
+        _require(local_only.isdisjoint(exports))
+    return _Partner(data["platform"], data["interface"], link, exports, vlan, vrf, local_only)
 
 
 def _agreement(text):
@@ -144,7 +158,7 @@ def _agreement(text):
     _require(a.address.network == b.address.network and a.address.ip != b.address.ip)
     _require(a.vlan == b.vlan)
     # Include excluded ranges so an overlap cannot be hidden by a broad summary.
-    networks = sorted([*_UNSUITABLE, a.address.network, *a.exports, *b.exports])
+    networks = sorted([*_UNSUITABLE, a.address.network, *a.connected, *b.connected])
     _require(all(not x.overlaps(y) for x, y in zip(networks, networks[1:])))
     return a, b
 
@@ -242,11 +256,19 @@ def _interface_addresses(device, partner, issues):
             if cfg.get("dot1q") != {"outer-id": partner.vlan}:
                 issues.add("handoff-vlan-mismatch")
         _require(cfg.keys() <= allowed)
-        (address,) = cfg["address"]
-        ip = IPv4Interface(address)
+        addresses = cfg["address"]
         if name == partner.interface:
-            handoff = ip
-        else:
+            (address,) = addresses
+            handoff = IPv4Interface(address)
+            continue
+        # The SONiC lab has two connected subnets on the same passive LAN.
+        # A second address must be part of the explicit agreement.
+        _require(
+            len(addresses) == 1
+            or (partner.platform == "sonic" and partner.local_only and addresses)
+        )
+        for address in addresses:
+            ip = IPv4Interface(address)
             if ip.network.prefixlen < 31 and ip.ip in (
                 ip.network.network_address,
                 ip.network.broadcast_address,
@@ -259,7 +281,7 @@ def _interface_addresses(device, partner, issues):
         issues.add("handoff-parent-missing")
     if handoff != partner.address:
         issues.add("handoff-address-or-port-mismatch")
-    if local != partner.exports:
+    if local != partner.connected:
         issues.add("connected-export-mismatch")
     return local
 
@@ -305,7 +327,7 @@ def _eos_addresses(device, partner, issues):
         issues.add("handoff-parent-missing")
     if handoff != partner.address:
         issues.add("handoff-address-or-port-mismatch")
-    if local != partner.exports:
+    if local != partner.connected:
         issues.add("connected-export-mismatch")
     return local
 
@@ -332,7 +354,7 @@ def _eos_exchange(device, process, partner, peer, issues):
     if process["vrf"] != (partner.vrf or "default"):
         issues.add("rip-vrf-mismatch")
     _require(process["enabled"] is True)
-    expected = {str(p) for p in partner.exports | {partner.address.network}}
+    expected = {str(p) for p in partner.connected | {partner.address.network}}
     networks = process["rip-network"]
     if len(networks) != len(expected) or {n["address"] for n in networks} != expected:
         issues.add("rip-network-selection-mismatch")
@@ -720,7 +742,7 @@ def _side(text, partner, peer, frr=None) -> tuple[set[str], _Timers | None]:
         }
         _require(required == process.keys())
         # Even denied local networks can shadow a partner route or the handoff.
-        routes = sorted([*_UNSUITABLE, partner.address.network, *peer.exports, *local_networks])
+        routes = sorted([*_UNSUITABLE, partner.address.network, *peer.connected, *local_networks])
         if any(a.overlaps(b) for a, b in zip(routes, routes[1:])):
             issues.add("connected-network-overlap")
         _require(process["syntax"] == "set" and process["id"] == "default")

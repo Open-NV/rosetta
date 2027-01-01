@@ -1,0 +1,287 @@
+{
+  "eos_image": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "sonic_image": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "plan_sha256": "e8691f0205976181a2a078a8168796217ed54f7b142beb7b94eae0fe5fa7d2c0",
+  "network": "none",
+  "config_db_applied": false,
+  "before": {
+    "eos": {
+      "192.0.2.100/30": {
+        "interface": "Ethernet1",
+        "routeType": "connected"
+      },
+      "198.51.100.1/32": {
+        "interface": "Loopback101",
+        "routeType": "connected"
+      },
+      "198.51.100.2/32": {
+        "interface": "Loopback102",
+        "routeType": "connected"
+      }
+    },
+    "sonic": {
+      "192.0.2.100/30": {
+        "dev": "Ethernet0",
+        "protocol": "kernel"
+      },
+      "203.0.113.0/25": {
+        "dev": "Ethernet4",
+        "protocol": "kernel"
+      },
+      "203.0.113.128/25": {
+        "dev": "Ethernet4",
+        "protocol": "kernel"
+      }
+    },
+    "elapsed_seconds": 0.33
+  },
+  "connected": {
+    "eos": {
+      "192.0.2.100/30": {
+        "interface": "Ethernet1",
+        "routeType": "connected"
+      },
+      "198.51.100.1/32": {
+        "interface": "Loopback101",
+        "routeType": "connected"
+      },
+      "203.0.113.0/25": {
+        "interface": "Ethernet1",
+        "routeType": "RIP",
+        "nexthopAddr": "192.0.2.102"
+      },
+      "198.51.100.2/32": {
+        "interface": "Loopback102",
+        "routeType": "connected"
+      }
+    },
+    "sonic": {
+      "192.0.2.100/30": {
+        "dev": "Ethernet0",
+        "protocol": "kernel"
+      },
+      "198.51.100.1": {
+        "dev": "Ethernet0",
+        "protocol": "rip",
+        "gateway": "192.0.2.101"
+      },
+      "203.0.113.0/25": {
+        "dev": "Ethernet4",
+        "protocol": "kernel"
+      },
+      "203.0.113.128/25": {
+        "dev": "Ethernet4",
+        "protocol": "kernel"
+      }
+    },
+    "elapsed_seconds": 3.65,
+    "echo_replies": 3,
+    "second": {
+      "eos": {
+        "192.0.2.100/30": {
+          "interface": "Ethernet1",
+          "routeType": "connected"
+        },
+        "198.51.100.1/32": {
+          "interface": "Loopback101",
+          "routeType": "connected"
+        },
+        "203.0.113.0/25": {
+          "interface": "Ethernet1",
+          "routeType": "RIP",
+          "nexthopAddr": "192.0.2.102"
+        },
+        "198.51.100.2/32": {
+          "interface": "Loopback102",
+          "routeType": "connected"
+        }
+      },
+      "sonic": {
+        "192.0.2.100/30": {
+          "dev": "Ethernet0",
+          "protocol": "kernel"
+        },
+        "198.51.100.1": {
+          "dev": "Ethernet0",
+          "protocol": "rip",
+          "gateway": "192.0.2.101"
+        },
+        "203.0.113.0/25": {
+          "dev": "Ethernet4",
+          "protocol": "kernel"
+        },
+        "203.0.113.128/25": {
+          "dev": "Ethernet4",
+          "protocol": "kernel"
+        }
+      }
+    },
+    "frames": {
+      "eos": {
+        "rip": 2,
+        "arp": 2,
+        "echo-reply": 3
+      },
+      "sonic": {
+        "rip": 3,
+        "arp": 2,
+        "echo-request": 3
+      }
+    },
+    "live_prefixes": {
+      "eos": {
+        "198.51.100.1/32": 2
+      },
+      "sonic": {
+        "203.0.113.0/25": 3
+      }
+    },
+    "udp_offload": {
+      "eos": 0,
+      "sonic": 3
+    }
+  },
+  "silent": {
+    "eos": {
+      "192.0.2.100/30": {
+        "interface": "Ethernet1",
+        "routeType": "connected"
+      },
+      "198.51.100.1/32": {
+        "interface": "Loopback101",
+        "routeType": "connected"
+      },
+      "198.51.100.2/32": {
+        "interface": "Loopback102",
+        "routeType": "connected"
+      }
+    },
+    "sonic": {
+      "192.0.2.100/30": {
+        "dev": "Ethernet0",
+        "protocol": "kernel"
+      },
+      "203.0.113.0/25": {
+        "dev": "Ethernet4",
+        "protocol": "kernel"
+      },
+      "203.0.113.128/25": {
+        "dev": "Ethernet4",
+        "protocol": "kernel"
+      }
+    },
+    "elapsed_seconds": 42.9
+  },
+  "recovered": {
+    "eos": {
+      "192.0.2.100/30": {
+        "interface": "Ethernet1",
+        "routeType": "connected"
+      },
+      "198.51.100.1/32": {
+        "interface": "Loopback101",
+        "routeType": "connected"
+      },
+      "203.0.113.0/25": {
+        "interface": "Ethernet1",
+        "routeType": "RIP",
+        "nexthopAddr": "192.0.2.102"
+      },
+      "198.51.100.2/32": {
+        "interface": "Loopback102",
+        "routeType": "connected"
+      }
+    },
+    "sonic": {
+      "192.0.2.100/30": {
+        "dev": "Ethernet0",
+        "protocol": "kernel"
+      },
+      "198.51.100.1": {
+        "dev": "Ethernet0",
+        "protocol": "rip",
+        "gateway": "192.0.2.101"
+      },
+      "203.0.113.0/25": {
+        "dev": "Ethernet4",
+        "protocol": "kernel"
+      },
+      "203.0.113.128/25": {
+        "dev": "Ethernet4",
+        "protocol": "kernel"
+      }
+    },
+    "elapsed_seconds": 5.52,
+    "echo_replies": 3,
+    "second": {
+      "eos": {
+        "192.0.2.100/30": {
+          "interface": "Ethernet1",
+          "routeType": "connected"
+        },
+        "198.51.100.1/32": {
+          "interface": "Loopback101",
+          "routeType": "connected"
+        },
+        "203.0.113.0/25": {
+          "interface": "Ethernet1",
+          "routeType": "RIP",
+          "nexthopAddr": "192.0.2.102"
+        },
+        "198.51.100.2/32": {
+          "interface": "Loopback102",
+          "routeType": "connected"
+        }
+      },
+      "sonic": {
+        "192.0.2.100/30": {
+          "dev": "Ethernet0",
+          "protocol": "kernel"
+        },
+        "198.51.100.1": {
+          "dev": "Ethernet0",
+          "protocol": "rip",
+          "gateway": "192.0.2.101"
+        },
+        "203.0.113.0/25": {
+          "dev": "Ethernet4",
+          "protocol": "kernel"
+        },
+        "203.0.113.128/25": {
+          "dev": "Ethernet4",
+          "protocol": "kernel"
+        }
+      }
+    },
+    "frames": {
+      "eos": {
+        "rip": 2,
+        "echo-reply": 3,
+        "arp": 1
+      },
+      "sonic": {
+        "rip": 4,
+        "echo-request": 3,
+        "arp": 1
+      }
+    },
+    "live_prefixes": {
+      "eos": {
+        "198.51.100.1/32": 2
+      },
+      "sonic": {
+        "203.0.113.0/25": 4
+      }
+    },
+    "udp_offload": {
+      "eos": 0,
+      "sonic": 4
+    }
+  },
+  "finished_utc": "2027-01-01T06:56:03.821225+00:00",
+  "sha256": {
+    "eos.json": "023245d6c9e73df8cda2c77687e4f5ca650427b5a70d5bd711074a63165b7e69",
+    "eos.cfg": "e3955e561fafc410eb598216d8da53c1f4e368979dbc1feadaf67136549cf1e9",
+    "frr.cfg": "4d80cc20398770b74bcc4faee6910fd03c88cea054231d3fb5f593bada77d9cb"
+  }
+}

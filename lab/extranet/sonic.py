@@ -12,7 +12,9 @@ from opennv_rosetta.frr_rip import parse_frr_rip, render_frr_rip
 
 BASE = Path(__file__).resolve().parent
 LABEL = "opennv.rosetta.sonic.extranet"
+ALIGNED = "../../docs/examples/extranet-eos-sonic/frr.conf"
 PINS = {
+    ALIGNED: "80ada6686862284d96ca5b72de5a04226628616fc9a773559da00c17c645a47f",
     "frr.cfg": "df5d6140ccb70948daf609bd5b3b3cf02e573c0e3c4cb7dcf6d26280ff297f74",
     "sonic_guest.py": "3a340b27cf53d7d04f0dd5fba43b5b49aa81f87533c32333e4e84f18cabb0f0f",
     "wire.py": "8fbdf952549bf464e14f9b082b0aa56ae54a78cc07b027f54ff65c9e572adce8",
@@ -31,8 +33,8 @@ def source(name):
     return data.decode("ascii")
 
 
-def arguments():
-    cfg = source("frr.cfg")
+def arguments(aligned=True):
+    cfg = source(ALIGNED if aligned else "frr.cfg")
     model = parse_frr_rip(cfg)
     require(parse_frr_rip(render_frr_rip(model)) == model)
     return [
@@ -46,8 +48,8 @@ def arguments():
 
 
 @contextmanager
-def routing_stack():
-    args = arguments()
+def routing_stack(aligned=True):
+    args = arguments(aligned)
     with frr_lab.created(args, LABEL) as (cid, owner):
         docker("start", cid)
         deadline = time.monotonic() + 55

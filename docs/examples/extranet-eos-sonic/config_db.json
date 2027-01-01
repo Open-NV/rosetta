@@ -1,0 +1,17 @@
+{
+  "PORT": {
+    "Ethernet0": {
+      "admin_status": "up"
+    },
+    "Ethernet4": {
+      "admin_status": "up"
+    }
+  },
+  "INTERFACE": {
+    "Ethernet0": {},
+    "Ethernet0|192.0.2.102/30": {},
+    "Ethernet4": {},
+    "Ethernet4|203.0.113.1/25": {},
+    "Ethernet4|203.0.113.129/25": {}
+  }
+}

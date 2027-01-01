@@ -22,6 +22,7 @@ from lab.eos.rip import invoke as rip
 from lab.extranet import link, sonic
 from lab.sonic.rip.probe import IMAGE, docker, require
 from opennv_rosetta import parse, translate
+from opennv_rosetta.extranet import check_extranet
 
 PLAN = "eos-rip-partner-a-v1"
 PLAN_SHA = "e8691f0205976181a2a078a8168796217ed54f7b142beb7b94eae0fe5fa7d2c0"
@@ -100,14 +101,37 @@ def exchange(eos, fr, endpoint):
     return result
 
 
-def trial(cid, root):
+def preflight(aligned):
+    """Only the fixed policy experiment can proceed with the two known warnings."""
+    cfg = sonic.arguments(aligned)[-1]
+    folder = (sonic.BASE / sonic.ALIGNED).parent
+    agreement, eos, db = [
+        (folder / name).read_text() for name in ("agreement.json", "eos.cfg", "config_db.json")
+    ]
+    # The peer plan uses cEOS interface defaults. The offline intent states them explicitly.
+    explicit = plan()
+    for address in ("192.0.2.101/30", "198.51.100.1/32", "198.51.100.2/32"):
+        line = "   ip address " + address + "\n"
+        explicit = explicit.replace(line, line + "   no shutdown\n")
+    require(eos == explicit)
+    result = check_extranet(agreement, eos, db, right_frr=cfg)
+    expected = (
+        set() if aligned else {"right-passive-port-filter-missing", "rip-peer-timer-mismatch"}
+    )
+    require(set(result.issues) == expected and result.passed_agreement_checks is aligned)
+    return cfg
+
+
+def trial(cid, root, mode):
     require(
         re.fullmatch("[0-9a-f]{64}", cid)
         and root.is_dir()
         and not (root / "observations.json").exists()
     )
     require(docker("inspect", "--format", "{{.Image}}", cid) == GUEST)
-    sonic.arguments()
+    require(mode in {"extranet", "extranet-offset"})
+    aligned = mode == "extranet"
+    original = preflight(aligned)
     cfg = plan()
     print("Configuring Arista", flush=True)
     code, report = campaign.run_campaign(cid, PLAN)
@@ -143,7 +167,7 @@ def trial(cid, root):
         "network": "none",
         "config_db_applied": False,
     }
-    with sonic.routing_stack() as (fr, ready):
+    with sonic.routing_stack(aligned) as (fr, ready):
         (root / "frr.cfg").write_text(ready)
         record["before"] = wait(cid, fr, False, 5)
         for phase in ("connected", "recovered"):
@@ -160,6 +184,9 @@ def trial(cid, root):
     with (root / "observations.json").open("x") as f:
         json.dump(record, f, indent=2)
         f.write("\n")
+    from lab.extranet.review import verify
+
+    verify(root, original)
 
 
 def interrupted(*_):
@@ -171,4 +198,4 @@ if __name__ == "__main__":
     signal.signal(signal.SIGTERM, interrupted)
     signal.signal(signal.SIGALRM, interrupted)
     signal.alarm(590)
-    trial(sys.argv[1], Path(sys.argv[2]))
+    trial(sys.argv[1], Path(sys.argv[2]), sys.argv[3])
