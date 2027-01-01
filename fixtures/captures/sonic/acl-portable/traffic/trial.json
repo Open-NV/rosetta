@@ -1,0 +1,333 @@
+{
+  "archive_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "build": "master.1318746-cbd805516",
+  "finished": "2027-01-01T23:38:49.952663+00:00",
+  "forwarding_tested": true,
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "inputs_sha256": {
+    "fixtures/devices/acl/sonic.json": "f4800424482ca3b09e402d92cd00058c2c239c4ba2af7a9fac71935d8085f642",
+    "lab/c8000v/acl6_peer.py": "53014de97d0d6eeb42dffc70b3d400af7f51ce70d6fa30a6cb2041a50bee4b2b",
+    "lab/c8000v/acl_portable_peer.py": "b1dd3e5fbd0b127d764385b0cde206bcda2dd765c2b35a11d571127a44ed0091",
+    "lab/sonic/acl_portable/forward.py": "b4eebff7c5b70061b108d7b9162a4228d65c3ef1b5ce40c5488b4f8290e41196",
+    "lab/sonic/acl_portable/guest.py": "87033375c4a9185199a765f6b50b01cfc3d2df7d2015d3e8ed1af5193a435c8d",
+    "lab/sonic/acl_portable/run.py": "0f7eb88da26a872a71daee40a6f84089ff8546b66ed308a4104b226432500052",
+    "lab/sonic/acl_portable/traffic.py": "48b16b26045ddb8d4343862ba6e60dee05d106539a0b6d85d4dcb717ac27805b",
+    "lab/sonic/acl_redirect/boot.sh": "36dab10873e865b1a04bb8bb3306697d55ab16ddf08ce5578d4319fd865ac664"
+  },
+  "network": "none",
+  "observation": {
+    "installation": {
+      "asic_counts": {
+        "ACL_COUNTER": 6,
+        "ACL_ENTRY": 6,
+        "ACL_TABLE": 3,
+        "ACL_TABLE_GROUP_MEMBER": 2
+      },
+      "config_readback": {
+        "ACL_RULE": {
+          "WEB4|RULE_10": {
+            "DST_IP": "198.51.100.10/32",
+            "IP_PROTOCOL": "6",
+            "L4_DST_PORT": "443",
+            "PACKET_ACTION": "FORWARD",
+            "SRC_IP": "192.0.2.0/24",
+            "priority": "3"
+          },
+          "WEB4|RULE_20": {
+            "IP_PROTOCOL": "17",
+            "L4_DST_PORT_RANGE": "5300-5310",
+            "PACKET_ACTION": "FORWARD",
+            "SRC_IP": "192.0.2.53/32",
+            "priority": "2"
+          },
+          "WEB4|RULE_90": {
+            "PACKET_ACTION": "DROP",
+            "SRC_IP": "0.0.0.0/0",
+            "priority": "1"
+          },
+          "WEB6|RULE_10": {
+            "DST_IPV6": "2001:db8:2::10/128",
+            "L4_DST_PORT": "443",
+            "NEXT_HEADER": "6",
+            "PACKET_ACTION": "FORWARD",
+            "SRC_IPV6": "2001:db8:1::/64",
+            "priority": "3"
+          },
+          "WEB6|RULE_20": {
+            "L4_DST_PORT_RANGE": "5300-5310",
+            "NEXT_HEADER": "17",
+            "PACKET_ACTION": "FORWARD",
+            "SRC_IPV6": "2001:db8:1::53/128",
+            "priority": "2"
+          },
+          "WEB6|RULE_90": {
+            "PACKET_ACTION": "DROP",
+            "SRC_IPV6": "::/0",
+            "priority": "1"
+          }
+        },
+        "ACL_TABLE": {
+          "WEB4": {
+            "ports": [
+              "Ethernet0"
+            ],
+            "stage": "INGRESS",
+            "type": "L3"
+          },
+          "WEB6": {
+            "ports": [
+              "Ethernet0"
+            ],
+            "stage": "EGRESS",
+            "type": "L3V6"
+          }
+        }
+      },
+      "entries": [
+        {
+          "action": "SAI_PACKET_ACTION_DROP",
+          "priority": 1,
+          "selectors": [
+            "SRC_IP"
+          ]
+        },
+        {
+          "action": "SAI_PACKET_ACTION_DROP",
+          "priority": 1,
+          "selectors": [
+            "SRC_IPV6"
+          ]
+        },
+        {
+          "action": "SAI_PACKET_ACTION_FORWARD",
+          "priority": 2,
+          "selectors": [
+            "ACL_RANGE_TYPE",
+            "IPV6_NEXT_HEADER",
+            "SRC_IPV6"
+          ]
+        },
+        {
+          "action": "SAI_PACKET_ACTION_FORWARD",
+          "priority": 2,
+          "selectors": [
+            "ACL_RANGE_TYPE",
+            "IP_PROTOCOL",
+            "SRC_IP"
+          ]
+        },
+        {
+          "action": "SAI_PACKET_ACTION_FORWARD",
+          "priority": 3,
+          "selectors": [
+            "DST_IP",
+            "IP_PROTOCOL",
+            "L4_DST_PORT",
+            "SRC_IP"
+          ]
+        },
+        {
+          "action": "SAI_PACKET_ACTION_FORWARD",
+          "priority": 3,
+          "selectors": [
+            "DST_IPV6",
+            "IPV6_NEXT_HEADER",
+            "L4_DST_PORT",
+            "SRC_IPV6"
+          ]
+        }
+      ],
+      "forwarding_tested": false,
+      "port_description_matched": true,
+      "state_db": {
+        "rules": {
+          "WEB4|RULE_10": {
+            "status": "Active"
+          },
+          "WEB4|RULE_20": {
+            "status": "Active"
+          },
+          "WEB4|RULE_90": {
+            "status": "Active"
+          },
+          "WEB6|RULE_10": {
+            "status": "Active"
+          },
+          "WEB6|RULE_20": {
+            "status": "Active"
+          },
+          "WEB6|RULE_90": {
+            "status": "Active"
+          }
+        },
+        "tables": {
+          "WEB4": {
+            "status": "Active"
+          },
+          "WEB6": {
+            "status": "Active"
+          }
+        }
+      }
+    },
+    "interfaces": {
+      "INTERFACE": {
+        "Ethernet0": {},
+        "Ethernet0|192.0.2.1/24": {},
+        "Ethernet0|2001:db8:2::1/64": {},
+        "Ethernet4": {},
+        "Ethernet4|198.51.100.1/24": {},
+        "Ethernet4|2001:db8:1::1/64": {}
+      },
+      "PORT": {
+        "Ethernet0": {
+          "admin_status": "up"
+        },
+        "Ethernet4": {
+          "admin_status": "up"
+        }
+      }
+    },
+    "phases": {
+      "attached": {
+        "cpu_port": {
+          "egress": 60,
+          "ingress": 60
+        },
+        "entries": 6,
+        "traffic": {
+          "counts": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "drops": 0,
+          "duplicates": false,
+          "ready": true
+        }
+      },
+      "detached": {
+        "cpu_port": {
+          "egress": 60,
+          "ingress": 60
+        },
+        "entries": 0,
+        "traffic": {
+          "counts": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "drops": 0,
+          "duplicates": false,
+          "ready": true
+        }
+      },
+      "reapplied": {
+        "cpu_port": {
+          "egress": 60,
+          "ingress": 60
+        },
+        "entries": 6,
+        "traffic": {
+          "counts": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "drops": 0,
+          "duplicates": false,
+          "ready": true
+        }
+      },
+      "unbound": {
+        "cpu_port": {
+          "egress": 60,
+          "ingress": 60
+        },
+        "entries": 0,
+        "traffic": {
+          "counts": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "drops": 0,
+          "duplicates": false,
+          "ready": true
+        }
+      }
+    }
+  },
+  "removed": true,
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "started": "2027-01-01T23:37:15.870609+00:00"
+}

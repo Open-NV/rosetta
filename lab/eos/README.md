@@ -230,3 +230,7 @@ Run `bash lab/eos/run.sh acl-portable` to replay the [translated dual-stack acce
 Run `bash lab/eos/run.sh pause-priority` to compare both orders of the [PFC settings](../../docs/pfc.md) on a fresh Ethernet1. Every reading must contain the test description. Only selected settings and results go into `captures/pause-priority/observations.json` in the private cache.
 
 Run `bash lab/eos/run.sh pause-link` on an isolated guest to replay [the translated and native pause settings](../../docs/ethernet-pause.md). The test keeps Ethernet1 on the private veth and sends only zero-time resume frames. Check the operating modes and counters independently of the saved configuration. The runner writes selected observations under `captures/pause-link` in the private cache.
+
+## Dual-stack access list traffic
+
+With the local image prepared, run `bash lab/eos/run.sh acl-traffic` using a fresh private `ROSETTA_CACHE_DIR`. The [test instructions and saved results](../../docs/openconfig-acl.md#repeat-the-live-trials) explain the port directions, expected packets and offline replay. Check the replay exit code before treating the observation as complete.

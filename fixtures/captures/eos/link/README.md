@@ -19,6 +19,8 @@ Trial 4 used one fresh cEOS guest with one CPU and `--network none`. Each speed 
 
 The [dual-stack ACL trial](acl.json) saved the translated ingress and egress bindings. Ethernet1 was explicitly prepared as a routed lab port. The unbound service-list check recorded the [numeric inputs and returned names](../../../../docs/openconfig-acl.md#other-lab-results-and-remaining-tests) separately.
 
+The [packet trial](acl-traffic/observations.json) applied, detached, reapplied and reordered the translated lists on two routed ports. [Compare the seven stages and replay the results](../../../../docs/openconfig-acl.md#what-crossed-the-virtual-ethernet-links).
+
 ## Per-priority settings
 
 The [priority trial](priority.json) tested both command orders on a fresh cEOSarm-lab 4.35.8M switch. The test description appeared every time. Neither PFC command appeared on the port. EOS reported a possible hardware limitation or forwarding agent startup delay on all four attempts. [Rosetta keeps an incomplete priority rule separate from enablement](../../../../docs/pfc.md). This remains a physical test case.

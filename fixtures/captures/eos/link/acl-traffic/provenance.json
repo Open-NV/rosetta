@@ -1,0 +1,29 @@
+{
+  "platform": "eos",
+  "image": "cEOSarm-lab 4.35.8M",
+  "image_checksum": "sha512:175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "network": "none",
+  "cpus": 1,
+  "removed": true,
+  "capture_file": "observations.json",
+  "capture_sha256": "bd9479d8dfe1b7c6943ec2f06b8de3efd11bd01f43ea643b82eebcaa2c7e28fc",
+  "runner_revision": "7bd3985c479ddbec0c813df2e59d2b2c04d7641b",
+  "runner_sha256": {
+    "fixtures/devices/acl/ios.cfg": "4ad8400cfe3830abcc03300326ee1749872d3d950f7c1d376ab09bfab81df79d",
+    "fixtures/devices/acl/ordering/ios-early.cfg": "143da475ed27ea8b317f7b6829522a0f31b4605ceefde939de27eafd7822b757",
+    "fixtures/devices/acl/ordering/ios-late.cfg": "2657111a7bedd0d40884a226f0dbae4c2f86befda222b08ec39e54c8a89400e0",
+    "lab/c8000v/acl6_peer.py": "53014de97d0d6eeb42dffc70b3d400af7f51ce70d6fa30a6cb2041a50bee4b2b",
+    "lab/c8000v/acl_portable_peer.py": "b1dd3e5fbd0b127d764385b0cde206bcda2dd765c2b35a11d571127a44ed0091",
+    "lab/eos/campaign/run.py": "edbf707f9215435e71a5cf17f508e3e5e517f627cd5f97ff2cc3deb7e893608f",
+    "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+    "lab/eos/link/acl.py": "73b7ee072ee8bb36424b3c927942d9f5bf583f6cc8d568a0bb27dddefb04bbfe",
+    "lab/eos/link/acl_frames.py": "277da9d1edadbf9b9418a7496eaf1f25b30e6f89c8f233ac1007ae7737094f9d",
+    "lab/eos/link/acl_traffic.py": "562f3cd686c691cba9eaa99cf4a8e7eabd3834b994b3e20243893f0cf1797f63",
+    "lab/eos/run.sh": "bdd1bcd4bbe1e0481f851dc6ced6c7a5812b3598307761be55ae1c513b67edef",
+    "lab/eos/static_paths/probe.py": "2dd070b20ba97507dbf79b392bde15901ce730c5602d6ac4698f03dc3778923f",
+    "lab/eos/static_paths/traffic.py": "3fbcdecd6e2f19343fe8104c5d6d6385f19ff25e4efe7a1ea39328281e3c1234",
+    "opennv_rosetta/acl.py": "cfba2a2a328265c9dee277146ab8ac638b7f959a7a8e09e71d4fc288e828c17b",
+    "opennv_rosetta/openconfig.py": "bdecf7c598be292f83e5836622c0f011bb50a2991c1a4ae509b81935196b8812",
+    "opennv_rosetta/openconfig_acl.py": "beb0955bbabecb5e181d8c54907b8c65055a5fa8e7e78b6eed0f477b6fb954a8"
+  }
+}

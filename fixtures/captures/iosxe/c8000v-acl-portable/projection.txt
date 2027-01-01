@@ -1,0 +1,93 @@
+version|1
+read|before|ok
+cmd|routing|accepted
+cmd|left4|accepted
+cmd|left6|accepted
+cmd|left-up|accepted
+cmd|right4|accepted
+cmd|right6|accepted
+cmd|right-up|accepted
+cmd|source4|accepted
+cmd|target4|accepted
+cmd|alternate4|accepted
+cmd|source6|accepted
+cmd|target6|accepted
+cmd|alternate6|accepted
+read|unbound|ok
+traffic|unbound|1|3|3|3|3|3|3|3|3|3|3|3|3|3|3|3|3|3|3|3|3|0
+read|unbound-late|ok
+cmd|tcp4|accepted
+cmd|udp4|accepted
+cmd|deny4|accepted
+cmd|tcp6|accepted
+cmd|udp6|accepted
+cmd|deny6|accepted
+cmd|description|accepted
+cmd|attach4|accepted
+cmd|attach6|accepted
+read|attached|ok
+bind|1| ip access-group WEB4 in
+head|ip access-list extended WEB4
+ace| 10 permit tcp 192.0.2.0 0.0.0.255 host 198.51.100.10 eq 443
+ace| 20 permit udp host 192.0.2.53 any range 5300 5310
+ace| 90 deny ip any any
+head|ipv6 access-list WEB6
+ace| sequence 10 permit tcp 2001:DB8:1::/64 host 2001:DB8:2::10 eq 443
+traffic|attached|1|0|3|3|3|0|3|0|0|0|3|0|3|3|3|0|3|0|0|0|3|0
+read|attached-late|ok
+bind|1| ip access-group WEB4 in
+bind|1| ipv6 traffic-filter WEB6 out
+head|ip access-list extended WEB4
+ace| 10 permit tcp 192.0.2.0 0.0.0.255 host 198.51.100.10 eq 443
+ace| 20 permit udp host 192.0.2.53 any range 5300 5310
+ace| 90 deny ip any any
+head|ipv6 access-list WEB6
+ace| sequence 10 permit tcp 2001:DB8:1::/64 host 2001:DB8:2::10 eq 443
+ace| sequence 20 permit udp host 2001:DB8:1::53 any range 5300 5310
+ace| sequence 90 deny ipv6 any any
+cmd|detach4|accepted
+cmd|detach6|accepted
+read|detached|ok
+head|ip access-list extended WEB4
+ace| 10 permit tcp 192.0.2.0 0.0.0.255 host 198.51.100.10 eq 443
+ace| 20 permit udp host 192.0.2.53 any range 5300 5310
+ace| 90 deny ip any any
+head|ipv6 access-list WEB6
+ace| sequence 10 permit tcp 2001:DB8:1::/64 host 2001:DB8:2::10 eq 443
+ace| sequence 20 permit udp host 2001:DB8:1::53 any range 5300 5310
+ace| sequence 90 deny ipv6 any any
+traffic|detached|1|3|3|3|3|3|3|3|3|3|3|3|3|3|3|3|3|3|3|3|3|0
+read|detached-late|ok
+head|ip access-list extended WEB4
+ace| 10 permit tcp 192.0.2.0 0.0.0.255 host 198.51.100.10 eq 443
+ace| 20 permit udp host 192.0.2.53 any range 5300 5310
+ace| 90 deny ip any any
+head|ipv6 access-list WEB6
+ace| sequence 10 permit tcp 2001:DB8:1::/64 host 2001:DB8:2::10 eq 443
+ace| sequence 20 permit udp host 2001:DB8:1::53 any range 5300 5310
+ace| sequence 90 deny ipv6 any any
+cmd|restore4|accepted
+cmd|restore6|accepted
+read|reapplied|ok
+bind|1| ip access-group WEB4 in
+bind|1| ipv6 traffic-filter WEB6 out
+head|ip access-list extended WEB4
+ace| 10 permit tcp 192.0.2.0 0.0.0.255 host 198.51.100.10 eq 443
+ace| 20 permit udp host 192.0.2.53 any range 5300 5310
+ace| 90 deny ip any any
+head|ipv6 access-list WEB6
+ace| sequence 10 permit tcp 2001:DB8:1::/64 host 2001:DB8:2::10 eq 443
+ace| sequence 20 permit udp host 2001:DB8:1::53 any range 5300 5310
+ace| sequence 90 deny ipv6 any any
+traffic|reapplied|1|0|3|3|3|0|3|0|0|0|3|0|3|3|3|0|3|0|0|0|3|0
+read|reapplied-late|ok
+bind|1| ip access-group WEB4 in
+bind|1| ipv6 traffic-filter WEB6 out
+head|ip access-list extended WEB4
+ace| 10 permit tcp 192.0.2.0 0.0.0.255 host 198.51.100.10 eq 443
+ace| 20 permit udp host 192.0.2.53 any range 5300 5310
+ace| 90 deny ip any any
+head|ipv6 access-list WEB6
+ace| sequence 10 permit tcp 2001:DB8:1::/64 host 2001:DB8:2::10 eq 443
+ace| sequence 20 permit udp host 2001:DB8:1::53 any range 5300 5310
+ace| sequence 90 deny ipv6 any any

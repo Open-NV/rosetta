@@ -1,0 +1,216 @@
+{
+  "complete": true,
+  "network_mode": "none",
+  "phases": {
+    "unbound": {
+      "selected": "interface Ethernet1\n   no switchport\n",
+      "traffic": {
+        "ready": true,
+        "counts": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "duplicates": false,
+        "drops": 0
+      }
+    },
+    "attached": {
+      "selected": "interface Ethernet1\n   description ROSETTA-ACL\n   no switchport\n   ip access-group WEB4 in\n   ipv6 access-group WEB6 out\nipv6 access-list WEB6\n   10 permit tcp 2001:db8:1::/64 host 2001:db8:2::10 eq https\n   20 permit udp host 2001:db8:1::53 any range 5300 5310\n   90 deny ipv6 any any\nip access-list WEB4\n   10 permit tcp 192.0.2.0/24 host 198.51.100.10 eq https\n   20 permit udp host 192.0.2.53 any range 5300 5310\n   90 deny ip any any\n",
+      "traffic": {
+        "ready": true,
+        "counts": [
+          0,
+          3,
+          3,
+          3,
+          0,
+          3,
+          0,
+          0,
+          0,
+          3,
+          0,
+          3,
+          3,
+          3,
+          0,
+          3,
+          0,
+          0,
+          0,
+          3
+        ],
+        "duplicates": false,
+        "drops": 0
+      }
+    },
+    "detached": {
+      "selected": "interface Ethernet1\n   description ROSETTA-ACL\n   no switchport\nipv6 access-list WEB6\n   10 permit tcp 2001:db8:1::/64 host 2001:db8:2::10 eq https\n   20 permit udp host 2001:db8:1::53 any range 5300 5310\n   90 deny ipv6 any any\nip access-list WEB4\n   10 permit tcp 192.0.2.0/24 host 198.51.100.10 eq https\n   20 permit udp host 192.0.2.53 any range 5300 5310\n   90 deny ip any any\n",
+      "traffic": {
+        "ready": true,
+        "counts": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "duplicates": false,
+        "drops": 0
+      }
+    },
+    "reapplied": {
+      "selected": "interface Ethernet1\n   description ROSETTA-ACL\n   no switchport\n   ip access-group WEB4 in\n   ipv6 access-group WEB6 out\nipv6 access-list WEB6\n   10 permit tcp 2001:db8:1::/64 host 2001:db8:2::10 eq https\n   20 permit udp host 2001:db8:1::53 any range 5300 5310\n   90 deny ipv6 any any\nip access-list WEB4\n   10 permit tcp 192.0.2.0/24 host 198.51.100.10 eq https\n   20 permit udp host 192.0.2.53 any range 5300 5310\n   90 deny ip any any\n",
+      "traffic": {
+        "ready": true,
+        "counts": [
+          0,
+          3,
+          3,
+          3,
+          0,
+          3,
+          0,
+          0,
+          0,
+          3,
+          0,
+          3,
+          3,
+          3,
+          0,
+          3,
+          0,
+          0,
+          0,
+          3
+        ],
+        "duplicates": false,
+        "drops": 0
+      }
+    },
+    "early": {
+      "selected": "interface Ethernet1\n   description ROSETTA-ACL\n   no switchport\n   ip access-group WEB4 in\n   ipv6 access-group WEB6 out\nipv6 access-list WEB6\n   5 deny tcp host 2001:db8:1::53 host 2001:db8:2::10 eq https\n   10 permit tcp 2001:db8:1::/64 host 2001:db8:2::10 eq https\n   15 deny udp host 2001:db8:1::53 host 2001:db8:2::10 eq 5300\n   20 permit udp host 2001:db8:1::53 any range 5300 5310\n   90 deny ipv6 any any\nip access-list WEB4\n   5 deny tcp host 192.0.2.53 host 198.51.100.10 eq https\n   10 permit tcp 192.0.2.0/24 host 198.51.100.10 eq https\n   15 deny udp host 192.0.2.53 host 198.51.100.10 eq 5300\n   20 permit udp host 192.0.2.53 any range 5300 5310\n   90 deny ip any any\n",
+      "traffic": {
+        "ready": true,
+        "counts": [
+          0,
+          0,
+          3,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          3,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3
+        ],
+        "duplicates": false,
+        "drops": 0
+      }
+    },
+    "late": {
+      "selected": "interface Ethernet1\n   description ROSETTA-ACL\n   no switchport\n   ip access-group WEB4 in\n   ipv6 access-group WEB6 out\nipv6 access-list WEB6\n   10 permit tcp 2001:db8:1::/64 host 2001:db8:2::10 eq https\n   20 permit udp host 2001:db8:1::53 any range 5300 5310\n   25 deny tcp host 2001:db8:1::53 host 2001:db8:2::10 eq https\n   30 deny udp host 2001:db8:1::53 host 2001:db8:2::10 eq 5300\n   90 deny ipv6 any any\nip access-list WEB4\n   10 permit tcp 192.0.2.0/24 host 198.51.100.10 eq https\n   20 permit udp host 192.0.2.53 any range 5300 5310\n   25 deny tcp host 192.0.2.53 host 198.51.100.10 eq https\n   30 deny udp host 192.0.2.53 host 198.51.100.10 eq 5300\n   90 deny ip any any\n",
+      "traffic": {
+        "ready": true,
+        "counts": [
+          0,
+          3,
+          3,
+          3,
+          0,
+          3,
+          0,
+          0,
+          0,
+          3,
+          0,
+          3,
+          3,
+          3,
+          0,
+          3,
+          0,
+          0,
+          0,
+          3
+        ],
+        "duplicates": false,
+        "drops": 0
+      }
+    },
+    "restored": {
+      "selected": "interface Ethernet1\n   description ROSETTA-ACL\n   no switchport\n   ip access-group WEB4 in\n   ipv6 access-group WEB6 out\nipv6 access-list WEB6\n   10 permit tcp 2001:db8:1::/64 host 2001:db8:2::10 eq https\n   20 permit udp host 2001:db8:1::53 any range 5300 5310\n   90 deny ipv6 any any\nip access-list WEB4\n   10 permit tcp 192.0.2.0/24 host 198.51.100.10 eq https\n   20 permit udp host 192.0.2.53 any range 5300 5310\n   90 deny ip any any\n",
+      "traffic": {
+        "ready": true,
+        "counts": [
+          0,
+          3,
+          3,
+          3,
+          0,
+          3,
+          0,
+          0,
+          0,
+          3,
+          0,
+          3,
+          3,
+          3,
+          0,
+          3,
+          0,
+          0,
+          0,
+          3
+        ],
+        "duplicates": false,
+        "drops": 0
+      }
+    }
+  }
+}

@@ -970,3 +970,7 @@ and ensures all three rejected forms fail conversion. The first run saw
 the automatic pool association only once. The second saw the Ethernet
 attachment only once. Keep both discrepancies open until interface and
 client checks can explain them. Neither trial measured leases or forwarding.
+
+## Dual-stack access list traffic
+
+With the local image prepared, run `bash lab/c8000v/run.sh acl-portable` using a fresh private `ROSETTA_CACHE_DIR`. The [test instructions and saved results](../../docs/openconfig-acl.md#repeat-the-live-trials) explain the port directions, expected packets and offline replay. Check the replay exit code before treating the observation as complete.

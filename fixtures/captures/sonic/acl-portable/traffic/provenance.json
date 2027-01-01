@@ -1,0 +1,29 @@
+{
+  "platform": "sonic",
+  "image": "master.1318746-cbd805516",
+  "image_checksum": "sha256:70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "network": "none",
+  "cpus": 1,
+  "removed": true,
+  "capture_file": "trial.json",
+  "capture_sha256": "2299a3e7b2cfe000689359289d4200c18fd9eddb5c8b81606cfb90ed1337e9a8",
+  "runner_revision": "7bd3985c479ddbec0c813df2e59d2b2c04d7641b",
+  "runner_sha256": {
+    "fixtures/devices/acl/ios.cfg": "4ad8400cfe3830abcc03300326ee1749872d3d950f7c1d376ab09bfab81df79d",
+    "fixtures/devices/acl/sonic.json": "f4800424482ca3b09e402d92cd00058c2c239c4ba2af7a9fac71935d8085f642",
+    "lab/c8000v/acl6_peer.py": "53014de97d0d6eeb42dffc70b3d400af7f51ce70d6fa30a6cb2041a50bee4b2b",
+    "lab/c8000v/acl_portable_peer.py": "b1dd3e5fbd0b127d764385b0cde206bcda2dd765c2b35a11d571127a44ed0091",
+    "lab/sonic/acl_portable/forward.py": "b4eebff7c5b70061b108d7b9162a4228d65c3ef1b5ce40c5488b4f8290e41196",
+    "lab/sonic/acl_portable/guest.py": "87033375c4a9185199a765f6b50b01cfc3d2df7d2015d3e8ed1af5193a435c8d",
+    "lab/sonic/acl_portable/run.py": "0f7eb88da26a872a71daee40a6f84089ff8546b66ed308a4104b226432500052",
+    "lab/sonic/acl_portable/traffic.py": "48b16b26045ddb8d4343862ba6e60dee05d106539a0b6d85d4dcb717ac27805b",
+    "lab/sonic/acl_redirect/boot.sh": "36dab10873e865b1a04bb8bb3306697d55ab16ddf08ce5578d4319fd865ac664",
+    "lab/sonic/acl_redirect/run.py": "fbafa49ae76bd3ef19346016457fad7952884199b4509a2242ef11da6f5db524",
+    "lab/sonic/frr_lab.py": "91b9ea19af1fb2e662b5dfd32584c8eab6421e0bcf48a7ae72bc15c768bd3a85",
+    "lab/sonic/rip/probe.py": "deb5546c0b7d49c887c7a39d629cc5993a0d2ec4ad66fd30205750744156daa3",
+    "opennv_rosetta/acl.py": "cfba2a2a328265c9dee277146ab8ac638b7f959a7a8e09e71d4fc288e828c17b",
+    "opennv_rosetta/openconfig.py": "bdecf7c598be292f83e5836622c0f011bb50a2991c1a4ae509b81935196b8812",
+    "opennv_rosetta/openconfig_acl.py": "beb0955bbabecb5e181d8c54907b8c65055a5fa8e7e78b6eed0f477b6fb954a8",
+    "opennv_rosetta/openconfig_packet_filters.py": "b1bb21a958f9a8bde5b6a88d256dcc30c90eeedb7b83530d07bc7b3f79ea411f"
+  }
+}

@@ -58,21 +58,25 @@ def _read(rows, label, phase, rules):
             seen[parent].append(row.removeprefix("ace|"))
         else:
             raise ValueError("Unrecognized ACL entry")
-    require(
-        sorted(bindings)
-        == (
-            [
-                "bind|1| ip access-group WEB4 in",
-                "bind|1| ipv6 traffic-filter WEB6 out",
-            ]
-            if phase in BOUND
-            else []
-        )
+    expected = (
+        {"bind|1| ip access-group WEB4 in", "bind|1| ipv6 traffic-filter WEB6 out"}
+        if phase in BOUND
+        else set()
     )
+    require(len(bindings) == len(set(bindings)) and set(bindings) <= expected)
     require(seen.keys() == (set() if phase == "unbound" else rules.keys()))
+    # Keep omissions distinct from changed rules. Only an ordered subset can
+    # be reported as incomplete. Extra, reordered or unknown entries are invalid.
+    missing = [row.split("|")[-1].strip() for row in sorted(expected - set(bindings))]
     for parent, entries in seen.items():
-        require(len(entries) == len(rules[parent]))
-        require(all(_same_rule(a, b) for a, b in zip(rules[parent], entries)))
+        pending = deque(entries)
+        for expected_rule in rules[parent]:
+            if pending and _same_rule(expected_rule, pending[0]):
+                pending.popleft()
+            else:
+                missing.append(expected_rule)
+        require(not pending)
+    return {label: missing} if missing else {}
 
 
 def iosxe(raw):
@@ -85,7 +89,7 @@ def iosxe(raw):
         for phase in PHASES:
             for expected in stages[phase]:
                 require(rows.popleft() == expected)
-            _read(rows, phase, phase, rules)
+            gaps = _read(rows, phase, phase, rules)
             fields = rows.popleft().split("|")
             require(len(fields) == 24 and fields[:2] == ["traffic", phase])
             require(fields[2] in ("0", "1") and fields[-1] in ("0", "1"))
@@ -95,7 +99,9 @@ def iosxe(raw):
                 "counts": list(map(int, fields[3:-1])),
                 "duplicates": fields[-1] == "1",
             }
-            _read(rows, phase + "-late", phase, rules)
+            gaps.update(_read(rows, phase + "-late", phase, rules))
+            if gaps:
+                observations[phase]["incomplete_reads"] = gaps
         require(not rows)
         return observations
     except IndexError as exc:
@@ -144,9 +150,11 @@ def sonic(raw):
 def compare(observations):
     """Use independently declared outcomes, including delivery before and after removal."""
     require(tuple(observations) in (PHASES, PHASES + ORDERING))
+    incomplete = {}
     differences = []
     received = 0
     for phase, row in observations.items():
+        incomplete.update(row.get("incomplete_reads", {}))
         require(row["ready"] is True and row["duplicates"] is False)
         if "drops" in row:
             require(row["drops"] == 0)
@@ -173,6 +181,7 @@ def compare(observations):
         "sent": 3 * len(observations) * len(CASES) * len(FAMILIES),
         "received": received,
         "differences": differences,
+        **({"incomplete_reads": incomplete} if incomplete else {}),
     }
 
 
@@ -188,6 +197,8 @@ def main(args):
         print("Invalid or incomplete traffic evidence", file=sys.stderr)
         return 2
     print(json.dumps(result, indent=2))
+    if "incomplete_reads" in result:
+        return 2
     return int(bool(result["differences"]))
 
 
