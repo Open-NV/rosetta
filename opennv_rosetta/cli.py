@@ -210,7 +210,8 @@ def main():
         "--sonic-active", type=Path, help="Also compare a scoped SONiC FRR running filter extract"
     )
     pair = commands.add_parser(
-        "check-pair", help="Compare vPC, MLAG, XR mLACP or managed XE firewall HA peers"
+        "check-pair",
+        help="Compare NX-OS vPC or ESI, EOS MLAG, XR mLACP or managed XE firewall HA peers",
     )
     pair.add_argument("platform", choices=("eos", "nxos", "iosxr", "iosxe_sdwan"))
     pair.add_argument("input", type=Path)

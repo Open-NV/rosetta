@@ -780,7 +780,7 @@ nxos,Overlay,GRE and IP tunnels,P,typed fragment,,,,readback / deployment qualif
 nxos,Overlay,DMVPN and NHRP,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,"Check the Nexus SKU, forwarding ASIC, release and virtual-image limits. Isolated peer or service test if supported. Require documented multipoint GRE and NHRP support. Verify hub registration, spoke resolution and fallback on the Ethernet underlay.",,,,,,,,,
 nxos,Overlay,VXLAN,V,typed fragment,,,16,readback / deployment qualification,Run isolated image checks on the target release,,,,,,,,,
 nxos,Overlay,EVPN,V,typed fragment,,,16,readback / deployment qualification,Run isolated image checks on the target release,,,,,,,,,
-nxos,Overlay,EVPN multihoming,P,typed fragment,,,,readback / deployment qualification,Test supported portions and identify remaining lab dependencies,,,,,,,,,
+nxos,Overlay,EVPN multihoming,P,typed fragment,,,1602 1603,readback / deployment qualification,Test supported portions and identify remaining lab dependencies,,,,,,,,,
 nxos,Overlay,DC interconnect,P,typed fragment,,,,readback / deployment qualification,Test supported portions and identify remaining lab dependencies,,,,,,,,,
 nxos,Overlay,LISP and fabric access,H,typed fragment,nxos-n7k-lisp-itr-dual nxos-n7k-lisp-itr-ipv4 nxos-n7k-lisp-itr-ipv6,,881,readback / deployment qualification,"Check SKU, license and physical behavior",,,,,,,,,
 nxos,Overlay,OTV,P,typed fragment,,,,readback / deployment qualification,Test supported portions and identify remaining lab dependencies,,,,,,,,,

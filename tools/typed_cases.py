@@ -5752,6 +5752,71 @@ def vectors(platform):
                     macsec={"policy": [{"name": "LAB", "config": fields}]},
                 )
 
+    if platform == "nxos":
+        yield from nxos_esi_vectors(case)
+
+
+def nxos_esi_vectors(case):
+    """Keep the CLI's inheritance decisions visible in the expected data."""
+    mac = "0200.0000.ab01"
+    manual = "0011.2233.4455.6677.8899"
+    for label, suffix, global_mac, fields in (
+        ("manual", manual, False, {"type-0": manual}),
+        ("inherit-port", "system-mac", True, {"use-port-number": True}),
+        ("inherit-zero", "system-mac 0", True, {"discriminator": 0}),
+        ("inherit-max", "system-mac 16777215", True, {"discriminator": 16777215}),
+        ("local-port", "system-mac " + mac, False, {"system-mac": mac, "use-port-number": True}),
+        ("local-id", "system-mac " + mac + " 17", False, {"system-mac": mac, "discriminator": 17}),
+        ("override", "system-mac " + mac + " 7", True, {"system-mac": mac, "discriminator": 7}),
+    ):
+        port = "port-channel52"
+        fabric = {
+            "profile": "nxos",
+            "evpn-multihoming": [None],
+            "cisco-esi-interface": [{"name": port, **fields}],
+        }
+        lines = ["evpn multihoming"]
+        if global_mac:
+            lines.append(" system-mac 0200.0000.000a")
+            fabric["esi-system-mac"] = "0200.0000.000a"
+        lines.extend(
+            ["interface port-channel 52", " switchport", " ethernet-segment", "  esi " + suffix]
+        )
+        yield case(
+            "esi-" + label,
+            "\n".join(lines),
+            interfaces={"interface": [{"name": port, "config": {"name": port, "routed": False}}]},
+            **{"cisco-nve": fabric},
+        )
+    for label, election, restore in (
+        ("minimum", "1.0", 30),
+        ("default", "3.0", 180),
+        ("maximum", "3", 1000),
+    ):
+        yield case(
+            "esi-recovery-" + label,
+            "evpn multihoming\n df-election mode modulo\n"
+            f" df-election time {election}\n ead-evi route\n ethernet-segment delay-restore time {restore}\n"
+            " frr anycast source-ip 203.0.113.17\ninterface Ethernet1/2\n no switchport\n evpn multihoming core-tracking",
+            interfaces={
+                "interface": [
+                    {"name": "Ethernet1/2", "config": {"name": "Ethernet1/2", "routed": True}}
+                ]
+            },
+            **{
+                "cisco-nve": {
+                    "profile": "nxos",
+                    "evpn-multihoming": [None],
+                    "esi-df-election-mode": "modulo",
+                    "esi-df-election-time": election,
+                    "esi-ead-evi-route": [None],
+                    "esi-delay-restore": restore,
+                    "esi-frr-source": "203.0.113.17",
+                    "esi-core-interface": ["Ethernet1/2"],
+                }
+            },
+        )
+
 
 def write():
     folder = ROOT / "fixtures" / "typed"

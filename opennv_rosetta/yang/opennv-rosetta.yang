@@ -8,7 +8,8 @@ module opennv-rosetta {
      identify resources. Omitted configuration is unspecified.";
   revision 2026-12-31 {
     description
-      "Keep SONiC route-map prefix references and their native field choice.
+      "Preserve native NX-OS Ethernet segment types, forwarder election and core tracking.
+       Keep SONiC route-map prefix references and their native field choice.
        Keep first-match IOS XR destination branches and their fallback disposition.
        Preserve autonomous IOS XE UTD inspection scope, sensor handoff,
        engine selection, failure action and advanced sensor rate.
@@ -3002,8 +3003,18 @@ module opennv-rosetta {
         must "../profile = 'nxos' and count(../nve-interface) = 1 and ../nve-interface/multisite-border-gateway-interface";
         description "NX-OS EVPN Multi-Site local site. The offline profile uses the narrower documented site range.";
       }
-      leaf evpn-multihoming { type empty; }
-      leaf esi-system-mac { type string; }
+      leaf evpn-multihoming { type empty; must "../profile = 'nxos'"; }
+      leaf esi-system-mac { type string; must "../evpn-multihoming"; }
+      leaf esi-df-election-mode { type enumeration { enum modulo; } }
+      leaf esi-df-election-time {
+        type string { pattern '([12](\.[0-9])?|3(\.0)?)'; }
+        units "seconds";
+        description "Keep the explicit NX-OS timer spelling, including a trailing decimal zero.";
+      }
+      leaf esi-ead-evi-route { type empty; }
+      leaf esi-delay-restore { type uint16 { range '30..1000'; } units "seconds"; }
+      leaf esi-frr-source { type string; description "Fabric-unique IPv4 address for Layer 2 fast reroute."; }
+      leaf-list esi-core-interface { type string; ordered-by user; }
       list nve-interface {
         key name;
         leaf name { type string; }
@@ -3043,7 +3054,24 @@ module opennv-rosetta {
       list cisco-esi-interface {
         key name;
         leaf name { type string; }
-        leaf discriminator { type uint32; mandatory true; }
+        choice identifier {
+          mandatory true;
+          case manual {
+            leaf type-0 { type string; description "Dotted ten-byte ESI with type octet 00."; }
+          }
+          case derived {
+            leaf system-mac { type string; description "Omit to inherit the global system MAC."; }
+            choice local-identifier {
+              mandatory true;
+              leaf discriminator { type uint32 { range '0..16777215'; } }
+              leaf use-port-number {
+                type boolean;
+                must ". = 'true'";
+                description "The command omitted the local discriminator.";
+              }
+            }
+          }
+        }
       }
       list cisco-no-ip-interface {
         key name;

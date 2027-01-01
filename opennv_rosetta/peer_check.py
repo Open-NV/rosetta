@@ -6,6 +6,7 @@ import re
 from dataclasses import dataclass
 from ipaddress import ip_address, ip_interface
 
+from . import nxos_esi
 from .device_check import check_device
 from .managed_ha_pair import check_managed_ha_pair
 from .model import ROOT, ConfigError
@@ -82,15 +83,96 @@ def _heartbeat(mc, ports, control, issues):
     return (local.ip, target, network, vrf)
 
 
+@dataclass(frozen=True)
+class _EsiEndpoint:
+    source: str | None
+    uplinks: frozenset
+    election: tuple
+    segments: dict
+
+
+def _esi_side(device, issues):
+    """Check two PIP leaves carrying the same set of LACP Ethernet segments."""
+    fabric = device["cisco-nve"]
+    if "lacp" not in device.get("system", {}).get("config", {}).get("nxos-feature", []):
+        issues.add("missing-lacp-feature")
+    ports, groups = {}, {}
+    for interface in device.get("interfaces", {}).get("interface", []):
+        name, cfg = interface["name"].casefold(), interface["config"]
+        if name in ports:
+            issues.add("ambiguous-interface-name")
+        ports[name] = cfg
+        if group := cfg.get("channel-group"):
+            groups.setdefault(group["id"], []).append(cfg)
+    uplinks = set()
+    for name in fabric.get("esi-core-interface", []):
+        port = ports.get(name.casefold(), {})
+        addresses = {ip_interface(address).ip for address in port.get("address", [])}
+        if port.get("enabled") is not True or port.get("routed") is not True or not addresses:
+            issues.add("nxos-esi-core-link-incomplete")
+        if addresses & uplinks:
+            issues.add("nxos-esi-duplicate-core-address")
+        uplinks.update(addresses)
+    vlans = {vlan["vlan-id"] for vlan in device.get("vlans", {}).get("vlan", [])}
+    vnis = {row["vlan"]: row["vni"] for row in fabric.get("cisco-vlan-vni", [])}
+    segments = {}
+    for row in fabric.get("cisco-esi-interface", []):
+        port = ports.get(row["name"].casefold(), {})
+        if port.get("enabled") is not True or port.get("routed") is not False:
+            issues.add("nxos-esi-expected-enabled-switchport")
+        bundle = int(row["name"][len("port-channel") :])
+        members = groups.get(bundle, [])
+        if not members or any(
+            member.get("enabled") is not True
+            or member["channel-group"]["mode"] != "active"
+            or member.get("routed") is True
+            or "address" in member
+            for member in members
+        ):
+            issues.add("insufficient-active-lacp-members")
+        if port.get("mode") == "trunk" and "trunk-allowed" in port:
+            service = expand(port["trunk-allowed"])
+        elif port.get("mode") == "access" and "access-vlan" in port:
+            service = {port["access-vlan"]}
+        else:
+            service = set()
+        if not service or not service <= vlans:
+            issues.add("nxos-esi-service-vlans-incomplete")
+        if vnis and not service <= vnis.keys():
+            issues.add("nxos-esi-vni-bindings-incomplete")
+        segments[nxos_esi.effective(fabric, row)] = (
+            port.get("mode"),
+            service,
+            {vlan: vnis.get(vlan) for vlan in service},
+            port.get("native-vlan"),
+            port.get("mtu"),
+        )
+    election = (
+        fabric.get("esi-df-election-mode", "per-flow"),
+        float(fabric.get("esi-df-election-time", "3")),
+        fabric.get("esi-delay-restore", 180),
+        "esi-ead-evi-route" in fabric,
+    )
+    return _EsiEndpoint(fabric.get("esi-frr-source"), frozenset(uplinks), election, segments)
+
+
 def _side(platform, text, issues, reviews):
     report = check_device(platform, text).candidate
     if not report.round_trip:
         raise ConfigError("Cannot project a peer")
     if report.unresolved:
         issues.add("unresolved-local-reference")
+    device = parse(platform, text)[ROOT]
+    if platform == "nxos" and "evpn-multihoming" in device.get("cisco-nve", {}):
+        advisory = {
+            "fabric-underlay-and-forwarding-review-required",
+            "nxos-esi-peer-platform-and-failover-review-required",
+        }
+        reviews.update(advisory.intersection(report.issues))
+        issues.update(set(report.issues) - advisory)
+        return _esi_side(device, issues)
     reviews.update(_MLAG_REVIEW.intersection(report.issues))
     issues.update(set(report.issues) - _MLAG_REVIEW - {"multichassis-peer-review-required"})
-    device = parse(platform, text)[ROOT]
     mc = device.get("multi-chassis")
     if not mc:
         raise ConfigError("No peer configuration")
@@ -188,6 +270,25 @@ def check_pair(platform: str, left: str, right: str, *, topology: dict | None = 
     except (ConfigError, TypeError, ValueError, KeyError, IndexError, RecursionError):
         issues.add("invalid-or-incomplete-peer")
     else:
+        if isinstance(a, _EsiEndpoint) or isinstance(b, _EsiEndpoint):
+            if not isinstance(a, _EsiEndpoint) or not isinstance(b, _EsiEndpoint):
+                issues.add("nxos-esi-vpc-peer-mismatch")
+            else:
+                if a.source and a.source == b.source:
+                    issues.add("nxos-esi-frr-source-reused")
+                if a.uplinks & b.uplinks:
+                    issues.add("nxos-esi-duplicate-core-address")
+                if a.election != b.election:
+                    issues.add("nxos-esi-election-or-recovery-mismatch")
+                if a.segments.keys() != b.segments.keys():
+                    issues.add("nxos-esi-identifier-mismatch")
+                if any(
+                    a.segments[k] != b.segments[k] for k in a.segments.keys() & b.segments.keys()
+                ):
+                    issues.add("nxos-esi-service-mismatch")
+            return ReviewedPeerCheck(
+                platform, not issues, tuple(sorted(issues)), tuple(sorted(reviews))
+            )
         if not a.domain or a.domain != b.domain:
             issues.add("domain-mismatch")
         if a.trunk != b.trunk:

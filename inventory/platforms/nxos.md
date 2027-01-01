@@ -225,7 +225,7 @@ Example links open the first case in each group. Vector includes independent exp
 | DMVPN and NHRP | ? | — | — | — | Hub/spoke, NHS, redirect, shortcut, multicast mapping and tunnel protection |
 | VXLAN | V | [documented 16](#source-16) | — | [Strict 1](../../fixtures/research/nxos.json#L535) | VTEP/NVE, source loopback, UDP port, VLAN/VNI, VRF/VNI, replication and flood lists |
 | EVPN | V | [documented 16](#source-16) | [Path](../schema/search.md#match-nxos-evpn) | [Vector 5](../../fixtures/typed/nxos.json#L2983) · [Strict 2](../../fixtures/research/nxos.json#L542) | Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB and suppression |
-| EVPN multihoming | P | — | [Path](../schema/search.md#match-nxos-evpn-multihoming) | [Strict 2](../../fixtures/research/nxos.json#L549) | ESI, DF election, aliasing, mass withdrawal and split horizon |
+| EVPN multihoming | P | [documented 1602](#source-1602) · [documented 1603](#source-1603) | [Path](../schema/search.md#match-nxos-evpn-multihoming) | [Vector 10](../../fixtures/typed/nxos.json#L5637) · [Strict 4](../../fixtures/research/nxos.json#L549) | ESI, DF election, aliasing, mass withdrawal and split horizon |
 | DC interconnect | P | — | — | [Vector 2](../../fixtures/typed/nxos.json#L4244) · [Strict 2](../../fixtures/research/nxos.json#L2334) · [Inspect 1](../../fixtures/research/nxos.json#L556) | Multisite, border gateway, split horizon, VNI translation and storm control |
 | LISP and fabric access | H | [documented 881](#source-881) | — | [Vector 4](../../fixtures/typed/nxos.json#L4059) · [Plan 3](../../fixtures/hardware/nxos.json#L489) | EID, RLOC, map resolver/server, instance IDs and policy groups |
 | OTV | P | — | — | [Vector 2](../../fixtures/typed/nxos.json#L5119) · [Strict 3](../../fixtures/research/nxos.json#L1354) | Join interface, internal VLAN, adjacency server and AED election |
@@ -570,3 +570,15 @@ IPv4 and IPv6 routes are children of vrf context. Examples cover address next ho
 **documented** · [Nexus 9000 NX-OS 10.7(x) MACsec](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-macsec.html)
 
 Explicit confidentiality offsets and alternate EAPoL MAC address and EtherType. Check the ASIC, line card and scope across ports before changing an egress mapping.
+
+### Source 1602
+
+**documented** · [Nexus 9000 NX-OS 10.7(x) Ethernet segment identifiers](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/vxlan/cisco-n9000-series-nx-os-vxlan-configuration-guide-release-107x/m_configuring_vpc_multihoming.pdf#page=44)
+
+A Type 0 ESI uses ten bytes starting with 00. For Type 3 the system MAC can be inherited or local. An omitted discriminator uses the port-channel number. Check both endpoints and the actual L2 bundle.
+
+### Source 1603
+
+**documented** · [Nexus 9000 NX-OS 10.7(x) EVPN core-link protection](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/vxlan/cisco-n9000-series-nx-os-vxlan-configuration-guide-release-107x/m_configuring_vpc_multihoming.pdf#page=42)
+
+The physical-IP design needs a unique Layer 2 fast-reroute source per leaf and core tracking on routed spine links. Review election, EAD-EVI advertisement and recovery settings with EVPN peers. This does not demonstrate IGP fast reroute.

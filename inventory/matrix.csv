@@ -780,7 +780,7 @@ nxos,Overlay,GRE and IP tunnels,P,,,,nxos-gre-tunnel-interface,,,
 nxos,Overlay,DMVPN and NHRP,?,,,,,,,
 nxos,Overlay,VXLAN,V,9300v Lite 10.7(x) (documented),16,,nxos-vxlan-nve,,,
 nxos,Overlay,EVPN,V,9300v Lite 10.7(x) (documented),16,evpn-activate evpn-ipv6-peer evpn-policy evpn-source evpn-two-peers,nxos-evpn-bgp-af nxos-evpn-rr-ibgp,,,
-nxos,Overlay,EVPN multihoming,P,,,,nxos-evpn-esi-multihoming nxos-evpn-esi-port-channel-11,,,
+nxos,Overlay,EVPN multihoming,P,Nexus 9000 NX-OS 10.7(x) Ethernet segment identifiers (documented) / Nexus 9000 NX-OS 10.7(x) EVPN core-link protection (documented),1602 1603,esi-inherit-max esi-inherit-port esi-inherit-zero esi-local-id esi-local-port esi-manual esi-override esi-recovery-default esi-recovery-maximum esi-recovery-minimum,nxos-esi-leaf-a nxos-esi-leaf-b nxos-evpn-esi-multihoming nxos-evpn-esi-port-channel-11,,,
 nxos,Overlay,DC interconnect,P,,,bgw-site-100 bgw-site-4294967296,nxos-evpn-bgw-one-vni nxos-evpn-bgw-two-vnis,,nxos-evpn-multisite-bgw,
 nxos,Overlay,LISP and fabric access,H,Nexus 7000 NX-OS 8.2(1) line cards (documented),881,lisp-ipv4-itr lisp-ipv4-resolver-only lisp-ipv6-itr lisp-ipv6-resolver-only,,,,nxos-n7k-lisp-itr-dual nxos-n7k-lisp-itr-ipv4 nxos-n7k-lisp-itr-ipv6
 nxos,Overlay,OTV,P,,,nxotv-overlay-0 nxotv-overlay-65535,nxos-otv-basic-overlay nxos-otv-edit-then-prune nxos-otv-multicast-data-range,,,

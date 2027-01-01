@@ -876,6 +876,15 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         or "evpn" in device.get("routing", {}).get("bgp", {})
     ):
         issues.add("fabric-underlay-and-forwarding-review-required")
+    if "evpn-multihoming" in device.get("cisco-nve", {}):
+        fabric = device["cisco-nve"]
+        issues.add("nxos-esi-peer-platform-and-failover-review-required")
+        if not fabric.get("esi-core-interface"):
+            issues.add("nxos-esi-core-tracking-missing")
+        if not fabric.get("cisco-esi-interface"):
+            issues.add("nxos-esi-no-ethernet-segments")
+        if "esi-frr-source" not in fabric:
+            issues.add("nxos-esi-check-pip-mode-fast-reroute-source")
     if "multisite-site-id" in device.get("cisco-nve", {}):
         issues.add(
             "nxos-evpn-multisite-platform-license-underlay-and-site-consistency-review-required"

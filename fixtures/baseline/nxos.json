@@ -3582,6 +3582,270 @@
       }
     }
   },
+  "nxos-esi-leaf-a": {
+    "native_sha256": "260b4b8c0e5747be8ae6e97ecd100147535b61ec81ba28d6ff48e70c6785c656",
+    "statements": 44,
+    "syntax_sha256": "d4672ca988e6cc93a2b33024b4eb668ac83badfa49cd1169bf880a24193a3873",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-nve": {
+          "cisco-esi-interface": [
+            {
+              "name": "port-channel10",
+              "use-port-number": true
+            },
+            {
+              "name": "port-channel30",
+              "type-0": "0001.0203.0405.0607.0809"
+            }
+          ],
+          "esi-core-interface": [
+            "Ethernet1/1",
+            "Ethernet1/2"
+          ],
+          "esi-delay-restore": 180,
+          "esi-df-election-mode": "modulo",
+          "esi-df-election-time": "1.0",
+          "esi-ead-evi-route": [
+            null
+          ],
+          "esi-frr-source": "203.0.113.11",
+          "esi-system-mac": "0200.0000.aa01",
+          "evpn-multihoming": [
+            null
+          ],
+          "profile": "nxos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.0/31"
+                ],
+                "enabled": true,
+                "name": "Ethernet1/1",
+                "routed": true
+              },
+              "name": "Ethernet1/1"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/31"
+                ],
+                "enabled": true,
+                "name": "Ethernet1/2",
+                "routed": true
+              },
+              "name": "Ethernet1/2"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "mode": "trunk",
+                "name": "port-channel10",
+                "routed": false,
+                "trunk-allowed": "110,120"
+              },
+              "name": "port-channel10"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "mode": "trunk",
+                "name": "port-channel30",
+                "routed": false,
+                "trunk-allowed": "110,120"
+              },
+              "name": "port-channel30"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 10,
+                  "mode": "active"
+                },
+                "enabled": true,
+                "name": "Ethernet1/11",
+                "routed": false
+              },
+              "name": "Ethernet1/11"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 30,
+                  "mode": "active"
+                },
+                "enabled": true,
+                "name": "Ethernet1/12",
+                "routed": false
+              },
+              "name": "Ethernet1/12"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "lacp"
+            ]
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "USERS-A",
+                "vlan-id": 110
+              },
+              "vlan-id": 110
+            },
+            {
+              "config": {
+                "name": "USERS-B",
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-esi-leaf-b": {
+    "native_sha256": "4962d6edc2fd633b1490d0f76c16bd6f6458d3eec031bd78b5a060abd75d31df",
+    "statements": 44,
+    "syntax_sha256": "87d95ca810a64027b872070ac7222a2cf70a98f76ff6ab8d76c9fd2b5bf6674d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-nve": {
+          "cisco-esi-interface": [
+            {
+              "discriminator": 10,
+              "name": "port-channel20"
+            },
+            {
+              "name": "port-channel40",
+              "type-0": "0001.0203.0405.0607.0809"
+            }
+          ],
+          "esi-core-interface": [
+            "Ethernet1/1",
+            "Ethernet1/2"
+          ],
+          "esi-delay-restore": 180,
+          "esi-df-election-mode": "modulo",
+          "esi-df-election-time": "1.0",
+          "esi-ead-evi-route": [
+            null
+          ],
+          "esi-frr-source": "203.0.113.12",
+          "esi-system-mac": "0200.0000.aa01",
+          "evpn-multihoming": [
+            null
+          ],
+          "profile": "nxos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.0/31"
+                ],
+                "enabled": true,
+                "name": "Ethernet1/1",
+                "routed": true
+              },
+              "name": "Ethernet1/1"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.2/31"
+                ],
+                "enabled": true,
+                "name": "Ethernet1/2",
+                "routed": true
+              },
+              "name": "Ethernet1/2"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "mode": "trunk",
+                "name": "port-channel20",
+                "routed": false,
+                "trunk-allowed": "110,120"
+              },
+              "name": "port-channel20"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "mode": "trunk",
+                "name": "port-channel40",
+                "routed": false,
+                "trunk-allowed": "110,120"
+              },
+              "name": "port-channel40"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 20,
+                  "mode": "active"
+                },
+                "enabled": true,
+                "name": "Ethernet1/11",
+                "routed": false
+              },
+              "name": "Ethernet1/11"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 40,
+                  "mode": "active"
+                },
+                "enabled": true,
+                "name": "Ethernet1/12",
+                "routed": false
+              },
+              "name": "Ethernet1/12"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "lacp"
+            ]
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "USERS-A",
+                "vlan-id": 110
+              },
+              "vlan-id": 110
+            },
+            {
+              "config": {
+                "name": "USERS-B",
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
+  },
   "nxos-ethernet-icmp-redirect-off": {
     "native_sha256": "a1c2238a900e0ec12e50af68206cfca0e513ae150895fbd3098b2245d847d9e1",
     "statements": 4,

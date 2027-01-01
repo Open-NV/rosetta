@@ -362,7 +362,7 @@ def validate(device):
                 )
             elif key == "pbr-policy":
                 pbr_policy.validate(device[key], device.get("access-lists", {}))
-            elif key in {"mpls", "nxos-l2vpn", "nxos-segment"}:
+            elif key in {"mpls", "nxos-l2vpn", "nxos-segment", "cisco-nve"}:
                 module.validate(device[key])
                 module.validate_device(device)
             elif key in {"ios-te", "nx-te", "cisco-l2vpn", "flexvpn", "xr-snoop"}:

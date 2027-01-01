@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 
+from . import nxos_esi
 from .model import ConfigError
 
 PROFILES = {"iosxe", "nxos"}
@@ -59,6 +60,7 @@ def validate(data):
         _fail("Invalid Cisco fabric profile")
     profile = data["profile"]
     allowed = {
+        *nxos_esi.FIELDS,
         "profile",
         "nve-interface",
         "cisco-vlan-vni",
@@ -66,10 +68,7 @@ def validate(data):
         "cisco-anycast-interface",
         "iosxe-ethernet-segment",
         "feature",
-        "evpn-multihoming",
         "multisite-site-id",
-        "esi-system-mac",
-        "cisco-esi-interface",
         "cisco-no-ip-interface",
     }
     if set(data) - allowed or len(data) == 1:
@@ -81,17 +80,13 @@ def validate(data):
             "anycast-gateway-mac",
             "cisco-anycast-interface",
             "feature",
-            "evpn-multihoming",
             "multisite-site-id",
-            "esi-system-mac",
-            "cisco-esi-interface",
         )
     ):
         _fail("NX-OS VLAN and anycast controls cannot be rendered on IOS XE")
     if profile == "nxos" and "iosxe-ethernet-segment" in data:
         _fail("IOS XE Ethernet segment definitions cannot be rendered on NX-OS")
-    if profile == "nxos" and "evpn-multihoming" in data and data["evpn-multihoming"] != [None]:
-        _fail("Invalid NX-OS EVPN multihoming activation")
+    nxos_esi.validate(data)
     if "multisite-site-id" in data and (
         profile != "nxos"
         or not isinstance(data["multisite-site-id"], str)
@@ -99,19 +94,6 @@ def validate(data):
         or int(data["multisite-site-id"]) > 281474976710655
     ):
         _fail("Invalid NX-OS EVPN Multi-Site site ID")
-    if (
-        profile == "nxos"
-        and data.get("evpn-multihoming") == [None]
-        and "esi-system-mac" not in data
-    ):
-        _fail("NX-OS EVPN multihoming requires a global system MAC")
-    if "esi-system-mac" in data and (
-        profile != "nxos"
-        or data.get("evpn-multihoming") != [None]
-        or not isinstance(data["esi-system-mac"], str)
-        or not _MAC.fullmatch(data["esi-system-mac"])
-    ):
-        _fail("NX-OS ESI system MAC requires EVPN multihoming")
     if "feature" in data:
         features = data["feature"]
         if (
@@ -228,23 +210,6 @@ def validate(data):
         or any(not _name(name).lower().startswith("vlan") for name in anycast)
     ):
         _fail("Anycast gateway mode is supported only on NX-OS SVIs")
-    esi_interfaces = data.get("cisco-esi-interface", [])
-    if not isinstance(esi_interfaces, list) or (
-        "cisco-esi-interface" in data and not esi_interfaces
-    ):
-        _fail("Invalid NX-OS ESI port-channel list")
-    seen_esi_ports = set()
-    for row in esi_interfaces:
-        if not isinstance(row, dict) or set(row) != {"name", "discriminator"}:
-            _fail("Invalid NX-OS ESI port-channel")
-        name = _canonical(_name(row["name"]))
-        if not name.startswith("Port-channel") or name in seen_esi_ports:
-            _fail("NX-OS ESI requires unique port-channel interfaces")
-        if type(row["discriminator"]) is not int or not 0 <= row["discriminator"] <= 16777215:
-            _fail("NX-OS ESI discriminator out of range")
-        seen_esi_ports.add(name)
-    if esi_interfaces and (data.get("evpn-multihoming") != [None] or "esi-system-mac" not in data):
-        _fail("NX-OS ESI bindings require global EVPN multihoming and system MAC")
     no_ip_interfaces = data.get("cisco-no-ip-interface", [])
     if not isinstance(no_ip_interfaces, list) or (
         "cisco-no-ip-interface" in data and not no_ip_interfaces
@@ -491,44 +456,8 @@ class Projection:
                 return True
             if cmd.startswith(("identifier ", "redundancy ")):
                 _fail("Unsupported IOS XE ESI command")
-        if self.profile == "nxos" and not parents and cmd == "evpn multihoming":
-            if "evpn-multihoming" in self.row:
-                _fail("Duplicate NX-OS EVPN multihoming activation")
-            self.row["evpn-multihoming"] = [None]
-            return True
-        if (
-            self.profile == "nxos"
-            and parents == ("evpn multihoming",)
-            and (system_mac := re.fullmatch(r"system-mac (\S+)", cmd))
-        ):
-            if "esi-system-mac" in self.row:
-                _fail("Duplicate NX-OS EVPN system MAC")
-            self.row["esi-system-mac"] = system_mac[1]
-            return True
-        if (
-            self.profile == "nxos"
-            and len(parents) == 1
-            and (m := re.fullmatch(r"(?i:interface port-channel) ?([1-9][0-9]{0,4})", parents[0]))
-            and cmd == "ethernet-segment"
-        ):
-            if m[1] in self.pending_segments:
-                _fail("Repeated Ethernet segment header")
-            self.pending_segments.add(m[1])
-            return True
-        if (
-            self.profile == "nxos"
-            and len(parents) == 2
-            and parents[1] == "ethernet-segment"
-            and (m := re.fullmatch(r"(?i:interface port-channel) ?([1-9][0-9]{0,4})", parents[0]))
-            and (esi := re.fullmatch(r"esi system-mac ([0-9]+)", cmd))
-        ):
-            if m[1] not in self.pending_segments:
-                _fail("Missing Ethernet segment header")
-            self.pending_segments.remove(m[1])
-            self.row.setdefault("cisco-esi-interface", []).append(
-                {"name": "port-channel" + m[1], "discriminator": _uint(esi[1], 0, 16777215)}
-            )
-            return True
+        if self.profile == "nxos":
+            return nxos_esi.consume(self.row, self.pending_segments, parents, cmd)
         return False
 
     def data(self):
@@ -560,8 +489,7 @@ def render_definitions(profile, data):
         lines.extend("feature " + feature_commands[value] for value in data.get("feature", []))
         if "anycast-gateway-mac" in data:
             lines.append("fabric forwarding anycast-gateway-mac " + data["anycast-gateway-mac"])
-        if data.get("evpn-multihoming") == [None]:
-            lines.extend(["evpn multihoming", " system-mac " + data["esi-system-mac"]])
+        lines.extend(nxos_esi.definitions(data))
         if "multisite-site-id" in data:
             lines.append(f"evpn multisite border-gateway {data['multisite-site-id']}")
     return "".join(line + "\n" for line in lines)
@@ -578,6 +506,7 @@ def interface_names(data):
     for row in data.get("iosxe-ethernet-segment", []):
         names.add(row["interface"])
     names.update(data.get("cisco-anycast-interface", []))
+    names.update(data.get("esi-core-interface", []))
     names.update(row["name"] for row in data.get("cisco-esi-interface", []))
     names.update(row["name"] for row in data.get("cisco-no-ip-interface", []))
     return names
@@ -622,11 +551,11 @@ def interface_lines(profile, name, data):
                     f" redundancy {row['redundancy']}",
                 ]
             )
+    if name in data.get("esi-core-interface", []):
+        lines.append("evpn multihoming core-tracking")
     for row in data.get("cisco-esi-interface", []):
         if row["name"] == name:
-            if row.get("no-ip-address") == [None]:
-                lines.append("no ip address")
-            lines.extend(["ethernet-segment", f" esi system-mac {row['discriminator']}"])
+            lines.extend(["ethernet-segment", " " + nxos_esi.identifier(row)])
     if name in data.get("cisco-anycast-interface", []):
         lines.append("fabric forwarding mode anycast-gateway")
     return lines
@@ -641,3 +570,7 @@ def vlan_lines(profile, vlan, data):
     return [
         f"vn-segment {row['vni']}" for row in data.get("cisco-vlan-vni", []) if row["vlan"] == vlan
     ]
+
+
+def validate_device(device):
+    nxos_esi.validate_device(device)

@@ -9,7 +9,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios | [244](../fixtures/typed/ios.json) | [492](../fixtures/research/ios.json) | 483 | 0 | 155 |
 | iosxe | [286](../fixtures/typed/iosxe.json) | [689](../fixtures/research/iosxe.json) | 666 | 0 | 174 |
 | iosxe_sdwan | [309](../fixtures/typed/iosxe_sdwan.json) | [307](../fixtures/research/iosxe_sdwan.json) | 297 | 0 | 102 |
-| nxos | [236](../fixtures/typed/nxos.json) | [441](../fixtures/research/nxos.json) | 414 | 0 | 148 |
+| nxos | [246](../fixtures/typed/nxos.json) | [443](../fixtures/research/nxos.json) | 416 | 0 | 148 |
 | iosxr | [189](../fixtures/typed/iosxr.json) | [551](../fixtures/research/iosxr.json) | 476 | 52 | 142 |
 | eos | [255](../fixtures/typed/eos.json) | [577](../fixtures/research/eos.json) | 556 | 0 | 165 |
 | sonic | [147](../fixtures/typed/sonic.json) | [624](../fixtures/research/sonic.json) | 621 | 0 | 191 |
@@ -1963,6 +1963,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-acl-ipv6-icmp6-numeric | acl-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/7-x/command_references/configuration_commands/b_N9K_Config_Commands_703i4x/b_N9K_Config_Commands_703i4x_chapter_01110.html) |
 | nxos-acl-ipv6-icmp6-neighbors | acl-ipv6 | Typed | [Source](https://developer.cisco.com/docs/nx-api-cli-reference-for-the-cisco-nexus-9000-series-platform/access-list-commands/) |
 | nxos-acl-ipv6-fragment-range | acl-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/7-x/command_references/configuration_commands/b_N9K_Config_Commands_703i4x/b_N9K_Config_Commands_703i4x_chapter_01110.html) |
+| nxos-esi-leaf-a | evpn-multihoming | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/vxlan/cisco-n9000-series-nx-os-vxlan-configuration-guide-release-107x/m_configuring_vpc_multihoming.pdf#page=42) |
+| nxos-esi-leaf-b | evpn-multihoming | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/vxlan/cisco-n9000-series-nx-os-vxlan-configuration-guide-release-107x/m_configuring_vpc_multihoming.pdf#page=42) |
 
 ## iosxr
 

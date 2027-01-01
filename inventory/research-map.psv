@@ -4264,3 +4264,5 @@ iosxr-rpl-destination-multilevel|Routing Policy Language
 iosxr-rpl-destination-permit-otherwise|Routing Policy Language
 iosxr-rpl-destination-ipv4-lengths|Prefix sets
 iosxr-rpl-destination-ipv6-lengths|Prefix sets
+nxos-esi-leaf-a|EVPN multihoming
+nxos-esi-leaf-b|EVPN multihoming

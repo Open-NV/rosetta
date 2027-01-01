@@ -3085,5 +3085,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/7-x/command_references/configuration_commands/b_N9K_Config_Commands_703i4x/b_N9K_Config_Commands_703i4x_chapter_01110.html",
     "assumption": "Nexus 9000 generic IPv6 noninitial fragment selection. Check interface type and hardware fragment behavior separately from port bounds.",
     "native": "ipv6 access-list EDGE-DATAGRAMS\n 10 deny ipv6 2001:db8:10::/64 host 2001:db8::80 fragments\n 20 deny udp 2001:db8:10::/64 host 2001:db8::80 range 5000 5100\n 30 permit ipv6 any any\n"
+  },
+  {
+    "id": "nxos-esi-leaf-a",
+    "feature": "evpn-multihoming",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/vxlan/cisco-n9000-series-nx-os-vxlan-configuration-guide-release-107x/m_configuring_vpc_multihoming.pdf#page=42",
+    "assumption": "Nexus 9000 NX-OS 10.7(x), leaf A. Synthetic PIP design with one manual Type 0 and one Type 3 ESI. Assume the underlay, VXLAN, BGP EVPN, VNIs and TCAM resources already exist. Verify core tracking, DF election, per-leaf source uniqueness and forwarding on supported switches.",
+    "native": "feature lacp\nvlan 110\n  name USERS-A\n!\nvlan 120\n  name USERS-B\n!\nevpn multihoming\n  system-mac 0200.0000.aa01\n  df-election mode modulo\n  df-election time 1.0\n  ead-evi route\n  ethernet-segment delay-restore time 180\n  frr anycast source-ip 203.0.113.11\n!\ninterface Ethernet1/1\n  no shutdown\n  no switchport\n  ip address 192.0.2.0/31\n  evpn multihoming core-tracking\n!\ninterface Ethernet1/2\n  no shutdown\n  no switchport\n  ip address 192.0.2.2/31\n  evpn multihoming core-tracking\n!\ninterface port-channel10\n  no shutdown\n  switchport\n  switchport mode trunk\n  switchport trunk allowed vlan 110,120\n  ethernet-segment\n    esi system-mac\n!\ninterface port-channel30\n  no shutdown\n  switchport\n  switchport mode trunk\n  switchport trunk allowed vlan 110,120\n  ethernet-segment\n    esi 0001.0203.0405.0607.0809\n!\ninterface Ethernet1/11\n  switchport\n  channel-group 10 mode active\n  no shutdown\n!\ninterface Ethernet1/12\n  switchport\n  channel-group 30 mode active\n  no shutdown\n!\n"
+  },
+  {
+    "id": "nxos-esi-leaf-b",
+    "feature": "evpn-multihoming",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/vxlan/cisco-n9000-series-nx-os-vxlan-configuration-guide-release-107x/m_configuring_vpc_multihoming.pdf#page=42",
+    "assumption": "Nexus 9000 NX-OS 10.7(x), leaf B. Synthetic PIP design with one manual Type 0 and one Type 3 ESI. Assume the underlay, VXLAN, BGP EVPN, VNIs and TCAM resources already exist. Verify core tracking, DF election, per-leaf source uniqueness and forwarding on supported switches.",
+    "native": "feature lacp\nvlan 110\n  name USERS-A\n!\nvlan 120\n  name USERS-B\n!\nevpn multihoming\n  system-mac 0200.0000.aa01\n  df-election mode modulo\n  df-election time 1.0\n  ead-evi route\n  ethernet-segment delay-restore time 180\n  frr anycast source-ip 203.0.113.12\n!\ninterface Ethernet1/1\n  no shutdown\n  no switchport\n  ip address 198.51.100.0/31\n  evpn multihoming core-tracking\n!\ninterface Ethernet1/2\n  no shutdown\n  no switchport\n  ip address 198.51.100.2/31\n  evpn multihoming core-tracking\n!\ninterface port-channel20\n  no shutdown\n  switchport\n  switchport mode trunk\n  switchport trunk allowed vlan 110,120\n  ethernet-segment\n    esi system-mac 10\n!\ninterface port-channel40\n  no shutdown\n  switchport\n  switchport mode trunk\n  switchport trunk allowed vlan 110,120\n  ethernet-segment\n    esi 0001.0203.0405.0607.0809\n!\ninterface Ethernet1/11\n  switchport\n  channel-group 20 mode active\n  no shutdown\n!\ninterface Ethernet1/12\n  switchport\n  channel-group 40 mode active\n  no shutdown\n!\n"
   }
 ]
