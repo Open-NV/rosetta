@@ -87,17 +87,35 @@ def collect(base, lab, result):
             first = result["observations"]["one"]["red"]["kernel"]
             require(len(first) == 1 and first[0] in PORTS)
             value = 40 if phase == "higher-cost" else 10
-            lab.vty(
-                "red",
-                "-c",
-                "configure terminal",
-                "-c",
-                "interface " + first[0],
-                "-c",
-                f"ip ospf cost {value}",
-                "-c",
-                "end",
+            change = base["command"](
+                [
+                    *lab.ns["red"],
+                    "vtysh",
+                    "--config_dir",
+                    "/tmp/red",
+                    "--vty_socket",
+                    str(base["ROOT"] / "red"),
+                    "-c",
+                    "configure terminal",
+                    "-c",
+                    "interface " + first[0],
+                    "-c",
+                    f"ip ospf cost {value}",
+                ],
+                check=False,
             )
+            messages = [
+                s.strip() for s in (change.stdout + "\n" + change.stderr).splitlines() if s.strip()
+            ]
+            note = messages == [
+                "% Configuration applied with notes:",
+                "No changes found to be committed!",
+            ]
+            result.setdefault("interface_cli", {})[phase] = {
+                "exit_status": change.returncode,
+                "response": "no-change-note" if note else "diagnostic" if messages else "empty",
+            }
+            require(change.returncode == 0 and (not messages or note))
             section = lab.vty("red", "-c", "show running-config")
             active = False
             costs = []

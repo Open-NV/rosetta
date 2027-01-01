@@ -14,7 +14,7 @@ from opennv_rosetta import sonic_frr_routing as routing
 BASE = Path(__file__).resolve().parent
 OWNER = "opennv.rosetta.sonic.ospf.paths"
 DIGESTS = {
-    "guest.py": "830eedbb7adc1c2fe44991db4a6f9a416cc6b1467b6e062aa5d9ac636b96d0bc",
+    "guest.py": "0d7f2a134bf80e4dd533f9ed5d61117a8f156c47bafc8e076321759f18c8e934",
     "red.cfg": "2e82be8e981fcebfdb15cfbbf33a9dee752e02525b2b45187edf781c30bc8393",
     "blue.cfg": "d93189515b8331be29263efb788cabc8a1c19d89710951edd62c78308d8428fe",
 }
