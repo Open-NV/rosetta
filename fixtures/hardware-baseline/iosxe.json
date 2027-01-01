@@ -2229,6 +2229,377 @@
       }
     }
   },
+  "iosxe-sdr-tls-activation": {
+    "native_sha256": "97709cdf0f6f5c40631f0d66376e612b70d5e47dd257763ff4c116eb2e5dfb3b",
+    "statements": 2,
+    "syntax_sha256": "01f372df9199e495902f1511c322a5ca3ef26089d92684eddb086700c79b6e1c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xe-sd-routing": {
+          "profile": "iosxe",
+          "ssl-proxy": {
+            "enabled": true
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdr-tls-exceptions": {
+    "native_sha256": "a266ee8a045c09e9f23a63db565dd7c5d3b2232f712d5714b6b1e5c9861acb11",
+    "statements": 4,
+    "syntax_sha256": "08e3c6a5ef947b677f74d723ab43d34472c98c14a8e185a8ab8c9d808b9a6ef6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xe-sd-routing": {
+          "profile": "iosxe",
+          "ssl-proxy": {
+            "certificate-revocation-check": "none",
+            "expired-certificate": "decrypt",
+            "untrusted-certificate": "decrypt"
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdr-tls-failure-close": {
+    "native_sha256": "00d774cdb63ab888eb1fca949ffb9c6e5e5a5cb8ec7aa0638b7f5661d1f94282",
+    "statements": 2,
+    "syntax_sha256": "7df8d293b5d8af420b626b5270214294ed7c2f53500a48f5a6bc3643523f82c6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xe-sd-routing": {
+          "profile": "iosxe",
+          "ssl-proxy": {
+            "failure-mode": "close"
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdr-tls-failure-open": {
+    "native_sha256": "d4f590e32c71ea32b172d8aa166acee221e22b3100455c656da5fe240feb14df",
+    "statements": 2,
+    "syntax_sha256": "4ead9d7b176d66e2641bb6801528efe28fb2505624314b7207d7df4003af6de8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xe-sd-routing": {
+          "profile": "iosxe",
+          "ssl-proxy": {
+            "failure-mode": "open"
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdr-tls-floor-10": {
+    "native_sha256": "8c16e3fca6deaf83011f5c0755a4d692d18b19d171d15ae4560be06ad7077953",
+    "statements": 4,
+    "syntax_sha256": "74d341209c278848a47956afea348c03fadf9ff39b49d3fa3633d62c54d6b835",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xe-sd-routing": {
+          "profile": "iosxe",
+          "ssl-proxy": {
+            "minimum-tls-version": "tlsv1",
+            "unsupported-cipher-suites": "drop",
+            "unsupported-protocol-versions": "drop"
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdr-tls-floor-11": {
+    "native_sha256": "605eee0f7f13c4a93b65968075510831c760a77791e6753ffc8a2397c61e3b09",
+    "statements": 4,
+    "syntax_sha256": "3c5cd3a5f3a291bc4c6311038323f803c58b681407f8c38ef3da6e0e899efb1d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xe-sd-routing": {
+          "profile": "iosxe",
+          "ssl-proxy": {
+            "minimum-tls-version": "tlsv1.1",
+            "unsupported-cipher-suites": "drop",
+            "unsupported-protocol-versions": "drop"
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdr-tls-floor-12": {
+    "native_sha256": "124b01dde6fa22cf8156139a6ee3ff9a2bfd5f4ab2fd37d58c1baacf85c4420c",
+    "statements": 4,
+    "syntax_sha256": "11933affceeaec7c2a17e6039ccef9184c8b0cd2592edc3f3028cfdf9f5da967",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xe-sd-routing": {
+          "profile": "iosxe",
+          "ssl-proxy": {
+            "minimum-tls-version": "tlsv1.2",
+            "unsupported-cipher-suites": "drop",
+            "unsupported-protocol-versions": "drop"
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdr-tls-independent-actions": {
+    "native_sha256": "3cdc75c96bf23a34cabde26dd6c2fcbbc9089cd7f4bc8c4bf1f205c38f3dd5c3",
+    "statements": 4,
+    "syntax_sha256": "9d51010cfd6a98acaf4e487c3b2dd6316238c2b777756b5ec5675df56416cae7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xe-sd-routing": {
+          "profile": "iosxe",
+          "ssl-proxy": {
+            "certificate-revocation-check": "ocsp",
+            "expired-certificate": "decrypt",
+            "untrusted-certificate": "drop"
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdr-tls-issuer-1024": {
+    "native_sha256": "a21fca3296a843dbeb99a30a6247b076f037765c0a0d3ad0f29cce606697594d",
+    "statements": 6,
+    "syntax_sha256": "4790d9a0117e5e7aede691e98c215c1c47405f58c614172735a066bd33ea5cab",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xe-sd-routing": {
+          "profile": "iosxe",
+          "ssl-proxy": {
+            "ca-cert-bundle": "/bootflash/vmanage-admin/lab-1024.pem",
+            "ca-tp-label": "SIGN-1024",
+            "certificate-lifetime": 1,
+            "eckey-type": "P256",
+            "rsa-key-modulus": 1024
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdr-tls-issuer-2048": {
+    "native_sha256": "c89dc756ae5a4758000c47fe4e298a554fc48667c5de8b75fd87d640f8ade8c2",
+    "statements": 6,
+    "syntax_sha256": "6b62b24b4c9a6d07407fca02d031530b02df8c0f120a5da96f42cb6d582b6c6d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xe-sd-routing": {
+          "profile": "iosxe",
+          "ssl-proxy": {
+            "ca-cert-bundle": "/bootflash/vmanage-admin/lab-2048.pem",
+            "ca-tp-label": "SIGN-2048",
+            "certificate-lifetime": 7,
+            "eckey-type": "P384",
+            "rsa-key-modulus": 2048
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdr-tls-issuer-4096": {
+    "native_sha256": "135d1d8244fd5a805031562a24cb9c38d3ff18bdcec917c2a4bcfaebd738fc47",
+    "statements": 6,
+    "syntax_sha256": "fcb94108a1960a5964d2c66d9081bf49f6963797f7254b08ce010b2fa98cc9b7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xe-sd-routing": {
+          "profile": "iosxe",
+          "ssl-proxy": {
+            "ca-cert-bundle": "/bootflash/vmanage-admin/lab-4096.pem",
+            "ca-tp-label": "SIGN-4096",
+            "certificate-lifetime": 30,
+            "eckey-type": "P521",
+            "rsa-key-modulus": 4096
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdr-tls-ocsp": {
+    "native_sha256": "6c78a127822064a1629c629135b4999918f5fabf1dfea942a1c7f8c1f2f4f8f5",
+    "statements": 5,
+    "syntax_sha256": "5b7de70aab31f378703560a92eb210343a9e839c225d7fba6b6f4f2bad45a579",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xe-sd-routing": {
+          "profile": "iosxe",
+          "ssl-proxy": {
+            "certificate-revocation-check": "ocsp",
+            "expired-certificate": "drop",
+            "unknown-status": "drop",
+            "untrusted-certificate": "drop"
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdr-tls-signer": {
+    "native_sha256": "603287e2b1bacebe32ced0db727997475e699880889d4190fc20bc392eeba547",
+    "statements": 17,
+    "syntax_sha256": "e939d415310948d70f50a4d8f5638835ff1225bac46898ad711310e3d1000d9e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "trust-profiles": {
+          "profile": "iosxe",
+          "trustpoint": [
+            {
+              "enrollment": "terminal",
+              "name": "LAB-PROXY",
+              "revocation-check": "ocsp"
+            }
+          ]
+        },
+        "xe-sd-routing": {
+          "profile": "iosxe",
+          "ssl-proxy": {
+            "ca-cert-bundle": "/bootflash/vmanage-admin/lab-issuer.pem",
+            "ca-tp-label": "LAB-PROXY",
+            "certificate-lifetime": 1,
+            "certificate-revocation-check": "ocsp",
+            "eckey-type": "P256",
+            "enabled": true,
+            "expired-certificate": "drop",
+            "failure-mode": "close",
+            "minimum-tls-version": "tlsv1.2",
+            "rsa-key-modulus": 2048,
+            "unsupported-cipher-suites": "drop",
+            "unsupported-protocol-versions": "drop",
+            "untrusted-certificate": "drop"
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdr-tls-site": {
+    "native_sha256": "a87c9c849ca506a51743bcd13c70b232b7db5db1e9d00f65bd32fc3f93f51787",
+    "statements": 22,
+    "syntax_sha256": "40e96a21da7ea21f421255c1a1610950098dd1af4ca82da3e1a5afe51356a672",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xe-sd-routing": {
+          "enrollment": {
+            "config-template-name": "EDGE-TEST",
+            "enabled": true,
+            "organization-name": "Example Lab",
+            "site-id": 311,
+            "system-ip": "192.0.2.31",
+            "vbond-name": "validator.example.test",
+            "wan-interface": "GigabitEthernet1"
+          },
+          "profile": "iosxe",
+          "ssl-proxy": {
+            "ca-cert-bundle": "/bootflash/vmanage-admin/lab-issuer.pem",
+            "ca-tp-label": "LAB-PROXY",
+            "certificate-lifetime": 1,
+            "certificate-revocation-check": "ocsp",
+            "eckey-type": "P256",
+            "enabled": true,
+            "expired-certificate": "drop",
+            "failure-mode": "close",
+            "minimum-tls-version": "tlsv1.2",
+            "rsa-key-modulus": 2048,
+            "unsupported-cipher-suites": "drop",
+            "unsupported-protocol-versions": "drop",
+            "untrusted-certificate": "drop"
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdr-tls-validator-ip": {
+    "native_sha256": "e932d03dc65fd4556f33c4524ed3f9e9047c20cffa95d90e7d452b4faa24ae86",
+    "statements": 10,
+    "syntax_sha256": "ccac3d599ae18924a9d327dd60a94a5092ec5d5f357d8a4ff9e5bb0a4754e675",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xe-sd-routing": {
+          "enrollment": {
+            "ipv6-strict-control": false,
+            "organization-name": "Example Branch",
+            "site-id": 876,
+            "system-ip": "192.0.2.87",
+            "vbond-ip": "198.51.100.17",
+            "vbond-port": 12346,
+            "wan-interface": "GigabitEthernet0/0/1"
+          },
+          "profile": "iosxe",
+          "ssl-proxy": {
+            "failure-mode": "close"
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdr-tls-validator-name": {
+    "native_sha256": "971efa459105c900a0e769cabce5d471a83d7571f6975ddb60cad8689086dfcb",
+    "statements": 8,
+    "syntax_sha256": "0af0a613fcba720b388ff653f384494a2feaafea319dcf0ded36a376a5c6a1ee",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xe-sd-routing": {
+          "enrollment": {
+            "site-id": 811,
+            "system-ip": "192.0.2.81",
+            "vbond-name": "edge.example.test",
+            "vbond-port": 12346,
+            "wan-interface": "GigabitEthernet1"
+          },
+          "profile": "iosxe",
+          "ssl-proxy": {
+            "enabled": true
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdr-tls-wan-down": {
+    "native_sha256": "41a1e512b2ff2d8adb5d199c491c93617c4ba399d6ad62e61ce25da72ece82ca",
+    "statements": 24,
+    "syntax_sha256": "9306dfc3680fdc93b978ba92dff6a1f9b1ed1cd7400e509f4640edf9ff102e30",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": false,
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        },
+        "xe-sd-routing": {
+          "enrollment": {
+            "config-template-name": "EDGE-TEST",
+            "enabled": true,
+            "organization-name": "Example Lab",
+            "site-id": 311,
+            "system-ip": "192.0.2.31",
+            "vbond-name": "validator.example.test",
+            "wan-interface": "GigabitEthernet1"
+          },
+          "profile": "iosxe",
+          "ssl-proxy": {
+            "ca-cert-bundle": "/bootflash/vmanage-admin/lab-issuer.pem",
+            "ca-tp-label": "LAB-PROXY",
+            "certificate-lifetime": 1,
+            "certificate-revocation-check": "ocsp",
+            "eckey-type": "P256",
+            "enabled": true,
+            "expired-certificate": "drop",
+            "failure-mode": "close",
+            "minimum-tls-version": "tlsv1.2",
+            "rsa-key-modulus": 2048,
+            "unsupported-cipher-suites": "drop",
+            "unsupported-protocol-versions": "drop",
+            "untrusted-certificate": "drop"
+          }
+        }
+      }
+    }
+  },
   "iosxe-stackwise-virtual-domain-pair": {
     "native_sha256": "a359753139d8e71aa5821197511a06016ec0ef3ce7c873d9c82778d57d5b7450",
     "statements": 2,

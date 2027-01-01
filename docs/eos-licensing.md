@@ -58,6 +58,8 @@ The [operation model](../opennv_rosetta/yang/opennv-eos-license.yang) also suppo
 
 ## Saved configuration and proposed changes
 
+Check [Arista's platform licensing reference](https://www.arista.com/en/support/product-documentation/eos-feature-licensing/eos-platform-licensing) for the exact model and release. Confirm the entitlement and test the protected feature on an authorized spare switch.
+
 The normal EOS parser distinguishes two explicit removal requests under `mac security`. It preserves `no license` and `default license` as separate `license-reset` values and warns about both. They apply to the older in-configuration MACsec license form. They do not describe removal of an installed JSON file. Never apply these examples as a way to check status. The parser rejects inline license codes.
 
 The same EOS manual puts `entropy source hardware` under `management security`. Rosetta preserves this separately from MACsec profile settings and flags the hardware check. The virtual trial gave no evidence that a hardware source was selected.

@@ -2672,6 +2672,71 @@ def platform_service_vectors(platform, case):
     def bound(key, block, tag, commands):
         return case(tag, commands, **{key: {"profile": platform, **block}})
 
+    if platform == "iosxe":
+        for tag, block, commands in (
+            (
+                "enrolled",
+                {
+                    "enrollment": {
+                        "enabled": True,
+                        "system-ip": "192.0.2.51",
+                        "site-id": 51,
+                        "vbond-name": "validator.example.test",
+                        "wan-interface": "GigabitEthernet1",
+                    },
+                    "ssl-proxy": {"enabled": True, "minimum-tls-version": "tlsv1.2"},
+                },
+                "sd-routing\n enable\n system-ip 192.0.2.51\n site-id 51\n"
+                " vbond name validator.example.test\n wan-interface GigabitEthernet1\n!\n"
+                "sslproxy\n enable\n settings minimum-tls-ver TLSv1.2",
+            ),
+            (
+                "signer",
+                {
+                    "ssl-proxy": {
+                        "ca-cert-bundle": "/bootflash/vmanage-admin/lab-root.pem",
+                        "ca-tp-label": "LAB-SIGNER",
+                        "eckey-type": "P384",
+                        "rsa-key-modulus": 4096,
+                        "certificate-lifetime": 7,
+                    }
+                },
+                "sslproxy\n ca-tp-label LAB-SIGNER\n ca-cert-bundle /bootflash/vmanage-admin/lab-root.pem\n"
+                " eckey-type P384\n rsa-key-modulus 4096\n certificate-lifetime 7",
+            ),
+            (
+                "validation",
+                {
+                    "ssl-proxy": {
+                        "expired-certificate": "drop",
+                        "untrusted-certificate": "drop",
+                        "certificate-revocation-check": "ocsp",
+                        "unknown-status": "drop",
+                    }
+                },
+                "sslproxy\n settings expired-certificate drop\n settings untrusted-certificate drop\n"
+                " settings certificate-revocation-check ocsp\n settings unknown-status drop",
+            ),
+            (
+                "protocols",
+                {
+                    "ssl-proxy": {
+                        "unsupported-protocol-versions": "drop",
+                        "unsupported-cipher-suites": "drop",
+                        "failure-mode": "close",
+                    }
+                },
+                "sslproxy\n settings unsupported-protocol-versions drop\n"
+                " settings unsupported-cipher-suites drop\n settings failure-mode close",
+            ),
+            (
+                "open",
+                {"ssl-proxy": {"failure-mode": "open", "certificate-revocation-check": "none"}},
+                "sslproxy\n settings failure-mode open\n settings certificate-revocation-check none",
+            ),
+        ):
+            yield bound("xe-sd-routing", block, "tlsproxy-sdr-" + tag, commands)
+
     if platform == "nxos":
         for afi, token in [("ipv4", "ip"), ("ipv6", "ipv6")]:
             yield bound(

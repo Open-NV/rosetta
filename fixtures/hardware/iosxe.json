@@ -754,5 +754,158 @@
     "native": "interface GigabitEthernet1/0/1\n switchport mode trunk\n rep segment 64\n rep lsl-retries 3\n rep lsl-age-timer 200\n!\n",
     "scope": "Catalyst 9400, IOS XE 17.13, REP link status layer timers",
     "verification": "Read back retries before the age timer and measure fault detection during a controlled single-link loss."
+  },
+  {
+    "id": "iosxe-sdr-tls-site",
+    "feature": "TLS inspection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/command/reference/sd-routing-cr-book/m-sd-routing-enterprise-security-ssl-proxy-yang-commands.html",
+    "assumption": "Synthetic SD-Routing enrollment and proxy blocks follow the qualified device example with aligned columns. Substitute laboratory references only. No Manager policy is included.",
+    "native": "sd-routing\n enable\n system-ip            192.0.2.31\n site-id              311\n organization-name    \"Example Lab\"\n vbond name validator.example.test\n wan-interface GigabitEthernet1\n !\n config-template-name EDGE-TEST\n!\nsslproxy\n enable\n ca-cert-bundle       /bootflash/vmanage-admin/lab-issuer.pem\n rsa-key-modulus      2048\n certificate-lifetime 1\n eckey-type           P256\n ca-tp-label          LAB-PROXY\n settings expired-certificate  drop\n settings untrusted-certificate drop\n settings certificate-revocation-check ocsp\n settings unsupported-protocol-versions drop\n settings unsupported-cipher-suites drop\n settings failure-mode         close\n settings minimum-tls-ver      TLSv1.2\n!\n",
+    "scope": "Catalyst 8000V or 8300, autonomous IOS XE 17.14.1a or later enrolled in Cisco SD-Routing",
+    "verification": "Compare both sections of the Manager preview and the device's SD-Routing running configuration. Confirm the intended site and uplink before reviewing proxy status."
+  },
+  {
+    "id": "iosxe-sdr-tls-signer",
+    "feature": "TLS inspection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/command/reference/sd-routing-cr-book/m-sd-routing-enterprise-security-ssl-proxy-yang-commands.html",
+    "assumption": "A local signing label matches the trustpoint declaration. The device file and signing certificate remain external dependencies.",
+    "native": "crypto pki trustpoint LAB-PROXY\n enrollment terminal\n revocation-check ocsp\n!\nsslproxy\n enable\n ca-cert-bundle       /bootflash/vmanage-admin/lab-issuer.pem\n rsa-key-modulus      2048\n certificate-lifetime 1\n eckey-type           P256\n ca-tp-label          LAB-PROXY\n settings expired-certificate  drop\n settings untrusted-certificate drop\n settings certificate-revocation-check ocsp\n settings unsupported-protocol-versions drop\n settings unsupported-cipher-suites drop\n settings failure-mode         close\n settings minimum-tls-ver      TLSv1.2\n!\n",
+    "scope": "Catalyst 8000V or 8300, autonomous IOS XE 17.14.1a or later enrolled in Cisco SD-Routing",
+    "verification": "Verify the trustpoint identity and installed bundle using authorized metadata. Never export key or certificate contents."
+  },
+  {
+    "id": "iosxe-sdr-tls-wan-down",
+    "feature": "TLS inspection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/command/reference/sd-routing-cr-book/m-sd-routing-enterprise-security-ssl-proxy-yang-commands.html",
+    "assumption": "An explicitly disabled onboarding interface must remain visible even when the proxy is enabled.",
+    "native": "interface GigabitEthernet1\n shutdown\n!\nsd-routing\n enable\n system-ip            192.0.2.31\n site-id              311\n organization-name    \"Example Lab\"\n vbond name validator.example.test\n wan-interface GigabitEthernet1\n !\n config-template-name EDGE-TEST\n!\nsslproxy\n enable\n ca-cert-bundle       /bootflash/vmanage-admin/lab-issuer.pem\n rsa-key-modulus      2048\n certificate-lifetime 1\n eckey-type           P256\n ca-tp-label          LAB-PROXY\n settings expired-certificate  drop\n settings untrusted-certificate drop\n settings certificate-revocation-check ocsp\n settings unsupported-protocol-versions drop\n settings unsupported-cipher-suites drop\n settings failure-mode         close\n settings minimum-tls-ver      TLSv1.2\n!\n",
+    "scope": "Catalyst 8000V or 8300, autonomous IOS XE 17.14.1a or later enrolled in Cisco SD-Routing",
+    "verification": "Check interface state and management reachability independently. Do not infer enrollment from a template name."
+  },
+  {
+    "id": "iosxe-sdr-tls-validator-ip",
+    "feature": "TLS inspection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/26-x/sd-routing-onboard-routing-devices-to-sd-wan-manager.html",
+    "assumption": "The 26.x onboarding guide supplies the validator address and port spellings. An accompanying proxy setting alone cannot establish activation.",
+    "native": "sd-routing\n no ipv6-strict-control\n organization-name \"Example Branch\"\n site-id 876\n system-ip 192.0.2.87\n vbond ip 198.51.100.17\n vbond port 12346\n wan-interface GigabitEthernet0/0/1\n!\nsslproxy\n settings failure-mode close\n",
+    "scope": "Catalyst 8000V or 8300, autonomous IOS XE 26.x enrolled in Cisco SD-Routing",
+    "verification": "Compare the address, transport port and WAN selection with the assigned onboarding profile. Verify the activation state separately."
+  },
+  {
+    "id": "iosxe-sdr-tls-validator-name",
+    "feature": "TLS inspection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/26-x/sd-routing-onboard-routing-devices-to-sd-wan-manager.html",
+    "assumption": "The hostname identifies the validator. The CA policy and proxy exceptions are omitted from this fragment.",
+    "native": "sd-routing\n site-id 811\n system-ip 192.0.2.81\n vbond name edge.example.test\n vbond port 12346\n wan-interface GigabitEthernet1\n!\nsslproxy\n enable\n",
+    "scope": "Catalyst 8000V or 8300, autonomous IOS XE 26.x enrolled in Cisco SD-Routing",
+    "verification": "Check the WAN resolver path and the correct validator identity in Manager. Review the missing proxy policy."
+  },
+  {
+    "id": "iosxe-sdr-tls-activation",
+    "feature": "TLS inspection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/command/reference/sd-routing-cr-book/m-sd-routing-enterprise-security-ssl-proxy-yang-commands.html",
+    "assumption": "Explicit activation does not select traffic, prove enrollment or identify a signing certificate.",
+    "native": "sslproxy\n enable\n",
+    "scope": "Catalyst 8000V or 8300, autonomous IOS XE 17.14.1a or later enrolled in Cisco SD-Routing",
+    "verification": "Compare the activation setting with Manager policy and show sslproxy status. Keep intercepted traffic out of the test."
+  },
+  {
+    "id": "iosxe-sdr-tls-failure-open",
+    "feature": "TLS inspection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/b-security-configuration-sd-routing/sd-routing-cisco-ssl-proxy-1714x.html",
+    "assumption": "The proxy's failure action is independent of the UTD engine's own setting.",
+    "native": "sslproxy\n settings failure-mode open\n",
+    "scope": "Catalyst 8000V or 8300, autonomous IOS XE 17.14.1a or later enrolled in Cisco SD-Routing",
+    "verification": "Review potential traffic bypass with the service owner and confirm the selected value on the enrolled router."
+  },
+  {
+    "id": "iosxe-sdr-tls-failure-close",
+    "feature": "TLS inspection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/b-security-configuration-sd-routing/sd-routing-cisco-ssl-proxy-1714x.html",
+    "assumption": "The proxy's failure action is independent of the UTD engine's own setting.",
+    "native": "sslproxy\n settings failure-mode close\n",
+    "scope": "Catalyst 8000V or 8300, autonomous IOS XE 17.14.1a or later enrolled in Cisco SD-Routing",
+    "verification": "Review potential traffic loss with the service owner and confirm the selected value on the enrolled router."
+  },
+  {
+    "id": "iosxe-sdr-tls-issuer-1024",
+    "feature": "TLS inspection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/b-security-configuration-sd-routing/sd-routing-cisco-ssl-proxy-1714x.html",
+    "assumption": "Metadata for an external signer only. Filenames and lifetime values are synthetic. This historical modulus is a review case only.",
+    "native": "sslproxy\n ca-tp-label SIGN-1024\n ca-cert-bundle /bootflash/vmanage-admin/lab-1024.pem\n rsa-key-modulus 1024\n eckey-type P256\n certificate-lifetime 1\n",
+    "scope": "Catalyst 8000V or 8300, autonomous IOS XE 17.14.1a or later enrolled in Cisco SD-Routing",
+    "verification": "Compare the label, file location, modulus, curve and lifetime in days with the signing profile. Confirm actual issuer status separately."
+  },
+  {
+    "id": "iosxe-sdr-tls-issuer-2048",
+    "feature": "TLS inspection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/b-security-configuration-sd-routing/sd-routing-cisco-ssl-proxy-1714x.html",
+    "assumption": "Metadata for an external signer only. Filenames and lifetime values are synthetic. The referenced files are absent.",
+    "native": "sslproxy\n ca-tp-label SIGN-2048\n ca-cert-bundle /bootflash/vmanage-admin/lab-2048.pem\n rsa-key-modulus 2048\n eckey-type P384\n certificate-lifetime 7\n",
+    "scope": "Catalyst 8000V or 8300, autonomous IOS XE 17.14.1a or later enrolled in Cisco SD-Routing",
+    "verification": "Compare the label, file location, modulus, curve and lifetime in days with the signing profile. Confirm actual issuer status separately."
+  },
+  {
+    "id": "iosxe-sdr-tls-issuer-4096",
+    "feature": "TLS inspection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/b-security-configuration-sd-routing/sd-routing-cisco-ssl-proxy-1714x.html",
+    "assumption": "Metadata for an external signer only. Filenames and lifetime values are synthetic. The referenced files are absent.",
+    "native": "sslproxy\n ca-tp-label SIGN-4096\n ca-cert-bundle /bootflash/vmanage-admin/lab-4096.pem\n rsa-key-modulus 4096\n eckey-type P521\n certificate-lifetime 30\n",
+    "scope": "Catalyst 8000V or 8300, autonomous IOS XE 17.14.1a or later enrolled in Cisco SD-Routing",
+    "verification": "Compare the label, file location, modulus, curve and lifetime in days with the signing profile. Confirm actual issuer status separately."
+  },
+  {
+    "id": "iosxe-sdr-tls-floor-10",
+    "feature": "TLS inspection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/b-security-configuration-sd-routing/sd-routing-cisco-ssl-proxy-1714x.html",
+    "assumption": "The proxy has an explicit protocol floor. Older protocol versions are included for recognition and review only.",
+    "native": "sslproxy\n settings minimum-tls-ver TLSv1\n settings unsupported-protocol-versions drop\n settings unsupported-cipher-suites drop\n",
+    "scope": "Catalyst 8000V or 8300, autonomous IOS XE 17.14.1a or later enrolled in Cisco SD-Routing",
+    "verification": "Confirm the exact release's supported protocol floor and both unsupported-traffic actions against the saved policy."
+  },
+  {
+    "id": "iosxe-sdr-tls-floor-11",
+    "feature": "TLS inspection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/b-security-configuration-sd-routing/sd-routing-cisco-ssl-proxy-1714x.html",
+    "assumption": "The proxy has an explicit protocol floor. Older protocol versions are included for recognition and review only.",
+    "native": "sslproxy\n settings minimum-tls-ver TLSv1.1\n settings unsupported-protocol-versions drop\n settings unsupported-cipher-suites drop\n",
+    "scope": "Catalyst 8000V or 8300, autonomous IOS XE 17.14.1a or later enrolled in Cisco SD-Routing",
+    "verification": "Confirm the exact release's supported protocol floor and both unsupported-traffic actions against the saved policy."
+  },
+  {
+    "id": "iosxe-sdr-tls-floor-12",
+    "feature": "TLS inspection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/b-security-configuration-sd-routing/sd-routing-cisco-ssl-proxy-1714x.html",
+    "assumption": "The proxy has an explicit protocol floor. Older protocol versions are included for recognition and review only.",
+    "native": "sslproxy\n settings minimum-tls-ver TLSv1.2\n settings unsupported-protocol-versions drop\n settings unsupported-cipher-suites drop\n",
+    "scope": "Catalyst 8000V or 8300, autonomous IOS XE 17.14.1a or later enrolled in Cisco SD-Routing",
+    "verification": "Confirm the exact release's supported protocol floor and both unsupported-traffic actions against the saved policy."
+  },
+  {
+    "id": "iosxe-sdr-tls-ocsp",
+    "feature": "TLS inspection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/b-security-configuration-sd-routing/sd-routing-cisco-ssl-proxy-1714x.html",
+    "assumption": "The Manager guide describes the unknown revocation result. The unknown-status CLI spelling is inferred from Cisco's related SSL proxy reference and needs SD-Routing readback.",
+    "native": "sslproxy\n settings certificate-revocation-check ocsp\n settings unknown-status drop\n settings untrusted-certificate drop\n settings expired-certificate drop\n",
+    "scope": "Catalyst 8000V or 8300, autonomous IOS XE 17.14.1a or later enrolled in Cisco SD-Routing",
+    "verification": "Compare all three outcomes and the OCSP selection in Manager preview and device configuration. Verify the status responder independently."
+  },
+  {
+    "id": "iosxe-sdr-tls-exceptions",
+    "feature": "TLS inspection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/command/reference/sd-routing-cr-book/m-sd-routing-enterprise-security-ssl-proxy-yang-commands.html",
+    "assumption": "A deliberately permissive example preserves certificate exceptions for review. It is unsuitable as an approval or default policy.",
+    "native": "sslproxy\n settings certificate-revocation-check none\n settings expired-certificate decrypt\n settings untrusted-certificate decrypt\n",
+    "scope": "Catalyst 8000V or 8300, autonomous IOS XE 17.14.1a or later enrolled in Cisco SD-Routing",
+    "verification": "Flag the revocation and exception settings for consent and trust review. Check that no output chooses a different action automatically."
+  },
+  {
+    "id": "iosxe-sdr-tls-independent-actions",
+    "feature": "TLS inspection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/b-security-configuration-sd-routing/sd-routing-cisco-ssl-proxy-1714x.html",
+    "assumption": "Different certificate outcomes must survive independent selection. No traffic or certificate material is used.",
+    "native": "sslproxy\n settings untrusted-certificate drop\n settings expired-certificate decrypt\n settings certificate-revocation-check ocsp\n",
+    "scope": "Catalyst 8000V or 8300, autonomous IOS XE 17.14.1a or later enrolled in Cisco SD-Routing",
+    "verification": "Compare each certificate decision in the preview. Confirm exceptions have been explicitly authorized."
   }
 ]

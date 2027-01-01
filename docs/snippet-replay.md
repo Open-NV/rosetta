@@ -7,6 +7,7 @@ python -m tools.replay_snippets --platform iosxe --feature 'GRE and IP tunnels'
 python -m tools.replay_snippets --feature 'Route maps' --feature 'IPv6 ACLs' --feature 'RIP and RIPng' --jobs 4
 python -m tools.replay_snippets --feature 'Route reflection'
 python -m tools.replay_snippets --platform vyos --feature 'Packet capture'
+python -m tools.replay_snippets --platform iosxe --feature 'TLS inspection'
 python -m tools.replay_snippets --feature 'Configuration transactions'
 python -m tools.replay_snippets --platform eos --feature Licensing --feature 'MACsec policy'
 python -m tools.replay_snippets --feature EIGRP

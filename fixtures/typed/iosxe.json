@@ -4730,6 +4730,94 @@
     }
   },
   {
+    "id": "tlsproxy-sdr-enrolled",
+    "native": "sd-routing\n enable\n system-ip 192.0.2.51\n site-id 51\n vbond name validator.example.test\n wan-interface GigabitEthernet1\n!\nsslproxy\n enable\n settings minimum-tls-ver TLSv1.2\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "xe-sd-routing": {
+          "profile": "iosxe",
+          "enrollment": {
+            "enabled": true,
+            "system-ip": "192.0.2.51",
+            "site-id": 51,
+            "vbond-name": "validator.example.test",
+            "wan-interface": "GigabitEthernet1"
+          },
+          "ssl-proxy": {
+            "enabled": true,
+            "minimum-tls-version": "tlsv1.2"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "tlsproxy-sdr-signer",
+    "native": "sslproxy\n ca-tp-label LAB-SIGNER\n ca-cert-bundle /bootflash/vmanage-admin/lab-root.pem\n eckey-type P384\n rsa-key-modulus 4096\n certificate-lifetime 7\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "xe-sd-routing": {
+          "profile": "iosxe",
+          "ssl-proxy": {
+            "ca-cert-bundle": "/bootflash/vmanage-admin/lab-root.pem",
+            "ca-tp-label": "LAB-SIGNER",
+            "eckey-type": "P384",
+            "rsa-key-modulus": 4096,
+            "certificate-lifetime": 7
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "tlsproxy-sdr-validation",
+    "native": "sslproxy\n settings expired-certificate drop\n settings untrusted-certificate drop\n settings certificate-revocation-check ocsp\n settings unknown-status drop\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "xe-sd-routing": {
+          "profile": "iosxe",
+          "ssl-proxy": {
+            "expired-certificate": "drop",
+            "untrusted-certificate": "drop",
+            "certificate-revocation-check": "ocsp",
+            "unknown-status": "drop"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "tlsproxy-sdr-protocols",
+    "native": "sslproxy\n settings unsupported-protocol-versions drop\n settings unsupported-cipher-suites drop\n settings failure-mode close\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "xe-sd-routing": {
+          "profile": "iosxe",
+          "ssl-proxy": {
+            "unsupported-protocol-versions": "drop",
+            "unsupported-cipher-suites": "drop",
+            "failure-mode": "close"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "tlsproxy-sdr-open",
+    "native": "sslproxy\n settings failure-mode open\n settings certificate-revocation-check none\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "xe-sd-routing": {
+          "profile": "iosxe",
+          "ssl-proxy": {
+            "failure-mode": "open",
+            "certificate-revocation-check": "none"
+          }
+        }
+      }
+    }
+  },
+  {
     "id": "lisp-ipv4-resolver-only",
     "native": "router lisp\n ipv4 itr map-resolver 2001:db8:4::43\n",
     "expected": {

@@ -1576,6 +1576,142 @@ Synthetic fast timers on a supported platform. Verify both ends and observe CPU 
 
 **Verification required**  Read back retries before the age timer and measure fault detection during a controlled single-link loss.
 
+### iosxe-sdr-tls-site
+
+**TLS inspection** · Catalyst 8000V or 8300, autonomous IOS XE 17.14.1a or later enrolled in Cisco SD-Routing · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/command/reference/sd-routing-cr-book/m-sd-routing-enterprise-security-ssl-proxy-yang-commands.html)
+
+Synthetic SD-Routing enrollment and proxy blocks follow the qualified device example with aligned columns. Substitute laboratory references only. No Manager policy is included.
+
+**Verification required**  Compare both sections of the Manager preview and the device's SD-Routing running configuration. Confirm the intended site and uplink before reviewing proxy status.
+
+### iosxe-sdr-tls-signer
+
+**TLS inspection** · Catalyst 8000V or 8300, autonomous IOS XE 17.14.1a or later enrolled in Cisco SD-Routing · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/command/reference/sd-routing-cr-book/m-sd-routing-enterprise-security-ssl-proxy-yang-commands.html)
+
+A local signing label matches the trustpoint declaration. The device file and signing certificate remain external dependencies.
+
+**Verification required**  Verify the trustpoint identity and installed bundle using authorized metadata. Never export key or certificate contents.
+
+### iosxe-sdr-tls-wan-down
+
+**TLS inspection** · Catalyst 8000V or 8300, autonomous IOS XE 17.14.1a or later enrolled in Cisco SD-Routing · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/command/reference/sd-routing-cr-book/m-sd-routing-enterprise-security-ssl-proxy-yang-commands.html)
+
+An explicitly disabled onboarding interface must remain visible even when the proxy is enabled.
+
+**Verification required**  Check interface state and management reachability independently. Do not infer enrollment from a template name.
+
+### iosxe-sdr-tls-validator-ip
+
+**TLS inspection** · Catalyst 8000V or 8300, autonomous IOS XE 26.x enrolled in Cisco SD-Routing · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/26-x/sd-routing-onboard-routing-devices-to-sd-wan-manager.html)
+
+The 26.x onboarding guide supplies the validator address and port spellings. An accompanying proxy setting alone cannot establish activation.
+
+**Verification required**  Compare the address, transport port and WAN selection with the assigned onboarding profile. Verify the activation state separately.
+
+### iosxe-sdr-tls-validator-name
+
+**TLS inspection** · Catalyst 8000V or 8300, autonomous IOS XE 26.x enrolled in Cisco SD-Routing · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/26-x/sd-routing-onboard-routing-devices-to-sd-wan-manager.html)
+
+The hostname identifies the validator. The CA policy and proxy exceptions are omitted from this fragment.
+
+**Verification required**  Check the WAN resolver path and the correct validator identity in Manager. Review the missing proxy policy.
+
+### iosxe-sdr-tls-activation
+
+**TLS inspection** · Catalyst 8000V or 8300, autonomous IOS XE 17.14.1a or later enrolled in Cisco SD-Routing · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/command/reference/sd-routing-cr-book/m-sd-routing-enterprise-security-ssl-proxy-yang-commands.html)
+
+Explicit activation does not select traffic, prove enrollment or identify a signing certificate.
+
+**Verification required**  Compare the activation setting with Manager policy and show sslproxy status. Keep intercepted traffic out of the test.
+
+### iosxe-sdr-tls-failure-open
+
+**TLS inspection** · Catalyst 8000V or 8300, autonomous IOS XE 17.14.1a or later enrolled in Cisco SD-Routing · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/b-security-configuration-sd-routing/sd-routing-cisco-ssl-proxy-1714x.html)
+
+The proxy's failure action is independent of the UTD engine's own setting.
+
+**Verification required**  Review potential traffic bypass with the service owner and confirm the selected value on the enrolled router.
+
+### iosxe-sdr-tls-failure-close
+
+**TLS inspection** · Catalyst 8000V or 8300, autonomous IOS XE 17.14.1a or later enrolled in Cisco SD-Routing · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/b-security-configuration-sd-routing/sd-routing-cisco-ssl-proxy-1714x.html)
+
+The proxy's failure action is independent of the UTD engine's own setting.
+
+**Verification required**  Review potential traffic loss with the service owner and confirm the selected value on the enrolled router.
+
+### iosxe-sdr-tls-issuer-1024
+
+**TLS inspection** · Catalyst 8000V or 8300, autonomous IOS XE 17.14.1a or later enrolled in Cisco SD-Routing · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/b-security-configuration-sd-routing/sd-routing-cisco-ssl-proxy-1714x.html)
+
+Metadata for an external signer only. Filenames and lifetime values are synthetic. This historical modulus is a review case only.
+
+**Verification required**  Compare the label, file location, modulus, curve and lifetime in days with the signing profile. Confirm actual issuer status separately.
+
+### iosxe-sdr-tls-issuer-2048
+
+**TLS inspection** · Catalyst 8000V or 8300, autonomous IOS XE 17.14.1a or later enrolled in Cisco SD-Routing · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/b-security-configuration-sd-routing/sd-routing-cisco-ssl-proxy-1714x.html)
+
+Metadata for an external signer only. Filenames and lifetime values are synthetic. The referenced files are absent.
+
+**Verification required**  Compare the label, file location, modulus, curve and lifetime in days with the signing profile. Confirm actual issuer status separately.
+
+### iosxe-sdr-tls-issuer-4096
+
+**TLS inspection** · Catalyst 8000V or 8300, autonomous IOS XE 17.14.1a or later enrolled in Cisco SD-Routing · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/b-security-configuration-sd-routing/sd-routing-cisco-ssl-proxy-1714x.html)
+
+Metadata for an external signer only. Filenames and lifetime values are synthetic. The referenced files are absent.
+
+**Verification required**  Compare the label, file location, modulus, curve and lifetime in days with the signing profile. Confirm actual issuer status separately.
+
+### iosxe-sdr-tls-floor-10
+
+**TLS inspection** · Catalyst 8000V or 8300, autonomous IOS XE 17.14.1a or later enrolled in Cisco SD-Routing · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/b-security-configuration-sd-routing/sd-routing-cisco-ssl-proxy-1714x.html)
+
+The proxy has an explicit protocol floor. Older protocol versions are included for recognition and review only.
+
+**Verification required**  Confirm the exact release's supported protocol floor and both unsupported-traffic actions against the saved policy.
+
+### iosxe-sdr-tls-floor-11
+
+**TLS inspection** · Catalyst 8000V or 8300, autonomous IOS XE 17.14.1a or later enrolled in Cisco SD-Routing · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/b-security-configuration-sd-routing/sd-routing-cisco-ssl-proxy-1714x.html)
+
+The proxy has an explicit protocol floor. Older protocol versions are included for recognition and review only.
+
+**Verification required**  Confirm the exact release's supported protocol floor and both unsupported-traffic actions against the saved policy.
+
+### iosxe-sdr-tls-floor-12
+
+**TLS inspection** · Catalyst 8000V or 8300, autonomous IOS XE 17.14.1a or later enrolled in Cisco SD-Routing · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/b-security-configuration-sd-routing/sd-routing-cisco-ssl-proxy-1714x.html)
+
+The proxy has an explicit protocol floor. Older protocol versions are included for recognition and review only.
+
+**Verification required**  Confirm the exact release's supported protocol floor and both unsupported-traffic actions against the saved policy.
+
+### iosxe-sdr-tls-ocsp
+
+**TLS inspection** · Catalyst 8000V or 8300, autonomous IOS XE 17.14.1a or later enrolled in Cisco SD-Routing · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/b-security-configuration-sd-routing/sd-routing-cisco-ssl-proxy-1714x.html)
+
+The Manager guide describes the unknown revocation result. The unknown-status CLI spelling is inferred from Cisco's related SSL proxy reference and needs SD-Routing readback.
+
+**Verification required**  Compare all three outcomes and the OCSP selection in Manager preview and device configuration. Verify the status responder independently.
+
+### iosxe-sdr-tls-exceptions
+
+**TLS inspection** · Catalyst 8000V or 8300, autonomous IOS XE 17.14.1a or later enrolled in Cisco SD-Routing · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/command/reference/sd-routing-cr-book/m-sd-routing-enterprise-security-ssl-proxy-yang-commands.html)
+
+A deliberately permissive example preserves certificate exceptions for review. It is unsuitable as an approval or default policy.
+
+**Verification required**  Flag the revocation and exception settings for consent and trust review. Check that no output chooses a different action automatically.
+
+### iosxe-sdr-tls-independent-actions
+
+**TLS inspection** · Catalyst 8000V or 8300, autonomous IOS XE 17.14.1a or later enrolled in Cisco SD-Routing · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/b-security-configuration-sd-routing/sd-routing-cisco-ssl-proxy-1714x.html)
+
+Different certificate outcomes must survive independent selection. No traffic or certificate material is used.
+
+**Verification required**  Compare each certificate decision in the preview. Confirm exceptions have been explicitly authorized.
+
 ## [iosxe_sdwan](../fixtures/hardware/iosxe_sdwan.json)
 
 ### iosxe-sdwan-c8200-system-identity

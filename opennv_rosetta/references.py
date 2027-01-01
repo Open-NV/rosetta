@@ -110,6 +110,17 @@ def check_references(
             ref("eos-ipsec-external-authentication-material", index, False)
     interfaces = device.get("interfaces", {}).get("interface", [])
     interface_names = {row["name"] for row in interfaces}
+    if sdr := device.get("xe-sd-routing"):
+        if port := sdr.get("enrollment", {}).get("wan-interface"):
+            ref("sd-routing-wan-interface", 1, port in interface_names)
+        if signer := sdr.get("ssl-proxy", {}).get("ca-tp-label"):
+            trust = device.get("trust-profiles", {})
+            ref(
+                "sd-routing-tls-signing-trustpoint",
+                1,
+                trust.get("profile") == "iosxe"
+                and any(row["name"] == signer for row in trust.get("trustpoint", [])),
+            )
     for index, acl in enumerate(device.get("packet-filters", {}).get("access-list", []), 1):
         redirects = [rule["sonic-redirect"] for rule in acl["rule"] if "sonic-redirect" in rule]
         if not redirects:

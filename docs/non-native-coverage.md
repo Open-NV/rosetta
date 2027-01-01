@@ -8,7 +8,7 @@ See the [operations index](../inventory/operations.md) for bounded diagnostic ex
 
 | Platform | Inventory feature | Example and scope | Source |
 | --- | --- | --- | --- |
-| IOS XE | TLS inspection | `show sslproxy status` checks the status of a Manager-enrolled SD-Routing device. See the [role and resource constraints](xe-sd-routing-scope.md). | [Cisco SD-Routing TLS proxy](https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/26-x/sd-routing-cisco-ssl-proxy-26-x.html) |
+| IOS XE | TLS inspection | `show sslproxy status` is an operational check. The [SD-Routing device example](xe-sd-routing-scope.md) covers saved proxy settings separately. Manager policy remains unverified. | [Cisco SD-Routing TLS proxy](https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/26-x/sd-routing-cisco-ssl-proxy-26-x.html) |
 | IOS XR | Boot and upgrade | `show install request` reports the install workflow on NCS 5500 IOS XR 7.11.x. It does not start an upgrade or establish boot variables. | [Cisco NCS 5500 system setup guide](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/system-setup/711x/configuration/guide/b-system-setup-cg-ncs5500-711x/workflow-additional-tasks.html) |
 | IOS XR | Zero-touch provisioning | `show ztp information` is a read-only workflow check in the NCS 540 IOS XR 26.x guide. | [Cisco NCS 540 ZTP over LAG](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/system-setup/26xx/b-system-setup-cg-26xx-ncs540/ztp-over-lag.html) |
 | SONiC | Boot and upgrade | `show boot` is implemented by upstream `sonic-utilities` as a call to `sonic-installer list`. | [sonic-utilities show command](https://github.com/sonic-net/sonic-utilities/blob/master/show/main.py) |

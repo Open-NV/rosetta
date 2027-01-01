@@ -19,6 +19,10 @@ FEATURE_NAMES = {
         (p, "Route reflection"): "[Route reflection](docs/openconfig-bgp-reflection.md)"
         for p in ("ios", "iosxe", "iosxr", "nxos", "eos", "sonic", "vyos")
     },
+    (
+        "iosxe",
+        "TLS inspection",
+    ): "[TLS proxy (Manager-enrolled SD-Routing only)](docs/xe-sd-routing-scope.md)",
     ("iosxe", "GRE and IP tunnels"): "[Routed GRE and Ethernet over GRE](docs/iosxe-eogre.md)",
     ("eos", "Licensing"): "[MACsec license removal](docs/eos-licensing.md)",
     ("iosxe_sdwan", "Link detection"): "[Ethernet link tracking](docs/cisco-link-tracking.md)",

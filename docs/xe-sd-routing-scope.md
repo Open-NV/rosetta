@@ -1,30 +1,45 @@
-# C8000V TLS proxy applicability
+# Review the TLS proxy on an IOS XE SD-Routing router
 
-Cisco documents this workflow for a C8000V running IOS XE 17.14.1a in the SD-Routing role. The router uses the autonomous routing personality and Cisco SD-WAN Manager manages the policy. The source leaves standalone, unmanaged configuration unresolved. The [feature inventory](../inventory/features.psv) marks partial virtual testability only for the enrolled SD-Routing role. The [status query](../fixtures/operations/iosxe.json) follows Cisco’s [TLS proxy verification procedure](https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/26-x/sd-routing-cisco-ssl-proxy-26-x.html). No Manager policy or local inspection test is implied.
+Use `iosxe` for an autonomous Catalyst 8000V or 8300 enrolled in Cisco SD-WAN Manager through **SD-Routing**. Use [`iosxe_sdwan`](managed-services.md#ssl-proxy) for a controller-mode WAN edge. Both can use the word `sslproxy`. Select the profile from the device role. Rosetta keeps the two models separate and refuses to move a proxy from one role to the other.
 
-## Evidence and release scope
+Cisco's [SD-Routing command reference](https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/command/reference/sd-routing-cr-book/m-sd-routing-enterprise-security-ssl-proxy-yang-commands.html) shows `sd-routing` and `sslproxy` as separate top-level sections. The [security guide](https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/b-security-configuration-sd-routing/sd-routing-cisco-ssl-proxy-1714x.html) identifies IOS XE 17.14.1a as the first release for this workflow. The guide leaves standalone, unmanaged configuration unresolved.
 
-| Evidence | What it establishes | Limits |
-|---|---|---|
-| [C8000V install/config guide: product and mode overview](https://www.cisco.com/c/en/us/td/docs/routers/C8000V/config/c8000v-installation-configuration-guide/cisco-catalyst-8000v-virtual-routers/introduction.html) | Separates **Controller mode** from **SD-Routing mode**. SD-Routing is an autonomous routing C8000V instance managed by Cisco Catalyst SD-WAN Manager. The guide also calls the standard IOS XE CLI workflow “autonomous mode.” | Mode terminology alone does not prove a specific feature is available in an unmanaged image. |
-| [C8000V IOS XE 17.14.x release notes](https://www.cisco.com/c/en/us/td/docs/routers/C8000V/Release-Notes/c8000v-releasenotes-17-14.html) | Announces “Configure SSL/TLS Proxy for Decryption of TLS Traffic on SD-Routing Devices,” describing an autonomous device transparently proxying TLS so UTD can inspect decrypted traffic. IOS XE 17.14.1a is the first 17.14 release. | It associates the feature with SD-Routing and points to Manager policy groups; it does not document a standalone classic-autonomous CLI configuration recipe. |
-| [SD-Routing Security Configuration Guide: TLS proxy](https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/b-security-configuration-sd-routing/sd-routing-cisco-ssl-proxy-1714x.html) | Feature support table lists IOS XE 17.14.1a and Catalyst 8000V/Catalyst 8300. Workflow is explicitly through SD-WAN Manager: configure time, configure CA, create/associate configuration group, configure security policy. | A Manager workflow, not a portable local CLI block or API/YANG payload. |
-| [Using Policy Groups for SD-Routing Devices, Release 17.18.x](https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/1718x/sd-routing-policy-groups-1718x.pdf) | Release-specific Manager UI material includes TLS/SSL decryption policy fields, including policy name, certificate checks, revocation handling, unsupported protocol/cipher handling, failure mode, certificate bundle, minimum TLS version and proxy certificate attributes. This confirms that the Manager policy workflow is documented for the 17.18.x generation. | It documents UI fields and choices, not an API payload or full native configuration schema. |
-| [C8000V 17.18.x release notes](https://www.cisco.com/c/en/us/td/docs/routers/C8000V/Release-Notes/c8000v-releasenotes-17-18.html) | Identifies the current C8000V release family being evaluated. | Its visible 17.18 release notes do not by themselves provide an unmanaged-autonomous TLS proxy CLI recipe. The 17.18 SD-Routing policy-group guide above is the relevant current Manager configuration source. |
+Cisco's [C8000V deployment guide](https://www.cisco.com/c/en/us/td/docs/routers/C8000V/config/c8000v-installation-configuration-guide/cisco-catalyst-8000v-virtual-routers/introduction.html) explains the different operating modes. The [17.14 release notes](https://www.cisco.com/c/en/us/td/docs/routers/C8000V/Release-Notes/c8000v-releasenotes-17-14.html) and [17.18 policy group guide](https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/1718x/sd-routing-policy-groups-1718x.pdf) tie the proxy to the Manager policy workflow.
 
-## Preconditions to record
+**Tested offline only.** We have no readback from an enrolled router. The examples exercise device configuration. They cannot confirm certificate installation, Manager policy, traffic selection or decryption.
 
-- Device/platform: Cisco Catalyst 8000V Edge Software. The cited 17.14.1a support table also lists Catalyst 8300, but that does not broaden this C8000V-specific assessment.
-- Release: IOS XE 17.14.1a is the feature’s documented introduction release. The 17.18.x SD-Routing Policy Groups guide documents the continuing Manager workflow for that release family.
-- Operating/management profile: autonomous routing device configured/onboarded as an SD-Routing device and managed by Cisco SD-WAN Manager. Controller mode is a distinct product personality and is outside this conclusion.
-- C8000V resource baseline in the cited guide: at least 8 GB DRAM and 8 vCPUs.
-- Manager prerequisites: time synchronization; a configured certificate authority option (enterprise CA, enterprise CA with SCEP, SD-WAN Manager CA, or SD-WAN Manager intermediate CA); TLS/SSL decryption policy; association to the embedded security policy/policy group and target device.
-- Treat TLS proxy output and status commands as readback aids only. Cisco lists `show sslproxy status`, `show sslproxy statistics`, `show crypto pki status`, and `show sd-routing running-configuration | section utd-tls-decrypt`; these do not make the Manager policy a guessed CLI payload.
+## Try it offline
 
-## Limits worth preserving
+The [sample](../examples/iosxe-sd-routing-tls.cfg) names a lab signing trustpoint and a local bundle file. It includes neither the file contents nor credentials. Its Ethernet uplink is deliberately shut down.
 
-Cisco’s TLS proxy guide lists no IPv6 traffic support, no TLS session resumption, renegotiation, or client-certificate authentication, and supports RSA-family cipher suites. OCSP can be used, but CRL checking for server-certificate validation and OCSP stapling are not supported. If the proxy crashes, recovery may take up to two minutes; configured failure behavior determines whether flows bypass or drop during that interval. Preserve policy-specific settings and product-release restrictions when constructing a future test case.
+```sh
+work=$(mktemp -d)
+rosetta parse iosxe examples/iosxe-sd-routing-tls.cfg > "$work/proxy.json"
+rosetta translate iosxe "$work/proxy.json" > "$work/proxy.cfg"
+rosetta check-device iosxe examples/iosxe-sd-routing-tls.cfg --readback "$work/proxy.cfg"
+```
 
-## Evidence needed for a fixture
+Expect the same structured settings and exit code 1. The final command flags the disabled uplink, the possibility of dropping traffic after a proxy failure and the need to verify enrollment, trust and consent. The comparison uses the file Rosetta just wrote. No router is contacted.
 
-The guide describes a Manager workflow. Before adding a machine-readable policy example, obtain a supported schema or sanitized export for the target Manager release. Record policy references, generated device commands and object dependencies. Omit certificates, traffic and credentials.
+## What survives the conversion
+
+| Device input | What Rosetta checks |
+| --- | --- |
+| `sd-routing` | Explicit enablement, site and system IDs, organization name, validator name or IPv4 address, port, Ethernet uplink, template name and explicit `no ipv6-strict-control` |
+| `sslproxy` | Activation if supplied, trustpoint label, a local PEM filename under `/bootflash/vmanage-admin/`, configured RSA size, EC curve and lifetime in days |
+| `settings` | Minimum TLS version, failure action, expired and untrusted certificate decisions, OCSP selection, unknown certificate status and explicit drops for unsupported ciphers or protocols |
+
+The OpenNV extension stores these fields under `xe-sd-routing`. Missing activation stays unspecified. A missing named WAN interface or signing trustpoint is an unresolved reference. A matching label alone cannot establish that the signing certificate is installed. Inline keys, certificate contents and unknown settings are rejected. This extension has no OpenConfig export.
+
+The [five independent model examples](../fixtures/typed/iosxe.json) start with `tlsproxy-sdr-`. The [17 device examples](../fixtures/hardware/iosxe.json) start with `iosxe-sdr-tls-`. Each device example records its source, assumptions and verification steps. The [26.x onboarding guide](https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/26-x/sd-routing-onboard-routing-devices-to-sd-wan-manager.html) describes the alternative validator forms. The `unknown-status` spelling and numeric ceiling for certificate lifetime use the [related command reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ssl-proxy-commands.html) as assumptions pending SD-Routing readback. Historical protocol versions and certificate exceptions are included to catch configuration changes.
+
+```sh
+python -m tools.replay_snippets --platform iosxe --feature 'TLS inspection'
+```
+
+## What an enrolled lab still needs to verify
+
+- Confirm the exact software version, device role, Manager assignment, resource requirements and time synchronization. Cisco lists eight vCPUs and at least 8 GB of memory for the virtual router.
+- Compare the Manager preview with `show sd-routing running-config` and [`show sslproxy status`](../fixtures/operations/iosxe.json). Verify the signing reference, policy selection, consent and exclusions separately.
+- Use only authorized synthetic clients. The cited release excludes IPv6 traffic, TLS session resumption, renegotiation and client certificate authentication. Check the failure action independently of [UTD service insertion](iosxe-utd-service.md).
+- The Manager workflow is not a portable local CLI block or API/YANG payload. Before adding a Manager policy fixture, obtain a supported schema or sanitized export for that release. Keep private keys, certificates, client data and production identifiers out of contributions.

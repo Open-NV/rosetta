@@ -8,7 +8,8 @@ module opennv-rosetta {
      identify resources. Omitted configuration is unspecified.";
   revision 2027-01-01 {
     description
-      "Record LLDP timers, advertisement choices and port direction settings.
+      "Model autonomous IOS XE SD-Routing enrollment and TLS proxy settings.
+       Record LLDP timers, advertisement choices and port direction settings.
        Distinguish Cisco physical carrier timers, tracking delays and
        Boolean or threshold lists of tracked Ethernet objects.
        Track explicit Catalyst VLAN and EOS port and VLAN learning settings.
@@ -11882,6 +11883,60 @@ module opennv-rosetta {
         }
       }
       must "webproxy or ipsec-remote-access";
+    }
+    container xe-sd-routing {
+      presence "Autonomous IOS XE enrolled with Cisco SD-WAN Manager.";
+      description
+        "Selected device-side statements. No credentials, certificate
+         contents or Manager policy objects belong in this container.";
+      reference
+        "Cisco SD-Routing Command Reference, Enterprise Security SSL Proxy Yang Commands.";
+      leaf profile { type enumeration { enum iosxe; } mandatory true; }
+      must "enrollment or ssl-proxy";
+      container enrollment {
+        presence "Selected SD-Routing onboarding settings.";
+        must "enabled or ipv6-strict-control or system-ip or site-id or organization-name or"
+           + " vbond-name or vbond-ip or vbond-port or wan-interface or config-template-name";
+        leaf enabled { type boolean; must ". = 'true'"; }
+        leaf ipv6-strict-control { type boolean; must ". = 'false'"; }
+        leaf system-ip { type string; }
+        leaf site-id { type uint32 { range "1..max"; } }
+        leaf organization-name { type string { length "1..64"; } }
+        choice validator {
+          leaf vbond-name { type string { length "1..253"; } }
+          leaf vbond-ip { type string; }
+        }
+        leaf vbond-port { type uint16 { range "1..max"; } }
+        leaf wan-interface { type string; }
+        leaf config-template-name { type string { length "1..64"; } }
+      }
+      container ssl-proxy {
+        presence "SD-Routing TLS proxy settings on the device.";
+        must "enabled or ca-cert-bundle or rsa-key-modulus or certificate-lifetime or eckey-type or"
+           + " ca-tp-label or expired-certificate or untrusted-certificate or certificate-revocation-check or"
+           + " unknown-status or unsupported-protocol-versions or unsupported-cipher-suites or"
+           + " failure-mode or minimum-tls-version";
+        leaf enabled { type boolean; must ". = 'true'"; }
+        leaf ca-cert-bundle {
+          type string { pattern '/bootflash/vmanage-admin/[A-Za-z0-9][A-Za-z0-9_-]{0,95}\.pem'; }
+          description "Reference to a Manager-supplied file on the router.";
+        }
+        leaf rsa-key-modulus {
+          type uint16 { range "1024 | 2048 | 4096"; }
+          units "bits";
+        }
+        leaf certificate-lifetime { type uint32 { range "1..max"; } units "days"; }
+        leaf eckey-type { type enumeration { enum P256; enum P384; enum P521; } }
+        leaf ca-tp-label { type string { length "1..64"; } }
+        leaf expired-certificate { type enumeration { enum decrypt; enum drop; } }
+        leaf untrusted-certificate { type enumeration { enum decrypt; enum drop; } }
+        leaf certificate-revocation-check { type enumeration { enum none; enum ocsp; } }
+        leaf unknown-status { type enumeration { enum decrypt; enum drop; } }
+        leaf unsupported-protocol-versions { type enumeration { enum drop; } }
+        leaf unsupported-cipher-suites { type enumeration { enum drop; } }
+        leaf failure-mode { type enumeration { enum open; enum close; } }
+        leaf minimum-tls-version { type enumeration { enum tlsv1; enum tlsv1.1; enum tlsv1.2; } }
+      }
     }
     container xe-utd-service {
       presence "Autonomous IOS XE traffic redirection and inspection engine selection.";

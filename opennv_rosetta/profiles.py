@@ -119,6 +119,7 @@ from . import (
     vyos_vxlan,
     vyos_wireguard,
     xe_otv,
+    xe_sd_routing,
     xe_utd,
     xr_bootz,
     xr_config_groups,
@@ -185,6 +186,7 @@ FEATURES = {
     "cisco-l2vpn": cisco_l2vpn,
     "trust-profiles": trust_profiles,
     "utd-threat-inspection": utd_policy,
+    xe_sd_routing.ROOT: xe_sd_routing,
     xe_utd.ROOT: xe_utd,
     "flexvpn": flexvpn,
     "ipsec": ipsec_policy,
@@ -387,6 +389,13 @@ def validate(device):
         names = {row["name"] for row in device.get("interfaces", {}).get("interface", [])}
         if any(row["name"] not in names for row in attachments):
             raise ConfigError("AppQoE service insertion requires a matching virtual port group")
+    if xe_sd_routing.ROOT in device and device.keys() & {
+        "sd-wan",
+        "managed-services",
+        "managed-sig",
+        "managed-ha",
+    }:
+        raise ConfigError("SD-Routing and controller-mode settings cannot share a device")
     xe_utd.validate_device(device)
     if "ethernet-services" in device and "qos" in device:
         ethernet_services.validate_policies(device["ethernet-services"], device["qos"])

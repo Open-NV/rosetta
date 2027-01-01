@@ -157,6 +157,10 @@ release before deployment.
 
 ## SSL proxy
 
+An autonomous router enrolled in Manager through SD-Routing uses the
+[IOS XE device model](xe-sd-routing-scope.md). The controller-mode model below keeps
+a separate set of settings even where the CLI spelling overlaps.
+
 The SSL proxy subtree supports its local enable toggle and documented
 settings for minimum TLS version, failure mode, revocation checking, and
 certificate outcome actions. It deliberately rejects trustpoint labels,

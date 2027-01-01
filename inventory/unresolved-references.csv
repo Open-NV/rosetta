@@ -182,6 +182,8 @@ iosxe,typed,rip-extranet-in-out,rip-prefix-list,1
 iosxe,typed,snoop-version-1-vlan-120,snooping-vlan,1
 iosxe,typed,snoop-version-2-vlan-700,snooping-vlan,1
 iosxe,typed,snoop-version-2-vlan-1006,snooping-vlan,1
+iosxe,typed,tlsproxy-sdr-enrolled,sd-routing-wan-interface,1
+iosxe,typed,tlsproxy-sdr-signer,sd-routing-tls-signing-trustpoint,1
 iosxe,typed,origination-neighbor-conditional,bgp-neighbor-route-map,1
 iosxe,typed,policy-soft-directional,bgp-neighbor-route-map,1
 iosxe,typed,policy-global-session,bgp-neighbor-route-map,1
@@ -348,6 +350,14 @@ iosxe,research,iosxe-wired-default-lists,aaa-radius-servers,3
 iosxe,research,iosxe-wired-missing-new-model,aaa-new-model,1
 iosxe,research,iosxe-wired-named-only,dot1x-default-authentication,1
 iosxe,hardware,iosxe-c9500-svl-link-id-255-dad,stackwise-virtual-domain,1
+iosxe,hardware,iosxe-sdr-tls-issuer-1024,sd-routing-tls-signing-trustpoint,1
+iosxe,hardware,iosxe-sdr-tls-issuer-2048,sd-routing-tls-signing-trustpoint,1
+iosxe,hardware,iosxe-sdr-tls-issuer-4096,sd-routing-tls-signing-trustpoint,1
+iosxe,hardware,iosxe-sdr-tls-site,sd-routing-tls-signing-trustpoint,1
+iosxe,hardware,iosxe-sdr-tls-site,sd-routing-wan-interface,1
+iosxe,hardware,iosxe-sdr-tls-validator-ip,sd-routing-wan-interface,1
+iosxe,hardware,iosxe-sdr-tls-validator-name,sd-routing-wan-interface,1
+iosxe,hardware,iosxe-sdr-tls-wan-down,sd-routing-tls-signing-trustpoint,1
 iosxe_sdwan,typed,aclbind-ipv4-in,interface-acl,1
 iosxe_sdwan,typed,aclbind-ipv4-out,interface-acl,1
 iosxe_sdwan,typed,aclbind-ipv6-in,interface-acl,1

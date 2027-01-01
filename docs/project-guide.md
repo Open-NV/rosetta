@@ -199,7 +199,7 @@ Review [tracked static routes on IOS and IOS XE](tracked-static-routes.md), [man
 - [VyOS MAC learning](vyos-mac-learning.md) separates bridge timers from global VPP capacity. The [SONiC VLAN stacking examples](../fixtures/proposals/sonic/vlan-stacking/README.md) are proposal-only rejection tests.
 - [Service VPN integration example](../fixtures/devices/managed/README.md) combines [route targets](iosxe-sdwan-l3vpn.md), [multicast](sdwan-multicast.md) and [prefix translation](managed-iosxe-nat.md) on a synthetic managed Ethernet edge.
 - [Service VPN BGP redistribution](managed-bgp-service.md), [static route tracking](managed-tracker-variants.md) and [DHCPv6 server pools](dhcpv6.md) describe the managed IOS XE constraints and unresolved references.
-- [C8000V SD-Routing scope](xe-sd-routing-scope.md) separates a Manager-dependent TLS policy from standalone autonomous CLI support.
+- [IOS XE SD-Routing TLS proxy](xe-sd-routing-scope.md) checks enrollment settings, the signing trustpoint and failure actions on Manager-enrolled autonomous routers.
 - [AsterNOS Routing & Gateway RIP](sonic-asternos-rip.md) covers a distribution CLI on Ethernet. Verify the product and release separately from community SONiC and its packaged FRR daemons.
 - [Managed C-NIM DHCP snooping](managed-cnim-snooping.md) keeps switch module examples separate from Manager qualification and hardware testing.
 - [Managed C-NIM storm control](managed-cnim-storm-control.md) has a separate candidate parser, YANG module and offline rejection cases. Manager eligibility and physical thresholds remain open.

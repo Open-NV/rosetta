@@ -74,8 +74,19 @@ def test_managed_service_or_policy_cannot_cross_profile(source):
     obj = parse(PROFILE, source)
     with pytest.raises(ConfigError):
         translate("iosxe", obj)
-    with pytest.raises(ConfigError):
-        parse("iosxe", source)
+    if source == PROXY:
+        # The same global stanza occurs in Cisco's autonomous SD-Routing reference.
+        autonomous = parse("iosxe", source)
+        assert (
+            autonomous[ROOT]["xe-sd-routing"]["ssl-proxy"]
+            == obj[ROOT]["managed-services"]["ssl-proxy"]
+        )
+        assert "managed-services" not in autonomous[ROOT]
+        with pytest.raises(ConfigError):
+            translate(PROFILE, autonomous)
+    else:
+        with pytest.raises(ConfigError):
+            parse("iosxe", source)
 
 
 @pytest.mark.parametrize(
