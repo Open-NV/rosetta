@@ -53,6 +53,14 @@ def counts(report):
     rows = report["observations"]
     if report.get("complete") is not True or set(rows) != set(STAGES):
         raise ValueError("Missing status observation")
+    if "startup" in report:
+        elapsed = 0
+        if len(report["startup"]) != 7:
+            raise ValueError("Missing startup samples")
+        for row in report["startup"]:
+            if row["configuration"] != "" or not row["seconds"] > elapsed:
+                raise ValueError("Unexpected startup state")
+            elapsed = row["seconds"]
     passed = 0
     for stage, pair in rows.items():
         first, second = pair
@@ -63,9 +71,7 @@ def counts(report):
         passed += int(
             state == second["status"]
             and state.get("Secured Interfaces") == "0"
-            and state.get("License")
-            in {"Enabled", "Disabled", "Not Required", "Not Applicable", "Unlicensed", "Licensed"}
-            and set(FIELDS) <= set(state)
+            and set(FIELDS) == set(state)
             and all(re.fullmatch(FIELDS[k], state[k], re.I | re.ASCII) for k in FIELDS)
         )
     return passed, 2 * len(STAGES)
@@ -73,7 +79,17 @@ def counts(report):
 
 def collect(cli, report):
     cli.command("terminal length 0", "exec")
+    start = time.monotonic()
     time.sleep(12)
+    # Sample the untouched guest before making the first profile change.
+    report["startup"] = []
+    for index in range(7):
+        if index:
+            time.sleep(5)
+        row = sample(cli)
+        if row["configuration"]:
+            raise CampaignError("Expected unused guest")
+        report["startup"].append({"seconds": round(time.monotonic() - start, 2), **row})
     for stage in STAGES:
         if stage != "initial":
             plan = probe.PLAN["base" if stage == "detached" else "remove"]
