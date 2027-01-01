@@ -140,7 +140,7 @@ proc security_packages {} {
 
 proc routing_run {{plan routing}} {
     global capture te_allow kind ancestors cmds requires
-    if {$plan ni {routing transport security management}} { error "unknown routing plan" }
+    if {$plan ni {routing transport security management links}} { error "unknown routing plan" }
     set security [expr {$plan eq "security"}]
     set management [expr {$plan eq "management"}]
     set ids [routing_plan [file join [file dirname [info script]] "$plan.psv"] 2 $security]
@@ -162,7 +162,7 @@ proc routing_run {{plan routing}} {
     if {$management && "account" in $base} { error "operator already present" }
     if {"routing-scope" in $base} { error "existing route policy or BGP process" }
     foreach id $ids {
-        if {$security && $id in {lan wan}} {
+        if {($security || $plan eq "links") && $id in {lan wan}} {
             if {[routing_match $base $id] ne "input"} { error "missing security port" }
             continue
         }
@@ -222,7 +222,7 @@ proc routing_run {{plan routing}} {
     foreach id $ids {
         set row [list $id $state($id) [routing_match $base $id] \
             [routing_match $first $id] [routing_match $second $id]]
-        if {$transport || $security || $management} { lappend row $diagnostic($id) }
+        if {$transport || $security || $management || $plan eq "links"} { lappend row $diagnostic($id) }
         puts $output [join $row "|"]
     }
     if {$management} { foreach entry $params { puts $output $entry } }

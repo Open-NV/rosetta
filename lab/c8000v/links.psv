@@ -1,0 +1,44 @@
+wan|-|mode|interface GigabitEthernet1|
+wan-ip|wan|leaf|ip address 192.0.2.1 255.255.255.252|
+wan-delay|wan|leaf|carrier-delay msec 250|
+lan|-|mode|interface GigabitEthernet2|
+lan-ip|lan|leaf|ip address 198.51.100.1 255.255.255.252|
+lan-up|lan|leaf|carrier-delay up 5|
+lan-down|lan|leaf|carrier-delay down msec 50|
+first|-|mode|track 111 interface GigabitEthernet1 line-protocol|track 111 interface GigabitEthernet 1 line-protocol
+first-carrier|first|leaf|carrier-delay|
+first-delay|first|leaf|delay down 5 up 15|delay up 15 down 5
+second|-|mode|track 112 interface GigabitEthernet2 line-protocol|track 112 interface GigabitEthernet 2 line-protocol
+second-delay|second|leaf|delay up 20|
+ipv4|-|mode|track 113 interface GigabitEthernet1 ip routing|track 113 interface GigabitEthernet 1 ip routing
+ipv4-carrier|ipv4|leaf|carrier-delay|
+ipv6|-|mode|track 114 interface GigabitEthernet2 ipv6 routing|track 114 interface GigabitEthernet 2 ipv6 routing
+ipv6-delay|ipv6|leaf|delay down 6|
+all|-|mode|track 121 list boolean and|
+all-primary|all|leaf|object 111|
+all-secondary|all|leaf|object 112|
+all-delay|all|leaf|delay down 3 up 10|delay up 10 down 3
+either|-|mode|track 122 list boolean or|
+either-primary|either|leaf|object 111|
+either-secondary|either|leaf|object 112|
+except|-|mode|track 123 list boolean and|
+except-primary|except|leaf|object 111|
+except-other|except|leaf|object 112 not|
+weighted|-|mode|track 124 list threshold weight|
+weight-one|weighted|leaf|object 111 weight 30|
+weight-two|weighted|leaf|object 112 weight 20|
+weight-three|weighted|leaf|object 113 weight 10|
+weight-goal|weighted|leaf|threshold weight up 40 down 15|
+percent|-|mode|track 125 list threshold percentage|
+percent-one|percent|leaf|object 111|
+percent-two|percent|leaf|object 112|
+percent-goal|percent|leaf|threshold percentage up 75 down 25|
+nested|-|mode|track 126 list boolean and|
+nested-parent|nested|leaf|object 122|
+nested-other|nested|leaf|object 113|
+limit|-|mode|track 1000 interface GigabitEthernet1 line-protocol|track 1000 interface GigabitEthernet 1 line-protocol
+high|-|mode|track 127 list boolean or|
+high-limit|high|leaf|object 1000|
+high-other|high|leaf|object 111|
+primary|-|leaf|ip route 203.0.113.0 255.255.255.0 192.0.2.2 track 121|
+backup|-|leaf|ip route 203.0.113.0 255.255.255.0 198.51.100.2 240|

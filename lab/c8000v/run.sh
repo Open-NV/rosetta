@@ -30,6 +30,7 @@ Commands:
   survey   compare reported software levels and inactive Ethernet capture settings
   management check isolated management settings and inactive capture parameters
   security check the reported boot packages and isolated firewall, IKE and IPsec settings
+  links    check Ethernet carrier timers, tracking groups and fallback routes
   transport check MPLS prerequisites, VPN targets, BMP and link-state export
   routing  compare nested BGP, templates, both address families and filtered OSPF export
   evc-explicit  test a named EVC with explicit CIR, burst and nested actions
@@ -201,7 +202,7 @@ start_container() {
     readback_env=(-e ROSETTA_C8000V_READBACK=mpls)
   elif [[ "$readback_mode" == 'fabric' ]]; then
     readback_env=(-e ROSETTA_C8000V_READBACK=fabric)
-  elif [[ "$readback_mode" == 'transport' || "$readback_mode" == 'security' || "$readback_mode" == 'management' || "$readback_mode" == 'survey' || "$readback_mode" == 'levels' ]]; then
+  elif [[ "$readback_mode" == 'links' || "$readback_mode" == 'transport' || "$readback_mode" == 'security' || "$readback_mode" == 'management' || "$readback_mode" == 'survey' || "$readback_mode" == 'levels' ]]; then
     readback_env=(-e "ROSETTA_C8000V_READBACK=$readback_mode")
     if [[ "$readback_mode" == 'survey' && -e "$CAPTURE_DIR/c8000v-survey.psv.points" ]]; then
       echo 'Use a fresh cache for the survey.' >&2
@@ -343,7 +344,7 @@ PY
     python3 -I "$SCRIPT_DIR/rip_peer.py" --verify "$observations"
     return $?
   fi
-  if [[ "$readback_mode" == 'transport' || "$readback_mode" == 'security' || "$readback_mode" == 'management' || "$readback_mode" == 'survey' || "$readback_mode" == 'levels' ]]; then
+  if [[ "$readback_mode" == 'links' || "$readback_mode" == 'transport' || "$readback_mode" == 'security' || "$readback_mode" == 'management' || "$readback_mode" == 'survey' || "$readback_mode" == 'levels' ]]; then
     if [[ "$readback_mode" == 'survey' && "$start_status" != 0 ]]; then
       local points="$CAPTURE_DIR/c8000v-survey.psv.points"
       if docker cp "$OWNED_CID:/captures/c8000v-survey.psv.points" "$points" >/dev/null 2>&1; then
@@ -673,7 +674,7 @@ case "$command_name" in
   ethernet) start_container ethernet ;;
   urpf) start_container urpf ;;
   fabric) start_container fabric ;;
-  transport|security|management|survey|levels) start_container "$command_name" ;;
+  links|transport|security|management|survey|levels) start_container "$command_name" ;;
   routing) start_container routing ;;
   evc|evc-explicit) start_container "$command_name" ;;
   bfd-static) start_container bfd-static ;;

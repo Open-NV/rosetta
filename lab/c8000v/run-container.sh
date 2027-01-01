@@ -127,6 +127,16 @@ if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = security ]; the
     exit 0
 fi
 
+if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = links ]; then
+    target=/captures/c8000v-links.psv
+    test ! -e "$target"
+    echo 'b7a8cd1f2f309c5c24c8ec23940de086fbca59f67095e3b828ea2e53e6f3ca86  /lab/links.psv' | sha256sum -c - >/dev/null
+    export ROSETTA_C8000V_SETTLE=1
+    timeout --signal=TERM --kill-after=30s 50m expect -f /lab/run-c8000v.exp "$image" "$target"
+    test -s "$target"
+    exit 0
+fi
+
 if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = transport ]; then
     target=/captures/c8000v-transport.psv
     test ! -e "$target"

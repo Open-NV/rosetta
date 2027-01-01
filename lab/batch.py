@@ -38,6 +38,7 @@ IOSXE = (
     "management",
     "routing",
     "transport",
+    "links",
     "security",
     "servers",
     "probe",

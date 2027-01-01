@@ -20,10 +20,10 @@ TRANSPORT_EXITS = {
 }
 
 
-def assemble(overrides, *, transport=False):
+def assemble(overrides, *, transport=False, links=False):
     """Keep only the declarations supplied for each scope. Skip absent subtrees."""
 
-    steps = plan(transport=transport)
+    steps = plan(transport=transport, links=links)
     exits = TRANSPORT_EXITS if transport else EXITS
 
     def walk(parent, depth):
@@ -42,18 +42,22 @@ def assemble(overrides, *, transport=False):
     return "\n".join(walk("-", 0)) + "\n"
 
 
-def selected(path, *, transport=False):
+def selected(path, *, transport=False, links=False):
     """Keep stable changes and the preexisting port that scopes a confirmed child."""
-    results = replay(path, transport=transport)
+    results = replay(path, transport=transport, links=links)
     chosen = {name: row["observed"] for name, row in results.items()}
-    if transport and results["wan"]["grade"] == "preexisting":
-        if any(chosen[name] for name, parent, *_ in plan(transport=True) if parent == "wan"):
-            del chosen["wan"]
-    return assemble(chosen, transport=transport)
+    for port in ("lan", "wan") if links else ("wan",) if transport else ():
+        if results[port]["grade"] == "preexisting" and any(
+            chosen[name]
+            for name, parent, *_ in plan(transport=transport, links=links)
+            if parent == port
+        ):
+            del chosen[port]
+    return assemble(chosen, transport=transport, links=links)
 
 
-def summary(path, *, transport=False):
-    outcomes = replay(path, transport=transport)
+def summary(path, *, transport=False, links=False):
+    outcomes = replay(path, transport=transport, links=links)
     grades = {key: observation["grade"] for key, observation in outcomes.items()}
     counts = Counter(grades.values())
     return {

@@ -16,6 +16,8 @@ rows = [line.rstrip("\n").split("|") for line in open(os.environ["PLAN"])]
 base = ["hostname ROSETTA-C8000V", "interface GigabitEthernet1", "interface GigabitEthernet2"]
 names = {"policy":"route-map","session":"router-stmp","peer-policy":"router-ptmp",
          "ipv4":"router-af","ipv6":"router-af"}
+if os.environ["ROSETTA_C8000V_READBACK"] == "links":
+    names = {row[0]: ("if" if row[0] in {"wan", "lan"} else "track") for row in rows}
 transport = os.environ["ROSETTA_C8000V_READBACK"] == "transport"
 if transport:
     names = {"wan":"if", "loop":"if", "vrf":"vrf-def", "vrf-v4":"vrf-def-af",
@@ -323,3 +325,38 @@ def test_management_console(tmp_path, scenario):
         assert "receiver|accepted|absent|input|input|none" in text
     assert "second|input|input|input|0|0" in text
     assert text.endswith("cleanup|accepted\n")
+
+
+@pytest.mark.parametrize("scenario", ["accepted", "no-transition"])
+def test_ethernet_track_lists_use_their_own_parents(tmp_path, scenario):
+    from lab.c8000v import routing_report as report
+
+    result, path = run_console(tmp_path, scenario, routing.LINKS)
+    assert result.returncode == 0
+    observations = routing.replay(path, links=True)
+    assert len(observations) == 44
+    for port in ("lan", "wan"):
+        assert observations[port]["grade"] == "preexisting"
+    selected = report.selected(path, links=True)
+    assert "interface GigabitEthernet2\n ip address 198.51.100.1" in selected
+    assert (
+        "track 111 interface GigabitEthernet 1 line-protocol\n carrier-delay\n delay up 15 down 5\n"
+        in selected
+    )
+    assert "track 123 list boolean and\n object 111\n object 112 not\n" in selected
+    assert (
+        "track 125 list threshold percentage\n object 111\n object 112\n threshold percentage up 75 down 25"
+        in selected
+    )
+    if scenario == "accepted":
+        assert report.summary(path, links=True)["confirmed"] == 42
+        assert "track 114 interface GigabitEthernet 2 ipv6 routing\n delay down 6" in selected
+    else:
+        assert observations["ipv6"]["grade"] == "error"
+        assert observations["ipv6-delay"]["grade"] == "skipped"
+        assert " delay down 6" not in selected
+    data = path.read_bytes()
+    for damaged in (data[:-1], data + data, data.replace(b"all-primary|", b"wrong-parent|")):
+        path.write_bytes(damaged)
+        with pytest.raises(ValueError):
+            routing.replay(path, links=True)

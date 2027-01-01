@@ -10,6 +10,8 @@ PLAN_SHA256 = "fcb741f2c7c1104bdb8dbbd5d7c8ecc4511423ccb731e538264a78c10619b7a1"
 
 TRANSPORT = PLAN.with_name("transport.psv")
 TRANSPORT_SHA256 = "013b482b39f6fbc2b353a50dff794c74cb5135cadedd4cceb95057da0fb02f12"
+LINKS = PLAN.with_name("links.psv")
+LINKS_SHA256 = "b7a8cd1f2f309c5c24c8ec23940de086fbca59f67095e3b828ea2e53e6f3ca86"
 DIAGNOSTICS = {
     "accepted": {"none"},
     "rejected": {"invalid", "incomplete", "ambiguous", "unknown", "rejected"},
@@ -18,32 +20,38 @@ DIAGNOSTICS = {
 }
 
 
-def plan(*, transport=False):
+def plan(*, transport=False, links=False):
+    if transport and links:
+        raise ValueError("Choose a single routing plan")
     source, expected = (TRANSPORT, TRANSPORT_SHA256) if transport else (PLAN, PLAN_SHA256)
+    if links:
+        source, expected = LINKS, LINKS_SHA256
     data = source.read_bytes()
     if hashlib.sha256(data).hexdigest() != expected:
         raise ValueError("unrecognized routing plan")
     return [line.split("|") for line in data.decode("ascii").splitlines()]
 
 
-def replay(path, *, transport=False):
+def replay(path, *, transport=False, links=False):
     data = Path(path).read_bytes()
-    return replay_rows(data, plan(transport=transport), transport=transport)
+    return replay_rows(
+        data, plan(transport=transport, links=links), transport=transport, links=links
+    )
 
 
-def replay_rows(data, steps, *, transport=False, security=False):
+def replay_rows(data, steps, *, transport=False, security=False, links=False):
     """Validate a complete projection from one of the pinned scoped plans."""
-    ports = {"lan", "wan"} if security else {"wan"} if transport else set()
+    ports = {"lan", "wan"} if (security or links) else {"wan"} if transport else set()
     if not data.endswith(b"\n") or data.count(b"\n") != len(steps):
         raise ValueError("incomplete routing capture")
     seen = {}
     outcomes = {}
     for step, line in zip(steps, data[:-1].decode("ascii").split("\n"), strict=True):
-        name, parent, _, command, alias, *links = step
+        name, parent, _, command, alias, *dependencies = step
         key, status, base, first, second, *diagnostics = line.split("|")
         blocked = parent != "-" and seen[parent][0] != "accepted"
-        missing = security and any(seen[dep][0] != "accepted" for dep in links[0].split())
-        if transport or security:
+        missing = security and any(seen[dep][0] != "accepted" for dep in dependencies[0].split())
+        if transport or security or links:
             expected = DIAGNOSTICS.get(status, ())
             if security and status == "skipped" and missing and not blocked:
                 expected = {"dependency"}
@@ -93,7 +101,7 @@ def replay_rows(data, steps, *, transport=False, security=False):
             "grade": grade,
             "observed": {"input": command, "alias": alias}.get(grade),
         }
-        if transport or security:
+        if transport or security or links:
             outcomes[name]["diagnostic"] = diagnostics[0]
     return outcomes
 
