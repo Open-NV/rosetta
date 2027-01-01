@@ -4281,3 +4281,9 @@ sonic-port-rates-ordered|Port speed and duplex
 sonic-port-rates-any|Port speed and duplex
 sonic-port-rates-fallback|Port speed and duplex
 sonic-port-rates-dormant|Port speed and duplex
+sonic-netconf-startup-enabled|NETCONF
+sonic-netconf-startup-disabled|NETCONF
+sonic-netconf-startup-restart|NETCONF
+sonic-netconf-startup-manual|NETCONF
+sonic-netconf-startup-delayed|NETCONF
+sonic-netconf-startup-local|NETCONF

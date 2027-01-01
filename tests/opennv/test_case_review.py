@@ -8,7 +8,7 @@ from tools.case_review import CAPTURE_PLANS, CHANGE_MARKERS, INV, TEMPLATES, bui
 
 
 def test_all_primary_example_results_are_current():
-    results = build()
+    results = build(jobs=None)
     for name, expected in results.items():
         assert (INV / name).read_text() == expected
     rows = list(csv.DictReader(io.StringIO(results["case-review.csv"])))

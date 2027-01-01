@@ -15059,6 +15059,102 @@
       }
     }
   },
+  "sonic-netconf-startup-delayed": {
+    "native_sha256": "dfa449426d1b0094cf5b01d05bc1712893bfc8b29ae5d2b3f7c7e7011d81963d",
+    "statements": 1,
+    "syntax_sha256": "5847347ebfc2025fb5e47e611afa542c6d80af666ea7b05ac2e6e8771828e934",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-feature": [
+          {
+            "delayed": "True",
+            "name": "netconf-server",
+            "state": "enabled"
+          }
+        ]
+      }
+    }
+  },
+  "sonic-netconf-startup-disabled": {
+    "native_sha256": "1679c888e1c93334aa18e954fb5c7d89215abc0eeec5146816f16d0b796e5987",
+    "statements": 1,
+    "syntax_sha256": "8e19e6809304fa6d06344c8b36591a869cabdfc34d8b53a908e4758e2db5b08f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-feature": [
+          {
+            "name": "netconf-server",
+            "state": "disabled"
+          }
+        ]
+      }
+    }
+  },
+  "sonic-netconf-startup-enabled": {
+    "native_sha256": "fba393475d77b1e68288dcaf8dc43a4ac5878e5b26243814c72d7c17b9d27500",
+    "statements": 1,
+    "syntax_sha256": "2248e8a0b197e2cf5d7852de7ecc88bd3147e4fd646e8daed4d9b8d3ec7f7f02",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-feature": [
+          {
+            "name": "netconf-server",
+            "state": "enabled"
+          }
+        ]
+      }
+    }
+  },
+  "sonic-netconf-startup-local": {
+    "native_sha256": "133b22e9721e0aee4233892de33ad22d5a4613737a1f03b886351510ed82a484",
+    "statements": 1,
+    "syntax_sha256": "db69912904a26a52eedaf469663d85fe48a582cf084480f6932142eb493c8ed1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-feature": [
+          {
+            "has-global-scope": "True",
+            "has-per-asic-scope": "False",
+            "name": "netconf-server",
+            "set-owner": "local",
+            "state": "enabled"
+          }
+        ]
+      }
+    }
+  },
+  "sonic-netconf-startup-manual": {
+    "native_sha256": "ec614e24c341d697dcf32f78808da4ef87a9e4e73a82ccec2bc904af0bde6cc9",
+    "statements": 1,
+    "syntax_sha256": "0a73656a4176fb84c0f8bb6296eb50ad8f6191b29c528fbbebe5fa42f9fa53f2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-feature": [
+          {
+            "auto-restart": "disabled",
+            "name": "netconf-server",
+            "state": "enabled"
+          }
+        ]
+      }
+    }
+  },
+  "sonic-netconf-startup-restart": {
+    "native_sha256": "736b2153670c5ae7c10c35c2559279145972ae60de2d07803eaa084cd7df8efe",
+    "statements": 1,
+    "syntax_sha256": "8e5abab6fe8fbcfe79f343b588d5644f9abffe79f83b38c03fcc3ada74d27855",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-feature": [
+          {
+            "auto-restart": "enabled",
+            "name": "netconf-server",
+            "state": "enabled"
+          }
+        ]
+      }
+    }
+  },
   "sonic-ntp": {
     "native_sha256": "439f9173d10bc401caa9935a79729739ef7c5519655061545f2056fa08199314",
     "statements": 2,

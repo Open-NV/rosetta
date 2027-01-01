@@ -50,7 +50,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| NETCONF | V | [local-readback 1097](#source-1097) · [local-rejection 1100](#source-1100) | — | [Strict 7](../../fixtures/research/eos.json#L731) | Capabilities, candidate, edit-config, locks, error handling and rollback |
+| NETCONF | V | [local-readback 1097](#source-1097) · [local-rejection 1100](#source-1100) · [local-incomplete 1644](#source-1644) | — | [Strict 7](../../fixtures/research/eos.json#L731) | Capabilities, candidate, edit-config, locks, error handling and rollback |
 | RESTCONF | V | [local-readback 1097](#source-1097) · [local-readback 1099](#source-1099) · [local-rejection 1100](#source-1100) | — | [Strict 10](../../fixtures/research/eos.json#L738) · [Inspect 1](../../fixtures/research/eos.json#L1046) | Data paths, media types, PATCH, DELETE and errors |
 | gNMI and OpenConfig | V | [local-readback 1097](#source-1097) · [local-rejection 1098](#source-1098) · [local-readback 1099](#source-1099) · [local-readback 1386](#source-1386) | — | [Strict 22](../../fixtures/research/eos.json#L549) | Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE |
 | Vendor APIs | V | [local-readback 624](#source-624) | — | [Strict 1](../../fixtures/research/eos.json#L542) | NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework |
@@ -2758,3 +2758,9 @@ Eight cases matched. Both LACP system IDs appeared at port-channel scope. Static
 **local-readback** · [cEOSarm-lab 4.35.8M link trial 4](../../fixtures/captures/eos/link/trial-4.json)
 
 Four ports retained fixed and advertised 100 Mbps full-duplex forms and both symmetric pause choices. No link partner, physical negotiation or traffic test.
+
+### Source 1644
+
+**local-incomplete** · [cEOSarm 4.35.8M NETCONF loopback trial](../../fixtures/captures/eos/netconf-read/observations.json)
+
+SSH host-key scanning on loopback port 830 succeeded. The probe received no server hello in 25 seconds and sent no get-config request. Authentication, subsystem readiness and API data remain unverified.

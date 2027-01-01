@@ -63,6 +63,8 @@ def issues(rows: list) -> set[str]:
     """Even a single administrative change needs an image and dependency check."""
     flags = {"sonic-feature-package-and-runtime-review-required"}
     for row in rows:
+        if row["name"] == "netconf-server":
+            flags.add("sonic-netconf-optional-build-and-capabilities-review-required")
         if isinstance(row.get("has-global-scope"), bool):
             flags.add("sonic-feature-global-scope-readback-type-review-required")
         if "set-owner" in row:

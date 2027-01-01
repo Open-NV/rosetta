@@ -1,0 +1,25 @@
+# Test a configuration change in seconds
+
+Run these commands from the [development checkout](project-guide.md#try-it-offline). They use saved configurations and never start a guest or connect to a device.
+
+```sh
+python -m tools.replay_snippets --feature 'Port speed and duplex'
+python -m tools.replay_snippets --feature NETCONF --feature 'Static routes'
+python -m tools.replay_snippets --platform ios --platform iosxe --feature routing-static
+python -m tools.replay_snippets --case-id ios-static-route --case-id ios-named-standard-acl
+```
+
+Use `python -m tools.replay_snippets --all` to check every indexed configuration snippet in one run. For a faster check, use a feature name from the [inventory](../inventory/matrix.csv), a fixture label such as `routing-static`, a case ID or a platform. Repeat a filter to include several choices. Combining different filters narrows the selection. With no platform filter, Rosetta checks every platform that has a matching example. Missing examples in the inventory stay open.
+
+Small selections run in one process. Larger ones use up to eight CPU cores automatically. Add `--jobs 1` to use a single worker, or choose a number from 1 to 8. The same option works with `python -m tools.case_review --check` for the [per-example report](../inventory/case-review.md) and `python tools/inventory.py --check` for the [inventory](../inventory/README.md). Docker is independent of this setting.
+
+The runner reads the saved input and expected result once per collection. It checks the parser, the generated configuration and the structured data after parsing it again. It also checks recorded syntax and input fingerprints for research and hardware examples. Output includes counts and up to 12 mismatch IDs. Configuration values stay private.
+
+| Result | Meaning |
+| --- | --- |
+| OK | The structured result and conversion matched expectations. |
+| INSPECT-ONLY | Rosetta still recognizes the syntax but cannot convert the example. |
+| CANDIDATE-ONLY | An IOS XR editing session produced the expected candidate. |
+| MISMATCH | The observed behavior changed. Review the case before updating its expected result. |
+
+Exit status 0 means the saved expectations matched, 1 means a mismatch and 2 means the selection or inputs were invalid. Use [parallel lab batches](../lab/README.md#parallel-lab-batches) when you need to know what an OS actually accepts.

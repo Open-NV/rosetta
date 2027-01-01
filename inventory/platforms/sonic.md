@@ -4,15 +4,15 @@
 
 Lab target — [SONiC VS](https://github.com/sonic-net/sonic-buildimage/blob/master/platform/vs/README.vsdocker.md) CONFIG_DB and software paths.
 
-Of 211 feature families, **123** have primary examples, **121** have strict offline cases and **125** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 211 feature families, **124** have primary examples, **122** have strict offline cases and **126** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
 | V | 57 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
-| P | 62 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
+| P | 63 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
 | H | 12 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
 | N | 1 | The cited platform source expressly limits support. Check the exact vendor distribution and release. |
-| ? | 38 | Unresolved applicability or lab path. Do not assume support. |
+| ? | 37 | Unresolved applicability or lab path. Do not assume support. |
 | - | 41 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
@@ -51,7 +51,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| NETCONF | ? | [caveat 301](#source-301) · [caveat 703](#source-703) | — | — | Capabilities, candidate, edit-config, locks, error handling and rollback |
+| NETCONF | P | [caveat 301](#source-301) · [caveat 703](#source-703) · [documented 1639](#source-1639) · [documented 1640](#source-1640) · [caveat 1641](#source-1641) · [local-incomplete 1642](#source-1642) · [local-readback 1643](#source-1643) | — | [Strict 6](../../fixtures/research/sonic.json#L4420) | Capabilities, candidate, edit-config, locks, error handling and rollback |
 | RESTCONF | P | [local-readback 346](#source-346) | — | [Strict 1](../../fixtures/research/sonic.json#L1214) | Data paths, media types, PATCH, DELETE and errors |
 | gNMI and OpenConfig | V | [local-readback 227](#source-227) · [local-readback 622](#source-622) | [Path](../schema/search.md#match-sonic-gnmi-and-openconfig) | [Strict 3](../../fixtures/research/sonic.json#L388) | Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE |
 | Vendor APIs | V | [local-readback 229](#source-229) · [local-readback 622](#source-622) | — | [Strict 2](../../fixtures/research/sonic.json#L402) | NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework |
@@ -2957,3 +2957,33 @@ Independent FlowSpec withdrawals repeated. A peer saw one node and three links i
 **local-readback** · [SONiC VS master.1318746-cbd805516 port rates](../../fixtures/captures/sonic/campaigns/sonic-port-rates-7/manifest.json)
 
 Seven PORT rows matched in CONFIG_DB, including fixed, advertised, ordered, all, fallback and dormant values. Storage only. Physical capability and peer negotiation are untested.
+
+### Source 1639
+
+**documented** · [NTT SONiC Japan user group June 2026](https://speakerdeck.com/sonic/sonicjp-20260619-ntt-netconf)
+
+A custom-built VS image used the optional server integration and saved the netconf-server feature state. This does not establish default packaging on other images.
+
+### Source 1640
+
+**documented** · [SONiC feature administration](https://github.com/sonic-net/sonic-utilities/blob/master/config/feature.py)
+
+The feature utility changes the named FEATURE state after checking that the package has an entry. Verify instance scope, startup dependencies and restart support independently.
+
+### Source 1641
+
+**caveat** · [SONiC build integration 19492](https://github.com/sonic-net/sonic-buildimage/pull/19492)
+
+The optional build change was unmerged at review. The startup row controls a preinstalled service. The separate proposed NETCONF_SERVER table is outside the stock projection.
+
+### Source 1642
+
+**local-incomplete** · [SONiC VS master.1318746-cbd805516 NETCONF package check](../../fixtures/captures/sonic/netconf-schema/trial-1.json)
+
+Installed SonicYang validated the two FEATURE states. The proposed table was unmodeled. The expected executable, systemd unit and matching model files were absent from the checked locations. No server operation tested.
+
+### Source 1643
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 NETCONF startup](../../fixtures/captures/sonic/campaigns/sonic-netconf-startup-6/manifest.json)
+
+Six optional netconf-server startup fragments matched in CONFIG_DB. This proves storage only. Service startup, session capabilities and RPCs were not tested on this image.

@@ -105,8 +105,25 @@ def unresolved_examples():
     return stream.getvalue()
 
 
-def generate():
+def research_state(item):
+    platform, native = item
+    inspect(platform, native)
+    try:
+        translate(platform, parse(platform, native))
+        return "Typed"
+    except ConfigError:
+        if platform == "iosxr":
+            try:
+                translate(platform, parse_xr_session(native).candidate)
+                return "Candidate only"
+            except ConfigError:
+                pass
+        return "Inspect only"
+
+
+def generate(jobs=1):
     if __package__:
+        from .case_workers import ordered_results
         from .evidence import hardware_plan, matrix
         from .feature_paths import guide, references
         from .operations import guide as operation_guide
@@ -115,6 +132,7 @@ def generate():
         from .qualification import build as qualification
         from .readme_features import readme_tables
     else:
+        from case_workers import ordered_results
         from evidence import hardware_plan, matrix
         from feature_paths import guide, references
         from operations import guide as operation_guide
@@ -245,9 +263,15 @@ def generate():
         "|---|---:|---:|---:|---:|---:|",
     ]
     detail = []
-    for p in PLATFORMS:
+    research = {
+        p: json.loads((BASE / f"fixtures/research/{p}.json").read_text()) for p in PLATFORMS
+    }
+    work = {(p, case["id"]): (p, case["native"]) for p, rows in research.items() for case in rows}
+    states = dict(
+        zip(work, ordered_results(research_state, list(work.values()), jobs), strict=True)
+    )
+    for p, cases in research.items():
         typed = json.loads((BASE / f"fixtures/typed/{p}.json").read_text())
-        cases = json.loads((BASE / f"fixtures/research/{p}.json").read_text())
         results = Counter()
         topics = set()
         detail += [
@@ -257,21 +281,8 @@ def generate():
             "|---|---|---|---|",
         ]
         for case in cases:
-            inspect(p, case["native"])
             topics.add(case["feature"])
-            try:
-                data = parse(p, case["native"])
-                translate(p, data)
-                state = "Typed"
-            except ConfigError:
-                state = "Inspect only"
-                if p == "iosxr":
-                    try:
-                        translate(p, parse_xr_session(case["native"]).candidate)
-                    except ConfigError:
-                        pass
-                    else:
-                        state = "Candidate only"
+            state = states[p, case["id"]]
             results[state] += 1
             detail.append(
                 f"| {case['id']} | {case['feature']} | {state} | [Source]({case['source']}) |"
@@ -286,8 +297,11 @@ def generate():
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     cli.add_argument("--check", action="store_true")
+    cli.add_argument(
+        "--jobs", type=int, choices=range(1, 9), help="Worker processes (default automatic)"
+    )
     args = cli.parse_args()
-    for dest, content in generate():
+    for dest, content in generate(jobs=args.jobs):
         if args.check:
             if not dest.exists() or dest.read_text() != content:
                 raise SystemExit(f"Stale inventory, regenerate {dest.name}")

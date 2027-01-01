@@ -188,7 +188,7 @@ Use the Rosetta name as the OS argument in each command.
 | Cisco NX-OS | `nxos` | 160 |
 | Cisco IOS XR | `iosxr` | 158 |
 | Arista EOS | `eos` | 154 |
-| SONiC | `sonic` | 123 |
+| SONiC | `sonic` | 124 |
 | VyOS | `vyos` | 144 |
 
 ## Supported features by operating system
@@ -358,7 +358,7 @@ Open a table to see what Rosetta can read and write for that OS. Each entry has 
 | Area | Features |
 |---|---|
 | System | Hostname · Domain and resolver · Banners · Clock · NTP · Management VRF · Console and VTY · Local users and RBAC · AAA method lists · RADIUS · TACACS+ · SSH · TLS and trust · Redundancy · Boot and upgrade · Configuration transactions · Event automation · Zero-touch provisioning |
-| API | RESTCONF · gNMI and OpenConfig · Vendor APIs · Telemetry |
+| API | [Optional NETCONF server startup](docs/sonic-netconf.md) · RESTCONF · gNMI and OpenConfig · Vendor APIs · Telemetry |
 | Visibility | Syslog · SNMP · sFlow · SPAN and ERSPAN · Packet capture · Active probes · Counters and thresholds · Environmental alarms |
 | Interfaces | Ethernet identity · Administrative state · Frame size · Port speed and duplex · Optics and PHY · Breakout and lanes · Chassis and stacking · Link detection · Loopback · Ethernet WAN · Routed Ethernet · 802.1Q subinterfaces · Port aggregation · LACP |
 | Switching | VLAN database · Access VLAN · Trunk VLANs · SVI and IRB · Bridging and FDB · STP · STP edge protection · Storm control · LLDP · Multichassis aggregation · Port security · 802.1X and MAB · [Static IPv6 router advertisement and DHCPv6 filters](lab/sonic/first_hop/README.md) |

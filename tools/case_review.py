@@ -19,8 +19,11 @@ from opennv_rosetta.template_audit import audit_template
 from opennv_rosetta.xr_admin import parse_xr_admin, render_xr_admin
 
 if __package__:
+    from .case_workers import ordered_results
     from .inventory import BASE, INV, PLATFORMS
 else:
+    from case_workers import ordered_results
+
     from inventory import BASE, INV, PLATFORMS
 
 GROUPS = {
@@ -148,42 +151,47 @@ def examples():
     return cases
 
 
-def review(matrix):
+def review_one(item):
+    row, field, collection, case = item
+    platform, name = row["platform"], case["id"]
+    native = case["native"]
+    result = check_device(platform, native).candidate
+    special = check_special(platform, field, case)
+    if special and result.round_trip:
+        raise ValueError("Separate artifact counted as ordinary device input")
+    if collection != "hardware" and result.round_trip != (
+        field in {"typed_vectors", "typed_research"}
+    ):
+        raise ValueError(f"Reconcile typed baseline for {platform} {name}")
+    record = {
+        **{k: row[k] for k in ("platform", "domain", "feature", "lab_plan")},
+        "collection": collection,
+        "id": name,
+        "fixture": f"fixtures/{collection}/{platform}.json",
+        "native_sha256": hashlib.sha256(native.encode()).hexdigest(),
+        "round_trip": "yes" if result.round_trip else "no",
+        "offline_pass": "yes" if result.passed else "no",
+        "special_handling": special,
+        "review_codes": " ".join(sorted(set(result.issues))),
+        "missing_references": " ".join(sorted({item.code for item in result.unresolved})),
+        "source": case.get("source", ""),
+    }
+    if any(v.lstrip().startswith(("=", "+", "-", "@")) for v in record.values()):
+        raise ValueError("Unsafe spreadsheet cell")
+    return record
+
+
+def review(matrix, jobs=1):
     cases = examples()
+    work = []
     for row in matrix:
-        platform = row["platform"]
         for field, (collection, _) in GROUPS.items():
             for name in row[field].split():
-                case = cases.pop((platform, collection, name))
-                native = case["native"]
-                result = check_device(platform, native).candidate
-                special = check_special(platform, field, case)
-                if special and result.round_trip:
-                    raise ValueError("Separate artifact counted as ordinary device input")
-                if collection != "hardware" and result.round_trip != (
-                    field in {"typed_vectors", "typed_research"}
-                ):
-                    raise ValueError(f"Reconcile typed baseline for {platform} {name}")
-                record = {
-                    **{k: row[k] for k in ("platform", "domain", "feature", "lab_plan")},
-                    "collection": collection,
-                    "id": name,
-                    "fixture": f"fixtures/{collection}/{platform}.json",
-                    "native_sha256": hashlib.sha256(native.encode()).hexdigest(),
-                    "round_trip": "yes" if result.round_trip else "no",
-                    "offline_pass": "yes" if result.passed else "no",
-                    "special_handling": special,
-                    "review_codes": " ".join(sorted(set(result.issues))),
-                    "missing_references": " ".join(
-                        sorted({item.code for item in result.unresolved})
-                    ),
-                    "source": case.get("source", ""),
-                }
-                if any(v.lstrip().startswith(("=", "+", "-", "@")) for v in record.values()):
-                    raise ValueError("Unsafe spreadsheet cell")
-                yield record
+                case = cases.pop((row["platform"], collection, name))
+                work.append((row, field, collection, case))
     if cases:
         raise ValueError("Unmapped primary examples")
+    yield from ordered_results(review_one, work, jobs)
 
 
 _REVIEW_FIELDS = (
@@ -286,10 +294,10 @@ def report(matrix, rows):
     return "\n".join(lines)
 
 
-def build():
+def build(jobs=1):
     with (INV / "matrix.csv").open() as source:
         matrix = list(csv.DictReader(source))
-    rows = list(review(matrix))
+    rows = list(review(matrix, jobs))
     untyped_reviews(rows)
     out = io.StringIO()
     writer = csv.DictWriter(out, fieldnames=FIELDS, lineterminator="\n")
@@ -301,8 +309,11 @@ def build():
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--check", action="store_true")
+    cli.add_argument(
+        "--jobs", type=int, choices=range(1, 9), help="Worker processes (default automatic)"
+    )
     args = cli.parse_args()
-    for name, data in build().items():
+    for name, data in build(jobs=args.jobs).items():
         path = INV / name
         if args.check:
             if not path.is_file() or path.read_text() != data:

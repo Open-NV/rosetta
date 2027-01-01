@@ -2,6 +2,7 @@
 set -euo pipefail
 
 LAB_NAME='opennv-rosetta-lab'
+if [[ "${ROSETTA_BATCH_PROFILE:-}" == 'c8000v' ]]; then LAB_NAME='opennv-rosetta-lab-c8000v'; fi
 IMAGE_TAG='opennv-rosetta-c8000v:local'
 EXPECTED_SHA512='4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac'
 SCRIPT_DIR="$(cd -- "$(dirname -- "$0")" && pwd)"

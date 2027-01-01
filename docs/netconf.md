@@ -1,5 +1,7 @@
 # NETCONF and management APIs
 
+See [optional server startup on SONiC](sonic-netconf.md) and [compare a saved Ethernet read](netconf-readback.md) for the separate package and data checks.
+
 This projection covers a narrow set of explicit NETCONF and HTTPS management settings for EOS, NX-OS, IOS XR, and managed IOS XE. It does not model accounts, credentials, certificates, ACLs, clients, authorization policy, or live API behavior.
 
 EOS mode headers record configuration context. A header alone leaves the listener unspecified. [Arista NETCONF](https://aristanetworks.github.io/openmgmt/configuration/netconf/) places the VRF and port under a named SSH transport. The [RESTCONF example](https://aristanetworks.github.io/openmgmt/configuration/restconf/) shows a port below a named HTTPS transport. The example with a VRF also contains SSL settings. Its indentation is unclear, so a direct VRF child stays unverified. An omitted SSL profile needs operational review. The [EOS commands](https://www.arista.com/en/um-eos/eos-session-management-commands) distinguish both contexts from the HTTP eAPI command set. The latter remains in the TLS and trust projection.

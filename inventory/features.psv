@@ -20,7 +20,7 @@ System|Configuration transactions|Archive, checkpoint, rollback, commit confirme
 System|Event automation|Applet, scheduler, event trigger, on-box script and restricted runtime|V|V|C|V|P|V|P|V
 System|Zero-touch provisioning|DHCP options, identity, bootstrap, template assignment, image drift|P|P|C|P|P|P|P|P
 System|Licensing|Entitlements, evaluation tags, feature gates and offline registration|P|P|C|P|P|P|?|-
-API|NETCONF|Capabilities, candidate, edit-config, locks, error handling and rollback|P|T|C|V|V|V|?|?
+API|NETCONF|Capabilities, candidate, edit-config, locks, error handling and rollback|P|T|C|V|V|V|P|?
 API|RESTCONF|Data paths, media types, PATCH, DELETE and errors|?|T|P|V|P|V|P|-
 API|gNMI and OpenConfig|Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE|?|V|?|V|V|V|V|?
 API|Vendor APIs|NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework|-|P|C|V|V|V|V|V

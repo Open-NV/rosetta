@@ -65,7 +65,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 
 | Feature | IOS | XE | XE SD-WAN | NX-OS | XR | EOS | SONiC | VyOS | Variations to check |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| NETCONF | P | T | C | V | V | V | ? | ? | Capabilities, candidate, edit-config, locks, error handling and rollback |
+| NETCONF | P | T | C | V | V | V | P | ? | Capabilities, candidate, edit-config, locks, error handling and rollback |
 | RESTCONF | ? | T | P | V | P | V | P | - | Data paths, media types, PATCH, DELETE and errors |
 | gNMI and OpenConfig | ? | V | ? | V | V | V | V | ? | Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE |
 | Vendor APIs | - | P | C | V | V | V | V | V | NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework |

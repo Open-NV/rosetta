@@ -234,6 +234,11 @@ SUPPLEMENT_FILES = {
 }
 
 LAB_OBJECTIVES = {
+    ("sonic", "NETCONF"): (
+        "Confirm the optional server is packaged, enabled and running. Compare the advertised "
+        "capabilities and a filtered Ethernet read with CONFIG_DB. Test edit, lock, discard and "
+        "rollback operations only for supported datastores on a disposable switch."
+    ),
     ("ios", "Application hosting"): (
         "Use an isolated IR809 or IR829 with a matching IOS, hypervisor and guest bundle. "
         "Confirm the internal Ethernet port, IPv6 registration, CPU allocation and login policy. "

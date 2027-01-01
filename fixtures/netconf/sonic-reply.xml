@@ -1,0 +1,1 @@
+<rpc-reply xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" message-id="101"><data><sonic-port xmlns="http://github.com/sonic-net/sonic-port"><PORT><PORT_LIST><name>Ethernet1</name><description>LAB-UPLINK</description></PORT_LIST></PORT></sonic-port></data></rpc-reply>

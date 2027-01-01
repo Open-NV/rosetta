@@ -1,0 +1,1 @@
+<rpc-reply xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" message-id="101"><data><interfaces xmlns="http://openconfig.net/yang/interfaces"><interface><name>Ethernet1</name><config><description>LAB-UPLINK</description></config></interface></interfaces></data></rpc-reply>

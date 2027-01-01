@@ -142,7 +142,7 @@ def test_no_missing_fixtures(platform):
 
 def test_inventory_is_current():
     assert len(read_features()) >= 198
-    for path, content in generate():
+    for path, content in generate(jobs=None):
         assert path.read_text() == content
 
 
@@ -150,7 +150,13 @@ def test_sensitive_material_and_images_are_not_in_new_fixtures():
     for path in FIXTURES.rglob("*"):
         if not path.is_file():
             continue
-        assert path.suffix in {".json", ".md", ".cfg", ".txt", ".sha256", ".set"}
+        if path.suffix == ".xml":
+            assert path.parent == FIXTURES / "netconf"
+            assert not re.search(
+                r"(?i)<!DOCTYPE|<!ENTITY|password|private-key|secret|token", path.read_text()
+            )
+        else:
+            assert path.suffix in {".json", ".md", ".cfg", ".txt", ".sha256", ".set"}
         assert path.stat().st_size < 2_000_000
         text = path.read_text()
         assert not re.search("-----BEGIN [A-Z ]*PRIVATE KEY-----", text)

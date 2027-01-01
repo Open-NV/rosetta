@@ -1,0 +1,42 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-netconf-startup-6",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 6,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "sonic-netconf-startup-enabled",
+      "status": "passed",
+      "input_sha256": "fba393475d77b1e68288dcaf8dc43a4ac5878e5b26243814c72d7c17b9d27500"
+    },
+    {
+      "case_id": "sonic-netconf-startup-disabled",
+      "status": "passed",
+      "input_sha256": "1679c888e1c93334aa18e954fb5c7d89215abc0eeec5146816f16d0b796e5987"
+    },
+    {
+      "case_id": "sonic-netconf-startup-restart",
+      "status": "passed",
+      "input_sha256": "736b2153670c5ae7c10c35c2559279145972ae60de2d07803eaa084cd7df8efe"
+    },
+    {
+      "case_id": "sonic-netconf-startup-manual",
+      "status": "passed",
+      "input_sha256": "ec614e24c341d697dcf32f78808da4ef87a9e4e73a82ccec2bc904af0bde6cc9"
+    },
+    {
+      "case_id": "sonic-netconf-startup-delayed",
+      "status": "passed",
+      "input_sha256": "dfa449426d1b0094cf5b01d05bc1712893bfc8b29ae5d2b3f7c7e7011d81963d"
+    },
+    {
+      "case_id": "sonic-netconf-startup-local",
+      "status": "passed",
+      "input_sha256": "133b22e9721e0aee4233892de33ad22d5a4613737a1f03b886351510ed82a484"
+    }
+  ]
+}

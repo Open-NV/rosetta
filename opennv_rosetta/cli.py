@@ -201,6 +201,13 @@ def main():
             cmd.add_argument("profile", choices=("ios-classic-epc", "iosxe-17-epc"))
         if name == "merge":
             cmd.add_argument("running", type=Path)
+    netconf_read = commands.add_parser(
+        "check-netconf-read", help="Compare a saved NETCONF Ethernet read with a configuration"
+    )
+    netconf_read.add_argument("platform", choices=PLATFORMS)
+    netconf_read.add_argument("input", type=Path)
+    for part in ("hello", "request", "reply"):
+        netconf_read.add_argument("--" + part, type=Path, required=True)
     filters = commands.add_parser(
         "check-bgp-filters", help="Test expected route decisions against saved BGP prefix filters"
     )
@@ -344,6 +351,21 @@ def main():
             ):
                 raise ConfigError("Use one --vrf-table NAME=ID per VRF")
             tables[name] = int(value)
+        if args.action == "check-netconf-read":
+            from .netconf_readback import check_readback
+
+            documents = []
+            for path in (args.input, args.hello, args.request, args.reply):
+                with path.open("rb") as stream:
+                    raw = stream.read(1048577)
+                if len(raw) > 1048576:
+                    raise ConfigError("Oversized NETCONF comparison file")
+                documents.append(raw.decode("utf-8"))
+            report = check_readback(args.platform, *documents)
+            print(json.dumps(report, indent=2))
+            if not report["passed"]:
+                raise SystemExit(1)
+            return
         if args.action == "check-bgp-filters":
             from .bgp_filter_check import check_filters
 
@@ -835,6 +857,8 @@ def main():
             result = validate(decode_json(text))
         print(json.dumps(result, indent=2, ensure_ascii=False))
     except (ConfigError, OSError, UnicodeError) as exc:
+        if args.action == "check-netconf-read":
+            cli.error("Cannot read or validate the saved NETCONF exchange and configuration")
         if args.action == "check-bgp-filters":
             cli.error(
                 "Check the route cases, neighbor and both directions of the BGP prefix filters"

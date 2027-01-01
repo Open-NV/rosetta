@@ -2,6 +2,7 @@
 set -Eeuo pipefail
 
 NAME=opennv-rosetta-lab
+if [[ "${ROSETTA_BATCH_PROFILE:-}" == nxos ]]; then NAME=opennv-rosetta-lab-nxos; fi
 LABEL_KEY=opennv.lab
 LABEL_VALUE=nxos
 IMAGE_NAME=opennv-nxos-lab:10.7.1

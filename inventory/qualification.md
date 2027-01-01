@@ -16,9 +16,9 @@ The table counts each platform and feature pair separately. The working set excl
 | [nxos](platforms/nxos.md) | 175 | 13 | 14 | 1 | 160 | 0 | 0 | 0 | 0 |
 | [iosxr](platforms/iosxr.md) | 173 | 13 | 14 | 1 | 158 | 0 | 0 | 0 | 0 |
 | [eos](platforms/eos.md) | 173 | 16 | 18 | 1 | 154 | 124 | 24 | 28 | 67 |
-| [sonic](platforms/sonic.md) | 169 | 38 | 46 | 0 | 123 | 125 | 18 | 10 | 26 |
+| [sonic](platforms/sonic.md) | 169 | 37 | 45 | 0 | 124 | 126 | 18 | 10 | 26 |
 | [vyos](platforms/vyos.md) | 161 | 15 | 17 | 0 | 144 | 122 | 22 | 26 | 14 |
-| Total | 1402 | 166 | 186 | 10 | 1206 | 452 | 71 | 69 | 148 |
+| Total | 1402 | 165 | 185 | 10 | 1207 | 453 | 71 | 69 | 148 |
 
 Missing, native only and typed example partition the working set. The CSV indexes [SONiC PAC setup commands](../docs/sonic-pac.md), [SONiC host files](../docs/sonic-host.md), [IOS XR ZTP host files](../docs/iosxr-host.md), [EOS flash and USB ZTP inputs](../docs/eos-host.md), [VyOS cloud-init](../docs/vyos-cloud.md) and operational commands separately. These do not close a native configuration gap. A typed example requires a primary vector, a strict research fragment or a hardware/controller fragment with a typed round trip. The [platform pages](README.md#platform-and-image-references) count hardware/controller cases separately as plans. [Native only](../docs/audit.md#what-to-do-if-the-file-is-unsupported) includes separate checks for operations, transactions and Controller policies as well as deliberate rejections. Some cases in a family can remain unsupported even when one is typed.
 

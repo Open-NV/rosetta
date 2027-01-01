@@ -13,9 +13,34 @@ inheritance, both unicast families, prefix limits and redistribution.
 
 [Route metric checks](../docs/route-metrics.md) cover the [Catalyst dual-stack policy](c8000v/README.md#dual-stack-policy-readback), [EOS configuration](eos/campaign/README.md#unattached-route-metrics) and [peer checks](eos/policy/README.md#exported-med-after-continuation), [SONiC declared policy sets](sonic/README.md#route-map-med-and-policy-actions) and [VyOS numeric and RTT operands](vyos/metric/README.md).
 
-Run [SONiC fabric](sonic/README.md#priority-maps-scheduling-and-vxlan), [SONiC CONFIG_DB](sonic/README.md#ethernet-and-multihop-ebgp), [VyOS bridge VLAN](vyos/bridgevlans/README.md) and [cEOS interface and SNMP](../docs/eos-access-edge.md) trials separately. Confirm that the previous guest has exited and been removed before starting another.
+Standalone trials include [SONiC fabric](sonic/README.md#priority-maps-scheduling-and-vxlan), [SONiC CONFIG_DB](sonic/README.md#ethernet-and-multihop-ebgp), [VyOS bridge VLAN](vyos/bridgevlans/README.md) and [cEOS interface and SNMP](../docs/eos-access-edge.md) checks.
 
-Only one network OS guest may run at a time. Every local Docker runner must claim the unique name `opennv-rosetta-lab` before it starts. A name collision stops the run. Leave other projects alone. Use a dedicated isolated lab and a separate authorization for a multi-node topology. Never connect a production interface.
+## Parallel lab batches
+
+For parser changes, [replay saved snippets](../docs/snippet-replay.md) across all eight platforms without starting Docker. For live checks, run the following from a development checkout with the [cEOS](eos/README.md) and [SONiC](sonic/README.md) images already verified and cached.
+
+```sh
+python -m lab.batch --eos campaign-link-openconfig \
+  --sonic campaign-netconf-startup-6.json --sonic campaign-port-rates-7.json --plan
+```
+
+Remove `--plan` to start the guests. Docker runs independent systems together when memory permits. The guests have no external network or links to each other. Each runs its own fixed checks and removes its own container when done. The [recorded run](../fixtures/captures/batch/ethernet-and-netconf.json) took 94.8 seconds. Four EOS CLI reads and thirteen SONiC database reads matched. Both containers ran at the same time. The SONiC runner combined two campaigns in one boot and cleared CONFIG_DB between examples.
+
+| Option | Example | Memory limit per guest |
+| --- | --- | ---: |
+| `--eos` | `campaign-link-openconfig` | 3 GiB |
+| `--sonic` | `campaign-port-rates-7.json` | 3 GiB |
+| `--vyos` | `extra` | 3 GiB |
+| `--iosxe` | `handoff` on standalone Catalyst 8000V | 6 GiB |
+| `--nxos` | Experimental Nexus 9300v boot attempt | 6 GiB |
+
+Each guest uses at most one CPU. The planner subtracts current container memory use and reserves 1 GiB for Docker. It groups jobs that fit, then waits for each group to finish cleanup before the next. A single guest that cannot fit stops the plan. Use `python -m lab.batch --help` for the available VM checks. Repeat `--sonic` for non-overlapping CONFIG_DB campaigns on the same image. FRR template checks have their own runner.
+
+Each run prints its private directory under the lab cache. Check `summary.json` for observed overlap, elapsed time, runner exit codes and validated EOS and SONiC counts. For VM tests, check the phase report for the actual outcome. A completed VM process alone says nothing about which commands worked. Keep raw logs, credentials and images private.
+
+Instructions elsewhere to wait between individual runs apply to standalone commands that share a container name. Standalone commands still use `opennv-rosetta-lab`. The batch runner adds an OS suffix to that name and refuses to remove a guest it does not own. These runs do not attach to production interfaces. Classic IOS, IOS XR and managed IOS XE still require a suitable image or controller lab.
+
+## Individual lab checks
 
 The [Catalyst Ethernet handoff](../docs/iosxe-handoff.md) links a combined model and 99 individual configuration changes to an [isolated serial plan](c8000v/README.md#ethernet-handoff). [Two fresh guests](../docs/iosxe-handoff.md#catalyst-8000v-171805-results) matched 29 of 54 settings across all four post-change reads and rejected the same two commands.
 
@@ -27,7 +52,7 @@ The [Catalyst Ethernet handoff](../docs/iosxe-handoff.md) links a combined model
 
 [Ethernet partner checks](../docs/ethernet-wan.md#checking-an-extranet-agreement) include [VyOS passive port controls](vyos/rip_guard/) and the [cEOS interface filter mismatch](eos/rip/README.md#observed-filter-behavior-on-ceosarm-lab-4358m). Review the observed routes separately from configuration readback.
 
-See the [Ethernet tunnel probes](../docs/ethernet-overlays.md) and [FlowSpec and BGP monitoring trials](../docs/flowspec.md) for the saved configurations, rejected commands, and reproduction steps. Run only one guest at a time.
+See the [Ethernet tunnel probes](../docs/ethernet-overlays.md) and [FlowSpec and BGP monitoring trials](../docs/flowspec.md) for the saved configurations, rejected commands, and reproduction steps.
 
 The [single-switch MLAG trial](../fixtures/captures/eos/mlag/trial-1.json) reproduced 16 configuration lines in five separate checks. See the [peer and dependency limits](../docs/ethernet-pairs.md#independent-eos-heartbeat-and-reload-behavior).
 
@@ -176,7 +201,7 @@ The [cEOS policy experiment](eos/policy/) adds an isolated eBGP peer and differe
 
 ## Multicast, RIP, console and QoS trials
 
-Run a single command on an idle lab host. Wait for cleanup of `opennv-rosetta-lab` before launching another guest. Credentials, archives, identity values and unfiltered console output stay outside Git.
+These standalone commands share the same container name. Wait for cleanup before reusing that name. Credentials, archives, identity values and unfiltered console output stay outside Git.
 
 | Command | Scope and retained evidence |
 | --- | --- |
@@ -275,6 +300,5 @@ and [bridge policy](vyos/README.md#bidirectional-bridge-policy) runs
 cover learning and software filtering separately. The [Catalyst probe](c8000v/README.md#dual-stack-source-validation)
 checks console responses and running configuration on autonomous XE.
 The [SONiC ARP plan](sonic/README.md#proxy-and-gratuitous-arp) checks
-database fields only. Run one guest at a time and check for shutdown
-after failed attempts too. [Offline replay](../docs/recorded-readbacks.md#ethernet-controls-and-live-observations)
+database fields only. Check for shutdown after failed attempts too. [Offline replay](../docs/recorded-readbacks.md#ethernet-controls-and-live-observations)
 requires no image or live device.

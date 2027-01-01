@@ -12,7 +12,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos | [246](../fixtures/typed/nxos.json) | [443](../fixtures/research/nxos.json) | 416 | 0 | 148 |
 | iosxr | [192](../fixtures/typed/iosxr.json) | [551](../fixtures/research/iosxr.json) | 476 | 52 | 142 |
 | eos | [260](../fixtures/typed/eos.json) | [579](../fixtures/research/eos.json) | 558 | 0 | 165 |
-| sonic | [147](../fixtures/typed/sonic.json) | [631](../fixtures/research/sonic.json) | 628 | 0 | 192 |
+| sonic | [147](../fixtures/typed/sonic.json) | [637](../fixtures/research/sonic.json) | 634 | 0 | 193 |
 | vyos | [260](../fixtures/typed/vyos.json) | [584](../fixtures/research/vyos.json) | 573 | 0 | 174 |
 
 ## ios
@@ -3747,6 +3747,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-port-rates-any | port-speed | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/port_auto_neg/port-auto-negotiation-design.md) |
 | sonic-port-rates-fallback | port-speed | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/port_auto_neg/port-auto-negotiation-design.md) |
 | sonic-port-rates-dormant | port-speed | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/port_auto_neg/port-auto-negotiation-design.md) |
+| sonic-netconf-startup-enabled | netconf | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/pull/19492) |
+| sonic-netconf-startup-disabled | netconf | Typed | [Source](https://github.com/sonic-net/sonic-utilities/blob/master/config/feature.py) |
+| sonic-netconf-startup-restart | netconf | Typed | [Source](https://github.com/sonic-net/sonic-utilities/blob/master/config/feature.py) |
+| sonic-netconf-startup-manual | netconf | Typed | [Source](https://github.com/sonic-net/sonic-utilities/blob/master/config/feature.py) |
+| sonic-netconf-startup-delayed | netconf | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/pull/19492) |
+| sonic-netconf-startup-local | netconf | Typed | [Source](https://github.com/sonic-net/sonic-utilities/blob/master/config/feature.py) |
 
 ## vyos
 

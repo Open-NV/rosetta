@@ -1,0 +1,28 @@
+{
+  "results": {
+    "eos": {
+      "exit_code": 0,
+      "elapsed_seconds": 35.3,
+      "passed": 4,
+      "failed": 0,
+      "inputs": [
+        "campaign-link-openconfig"
+      ]
+    },
+    "sonic": {
+      "exit_code": 0,
+      "elapsed_seconds": 94.7,
+      "passed": 13,
+      "failed": 0,
+      "inputs": [
+        "campaign-netconf-startup-6.json",
+        "campaign-port-rates-7.json"
+      ]
+    }
+  },
+  "simultaneously_running": [
+    "eos",
+    "sonic"
+  ],
+  "elapsed_seconds": 94.8
+}

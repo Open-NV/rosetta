@@ -4,6 +4,7 @@ set -euo pipefail
 ARTIFACT_URL='https://sonic-build.azurewebsites.net/api/sonic/artifacts?branchName=master&platform=vs&target=target/docker-sonic-vs.gz'
 ARTIFACT_NAME='docker-sonic-vs.gz'
 LAB_NAME='opennv-rosetta-lab'
+if [[ "${ROSETTA_BATCH_PROFILE:-}" == 'sonic' ]]; then LAB_NAME='opennv-rosetta-lab-sonic'; fi
 CACHE_ROOT="${ROSETTA_CACHE_DIR:-${HOME}/Library/Caches/opennv-rosetta}"
 ARTIFACT_PATH="${CACHE_ROOT}/${ARTIFACT_NAME}"
 CHECKSUM_PATH="${ARTIFACT_PATH}.sha256"

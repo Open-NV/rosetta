@@ -1,0 +1,18 @@
+{
+  "captured_utc": "2027-01-01T03:15:55.863041+00:00",
+  "config_db_applied": false,
+  "daemons_started": false,
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "network": "none",
+  "presence": {
+    "netconf_server_binary": false,
+    "netconf_server_service_unit": false,
+    "netconf_yang_models": []
+  },
+  "results": {
+    "feature-disabled": "accepted",
+    "feature-enabled": "accepted",
+    "netconf-server-default-port-proposal": "accepted-unmodeled-preserved"
+  },
+  "worker_sha256": "9f1cccfabc419a230d166af8f4fb4d46c379232da8dffe105282f12c5344a319"
+}

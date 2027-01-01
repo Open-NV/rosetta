@@ -20,7 +20,9 @@ if str(EOS_DIR) not in sys.path:
 
 from cli_session import CLI_ERROR_RE, CliPty  # noqa: E402
 
-LAB_NAME = "opennv-rosetta-lab"
+DEFAULT_LAB_NAME = "opennv-rosetta-lab"
+BATCH_LAB_NAME = DEFAULT_LAB_NAME + "-eos"
+LAB_NAME = BATCH_LAB_NAME if os.environ.get("ROSETTA_BATCH_PROFILE") == "eos" else DEFAULT_LAB_NAME
 OWNER_LABEL = "lab-eos"
 RUN_DEADLINE_SECONDS = 900
 COMMAND_TIMEOUT_SECONDS = 30

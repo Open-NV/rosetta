@@ -15,6 +15,7 @@ NAMES = {
 }
 # Some inventory rows group several protocols. Name just the part represented here.
 FEATURE_NAMES = {
+    ("sonic", "NETCONF"): "[Optional NETCONF server startup](docs/sonic-netconf.md)",
     ("iosxe_sdwan", "Ethernet pause"): (
         "[Gigabit Ethernet pause advertisement](docs/ethernet-controls.md#ethernet-pause)"
     ),

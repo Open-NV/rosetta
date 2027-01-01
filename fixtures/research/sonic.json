@@ -4415,5 +4415,47 @@
     "source": "https://github.com/sonic-net/SONiC/blob/master/doc/port_auto_neg/port-auto-negotiation-design.md",
     "assumption": "Keep a dormant offer alongside the forced rate. Verify the switch uses the fixed rate with negotiation off.",
     "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"autoneg\": \"off\",\n      \"speed\": \"25000\",\n      \"adv_speeds\": \"100000\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-netconf-startup-enabled",
+    "feature": "netconf",
+    "source": "https://github.com/sonic-net/sonic-buildimage/pull/19492",
+    "assumption": "Optional SONiC netconf-server service supplied by the custom build. Verify the package and read the server hello before relying on NETCONF.",
+    "native": "{\n  \"FEATURE\": {\n    \"netconf-server\": {\n      \"state\": \"enabled\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-netconf-startup-disabled",
+    "feature": "netconf",
+    "source": "https://github.com/sonic-net/sonic-utilities/blob/master/config/feature.py",
+    "assumption": "Disable only the optional NETCONF service in a synthetic lab. Confirm its actual status independently of the stored state.",
+    "native": "{\n  \"FEATURE\": {\n    \"netconf-server\": {\n      \"state\": \"disabled\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-netconf-startup-restart",
+    "feature": "netconf",
+    "source": "https://github.com/sonic-net/sonic-utilities/blob/master/config/feature.py",
+    "assumption": "Assume that this package supports automatic restart. Check service health and session recovery after a controlled restart.",
+    "native": "{\n  \"FEATURE\": {\n    \"netconf-server\": {\n      \"state\": \"enabled\",\n      \"auto_restart\": \"enabled\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-netconf-startup-manual",
+    "feature": "netconf",
+    "source": "https://github.com/sonic-net/sonic-utilities/blob/master/config/feature.py",
+    "assumption": "Assume that the custom image exposes both fields. Startup remains enabled while the service restart policy is disabled.",
+    "native": "{\n  \"FEATURE\": {\n    \"netconf-server\": {\n      \"state\": \"enabled\",\n      \"auto_restart\": \"disabled\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-netconf-startup-delayed",
+    "feature": "netconf",
+    "source": "https://github.com/sonic-net/sonic-buildimage/pull/19492",
+    "assumption": "The proposed package supplies a timer. Confirm startup order, timer activation and a read-only query after the configuration database is ready.",
+    "native": "{\n  \"FEATURE\": {\n    \"netconf-server\": {\n      \"state\": \"enabled\",\n      \"delayed\": \"True\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-netconf-startup-local",
+    "feature": "netconf",
+    "source": "https://github.com/sonic-net/sonic-utilities/blob/master/config/feature.py",
+    "assumption": "A single local service owns this test instance. Verify the actual package manifest and instance scope on a multi-ASIC system.",
+    "native": "{\n  \"FEATURE\": {\n    \"netconf-server\": {\n      \"state\": \"enabled\",\n      \"set_owner\": \"local\",\n      \"has_global_scope\": \"True\",\n      \"has_per_asic_scope\": \"False\"\n    }\n  }\n}\n"
   }
 ]
