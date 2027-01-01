@@ -69,6 +69,44 @@ def test_combined_sonic_plan_keeps_limits_and_rejects_overlap():
         batch.arguments(["--eos", "start"])
 
 
+@pytest.mark.parametrize("plan", ["ntp-review", "ntp-recovery"])
+def test_vyos_ntp_batch_uses_commit_review_runner(plan, tmp_path):
+    jobs, _ = batch.arguments(["--vyos", plan, "--sonic", "campaign-ntp-8.json"])
+    vyos = next(job for job in jobs if job.profile == "vyos")
+    for suffix in ("iso", "iso.minisig"):
+        (tmp_path / ("vyos-2026.12.24-0014-rolling-generic-amd64." + suffix)).touch()
+    command, env = batch.prepare(vyos, tmp_path / "vyos", tmp_path)
+    assert env["ROSETTA_VYOS_ISO_DIR"] == str(tmp_path)
+    assert command[:3] == [
+        "bash",
+        str(batch.LAB / "vyos/commit_review/run.sh"),
+        str(tmp_path / "vyos/captures"),
+    ]
+    assert command[3] == ("ntp_review" if plan == "ntp-review" else "ntp_recovery")
+    assert env["ROSETTA_BATCH_CONTAINER_NAME"] == vyos.name
+
+
+def test_vyos_ntp_counts_compare_snapshots_and_stage_outcomes(monkeypatch, tmp_path):
+    from lab.vyos.ntp_review import report
+
+    expected = json.loads(
+        (batch.ROOT / "fixtures/captures/vyos/ntp-review/settings.json").read_bytes()
+    )
+    observed_path = tmp_path / "captures/observed.tsv"
+    observed_path.parent.mkdir()
+    observed_path.write_text("captured", encoding="ascii")
+    monkeypatch.setattr(report, "export", lambda plan, text: expected)
+    job = batch.Job("vyos", ("ntp-review",))
+    result = batch.case_counts(job, tmp_path)
+    assert result == {"passed": 1 + len(expected["stages"]), "failed": 0}
+
+    changed = json.loads(json.dumps(expected))
+    changed["stages"][0]["reason"] = "unspecified"
+    monkeypatch.setattr(report, "export", lambda plan, text: changed)
+    result = batch.case_counts(job, tmp_path)
+    assert result == {"passed": len(expected["stages"]), "failed": 1}
+
+
 def test_plan_never_starts_a_guest(monkeypatch, capsys):
     monkeypatch.setattr(batch, "capacity", lambda: (6, 2))
     monkeypatch.setattr(batch, "prepare", lambda *args: pytest.fail("started guest"))

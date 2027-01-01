@@ -1,0 +1,105 @@
+{
+  "plan": "recovery",
+  "input_sha256": "c49cf2200c3f98596d9ef2b9bd67be3fea0ab9946669f1efeb0884399f895ab5",
+  "baseline": 0,
+  "stages": [
+    {
+      "name": "eth0",
+      "commit": "prompt",
+      "reason": "unspecified",
+      "first": 1,
+      "repeat": 1
+    },
+    {
+      "name": "remove-eth0",
+      "commit": "prompt",
+      "reason": "unspecified",
+      "first": 0,
+      "repeat": 0
+    },
+    {
+      "name": "none",
+      "commit": "prompt",
+      "reason": "unspecified",
+      "first": 2,
+      "repeat": 2
+    },
+    {
+      "name": "remove-none",
+      "commit": "prompt",
+      "reason": "unspecified",
+      "first": 0,
+      "repeat": 0
+    },
+    {
+      "name": "wildcard",
+      "commit": "prompt",
+      "reason": "unspecified",
+      "first": 3,
+      "repeat": 3
+    },
+    {
+      "name": "remove-wildcard",
+      "commit": "prompt",
+      "reason": "unspecified",
+      "first": 0,
+      "repeat": 0
+    }
+  ],
+  "snapshots": [
+    {
+      "native": "set service ntp allow-client address '127.0.0.0/8'\nset service ntp allow-client address '169.254.0.0/16'\nset service ntp allow-client address '10.0.0.0/8'\nset service ntp allow-client address '172.16.0.0/12'\nset service ntp allow-client address '192.168.0.0/16'\nset service ntp allow-client address '::1/128'\nset service ntp allow-client address 'fe80::/10'\nset service ntp allow-client address 'fc00::/7'\nset service ntp server time1.vyos.net\nset service ntp server time2.vyos.net\nset service ntp server time3.vyos.net",
+      "chrony": [],
+      "active": true,
+      "health": {
+        "state": "active",
+        "result": "success",
+        "tracking_reply": true,
+        "daemon_unreachable": false,
+        "hardware_timestamp_error": false
+      }
+    },
+    {
+      "native": "set service ntp allow-client address '127.0.0.0/8'\nset service ntp allow-client address '169.254.0.0/16'\nset service ntp allow-client address '10.0.0.0/8'\nset service ntp allow-client address '172.16.0.0/12'\nset service ntp allow-client address '192.168.0.0/16'\nset service ntp allow-client address '::1/128'\nset service ntp allow-client address 'fe80::/10'\nset service ntp allow-client address 'fc00::/7'\nset service ntp server time1.vyos.net\nset service ntp server time2.vyos.net\nset service ntp server time3.vyos.net\nset service ntp timestamp interface eth0",
+      "chrony": [
+        "hwtimestamp eth0"
+      ],
+      "active": false,
+      "health": {
+        "state": "activating",
+        "result": "exit-code",
+        "tracking_reply": false,
+        "daemon_unreachable": true,
+        "hardware_timestamp_error": false
+      }
+    },
+    {
+      "native": "set service ntp allow-client address '127.0.0.0/8'\nset service ntp allow-client address '169.254.0.0/16'\nset service ntp allow-client address '10.0.0.0/8'\nset service ntp allow-client address '172.16.0.0/12'\nset service ntp allow-client address '192.168.0.0/16'\nset service ntp allow-client address '::1/128'\nset service ntp allow-client address 'fe80::/10'\nset service ntp allow-client address 'fc00::/7'\nset service ntp server time1.vyos.net\nset service ntp server time2.vyos.net\nset service ntp server time3.vyos.net\nset service ntp timestamp interface eth0 receive-filter 'none'",
+      "chrony": [
+        "hwtimestamp eth0 rxfilter none"
+      ],
+      "active": false,
+      "health": {
+        "state": "activating",
+        "result": "exit-code",
+        "tracking_reply": false,
+        "daemon_unreachable": true,
+        "hardware_timestamp_error": false
+      }
+    },
+    {
+      "native": "set service ntp allow-client address '127.0.0.0/8'\nset service ntp allow-client address '169.254.0.0/16'\nset service ntp allow-client address '10.0.0.0/8'\nset service ntp allow-client address '172.16.0.0/12'\nset service ntp allow-client address '192.168.0.0/16'\nset service ntp allow-client address '::1/128'\nset service ntp allow-client address 'fe80::/10'\nset service ntp allow-client address 'fc00::/7'\nset service ntp server time1.vyos.net\nset service ntp server time2.vyos.net\nset service ntp server time3.vyos.net\nset service ntp timestamp interface all",
+      "chrony": [
+        "hwtimestamp *"
+      ],
+      "active": true,
+      "health": {
+        "state": "active",
+        "result": "success",
+        "tracking_reply": true,
+        "daemon_unreachable": false,
+        "hardware_timestamp_error": false
+      }
+    }
+  ]
+}

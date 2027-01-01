@@ -1,0 +1,167 @@
+{
+  "plan": "settings",
+  "input_sha256": "c6934b77a0f24182ffd568f7f0e8dbcc47473db5da55bb53d244f81ac2e25bc1",
+  "baseline": 0,
+  "stages": [
+    {
+      "name": "missing-transport",
+      "commit": "diagnostic",
+      "reason": "transport",
+      "first": 0,
+      "repeat": 0
+    },
+    {
+      "name": "transport",
+      "commit": "prompt",
+      "reason": "unspecified",
+      "first": 1,
+      "repeat": 1
+    },
+    {
+      "name": "servers",
+      "commit": "prompt",
+      "reason": "unspecified",
+      "first": 2,
+      "repeat": 2
+    },
+    {
+      "name": "clock",
+      "commit": "prompt",
+      "reason": "unspecified",
+      "first": 3,
+      "repeat": 3
+    },
+    {
+      "name": "bind",
+      "commit": "prompt",
+      "reason": "unspecified",
+      "first": 4,
+      "repeat": 4
+    },
+    {
+      "name": "timestamp",
+      "commit": "prompt",
+      "reason": "unspecified",
+      "first": 5,
+      "repeat": 5
+    },
+    {
+      "name": "rx-none",
+      "commit": "prompt",
+      "reason": "unspecified",
+      "first": 6,
+      "repeat": 6
+    },
+    {
+      "name": "rx-ptp",
+      "commit": "diagnostic",
+      "reason": "hardware",
+      "first": 6,
+      "repeat": 6
+    },
+    {
+      "name": "rx-ntp",
+      "commit": "diagnostic",
+      "reason": "hardware",
+      "first": 6,
+      "repeat": 6
+    },
+    {
+      "name": "rx-all",
+      "commit": "diagnostic",
+      "reason": "hardware",
+      "first": 6,
+      "repeat": 6
+    }
+  ],
+  "snapshots": [
+    {
+      "native": "set service ntp allow-client address '127.0.0.0/8'\nset service ntp allow-client address '169.254.0.0/16'\nset service ntp allow-client address '10.0.0.0/8'\nset service ntp allow-client address '172.16.0.0/12'\nset service ntp allow-client address '192.168.0.0/16'\nset service ntp allow-client address '::1/128'\nset service ntp allow-client address 'fe80::/10'\nset service ntp allow-client address 'fc00::/7'\nset service ntp server time1.vyos.net\nset service ntp server time2.vyos.net\nset service ntp server time3.vyos.net",
+      "chrony": [],
+      "active": true
+    },
+    {
+      "native": "set service ntp allow-client address '127.0.0.0/8'\nset service ntp allow-client address '169.254.0.0/16'\nset service ntp allow-client address '10.0.0.0/8'\nset service ntp allow-client address '172.16.0.0/12'\nset service ntp allow-client address '192.168.0.0/16'\nset service ntp allow-client address '::1/128'\nset service ntp allow-client address 'fe80::/10'\nset service ntp allow-client address 'fc00::/7'\nset service ntp ptp port '10319'\nset service ntp server 192.0.2.123 extfield-f323\nset service ntp server 192.0.2.123 interleave\nset service ntp server 192.0.2.123 maxpoll '8'\nset service ntp server 192.0.2.123 minpoll '4'\nset service ntp server 192.0.2.123 prefer\nset service ntp server 192.0.2.123 presend '5'\nset service ntp server 192.0.2.123 ptp\nset service ntp server time1.vyos.net\nset service ntp server time2.vyos.net\nset service ntp server time3.vyos.net",
+      "chrony": [
+        "server 192.0.2.123 iburst prefer xleave port 10319 minpoll 4 maxpoll 8 presend 5 extfield F323",
+        "ptpport 10319"
+      ],
+      "active": true
+    },
+    {
+      "native": "set service ntp allow-client address '127.0.0.0/8'\nset service ntp allow-client address '169.254.0.0/16'\nset service ntp allow-client address '10.0.0.0/8'\nset service ntp allow-client address '172.16.0.0/12'\nset service ntp allow-client address '192.168.0.0/16'\nset service ntp allow-client address '::1/128'\nset service ntp allow-client address 'fe80::/10'\nset service ntp allow-client address 'fc00::/7'\nset service ntp ptp port '10319'\nset service ntp server 192.0.2.123 extfield-f323\nset service ntp server 192.0.2.123 interleave\nset service ntp server 192.0.2.123 maxpoll '8'\nset service ntp server 192.0.2.123 minpoll '4'\nset service ntp server 192.0.2.123 prefer\nset service ntp server 192.0.2.123 presend '5'\nset service ntp server 192.0.2.123 ptp\nset service ntp server 2001:db8::123\nset service ntp server pool.example.org noselect\nset service ntp server pool.example.org pool\nset service ntp server time.example.org nts\nset service ntp server time1.vyos.net\nset service ntp server time2.vyos.net\nset service ntp server time3.vyos.net",
+      "chrony": [
+        "server 192.0.2.123 iburst prefer xleave port 10319 minpoll 4 maxpoll 8 presend 5 extfield F323",
+        "server 2001:db8::123 iburst minpoll 6 maxpoll 10",
+        "pool pool.example.org iburst noselect minpoll 6 maxpoll 10",
+        "server time.example.org iburst nts minpoll 6 maxpoll 10",
+        "ptpport 10319"
+      ],
+      "active": true
+    },
+    {
+      "native": "set service ntp allow-client address '127.0.0.0/8'\nset service ntp allow-client address '169.254.0.0/16'\nset service ntp allow-client address '10.0.0.0/8'\nset service ntp allow-client address '172.16.0.0/12'\nset service ntp allow-client address '192.168.0.0/16'\nset service ntp allow-client address '::1/128'\nset service ntp allow-client address 'fe80::/10'\nset service ntp allow-client address 'fc00::/7'\nset service ntp allow-client address '192.0.2.0/24'\nset service ntp allow-client address '2001:db8:10::/64'\nset service ntp leap-second 'ignore'\nset service ntp local-stratum '8'\nset service ntp ptp port '10319'\nset service ntp server 192.0.2.123 extfield-f323\nset service ntp server 192.0.2.123 interleave\nset service ntp server 192.0.2.123 maxpoll '8'\nset service ntp server 192.0.2.123 minpoll '4'\nset service ntp server 192.0.2.123 prefer\nset service ntp server 192.0.2.123 presend '5'\nset service ntp server 192.0.2.123 ptp\nset service ntp server 2001:db8::123\nset service ntp server pool.example.org noselect\nset service ntp server pool.example.org pool\nset service ntp server time.example.org nts\nset service ntp server time1.vyos.net\nset service ntp server time2.vyos.net\nset service ntp server time3.vyos.net",
+      "chrony": [
+        "server 192.0.2.123 iburst prefer xleave port 10319 minpoll 4 maxpoll 8 presend 5 extfield F323",
+        "server 2001:db8::123 iburst minpoll 6 maxpoll 10",
+        "pool pool.example.org iburst noselect minpoll 6 maxpoll 10",
+        "server time.example.org iburst nts minpoll 6 maxpoll 10",
+        "local stratum 8",
+        "allow 192.0.2.0/24",
+        "allow 2001:db8:10::/64",
+        "ptpport 10319"
+      ],
+      "active": true
+    },
+    {
+      "native": "set service ntp allow-client address '127.0.0.0/8'\nset service ntp allow-client address '169.254.0.0/16'\nset service ntp allow-client address '10.0.0.0/8'\nset service ntp allow-client address '172.16.0.0/12'\nset service ntp allow-client address '192.168.0.0/16'\nset service ntp allow-client address '::1/128'\nset service ntp allow-client address 'fe80::/10'\nset service ntp allow-client address 'fc00::/7'\nset service ntp allow-client address '192.0.2.0/24'\nset service ntp allow-client address '2001:db8:10::/64'\nset service ntp leap-second 'ignore'\nset service ntp listen-address '127.0.0.1'\nset service ntp local-stratum '8'\nset service ntp ptp port '10319'\nset service ntp server 192.0.2.123 extfield-f323\nset service ntp server 192.0.2.123 interleave\nset service ntp server 192.0.2.123 maxpoll '8'\nset service ntp server 192.0.2.123 minpoll '4'\nset service ntp server 192.0.2.123 prefer\nset service ntp server 192.0.2.123 presend '5'\nset service ntp server 192.0.2.123 ptp\nset service ntp server 2001:db8::123\nset service ntp server pool.example.org noselect\nset service ntp server pool.example.org pool\nset service ntp server time.example.org nts\nset service ntp server time1.vyos.net\nset service ntp server time2.vyos.net\nset service ntp server time3.vyos.net\nset service ntp source-address '127.0.0.1'",
+      "chrony": [
+        "server 192.0.2.123 iburst prefer xleave port 10319 minpoll 4 maxpoll 8 presend 5 extfield F323",
+        "server 2001:db8::123 iburst minpoll 6 maxpoll 10",
+        "pool pool.example.org iburst noselect minpoll 6 maxpoll 10",
+        "server time.example.org iburst nts minpoll 6 maxpoll 10",
+        "local stratum 8",
+        "allow 192.0.2.0/24",
+        "allow 2001:db8:10::/64",
+        "bindaddress 127.0.0.1",
+        "bindacqaddress 127.0.0.1",
+        "ptpport 10319"
+      ],
+      "active": true
+    },
+    {
+      "native": "set service ntp allow-client address '127.0.0.0/8'\nset service ntp allow-client address '169.254.0.0/16'\nset service ntp allow-client address '10.0.0.0/8'\nset service ntp allow-client address '172.16.0.0/12'\nset service ntp allow-client address '192.168.0.0/16'\nset service ntp allow-client address '::1/128'\nset service ntp allow-client address 'fe80::/10'\nset service ntp allow-client address 'fc00::/7'\nset service ntp allow-client address '192.0.2.0/24'\nset service ntp allow-client address '2001:db8:10::/64'\nset service ntp leap-second 'ignore'\nset service ntp listen-address '127.0.0.1'\nset service ntp local-stratum '8'\nset service ntp ptp port '10319'\nset service ntp server 192.0.2.123 extfield-f323\nset service ntp server 192.0.2.123 interleave\nset service ntp server 192.0.2.123 maxpoll '8'\nset service ntp server 192.0.2.123 minpoll '4'\nset service ntp server 192.0.2.123 prefer\nset service ntp server 192.0.2.123 presend '5'\nset service ntp server 192.0.2.123 ptp\nset service ntp server 2001:db8::123\nset service ntp server pool.example.org noselect\nset service ntp server pool.example.org pool\nset service ntp server time.example.org nts\nset service ntp server time1.vyos.net\nset service ntp server time2.vyos.net\nset service ntp server time3.vyos.net\nset service ntp source-address '127.0.0.1'\nset service ntp timestamp interface eth0",
+      "chrony": [
+        "server 192.0.2.123 iburst prefer xleave port 10319 minpoll 4 maxpoll 8 presend 5 extfield F323",
+        "server 2001:db8::123 iburst minpoll 6 maxpoll 10",
+        "pool pool.example.org iburst noselect minpoll 6 maxpoll 10",
+        "server time.example.org iburst nts minpoll 6 maxpoll 10",
+        "local stratum 8",
+        "allow 192.0.2.0/24",
+        "allow 2001:db8:10::/64",
+        "bindaddress 127.0.0.1",
+        "bindacqaddress 127.0.0.1",
+        "hwtimestamp eth0",
+        "ptpport 10319"
+      ],
+      "active": false
+    },
+    {
+      "native": "set service ntp allow-client address '127.0.0.0/8'\nset service ntp allow-client address '169.254.0.0/16'\nset service ntp allow-client address '10.0.0.0/8'\nset service ntp allow-client address '172.16.0.0/12'\nset service ntp allow-client address '192.168.0.0/16'\nset service ntp allow-client address '::1/128'\nset service ntp allow-client address 'fe80::/10'\nset service ntp allow-client address 'fc00::/7'\nset service ntp allow-client address '192.0.2.0/24'\nset service ntp allow-client address '2001:db8:10::/64'\nset service ntp leap-second 'ignore'\nset service ntp listen-address '127.0.0.1'\nset service ntp local-stratum '8'\nset service ntp ptp port '10319'\nset service ntp server 192.0.2.123 extfield-f323\nset service ntp server 192.0.2.123 interleave\nset service ntp server 192.0.2.123 maxpoll '8'\nset service ntp server 192.0.2.123 minpoll '4'\nset service ntp server 192.0.2.123 prefer\nset service ntp server 192.0.2.123 presend '5'\nset service ntp server 192.0.2.123 ptp\nset service ntp server 2001:db8::123\nset service ntp server pool.example.org noselect\nset service ntp server pool.example.org pool\nset service ntp server time.example.org nts\nset service ntp server time1.vyos.net\nset service ntp server time2.vyos.net\nset service ntp server time3.vyos.net\nset service ntp source-address '127.0.0.1'\nset service ntp timestamp interface eth0 receive-filter 'none'",
+      "chrony": [
+        "server 192.0.2.123 iburst prefer xleave port 10319 minpoll 4 maxpoll 8 presend 5 extfield F323",
+        "server 2001:db8::123 iburst minpoll 6 maxpoll 10",
+        "pool pool.example.org iburst noselect minpoll 6 maxpoll 10",
+        "server time.example.org iburst nts minpoll 6 maxpoll 10",
+        "local stratum 8",
+        "allow 192.0.2.0/24",
+        "allow 2001:db8:10::/64",
+        "bindaddress 127.0.0.1",
+        "bindacqaddress 127.0.0.1",
+        "hwtimestamp eth0 rxfilter none",
+        "ptpport 10319"
+      ],
+      "active": false
+    }
+  ]
+}

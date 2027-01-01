@@ -42,6 +42,8 @@ VYOS = (
     "cdp-wire",
     "ospfpaths",
     "packet-directions",
+    "ntp-review",
+    "ntp-recovery",
 )
 IOSXE = (
     "dhcpv6-pd",
@@ -274,9 +276,19 @@ def prepare(job, folder, cache):
         spec.write_text(json.dumps(sonic_plan(job.args), indent=2) + "\n")
         return [*command, "campaign", str(spec)], env
     if profile == "vyos":
-        # Use the cached, built runner. Keep raw scratch data outside the repository.
         for suffix in ("iso", "iso.minisig"):
             (cache / ("vyos-2026.12.24-0014-rolling-generic-amd64." + suffix)).resolve(strict=True)
+        if job.args in {("ntp-review",), ("ntp-recovery",)}:
+            env["ROSETTA_VYOS_ISO_DIR"] = str(cache)
+            env["ROSETTA_BATCH_CONTAINER_NAME"] = job.name
+            plan = "ntp_review" if job.args == ("ntp-review",) else "ntp_recovery"
+            return [
+                "bash",
+                str(LAB / "vyos/commit_review/run.sh"),
+                str(folder / "captures"),
+                plan,
+            ], env
+        # Use the cached, built runner. Keep raw scratch data outside the repository.
         image = docker("image", "inspect", "--format", "{{.Id}}", "opennv-rosetta-vyos-lab:local")
         if not re.fullmatch("sha256:[0-9a-f]{64}", image):
             raise ValueError("VyOS runner image unavailable")
@@ -418,6 +430,17 @@ def case_counts(job, folder):
 
         evidence = json.loads((folder / "captures/trial.json").read_bytes())
         passed, total = isolation.counts(evidence)
+    elif job.profile == "vyos" and job.args in {("ntp-review",), ("ntp-recovery",)}:
+        from lab.vyos.ntp_review import report
+
+        plan = "settings" if job.args == ("ntp-review",) else "recovery"
+        observed = report.export(
+            plan, (folder / "captures/observed.tsv").read_text(encoding="ascii")
+        )
+        expected = json.loads(
+            (ROOT / "fixtures/captures/vyos/ntp-review" / f"{plan}.json").read_bytes()
+        )
+        return report.counts(observed, expected)
     elif job.profile == "eos" and job.args == ("environment",):
         from lab.eos.environment import counts
 
