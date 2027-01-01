@@ -931,12 +931,42 @@ The second attempt timed out on `show running-config | include ^license boot lev
 
 Run `lab/c8000v/run.sh build` and then `python -m lab.batch --iosxe dhcpv6-pd`
 from the repository root with the verified private image available. The
-[fixed plan](dhcpv6-pd.psv) sends 16 commands in one boot, including two
+[base plan](dhcpv6-pd.psv) and [association ID checks](dhcpv6-iaid.psv)
+send 24 commands in one boot, including two
 local pools, static reservations, automatic delegation and Ethernet attachment.
 The run checks that targets are absent before it starts, then checks each
 command in its original context in two independent running configurations.
 
-Only the case ID, command outcome and two exact-match flags leave the guest.
-The [offline reader](replay_pd.py) rejects missing, reordered and contradictory
+The output contains only case IDs, command outcomes and two selections.
+Each selection is `1` for an exact match, `0` for no match, `omitted`
+for an absent association ID on an otherwise matching command, or a
+precomputed `id-…` label for a specific alternative spelling. Labels
+are generated from the synthetic plan. No free-form device output is saved.
+Only two exact matches score a pass. The [offline reader](replay_pd.py) rejects missing, reordered and contradictory
 results. A missing match can mean different output formatting or an omitted
 default. The probe cannot establish what a DHCP client receives.
+
+### What the Catalyst returned
+
+Both trials used standalone IOS XE 17.18.5. Each started with an empty
+target configuration and read the running configuration twice.
+
+| Trial | Same spelling twice | Same ID with different spelling | Rejected | Matched once | No exact match on either read |
+|---|---:|---:|---:|---:|---:|
+| [First 16 commands](../../fixtures/captures/iosxe/c8000v-dhcpv6-pd/trial-1/provenance.json) | 8 | — | 2 | 1 | 5 |
+| [Repeat with 8 additional ID cases](../../fixtures/captures/iosxe/c8000v-dhcpv6-pd/trial-2/provenance.json) | 12 | 8 | 3 | 1 | 0 |
+
+The first run checked only the submitted spelling. The second also checked
+a fixed set of alternate spellings. For example, the router returned
+`iaid 00000010` for `iaid 10` and `iaid 0000001A` for `iaid 1a`. Both
+reads kept the explicit zero. The router rejected `iaid 4294967295`,
+`iaid 0x10` and a single `lifetime infinite`. It kept `iaid FFFFFFFF`
+and the pair `lifetime infinite infinite`.
+
+The strict batch returned a nonzero status both times. The second run had
+12 exact matches and 12 other outcomes. The [offline replay](../../tests/opennv/test_c8000v_pd_observations.py)
+independently checks the original and saved forms of the 20 stable settings
+and ensures all three rejected forms fail conversion. The first run saw
+the automatic pool association only once. The second saw the Ethernet
+attachment only once. Keep both discrepancies open until interface and
+client checks can explain them. Neither trial measured leases or forwarding.

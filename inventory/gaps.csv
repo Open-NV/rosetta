@@ -296,7 +296,7 @@ iosxe,IP,PREF64 router advertisements,H,typed fragment,iosxe-c9600-pref64-prefix
 iosxe,IP,VRF and route leaking,V,typed fragment,,local-incomplete local-readback,221 306 370 383,deployment qualification,Run isolated image checks on the target release,,,,,,,,,
 iosxe,IP,DHCP server,T,typed fragment,,local-incomplete local-readback,12 602 603 612 613 619,deployment qualification,Repeat the specific vendor test on the target release,,,,,,,,,
 iosxe,IP,DHCP relay,V,typed fragment,,local-incomplete local-readback,1160 1200 1505 1506,deployment qualification,Run isolated image checks on the target release,,,,,,,,,fixtures/supplements/dhcp-address-selection.json
-iosxe,IP,DHCPv6,V,typed fragment,,local-readback,1164 1204,deployment qualification,Run isolated image checks on the target release,,,,,,,,,
+iosxe,IP,DHCPv6,V,typed fragment,,local-readback local-mismatch local-rejection,1164 1204 1774 1775 1776 1777 1778 1779,review negative evidence / deployment qualification,Run isolated image checks on the target release,,,,,,,,,
 iosxe,IP,DNS proxy and forwarding,V,typed fragment,,local-readback,1396,deployment qualification,Run isolated image checks on the target release,,,,,,,,,
 iosxe,IP,FHRP HSRP,T,typed fragment,,,12,readback / deployment qualification,Repeat the specific vendor test on the target release,,,,,,,,,
 iosxe,IP,FHRP VRRP,V,typed fragment,,local-readback local-mismatch,1161 1201 1355,review negative evidence / deployment qualification,Run isolated image checks on the target release,,,,,,,,,

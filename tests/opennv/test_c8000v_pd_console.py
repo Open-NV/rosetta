@@ -53,12 +53,16 @@ while True:
         print("% Incomplete command.")
     elif scenario == "drift" and line.startswith("prefix-delegation "):
         mode = "(config-if)"
+    elif scenario == "rewrite" and line.endswith(" iaid 7"):
+        rows[parent].append(line[:-1] + "00000007")
     else:
         rows[parent].append(line)
 """
 
 
-@pytest.mark.parametrize("scenario", ["ok", "changed", "dirty", "no-pool", "rejected", "drift"])
+@pytest.mark.parametrize(
+    "scenario", ["ok", "changed", "dirty", "no-pool", "rejected", "drift", "rewrite"]
+)
 def test_prefix_delegation_console(tmp_path, scenario):
     fake = tmp_path / "qemu-system-x86_64"
     fake.write_text(CONSOLE)
@@ -85,6 +89,7 @@ def test_prefix_delegation_console(tmp_path, scenario):
     observed = replay(selected.read_bytes())
     expected = {
         "ok": {"matched": 24},
+        "rewrite": {"matched": 22, "rewritten": 2},
         "changed": {"matched": 23, "changed": 1},
         "rejected": {"matched": 23, "rejected": 1},
         "no-pool": {"matched": 12, "parent-rejected": 12},

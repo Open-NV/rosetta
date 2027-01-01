@@ -1,0 +1,80 @@
+{
+  "platform": "iosxe",
+  "release": "17.18.5",
+  "image": "c8000v-universalk9_8G_serial.17.18.05.qcow2",
+  "image_sha512": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "source": "https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5",
+  "emulator": "QEMU x86_64 TCG, snapshot disk, isolated NICs",
+  "resources": {
+    "cpus": 1,
+    "container_memory_gib": 6,
+    "network": "none",
+    "host_mounts": false
+  },
+  "candidate": [
+    "lab/c8000v/dhcpv6-pd.psv",
+    "lab/c8000v/dhcpv6-iaid.psv"
+  ],
+  "runner_revision": "24922a0aca2f06bf31ede1f14db2778f1a3d0266",
+  "runner_sha256": {
+    "lab/batch.py": "a7cce8285fcaecf68882adf1e92e766fd10754ad4b19fcb1cff512d0d06a9431",
+    "lab/c8000v/Dockerfile": "7948fc4981eeba259816bd13558f834bc34ee730e29297ab15b5de9ff368dab0",
+    "lab/c8000v/run.sh": "81d8721ae92feef0146b062e8df4955cebd9f65eb5efbc0b63f4d38f4454677d",
+    "lab/c8000v/run-container.sh": "63315f18836c0f4ecb467434df7fa62b854cff036341acc93c5c71e878e0e63d",
+    "lab/c8000v/run-c8000v.exp": "f6c85c25f75e23f7d22f3d9c9331c68946e0f966d5d54b090469ee0d51f25bcc",
+    "lab/c8000v/run-c8000v-te.exp": "27b8fe8ba94e2405d3fdbac509cd9752f6da143a61fbb9687e4bc0c49f57c777",
+    "lab/c8000v/run-c8000v-eogre.exp": "db0b150bb067b627289a9920b441265f240ebf02f6e376ef1a2beee6ed15b36b",
+    "lab/c8000v/run-c8000v-handoff.exp": "a182ad16974a5085713a9adf684e89e1579cd9820d96c46fa1d696cddef9c15a",
+    "lab/c8000v/run-c8000v-pd.exp": "93264579e1aa440dcff0ad60d6e48f21609fc6865326bde6981c3b0cc7f4a943",
+    "lab/c8000v/dhcpv6-pd.psv": "7e23df076589f73dd08edfb9e69cb19d73fec35ae083d672b0343fe222fd9767",
+    "lab/c8000v/replay_pd.py": "46799a2d4ca545dc43535fd1eff9f84771fb3d168a88901c335b52a0cba4d560",
+    "lab/c8000v/dhcpv6-iaid.psv": "13c03b9cff26d347326ce94a131b8395323b33bcb8b7536b3335d60f497f230f"
+  },
+  "started_utc": "2027-01-01T19:36:38Z",
+  "capture_written_utc": "2027-01-01T19:56:53Z",
+  "status": "projection-complete",
+  "exit_code": 0,
+  "matched": 12,
+  "other": 12,
+  "selected_lines": {
+    "baseline": 3,
+    "first": 26,
+    "repeat": 27
+  },
+  "projection_sha256": "ba3d44ab37e33e53bcb9057ae31af6ac634af0501ebc86700827d6a1b20f092c",
+  "command_results": {
+    "counts": {
+      "matched": 12,
+      "rewritten": 8,
+      "rejected": 3,
+      "changed": 1
+    },
+    "by_id": {
+      "source": "matched",
+      "second-source": "matched",
+      "manual": "matched",
+      "explicit": "rewritten",
+      "same-association": "rewritten",
+      "second-association": "rewritten",
+      "timed": "matched",
+      "forever": "matched",
+      "deprecated": "matched",
+      "single-infinite": "rejected",
+      "zero": "rewritten",
+      "maximum": "rejected",
+      "timed-association": "rewritten",
+      "automatic": "matched",
+      "automatic-timed": "matched",
+      "ethernet": "changed",
+      "decimal-looking": "rewritten",
+      "hex-letter": "rewritten",
+      "padded": "matched",
+      "padded-mixed": "rewritten",
+      "high-bit": "matched",
+      "all-bits": "matched",
+      "prefixed": "rejected",
+      "leading-zeros": "matched"
+    }
+  },
+  "scope": "Fixed synthetic command outcomes and two independent running configuration checks. No client requests, lease exchange, traffic, persistence across reload or managed device acceptance."
+}

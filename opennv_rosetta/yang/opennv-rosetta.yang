@@ -7001,7 +7001,7 @@ module opennv-rosetta {
           }
           leaf iaid {
             type uint32;
-            description "Explicit identity association ID. Absence is different from zero.";
+            description "Unsigned value of the hexadecimal identity association ID. Absence is different from zero.";
           }
           uses dhcpv6-delegation-lifetimes;
         }

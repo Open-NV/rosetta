@@ -137,7 +137,7 @@ Example links open the first case in each group. Vector includes independent exp
 | VRF and route leaking | V | [documented 4](#source-4) | — | [Vector 5](../../fixtures/typed/ios.json#L2116) · [Strict 1](../../fixtures/research/ios.json#L829) | RD, import/export RTs, address families, shared services, default VRF |
 | DHCP server | T | [vendor-pass 7](#source-7) | — | [Vector 1](../../fixtures/typed/ios.json#L3358) · [Strict 5](../../fixtures/research/ios.json#L66) | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
 | DHCP relay | V | — | — | [Vector 1](../../fixtures/typed/ios.json#L3026) · [Strict 1](../../fixtures/research/ios.json#L115) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
-| DHCPv6 | V | — | — | [Vector 9](../../fixtures/typed/ios.json#L5563) · [Strict 17](../../fixtures/research/ios.json#L962) | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
+| DHCPv6 | V | — | — | [Vector 12](../../fixtures/typed/ios.json#L5563) · [Strict 17](../../fixtures/research/ios.json#L962) | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
 | DNS proxy and forwarding | V | — | — | [Strict 1](../../fixtures/research/ios.json#L969) | Listen addresses, conditional forwarding, cache and static mappings |
 | FHRP HSRP | T | [vendor-pass 7](#source-7) | — | [Vector 4](../../fixtures/typed/ios.json#L1225) · [Strict 3](../../fixtures/research/ios.json#L381) | v1/v2, group ID, authentication, preempt, timers, virtual MAC and tracking |
 | FHRP VRRP | P | [caveat 6](#source-6) | — | [Vector 2](../../fixtures/typed/ios.json#L1429) · [Strict 3](../../fixtures/research/ios.json#L395) | v2/v3, VRID, owner, sync group, authentication and preemption |

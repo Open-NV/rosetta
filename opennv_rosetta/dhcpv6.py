@@ -508,7 +508,7 @@ def _parse_delegation(pool, line):
         valid, preferred = named[2], named[3]
     else:
         manual = re.fullmatch(
-            r"prefix-delegation (\S+) ([0-9A-Fa-f]+)(?: iaid ([0-9]{1,10}))?"
+            r"prefix-delegation (\S+) ([0-9A-Fa-f]+)(?: iaid ([0-9A-Fa-f]{1,8}))?"
             r"(?: lifetime (\S+) (\S+))?",
             line,
         )
@@ -516,7 +516,8 @@ def _parse_delegation(pool, line):
             raise ConfigError("Unsupported DHCPv6 prefix delegation")
         entry = {"prefix": _prefix(manual[1].lower()), "client-duid": manual[2].lower()}
         if manual[3] is not None:
-            entry["iaid"] = int(manual[3])
+            # The CLI field is hexadecimal even when it contains only digits.
+            entry["iaid"] = int(manual[3], 16)
         pool.setdefault("static-delegation", []).append(entry)
         valid, preferred = manual[4], manual[5]
     if valid is not None:
@@ -938,7 +939,7 @@ def render(platform, model):
                 for entry in row.get("static-delegation", []):
                     line = f" prefix-delegation {entry['prefix']} {entry['client-duid']}"
                     if "iaid" in entry:
-                        line += f" iaid {entry['iaid']}"
+                        line += f" iaid {entry['iaid']:08X}"
                     lines.append(line + _pd_lifetime(entry))
                 for entry in row.get("address-prefix", []):
                     line = " address prefix " + entry["prefix"]

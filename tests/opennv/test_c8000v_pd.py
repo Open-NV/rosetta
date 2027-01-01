@@ -121,3 +121,26 @@ def test_batch_pairs_small_job_and_reports_mismatches(tmp_path):
         projection({"manual": ("accepted", "1", "0"), "zero": ("rejected", "0", "0")})
     )
     assert batch.case_counts(iosxe, tmp_path) == {"passed": 22, "failed": 2}
+
+
+def test_rewrites_are_precomputed_per_binding_and_never_count_as_exact():
+    data = projection(
+        {
+            "explicit": ("accepted", "id-00000007", "id-00000007"),
+            "second-association": ("accepted", "omitted", "omitted"),
+            "padded": ("accepted", "1", "id-10"),
+        }
+    )
+    assert replay_pd.replay(data)["counts"] == {"matched": 21, "rewritten": 2, "changed": 1}
+    for mutation in (b"id-00000008", b"id-00000007 arbitrary text", b"id-12345678"):
+        with pytest.raises(ValueError):
+            replay_pd.replay(data.replace(b"id-00000007", mutation))
+    with pytest.raises(ValueError):
+        replay_pd.replay(data, initial=True)
+
+
+def test_extended_plan_must_be_complete():
+    old = b"\n".join(projection().splitlines()[:16]) + b"\n"
+    assert replay_pd.replay(old, initial=True)["counts"] == {"matched": 16}
+    with pytest.raises(ValueError):
+        replay_pd.replay(old)

@@ -3745,7 +3745,10 @@ def dhcpv6_vectors(platform, case):
         for tag, suffix, expected in (
             ("implicit", "", {}),
             ("zero", " iaid 0", {"iaid": 0}),
-            ("max", " iaid 4294967295", {"iaid": 4294967295}),
+            ("max", " iaid FFFFFFFF", {"iaid": 4294967295}),
+            ("hex-digits", " iaid 00000010", {"iaid": 16}),
+            ("hex-mixed", " iaid 0012ab34", {"iaid": 0x12AB34}),
+            ("high-bit", " iaid 80000000", {"iaid": 0x80000000}),
             (
                 "finite",
                 " iaid 7 lifetime 7200 1800",

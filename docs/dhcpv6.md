@@ -35,11 +35,17 @@ identity association (IAID) identifies a particular request by that client.
 Omitting it can change the allocation. Rosetta never fills in a missing ID
 with zero.
 
+Cisco's [IOS XE DHCP YANG module](https://github.com/YangModels/yang/blob/main/vendor/cisco/xe/17181/Cisco-IOS-XE-dhcp.yang#L2215-L2242)
+represents the association ID in hexadecimal. For example, the CLI value
+`00000010` means **16** in structured data. Rosetta writes eight hexadecimal
+digits on export. It rejects the ten-digit decimal spelling `4294967295`.
+For classic IOS, verify the spelling on your release before use.
+
 ```text
 ipv6 local pool BRANCHES 2001:db8:5100::/48 56
 ipv6 dhcp pool ACCESS
- prefix-delegation 2001:db8:200::/56 00030001020000000002 iaid 7 lifetime 7200 1800
- prefix-delegation 2001:db8:200:100::/56 00030001020000000002 iaid 7
+ prefix-delegation 2001:db8:200::/56 00030001020000000002 iaid 00000007 lifetime 7200 1800
+ prefix-delegation 2001:db8:200:100::/56 00030001020000000002 iaid 00000007
  prefix-delegation pool BRANCHES
 interface GigabitEthernet1
  ipv6 dhcp server ACCESS

@@ -136,7 +136,7 @@ Example links open the first case in each group. Vector includes independent exp
 | VRF and route leaking | V | [local-incomplete 221](#source-221) · [local-incomplete 306](#source-306) · [local-incomplete 370](#source-370) · [local-readback 383](#source-383) | [Path](../schema/search.md#match-iosxe-vrf-and-route-leaking) | [Vector 8](../../fixtures/typed/iosxe.json#L2414) · [Strict 2](../../fixtures/research/iosxe.json#L3) | RD, import/export RTs, address families, shared services, default VRF |
 | DHCP server | T | [vendor-pass 12](#source-12) · [local-readback 602](#source-602) · [local-incomplete 603](#source-603) · [local-readback 612](#source-612) · [local-incomplete 613](#source-613) · [local-readback 619](#source-619) | [Path](../schema/search.md#match-iosxe-dhcp-server) | [Vector 1](../../fixtures/typed/iosxe.json#L3685) · [Strict 4](../../fixtures/research/iosxe.json#L619) | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
 | DHCP relay | V | [local-readback 1160](#source-1160) · [local-readback 1200](#source-1200) · [local-readback 1505](#source-1505) · [local-incomplete 1506](#source-1506) | [Path](../schema/search.md#match-iosxe-dhcp-relay) | [Vector 1](../../fixtures/typed/iosxe.json#L3388) · [Strict 2](../../fixtures/research/iosxe.json#L129) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
-| DHCPv6 | V | [local-readback 1164](#source-1164) · [local-readback 1204](#source-1204) | [Path](../schema/search.md#match-iosxe-dhcpv6) | [Vector 9](../../fixtures/typed/iosxe.json#L6629) · [Strict 19](../../fixtures/research/iosxe.json#L633) | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
+| DHCPv6 | V | [local-readback 1164](#source-1164) · [local-readback 1204](#source-1204) · [local-readback 1774](#source-1774) · [local-rejection 1775](#source-1775) · [local-mismatch 1776](#source-1776) · [local-readback 1777](#source-1777) · [local-rejection 1778](#source-1778) · [local-mismatch 1779](#source-1779) | [Path](../schema/search.md#match-iosxe-dhcpv6) | [Vector 12](../../fixtures/typed/iosxe.json#L6629) · [Strict 19](../../fixtures/research/iosxe.json#L633) | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
 | DNS proxy and forwarding | V | [local-readback 1396](#source-1396) | — | [Strict 3](../../fixtures/research/iosxe.json#L640) | Listen addresses, conditional forwarding, cache and static mappings |
 | FHRP HSRP | T | [vendor-pass 12](#source-12) | [Path](../schema/search.md#match-iosxe-fhrp-hsrp) | [Vector 4](../../fixtures/typed/iosxe.json#L1471) · [Strict 2](../../fixtures/research/iosxe.json#L381) | v1/v2, group ID, authentication, preempt, timers, virtual MAC and tracking |
 | FHRP VRRP | V | [local-mismatch 1161](#source-1161) · [local-mismatch 1201](#source-1201) · [local-readback 1355](#source-1355) | [Path](../schema/search.md#match-iosxe-fhrp-vrrp) | [Vector 2](../../fixtures/typed/iosxe.json#L1675) · [Strict 5](../../fixtures/research/iosxe.json#L395) | v2/v3, VRID, owner, sync group, authentication and preemption |
@@ -1872,3 +1872,39 @@ Single client VLAN over IPv4 or IPv6 with a literal or interface source. The Eth
 **documented** · [Cisco SD-Routing enterprise security command reference](https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/command/reference/sd-routing-cr-book/m-sd-routing-enterprise-security-ssl-proxy-yang-commands.html)
 
 The device example places sslproxy alongside sd-routing. Only Manager-enrolled autonomous IOS XE is in scope. Bundle paths and trustpoint names are references only. No enrolled lab or policy installation verified.
+
+### Source 1774
+
+**local-readback** · [Catalyst 8000V 17.18.5 DHCPv6 delegation trial 1](../../fixtures/captures/iosxe/c8000v-dhcpv6-pd/trial-1/provenance.json)
+
+Eight of 16 commands matched both reads. Local pools, default and timed manual prefixes without IAIDs, infinite lifetimes, timed allocation and Ethernet attachment were retained. No lease was requested.
+
+### Source 1775
+
+**local-rejection** · [Catalyst 8000V 17.18.5 DHCPv6 delegation trial 1](../../fixtures/captures/iosxe/c8000v-dhcpv6-pd/trial-1/provenance.json)
+
+The router rejected the single lifetime infinite form and the ten-digit IAID 4294967295. Both commands are covered by negative parser tests.
+
+### Source 1776
+
+**local-mismatch** · [Catalyst 8000V 17.18.5 DHCPv6 delegation trial 1](../../fixtures/captures/iosxe/c8000v-dhcpv6-pd/trial-1/provenance.json)
+
+Five accepted association ID lines did not match the submitted spelling. Untimed automatic allocation matched only the first read. These checks alone cannot distinguish rewritten output from an incomplete console response.
+
+### Source 1777
+
+**local-readback** · [Catalyst 8000V 17.18.5 DHCPv6 delegation trial 2](../../fixtures/captures/iosxe/c8000v-dhcpv6-pd/trial-2/provenance.json)
+
+Both reads matched 12 commands exactly and 8 with the same eight-digit uppercase hexadecimal IAID. The submitted and saved forms of these 20 commands produce identical structured data. No client traffic was sent.
+
+### Source 1778
+
+**local-rejection** · [Catalyst 8000V 17.18.5 DHCPv6 delegation trial 2](../../fixtures/captures/iosxe/c8000v-dhcpv6-pd/trial-2/provenance.json)
+
+Single infinite lifetime, the ten-digit decimal IAID 4294967295 and the 0x10 spelling were rejected. All three are retained as negative cases.
+
+### Source 1779
+
+**local-mismatch** · [Catalyst 8000V 17.18.5 DHCPv6 delegation trial 2](../../fixtures/captures/iosxe/c8000v-dhcpv6-pd/trial-2/provenance.json)
+
+The server attachment on GigabitEthernet1 matched only on the second read. Both reads matched in trial 1. Further interface and client checks are required.

@@ -14,7 +14,7 @@ def _native(detail="prefix-delegation 2001:DB8:120::/56 00030001AABBCCDD iaid 0"
     "detail",
     [
         "prefix-delegation 2001:DB8:120::/56 00030001AABBCCDD iaid 0",
-        "prefix-delegation 2001:db8:121::/56 00030001AABBCCDD iaid 4294967295 lifetime 60 60",
+        "prefix-delegation 2001:db8:121::/56 00030001AABBCCDD iaid fFFFFFFf lifetime 60 60",
         "prefix-delegation 2001:db8:122::/56 00030001AABBCCDD lifetime infinite infinite",
         "prefix-delegation 2001:db8:123::/56 00030001AABBCCDD lifetime infinite 900",
         "prefix-delegation 2001:db8:124::/56 aabbcc",
@@ -75,7 +75,10 @@ def test_named_local_pool_delegation_roundtrips_with_optional_lifetimes(lifetime
         "prefix-delegation 2001:db8:120::/56 00030001aabbccdd lifetime 3600 infinite",
         "prefix-delegation 2001:db8:120::/56 " + "aa" * 131,
         "prefix-delegation 2001:db8:120::/56 xyz",
-        "prefix-delegation 2001:db8:120::/56 00030001aabbccdd iaid 4294967296",
+        "prefix-delegation 2001:db8:120::/56 00030001aabbccdd iaid 4294967295",
+        "prefix-delegation 2001:db8:120::/56 00030001aabbccdd iaid 100000000",
+        "prefix-delegation 2001:db8:120::/56 00030001aabbccdd iaid 0x10",
+        "prefix-delegation 2001:db8:120::/56 00030001aabbccdd iaid abcdg",
         "prefix-delegation 2001:db8:120::/56 00030001aabbccdd lifetime 59 60",
         "prefix-delegation 2001:db8:120::/56 00030001aabbccdd lifetime 60 61",
         "prefix-delegation 2001:db8:120::/56 00030001aabbccdd lifetime 60",
@@ -187,3 +190,22 @@ def test_many_client_prefixes_with_a_late_cross_pool_collision():
         addresses[-1]["prefix"] = collision
         with pytest.raises(ConfigError, match="overlaps"):
             validate(candidate)
+
+
+@pytest.mark.parametrize("platform", ["ios", "iosxe"])
+@pytest.mark.parametrize(
+    "text,number",
+    [
+        ("10", 16),
+        ("00000010", 16),
+        ("aB", 171),
+        ("80000000", 2147483648),
+        ("FFFFFFFF", 4294967295),
+    ],
+)
+def test_cli_ids_are_hex_even_without_letters(platform, text, number):
+    native = _native(f"prefix-delegation 2001:db8:120::/56 00030001020000000011 iaid {text}")
+    candidate = parse(platform, native)
+    entry = candidate[ROOT]["dhcpv6"]["server-pool"][0]["static-delegation"][0]
+    assert entry["iaid"] == number
+    assert f" iaid {number:08X}\n" in translate(platform, candidate)

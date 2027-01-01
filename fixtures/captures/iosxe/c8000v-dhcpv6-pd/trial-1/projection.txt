@@ -1,0 +1,16 @@
+source|accepted|1|1
+second-source|accepted|1|1
+manual|accepted|1|1
+explicit|accepted|0|0
+same-association|accepted|0|0
+second-association|accepted|0|0
+timed|accepted|1|1
+forever|accepted|1|1
+deprecated|accepted|1|1
+single-infinite|rejected|0|0
+zero|accepted|0|0
+maximum|rejected|0|0
+timed-association|accepted|0|0
+automatic|accepted|1|0
+automatic-timed|accepted|1|1
+ethernet|accepted|1|1

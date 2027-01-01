@@ -5610,7 +5610,7 @@
   },
   {
     "id": "dhcpv6-static-max",
-    "native": "ipv6 dhcp pool SITE\n prefix-delegation 2001:DB8:100::/56 0003000102000000000A iaid 4294967295\n",
+    "native": "ipv6 dhcp pool SITE\n prefix-delegation 2001:DB8:100::/56 0003000102000000000A iaid FFFFFFFF\n",
     "expected": {
       "opennv-rosetta:device": {
         "dhcpv6": {
@@ -5625,6 +5625,81 @@
                   "prefix": "2001:db8:100::/56",
                   "client-duid": "0003000102000000000a",
                   "iaid": 4294967295
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "dhcpv6-static-hex-digits",
+    "native": "ipv6 dhcp pool SITE\n prefix-delegation 2001:DB8:100::/56 0003000102000000000A iaid 00000010\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "server-pool": [
+            {
+              "profile": "ios",
+              "name": "SITE",
+              "mode": "stateful",
+              "dns-server": [],
+              "static-delegation": [
+                {
+                  "prefix": "2001:db8:100::/56",
+                  "client-duid": "0003000102000000000a",
+                  "iaid": 16
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "dhcpv6-static-hex-mixed",
+    "native": "ipv6 dhcp pool SITE\n prefix-delegation 2001:DB8:100::/56 0003000102000000000A iaid 0012ab34\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "server-pool": [
+            {
+              "profile": "ios",
+              "name": "SITE",
+              "mode": "stateful",
+              "dns-server": [],
+              "static-delegation": [
+                {
+                  "prefix": "2001:db8:100::/56",
+                  "client-duid": "0003000102000000000a",
+                  "iaid": 1223476
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "dhcpv6-static-high-bit",
+    "native": "ipv6 dhcp pool SITE\n prefix-delegation 2001:DB8:100::/56 0003000102000000000A iaid 80000000\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "server-pool": [
+            {
+              "profile": "ios",
+              "name": "SITE",
+              "mode": "stateful",
+              "dns-server": [],
+              "static-delegation": [
+                {
+                  "prefix": "2001:db8:100::/56",
+                  "client-duid": "0003000102000000000a",
+                  "iaid": 2147483648
                 }
               ]
             }
