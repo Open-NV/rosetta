@@ -44,9 +44,9 @@ def _schema() -> DataModel:
 def _leaves(record, *, omit=()):
     """FRR dataclass names match the YANG leaves after underscore conversion."""
     return {
-        name.replace("_", "-"): value
+        name.replace("_", "-"): list(value) if isinstance(value, tuple) else value
         for name, value in vars(record).items()
-        if name not in omit and value is not None and value is not False
+        if name not in omit and value is not None and value is not False and value != ()
     }
 
 
@@ -92,6 +92,8 @@ def _from_json(candidate: dict) -> FrrSplitConfig:
     interfaces = []
     for item in body.get("isis-interface", ()):
         fields = _params(item)
+        if "lfa_exclude_interfaces" in fields:
+            fields["lfa_exclude_interfaces"] = tuple(fields["lfa_exclude_interfaces"])
         # Older Python callers can use the dataclass's implicit IPv4 binding.
         # A structured input must explicitly identify each enabled family.
         fields.setdefault("ipv4", False)

@@ -41,6 +41,8 @@ module opennv-sonic-frr-routing {
       leaf ipv6 { type boolean; }
       leaf point-to-point { type boolean; }
       leaf passive { type boolean; }
+      leaf lfa-level2 { type boolean; }
+      leaf-list lfa-exclude-interfaces { type ifname; }
       leaf metric { type uint32 { range "0..16777215"; } }
       leaf hello-interval { type uint16 { range "1..600"; } }
       leaf hello-multiplier { type uint8 { range "2..100"; } }

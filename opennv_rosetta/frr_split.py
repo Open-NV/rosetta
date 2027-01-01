@@ -54,6 +54,8 @@ class IsisInterface:
     hello_interval_level2: int | None = None
     hello_multiplier_level1: int | None = None
     hello_multiplier_level2: int | None = None
+    lfa_level2: bool = False
+    lfa_exclude_interfaces: tuple[str, ...] = ()
 
     def __post_init__(self):
         # Before dual-stack bindings, ipv6=False selected IPv4 implicitly.
@@ -390,6 +392,15 @@ def validate_frr_split(config: FrrSplitConfig) -> FrrSplitConfig:
             or type(item.point_to_point) is not bool
             or type(item.ipv4) is not bool
             or type(item.passive) is not bool
+            or type(item.lfa_level2) is not bool
+            or not isinstance(item.lfa_exclude_interfaces, tuple)
+            or any(
+                not _valid_interface(name) or name == item.name
+                for name in item.lfa_exclude_interfaces
+            )
+            or len(set(item.lfa_exclude_interfaces)) != len(item.lfa_exclude_interfaces)
+            or (item.lfa_exclude_interfaces and not item.lfa_level2)
+            or (item.lfa_level2 and (item.passive or config.isis_router.level == "level-1"))
             or not (item.ipv4 or item.ipv6)
         ):
             raise _bad()
@@ -599,6 +610,20 @@ def parse_frr_split(text: str) -> FrrSplitConfig:
                     current["point_to_point"] = True
                 elif parts == ["isis", "passive"] and "isis_passive" not in current:
                     current["isis_passive"] = True
+                elif parts == ["isis", "fast-reroute", "lfa", "level-2"]:
+                    if "isis_lfa_level2" in current:
+                        raise _bad()
+                    current["isis_lfa_level2"] = True
+                elif (
+                    len(parts) == 7
+                    and parts[:5] == ["isis", "fast-reroute", "lfa", "level-2", "exclude"]
+                    and parts[5] == "interface"
+                    and _valid_interface(parts[6])
+                ):
+                    excludes = current.setdefault("isis_lfa_exclude_interfaces", [])
+                    if not isinstance(excludes, list) or parts[6] in excludes:
+                        raise _bad()
+                    excludes.append(parts[6])
                 elif len(parts) >= 2 and parts[0] == "isis" and parts[1] in _ISIS_LEVEL_OPTIONS:
                     _parse_level_option(current, parts)
                 elif len(parts) == 2 and parts[0] == "pbr-policy" and "pbr" not in current:
@@ -839,6 +864,8 @@ def parse_frr_split(text: str) -> FrrSplitConfig:
             point_to_point=data.get("point_to_point") is True,
             ipv4=data.get("isis_ipv4") is True,
             passive=data.get("isis_passive") is True,
+            lfa_level2=data.get("isis_lfa_level2") is True,
+            lfa_exclude_interfaces=tuple(data.get("isis_lfa_exclude_interfaces", [])),
             **{
                 key.removeprefix("isis_"): value
                 for key, value in data.items()
@@ -901,6 +928,10 @@ def render_frr_split(config: FrrSplitConfig) -> str:
             lines.append(" isis network point-to-point")
         if item.passive:
             lines.append(" isis passive")
+        if item.lfa_level2:
+            lines.append(" isis fast-reroute lfa level-2")
+            for excluded in item.lfa_exclude_interfaces:
+                lines.append(f" isis fast-reroute lfa level-2 exclude interface {excluded}")
         for option in _ISIS_LEVEL_OPTIONS:
             for suffix, level in zip(_ISIS_SUFFIXES, ("", " level-1", " level-2"), strict=True):
                 value = getattr(item, option.replace("-", "_") + suffix)
