@@ -15,7 +15,7 @@ from lab.sonic.split.eigrp.guest import PORTS, STEPS
 BASE = Path(__file__).resolve().parent
 OWNER = "opennv.rosetta.sonic.eigrp"
 SOURCES = {
-    "guest.py": "1b80fed37103221a9da45e296fc38bf67136c90cab513c0aba9ecbb322cb8cc1",
+    "guest.py": "6c6c653de81e89fa6af2251ecef0bf59f61d98a21f0e0830602119ac8cd6d9e0",
     "../interior/guest.py": "00f078f820da1a0575a97d92bce985c8a353edfcd13067bb86efa0e724d63607",
     "red-frr.cfg": "a67f2c51481c5d80dbe55c039336e3a78b8865dceff2448a6406fbcbe6efdfb3",
     "blue-frr.cfg": "5584626c28adec051f692ad46131b5c57d7c70a4b61b477dfdcf4352b3e563df",
@@ -59,7 +59,12 @@ def issues(report):
             peers = sample["neighbors"]
             paths = sample["installed_paths"]
             require(peers["Ethernet0"] == f"203.0.113.{3 - n}")
-            require(set(peers) <= set(PORTS) and paths and paths.items() <= peers.items())
+            require(set(peers) <= set(PORTS) and paths and set(paths) <= set(PORTS))
+            require(
+                all(addr == f"203.0.113.{3 - n + int(port[-1])}" for port, addr in paths.items())
+            )
+            if not paths.items() <= peers.items():
+                findings.append(f"{name}-{side}-path-without-neighbor")
             if "Ethernet4" in peers:
                 require(peers["Ethernet4"] == f"203.0.113.{7 - n}")
                 findings.append(f"{name}-{side}-unexpected-neighbor")

@@ -109,7 +109,8 @@ def read(lab, side, number):
         remote,
     )
     peers = neighbors(lab.vty(side, "-c", "show ip eigrp neighbor"), remote)
-    require(active.items() <= peers.items())
+    # Preserve a selected path even if its neighbor disappeared. The host
+    # reports the inconsistency instead of losing this negative observation.
     return {
         "neighbors": peers,
         "installed_paths": active,
