@@ -724,6 +724,9 @@ iosxr,typed,aclbind-ipv6-in,interface-acl,1
 iosxr,typed,aclbind-ipv6-out,interface-acl,1
 iosxr,typed,macsec-binding,interface-macsec-policy,1
 iosxr,typed,macsec-fallback,interface-macsec-policy,1
+iosxr,typed,cgnfw-session,nat-inside-vrf,1
+iosxr,typed,cgnfw-zero,nat-inside-vrf,1
+iosxr,typed,cgnfw-maximum,nat-inside-vrf,1
 iosxr,typed,rpl-1-0,route-policy-prefix-set,1
 iosxr,typed,rpl-1-100,route-policy-prefix-set,1
 iosxr,typed,rpl-1-300,route-policy-prefix-set,1
@@ -886,6 +889,13 @@ iosxr,hardware,iosxr-8000-mab-single-host-reauth,xr-mab-radius-server,1
 iosxr,hardware,iosxr-8000-mstp-edge-bpduguard,xr-mstp-interface,1
 iosxr,hardware,iosxr-8000-mstp-edge-bpduguard-root,xr-mstp-interface,1
 iosxr,hardware,iosxr-8000-mstp-ethernet-region,xr-mstp-interface,1
+iosxr,hardware,iosxr-asr9k-cgn-firewall-address-only,nat-inside-vrf,1
+iosxr,hardware,iosxr-asr9k-cgn-firewall-endpoint,nat-inside-vrf,1
+iosxr,hardware,iosxr-asr9k-cgn-firewall-mapped,nat-inside-vrf,1
+iosxr,hardware,iosxr-asr9k-cgn-firewall-mapped,nat-outside-vrf,1
+iosxr,hardware,iosxr-asr9k-cgn-firewall-session,nat-inside-vrf,1
+iosxr,hardware,iosxr-asr9k-cgn-firewall-window-maximum,nat-inside-vrf,1
+iosxr,hardware,iosxr-asr9k-cgn-firewall-window-zero,nat-inside-vrf,1
 iosxr,hardware,iosxr-asr9k-hardware-cgnat-nat44-vrf-map,nat-inside-vrf,1
 iosxr,hardware,iosxr-asr9k-hardware-cgnat-nat44-vrf-map,nat-outside-vrf,1
 iosxr,hardware,iosxr-l2-binding-fragment,interface-acl,1

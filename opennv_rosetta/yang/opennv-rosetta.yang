@@ -8,7 +8,8 @@ module opennv-rosetta {
      identify resources. Omitted configuration is unspecified.";
   revision 2027-01-01 {
     description
-      "Add managed IOS XE AppQoE service insertion, controllers, service
+      "Preserve IOS XR NAT44 TCP sequence checks and return filtering by inside VRF.
+       Add managed IOS XE AppQoE service insertion, controllers, service
        nodes, HTTP CONNECT and data redundancy elimination settings.
        Retain EOS port-channel LACP system identity, automatic Ethernet
        segment derivation and designated forwarder preferences.";
@@ -10088,9 +10089,23 @@ module opennv-rosetta {
           key "inside-vrf";
           min-elements 1;
           leaf inside-vrf { type identifier; }
-          leaf outside-vrf { type identifier; mandatory true; }
+          must "outside-vrf or filter-policy or tcp-sequence-check";
+          must "boolean(outside-vrf) = boolean(address-pool)";
+          must "not(outside-service-app) or outside-vrf";
+          leaf outside-vrf { type identifier; }
           leaf outside-service-app { type identifier; }
-          leaf address-pool { type prefix; mandatory true; }
+          leaf address-pool { type prefix; }
+          leaf filter-policy {
+            type enumeration { enum address-and-port; enum address-only; }
+            description "Remote endpoint fields checked on return traffic.";
+          }
+          container tcp-sequence-check {
+            presence "Check TCP sequence numbers against the NAT44 session.";
+            leaf difference-window {
+              type uint32 { range "0..1073725440"; }
+              description "Explicit window. Omission preserves the bare sequence-check command.";
+            }
+          }
         }
       }
     }

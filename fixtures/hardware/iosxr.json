@@ -1105,5 +1105,59 @@
     "native": "no hw-module profile stats acl-permit",
     "scope": "Cisco 8000 global ACL permit statistics selection on supported XR software. Hardware activation can require a card or router reload.",
     "verification": "Check the active hardware state and verify any card or router restart requirement before attaching a bridge filter."
+  },
+  {
+    "id": "iosxr-asr9k-cgn-firewall-session",
+    "feature": "Firewall",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/cgnat/configuration/guide/b-cgnat-cg-asr9k-26xx.pdf#page=132",
+    "assumption": "The bare check has no explicit difference window. Service setup and the VRF mapping are external.",
+    "native": "service cgn LAB-CGN\n service-type nat44 LAB-NAT\n  inside-vrf LAB-IN\n   firewall protocol tcp\n    sequence-check",
+    "scope": "Cisco ASR 9000, IOS XR 26.x CGv6 guide, NAT44 on a physical VSM. Requires an isolated service and inside VRF.",
+    "verification": "Check the running configuration for a bare command and compare NAT44 sequence counters before and after a controlled TCP session."
+  },
+  {
+    "id": "iosxr-asr9k-cgn-firewall-window-zero",
+    "feature": "Firewall",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/cgnat/configuration/guide/b-cgnat-cg-asr9k-26xx.pdf#page=54",
+    "assumption": "Zero is the documented lower bound. The device may normalize it on readback.",
+    "native": "service cgn LAB-CGN\n service-type nat44 LAB-NAT\n  inside-vrf LAB-IN\n   firewall protocol tcp\n    sequence-check 0",
+    "scope": "Cisco ASR 9000, IOS XR 26.x CGv6 guide, NAT44 on a physical VSM. Requires an isolated service and inside VRF.",
+    "verification": "Check whether zero survives a commit and readback. Compare session counters and TCP delivery with the bare form."
+  },
+  {
+    "id": "iosxr-asr9k-cgn-firewall-window-maximum",
+    "feature": "Firewall",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/cgnat/configuration/guide/b-cgnat-cg-asr9k-26xx.pdf#page=54",
+    "assumption": "The upper bound comes from the procedure. The value is synthetic and is not an operating recommendation.",
+    "native": "service cgn LAB-CGN\n service-type nat44 LAB-NAT\n  inside-vrf LAB-IN\n   firewall protocol tcp\n    sequence-check 1073725440",
+    "scope": "Cisco ASR 9000, IOS XR 26.x CGv6 guide, NAT44 on a physical VSM. Requires an isolated service and inside VRF.",
+    "verification": "Record acceptance, readback and session counters at the upper bound. Restore the lab baseline before the next check."
+  },
+  {
+    "id": "iosxr-asr9k-cgn-firewall-endpoint",
+    "feature": "Firewall",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/cgnat/configuration/guide/b-cgnat-cg-asr9k-26xx.pdf#page=56",
+    "assumption": "The service has an existing translation. The remote address and port both participate in return filtering.",
+    "native": "service cgn LAB-CGN\n service-type nat44 LAB-NAT\n  inside-vrf LAB-IN\n   filter-policy",
+    "scope": "Cisco ASR 9000, IOS XR 26.x CGv6 guide, NAT44 on a physical VSM. Requires an isolated service and inside VRF.",
+    "verification": "Compare replies from the original endpoint and a different port on that same address. Record accepted and dropped counts per VRF."
+  },
+  {
+    "id": "iosxr-asr9k-cgn-firewall-address-only",
+    "feature": "Firewall",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/cgnat/configuration/guide/b-cgnat-cg-asr9k-26xx.pdf#page=56",
+    "assumption": "The remote address still matters when matching the remote port is disabled.",
+    "native": "service cgn LAB-CGN\n service-type nat44 LAB-NAT\n  inside-vrf LAB-IN\n   filter-policy ignore-port",
+    "scope": "Cisco ASR 9000, IOS XR 26.x CGv6 guide, NAT44 on a physical VSM. Requires an isolated service and inside VRF.",
+    "verification": "Compare replies from the original endpoint, another port on the same host and a separate host with the same port. Check counters and delivery."
+  },
+  {
+    "id": "iosxr-asr9k-cgn-firewall-mapped",
+    "feature": "Firewall",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/cgnat/configuration/guide/b-cgnat-cg-asr9k-26xx.pdf#page=54",
+    "assumption": "Combines separate mapping, filter and sequence examples. Verify compatibility on the exact build with an existing service application and isolated Ethernet peers.",
+    "native": "service cgn LAB-CGN\n service-type nat44 LAB-NAT\n  inside-vrf LAB-IN\n   map outside-vrf LAB-OUT outsideServiceApp ServiceApp2 address-pool 198.51.100.0/24\n   filter-policy\n   firewall protocol tcp\n    sequence-check 10",
+    "scope": "Cisco ASR 9000, IOS XR 26.x CGv6 guide, NAT44 on a physical VSM. Requires an isolated service and inside VRF.",
+    "verification": "Read back the complete VRF hierarchy. Match NAT44 session entries, return-filter counters and TCP delivery to each VRF and confirm removal restores the lab baseline."
   }
 ]

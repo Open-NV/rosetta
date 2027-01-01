@@ -144,6 +144,7 @@ VECTOR_FEATURE = {
     "managedprefix": "Central control policy",
     "routemap": "Route maps",
     "rpl": "Routing Policy Language",
+    "cgnfw": "Firewall",
     "tloc": "TLOC extension",
     "macsec": "MACsec policy",
     "portsecurity": "Port security",

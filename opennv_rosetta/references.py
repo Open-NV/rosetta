@@ -975,7 +975,8 @@ def check_references(
     for index, service in enumerate(translation.get("cgn-service", []), 1):
         for mapping in service["vrf-map"]:
             for key in ("inside-vrf", "outside-vrf"):
-                ref("nat-" + key, index, mapping[key] in vrfs)
+                if key in mapping:
+                    ref("nat-" + key, index, mapping[key] in vrfs)
 
     from . import large_community as large
 

@@ -254,7 +254,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | MAC ACLs | P | P | ? | P | P | P | P | P | EtherType, VLAN, masks, port/VLAN ACLs, statistics and hardware resources |
 | ACL bindings | P | P | C | P | P | P | P | V | Routed, bridged, management, control plane, ingress/egress and detach order |
 | Control-plane policing | P | P | C | P | P | P | P | P | Class maps, system policies, ACL match, exception rates and punt paths |
-| Firewall | P | V | C | ? | ? | ? | ? | V | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |
+| Firewall | P | V | C | ? | H | ? | ? | V | Zones, pairs, state, inspect, default actions, groups, logs, session timeouts, CGN TCP sequence checks and return filters |
 | Threat and content policy | X | P | C | - | - | - | - | P | IDS/IPS, URL filtering, app classification, update feeds and inspection |
 | MACsec policy | P | P | C | P | P | P | P | V | MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay |
 | MACsec forwarding | H | H | H | H | H | H | H | P | Endpoint key rollover, peer fallback, encrypted packet counters, replay drops, line rate and separate tagged frame transit |

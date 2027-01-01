@@ -241,7 +241,7 @@ Example links open the first case in each group. Vector includes independent exp
 | MAC ACLs | P | — | — | [Vector 2](../../fixtures/typed/ios.json#L3823) · [Strict 1](../../fixtures/research/ios.json#L731) | EtherType, VLAN, masks, port/VLAN ACLs, statistics and hardware resources |
 | ACL bindings | P | — | — | [Vector 4](../../fixtures/typed/ios.json#L148) · [Strict 1](../../fixtures/research/ios.json#L738) | Routed, bridged, management, control plane, ingress/egress and detach order |
 | Control-plane policing | P | — | — | [Strict 1](../../fixtures/research/ios.json#L745) | Class maps, system policies, ACL match, exception rates and punt paths |
-| Firewall | P | [caveat 6](#source-6) | — | [Strict 3](../../fixtures/research/ios.json#L1032) | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |
+| Firewall | P | [caveat 6](#source-6) | — | [Strict 3](../../fixtures/research/ios.json#L1032) | Zones, pairs, state, inspect, default actions, groups, logs, session timeouts, CGN TCP sequence checks and return filters |
 | Threat and content policy | X | [excluded 8](#source-8) | — | [Vector 2](../../fixtures/typed/ios.json#L4166) · [Plan 1](../../fixtures/hardware/ios.json#L201) | IDS/IPS, URL filtering, app classification, update feeds and inspection |
 | MACsec policy | P | — | — | [Strict 1](../../fixtures/research/ios.json#L892) | MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay |
 | MACsec forwarding | H | — | — | [Plan 2](../../fixtures/hardware/ios.json#L57) | Endpoint key rollover, peer fallback, encrypted packet counters, replay drops, line rate and separate tagged frame transit |

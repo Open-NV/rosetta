@@ -555,6 +555,10 @@ LAB_OBJECTIVES = {
         "programming, permit statistics compatibility and rule order. Check incoming router "
         "advertisements, ordinary IPv6 and neighbor discovery in both directions"
     ),
+    ("iosxr", "Firewall"): (
+        "On an ASR 9000 VSM, check per-VRF NAT44 session counters and return traffic "
+        "with each TCP sequence window and with or without remote port matching"
+    ),
     ("iosxr", "Ethernet WAN"): (
         "Check both ends of the Ethernet handoff for matching VLANs, VRF isolation, IPv4 and "
         "IPv6 reachability, path MTU and recovery after a link interruption"

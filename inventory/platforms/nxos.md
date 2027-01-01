@@ -241,7 +241,7 @@ Example links open the first case in each group. Vector includes independent exp
 | MAC ACLs | P | — | — | [Vector 2](../../fixtures/typed/nxos.json#L3801) · [Strict 1](../../fixtures/research/nxos.json#L605) | EtherType, VLAN, masks, port/VLAN ACLs, statistics and hardware resources |
 | ACL bindings | P | — | — | [Vector 4](../../fixtures/typed/nxos.json#L148) · [Strict 1](../../fixtures/research/nxos.json#L52) · [Inspect 1](../../fixtures/research/nxos.json#L640) | Routed, bridged, management, control plane, ingress/egress and detach order |
 | Control-plane policing | P | — | [Path](../schema/search.md#match-nxos-control-plane-policing) | [Strict 1](../../fixtures/research/nxos.json#L612) | Class maps, system policies, ACL match, exception rates and punt paths |
-| Firewall | ? | — | — | — | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |
+| Firewall | ? | — | — | — | Zones, pairs, state, inspect, default actions, groups, logs, session timeouts, CGN TCP sequence checks and return filters |
 | Threat and content policy | - | — | — | — | IDS/IPS, URL filtering, app classification, update feeds and inspection |
 | MACsec policy | P | [documented 1539](#source-1539) | [Path](../schema/search.md#match-nxos-macsec-policy) | [Vector 15](../../fixtures/typed/nxos.json#L397) · [Strict 4](../../fixtures/research/nxos.json#L66) · [Inspect 2](../../fixtures/research/nxos.json#L59) | MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay |
 | MACsec forwarding | H | — | — | [Plan 2](../../fixtures/hardware/nxos.json#L57) | Endpoint key rollover, peer fallback, encrypted packet counters, replay drops, line rate and separate tagged frame transit |

@@ -900,6 +900,82 @@
     }
   },
   {
+    "id": "cgnfw-session",
+    "native": "service cgn BORDER\n service-type nat44 EDGE\n  inside-vrf CUSTOMER\n   filter-policy\n   firewall protocol tcp\n    sequence-check\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "nat44": {
+          "profile": "iosxr",
+          "cgn-service": [
+            {
+              "name": "BORDER",
+              "service-type-name": "EDGE",
+              "vrf-map": [
+                {
+                  "inside-vrf": "CUSTOMER",
+                  "filter-policy": "address-and-port",
+                  "tcp-sequence-check": {}
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "cgnfw-zero",
+    "native": "service cgn BORDER\n service-type nat44 EDGE\n  inside-vrf CUSTOMER\n   filter-policy ignore-port\n   firewall protocol tcp\n    sequence-check 0\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "nat44": {
+          "profile": "iosxr",
+          "cgn-service": [
+            {
+              "name": "BORDER",
+              "service-type-name": "EDGE",
+              "vrf-map": [
+                {
+                  "inside-vrf": "CUSTOMER",
+                  "filter-policy": "address-only",
+                  "tcp-sequence-check": {
+                    "difference-window": 0
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "cgnfw-maximum",
+    "native": "service cgn BORDER\n service-type nat44 EDGE\n  inside-vrf CUSTOMER\n   filter-policy\n   firewall protocol tcp\n    sequence-check 1073725440\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "nat44": {
+          "profile": "iosxr",
+          "cgn-service": [
+            {
+              "name": "BORDER",
+              "service-type-name": "EDGE",
+              "vrf-map": [
+                {
+                  "inside-vrf": "CUSTOMER",
+                  "filter-policy": "address-and-port",
+                  "tcp-sequence-check": {
+                    "difference-window": 1073725440
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "rpl-0-0",
     "native": "route-policy LAB\n pass\nend-policy\n",
     "expected": {

@@ -186,7 +186,7 @@ Use the Rosetta name as the OS argument in each command.
 | Cisco IOS XE (standalone) | `iosxe` | 170 |
 | Cisco IOS XE (SD-WAN managed) | `iosxe_sdwan` | 143 |
 | Cisco NX-OS | `nxos` | 160 |
-| Cisco IOS XR | `iosxr` | 157 |
+| Cisco IOS XR | `iosxr` | 158 |
 | Arista EOS | `eos` | 154 |
 | SONiC | `sonic` | 123 |
 | VyOS | `vyos` | 144 |
@@ -315,7 +315,7 @@ Open a table to see what Rosetta can read and write for that OS. Each entry has 
 | Multicast | IGMP and MLD · Snooping · PIM · MSDP and anycast RP · VPN multicast |
 | Transport | MPLS forwarding · LDP · RSVP-TE · L2VPN · VPLS · L3VPN · SR-MPLS · SRv6 · SR policy and PCEP · Ethernet OAM |
 | Overlay | GRE and IP tunnels · VXLAN · EVPN · EVPN multihoming · DC interconnect · [ASR 9000 LISP mappings and filters](docs/xr-lisp.md) |
-| Security | Standard IPv4 ACLs · Extended IPv4 ACLs · IPv6 ACLs · MAC ACLs · ACL bindings · Control-plane policing · MACsec policy · MACsec forwarding · IPsec and IKE · TrustSec |
+| Security | Standard IPv4 ACLs · Extended IPv4 ACLs · IPv6 ACLs · MAC ACLs · ACL bindings · Control-plane policing · [ASR 9000 NAT44 TCP sequence checks and return filters](docs/iosxr-cgn-firewall.md) · MACsec policy · MACsec forwarding · IPsec and IKE · TrustSec |
 | Access | BNG and service policies |
 | QoS | Classification · Marking and trust · Policing · Shaping and scheduling · Buffers and WRED · Lossless Ethernet · TCAM and hardware profiles |
 | Platform | IOS XR hierarchy |

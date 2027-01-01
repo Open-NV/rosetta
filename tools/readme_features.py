@@ -35,6 +35,9 @@ FEATURE_NAMES = {
     ("iosxr", "Boot and upgrade"): "Firmware upgrades and line card restart settings",
     ("iosxr", "Chassis and stacking"): "Chassis power and line cards",
     ("iosxr", "IPv6 first-hop security"): "IPv6 router advertisement filtering",
+    ("iosxr", "Firewall"): (
+        "[ASR 9000 NAT44 TCP sequence checks and return filters](docs/iosxr-cgn-firewall.md)"
+    ),
     ("nxos", "GENEVE and GRETAP"): "GENEVE hardware setting",
     ("sonic", "IPv6 first-hop security"): (
         "[Static IPv6 router advertisement and DHCPv6 filters](lab/sonic/first_hop/README.md)"

@@ -4142,6 +4142,54 @@ The explicit removal command differs from an omitted hardware profile.
 
 **Verification required**  Check the active hardware state and verify any card or router restart requirement before attaching a bridge filter.
 
+### iosxr-asr9k-cgn-firewall-session
+
+**Firewall** · Cisco ASR 9000, IOS XR 26.x CGv6 guide, NAT44 on a physical VSM. Requires an isolated service and inside VRF. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/cgnat/configuration/guide/b-cgnat-cg-asr9k-26xx.pdf#page=132)
+
+The bare check has no explicit difference window. Service setup and the VRF mapping are external.
+
+**Verification required**  Check the running configuration for a bare command and compare NAT44 sequence counters before and after a controlled TCP session.
+
+### iosxr-asr9k-cgn-firewall-window-zero
+
+**Firewall** · Cisco ASR 9000, IOS XR 26.x CGv6 guide, NAT44 on a physical VSM. Requires an isolated service and inside VRF. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/cgnat/configuration/guide/b-cgnat-cg-asr9k-26xx.pdf#page=54)
+
+Zero is the documented lower bound. The device may normalize it on readback.
+
+**Verification required**  Check whether zero survives a commit and readback. Compare session counters and TCP delivery with the bare form.
+
+### iosxr-asr9k-cgn-firewall-window-maximum
+
+**Firewall** · Cisco ASR 9000, IOS XR 26.x CGv6 guide, NAT44 on a physical VSM. Requires an isolated service and inside VRF. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/cgnat/configuration/guide/b-cgnat-cg-asr9k-26xx.pdf#page=54)
+
+The upper bound comes from the procedure. The value is synthetic and is not an operating recommendation.
+
+**Verification required**  Record acceptance, readback and session counters at the upper bound. Restore the lab baseline before the next check.
+
+### iosxr-asr9k-cgn-firewall-endpoint
+
+**Firewall** · Cisco ASR 9000, IOS XR 26.x CGv6 guide, NAT44 on a physical VSM. Requires an isolated service and inside VRF. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/cgnat/configuration/guide/b-cgnat-cg-asr9k-26xx.pdf#page=56)
+
+The service has an existing translation. The remote address and port both participate in return filtering.
+
+**Verification required**  Compare replies from the original endpoint and a different port on that same address. Record accepted and dropped counts per VRF.
+
+### iosxr-asr9k-cgn-firewall-address-only
+
+**Firewall** · Cisco ASR 9000, IOS XR 26.x CGv6 guide, NAT44 on a physical VSM. Requires an isolated service and inside VRF. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/cgnat/configuration/guide/b-cgnat-cg-asr9k-26xx.pdf#page=56)
+
+The remote address still matters when matching the remote port is disabled.
+
+**Verification required**  Compare replies from the original endpoint, another port on the same host and a separate host with the same port. Check counters and delivery.
+
+### iosxr-asr9k-cgn-firewall-mapped
+
+**Firewall** · Cisco ASR 9000, IOS XR 26.x CGv6 guide, NAT44 on a physical VSM. Requires an isolated service and inside VRF. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/cgnat/configuration/guide/b-cgnat-cg-asr9k-26xx.pdf#page=54)
+
+Combines separate mapping, filter and sequence examples. Verify compatibility on the exact build with an existing service application and isolated Ethernet peers.
+
+**Verification required**  Read back the complete VRF hierarchy. Match NAT44 session entries, return-filter counters and TCP delivery to each VRF and confirm removal restores the lab baseline.
+
 ## [eos](../fixtures/hardware/eos.json)
 
 ### eos-7050-ptp-boundary-clock

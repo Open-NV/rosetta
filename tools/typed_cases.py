@@ -4455,6 +4455,28 @@ def vectors(platform):
                 **{"sd-wan": {"prefix-object": [item]}},
             )
     if xr:
+        for suffix, policy, window in (
+            ("session", "address-and-port", None),
+            ("zero", "address-only", 0),
+            ("maximum", "address-and-port", 1073725440),
+        ):
+            check = {} if window is None else {"difference-window": window}
+            entry = {
+                "inside-vrf": "CUSTOMER",
+                "filter-policy": policy,
+                "tcp-sequence-check": check,
+            }
+            native = (
+                "service cgn BORDER\n service-type nat44 EDGE\n  inside-vrf CUSTOMER\n"
+                "   filter-policy"
+                + (" ignore-port" if policy == "address-only" else "")
+                + "\n   firewall protocol tcp\n    sequence-check"
+                + (f" {window}" if window is not None else "")
+            )
+            service = {"name": "BORDER", "service-type-name": "EDGE", "vrf-map": [entry]}
+            yield case(
+                "cgnfw-" + suffix, native, nat44={"profile": "iosxr", "cgn-service": [service]}
+            )
         for ref in (False, True):
             for value in (None, 100, 300):
                 item = {"name": "LAB"}

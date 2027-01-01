@@ -1135,6 +1135,17 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
             issues.add("snmp-view-wildcard-review-required")
     if "snmp-notifications" in device:
         issues.add("snmp-notification-delivery-review-required")
+    for service in device.get("nat44", {}).get("cgn-service", []):
+        for row in service["vrf-map"]:
+            if not row.keys() & {"tcp-sequence-check", "filter-policy"}:
+                continue
+            issues.add("iosxr-cgn-firewall-vsm-and-session-review-required")
+            if "outside-vrf" not in row:
+                issues.add("iosxr-cgn-firewall-vrf-map-missing")
+            if row.get("filter-policy") == "address-only":
+                issues.add("iosxr-cgn-firewall-return-port-not-checked")
+            if "difference-window" in row.get("tcp-sequence-check", {}):
+                issues.add("iosxr-cgn-firewall-explicit-tcp-window")
     if nat := device.get("vyos-nat"):
         if "nat64" in nat:
             issues.add("vyos-nat64-prefix-routing-and-kernel-port-review-required")

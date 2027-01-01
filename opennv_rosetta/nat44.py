@@ -159,20 +159,33 @@ class Parser:
         _check(s.parents[1] == "service-type nat44 " + row.get("service-type-name", ""))
         if len(s.parents) == 2 and (m := re.fullmatch(r"inside-vrf (\S+)", line)):
             return _append(row, "vrf-map", {"inside-vrf": m[1]})
-        if len(s.parents) == 3 and (
-            m := re.fullmatch(
-                r"map outside-vrf (\S+)(?: outsideServiceApp (\S+))? address-pool (\S+)", line
-            )
+        if len(s.parents) not in (3, 4):
+            return False
+        _check(row.get("vrf-map"))
+        entry = row["vrf-map"][-1]
+        _check(s.parents[2] == "inside-vrf " + entry["inside-vrf"])
+        if len(s.parents) == 4:
+            if s.parents[3] != "firewall protocol tcp":
+                return False
+            m = re.fullmatch(r"sequence-check(?: (0|[1-9][0-9]{0,9}))?", line)
+            _check(m and "tcp-sequence-check" in entry and entry["tcp-sequence-check"] is None)
+            entry["tcp-sequence-check"] = {"difference-window": int(m[1])} if m[1] else {}
+        elif line == "firewall protocol tcp":
+            # An unfinished header must fail validation. {} means an explicit bare check.
+            _assign(entry, "tcp-sequence-check", None)
+        elif line in ("filter-policy", "filter-policy ignore-port"):
+            policy = "address-and-port" if line == "filter-policy" else "address-only"
+            _assign(entry, "filter-policy", policy)
+        elif m := re.fullmatch(
+            r"map outside-vrf (\S+)(?: outsideServiceApp (\S+))? address-pool (\S+)", line
         ):
-            _check(row.get("vrf-map"))
-            entry = row["vrf-map"][-1]
-            _check(s.parents[2] == "inside-vrf " + entry["inside-vrf"])
             _assign(entry, "outside-vrf", m[1])
             if m[2]:
                 entry["outside-service-app"] = m[2]
             entry["address-pool"] = m[3]
-            return True
-        return False
+        else:
+            return False
+        return True
 
     def vyos(self, words):
         if words[:2] != ("set", "nat"):
@@ -385,7 +398,11 @@ def validate(device):
         _rule(row)
     for service in data.get(CGN, []):
         for row in service["vrf-map"]:
-            _check(ip(row["address-pool"], "network", 4) == row["address-pool"])
+            if "address-pool" in row:
+                _check(ip(row["address-pool"], "network", 4) == row["address-pool"])
+            check = row.get("tcp-sequence-check", {})
+            if "difference-window" in check:
+                _check(type(check["difference-window"]) is int)
 
 
 def _sonic_options(row):
@@ -464,18 +481,21 @@ def lines(data):
         yield " service-type nat44 " + service["service-type-name"]
         for row in service["vrf-map"]:
             yield "  inside-vrf " + row["inside-vrf"]
-            suffix = (
-                " outsideServiceApp " + row["outside-service-app"]
-                if "outside-service-app" in row
-                else ""
-            )
-            yield (
-                "   map outside-vrf "
-                + row["outside-vrf"]
-                + suffix
-                + " address-pool "
-                + row["address-pool"]
-            )
+            if "outside-vrf" in row:
+                suffix = (
+                    " outsideServiceApp " + row["outside-service-app"]
+                    if "outside-service-app" in row
+                    else ""
+                )
+                yield f"   map outside-vrf {row['outside-vrf']}{suffix} address-pool {row['address-pool']}"
+            if "filter-policy" in row:
+                suffix = " ignore-port" if row["filter-policy"] == "address-only" else ""
+                yield "   filter-policy" + suffix
+            if "tcp-sequence-check" in row:
+                window = row["tcp-sequence-check"].get("difference-window")
+                yield "   firewall protocol tcp"
+                yield "    sequence-check" + (f" {window}" if window is not None else "")
+                yield "   !"
             yield "  !"
         yield " !"
         yield "!"

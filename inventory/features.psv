@@ -158,7 +158,7 @@ Security|IPv6 ACLs|Prefix, extension headers, ND/ICMPv6, ports, fragments and di
 Security|MAC ACLs|EtherType, VLAN, masks, port/VLAN ACLs, statistics and hardware resources|P|P|?|P|P|P|P|P
 Security|ACL bindings|Routed, bridged, management, control plane, ingress/egress and detach order|P|P|C|P|P|P|P|V
 Security|Control-plane policing|Class maps, system policies, ACL match, exception rates and punt paths|P|P|C|P|P|P|P|P
-Security|Firewall|Zones, pairs, state, inspect, default actions, groups, logs and session timeouts|P|V|C|?|?|?|?|V
+Security|Firewall|Zones, pairs, state, inspect, default actions, groups, logs, session timeouts, CGN TCP sequence checks and return filters|P|V|C|?|H|?|?|V
 Security|Threat and content policy|IDS/IPS, URL filtering, app classification, update feeds and inspection|X|P|C|-|-|-|-|P
 Security|MACsec policy|MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay|P|P|C|P|P|P|P|V
 Security|MACsec forwarding|Endpoint key rollover, peer fallback, encrypted packet counters, replay drops, line rate and separate tagged frame transit|H|H|H|H|H|H|H|P

@@ -363,6 +363,160 @@
     "syntax_sha256": "a2e9266535943f600b0e6667d574b3901adb7de37d6ce2599f11202dbf1185e9",
     "typed": null
   },
+  "iosxr-asr9k-cgn-firewall-address-only": {
+    "native_sha256": "ad3df4b5b055e5a08158e49e324d9423cad87aa3c8dcf14f29577442d0af82b8",
+    "statements": 4,
+    "syntax_sha256": "94376635136d6f1aee9516cebca284b04c159d602eb2b3d8744a76fa81ece7b7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "nat44": {
+          "cgn-service": [
+            {
+              "name": "LAB-CGN",
+              "service-type-name": "LAB-NAT",
+              "vrf-map": [
+                {
+                  "filter-policy": "address-only",
+                  "inside-vrf": "LAB-IN"
+                }
+              ]
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-asr9k-cgn-firewall-endpoint": {
+    "native_sha256": "fd333405e4c5b516ec805f5643cbf4c4a1a493ca250dddfc26f2d24dea15fa6e",
+    "statements": 4,
+    "syntax_sha256": "28a2cf65d1b69998594f08f0b46089c2c5b698c3f4de6b6bda498e03b80e3be0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "nat44": {
+          "cgn-service": [
+            {
+              "name": "LAB-CGN",
+              "service-type-name": "LAB-NAT",
+              "vrf-map": [
+                {
+                  "filter-policy": "address-and-port",
+                  "inside-vrf": "LAB-IN"
+                }
+              ]
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-asr9k-cgn-firewall-mapped": {
+    "native_sha256": "6f3f5344ab8bd8bba3f2ea0c2d702fd441ea5e93db442e631d1b47adaecf2af8",
+    "statements": 7,
+    "syntax_sha256": "2525c18a2f6a3fe3199f890535dd10625498e4dce26752e852444a068574d5fa",
+    "typed": {
+      "opennv-rosetta:device": {
+        "nat44": {
+          "cgn-service": [
+            {
+              "name": "LAB-CGN",
+              "service-type-name": "LAB-NAT",
+              "vrf-map": [
+                {
+                  "address-pool": "198.51.100.0/24",
+                  "filter-policy": "address-and-port",
+                  "inside-vrf": "LAB-IN",
+                  "outside-service-app": "ServiceApp2",
+                  "outside-vrf": "LAB-OUT",
+                  "tcp-sequence-check": {
+                    "difference-window": 10
+                  }
+                }
+              ]
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-asr9k-cgn-firewall-session": {
+    "native_sha256": "ab6b0ea86f58eb7aafc87e028b8ae3c2fa5ed661c8b2cbae8f3189e0c6e1bc5a",
+    "statements": 5,
+    "syntax_sha256": "e9624e252b4683351d616c6ec0a4c669b5931490f9db162437ecf15a868df08a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "nat44": {
+          "cgn-service": [
+            {
+              "name": "LAB-CGN",
+              "service-type-name": "LAB-NAT",
+              "vrf-map": [
+                {
+                  "inside-vrf": "LAB-IN",
+                  "tcp-sequence-check": {}
+                }
+              ]
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-asr9k-cgn-firewall-window-maximum": {
+    "native_sha256": "346d2b89ab8d3659b21892adac5f2583fb1728cbef1d5fad9a7dcb4d77c48573",
+    "statements": 5,
+    "syntax_sha256": "1b889e62bf67797d4597aa47b339a2c583fb1e90bbaeb098fe6d4e53e250fe96",
+    "typed": {
+      "opennv-rosetta:device": {
+        "nat44": {
+          "cgn-service": [
+            {
+              "name": "LAB-CGN",
+              "service-type-name": "LAB-NAT",
+              "vrf-map": [
+                {
+                  "inside-vrf": "LAB-IN",
+                  "tcp-sequence-check": {
+                    "difference-window": 1073725440
+                  }
+                }
+              ]
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-asr9k-cgn-firewall-window-zero": {
+    "native_sha256": "a9ace7256f23bba182c2559d534d8cfeaf0a091d712a211716ffa7e67b0b781f",
+    "statements": 5,
+    "syntax_sha256": "ddaa50ff598ca98554fef042ddd8a0bc1497a0becfe304596d5aec9753eafd0c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "nat44": {
+          "cgn-service": [
+            {
+              "name": "LAB-CGN",
+              "service-type-name": "LAB-NAT",
+              "vrf-map": [
+                {
+                  "inside-vrf": "LAB-IN",
+                  "tcp-sequence-check": {
+                    "difference-window": 0
+                  }
+                }
+              ]
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
   "iosxr-asr9k-cts-enable-enhanced-ethernet": {
     "native_sha256": "d2b22db5974cc00997c76a49b5cad53a3aa2cc44837ac8f2aabee4d2e9504727",
     "statements": 1,
