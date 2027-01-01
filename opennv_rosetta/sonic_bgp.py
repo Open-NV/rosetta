@@ -427,6 +427,8 @@ def issues(device):
         flags.add("sonic-bgp-vrf-import-review-required")
     for kind in ("session-family", "group-family"):
         for row in data.get(kind, []):
+            if {"route-map-in", "route-map-out"} & row.keys():
+                flags.add("sonic-bgp-filter-restore-and-running-policy-review-required")
             if any(k.endswith("-scalar") for k in row):
                 flags.add("sonic-bgp-scalar-policy-schema-review-required")
             if row.get("default-originate") or row.get("route-reflector-client"):

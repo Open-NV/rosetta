@@ -6,6 +6,8 @@ A group member can omit inherited options. Explicit false values, a disabled fam
 
 [Translate paired route filters through OpenConfig](openconfig-bgp-filters.md#how-sonic-applies-the-filters) for explicitly enabled unicast families in the default table. The [SONiC VS trial](../lab/sonic/bgp_filters/README.md) checks both directions against a live BGP peer.
 
+**Check active rules after restart.** On our [tested virtual switch](../lab/sonic/bgp_startup/README.md), all seven BGP policy tables survived a restart while the running router had none of the settings. [Compare the active FRR lines](openconfig-bgp-filters.md#compare-saved-and-active-sonic-filters) with the intended policy, then verify route exchange with a peer.
+
 ## Evidence and dependencies
 
 All [18 original tests](../fixtures/captures/sonic/campaigns/sonic-routing-18/manifest.json) matched the supplied rows, field names and JSON types on Docker VS. Five also demonstrate that Redis accepts incomplete policy references.

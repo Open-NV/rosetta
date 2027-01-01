@@ -195,7 +195,22 @@ Each `BGP_NEIGHBOR_AF` row enables one family. Its [inbound and outbound lists](
 
 The [SONiC schema](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-map.yang#L171-L185) also defines `match_ipv6_prefix_set`. The [routing software in this image](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/frrcfgd/frrcfgd.py#L1983-L1984) chooses the command from the mode of the referenced set. Rosetta preserves the separate IPv6 field for native configurations, flags it for review and declines OpenConfig conversion for that form.
 
-In [SONiC VS trial 4](../lab/sonic/bgp_filters/README.md), all seven database tables matched the input. We also checked the active filters and exchanged routes with a BGP peer. In each family, the router accepted one of two partner routes and exported one of two local routes. We withdrew and restored the allowed routes in both directions. The trial used the image’s routing services directly. Automatic startup, packet forwarding and hardware behavior remain unverified for this example.
+**Check the running filters before relying on the stored configuration.** On [SONiC VS after restart](../lab/sonic/bgp_startup/README.md), the database kept every supplied table. Neither running configuration sample contained any BGP filters. On the same build, [direct handler delivery](../lab/sonic/bgp_filters/README.md) and a separate run with the packaged routing manager started explicitly both applied the filters.
+
+### Compare saved and active SONiC filters
+
+Use `--sonic-active` to check a local copy of the relevant FRR running configuration alongside the route decisions. The first command checks the normal export policy. The second checks a temporary hold on both exports.
+
+```sh
+.venv/bin/rosetta check-bgp-filters sonic examples/sonic-bgp-filters.json --routes examples/bgp-routes-ipv4.json --sonic-active examples/sonic-bgp-filters.active.txt
+.venv/bin/rosetta check-bgp-filters sonic examples/sonic-bgp-hold-exports.json --routes examples/bgp-routes-export-hold.json --sonic-active examples/sonic-bgp-hold-exports.active.txt
+```
+
+Compare the [32 original lines](../examples/sonic-bgp-filters.active.txt) with the [36 lines during the hold](../examples/sonic-bgp-hold-exports.active.txt). The added sequence 5 rules deny each local prefix before the sequence 10 permits. SONiC withdrew both advertisements while SONiC kept both local routes. Removing those two rules restored the advertisements.
+
+Use an extract in the same order as the examples. Include all prefix lists, all route-map statements with their matches, the BGP process and router ID, remote AS numbers, family boundaries, activations and both policy bindings. Keep additional actions and rules in the extract so they cause a mismatch. Omit headings, separators and unrelated sections. Keep the file private. This comparison covers explicit set modes, numbered permit entries, declared maps and simple default-table neighbors with both directions enabled. It ignores indentation and blank lines. Other orders or additional options can fail even if they are equivalent.
+
+A mismatch returns exit code 1 even when all offline route decisions pass. A match checks only the supplied lines. Confirm actual routes with a peer before drawing conclusions about forwarding.
 
 ## Supported combinations
 

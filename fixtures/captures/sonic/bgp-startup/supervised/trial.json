@@ -1,0 +1,106 @@
+{
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "build": "master.1318746-cbd805516",
+  "started_utc": "2027-01-01T00:20:44+00:00",
+  "input_sha256": "e6a6e55a4f2b3c67347af27bb546594093c1ad0081cb45ef2a53c20d81f57caf",
+  "probe_sha256": "870b6ff377d989627fdde9aff7a4cc4842b482cd38532b3fff768005e5d97354",
+  "stages": {
+    "initial": {
+      "phase": "observed",
+      "registered": [
+        "bgpcfgd"
+      ],
+      "supervisor_sha256": "d48759e265334e8808fbaa29c4a77e376d7a5a70348cfc9ca50abefa5c69ff59",
+      "samples": [
+        {
+          "services": {
+            "bgpcfgd": "RUNNING",
+            "bgpd": "RUNNING",
+            "mgmtd": "RUNNING",
+            "start.sh": "EXITED",
+            "staticd": "RUNNING",
+            "zebra": "RUNNING"
+          },
+          "matching_tables": [],
+          "metadata_matches": false,
+          "active": [],
+          "other_policy_lines": 0,
+          "complete_match": false
+        },
+        {
+          "services": {
+            "bgpcfgd": "RUNNING",
+            "bgpd": "RUNNING",
+            "mgmtd": "RUNNING",
+            "start.sh": "EXITED",
+            "staticd": "RUNNING",
+            "zebra": "RUNNING"
+          },
+          "matching_tables": [],
+          "metadata_matches": false,
+          "active": [],
+          "other_policy_lines": 0,
+          "complete_match": false
+        }
+      ]
+    },
+    "restart": {
+      "phase": "observed",
+      "registered": [
+        "bgpcfgd"
+      ],
+      "supervisor_sha256": "d48759e265334e8808fbaa29c4a77e376d7a5a70348cfc9ca50abefa5c69ff59",
+      "samples": [
+        {
+          "services": {
+            "bgpcfgd": "RUNNING",
+            "bgpd": "RUNNING",
+            "mgmtd": "RUNNING",
+            "start.sh": "EXITED",
+            "staticd": "RUNNING",
+            "zebra": "RUNNING"
+          },
+          "matching_tables": [
+            "BGP_GLOBALS",
+            "BGP_NEIGHBOR",
+            "BGP_NEIGHBOR_AF",
+            "PREFIX",
+            "PREFIX_SET",
+            "ROUTE_MAP",
+            "ROUTE_MAP_SET"
+          ],
+          "metadata_matches": true,
+          "active": [],
+          "other_policy_lines": 0,
+          "complete_match": false
+        },
+        {
+          "services": {
+            "bgpcfgd": "RUNNING",
+            "bgpd": "RUNNING",
+            "mgmtd": "RUNNING",
+            "start.sh": "EXITED",
+            "staticd": "RUNNING",
+            "zebra": "RUNNING"
+          },
+          "matching_tables": [
+            "BGP_GLOBALS",
+            "BGP_NEIGHBOR",
+            "BGP_NEIGHBOR_AF",
+            "PREFIX",
+            "PREFIX_SET",
+            "ROUTE_MAP",
+            "ROUTE_MAP_SET"
+          ],
+          "metadata_matches": true,
+          "active": [],
+          "other_policy_lines": 0,
+          "complete_match": false
+        }
+      ]
+    }
+  },
+  "removed": true,
+  "finished_utc": "2027-01-01T00:22:53+00:00"
+}

@@ -164,24 +164,24 @@ Example links open the first case in each group. Vector includes independent exp
 | IS-IS | P | [caveat 561](#source-561) · [local-syntax 565](#source-565) · [local-syntax 748](#source-748) · [local-rejection 749](#source-749) · [local-incomplete 750](#source-750) · [local-readback 754](#source-754) · [local-control-plane 755](#source-755) · [local-reachability 756](#source-756) · [local-incomplete 1545](#source-1545) | — | — | NET, levels, topology, circuit type, wide metrics, authentication and overload |
 | IGP fast reroute | ? | — | — | — | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
 | Redistribution | V | [local-readback 310](#source-310) | — | [Vector 3](../../fixtures/typed/sonic.json#L2001) · [Strict 1](../../fixtures/research/sonic.json#L927) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
-| Prefix sets | V | [local-readback 68](#source-68) · [local-readback 69](#source-69) · [local-readback 70](#source-70) · [local-readback 71](#source-71) · [local-readback 634](#source-634) · [documented 1589](#source-1589) · [local-incomplete 1590](#source-1590) · [local-incomplete 1591](#source-1591) · [local-incomplete 1592](#source-1592) · [local-readback 1593](#source-1593) · [local-control-plane 1594](#source-1594) | [Path](../schema/search.md#match-sonic-prefix-sets) | [Vector 7](../../fixtures/typed/sonic.json#L855) · [Strict 7](../../fixtures/research/sonic.json#L213) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
+| Prefix sets | V | [local-readback 68](#source-68) · [local-readback 69](#source-69) · [local-readback 70](#source-70) · [local-readback 71](#source-71) · [local-readback 634](#source-634) · [documented 1589](#source-1589) · [local-incomplete 1590](#source-1590) · [local-incomplete 1591](#source-1591) · [local-incomplete 1592](#source-1592) · [local-readback 1593](#source-1593) · [local-control-plane 1594](#source-1594) · [local-readback 1595](#source-1595) · [local-mismatch 1596](#source-1596) · [documented 1597](#source-1597) · [local-control-plane 1598](#source-1598) · [local-software-forwarding 1599](#source-1599) · [local-control-plane 1600](#source-1600) · [local-software-forwarding 1601](#source-1601) | [Path](../schema/search.md#match-sonic-prefix-sets) | [Vector 7](../../fixtures/typed/sonic.json#L855) · [Strict 7](../../fixtures/research/sonic.json#L213) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
 | Community sets | V | [local-readback 243](#source-243) | [Path](../schema/search.md#match-sonic-community-sets) | [Strict 1](../../fixtures/research/sonic.json#L500) | Standard, expanded, extended, regex, exact and additive |
 | BGP large communities | P | [documented 1054](#source-1054) · [caveat 1055](#source-1055) · [local-readback 1056](#source-1056) · [local-readback 1058](#source-1058) · [local-syntax 1059](#source-1059) · [local-mismatch 1060](#source-1060) · [local-rejection 1061](#source-1061) | — | [Strict 6](../../fixtures/research/sonic.json#L3384) | RFC 8092 triples, lists, regex, exact matching, add, replace, selective delete, clear and peer export |
 | AS path lists | V | [local-readback 244](#source-244) | [Path](../schema/search.md#match-sonic-as-path-lists) | [Strict 1](../../fixtures/research/sonic.json#L507) | Regex, AS sets, dotted notation, private AS and ordering |
-| Route maps | V | [local-readback 72](#source-72) · [local-readback 73](#source-73) · [local-readback 74](#source-74) · [local-readback 75](#source-75) · [documented 996](#source-996) · [local-readback 1003](#source-1003) · [documented 1589](#source-1589) · [local-incomplete 1590](#source-1590) · [local-incomplete 1591](#source-1591) · [local-incomplete 1592](#source-1592) · [local-readback 1593](#source-1593) · [local-control-plane 1594](#source-1594) | [Path](../schema/search.md#match-sonic-route-maps) | [Vector 3](../../fixtures/typed/sonic.json#L790) · [Strict 14](../../fixtures/research/sonic.json#L241) | Sequence, match groups, set actions, next and numbered continuation, call, permit and deny |
+| Route maps | V | [local-readback 72](#source-72) · [local-readback 73](#source-73) · [local-readback 74](#source-74) · [local-readback 75](#source-75) · [documented 996](#source-996) · [local-readback 1003](#source-1003) · [documented 1589](#source-1589) · [local-incomplete 1590](#source-1590) · [local-incomplete 1591](#source-1591) · [local-incomplete 1592](#source-1592) · [local-readback 1593](#source-1593) · [local-control-plane 1594](#source-1594) · [local-readback 1595](#source-1595) · [local-mismatch 1596](#source-1596) · [documented 1597](#source-1597) · [local-control-plane 1598](#source-1598) · [local-software-forwarding 1599](#source-1599) · [local-control-plane 1600](#source-1600) · [local-software-forwarding 1601](#source-1601) | [Path](../schema/search.md#match-sonic-route-maps) | [Vector 3](../../fixtures/typed/sonic.json#L790) · [Strict 14](../../fixtures/research/sonic.json#L241) | Sequence, match groups, set actions, next and numbered continuation, call, permit and deny |
 | Routing Policy Language | ? | — | — | — | Parameter sets, nested apply, pass/drop/done, elseif and end-policy |
 
 ## BGP
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Instance and AS | V | [local-readback 251](#source-251) · [local-readback 1593](#source-1593) · [local-control-plane 1594](#source-1594) | [Path](../schema/search.md#match-sonic-instance-and-as) | [Strict 1](../../fixtures/research/sonic.json#L556) | 16/32-bit, asdot, local AS, router ID, VRF, confederation and defaults |
-| Neighbors | V | [local-readback 30](#source-30) · [local-readback 47](#source-47) · [local-readback 632](#source-632) · [local-readback 1003](#source-1003) · [local-readback 1593](#source-1593) · [local-control-plane 1594](#source-1594) | [Path](../schema/search.md#match-sonic-neighbors) | [Vector 3](../../fixtures/typed/sonic.json#L1640) · [Strict 4](../../fixtures/research/sonic.json#L52) | iBGP/eBGP, numbered/unnumbered, dynamic ranges, passive and transport family |
+| Instance and AS | V | [local-readback 251](#source-251) · [local-readback 1593](#source-1593) · [local-control-plane 1594](#source-1594) · [local-readback 1595](#source-1595) · [local-mismatch 1596](#source-1596) · [documented 1597](#source-1597) · [local-control-plane 1598](#source-1598) | [Path](../schema/search.md#match-sonic-instance-and-as) | [Strict 1](../../fixtures/research/sonic.json#L556) | 16/32-bit, asdot, local AS, router ID, VRF, confederation and defaults |
+| Neighbors | V | [local-readback 30](#source-30) · [local-readback 47](#source-47) · [local-readback 632](#source-632) · [local-readback 1003](#source-1003) · [local-readback 1593](#source-1593) · [local-control-plane 1594](#source-1594) · [local-readback 1595](#source-1595) · [local-mismatch 1596](#source-1596) · [local-control-plane 1598](#source-1598) · [local-software-forwarding 1599](#source-1599) · [local-control-plane 1600](#source-1600) · [local-software-forwarding 1601](#source-1601) | [Path](../schema/search.md#match-sonic-neighbors) | [Vector 3](../../fixtures/typed/sonic.json#L1640) · [Strict 4](../../fixtures/research/sonic.json#L52) | iBGP/eBGP, numbered/unnumbered, dynamic ranges, passive and transport family |
 | Templates | V | [local-readback 46](#source-46) · [local-readback 632](#source-632) | [Path](../schema/search.md#match-sonic-templates) | [Strict 4](../../fixtures/research/sonic.json#L171) | Peer groups, session/policy templates, inheritance order and overrides |
-| Address families | P | [local-readback 258](#source-258) · [local-readback 632](#source-632) · [local-readback 1003](#source-1003) · [local-readback 1593](#source-1593) · [local-control-plane 1594](#source-1594) | [Path](../schema/search.md#match-sonic-address-families) | [Strict 2](../../fixtures/research/sonic.json#L605) | IPv4/v6 unicast, multicast, VPNv4/v6, labeled unicast, activation and teardown |
+| Address families | P | [local-readback 258](#source-258) · [local-readback 632](#source-632) · [local-readback 1003](#source-1003) · [local-readback 1593](#source-1593) · [local-control-plane 1594](#source-1594) · [local-readback 1595](#source-1595) · [local-mismatch 1596](#source-1596) · [local-control-plane 1598](#source-1598) · [local-software-forwarding 1599](#source-1599) · [local-control-plane 1600](#source-1600) · [local-software-forwarding 1601](#source-1601) | [Path](../schema/search.md#match-sonic-address-families) | [Strict 2](../../fixtures/research/sonic.json#L605) | IPv4/v6 unicast, multicast, VPNv4/v6, labeled unicast, activation and teardown |
 | Session protection | V | [local-readback 920](#source-920) | — | [Vector 3](../../fixtures/typed/sonic.json#L1738) · [Strict 4](../../fixtures/research/sonic.json#L2838) | TTL security, multihop, password reference, update source and allowed AS |
 | Timers and restart | V | [local-readback 254](#source-254) | — | [Vector 1](../../fixtures/typed/sonic.json#L1712) · [Strict 1](../../fixtures/research/sonic.json#L577) | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |
-| Policy attachment | V | [local-readback 257](#source-257) · [local-readback 632](#source-632) · [local-readback 634](#source-634) · [local-readback 1003](#source-1003) · [documented 1589](#source-1589) · [local-incomplete 1590](#source-1590) · [local-incomplete 1591](#source-1591) · [local-incomplete 1592](#source-1592) · [local-readback 1593](#source-1593) · [local-control-plane 1594](#source-1594) | — | [Strict 4](../../fixtures/research/sonic.json#L598) | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
+| Policy attachment | V | [local-readback 257](#source-257) · [local-readback 632](#source-632) · [local-readback 634](#source-634) · [local-readback 1003](#source-1003) · [documented 1589](#source-1589) · [local-incomplete 1590](#source-1590) · [local-incomplete 1591](#source-1591) · [local-incomplete 1592](#source-1592) · [local-readback 1593](#source-1593) · [local-control-plane 1594](#source-1594) · [local-readback 1595](#source-1595) · [local-mismatch 1596](#source-1596) · [documented 1597](#source-1597) · [local-control-plane 1598](#source-1598) · [local-software-forwarding 1599](#source-1599) · [local-control-plane 1600](#source-1600) · [local-software-forwarding 1601](#source-1601) | — | [Strict 4](../../fixtures/research/sonic.json#L598) | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
 | Prefix limits | V | [local-readback 256](#source-256) · [local-readback 359](#source-359) · [local-readback 360](#source-360) · [local-readback 361](#source-361) · [local-readback 632](#source-632) · [local-readback 1018](#source-1018) | — | [Strict 14](../../fixtures/research/sonic.json#L591) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
 | Origination | V | [local-readback 253](#source-253) · [local-readback 632](#source-632) · [local-readback 634](#source-634) | [Path](../schema/search.md#match-sonic-origination) | [Strict 7](../../fixtures/research/sonic.json#L570) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
 | Path selection | V | [local-readback 252](#source-252) · [local-readback 632](#source-632) | — | [Strict 4](../../fixtures/research/sonic.json#L563) | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
@@ -2861,3 +2861,45 @@ All seven translated CONFIG_DB tables matched a fresh read. Direct delivery thro
 **local-control-plane** · [SONiC VS master.1318746-cbd805516 BGP filter trial 4](../../fixtures/captures/sonic/bgp-filters/trial-4/trial.json)
 
 One IPv4 and one IPv6 session each accepted one of two partner routes and advertised one of two local routes. Withdrawals and restorations worked in both directions. No normal boot, restart, traffic or hardware check.
+
+### Source 1595
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 supervisor restart](../../fixtures/captures/sonic/bgp-startup/supervised/trial.json)
+
+Two readings after a restart matched all seven supplied BGP filter tables and the three requested metadata settings. The running configuration did not contain the filters.
+
+### Source 1596
+
+**local-mismatch** · [SONiC VS master.1318746-cbd805516 supervisor restart](../../fixtures/captures/sonic/bgp-startup/supervised/trial.json)
+
+Supervisor ran bgpcfgd and bgpd but did not register frrcfgd. Two running configuration samples after restart contained no BGP instance, neighbor, filter or rule. No traffic was attempted in this mode.
+
+### Source 1597
+
+**documented** · [SONiC VS master.1318746-cbd805516 unified restore](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/frrcfgd/frrcfgd.py#L2646-L2655)
+
+The packaged configuration manager replays stored tables in unified mode when template rendering for restore is false. Both the manager and the routing daemons it requires must actually start.
+
+### Source 1598
+
+**local-control-plane** · [SONiC VS master.1318746-cbd805516 explicit routing services](../../fixtures/captures/sonic/bgp-startup/routing/trial.json)
+
+The packaged frrcfgd executable loaded all rules from CONFIG_DB into initially empty routing services. A live router ID change and reversal reached FRR. The peer observed permitted exports disappear and return when local networks were withdrawn and restored.
+
+### Source 1599
+
+**local-software-forwarding** · [SONiC VS master.1318746-cbd805516 explicit routing services](../../fixtures/captures/sonic/bgp-startup/routing/trial.json)
+
+Across four stages on two virtual Ethernet links, all 64 control packets arrived. Only the 32 permitted packets sent while the partner routes existed arrived. None of 64 blocked packets arrived. Linux forwarding only, with explicitly launched services.
+
+### Source 1600
+
+**local-control-plane** · [SONiC VS master.1318746-cbd805516 live export hold](../../fixtures/captures/sonic/bgp-startup/export-hold/trial.json)
+
+Adding two sequence 5 deny clauses through CONFIG_DB withdrew both previously permitted advertisements while their routes remained in the local tables. Removing only those clauses restored both exports. Explicit daemon startup.
+
+### Source 1601
+
+**local-software-forwarding** · [SONiC VS master.1318746-cbd805516 live export hold](../../fixtures/captures/sonic/bgp-startup/export-hold/trial.json)
+
+Before changing exports, repeated the two-family import test. The peer received 64 controls, 32 permitted packets and zero blocked packets. Only BGP messages and local tables were checked during the subsequent export change.

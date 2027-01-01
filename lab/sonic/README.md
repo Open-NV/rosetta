@@ -4,6 +4,8 @@ This runner tests synthetic CONFIG_DB fixtures against the official SONiC VS ima
 
 ## IPv4 and IPv6 BGP filters
 
+**The packaged supervisor kept the configuration but did not load the filters.** [Compare the restart and explicit routing service tests](bgp_startup/README.md), including actual packet counts and live changes to export rules.
+
 [Replay the filter test](bgp_filters/README.md) to compare the translated database rows, active route maps and actual BGP advertisements and withdrawals. The runner delivers rows directly to the packaged routing handlers. The results are separate from the [database comparison totals](../../docs/sonic-readbacks.md#isolated-database-comparisons).
 
 ## OpenConfig VLAN translations

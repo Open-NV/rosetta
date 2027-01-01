@@ -206,6 +206,9 @@ def main():
     filters.add_argument("platform", choices=sorted(POLICY_PLATFORMS))
     filters.add_argument("input", type=Path)
     filters.add_argument("--routes", type=Path, required=True, help="JSON route cases to check")
+    filters.add_argument(
+        "--sonic-active", type=Path, help="Also compare a scoped SONiC FRR running filter extract"
+    )
     pair = commands.add_parser(
         "check-pair", help="Compare vPC, MLAG, XR mLACP or managed XE firewall HA peers"
     )
@@ -338,6 +341,18 @@ def main():
                 raise ConfigError("Oversized route cases file")
             native = parse(args.platform, args.input.read_text(encoding="utf-8"))
             report = check_filters(args.platform, native, decode_json(payload.decode("utf-8")))
+            if args.sonic_active is not None:
+                from .sonic_bgp_active import compare_active
+
+                if args.platform != "sonic":
+                    raise ConfigError("Running filter extracts require SONiC")
+                with args.sonic_active.open("rb") as stream:
+                    active = stream.read(1048577)
+                if len(active) > 1048576:
+                    raise ConfigError("Oversized running filter extract")
+                checked = compare_active(native, active.decode("utf-8"))
+                report["sonic-active"] = checked
+                report["passed"] = report["passed"] and checked["matched"]
             print(json.dumps(report, indent=2))
             if not report["passed"]:
                 raise SystemExit(1)

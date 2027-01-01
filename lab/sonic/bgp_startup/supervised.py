@@ -15,6 +15,27 @@ BASE = Path(__file__).resolve().parent
 LABEL = "opennv.rosetta.sonic.bgp-startup"
 
 
+def restored(report):
+    """Require both post-restart samples to match before reporting success."""
+    restart = report["stages"]["restart"]
+    samples = restart["samples"]
+    expected_tables = sorted(json.loads(run.EXAMPLE.read_bytes()))
+    return (
+        report["removed"] is True
+        and restart["phase"] == "observed"
+        and len(samples) == 2
+        and all(
+            row["services"].get("bgpd") == "RUNNING"
+            and row["metadata_matches"] is True
+            and row["matching_tables"] == expected_tables
+            and row["complete_match"] is True
+            and row["active"] == guest.EXPECTED_ACTIVE
+            and row["other_policy_lines"] == 0
+            for row in samples
+        )
+    )
+
+
 def observe(target):
     require(not docker("ps", "--all", "--filter", "name=^/" + NAME + "$", "--format", "{{.ID}}"))
     raw = run.candidate()
@@ -112,9 +133,11 @@ def observe(target):
         report["removed"] = True
         report["finished_utc"] = run.timestamp()
         (target / "trial.json").write_text(json.dumps(report, indent=2) + "\n")
+    return restored(report)
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("target", type=Path)
-    observe(cli.parse_args().target)
+    if not observe(cli.parse_args().target):
+        raise SystemExit("SONiC did not restore all running BGP filters. Review trial.json.")
