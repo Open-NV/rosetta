@@ -41,6 +41,7 @@ Commands:
   probe    compare selected IOS XE defaults, interface, console and IPv6 ACL spellings
   secondary  compare IPv4 address roles, connected routes and DHCP smart relay
   utd      run the fixed autonomous UTD lab plan and retain its completion marker
+  dhcpv6-pd  compare fixed IPv6 prefix delegations with two running configs
   handoff  compare the isolated Ethernet handoff plan to baseline and two full reads
   eogre    check six fixed Ethernet over GRE fragments and two independent reads
   te       probe Ethernet RSVP, OSPF repairs and segment routing in one disposable boot
@@ -242,6 +243,9 @@ start_container() {
   elif [[ "$readback_mode" == 'utd' ]]; then
     readback_env=(-e ROSETTA_C8000V_READBACK=utd)
     test ! -e "$CAPTURE_DIR/c8000v-utd.psv" || { echo 'Use a fresh cache for UTD.' >&2; exit 1; }
+  elif [[ "$readback_mode" == 'dhcpv6-pd' ]]; then
+    readback_env=(-e ROSETTA_C8000V_READBACK=dhcpv6-pd)
+    test ! -e "$CAPTURE_DIR/c8000v-dhcpv6-pd.psv" || { echo 'Use a fresh cache for dhcpv6-pd.' >&2; exit 1; }
   elif [[ "$readback_mode" == 'handoff' ]]; then
     readback_env=(-e ROSETTA_C8000V_READBACK=handoff)
     test ! -e "$CAPTURE_DIR/c8000v-handoff.psv" || { echo 'Use a fresh cache for handoff.' >&2; exit 1; }
@@ -439,6 +443,14 @@ PY
     }
     echo "C8000V $readback_mode run completed."
     return 0
+  fi
+  if [[ "$readback_mode" == 'dhcpv6-pd' ]]; then
+    [[ "$start_status" == 0 ]] || return "$start_status"
+    local selected="$CAPTURE_DIR/c8000v-dhcpv6-pd.psv"
+    docker cp "$OWNED_CID:/captures/c8000v-dhcpv6-pd.psv" "$selected" >/dev/null || return 1
+    chmod 600 "$selected"
+    python3 "$SCRIPT_DIR/replay_pd.py" "$selected"
+    return $?
   fi
   if [[ "$readback_mode" == 'handoff' ]]; then
     [[ "$start_status" == 0 ]] || return "$start_status"
@@ -685,6 +697,7 @@ case "$command_name" in
   probe) start_container probe ;;
   secondary) start_container secondary ;;
   utd) start_container utd ;;
+  dhcpv6-pd) start_container dhcpv6-pd ;;
   handoff) start_container handoff ;;
   eogre) start_container eogre ;;
   te) start_container te ;;

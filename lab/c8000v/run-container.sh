@@ -255,6 +255,15 @@ case "${ROSETTA_C8000V_READBACK:-}" in
     ;;
 esac
 
+if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = dhcpv6-pd ]; then
+    target=/captures/c8000v-dhcpv6-pd.psv
+    test ! -e "$target"
+    echo '7e23df076589f73dd08edfb9e69cb19d73fec35ae083d672b0343fe222fd9767  /lab/dhcpv6-pd.psv' | sha256sum -c - >/dev/null
+    export ROSETTA_C8000V_SETTLE=1
+    timeout --signal=TERM --kill-after=30s 50m expect -f /lab/run-c8000v.exp "$image" "$target"
+    test -s "$target"
+    exit 0
+fi
 if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = handoff ]; then
     target=/captures/c8000v-handoff.psv
     test ! -e "$target"

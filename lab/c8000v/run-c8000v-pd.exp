@@ -1,0 +1,65 @@
+# Use the fixed-plan digest checked in run-container.sh. Export only verdicts
+# for commands in that plan, never console text or a complete running config.
+proc pd_run {} {
+    global capture te_allow
+    set f [open [file join [file dirname [info script]] dhcpv6-pd.psv] r]
+    set rows [split [string trimright [read $f]] "\n"]
+    close $f
+    foreach row $rows {
+        lassign [split $row "|"] id parent command
+        if {[llength [split $row "|"]] != 3 || ![regexp {^[a-z0-9-]+$} $id] ||
+            $parent ni {{} {ipv6 dhcp pool LAB-MANUAL} {ipv6 dhcp pool LAB-TIMED} {interface GigabitEthernet1}} ||
+            ![regexp {^(ipv6 local pool|prefix-delegation|ipv6 dhcp server) [a-zA-Z0-9:./ -]+$} $command] ||
+            [info exists te_allow($parent|$command)] || [info exists planned($id)]} { exit 1 }
+        set planned($id) 1
+        if {$parent ne ""} { set te_allow(|$parent) 1 }
+        set te_allow($parent|$command) 1
+    }
+    set exec_mode {ROSETTA-C8000V# *$}
+    set global_mode {ROSETTA-C8000V\(config\)# *$}
+    set pool_mode {ROSETTA-C8000V\(config[-a-zA-Z0-9_]*dhcp[-a-zA-Z0-9_]*\)# *$}
+    set interface_mode {ROSETTA-C8000V\(config-if\)# *$}
+    checked_command end $exec_mode "leave PD setup"
+    checked_command "terminal length 0" $exec_mode "disable pagination"
+    checked_command "terminal width 200" $exec_mode "avoid line wrapping"
+    eogre_settle 30 DHCPv6
+    set te_allow(|interface\ GigabitEthernet1) 1
+    set te_allow(|interface\ GigabitEthernet2) 1
+    if {[llength [fixed_read baseline DHCPv6 {}]] != 3} { exit 1 }
+    set current ""
+    set mode $global_mode
+    set status accepted
+    checked_command "configure terminal" $global_mode "enter global"
+    foreach row $rows {
+        lassign [split $row "|"] id parent command
+        if {$parent ne $current} {
+            checked_command end $exec_mode "close previous context"
+            checked_command "configure terminal" $global_mode "enter global"
+            set mode [expr {$parent eq "interface GigabitEthernet1" ? $interface_mode : $pool_mode}]
+            lassign [handoff_command $parent "$id-parent" $global_mode $mode] status prompt
+            set current $parent
+        }
+        if {$status eq "accepted"} {
+            lassign [handoff_command $command $id $mode $mode] result($id) prompt
+        } else {
+            set result($id) parent-rejected
+        }
+        puts stderr "C8000V stage: DHCPv6 $id $result($id)"
+    }
+    checked_command end $exec_mode "close PD probe"
+    eogre_settle 15 DHCPv6
+    set first [fixed_read first DHCPv6 {}]
+    set second [fixed_read repeat DHCPv6 {}]
+    set out [open "$capture.part" {WRONLY CREAT EXCL} 0600]
+    foreach row $rows {
+        lassign [split $row "|"] id parent command
+        set key "$parent|$command"
+        set a [expr {$key in $first}]
+        set b [expr {$key in $second}]
+        if {($a || $b) && $result($id) ne "accepted"} { exit 1 }
+        puts $out "$id|$result($id)|$a|$b"
+    }
+    close $out
+    file rename "$capture.part" $capture
+    puts stderr "C8000V stage: DHCPv6 projection complete"
+}

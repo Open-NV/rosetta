@@ -1,0 +1,16 @@
+source||ipv6 local pool LAB-V6PD 2001:DB8:5100::/48 56
+second-source||ipv6 local pool LAB-V6TIME 2001:DB8:5200::/48 60
+manual|ipv6 dhcp pool LAB-MANUAL|prefix-delegation 2001:DB8:100::/48 00030001000000000001
+explicit|ipv6 dhcp pool LAB-MANUAL|prefix-delegation 2001:DB8:200::/56 00030001020000000002 iaid 7
+same-association|ipv6 dhcp pool LAB-MANUAL|prefix-delegation 2001:DB8:200:100::/56 00030001020000000002 iaid 7
+second-association|ipv6 dhcp pool LAB-MANUAL|prefix-delegation 2001:DB8:200:200::/56 00030001020000000002 iaid 8
+timed|ipv6 dhcp pool LAB-MANUAL|prefix-delegation 2001:DB8:300::/56 00030001020000000003 lifetime 7200 1800
+forever|ipv6 dhcp pool LAB-MANUAL|prefix-delegation 2001:DB8:400::/56 00030001020000000004 lifetime infinite infinite
+deprecated|ipv6 dhcp pool LAB-MANUAL|prefix-delegation 2001:DB8:500::/56 00030001020000000005 lifetime infinite 900
+single-infinite|ipv6 dhcp pool LAB-MANUAL|prefix-delegation 2001:DB8:600::/56 00030001020000000006 lifetime infinite
+zero|ipv6 dhcp pool LAB-MANUAL|prefix-delegation 2001:DB8:700::/56 00030001020000000007 iaid 0
+maximum|ipv6 dhcp pool LAB-MANUAL|prefix-delegation 2001:DB8:800::/56 00030001020000000008 iaid 4294967295
+timed-association|ipv6 dhcp pool LAB-MANUAL|prefix-delegation 2001:DB8:900::/56 00030001020000000009 iaid 9 lifetime 3600 900
+automatic|ipv6 dhcp pool LAB-MANUAL|prefix-delegation pool LAB-V6PD
+automatic-timed|ipv6 dhcp pool LAB-TIMED|prefix-delegation pool LAB-V6TIME lifetime 7200 1800
+ethernet|interface GigabitEthernet1|ipv6 dhcp server LAB-MANUAL
