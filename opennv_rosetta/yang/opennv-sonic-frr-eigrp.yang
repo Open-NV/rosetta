@@ -1,0 +1,77 @@
+module opennv-sonic-frr-eigrp {
+  yang-version 1.1;
+  namespace "urn:opennv:sonic-frr-eigrp";
+  prefix osfe;
+
+  organization "OpenNV";
+  description
+    "An IPv4 EIGRP process in a separately supplied FRR file. A passive
+     statement records requested behavior only. Verify each actual neighbor.";
+  revision 2027-01-01 { description "Initial FRR EIGRP file and interface settings."; }
+
+  typedef ifname {
+    type string {
+      length "1..15";
+      pattern '(Ethernet|Loopback|PortChannel|Vlan|eth|lo)(0|[1-9][0-9]*)(\.[1-9][0-9]*)?|lo';
+    }
+  }
+  typedef name {
+    type string { length "1..63"; pattern '[A-Za-z_][A-Za-z0-9_.-]*'; }
+  }
+  typedef prefix {
+    type string { pattern '[0-9.]+/[0-9]{1,2}'; }
+  }
+  container eigrp {
+    presence "An explicitly configured EIGRP autonomous system.";
+    leaf autonomous-system { type uint16 { range "1..65535"; } mandatory true; }
+    leaf vrf { type name; }
+    leaf router-id { type string { pattern '[0-9.]+'; } }
+    leaf passive-default { type boolean; }
+    list passive-interface {
+      key "name";
+      ordered-by user;
+      leaf name { type ifname; }
+      leaf passive { type boolean; mandatory true; }
+    }
+    leaf variance { type uint8 { range "1..128"; } }
+    leaf maximum-paths { type uint8 { range "1..32"; } }
+    leaf-list network { type prefix; ordered-by user; }
+    list redistribute {
+      key "protocol";
+      ordered-by user;
+      leaf protocol {
+        type enumeration {
+          enum babel; enum bgp; enum connected; enum isis; enum kernel;
+          enum openfabric; enum ospf; enum rip; enum sharp; enum static; enum table;
+        }
+      }
+      container metric {
+        presence "Explicit imported route metric.";
+        leaf bandwidth { type uint32 { range "1..max"; } mandatory true; }
+        leaf delay { type uint32; mandatory true; }
+        leaf reliability { type uint8; mandatory true; }
+        leaf load { type uint8 { range "1..max"; } mandatory true; }
+        leaf mtu { type uint16 { range "1..max"; } mandatory true; }
+      }
+    }
+    list distribute-list {
+      key "direction interface";
+      ordered-by user;
+      leaf direction { type enumeration { enum in; enum out; } }
+      leaf interface { type union { type ifname; type string { length "0"; } } }
+      leaf prefix-list { type boolean; mandatory true; }
+      leaf name { type string { length "1..63"; pattern '[a-zA-Z0-9_][a-zA-Z0-9_.-]*'; } mandatory true; }
+    }
+    list interface {
+      key "name";
+      ordered-by user;
+      description "Explicit interface settings for this AS in the default VRF.";
+      leaf name { type ifname; }
+      leaf bandwidth { type uint32 { range "1..10000000"; } }
+      leaf delay { type uint32 { range "1..16777215"; } }
+      leaf hello-interval { type uint16 { range "1..65535"; } units seconds; }
+      leaf hold-time { type uint16 { range "1..65535"; } units seconds; }
+      leaf-list summary-address { type prefix; ordered-by user; }
+    }
+  }
+}

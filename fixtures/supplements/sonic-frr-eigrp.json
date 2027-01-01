@@ -1,0 +1,561 @@
+[
+  {
+    "id": "sonic-frr-eigrp-default-minimal",
+    "feature": "EIGRP",
+    "native": "router eigrp 100\n!\n",
+    "expected": {
+      "opennv-sonic-frr-eigrp:eigrp": {
+        "autonomous-system": 100
+      }
+    },
+    "assumption": "Default VRF and all optional settings omitted.",
+    "source": "https://docs.frrouting.org/en/latest/eigrpd.html"
+  },
+  {
+    "id": "sonic-frr-eigrp-router-id",
+    "feature": "EIGRP",
+    "native": "router eigrp 100\n eigrp router-id 192.0.2.10\n!\n",
+    "expected": {
+      "opennv-sonic-frr-eigrp:eigrp": {
+        "autonomous-system": 100,
+        "router-id": "192.0.2.10"
+      }
+    },
+    "assumption": "Router ID is explicitly set for the default VRF.",
+    "source": "https://github.com/FRRouting/frr/blob/frr-10.7.1/eigrpd/eigrp_cli.c"
+  },
+  {
+    "id": "sonic-frr-eigrp-passive-default",
+    "feature": "EIGRP",
+    "native": "router eigrp 100\n passive-interface default\n!\n",
+    "expected": {
+      "opennv-sonic-frr-eigrp:eigrp": {
+        "autonomous-system": 100,
+        "passive-default": true
+      }
+    },
+    "assumption": "Preserve the requested setting for review. Confirm actual neighbors on every port.",
+    "source": "https://docs.frrouting.org/en/latest/eigrpd.html"
+  },
+  {
+    "id": "sonic-frr-eigrp-no-passive-default",
+    "feature": "EIGRP",
+    "native": "router eigrp 100\n no passive-interface default\n!\n",
+    "expected": {
+      "opennv-sonic-frr-eigrp:eigrp": {
+        "autonomous-system": 100,
+        "passive-default": false
+      }
+    },
+    "assumption": "Preserve the requested setting for review. Confirm actual neighbors on every port.",
+    "source": "https://github.com/FRRouting/frr/blob/frr-10.7.1/eigrpd/eigrp_cli.c"
+  },
+  {
+    "id": "sonic-frr-eigrp-passive-interface",
+    "feature": "EIGRP",
+    "native": "router eigrp 100\n passive-interface Ethernet4\n!\n",
+    "expected": {
+      "opennv-sonic-frr-eigrp:eigrp": {
+        "autonomous-system": 100,
+        "passive-interface": [
+          {
+            "name": "Ethernet4",
+            "passive": true
+          }
+        ]
+      }
+    },
+    "assumption": "Preserve the requested setting for review. Confirm actual neighbors on every port.",
+    "source": "https://docs.frrouting.org/en/latest/eigrpd.html"
+  },
+  {
+    "id": "sonic-frr-eigrp-no-passive-interface",
+    "feature": "EIGRP",
+    "native": "router eigrp 100\n no passive-interface Ethernet4\n!\n",
+    "expected": {
+      "opennv-sonic-frr-eigrp:eigrp": {
+        "autonomous-system": 100,
+        "passive-interface": [
+          {
+            "name": "Ethernet4",
+            "passive": false
+          }
+        ]
+      }
+    },
+    "assumption": "Preserve the requested setting for review. Confirm actual neighbors on every port.",
+    "source": "https://github.com/FRRouting/frr/blob/frr-10.7.1/eigrpd/eigrp_cli.c"
+  },
+  {
+    "id": "sonic-frr-eigrp-multiple-passive-interfaces",
+    "feature": "EIGRP",
+    "native": "router eigrp 100\n passive-interface Ethernet4\n passive-interface Loopback0\n!\n",
+    "expected": {
+      "opennv-sonic-frr-eigrp:eigrp": {
+        "autonomous-system": 100,
+        "passive-interface": [
+          {
+            "name": "Ethernet4",
+            "passive": true
+          },
+          {
+            "name": "Loopback0",
+            "passive": true
+          }
+        ]
+      }
+    },
+    "assumption": "Preserve the requested setting for review. Confirm actual neighbors on every port.",
+    "source": "https://docs.frrouting.org/en/latest/eigrpd.html"
+  },
+  {
+    "id": "sonic-frr-eigrp-variance-two",
+    "feature": "EIGRP",
+    "native": "router eigrp 100\n variance 2\n!\n",
+    "expected": {
+      "opennv-sonic-frr-eigrp:eigrp": {
+        "autonomous-system": 100,
+        "variance": 2
+      }
+    },
+    "assumption": "Unequal-cost path variance is set to two.",
+    "source": "https://docs.frrouting.org/en/latest/eigrpd.html"
+  },
+  {
+    "id": "sonic-frr-eigrp-variance-maximum",
+    "feature": "EIGRP",
+    "native": "router eigrp 100\n variance 128\n!\n",
+    "expected": {
+      "opennv-sonic-frr-eigrp:eigrp": {
+        "autonomous-system": 100,
+        "variance": 128
+      }
+    },
+    "assumption": "Variance uses the upper bound of the supplied schema range.",
+    "source": "https://github.com/FRRouting/frr/blob/frr-10.7.1/eigrpd/eigrp_cli.c"
+  },
+  {
+    "id": "sonic-frr-eigrp-maximum-paths-one",
+    "feature": "EIGRP",
+    "native": "router eigrp 100\n maximum-paths 1\n!\n",
+    "expected": {
+      "opennv-sonic-frr-eigrp:eigrp": {
+        "autonomous-system": 100,
+        "maximum-paths": 1
+      }
+    },
+    "assumption": "A single installed path is requested.",
+    "source": "https://docs.frrouting.org/en/latest/eigrpd.html"
+  },
+  {
+    "id": "sonic-frr-eigrp-maximum-paths-eight",
+    "feature": "EIGRP",
+    "native": "router eigrp 100\n maximum-paths 8\n!\n",
+    "expected": {
+      "opennv-sonic-frr-eigrp:eigrp": {
+        "autonomous-system": 100,
+        "maximum-paths": 8
+      }
+    },
+    "assumption": "Up to eight equal-cost paths are requested.",
+    "source": "https://github.com/FRRouting/frr/blob/frr-10.7.1/eigrpd/eigrp_cli.c"
+  },
+  {
+    "id": "sonic-frr-eigrp-network-host",
+    "feature": "EIGRP",
+    "native": "router eigrp 100\n network 192.0.2.10/32\n!\n",
+    "expected": {
+      "opennv-sonic-frr-eigrp:eigrp": {
+        "autonomous-system": 100,
+        "network": [
+          "192.0.2.10/32"
+        ]
+      }
+    },
+    "assumption": "Only the canonical IPv4 host prefix is selected.",
+    "source": "https://docs.frrouting.org/en/latest/eigrpd.html"
+  },
+  {
+    "id": "sonic-frr-eigrp-network-prefixes",
+    "feature": "EIGRP",
+    "native": "router eigrp 100\n network 192.0.2.0/24\n network 203.0.113.0/30\n!\n",
+    "expected": {
+      "opennv-sonic-frr-eigrp:eigrp": {
+        "autonomous-system": 100,
+        "network": [
+          "192.0.2.0/24",
+          "203.0.113.0/30"
+        ]
+      }
+    },
+    "assumption": "Network prefixes retain configuration order.",
+    "source": "https://github.com/FRRouting/frr/blob/frr-10.7.1/eigrpd/eigrp_cli.c"
+  },
+  {
+    "id": "sonic-frr-eigrp-redistribute-connected",
+    "feature": "EIGRP",
+    "native": "router eigrp 100\n redistribute connected\n!\n",
+    "expected": {
+      "opennv-sonic-frr-eigrp:eigrp": {
+        "autonomous-system": 100,
+        "redistribute": [
+          {
+            "protocol": "connected"
+          }
+        ]
+      }
+    },
+    "assumption": "Connected routes are redistributed without an explicit metric.",
+    "source": "https://docs.frrouting.org/en/latest/eigrpd.html"
+  },
+  {
+    "id": "sonic-frr-eigrp-redistribute-static-metric",
+    "feature": "EIGRP",
+    "native": "router eigrp 100\n redistribute static metric 10 0 255 1 1500\n!\n",
+    "expected": {
+      "opennv-sonic-frr-eigrp:eigrp": {
+        "autonomous-system": 100,
+        "redistribute": [
+          {
+            "protocol": "static",
+            "metric": {
+              "bandwidth": 10,
+              "delay": 0,
+              "reliability": 255,
+              "load": 1,
+              "mtu": 1500
+            }
+          }
+        ]
+      }
+    },
+    "assumption": "Static route redistribution uses all five explicit metric components.",
+    "source": "https://github.com/FRRouting/frr/blob/frr-10.7.1/eigrpd/eigrp_cli.c"
+  },
+  {
+    "id": "sonic-frr-eigrp-redistribute-ospf",
+    "feature": "EIGRP",
+    "native": "router eigrp 100\n redistribute ospf\n!\n",
+    "expected": {
+      "opennv-sonic-frr-eigrp:eigrp": {
+        "autonomous-system": 100,
+        "redistribute": [
+          {
+            "protocol": "ospf"
+          }
+        ]
+      }
+    },
+    "assumption": "OSPF routes are redistributed without an explicit metric.",
+    "source": "https://docs.frrouting.org/en/latest/eigrpd.html"
+  },
+  {
+    "id": "sonic-frr-eigrp-redistribute-bgp-metric",
+    "feature": "EIGRP",
+    "native": "router eigrp 100\n redistribute bgp metric 100 20 200 2 1400\n!\n",
+    "expected": {
+      "opennv-sonic-frr-eigrp:eigrp": {
+        "autonomous-system": 100,
+        "redistribute": [
+          {
+            "protocol": "bgp",
+            "metric": {
+              "bandwidth": 100,
+              "delay": 20,
+              "reliability": 200,
+              "load": 2,
+              "mtu": 1400
+            }
+          }
+        ]
+      }
+    },
+    "assumption": "BGP redistribution uses the supplied five-component EIGRP metric.",
+    "source": "https://github.com/FRRouting/frr/blob/frr-10.7.1/eigrpd/eigrp_cli.c"
+  },
+  {
+    "id": "sonic-frr-eigrp-lab-red",
+    "feature": "EIGRP",
+    "native": "router eigrp 100\n eigrp router-id 192.0.2.1\n network 192.0.2.1/32\n network 203.0.113.0/30\n!\n",
+    "expected": {
+      "opennv-sonic-frr-eigrp:eigrp": {
+        "autonomous-system": 100,
+        "router-id": "192.0.2.1",
+        "network": [
+          "192.0.2.1/32",
+          "203.0.113.0/30"
+        ]
+      }
+    },
+    "assumption": "Synthetic red-side lab config. exact scope is AS, router ID, and two networks.",
+    "source": "https://docs.frrouting.org/en/latest/eigrpd.html"
+  },
+  {
+    "id": "sonic-frr-eigrp-lab-blue",
+    "feature": "EIGRP",
+    "native": "router eigrp 100\n eigrp router-id 192.0.2.2\n network 192.0.2.2/32\n network 203.0.113.0/30\n!\n",
+    "expected": {
+      "opennv-sonic-frr-eigrp:eigrp": {
+        "autonomous-system": 100,
+        "router-id": "192.0.2.2",
+        "network": [
+          "192.0.2.2/32",
+          "203.0.113.0/30"
+        ]
+      }
+    },
+    "assumption": "Second default VRF endpoint. The link selector covers Ethernet0 only.",
+    "source": "https://github.com/FRRouting/frr/blob/frr-10.7.1/eigrpd/eigrp_cli.c"
+  },
+  {
+    "id": "sonic-frr-eigrp-combined-options",
+    "feature": "EIGRP",
+    "native": "router eigrp 200\n eigrp router-id 198.51.100.1\n passive-interface default\n no passive-interface Ethernet8\n variance 3\n maximum-paths 4\n network 198.51.100.0/24\n redistribute static\n!\n",
+    "expected": {
+      "opennv-sonic-frr-eigrp:eigrp": {
+        "autonomous-system": 200,
+        "router-id": "198.51.100.1",
+        "passive-default": true,
+        "passive-interface": [
+          {
+            "name": "Ethernet8",
+            "passive": false
+          }
+        ],
+        "variance": 3,
+        "maximum-paths": 4,
+        "network": [
+          "198.51.100.0/24"
+        ],
+        "redistribute": [
+          {
+            "protocol": "static"
+          }
+        ]
+      }
+    },
+    "assumption": "Preserve the requested setting for review. Confirm actual neighbors on every port.",
+    "source": "https://docs.frrouting.org/en/latest/eigrpd.html"
+  },
+  {
+    "id": "sonic-frr-eigrp-blue-vrf",
+    "feature": "EIGRP",
+    "native": "router eigrp 100 vrf BLUE\n network 10.16.0.0/16\n!\n",
+    "expected": {
+      "opennv-sonic-frr-eigrp:eigrp": {
+        "autonomous-system": 100,
+        "vrf": "BLUE",
+        "network": [
+          "10.16.0.0/16"
+        ]
+      }
+    },
+    "assumption": "The named VRF must exist and have the correct interfaces.",
+    "source": "https://github.com/FRRouting/frr/blob/frr-10.7.1/eigrpd/eigrp_cli.c"
+  },
+  {
+    "id": "sonic-frr-eigrp-default-red",
+    "feature": "EIGRP",
+    "native": "router eigrp 100\n eigrp router-id 192.0.2.1\n passive-interface default\n no passive-interface Ethernet0\n network 192.0.2.1/32\n network 203.0.113.0/30\n network 203.0.113.4/30\n!\n",
+    "expected": {
+      "opennv-sonic-frr-eigrp:eigrp": {
+        "autonomous-system": 100,
+        "router-id": "192.0.2.1",
+        "passive-default": true,
+        "passive-interface": [
+          {
+            "name": "Ethernet0",
+            "passive": false
+          }
+        ],
+        "network": [
+          "192.0.2.1/32",
+          "203.0.113.0/30",
+          "203.0.113.4/30"
+        ]
+      }
+    },
+    "assumption": "Requested behavior for two Ethernet links. Only Ethernet0 should form a neighbor relationship. Verify the live result.",
+    "source": "https://github.com/FRRouting/frr/blob/frr-10.7.1/eigrpd/eigrp_cli.c"
+  },
+  {
+    "id": "sonic-frr-eigrp-named-red",
+    "feature": "EIGRP",
+    "native": "router eigrp 100\n eigrp router-id 192.0.2.1\n passive-interface Ethernet4\n network 192.0.2.1/32\n network 203.0.113.0/30\n network 203.0.113.4/30\n!\n",
+    "expected": {
+      "opennv-sonic-frr-eigrp:eigrp": {
+        "autonomous-system": 100,
+        "router-id": "192.0.2.1",
+        "passive-interface": [
+          {
+            "name": "Ethernet4",
+            "passive": true
+          }
+        ],
+        "network": [
+          "192.0.2.1/32",
+          "203.0.113.0/30",
+          "203.0.113.4/30"
+        ]
+      }
+    },
+    "assumption": "Requested behavior for two Ethernet links. Only Ethernet0 should form a neighbor relationship. Verify the live result.",
+    "source": "https://github.com/FRRouting/frr/blob/frr-10.7.1/eigrpd/eigrp_cli.c"
+  },
+  {
+    "id": "sonic-frr-eigrp-default-blue",
+    "feature": "EIGRP",
+    "native": "router eigrp 100\n eigrp router-id 192.0.2.2\n passive-interface default\n no passive-interface Ethernet0\n network 192.0.2.2/32\n network 203.0.113.0/30\n network 203.0.113.4/30\n!\n",
+    "expected": {
+      "opennv-sonic-frr-eigrp:eigrp": {
+        "autonomous-system": 100,
+        "router-id": "192.0.2.2",
+        "passive-default": true,
+        "passive-interface": [
+          {
+            "name": "Ethernet0",
+            "passive": false
+          }
+        ],
+        "network": [
+          "192.0.2.2/32",
+          "203.0.113.0/30",
+          "203.0.113.4/30"
+        ]
+      }
+    },
+    "assumption": "Requested behavior for two Ethernet links. Only Ethernet0 should form a neighbor relationship. Verify the live result.",
+    "source": "https://github.com/FRRouting/frr/blob/frr-10.7.1/eigrpd/eigrp_cli.c"
+  },
+  {
+    "id": "sonic-frr-eigrp-named-blue",
+    "feature": "EIGRP",
+    "native": "router eigrp 100\n eigrp router-id 192.0.2.2\n passive-interface Ethernet4\n network 192.0.2.2/32\n network 203.0.113.0/30\n network 203.0.113.4/30\n!\n",
+    "expected": {
+      "opennv-sonic-frr-eigrp:eigrp": {
+        "autonomous-system": 100,
+        "router-id": "192.0.2.2",
+        "passive-interface": [
+          {
+            "name": "Ethernet4",
+            "passive": true
+          }
+        ],
+        "network": [
+          "192.0.2.2/32",
+          "203.0.113.0/30",
+          "203.0.113.4/30"
+        ]
+      }
+    },
+    "assumption": "Requested behavior for two Ethernet links. Only Ethernet0 should form a neighbor relationship. Verify the live result.",
+    "source": "https://github.com/FRRouting/frr/blob/frr-10.7.1/eigrpd/eigrp_cli.c"
+  },
+  {
+    "id": "sonic-frr-eigrp-timers",
+    "feature": "EIGRP",
+    "native": "interface Ethernet0\n ip hello-interval eigrp 2\n ip hold-time eigrp 8\n!\nrouter eigrp 100\n network 203.0.113.0/30\n!\n",
+    "expected": {
+      "opennv-sonic-frr-eigrp:eigrp": {
+        "autonomous-system": 100,
+        "interface": [
+          {
+            "name": "Ethernet0",
+            "hello-interval": 2,
+            "hold-time": 8
+          }
+        ],
+        "network": [
+          "203.0.113.0/30"
+        ]
+      }
+    },
+    "assumption": "Review the explicit interface settings on both ends.",
+    "source": "https://github.com/FRRouting/frr/blob/frr-10.7.1/eigrpd/eigrp_cli.c"
+  },
+  {
+    "id": "sonic-frr-eigrp-bandwidth",
+    "feature": "EIGRP",
+    "native": "interface Ethernet0\n eigrp bandwidth 1000000\n delay 10\n!\nrouter eigrp 100\n network 203.0.113.0/30\n!\n",
+    "expected": {
+      "opennv-sonic-frr-eigrp:eigrp": {
+        "autonomous-system": 100,
+        "interface": [
+          {
+            "name": "Ethernet0",
+            "bandwidth": 1000000,
+            "delay": 10
+          }
+        ],
+        "network": [
+          "203.0.113.0/30"
+        ]
+      }
+    },
+    "assumption": "Review the explicit interface settings on both ends.",
+    "source": "https://github.com/FRRouting/frr/blob/frr-10.7.1/eigrpd/eigrp_cli.c"
+  },
+  {
+    "id": "sonic-frr-eigrp-summary",
+    "feature": "EIGRP",
+    "native": "interface Ethernet0\n ip summary-address eigrp 100 198.51.100.0/24\n!\nrouter eigrp 100\n network 203.0.113.0/30\n!\n",
+    "expected": {
+      "opennv-sonic-frr-eigrp:eigrp": {
+        "autonomous-system": 100,
+        "interface": [
+          {
+            "name": "Ethernet0",
+            "summary-address": [
+              "198.51.100.0/24"
+            ]
+          }
+        ],
+        "network": [
+          "203.0.113.0/30"
+        ]
+      }
+    },
+    "assumption": "Review the explicit interface settings on both ends.",
+    "source": "https://github.com/FRRouting/frr/blob/frr-10.7.1/eigrpd/eigrp_cli.c"
+  },
+  {
+    "id": "sonic-frr-eigrp-filter-export",
+    "feature": "EIGRP",
+    "native": "router eigrp 100\n distribute-list prefix PARTNER out Ethernet0\n!\n",
+    "expected": {
+      "opennv-sonic-frr-eigrp:eigrp": {
+        "autonomous-system": 100,
+        "distribute-list": [
+          {
+            "direction": "out",
+            "interface": "Ethernet0",
+            "prefix-list": true,
+            "name": "PARTNER"
+          }
+        ]
+      }
+    },
+    "assumption": "An external filter definition is required. Test admitted and denied routes.",
+    "source": "https://github.com/FRRouting/frr/blob/frr-10.7.1/eigrpd/eigrp_cli.c"
+  },
+  {
+    "id": "sonic-frr-eigrp-filter-import",
+    "feature": "EIGRP",
+    "native": "router eigrp 100\n distribute-list 10 in\n!\n",
+    "expected": {
+      "opennv-sonic-frr-eigrp:eigrp": {
+        "autonomous-system": 100,
+        "distribute-list": [
+          {
+            "direction": "in",
+            "interface": "",
+            "prefix-list": false,
+            "name": "10"
+          }
+        ]
+      }
+    },
+    "assumption": "An external filter definition is required. Test admitted and denied routes.",
+    "source": "https://github.com/FRRouting/frr/blob/frr-10.7.1/eigrpd/eigrp_cli.c"
+  }
+]

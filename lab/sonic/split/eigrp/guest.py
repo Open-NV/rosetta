@@ -117,6 +117,35 @@ def read(lab, side, number):
     }
 
 
+def try_passive(base, lab, side, port):
+    require(port in ("default", "Ethernet4"))
+    proc = base["command"](
+        [
+            *lab.ns[side],
+            "vtysh",
+            "--config_dir",
+            "/tmp/" + side,
+            "--vty_socket",
+            str(base["ROOT"] / side),
+            "-c",
+            "configure terminal",
+            "-c",
+            "router eigrp 100",
+            "-c",
+            "passive-interface " + port,
+        ],
+        check=False,
+    )
+    require(not proc.stderr.strip())
+    if (
+        proc.returncode == 1
+        and proc.stdout.strip() == "% Configuration failed.\n\nError type: validation"
+    ):
+        return "validation-rejected"
+    require(proc.returncode == 0 and not proc.stdout.strip())
+    return "accepted"
+
+
 def measure(base, lab, result):
     base["preflight"]("eigrpd")
     for step in ("namespace", "interfaces", "daemons", "load"):
@@ -131,31 +160,8 @@ def measure(base, lab, result):
                 # Check the individual interactive command separately from the
                 # complete file load. A negative result must not disappear.
                 path = str(base["ROOT"] / side)
-                proc = base["command"](
-                    [
-                        *lab.ns[side],
-                        "vtysh",
-                        "--config_dir",
-                        "/tmp/" + side,
-                        "--vty_socket",
-                        path,
-                        "-c",
-                        "configure terminal",
-                        "-c",
-                        "router eigrp 100",
-                        "-c",
-                        "passive-interface default",
-                    ],
-                    check=False,
-                )
-                if (
-                    proc.returncode == 1
-                    and proc.stdout.strip() == "% Configuration failed.\n\nError type: validation"
-                ):
-                    outcome = "validation-rejected"
-                else:
-                    require(proc.returncode == 0 and not proc.stdout.strip())
-                    outcome = "accepted"
+                outcome = try_passive(base, lab, side, "default")
+                if outcome == "accepted":
                     lab.vty(
                         side,
                         "-c",
@@ -165,7 +171,6 @@ def measure(base, lab, result):
                         "-c",
                         "no passive-interface default",
                     )
-                require(not proc.stderr.strip())
                 result.setdefault("interactive_default", {})[side] = outcome
                 f = Path("/tmp") / (side + "-default.conf")
                 lines = lab.source[side].splitlines()
@@ -221,7 +226,12 @@ def measure(base, lab, result):
                     stage == "explicit"
                     and result["file_default"][side]["outcome"] == "validation-rejected"
                 ):
-                    apply = ("passive-interface Ethernet4", "network 203.0.113.4/30")
+                    # Only in this disconnected guest, test both orderings.
+                    before = try_passive(base, lab, side, "Ethernet4")
+                    result.setdefault("passive_before_network", {})[side] = before
+                    apply = ("network 203.0.113.4/30",)
+                    if before == "validation-rejected":
+                        apply += ("passive-interface Ethernet4",)
                 opts = [item for cmd in apply for item in ("-c", cmd)]
                 lab.vty(side, "-c", "configure terminal", "-c", "router eigrp 100", *opts)
         start = time.monotonic()
