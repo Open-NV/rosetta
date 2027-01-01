@@ -1,10 +1,10 @@
 {
   "ietf-yang-library:modules-state": {
-    "module-set-id": "opennv-vyos-monitor-traffic-2026-12-29",
+    "module-set-id": "opennv-vyos-monitor-traffic-2027-01-01",
     "module": [
       {
         "name": "opennv-vyos-monitor-traffic",
-        "revision": "2026-12-29",
+        "revision": "2027-01-01",
         "conformance-type": "implement"
       }
     ]

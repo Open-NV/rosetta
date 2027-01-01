@@ -314,11 +314,15 @@ def case_counts(job, folder):
         total = sum(report["counts"].values())
         return {"passed": matched, "failed": total - matched}
     elif job.profile == "vyos" and job.args == ("packet-directions",):
-        from lab.vyos.packet_directions.report import counts
+        from lab.vyos.packet_directions.report import counts, decode
 
         capture = folder / "captures"
         result = json.loads((capture / "result.json").read_bytes())
-        passed, total = counts((capture / "progress.txt").read_text("ascii"), result["exit_code"])
+        progress = (capture / "progress.txt").read_bytes().decode("ascii")
+        code = result["exit_code"]
+        if decode(progress, code) != result:
+            raise ValueError("Capture summary disagrees with guest counts")
+        passed, total = counts(progress, code)
     elif job.profile == "vyos" and job.args == ("ospfpaths",):
         from lab.vyos.ospfpaths.report import counts
 

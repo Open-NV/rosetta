@@ -4,34 +4,58 @@ module opennv-vyos-monitor-traffic {
   prefix ovmt;
   organization "OpenNV";
   description
-    "Offline typed model for one narrow VyOS Linux monitor traffic
-     operational procedure. This is not persistent configuration or a
-     deployment authorization.";
-  revision 2026-12-29 {
-    description "Model isolated synthetic ICMP capture procedures.";
+    "A single VyOS Ethernet monitor operation. It is never saved as part
+     of a running device configuration.";
+  revision 2027-01-01 {
+    description "Add IPv6, directional hosts, TCP and UDP port selection.";
     reference
       "https://docs.vyos.io/en/rolling/troubleshooting/monitoring.html";
   }
-
+  revision 2026-12-29 {
+    description "Model isolated synthetic ICMP capture procedures.";
+  }
+  typedef direction {
+    type enumeration { enum src; enum dst; }
+    description "Select the source or destination of a packet. Omission matches either.";
+  }
   container monitor-traffic {
     leaf profile {
       type enumeration { enum vyos; }
       mandatory true;
     }
     leaf interface {
-      type enumeration { enum eth0; }
+      type string {
+        length "4..15";
+        pattern 'eth(0|[1-9][0-9]{0,4})(\.[1-9][0-9]{0,3}){0,2}';
+      }
       mandatory true;
     }
-    container filter {
-      leaf protocol {
-        type enumeration { enum icmp; }
-        mandatory true;
-      }
-      leaf peer-address {
-        type string {
-          pattern '(192\.0\.2\.10|198\.51\.100\.20)';
+    choice selection {
+      mandatory true;
+      case all-traffic {
+        leaf unfiltered {
+          type boolean;
+          must ". = 'true'";
         }
-        mandatory true;
+      }
+      case matching {
+        container filter {
+          presence "Match a single IP host, optionally scoped to a transport port.";
+          leaf protocol {
+            type enumeration { enum icmp; enum icmp6; enum tcp; enum udp; }
+            mandatory true;
+          }
+          leaf peer-address {
+            type string { length "2..45"; pattern '[0-9a-f:.]+'; }
+            mandatory true;
+          }
+          leaf host-direction { type direction; }
+          leaf port {
+            type uint16 { range "1..65535"; }
+            must "../protocol = 'tcp' or ../protocol = 'udp'";
+          }
+          leaf port-direction { type direction; must "../port"; }
+        }
       }
     }
     choice destination {
@@ -45,7 +69,7 @@ module opennv-vyos-monitor-traffic {
       }
       case saved-file {
         leaf save-path {
-          type string { pattern '/tmp/rosetta-vyos-capture\.pcap'; }
+          type string { pattern '/tmp/[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}\.pcap'; }
           mandatory true;
         }
       }

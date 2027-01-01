@@ -66,7 +66,7 @@ Example links open the first case in each group. Vector includes independent exp
 | NetFlow and IPFIX | V | [local-readback 1102](#source-1102) · [local-readback 1103](#source-1103) | [Path](../schema/search.md#match-vyos-netflow-and-ipfix) | [Strict 39](../../fixtures/research/vyos.json#L647) | Records, exporters, caches, sampling, templates and direction |
 | sFlow | V | [local-readback 529](#source-529) | [Path](../schema/search.md#match-vyos-sflow) | [Strict 2](../../fixtures/research/vyos.json#L1151) | Collectors, polling, agent ID, ingress/egress and sample rates |
 | SPAN and ERSPAN | P | — | [Path](../schema/search.md#match-vyos-span-and-erspan) | [Strict 2](../../fixtures/research/vyos.json#L1039) | Local, remote, tunnel session ID, filtering, truncation and replication |
-| Packet capture | V | [local-incomplete 1225](#source-1225) · [local-syntax 1231](#source-1231) · [local-syntax 1236](#source-1236) · [local-operation 1364](#source-1364) | — | — | Embedded capture, direction, circular buffer, ACL and export |
+| Packet capture | V | [local-incomplete 1225](#source-1225) · [local-syntax 1231](#source-1231) · [local-syntax 1236](#source-1236) · [local-operation 1364](#source-1364) · [local-operation 1772](#source-1772) | — | — | Embedded capture, direction, circular buffer, ACL and export |
 | Active probes | P | — | [Path](../schema/search.md#match-vyos-active-probes) | [Strict 1](../../fixtures/research/vyos.json#L976) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
 | Counters and thresholds | P | [local-readback 806](#source-806) | — | [Strict 5](../../fixtures/research/vyos.json#L1109) | Counter width, refresh, clear, link transitions, rates and storms |
 | Environmental alarms | ? | — | — | — | Power budget, sensors, fan thresholds and failure notifications |
@@ -1788,3 +1788,9 @@ Both VyOS and FRR returned limits 2, 1, 4 and 64, then omitted the setting after
 **local-mismatch** · [VyOS rolling 2026.12.24 OSPFv2 cleanup](../../fixtures/captures/ospf-paths/vyos-1.json)
 
 Removing the OSPF process left an empty set protocols line that was absent at startup. No final FRR query. Keep this extra line visible during comparison.
+
+### Source 1772
+
+**local-operation** · [VyOS rolling 2026.12.24-0014 directional captures](../../fixtures/captures/vyos/packet-directions/trial-1/provenance.json)
+
+IPv4 and IPv6 foreground counts matched three and two packets. Saved captures verified three IPv4 replies and two IPv6 requests with zero reverse packets and zero drops. Temporary files deleted. No persistent setting tested.

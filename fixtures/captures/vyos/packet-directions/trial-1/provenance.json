@@ -1,0 +1,59 @@
+{
+  "platform": "vyos",
+  "release": "rolling 2026.12.24-0014",
+  "image": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "host_exit_code": 0,
+  "elapsed_seconds": 288.0,
+  "owned_container_removed": true,
+  "probe_sha256": "34921e60b1d1a5e3adc958ac20251c35165116ca8b804483890c0d81b6926ea1",
+  "exit_code": 0,
+  "checks": {
+    "live-a": {
+      "direction": "src",
+      "family": "ipv4",
+      "captured": 3,
+      "dropped": 0,
+      "status": "matched"
+    },
+    "live-b": {
+      "direction": "dst",
+      "family": "ipv6",
+      "captured": 2,
+      "dropped": 0,
+      "status": "matched"
+    },
+    "file-a": {
+      "direction": "dst",
+      "family": "ipv4",
+      "captured": 3,
+      "dropped": 0,
+      "status": "matched"
+    },
+    "file-b": {
+      "direction": "src",
+      "family": "ipv6",
+      "captured": 2,
+      "dropped": 0,
+      "status": "matched"
+    }
+  },
+  "cleanup": true,
+  "persistence_tested": false,
+  "forwarding_tested": false,
+  "scope": "Isolated guest Ethernet echo traffic. Foreground counters only. Saved files checked in both directions and removed in the guest.",
+  "runner_revision": "56fc3b989b07eeb3942a865ab679ce86f39dfa31",
+  "runner_sha256": {
+    "lab/batch.py": "6b5261bbf25d12c40656b920d3597613796effb1e15b6e4084f11bd249f9505f",
+    "lab/vyos/run-container.py": "73d7da807368a229e2c8943a59635d42fa1d9e9678486aded5902fe1c69df92d",
+    "lab/vyos/run-container.sh": "ae1504a398991c215b8cf20d66ec00a74cca71377042688782f6f8fe4249aba0",
+    "lab/vyos/macsec/run.exp": "fc2d7e0d1f8cff0b2550e6b78828078c9fc132ce46aad4a8ad9b4a35c3fe2fa0",
+    "lab/vyos/packet_monitor/probe.py": "266a4229172689ea0670d7cb3c777a280efcd9a61f226710bf2eb337da2ec14f",
+    "lab/vyos/packet_directions/bundle.py": "1f55cb2fe07d3bf4e0cc38aeaf60c210e9cecc29964c89520ca89ea620da3da8",
+    "lab/vyos/packet_directions/directions.py": "ad5d99e996cd241f913db6b50a1eb3ab1159a474a56a2b66c5e0a61c46726006",
+    "lab/vyos/packet_directions/report.py": "5503b9fd1313e2214bd5052557c1de55fd80a2037aafff1f907ba343849a6ddb"
+  },
+  "artifact_sha256": {
+    "progress.txt": "c314dc0abbdbc4fa5abee3dc658ae1186e4192b498c413e2998217ffd971a85f"
+  }
+}

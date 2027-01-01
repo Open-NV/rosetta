@@ -43,8 +43,11 @@ def decode(progress, code):
             "fail cleanup",
         }:
             raise ValueError("Invalid failure event")
-        if len(events) > 1 and events[0] != "ready":
-            raise ValueError("Missing monitor start")
+        if events[-1] in {"fail preflight", "fail setup", "fail warmup"}:
+            if len(events) != 1:
+                raise ValueError("Unexpected capture before startup")
+        elif events[0] != "ready" or (events[-1] == "fail cleanup" and len(events) != 6):
+            raise ValueError("Incomplete monitor failure")
     elif len(events) != 6 or events[0] != "ready" or events[-1] != "cleaned":
         raise ValueError("Incomplete monitor sequence")
     for i, (slot, line) in enumerate(zip(SLOTS, events[1:-1])):
@@ -60,6 +63,10 @@ def decode(progress, code):
                 status="matched" if (seen, dropped) == (ENDPOINTS[i % 2][2], 0) else "mismatch",
             )
         elif outcome in {"returned", "summary", "file", "launch", "timeout", "traffic", "stop"}:
+            if outcome in {"launch", "timeout", "traffic", "stop"} and (
+                events[-1] != "fail monitor" or i != len(events) - 3
+            ):
+                raise ValueError("Unexpected continuation after monitor failure")
             row["status"] = outcome
         else:
             raise ValueError("Unknown monitor outcome")

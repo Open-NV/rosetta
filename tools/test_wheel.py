@@ -56,7 +56,9 @@ def smoke():
     )
     assert result["source-count"] == 2 and result["platform-check"]["prerequisites-only"]
     assert result["controller-verified"] is False
-    for case in load("supplements", "vyos-monitor-traffic")["cases"]:
+    for case in load("supplements", "vyos-monitor-traffic")["cases"] + load(
+        "supplements", "vyos-monitor-ethernet"
+    ):
         model = vyos_monitor_traffic.parse(case["native"])
         assert model == case["expected"]
         assert vyos_monitor_traffic.render(model) == case["native"]

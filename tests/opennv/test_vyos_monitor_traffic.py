@@ -1,4 +1,4 @@
-"""Offline tests for the narrowly scoped VyOS traffic monitor supplement."""
+"""Check the original ICMP examples and reject unsafe capture operands."""
 
 import json
 import sys
@@ -72,14 +72,14 @@ def test_cli_rejects_unsupported_targets_and_injection(action, bad, tmp_path, mo
 @pytest.mark.parametrize(
     "bad",
     [
-        "monitor traffic interface eth1 filter 'icmp and host 192.0.2.10'",
+        "monitor traffic interface eth01 filter 'icmp and host 192.0.2.10'",
         "monitor traffic interface any filter 'icmp and host 192.0.2.10'",
-        "monitor traffic interface eth0 filter 'tcp and host 192.0.2.10'",
-        "monitor traffic interface eth0 filter 'icmp and host 203.0.113.9'",
+        "monitor traffic interface eth0 filter 'tcp and host 192.0.2.10 and port 65536'",
+        "monitor traffic interface eth0 filter 'icmp and host 203.0.113.999'",
         "monitor traffic interface eth0 filter 'icmp'",
         "monitor traffic interface eth0 filter 'icmp and net 192.0.2.0/24'",
         "monitor traffic interface eth0 filter 'icmp and host 192.0.2.10 or host 198.51.100.20'",
-        "monitor traffic interface eth0 save /tmp/other.pcap filter 'icmp and host 192.0.2.10'",
+        "monitor traffic interface eth0 save /tmp/../other.pcap filter 'icmp and host 192.0.2.10'",
         "monitor traffic interface eth0 filter 'icmp and host 192.0.2.10'; sudo rm -rf /",
         "monitor traffic interface eth0 filter 'icmp and host 192.0.2.10' && id",
         "monitor traffic interface eth0 filter 'icmp and host 192.0.2.10' `id`",
@@ -96,10 +96,10 @@ def test_parser_rejects_unsupported_and_injected_commands(bad):
     "mutation",
     [
         lambda root: root.update(profile="iosxe"),
-        lambda root: root.update(interface="eth1"),
-        lambda root: root["filter"].update(protocol="tcp"),
-        lambda root: root["filter"].update(**{"peer-address": "203.0.113.9"}),
-        lambda root: root.update(**{"save-path": "/tmp/other.pcap"}),
+        lambda root: root.update(interface="eth1.4095"),
+        lambda root: root["filter"].update(protocol="icmp6"),
+        lambda root: root["filter"].update(**{"peer-address": "203.0.113.9/24"}),
+        lambda root: root.update(**{"save-path": "/tmp/../other.pcap"}),
         lambda root: root.update(foreground=False),
         lambda root: root.update(extra="set system host-name injected"),
     ],

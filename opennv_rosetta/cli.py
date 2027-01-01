@@ -368,11 +368,14 @@ def main():
     stack.add_argument("input", type=Path)
     stack.add_argument("--readback", type=Path, help="Header and rows from show switch")
     operation = commands.add_parser(
-        "audit-operation", help="Check capture setup or a session/checkpoint command offline"
+        "audit-operation", help="Check a capture, session or checkpoint command offline"
     )
     operation.add_argument("kind", choices=KINDS)
     operation.add_argument("platform", choices=PROFILES)
     operation.add_argument("input", type=Path)
+    operation.add_argument(
+        "--config", type=Path, help="Check a VyOS monitor interface against saved configuration"
+    )
     template = commands.add_parser(
         "audit-macsec-template", help="Check a marker-only MACsec example offline"
     )
@@ -520,7 +523,15 @@ def main():
                 source = stream.read(MAX_INPUT + 1)
             print(
                 json.dumps(
-                    audit_operation(args.kind, args.platform, source.decode("ascii")), indent=2
+                    audit_operation(
+                        args.kind,
+                        args.platform,
+                        source.decode("ascii"),
+                        configuration=args.config.read_text(encoding="utf-8")
+                        if args.config
+                        else None,
+                    ),
+                    indent=2,
                 )
             )
             return

@@ -301,7 +301,10 @@ SUPPLEMENT_FILES = {
         for profile in ("ios", "iosxe", "iosxe_sdwan", "nxos", "eos")
     },
     ("nxos", "DHCPv6"): ("fixtures/supplements/dhcp-address-selection.json",),
-    ("vyos", "Packet capture"): ("fixtures/supplements/vyos-monitor-traffic.json",),
+    ("vyos", "Packet capture"): (
+        "fixtures/supplements/vyos-monitor-traffic.json",
+        "fixtures/supplements/vyos-monitor-ethernet.json",
+    ),
     ("iosxe", "GRE and IP tunnels"): ("fixtures/supplements/iosxe-eogre.json",),
     ("iosxe", "SPAN and ERSPAN"): ("fixtures/supplements/iosxe-smx-span.json",),
     ("iosxe_sdwan", "Boot and upgrade"): ("fixtures/supplements/iosxe-sdwan-upgrade.json",),
@@ -818,8 +821,8 @@ LAB_OBJECTIVES = {
         "and selected peer mode after commit and restart. Keep keys out of captures"
     ),
     ("vyos", "Packet capture"): (
-        "On the target image, verify capture interface and direction, filter behavior, output "
-        "rotation, export and packet contents using synthetic traffic"
+        "Check TCP and UDP port filters on tagged Ethernet with synthetic traffic. Verify "
+        "interface choice, packet direction and temporary file cleanup on the target release"
     ),
     ("vyos", "RIP and RIPng"): (
         "Confirm that passive Ethernet ports reject unwanted inbound routes using explicit "

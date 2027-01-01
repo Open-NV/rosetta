@@ -409,7 +409,11 @@ def test_operational_and_manager_context_keep_their_own_evidence_scope():
     assert monitor["primary_case"] == "missing"
     assert "local-syntax" in monitor["local_observations"].split()
     assert "local-readback" not in monitor["local_observations"].split()
+    assert "local-operation" in monitor["local_observations"].split()
     assert "fixtures/supplements/vyos-monitor-traffic.json" in monitor["supplemental_files"].split()
+    assert (
+        "fixtures/supplements/vyos-monitor-ethernet.json" in monitor["supplemental_files"].split()
+    )
     managed = index["iosxe_sdwan", "SPAN and ERSPAN"]
     assert managed["primary_case"] == "missing"
     assert "local-readback" not in managed["local_observations"].split()

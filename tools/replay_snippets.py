@@ -171,13 +171,21 @@ def select(
     for profile, collection, filename, folder in (
         ("eos", "sessions", "eos", "sessions"),
         ("eos", "license actions", "operations", "supplements/eos-license"),
+        ("vyos", "monitor operations", "vyos-monitor-ethernet", "supplements"),
+        ("vyos", "monitor operations", "vyos-monitor-traffic", "supplements"),
         ("sonic", "FRR", "sonic-frr-eigrp", "supplements"),
         ("sonic", "FRR", "sonic-frr-isis-lfa", "supplements"),
         ("sonic", "FRR", "sonic-frr-ospf-paths", "supplements"),
     ):
         if platforms and profile not in platforms:
             continue
-        for case in load(filename, folder).values():
+        records = load(filename, folder)
+        if filename == "vyos-monitor-traffic":
+            records = {
+                r["id"]: dict(r, feature="Packet capture", interface_status="not-checked")
+                for r in records["cases"]
+            }
+        for case in records.values():
             if (case_ids and case["id"] not in case_ids) or (
                 features and case["feature"] not in features
             ):
@@ -215,6 +223,24 @@ def select(
 def replay(case: dict) -> list[str]:
     platform, native = case["platform"], case["native"]
     try:
+        if case["collection"] == "monitor operations":
+            from opennv_rosetta import vyos_monitor_traffic as monitor
+            from opennv_rosetta.operation_audit import audit_operation
+
+            model = monitor.parse(native)
+            if model != case["expected"]:
+                return ["typed-model"]
+            if monitor.render(model) != native:
+                return ["render-roundtrip"]
+            report = audit_operation(
+                "monitor-traffic", platform, native, configuration=case.get("configuration")
+            )
+            if (
+                report["interface_status"] != case["interface_status"]
+                or not report["deployment_blocked"]
+            ):
+                return ["interface-review"]
+            return []
         if case["collection"] == "license actions":
             from opennv_rosetta import eos_license
 
@@ -309,7 +335,7 @@ def main(argv: list[str] | None = None) -> int:
     counts = {"OK": 0, "MISMATCH": 0, "CANDIDATE-ONLY": 0, "INSPECT-ONLY": 0}
     extra_counts = {
         key: {"OK": 0, "MISMATCH": 0}
-        for key in ("distribution", "sessions", "FRR", "license actions")
+        for key in ("distribution", "sessions", "FRR", "license actions", "monitor operations")
     }
     examples = []
     workflows_passed = 0

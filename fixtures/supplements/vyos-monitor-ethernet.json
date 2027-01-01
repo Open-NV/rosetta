@@ -1,0 +1,417 @@
+[
+  {
+    "id": "vyos-monitor-live-a",
+    "feature": "Packet capture",
+    "source": "https://docs.vyos.io/en/rolling/troubleshooting/monitoring.html",
+    "assumption": "Fixed guest-only direction test. Confirm against the result for this slot before counting it as observed.",
+    "native": "monitor traffic interface eth0 filter 'icmp and src host 192.0.2.10'\n",
+    "expected": {
+      "opennv-vyos-monitor-traffic:monitor-traffic": {
+        "profile": "vyos",
+        "interface": "eth0",
+        "foreground": true,
+        "filter": {
+          "protocol": "icmp",
+          "peer-address": "192.0.2.10",
+          "host-direction": "src"
+        }
+      }
+    },
+    "interface_status": "not-checked"
+  },
+  {
+    "id": "vyos-monitor-live-b",
+    "feature": "Packet capture",
+    "source": "https://docs.vyos.io/en/rolling/troubleshooting/monitoring.html",
+    "assumption": "Fixed guest-only direction test. Confirm against the result for this slot before counting it as observed.",
+    "native": "monitor traffic interface eth0 filter 'icmp6 and dst host 2001:db8:1::20'\n",
+    "expected": {
+      "opennv-vyos-monitor-traffic:monitor-traffic": {
+        "profile": "vyos",
+        "interface": "eth0",
+        "foreground": true,
+        "filter": {
+          "protocol": "icmp6",
+          "peer-address": "2001:db8:1::20",
+          "host-direction": "dst"
+        }
+      }
+    },
+    "interface_status": "not-checked"
+  },
+  {
+    "id": "vyos-monitor-file-a",
+    "feature": "Packet capture",
+    "source": "https://docs.vyos.io/en/rolling/troubleshooting/monitoring.html",
+    "assumption": "Fixed guest-only direction test. Confirm against the result for this slot before counting it as observed.",
+    "native": "monitor traffic interface eth0 save /tmp/rosetta-vyos-capture.pcap filter 'icmp and dst host 192.0.2.10'\n",
+    "expected": {
+      "opennv-vyos-monitor-traffic:monitor-traffic": {
+        "profile": "vyos",
+        "interface": "eth0",
+        "save-path": "/tmp/rosetta-vyos-capture.pcap",
+        "filter": {
+          "protocol": "icmp",
+          "peer-address": "192.0.2.10",
+          "host-direction": "dst"
+        }
+      }
+    },
+    "interface_status": "not-checked"
+  },
+  {
+    "id": "vyos-monitor-file-b",
+    "feature": "Packet capture",
+    "source": "https://docs.vyos.io/en/rolling/troubleshooting/monitoring.html",
+    "assumption": "Fixed guest-only direction test. Confirm against the result for this slot before counting it as observed.",
+    "native": "monitor traffic interface eth0 save /tmp/rosetta-vyos-capture.pcap filter 'icmp6 and src host 2001:db8:1::20'\n",
+    "expected": {
+      "opennv-vyos-monitor-traffic:monitor-traffic": {
+        "profile": "vyos",
+        "interface": "eth0",
+        "save-path": "/tmp/rosetta-vyos-capture.pcap",
+        "filter": {
+          "protocol": "icmp6",
+          "peer-address": "2001:db8:1::20",
+          "host-direction": "src"
+        }
+      }
+    },
+    "interface_status": "not-checked"
+  },
+  {
+    "id": "vyos-monitor-untagged",
+    "feature": "Packet capture",
+    "source": "https://docs.vyos.io/en/rolling/troubleshooting/monitoring.html",
+    "assumption": "No filter. Inspect this form offline and treat all traffic as sensitive. Never run it automatically.",
+    "native": "monitor traffic interface eth1\n",
+    "expected": {
+      "opennv-vyos-monitor-traffic:monitor-traffic": {
+        "profile": "vyos",
+        "interface": "eth1",
+        "foreground": true,
+        "unfiltered": true
+      }
+    },
+    "interface_status": "configured",
+    "configuration": "set interfaces ethernet eth1 description 'LAB-ACCESS'\n"
+  },
+  {
+    "id": "vyos-monitor-all-save",
+    "feature": "Packet capture",
+    "source": "https://docs.vyos.io/en/rolling/troubleshooting/monitoring.html",
+    "assumption": "No filter and a disabled VLAN. The procedure must remain blocked and call out the storage requirement.",
+    "native": "monitor traffic interface eth3.40 save /tmp/edge_40.pcap\n",
+    "expected": {
+      "opennv-vyos-monitor-traffic:monitor-traffic": {
+        "profile": "vyos",
+        "interface": "eth3.40",
+        "save-path": "/tmp/edge_40.pcap",
+        "unfiltered": true
+      }
+    },
+    "interface_status": "disabled",
+    "configuration": "set interfaces ethernet eth3 vif 40 disable\n"
+  },
+  {
+    "id": "vyos-monitor-ping6",
+    "feature": "Packet capture",
+    "source": "https://docs.vyos.io/en/rolling/troubleshooting/monitoring.html",
+    "assumption": "Offline Ethernet example using pcap filter syntax. Verify the exact interface name, filter and destination on the intended image.",
+    "native": "monitor traffic interface eth2.140 filter 'icmp6 and host 2001:db8:1::20'\n",
+    "expected": {
+      "opennv-vyos-monitor-traffic:monitor-traffic": {
+        "profile": "vyos",
+        "interface": "eth2.140",
+        "foreground": true,
+        "filter": {
+          "protocol": "icmp6",
+          "peer-address": "2001:db8:1::20"
+        }
+      }
+    },
+    "interface_status": "configured",
+    "configuration": "set interfaces ethernet eth2 vif 140 address '2001:db8:1::1/64'\n"
+  },
+  {
+    "id": "vyos-monitor-ping4",
+    "feature": "Packet capture",
+    "source": "https://docs.vyos.io/en/rolling/troubleshooting/monitoring.html",
+    "assumption": "Offline Ethernet example using pcap filter syntax. Verify the exact interface name, filter and destination on the intended image.",
+    "native": "monitor traffic interface eth5.400.10 filter 'icmp and src host 192.0.2.10'\n",
+    "expected": {
+      "opennv-vyos-monitor-traffic:monitor-traffic": {
+        "profile": "vyos",
+        "interface": "eth5.400.10",
+        "foreground": true,
+        "filter": {
+          "protocol": "icmp",
+          "peer-address": "192.0.2.10",
+          "host-direction": "src"
+        }
+      }
+    },
+    "interface_status": "configured",
+    "configuration": "set interfaces ethernet eth5 vif-s 400 vif-c 10 address '192.0.2.1/24'\n"
+  },
+  {
+    "id": "vyos-monitor-dns-reply",
+    "feature": "Packet capture",
+    "source": "https://docs.vyos.io/en/rolling/troubleshooting/monitoring.html",
+    "assumption": "Offline Ethernet example using pcap filter syntax. Verify the exact interface name, filter and destination on the intended image.",
+    "native": "monitor traffic interface eth2.10 filter 'udp and src host 198.51.100.53 and src port 53'\n",
+    "expected": {
+      "opennv-vyos-monitor-traffic:monitor-traffic": {
+        "profile": "vyos",
+        "interface": "eth2.10",
+        "foreground": true,
+        "filter": {
+          "protocol": "udp",
+          "peer-address": "198.51.100.53",
+          "host-direction": "src",
+          "port-direction": "src",
+          "port": 53
+        }
+      }
+    },
+    "interface_status": "disabled",
+    "configuration": "set interfaces ethernet eth2 disable\nset interfaces ethernet eth2 vif 10 address '198.51.100.1/24'\n"
+  },
+  {
+    "id": "vyos-monitor-dns-request",
+    "feature": "Packet capture",
+    "source": "https://docs.vyos.io/en/rolling/troubleshooting/monitoring.html",
+    "assumption": "Offline Ethernet example using pcap filter syntax. Verify the exact interface name, filter and destination on the intended image.",
+    "native": "monitor traffic interface eth2.11 save /tmp/requests-11.pcap filter 'udp and dst host 198.51.100.53 and dst port 53'\n",
+    "expected": {
+      "opennv-vyos-monitor-traffic:monitor-traffic": {
+        "profile": "vyos",
+        "interface": "eth2.11",
+        "save-path": "/tmp/requests-11.pcap",
+        "filter": {
+          "protocol": "udp",
+          "peer-address": "198.51.100.53",
+          "host-direction": "dst",
+          "port-direction": "dst",
+          "port": 53
+        }
+      }
+    },
+    "interface_status": "missing",
+    "configuration": "set interfaces ethernet eth2 vif 10 address '198.51.100.1/24'\n"
+  },
+  {
+    "id": "vyos-monitor-https-request",
+    "feature": "Packet capture",
+    "source": "https://docs.vyos.io/en/rolling/troubleshooting/monitoring.html",
+    "assumption": "Offline Ethernet example using pcap filter syntax. Verify the exact interface name, filter and destination on the intended image.",
+    "native": "monitor traffic interface eth3.210.1880 filter 'tcp and dst host 2001:db8:aa::13 and dst port 443'\n",
+    "expected": {
+      "opennv-vyos-monitor-traffic:monitor-traffic": {
+        "profile": "vyos",
+        "interface": "eth3.210.1880",
+        "foreground": true,
+        "filter": {
+          "protocol": "tcp",
+          "peer-address": "2001:db8:aa::13",
+          "host-direction": "dst",
+          "port-direction": "dst",
+          "port": 443
+        }
+      }
+    },
+    "interface_status": "disabled",
+    "configuration": "set interfaces ethernet eth3 vif-s 210 disable\nset interfaces ethernet eth3 vif-s 210 vif-c 1880 address '2001:db8:aa::1/64'\n"
+  },
+  {
+    "id": "vyos-monitor-https-reply",
+    "feature": "Packet capture",
+    "source": "https://docs.vyos.io/en/rolling/troubleshooting/monitoring.html",
+    "assumption": "Offline Ethernet example using pcap filter syntax. Verify the exact interface name, filter and destination on the intended image.",
+    "native": "monitor traffic interface eth3.210.12 filter 'tcp and src host 2001:db8:aa::13 and src port 443'\n",
+    "expected": {
+      "opennv-vyos-monitor-traffic:monitor-traffic": {
+        "profile": "vyos",
+        "interface": "eth3.210.12",
+        "foreground": true,
+        "filter": {
+          "protocol": "tcp",
+          "peer-address": "2001:db8:aa::13",
+          "host-direction": "src",
+          "port-direction": "src",
+          "port": 443
+        }
+      }
+    },
+    "interface_status": "missing",
+    "configuration": "set interfaces ethernet eth3 vif-s 210 vif-c 13 description 'LAB-CUSTOMER'\n"
+  },
+  {
+    "id": "vyos-monitor-bgp",
+    "feature": "Packet capture",
+    "source": "https://docs.vyos.io/en/rolling/troubleshooting/monitoring.html",
+    "assumption": "Offline Ethernet example using pcap filter syntax. Verify the exact interface name, filter and destination on the intended image.",
+    "native": "monitor traffic interface eth7 filter 'tcp and host 192.0.2.11 and port 179'\n",
+    "expected": {
+      "opennv-vyos-monitor-traffic:monitor-traffic": {
+        "profile": "vyos",
+        "interface": "eth7",
+        "foreground": true,
+        "filter": {
+          "protocol": "tcp",
+          "peer-address": "192.0.2.11",
+          "port": 179
+        }
+      }
+    },
+    "interface_status": "configured",
+    "configuration": "set interfaces ethernet eth7 address '192.0.2.12/24'\n"
+  },
+  {
+    "id": "vyos-monitor-ntp",
+    "feature": "Packet capture",
+    "source": "https://docs.vyos.io/en/rolling/troubleshooting/monitoring.html",
+    "assumption": "Offline Ethernet example using pcap filter syntax. Verify the exact interface name, filter and destination on the intended image.",
+    "native": "monitor traffic interface eth3.4094 filter 'udp and host 2001:db8::123 and dst port 123'\n",
+    "expected": {
+      "opennv-vyos-monitor-traffic:monitor-traffic": {
+        "profile": "vyos",
+        "interface": "eth3.4094",
+        "foreground": true,
+        "filter": {
+          "protocol": "udp",
+          "peer-address": "2001:db8::123",
+          "port-direction": "dst",
+          "port": 123
+        }
+      }
+    },
+    "interface_status": "configured",
+    "configuration": "set interfaces ethernet eth3 vif-s 4094 description 'LAB-SERVICE'\n"
+  },
+  {
+    "id": "vyos-monitor-mixed-direction",
+    "feature": "Packet capture",
+    "source": "https://docs.vyos.io/en/rolling/troubleshooting/monitoring.html",
+    "assumption": "Offline Ethernet example using pcap filter syntax. Verify the exact interface name, filter and destination on the intended image.",
+    "native": "monitor traffic interface eth4 save /tmp/client-443.pcap filter 'tcp and src host 198.51.100.10 and dst port 443'\n",
+    "expected": {
+      "opennv-vyos-monitor-traffic:monitor-traffic": {
+        "profile": "vyos",
+        "interface": "eth4",
+        "save-path": "/tmp/client-443.pcap",
+        "filter": {
+          "protocol": "tcp",
+          "peer-address": "198.51.100.10",
+          "host-direction": "src",
+          "port-direction": "dst",
+          "port": 443
+        }
+      }
+    },
+    "interface_status": "configured",
+    "configuration": "set interfaces ethernet eth4 address '198.51.100.1/24'\n"
+  },
+  {
+    "id": "vyos-monitor-udp-host",
+    "feature": "Packet capture",
+    "source": "https://docs.vyos.io/en/rolling/troubleshooting/monitoring.html",
+    "assumption": "Offline Ethernet example using pcap filter syntax. Verify the exact interface name, filter and destination on the intended image.",
+    "native": "monitor traffic interface eth14 filter 'udp and dst host 2001:db8::a'\n",
+    "expected": {
+      "opennv-vyos-monitor-traffic:monitor-traffic": {
+        "profile": "vyos",
+        "interface": "eth14",
+        "foreground": true,
+        "filter": {
+          "protocol": "udp",
+          "peer-address": "2001:db8::a",
+          "host-direction": "dst"
+        }
+      }
+    },
+    "interface_status": "not-checked"
+  },
+  {
+    "id": "vyos-monitor-tcp-host",
+    "feature": "Packet capture",
+    "source": "https://docs.vyos.io/en/rolling/troubleshooting/monitoring.html",
+    "assumption": "Offline Ethernet example using pcap filter syntax. Verify the exact interface name, filter and destination on the intended image.",
+    "native": "monitor traffic interface eth14 filter 'tcp and host 203.0.113.26'\n",
+    "expected": {
+      "opennv-vyos-monitor-traffic:monitor-traffic": {
+        "profile": "vyos",
+        "interface": "eth14",
+        "foreground": true,
+        "filter": {
+          "protocol": "tcp",
+          "peer-address": "203.0.113.26"
+        }
+      }
+    },
+    "interface_status": "not-checked"
+  },
+  {
+    "id": "vyos-monitor-port-low",
+    "feature": "Packet capture",
+    "source": "https://docs.vyos.io/en/rolling/troubleshooting/monitoring.html",
+    "assumption": "Offline Ethernet example using pcap filter syntax. Verify the exact interface name, filter and destination on the intended image.",
+    "native": "monitor traffic interface eth1.1 filter 'tcp and dst host 203.0.113.26 and port 1'\n",
+    "expected": {
+      "opennv-vyos-monitor-traffic:monitor-traffic": {
+        "profile": "vyos",
+        "interface": "eth1.1",
+        "foreground": true,
+        "filter": {
+          "protocol": "tcp",
+          "peer-address": "203.0.113.26",
+          "host-direction": "dst",
+          "port": 1
+        }
+      }
+    },
+    "interface_status": "not-checked"
+  },
+  {
+    "id": "vyos-monitor-port-high",
+    "feature": "Packet capture",
+    "source": "https://docs.vyos.io/en/rolling/troubleshooting/monitoring.html",
+    "assumption": "Offline Ethernet example using pcap filter syntax. Verify the exact interface name, filter and destination on the intended image.",
+    "native": "monitor traffic interface eth1.4094 filter 'udp and src host 203.0.113.26 and src port 65535'\n",
+    "expected": {
+      "opennv-vyos-monitor-traffic:monitor-traffic": {
+        "profile": "vyos",
+        "interface": "eth1.4094",
+        "foreground": true,
+        "filter": {
+          "protocol": "udp",
+          "peer-address": "203.0.113.26",
+          "host-direction": "src",
+          "port-direction": "src",
+          "port": 65535
+        }
+      }
+    },
+    "interface_status": "not-checked"
+  },
+  {
+    "id": "vyos-monitor-missing-parent",
+    "feature": "Packet capture",
+    "source": "https://docs.vyos.io/en/rolling/troubleshooting/monitoring.html",
+    "assumption": "Offline Ethernet example using pcap filter syntax. Verify the exact interface name, filter and destination on the intended image.",
+    "native": "monitor traffic interface eth7 filter 'icmp and host 192.0.2.11'\n",
+    "expected": {
+      "opennv-vyos-monitor-traffic:monitor-traffic": {
+        "profile": "vyos",
+        "interface": "eth7",
+        "foreground": true,
+        "filter": {
+          "protocol": "icmp",
+          "peer-address": "192.0.2.11"
+        }
+      }
+    },
+    "interface_status": "missing",
+    "configuration": "set interfaces ethernet eth8 description 'OTHER'\n"
+  }
+]

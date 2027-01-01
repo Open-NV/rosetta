@@ -1,71 +1,65 @@
-# VyOS monitor traffic operational supplement
+# Check a VyOS packet capture
 
-This supplement models a narrow subset of the VyOS Linux `monitor traffic`
-operational command. It does not describe persistent VyOS configuration and
-does not change the primary VyOS inventory. The [rolling monitoring manual](https://docs.vyos.io/en/rolling/troubleshooting/monitoring.html)
-documents interface selection, filter and save completions, and Ctrl-C to stop
-the foreground capture. The [isolated traffic trial](../fixtures/captures/vyos/packet-monitor/trial-1/provenance.json)
-tested both foreground and save commands on the signed VyOS rolling live image
-2026.12.24-0014.
+Use Rosetta to review a `monitor traffic` command before anyone starts a
+capture. Rosetta reads files locally. It never starts a capture or saves this
+temporary operation as router configuration.
 
-The [four fixture cases](../fixtures/supplements/vyos-monitor-traffic.json)
-model foreground output and saving to one fixed temporary file. Both forms
-select only `eth0` and ICMP involving one of two RFC 5737 documentation peer
-addresses. The offline model rejects other interfaces, protocols, peers,
-paths, extra commands, shell metacharacters and multiple lines. Its filter is
-a small tcpdump-style expression subset and not a general filter parser.
-
-The adapter and YANG module provide strict parse, validate and render round
-trips for the fixture. They do not execute commands. A foreground capture can
-continue until interrupted, and the manual does not establish a native packet
-count or duration limit. Saving does not establish rotation or remote export.
-The documentation also does not establish a direction selector. A model of
-this procedure cannot prove that a particular image accepts the exact filter
-syntax or path.
-
-## Offline CLI examples
-
-Write one allowlisted line to a text file, then parse the file into the
-supplemental YANG-shaped model.
-
-```text
-monitor traffic interface eth0 filter 'icmp and host 192.0.2.10'
-```
+## Try it offline
 
 ```sh
-rosetta parse-vyos-monitor-traffic procedure.txt
+work=$(mktemp -d)
+echo "monitor traffic interface eth2.100 filter 'udp and dst host 192.0.2.53 and dst port 53'" > "$work/monitor.txt"
+echo "set interfaces ethernet eth2 vif 100 description 'TRANSIT'" > "$work/router.set"
+
+rosetta parse-vyos-monitor-traffic "$work/monitor.txt" > "$work/monitor.json"
+rosetta translate-vyos-monitor-traffic "$work/monitor.json"
+rosetta audit-operation monitor-traffic vyos "$work/monitor.txt" --config "$work/router.set"
 ```
 
-The save form has one fixed path and the same narrow filter.
+The second command prints the original capture command. The audit reports
+`configured` because the saved configuration declares VLAN 100 on eth2.
+It checks the parent Ethernet port and both levels of stacked VLANs for a
+disable setting. It cannot tell if the link is up. Without `--config` the
+interface is `not-checked`. Deployment stays blocked. Review authorization,
+the stop condition and any file retention before running a capture.
 
-```text
-monitor traffic interface eth0 save /tmp/rosetta-vyos-capture.pcap filter 'icmp and host 192.0.2.10'
-```
+The [VyOS monitoring guide](https://docs.vyos.io/en/rolling/troubleshooting/monitoring.html)
+describes interface, filter and file options. Rosetta accepts Ethernet names
+such as `eth0`, `eth2.100` and `eth3.210.12`. The optional
+[packet filter](https://man7.org/linux/man-pages/man7/pcap-filter.7.html)
+matches a single IPv4 or IPv6 host with `icmp`, `icmp6`, `tcp` or `udp`.
+TCP and UDP filters can include a port. Each host or port can match a source,
+a destination or either. An omitted filter triggers an extra warning.
+A save path must be a simple filename ending in `.pcap` under `/tmp`.
 
-Save the parser's JSON output as `procedure.json` and pass it to
-`rosetta translate-vyos-monitor-traffic procedure.json` to render the
-canonical operational command. Both CLI actions only read and print text.
-They do not invoke VyOS, tcpdump or a shell command.
+## What ran in the lab
 
-## Test with synthetic traffic
+A VyOS rolling 2026.12.24-0014 guest sent three IPv4 and two IPv6 echo
+requests over an isolated Ethernet link during each test. All received
+replies. The guest reported zero drops in all four tests.
 
-From the repository root, run `sh lab/vyos/run.sh packet-monitor` with the
-[isolated VyOS lab](../lab/vyos/README.md). Use a disposable guest. The
-[probe](../lab/vyos/packet_monitor/probe.py) sends three pings from 192.0.2.10
-and two from 198.51.100.20 during each of the four commands. Every ping
-receives a reply. Each filter should count only its own requests and replies.
+| Filter on eth0 | Output | Expected traffic | Packets counted |
+| --- | --- | --- | ---: |
+| `icmp and src host 192.0.2.10` | Screen | IPv4 requests | 3 |
+| `icmp6 and dst host 2001:db8:1::20` | Screen | IPv6 replies | 2 |
+| `icmp and dst host 192.0.2.10` | File | IPv4 replies | 3 |
+| `icmp6 and src host 2001:db8:1::20` | File | IPv6 requests | 2 |
 
-| Filter peer | Foreground count | File count | Kernel drops in either run |
-| --- | ---: | ---: | ---: |
-| 192.0.2.10 | 6 | 6 | 0 |
-| 198.51.100.20 | 4 | 4 | 0 |
+The screen tests checked counts only. For both files, the guest checked the
+addresses and confirmed zero packets in the reverse direction, then deleted
+the files. The [saved results](../fixtures/captures/vyos/packet-directions/trial-1/provenance.json)
+contain only counts and test metadata. The [earlier IPv4 test](../fixtures/captures/vyos/packet-monitor/trial-1/provenance.json)
+counted traffic in both directions for two peers, with six and four packets
+respectively on screen and in files.
 
-The foreground test checks counts only. For the saved files, the guest
-also checks both endpoint addresses and the number of packets in each
-direction. It deletes each temporary capture before proceeding. Only
-[the counts and progress markers](../fixtures/captures/vyos/packet-monitor/trial-1/progress.txt)
-leave the capture step. No traffic from a real network was used.
-These commands run once and do not create a saved monitoring policy.
+Replay the [four original](../fixtures/supplements/vyos-monitor-traffic.json)
+and [20 additional examples](../fixtures/supplements/vyos-monitor-ethernet.json)
+with `python -m tools.replay_snippets --platform vyos --feature 'Packet capture'`.
+The tagged Ethernet, TCP, UDP and unfiltered examples have offline tests only.
+
+To repeat the directional test in the [isolated lab](../lab/README.md#parallel-lab-batches),
+run `python -m lab.batch --vyos packet-directions`. The guest runs only the
+four fixed tests above. It never receives the user's command or configuration.
 
 ## Earlier startup checks
 
