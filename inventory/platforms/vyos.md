@@ -4,7 +4,7 @@
 
 Lab target — [Signed rolling ISO](https://vyos.io/vyos-rolling-release) in an isolated VM.
 
-Of 212 feature families, **144** have primary examples, **142** have strict offline cases and **122** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 212 feature families, **144** have primary examples, **142** have strict offline cases and **123** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -154,11 +154,11 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | Static routes | V | [local-readback 22](#source-22) · [documented 66](#source-66) · [local-readback 208](#source-208) · [local-readback 625](#source-625) · [local-readback 626](#source-626) · [local-control-plane 627](#source-627) · [local-readback 1255](#source-1255) · [local-readback 1264](#source-1264) · [local-readback 1324](#source-1324) · [local-control-plane 1325](#source-1325) · [local-software-forwarding 1326](#source-1326) · [local-readback 1327](#source-1327) · [local-incomplete 1451](#source-1451) · [local-incomplete 1452](#source-1452) · [local-readback 1456](#source-1456) · [local-commit 1582](#source-1582) · [local-readback 1583](#source-1583) | [Path](../schema/search.md#match-vyos-static-routes) | [Vector 8](../../fixtures/typed/vyos.json#L1500) · [Strict 39](../../fixtures/research/vyos.json#L38) | v4/v6, default, recursive, discard, distance, tag, name, numeric and BFD tracking, floating routes and VRF |
 | Policy-based routing | V | [local-readback 534](#source-534) | [Path](../schema/search.md#match-vyos-policy-based-routing) | [Vector 6](../../fixtures/typed/vyos.json#L2261) · [Strict 6](../../fixtures/research/vyos.json#L1452) · [Inspect 1](../../fixtures/research/vyos.json#L192) | Source, destination, marks, next-hop groups, tracking and local traffic |
-| ECMP and hashing | P | — | [Path](../schema/search.md#match-vyos-ecmp-and-hashing) | [Strict 1](../../fixtures/research/vyos.json#L808) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
+| ECMP and hashing | P | [local-readback 1758](#source-1758) | [Path](../schema/search.md#match-vyos-ecmp-and-hashing) | [Strict 5](../../fixtures/research/vyos.json#L808) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
 | BFD | V | [local-rejection 377](#source-377) · [local-readback 379](#source-379) · [local-readback 1324](#source-1324) · [local-control-plane 1325](#source-1325) · [local-software-forwarding 1326](#source-1326) · [local-readback 1327](#source-1327) | [Path](../schema/search.md#match-vyos-bfd) | [Strict 3](../../fixtures/research/vyos.json#L115) | Single/multihop, echo, timers, demand mode, bundle members, per-family destinations, profiles, protocol binding, tracked static route withdrawal and recovery |
 | RIP and RIPng | V | [local-readback 415](#source-415) · [local-readback 484](#source-484) · [local-incomplete 594](#source-594) · [local-readback 597](#source-597) · [local-control-plane 598](#source-598) · [local-readback 604](#source-604) · [local-control-plane 605](#source-605) · [local-readback 774](#source-774) · [local-control-plane 775](#source-775) · [local-incomplete 1254](#source-1254) · [local-readback 1255](#source-1255) · [local-mismatch 1256](#source-1256) · [local-readback 1264](#source-1264) · [local-control-plane 1265](#source-1265) | [Path](../schema/search.md#match-vyos-rip-and-ripng) | [Vector 2](../../fixtures/typed/vyos.json#L4302) · [Strict 2](../../fixtures/research/vyos.json#L479) | Versions, default origination, authentication, passive interfaces, partner prefix filters, directional route maps and policies by process and port, offsets, timers and, on managed IOS XE cEdge only, RIPng service VPNs and summaries. SONiC VS tests use the packaged FRR processes directly |
 | EIGRP | - | — | — | — | Classic/named, AS, stub, variance, metrics, passive, summary and authentication. SONiC VS tests start the packaged FRR processes directly |
-| OSPFv2 | V | [local-readback 208](#source-208) · [local-readback 615](#source-615) | [Path](../schema/search.md#match-vyos-ospfv2) | [Vector 6](../../fixtures/typed/vyos.json#L439) · [Strict 1](../../fixtures/research/vyos.json#L45) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
+| OSPFv2 | V | [local-readback 208](#source-208) · [local-readback 615](#source-615) · [local-readback 1758](#source-1758) · [local-mismatch 1759](#source-1759) | [Path](../schema/search.md#match-vyos-ospfv2) | [Vector 6](../../fixtures/typed/vyos.json#L439) · [Strict 1](../../fixtures/research/vyos.json#L45) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
 | OSPFv3 | V | [local-readback 314](#source-314) · [local-readback 761](#source-761) | [Path](../schema/search.md#match-vyos-ospfv3) | [Vector 5](../../fixtures/typed/vyos.json#L331) · [Strict 10](../../fixtures/research/vyos.json#L101) | IPv4 and IPv6 families, instances, areas, link cost, network type, timers, priority, inheritance, passive, MTU, BFD and IPsec authentication |
 | OSPF areas | V | [local-readback 615](#source-615) | [Path](../schema/search.md#match-vyos-ospf-areas) | [Strict 1](../../fixtures/research/vyos.json#L486) | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
 | OSPF convergence | V | [local-readback 615](#source-615) | [Path](../schema/search.md#match-vyos-ospf-convergence) | [Strict 2](../../fixtures/research/vyos.json#L815) | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
@@ -1776,3 +1776,15 @@ Removing only the CDP child left an empty legacy-protocols container. Explicitly
 **local-readback** · [VyOS 2026.12.24 management address and LLDP-MED coordinates](../../fixtures/captures/discovery/vyos-2.json)
 
 The Ethernet address, management address, latitude, longitude, altitude and datum matched the six input commands after commit. The trial did not inspect location advertisements or emergency calls.
+
+### Source 1758
+
+**local-readback** · [VyOS rolling 2026.12.24 OSPFv2 path limit](../../fixtures/captures/ospf-paths/vyos-1.json)
+
+Both VyOS and FRR returned limits 2, 1, 4 and 64, then omitted the setting after its removal. No neighbor or forwarding trial.
+
+### Source 1759
+
+**local-mismatch** · [VyOS rolling 2026.12.24 OSPFv2 cleanup](../../fixtures/captures/ospf-paths/vyos-1.json)
+
+Removing the OSPF process left an empty set protocols line that was absent at startup. No final FRR query. Keep this extra line visible during comparison.

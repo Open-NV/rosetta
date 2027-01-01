@@ -1024,6 +1024,8 @@ def translate(platform, candidate):
     device = validate(candidate)[ROOT]
     if urpf.VYOS_GLOBAL in device and platform != "vyos":
         raise ConfigError("VyOS global source validation requires VyOS")
+    if "vyos-empty-protocols" in device and platform != "vyos":
+        raise ConfigError("An empty VyOS protocols node requires a VyOS target")
     if vyos_mac_learning.KEY in device and platform != "vyos":
         raise ConfigError("VyOS VPP MAC learning settings require VyOS")
     for port in device.get("interfaces", {}).get("interface", []):
@@ -1303,6 +1305,8 @@ def translate(platform, candidate):
             result += "".join(
                 line + "\n" for line in urpf.vyos_global_lines(device[urpf.VYOS_GLOBAL])
             )
+        if "vyos-empty-protocols" in device:
+            result += "set protocols\n"
         if vyos_mac_learning.KEY in device:
             result += "".join(
                 line + "\n"

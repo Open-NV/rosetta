@@ -15227,6 +15227,350 @@
       }
     }
   },
+  "eos-ospf-paths-1": {
+    "native_sha256": "ac35cab877fff7baae87d48a9a0ae1c9e10e27390429c8b77797c23dd91664ff",
+    "statements": 3,
+    "syntax_sha256": "e547dcbf207a25095af70f2791dae5ee5df3a75eed37f906b2871675ed5a0f38",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "27",
+              "path-limit": {
+                "maximum-paths": 1,
+                "profile": "eos"
+              },
+              "router-id": "192.0.2.27"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-ospf-paths-12": {
+    "native_sha256": "1ab0054e0905beacfa70f180553be71f33d90be36ba2f8d028d7261ec4a5d069",
+    "statements": 3,
+    "syntax_sha256": "d15c6eb7b59e5ee5a16def7448035642723c7262d3ca0081ba2a65dd6dc78a01",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "27",
+              "path-limit": {
+                "maximum-paths": 12,
+                "profile": "eos"
+              },
+              "router-id": "192.0.2.27"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-ospf-paths-128": {
+    "native_sha256": "df083625bca5340a9b0959ac480abac3cdb8cc987d82fc67567b6f9ba9e74807",
+    "statements": 3,
+    "syntax_sha256": "d7b922e9d45b509cf01632f984284379f78f8f1b7fba7792a6148ef690abe92c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "27",
+              "path-limit": {
+                "maximum-paths": 128,
+                "profile": "eos"
+              },
+              "router-id": "192.0.2.27"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-ospf-paths-16": {
+    "native_sha256": "b34dd3ceba18b97cf9cb1aaba2b5df614cf8a78738195ef0931bd08c7074639f",
+    "statements": 3,
+    "syntax_sha256": "38d95db9047ecd5f6dd606acacd4dcee5b5f773c17f5b0456ae66f405279f7a2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "27",
+              "path-limit": {
+                "maximum-paths": 16,
+                "profile": "eos"
+              },
+              "router-id": "192.0.2.27"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-ospf-paths-2": {
+    "native_sha256": "42c01ed05d55423ac8ed6a91001b579f636a97cfbf5d37643c61a0b7b15ea9e9",
+    "statements": 3,
+    "syntax_sha256": "86e9042fe25389153a814eec9c1b0cedae3d731982618a2cd69f635fee76e294",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "27",
+              "path-limit": {
+                "maximum-paths": 2,
+                "profile": "eos"
+              },
+              "router-id": "192.0.2.27"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-ospf-paths-32": {
+    "native_sha256": "f50acb047c989cb815c31051658e592192f51e19fe49c771349a87607d5c8ba4",
+    "statements": 3,
+    "syntax_sha256": "5e7f2758587f55d0d8aa9105fb5d24140a900a0411c364c0a02b3c830fd1b0b8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "27",
+              "path-limit": {
+                "maximum-paths": 32,
+                "profile": "eos"
+              },
+              "router-id": "192.0.2.27"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-ospf-paths-4": {
+    "native_sha256": "7bd0a6fb175607957308d3c238a08bb35482927434008fb401455c8adff86d70",
+    "statements": 3,
+    "syntax_sha256": "0caf2809a12fa1f597a5fae4866d3fd639167706026d62498d6e01cab0b41159",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "27",
+              "path-limit": {
+                "maximum-paths": 4,
+                "profile": "eos"
+              },
+              "router-id": "192.0.2.27"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-ospf-paths-64": {
+    "native_sha256": "07edfb2e240dbf4f86af3bc8a5dc8745db3eae53b6aba445a8683f262e7d8b3d",
+    "statements": 3,
+    "syntax_sha256": "3fa7ddf7f9045aba7cc6e26405c879568d6cfbefa2bfd30e56c8bee7a1dca12a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "27",
+              "path-limit": {
+                "maximum-paths": 64,
+                "profile": "eos"
+              },
+              "router-id": "192.0.2.27"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-ospf-paths-vrf-1": {
+    "native_sha256": "d9fadb83bc73e572e8bd3ea38558d5dc443eeadfa072ed5fc56ea11839db0fc2",
+    "statements": 3,
+    "syntax_sha256": "1174575ab44bc3ab62120220d3313774d513048967b8f9b422d054a40b46a9ac",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "28",
+              "path-limit": {
+                "maximum-paths": 1,
+                "profile": "eos"
+              },
+              "router-id": "192.0.2.28",
+              "vrf": "LAB27"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-ospf-paths-vrf-12": {
+    "native_sha256": "41e3d7c7d3524aa21c82f78d029c41acd1cde9fbfa2f6c569d5f58bf97a4ed84",
+    "statements": 3,
+    "syntax_sha256": "82b282d3d4da8a97ad2884a5a473faed08438d8e558e454f17a47cb6ada7a08a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "28",
+              "path-limit": {
+                "maximum-paths": 12,
+                "profile": "eos"
+              },
+              "router-id": "192.0.2.28",
+              "vrf": "LAB27"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-ospf-paths-vrf-128": {
+    "native_sha256": "2183fe00913208edeb0641cad91abe6b77a6289345578d7ec4054f3c60f77cea",
+    "statements": 3,
+    "syntax_sha256": "f4503fae0c71c26a0cf1ff17b9669c56962de5e215b2b375447e9c8437f2a8aa",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "28",
+              "path-limit": {
+                "maximum-paths": 128,
+                "profile": "eos"
+              },
+              "router-id": "192.0.2.28",
+              "vrf": "LAB27"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-ospf-paths-vrf-16": {
+    "native_sha256": "c28cd54e0e8ce52c54fd19b55db7ae08e672ef78d5532c9a1fa8e2e5a4cd7413",
+    "statements": 3,
+    "syntax_sha256": "d54c98076803bd97e8c0458764377b06f1f0f7399025c19a65957e9ad4880871",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "28",
+              "path-limit": {
+                "maximum-paths": 16,
+                "profile": "eos"
+              },
+              "router-id": "192.0.2.28",
+              "vrf": "LAB27"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-ospf-paths-vrf-2": {
+    "native_sha256": "9fc3055ed479d3810e38931c0bc8ddf083ab4635ec210a502cd90457f44d0e18",
+    "statements": 3,
+    "syntax_sha256": "cfa324adc356c3f2496aee32151c135ceab6639893e8d38620287da527b2d5e1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "28",
+              "path-limit": {
+                "maximum-paths": 2,
+                "profile": "eos"
+              },
+              "router-id": "192.0.2.28",
+              "vrf": "LAB27"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-ospf-paths-vrf-32": {
+    "native_sha256": "22af98490411caa5e4ec0323499dc3dc5ae3c58bb98c04aaea60ae32ce3cdcf1",
+    "statements": 3,
+    "syntax_sha256": "1e563244d822d7aeda315c0edebba191f161b63d7145e9e7e9ba857bd17461fe",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "28",
+              "path-limit": {
+                "maximum-paths": 32,
+                "profile": "eos"
+              },
+              "router-id": "192.0.2.28",
+              "vrf": "LAB27"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-ospf-paths-vrf-4": {
+    "native_sha256": "8e4c4c51dd1e03dbf2fa3f6f278130559ddc029a0705e2827ea5bce4fef888a2",
+    "statements": 3,
+    "syntax_sha256": "e631a3503749a990cb4ce61c754a4225876a24356b78a22c3ea1418450d37e82",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "28",
+              "path-limit": {
+                "maximum-paths": 4,
+                "profile": "eos"
+              },
+              "router-id": "192.0.2.28",
+              "vrf": "LAB27"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-ospf-paths-vrf-64": {
+    "native_sha256": "5096bdebfca5ec09d112cadfab151b931268f3e4ad11274ea193bb7892afca14",
+    "statements": 3,
+    "syntax_sha256": "1360b1fc926edb021e606717097f7d6af77b87fa6c75b3d36f13086dd03bdddc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "28",
+              "path-limit": {
+                "maximum-paths": 64,
+                "profile": "eos"
+              },
+              "router-id": "192.0.2.28",
+              "vrf": "LAB27"
+            }
+          ]
+        }
+      }
+    }
+  },
   "eos-ospfv3-area-range": {
     "native_sha256": "a56b8400deb15f0d89ec27b4db9733925e107cdce19799d506adc1d79a305471",
     "statements": 3,

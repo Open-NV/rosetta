@@ -5297,5 +5297,47 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/application-services/application-services/m_ce-lldp-multivend.html",
     "assumption": "Ethernet discovery fragment. Preserve explicit directions and timer units in seconds. Verify optional command support, actual advertisements and neighbor expiry on the target release.",
     "native": "lldp run\ninterface GigabitEthernet0/0/1\n lldp transmit\n lldp receive\n!\n"
+  },
+  {
+    "id": "iosxe-ospf-paths-1",
+    "feature": "ecmp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/26-x/command_reference/b_26x_9200_cr/ip_routing_commands.html",
+    "assumption": "The Catalyst 9200 26.x reference prints the two-word form. Confirm the spelling and actual ceiling on the target. This does not establish controller qualification.",
+    "native": "router ospf 27\n router-id 192.0.2.27\n maximum paths 1\n"
+  },
+  {
+    "id": "iosxe-ospf-paths-2",
+    "feature": "ecmp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/26-x/command_reference/b_26x_9200_cr/ip_routing_commands.html",
+    "assumption": "The Catalyst 9200 26.x reference prints the two-word form. Confirm the spelling and actual ceiling on the target. This does not establish controller qualification.",
+    "native": "router ospf 27\n router-id 192.0.2.27\n maximum paths 2\n"
+  },
+  {
+    "id": "iosxe-ospf-paths-4",
+    "feature": "ecmp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/26-x/command_reference/b_26x_9200_cr/ip_routing_commands.html",
+    "assumption": "The Catalyst 9200 26.x reference prints the two-word form. Confirm the spelling and actual ceiling on the target. This does not establish controller qualification.",
+    "native": "router ospf 27\n router-id 192.0.2.27\n maximum paths 4\n"
+  },
+  {
+    "id": "iosxe-ospf-paths-8",
+    "feature": "ecmp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/26-x/command_reference/b_26x_9200_cr/ip_routing_commands.html",
+    "assumption": "The Catalyst 9200 26.x reference prints the two-word form. Confirm the spelling and actual ceiling on the target. This does not establish controller qualification.",
+    "native": "router ospf 27\n router-id 192.0.2.27\n maximum paths 8\n"
+  },
+  {
+    "id": "iosxe-ospf-paths-32",
+    "feature": "ecmp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/26-x/command_reference/b_26x_9200_cr/ip_routing_commands.html",
+    "assumption": "The Catalyst 9200 26.x reference prints the two-word form. Confirm the spelling and actual ceiling on the target. This does not establish controller qualification.",
+    "native": "router ospf 27\n router-id 192.0.2.27\n maximum paths 32\n"
+  },
+  {
+    "id": "iosxe-ospf-paths-vrf",
+    "feature": "ecmp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/26-x/command_reference/b_26x_9200_cr/ip_routing_commands.html",
+    "assumption": "The Catalyst 9200 26.x reference prints the two-word form. Confirm the spelling and actual ceiling on the target. This does not establish controller qualification.",
+    "native": "router ospf 28 vrf LAB27\n router-id 192.0.2.28\n maximum paths 2\n"
   }
 ]

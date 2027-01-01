@@ -32,6 +32,7 @@ Remove `--plan` to start the guests. Docker runs independent systems together wh
 | --- | --- | ---: |
 | `--eos` | `campaign-link-openconfig`, [learning](eos/learning/README.md) or [lldp](eos/lldp/README.md) | 3 GiB |
 | `--sonic` | `campaign-port-rates-7.json` or `campaign-lldp-10.json` | 3 GiB |
+| `--sonic-ospf-paths` | [Two Ethernet links with changing OSPF costs](../docs/ospf-paths.md) | 512 MiB |
 | `--vyos` | `extra`, `bridgeisolation`, `bridgeproxy` or [CDP and LLDP](discovery/README.md) with `cdp-wire` | 3 GiB |
 | `--iosxe` | [Ethernet uplink tracking](c8000v/README.md#ethernet-link-tracking) with `links`, `handoff` or [software package checks](c8000v/README.md#check-the-reported-software-levels) with `levels` on standalone Catalyst 8000V | 6 GiB |
 | `--nxos` | Experimental Nexus 9300v boot attempt | 6 GiB |
@@ -54,6 +55,8 @@ The [first attempt](../fixtures/captures/batch/isolation-and-mclag-1.json) ran b
 The [repeat run](../fixtures/captures/batch/isolation-and-mclag-2.json) checked six Arista configurations, twelve SONiC database inputs with port lanes and all four [VyOS bridge isolation stages](../fixtures/captures/vyos/bridgeisolation/trial-2.json). Arista and SONiC ran together. When Arista exited, VyOS started while SONiC was still running. Elapsed time was 348.8 seconds compared with 418.7 seconds of individual runner time. The difference measures overlap. We did not run a separate sequential benchmark. The scheduler now starts VyOS first among these three jobs to cover more of the boot time.
 
 Instructions elsewhere to wait between individual runs apply to standalone commands that share a container name. Standalone commands still use `opennv-rosetta-lab`. The batch runner adds an OS suffix to that name and refuses to remove a guest it does not own. These runs do not attach to production interfaces. Classic IOS, IOS XR and managed IOS XE still require a suitable image or controller lab.
+
+Preview the [OSPFv2 path tests](../docs/ospf-paths.md) with `python -m lab.batch --eos ospf-paths --vyos ospfpaths --sonic-ospf-paths --plan`. All three guests fit together with 6.5 GiB available after Docker's reserve and three CPU slots. The VyOS check reports a mismatch if removing OSPF leaves an extra line.
 
 ## Individual lab checks
 

@@ -2,6 +2,8 @@
 
 The [offline tests](../tests/opennv/test_ospf_convergence.py) exercise router, area and Ethernet interface settings. CLI acceptance, adjacency, Type 3/7 LSA exchange, path selection and convergence time all require independent evidence.
 
+[OSPF path limits](ospf-paths.md) explains how to preserve per-VRF values and check the installed next hops on two Ethernet links.
+
 ## Interpretation by platform
 
 | Profile | Stored interpretation and source |

@@ -9,6 +9,59 @@ from .model import ConfigError, ip
 IOS = {"ios", "iosxe", "iosxe_sdwan"}
 
 
+# Native spellings and documented profile ceilings. The platform can impose a lower limit.
+PATH_LIMITS = {
+    "ios": ("maximum-paths", 16),
+    "iosxe": ("maximum paths", 32),
+    "iosxr": ("maximum paths", 64),
+    "nxos": ("maximum-paths", 16),
+    "eos": ("maximum-paths", 128),
+    "vyos": ("maximum-paths", 64),
+}
+
+
+def path_limit(platform, process, words):
+    """Keep nested Nexus/XR VRFs independent of their parent and sibling limits."""
+    if platform not in PATH_LIMITS:
+        return False
+    command, maximum = PATH_LIMITS[platform]
+    vrf = None
+    if platform in {"nxos", "iosxr"} and (match := re.fullmatch(r"vrf (\S+)", words[0])):
+        vrf = match[1]
+        if len(words) == 1:
+            process.setdefault("ospf-path-vrf", []).append({"name": vrf})
+            return True
+        words = words[1:]
+    if len(words) != 1:
+        return False
+    row = process
+    if vrf is not None:
+        row = next((item for item in process.get("ospf-path-vrf", []) if item["name"] == vrf), None)
+        if row is None:
+            raise ConfigError("Missing OSPF VRF context")
+        if match := re.fullmatch(r"router-id (\S+)", words[0]):
+            insert(row, "router-id", ip(match[1], family=4))
+            return True
+    if not (match := re.fullmatch(command + r" ([1-9][0-9]{0,2})", words[0])):
+        return False
+    value = int(match[1])
+    if value > maximum:
+        raise ConfigError("OSPF maximum paths exceeds the documented profile range")
+    insert(row, "path-limit", {"profile": platform, "maximum-paths": value})
+    return True
+
+
+def path_line(platform, row):
+    limit = row["path-limit"]
+    if platform != limit["profile"] or platform not in PATH_LIMITS:
+        raise ConfigError("OSPF path limits require the source platform and its path capacity")
+    keyword, maximum = PATH_LIMITS[platform]
+    if not 1 <= limit["maximum-paths"] <= maximum:
+        raise ConfigError("Invalid OSPF path limit")
+    prefix = "set protocols ospf " if platform == "vyos" else " "
+    return f"{prefix}{keyword} {limit['maximum-paths']}"
+
+
 def area(text):
     if "." in text:
         return int(IPv4Address(ip(text, family=4)))
@@ -252,6 +305,8 @@ def cli(platform, processes, statement):
         if match[2]:
             process["vrf"] = match[2]
         return True
+    if path_limit(platform, process, tail):
+        return True
     if len(tail) == 1:
         if convergence(platform, process, tail[0]):
             return True
@@ -326,6 +381,8 @@ def vyos(processes, fields):
             return False
         return redistribution.consume("vyos", process, " ".join(fields))
     match fields:
+        case ("maximum-paths", value) if re.fullmatch(r"[1-9][0-9]{0,2}", value):
+            return path_limit("vyos", process, ["maximum-paths " + value])
         case ("parameters", "router-id", address):
             insert(process, "router-id", ip(address, family=4))
         case ("area", area_id, "network", prefix):
@@ -374,6 +431,8 @@ def settings(platform, processes, *, xr_repairs=()):
             lines.append(
                 ("set protocols ospf parameters router-id " if vy else " router-id ") + addr
             )
+        if "path-limit" in process:
+            lines.append(path_line(platform, process))
         if "iosxe-maximum-paths" in process:
             if platform != "iosxe":
                 raise ConfigError("This OSPF path limit requires autonomous IOS XE")
@@ -432,6 +491,14 @@ def settings(platform, processes, *, xr_repairs=()):
                 if link.get("point-to-point"):
                     lines.append("   network point-to-point")
                 lines.append("  !")
+            lines.append(" !")
+        for row in process.get("ospf-path-vrf", []):
+            if platform not in {"nxos", "iosxr"}:
+                raise ConfigError("Nested OSPF VRFs require NX-OS or IOS XR")
+            lines.append(" vrf " + row["name"])
+            if "router-id" in row:
+                lines.append("  router-id " + row["router-id"])
+            lines.append(" " + path_line(platform, row))
             lines.append(" !")
         if not vy:
             lines.append("!")

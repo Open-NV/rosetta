@@ -1,0 +1,304 @@
+{
+  "complete": true,
+  "observations": {
+    "initial": {
+      "outcome": "accepted",
+      "first": {},
+      "repeat": {}
+    },
+    "0-2": {
+      "outcome": "accepted",
+      "first": {
+        "router ospf 27": [
+          "router-id 192.0.2.27",
+          "maximum-paths 2"
+        ]
+      },
+      "repeat": {
+        "router ospf 27": [
+          "router-id 192.0.2.27",
+          "maximum-paths 2"
+        ]
+      }
+    },
+    "0-1": {
+      "outcome": "accepted",
+      "first": {
+        "router ospf 27": [
+          "router-id 192.0.2.27",
+          "maximum-paths 1"
+        ]
+      },
+      "repeat": {
+        "router ospf 27": [
+          "router-id 192.0.2.27",
+          "maximum-paths 1"
+        ]
+      }
+    },
+    "0-4": {
+      "outcome": "accepted",
+      "first": {
+        "router ospf 27": [
+          "router-id 192.0.2.27",
+          "maximum-paths 4"
+        ]
+      },
+      "repeat": {
+        "router ospf 27": [
+          "router-id 192.0.2.27",
+          "maximum-paths 4"
+        ]
+      }
+    },
+    "0-12": {
+      "outcome": "accepted",
+      "first": {
+        "router ospf 27": [
+          "router-id 192.0.2.27",
+          "maximum-paths 12"
+        ]
+      },
+      "repeat": {
+        "router ospf 27": [
+          "router-id 192.0.2.27",
+          "maximum-paths 12"
+        ]
+      }
+    },
+    "0-16": {
+      "outcome": "accepted",
+      "first": {
+        "router ospf 27": [
+          "router-id 192.0.2.27",
+          "maximum-paths 16"
+        ]
+      },
+      "repeat": {
+        "router ospf 27": [
+          "router-id 192.0.2.27",
+          "maximum-paths 16"
+        ]
+      }
+    },
+    "0-32": {
+      "outcome": "accepted",
+      "first": {
+        "router ospf 27": [
+          "router-id 192.0.2.27",
+          "maximum-paths 32"
+        ]
+      },
+      "repeat": {
+        "router ospf 27": [
+          "router-id 192.0.2.27",
+          "maximum-paths 32"
+        ]
+      }
+    },
+    "0-64": {
+      "outcome": "accepted",
+      "first": {
+        "router ospf 27": [
+          "router-id 192.0.2.27",
+          "maximum-paths 64"
+        ]
+      },
+      "repeat": {
+        "router ospf 27": [
+          "router-id 192.0.2.27",
+          "maximum-paths 64"
+        ]
+      }
+    },
+    "0-128": {
+      "outcome": "accepted",
+      "first": {
+        "router ospf 27": [
+          "router-id 192.0.2.27",
+          "maximum-paths 128"
+        ]
+      },
+      "repeat": {
+        "router ospf 27": [
+          "router-id 192.0.2.27",
+          "maximum-paths 128"
+        ]
+      }
+    },
+    "0-reset": {
+      "outcome": "accepted",
+      "first": {
+        "router ospf 27": [
+          "router-id 192.0.2.27"
+        ]
+      },
+      "repeat": {
+        "router ospf 27": [
+          "router-id 192.0.2.27"
+        ]
+      }
+    },
+    "0-cleanup": {
+      "outcome": "accepted",
+      "first": {},
+      "repeat": {}
+    },
+    "1-2": {
+      "outcome": "accepted",
+      "first": {
+        "vrf instance LAB27": [],
+        "router ospf 28 vrf LAB27": [
+          "router-id 192.0.2.28",
+          "maximum-paths 2"
+        ]
+      },
+      "repeat": {
+        "vrf instance LAB27": [],
+        "router ospf 28 vrf LAB27": [
+          "router-id 192.0.2.28",
+          "maximum-paths 2"
+        ]
+      }
+    },
+    "1-1": {
+      "outcome": "accepted",
+      "first": {
+        "vrf instance LAB27": [],
+        "router ospf 28 vrf LAB27": [
+          "router-id 192.0.2.28",
+          "maximum-paths 1"
+        ]
+      },
+      "repeat": {
+        "vrf instance LAB27": [],
+        "router ospf 28 vrf LAB27": [
+          "router-id 192.0.2.28",
+          "maximum-paths 1"
+        ]
+      }
+    },
+    "1-4": {
+      "outcome": "accepted",
+      "first": {
+        "vrf instance LAB27": [],
+        "router ospf 28 vrf LAB27": [
+          "router-id 192.0.2.28",
+          "maximum-paths 4"
+        ]
+      },
+      "repeat": {
+        "vrf instance LAB27": [],
+        "router ospf 28 vrf LAB27": [
+          "router-id 192.0.2.28",
+          "maximum-paths 4"
+        ]
+      }
+    },
+    "1-12": {
+      "outcome": "accepted",
+      "first": {
+        "vrf instance LAB27": [],
+        "router ospf 28 vrf LAB27": [
+          "router-id 192.0.2.28",
+          "maximum-paths 12"
+        ]
+      },
+      "repeat": {
+        "vrf instance LAB27": [],
+        "router ospf 28 vrf LAB27": [
+          "router-id 192.0.2.28",
+          "maximum-paths 12"
+        ]
+      }
+    },
+    "1-16": {
+      "outcome": "accepted",
+      "first": {
+        "vrf instance LAB27": [],
+        "router ospf 28 vrf LAB27": [
+          "router-id 192.0.2.28",
+          "maximum-paths 16"
+        ]
+      },
+      "repeat": {
+        "vrf instance LAB27": [],
+        "router ospf 28 vrf LAB27": [
+          "router-id 192.0.2.28",
+          "maximum-paths 16"
+        ]
+      }
+    },
+    "1-32": {
+      "outcome": "accepted",
+      "first": {
+        "vrf instance LAB27": [],
+        "router ospf 28 vrf LAB27": [
+          "router-id 192.0.2.28",
+          "maximum-paths 32"
+        ]
+      },
+      "repeat": {
+        "vrf instance LAB27": [],
+        "router ospf 28 vrf LAB27": [
+          "router-id 192.0.2.28",
+          "maximum-paths 32"
+        ]
+      }
+    },
+    "1-64": {
+      "outcome": "accepted",
+      "first": {
+        "vrf instance LAB27": [],
+        "router ospf 28 vrf LAB27": [
+          "router-id 192.0.2.28",
+          "maximum-paths 64"
+        ]
+      },
+      "repeat": {
+        "vrf instance LAB27": [],
+        "router ospf 28 vrf LAB27": [
+          "router-id 192.0.2.28",
+          "maximum-paths 64"
+        ]
+      }
+    },
+    "1-128": {
+      "outcome": "accepted",
+      "first": {
+        "vrf instance LAB27": [],
+        "router ospf 28 vrf LAB27": [
+          "router-id 192.0.2.28",
+          "maximum-paths 128"
+        ]
+      },
+      "repeat": {
+        "vrf instance LAB27": [],
+        "router ospf 28 vrf LAB27": [
+          "router-id 192.0.2.28",
+          "maximum-paths 128"
+        ]
+      }
+    },
+    "1-reset": {
+      "outcome": "accepted",
+      "first": {
+        "vrf instance LAB27": [],
+        "router ospf 28 vrf LAB27": [
+          "router-id 192.0.2.28"
+        ]
+      },
+      "repeat": {
+        "vrf instance LAB27": [],
+        "router ospf 28 vrf LAB27": [
+          "router-id 192.0.2.28"
+        ]
+      }
+    },
+    "1-cleanup": {
+      "outcome": "accepted",
+      "first": {},
+      "repeat": {}
+    }
+  }
+}

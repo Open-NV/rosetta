@@ -4478,5 +4478,33 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/service/lldp.html",
     "assumption": "The VyOS 2026.12.24 live ISO returned these six commands after commit. The coordinates and address are synthetic. Check advertisements separately with a MED peer.",
     "native": "set interfaces ethernet eth0 address 192.0.2.45/24\nset service lldp management-address 192.0.2.45\nset service lldp interface eth0 location coordinate-based latitude 12.125N\nset service lldp interface eth0 location coordinate-based longitude 21.0125E\nset service lldp interface eth0 location coordinate-based altitude 12\nset service lldp interface eth0 location coordinate-based datum NAD83\n"
+  },
+  {
+    "id": "vyos-ospf-paths-2",
+    "feature": "ecmp",
+    "source": "https://docs.vyos.io/en/1.5/configuration/protocols/ospf.html",
+    "assumption": "VyOS 1.5 command path. Verify the compiled FRR limit, route selection and actual forwarding on the target.",
+    "native": "set protocols ospf parameters router-id 192.0.2.27\nset protocols ospf maximum-paths 2\n"
+  },
+  {
+    "id": "vyos-ospf-paths-1",
+    "feature": "ecmp",
+    "source": "https://docs.vyos.io/en/1.5/configuration/protocols/ospf.html",
+    "assumption": "VyOS 1.5 command path. Verify the compiled FRR limit, route selection and actual forwarding on the target.",
+    "native": "set protocols ospf parameters router-id 192.0.2.27\nset protocols ospf maximum-paths 1\n"
+  },
+  {
+    "id": "vyos-ospf-paths-4",
+    "feature": "ecmp",
+    "source": "https://docs.vyos.io/en/1.5/configuration/protocols/ospf.html",
+    "assumption": "VyOS 1.5 command path. Verify the compiled FRR limit, route selection and actual forwarding on the target.",
+    "native": "set protocols ospf parameters router-id 192.0.2.27\nset protocols ospf maximum-paths 4\n"
+  },
+  {
+    "id": "vyos-ospf-paths-64",
+    "feature": "ecmp",
+    "source": "https://docs.vyos.io/en/1.5/configuration/protocols/ospf.html",
+    "assumption": "VyOS 1.5 command path. Verify the compiled FRR limit, route selection and actual forwarding on the target.",
+    "native": "set protocols ospf parameters router-id 192.0.2.27\nset protocols ospf maximum-paths 64\n"
   }
 ]

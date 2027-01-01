@@ -1,0 +1,30 @@
+{
+  "archive_sha256": "fa616500b12f867073a3a6c6265a4e6c178770475eafa6675a017f5d0c82bfd7",
+  "stages": {
+    "2": {
+      "configuration": "2",
+      "frr": "2"
+    },
+    "1": {
+      "configuration": "1",
+      "frr": "1"
+    },
+    "4": {
+      "configuration": "4",
+      "frr": "4"
+    },
+    "64": {
+      "configuration": "64",
+      "frr": "64"
+    },
+    "implicit": {
+      "configuration": "absent",
+      "frr": "absent"
+    },
+    "restored": {
+      "configuration": "empty-parent",
+      "frr": "not-queried"
+    }
+  },
+  "complete": true
+}

@@ -11,6 +11,8 @@ For [IS-IS backup paths](../lab/sonic/split/lfa/), see the three-router trial wi
 
 For [EIGRP on two Ethernet links](sonic-frr-eigrp.md), use the separate file commands. Verify the actual neighbors and installed next hops even when the requested settings appear in the running configuration.
 
+For [OSPFv2 over two Ethernet links](ospf-paths.md), compare the equal-cost path limit, interface costs and the next hops installed at each end.
+
 ## Convert a routing file
 
 From the [development checkout](project-guide.md#try-it-offline), try the

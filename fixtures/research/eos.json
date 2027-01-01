@@ -4352,5 +4352,117 @@
     "source": "https://www.arista.com/en/um-eos/eos-link-layer-discovery-protocol",
     "assumption": "Selected cEOS running configuration. Retain only explicit nondefault commands and the Ethernet header. The image omits the positive global setting.",
     "native": "lldp timer 5\nlldp hold-time 37\nlldp timer reinitialization 3\ninterface Ethernet1\n no lldp receive\n!\n"
+  },
+  {
+    "id": "eos-ospf-paths-2",
+    "feature": "ecmp",
+    "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2",
+    "assumption": "EOS limits vary by ASIC. Verify the platform maximum, provision any named VRF and check installed routes separately.",
+    "native": "router ospf 27\n router-id 192.0.2.27\n maximum-paths 2\n"
+  },
+  {
+    "id": "eos-ospf-paths-vrf-2",
+    "feature": "ecmp",
+    "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2",
+    "assumption": "EOS limits vary by ASIC. Verify the platform maximum, provision any named VRF and check installed routes separately.",
+    "native": "router ospf 28 vrf LAB27\n router-id 192.0.2.28\n maximum-paths 2\n"
+  },
+  {
+    "id": "eos-ospf-paths-1",
+    "feature": "ecmp",
+    "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2",
+    "assumption": "EOS limits vary by ASIC. Verify the platform maximum, provision any named VRF and check installed routes separately.",
+    "native": "router ospf 27\n router-id 192.0.2.27\n maximum-paths 1\n"
+  },
+  {
+    "id": "eos-ospf-paths-vrf-1",
+    "feature": "ecmp",
+    "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2",
+    "assumption": "EOS limits vary by ASIC. Verify the platform maximum, provision any named VRF and check installed routes separately.",
+    "native": "router ospf 28 vrf LAB27\n router-id 192.0.2.28\n maximum-paths 1\n"
+  },
+  {
+    "id": "eos-ospf-paths-4",
+    "feature": "ecmp",
+    "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2",
+    "assumption": "EOS limits vary by ASIC. Verify the platform maximum, provision any named VRF and check installed routes separately.",
+    "native": "router ospf 27\n router-id 192.0.2.27\n maximum-paths 4\n"
+  },
+  {
+    "id": "eos-ospf-paths-vrf-4",
+    "feature": "ecmp",
+    "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2",
+    "assumption": "EOS limits vary by ASIC. Verify the platform maximum, provision any named VRF and check installed routes separately.",
+    "native": "router ospf 28 vrf LAB27\n router-id 192.0.2.28\n maximum-paths 4\n"
+  },
+  {
+    "id": "eos-ospf-paths-12",
+    "feature": "ecmp",
+    "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2",
+    "assumption": "EOS limits vary by ASIC. Verify the platform maximum, provision any named VRF and check installed routes separately.",
+    "native": "router ospf 27\n router-id 192.0.2.27\n maximum-paths 12\n"
+  },
+  {
+    "id": "eos-ospf-paths-vrf-12",
+    "feature": "ecmp",
+    "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2",
+    "assumption": "EOS limits vary by ASIC. Verify the platform maximum, provision any named VRF and check installed routes separately.",
+    "native": "router ospf 28 vrf LAB27\n router-id 192.0.2.28\n maximum-paths 12\n"
+  },
+  {
+    "id": "eos-ospf-paths-16",
+    "feature": "ecmp",
+    "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2",
+    "assumption": "EOS limits vary by ASIC. Verify the platform maximum, provision any named VRF and check installed routes separately.",
+    "native": "router ospf 27\n router-id 192.0.2.27\n maximum-paths 16\n"
+  },
+  {
+    "id": "eos-ospf-paths-vrf-16",
+    "feature": "ecmp",
+    "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2",
+    "assumption": "EOS limits vary by ASIC. Verify the platform maximum, provision any named VRF and check installed routes separately.",
+    "native": "router ospf 28 vrf LAB27\n router-id 192.0.2.28\n maximum-paths 16\n"
+  },
+  {
+    "id": "eos-ospf-paths-32",
+    "feature": "ecmp",
+    "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2",
+    "assumption": "EOS limits vary by ASIC. Verify the platform maximum, provision any named VRF and check installed routes separately.",
+    "native": "router ospf 27\n router-id 192.0.2.27\n maximum-paths 32\n"
+  },
+  {
+    "id": "eos-ospf-paths-vrf-32",
+    "feature": "ecmp",
+    "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2",
+    "assumption": "EOS limits vary by ASIC. Verify the platform maximum, provision any named VRF and check installed routes separately.",
+    "native": "router ospf 28 vrf LAB27\n router-id 192.0.2.28\n maximum-paths 32\n"
+  },
+  {
+    "id": "eos-ospf-paths-64",
+    "feature": "ecmp",
+    "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2",
+    "assumption": "EOS limits vary by ASIC. Verify the platform maximum, provision any named VRF and check installed routes separately.",
+    "native": "router ospf 27\n router-id 192.0.2.27\n maximum-paths 64\n"
+  },
+  {
+    "id": "eos-ospf-paths-vrf-64",
+    "feature": "ecmp",
+    "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2",
+    "assumption": "EOS limits vary by ASIC. Verify the platform maximum, provision any named VRF and check installed routes separately.",
+    "native": "router ospf 28 vrf LAB27\n router-id 192.0.2.28\n maximum-paths 64\n"
+  },
+  {
+    "id": "eos-ospf-paths-128",
+    "feature": "ecmp",
+    "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2",
+    "assumption": "EOS limits vary by ASIC. Verify the platform maximum, provision any named VRF and check installed routes separately.",
+    "native": "router ospf 27\n router-id 192.0.2.27\n maximum-paths 128\n"
+  },
+  {
+    "id": "eos-ospf-paths-vrf-128",
+    "feature": "ecmp",
+    "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2",
+    "assumption": "EOS limits vary by ASIC. Verify the platform maximum, provision any named VRF and check installed routes separately.",
+    "native": "router ospf 28 vrf LAB27\n router-id 192.0.2.28\n maximum-paths 128\n"
   }
 ]

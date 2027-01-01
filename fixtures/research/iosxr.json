@@ -4072,5 +4072,54 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/ethernet-interface-commands.html",
     "assumption": "XR Ethernet candidate without commit. Explicit disable applies to the named direction. Omitting the other direction leaves it unspecified. Check line card support.",
     "native": "lldp timer 15\nlldp holdtime 90\nlldp reinit 4\n"
+  },
+  {
+    "id": "iosxr-ospf-paths-1",
+    "feature": "ecmp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/b-ncs5500-routing-cli-reference/b-ncs5500-routing-cli-reference_chapter_010.html",
+    "assumption": "NCS 5500 syntax. Confirm chassis capacity and VRF definitions. Decreasing the limit can cause a traffic interruption.",
+    "native": "router ospf LAB\n router-id 192.0.2.27\n maximum paths 1\n"
+  },
+  {
+    "id": "iosxr-ospf-paths-2",
+    "feature": "ecmp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/b-ncs5500-routing-cli-reference/b-ncs5500-routing-cli-reference_chapter_010.html",
+    "assumption": "NCS 5500 syntax. Confirm chassis capacity and VRF definitions. Decreasing the limit can cause a traffic interruption.",
+    "native": "router ospf LAB\n router-id 192.0.2.27\n maximum paths 2\n"
+  },
+  {
+    "id": "iosxr-ospf-paths-4",
+    "feature": "ecmp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/b-ncs5500-routing-cli-reference/b-ncs5500-routing-cli-reference_chapter_010.html",
+    "assumption": "NCS 5500 syntax. Confirm chassis capacity and VRF definitions. Decreasing the limit can cause a traffic interruption.",
+    "native": "router ospf LAB\n router-id 192.0.2.27\n maximum paths 4\n"
+  },
+  {
+    "id": "iosxr-ospf-paths-8",
+    "feature": "ecmp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/b-ncs5500-routing-cli-reference/b-ncs5500-routing-cli-reference_chapter_010.html",
+    "assumption": "NCS 5500 syntax. Confirm chassis capacity and VRF definitions. Decreasing the limit can cause a traffic interruption.",
+    "native": "router ospf LAB\n router-id 192.0.2.27\n maximum paths 8\n"
+  },
+  {
+    "id": "iosxr-ospf-paths-64",
+    "feature": "ecmp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/b-ncs5500-routing-cli-reference/b-ncs5500-routing-cli-reference_chapter_010.html",
+    "assumption": "NCS 5500 syntax. Confirm chassis capacity and VRF definitions. Decreasing the limit can cause a traffic interruption.",
+    "native": "router ospf LAB\n router-id 192.0.2.27\n maximum paths 64\n"
+  },
+  {
+    "id": "iosxr-ospf-paths-vrf",
+    "feature": "ecmp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/b-ncs5500-routing-cli-reference/b-ncs5500-routing-cli-reference_chapter_010.html",
+    "assumption": "NCS 5500 syntax. Confirm chassis capacity and VRF definitions. Decreasing the limit can cause a traffic interruption.",
+    "native": "router ospf LAB\n vrf BLUE\n  router-id 192.0.2.28\n  maximum paths 2\n"
+  },
+  {
+    "id": "iosxr-ospf-paths-multi-vrf",
+    "feature": "ecmp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/b-ncs5500-routing-cli-reference/b-ncs5500-routing-cli-reference_chapter_010.html",
+    "assumption": "NCS 5500 syntax. Confirm chassis capacity and VRF definitions. Decreasing the limit can cause a traffic interruption.",
+    "native": "router ospf LAB\n router-id 192.0.2.27\n maximum paths 4\n vrf BLUE\n  router-id 192.0.2.28\n  maximum paths 2\n vrf RED\n  router-id 192.0.2.29\n  maximum paths 1\n"
   }
 ]

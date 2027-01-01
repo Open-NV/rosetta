@@ -924,6 +924,8 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
             issues.add("dns-listener-and-client-scope-review-required")
     timers = [cfg["nxos-ospf-timers"] for cfg in port_configs if "nxos-ospf-timers" in cfg]
     for proc in device.get("routing", {}).get("ospfv2-process", []):
+        if "path-limit" in proc or "ospf-path-vrf" in proc:
+            issues.add(f"{profile}-ospf-platform-path-limit-review-required")
         timers.extend(proc.get("vyos-ospf-interface", []))
     for link in timers:
         if {"hello-interval", "dead-interval"} <= link.keys() and link["dead-interval"] <= link[
@@ -1668,6 +1670,8 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         issues.add("sdwan-csc-provider-peer-and-manager-review-required")
     if "mpls" in device or any("sonic-mpls-enabled" in cfg for cfg in port_configs):
         issues.add("mpls-label-forwarding-review-required")
+    if "vyos-empty-protocols" in device:
+        issues.add("vyos-empty-protocols-review-required")
     if "vyos-vpp" in device:
         issues.add("vyos-vpp-startup-and-memory-review-required")
     if "vyos-source-validation" in device:

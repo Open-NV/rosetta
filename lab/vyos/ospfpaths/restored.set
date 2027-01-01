@@ -1,1 +1,1 @@
-# Baseline is restored by deleting protocols ospf; no candidate lines remain.
+# Expected baseline after deleting protocols ospf. See observed-cleanup.set for the extra line returned by VyOS.

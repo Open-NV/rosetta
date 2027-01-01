@@ -1,0 +1,87 @@
+{
+  "phase": "complete",
+  "observations": {
+    "two": {
+      "red": {
+        "limit": 2,
+        "rib": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "kernel": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "replies": 3,
+        "stable": true
+      },
+      "blue": {
+        "limit": 2,
+        "rib": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "kernel": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "replies": 3,
+        "stable": true
+      }
+    },
+    "one": {
+      "red": {
+        "limit": 1,
+        "rib": [
+          "Ethernet0"
+        ],
+        "kernel": [
+          "Ethernet0"
+        ],
+        "replies": 3,
+        "stable": true
+      },
+      "blue": {
+        "limit": 2,
+        "rib": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "kernel": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "replies": 3,
+        "stable": true
+      }
+    },
+    "restored": {
+      "red": {
+        "limit": 2,
+        "rib": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "kernel": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "replies": 3,
+        "stable": true
+      },
+      "blue": {
+        "limit": 2,
+        "rib": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "kernel": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "replies": 3,
+        "stable": true
+      }
+    }
+  }
+}

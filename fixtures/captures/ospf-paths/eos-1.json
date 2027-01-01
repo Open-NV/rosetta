@@ -1,0 +1,14 @@
+{
+  "complete": false,
+  "observations": {
+    "initial": {
+      "outcome": "accepted",
+      "first": {},
+      "repeat": {}
+    },
+    "0-2": {
+      "outcome": "accepted"
+    }
+  },
+  "step": "0-2"
+}

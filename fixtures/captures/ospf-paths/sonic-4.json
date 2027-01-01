@@ -1,0 +1,159 @@
+{
+  "phase": "complete",
+  "observations": {
+    "two": {
+      "red": {
+        "limit": 2,
+        "rib": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "kernel": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "replies": 3,
+        "stable": true
+      },
+      "blue": {
+        "limit": 2,
+        "rib": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "kernel": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "replies": 3,
+        "stable": true
+      }
+    },
+    "one": {
+      "red": {
+        "limit": 1,
+        "rib": [
+          "Ethernet0"
+        ],
+        "kernel": [
+          "Ethernet0"
+        ],
+        "replies": 3,
+        "stable": true
+      },
+      "blue": {
+        "limit": 2,
+        "rib": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "kernel": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "replies": 3,
+        "stable": true
+      }
+    },
+    "higher-cost": {
+      "red": {
+        "limit": 1,
+        "rib": [
+          "Ethernet4"
+        ],
+        "kernel": [
+          "Ethernet4"
+        ],
+        "replies": 3,
+        "stable": true
+      },
+      "blue": {
+        "limit": 2,
+        "rib": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "kernel": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "replies": 3,
+        "stable": true
+      }
+    },
+    "raised-limit": {
+      "red": {
+        "limit": 2,
+        "rib": [
+          "Ethernet4"
+        ],
+        "kernel": [
+          "Ethernet4"
+        ],
+        "replies": 3,
+        "stable": true
+      },
+      "blue": {
+        "limit": 2,
+        "rib": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "kernel": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "replies": 3,
+        "stable": true
+      }
+    },
+    "restored": {
+      "red": {
+        "limit": 2,
+        "rib": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "kernel": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "replies": 3,
+        "stable": true
+      },
+      "blue": {
+        "limit": 2,
+        "rib": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "kernel": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "replies": 3,
+        "stable": true
+      }
+    }
+  },
+  "interface_cli": {
+    "higher-cost": {
+      "exit_status": 0,
+      "response": "no-change-note"
+    },
+    "restored": {
+      "exit_status": 0,
+      "response": "no-change-note"
+    }
+  },
+  "cost_changes": {
+    "higher-cost": {
+      "port": "Ethernet0",
+      "cost": 40
+    },
+    "restored": {
+      "port": "Ethernet0",
+      "cost": 10
+    }
+  }
+}

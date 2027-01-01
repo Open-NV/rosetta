@@ -12022,6 +12022,90 @@
       }
     }
   },
+  "vyos-ospf-paths-1": {
+    "native_sha256": "618b14465d4f7669378482022ec569e59df63b81e0b670c722ebb1c3b6b2e62f",
+    "statements": 2,
+    "syntax_sha256": "77719d1bf764fcf1a26ccdffc04800b15e1394d460119afc223f5b6e2650b5e2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "default",
+              "path-limit": {
+                "maximum-paths": 1,
+                "profile": "vyos"
+              },
+              "router-id": "192.0.2.27"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-ospf-paths-2": {
+    "native_sha256": "0407b667445f2563ae081dab58253b09a914808e0d37da6000d3aa997fa38708",
+    "statements": 2,
+    "syntax_sha256": "efa68ddfc19a46a1ef9d4a89fc369f758584a4653bfa13c20619ac68a4a29bf0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "default",
+              "path-limit": {
+                "maximum-paths": 2,
+                "profile": "vyos"
+              },
+              "router-id": "192.0.2.27"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-ospf-paths-4": {
+    "native_sha256": "b4f8eec8630fdbc9289d4d199416581fb6ce91cfc01dc7f2f8d1db79153a4b2d",
+    "statements": 2,
+    "syntax_sha256": "02863d67727df0355b6252f1ff7d7617d56755cb5215713ff3d37ef6998687d5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "default",
+              "path-limit": {
+                "maximum-paths": 4,
+                "profile": "vyos"
+              },
+              "router-id": "192.0.2.27"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-ospf-paths-64": {
+    "native_sha256": "45da143394f0a1b39f4ad4c872005a614e43269a98895409fec93a6fed1c04d3",
+    "statements": 2,
+    "syntax_sha256": "56ca18a9537be26a9bba2e5395d5b2554ed2e1bb03a3be663d15bac76275c9ad",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "default",
+              "path-limit": {
+                "maximum-paths": 64,
+                "profile": "vyos"
+              },
+              "router-id": "192.0.2.27"
+            }
+          ]
+        }
+      }
+    }
+  },
   "vyos-ospf-timers-ethernet-pair": {
     "native_sha256": "419e33b38981d45b345759026d036ea2268b35f97e82aca3d091639abbc74149",
     "statements": 5,

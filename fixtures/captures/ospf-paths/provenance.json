@@ -1,0 +1,191 @@
+{
+  "scope": "Isolated virtual guests and local synthetic configuration only. Active configuration and forwarding checks apply to the stated build and stages.",
+  "eos": {
+    "image_config_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+    "image_archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+    "build_label": "cEOSarm-lab 4.35.8M",
+    "scope": "Only the selected running configuration fields are compared. No adjacency or hardware limit test."
+  },
+  "sonic": {
+    "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+    "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+    "build_label": "master.1318746-cbd805516",
+    "scope": "Two manually started FRR 10.7.1 endpoints, isolated Ethernet links, software routes and echo probes. No native switch startup or hardware load balancing claim."
+  },
+  "vyos": {
+    "image_config_id": "sha256:5844fa41e1bff50b9983d3d56b70a46a0e1df4dbbcebb575a7e5016d602eba4f",
+    "artifact_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+    "build_label": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+    "scope": "Signed live ISO. Compare command readback with the selected OSPF routing process in the same boot."
+  },
+  "trials": [
+    {
+      "file": "eos-1.json",
+      "sha256": "6cb438d433714752fdf0962835a46030e2abf4a7149ab5eb2a524939cc8347f0",
+      "runner_revision": "ec5cd7da79c5d828232b87cfa781ae0da8f0d3f2",
+      "runner_sha256": {
+        "lab/batch.py": "55d94f89e6fbbd6f8b0b7cdb7f1b03361365d6845910ea543c1802a8ae0b3890",
+        "lab/eos/run.sh": "828d4e81708608041cfa1cd4897b97690dd14dc8b69ac8118ca8559d4569f518",
+        "lab/eos/ospf/paths.py": "0423edc28f942f3a5516fb6ce4c8541f3af4c16f19da16cc67309736ed3a1fd0",
+        "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+        "lab/eos/campaign/run.py": "e5ae90f3e7cd6cd71728ac46e649e57ca98ce39b01c878aad2564b0e50a60a3d"
+      },
+      "started_utc": "2027-01-01T08:35:40Z",
+      "finished_utc": "2027-01-01T08:36:44Z",
+      "exit_status": 1,
+      "observation": "The first selector rejected an unexpected setting. It retained no readback for the first path limit."
+    },
+    {
+      "file": "eos-2.json",
+      "sha256": "25166fc032dde5334bdb4bd9196140c7d43fc3fbdd0c82daed63224e79ee0db4",
+      "runner_revision": "3b17745f740a6daea1323ca797fcb1f703cdfda9",
+      "runner_sha256": {
+        "lab/batch.py": "55d94f89e6fbbd6f8b0b7cdb7f1b03361365d6845910ea543c1802a8ae0b3890",
+        "lab/eos/run.sh": "828d4e81708608041cfa1cd4897b97690dd14dc8b69ac8118ca8559d4569f518",
+        "lab/eos/ospf/paths.py": "df72de96234c812e830c14e2129a1771cc17f6a7879550804d5ec27ce755e0f8",
+        "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+        "lab/eos/campaign/run.py": "e5ae90f3e7cd6cd71728ac46e649e57ca98ce39b01c878aad2564b0e50a60a3d"
+      },
+      "started_utc": "2027-01-01T08:37:02Z",
+      "finished_utc": "2027-01-01T08:38:30Z",
+      "exit_status": 1,
+      "observation": "The first show running-config timed out. No path-limit command was sent."
+    },
+    {
+      "file": "eos-3.json",
+      "sha256": "7fd0fb2ef3a34af9c5ff9bdcfd14e976d4178c72905948b25842e6614ceb548d",
+      "runner_revision": "4d9bf5e887ee733767727bade12b730e026dded4",
+      "runner_sha256": {
+        "lab/batch.py": "55d94f89e6fbbd6f8b0b7cdb7f1b03361365d6845910ea543c1802a8ae0b3890",
+        "lab/eos/run.sh": "828d4e81708608041cfa1cd4897b97690dd14dc8b69ac8118ca8559d4569f518",
+        "lab/eos/ospf/paths.py": "ee3697b57b5607e1a8d218910b9b2df5eba68d625aaaf1d388ea1791af0cce95",
+        "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+        "lab/eos/campaign/run.py": "e5ae90f3e7cd6cd71728ac46e649e57ca98ce39b01c878aad2564b0e50a60a3d"
+      },
+      "started_utc": "2027-01-01T08:38:57Z",
+      "finished_utc": "2027-01-01T08:41:22Z",
+      "exit_status": 0,
+      "observation": "The CLI settled for 12 seconds before the initial read. Both observations matched for all 21 steps, including removal and separate VRF scope."
+    },
+    {
+      "file": "sonic-1.json",
+      "sha256": "1db87843d7091b31c6b82cf7f73f2903f04d7d5e502ed7c572b31003fd31cab7",
+      "runner_revision": "3f9bb671bd0130adeee249ed8f10abeab91a38ae",
+      "runner_sha256": {
+        "lab/sonic/split/ospf/guest.py": "a860ed242862b113a2d6b175c2f391c4deddc8a3e3ca02bba7870307dcff6cdd",
+        "lab/sonic/split/ospf/run.py": "e40d2d3f444d055c3c6f732335345a475037606534519567ddf17849e0518f04",
+        "lab/sonic/split/ospf/blue.cfg": "d93189515b8331be29263efb788cabc8a1c19d89710951edd62c78308d8428fe",
+        "lab/sonic/split/ospf/red.cfg": "2e82be8e981fcebfdb15cfbbf33a9dee752e02525b2b45187edf781c30bc8393",
+        "lab/sonic/split/interior/run.py": "0d2a1088c66755519bfb60212bd0fcde748a4533c8de83fc964f512b6f8d9140",
+        "lab/sonic/split/interior/guest.py": "00f078f820da1a0575a97d92bce985c8a353edfcd13067bb86efa0e724d63607",
+        "lab/sonic/frr_lab.py": "47989a025c21f630f595b19c4122f02d11d9bf0483637b07672a0edcccd765e3",
+        "lab/sonic/rip/probe.py": "deb5546c0b7d49c887c7a39d629cc5993a0d2ec4ad66fd30205750744156daa3"
+      },
+      "started_utc": "2027-01-01T08:40:12Z",
+      "finished_utc": "2027-01-01T08:41:29Z",
+      "exit_status": 0,
+      "observation": "One side changed from two paths to one and back again. All six settled checks returned three echo replies."
+    },
+    {
+      "file": "sonic-2.json",
+      "sha256": "bd418b7d6ced1c65922166de3feaab5e1d3c77804671da2398c236d8efe109fe",
+      "runner_revision": "ff9d389e1f2ec0328ef233b8cb59665db83085b8",
+      "runner_sha256": {
+        "lab/sonic/split/ospf/guest.py": "830eedbb7adc1c2fe44991db4a6f9a416cc6b1467b6e062aa5d9ac636b96d0bc",
+        "lab/sonic/split/ospf/run.py": "73d4f05d1abd41a17cca3c0a77f12902667f20e2a79039e699ecb0f9d340453c",
+        "lab/sonic/split/ospf/blue.cfg": "d93189515b8331be29263efb788cabc8a1c19d89710951edd62c78308d8428fe",
+        "lab/sonic/split/ospf/red.cfg": "2e82be8e981fcebfdb15cfbbf33a9dee752e02525b2b45187edf781c30bc8393",
+        "lab/sonic/split/interior/run.py": "0d2a1088c66755519bfb60212bd0fcde748a4533c8de83fc964f512b6f8d9140",
+        "lab/sonic/split/interior/guest.py": "00f078f820da1a0575a97d92bce985c8a353edfcd13067bb86efa0e724d63607",
+        "lab/sonic/frr_lab.py": "47989a025c21f630f595b19c4122f02d11d9bf0483637b07672a0edcccd765e3",
+        "lab/sonic/rip/probe.py": "deb5546c0b7d49c887c7a39d629cc5993a0d2ec4ad66fd30205750744156daa3"
+      },
+      "started_utc": "2027-01-01T08:42:05Z",
+      "finished_utc": "2027-01-01T08:43:15Z",
+      "exit_status": 2,
+      "observation": "Both initial stages completed. The CLI check stopped during the cost change, before observing a route result for it."
+    },
+    {
+      "file": "sonic-3.json",
+      "sha256": "aa4474d1b7c86fe043052465c50bff88c6ce9400576509e5685a6c02175e06f4",
+      "runner_revision": "fe1fc6ba85fac65aeadc20c0a5fcda3f8cf714d4",
+      "runner_sha256": {
+        "lab/sonic/split/ospf/guest.py": "0d7f2a134bf80e4dd533f9ed5d61117a8f156c47bafc8e076321759f18c8e934",
+        "lab/sonic/split/ospf/run.py": "759ec6c5fb7f23a1f9dea56417d047215f0bb764737c1415045d2c7c0cef0651",
+        "lab/sonic/split/ospf/blue.cfg": "d93189515b8331be29263efb788cabc8a1c19d89710951edd62c78308d8428fe",
+        "lab/sonic/split/ospf/red.cfg": "2e82be8e981fcebfdb15cfbbf33a9dee752e02525b2b45187edf781c30bc8393",
+        "lab/sonic/split/interior/run.py": "0d2a1088c66755519bfb60212bd0fcde748a4533c8de83fc964f512b6f8d9140",
+        "lab/sonic/split/interior/guest.py": "00f078f820da1a0575a97d92bce985c8a353edfcd13067bb86efa0e724d63607",
+        "lab/sonic/frr_lab.py": "47989a025c21f630f595b19c4122f02d11d9bf0483637b07672a0edcccd765e3",
+        "lab/sonic/rip/probe.py": "deb5546c0b7d49c887c7a39d629cc5993a0d2ec4ad66fd30205750744156daa3"
+      },
+      "started_utc": "2027-01-01T08:43:42Z",
+      "finished_utc": "2027-01-01T08:45:18Z",
+      "exit_status": 2,
+      "observation": "Timed out during the first stage. The partial route sampling cannot establish stable paths or reachability."
+    },
+    {
+      "file": "sonic-4.json",
+      "sha256": "957e563b5f4747a3b3940e883ca0abbe93708f1749fb84ced45dd3b5d4dcc11c",
+      "runner_revision": "fe1fc6ba85fac65aeadc20c0a5fcda3f8cf714d4",
+      "runner_sha256": {
+        "lab/sonic/split/ospf/guest.py": "0d7f2a134bf80e4dd533f9ed5d61117a8f156c47bafc8e076321759f18c8e934",
+        "lab/sonic/split/ospf/run.py": "759ec6c5fb7f23a1f9dea56417d047215f0bb764737c1415045d2c7c0cef0651",
+        "lab/sonic/split/ospf/blue.cfg": "d93189515b8331be29263efb788cabc8a1c19d89710951edd62c78308d8428fe",
+        "lab/sonic/split/ospf/red.cfg": "2e82be8e981fcebfdb15cfbbf33a9dee752e02525b2b45187edf781c30bc8393",
+        "lab/sonic/split/interior/run.py": "0d2a1088c66755519bfb60212bd0fcde748a4533c8de83fc964f512b6f8d9140",
+        "lab/sonic/split/interior/guest.py": "00f078f820da1a0575a97d92bce985c8a353edfcd13067bb86efa0e724d63607",
+        "lab/sonic/frr_lab.py": "47989a025c21f630f595b19c4122f02d11d9bf0483637b07672a0edcccd765e3",
+        "lab/sonic/rip/probe.py": "deb5546c0b7d49c887c7a39d629cc5993a0d2ec4ad66fd30205750744156daa3"
+      },
+      "started_utc": "2027-01-01T08:47:32Z",
+      "finished_utc": "2027-01-01T08:48:49Z",
+      "exit_status": 0,
+      "observation": "FRR reported a no-change note on both cost edits. Readback showed costs 40 and 10 on Ethernet0. Both route tables moved to Ethernet4, stayed there at limit two and restored both paths only when costs matched. All 30 settled probes returned."
+    },
+    {
+      "file": "vyos-1.json",
+      "sha256": "6761a970c45ccad5768e8df2b40dce7df27501ce04166f003cbbd44b592cebe2",
+      "runner_revision": "1f90ae48d348d8356cdde4058b6c7ee41b05c7df",
+      "runner_sha256": {
+        "lab/vyos/ospfpaths/bundle.py": "55439dcaa896872e1bce888ff844585c7445d7f6b994bc9488abbac4340ad99c",
+        "lab/vyos/ospfpaths/probe.py": "bf415557cda99289027abd5f746e3947480baa2da5a1f351c39ae9fa01005c5c",
+        "lab/vyos/ospfpaths/report.py": "30fc8d4c11a09990962c058320eb34713777bc8d2407afbe4bbb3ae5b6633b5b",
+        "lab/vyos/ospfpaths/1.set": "618b14465d4f7669378482022ec569e59df63b81e0b670c722ebb1c3b6b2e62f",
+        "lab/vyos/ospfpaths/2.set": "0407b667445f2563ae081dab58253b09a914808e0d37da6000d3aa997fa38708",
+        "lab/vyos/ospfpaths/4.set": "b4f8eec8630fdbc9289d4d199416581fb6ce91cfc01dc7f2f8d1db79153a4b2d",
+        "lab/vyos/ospfpaths/64.set": "45da143394f0a1b39f4ad4c872005a614e43269a98895409fec93a6fed1c04d3",
+        "lab/vyos/ospfpaths/implicit.set": "287a78dbf0799b7f4f1678f3acbbf7e22f7e60e1a3e25852b5835e7f70444c52",
+        "lab/vyos/ospfpaths/restored.set": "1c17768967630ee396187c94b514fb57ddd63e2593d5a60dcba9673a906593a4",
+        "lab/vyos/run-container.py": "e35cc3f9e5ecf6124d9164c28bd1b0180d2a8bd33038483ed07ea2307dd55c86",
+        "lab/vyos/run-container.sh": "ae1504a398991c215b8cf20d66ec00a74cca71377042688782f6f8fe4249aba0",
+        "lab/vyos/macsec/run.exp": "fc2d7e0d1f8cff0b2550e6b78828078c9fc132ce46aad4a8ad9b4a35c3fe2fa0",
+        "lab/vyos/pref64/probe.py": "dd1738dbc2c85a3443d792d8ecce93671086c7640ede24e465cf19c6be7bf3c9"
+      },
+      "started_utc": "2027-01-01T08:37:35Z",
+      "finished_utc": "2027-01-01T08:50:44Z",
+      "exit_status": 0,
+      "observation": "The four explicit limits and removal matched in the configuration and FRR. Deleting the OSPF process left an empty set protocols line. This differs from the initial configuration. No final daemon query."
+    },
+    {
+      "file": "sonic-5.json",
+      "sha256": "957e563b5f4747a3b3940e883ca0abbe93708f1749fb84ced45dd3b5d4dcc11c",
+      "runner_revision": "dc04e82496b47daadb07410acd504026c513b58f",
+      "runner_sha256": {
+        "lab/sonic/split/ospf/guest.py": "0d7f2a134bf80e4dd533f9ed5d61117a8f156c47bafc8e076321759f18c8e934",
+        "lab/sonic/split/ospf/run.py": "ad2375d93f5fd3c15d2eabbd6d41f772e5704d2d17438ff077a38f4a19e644b0",
+        "lab/sonic/split/ospf/blue.cfg": "d93189515b8331be29263efb788cabc8a1c19d89710951edd62c78308d8428fe",
+        "lab/sonic/split/ospf/red.cfg": "2e82be8e981fcebfdb15cfbbf33a9dee752e02525b2b45187edf781c30bc8393",
+        "lab/sonic/split/interior/run.py": "0d2a1088c66755519bfb60212bd0fcde748a4533c8de83fc964f512b6f8d9140",
+        "lab/sonic/split/interior/guest.py": "00f078f820da1a0575a97d92bce985c8a353edfcd13067bb86efa0e724d63607",
+        "lab/sonic/frr_lab.py": "f41b476cf54ec78420b6696ff62c87b5538673d477e39386be03f1eef1cc77ee",
+        "lab/sonic/rip/probe.py": "deb5546c0b7d49c887c7a39d629cc5993a0d2ec4ad66fd30205750744156daa3",
+        "lab/batch.py": "7746bfb8ddb5450d2b7003021a65e1d3f74d5b4b701989083b19fbeb7151f310"
+      },
+      "started_utc": "2027-01-01T08:53:37Z",
+      "finished_utc": "2027-01-01T08:54:45Z",
+      "exit_status": 0,
+      "observation": "The new batch command repeated the five-stage trial in a fresh guest and returned an identical observation. All five stages matched. This repeat ran without other guests."
+    }
+  ]
+}

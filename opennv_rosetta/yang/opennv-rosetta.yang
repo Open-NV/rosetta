@@ -628,6 +628,13 @@ module opennv-rosetta {
       leaf ipv6 { type enumeration { enum strict; enum loose; enum disabled; } }
       must "ipv4 or ipv6";
     }
+    leaf vyos-empty-protocols {
+      type boolean;
+      must ". = 'true'";
+      description
+        "An explicit empty top-level protocols node observed on VyOS.
+         It does not enable a protocol or request deletion of any configuration.";
+    }
     container vyos-vpp {
       presence "VyOS VPP dataplane resource settings.";
       leaf profile { type enumeration { enum vyos; } mandatory true; }
@@ -11090,8 +11097,35 @@ module opennv-rosetta {
           }
         }
       }
+      grouping ospfv2-path-limit {
+        container path-limit {
+          presence "Explicit OSPFv2 equal-cost path ceiling.";
+          leaf profile {
+            type enumeration { enum ios; enum iosxe; enum iosxr; enum nxos; enum eos; enum vyos; }
+            mandatory true;
+          }
+          leaf maximum-paths {
+            type uint8 { range "1..128"; }
+            mandatory true;
+            must ". <= 16 or (../profile = 'iosxe' and . <= 32) or
+                  ((../profile = 'iosxr' or ../profile = 'vyos') and . <= 64) or
+                  ../profile = 'eos'";
+          }
+        }
+      }
       list ospfv2-process {
         uses igp-exports;
+        uses ospfv2-path-limit;
+        must "not(iosxe-maximum-paths and path-limit)";
+        list ospf-path-vrf {
+          key "name";
+          must "not(../vrf) and not(../iosxe-maximum-paths)";
+          must "path-limit/profile = 'nxos' or path-limit/profile = 'iosxr'";
+          must "not(../path-limit) or path-limit/profile = ../path-limit/profile";
+          leaf name { type identifier; }
+          leaf router-id { type ip-literal; }
+          uses ospfv2-path-limit;
+        }
         key "id";
         leaf id { type identifier; }
         leaf vrf { type identifier; }

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import io
 import json
 import re
@@ -121,7 +122,31 @@ def research_state(item):
         return "Inspect only"
 
 
-def generate(jobs=1):
+def saved_research_states(research):
+    """Reuse reviewed expectations for a documentation refresh with unchanged inputs."""
+    states = {}
+    for platform, cases in research.items():
+        path = BASE / "fixtures" / "baseline" / f"{platform}.json"
+        saved = json.loads(path.read_bytes())
+        for case in cases:
+            name = case["id"]
+            baseline = saved.pop(name, None)
+            digest = hashlib.sha256(case["native"].encode()).hexdigest()
+            if baseline is None or baseline["native_sha256"] != digest:
+                raise ValueError(f"Missing or stale baseline for {platform}/{name}")
+            if baseline["typed"] is not None:
+                state = "Typed"
+            elif platform == "iosxr" and "xr_session" in baseline:
+                state = "Candidate only"
+            else:
+                state = "Inspect only"
+            states[platform, name] = state
+        if saved:
+            raise ValueError(f"Unused baselines for {platform}")
+    return states
+
+
+def generate(jobs=1, *, from_baselines=False):
     if __package__:
         from .case_workers import ordered_results
         from .evidence import hardware_plan, matrix
@@ -267,9 +292,12 @@ def generate(jobs=1):
         p: json.loads((BASE / f"fixtures/research/{p}.json").read_text()) for p in PLATFORMS
     }
     work = {(p, case["id"]): (p, case["native"]) for p, rows in research.items() for case in rows}
-    states = dict(
-        zip(work, ordered_results(research_state, list(work.values()), jobs), strict=True)
-    )
+    if from_baselines:
+        states = saved_research_states(research)
+    else:
+        states = dict(
+            zip(work, ordered_results(research_state, list(work.values()), jobs), strict=True)
+        )
     for p, cases in research.items():
         typed = json.loads((BASE / f"fixtures/typed/{p}.json").read_text())
         results = Counter()
@@ -300,8 +328,15 @@ if __name__ == "__main__":
     cli.add_argument(
         "--jobs", type=int, choices=range(1, 9), help="Worker processes (default automatic)"
     )
+    cli.add_argument(
+        "--from-baselines",
+        action="store_true",
+        help="Refresh reports from saved, hash-checked inputs without rerunning parsers",
+    )
     args = cli.parse_args()
-    for dest, content in generate(jobs=args.jobs):
+    if args.from_baselines and (args.check or args.jobs is not None):
+        cli.error("--from-baselines is only for generating reports. Omit --check and --jobs.")
+    for dest, content in generate(jobs=args.jobs, from_baselines=args.from_baselines):
         if args.check:
             if not dest.exists() or dest.read_text() != content:
                 raise SystemExit(f"Stale inventory, regenerate {dest.name}")

@@ -6,14 +6,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [244](../fixtures/typed/ios.json) | [553](../fixtures/research/ios.json) | 544 | 0 | 160 |
-| iosxe | [286](../fixtures/typed/iosxe.json) | [757](../fixtures/research/iosxe.json) | 734 | 0 | 179 |
+| ios | [244](../fixtures/typed/ios.json) | [559](../fixtures/research/ios.json) | 550 | 0 | 161 |
+| iosxe | [286](../fixtures/typed/iosxe.json) | [763](../fixtures/research/iosxe.json) | 740 | 0 | 180 |
 | iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [334](../fixtures/research/iosxe_sdwan.json) | 324 | 0 | 105 |
-| nxos | [246](../fixtures/typed/nxos.json) | [462](../fixtures/research/nxos.json) | 435 | 0 | 149 |
-| iosxr | [192](../fixtures/typed/iosxr.json) | [582](../fixtures/research/iosxr.json) | 507 | 52 | 144 |
-| eos | [260](../fixtures/typed/eos.json) | [622](../fixtures/research/eos.json) | 601 | 0 | 166 |
+| nxos | [246](../fixtures/typed/nxos.json) | [469](../fixtures/research/nxos.json) | 443 | 0 | 150 |
+| iosxr | [192](../fixtures/typed/iosxr.json) | [589](../fixtures/research/iosxr.json) | 514 | 52 | 145 |
+| eos | [260](../fixtures/typed/eos.json) | [638](../fixtures/research/eos.json) | 617 | 0 | 167 |
 | sonic | [147](../fixtures/typed/sonic.json) | [737](../fixtures/research/sonic.json) | 725 | 0 | 195 |
-| vyos | [260](../fixtures/typed/vyos.json) | [640](../fixtures/research/vyos.json) | 629 | 0 | 178 |
+| vyos | [260](../fixtures/typed/vyos.json) | [644](../fixtures/research/vyos.json) | 633 | 0 | 179 |
 
 ## ios
 
@@ -572,6 +572,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-lldp-send | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst_digital_building_series_switches/software/15-2_6_e/configuration_guide/b_1526e_consolidated_cdb_cg/m_1525ex_lldp_cg.html) |
 | ios-lldp-silent | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst_digital_building_series_switches/software/15-2_6_e/configuration_guide/b_1526e_consolidated_cdb_cg/m_1525ex_lldp_cg.html) |
 | ios-lldp-duplex | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst_digital_building_series_switches/software/15-2_6_e/configuration_guide/b_1526e_consolidated_cdb_cg/m_1525ex_lldp_cg.html) |
+| ios-ospf-paths-1 | ecmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html) |
+| ios-ospf-paths-2 | ecmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html) |
+| ios-ospf-paths-4 | ecmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html) |
+| ios-ospf-paths-8 | ecmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html) |
+| ios-ospf-paths-16 | ecmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html) |
+| ios-ospf-paths-vrf | ecmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html) |
 
 ## iosxe
 
@@ -1334,6 +1340,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-lldp-send | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/application-services/application-services/m_ce-lldp-multivend.html) |
 | iosxe-lldp-silent | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/application-services/application-services/m_ce-lldp-multivend.html) |
 | iosxe-lldp-duplex | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/application-services/application-services/m_ce-lldp-multivend.html) |
+| iosxe-ospf-paths-1 | ecmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/26-x/command_reference/b_26x_9200_cr/ip_routing_commands.html) |
+| iosxe-ospf-paths-2 | ecmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/26-x/command_reference/b_26x_9200_cr/ip_routing_commands.html) |
+| iosxe-ospf-paths-4 | ecmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/26-x/command_reference/b_26x_9200_cr/ip_routing_commands.html) |
+| iosxe-ospf-paths-8 | ecmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/26-x/command_reference/b_26x_9200_cr/ip_routing_commands.html) |
+| iosxe-ospf-paths-32 | ecmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/26-x/command_reference/b_26x_9200_cr/ip_routing_commands.html) |
+| iosxe-ospf-paths-vrf | ecmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/26-x/command_reference/b_26x_9200_cr/ip_routing_commands.html) |
 
 ## iosxe_sdwan
 
@@ -1828,7 +1840,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-syslog-server-management-vrf | syslog | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/troubleshooting/cisco-n9000-series-nx-os-troubleshooting-guide-release-10-7-x/troubleshooting-fundamentals-and-methodology/symptoms.html) |
 | nxos-ip-route-management-vrf | management-vrf | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/configuration/label-switching/cisco-nexus-9000-series-nx-os-label-switching-configuration-guide-103x/m-configuring-segment-routing.pdf#page=13) |
 | nxos-nat-static-map | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_static_and_dynamic_nat_translation_9x.html) |
-| nxos-ospf-maximum-paths | ecmp-and-hashing | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_ospfv2.html) |
+| nxos-ospf-maximum-paths | ecmp-and-hashing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_ospfv2.html) |
 | nxos-ip-verify-rpf | reverse-path-validation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-unicast-rpf.html) |
 | nxos-ospfv3-router-area-range | ospf-areas | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-ospfv3-93x.html) |
 | nxos-isis-overload-bit | is-is | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/vxlan/cisco-n9000-series-nx-os-vxlan-configuration-guide-release-107x/m_configuring_the_underlay.html) |
@@ -2140,6 +2152,13 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-lldp-send | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/sw/105x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-105x/m-configuring-lldp-10x.html) |
 | nxos-lldp-silent | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/sw/105x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-105x/m-configuring-lldp-10x.html) |
 | nxos-lldp-duplex | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/sw/105x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-105x/m-configuring-lldp-10x.html) |
+| nxos-ospf-paths-1 | ecmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_ospfv2.html) |
+| nxos-ospf-paths-2 | ecmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_ospfv2.html) |
+| nxos-ospf-paths-4 | ecmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_ospfv2.html) |
+| nxos-ospf-paths-8 | ecmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_ospfv2.html) |
+| nxos-ospf-paths-16 | ecmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_ospfv2.html) |
+| nxos-ospf-paths-vrf | ecmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_ospfv2.html) |
+| nxos-ospf-paths-multi-vrf | ecmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_ospfv2.html) |
 
 ## iosxr
 
@@ -2727,6 +2746,13 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-lldp-send | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/ethernet-interface-commands.html) |
 | iosxr-lldp-silent | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/ethernet-interface-commands.html) |
 | iosxr-lldp-flat | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/ethernet-interface-commands.html) |
+| iosxr-ospf-paths-1 | ecmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/b-ncs5500-routing-cli-reference/b-ncs5500-routing-cli-reference_chapter_010.html) |
+| iosxr-ospf-paths-2 | ecmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/b-ncs5500-routing-cli-reference/b-ncs5500-routing-cli-reference_chapter_010.html) |
+| iosxr-ospf-paths-4 | ecmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/b-ncs5500-routing-cli-reference/b-ncs5500-routing-cli-reference_chapter_010.html) |
+| iosxr-ospf-paths-8 | ecmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/b-ncs5500-routing-cli-reference/b-ncs5500-routing-cli-reference_chapter_010.html) |
+| iosxr-ospf-paths-64 | ecmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/b-ncs5500-routing-cli-reference/b-ncs5500-routing-cli-reference_chapter_010.html) |
+| iosxr-ospf-paths-vrf | ecmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/b-ncs5500-routing-cli-reference/b-ncs5500-routing-cli-reference_chapter_010.html) |
+| iosxr-ospf-paths-multi-vrf | ecmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/b-ncs5500-routing-cli-reference/b-ncs5500-routing-cli-reference_chapter_010.html) |
 
 ## eos
 
@@ -3354,6 +3380,22 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-lldp-observed | lldp | Typed | [Source](https://www.arista.com/en/um-eos/eos-link-layer-discovery-protocol) |
 | eos-lldp-tx-disabled | lldp | Typed | [Source](https://www.arista.com/en/um-eos/eos-link-layer-discovery-protocol) |
 | eos-lldp-rx-disabled | lldp | Typed | [Source](https://www.arista.com/en/um-eos/eos-link-layer-discovery-protocol) |
+| eos-ospf-paths-2 | ecmp | Typed | [Source](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2) |
+| eos-ospf-paths-vrf-2 | ecmp | Typed | [Source](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2) |
+| eos-ospf-paths-1 | ecmp | Typed | [Source](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2) |
+| eos-ospf-paths-vrf-1 | ecmp | Typed | [Source](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2) |
+| eos-ospf-paths-4 | ecmp | Typed | [Source](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2) |
+| eos-ospf-paths-vrf-4 | ecmp | Typed | [Source](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2) |
+| eos-ospf-paths-12 | ecmp | Typed | [Source](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2) |
+| eos-ospf-paths-vrf-12 | ecmp | Typed | [Source](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2) |
+| eos-ospf-paths-16 | ecmp | Typed | [Source](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2) |
+| eos-ospf-paths-vrf-16 | ecmp | Typed | [Source](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2) |
+| eos-ospf-paths-32 | ecmp | Typed | [Source](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2) |
+| eos-ospf-paths-vrf-32 | ecmp | Typed | [Source](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2) |
+| eos-ospf-paths-64 | ecmp | Typed | [Source](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2) |
+| eos-ospf-paths-vrf-64 | ecmp | Typed | [Source](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2) |
+| eos-ospf-paths-128 | ecmp | Typed | [Source](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2) |
+| eos-ospf-paths-vrf-128 | ecmp | Typed | [Source](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2) |
 
 ## sonic
 
@@ -4741,3 +4783,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-lldp-med-mixed | lldp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/lldp.html) |
 | vyos-lldp-cdp-removed | lldp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/lldp.html) |
 | vyos-lldp-med-live | lldp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/lldp.html) |
+| vyos-ospf-paths-2 | ecmp | Typed | [Source](https://docs.vyos.io/en/1.5/configuration/protocols/ospf.html) |
+| vyos-ospf-paths-1 | ecmp | Typed | [Source](https://docs.vyos.io/en/1.5/configuration/protocols/ospf.html) |
+| vyos-ospf-paths-4 | ecmp | Typed | [Source](https://docs.vyos.io/en/1.5/configuration/protocols/ospf.html) |
+| vyos-ospf-paths-64 | ecmp | Typed | [Source](https://docs.vyos.io/en/1.5/configuration/protocols/ospf.html) |

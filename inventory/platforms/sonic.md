@@ -154,11 +154,11 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | Static routes | V | [local-readback 35](#source-35) · [local-readback 310](#source-310) · [local-readback 948](#source-948) · [local-readback 986](#source-986) · [local-incomplete 1541](#source-1541) · [local-readback 1542](#source-1542) · [local-control-plane 1543](#source-1543) · [local-software-forwarding 1546](#source-1546) · [local-mismatch 1547](#source-1547) · [local-control-plane 1548](#source-1548) · [local-software-forwarding 1549](#source-1549) | [Path](../schema/search.md#match-sonic-static-routes) | [Vector 9](../../fixtures/typed/sonic.json#L645) · [Strict 17](../../fixtures/research/sonic.json#L94) | v4/v6, default, recursive, discard, distance, tag, name, numeric and BFD tracking, floating routes and VRF |
 | Policy-based routing | P | [caveat 561](#source-561) · [local-syntax 565](#source-565) · [local-incomplete 1274](#source-1274) · [local-incomplete 1275](#source-1275) · [local-incomplete 1276](#source-1276) · [local-incomplete 1277](#source-1277) · [local-readback 1278](#source-1278) · [local-software-forwarding 1279](#source-1279) · [local-readback 1468](#source-1468) · [local-readback 1469](#source-1469) · [local-readback 1470](#source-1470) · [local-readback 1471](#source-1471) · [local-readback 1472](#source-1472) · [local-readback 1473](#source-1473) · [local-readback 1475](#source-1475) · [local-readback 1476](#source-1476) · [local-readback 1477](#source-1477) · [local-readback 1478](#source-1478) · [local-readback 1479](#source-1479) · [local-readback 1480](#source-1480) · [local-control-plane 1482](#source-1482) · [local-rejection 1483](#source-1483) · [local-control-plane 1485](#source-1485) · [local-rejection 1486](#source-1486) · [local-incomplete 1545](#source-1545) · [local-syntax 1682](#source-1682) | — | [Strict 12](../../fixtures/research/sonic.json#L4084) | Source, destination, marks, next-hop groups, tracking and local traffic |
-| ECMP and hashing | P | [local-readback 242](#source-242) · [local-readback 631](#source-631) | [Path](../schema/search.md#match-sonic-ecmp-and-hashing) | [Strict 5](../../fixtures/research/sonic.json#L493) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
+| ECMP and hashing | P | [local-readback 242](#source-242) · [local-readback 631](#source-631) · [local-readback 1749](#source-1749) · [local-control-plane 1750](#source-1750) · [local-reachability 1751](#source-1751) · [local-incomplete 1752](#source-1752) · [local-incomplete 1753](#source-1753) · [local-readback 1754](#source-1754) · [local-control-plane 1755](#source-1755) · [local-control-plane 1756](#source-1756) · [local-reachability 1757](#source-1757) | [Path](../schema/search.md#match-sonic-ecmp-and-hashing) | [Strict 5](../../fixtures/research/sonic.json#L493) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
 | BFD | P | [local-readback 310](#source-310) · [local-mismatch 409](#source-409) · [local-readback 632](#source-632) · [local-readback 948](#source-948) · [caveat 1032](#source-1032) | [Path](../schema/search.md#match-sonic-bfd) | [Strict 7](../../fixtures/research/sonic.json#L913) | Single/multihop, echo, timers, demand mode, bundle members, per-family destinations, profiles, protocol binding, tracked static route withdrawal and recovery |
 | RIP and RIPng | P | [caveat 485](#source-485) · [local-syntax 542](#source-542) · [local-readback 744](#source-744) · [local-control-plane 745](#source-745) · [local-readback 746](#source-746) · [local-control-plane 747](#source-747) · [caveat 1032](#source-1032) · [local-readback 1237](#source-1237) · [local-control-plane 1238](#source-1238) · [local-readback 1239](#source-1239) · [local-control-plane 1240](#source-1240) · [local-readback 1241](#source-1241) · [local-control-plane 1242](#source-1242) · [local-readback 1243](#source-1243) · [local-control-plane 1244](#source-1244) · [local-readback 1245](#source-1245) · [local-control-plane 1246](#source-1246) · [caveat 1293](#source-1293) · [caveat 1295](#source-1295) · [caveat 1296](#source-1296) · [local-readback 1497](#source-1497) · [local-control-plane 1498](#source-1498) · [local-incomplete 1500](#source-1500) · [local-incomplete 1502](#source-1502) · [local-incomplete 1544](#source-1544) · [local-syntax 1550](#source-1550) · [local-control-plane 1708](#source-1708) · [local-reachability 1710](#source-1710) | — | — | Versions, default origination, authentication, passive interfaces, partner prefix filters, directional route maps and policies by process and port, offsets, timers and, on managed IOS XE cEdge only, RIPng service VPNs and summaries. SONiC VS tests use the packaged FRR processes directly |
 | EIGRP | P | [local-syntax 1723](#source-1723) · [local-incomplete 1724](#source-1724) · [local-readback 1725](#source-1725) · [local-rejection 1726](#source-1726) · [local-control-plane 1727](#source-1727) · [local-reachability 1728](#source-1728) · [local-mismatch 1729](#source-1729) · [local-reachability 1730](#source-1730) · [local-mismatch 1731](#source-1731) | — | — | Classic/named, AS, stub, variance, metrics, passive, summary and authentication. SONiC VS tests start the packaged FRR processes directly |
-| OSPFv2 | V | [local-readback 315](#source-315) · [local-readback 316](#source-316) · [local-readback 317](#source-317) · [local-readback 322](#source-322) · [local-readback 323](#source-323) · [local-readback 332](#source-332) · [local-readback 333](#source-333) · [local-mismatch 341](#source-341) · [local-readback 401](#source-401) · [local-readback 402](#source-402) · [local-readback 403](#source-403) · [local-readback 404](#source-404) · [local-readback 405](#source-405) · [local-readback 406](#source-406) · [local-readback 407](#source-407) · [local-readback 408](#source-408) · [local-mismatch 410](#source-410) | — | [Strict 15](../../fixtures/research/sonic.json#L1011) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
+| OSPFv2 | V | [local-readback 315](#source-315) · [local-readback 316](#source-316) · [local-readback 317](#source-317) · [local-readback 322](#source-322) · [local-readback 323](#source-323) · [local-readback 332](#source-332) · [local-readback 333](#source-333) · [local-mismatch 341](#source-341) · [local-readback 401](#source-401) · [local-readback 402](#source-402) · [local-readback 403](#source-403) · [local-readback 404](#source-404) · [local-readback 405](#source-405) · [local-readback 406](#source-406) · [local-readback 407](#source-407) · [local-readback 408](#source-408) · [local-mismatch 410](#source-410) · [local-readback 1749](#source-1749) · [local-control-plane 1750](#source-1750) · [local-reachability 1751](#source-1751) · [local-incomplete 1752](#source-1752) · [local-incomplete 1753](#source-1753) · [local-readback 1754](#source-1754) · [local-control-plane 1755](#source-1755) · [local-control-plane 1756](#source-1756) · [local-reachability 1757](#source-1757) | — | [Strict 15](../../fixtures/research/sonic.json#L1011) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
 | OSPFv3 | P | [caveat 561](#source-561) · [local-syntax 565](#source-565) · [local-syntax 748](#source-748) · [local-incomplete 750](#source-750) · [local-readback 751](#source-751) · [local-control-plane 752](#source-752) · [local-reachability 753](#source-753) · [local-incomplete 1545](#source-1545) · [local-syntax 1682](#source-1682) · [local-control-plane 1683](#source-1683) · [local-reachability 1684](#source-1684) · [documented 1717](#source-1717) · [documented 1718](#source-1718) · [local-incomplete 1719](#source-1719) · [local-control-plane 1720](#source-1720) · [local-reachability 1721](#source-1721) | — | — | IPv4 and IPv6 families, instances, areas, link cost, network type, timers, priority, inheritance, passive, MTU, BFD and IPsec authentication |
 | OSPF areas | P | [local-readback 324](#source-324) · [local-readback 325](#source-325) · [local-readback 326](#source-326) · [local-readback 327](#source-327) · [local-readback 328](#source-328) · [local-readback 329](#source-329) · [local-readback 330](#source-330) · [local-readback 331](#source-331) · [local-mismatch 342](#source-342) | — | [Strict 8](../../fixtures/research/sonic.json#L1074) | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
 | OSPF convergence | P | [local-readback 318](#source-318) · [local-readback 319](#source-319) · [local-readback 320](#source-320) · [local-readback 321](#source-321) · [local-readback 334](#source-334) · [local-mismatch 409](#source-409) | — | [Strict 5](../../fixtures/research/sonic.json#L1032) | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
@@ -3282,3 +3282,57 @@ Nine of twelve LLDP GLOBAL examples disagreed with a requested advertisement. Th
 **local-mismatch** · [SONiC VS master.1318746-cbd805516 LLDP periodic frames](../../fixtures/captures/discovery/manager/run-2.json)
 
 The reverse-order repeat saw the same nine discrepancies without requesting an update. Both fields stayed visible and a periodic frame arrived after the disabled example had been stored for 12 seconds.
+
+### Source 1749
+
+**local-readback** · [SONiC VS FRR 10.7.1 OSPFv2 two-link path selection](../../fixtures/captures/ospf-paths/sonic-1.json)
+
+Manually started FRR returned limits 2, 1 and 2 on the first endpoint and 2 throughout on its peer. This bypassed native switch configuration and startup.
+
+### Source 1750
+
+**local-control-plane** · [SONiC VS FRR 10.7.1 OSPFv2 two-link path selection](../../fixtures/captures/ospf-paths/sonic-1.json)
+
+Both the FRR routing table and Linux changed from two next hops to one and then back to two for the peer loopback. The opposite direction kept both paths.
+
+### Source 1751
+
+**local-reachability** · [SONiC VS FRR 10.7.1 OSPFv2 settled reachability](../../fixtures/captures/ospf-paths/sonic-1.json)
+
+Three replies in each direction at each of three stages. Path lists were stable across samples. This does not measure traffic distribution or loss during a transition.
+
+### Source 1752
+
+**local-incomplete** · [SONiC VS FRR 10.7.1 OSPFv2 cost change trial 2](../../fixtures/captures/ospf-paths/sonic-2.json)
+
+Both path-limit steps completed. The CLI check stopped during the interface cost change. No conclusion about the resulting selection was possible.
+
+### Source 1753
+
+**local-incomplete** · [SONiC VS FRR 10.7.1 OSPFv2 cost change trial 3](../../fixtures/captures/ospf-paths/sonic-3.json)
+
+The first stage timed out. The partial sample does not establish stability or reachability.
+
+### Source 1754
+
+**local-readback** · [SONiC VS FRR 10.7.1 OSPFv2 unequal costs](../../fixtures/captures/ospf-paths/sonic-4.json)
+
+Both interface commands returned a no-change note. Reading the running configuration independently showed Ethernet0 cost 40 and then 10.
+
+### Source 1755
+
+**local-control-plane** · [SONiC VS FRR 10.7.1 OSPFv2 unequal costs](../../fixtures/captures/ospf-paths/sonic-4.json)
+
+Both FRR and Linux selected Ethernet4 after Ethernet0 became more expensive. Increasing the path limit to two left only Ethernet4. Matching the costs restored both paths.
+
+### Source 1756
+
+**local-control-plane** · [SONiC VS FRR 10.7.1 OSPFv2 batch repeat](../../fixtures/captures/ospf-paths/sonic-5.json)
+
+A separate guest run with the shared batch scheduler reproduced all five stages, the route lists in both directions and the 30 settled replies.
+
+### Source 1757
+
+**local-reachability** · [SONiC VS FRR 10.7.1 OSPFv2 unequal costs](../../fixtures/captures/ospf-paths/sonic-4.json)
+
+All 30 echo requests returned after convergence across five stages. No hardware, startup, load sharing or transient loss measurement.

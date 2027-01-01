@@ -1,0 +1,34 @@
+{
+  "phase": "two",
+  "observations": {
+    "two": {
+      "red": {
+        "limit": 2,
+        "rib": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "kernel": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "replies": 3,
+        "stable": true
+      },
+      "blue": {
+        "limit": 2,
+        "rib": [
+          "Ethernet0",
+          "Ethernet4"
+        ],
+        "kernel": [
+          "Ethernet0",
+          "Ethernet4"
+        ]
+      }
+    }
+  },
+  "error": "TimeoutExpired",
+  "function": "_check_timeout",
+  "line": 1251
+}

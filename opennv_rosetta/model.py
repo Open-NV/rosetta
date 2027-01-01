@@ -860,6 +860,9 @@ def validate(candidate):
         raise ConfigError("Cannot combine different IGP redistribution profiles")
     ls_instances = set()
     for process in routing.get("ospfv2-process", []):
+        for vrf in process.get("ospf-path-vrf", []):
+            if "router-id" in vrf:
+                ip(vrf["router-id"], family=4)
         if "iosxe-bgp-ls" in process:
             instance = process["iosxe-bgp-ls"].get("instance-id", 0)
             if instance in ls_instances:
@@ -1210,6 +1213,7 @@ KEYS = {
     "eigrp-passive": ("name",),
     "nxos-eigrp": ("family",),
     "ospfv2-process": ("id",),
+    "ospf-path-vrf": ("name",),
     "pvlan-domain": ("primary-vlan",),
     "pvlan-secondary": ("vlan-id",),
     "pvlan-port": ("interface",),

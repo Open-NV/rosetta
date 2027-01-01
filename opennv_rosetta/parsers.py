@@ -188,6 +188,7 @@ class Projection:
     frr: dict = field(default_factory=dict)
     qos: dict = field(default_factory=dict)
     vyos_vpp: dict = field(default_factory=dict)
+    vyos_empty_protocols: bool = False
     global_source_check: dict = field(default_factory=dict)
     pfcwd: dict = field(default_factory=dict)
     nvgre: dict = field(default_factory=dict)
@@ -617,6 +618,8 @@ class Projection:
         }
         if self.global_source_check:
             device[urpf.VYOS_GLOBAL] = self.global_source_check
+        if self.vyos_empty_protocols:
+            device["vyos-empty-protocols"] = True
         if self.platform == "vyos" and self.vyos_vpp:
             device[vyos_mac_learning.KEY] = self.vyos_vpp
         if self.archive_config:
@@ -2197,6 +2200,12 @@ def parse(platform, text, *, mirror_platform: str | None = None):
     flow = extensions.get("flowspec")
     remaining = [ext for ext in extensions.values() if ext is not flow]
     for index, stmt in enumerate(statements):
+        if platform == "vyos" and stmt.fields == ("set", "protocols"):
+            # Check the complete input, including routes consumed by extensions.
+            if sum(s.fields[:2] == stmt.fields for s in statements) != 1:
+                raise ConfigError("An empty VyOS protocols node cannot repeat or have children")
+            project.vyos_empty_protocols = True
+            continue
         if flow and flow.consume(stmt):
             if platform in {"ios", "iosxe"} and stmt.command.startswith("address-family "):
                 project.open_family = stmt.parents

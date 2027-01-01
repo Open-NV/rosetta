@@ -8,6 +8,7 @@ python -m tools.replay_snippets --feature EIGRP
 python -m tools.replay_snippets --platform sonic --feature 'IGP fast reroute'
 python -m tools.replay_snippets --feature OSPFv3
 python -m tools.replay_snippets --feature LLDP
+python -m tools.replay_snippets --feature OSPFv2 --feature 'ECMP and hashing'
 python -m tools.replay_snippets --feature ethernet-tracking
 python -m tools.replay_snippets --feature mac-learning
 python -m tools.replay_snippets --feature 'Port speed and duplex'
@@ -21,6 +22,10 @@ The [MAC learning examples](mac-learning.md) cover IOS, standalone IOS XE, EOS a
 Use `python -m tools.replay_snippets --all` to check every indexed configuration snippet in one run. For a faster check, use a feature name from the [inventory](../inventory/matrix.csv), a fixture label such as `routing-static`, a case ID or a platform. Repeat a filter to include several choices. Combining different filters narrows the selection. With no platform filter, Rosetta checks every platform that has a matching example. Missing examples in the inventory stay open.
 
 Small selections run in one process. Larger ones use up to eight CPU cores automatically. Add `--jobs 1` to use a single worker, or choose a number from 1 to 8. The same option works with `python -m tools.case_review --check` for the [per-example report](../inventory/case-review.md) and `python tools/inventory.py --check` for the [inventory](../inventory/README.md). Docker is independent of this setting.
+
+When only lab observations change, refresh the reports with `python tools/inventory.py --from-baselines` followed by `python tools/explorer.py`. This checks the saved example IDs and input hashes and reuses their last recorded results. It skips the parser. After changing code or examples, replay the affected cases and use the normal inventory command.
+
+On the development laptop, `python -m tools.replay_snippets --feature OSPFv2 --feature 'ECMP and hashing' --jobs 1` checked 135 device snippets and 11 separate FRR snippets in 0.87 seconds. Two of the 135 supported inspection only. The [live routing tests](ospf-paths.md) check what the virtual routers actually install.
 
 The runner also repeats the [separate checks](../inventory/qualification.md#examples-outside-normal-device-configuration) listed in the case review. For instance, it checks the saved checkpoint name and verifies that a pending SD-WAN change stays pending. These checks overlap the primary examples.
 

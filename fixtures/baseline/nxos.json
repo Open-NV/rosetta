@@ -9835,7 +9835,233 @@
     "native_sha256": "fd516d60c5c8b8ae6c7991f598ec07ba2aea93132c201357588b07b5c72fbd7c",
     "statements": 2,
     "syntax_sha256": "6951b1dddd447fdb80eefc14a5d1f0186599015633be3fc7d5be5429a1c289c1",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "LAB",
+              "path-limit": {
+                "maximum-paths": 4,
+                "profile": "nxos"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-ospf-paths-1": {
+    "native_sha256": "dbecf4abe979e51b1d04f8c6b9a862a3ea0465793933fa5adfdf61cd5abb8ba4",
+    "statements": 4,
+    "syntax_sha256": "bd1c795d9ea425b3deee8fcd2eb5c20a330358c500ef482b9613ad90388388b5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "LAB",
+              "path-limit": {
+                "maximum-paths": 1,
+                "profile": "nxos"
+              },
+              "router-id": "192.0.2.27"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "ospf"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-ospf-paths-16": {
+    "native_sha256": "6b11d2cc6eb8da9ea29592cfcb3e60a7c7ae2c617b2de24e64af0dc7d241b667",
+    "statements": 4,
+    "syntax_sha256": "f5732b4d31078182252bc46854d0b2ab6b369cf435e24aa72fe2349f5af1936f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "LAB",
+              "path-limit": {
+                "maximum-paths": 16,
+                "profile": "nxos"
+              },
+              "router-id": "192.0.2.27"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "ospf"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-ospf-paths-2": {
+    "native_sha256": "0892d15bfd5154ed8ac95acf70003abcc27813616188741938d835d25d7908c6",
+    "statements": 4,
+    "syntax_sha256": "4a36b6fcb15df2d738bf467c33a50fa2b5ad4485060d7c855e0f34f65f2bf613",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "LAB",
+              "path-limit": {
+                "maximum-paths": 2,
+                "profile": "nxos"
+              },
+              "router-id": "192.0.2.27"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "ospf"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-ospf-paths-4": {
+    "native_sha256": "8345a8680bf1ca7ee0e3b3924809bab50d8a22637906a4e6cd61f36cd1e0c60d",
+    "statements": 4,
+    "syntax_sha256": "f57aee27470db554d29f76e05a0dd30e6bf69307907c75253d57a0521b6af8a2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "LAB",
+              "path-limit": {
+                "maximum-paths": 4,
+                "profile": "nxos"
+              },
+              "router-id": "192.0.2.27"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "ospf"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-ospf-paths-8": {
+    "native_sha256": "394f60ed39a5c5b9930c8e06932e470e8d873282c04359c5217ce12a2c0712f4",
+    "statements": 4,
+    "syntax_sha256": "05645920ed430d4e8dd387ed1e752b6bd759d9420b3eeb560d2e22aeb5454c3a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "LAB",
+              "path-limit": {
+                "maximum-paths": 8,
+                "profile": "nxos"
+              },
+              "router-id": "192.0.2.27"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "ospf"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-ospf-paths-multi-vrf": {
+    "native_sha256": "5139822a76f0a80ef649354dee43b3399755d84317b90817a4cd9f97456148da",
+    "statements": 10,
+    "syntax_sha256": "451fac4a43abcabb6897b82f1490a1fc7ff440d539a279864bcfe6502fa38c12",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "LAB",
+              "ospf-path-vrf": [
+                {
+                  "name": "BLUE",
+                  "path-limit": {
+                    "maximum-paths": 2,
+                    "profile": "nxos"
+                  },
+                  "router-id": "192.0.2.28"
+                },
+                {
+                  "name": "RED",
+                  "path-limit": {
+                    "maximum-paths": 1,
+                    "profile": "nxos"
+                  },
+                  "router-id": "192.0.2.29"
+                }
+              ],
+              "path-limit": {
+                "maximum-paths": 4,
+                "profile": "nxos"
+              },
+              "router-id": "192.0.2.27"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "ospf"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-ospf-paths-vrf": {
+    "native_sha256": "d3d99731467b822b2d1ca462151f5872a760005a07f50b74505809542b6dc00a",
+    "statements": 4,
+    "syntax_sha256": "3f590b216af0d5f13ef57168a442cf65cd083adbfe6a5cf2ea412dffe363d441",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "LAB",
+              "ospf-path-vrf": [
+                {
+                  "name": "BLUE",
+                  "path-limit": {
+                    "maximum-paths": 2,
+                    "profile": "nxos"
+                  },
+                  "router-id": "192.0.2.28"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-ospf-redistribute-static": {
     "native_sha256": "dac92089d861e1f2becfa7a4b791693a81c7cb166d9fcbfd5cbd4d133984f2f1",

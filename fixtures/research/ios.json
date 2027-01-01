@@ -3869,5 +3869,47 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst_digital_building_series_switches/software/15-2_6_e/configuration_guide/b_1526e_consolidated_cdb_cg/m_1525ex_lldp_cg.html",
     "assumption": "Ethernet discovery fragment. Preserve explicit directions and timer units in seconds. Verify optional command support, actual advertisements and neighbor expiry on the target release.",
     "native": "lldp run\ninterface GigabitEthernet0/1\n lldp transmit\n lldp receive\n!\n"
+  },
+  {
+    "id": "ios-ospf-paths-1",
+    "feature": "ecmp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html",
+    "assumption": "Classic IOS. Check the exact release and hardware maximum. The 16-path example assumes an eligible 12.2(33)SXH or later image.",
+    "native": "router ospf 27\n router-id 192.0.2.27\n maximum-paths 1\n"
+  },
+  {
+    "id": "ios-ospf-paths-2",
+    "feature": "ecmp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html",
+    "assumption": "Classic IOS. Check the exact release and hardware maximum. The 16-path example assumes an eligible 12.2(33)SXH or later image.",
+    "native": "router ospf 27\n router-id 192.0.2.27\n maximum-paths 2\n"
+  },
+  {
+    "id": "ios-ospf-paths-4",
+    "feature": "ecmp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html",
+    "assumption": "Classic IOS. Check the exact release and hardware maximum. The 16-path example assumes an eligible 12.2(33)SXH or later image.",
+    "native": "router ospf 27\n router-id 192.0.2.27\n maximum-paths 4\n"
+  },
+  {
+    "id": "ios-ospf-paths-8",
+    "feature": "ecmp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html",
+    "assumption": "Classic IOS. Check the exact release and hardware maximum. The 16-path example assumes an eligible 12.2(33)SXH or later image.",
+    "native": "router ospf 27\n router-id 192.0.2.27\n maximum-paths 8\n"
+  },
+  {
+    "id": "ios-ospf-paths-16",
+    "feature": "ecmp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html",
+    "assumption": "Classic IOS. Check the exact release and hardware maximum. The 16-path example assumes an eligible 12.2(33)SXH or later image.",
+    "native": "router ospf 27\n router-id 192.0.2.27\n maximum-paths 16\n"
+  },
+  {
+    "id": "ios-ospf-paths-vrf",
+    "feature": "ecmp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html",
+    "assumption": "Classic IOS. Check the exact release and hardware maximum. The 16-path example assumes an eligible 12.2(33)SXH or later image.",
+    "native": "router ospf 28 vrf LAB27\n router-id 192.0.2.28\n maximum-paths 2\n"
   }
 ]
