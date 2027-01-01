@@ -1,0 +1,7 @@
+Tagging Types: T: tagged U: untagged
+Actions: F: forward
+                          BFD RFC-7130 E-LMI ISIS LACP LLDP MACSEC PAUSE STP
+Interface        Profile   T    U      T U   T U  T U  T U   T U    T U  T U
+---------------- -------- ---  ---     - -   - -  - -  - -  -- --   - -  - -
+Ethernet3/1      HANDOFF   -    -      - -   F F  - -  - -   F -    - F  - -
+Ethernet4/1.210  RETURN    -    -      - -   - -  - -  F -   - F    - -  - -

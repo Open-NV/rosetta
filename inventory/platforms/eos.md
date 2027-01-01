@@ -242,8 +242,8 @@ Example links open the first case in each group. Vector includes independent exp
 | Control-plane policing | P | [local-incomplete 851](#source-851) · [local-incomplete 852](#source-852) · [local-incomplete 853](#source-853) · [local-incomplete 854](#source-854) · [local-rejection 855](#source-855) | — | [Vector 1](../../fixtures/typed/eos.json#L4827) · [Strict 6](../../fixtures/research/eos.json#L2131) · [Inspect 1](../../fixtures/research/eos.json#L577) | Class maps, system policies, ACL match, exception rates and punt paths |
 | Firewall | ? | — | — | — | Zones, pairs, state, inspect, default actions, groups, logs, session timeouts, CGN TCP sequence checks and return filters |
 | Threat and content policy | - | — | — | — | IDS/IPS, URL filtering, app classification, update feeds and inspection |
-| MACsec policy | P | [documented 1458](#source-1458) · [local-readback 1460](#source-1460) · [local-mismatch 1461](#source-1461) · [local-readback 1462](#source-1462) · [local-rejection 1463](#source-1463) · [documented 1558](#source-1558) · [local-readback 1559](#source-1559) | [Path](../schema/search.md#match-eos-macsec-policy) | [Vector 24](../../fixtures/typed/eos.json#L515) · [Strict 4](../../fixtures/research/eos.json#L4014) · [Inspect 2](../../fixtures/research/eos.json#L87) | MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay |
-| MACsec forwarding | H | [documented 1263](#source-1263) | — | [Vector 2](../../fixtures/typed/eos.json#L5279) · [Strict 10](../../fixtures/research/eos.json#L3321) · [Plan 3](../../fixtures/hardware/eos.json#L57) | Endpoint key rollover, peer fallback, encrypted packet counters, replay drops, line rate and separate tagged frame transit |
+| MACsec policy | P | [documented 1458](#source-1458) · [local-readback 1460](#source-1460) · [local-mismatch 1461](#source-1461) · [local-readback 1462](#source-1462) · [local-rejection 1463](#source-1463) · [documented 1558](#source-1558) · [local-readback 1559](#source-1559) · [documented 1690](#source-1690) · [local-incomplete 1693](#source-1693) · [local-incomplete 1694](#source-1694) · [local-rejection 1696](#source-1696) · [local-readback 1697](#source-1697) | [Path](../schema/search.md#match-eos-macsec-policy) | [Vector 24](../../fixtures/typed/eos.json#L515) · [Strict 22](../../fixtures/research/eos.json#L4014) · [Inspect 2](../../fixtures/research/eos.json#L87) | MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay |
+| MACsec forwarding | H | [documented 1263](#source-1263) · [documented 1691](#source-1691) · [local-rejection 1692](#source-1692) · [local-rejection 1695](#source-1695) | — | [Vector 2](../../fixtures/typed/eos.json#L5279) · [Strict 11](../../fixtures/research/eos.json#L3321) · [Plan 3](../../fixtures/hardware/eos.json#L57) | Endpoint key rollover, peer fallback, encrypted packet counters, replay drops, line rate and separate tagged frame transit |
 | IPsec and IKE | P | — | — | [Strict 2](../../fixtures/research/eos.json#L955) | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD, rekey and OSPFv3 transport protection where applicable |
 | Remote access | - | — | — | — | IKEv2, TLS VPNs, user pools, split routing, accounting and policy |
 | WireGuard | - | — | — | — | Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive |
@@ -2789,3 +2789,51 @@ The initial traffic check passed. Isolated hosts received no frames from each ot
 **local-software-forwarding** · [cEOSarm-lab 4.35.8M private VLAN traffic trial 2](../../fixtures/captures/eos/pvlan/forwarding-2.json)
 
 All 32 marked broadcasts arrived before isolation. Between the two isolated ports none of 16 arrived. All 16 on the tested path to and from the primary port arrived. Removing the test settings restored all 32 deliveries. Unicast, community and physical forwarding remain open.
+
+### Source 1690
+
+**documented** · [Arista EOS 4.37.1F Data Plane Security](https://www.arista.com/en/um-eos/eos-data-plane-security)
+
+The command reference lists explicit tx and receive selectors while the example uses a bare address. Verify the target release, switch-wide scope, key server retirement and physical EAPoL delivery.
+
+### Source 1691
+
+**documented** · [Arista EOS 4.37.1F L2 protocol profiles](https://www.arista.com/en/um-eos/eos-layer-2-protocol-forwarding)
+
+The interface detail table shows independent tagged and untagged actions. Correlate each port and profile with packet delivery, the ASIC and the active TCAM profile.
+
+### Source 1692
+
+**local-rejection** · [cEOSarm-lab 4.35.8M MACsec WAN trial 1](../../fixtures/captures/eos/macsec-wan/trial-1/provenance.json)
+
+The l2-protocol parent was unavailable. Both detail queries were rejected. No selector or port binding was attempted.
+
+### Source 1693
+
+**local-incomplete** · [cEOSarm-lab 4.35.8M MACsec WAN trial 2](../../fixtures/captures/eos/macsec-wan/trial-2/provenance.json)
+
+The reader stopped on an unexpected address format. Recheck compact addressing with a restricted projection before relying on it.
+
+### Source 1694
+
+**local-incomplete** · [cEOSarm-lab 4.35.8M MACsec WAN trial 3](../../fixtures/captures/eos/macsec-wan/trial-3/provenance.json)
+
+The reader stopped when the prompt changed during a profile-level address request. Check the resulting configuration scope separately.
+
+### Source 1695
+
+**local-rejection** · [cEOSarm-lab 4.35.8M MACsec WAN trial 4](../../fixtures/captures/eos/macsec-wan/trial-4/provenance.json)
+
+The global l2-protocol parent remained unavailable after the separate MAC security trials. No tagged or untagged traffic result is implied.
+
+### Source 1696
+
+**local-rejection** · [cEOSarm-lab 4.35.8M MACsec WAN trial 4](../../fixtures/captures/eos/macsec-wan/trial-4/observations.json)
+
+The switch rejected explicit EAPoL tx, rx physical only and their combination in the global MAC security context. It also rejected the two separate forms at the profile prompt.
+
+### Source 1697
+
+**local-readback** · [cEOSarm-lab 4.35.8M MACsec WAN trial 4](../../fixtures/captures/eos/macsec-wan/trial-4/observations.json)
+
+Two reads per phase retained or removed immediate retirement, showed global EAPoL destinations in colon notation and returned Ethernet flow control encryption and FIPS restrictions. No active key, protected traffic or FIPS certification was tested.

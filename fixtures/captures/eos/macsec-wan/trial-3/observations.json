@@ -1,0 +1,180 @@
+{
+  "plan_sha256": "221d95834bdd889a6f37b1428433cd77674ab0eeb64eb1c00b9cd831c2564178",
+  "wan_sha256": "ed618c7f0f2dbcf2d68d45a3000b4256b1117db7c07501850ab36a15c277d611",
+  "complete": false,
+  "phases": {
+    "LABT": {
+      "commands": [
+        "l2-protocol",
+        "forwarding profile LABT",
+        "macsec tagged forward",
+        "isis forward",
+        "pause untagged forward"
+      ],
+      "outcomes": [
+        "unavailable_command"
+      ],
+      "first": {
+        "config": "",
+        "detail": {
+          "status": "rejected"
+        }
+      },
+      "repeat": {
+        "config": "",
+        "detail": {
+          "status": "rejected"
+        }
+      }
+    }
+  },
+  "before": "",
+  "stopped_at_parent": true,
+  "wan": {
+    "anchor": {
+      "commands": [
+        "mac security",
+        "profile LAB",
+        "mka key-server priority 32"
+      ],
+      "outcomes": [
+        "prompt",
+        "prompt",
+        "prompt"
+      ],
+      "first": "mac security\n   profile LAB\n      mka key-server priority 32\n",
+      "repeat": "mac security\n   profile LAB\n      mka key-server priority 32\n"
+    },
+    "retire": {
+      "commands": [
+        "mac security",
+        "profile LAB",
+        "key retirement immediate"
+      ],
+      "outcomes": [
+        "prompt",
+        "prompt",
+        "prompt"
+      ],
+      "first": "mac security\n   profile LAB\n      mka key-server priority 32\n      key retirement immediate\n",
+      "repeat": "mac security\n   profile LAB\n      mka key-server priority 32\n      key retirement immediate\n"
+    },
+    "restore-retirement": {
+      "commands": [
+        "mac security",
+        "profile LAB",
+        "no key retirement immediate"
+      ],
+      "outcomes": [
+        "prompt",
+        "prompt",
+        "prompt"
+      ],
+      "first": "mac security\n   profile LAB\n      mka key-server priority 32\n",
+      "repeat": "mac security\n   profile LAB\n      mka key-server priority 32\n"
+    },
+    "transmit": {
+      "commands": [
+        "mac security",
+        "eapol mac destination tx 0100.5e7f.1234"
+      ],
+      "outcomes": [
+        "prompt",
+        "invalid_input"
+      ],
+      "first": "mac security\n   profile LAB\n      mka key-server priority 32\n",
+      "repeat": "mac security\n   profile LAB\n      mka key-server priority 32\n"
+    },
+    "both": {
+      "commands": [
+        "mac security",
+        "eapol mac destination tx 0100.5e7f.1234 rx physical only"
+      ],
+      "outcomes": [
+        "prompt",
+        "invalid_input"
+      ],
+      "first": "mac security\n   profile LAB\n      mka key-server priority 32\n",
+      "repeat": "mac security\n   profile LAB\n      mka key-server priority 32\n"
+    },
+    "clear": {
+      "commands": [
+        "mac security",
+        "no eapol mac destination"
+      ],
+      "outcomes": [
+        "prompt",
+        "prompt"
+      ],
+      "first": "mac security\n   profile LAB\n      mka key-server priority 32\n",
+      "repeat": "mac security\n   profile LAB\n      mka key-server priority 32\n"
+    },
+    "receive": {
+      "commands": [
+        "mac security",
+        "eapol mac destination rx physical only"
+      ],
+      "outcomes": [
+        "prompt",
+        "invalid_input"
+      ],
+      "first": "mac security\n   profile LAB\n      mka key-server priority 32\n",
+      "repeat": "mac security\n   profile LAB\n      mka key-server priority 32\n"
+    },
+    "restore": {
+      "commands": [
+        "mac security",
+        "no eapol mac destination"
+      ],
+      "outcomes": [
+        "prompt",
+        "prompt"
+      ],
+      "first": "mac security\n   profile LAB\n      mka key-server priority 32\n",
+      "repeat": "mac security\n   profile LAB\n      mka key-server priority 32\n"
+    },
+    "compact": {
+      "commands": [
+        "mac security",
+        "eapol mac destination 0100.5e7f.1234"
+      ],
+      "outcomes": [
+        "prompt",
+        "prompt"
+      ],
+      "first": "mac security\n   eapol mac destination 01:00:5e:7f:12:34\n   profile LAB\n      mka key-server priority 32\n",
+      "repeat": "mac security\n   eapol mac destination 01:00:5e:7f:12:34\n   profile LAB\n      mka key-server priority 32\n"
+    },
+    "compact-unicast": {
+      "commands": [
+        "mac security",
+        "eapol mac destination 0200.0000.0012"
+      ],
+      "outcomes": [
+        "prompt",
+        "prompt"
+      ],
+      "first": "mac security\n   eapol mac destination 02:00:00:00:00:12\n   profile LAB\n      mka key-server priority 32\n",
+      "repeat": "mac security\n   eapol mac destination 02:00:00:00:00:12\n   profile LAB\n      mka key-server priority 32\n"
+    },
+    "clear-compact": {
+      "commands": [
+        "mac security",
+        "no eapol mac destination"
+      ],
+      "outcomes": [
+        "prompt",
+        "prompt"
+      ],
+      "first": "mac security\n   profile LAB\n      mka key-server priority 32\n",
+      "repeat": "mac security\n   profile LAB\n      mka key-server priority 32\n"
+    },
+    "profile-compact": {
+      "commands": [
+        "mac security",
+        "profile LAB",
+        "eapol mac destination 0100.5e7f.1234"
+      ]
+    }
+  }
+}

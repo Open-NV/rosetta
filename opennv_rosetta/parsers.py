@@ -103,6 +103,7 @@ from .instances import declaration
 from .macsec import (
     check_binding_interface,
     check_xe_fallback,
+    eos_global_setting,
     parse_binding,
     parse_transport,
     policy_header,
@@ -159,6 +160,7 @@ class Projection:
     instances: dict = field(default_factory=dict)
     instance_routing: dict = field(default_factory=dict)
     policies: dict = field(default_factory=dict)
+    eos_security: dict = field(default_factory=dict)
     routing_policy: Policy = field(default_factory=Policy)
     filters: filter_native.FilterNative = field(default_factory=filter_native.FilterNative)
     access_lists: acl.Lists = field(default_factory=acl.Lists)
@@ -708,6 +710,8 @@ class Projection:
         ]:
             if items:
                 device[parent] = {key: [{leaf: k, "config": v} for k, v in items.items()]}
+        if self.eos_security:
+            device.setdefault("macsec", {})["eos-global"] = self.eos_security
         if fdb := self.fdb_config.data(
             interface_rows=device.get("interfaces", {}).get("interface", [])
         ):
@@ -961,6 +965,12 @@ class Projection:
         base = ("mac security",) if os == "eos" else ()
         if s.parents == base and (name := policy_header(os, line)):
             self.policies.setdefault(name, {"name": name})
+            return True
+        if os == "eos" and s.parents == base:
+            key, value = eos_global_setting(line)
+            if key in self.eos_security:
+                raise ConfigError("Duplicate switch-wide MAC security setting")
+            self.eos_security[key] = value
             return True
         if s.parents and s.parents[:-1] == base and (name := policy_header(os, s.parents[-1])):
             key, value = policy_setting(os, line)

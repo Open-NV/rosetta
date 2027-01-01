@@ -143,6 +143,7 @@ def _cli(
     inspection=None,
     flow_settings=None,
     firewall=None,
+    eos_security=None,
 ):
     wan = overlay.get("config", {})
     lines = []
@@ -262,7 +263,7 @@ def _cli(
             commands = module.interface_lines(os, name, settings)
             embedded_ports.setdefault(name, []).extend(" " + line for line in commands)
     lines.extend(management.classic_netconf_lines(os, system))
-    lines.extend(policy_lines(os, policies))
+    lines.extend(policy_lines(os, policies, eos_security))
     lines.extend(policy.render(os, rules))
     lines.extend(route_map.render(os, rules))
     lines.extend(instances(os, vrfs, routing.get("vrf-static-route", [])))
@@ -1227,6 +1228,9 @@ def translate(platform, candidate):
     if protection and protection["profile"] != platform:
         raise ConfigError("Layer 2 protection requires its source profile")
     policies = device.get("macsec", {}).get("policy", [])
+    eos_security = device.get("macsec", {}).get("eos-global")
+    if eos_security and platform != "eos":
+        raise ConfigError("Switch-wide MAC security settings require EOS")
     if policies and platform in {"vyos", "sonic"}:
         raise ConfigError("Target requires separate MACsec key provisioning")
     filters = device.get("packet-filters")
@@ -1309,6 +1313,7 @@ def translate(platform, candidate):
             inspection=device.get("arp-inspection"),
             flow_settings=device.get("flowspec"),
             firewall=device.get("cisco-zones"),
+            eos_security=eos_security,
             xr_sr=xr_sid.scoped_commands(device.get("xr-segment")),
             xr_repairs={
                 (row["process"], row["area"], row["interface"])

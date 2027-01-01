@@ -93,7 +93,12 @@ def test_no_sensitive_unexpected_or_incomplete_readback_escapes(raw):
 
 
 @pytest.mark.parametrize(
-    ("command", "field"), [("sci", "eos-include-sci"), (ALLOW, "eos-allow-unprotected")]
+    ("command", "field"),
+    [
+        ("sci", "eos-include-sci"),
+        (ALLOW, "eos-allow-unprotected"),
+        ("key retirement immediate", "eos-key-retirement-immediate"),
+    ],
 )
 def test_command_removal_is_distinct_from_omission_and_on(command, field):
     on = START + "  " + command + "\n"

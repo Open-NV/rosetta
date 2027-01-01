@@ -338,6 +338,8 @@ def policy_setting(platform, line):
             return "replay-window", int(m[1])
         if line == "replay protection disabled":
             return "eos-replay-disabled", True
+        if line in ("key retirement immediate", "no key retirement immediate"):
+            return "eos-key-retirement-immediate", line == "key retirement immediate"
         if line in ("sci", "no sci"):
             return "eos-include-sci", line == "sci"
         if line in ("traffic unprotected allow", "no traffic unprotected allow"):
@@ -345,13 +347,85 @@ def policy_setting(platform, line):
     raise ConfigError("Unknown MACsec policy setting")
 
 
-def policy_lines(platform, policies):
-    if not policies:
+def eos_global_setting(line):
+    """Scope these settings to mac security, never to a particular key or port."""
+    if line == "fips restrictions":
+        return "fips-restrictions", True
+    if line == "l2-protocol ethernet-flow-control encrypt":
+        return "ethernet-flow-control", "encrypt"
+    base = "eapol mac destination"
+    if line in ("no " + base, "default " + base):
+        return "eapol", {"reset": line.split()[0]}
+    if line == base + " rx physical only":
+        return "eapol", {"receive-physical-only": True}
+    if match := re.fullmatch(
+        r"eapol mac destination (tx )?((?:[a-fA-F0-9]{4}\.){2}[a-fA-F0-9]{4}|"
+        r"(?:[a-fA-F0-9]{2}:){5}[a-fA-F0-9]{2})( rx physical only)?",
+        line,
+    ):
+        compact = re.sub("[.:]", "", match[2]).lower()
+        if compact in {"000000000000", "ffffffffffff"} or (match[3] and not match[1]):
+            raise ConfigError("Invalid EOS EAPoL destination or scope")
+        data = {"destination": ":".join(re.findall("..", compact))}
+        if match[1]:
+            data["tx-keyword"] = True
+        if match[3]:
+            data["receive-physical-only"] = True
+        return "eapol", data
+    raise ConfigError("Unsupported EOS MAC security setting")
+
+
+def eos_global_reviews(settings):
+    issues = {"eos-macsec-switch-wide-settings-review-required"}
+    if "fips-restrictions" in settings:
+        issues.add("eos-macsec-fips-implementation-review-required")
+    if "ethernet-flow-control" in settings:
+        issues.add("eos-macsec-flow-control-frame-protection-unverified")
+    if eapol := settings.get("eapol"):
+        issues.add("eos-eapol-provider-path-and-peer-review-required")
+        if eapol.get("tx-keyword") or eapol.get("receive-physical-only"):
+            issues.add("eos-eapol-ceos-4-35-8m-syntax-rejected")
+        if eapol.get("reset"):
+            issues.add("eos-eapol-removal-readback-required")
+    return issues
+
+
+def eos_global_lines(settings):
+    if settings.get("fips-restrictions"):
+        yield "fips restrictions"
+    if "ethernet-flow-control" in settings:
+        yield "l2-protocol ethernet-flow-control encrypt"
+    if eapol := settings.get("eapol"):
+        cmd = "eapol mac destination"
+        if "reset" in eapol:
+            cmd = eapol["reset"] + " " + cmd
+        if address := eapol.get("destination"):
+            if eapol.get("tx-keyword"):
+                cmd += " tx"
+                address = ".".join(re.findall("....", address.replace(":", "")))
+            cmd += " " + address
+        if eapol.get("receive-physical-only"):
+            cmd += " rx physical only"
+        yield cmd
+
+
+def validate_eos_global(settings):
+    rebuilt = dict(eos_global_setting(line) for line in eos_global_lines(settings))
+    if not rebuilt or rebuilt != settings:
+        raise ConfigError("Invalid EOS MAC security settings")
+
+
+def policy_lines(platform, policies, eos_global=None):
+    if not policies and not eos_global:
         return []
     if platform not in HEADERS:
         raise ConfigError("Target has no MACsec policy renderer")
     result = ["mac security"] if platform == "eos" else []
     indent = " " if platform == "eos" else ""
+    if eos_global:
+        if platform != "eos":
+            raise ConfigError("Switch-wide MAC security settings require EOS")
+        result.extend(" " + line for line in eos_global_lines(eos_global))
     for row in policies:
         cfg = row["config"]
         result.append(f"{indent}{HEADERS[platform]} {row['name']}")
@@ -413,6 +487,7 @@ def policy_lines(platform, policies):
                 raise ConfigError("MACsec policy replay window unavailable on target")
         for field, command in (
             ("eos-allow-unprotected", "traffic unprotected allow"),
+            ("eos-key-retirement-immediate", "key retirement immediate"),
             ("eos-include-sci", "sci"),
         ):
             if field in cfg:

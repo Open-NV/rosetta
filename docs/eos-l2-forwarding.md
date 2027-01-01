@@ -37,6 +37,20 @@ The historical `eos-hw-macsec-l2-forwarding` fragment omits the global `l2-proto
 
 Arista's [EOS 4.37.1F Layer 2 Protocol Forwarding guide](https://www.arista.com/en/um-eos/eos-layer-2-protocol-forwarding) documents `macsec tagged forward`, Ethernet and subinterface profile attachment, and `show l2-protocol forwarding interface`. It also says a specific TCAM profile is required except for the narrow LACP-only Type-5 PW case. TCAM configuration and activation are deliberately outside this model. Validate the required system TCAM profile, platform support, TCAM consumption and traffic behavior separately before deployment. The config round trip verifies only declared syntax and references.
 
+## Compare a saved detail table
+
+On [cEOSarm-lab 4.35.8M](../lab/eos/l2_forwarding/README.md), the global `l2-protocol` command remained unavailable after a retry. The switch rejected the detail query. We built this [two-port configuration](../examples/eos-l2-transit.cfg) and [synthetic status table](../examples/eos-l2-transit-detail.txt) from the documented layout for testing offline.
+
+```sh
+.venv/bin/rosetta check-eos-l2-forwarding examples/eos-l2-transit.cfg examples/eos-l2-transit-detail.txt
+```
+
+For a real comparison, save the complete `show l2-protocol forwarding interface detail` table without the prompt or command echo. Supply the corresponding configuration with all its forwarding bindings. The reader requires the eight documented protocol columns, each split into tagged and untagged, and the forward-only action legend. Other layouts need separate review.
+
+Rosetta checks the exact profile name per Ethernet port or subinterface, then compares the individual actions. The example expects tagged MACsec traffic on the first port and untagged MACsec traffic on the second. An extra untagged action on the first port yields `unexpected-macsec-untagged`. A missing row and a row on the wrong subinterface both prevent a match. The report leaves out all names and addresses.
+
+Exit code 0 means the selected settings agree with the supplied table, 1 means they differ and 2 means the input could not be verified. A match leaves frame delivery, encryption and TCAM resources unverified.
+
 ## Physical qualification
 
 Use the exact platform and ASIC mapping. The guide limits distinct profiles

@@ -9,6 +9,7 @@ from .macsec import (
     MANAGED_PORT,
     XE_NETWORK_PORT,
     XR_CLEAR_PROTOCOLS,
+    eos_global_reviews,
     exposure_reviews,
     transport_reviews,
 )
@@ -78,6 +79,12 @@ def _endpoint(profile: str, text: str) -> _Endpoint:
     if profile == "eos":
         ports = {r["name"]: r["config"] for r in device.get("interfaces", {}).get("interface", [])}
         for binding in bindings:
+            # The switch-wide EAPoL destination applies to each EOS binding.
+            settings = device.get("macsec", {}).get("eos-global", {})
+            if settings:
+                binding["eos-global"] = settings
+                if address := settings.get("eapol", {}).get("destination"):
+                    binding["macsec"]["eapol-destination"] = address
             parent, sep, unit = binding["interface"].partition(".")
             if sep and re.fullmatch(r"[1-9][0-9]*", unit):
                 binding["parent"] = ports.get(parent, {})
@@ -246,6 +253,12 @@ def check_macsec_pair(
                 reviews.add(f"{side}-replay-protection-not-explicitly-enabled")
         elif profile == "eos":
             reviews.add(f"{side}-profile-key-source-review-required")
+            if "eos-global" in binding:
+                reviews.update(
+                    f"{side}-{code}" for code in eos_global_reviews(binding["eos-global"])
+                )
+            if "eos-key-retirement-immediate" in policy:
+                reviews.add(f"{side}-eos-macsec-key-retirement-and-election-review-required")
             if policy.get("eos-allow-unprotected"):
                 reviews.add(f"{side}-eos-macsec-unprotected-traffic-allowed")
             if policy.get("eos-replay-disabled"):
@@ -338,7 +351,12 @@ def check_macsec_pair(
             reviews.add("eapol-ethertype-not-explicit-on-both")
         else:
             issues.add("eapol-ethertype-mismatch")
-    destinations = [item[2]["macsec"].get("eapol-destination") for item in endpoints]
+    destinations = [
+        re.sub("[.:-]", "", address).lower()
+        if (address := item[2]["macsec"].get("eapol-destination"))
+        else None
+        for item in endpoints
+    ]
     if destinations[0] != destinations[1]:
         # Each destination describes the local transmitter. A different peer
         # address may be intentional, especially with unicast or a carrier.

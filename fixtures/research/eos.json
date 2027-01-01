@@ -4051,5 +4051,138 @@
     "source": "https://www.arista.com/en/um-eos/eos-vxlan-configuration",
     "assumption": "Synthetic EOS leaf B with an active LACP port channel and a separate single-active trunk. Compare static identifiers and import targets. Local preferences differ intentionally. The fabric, partner keys, VLAN forwarding and failover need independent checks.",
     "native": "vlan 120\n!\nvlan 130\n!\ninterface Ethernet5\n no shutdown\n channel-group 10 mode active\n!\ninterface Port-Channel10\n no shutdown\n switchport mode access\n switchport access vlan 120\n lacp system-id 0200.0000.0010\n evpn ethernet-segment\n  identifier 0000:0000:0000:0000:0010\n  route-target import 02:00:00:00:00:10\n!\ninterface Ethernet6\n no shutdown\n switchport mode trunk\n switchport trunk allowed vlan 120,130\n evpn ethernet-segment\n  identifier 0000:0000:0000:0000:0050\n  redundancy single-active\n  designated-forwarder election algorithm preference 5000 dont-preempt\n  route-target import 02:00:00:00:00:50\n!\n"
+  },
+  {
+    "id": "eos-macsec-wan-compact",
+    "feature": "macsec-policy",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "assumption": "Use the example spelling with a multicast address. The global setting affects the switch. Verify carrier handling and EAPoL delivery on the intended physical link.",
+    "native": "mac security\n   eapol mac destination 0100.5e7f.1234\n"
+  },
+  {
+    "id": "eos-macsec-wan-compact-unicast",
+    "feature": "macsec-policy",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "assumption": "Change to a synthetic unicast destination. The global setting affects the switch. Verify carrier handling and EAPoL delivery on the intended physical link.",
+    "native": "mac security\n   eapol mac destination 0200.0000.0012\n"
+  },
+  {
+    "id": "eos-macsec-wan-colon",
+    "feature": "macsec-policy",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "assumption": "Reapply the colon notation from the running configuration. The global setting affects the switch. Verify carrier handling and EAPoL delivery on the intended physical link.",
+    "native": "mac security\n   eapol mac destination 01:00:5e:7f:12:34\n"
+  },
+  {
+    "id": "eos-macsec-wan-clear-compact",
+    "feature": "macsec-policy",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "assumption": "Remove the requested switch-wide destination. Check for omission. The global setting affects the switch. Verify carrier handling and EAPoL delivery on the intended physical link.",
+    "native": "mac security\n   no eapol mac destination\n"
+  },
+  {
+    "id": "eos-macsec-wan-transmit",
+    "feature": "macsec-policy",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "assumption": "The explicit tx form is documented. The older guest rejected it. The global setting affects the switch. Verify carrier handling and EAPoL delivery on the intended physical link.",
+    "native": "mac security\n   eapol mac destination tx 0100.5e7f.1234\n"
+  },
+  {
+    "id": "eos-macsec-wan-receive",
+    "feature": "macsec-policy",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "assumption": "The receive-only selector is documented. The older guest rejected it. The global setting affects the switch. Verify carrier handling and EAPoL delivery on the intended physical link.",
+    "native": "mac security\n   eapol mac destination rx physical only\n"
+  },
+  {
+    "id": "eos-macsec-wan-both",
+    "feature": "macsec-policy",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "assumption": "The combined tx and receive selector was rejected on the older guest. The global setting affects the switch. Verify carrier handling and EAPoL delivery on the intended physical link.",
+    "native": "mac security\n   eapol mac destination tx 0100.5e7f.1234 rx physical only\n"
+  },
+  {
+    "id": "eos-macsec-wan-default",
+    "feature": "macsec-policy",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "assumption": "Reset intent from the command reference. Confirm the default destination independently.",
+    "native": "mac security\n   default eapol mac destination\n"
+  },
+  {
+    "id": "eos-macsec-wan-peer-a",
+    "feature": "macsec-policy",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "assumption": "Synthetic directional address without keys. Check the effective key server, retirement timing and unicast delivery on a physical handoff.",
+    "native": "mac security\n   eapol mac destination 0200.0000.0002\n   profile EDGE\n      cipher aes256-gcm-xpn\n      mka key-server priority 10\n      key retirement immediate\ninterface Ethernet1\n   mac security profile EDGE\n"
+  },
+  {
+    "id": "eos-macsec-wan-peer-b",
+    "feature": "macsec-policy",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "assumption": "Synthetic directional address without keys. Check the effective key server, retirement timing and unicast delivery on a physical handoff.",
+    "native": "mac security\n   eapol mac destination 0200.0000.0001\n   profile EDGE\n      cipher aes256-gcm-xpn\n      mka key-server priority 100\n      no key retirement immediate\ninterface Ethernet2\n   mac security profile EDGE\n"
+  },
+  {
+    "id": "eos-macsec-wan-retire",
+    "feature": "macsec-policy",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "assumption": "A detached profile with no keys. Immediate retirement is independent of priority and periodic rekeying. Check the active principal actor separately.",
+    "native": "mac security\n   profile LAB\n      mka key-server priority 32\n      key retirement immediate\n"
+  },
+  {
+    "id": "eos-macsec-wan-restore-retirement",
+    "feature": "macsec-policy",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "assumption": "A detached profile with no keys. Immediate retirement is independent of priority and periodic rekeying. Check the active principal actor separately.",
+    "native": "mac security\n   profile LAB\n      mka key-server priority 32\n      no key retirement immediate\n"
+  },
+  {
+    "id": "eos-macsec-wan-observed-multicast",
+    "feature": "macsec-policy",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "assumption": "The isolated switch used colon notation and kept the destination above the profile. Confirm that the intended peer receives EAPoL frames in the target environment.",
+    "native": "mac security\n   eapol mac destination 01:00:5e:7f:12:34\n   profile LAB\n      mka key-server priority 32\n"
+  },
+  {
+    "id": "eos-macsec-wan-observed-unicast",
+    "feature": "macsec-policy",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "assumption": "The isolated switch used colon notation and kept the destination above the profile. Confirm that the intended peer receives EAPoL frames in the target environment.",
+    "native": "mac security\n   eapol mac destination 02:00:00:00:00:12\n   profile LAB\n      mka key-server priority 32\n"
+  },
+  {
+    "id": "eos-macsec-wan-transit",
+    "feature": "macsec-frame-transit",
+    "source": "https://www.arista.com/en/um-eos/eos-layer-2-protocol-forwarding",
+    "assumption": "Compare with a synthetic interface detail table. The tested cEOS parent was unavailable. Confirm the required TCAM support, selector columns and real forwarding on hardware.",
+    "native": "l2-protocol\n   forwarding profile HANDOFF\n      macsec tagged forward\n      isis forward\n      pause untagged forward\n   forwarding profile RETURN\n      macsec untagged forward\n      lldp tagged forward\ninterface Ethernet3/1\n   l2-protocol forwarding profile HANDOFF\ninterface Ethernet4/1.210\n   l2-protocol forwarding profile RETURN\n"
+  },
+  {
+    "id": "eos-macsec-wan-encrypt-control",
+    "feature": "macsec-policy",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "assumption": "The guest saved the switch-wide Ethernet flow control encryption request. Inspect protected frames on hardware.",
+    "native": "mac security\n   l2-protocol ethernet-flow-control encrypt\n"
+  },
+  {
+    "id": "eos-macsec-wan-fips",
+    "feature": "macsec-policy",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "assumption": "An explicit request for FIPS restrictions on a supported switch. A saved setting alone cannot establish compliance.",
+    "native": "mac security\n   fips restrictions\n"
+  },
+  {
+    "id": "eos-macsec-wan-protected-control",
+    "feature": "macsec-policy",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "assumption": "The guest retained both controls together after removal of the detached profile. Check physical enforcement separately.",
+    "native": "mac security\n   fips restrictions\n   l2-protocol ethernet-flow-control encrypt\n"
+  },
+  {
+    "id": "eos-macsec-wan-two-profiles",
+    "feature": "macsec-policy",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "assumption": "Both profiles use the same global framing settings. Only one requests immediate retirement. Verify both endpoints independently.",
+    "native": "mac security\n   eapol mac destination 0100.5e7f.1234\n   profile WEST\n      mka key-server priority 32\n      key retirement immediate\n   profile EAST\n      mka key-server priority 64\n      mka session rekey-period 900\n"
   }
 ]

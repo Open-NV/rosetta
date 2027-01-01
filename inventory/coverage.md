@@ -11,7 +11,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [315](../fixtures/research/iosxe_sdwan.json) | 305 | 0 | 104 |
 | nxos | [246](../fixtures/typed/nxos.json) | [453](../fixtures/research/nxos.json) | 426 | 0 | 149 |
 | iosxr | [192](../fixtures/typed/iosxr.json) | [574](../fixtures/research/iosxr.json) | 499 | 52 | 144 |
-| eos | [260](../fixtures/typed/eos.json) | [579](../fixtures/research/eos.json) | 558 | 0 | 165 |
+| eos | [260](../fixtures/typed/eos.json) | [598](../fixtures/research/eos.json) | 577 | 0 | 165 |
 | sonic | [147](../fixtures/typed/sonic.json) | [708](../fixtures/research/sonic.json) | 696 | 0 | 194 |
 | vyos | [260](../fixtures/typed/vyos.json) | [616](../fixtures/research/vyos.json) | 605 | 0 | 178 |
 
@@ -3194,6 +3194,25 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-macsec-fallback-removal-b | macsec-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
 | eos-esi-leaf-a | evpn-multihoming | Typed | [Source](https://www.arista.com/en/um-eos/eos-vxlan-configuration) |
 | eos-esi-leaf-b | evpn-multihoming | Typed | [Source](https://www.arista.com/en/um-eos/eos-vxlan-configuration) |
+| eos-macsec-wan-compact | macsec-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
+| eos-macsec-wan-compact-unicast | macsec-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
+| eos-macsec-wan-colon | macsec-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
+| eos-macsec-wan-clear-compact | macsec-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
+| eos-macsec-wan-transmit | macsec-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
+| eos-macsec-wan-receive | macsec-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
+| eos-macsec-wan-both | macsec-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
+| eos-macsec-wan-default | macsec-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
+| eos-macsec-wan-peer-a | macsec-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
+| eos-macsec-wan-peer-b | macsec-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
+| eos-macsec-wan-retire | macsec-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
+| eos-macsec-wan-restore-retirement | macsec-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
+| eos-macsec-wan-observed-multicast | macsec-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
+| eos-macsec-wan-observed-unicast | macsec-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
+| eos-macsec-wan-transit | macsec-frame-transit | Typed | [Source](https://www.arista.com/en/um-eos/eos-layer-2-protocol-forwarding) |
+| eos-macsec-wan-encrypt-control | macsec-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
+| eos-macsec-wan-fips | macsec-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
+| eos-macsec-wan-protected-control | macsec-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
+| eos-macsec-wan-two-profiles | macsec-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
 
 ## sonic
 

@@ -1,5 +1,7 @@
 # Offline MACsec pair comparison
 
+On EOS, check the [switch-wide EAPoL address](../lab/eos/l2_forwarding/README.md) before changing a single port. Rosetta compares the transmitter addresses after normalizing dotted and colon notation. A difference can be intentional when the peers send to each other’s unicast address. Verify MACsec key server election and immediate retirement on the physical link.
+
 Run the command on two sanitized endpoint fragments. Use `iosxe` for autonomous XE, `iosxe_sdwan` for managed XE, `nxos` for Nexus, `iosxr` for XR, `eos` for Arista EOS and `vyos` for a logical MKA interface on an Ethernet parent.
 
 ```sh

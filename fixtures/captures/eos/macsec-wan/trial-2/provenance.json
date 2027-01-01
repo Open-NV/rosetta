@@ -1,0 +1,29 @@
+{
+  "platform": "eos",
+  "version": "cEOSarm-lab 4.35.8M",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "docker_image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "container": {
+    "network": "none",
+    "cpu_limit": 1,
+    "memory_limit_bytes": 3221225472,
+    "mounts": 0
+  },
+  "started_utc": "2027-01-01T05:58:32Z",
+  "finished_utc": "2027-01-01T05:59:57Z",
+  "removed": true,
+  "runner_sha256": {
+    "lab/eos/run.sh": "18d79373525e3f428150d638e5d57776a997b8018e8e8e80f6991e77992f5ac5",
+    "lab/eos/l2_forwarding/probe.py": "ae22560351b19a3fa3d8cefcf63a05e7dc84641cfed465148f157609166e103d",
+    "lab/eos/campaign/run.py": "e5ae90f3e7cd6cd71728ac46e649e57ca98ce39b01c878aad2564b0e50a60a3d",
+    "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38"
+  },
+  "artifact_sha256": {
+    "observations.json": "9c24b9730d12ee6fc54a875460f3b27ee09194ae42245b01e7002bb3ad11fadb"
+  },
+  "plan_sha256": "221d95834bdd889a6f37b1428433cd77674ab0eeb64eb1c00b9cd831c2564178",
+  "exit_status": 1,
+  "scope": "The global forwarding parent was unavailable. The independent keyless profile retained and removed the immediate retirement setting. The reader stopped at an unfamiliar destination format, so this trial cannot establish the compact address result.",
+  "runner_base_revision": "316bcec6a810c14f870f801c599d408bb7b74f7d",
+  "wan_sha256": "517cdaca6d9f6a9f96dc43f07c55b2db3efe581a1bbd560ff475282164856046"
+}

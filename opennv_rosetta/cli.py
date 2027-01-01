@@ -252,6 +252,14 @@ def main():
     pair.add_argument(
         "--topology", type=Path, help="Expected managed XE RII and tracker mappings in JSON"
     )
+    forwarding = commands.add_parser(
+        "check-eos-l2-forwarding",
+        help="Compare EOS forwarding profiles with saved interface detail",
+    )
+    forwarding.add_argument("input", type=Path, metavar="config")
+    forwarding.add_argument(
+        "detail", type=Path, help="show l2-protocol forwarding interface detail"
+    )
     eos_vrf = commands.add_parser(
         "check-eos-vrf", help="Compare EOS IPv4 links with saved membership and route tables"
     )
@@ -656,6 +664,14 @@ def main():
                     raise ConfigError(f"AsterNOS {label} CLI profile does not match model")
                 sys.stdout.write(asternos.render(checked))
             return
+        if args.action == "check-eos-l2-forwarding":
+            from .eos_forwarding_status import check
+
+            result = check(_read_routing_file(args.input), _read_routing_file(args.detail))
+            print(json.dumps(result, indent=2))
+            if not result["matches"]:
+                raise SystemExit(1)
+            return
         text = args.input.read_bytes().decode()
         if args.action in {"parse-sonic-frr-rip", "translate-sonic-frr-rip"}:
             from . import sonic_frr_rip
@@ -949,6 +965,7 @@ def main():
             "check-appqoe",
             "check-extranet",
             "check-eos-vrf",
+            "check-eos-l2-forwarding",
             "check-macsec-pair",
             "check-sdwan-pair",
             "check-vpn-pair",

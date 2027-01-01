@@ -1012,6 +1012,7 @@ eos,research,eos-macsec-frame-transit-tagged-subinterface,eos-l2-protocol-extern
 eos,research,eos-macsec-frame-transit-untagged-port,eos-l2-protocol-external-tcam-profile,1
 eos,research,eos-macsec-frame-transit-untagged-subinterface,eos-l2-protocol-external-tcam-profile,1
 eos,research,eos-macsec-frame-transit-vlan-pair,eos-l2-protocol-external-tcam-profile,1
+eos,research,eos-macsec-wan-transit,eos-l2-protocol-external-tcam-profile,1
 eos,research,eos-management-vrf-http-api,eos-http-api-vrf,1
 eos,research,eos-mgmt-ssh-access-list,eos-ssh-ipv4-acl,1
 eos,research,eos-mvpn-rsvp-p2mp,eos-mvpn-update-source,1

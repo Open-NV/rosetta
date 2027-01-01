@@ -34,6 +34,7 @@ Commands:
   static-traffic check delivery and isolation for overlapping routes in both tables
   client-lease validate a translated DHCP request and withdrawal on Ethernet2
   smart-relay  observe DHCP relay gateway addresses on two isolated Ethernet ports
+  l2-forwarding  check selected L2 Ethernet protocol profiles and port bindings
   macsec   check SCI and fallback settings on a detached keyless profile
   views    compare isolated SNMP view rules without credentials or clients
   management  compare a detached role, local methods and a crash file declaration
@@ -357,7 +358,7 @@ run_configuration() {
       run_bounded 420 "$relay_dir/session.log" python3 "$SCRIPT_DIR/smart_relay/probe.py" "$cid" "$relay_dir/observations.json" || return $?
       return 0
       ;;
-    views|secondary|macsec)
+    views|secondary|macsec|l2_forwarding)
       local views_dir="$CAPTURE_DIR/$mode"
       mkdir -m700 "$views_dir" || return 1
       run_bounded 420 "$views_dir/session.log" python3 "$SCRIPT_DIR/$mode/probe.py" "$cid" "$views_dir/observations.json" || return $?
@@ -901,6 +902,7 @@ start_container() {
   if [[ "$scenario" == static-traffic ]]; then mode=static-paths; fi
   # Use the same isolated switch as the view check. No network peer is needed.
   if [[ "$scenario" == macsec ]]; then mode=views; fi
+  if [[ "$scenario" == l2_forwarding ]]; then mode=ethernet-security; fi
   if [[ "$scenario" == bgp-openconfig ]]; then mode=peer; fi
   if [[ "$scenario" == policy-openconfig ]]; then mode=policy; fi
   if [[ "$scenario" == ipv6-filter-restart ]]; then mode=ipv6-policy; fi
@@ -1158,6 +1160,7 @@ case "$command_name" in
   vlan-restart|vlan-path|ethernet-security|source-guard|views|secondary|smart-relay|client-lease|static-paths|management|transactions|fdb|fdb-context|bfd-static|bfd-auto|bfd-distance|bfd-help|declarations|repositories|hierarchy|repo-update) start_container "$command_name" ;;
   static-traffic) start_container static-traffic ;;
   macsec) start_container macsec ;;
+  l2-forwarding) start_container l2_forwarding ;;
   bindings) start_container bindings ;;
   routing) start_container routing ;;
   peer) start_container peer ;;

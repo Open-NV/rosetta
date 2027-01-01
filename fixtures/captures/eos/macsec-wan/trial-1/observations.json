@@ -1,0 +1,32 @@
+{
+  "plan_sha256": "221d95834bdd889a6f37b1428433cd77674ab0eeb64eb1c00b9cd831c2564178",
+  "complete": true,
+  "phases": {
+    "LABT": {
+      "commands": [
+        "l2-protocol",
+        "forwarding profile LABT",
+        "macsec tagged forward",
+        "isis forward",
+        "pause untagged forward"
+      ],
+      "outcomes": [
+        "unavailable_command"
+      ],
+      "first": {
+        "config": "",
+        "detail": {
+          "status": "rejected"
+        }
+      },
+      "repeat": {
+        "config": "",
+        "detail": {
+          "status": "rejected"
+        }
+      }
+    }
+  },
+  "before": "",
+  "stopped_at_parent": true
+}

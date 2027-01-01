@@ -13046,6 +13046,461 @@
     "syntax_sha256": "256bd26c3a77d0f269eba8ade7c2b45d3a1dce4482cbf14a1f2d85590a3549bb",
     "typed": null
   },
+  "eos-macsec-wan-both": {
+    "native_sha256": "357b1ace6c18d87d4bb1628d2ef126ef5d49e2b117b7550207141109ed630ba2",
+    "statements": 2,
+    "syntax_sha256": "c172512abe460e16f1eb80843fc52203670b1400dd671d89be45066572331eb8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "eos-global": {
+            "eapol": {
+              "destination": "01:00:5e:7f:12:34",
+              "receive-physical-only": true,
+              "tx-keyword": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-macsec-wan-clear-compact": {
+    "native_sha256": "8da983cac6b99fb69a9b0aefe84813adffa7376cec10a25225cb5bec35ed25e2",
+    "statements": 2,
+    "syntax_sha256": "d26dab67703524662bb6a77fe80686bab0785621e74551546654a145965f1765",
+    "typed": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "eos-global": {
+            "eapol": {
+              "reset": "no"
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-macsec-wan-colon": {
+    "native_sha256": "4d5ec102d9088b36a0a46803df7a6a6fc330e8bfab38958dd36854b17cb7782c",
+    "statements": 2,
+    "syntax_sha256": "2c6ae60edf45b4362c3619950212e066c57fbb165f13d6cb81c169c41c9bad9a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "eos-global": {
+            "eapol": {
+              "destination": "01:00:5e:7f:12:34"
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-macsec-wan-compact": {
+    "native_sha256": "7b3077e9997c3439e1a6644ff9fd244645d313dd6c74d2f391ca688a29d13837",
+    "statements": 2,
+    "syntax_sha256": "95b5620922e7c4e1c3a295963bc725d51f95a750fefce03ef3da0692450eaddf",
+    "typed": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "eos-global": {
+            "eapol": {
+              "destination": "01:00:5e:7f:12:34"
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-macsec-wan-compact-unicast": {
+    "native_sha256": "08586de0c1e6200ce146c66a68881ccfde498ae3668748d0619d0c035a98effc",
+    "statements": 2,
+    "syntax_sha256": "82e6a786d1fdab5d36944a06c76264cd39181c5bb742290b642fe2dbb47ff501",
+    "typed": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "eos-global": {
+            "eapol": {
+              "destination": "02:00:00:00:00:12"
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-macsec-wan-default": {
+    "native_sha256": "a99aab76f6b228cc7a12ba9aade57083fcd7701392f45ba4c10c9270e9f0e5b7",
+    "statements": 2,
+    "syntax_sha256": "953525e68a74799dca341d1d8de2d871d4be29fc8a86df21aa6dc03beb3e80f0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "eos-global": {
+            "eapol": {
+              "reset": "default"
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-macsec-wan-encrypt-control": {
+    "native_sha256": "327cd9c1092f5f5508e91c8282d60253f37d4ce95ce56364917ba60a07838c78",
+    "statements": 2,
+    "syntax_sha256": "73f275b20382517a07733dedb1b506dab8203130d941d881714340bd08128139",
+    "typed": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "eos-global": {
+            "ethernet-flow-control": "encrypt"
+          }
+        }
+      }
+    }
+  },
+  "eos-macsec-wan-fips": {
+    "native_sha256": "9dd8721fbf322323f503700cc326558b5847c8a9a3d5222849771559548f1a81",
+    "statements": 2,
+    "syntax_sha256": "0de653c6f9d120da24c013529f38df79da7630847a3efac721d077a0c499b52b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "eos-global": {
+            "fips-restrictions": true
+          }
+        }
+      }
+    }
+  },
+  "eos-macsec-wan-observed-multicast": {
+    "native_sha256": "0848fbdd9a3346c92c7a857a3ccbc031fd7394625f6b114f0aebc0c942338e10",
+    "statements": 4,
+    "syntax_sha256": "ddb6051dc7d4a2db379b33dc84fb89db5b2524c4bebb2a34fcf4f961892223af",
+    "typed": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "eos-global": {
+            "eapol": {
+              "destination": "01:00:5e:7f:12:34"
+            }
+          },
+          "policy": [
+            {
+              "config": {
+                "key-server-priority": 32,
+                "name": "LAB"
+              },
+              "name": "LAB"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-macsec-wan-observed-unicast": {
+    "native_sha256": "b69bfde5742b0971b4bdc8654b1674076d974bc54439ad3a6f4d3515778e39b0",
+    "statements": 4,
+    "syntax_sha256": "dbf40e86d3f725637d6b9dbb7ba24b3287ffe08e8a399e304ce452f7b03e1d6d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "eos-global": {
+            "eapol": {
+              "destination": "02:00:00:00:00:12"
+            }
+          },
+          "policy": [
+            {
+              "config": {
+                "key-server-priority": 32,
+                "name": "LAB"
+              },
+              "name": "LAB"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-macsec-wan-peer-a": {
+    "native_sha256": "560e8e73ad2a387e6bd5957b4023470b7ec026b3141252f6ba529d720434e056",
+    "statements": 8,
+    "syntax_sha256": "f5a2d520a1b3fd887927f28053b9f6c525e3b05adfa829a82b2a063c1de6596b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "macsec": {
+                  "policy": "EDGE"
+                },
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "macsec": {
+          "eos-global": {
+            "eapol": {
+              "destination": "02:00:00:00:00:02"
+            }
+          },
+          "policy": [
+            {
+              "config": {
+                "cipher-suite": "GCM-AES-XPN-256",
+                "eos-key-retirement-immediate": true,
+                "key-server-priority": 10,
+                "name": "EDGE"
+              },
+              "name": "EDGE"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-macsec-wan-peer-b": {
+    "native_sha256": "e6eb023585a099e54e68021bd04687c505d89f98d86e90e9f8f93e81f30d89c7",
+    "statements": 8,
+    "syntax_sha256": "a98485cd50d70364e5104eb547f5389db6064c380e13bb59f75eb84e95aab34c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "macsec": {
+                  "policy": "EDGE"
+                },
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            }
+          ]
+        },
+        "macsec": {
+          "eos-global": {
+            "eapol": {
+              "destination": "02:00:00:00:00:01"
+            }
+          },
+          "policy": [
+            {
+              "config": {
+                "cipher-suite": "GCM-AES-XPN-256",
+                "eos-key-retirement-immediate": false,
+                "key-server-priority": 100,
+                "name": "EDGE"
+              },
+              "name": "EDGE"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-macsec-wan-protected-control": {
+    "native_sha256": "792fda2f3ea92e09c057d0964321e7ca0b97f09c39170aecbedef975e5b2d9d6",
+    "statements": 3,
+    "syntax_sha256": "2c3d22a9e8eb41a6fa2c04f00ee100590dd6bc064abf97dd944be0f88f4e8761",
+    "typed": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "eos-global": {
+            "ethernet-flow-control": "encrypt",
+            "fips-restrictions": true
+          }
+        }
+      }
+    }
+  },
+  "eos-macsec-wan-receive": {
+    "native_sha256": "153be593155e27af10b7213fe2355832323ea30d3ec00b8d16e21e96117e254b",
+    "statements": 2,
+    "syntax_sha256": "d40f31411e6974309386345aa8fa499c7a19f2bbcc395df9edc2d7bb1949203c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "eos-global": {
+            "eapol": {
+              "receive-physical-only": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-macsec-wan-restore-retirement": {
+    "native_sha256": "03199377c26f7b05e07ceedabdf771240eef4a048fca341ccdec3b100445bcc3",
+    "statements": 4,
+    "syntax_sha256": "65fb9ffde771d1ddd4c3d55bad862d1eefebfba8e35f6077553ba925253487df",
+    "typed": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "policy": [
+            {
+              "config": {
+                "eos-key-retirement-immediate": false,
+                "key-server-priority": 32,
+                "name": "LAB"
+              },
+              "name": "LAB"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-macsec-wan-retire": {
+    "native_sha256": "dd9e88aee09759e6f431ad6aed55043492bbbbeb249a94384c5eeef58716be36",
+    "statements": 4,
+    "syntax_sha256": "09253b015cf9823e5a57bf2b49e78f3e54dc8ff65da2b273463588f3f02bd620",
+    "typed": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "policy": [
+            {
+              "config": {
+                "eos-key-retirement-immediate": true,
+                "key-server-priority": 32,
+                "name": "LAB"
+              },
+              "name": "LAB"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-macsec-wan-transit": {
+    "native_sha256": "36952988b009b5d4e1a3a0f8a92d36ef53d8093f1e0787dad4792ddec9642c0b",
+    "statements": 12,
+    "syntax_sha256": "138f6e19d26ca3e1133390f4740c7ec847302b05ebc87af92b048a874d54828d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-l2-forwarding": {
+          "profile": "eos",
+          "profile-set": {
+            "attachment": [
+              {
+                "interface": "Ethernet3/1",
+                "profile": "HANDOFF"
+              },
+              {
+                "interface": "Ethernet4/1.210",
+                "profile": "RETURN"
+              }
+            ],
+            "forwarding-profile": [
+              {
+                "companion-frame": [
+                  {
+                    "action": "forward",
+                    "protocol": "isis",
+                    "tagging": "all"
+                  },
+                  {
+                    "action": "forward",
+                    "protocol": "pause",
+                    "tagging": "untagged"
+                  }
+                ],
+                "macsec-frame": {
+                  "action": "forward",
+                  "tagging": "tagged"
+                },
+                "name": "HANDOFF"
+              },
+              {
+                "companion-frame": [
+                  {
+                    "action": "forward",
+                    "protocol": "lldp",
+                    "tagging": "tagged"
+                  }
+                ],
+                "macsec-frame": {
+                  "action": "forward",
+                  "tagging": "untagged"
+                },
+                "name": "RETURN"
+              }
+            ]
+          }
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet3/1"
+              },
+              "name": "Ethernet3/1"
+            },
+            {
+              "config": {
+                "name": "Ethernet4/1.210"
+              },
+              "name": "Ethernet4/1.210"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-macsec-wan-transmit": {
+    "native_sha256": "33ca718100007ca41109528999570777e2790df9dca68042829f24cf9b399296",
+    "statements": 2,
+    "syntax_sha256": "b4605cb7c42960aa0df15e84591db4e95fd9bb9d19244d1072474192af7f9084",
+    "typed": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "eos-global": {
+            "eapol": {
+              "destination": "01:00:5e:7f:12:34",
+              "tx-keyword": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-macsec-wan-two-profiles": {
+    "native_sha256": "09b8a0bd6b746f252ddb0fdae135c892f684ce9a0d6396d5daef9081598a65dd",
+    "statements": 8,
+    "syntax_sha256": "65c0f472944a33f543c5865a42636dd6dc884a89f1432cdff6296b8217ac9db5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "eos-global": {
+            "eapol": {
+              "destination": "01:00:5e:7f:12:34"
+            }
+          },
+          "policy": [
+            {
+              "config": {
+                "eos-key-retirement-immediate": true,
+                "key-server-priority": 32,
+                "name": "WEST"
+              },
+              "name": "WEST"
+            },
+            {
+              "config": {
+                "eos-mka-rekey-period": 900,
+                "key-server-priority": 64,
+                "name": "EAST"
+              },
+              "name": "EAST"
+            }
+          ]
+        }
+      }
+    }
+  },
   "eos-management-vrf-http-api": {
     "native_sha256": "114575f443055f1d909f7cf52ed7a827f3e678d31c14d365f87fd2dcb7f9bb2e",
     "statements": 5,

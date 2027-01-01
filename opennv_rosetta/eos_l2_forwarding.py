@@ -28,7 +28,7 @@ def _frame(frame):
         _fail("Unsupported forwarding profile frame selection")
 
 
-def _collections(data):
+def collections(data):
     if not isinstance(data, dict) or data.get("profile") != PROFILE:
         _fail("EOS L2 forwarding profile mismatch")
     if set(data) == {"profile", "forwarding-profile", "attachment"}:
@@ -50,7 +50,7 @@ def _collections(data):
 
 
 def validate(data):
-    profiles, ports = _collections(data)
+    profiles, ports = collections(data)
     names = set()
     for forwarding in profiles:
         if not isinstance(forwarding, dict) or set(forwarding) - {"companion-frame"} != {
@@ -98,7 +98,7 @@ def validate(data):
 
 
 def attachments(data):
-    return _collections(data)[1]
+    return collections(data)[1]
 
 
 class Projection:
@@ -194,7 +194,7 @@ def _command(protocol, rule):
 def render_definitions(profile, data):
     if profile != PROFILE:
         _fail("EOS L2 forwarding profile mismatch")
-    profiles, _ = _collections(validate(data))
+    profiles, _ = collections(validate(data))
     lines = ["l2-protocol\n"]
     for row in profiles:
         lines.append(f"   forwarding profile {row['name']}\n")

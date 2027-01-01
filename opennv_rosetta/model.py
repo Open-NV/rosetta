@@ -226,6 +226,10 @@ def validate(candidate):
         "nxos-feature", []
     ):
         raise ConfigError("NX-OS subscriptions require feature telemetry")
+    if "eos-global" in device.get("macsec", {}):
+        from .macsec import validate_eos_global
+
+        validate_eos_global(device["macsec"]["eos-global"])
     ethernet.validate(system, device.get("interfaces", {}).get("interface", []))
     managed_switching.validate(
         system,

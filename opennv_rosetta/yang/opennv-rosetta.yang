@@ -8,7 +8,9 @@ module opennv-rosetta {
      identify resources. Omitted configuration is unspecified.";
   revision 2027-01-01 {
     description
-      "Model Cisco REP segment roles, notifications, VLAN blocking and link timers.
+      "Keep EOS switch-wide EAPoL settings separate from MACsec profiles.
+       Track immediate key retirement in Arista EOS MACsec profiles.
+       Model Cisco REP segment roles, notifications, VLAN blocking and link timers.
        Retain negotiated and explicit pause modes for Cisco Gigabit Ethernet.
        Preserve the VyOS process requirement for explicit eBGP policies.
        Preserve IOS XR NAT44 TCP sequence checks and return filtering by inside VRF.
@@ -7141,6 +7143,31 @@ module opennv-rosetta {
     }
     container macsec {
       description "Explicit MACsec policy properties only. Key chains are provisioned separately.";
+      container eos-global {
+        presence "Switch-wide EOS MAC security configuration.";
+        leaf fips-restrictions {
+          type boolean;
+          must ". = 'true'";
+          description "Explicit request for EOS FIPS restrictions. No certification is implied.";
+        }
+        leaf ethernet-flow-control {
+          type enumeration { enum encrypt; }
+          description "Request protection for Ethernet flow control frames.";
+        }
+        container eapol {
+          presence "Explicit switch-wide EAPoL destination control.";
+          leaf destination {
+            type string { pattern '([0-9a-f]{2}:){5}[0-9a-f]{2}'; }
+            description "Transmit MAC address. This is not the peer's receive address.";
+          }
+          leaf tx-keyword {
+            type boolean;
+            description "Explicit tx form from the release-specific command reference.";
+          }
+          leaf receive-physical-only { type boolean; }
+          leaf reset { type enumeration { enum no; enum default; } }
+        }
+      }
       list policy {
         key "name";
         leaf name { type leafref { path "../config/name"; } }
@@ -7160,6 +7187,12 @@ module opennv-rosetta {
             description
               "Explicit policy window in packets. Target renderers enforce
                IOS XR and NX-OS limits. Zero is distinct from disabling replay checks.";
+          }
+          leaf eos-key-retirement-immediate {
+            type boolean;
+            description
+              "Request immediate retirement on the key server. False removes the
+               explicit request. Omission leaves the setting unspecified.";
           }
           leaf eos-include-sci {
             type boolean;

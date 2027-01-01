@@ -968,6 +968,10 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         for cfg in port_configs:
             issues.update(transport_reviews(cfg.get("macsec-transport")))
     if profile == "eos":
+        if settings := device.get("macsec", {}).get("eos-global"):
+            from .macsec import eos_global_reviews
+
+            issues.update(eos_global_reviews(settings))
         if any("macsec" in cfg and "." in cfg["name"] for cfg in port_configs):
             issues.add("eos-tagged-macsec-ceos-4-35-8m-rejection-review-required")
         for policy in device.get("macsec", {}).get("policy", []):
@@ -976,6 +980,8 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
                 issues.add("eos-macsec-unprotected-traffic-allowed")
             elif "eos-allow-unprotected" in macsec_config:
                 issues.add("eos-macsec-unprotected-fallback-removal-readback-required")
+            if "eos-key-retirement-immediate" in macsec_config:
+                issues.add("eos-macsec-key-retirement-and-election-review-required")
             if "eos-include-sci" in macsec_config:
                 issues.add("eos-macsec-sci-platform-and-peer-review-required")
             if macsec_config.get("eos-replay-disabled"):
@@ -1111,6 +1117,7 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         issues.add("iosxe-spf-throttle-convergence-review-required")
     if "eos-l2-forwarding" in device:
         issues.add("eos-macsec-frame-forwarding-tcam-and-port-review-required")
+        issues.add("eos-l2-protocol-ceos-4-35-8m-unavailable")
     if "eos-file-systems" in device:
         issues.add("eos-nfs-export-permissions-and-storage-review-required")
     if "eos-roles" in device:
