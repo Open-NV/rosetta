@@ -78,9 +78,13 @@ def verify(row, args):
     require(host["NanoCpus"] == 500000000 and host["Memory"] == host["MemorySwap"] == 224 * 1024**2)
 
 
-def run():
+def run(*, manager=False):
     owner = uuid.uuid4().hex
     args = arguments()
+    if manager:
+        from lab.sonic.lldp_manager.run import manager_arguments
+
+        args = manager_arguments(args)
     options = [x for cap in CAPS for x in ("--cap-add", cap)]
     for path, value in TMPFS.items():
         options.extend(("--tmpfs", path + ":" + value))
