@@ -4541,5 +4541,33 @@
     "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
     "assumption": "Keyless example for comparing configuration against switch-wide MACsec status. The count of secured ports cannot identify which link is encrypted.",
     "native": "mac security\n profile LAB\n  mka key-server priority 32\n!\ninterface Ethernet1\n mac security profile LAB\n!\ninterface Ethernet2\n mac security profile LAB\n"
+  },
+  {
+    "id": "eos-rr-interchange-pair",
+    "feature": "bgp",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "Two IPv4 clients on one reflector. Check BGP adjacency, reflected paths, loop prevention and withdrawal separately.",
+    "native": "router bgp 64512\n router-id 192.0.2.101\n neighbor 192.0.2.102 remote-as 64512\n neighbor 192.0.2.102 route-reflector-client\n neighbor 192.0.2.99 remote-as 64512\n neighbor 192.0.2.99 route-reflector-client\n address-family ipv4\n  neighbor 192.0.2.102 activate\n  neighbor 192.0.2.99 activate\n!\n"
+  },
+  {
+    "id": "eos-rr-interchange-mixed",
+    "feature": "bgp",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "The first peer is a client. The second has no explicit role. Check BGP adjacency, reflected paths, loop prevention and withdrawal separately.",
+    "native": "router bgp 64512\n router-id 192.0.2.101\n neighbor 192.0.2.102 remote-as 64512\n neighbor 192.0.2.102 route-reflector-client\n neighbor 192.0.2.99 remote-as 64512\n address-family ipv4\n  neighbor 192.0.2.102 activate\n  neighbor 192.0.2.99 activate\n!\n"
+  },
+  {
+    "id": "eos-rr-interchange-ipv6",
+    "feature": "bgp",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "Two clients with IPv6 transports and explicit IPv6 unicast. Check BGP adjacency, reflected paths, loop prevention and withdrawal separately.",
+    "native": "router bgp 64512\n router-id 192.0.2.101\n neighbor 2001:db8::102 remote-as 64512\n neighbor 2001:db8::102 route-reflector-client\n neighbor 2001:db8::99 remote-as 64512\n neighbor 2001:db8::99 route-reflector-client\n address-family ipv6\n  neighbor 2001:db8::102 activate\n  neighbor 2001:db8::99 activate\n!\n"
+  },
+  {
+    "id": "eos-rr-interchange-dual",
+    "feature": "bgp",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "Both clients use IPv4 transport for IPv4 and IPv6 unicast. Check implicit defaults and next-hop reachability. Check BGP adjacency, reflected paths, loop prevention and withdrawal separately.",
+    "native": "router bgp 64512\n router-id 192.0.2.101\n neighbor 192.0.2.102 remote-as 64512\n neighbor 192.0.2.102 route-reflector-client\n neighbor 192.0.2.99 remote-as 64512\n neighbor 192.0.2.99 route-reflector-client\n address-family ipv4\n  neighbor 192.0.2.102 activate\n  neighbor 192.0.2.99 activate\n address-family ipv6\n  neighbor 192.0.2.102 activate\n  neighbor 192.0.2.99 activate\n!\n"
   }
 ]

@@ -168,7 +168,7 @@ def arguments(argv=None):
     parser.add_argument(
         "--eos",
         metavar="NAME",
-        help="A checked-in cEOS campaign, learning, lldp, license-help, macsec-status, ospf-paths or timed-session",
+        help="A checked-in cEOS campaign, bgp-reflector, learning, lldp, license-help, macsec-status, ospf-paths or timed-session",
     )
     parser.add_argument("--vyos", choices=VYOS)
     parser.add_argument("--iosxe", choices=IOSXE, help="A standalone Catalyst 8000V batch")
@@ -193,6 +193,7 @@ def arguments(argv=None):
         if (
             opts.eos
             not in {
+                "bgp-reflector",
                 "learning",
                 "lldp",
                 "timed-session",
@@ -333,6 +334,11 @@ def case_counts(job, folder):
         from lab.eos.macsec.status import counts
 
         report = json.loads((folder / "captures/macsec-status/observations.json").read_bytes())
+        passed, total = counts(report)
+    elif job.profile == "eos" and job.args == ("bgp-reflector",):
+        from lab.eos.peer.reflect_session import counts
+
+        report = json.loads((folder / "captures/bgp-reflector/observations.json").read_bytes())
         passed, total = counts(report)
     elif job.profile == "eos" and job.args == ("license-help",):
         from lab.eos.macsec.licensing import counts

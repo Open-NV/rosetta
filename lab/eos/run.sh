@@ -151,6 +151,7 @@ Commands:
   campaign-interconnect check EVPN interconnect VRF and domain settings without peers
   campaign-mac-aging check dynamic MAC aging values and static unicast drop readback
   peer     run routing mode with one isolated local BGP speaker and withdrawal
+  bgp-reflector  check two iBGP clients and withdrawals after OpenConfig conversion
   bgp-openconfig  exchange routes with an IOS XE peer translated through OpenConfig
   policy-continue check BGP route-map next and numbered jumps with a single isolated peer
   limit-hard        test a three-prefix eBGP ceiling and the fourth route
@@ -293,6 +294,13 @@ run_configuration() {
   local cid="$1" mode="${2:-baseline}"
   need_cmd python3
   case "$mode" in
+    bgp-reflector)
+      local rr_dir="$CAPTURE_DIR/bgp-reflector"
+      mkdir -m 700 "$rr_dir" || return 1
+      run_bounded 540 "$rr_dir/session.log" python3 "$SCRIPT_DIR/peer/reflect_session.py" "$cid" "$rr_dir" || return $?
+      test -s "$rr_dir/observations.json"
+      return $?
+      ;;
     campaign-esi|campaign-esi-replay)
       local esi_plan=eos-esi-v1
       if [[ "$mode" == campaign-esi-replay ]]; then esi_plan=eos-esi-v2; fi
@@ -931,7 +939,7 @@ start_container() {
   if [[ "$scenario" == learning ]]; then mode=fdb; fi
   if [[ "$scenario" == lldp || "$scenario" == extranet || "$scenario" == extranet-offset ]]; then mode=rip-peer; fi
   if [[ "$scenario" == l2_forwarding ]]; then mode=ethernet-security; fi
-  if [[ "$scenario" == bgp-openconfig ]]; then mode=peer; fi
+  if [[ "$scenario" == bgp-openconfig || "$scenario" == bgp-reflector ]]; then mode=peer; fi
   if [[ "$scenario" == policy-openconfig ]]; then mode=policy; fi
   if [[ "$scenario" == ipv6-filter-restart ]]; then mode=ipv6-policy; fi
   if [[ "$scenario" == ztp-boot ]]; then mode=views; fi
@@ -1194,6 +1202,7 @@ case "$command_name" in
   bindings) start_container bindings ;;
   routing) start_container routing ;;
   peer) start_container peer ;;
+  bgp-reflector) start_container bgp-reflector ;;
   bgp-openconfig) start_container bgp-openconfig ;;
   policy) start_container policy ;;
   policy-openconfig) start_container policy-openconfig ;;

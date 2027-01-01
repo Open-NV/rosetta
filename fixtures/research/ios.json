@@ -3911,5 +3911,40 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html",
     "assumption": "Classic IOS. Check the exact release and hardware maximum. The 16-path example assumes an eligible 12.2(33)SXH or later image.",
     "native": "router ospf 28 vrf LAB27\n router-id 192.0.2.28\n maximum-paths 2\n"
+  },
+  {
+    "id": "ios-rr-interchange-pair",
+    "feature": "bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book.pdf#page=168",
+    "assumption": "Two IPv4 clients on one reflector. Check BGP adjacency, reflected paths, loop prevention and withdrawal separately.",
+    "native": "router bgp 64512\n bgp router-id 192.0.2.101\n neighbor 192.0.2.102 remote-as 64512\n neighbor 192.0.2.99 remote-as 64512\n address-family ipv4\n  neighbor 192.0.2.102 route-reflector-client\n  neighbor 192.0.2.102 activate\n  neighbor 192.0.2.99 route-reflector-client\n  neighbor 192.0.2.99 activate\n exit-address-family\n!\n"
+  },
+  {
+    "id": "ios-rr-interchange-mixed",
+    "feature": "bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book.pdf#page=168",
+    "assumption": "The first peer is a client. The second has no explicit role. Check BGP adjacency, reflected paths, loop prevention and withdrawal separately.",
+    "native": "router bgp 64512\n bgp router-id 192.0.2.101\n neighbor 192.0.2.102 remote-as 64512\n neighbor 192.0.2.99 remote-as 64512\n address-family ipv4\n  neighbor 192.0.2.102 route-reflector-client\n  neighbor 192.0.2.102 activate\n  neighbor 192.0.2.99 activate\n exit-address-family\n!\n"
+  },
+  {
+    "id": "ios-rr-interchange-ipv6",
+    "feature": "bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book.pdf#page=168",
+    "assumption": "Two clients with IPv6 transports and explicit IPv6 unicast. Check BGP adjacency, reflected paths, loop prevention and withdrawal separately.",
+    "native": "router bgp 64512\n bgp router-id 192.0.2.101\n neighbor 2001:db8::102 remote-as 64512\n neighbor 2001:db8::99 remote-as 64512\n address-family ipv6\n  neighbor 2001:db8::102 route-reflector-client\n  neighbor 2001:db8::102 activate\n  neighbor 2001:db8::99 route-reflector-client\n  neighbor 2001:db8::99 activate\n exit-address-family\n!\n"
+  },
+  {
+    "id": "ios-rr-interchange-dual",
+    "feature": "bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book.pdf#page=168",
+    "assumption": "Both clients use IPv4 transport for IPv4 and IPv6 unicast. Check implicit defaults and next-hop reachability. Check BGP adjacency, reflected paths, loop prevention and withdrawal separately.",
+    "native": "router bgp 64512\n bgp router-id 192.0.2.101\n neighbor 192.0.2.102 remote-as 64512\n neighbor 192.0.2.99 remote-as 64512\n address-family ipv4\n  neighbor 192.0.2.102 route-reflector-client\n  neighbor 192.0.2.102 activate\n  neighbor 192.0.2.99 route-reflector-client\n  neighbor 192.0.2.99 activate\n exit-address-family\n address-family ipv6\n  neighbor 192.0.2.102 route-reflector-client\n  neighbor 192.0.2.102 activate\n  neighbor 192.0.2.99 route-reflector-client\n  neighbor 192.0.2.99 activate\n exit-address-family\n!\n"
+  },
+  {
+    "id": "ios-rr-interchange-limit",
+    "feature": "bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book.pdf#page=168",
+    "assumption": "Only the first client has an explicit address-family receive limit. Check BGP adjacency, reflected paths, loop prevention and withdrawal separately.",
+    "native": "router bgp 64512\n bgp router-id 192.0.2.101\n neighbor 192.0.2.102 remote-as 64512\n neighbor 192.0.2.99 remote-as 64512\n address-family ipv4\n  neighbor 192.0.2.102 maximum-prefix 407\n  neighbor 192.0.2.102 route-reflector-client\n  neighbor 192.0.2.102 activate\n  neighbor 192.0.2.99 route-reflector-client\n  neighbor 192.0.2.99 activate\n exit-address-family\n!\n"
   }
 ]

@@ -5479,5 +5479,40 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html",
     "assumption": "Synthetic coexistence of a routed GRE tunnel and six Ethernet tunnels. Verify shared source behavior, service isolation and forwarding on the target.",
     "native": "interface Loopback2\n ip address 198.51.100.2 255.255.255.255\n ipv6 address 2001:DB8:2::2/128\n!\ninterface Loopback10\n ip address 198.51.100.10 255.255.255.255\n!\ninterface Loopback18\n ipv6 address 2001:DB8:1::18/128\n!\ninterface Tunnel120\n ip address 192.0.2.9 255.255.255.252\n tunnel source 198.51.100.10\n tunnel mode ethernet gre ipv4\n tunnel key 17\n tunnel vlan 120\n!\ninterface Tunnel125\n mac-address 0200.0000.0125\n ip address 192.0.2.29 255.255.255.252\n tunnel source Loopback2\n tunnel mode ethernet gre ipv4\n tunnel key 22\n tunnel vlan 125\n!\ninterface Tunnel128\n ip address 192.0.2.41 255.255.255.252\n tunnel source 2001:db8:1::18\n tunnel mode ethernet gre ipv6\n tunnel key 25\n tunnel vlan 128\n!\ninterface Tunnel133\n mac-address 0200.0000.0133\n ip address 192.0.2.61 255.255.255.252\n tunnel source Loopback2\n tunnel mode ethernet gre ipv6\n tunnel key 30\n tunnel vlan 133\n!\ninterface Tunnel126\n ip address dhcp\n tunnel source Loopback2\n tunnel mode ethernet gre ipv4\n tunnel key 23\n tunnel vlan 126\n!\ninterface Tunnel135\n mac-address 0200.0000.0135\n ip address dhcp\n tunnel source Loopback2\n tunnel mode ethernet gre ipv6\n tunnel key 32\n tunnel vlan 135\n!\ninterface Tunnel777\n description LAB-GRE\n ip address 192.0.2.81 255.255.255.252\n tunnel source Loopback2\n tunnel destination 203.0.113.17\n tunnel mode gre ip\n!\n"
+  },
+  {
+    "id": "iosxe-rr-interchange-pair",
+    "feature": "bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-int-features-0.html",
+    "assumption": "Two IPv4 clients on one reflector. Check BGP adjacency, reflected paths, loop prevention and withdrawal separately.",
+    "native": "router bgp 64512\n bgp router-id 192.0.2.101\n neighbor 192.0.2.102 remote-as 64512\n neighbor 192.0.2.99 remote-as 64512\n address-family ipv4 unicast\n  neighbor 192.0.2.102 activate\n  neighbor 192.0.2.102 route-reflector-client\n  neighbor 192.0.2.99 activate\n  neighbor 192.0.2.99 route-reflector-client\n exit-address-family\n!\n"
+  },
+  {
+    "id": "iosxe-rr-interchange-mixed",
+    "feature": "bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-int-features-0.html",
+    "assumption": "The first peer is a client. The second has no explicit role. Check BGP adjacency, reflected paths, loop prevention and withdrawal separately.",
+    "native": "router bgp 64512\n bgp router-id 192.0.2.101\n neighbor 192.0.2.102 remote-as 64512\n neighbor 192.0.2.99 remote-as 64512\n address-family ipv4 unicast\n  neighbor 192.0.2.102 activate\n  neighbor 192.0.2.102 route-reflector-client\n  neighbor 192.0.2.99 activate\n exit-address-family\n!\n"
+  },
+  {
+    "id": "iosxe-rr-interchange-ipv6",
+    "feature": "bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-int-features-0.html",
+    "assumption": "Two clients with IPv6 transports and explicit IPv6 unicast. Check BGP adjacency, reflected paths, loop prevention and withdrawal separately.",
+    "native": "router bgp 64512\n bgp router-id 192.0.2.101\n neighbor 2001:db8::102 remote-as 64512\n neighbor 2001:db8::99 remote-as 64512\n address-family ipv6 unicast\n  neighbor 2001:db8::102 activate\n  neighbor 2001:db8::102 route-reflector-client\n  neighbor 2001:db8::99 activate\n  neighbor 2001:db8::99 route-reflector-client\n exit-address-family\n!\n"
+  },
+  {
+    "id": "iosxe-rr-interchange-dual",
+    "feature": "bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-int-features-0.html",
+    "assumption": "Both clients use IPv4 transport for IPv4 and IPv6 unicast. Check implicit defaults and next-hop reachability. Check BGP adjacency, reflected paths, loop prevention and withdrawal separately.",
+    "native": "router bgp 64512\n bgp router-id 192.0.2.101\n neighbor 192.0.2.102 remote-as 64512\n neighbor 192.0.2.99 remote-as 64512\n address-family ipv4 unicast\n  neighbor 192.0.2.102 activate\n  neighbor 192.0.2.102 route-reflector-client\n  neighbor 192.0.2.99 activate\n  neighbor 192.0.2.99 route-reflector-client\n exit-address-family\n address-family ipv6 unicast\n  neighbor 192.0.2.102 activate\n  neighbor 192.0.2.102 route-reflector-client\n  neighbor 192.0.2.99 activate\n  neighbor 192.0.2.99 route-reflector-client\n exit-address-family\n!\n"
+  },
+  {
+    "id": "iosxe-rr-interchange-limit",
+    "feature": "bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-int-features-0.html",
+    "assumption": "Only the first client has an explicit address-family receive limit. Check BGP adjacency, reflected paths, loop prevention and withdrawal separately.",
+    "native": "router bgp 64512\n bgp router-id 192.0.2.101\n neighbor 192.0.2.102 remote-as 64512\n neighbor 192.0.2.99 remote-as 64512\n address-family ipv4 unicast\n  neighbor 192.0.2.102 activate\n  neighbor 192.0.2.102 route-reflector-client\n  neighbor 192.0.2.102 maximum-prefix 407\n  neighbor 192.0.2.99 activate\n  neighbor 192.0.2.99 route-reflector-client\n exit-address-family\n!\n"
   }
 ]

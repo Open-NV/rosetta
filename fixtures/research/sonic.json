@@ -5157,5 +5157,47 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-lldp.yang",
     "assumption": "LLDP GLOBAL on the pinned community VS image. A true suppression flag requests omission of that TLV. Verify daemon delivery and actual advertisements separately from stored values.",
     "native": "{\n  \"LLDP\": {\n    \"GLOBAL\": {\n      \"system_name\": \"access-13\",\n      \"system_description\": \"Spare Ethernet switch\",\n      \"enabled\": \"false\",\n      \"supp_mgmt_address_tlv\": \"true\",\n      \"supp_system_capabilities_tlv\": \"true\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-rr-interchange-pair",
+    "feature": "bgp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-neighbor.yang",
+    "assumption": "Two IPv4 clients on one reflector. Check BGP adjacency, reflected paths, loop prevention and withdrawal separately.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.101\"\n    }\n  },\n  \"BGP_NEIGHBOR_AF\": {\n    \"default|192.0.2.102|ipv4_unicast\": {\n      \"admin_status\": \"up\",\n      \"rrclient\": \"true\"\n    },\n    \"default|192.0.2.99|ipv4_unicast\": {\n      \"admin_status\": \"up\",\n      \"rrclient\": \"true\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|192.0.2.102\": {\n      \"asn\": \"64512\"\n    },\n    \"default|192.0.2.99\": {\n      \"asn\": \"64512\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-rr-interchange-mixed",
+    "feature": "bgp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-neighbor.yang",
+    "assumption": "The first peer is a client. The second has no explicit role. Check BGP adjacency, reflected paths, loop prevention and withdrawal separately.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.101\"\n    }\n  },\n  \"BGP_NEIGHBOR_AF\": {\n    \"default|192.0.2.102|ipv4_unicast\": {\n      \"admin_status\": \"up\",\n      \"rrclient\": \"true\"\n    },\n    \"default|192.0.2.99|ipv4_unicast\": {\n      \"admin_status\": \"up\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|192.0.2.102\": {\n      \"asn\": \"64512\"\n    },\n    \"default|192.0.2.99\": {\n      \"asn\": \"64512\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-rr-interchange-ipv6",
+    "feature": "bgp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-neighbor.yang",
+    "assumption": "Two clients with IPv6 transports and explicit IPv6 unicast. Check BGP adjacency, reflected paths, loop prevention and withdrawal separately.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.101\"\n    }\n  },\n  \"BGP_NEIGHBOR_AF\": {\n    \"default|2001:db8::102|ipv6_unicast\": {\n      \"admin_status\": \"up\",\n      \"rrclient\": \"true\"\n    },\n    \"default|2001:db8::99|ipv6_unicast\": {\n      \"admin_status\": \"up\",\n      \"rrclient\": \"true\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|2001:db8::102\": {\n      \"asn\": \"64512\"\n    },\n    \"default|2001:db8::99\": {\n      \"asn\": \"64512\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-rr-interchange-dual",
+    "feature": "bgp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-neighbor.yang",
+    "assumption": "Both clients use IPv4 transport for IPv4 and IPv6 unicast. Check implicit defaults and next-hop reachability. Check BGP adjacency, reflected paths, loop prevention and withdrawal separately.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.101\"\n    }\n  },\n  \"BGP_NEIGHBOR_AF\": {\n    \"default|192.0.2.102|ipv4_unicast\": {\n      \"admin_status\": \"up\",\n      \"rrclient\": \"true\"\n    },\n    \"default|192.0.2.102|ipv6_unicast\": {\n      \"admin_status\": \"up\",\n      \"rrclient\": \"true\"\n    },\n    \"default|192.0.2.99|ipv4_unicast\": {\n      \"admin_status\": \"up\",\n      \"rrclient\": \"true\"\n    },\n    \"default|192.0.2.99|ipv6_unicast\": {\n      \"admin_status\": \"up\",\n      \"rrclient\": \"true\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|192.0.2.102\": {\n      \"asn\": \"64512\"\n    },\n    \"default|192.0.2.99\": {\n      \"asn\": \"64512\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-rr-interchange-limit",
+    "feature": "bgp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-neighbor.yang",
+    "assumption": "Only the first client has an explicit address-family receive limit. Check BGP adjacency, reflected paths, loop prevention and withdrawal separately.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.101\"\n    }\n  },\n  \"BGP_NEIGHBOR_AF\": {\n    \"default|192.0.2.102|ipv4_unicast\": {\n      \"admin_status\": \"up\",\n      \"max_prefix_limit\": \"407\",\n      \"rrclient\": \"true\"\n    },\n    \"default|192.0.2.99|ipv4_unicast\": {\n      \"admin_status\": \"up\",\n      \"rrclient\": \"true\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|192.0.2.102\": {\n      \"asn\": \"64512\"\n    },\n    \"default|192.0.2.99\": {\n      \"asn\": \"64512\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-rr-interchange-disabled",
+    "feature": "bgp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-neighbor.yang",
+    "assumption": "The second SONiC peer explicitly disables the client flag. Omission is different. Check BGP adjacency, reflected paths, loop prevention and withdrawal separately.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.101\"\n    }\n  },\n  \"BGP_NEIGHBOR_AF\": {\n    \"default|192.0.2.102|ipv4_unicast\": {\n      \"admin_status\": \"up\",\n      \"rrclient\": \"true\"\n    },\n    \"default|192.0.2.99|ipv4_unicast\": {\n      \"admin_status\": \"up\",\n      \"rrclient\": \"false\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|192.0.2.102\": {\n      \"asn\": \"64512\"\n    },\n    \"default|192.0.2.99\": {\n      \"asn\": \"64512\"\n    }\n  }\n}\n"
   }
 ]

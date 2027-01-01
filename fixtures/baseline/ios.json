@@ -17712,6 +17712,318 @@
       }
     }
   },
+  "ios-rr-interchange-dual": {
+    "native_sha256": "f91f6488149e177e03872fbb6b5b4481db24a425cb6b990f715ff375380994b9",
+    "statements": 16,
+    "syntax_sha256": "0c020d70fa2a44bc9e1a14d9421a603d567a600afe506d3f32b449c12184e1d6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "peer": [
+                  {
+                    "address": "192.0.2.102",
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "profile": "ios",
+                        "route-reflector-client": true
+                      }
+                    }
+                  },
+                  {
+                    "address": "192.0.2.99",
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "profile": "ios",
+                        "route-reflector-client": true
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "ipv6-unicast",
+                "peer": [
+                  {
+                    "address": "192.0.2.102",
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "profile": "ios",
+                        "route-reflector-client": true
+                      }
+                    }
+                  },
+                  {
+                    "address": "192.0.2.99",
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "profile": "ios",
+                        "route-reflector-client": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.101"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.102",
+                "config": {
+                  "remote-as": 64512
+                }
+              },
+              {
+                "address": "192.0.2.99",
+                "config": {
+                  "remote-as": 64512
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "ios-rr-interchange-ipv6": {
+    "native_sha256": "c8e934e989bf9c256032f84f01056f73daf196af11f0aeb68983a2661d99bab1",
+    "statements": 10,
+    "syntax_sha256": "2299cda2d381fe7367e4dac7d546fe94fe5f7a2993017482e8fe20036b8d7fe1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv6-unicast",
+                "peer": [
+                  {
+                    "address": "2001:db8::102",
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "profile": "ios",
+                        "route-reflector-client": true
+                      }
+                    }
+                  },
+                  {
+                    "address": "2001:db8::99",
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "profile": "ios",
+                        "route-reflector-client": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.101"
+            },
+            "neighbor": [
+              {
+                "address": "2001:db8::102",
+                "config": {
+                  "remote-as": 64512
+                }
+              },
+              {
+                "address": "2001:db8::99",
+                "config": {
+                  "remote-as": 64512
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "ios-rr-interchange-limit": {
+    "native_sha256": "2583aa7f7d566e7d556fa31e6e29193b69a5571b63c08e271efe6f564d103112",
+    "statements": 11,
+    "syntax_sha256": "f9e7bc9a72a4f45c19d0d35d11496b41df6b3746cab85a5ff91f24f43beebce2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "peer": [
+                  {
+                    "address": "192.0.2.102",
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "maximum-prefix": 407,
+                        "profile": "ios",
+                        "route-reflector-client": true
+                      }
+                    }
+                  },
+                  {
+                    "address": "192.0.2.99",
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "profile": "ios",
+                        "route-reflector-client": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.101"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.102",
+                "config": {
+                  "remote-as": 64512
+                }
+              },
+              {
+                "address": "192.0.2.99",
+                "config": {
+                  "remote-as": 64512
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "ios-rr-interchange-mixed": {
+    "native_sha256": "1fa02f583a90f86c7fe4eb510d30b0357995eddf3bd74fcff5279b1b1e6fd844",
+    "statements": 9,
+    "syntax_sha256": "334ed6817b538cd55abe38b2ca2c38db4669d1897f36d845bc42f4245a91f6ae",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "peer": [
+                  {
+                    "address": "192.0.2.102",
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "profile": "ios",
+                        "route-reflector-client": true
+                      }
+                    }
+                  },
+                  {
+                    "address": "192.0.2.99",
+                    "config": {
+                      "activate": true
+                    }
+                  }
+                ]
+              }
+            ],
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.101"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.102",
+                "config": {
+                  "remote-as": 64512
+                }
+              },
+              {
+                "address": "192.0.2.99",
+                "config": {
+                  "remote-as": 64512
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "ios-rr-interchange-pair": {
+    "native_sha256": "a7e348986343cb350f3c285c745b059be9e8d113a80cfb4cecee3d5dcfa39e47",
+    "statements": 10,
+    "syntax_sha256": "8eb28226332a4237f2f5b6a11f8a4e922ef93ff7ad3d836a5c0584b27617d637",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "peer": [
+                  {
+                    "address": "192.0.2.102",
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "profile": "ios",
+                        "route-reflector-client": true
+                      }
+                    }
+                  },
+                  {
+                    "address": "192.0.2.99",
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "profile": "ios",
+                        "route-reflector-client": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.101"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.102",
+                "config": {
+                  "remote-as": 64512
+                }
+              },
+              {
+                "address": "192.0.2.99",
+                "config": {
+                  "remote-as": 64512
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "ios-secure-file-service": {
     "native_sha256": "746f8a99261c98dbaffa4e36db97b6914199847fb3db2c9604e5d307eaeb3738",
     "statements": 1,

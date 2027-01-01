@@ -180,7 +180,7 @@ def test_only_explicitly_active_matching_neighbor_family_is_eligible():
     "text",
     [
         SOURCE.replace("maximum-prefix 1", "maximum-prefix 99 discard-extra"),
-        SOURCE.replace("maximum-prefix 1", "route-reflector-client").replace("64513", "64512"),
+        "router bgp 64512\n neighbor 192.0.2.2 remote-as 64512\n neighbor 192.0.2.2 route-reflector-client\n!\n",
         "router bgp 64512\n neighbor 192.0.2.2 remote-as 64513\n neighbor 192.0.2.2 maximum-prefix 500\n!\n",
     ],
 )

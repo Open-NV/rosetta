@@ -4506,5 +4506,40 @@
     "source": "https://docs.vyos.io/en/1.5/configuration/protocols/ospf.html",
     "assumption": "VyOS 1.5 command path. Verify the compiled FRR limit, route selection and actual forwarding on the target.",
     "native": "set protocols ospf parameters router-id 192.0.2.27\nset protocols ospf maximum-paths 64\n"
+  },
+  {
+    "id": "vyos-rr-interchange-pair",
+    "feature": "bgp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
+    "assumption": "Two IPv4 clients on one reflector. Check BGP adjacency, reflected paths, loop prevention and withdrawal separately.",
+    "native": "set protocols bgp system-as 64512\nset protocols bgp parameters router-id 192.0.2.101\nset protocols bgp neighbor 192.0.2.102 remote-as 64512\nset protocols bgp neighbor 192.0.2.102 address-family ipv4-unicast route-reflector-client\nset protocols bgp neighbor 192.0.2.99 remote-as 64512\nset protocols bgp neighbor 192.0.2.99 address-family ipv4-unicast route-reflector-client\n"
+  },
+  {
+    "id": "vyos-rr-interchange-mixed",
+    "feature": "bgp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
+    "assumption": "The first peer is a client. The second has no explicit role. Check BGP adjacency, reflected paths, loop prevention and withdrawal separately.",
+    "native": "set protocols bgp system-as 64512\nset protocols bgp parameters router-id 192.0.2.101\nset protocols bgp neighbor 192.0.2.102 remote-as 64512\nset protocols bgp neighbor 192.0.2.102 address-family ipv4-unicast route-reflector-client\nset protocols bgp neighbor 192.0.2.99 remote-as 64512\nset protocols bgp neighbor 192.0.2.99 address-family ipv4-unicast\n"
+  },
+  {
+    "id": "vyos-rr-interchange-ipv6",
+    "feature": "bgp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
+    "assumption": "Two clients with IPv6 transports and explicit IPv6 unicast. Check BGP adjacency, reflected paths, loop prevention and withdrawal separately.",
+    "native": "set protocols bgp system-as 64512\nset protocols bgp parameters router-id 192.0.2.101\nset protocols bgp neighbor 2001:db8::102 remote-as 64512\nset protocols bgp neighbor 2001:db8::102 address-family ipv6-unicast route-reflector-client\nset protocols bgp neighbor 2001:db8::99 remote-as 64512\nset protocols bgp neighbor 2001:db8::99 address-family ipv6-unicast route-reflector-client\n"
+  },
+  {
+    "id": "vyos-rr-interchange-dual",
+    "feature": "bgp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
+    "assumption": "Both clients use IPv4 transport for IPv4 and IPv6 unicast. Check implicit defaults and next-hop reachability. Check BGP adjacency, reflected paths, loop prevention and withdrawal separately.",
+    "native": "set protocols bgp system-as 64512\nset protocols bgp parameters router-id 192.0.2.101\nset protocols bgp neighbor 192.0.2.102 remote-as 64512\nset protocols bgp neighbor 192.0.2.102 address-family ipv4-unicast route-reflector-client\nset protocols bgp neighbor 192.0.2.102 address-family ipv6-unicast route-reflector-client\nset protocols bgp neighbor 192.0.2.99 remote-as 64512\nset protocols bgp neighbor 192.0.2.99 address-family ipv4-unicast route-reflector-client\nset protocols bgp neighbor 192.0.2.99 address-family ipv6-unicast route-reflector-client\n"
+  },
+  {
+    "id": "vyos-rr-interchange-limit",
+    "feature": "bgp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
+    "assumption": "Only the first client has an explicit address-family receive limit. Check BGP adjacency, reflected paths, loop prevention and withdrawal separately.",
+    "native": "set protocols bgp system-as 64512\nset protocols bgp parameters router-id 192.0.2.101\nset protocols bgp neighbor 192.0.2.102 remote-as 64512\nset protocols bgp neighbor 192.0.2.102 address-family ipv4-unicast maximum-prefix 407\nset protocols bgp neighbor 192.0.2.102 address-family ipv4-unicast route-reflector-client\nset protocols bgp neighbor 192.0.2.99 remote-as 64512\nset protocols bgp neighbor 192.0.2.99 address-family ipv4-unicast route-reflector-client\n"
   }
 ]

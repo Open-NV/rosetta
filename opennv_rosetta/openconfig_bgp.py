@@ -14,6 +14,8 @@ _FAMILIES = {
     "ipv6-unicast": "openconfig-bgp-types:IPV6_UNICAST",
 }
 _NAMES = {value: name for name, value in _FAMILIES.items()}
+_CLIENT = "route-reflector-client"
+_REFLECTOR_FAMILIES = {"ios", "iosxe"} | _NESTED
 _TIMERS = {"keepalive": "keepalive-interval", "hold-time": "hold-time"}
 
 
@@ -68,13 +70,16 @@ def _export_neighbor(peer, platform, policies):
     if "peer-controls" in cfg:
         controls = dict(cfg["peer-controls"])
         profile = controls.pop("profile", None)
-        if (
-            profile not in policy.SESSION_PLATFORMS
-            or platform not in (None, profile)
-            or ":" in address
-        ):
-            raise ConfigError("Expected an IPv4 neighbor with matching session policy scope")
-        row["apply-policy"] = policy.apply_policy(controls, "ipv4", policies)
+        if platform not in (None, profile):
+            raise ConfigError("BGP session controls require the source profile")
+        if _CLIENT in controls:
+            if profile != "eos" or controls[_CLIENT] is not True:
+                raise ConfigError("Expected an EOS neighbor-level reflector client")
+            row["route-reflector"] = {"config": {_CLIENT: controls.pop(_CLIENT)}}
+        if controls:
+            if profile not in policy.SESSION_PLATFORMS or ":" in address:
+                raise ConfigError("Expected an IPv4 neighbor with matching session policy scope")
+            row["apply-policy"] = policy.apply_policy(controls, "ipv4", policies)
     # The bundled OpenConfig timers are decimal64, native timers use whole seconds.
     timers = {oc: f"{cfg[key]}.0" for key, oc in _TIMERS.items() if key in cfg}
     if timers:
@@ -132,7 +137,7 @@ def _import_limit(family, platform):
     return controls
 
 
-def _activate(neighbor, name, config, policies, platform):
+def _activate(neighbor, name, config, policies, platform, roles):
     if name not in _FAMILIES or config.get("activate") is not True:
         raise ConfigError("Expected explicit BGP unicast activation")
     filters = {
@@ -143,8 +148,17 @@ def _activate(neighbor, name, config, policies, platform):
     af = _FAMILIES[name]
     rows = neighbor.setdefault("afi-safis", {"afi-safi": []})["afi-safi"]
     row = {"afi-safi-name": af, "config": {"afi-safi-name": af, "enabled": True}}
-    if "peer-controls" in config:
-        row[name] = _export_limit(config["peer-controls"], platform)
+    controls = dict(config.get("peer-controls", {}))
+    # OpenConfig puts the role on a neighbor, while most CLIs set it per AF.
+    # Omission, explicit false and explicit true are separate native states.
+    role = controls.pop(_CLIENT, None)
+    if role is not None:
+        source = controls["profile"]
+        if source not in _REFLECTOR_FAMILIES or platform not in (None, source):
+            raise ConfigError("Unexpected route-reflector address-family profile")
+    roles[neighbor["neighbor-address"]].add(role)
+    if controls.keys() - {"profile"}:
+        row[name] = _export_limit(controls, platform)
     if filters:
         row["apply-policy"] = policy.apply_policy(filters, name.split("-")[0], policies)
     rows.append(row)
@@ -166,12 +180,13 @@ def export_bgp(bgp, platform, policies):
     if "router-id" in cfg:
         global_config["router-id"] = cfg["router-id"]
     neighbors = {}
+    roles = {peer["address"]: set() for peer in bgp["neighbor"]}
     for peer in bgp["neighbor"]:
         row = neighbors[peer["address"]] = _export_neighbor(peer, platform, policies)
         for family in peer.get("neighbor-afi-safi", []):
             if family["profile"] not in _NESTED or platform not in (None, family["profile"]):
                 raise ConfigError("BGP neighbor family requires its matching source platform")
-            _activate(row, family["name"], family["config"], policies, platform)
+            _activate(row, family["name"], family["config"], policies, platform, roles)
     global_families = []
     for family in bgp.get("afi-safi", []):
         # A process-level family in XR and NX-OS is independent of any
@@ -196,8 +211,18 @@ def export_bgp(bgp, platform, policies):
             if peer.keys() != {"address", "config"} or peer["address"] not in neighbors:
                 raise ConfigError("Expected BGP activation for a configured neighbor")
             _activate(
-                neighbors[peer["address"]], family["name"], peer["config"], policies, platform
+                neighbors[peer["address"]],
+                family["name"],
+                peer["config"],
+                policies,
+                platform,
+                roles,
             )
+    for address, values in roles.items():
+        if len(values) > 1:
+            raise ConfigError("OpenConfig cannot express different reflector roles on one neighbor")
+        if values and None not in values:
+            neighbors[address]["route-reflector"] = {"config": {_CLIENT: next(iter(values))}}
     settings = {
         "global": {"config": global_config},
         "neighbors": {"neighbor": list(neighbors.values())},
@@ -226,6 +251,31 @@ def _import_neighbor(row):
     return {"address": row["neighbor-address"], "config": cfg}
 
 
+def _import_role(row, platform):
+    if "route-reflector" not in row:
+        return None
+    block = row["route-reflector"]
+    config = block["config"]
+    if set(block) != {"config"} or set(config) != {_CLIENT} or type(config[_CLIENT]) is not bool:
+        raise ConfigError("Expected only an explicit neighbor reflector role")
+    role = config[_CLIENT]
+    if role is False and platform != "sonic":
+        raise ConfigError("Only SONiC can preserve an explicit false reflector role")
+    families = row.get("afi-safis", {}).get("afi-safi", [])
+    if platform == "eos":
+        # EOS applies the client role to the entire session. A v4 transport
+        # can implicitly activate IPv4, even with just a v6 family supplied.
+        if (
+            families
+            and ":" not in row["neighbor-address"]
+            and not any(af["afi-safi-name"] == _FAMILIES["ipv4-unicast"] for af in families)
+        ):
+            raise ConfigError("Cannot widen an IPv6-only reflector to implicit EOS IPv4")
+    elif platform not in _REFLECTOR_FAMILIES or not families:
+        raise ConfigError("Target requires explicitly enabled reflector address families")
+    return role
+
+
 def import_bgp(bgp, platform, device):
     """Build the target's native activation layout only for explicitly enabled families."""
     config = bgp["global"]["config"]
@@ -245,6 +295,9 @@ def import_bgp(bgp, platform, device):
             if platform not in policy.SESSION_PLATFORMS:
                 raise ConfigError("Target cannot preserve session-level route maps")
             peer["config"]["peer-controls"] = {"profile": platform, **policy.read_policy(row)}
+        role = _import_role(row, platform)
+        if role is not None and platform == "eos":
+            peer["config"].setdefault("peer-controls", {"profile": platform})[_CLIENT] = role
         result["neighbor"].append(peer)
         vyos_maps = []
         for af in row.get("afi-safis", {}).get("afi-safi", []):
@@ -254,6 +307,8 @@ def import_bgp(bgp, platform, device):
             activation = {"activate": True}
             if name in af:
                 activation["peer-controls"] = _import_limit(af[name], platform)
+            if role is not None and platform != "eos":
+                activation.setdefault("peer-controls", {"profile": platform})[_CLIENT] = role
             if "apply-policy" in af:
                 if platform not in policy.POLICY_PLATFORMS:
                     raise ConfigError("Target cannot preserve address-family route maps")

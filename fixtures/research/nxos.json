@@ -3281,5 +3281,40 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_ospfv2.html",
     "assumption": "Nexus 9000 10.6 syntax. Confirm feature activation, router IDs and VRF membership on the target.",
     "native": "feature ospf\nrouter ospf LAB\n router-id 192.0.2.27\n maximum-paths 4\n vrf BLUE\n  router-id 192.0.2.28\n  maximum-paths 2\n vrf RED\n  router-id 192.0.2.29\n  maximum-paths 1\n"
+  },
+  {
+    "id": "nxos-rr-interchange-pair",
+    "feature": "bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html",
+    "assumption": "Two IPv4 clients on one reflector. Check BGP adjacency, reflected paths, loop prevention and withdrawal separately.",
+    "native": "router bgp 64512\n router-id 192.0.2.101\n neighbor 192.0.2.102\n  remote-as 64512\n  address-family ipv4 unicast\n   route-reflector-client\n neighbor 192.0.2.99\n  remote-as 64512\n  address-family ipv4 unicast\n   route-reflector-client\n!\n"
+  },
+  {
+    "id": "nxos-rr-interchange-mixed",
+    "feature": "bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html",
+    "assumption": "The first peer is a client. The second has no explicit role. Check BGP adjacency, reflected paths, loop prevention and withdrawal separately.",
+    "native": "router bgp 64512\n router-id 192.0.2.101\n neighbor 192.0.2.102\n  remote-as 64512\n  address-family ipv4 unicast\n   route-reflector-client\n neighbor 192.0.2.99\n  remote-as 64512\n  address-family ipv4 unicast\n!\n"
+  },
+  {
+    "id": "nxos-rr-interchange-ipv6",
+    "feature": "bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html",
+    "assumption": "Two clients with IPv6 transports and explicit IPv6 unicast. Check BGP adjacency, reflected paths, loop prevention and withdrawal separately.",
+    "native": "router bgp 64512\n router-id 192.0.2.101\n neighbor 2001:db8::102\n  remote-as 64512\n  address-family ipv6 unicast\n   route-reflector-client\n neighbor 2001:db8::99\n  remote-as 64512\n  address-family ipv6 unicast\n   route-reflector-client\n!\n"
+  },
+  {
+    "id": "nxos-rr-interchange-dual",
+    "feature": "bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html",
+    "assumption": "Both clients use IPv4 transport for IPv4 and IPv6 unicast. Check implicit defaults and next-hop reachability. Check BGP adjacency, reflected paths, loop prevention and withdrawal separately.",
+    "native": "router bgp 64512\n router-id 192.0.2.101\n neighbor 192.0.2.102\n  remote-as 64512\n  address-family ipv4 unicast\n   route-reflector-client\n  address-family ipv6 unicast\n   route-reflector-client\n neighbor 192.0.2.99\n  remote-as 64512\n  address-family ipv4 unicast\n   route-reflector-client\n  address-family ipv6 unicast\n   route-reflector-client\n!\n"
+  },
+  {
+    "id": "nxos-rr-interchange-limit",
+    "feature": "bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html",
+    "assumption": "Only the first client has an explicit address-family receive limit. Check BGP adjacency, reflected paths, loop prevention and withdrawal separately.",
+    "native": "router bgp 64512\n router-id 192.0.2.101\n neighbor 192.0.2.102\n  remote-as 64512\n  address-family ipv4 unicast\n   maximum-prefix 407\n   route-reflector-client\n neighbor 192.0.2.99\n  remote-as 64512\n  address-family ipv4 unicast\n   route-reflector-client\n!\n"
   }
 ]

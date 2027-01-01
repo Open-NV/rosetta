@@ -4763,3 +4763,38 @@ iosxe-device-eogre-gigabit-ipv4|GRE and IP tunnels
 iosxe-device-eogre-ten-gigabit-ipv6|GRE and IP tunnels
 iosxe-device-eogre-trial-6|GRE and IP tunnels
 iosxe-device-eogre-mixed|GRE and IP tunnels
+ios-rr-interchange-pair|Route reflection
+ios-rr-interchange-mixed|Route reflection
+ios-rr-interchange-ipv6|Route reflection
+ios-rr-interchange-dual|Route reflection
+ios-rr-interchange-limit|Route reflection
+iosxe-rr-interchange-pair|Route reflection
+iosxe-rr-interchange-mixed|Route reflection
+iosxe-rr-interchange-ipv6|Route reflection
+iosxe-rr-interchange-dual|Route reflection
+iosxe-rr-interchange-limit|Route reflection
+eos-rr-interchange-pair|Route reflection
+eos-rr-interchange-mixed|Route reflection
+eos-rr-interchange-ipv6|Route reflection
+eos-rr-interchange-dual|Route reflection
+nxos-rr-interchange-pair|Route reflection
+nxos-rr-interchange-mixed|Route reflection
+nxos-rr-interchange-ipv6|Route reflection
+nxos-rr-interchange-dual|Route reflection
+nxos-rr-interchange-limit|Route reflection
+iosxr-rr-interchange-pair|Route reflection
+iosxr-rr-interchange-mixed|Route reflection
+iosxr-rr-interchange-ipv6|Route reflection
+iosxr-rr-interchange-dual|Route reflection
+iosxr-rr-interchange-limit|Route reflection
+sonic-rr-interchange-pair|Route reflection
+sonic-rr-interchange-mixed|Route reflection
+sonic-rr-interchange-ipv6|Route reflection
+sonic-rr-interchange-dual|Route reflection
+sonic-rr-interchange-limit|Route reflection
+sonic-rr-interchange-disabled|Route reflection
+vyos-rr-interchange-pair|Route reflection
+vyos-rr-interchange-mixed|Route reflection
+vyos-rr-interchange-ipv6|Route reflection
+vyos-rr-interchange-dual|Route reflection
+vyos-rr-interchange-limit|Route reflection
