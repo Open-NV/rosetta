@@ -1,0 +1,27 @@
+{
+  "captured_utc": "2027-01-01T21:20:05.516604+00:00",
+  "case_set_id": "eos-isis-peer-v1",
+  "config_sha256": "8aa186ebc525a9085dd15161435a7d888dd3f2a71ab9ca8e5944296a9a50878b",
+  "worker_sha256": "2c54db80965985042ba2be78eced7d769483d8eb513e58f33c4d83a62a3f07e6",
+  "network_mode": "none",
+  "peer_namespace": "rosetta-peer",
+  "checks": {
+    "level": 2,
+    "interface": "Ethernet1",
+    "peer_system_id": "0000.0000.0102",
+    "peer_hold_seconds": 9,
+    "eos_three_way": [
+      "down",
+      "up"
+    ],
+    "eos_neighbor_up": [
+      false,
+      true,
+      true,
+      false
+    ],
+    "carrier_up_at_silence_and_after_expiry": true
+  },
+  "raw_cli_retained": false,
+  "data_forwarding_asserted": false
+}

@@ -97,6 +97,8 @@ The [VyOS bridge lab](../lab/vyos/bridgevlans/README.md) preserves the device's 
 
 ## SONiC release boundaries
 
+Nine older DHCP inputs matched the database but cannot be converted. They used `up` for server state or a string where the model requires an array. The [exception ledger](../inventory/readback-exceptions.psv) identifies each affected field. Keep these negative examples alongside the [corrected DHCP cases and image validation results](sonic-dhcp.md).
+
 The [VXLAN schema and storage comparison](sonic-vxlan.md#image-schema-and-storage-comparison)
 pairs 31 isolated validator trials with two storage campaigns. Two numeric
 VLAN values matched CONFIG_DB and failed model loading. The incomplete
@@ -134,12 +136,12 @@ The [per-trial ledger](../inventory/eos-campaigns.psv) pins each report digest, 
 
 | Recorded result | Checks | What to investigate |
 |---|---:|---|
-| Selected lines matched | 577 | Confirm dependencies and behavior before using any setting. |
+| Selected lines matched | 579 | Confirm dependencies and behavior before using any setting. |
 | CLI rejected a command | 59 | Check image, interface type, mode and release prerequisites. |
 | Unexpected prompt | 46 | Verify the runner recognized the right mode before interpreting acceptance. |
 | Expected lines missing after accepted commands | 50 | Inspect scope, defaults, syntax normalization and active state. |
 
-The archive covers 732 attempts in 125 reports, including repeats. Of the 577 matches, 418 were identical, 120 produced equivalent structured data and 39 lacked a complete standalone comparison. Of the matched cases, 284 passed all offline checks.
+The archive covers 734 attempts in 126 reports, including repeats. Of the 579 matches, 419 were identical, 120 produced equivalent structured data and 40 lacked a complete standalone comparison. Of the matched cases, 285 passed all offline checks.
 
 The [shared switch trial](../lab/README.md#reuse-one-arista-switch-for-several-checks) repeated 75 of these checks in one boot. All 75 outcomes matched the original reports, including eight failures. The totals above count only the original reports.
 

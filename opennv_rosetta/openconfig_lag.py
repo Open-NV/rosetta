@@ -338,7 +338,10 @@ def bind(device, groups, platform, names):
         if platform in CLI:
             _bind_cli(group, platform, number, cfg, ports)
             if platform == "nxos" and group.mode != "STATIC":
-                device.setdefault("system", {}).setdefault("config", {})["nxos-feature"] = ["lacp"]
+                system = device.setdefault("system", {}).setdefault("config", {})
+                features = system.setdefault("nxos-feature", [])
+                if "lacp" not in features:
+                    features.append("lacp")
         elif platform == "sonic":
             _require(group.mode != "PASSIVE", "SONiC CONFIG_DB has no passive LACP control here")
             _require(

@@ -606,6 +606,10 @@ class Projection:
     def data(self, extensions):
         if self.awaiting_primary:
             raise ConfigError("Missing or ambiguous primary IPv4 address")
+        if self.isis_config.pending_links:
+            raise ConfigError(
+                "IS-IS interface settings require explicit activation on the same port"
+            )
         if self.isis_config.passive_ports:
             self.isis_config.finish_passive_ports(self.interface)
         if self.platform == "vyos":

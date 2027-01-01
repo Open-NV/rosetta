@@ -123,6 +123,7 @@ class Projection:
     profile: str
     processes: dict = field(default_factory=dict)
     passive_ports: dict = field(default_factory=dict)
+    pending_links: dict = field(default_factory=dict)
 
     def finish_passive_ports(self, interface):
         """EOS stores router-mode passive Ethernet independently of activation."""
@@ -363,6 +364,14 @@ class Projection:
                 None,
             )
 
+        def put_link(key, value):
+            # Running configurations may list cost and link type before activation.
+            row = active_link()
+            if row is None:
+                row = self.pending_links.setdefault(interface, {})
+            _put(row, key, value)
+            return True
+
         activation = (
             re.fullmatch(r"isis enable (\S+)", line)
             if self.profile == "eos"
@@ -379,6 +388,8 @@ class Projection:
             row = _link(process, interface)
             if self.profile != "nxos" or "enabled" not in row:
                 _put(row, "enabled", True)
+            for key, value in self.pending_links.pop(interface, {}).items():
+                _put(row, key, value)
             if self.profile == "nxos":
                 native_family = "ipv6" if family == "ipv6" else "ipv4"
                 families = row.setdefault("activation-family", [])
@@ -390,24 +401,13 @@ class Projection:
         if match := re.fullmatch(
             r"isis circuit-type (level-1|level-1-2|level-2|level-2-only)", line
         ):
-            for process in self.processes.values():
-                if process["profile"] == self.profile and any(
-                    x["name"] == interface for x in process.get("interface", [])
-                ):
-                    _put(_link(process, interface), "circuit-type", _level(match[1], self.profile))
-                    return True
+            return put_link("circuit-type", _level(match[1], self.profile))
         if match := re.fullmatch(r"isis metric ([0-9]{1,8})(?: (level-1|level-2))?", line):
             value = int(match[1])
             if not 1 <= value <= (16777214 if self.profile == "nxos" else 16777215):
                 raise ConfigError("IS-IS metric outside wide range")
-            for process in self.processes.values():
-                row = next(
-                    (x for x in process.get("interface", []) if x["name"] == interface), None
-                )
-                if row is not None:
-                    key = "metric" if not match[2] else "metric-level-" + match[2][-1]
-                    _put(row, key, value)
-                    return True
+            key = "metric" if not match[2] else "metric-level-" + match[2][-1]
+            return put_link(key, value)
         if self.profile == "eos" and (
             match := re.fullmatch(r"isis ipv6 metric ([0-9]{1,8})", line)
         ):
@@ -516,15 +516,9 @@ class Projection:
             _put(self.passive_ports, interface, None)
             return True
         if (self.profile == "nxos" and line == "medium p2p") or (
-            self.profile == "eos" and line == "isis network point-to-point"
+            self.profile in {"ios", "iosxe", "eos"} and line == "isis network point-to-point"
         ):
-            for process in self.processes.values():
-                row = next(
-                    (x for x in process.get("interface", []) if x["name"] == interface), None
-                )
-                if row is not None:
-                    _put(row, "network-type", "point-to-point")
-                    return True
+            return put_link("network-type", "point-to-point")
         return False
 
     def vyos(self, fields) -> bool:
@@ -699,7 +693,7 @@ def attachments(profile, processes):
                 out.append(f" ip router isis {name}")
             if row.get("circuit-type") and profile in {"ios", "iosxe", "nxos"}:
                 out.append(f" isis circuit-type {_native_level(row['circuit-type'], profile)}")
-            if row.get("network-type") == "point-to-point" and profile == "eos":
+            if row.get("network-type") == "point-to-point" and profile in {"ios", "iosxe", "eos"}:
                 out.append(" isis network point-to-point")
             if row.get("network-type") == "point-to-point" and profile == "nxos":
                 out.append(" medium p2p")
@@ -992,8 +986,7 @@ def validate(processes: list[dict], *, nxos_feature: bool = False) -> None:
                         "NX-OS IS-IS Hello authentication-check requires type and keychain"
                     )
             if "network-type" in row and (
-                row["network-type"] != "point-to-point"
-                or profile not in {"iosxr", "vyos", "nxos", "eos"}
+                row["network-type"] != "point-to-point" or profile not in PROFILES
             ):
                 raise ConfigError("Invalid IS-IS network type")
             if "passive" in row and (row["passive"] is not True or profile not in {"vyos", "eos"}):

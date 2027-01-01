@@ -11,6 +11,7 @@ from yangson.exceptions import YangsonException
 from . import encapsulation, ethernet, openconfig_bgp, openconfig_static, sonic, xr_interfaces
 from . import openconfig_ethernet as media
 from . import openconfig_fdb as fdb
+from . import openconfig_isis as isis
 from . import openconfig_lag as lag
 from . import openconfig_lldp as lldp
 from . import openconfig_macsec as macsec
@@ -229,6 +230,7 @@ def _export(
     imported_fdb=None,
 ):
     device = deepcopy(candidate[ROOT])
+    isis_protocol = isis.take_native(device, platform, _ETHERNET)
     entries = fdb.take_native(device, platform) if imported_fdb is None else imported_fdb
     lldp_controls = lldp.take_native(device, platform)
     for row in device.get("interfaces", {}).get("interface", []):
@@ -303,6 +305,11 @@ def _export(
             default["protocols"] = {"protocol": [protocol]}
         if routing or not device["routing"]:
             openconfig_static.export_routes(routing, instances, ports, platform, imported_egresses)
+    if isis_protocol:
+        default = instances.setdefault(
+            "default", {"name": "default", "config": dict(switched.DEFAULT)}
+        )
+        default.setdefault("protocols", {"protocol": []})["protocol"].append(isis_protocol)
     if instances:
         result[INSTANCES] = {"network-instance": list(instances.values())}
     if "interfaces" in device:
@@ -400,8 +407,12 @@ def _import_vrfs(instances, bindings, device, egresses, platform, entries):
                 openconfig_static.import_routes(protocol, vrf["name"], device, egresses)
             elif protocol["config"] == openconfig_bgp.PROTOCOL and vrf["name"] == "default":
                 openconfig_bgp.import_bgp(protocol["bgp"], platform, device)
+            elif (
+                protocol["config"].get("identifier") == isis.IDENTIFIER and vrf["name"] == "default"
+            ):
+                isis.read(protocol, platform, device)
             else:
-                raise ConfigError("Expected STATIC or default-instance BGP")
+                raise ConfigError("Expected STATIC or default-instance BGP or IS-IS")
         if vrf["name"] == "default":
             if "fdb" in vrf:
                 entries.extend(fdb.read(vrf.pop("fdb"), platform, device))
@@ -538,6 +549,8 @@ def _ordered(data):
         protocols = vrf.get("protocols", {}).get("protocol", [])
         protocols.sort(key=lambda row: (row["identifier"], row["name"]))
         for protocol in protocols:
+            if "isis" in protocol:
+                isis.normalize(protocol["isis"])
             if "bgp" in protocol:
                 openconfig_bgp.normalize_neighbors(protocol["bgp"])
             if "static-routes" in protocol:
@@ -617,11 +630,14 @@ def _target_ports(device, platform, interface_map, clients, groups):
             raise ConfigError("Target does not support this double tag mapping")
 
 
-def from_openconfig(data, *, platform=None, interface_map=None, vrf_tables=None):
+def from_openconfig(
+    data, *, platform=None, interface_map=None, vrf_tables=None, isis_instance=None
+):
     """Check losslessness before adapting port names and tag syntax for a target."""
     if platform is not None and platform not in PLATFORMS:
         raise ConfigError("Unknown platform")
     _check_schema(data)
+    data = isis.rename(data, INSTANCES, platform, isis_instance)
     device = {}
     bindings = {}
     clients = {}
@@ -656,6 +672,7 @@ def from_openconfig(data, *, platform=None, interface_map=None, vrf_tables=None)
                     for row in _import_port(item, bindings, clients, controls)
                 ]
             }
+        isis.prepare_ports(device, _ETHERNET)
         if port_cfg:
             present = {row["name"] for row in device.get("interfaces", {}).get("interface", [])}
             if not port_cfg.keys() <= present or not all(
@@ -701,6 +718,7 @@ def from_openconfig(data, *, platform=None, interface_map=None, vrf_tables=None)
     if platform is not None:
         _require_ipv4_roles(device, platform)
     _target_ports(device, platform, {} if interface_map is None else interface_map, clients, groups)
+    isis.bind(device, interface_map or {})
     macsec.bind(device, macsec_ports, platform, interface_map or {})
     lldp.bind(device, platform, _ETHERNET)
     lag.bind(device, groups, platform, interface_map or {})

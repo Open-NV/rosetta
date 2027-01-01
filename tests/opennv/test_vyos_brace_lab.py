@@ -82,6 +82,7 @@ def test_live_views_match_all_seven_commands_without_changing_observed_spelling(
         "complete",
     ]
     assert report["outcome"] == "local-readback"
+    assert (LAB / "candidate.set").read_text().splitlines() == report["planned_commands"]
     assert report["planned_commands"] == re.findall(
         r"^\s*\{(set [^{}]*)\}$", (LAB / "run.exp").read_text(), re.MULTILINE
     )

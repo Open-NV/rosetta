@@ -734,7 +734,8 @@ module openconfig-network-instance {
             }
 
             uses oc-isis:isis-top {
-              when "config/identifier = 'ISIS'" {
+              // OpenNV compares the qualified identity in configuration-only JSON.
+              when "config/identifier = 'openconfig-policy-types:ISIS'" {
                 description
                   "Include IS-IS configuration when the protocol is of type
                   IS-IS";

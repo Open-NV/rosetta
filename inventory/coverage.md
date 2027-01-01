@@ -6,8 +6,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [256](../fixtures/typed/ios.json) | [567](../fixtures/research/ios.json) | 559 | 0 | 162 |
-| iosxe | [303](../fixtures/typed/iosxe.json) | [791](../fixtures/research/iosxe.json) | 768 | 0 | 182 |
+| ios | [256](../fixtures/typed/ios.json) | [575](../fixtures/research/ios.json) | 567 | 0 | 163 |
+| iosxe | [303](../fixtures/typed/iosxe.json) | [799](../fixtures/research/iosxe.json) | 776 | 0 | 183 |
 | iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [334](../fixtures/research/iosxe_sdwan.json) | 324 | 0 | 105 |
 | nxos | [249](../fixtures/typed/nxos.json) | [476](../fixtures/research/nxos.json) | 451 | 0 | 151 |
 | iosxr | [192](../fixtures/typed/iosxr.json) | [594](../fixtures/research/iosxr.json) | 519 | 52 | 146 |
@@ -586,6 +586,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-dhcpv6-two-client-associations | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-m1.html) |
 | ios-dhcpv6-fixed-and-dynamic | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-m1.html) |
 | ios-dhcpv6-timed-static-and-dns | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-m1.html) |
+| ios-isis-p2p-level-two | isis-ethernet-point-to-point | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_isis/command/irs-cr-book.pdf#page=73) |
+| ios-isis-p2p-level-one | isis-ethernet-point-to-point | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_isis/command/irs-cr-book.pdf#page=73) |
+| ios-isis-p2p-wide | isis-ethernet-point-to-point | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_isis/command/irs-cr-book.pdf#page=73) |
+| ios-isis-p2p-two-costs | isis-ethernet-point-to-point | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_isis/command/irs-cr-book.pdf#page=73) |
+| ios-isis-p2p-passive | isis-ethernet-point-to-point | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_isis/command/irs-cr-book.pdf#page=73) |
+| ios-isis-p2p-reordered | isis-ethernet-point-to-point | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_isis/command/irs-cr-book.pdf#page=73) |
+| ios-isis-p2p-alternate-net | isis-ethernet-point-to-point | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_isis/command/irs-cr-book.pdf#page=73) |
+| ios-isis-p2p-untuned | isis-ethernet-point-to-point | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_isis/command/irs-cr-book.pdf#page=73) |
 
 ## iosxe
 
@@ -1382,6 +1390,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-dhcpv6-two-client-associations | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-m1.html) |
 | iosxe-dhcpv6-fixed-and-dynamic | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-m1.html) |
 | iosxe-dhcpv6-timed-static-and-dns | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-m1.html) |
+| iosxe-isis-p2p-level-two | isis-ethernet-point-to-point | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.pdf#page=1253) |
+| iosxe-isis-p2p-level-one | isis-ethernet-point-to-point | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.pdf#page=1253) |
+| iosxe-isis-p2p-wide | isis-ethernet-point-to-point | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.pdf#page=1253) |
+| iosxe-isis-p2p-two-costs | isis-ethernet-point-to-point | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.pdf#page=1253) |
+| iosxe-isis-p2p-passive | isis-ethernet-point-to-point | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.pdf#page=1253) |
+| iosxe-isis-p2p-reordered | isis-ethernet-point-to-point | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.pdf#page=1253) |
+| iosxe-isis-p2p-alternate-net | isis-ethernet-point-to-point | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.pdf#page=1253) |
+| iosxe-isis-p2p-untuned | isis-ethernet-point-to-point | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.pdf#page=1253) |
 
 ## iosxe_sdwan
 

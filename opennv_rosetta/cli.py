@@ -259,6 +259,10 @@ def main():
             cmd.add_argument(
                 "--vyos-tree", action="store_true", help="Write nested VyOS configuration blocks"
             )
+        if name in {"translate", "validate"}:
+            cmd.add_argument(
+                "--isis-instance", help="Explicit target name for one OpenConfig IS-IS process"
+            )
         if name in {"translate", "validate"} or name in _OSPFV3_CONVERSIONS:
             cmd.add_argument(
                 "--rename-interface",
@@ -432,6 +436,8 @@ def main():
     )
     args = cli.parse_args()
     try:
+        if getattr(args, "isis_instance", None) is not None and not args.openconfig:
+            raise ConfigError("--isis-instance requires --openconfig")
         if args.action == "validate" and args.platform and not args.openconfig:
             raise ConfigError("--target requires --openconfig")
         ports = {}
@@ -1043,6 +1049,7 @@ def main():
                     data,
                     platform=args.platform,
                     interface_map=ports or None,
+                    isis_instance=args.isis_instance,
                     vrf_tables=tables or None,
                 )
             if args.vyos_tree:
@@ -1062,6 +1069,7 @@ def main():
                 result,
                 platform=args.platform,
                 interface_map=ports or None,
+                isis_instance=args.isis_instance,
                 vrf_tables=tables or None,
             )
             if args.platform:

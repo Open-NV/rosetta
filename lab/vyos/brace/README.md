@@ -1,5 +1,7 @@
 # Compare the two VyOS configuration views
 
+The [seven commands sent to the guest](candidate.set) match the recorded third trial and its runner. The readback audit compares those commands with the saved configuration.
+
 The [nested example](expected.cfg) and [command example](expected.set) are **expected outputs** for a synthetic seven-command lab. Both are hand-written. Neither came from a guest. They cover an Ethernet port, a description with spaces, IPv4 and IPv6 on VLAN 410, a loopback, a discard route and an NTP server.
 
 ## What happened in the lab

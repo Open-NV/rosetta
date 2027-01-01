@@ -5535,5 +5535,61 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-m1.html",
     "assumption": "Keep address leases, delegated networks and DNS settings separate. Client and RA behavior require a live test. An explicit zero identity association must remain distinct from an omitted ID.",
     "native": "ipv6 dhcp pool ACCESS\n address prefix 2001:db8:5::/64 lifetime 3600 1800\n prefix-delegation 2001:db8:600::/56 00030001020000000006 lifetime infinite 900\n prefix-delegation 2001:db8:700::/56 00030001020000000007 iaid 0\n dns-server 2001:db8:10::53\ninterface GigabitEthernet1\n ipv6 dhcp server ACCESS\n"
+  },
+  {
+    "id": "iosxe-isis-p2p-level-two",
+    "feature": "isis-ethernet-point-to-point",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.pdf#page=1253",
+    "assumption": "The Ethernet segment has exactly two routers. Only a translated EOS endpoint was tested live. Check the local tag, NET and peer MTU on the Cisco release.",
+    "native": "router isis EOS-ISIS-LAB\n net 49.0001.0000.0000.0101.00\n is-type level-2-only\ninterface GigabitEthernet1\n ip address 192.0.2.101 255.255.255.252\n ip router isis EOS-ISIS-LAB\n isis metric 45\n isis network point-to-point\n"
+  },
+  {
+    "id": "iosxe-isis-p2p-level-one",
+    "feature": "isis-ethernet-point-to-point",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.pdf#page=1253",
+    "assumption": "The two systems must share an area for a level 1 adjacency. Check the lowest configured cost with a matching neighbor.",
+    "native": "router isis EOS-ISIS-LAB\n net 49.0001.0000.0000.0101.00\n is-type level-1\ninterface GigabitEthernet1\n ip address 192.0.2.101 255.255.255.252\n ip router isis EOS-ISIS-LAB\n isis metric 1\n isis network point-to-point\n"
+  },
+  {
+    "id": "iosxe-isis-p2p-wide",
+    "feature": "isis-ethernet-point-to-point",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.pdf#page=1253",
+    "assumption": "Both ends must support the chosen metric style. Check that a cost above the narrow range is advertised in wide reachability information.",
+    "native": "router isis EOS-ISIS-LAB\n net 49.0001.0000.0000.0101.00\n metric-style wide\n is-type level-2-only\ninterface GigabitEthernet1\n ip address 192.0.2.101 255.255.255.252\n ip router isis EOS-ISIS-LAB\n isis metric 120\n isis network point-to-point\n"
+  },
+  {
+    "id": "iosxe-isis-p2p-two-costs",
+    "feature": "isis-ethernet-point-to-point",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.pdf#page=1253",
+    "assumption": "Each level has an independent cost. Check both databases and route selection using two eligible neighbors.",
+    "native": "router isis EOS-ISIS-LAB\n net 49.0001.0000.0000.0101.00\n is-type level-1-2\ninterface GigabitEthernet1\n ip address 192.0.2.101 255.255.255.252\n ip router isis EOS-ISIS-LAB\n isis metric 10 level-1\n isis metric 40 level-2\n isis network point-to-point\n"
+  },
+  {
+    "id": "iosxe-isis-p2p-passive",
+    "feature": "isis-ethernet-point-to-point",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.pdf#page=1253",
+    "assumption": "No adjacency should form on the passive port. Check prefix advertisement elsewhere on the router.",
+    "native": "router isis EOS-ISIS-LAB\n net 49.0001.0000.0000.0101.00\n is-type level-2-only\n passive-interface GigabitEthernet1\ninterface GigabitEthernet1\n ip address 192.0.2.101 255.255.255.252\n ip router isis EOS-ISIS-LAB\n isis metric 45\n isis network point-to-point\n"
+  },
+  {
+    "id": "iosxe-isis-p2p-reordered",
+    "feature": "isis-ethernet-point-to-point",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.pdf#page=1253",
+    "assumption": "A parser order test for a complete configuration. Resolve the explicit activation on the same port before applying a metric or link type. The line order is synthetic.",
+    "native": "router isis EOS-ISIS-LAB\n net 49.0001.0000.0000.0101.00\n is-type level-2-only\ninterface GigabitEthernet1\n ip address 192.0.2.101 255.255.255.252\n isis metric 45\n isis network point-to-point\n ip router isis EOS-ISIS-LAB\n"
+  },
+  {
+    "id": "iosxe-isis-p2p-alternate-net",
+    "feature": "isis-ethernet-point-to-point",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.pdf#page=1253",
+    "assumption": "Both NETs identify the same router. Confirm area membership and the supported number of NETs during the migration.",
+    "native": "router isis EOS-ISIS-LAB\n net 49.0001.0000.0000.0101.00\n net 49.0002.0000.0000.0101.00\n is-type level-2-only\ninterface GigabitEthernet1\n ip address 192.0.2.101 255.255.255.252\n ip router isis EOS-ISIS-LAB\n isis metric 45\n isis network point-to-point\n"
+  },
+  {
+    "id": "iosxe-isis-p2p-untuned",
+    "feature": "isis-ethernet-point-to-point",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.pdf#page=1253",
+    "assumption": "The source leaves the cost implicit. Check the effective cost on both systems before moving traffic.",
+    "native": "router isis EOS-ISIS-LAB\n net 49.0001.0000.0000.0101.00\n is-type level-2-only\ninterface GigabitEthernet1\n ip address 192.0.2.101 255.255.255.252\n ip router isis EOS-ISIS-LAB\n isis network point-to-point\n"
   }
 ]

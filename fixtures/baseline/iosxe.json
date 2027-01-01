@@ -15738,6 +15738,347 @@
       }
     }
   },
+  "iosxe-isis-p2p-alternate-net": {
+    "native_sha256": "667e208e16afd68c5814812bc63628f4767e9c18c53626934d968ab1e34d4700",
+    "statements": 9,
+    "syntax_sha256": "399849eb0e4ef65c43c76d6e65c9437e385aaab0e836296d5d1e798b98b20600",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.101/30"
+                ],
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        },
+        "routing": {
+          "isis-process": [
+            {
+              "id": "EOS-ISIS-LAB",
+              "interface": [
+                {
+                  "enabled": true,
+                  "metric": 45,
+                  "name": "GigabitEthernet1",
+                  "network-type": "point-to-point"
+                }
+              ],
+              "level": "level-2-only",
+              "net": [
+                "49.0001.0000.0000.0101.00",
+                "49.0002.0000.0000.0101.00"
+              ],
+              "profile": "iosxe"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-isis-p2p-level-one": {
+    "native_sha256": "bc3f4257abf225836f8038c7fa788c793ad6fbfa11377ad05f3f9e8bb7e093ed",
+    "statements": 8,
+    "syntax_sha256": "17bcec941436669a909d8bb236ac13e1d017e564c8696515fc7cac8ba9ccbbd4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.101/30"
+                ],
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        },
+        "routing": {
+          "isis-process": [
+            {
+              "id": "EOS-ISIS-LAB",
+              "interface": [
+                {
+                  "enabled": true,
+                  "metric": 1,
+                  "name": "GigabitEthernet1",
+                  "network-type": "point-to-point"
+                }
+              ],
+              "level": "level-1",
+              "net": [
+                "49.0001.0000.0000.0101.00"
+              ],
+              "profile": "iosxe"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-isis-p2p-level-two": {
+    "native_sha256": "efcdff843e462def63caebb4778a489564ecfa91f5728fe7e9f8fc8f3dbaa031",
+    "statements": 8,
+    "syntax_sha256": "1758d4fa4b821da44bf241b6f93407d6915b71ae34508847bd3523bdec06d955",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.101/30"
+                ],
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        },
+        "routing": {
+          "isis-process": [
+            {
+              "id": "EOS-ISIS-LAB",
+              "interface": [
+                {
+                  "enabled": true,
+                  "metric": 45,
+                  "name": "GigabitEthernet1",
+                  "network-type": "point-to-point"
+                }
+              ],
+              "level": "level-2-only",
+              "net": [
+                "49.0001.0000.0000.0101.00"
+              ],
+              "profile": "iosxe"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-isis-p2p-passive": {
+    "native_sha256": "730ea7d8375a03d6378d26c982eff749f365e91fa782c854410d2361d5a67775",
+    "statements": 9,
+    "syntax_sha256": "f759e15542f35ebcc4ad4fbda7bcc3915a22413643351682d48c7163415e02d9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.101/30"
+                ],
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        },
+        "routing": {
+          "isis-process": [
+            {
+              "id": "EOS-ISIS-LAB",
+              "interface": [
+                {
+                  "enabled": true,
+                  "metric": 45,
+                  "name": "GigabitEthernet1",
+                  "network-type": "point-to-point"
+                }
+              ],
+              "level": "level-2-only",
+              "net": [
+                "49.0001.0000.0000.0101.00"
+              ],
+              "passive-interface": [
+                "GigabitEthernet1"
+              ],
+              "profile": "iosxe"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-isis-p2p-reordered": {
+    "native_sha256": "77bcb147acd9f1087a4f2432b405c24c2acb363bec4a9c063f439c3f887056ac",
+    "statements": 8,
+    "syntax_sha256": "05b655e0412f5831d83766daa95743dcd4e1917e81a2e01accbd62ac3b21b5b9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.101/30"
+                ],
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        },
+        "routing": {
+          "isis-process": [
+            {
+              "id": "EOS-ISIS-LAB",
+              "interface": [
+                {
+                  "enabled": true,
+                  "metric": 45,
+                  "name": "GigabitEthernet1",
+                  "network-type": "point-to-point"
+                }
+              ],
+              "level": "level-2-only",
+              "net": [
+                "49.0001.0000.0000.0101.00"
+              ],
+              "profile": "iosxe"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-isis-p2p-two-costs": {
+    "native_sha256": "472a44e0b17f71b075f8c89a639321cc405e7e1e37f09306ae66a9365541d401",
+    "statements": 9,
+    "syntax_sha256": "081da4ca8b749ade7cf59dcce1b12f06b4cee93609e328bf83164883d8d9f48c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.101/30"
+                ],
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        },
+        "routing": {
+          "isis-process": [
+            {
+              "id": "EOS-ISIS-LAB",
+              "interface": [
+                {
+                  "enabled": true,
+                  "metric-level-1": 10,
+                  "metric-level-2": 40,
+                  "name": "GigabitEthernet1",
+                  "network-type": "point-to-point"
+                }
+              ],
+              "level": "level-1-2",
+              "net": [
+                "49.0001.0000.0000.0101.00"
+              ],
+              "profile": "iosxe"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-isis-p2p-untuned": {
+    "native_sha256": "c47e3aa9c5ee17f60dc26122e3545d8b2ee52f615b62254435e8203aa4d333f2",
+    "statements": 7,
+    "syntax_sha256": "b914a2721f8faade44f25097561f2710f90439efc529b87f63a3426228df3d97",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.101/30"
+                ],
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        },
+        "routing": {
+          "isis-process": [
+            {
+              "id": "EOS-ISIS-LAB",
+              "interface": [
+                {
+                  "enabled": true,
+                  "name": "GigabitEthernet1",
+                  "network-type": "point-to-point"
+                }
+              ],
+              "level": "level-2-only",
+              "net": [
+                "49.0001.0000.0000.0101.00"
+              ],
+              "profile": "iosxe"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-isis-p2p-wide": {
+    "native_sha256": "6c33991033405a8793a104558548ab52373dfde32f9cfc22cb77248417a647d3",
+    "statements": 9,
+    "syntax_sha256": "34fb08a65f3feeecaf37558333cd4f89efbad224247564f2981f70ba29f9ae92",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.101/30"
+                ],
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        },
+        "routing": {
+          "isis-process": [
+            {
+              "id": "EOS-ISIS-LAB",
+              "interface": [
+                {
+                  "enabled": true,
+                  "metric": 120,
+                  "name": "GigabitEthernet1",
+                  "network-type": "point-to-point"
+                }
+              ],
+              "level": "level-2-only",
+              "metric-style": "wide",
+              "net": [
+                "49.0001.0000.0000.0101.00"
+              ],
+              "profile": "iosxe"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-isolation-channel": {
     "native_sha256": "798f8225871a4cc5d8dae41b237e975f4c8c4dc60eaf617a91a99c9e9be710be",
     "statements": 4,

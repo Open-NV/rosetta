@@ -1,0 +1,32 @@
+{
+  "source": "Synthetic IOS XE point-to-point link. Source checked offline.",
+  "guest": "cEOSarm-lab 4.35.8M",
+  "runner_revision": "12bd6c82c0a3670e28ebb4f9191a263cfb45fe27",
+  "runner_sha256": {
+    "lab/eos/run.sh": "3c33dcdd484c41222fcfe92e8f89dbbdcf2fe2ce46538c93a3ce491368eeed7d",
+    "lab/eos/isis/invoke.py": "51c3fffe40b1dcde784bc0bbd705de207a55e40f6d75a8beb3a6faa0f9ba5a2a",
+    "lab/eos/isis/peer_worker.py": "2c54db80965985042ba2be78eced7d769483d8eb513e58f33c4d83a62a3f07e6",
+    "lab/eos/campaign/run.py": "e5ae90f3e7cd6cd71728ac46e649e57ca98ce39b01c878aad2564b0e50a60a3d",
+    "lab/eos/campaign/isis-peer-v1.json": "722160fb2a718adf3872bf4a78a7780edf59a6a4709233d666f4a6720a926d5c",
+    "lab/eos/peer/prepare.py": "31b70d5cd78d872070d31af94ed338aec1f40b5fd20251117d10973d051b8962",
+    "lab/eos/peer/invoke.py": "d2d5db1df3683302cb44de09cef3c57d6d284b6306ac20088e18d96d6fb7d3d4"
+  },
+  "start_utc": "2027-01-01T21:18:37Z",
+  "container_start_utc": "2027-01-01T21:18:39.136944046Z",
+  "end_utc": "2027-01-01T21:20:06Z",
+  "exit_status": 0,
+  "removed": true,
+  "container": {
+    "image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+    "network": "none",
+    "cpus": 1,
+    "memory_bytes": 3221225472
+  },
+  "archive_sha512_verified": true,
+  "artifact_sha256": {
+    "config.json": "8aa186ebc525a9085dd15161435a7d888dd3f2a71ab9ca8e5944296a9a50878b",
+    "neighbor.json": "69486284797614fe9a1e9248ed26ec7dc50158b0938eb47ec1ee40f96bb38625",
+    "translation.json": "6131e4c1bdccb147fe0e7e2e2ba43f4f0d8bdc69071b0a397130b8fd576bf046"
+  },
+  "scope": "The fixed EOS commands matched the IOS XE translation after adding ip routing. A synthetic peer exercised hello adjacency and expiry only. No LSP exchange, traffic forwarding, hardware or reboot test."
+}

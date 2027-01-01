@@ -1,0 +1,148 @@
+{
+  "source": "router isis EOS-ISIS-LAB\n net 49.0001.0000.0000.0101.00\n is-type level-2-only\ninterface GigabitEthernet1\n ip address 192.0.2.101 255.255.255.252\n ip router isis EOS-ISIS-LAB\n isis metric 45\n isis network point-to-point\n",
+  "openconfig": {
+    "openconfig-network-instance:network-instances": {
+      "network-instance": [
+        {
+          "name": "default",
+          "config": {
+            "name": "default",
+            "type": "openconfig-network-instance-types:DEFAULT_INSTANCE"
+          },
+          "protocols": {
+            "protocol": [
+              {
+                "identifier": "openconfig-policy-types:ISIS",
+                "name": "EOS-ISIS-LAB",
+                "config": {
+                  "identifier": "openconfig-policy-types:ISIS",
+                  "name": "EOS-ISIS-LAB"
+                },
+                "isis": {
+                  "global": {
+                    "config": {
+                      "net": [
+                        "49.0001.0000.0000.0101.00"
+                      ],
+                      "level-capability": "LEVEL_2"
+                    },
+                    "afi-safi": {
+                      "af": [
+                        {
+                          "afi-name": "openconfig-isis-types:IPV4",
+                          "safi-name": "openconfig-isis-types:UNICAST",
+                          "config": {
+                            "afi-name": "openconfig-isis-types:IPV4",
+                            "safi-name": "openconfig-isis-types:UNICAST",
+                            "enabled": true
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "interfaces": {
+                    "interface": [
+                      {
+                        "interface-id": "GigabitEthernet1",
+                        "config": {
+                          "interface-id": "GigabitEthernet1",
+                          "enabled": true,
+                          "circuit-type": "POINT_TO_POINT"
+                        },
+                        "levels": {
+                          "level": [
+                            {
+                              "level-number": 2,
+                              "config": {
+                                "level-number": 2
+                              },
+                              "afi-safi": {
+                                "af": [
+                                  {
+                                    "afi-name": "openconfig-isis-types:IPV4",
+                                    "safi-name": "openconfig-isis-types:UNICAST",
+                                    "config": {
+                                      "afi-name": "openconfig-isis-types:IPV4",
+                                      "safi-name": "openconfig-isis-types:UNICAST",
+                                      "metric": 45
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "openconfig-interfaces:interfaces": {
+      "interface": [
+        {
+          "name": "GigabitEthernet1",
+          "config": {
+            "name": "GigabitEthernet1",
+            "type": "iana-if-type:ethernetCsmacd"
+          },
+          "subinterfaces": {
+            "subinterface": [
+              {
+                "index": 0,
+                "config": {
+                  "index": 0
+                },
+                "openconfig-if-ip:ipv4": {
+                  "addresses": {
+                    "address": [
+                      {
+                        "ip": "192.0.2.101",
+                        "config": {
+                          "ip": "192.0.2.101",
+                          "prefix-length": 30
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "interface_map": {
+    "GigabitEthernet1": "Ethernet1"
+  },
+  "target": "interface Ethernet1\n no switchport\n isis enable EOS-ISIS-LAB\n isis network point-to-point\n isis metric 45\n ip address 192.0.2.101/30\n!\nrouter isis EOS-ISIS-LAB\n  net 49.0001.0000.0000.0101.00\n  is-type level-2\n  address-family ipv4 unicast\n",
+  "prerequisites": [
+    "ip routing"
+  ],
+  "lab_commands": [
+    [
+      "configure",
+      "ip routing",
+      "router isis EOS-ISIS-LAB",
+      "net 49.0001.0000.0000.0101.00",
+      "is-type level-2",
+      "address-family ipv4 unicast"
+    ],
+    [
+      "configure",
+      "interface Ethernet1",
+      "no switchport",
+      "ip address 192.0.2.101/30",
+      "isis enable EOS-ISIS-LAB",
+      "isis network point-to-point",
+      "isis metric 45"
+    ]
+  ],
+  "readback": "ip routing\nrouter isis EOS-ISIS-LAB\n   net 49.0001.0000.0000.0101.00\n   is-type level-2\n   address-family ipv4 unicast\ninterface Ethernet1\n   no switchport\n   ip address 192.0.2.101/30\n   isis enable EOS-ISIS-LAB\n   isis metric 45\n   isis network point-to-point\n",
+  "restored": "interface GigabitEthernet1\n ip router isis EOS-ISIS-LAB\n isis network point-to-point\n isis metric 45\n ip address 192.0.2.101 255.255.255.252\n!\nrouter isis EOS-ISIS-LAB\n  net 49.0001.0000.0000.0101.00\n  is-type level-2-only\n"
+}

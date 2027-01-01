@@ -163,7 +163,7 @@ Example links open the first case in each group. Vector includes independent exp
 | OSPFv3 | V | — | — | [Vector 5](../../fixtures/typed/ios.json#L460) · [Strict 7](../../fixtures/research/ios.json#L549) | IPv4 and IPv6 families, instances, areas, link cost, network type, timers, priority, inheritance, passive, MTU, BFD and IPsec authentication |
 | OSPF areas | V | — | — | [Strict 4](../../fixtures/research/ios.json#L535) | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
 | OSPF convergence | V | — | — | [Strict 1](../../fixtures/research/ios.json#L94) | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
-| IS-IS | V | [documented 4](#source-4) · [excluded 11](#source-11) | — | [Strict 1](../../fixtures/research/ios.json#L570) | NET, levels, topology, circuit type, wide metrics, authentication and overload |
+| IS-IS | V | [documented 4](#source-4) · [excluded 11](#source-11) · [documented 1789](#source-1789) | — | [Strict 9](../../fixtures/research/ios.json#L570) | NET, levels, topology, circuit type, wide metrics, authentication and overload |
 | IGP fast reroute | P | [caveat 412](#source-412) | — | [Vector 10](../../fixtures/typed/ios.json#L3090) · [Strict 6](../../fixtures/research/ios.json#L1340) | LFA, remote LFA, TI-LFA, repair paths and link/node protection. SONiC VS runs standalone FRR for classic IS-IS LFA |
 | Redistribution | V | [documented 988](#source-988) | — | [Vector 2](../../fixtures/typed/ios.json#L3308) · [Strict 3](../../fixtures/research/ios.json#L577) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
 | Prefix sets | V | — | — | [Vector 7](../../fixtures/typed/ios.json#L918) · [Strict 7](../../fixtures/research/ios.json#L73) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
@@ -589,3 +589,9 @@ Unknown unicast and pure Layer 2 multicast flood blocks are independently config
 **documented** · [Catalyst 3750-X IOS 15.2(1)E](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_1_e/configuration/guide/scg3750x/swigmp.html)
 
 Per-VLAN static router ports and immediate leave. Check active receivers on each downstream port before enabling immediate leave.
+
+### Source 1789
+
+**documented** · [IOS IS-IS point-to-point Ethernet](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_isis/command/irs-cr-book.pdf#page=73)
+
+The interface command selects point-to-point operation on a two-router Ethernet link. Verify matching settings and adjacency on the selected Cisco platform.

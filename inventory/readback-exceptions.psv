@@ -12,3 +12,12 @@ sonic/sonic-vxlan-evpn-vlan.json|unavailable|An arbitrary map name cannot supply
 sonic/sonic-vxlan-tunnel.json|unavailable|This map lacks an explicit mandatory vlan and its corresponding VLAN row.
 sonic/campaigns/sonic-feature-24/sonic-feature-json-true.json|different|The image returned the title-case string True for the JSON boolean true in has_global_scope. The separate string control matched exactly.
 sonic/campaigns/sonic-feature-24/sonic-feature-json-false.json|different|The image returned the title-case string False for the JSON boolean false in has_global_scope. Preserve the type change independently from service status.
+sonic/campaigns/sonic-access-36/sonic-more-dhcp-server-port-ranges.json|unavailable|Expected a JSON array for ranges. The stored value was a string.
+sonic/campaigns/sonic-access-36/sonic-more-dhcp-server-range.json|unavailable|Expected a JSON array for range. The stored value was a string.
+sonic/campaigns/sonic-access-36/sonic-more-dhcp-server-vlan-pool.json|unavailable|Server state up is outside enabled and disabled.
+sonic/campaigns/sonic-dhcp-6/sonic-dhcp4-and-ranges.json|unavailable|Server state up is outside enabled and disabled. Expected a JSON array for range, ranges. The stored value was a string.
+sonic/campaigns/sonic-dhcp-6/sonic-dhcp4-circuit-range.json|unavailable|Server state up is outside enabled and disabled. Expected a JSON array for range, ranges. The stored value was a string.
+sonic/campaigns/sonic-dhcp-6/sonic-dhcp4-custom-port.json|unavailable|Server state up is outside enabled and disabled. Expected a JSON array for customized_options, ips. The stored value was a string.
+sonic/campaigns/sonic-dhcp-6/sonic-dhcp4-option60-address.json|unavailable|Server state up is outside enabled and disabled. Expected a JSON array for ips. The stored value was a string.
+sonic/campaigns/sonic-dhcp-6/sonic-dhcp4-port-ips.json|unavailable|Server state up is outside enabled and disabled. Expected a JSON array for ips. The stored value was a string.
+sonic/campaigns/sonic-dhcp-6/sonic-dhcp4-port-ranges.json|unavailable|Server state up is outside enabled and disabled. Expected a JSON array for range, ranges. The stored value was a string.

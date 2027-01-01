@@ -4,7 +4,7 @@
 
 A combined interface block carries its IP, IS-IS and BFD commands together. Ambiguous interface membership in more than one process fails validation. XR link metrics require exactly one link address family to keep them in scope.
 
-The parser uses the native statement tree, so commands are accepted only under a recognized `router isis` process, its documented address-family/interface scopes, or the exact VyOS `set protocols isis` path. Unrecognized commands under these scopes remain errors. Translation to a different profile is rejected because native process and interface forms differ.
+The parser uses the native statement tree, so commands are accepted only under a recognized `router isis` process, its documented address-family/interface scopes, or the exact VyOS `set protocols isis` path. Unrecognized commands under these scopes remain errors. To move a routed link between platforms, use the [OpenConfig conversion and live neighbor example](openconfig-isis.md). The native model retains the original profile.
 
 ### IOS XR Ethernet candidates
 
