@@ -214,6 +214,16 @@ module opennv-rosetta {
       must "profile = 'eos' or not(interface)";
     }
   }
+  typedef eos-thermal-action {
+    type enumeration {
+      enum shutdown;
+      enum ignore;
+      enum no;
+      enum default;
+    }
+    description "Explicit response or reset syntax. An omitted control remains unknown.";
+  }
+
   typedef dhcpv6-delegation-lifetime {
     type union {
       type uint32 { range "60..max"; }
@@ -6043,6 +6053,26 @@ module opennv-rosetta {
         }
       }
     }
+    container eos-environment {
+      presence "Explicit EOS cooling controls.";
+      must "overheat-action or insufficient-fans-action or fan-speed";
+      leaf profile { type enumeration { enum eos; } mandatory true; }
+      leaf overheat-action { type eos-thermal-action; }
+      leaf insufficient-fans-action { type eos-thermal-action; }
+      container fan-speed {
+        presence "Explicit EOS fan control mode.";
+        leaf mode {
+          type enumeration { enum auto; enum override; enum no; enum default; }
+          mandatory true;
+        }
+        leaf percent {
+          when "../mode = 'override'";
+          type uint8 { range "30..100"; }
+          mandatory true;
+        }
+      }
+    }
+
     container eos-boot {
       presence "Explicit Aboot image or console settings.";
       must "system-image or console-speed";

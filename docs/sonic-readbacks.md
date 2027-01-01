@@ -88,7 +88,8 @@ for a target build.
 | [NETCONF startup](../fixtures/captures/sonic/campaigns/sonic-netconf-startup-6/manifest.json) | 6 of 6 | Service enablement and local settings |
 | [MAC learning](../fixtures/captures/sonic/campaigns/sonic-learning-7/manifest.json) | 7 of 7 | Learning actions and mixed port settings |
 | [Route reflection](../fixtures/captures/sonic/campaigns/sonic-reflector-6/manifest.json) | 6 of 6 | [Two clients, mixed roles, IPv6, both families, prefix limits and explicit false](openconfig-bgp-reflection.md) |
-| Total | 691 of 697 | Six distinct input cases with type changes |
+| [Sensor polling boundaries](../fixtures/captures/sonic/campaigns/sonic-thermal-4/manifest.json) | 4 of 4 | Interval alone or paired with the administrative setting. [Hardware checks](environmental-controls.md) remain open. |
+| Total | 695 of 701 | Six distinct input cases with type changes |
 
 All manifests record the same SONiC VS build, `master.1318746-cbd805516`, and the same local image digest. The totals count each case ID once. A retry with different input types has its own ID. The suite compares each supplied row against an isolated CONFIG_DB write and read. It checks the serialized input digest, each observed field and its JSON type. The public projection omits unrelated rows. A matching port-channel reference, for instance, does not prove the port exists or that the switch can apply that queue map. This test covers database representation only. No MACsec profile, production configuration or key material was used.
 

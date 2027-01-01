@@ -3737,6 +3737,39 @@ def directflow_vectors(case):
     )
 
 
+def environment_vectors(platform, case):
+    """Check each EOS reset spelling and both ends of the fixed-speed range."""
+    if platform != "eos":
+        return
+    for condition in ("overheat", "insufficient-fans"):
+        field = condition + "-action"
+        prefix = f"environment {condition} action"
+        for action, command in (
+            ("shutdown", prefix + " shutdown"),
+            ("ignore", prefix + " ignore"),
+            ("no", "no " + prefix),
+            ("default", "default " + prefix),
+        ):
+            yield case(
+                f"cooling-{condition}-{action}",
+                command,
+                **{"eos-environment": {"profile": "eos", field: action}},
+            )
+    for name, command, setting in (
+        ("auto", "environment fan-speed auto", {"mode": "auto"}),
+        ("no", "no environment fan-speed", {"mode": "no"}),
+        ("default", "default environment fan-speed", {"mode": "default"}),
+        ("minimum", "environment fan-speed override 30", {"mode": "override", "percent": 30}),
+        ("intermediate", "environment fan-speed override 73", {"mode": "override", "percent": 73}),
+        ("maximum", "environment fan-speed override 100", {"mode": "override", "percent": 100}),
+    ):
+        yield case(
+            "cooling-speed-" + name,
+            command,
+            **{"eos-environment": {"profile": "eos", "fan-speed": setting}},
+        )
+
+
 def dhcpv6_vectors(platform, case):
     """Independent expectations for client identity, lifetime pairs and relay scope."""
     if platform in {"ios", "iosxe"}:
@@ -5907,6 +5940,7 @@ def vectors(platform):
         yield from directflow_vectors(case)
     yield from interface_icmp_vectors(platform, port, case)
     yield from dhcpv6_vectors(platform, case)
+    yield from environment_vectors(platform, case)
     if managed:
         yield from managed_group_vectors(case)
         for enabled in (True, False):

@@ -1,0 +1,189 @@
+{
+  "complete": true,
+  "steps": [
+    {
+      "id": "overheat-explicit-set",
+      "status": "prompt",
+      "reads": [
+        [
+          "environment overheat action ignore"
+        ],
+        [
+          "environment overheat action ignore"
+        ]
+      ]
+    },
+    {
+      "id": "overheat-explicit-restore",
+      "status": "prompt",
+      "reads": [
+        [],
+        []
+      ]
+    },
+    {
+      "id": "overheat-no-set",
+      "status": "prompt",
+      "reads": [
+        [
+          "environment overheat action ignore"
+        ],
+        [
+          "environment overheat action ignore"
+        ]
+      ]
+    },
+    {
+      "id": "overheat-no-restore",
+      "status": "prompt",
+      "reads": [
+        [],
+        []
+      ]
+    },
+    {
+      "id": "overheat-default-set",
+      "status": "prompt",
+      "reads": [
+        [
+          "environment overheat action ignore"
+        ],
+        [
+          "environment overheat action ignore"
+        ]
+      ]
+    },
+    {
+      "id": "overheat-default-restore",
+      "status": "prompt",
+      "reads": [
+        [],
+        []
+      ]
+    },
+    {
+      "id": "insufficient-fans-explicit-set",
+      "status": "prompt",
+      "reads": [
+        [
+          "environment insufficient-fans action ignore"
+        ],
+        [
+          "environment insufficient-fans action ignore"
+        ]
+      ]
+    },
+    {
+      "id": "insufficient-fans-explicit-restore",
+      "status": "prompt",
+      "reads": [
+        [],
+        []
+      ]
+    },
+    {
+      "id": "insufficient-fans-no-set",
+      "status": "prompt",
+      "reads": [
+        [
+          "environment insufficient-fans action ignore"
+        ],
+        [
+          "environment insufficient-fans action ignore"
+        ]
+      ]
+    },
+    {
+      "id": "insufficient-fans-no-restore",
+      "status": "prompt",
+      "reads": [
+        [],
+        []
+      ]
+    },
+    {
+      "id": "insufficient-fans-default-set",
+      "status": "prompt",
+      "reads": [
+        [
+          "environment insufficient-fans action ignore"
+        ],
+        [
+          "environment insufficient-fans action ignore"
+        ]
+      ]
+    },
+    {
+      "id": "insufficient-fans-default-restore",
+      "status": "prompt",
+      "reads": [
+        [],
+        []
+      ]
+    },
+    {
+      "id": "fan-speed-explicit-set",
+      "status": "prompt",
+      "reads": [
+        [
+          "environment fan-speed override 100"
+        ],
+        [
+          "environment fan-speed override 100"
+        ]
+      ]
+    },
+    {
+      "id": "fan-speed-explicit-restore",
+      "status": "prompt",
+      "reads": [
+        [],
+        []
+      ]
+    },
+    {
+      "id": "fan-speed-no-set",
+      "status": "prompt",
+      "reads": [
+        [
+          "environment fan-speed override 100"
+        ],
+        [
+          "environment fan-speed override 100"
+        ]
+      ]
+    },
+    {
+      "id": "fan-speed-no-restore",
+      "status": "prompt",
+      "reads": [
+        [],
+        []
+      ]
+    },
+    {
+      "id": "fan-speed-default-set",
+      "status": "prompt",
+      "reads": [
+        [
+          "environment fan-speed override 100"
+        ],
+        [
+          "environment fan-speed override 100"
+        ]
+      ]
+    },
+    {
+      "id": "fan-speed-default-restore",
+      "status": "prompt",
+      "reads": [
+        [],
+        []
+      ]
+    }
+  ],
+  "before": [
+    [],
+    []
+  ]
+}

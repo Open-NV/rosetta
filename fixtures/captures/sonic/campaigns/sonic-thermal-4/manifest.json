@@ -1,0 +1,32 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-thermal-4",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 4,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "sonic-chassis-thermal-fast-disabled",
+      "status": "passed",
+      "input_sha256": "628cbbd61bc429e725cc97e40f4023bd555c869f8e865e082c1fe905a3c73b42"
+    },
+    {
+      "case_id": "sonic-chassis-thermal-slow-enabled",
+      "status": "passed",
+      "input_sha256": "7e1ea7c8214e324a574157306fcd02406d331e57ed29fd8bc6eb39997fba8981"
+    },
+    {
+      "case_id": "sonic-chassis-thermal-min-interval",
+      "status": "passed",
+      "input_sha256": "d15afa06358211cf5d12f5cd582bfa836659427c010522801eed0d3fb0b23f3e"
+    },
+    {
+      "case_id": "sonic-chassis-thermal-max-interval",
+      "status": "passed",
+      "input_sha256": "a24cdc2b02855282ff2bd567fc1f1680551318386c4a48ecb47837a8df562174"
+    }
+  ]
+}

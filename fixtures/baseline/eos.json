@@ -4123,6 +4123,105 @@
       }
     }
   },
+  "eos-cooling-default-resets": {
+    "native_sha256": "8dfc976795f66d9be82f7bfab636d8b97ad28bdd85ba525132759a43f5c36c05",
+    "statements": 3,
+    "syntax_sha256": "aa98a2809dfbffa580864a9e51b66fc5ec0258560823f3eab8470517aed2114a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-environment": {
+          "fan-speed": {
+            "mode": "default"
+          },
+          "insufficient-fans-action": "default",
+          "overheat-action": "default",
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-cooling-fault-overrides": {
+    "native_sha256": "045d604ff2951cab8b799b1d67348623c771dd528678a76dfa20f0f8bff82360",
+    "statements": 3,
+    "syntax_sha256": "f8709be24865021c577a1c6084b60479401424bbf1ef4ee380ee07161e41dba4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-environment": {
+          "fan-speed": {
+            "mode": "auto"
+          },
+          "insufficient-fans-action": "ignore",
+          "overheat-action": "ignore",
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-cooling-fixed-speed-monitor": {
+    "native_sha256": "65a998239b63ed19aba061529c12aab1581f6be73214e9ed72626fef4e28df6e",
+    "statements": 2,
+    "syntax_sha256": "7f0591834d6387fecf26569b1072fbb600d3b331d7888bfa4466475b68c6a777",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-environment": {
+          "fan-speed": {
+            "mode": "override",
+            "percent": 100
+          },
+          "insufficient-fans-action": "shutdown",
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-cooling-mixed-fan-fault": {
+    "native_sha256": "3560f58604b4c6b943b6dd1eb9bfcc4d5a9146a89fe839e79a7637d494392e7f",
+    "statements": 2,
+    "syntax_sha256": "4df8a146bd095ddcd97917709d6e57aa1bb40409606576e2ac85a7784c609672",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-environment": {
+          "insufficient-fans-action": "ignore",
+          "overheat-action": "shutdown",
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-cooling-no-overrides": {
+    "native_sha256": "0c3361867e5e40cb2787de6dc595b6ba8c5999b4e73702b066a0a0fd2132baa0",
+    "statements": 3,
+    "syntax_sha256": "e29185ea838327875190e5ba9fb219edd65a92a588011771c726b8c4807ce66f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-environment": {
+          "fan-speed": {
+            "mode": "no"
+          },
+          "insufficient-fans-action": "no",
+          "overheat-action": "no",
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-cooling-protective-defaults": {
+    "native_sha256": "3b0604f4216d6935b09742ab8581cda309161531ce9960498dffe7fa8f5dd9f0",
+    "statements": 3,
+    "syntax_sha256": "8cee70f5c02d589a5287ce269553aa60c1622402cab72c19a25feefad0ec51df",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-environment": {
+          "fan-speed": {
+            "mode": "auto"
+          },
+          "insufficient-fans-action": "shutdown",
+          "overheat-action": "shutdown",
+          "profile": "eos"
+        }
+      }
+    }
+  },
   "eos-copp-class-arp": {
     "native_sha256": "988eb8bbe7b27cacda26fd6d8efa56a6b1dde66cace9368ffa1c061a5739c45d",
     "statements": 4,
@@ -16206,7 +16305,14 @@
     "native_sha256": "695cad990629c9ba7f4c49856203e9113b835c95250df75559b0c5bf7a2dcb8c",
     "statements": 1,
     "syntax_sha256": "421a341ac9f0e77d62614ef46eff429a8efaf58dfc9d5fbc03949f656feac0ab",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-environment": {
+          "overheat-action": "shutdown",
+          "profile": "eos"
+        }
+      }
+    }
   },
   "eos-patch-local-port": {
     "native_sha256": "2262b007fd1ab7071fcc362cd8f8fc518dfdbacd937bdb9d400446e430875c5e",

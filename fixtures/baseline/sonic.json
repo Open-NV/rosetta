@@ -3040,6 +3040,22 @@
       }
     }
   },
+  "sonic-chassis-thermal-fast-disabled": {
+    "native_sha256": "fd17b1f3bf203a442bfd91cf2e62fe7b3ff35ca79afee0f3b04d35d82d33a871",
+    "statements": 2,
+    "syntax_sha256": "449758eebdbb4f096e6486c0fcc08796e562aeefdfcafd162801d5820941ae9e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-chassis": {
+          "profile": "sonic",
+          "thermal-poller": {
+            "enabled": false,
+            "interval": 1
+          }
+        }
+      }
+    }
+  },
   "sonic-chassis-thermal-interval": {
     "native_sha256": "b48a40e28b37e02be1b8525f76c8abc3eb3cc72c51af4a528533ad3bb708b794",
     "statements": 1,
@@ -3055,6 +3071,36 @@
       }
     }
   },
+  "sonic-chassis-thermal-max-interval": {
+    "native_sha256": "60aee550dffc5bf2e770d28691c619f8ec7e216902eb9b96e66aa6b80060ccf2",
+    "statements": 1,
+    "syntax_sha256": "ffadd24b59df76fa70a7b3adee28c381ee88d97f2610c681a49b78f5c120c56f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-chassis": {
+          "profile": "sonic",
+          "thermal-poller": {
+            "interval": 999
+          }
+        }
+      }
+    }
+  },
+  "sonic-chassis-thermal-min-interval": {
+    "native_sha256": "7653de358bd4f03f71c0f604423cbce10e5991f471d940db006e28864de12f6c",
+    "statements": 1,
+    "syntax_sha256": "199d0ec2ccb6ec5d5cde8b9316d1d6e38cd9dd9cbc9613a176b5485724aa77fb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-chassis": {
+          "profile": "sonic",
+          "thermal-poller": {
+            "interval": 1
+          }
+        }
+      }
+    }
+  },
   "sonic-chassis-thermal-slow": {
     "native_sha256": "4b8e13d52df00fb62ea9db039c012b8c5f6a03559396c008f17b77916568d887",
     "statements": 2,
@@ -3065,6 +3111,22 @@
           "profile": "sonic",
           "thermal-poller": {
             "enabled": false,
+            "interval": 999
+          }
+        }
+      }
+    }
+  },
+  "sonic-chassis-thermal-slow-enabled": {
+    "native_sha256": "ecb6440b3fd8b78799b26a7fd6e9e879e97330287e4e82e5d3f09d3114529784",
+    "statements": 2,
+    "syntax_sha256": "d4164fc2d8cb216ba5e8d80679a7cb0b9120fbc9a6f72b6c8abae40856e45821",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-chassis": {
+          "profile": "sonic",
+          "thermal-poller": {
+            "enabled": true,
             "interval": 999
           }
         }

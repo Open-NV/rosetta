@@ -6242,6 +6242,189 @@
     }
   },
   {
+    "id": "cooling-overheat-shutdown",
+    "native": "environment overheat action shutdown\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "eos-environment": {
+          "profile": "eos",
+          "overheat-action": "shutdown"
+        }
+      }
+    }
+  },
+  {
+    "id": "cooling-overheat-ignore",
+    "native": "environment overheat action ignore\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "eos-environment": {
+          "profile": "eos",
+          "overheat-action": "ignore"
+        }
+      }
+    }
+  },
+  {
+    "id": "cooling-overheat-no",
+    "native": "no environment overheat action\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "eos-environment": {
+          "profile": "eos",
+          "overheat-action": "no"
+        }
+      }
+    }
+  },
+  {
+    "id": "cooling-overheat-default",
+    "native": "default environment overheat action\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "eos-environment": {
+          "profile": "eos",
+          "overheat-action": "default"
+        }
+      }
+    }
+  },
+  {
+    "id": "cooling-insufficient-fans-shutdown",
+    "native": "environment insufficient-fans action shutdown\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "eos-environment": {
+          "profile": "eos",
+          "insufficient-fans-action": "shutdown"
+        }
+      }
+    }
+  },
+  {
+    "id": "cooling-insufficient-fans-ignore",
+    "native": "environment insufficient-fans action ignore\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "eos-environment": {
+          "profile": "eos",
+          "insufficient-fans-action": "ignore"
+        }
+      }
+    }
+  },
+  {
+    "id": "cooling-insufficient-fans-no",
+    "native": "no environment insufficient-fans action\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "eos-environment": {
+          "profile": "eos",
+          "insufficient-fans-action": "no"
+        }
+      }
+    }
+  },
+  {
+    "id": "cooling-insufficient-fans-default",
+    "native": "default environment insufficient-fans action\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "eos-environment": {
+          "profile": "eos",
+          "insufficient-fans-action": "default"
+        }
+      }
+    }
+  },
+  {
+    "id": "cooling-speed-auto",
+    "native": "environment fan-speed auto\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "eos-environment": {
+          "profile": "eos",
+          "fan-speed": {
+            "mode": "auto"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "cooling-speed-no",
+    "native": "no environment fan-speed\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "eos-environment": {
+          "profile": "eos",
+          "fan-speed": {
+            "mode": "no"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "cooling-speed-default",
+    "native": "default environment fan-speed\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "eos-environment": {
+          "profile": "eos",
+          "fan-speed": {
+            "mode": "default"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "cooling-speed-minimum",
+    "native": "environment fan-speed override 30\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "eos-environment": {
+          "profile": "eos",
+          "fan-speed": {
+            "mode": "override",
+            "percent": 30
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "cooling-speed-intermediate",
+    "native": "environment fan-speed override 73\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "eos-environment": {
+          "profile": "eos",
+          "fan-speed": {
+            "mode": "override",
+            "percent": 73
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "cooling-speed-maximum",
+    "native": "environment fan-speed override 100\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "eos-environment": {
+          "profile": "eos",
+          "fan-speed": {
+            "mode": "override",
+            "percent": 100
+          }
+        }
+      }
+    }
+  },
+  {
     "id": "macsec-unprotected-omitted-sci-on",
     "native": "mac security\n profile LAB\n  mka key-server priority 32\n  sci\n",
     "expected": {

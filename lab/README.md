@@ -32,9 +32,9 @@ Remove `--plan` to start the guests. Docker runs independent systems together wh
 
 | Option | Example | Memory limit per guest |
 | --- | --- | ---: |
-| `--eos` | `campaign-link-openconfig`, [learning](eos/learning/README.md) or [lldp](eos/lldp/README.md) | 3 GiB |
+| `--eos` | [Cooling controls](../docs/environmental-controls.md) with `environment`, `campaign-link-openconfig`, [learning](eos/learning/README.md) or [lldp](eos/lldp/README.md) | 3 GiB |
 | `--eos-access` | [All 13 access switch groups in one boot](#reuse-one-arista-switch-for-several-checks) | 3 GiB |
-| `--sonic` | `campaign-port-rates-7.json` or `campaign-lldp-10.json` | 3 GiB |
+| `--sonic` | `campaign-thermal-4.json`, `campaign-port-rates-7.json` or `campaign-lldp-10.json` | 3 GiB |
 | `--sonic-ospf-paths` | [Two Ethernet links with changing OSPF costs](../docs/ospf-paths.md) | 512 MiB |
 | `--vyos` | `extra`, `bridgeisolation`, `bridgeproxy`, [packet capture](../docs/vyos-monitor-traffic.md) with `packet-directions` or [CDP and LLDP](discovery/README.md) with `cdp-wire` | 3 GiB |
 | `--iosxe` | [DHCPv6 prefix delegation](c8000v/README.md#dhcpv6-prefix-delegation) with `dhcpv6-pd`, [EoGRE](c8000v/README.md#eogre-serial-evidence) with `eogre`, [Ethernet uplink tracking](c8000v/README.md#ethernet-link-tracking) with `links`, `handoff` or [software package checks](c8000v/README.md#check-the-reported-software-levels) with `levels` on standalone Catalyst 8000V | 6 GiB |

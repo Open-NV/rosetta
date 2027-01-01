@@ -4,7 +4,7 @@
 
 Lab target — [cEOS-lab](https://www.arista.com/en/support/software-download) ARM on Apple Silicon.
 
-Of 212 feature families, **156** have primary examples, **140** have strict offline cases and **125** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 212 feature families, **156** have primary examples, **141** have strict offline cases and **126** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -68,7 +68,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Packet capture | P | — | — | [Plan 1](../../fixtures/hardware/eos.json#L174) | Embedded capture, direction, circular buffer, ACL and export |
 | Active probes | P | [local-rejection 512](#source-512) · [local-mismatch 521](#source-521) · [local-readback 522](#source-522) · [local-readback 873](#source-873) · [local-rejection 874](#source-874) · [local-readback 875](#source-875) · [local-rejection 876](#source-876) | — | [Strict 2](../../fixtures/research/eos.json#L759) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
 | Counters and thresholds | P | [local-rejection 805](#source-805) | — | [Strict 5](../../fixtures/research/eos.json#L1172) | Counter width, refresh, clear, link transitions, rates and storms |
-| Environmental alarms | H | — | — | [Inspect 1](../../fixtures/research/eos.json#L1179) · [Plan 1](../../fixtures/hardware/eos.json#L282) | Power budget, sensors, fan thresholds and failure notifications |
+| Environmental alarms | H | [local-readback 1780](#source-1780) | — | [Vector 14](../../fixtures/typed/eos.json#L6245) · [Strict 7](../../fixtures/research/eos.json#L1179) · [Plan 1](../../fixtures/hardware/eos.json#L282) | Power budget, sensors, fan thresholds and failure notifications |
 
 ## Interfaces
 
@@ -2975,3 +2975,9 @@ Two reads each of the initial configuration, detached LAB profile with priority 
 **local-control-plane** · [cEOSarm-lab 4.35.8M two iBGP clients](../../fixtures/captures/eos/bgp-reflector/provenance.json)
 
 The IOS XE to OpenConfig to EOS conversion matched the running BGP configuration. Both peers received the other peer's IPv4 prefix and its withdrawal. Originator ID, cluster list, next hop, AS path and local preference were checked. No data traffic or persistence test.
+
+### Source 1780
+
+**local-readback** · [cEOSarm-lab 4.35.8M cooling policy](../../fixtures/captures/eos/environment/trial-1/provenance.json)
+
+In one isolated guest, both reads matched after each of 18 changes. Each of three nondefault settings was cleared by its explicit normal action, no form and default form. No sensor, power or fan behavior was measured.

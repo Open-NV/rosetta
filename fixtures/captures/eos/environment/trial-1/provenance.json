@@ -1,0 +1,74 @@
+{
+  "platform": "eos",
+  "version": "cEOSarm-lab 4.35.8M",
+  "docker_image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "network": "none",
+  "runner_revision": "ff3e739bbe61ddb499f23ef571f67feae77e7788",
+  "runner_sha256": {
+    "lab/batch.py": "a0953b3ddc807417354b5b075bb22a8a2c394e113fd4faff70444e7f48b0900c",
+    "lab/eos/run.sh": "b6f06bf1238ea000bc285cb35fd4b3f4f8a38a91ecf240eaf7e741dd011a1866",
+    "lab/eos/environment.py": "02b4e2574fe2f88cdc9774a935a7e7a1dec8df54ea4f0875a5613b0037af59a4",
+    "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+    "lab/eos/campaign/run.py": "e5ae90f3e7cd6cd71728ac46e649e57ca98ce39b01c878aad2564b0e50a60a3d",
+    "lab/sonic/campaign-chassis-9.json": "d4c8a0df7d4427caf4a0411517658f9e216e44950f2e8266c03048fb9fe969e0",
+    "lab/sonic/campaign-thermal-4.json": "545c7ac243b855313fd6b0999260a75b8429bece8e358e159b2286c56363c4e0",
+    "lab/sonic/verify_readback.py": "977566e9fa8481db86716d306493f811a855b82e32c05502a51c3bd8a6ba6f5e",
+    "lab/sonic/export_campaign.py": "49273abc865e4e5607838215e5f67534d09ec8ddbed503a8f503f45262a83a34",
+    "lab/sonic/run.sh": "7c1ad73029c34dae83ede36da3d96c60ca9179abc1aa8d4ae1281d09988a64c0"
+  },
+  "finished_utc": "2027-01-01T20:02:52Z",
+  "scope": "Eighteen cEOS software configuration transitions with two reads after each, alongside thirteen SONiC CONFIG_DB input-field comparisons. No physical sensors, fan actuation, thermal events or module changes were tested.",
+  "observations_sha256": "6df463bdde3645ac9b8fb8d91e3f1ed81f086672da56b5b9e2b5c24e4f391d48",
+  "sonic_image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "sonic_artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "sonic_matched_input_sha256": {
+    "sonic-chassis-thermal-fast": "6590277dfe6615ead99ccbe1bc817b885d9573a9f225e8e41a223b2ce9a8a6e9",
+    "sonic-chassis-thermal-slow": "db8d307c1e9fc534b1a8eb410514dc5f0408e4d200b0747553bc7282cf08a5ea",
+    "sonic-chassis-thermal-status": "4c34b19a81faa21f7357478f328203151cd61f9fababaa8ca25c93922f02c066",
+    "sonic-chassis-thermal-interval": "2df8852647e14894a82f6dd26aecb1774e33c28ef60b9b0ff1cc8c44513f99dd",
+    "sonic-chassis-linecards": "d1a5a94a60238c4beac84afbccf2d209520c96e108ea24a46e7b88632fd5a160",
+    "sonic-chassis-fabric": "7431d9301418a876419d14768b2d3aa98f14a2f1d30e4b0a3320d002db47143d",
+    "sonic-chassis-switch-host": "721a4e8585f2f25957e9d0fc2dcaecfef278e0ac0caabd4b89a15f1bf8c80914",
+    "sonic-chassis-voq-pair": "49b8aef178a51f70d661be15b25ff8f2f1b93c38dcf4a1edbb3fa0e83e7db85f",
+    "sonic-chassis-voq-fabric": "769c7552bd989e7df18ebe7c7475808d6543c232a8ace38c124f66aaf70ae24b",
+    "sonic-chassis-thermal-fast-disabled": "628cbbd61bc429e725cc97e40f4023bd555c869f8e865e082c1fe905a3c73b42",
+    "sonic-chassis-thermal-slow-enabled": "7e1ea7c8214e324a574157306fcd02406d331e57ed29fd8bc6eb39997fba8981",
+    "sonic-chassis-thermal-min-interval": "d15afa06358211cf5d12f5cd582bfa836659427c010522801eed0d3fb0b23f3e",
+    "sonic-chassis-thermal-max-interval": "a24cdc2b02855282ff2bd567fc1f1680551318386c4a48ecb47837a8df562174"
+  },
+  "batch": {
+    "results": {
+      "eos": {
+        "inputs": [
+          "environment"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 55.3,
+        "passed": 18,
+        "failed": 0
+      },
+      "sonic": {
+        "inputs": [
+          "campaign-chassis-9.json",
+          "campaign-thermal-4.json"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 81.4,
+        "passed": 13,
+        "failed": 0
+      }
+    },
+    "simultaneously_running": [
+      "eos",
+      "sonic"
+    ],
+    "observed_overlaps": [
+      [
+        "eos",
+        "sonic"
+      ]
+    ],
+    "elapsed_seconds": 81.5
+  }
+}

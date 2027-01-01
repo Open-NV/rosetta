@@ -12,6 +12,7 @@ from opennv_rosetta.sonic_paths import validate
 ROOT = Path(__file__).resolve().parents[2]
 LAB = ROOT / "lab/sonic"
 PLAN = json.loads((LAB / "campaign-chassis-9.json").read_text())
+THERMAL = json.loads((LAB / "campaign-thermal-4.json").read_text())
 CASES = {
     item["id"]: item for item in json.loads((ROOT / "fixtures/research/sonic.json").read_text())
 }
@@ -34,12 +35,15 @@ def test_complete_fixed_plan_pins_image_and_resource_limits():
     previous = json.loads((LAB / "campaign-flex-30.json").read_text())
     assert PLAN["campaign_id"] == "sonic-chassis-9"
     for key in ("artifact_sha256", "image_config_id", "build_label", "source_revision", "limits"):
-        assert PLAN[key] == previous[key]
+        assert PLAN[key] == THERMAL[key] == previous[key]
     assert len(set(PLAN["source_fixture_ids"])) == len(PLAN["source_fixture_ids"]) == 9
-    assert set(PLAN["source_fixture_ids"]) == {k for k in CASES if k.startswith("sonic-chassis-")}
+    assert THERMAL["campaign_id"] == "sonic-thermal-4"
+    ids = PLAN["source_fixture_ids"] + THERMAL["source_fixture_ids"]
+    assert len(ids) == len(set(ids)) == 13
+    assert set(ids) == {k for k in CASES if k.startswith("sonic-chassis-")}
 
 
-@pytest.mark.parametrize("name", PLAN["source_fixture_ids"])
+@pytest.mark.parametrize("name", PLAN["source_fixture_ids"] + THERMAL["source_fixture_ids"])
 def test_plan_inputs_are_in_schema_and_roundtrip_exactly(name):
     case = CASES[name]
     assert safe_fixture(case)

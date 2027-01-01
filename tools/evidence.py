@@ -25,6 +25,7 @@ VECTOR_FEATURE = {
     "eoslog": "Syslog",
     "medhcp6": "DHCPv6",
     "dhcpv6": "DHCPv6",
+    "cooling": "Environmental alarms",
     "medhcp4": "DHCP relay",
     "metrack": "Endpoint tracking",
     "mebgp": "Redistribution",

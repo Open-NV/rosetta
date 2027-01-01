@@ -4806,3 +4806,13 @@ iosxe-dhcpv6-fixed-and-dynamic|DHCPv6
 iosxe-dhcpv6-timed-static-and-dns|DHCPv6
 nxos-dhcpv6-inherit-and-override|DHCPv6
 nxos-dhcpv6-explicit-source-egress|DHCPv6
+sonic-chassis-thermal-fast-disabled|Environmental alarms
+sonic-chassis-thermal-slow-enabled|Environmental alarms
+sonic-chassis-thermal-min-interval|Environmental alarms
+sonic-chassis-thermal-max-interval|Environmental alarms
+eos-cooling-protective-defaults|Environmental alarms
+eos-cooling-no-overrides|Environmental alarms
+eos-cooling-default-resets|Environmental alarms
+eos-cooling-fixed-speed-monitor|Environmental alarms
+eos-cooling-fault-overrides|Environmental alarms
+eos-cooling-mixed-fan-fault|Environmental alarms

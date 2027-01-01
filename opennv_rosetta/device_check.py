@@ -1242,6 +1242,15 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
             issues.add("nxos-poap-reload-with-saved-config-review-required")
     if "cisco-boot" in device:
         issues.add("cisco-boot-filesystem-and-recovery-review-required")
+    if environment := device.get("eos-environment"):
+        issues.add("eos-cooling-policy-and-sensor-review-required")
+        if "ignore" in (
+            environment.get("overheat-action"),
+            environment.get("insufficient-fans-action"),
+        ):
+            issues.add("eos-automatic-thermal-shutdown-override")
+        if environment.get("fan-speed", {}).get("mode") == "override":
+            issues.add("eos-manual-fan-speed-override")
     if "eos-boot" in device:
         issues.add("eos-boot-image-and-console-recovery-review-required")
     if "xr-bootz" in device:

@@ -11,8 +11,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [334](../fixtures/research/iosxe_sdwan.json) | 324 | 0 | 105 |
 | nxos | [249](../fixtures/typed/nxos.json) | [476](../fixtures/research/nxos.json) | 451 | 0 | 151 |
 | iosxr | [192](../fixtures/typed/iosxr.json) | [594](../fixtures/research/iosxr.json) | 519 | 52 | 146 |
-| eos | [260](../fixtures/typed/eos.json) | [653](../fixtures/research/eos.json) | 632 | 0 | 169 |
-| sonic | [147](../fixtures/typed/sonic.json) | [743](../fixtures/research/sonic.json) | 731 | 0 | 196 |
+| eos | [274](../fixtures/typed/eos.json) | [659](../fixtures/research/eos.json) | 639 | 0 | 169 |
+| sonic | [147](../fixtures/typed/sonic.json) | [747](../fixtures/research/sonic.json) | 735 | 0 | 196 |
 | vyos | [260](../fixtures/typed/vyos.json) | [649](../fixtures/research/vyos.json) | 638 | 0 | 180 |
 
 ## ios
@@ -2974,7 +2974,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-ipv6-address-locking-port | ipv6-first-hop-security | Typed | [Source](https://www.arista.com/en/um-eos/eos-ip-address-locking) |
 | eos-ipv4-icmp-redirect-control | icmp-and-path-discovery | Typed | [Source](https://www.arista.com/en/um-eos/eos-ipv4) |
 | eos-ip-counters-layer3 | counters-and-thresholds | Typed | [Source](https://www.arista.com/en/um-eos/eos-ingress-and-egress-per-port-for-ipv4-and-ipv6-counters) |
-| eos-overheat-shutdown-policy | environmental-alarms | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-environment-commands) |
+| eos-overheat-shutdown-policy | environmental-alarms | Typed | [Source](https://www.arista.com/en/um-eos/eos-environment-commands) |
 | eos-bmp-enable-no-station | bgp-monitoring | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 | eos-vpls-address-family | vpls | Typed | [Source](https://www.arista.com/assets/data/pdf/user-manual/EOS-User-Manual.pdf#page=3786) |
 | eos-ipfix-sampled-tracker | netflow-and-ipfix | Typed | [Source](https://www.arista.com/en/um-eos/eos-sampled-flow-tracking) |
@@ -3459,6 +3459,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-rr-interchange-mixed | bgp | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 | eos-rr-interchange-ipv6 | bgp | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 | eos-rr-interchange-dual | bgp | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-cooling-protective-defaults | environmental-alarms | Typed | [Source](https://www.arista.com/en/um-eos/eos-environment-commands) |
+| eos-cooling-no-overrides | environmental-alarms | Typed | [Source](https://www.arista.com/en/um-eos/eos-environment-commands) |
+| eos-cooling-default-resets | environmental-alarms | Typed | [Source](https://www.arista.com/en/um-eos/eos-environment-commands) |
+| eos-cooling-fixed-speed-monitor | environmental-alarms | Typed | [Source](https://www.arista.com/en/um-eos/eos-environment-commands) |
+| eos-cooling-fault-overrides | environmental-alarms | Typed | [Source](https://www.arista.com/en/um-eos/eos-environment-commands) |
+| eos-cooling-mixed-fan-fault | environmental-alarms | Typed | [Source](https://www.arista.com/en/um-eos/eos-environment-commands) |
 
 ## sonic
 
@@ -4207,6 +4213,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-rr-interchange-dual | bgp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-neighbor.yang) |
 | sonic-rr-interchange-limit | bgp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-neighbor.yang) |
 | sonic-rr-interchange-disabled | bgp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-neighbor.yang) |
+| sonic-chassis-thermal-fast-disabled | sonic-asic-sensors | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-asic-sensors.yang) |
+| sonic-chassis-thermal-slow-enabled | sonic-asic-sensors | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-asic-sensors.yang) |
+| sonic-chassis-thermal-min-interval | sonic-asic-sensors | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-asic-sensors.yang) |
+| sonic-chassis-thermal-max-interval | sonic-asic-sensors | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-asic-sensors.yang) |
 
 ## vyos
 

@@ -69,7 +69,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Packet capture | P | [local-readback 310](#source-310) | — | [Strict 1](../../fixtures/research/sonic.json#L899) | Embedded capture, direction, circular buffer, ACL and export |
 | Active probes | P | [documented 818](#source-818) · [caveat 819](#source-819) · [local-readback 825](#source-825) | — | [Strict 10](../../fixtures/research/sonic.json#L2502) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
 | Counters and thresholds | P | [local-readback 232](#source-232) · [local-readback 634](#source-634) · [local-readback 678](#source-678) · [local-readback 679](#source-679) · [local-readback 680](#source-680) · [local-readback 681](#source-681) | — | [Strict 7](../../fixtures/research/sonic.json#L423) | Counter width, refresh, clear, link transitions, rates and storms |
-| Environmental alarms | H | [local-readback 607](#source-607) | — | [Strict 4](../../fixtures/research/sonic.json#L1809) · [Plan 1](../../fixtures/hardware/sonic.json#L93) | Power budget, sensors, fan thresholds and failure notifications |
+| Environmental alarms | H | [local-readback 607](#source-607) · [local-readback 1781](#source-1781) | — | [Strict 8](../../fixtures/research/sonic.json#L1809) · [Plan 1](../../fixtures/hardware/sonic.json#L93) | Power budget, sensors, fan thresholds and failure notifications |
 
 ## Interfaces
 
@@ -3342,3 +3342,9 @@ All 30 echo requests returned after convergence across five stages. No hardware,
 **local-readback** · [SONiC VS master.1318746-cbd805516 route reflector variants](../../fixtures/captures/sonic/campaigns/sonic-reflector-6/manifest.json)
 
 All six CONFIG_DB reads matched the submitted rows. Includes mixed roles, two unicast families, a receive limit and an explicitly disabled client. BGP neighbor establishment and route propagation remain unverified on this image.
+
+### Source 1781
+
+**local-readback** · [Docker VS master.1318746-cbd805516 thermal limits](../../fixtures/captures/sonic/campaigns/sonic-thermal-4/manifest.json)
+
+All four additional ASIC_SENSORS inputs matched stored fields, including one and 999 seconds with and without a status. Nine earlier chassis cases were replayed in the same batch. No physical sensor or sampling timing was tested.

@@ -4569,5 +4569,47 @@
     "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
     "assumption": "Both clients use IPv4 transport for IPv4 and IPv6 unicast. Check implicit defaults and next-hop reachability. Check BGP adjacency, reflected paths, loop prevention and withdrawal separately.",
     "native": "router bgp 64512\n router-id 192.0.2.101\n neighbor 192.0.2.102 remote-as 64512\n neighbor 192.0.2.102 route-reflector-client\n neighbor 192.0.2.99 remote-as 64512\n neighbor 192.0.2.99 route-reflector-client\n address-family ipv4\n  neighbor 192.0.2.102 activate\n  neighbor 192.0.2.99 activate\n address-family ipv6\n  neighbor 192.0.2.102 activate\n  neighbor 192.0.2.99 activate\n!\n"
+  },
+  {
+    "id": "eos-cooling-protective-defaults",
+    "feature": "environmental-alarms",
+    "source": "https://www.arista.com/en/um-eos/eos-environment-commands",
+    "assumption": "Explicitly restore the two shutdown protections and automatic fan control. EOS removes the corresponding overrides from the saved running configuration. Verify on the specific chassis.",
+    "native": "environment overheat action shutdown\nenvironment insufficient-fans action shutdown\nenvironment fan-speed auto\n"
+  },
+  {
+    "id": "eos-cooling-no-overrides",
+    "feature": "environmental-alarms",
+    "source": "https://www.arista.com/en/um-eos/eos-environment-commands",
+    "assumption": "Global removal commands are distinct input forms. Compare the running configuration before and after restoring protection on a dedicated lab system.",
+    "native": "no environment overheat action\nno environment insufficient-fans action\nno environment fan-speed\n"
+  },
+  {
+    "id": "eos-cooling-default-resets",
+    "feature": "environmental-alarms",
+    "source": "https://www.arista.com/en/um-eos/eos-environment-commands",
+    "assumption": "Preserve all three explicit resets in a change set even though a fresh running configuration omits them. Inspect the hardware status separately.",
+    "native": "default environment overheat action\ndefault environment insufficient-fans action\ndefault environment fan-speed\n"
+  },
+  {
+    "id": "eos-cooling-fixed-speed-monitor",
+    "feature": "environmental-alarms",
+    "source": "https://www.arista.com/en/um-eos/eos-environment-commands",
+    "assumption": "Offline audit of fixed fan speed with automatic shutdown. Arista warns against manual overrides without vendor direction. Do not apply this example to hardware.",
+    "native": "environment insufficient-fans action shutdown\nenvironment fan-speed override 100\n"
+  },
+  {
+    "id": "eos-cooling-fault-overrides",
+    "feature": "environmental-alarms",
+    "source": "https://www.arista.com/en/um-eos/eos-environment-commands",
+    "assumption": "Synthetic audit case for detecting both shutdown overrides with automatic fan control. Arista warns of possible equipment damage. Do not apply this example to hardware.",
+    "native": "environment overheat action ignore\nenvironment insufficient-fans action ignore\nenvironment fan-speed auto\n"
+  },
+  {
+    "id": "eos-cooling-mixed-fan-fault",
+    "feature": "environmental-alarms",
+    "source": "https://www.arista.com/en/um-eos/eos-environment-commands",
+    "assumption": "Synthetic audit case with only one automatic shutdown overridden. Check that the order of independent controls does not swap the two actions. Do not apply this example to hardware.",
+    "native": "environment insufficient-fans action ignore\nenvironment overheat action shutdown\n"
   }
 ]
