@@ -755,6 +755,8 @@ def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str
         manifest_path = DHCPV6_CASE_SET_PATH.with_name("dhcpv6-v2.json")
     elif case_set_id == "eos-dhcpv6-server-v1":
         manifest_path = DHCPV6_CASE_SET_PATH
+    elif case_set_id == "eos-esi-v1":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("esi-v1.json")
     elif case_set_id == "eos-fabric-v1":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("fabric-v1.json")
     elif case_set_id == "eos-access-v1":
@@ -1271,6 +1273,7 @@ def run_campaign(
             "eos-dhcpv6-server-v2",
             "eos-fabric-v1",
             "eos-fabric-canonical-v1",
+            "eos-esi-v1",
             "eos-access-v1",
         }
         for case in cases:

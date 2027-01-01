@@ -1,0 +1,253 @@
+{
+  "case_set_id": "eos-esi-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "Port-Channel",
+    "evpn ethernet-segment",
+    "channel-group",
+    "lacp system-id",
+    "vlan 120"
+  ],
+  "cases": [
+    {
+      "id": "access-bundle",
+      "source": "https://www.arista.com/en/um-eos/eos-port-channels-and-lacp",
+      "assumption": "One active LACP member with an explicit access VLAN. No remote endpoint.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "vlan 120",
+          "mode": "vlan"
+        },
+        {
+          "command": "exit",
+          "mode": "global"
+        },
+        {
+          "command": "interface Port-Channel10",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport access vlan 120",
+          "mode": "interface"
+        },
+        {
+          "command": "exit",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "channel-group 10 mode active",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "vlan 120",
+        "interface Port-Channel10",
+        "   switchport access vlan 120",
+        "interface Ethernet1",
+        "   channel-group 10 mode active"
+      ]
+    },
+    {
+      "id": "manual-actor-interface",
+      "source": "https://www.arista.com/en/um-eos/eos-configuring-evpn",
+      "assumption": "Check whether the shared LACP system ID is retained at Port-Channel scope alongside a static Ethernet segment.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Port-Channel10",
+          "mode": "interface"
+        },
+        {
+          "command": "evpn ethernet-segment",
+          "mode": "fabric-es"
+        },
+        {
+          "command": "identifier 0000:0000:0000:0000:0010",
+          "mode": "fabric-es"
+        },
+        {
+          "command": "route-target import 02:00:00:00:00:10",
+          "mode": "fabric-es"
+        },
+        {
+          "command": "exit",
+          "mode": "interface"
+        },
+        {
+          "command": "lacp system-id 0200.0000.0010",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Port-Channel10",
+        "   evpn ethernet-segment",
+        "      identifier 0000:0000:0000:0000:0010",
+        "      route-target import 02:00:00:00:00:10",
+        "   lacp system-id 0200.0000.0010"
+      ]
+    },
+    {
+      "id": "manual-actor-segment",
+      "source": "https://www.arista.com/en/um-eos/eos-configuring-evpn",
+      "assumption": "Check the Ethernet segment prompt shown in the guide separately from the interface-level command.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Port-Channel20",
+          "mode": "interface"
+        },
+        {
+          "command": "evpn ethernet-segment",
+          "mode": "fabric-es"
+        },
+        {
+          "command": "identifier 0000:0000:0000:0000:0020",
+          "mode": "fabric-es"
+        },
+        {
+          "command": "route-target import 02:00:00:00:00:20",
+          "mode": "fabric-es"
+        },
+        {
+          "command": "lacp system-id 0200.0000.0020",
+          "mode": "fabric-es"
+        }
+      ],
+      "expected": [
+        "interface Port-Channel20",
+        "   evpn ethernet-segment",
+        "      identifier 0000:0000:0000:0000:0020",
+        "      route-target import 02:00:00:00:00:20",
+        "      lacp system-id 0200.0000.0020"
+      ]
+    },
+    {
+      "id": "automatic-identifier",
+      "source": "https://www.arista.com/en/um-eos/eos-vxlan-configuration",
+      "assumption": "Check retention of automatic derivation with an explicit import target. No customer LACP partner supplies a key.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Port-Channel30",
+          "mode": "interface"
+        },
+        {
+          "command": "evpn ethernet-segment",
+          "mode": "fabric-es"
+        },
+        {
+          "command": "identifier auto lacp",
+          "mode": "fabric-es"
+        },
+        {
+          "command": "route-target import 02:00:00:00:00:30",
+          "mode": "fabric-es"
+        }
+      ],
+      "expected": [
+        "interface Port-Channel30",
+        "   evpn ethernet-segment",
+        "      identifier auto lacp",
+        "      route-target import 02:00:00:00:00:30"
+      ]
+    },
+    {
+      "id": "single-active",
+      "source": "https://www.arista.com/en/um-eos/eos-vxlan-configuration",
+      "assumption": "Static single-active segment without a partner. No election is observed.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Port-Channel40",
+          "mode": "interface"
+        },
+        {
+          "command": "evpn ethernet-segment",
+          "mode": "fabric-es"
+        },
+        {
+          "command": "identifier 0000:0000:0000:0000:0040",
+          "mode": "fabric-es"
+        },
+        {
+          "command": "route-target import 02:00:00:00:00:40",
+          "mode": "fabric-es"
+        },
+        {
+          "command": "redundancy single-active",
+          "mode": "fabric-es"
+        }
+      ],
+      "expected": [
+        "interface Port-Channel40",
+        "   evpn ethernet-segment",
+        "      identifier 0000:0000:0000:0000:0040",
+        "      route-target import 02:00:00:00:00:40",
+        "      redundancy single-active"
+      ]
+    },
+    {
+      "id": "preferred-forwarder",
+      "source": "https://www.arista.com/en/um-eos/eos-vxlan-configuration",
+      "assumption": "Single-active segment with preference and no preemption. No failure or recovery test.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Port-Channel50",
+          "mode": "interface"
+        },
+        {
+          "command": "evpn ethernet-segment",
+          "mode": "fabric-es"
+        },
+        {
+          "command": "identifier 0000:0000:0000:0000:0050",
+          "mode": "fabric-es"
+        },
+        {
+          "command": "route-target import 02:00:00:00:00:50",
+          "mode": "fabric-es"
+        },
+        {
+          "command": "redundancy single-active",
+          "mode": "fabric-es"
+        },
+        {
+          "command": "designated-forwarder election algorithm preference 10000 dont-preempt",
+          "mode": "fabric-es"
+        }
+      ],
+      "expected": [
+        "interface Port-Channel50",
+        "   evpn ethernet-segment",
+        "      identifier 0000:0000:0000:0000:0050",
+        "      route-target import 02:00:00:00:00:50",
+        "      redundancy single-active",
+        "      designated-forwarder election algorithm preference 10000 dont-preempt"
+      ]
+    }
+  ]
+}
