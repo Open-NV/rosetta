@@ -17,6 +17,8 @@ Standalone trials include [SONiC fabric](sonic/README.md#priority-maps-schedulin
 
 ## Parallel lab batches
 
+[Time service and recovery](../docs/vyos-ntp.md) runs a VyOS router alongside eight SONiC database checks. Use `python -m lab.batch --vyos ntp-recovery --sonic campaign-ntp-8.json`. Two saved configurations left chrony unresponsive in the virtual router. The test checks that removing each setting restores it.
+
 [Static MAC translation](../docs/openconfig-fdb.md) checks the EOS port status, MAC table and traffic after adding and removing IOS XE access and NX-OS trunk entries. Run `python -m lab.batch --eos fdb-openconfig`. The [recording](../fixtures/captures/eos/fdb/openconfig/) includes both Cisco inputs, the OpenConfig data and EOS commands.
 
 [MACsec policy checks](../docs/openconfig-macsec.md) run seven Cisco translations on one cEOS switch alongside four SONiC database comparisons. Run `python -m lab.batch --eos macsec-portable --sonic-macsec`. Add `--plan` to check capacity without starting guests.
@@ -40,7 +42,7 @@ Remove `--plan` to start the guests. Docker runs independent systems together wh
 | `--eos-access` | [All 13 access switch groups in one boot](#reuse-one-arista-switch-for-several-checks) | 3 GiB |
 | `--sonic` | `campaign-thermal-4.json`, `campaign-port-rates-7.json` or `campaign-lldp-10.json` | 3 GiB |
 | `--sonic-ospf-paths` | [Two Ethernet links with changing OSPF costs](../docs/ospf-paths.md) | 512 MiB |
-| `--vyos` | `extra`, `bridgeisolation`, `bridgeproxy`, [packet capture](../docs/vyos-monitor-traffic.md) with `packet-directions` or [CDP and LLDP](discovery/README.md) with `cdp-wire` | 3 GiB |
+| `--vyos` | [Time service](../docs/vyos-ntp.md) with `ntp-review` or `ntp-recovery`, `extra`, `bridgeisolation`, `bridgeproxy`, [packet capture](../docs/vyos-monitor-traffic.md) with `packet-directions` or [CDP and LLDP](discovery/README.md) with `cdp-wire` | 3 GiB |
 | `--iosxe` | [DHCPv6 prefix delegation](c8000v/README.md#dhcpv6-prefix-delegation) with `dhcpv6-pd`, [EoGRE](c8000v/README.md#eogre-serial-evidence) with `eogre`, [Ethernet uplink tracking](c8000v/README.md#ethernet-link-tracking) with `links`, `handoff` or [software package checks](c8000v/README.md#check-the-reported-software-levels) with `levels` on standalone Catalyst 8000V | 6 GiB |
 | `--nxos` | Experimental Nexus 9300v boot attempt | 6 GiB |
 
@@ -49,6 +51,17 @@ Each guest uses at most one CPU. The planner subtracts current container memory 
 For batches that include VyOS, use an interactive terminal. The runner asks for the live ISO console password once before booting any guest and sends it through a private pipe to the VyOS launcher. The other runners get no console input. The `--plan` option skips this prompt.
 
 Each run prints its private directory under the lab cache. Check `summary.json` for observed overlap, elapsed time, runner exit codes and validated counts for EOS, SONiC, the IOS XE EoGRE check and the VyOS bridge tests. EoGRE report validation replays the fixed capture and counts exact settings present in both reads. The [local proxy ARP test](vyos/bridgeproxy/README.md) repeats the pings in both orders and compares the clients' neighbor entries. A completed traffic trial with a mismatch shows the counts and retains its failing exit code. For other VM tests, check the phase report for the actual outcome. A completed VM process alone says nothing about which commands worked. Keep raw logs, credentials and images private.
+
+### Preview a mixed lab
+
+To see which guests fit together on your machine, run the planner. This reads Docker capacity and starts no guests. The example includes an experimental Nexus boot, so a scheduled slot alone cannot establish a successful device check.
+
+```sh
+python -m lab.batch --plan --vyos ntp-recovery --sonic campaign-ntp-8.json \
+  --eos campaign-link-openconfig --iosxe ethernet --nxos
+```
+
+The [offline replay](../docs/snippet-replay.md) includes all eight profiles. The batch runner has no local guest for classic IOS, IOS XR or controller-managed IOS XE. A standalone IOS XE router cannot verify controller behavior.
 
 ### Reuse one Arista switch for several checks
 

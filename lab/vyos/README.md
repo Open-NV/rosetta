@@ -12,6 +12,8 @@ See the [isolated EVPN bond trial](evpnbond/README.md) for the mode, physical me
 
 The [nested configuration lab](brace/) captured seven settings in both configuration views after commit. The third guest completed after two earlier timeouts.
 
+[NTP settings and service recovery](../../docs/vyos-ntp.md) checks the saved configuration, the time service and what happens when each timestamp setting is removed.
+
 ## Requirements
 
 - macOS with Python 3, Docker Desktop, and `curl`

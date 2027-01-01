@@ -1,0 +1,52 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-ntp-8",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 8,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "sonic-ntp-association-named",
+      "status": "passed",
+      "input_sha256": "4102191631d08fd1dcca30de9831b17f29030180f9d606803e88f69286449e92"
+    },
+    {
+      "case_id": "sonic-ntp-association-pool",
+      "status": "passed",
+      "input_sha256": "ea17d37ac51e69ff60f9aa37df8fd556301db531d8871eddcfa4b0d55c0001ac"
+    },
+    {
+      "case_id": "sonic-ntp-association-mixed",
+      "status": "passed",
+      "input_sha256": "2e6b975594e8c4404e8dd985e70cf07ac5ee0bc5a3f4e8f4c7a359b04c767a2e"
+    },
+    {
+      "case_id": "sonic-ntp-association-omitted",
+      "status": "passed",
+      "input_sha256": "22e23d414d6394e06d022f97b307230d86849b241d3d87b23d569b2bdb765d7b"
+    },
+    {
+      "case_id": "sonic-ntp-portable-pool",
+      "status": "passed",
+      "input_sha256": "67652d693c76913726ca40fb7e0badd0e73dc3745383ead39f0c4c946643961c"
+    },
+    {
+      "case_id": "sonic-ntp-named-burst",
+      "status": "passed",
+      "input_sha256": "ed6d5da7e992039100305ea350f708a311568675980e41fca15732bbe51c6120"
+    },
+    {
+      "case_id": "sonic-ntp-two-pools",
+      "status": "passed",
+      "input_sha256": "c52ce36521e348321cf8c1d52c70c88a4111adafea785ef840b1559b097ab2fe"
+    },
+    {
+      "case_id": "sonic-ntp-numeric-burst",
+      "status": "passed",
+      "input_sha256": "8185c0e7c15bcd7393d3cb27e494984ba29173a9c5ad709dacc4dc00682a8734"
+    }
+  ]
+}

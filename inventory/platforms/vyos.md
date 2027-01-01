@@ -29,7 +29,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Domain and resolver | V | [local-readback 208](#source-208) | [Path](../schema/search.md#match-vyos-domain-and-resolver) | [Vector 2](../../fixtures/typed/vyos.json#L1086) · [Strict 1](../../fixtures/research/vyos.json#L318) | Domain suffix, search order, VRF, v4/v6, source interface |
 | Banners | V | [local-readback 1102](#source-1102) · [local-readback 1103](#source-1103) | [Path](../schema/search.md#match-vyos-banners) | [Strict 4](../../fixtures/research/vyos.json#L339) | Login, MOTD, exec, arbitrary delimiters, empty lines and Unicode |
 | Clock | V | [local-readback 1102](#source-1102) · [local-readback 1103](#source-1103) | [Path](../schema/search.md#match-vyos-clock) | [Strict 2](../../fixtures/research/vyos.json#L325) | Time zone, DST recurrence, UTC offset and local logging |
-| NTP | V | [local-readback 22](#source-22) · [local-readback 208](#source-208) · [documented 839](#source-839) · [local-readback 844](#source-844) · [local-incomplete 1451](#source-1451) · [local-incomplete 1452](#source-1452) · [local-readback 1456](#source-1456) | [Path](../schema/search.md#match-vyos-ntp) | [Vector 3](../../fixtures/typed/vyos.json#L1171) · [Strict 6](../../fixtures/research/vyos.json#L164) | Server, peer, prefer, polling, version, source VRF and authentication |
+| NTP | V | [local-readback 22](#source-22) · [local-readback 208](#source-208) · [documented 839](#source-839) · [local-readback 844](#source-844) · [local-incomplete 1451](#source-1451) · [local-incomplete 1452](#source-1452) · [local-readback 1456](#source-1456) · [local-readback 1786](#source-1786) · [local-rejection 1787](#source-1787) · [local-mismatch 1788](#source-1788) | [Path](../schema/search.md#match-vyos-ntp) | [Vector 3](../../fixtures/typed/vyos.json#L1171) · [Strict 36](../../fixtures/research/vyos.json#L164) | Server, peer, prefer, polling, version, source VRF and authentication |
 | PTP and SyncE | ? | [platform-limit 823](#source-823) · [platform-limit 895](#source-895) | [Path](../schema/search.md#match-vyos-ptp-and-synce) | — | Boundary and transparent clocks, profiles, timestamping, DPLL lock |
 | Management VRF | V | [local-readback 625](#source-625) · [local-readback 626](#source-626) · [local-control-plane 627](#source-627) | — | [Strict 1](../../fixtures/research/vyos.json#L955) | Out-of-band address, IPv6, gateway, source selection and leakage |
 | Console and VTY | P | — | [Path](../schema/search.md#match-vyos-console-and-vty) | [Vector 3](../../fixtures/typed/vyos.json#L4344) · [Strict 1](../../fixtures/research/vyos.json#L689) | Line ranges, timeout, access-class, transport and terminal settings |
@@ -1794,3 +1794,21 @@ Removing the OSPF process left an empty set protocols line that was absent at st
 **local-operation** · [VyOS rolling 2026.12.24-0014 directional captures](../../fixtures/captures/vyos/packet-directions/trial-1/provenance.json)
 
 IPv4 and IPv6 foreground counts matched three and two packets. Saved captures verified three IPv4 replies and two IPv6 requests with zero reverse packets and zero drops. Temporary files deleted. No persistent setting tested.
+
+### Source 1786
+
+**local-readback** · [VyOS 2026.12.24-0014 rolling NTP server settings](../../fixtures/captures/vyos/ntp-review/settings.json)
+
+Two reads per step confirmed the transport port, peer options, pool, NTS flag, client prefixes, stratum, leap policy and loopback bindings. The service stayed active through those changes. No upstream was reachable.
+
+### Source 1787
+
+**local-rejection** · [VyOS 2026.12.24-0014 rolling NTP commit checks](../../fixtures/captures/vyos/ntp-review/settings.json)
+
+A peer using PTP without the global transport and three explicit timestamp filters were rejected. Both reads after each rejection kept the previous configuration.
+
+### Source 1788
+
+**local-mismatch** · [VyOS 2026.12.24-0014 rolling NTP timestamp recovery](../../fixtures/captures/vyos/ntp-review/recovery.json)
+
+The guest saved eth0 timestamping both alone and with receive-filter none. Both times chrony stopped responding and recovered after removal. The wildcard left chrony responsive. Physical timestamps and clock accuracy remain unverified.

@@ -12,8 +12,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos | [249](../fixtures/typed/nxos.json) | [476](../fixtures/research/nxos.json) | 451 | 0 | 151 |
 | iosxr | [192](../fixtures/typed/iosxr.json) | [594](../fixtures/research/iosxr.json) | 519 | 52 | 146 |
 | eos | [274](../fixtures/typed/eos.json) | [659](../fixtures/research/eos.json) | 639 | 0 | 169 |
-| sonic | [147](../fixtures/typed/sonic.json) | [767](../fixtures/research/sonic.json) | 755 | 0 | 210 |
-| vyos | [260](../fixtures/typed/vyos.json) | [649](../fixtures/research/vyos.json) | 638 | 0 | 180 |
+| sonic | [147](../fixtures/typed/sonic.json) | [771](../fixtures/research/sonic.json) | 759 | 0 | 211 |
+| vyos | [260](../fixtures/typed/vyos.json) | [679](../fixtures/research/vyos.json) | 668 | 0 | 188 |
 
 ## ios
 
@@ -4237,6 +4237,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-hft-secure-collector | sonic-high-frequency-telemetry | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-high-frequency-telemetry.yang) |
 | sonic-hft-local-collector | sonic-high-frequency-telemetry | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-high-frequency-telemetry.yang) |
 | sonic-hft-insecure-endpoint-review | sonic-high-frequency-telemetry | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-high-frequency-telemetry.yang) |
+| sonic-ntp-portable-pool | ntp-association | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ntp.yang) |
+| sonic-ntp-named-burst | ntp-association | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ntp.yang) |
+| sonic-ntp-two-pools | ntp-association | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ntp.yang) |
+| sonic-ntp-numeric-burst | ntp-association | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ntp.yang) |
 
 ## vyos
 
@@ -4891,3 +4895,33 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-rr-interchange-ipv6 | bgp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
 | vyos-rr-interchange-dual | bgp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
 | vyos-rr-interchange-limit | bgp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-ntp-timestamp-all-interfaces | ntp-hardware-timestamp | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_ntp.xml.in) |
+| vyos-ntp-timestamp-eth0 | ntp-hardware-timestamp | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_ntp.xml.in) |
+| vyos-ntp-filter-all | ntp-hardware-timestamp | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_ntp.xml.in) |
+| vyos-ntp-filter-ntp | ntp-hardware-timestamp | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_ntp.xml.in) |
+| vyos-ntp-filter-ptp | ntp-hardware-timestamp | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_ntp.xml.in) |
+| vyos-ntp-filter-none | ntp-hardware-timestamp | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_ntp.xml.in) |
+| vyos-ntp-ipv4-upstream | ntp-client | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/ntp.html) |
+| vyos-ntp-ipv6-upstream | ntp-client | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/ntp.html) |
+| vyos-ntp-fqdn-upstream | ntp-client | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/ntp.html) |
+| vyos-ntp-fqdn-pool | ntp-client | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/ntp.html) |
+| vyos-ntp-server-poll-bounds | ntp-client | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_ntp.xml.in) |
+| vyos-ntp-server-presend | ntp-client | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_ntp.xml.in) |
+| vyos-ntp-server-prefer | ntp-client | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_ntp.xml.in) |
+| vyos-ntp-server-noselect | ntp-client | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_ntp.xml.in) |
+| vyos-ntp-server-nts | ntp-client-security | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/ntp.html) |
+| vyos-ntp-server-interleave | ntp-client | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/ntp.html) |
+| vyos-ntp-server-f323 | ntp-client | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_ntp.xml.in) |
+| vyos-ntp-leap-second-smear | ntp-server | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/ntp.html) |
+| vyos-ntp-local-stratum | ntp-server | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_ntp.xml.in) |
+| vyos-ntp-allow-client | ntp-server | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/ntp.html) |
+| vyos-ntp-listen-addresses | ntp-server | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/ntp.html) |
+| vyos-ntp-source-addresses | ntp-client | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/src/conf_mode/service_ntp.py) |
+| vyos-ntp-vrf-bound | ntp-vrf | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/src/conf_mode/service_ntp.py) |
+| vyos-ntp-transport-combined | ntp-over-ptp | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_ntp.xml.in) |
+| vyos-ntp-servers-combined | ntp-mixed-servers | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_ntp.xml.in) |
+| vyos-ntp-clock-combined | ntp-client-access | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_ntp.xml.in) |
+| vyos-ntp-loopback-bind | ntp-binding | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_ntp.xml.in) |
+| vyos-ntp-filter-none-child | ntp-hardware-timestamp | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_ntp.xml.in) |
+| vyos-ntp-filter-all-wildcard | ntp-hardware-timestamp | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_ntp.xml.in) |
+| vyos-ntp-filtered-transport | ntp-over-ptp | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_ntp.xml.in) |

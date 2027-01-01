@@ -1,0 +1,70 @@
+{
+  "release": "VyOS 2026.12.24-0014 rolling",
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "iso_signature_checked": true,
+  "guest": {
+    "vcpus": 1,
+    "memory_mib": 2048,
+    "ethernet": "virtio on a private QEMU hub"
+  },
+  "docker_limits_per_container": {
+    "cpus": 1,
+    "memory_mib": 3072,
+    "network": "none"
+  },
+  "scope": "Two independent, clean boots. Each stage includes a commit outcome and two reads. Chrony directives are selected lines. Status checks do not measure clock accuracy, synchronization or physical timestamping.",
+  "settings": {
+    "runner_revision": "0d976a1f51bd68ad74b94f3ad23f7922ce59d8ce",
+    "runner_sha256": {
+      "lab/vyos/commit_review/run.sh": "cc9331ca8a6db066fe6b3c7eeff2492a43b4b5419048aed0119da0b749efd640",
+      "lab/vyos/commit_review/run.exp": "42591fb0d9a540268be6bdc9436defd92603628803c4eb3e98a19564d0c93bfb",
+      "lab/vyos/commit_review/boot.sh": "30c3b94b3297a53bd3cf6065ce9947609de93ea8f143c30febd3f47a3dce248d",
+      "lab/vyos/ntp_review/preflight.py": "2fa4a2eaa063122c76537804b576b17d1dc8493e2124999fec69e17706d0a06c",
+      "lab/vyos/ntp_review/candidate.set": "c6934b77a0f24182ffd568f7f0e8dbcc47473db5da55bb53d244f81ac2e25bc1"
+    },
+    "start_utc": "2027-01-01T20:52:20Z",
+    "end_utc": "2027-01-01T20:58:33Z",
+    "guest_started_utc": "2027-01-01T20:52:20.676014219Z",
+    "runner_image": "sha256:5844fa41e1bff50b9983d3d56b70a46a0e1df4dbbcebb575a7e5016d602eba4f",
+    "exit_code": 0,
+    "input_sha256": "c6934b77a0f24182ffd568f7f0e8dbcc47473db5da55bb53d244f81ac2e25bc1",
+    "capture_sha256": "f65afc203e36a90c9d5e29d5d3d0ea1bb81f4f4a2ab4c9a2558acb1afd6bfe01",
+    "parallel_sonic": {
+      "campaign": "sonic-ntp-8",
+      "started_utc": "2027-01-01T20:57:12.128244965Z",
+      "image": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+      "checks_matched": 8,
+      "container_overlap_observed": true,
+      "finished_utc": "2027-01-01T20:57:59Z"
+    }
+  },
+  "recovery": {
+    "runner_revision": "b31e36f42b73a7704f989bfa390881193d859979",
+    "runner_sha256": {
+      "lab/vyos/commit_review/run.sh": "9ee4fb579d4a5b2d1a3422d737f678ee0273bd443f05b6a0e625d96d79861bc6",
+      "lab/vyos/commit_review/run.exp": "d98b0d1caf4213f29d8b82596c20eb4dd8af2e7e8d631d9c90fd39635f6cb69d",
+      "lab/vyos/commit_review/boot.sh": "3d2f6757b6e9c1800abcb9f8e8268287111f769ba456764e6081ed818a611dde",
+      "lab/vyos/ntp_recovery/preflight.py": "f782a25a5c1f351293a75648113cf2671c72804acc32027e22698065d29e3b4b",
+      "lab/vyos/ntp_recovery/candidate.set": "c49cf2200c3f98596d9ef2b9bd67be3fea0ab9946669f1efeb0884399f895ab5",
+      "lab/batch.py": "223f1c19417df4624f632d7827e822e535bc3cd28097e6c630443ff7964b6288",
+      "lab/vyos/ntp_review/report.py": "54bfdf9cea9ce3a1a2cd56938788f9785151a09f497bcabb41ead640ab454b5f"
+    },
+    "start_utc": "2027-01-01T21:05:47Z",
+    "end_utc": "2027-01-01T21:11:59Z",
+    "guest_started_utc": "2027-01-01T21:05:48.606686259Z",
+    "runner_image": "sha256:5844fa41e1bff50b9983d3d56b70a46a0e1df4dbbcebb575a7e5016d602eba4f",
+    "exit_code": 0,
+    "input_sha256": "c49cf2200c3f98596d9ef2b9bd67be3fea0ab9946669f1efeb0884399f895ab5",
+    "capture_sha256": "177e875e311fe149556db336ce1ad8b5e987f898499675ac7821cd7c7fd12aee",
+    "parallel_sonic": {
+      "campaign": "sonic-ntp-8",
+      "started_utc": "2027-01-01T21:05:50.757366385Z",
+      "image": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+      "checks_matched": 8,
+      "container_overlap_observed": true,
+      "elapsed_seconds": 42.4
+    },
+    "batch_elapsed_seconds": 370.9,
+    "vyos_elapsed_seconds": 370.6
+  }
+}

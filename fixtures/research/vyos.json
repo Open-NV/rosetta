@@ -4541,5 +4541,215 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
     "assumption": "Only the first client has an explicit address-family receive limit. Check BGP adjacency, reflected paths, loop prevention and withdrawal separately.",
     "native": "set protocols bgp system-as 64512\nset protocols bgp parameters router-id 192.0.2.101\nset protocols bgp neighbor 192.0.2.102 remote-as 64512\nset protocols bgp neighbor 192.0.2.102 address-family ipv4-unicast maximum-prefix 407\nset protocols bgp neighbor 192.0.2.102 address-family ipv4-unicast route-reflector-client\nset protocols bgp neighbor 192.0.2.99 remote-as 64512\nset protocols bgp neighbor 192.0.2.99 address-family ipv4-unicast route-reflector-client\n"
+  },
+  {
+    "id": "vyos-ntp-timestamp-all-interfaces",
+    "feature": "ntp-hardware-timestamp",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_ntp.xml.in",
+    "assumption": "Check which interfaces can timestamp packets and verify chrony after commit.",
+    "native": "set service ntp timestamp interface all"
+  },
+  {
+    "id": "vyos-ntp-timestamp-eth0",
+    "feature": "ntp-hardware-timestamp",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_ntp.xml.in",
+    "assumption": "The named port needs timestamp support. Check that chrony still responds after commit.",
+    "native": "set service ntp timestamp interface eth0"
+  },
+  {
+    "id": "vyos-ntp-filter-all",
+    "feature": "ntp-hardware-timestamp",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_ntp.xml.in",
+    "assumption": "The NIC must support receive timestamps for all packets. Confirm the service starts.",
+    "native": "set service ntp timestamp interface eth0\nset service ntp timestamp interface eth0 receive-filter all"
+  },
+  {
+    "id": "vyos-ntp-filter-ntp",
+    "feature": "ntp-hardware-timestamp",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_ntp.xml.in",
+    "assumption": "The NIC must support NTP receive filtering. The virtual eth0 failed this capability check.",
+    "native": "set service ntp timestamp interface eth0\nset service ntp timestamp interface eth0 receive-filter ntp"
+  },
+  {
+    "id": "vyos-ntp-filter-ptp",
+    "feature": "ntp-hardware-timestamp",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_ntp.xml.in",
+    "assumption": "The virtual eth0 failed the PTP filter check. A physical NIC and a peer are needed to test timestamp accuracy.",
+    "native": "set service ntp timestamp interface eth0\nset service ntp timestamp interface eth0 receive-filter ptp"
+  },
+  {
+    "id": "vyos-ntp-filter-none",
+    "feature": "ntp-hardware-timestamp",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_ntp.xml.in",
+    "assumption": "The none setting still emits a hardware timestamp directive. Check whether chrony responds after commit.",
+    "native": "set service ntp timestamp interface eth0\nset service ntp timestamp interface eth0 receive-filter none"
+  },
+  {
+    "id": "vyos-ntp-ipv4-upstream",
+    "feature": "ntp-client",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/ntp.html",
+    "assumption": "The example IPv4 server is isolated. Clock synchronization needs a reachable upstream.",
+    "native": "set service ntp server 192.0.2.123"
+  },
+  {
+    "id": "vyos-ntp-ipv6-upstream",
+    "feature": "ntp-client",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/ntp.html",
+    "assumption": "The example IPv6 server is isolated. Clock synchronization needs a reachable upstream.",
+    "native": "set service ntp server 2001:db8::123"
+  },
+  {
+    "id": "vyos-ntp-fqdn-upstream",
+    "feature": "ntp-client",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/ntp.html",
+    "assumption": "Confirm DNS lookup and source availability with a real name in the target network.",
+    "native": "set service ntp server time.example.test"
+  },
+  {
+    "id": "vyos-ntp-fqdn-pool",
+    "feature": "ntp-client",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/ntp.html",
+    "assumption": "The pool needs working DNS and reachable members. The synthetic name tests conversion only.",
+    "native": "set service ntp server pool.example.test pool"
+  },
+  {
+    "id": "vyos-ntp-server-poll-bounds",
+    "feature": "ntp-client",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_ntp.xml.in",
+    "assumption": "Polling exponents 6 and 9 request intervals of 64 to 512 seconds. Verify actual intervals on the wire.",
+    "native": "set service ntp server 192.0.2.123 minpoll 6\nset service ntp server 192.0.2.123 maxpoll 9"
+  },
+  {
+    "id": "vyos-ntp-server-presend",
+    "feature": "ntp-client",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_ntp.xml.in",
+    "assumption": "The presend threshold is an exponent. Verify packet timing on a connected lab peer.",
+    "native": "set service ntp server 192.0.2.123 presend 3"
+  },
+  {
+    "id": "vyos-ntp-server-prefer",
+    "feature": "ntp-client",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_ntp.xml.in",
+    "assumption": "Check whether chrony selects this source when several valid servers are available.",
+    "native": "set service ntp server 192.0.2.123 prefer"
+  },
+  {
+    "id": "vyos-ntp-server-noselect",
+    "feature": "ntp-client",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_ntp.xml.in",
+    "assumption": "The source can be monitored while excluded from clock selection.",
+    "native": "set service ntp server 192.0.2.123 noselect"
+  },
+  {
+    "id": "vyos-ntp-server-nts",
+    "feature": "ntp-client-security",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/ntp.html",
+    "assumption": "Network Time Security requires a trusted certificate and a compatible upstream.",
+    "native": "set service ntp server nts.example.test nts"
+  },
+  {
+    "id": "vyos-ntp-server-interleave",
+    "feature": "ntp-client",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/ntp.html",
+    "assumption": "Confirm interleaved mode with a compatible peer before assuming an accuracy improvement.",
+    "native": "set service ntp server 192.0.2.123 interleave"
+  },
+  {
+    "id": "vyos-ntp-server-f323",
+    "feature": "ntp-client",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_ntp.xml.in",
+    "assumption": "Confirm that the upstream supports the F323 extension field.",
+    "native": "set service ntp server 192.0.2.123 extfield-f323"
+  },
+  {
+    "id": "vyos-ntp-leap-second-smear",
+    "feature": "ntp-server",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/ntp.html",
+    "assumption": "Clients using multiple sources need compatible leap-second policies.",
+    "native": "set service ntp leap-second smear"
+  },
+  {
+    "id": "vyos-ntp-local-stratum",
+    "feature": "ntp-server",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_ntp.xml.in",
+    "assumption": "Review local reference mode and the advertised stratum during loss of upstream time.",
+    "native": "set service ntp local-stratum 12"
+  },
+  {
+    "id": "vyos-ntp-allow-client",
+    "feature": "ntp-server",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/ntp.html",
+    "assumption": "The client prefix is synthetic. Verify effective access from inside and outside it.",
+    "native": "set service ntp allow-client address 192.0.2.0/24"
+  },
+  {
+    "id": "vyos-ntp-listen-addresses",
+    "feature": "ntp-server",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/ntp.html",
+    "assumption": "Verify the two listener addresses on the router. The pinned service limits each family to one listener address.",
+    "native": "set service ntp listen-address 192.0.2.1\nset service ntp listen-address 2001:db8::1"
+  },
+  {
+    "id": "vyos-ntp-source-addresses",
+    "feature": "ntp-client",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/src/conf_mode/service_ntp.py",
+    "assumption": "Assign both source addresses in the selected routing table before testing the service.",
+    "native": "set service ntp source-address 192.0.2.1\nset service ntp source-address 2001:db8::1"
+  },
+  {
+    "id": "vyos-ntp-vrf-bound",
+    "feature": "ntp-vrf",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/src/conf_mode/service_ntp.py",
+    "assumption": "The source and service interfaces and address belong to the named routing table. Verify upstream reachability there.",
+    "native": "set vrf name NTP-MGMT table 1001\nset interfaces ethernet eth1 vrf NTP-MGMT\nset interfaces ethernet eth1 address 198.51.100.1/24\nset service ntp vrf NTP-MGMT\nset service ntp interface eth1\nset service ntp source-interface eth1\nset service ntp source-address 198.51.100.1\nset service ntp server 198.51.100.123"
+  },
+  {
+    "id": "vyos-ntp-transport-combined",
+    "feature": "ntp-over-ptp",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_ntp.xml.in",
+    "assumption": "The virtual router returned the port without a separate parent command. Check the transport, poll bounds and extension field with a peer.",
+    "native": "set service ntp ptp port 10319\nset service ntp server 192.0.2.123 ptp\nset service ntp server 192.0.2.123 interleave\nset service ntp server 192.0.2.123 prefer\nset service ntp server 192.0.2.123 minpoll 4\nset service ntp server 192.0.2.123 maxpoll 8\nset service ntp server 192.0.2.123 presend 5\nset service ntp server 192.0.2.123 extfield-f323"
+  },
+  {
+    "id": "vyos-ntp-servers-combined",
+    "feature": "ntp-mixed-servers",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_ntp.xml.in",
+    "assumption": "The virtual router returned all four settings. Verify pool discovery and certificate validation separately.",
+    "native": "set service ntp server pool.example.org pool\nset service ntp server pool.example.org noselect\nset service ntp server time.example.org nts\nset service ntp server 2001:db8::123"
+  },
+  {
+    "id": "vyos-ntp-clock-combined",
+    "feature": "ntp-client-access",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_ntp.xml.in",
+    "assumption": "The virtual router returned the local stratum and both client prefixes. Review the leap-second policy before use.",
+    "native": "set service ntp leap-second ignore\nset service ntp local-stratum 8\nset service ntp allow-client address 192.0.2.0/24\nset service ntp allow-client address 2001:db8:10::/64"
+  },
+  {
+    "id": "vyos-ntp-loopback-bind",
+    "feature": "ntp-binding",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_ntp.xml.in",
+    "assumption": "The guest wrote both loopback bindings. External clients need reachable addresses.",
+    "native": "set service ntp listen-address 127.0.0.1\nset service ntp source-address 127.0.0.1"
+  },
+  {
+    "id": "vyos-ntp-filter-none-child",
+    "feature": "ntp-hardware-timestamp",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_ntp.xml.in",
+    "assumption": "The virtual router saved this child alone. Check service health after a commit.",
+    "native": "set service ntp timestamp interface eth0 receive-filter none"
+  },
+  {
+    "id": "vyos-ntp-filter-all-wildcard",
+    "feature": "ntp-hardware-timestamp",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_ntp.xml.in",
+    "assumption": "The virtual router rejected this filter on its virtual hardware. Check all relevant physical ports.",
+    "native": "set service ntp timestamp interface all receive-filter all"
+  },
+  {
+    "id": "vyos-ntp-filtered-transport",
+    "feature": "ntp-over-ptp",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_ntp.xml.in",
+    "assumption": "A timestamp-capable Ethernet port and a peer supporting NTP over PTP are required to measure accuracy.",
+    "native": "set service ntp ptp\nset service ntp timestamp interface eth0 receive-filter ptp\nset service ntp server 192.0.2.123 ptp"
   }
 ]

@@ -68,7 +68,8 @@ def test_ordinary_ntp_intent_remains_unchanged():
 @pytest.mark.parametrize(
     "native",
     [
-        "set service ntp ptp port 319",
+        "set service ntp ptp\nset service ntp ptp",
+        "set service ntp ptp port 319\nset service ntp ptp port 10319",
         "set service ntp server 192.0.2.123 ptp",
         "set service ntp ptp\nset service ntp ptp port 0",
         "set service ntp ptp\nset service ntp ptp port 65536",
@@ -80,6 +81,11 @@ def test_invalid_or_duplicate_ptp_settings_reject(native):
     with pytest.raises(ConfigError):
         system = _system(native)
         validate_ntp_ptp(system)
+
+
+def test_saved_custom_port_implies_the_transport_parent():
+    saved = "set service ntp ptp port '10319'\nset service ntp server 192.0.2.123 ptp\n"
+    assert _system(saved) == _system("set service ntp ptp\n" + saved)
 
 
 def test_external_model_checks_global_dependency_and_type():

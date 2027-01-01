@@ -5367,5 +5367,33 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-high-frequency-telemetry.yang",
     "assumption": "Synthetic non-TLS endpoint intentionally triggers security review. no credentials or secrets are present.",
     "native": "{\n  \"HIGH_FREQUENCY_TELEMETRY_PROFILE\": {\n    \"review-endpoint\": {\n      \"stream_state\": \"disabled\",\n      \"poll_interval\": \"250\",\n      \"otel_endpoint\": \"collector.example.invalid:4318\"\n    }\n  },\n  \"HIGH_FREQUENCY_TELEMETRY_GROUP\": {\n    \"review-endpoint|QUEUE\": {\n      \"object_names\": [\n        \"Ethernet20|3\"\n      ],\n      \"object_counters\": [\n        \"PACKETS\",\n        \"WRED_ECN_MARKED_PACKETS\"\n      ]\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-ntp-portable-pool",
+    "feature": "ntp-association",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ntp.yang",
+    "assumption": "Check each NTP_SERVER association and any explicit burst or version choice in CONFIG_DB. The service must also load it and resolve any names. Synchronization requires reachable time sources.",
+    "native": "{\n  \"NTP_SERVER\": {\n    \"pool.example.org\": {\n      \"association_type\": \"pool\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-ntp-named-burst",
+    "feature": "ntp-association",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ntp.yang",
+    "assumption": "Check each NTP_SERVER association and any explicit burst or version choice in CONFIG_DB. The service must also load it and resolve any names. Synchronization requires reachable time sources.",
+    "native": "{\n  \"NTP_SERVER\": {\n    \"time.example.org\": {\n      \"association_type\": \"server\",\n      \"iburst\": \"on\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-ntp-two-pools",
+    "feature": "ntp-association",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ntp.yang",
+    "assumption": "Check each NTP_SERVER association and any explicit burst or version choice in CONFIG_DB. The service must also load it and resolve any names. Synchronization requires reachable time sources.",
+    "native": "{\n  \"NTP_SERVER\": {\n    \"east.example.org\": {\n      \"association_type\": \"pool\"\n    },\n    \"west.example.org\": {\n      \"association_type\": \"pool\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-ntp-numeric-burst",
+    "feature": "ntp-association",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ntp.yang",
+    "assumption": "Check each NTP_SERVER association and any explicit burst or version choice in CONFIG_DB. The service must also load it and resolve any names. Synchronization requires reachable time sources.",
+    "native": "{\n  \"NTP_SERVER\": {\n    \"192.0.2.123\": {\n      \"iburst\": \"on\",\n      \"version\": \"4\"\n    },\n    \"2001:db8::123\": {\n      \"iburst\": \"off\",\n      \"version\": \"3\"\n    }\n  }\n}"
   }
 ]

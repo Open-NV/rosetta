@@ -6,6 +6,7 @@ Run these commands from the [development checkout](project-guide.md#try-it-offli
 python -m tools.replay_snippets --platform iosxe --feature 'GRE and IP tunnels'
 python -m tools.replay_snippets --feature 'Route maps' --feature 'IPv6 ACLs' --feature 'RIP and RIPng' --jobs 4
 python -m tools.replay_snippets --feature 'Route reflection'
+python -m tools.replay_snippets --feature NTP --jobs 4
 python -m tools.replay_snippets --platform vyos --feature 'Packet capture'
 python -m tools.replay_snippets --platform iosxe --feature 'TLS inspection'
 python -m tools.replay_snippets --feature 'Configuration transactions'

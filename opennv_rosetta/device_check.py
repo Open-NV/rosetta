@@ -38,6 +38,7 @@ from . import (
     vyos_ipsec,
     vyos_management,
     vyos_monitoring,
+    vyos_ntp,
     vyos_offload,
     vyos_paths,
     vyos_wireguard,
@@ -721,6 +722,8 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         for statement in device.get("sonic-redistribution", {}).get("route-map-statement", [])
     ):
         issues.add("sonic-ipv6-prefix-field-renderer-support-unverified")
+    if profile == "vyos":
+        issues.update(vyos_ntp.review(system))
     if system.get("ntp-ptp"):
         issues.add("vyos-ntp-transport-and-timestamp-review-required")
     if settings := device.get("control-plane-rates"):

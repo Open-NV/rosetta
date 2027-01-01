@@ -14,6 +14,8 @@ module opennv-rosetta {
        Boolean or threshold lists of tracked Ethernet objects.
        Track explicit Catalyst VLAN and EOS port and VLAN learning settings.
        Retain physical SONiC port learning modes.
+       Preserve VyOS NTP client and server bindings, polling, DNS pools,
+       time sources and per-interface timestamping options.
        Map SONiC telemetry client destinations, subscriptions, high-frequency
        counter groups and client certificate references.
        Keep EOS switch-wide EAPoL settings separate from MACsec profiles.
@@ -7983,7 +7985,38 @@ module opennv-rosetta {
           leaf severity { type identifier; mandatory true; }
         }
         leaf hostname { type identifier; }
-        leaf-list ntp-server { type ip-literal; ordered-by user; }
+        leaf-list ntp-server {
+          type union {
+            type ip-literal;
+            type string { length "3..253"; pattern '[a-zA-Z0-9.\-]+'; }
+          }
+          ordered-by user;
+          description "Canonical IP address or, for VyOS, a DNS name checked by the profile.";
+        }
+        container vyos-ntp {
+          presence "Explicit VyOS chrony service settings.";
+          leaf vrf { type identifier; }
+          leaf interface { type identifier; }
+          leaf source-interface { type identifier; }
+          leaf local-stratum { type uint8 { range "1..15"; } }
+          leaf leap-second {
+            type enumeration { enum ignore; enum smear; enum system; enum timezone; }
+          }
+          leaf-list source-address { type ip-literal; max-elements 2; ordered-by user; }
+          leaf-list listen-address { type ip-literal; max-elements 2; ordered-by user; }
+          leaf-list allow-client {
+            type union { type ip-literal; type prefix; }
+            ordered-by user;
+          }
+          list timestamp-interface {
+            key "name";
+            leaf name { type identifier; }
+            leaf receive-filter {
+              type enumeration { enum all; enum none; enum ntp; enum ptp; }
+              description "Receive timestamp filter requested from the network interface.";
+            }
+          }
+        }
         leaf ntp-ptp {
           type boolean;
           must ". = 'true'";
@@ -8002,6 +8035,14 @@ module opennv-rosetta {
               must ". = 'true' and ../../../ntp-ptp";
             }
             leaf prefer { type boolean; }
+            leaf pool { type boolean; must ". = 'true'"; }
+            leaf noselect { type boolean; must ". = 'true'"; }
+            leaf nts { type boolean; must ". = 'true'"; }
+            leaf interleave { type boolean; must ". = 'true'"; }
+            leaf extfield-f323 { type boolean; must ". = 'true'"; }
+            leaf minpoll { type uint8 { range "0..24"; } }
+            leaf maxpoll { type uint8 { range "0..24"; } }
+            leaf presend { type uint8 { range "0..10"; } }
             leaf vrf { type identifier; }
             leaf version { type uint8 { range "1..4"; } }
             leaf iburst { type enumeration { enum on; enum off; } }

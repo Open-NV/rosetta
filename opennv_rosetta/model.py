@@ -263,9 +263,9 @@ def validate(candidate):
         r"[A-Za-z0-9](?:[A-Za-z0-9.-]{0,61}[A-Za-z0-9])?", system["hostname"]
     ):
         raise ConfigError("Invalid hostname")
-    for server in system.get("ntp-server", []):
-        if ip(server) != server:
-            raise ConfigError("Use canonical NTP addresses")
+    from . import vyos_ntp
+
+    vyos_ntp.validate(system)
     validate_ntp_ptp(system)
     for options in system.get("ntp-options", []):
         if not options.get("config") or options["address"] not in system.get("ntp-server", []):
@@ -1328,6 +1328,7 @@ KEYS = {
     "ios-lfa-area": ("area-id",),
     "nvgre-map": ("endpoint", "name"),
     "ntp-options": ("address",),
+    "timestamp-interface": ("name",),
     "sonic-ntp-association": ("host",),
     "static-route": ("prefix", "next-hop"),
     "vyos-interface-route": ("table", "prefix", "interface"),
@@ -1519,6 +1520,8 @@ def merge(candidate, running):
             raise ConfigError("Review changes to Ethernet timers and tracking lists as a unit")
         if member == "mac-learning" and old != new:
             raise ConfigError("Review MAC learning changes as a unit")
+        if member == "vyos-ntp" and old != new:
+            raise ConfigError("Review VyOS NTP service bindings and timestamp filters together")
         if member == "mac-aging" and old != new:
             raise ConfigError("Review replacement of MAC aging timers separately")
         if member == "nxos-name-server" and old != new:

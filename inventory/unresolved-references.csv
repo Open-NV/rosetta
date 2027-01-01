@@ -1468,6 +1468,15 @@ vyos,research,vyos-nat44-paired-loopback,nat-interface,1
 vyos,research,vyos-nat44-paired-loopback,nat-interface,2
 vyos,research,vyos-nat44-snat-pinned-host,nat-interface,1
 vyos,research,vyos-netflow-exporter,flow-interface,1
+vyos,research,vyos-ntp-filter-all,vyos-ntp-timestamp-interface,1
+vyos,research,vyos-ntp-filter-none,vyos-ntp-timestamp-interface,1
+vyos,research,vyos-ntp-filter-none-child,vyos-ntp-timestamp-interface,1
+vyos,research,vyos-ntp-filter-ntp,vyos-ntp-timestamp-interface,1
+vyos,research,vyos-ntp-filter-ptp,vyos-ntp-timestamp-interface,1
+vyos,research,vyos-ntp-filtered-transport,vyos-ntp-timestamp-interface,1
+vyos,research,vyos-ntp-source-addresses,vyos-ntp-source-address,1
+vyos,research,vyos-ntp-source-addresses,vyos-ntp-source-address,2
+vyos,research,vyos-ntp-timestamp-eth0,vyos-ntp-timestamp-interface,1
 vyos,research,vyos-observability-combined-dual-ipfix,flow-interface,1
 vyos,research,vyos-observability-combined-dual-ipfix,flow-interface,2
 vyos,research,vyos-observability-combined-netflow-v9,flow-interface,1

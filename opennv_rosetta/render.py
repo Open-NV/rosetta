@@ -94,6 +94,7 @@ from . import (
     vyos_l2_tunnel,
     vyos_mac_learning,
     vyos_macsec,
+    vyos_ntp,
     vyos_qinq,
     vyos_static,
     xr_bundle,
@@ -681,23 +682,7 @@ def _vyos(system, interfaces, vlans, routing):
         lines.append(f"set service ntp ptp port {system['ntp-ptp-port']}")
     lines.extend(management.lines("vyos", system))
     lines.extend(fhrp.global_lines("vyos", system))
-    attributes = _ntp_options(system)
-    for server in system.get("ntp-server", []):
-        options = attributes.get(server, {})
-        if set(options) - {"prefer", "ptp"}:
-            raise ConfigError("NTP server options are outside the VyOS profile")
-        if not options:
-            lines.append(f"set service ntp server {server}")
-        else:
-            emitted = False
-            if options.get("ptp"):
-                lines.append(f"set service ntp server {server} ptp")
-                emitted = True
-            if options.get("prefer"):
-                lines.append(f"set service ntp server {server} prefer")
-                emitted = True
-            if not emitted:
-                lines.append(f"set service ntp server {server}")
+    lines.extend(vyos_ntp.lines(system))
     for row in interfaces:
         name = row["name"]
         cfg = row["config"]
@@ -1023,6 +1008,7 @@ def normalized(data, field=None):
 
 
 def _check_ntp_target(platform, system):
+    vyos_ntp.require_target(platform, system)
     has_ntp_ptp = any(key in system for key in ("ntp-ptp", "ntp-ptp-port")) or any(
         "ptp" in row.get("config", {}) for row in system.get("ntp-options", [])
     )

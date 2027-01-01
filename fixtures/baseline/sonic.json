@@ -22262,6 +22262,101 @@
       }
     }
   },
+  "sonic-ntp-named-burst": {
+    "native_sha256": "cd569a698e6085d59da61eda2e70e65ddda7694a5a602d1a4be969a9f2ab6f97",
+    "statements": 1,
+    "syntax_sha256": "43d9f75980d40c9f1ca3da25087d4ad0ae9eefad257eddeaa316b7bf34fde2d1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "sonic-ntp-association": [
+              {
+                "association-type": "server",
+                "host": "time.example.org",
+                "iburst": "on"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "sonic-ntp-numeric-burst": {
+    "native_sha256": "6bd019d55f1604ac243eb43716d467cd1df516067c79b6267ab93269415e254a",
+    "statements": 2,
+    "syntax_sha256": "ae38f2096e8a8f239322c6ee4e79d1cac06a174a168b59a5435fb4806d03e734",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ntp-options": [
+              {
+                "address": "192.0.2.123",
+                "config": {
+                  "iburst": "on",
+                  "version": 4
+                }
+              },
+              {
+                "address": "2001:db8::123",
+                "config": {
+                  "iburst": "off",
+                  "version": 3
+                }
+              }
+            ],
+            "ntp-server": [
+              "192.0.2.123",
+              "2001:db8::123"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "sonic-ntp-portable-pool": {
+    "native_sha256": "c0ec37bddd4918085e63c0eca578ff8686c417b1069b76c92d7e99d99710c82a",
+    "statements": 1,
+    "syntax_sha256": "0bfb8ec5330a43013cdef1c03c6d2e438b86ae738b6d1c9c26c9c132924cff7a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "sonic-ntp-association": [
+              {
+                "association-type": "pool",
+                "host": "pool.example.org"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "sonic-ntp-two-pools": {
+    "native_sha256": "d71d704b48726d30d7c15c0d43991990264293a627fe460c886d5a97a7d8900e",
+    "statements": 2,
+    "syntax_sha256": "7f398e6ba3fe8cf10d89f4ca5dd4c55b4bc6c4886f7db3fa7121ba61403dad16",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "sonic-ntp-association": [
+              {
+                "association-type": "pool",
+                "host": "east.example.org"
+              },
+              {
+                "association-type": "pool",
+                "host": "west.example.org"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "sonic-nvgre-vsid": {
     "native_sha256": "06c37f609bb4c65b5ac051cfd3d8ba7931aa8869474da7c4e0575419f5dfae71",
     "statements": 3,

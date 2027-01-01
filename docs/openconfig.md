@@ -44,6 +44,10 @@ For a dual-stack link on a VyOS router, [convert nested configuration to OpenCon
 
 [Translate SONiC static routes to EOS or VyOS](static-routes.md). The example uses the same two destinations in separate routing tables. It shows how Rosetta keeps multiple gateways together and how to check which paths the switch installed. The virtual switch installed the expected IPv4 and IPv6 paths in both tables after we corrected the lab setup. The [seven routing checks](static-routes.md#what-the-switch-installed) cover installation and withdrawal. See [the packet tests](static-routes.md#which-network-received-the-packets) for traffic to those same destinations.
 
+## Move an NTP pool from VyOS to SONiC
+
+[Follow a named pool from VyOS through OpenConfig to the SONiC database](vyos-ntp.md). The example shows which server options survive conversion and why checking the saved configuration alone can miss a service outage.
+
 ## Move a DHCP client from VyOS to EOS
 
 This [VyOS example](../examples/vyos-dhcp.set) asks a server for an IPv4 address on `eth0`.
@@ -193,7 +197,7 @@ Use the native model for member priority, fallback, hash policy, LACP keys and o
 
 | OpenConfig model | What Rosetta can translate |
 |---|---|
-| [System](../ntc_rosetta/yang/openconfig/release/models/system/openconfig-system.yang) | Hostname, domain name, ordered DNS search domains, DNS and NTP server IP addresses, explicit NTP enablement on supporting targets |
+| [System](../ntc_rosetta/yang/openconfig/release/models/system/openconfig-system.yang) | Hostname, domain name, ordered DNS search domains, DNS and NTP server addresses, [NTP pools and selected options](vyos-ntp.md), explicit NTP enablement on supporting targets |
 | [Interfaces](../ntc_rosetta/yang/openconfig/release/models/interfaces/openconfig-interfaces.yang) | Recognized Ethernet and loopback names, type, description and explicit administrative state. A tagged unit can have its own description and state. |
 | [Interface IP](../ntc_rosetta/yang/openconfig/release/models/interfaces/openconfig-if-ip.yang) | IPv4 and IPv6 addresses and prefix lengths, primary and secondary IPv4 roles, and [DHCP clients](#move-a-dhcp-client-from-vyos-to-eos). Physical ports use unit 0. |
 | [VLAN](../ntc_rosetta/yang/openconfig/release/models/vlan/openconfig-vlan.yang) | VLAN declarations and names, access ports, trunk lists and native VLANs on switched ports. One exact 802.1Q tag on routed Ethernet. Standalone IOS XE and IOS XR also support an exact pair of 802.1Q tags in outer and inner order. |
@@ -207,7 +211,7 @@ Use the native model for member priority, fallback, hash policy, LACP keys and o
 
 Rosetta checks the [bundled OpenConfig YANG library](../ntc_rosetta/yang/openconfig.json). OpenNV updated the [IP interface model](https://github.com/openconfig/public/blob/5c3a90c948f933626acf95148a34936e47d0a722/release/models/interfaces/openconfig-if-ip.yang) to 3.3.0 and its [Internet types](https://github.com/openconfig/public/blob/5c3a90c948f933626acf95148a34936e47d0a722/release/models/types/openconfig-inet-types.yang) dependency to the 2023-02-06 revision, including the [extensions](https://github.com/openconfig/public/blob/5c3a90c948f933626acf95148a34936e47d0a722/release/models/openconfig-extensions.yang) required for address patterns. OpenNV enables the [network instance identities](../ntc_rosetta/yang/openconfig/release/models/network-instance/openconfig-network-instance-types.yang) so the validator recognizes `L3VRF`. OpenNV also updated the bundled [Ethernet](../ntc_rosetta/yang/openconfig/release/models/interfaces/openconfig-if-ethernet.yang) and [aggregation](../ntc_rosetta/yang/openconfig/release/models/interfaces/openconfig-if-aggregate.yang) conditions to recognize the configured interface type when operational state is absent. This follows the [OpenConfig Ethernet](https://github.com/openconfig/public/blob/master/release/models/interfaces/openconfig-if-ethernet.yang) and [aggregate](https://github.com/openconfig/public/blob/master/release/models/interfaces/openconfig-if-aggregate.yang) models. Your device may support a different release or fewer settings.
 
-- **Servers.** DNS uses port 53 and NTP uses 123. Input may omit these defaults. Export writes them explicitly. Nonstandard ports, NTP hostnames, authentication, peers and source overrides need the broader model or separate review.
+- **Servers.** DNS uses port 53 and NTP uses 123. Input may omit these defaults. Export writes them explicitly. VyOS and SONiC can also exchange named NTP pools. Nonstandard ports, authentication, peers and source overrides need the broader model or separate review.
 - **Addresses.** Keep IPv4 addresses before IPv6 in the native input. The two address families use separate OpenConfig lists. See [primary and secondary addresses](#keep-the-primary-address-when-moving-a-port) for the supported profiles.
 - **Routed tags.** A nonzero unit needs one exact match. The mapping assumes the model’s default 802.1Q tag protocol. It rejects 802.1ad overrides, native VLANs, tag ranges, multiple matches and rewrite rules. An empty parent declaration alongside tagged units is ambiguous. An implied parent alone produces no extra device commands.
 - **VRFs.** The member ID is the native interface name, such as `Ethernet1.410`. Its reference identifies parent `Ethernet1` and unit `410`. Each unit belongs to at most one VRF. Route targets, route distinguishers and routing policy fall outside this mapping.

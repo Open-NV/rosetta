@@ -29,7 +29,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Domain and resolver | V | [local-readback 82](#source-82) · [local-readback 265](#source-265) · [local-readback 266](#source-266) · [local-readback 267](#source-267) | [Path](../schema/search.md#match-sonic-domain-and-resolver) | [Vector 2](../../fixtures/typed/sonic.json#L1061) · [Strict 8](../../fixtures/research/sonic.json#L311) | Domain suffix, search order, VRF, v4/v6, source interface |
 | Banners | P | [local-readback 85](#source-85) | [Path](../schema/search.md#match-sonic-banners) | [Strict 1](../../fixtures/research/sonic.json#L332) | Login, MOTD, exec, arbitrary delimiters, empty lines and Unicode |
 | Clock | V | [local-readback 347](#source-347) | [Path](../schema/search.md#match-sonic-clock) | [Strict 1](../../fixtures/research/sonic.json#L1221) | Time zone, DST recurrence, UTC offset and local logging |
-| NTP | V | [local-readback 44](#source-44) · [local-readback 84](#source-84) · [local-readback 310](#source-310) | [Path](../schema/search.md#match-sonic-ntp) | [Vector 5](../../fixtures/typed/sonic.json#L1144) · [Strict 7](../../fixtures/research/sonic.json#L157) | Server, peer, prefer, polling, version, source VRF and authentication |
+| NTP | V | [local-readback 44](#source-44) · [local-readback 84](#source-84) · [local-readback 310](#source-310) · [local-readback 1785](#source-1785) | [Path](../schema/search.md#match-sonic-ntp) | [Vector 5](../../fixtures/typed/sonic.json#L1144) · [Strict 11](../../fixtures/research/sonic.json#L157) | Server, peer, prefer, polling, version, source VRF and authentication |
 | PTP and SyncE | H | [caveat 562](#source-562) | — | — | Boundary and transparent clocks, profiles, timestamping, DPLL lock |
 | Management VRF | V | [local-readback 222](#source-222) · [local-readback 622](#source-622) | — | [Strict 2](../../fixtures/research/sonic.json#L353) | Out-of-band address, IPv6, gateway, source selection and leakage |
 | Console and VTY | P | [local-readback 259](#source-259) · [local-readback 260](#source-260) · [local-readback 261](#source-261) · [documented 575](#source-575) | [Path](../schema/search.md#match-sonic-console-and-vty) | [Vector 4](../../fixtures/typed/sonic.json#L3313) · [Strict 3](../../fixtures/research/sonic.json#L612) | Line ranges, timeout, access-class, transport and terminal settings |
@@ -3354,3 +3354,9 @@ All four additional ASIC_SENSORS inputs matched stored fields, including one and
 **local-readback** · [Docker VS master.1318746-cbd805516 telemetry client and counters](../../fixtures/captures/sonic/campaigns/sonic-telemetry-20/manifest.json)
 
 All 20 inputs matched stored rows including both dial-out key spellings, ordered destinations, subscription paths, client certificate references and four counter object families. Collector delivery, certificate validation and hardware polling remain unverified.
+
+### Source 1785
+
+**local-readback** · [Docker VS master.1318746-cbd805516 NTP sources](../../fixtures/captures/sonic/campaigns/sonic-ntp-8/manifest.json)
+
+All eight inputs matched the NTP_SERVER rows, including named pools, numeric sources, version and burst options. This verifies storage only.

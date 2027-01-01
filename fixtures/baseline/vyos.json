@@ -11252,6 +11252,348 @@
       }
     }
   },
+  "vyos-ntp-allow-client": {
+    "native_sha256": "d5949195a2ac3b4299c0bcbcf6adbf48b8015428ce92dddbbef7c81126d9d95d",
+    "statements": 1,
+    "syntax_sha256": "4a7422542d5facedc935f896e52d23a57b4599ad8b6ef159bcffd568b2d40f46",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vyos-ntp": {
+              "allow-client": [
+                "192.0.2.0/24"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "vyos-ntp-clock-combined": {
+    "native_sha256": "f363f8ef4ba6790698299a0a1b4f00e2e475b44b166bc98e30686058eb7af7c5",
+    "statements": 4,
+    "syntax_sha256": "008f8576320e1b35b24087e1c78005eddab4f60d493101adee479e5d643eff4d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vyos-ntp": {
+              "allow-client": [
+                "192.0.2.0/24",
+                "2001:db8:10::/64"
+              ],
+              "leap-second": "ignore",
+              "local-stratum": 8
+            }
+          }
+        }
+      }
+    }
+  },
+  "vyos-ntp-filter-all": {
+    "native_sha256": "8c5943e7a34d9d13f5dfb449f3c1d5c56f58b95fd58bf7b1310da35d64477458",
+    "statements": 2,
+    "syntax_sha256": "66d411a3b19e11f5fe617aff0532666145c605d259865f7faba2e5fe6c87cc96",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vyos-ntp": {
+              "timestamp-interface": [
+                {
+                  "name": "eth0",
+                  "receive-filter": "all"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "vyos-ntp-filter-all-wildcard": {
+    "native_sha256": "4e7f183dfcca1895879ec7208a1a5fe7a7c54f3fd83713d9621c4ca2c78cad4c",
+    "statements": 1,
+    "syntax_sha256": "173664fedc54e5291df278dd237cedff3ac1d482d17313db2c9d7c5bbea943f2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vyos-ntp": {
+              "timestamp-interface": [
+                {
+                  "name": "all",
+                  "receive-filter": "all"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "vyos-ntp-filter-none": {
+    "native_sha256": "9cfb18888f472fcaa3cf0f7dd34947a52797d4ae17acd572920aaa4977244386",
+    "statements": 2,
+    "syntax_sha256": "d1ae42402bca6df97d27d0547c298f272b0c3b6127c6f59f9093881df2824b72",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vyos-ntp": {
+              "timestamp-interface": [
+                {
+                  "name": "eth0",
+                  "receive-filter": "none"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "vyos-ntp-filter-none-child": {
+    "native_sha256": "ac616d5ac4e2017eaf79eb10d23a48fae68593b8fcfdb7925a5ab2f5de8eaedb",
+    "statements": 1,
+    "syntax_sha256": "a7fe90ac75b3b2964a51577b9fd9347ad42bdd9fbd0c06ae9e0236677a752f14",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vyos-ntp": {
+              "timestamp-interface": [
+                {
+                  "name": "eth0",
+                  "receive-filter": "none"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "vyos-ntp-filter-ntp": {
+    "native_sha256": "eeb93473f81e548379a2d6805b8f10dd9d34f39b0b4952c5409a62dc36312604",
+    "statements": 2,
+    "syntax_sha256": "41b8b7bcd97a1040a0f8f533a11b4ad0b705d2f2c24f774a50590d251e777b21",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vyos-ntp": {
+              "timestamp-interface": [
+                {
+                  "name": "eth0",
+                  "receive-filter": "ntp"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "vyos-ntp-filter-ptp": {
+    "native_sha256": "d5bf777f247e1abaf86737e582b5bc738572b0d1b108b52c595bab5b12df1275",
+    "statements": 2,
+    "syntax_sha256": "0b2ef90bcde3bb52a236a7d80801894852d4faac601e820a89f3bc8c512d9581",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vyos-ntp": {
+              "timestamp-interface": [
+                {
+                  "name": "eth0",
+                  "receive-filter": "ptp"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "vyos-ntp-filtered-transport": {
+    "native_sha256": "a47f7292bf01ac37d223c8ef62ade03fc36d77d660215a2d328467eaf14097d8",
+    "statements": 3,
+    "syntax_sha256": "495623f27d586feef197b13da4e0f8583f6c47e378a131aa340e8c32e8c1451e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ntp-options": [
+              {
+                "address": "192.0.2.123",
+                "config": {
+                  "ptp": true
+                }
+              }
+            ],
+            "ntp-ptp": true,
+            "ntp-server": [
+              "192.0.2.123"
+            ],
+            "vyos-ntp": {
+              "timestamp-interface": [
+                {
+                  "name": "eth0",
+                  "receive-filter": "ptp"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "vyos-ntp-fqdn-pool": {
+    "native_sha256": "48e4e38c21cc378ea6d92c2abfbcb6af3fe2e7abc3098d8ece9c6ca86e4e226c",
+    "statements": 1,
+    "syntax_sha256": "f339eecc7f7542db4bc718a52f0e2987fd4b330071615af2f5f4696bbe2a6127",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ntp-options": [
+              {
+                "address": "pool.example.test",
+                "config": {
+                  "pool": true
+                }
+              }
+            ],
+            "ntp-server": [
+              "pool.example.test"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-ntp-fqdn-upstream": {
+    "native_sha256": "d06466e99a87b97023be59368bbac3c87a51be59342e7788a56f29e1ebb91613",
+    "statements": 1,
+    "syntax_sha256": "99acf957a68e4b4f5690ed0b68163c69fecbf803345dabe13e90aef67331fcb2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ntp-server": [
+              "time.example.test"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-ntp-ipv4-upstream": {
+    "native_sha256": "9af956dbdd8b0a26669eeea69b4c00302180d94df3431937950c257919d0c353",
+    "statements": 1,
+    "syntax_sha256": "146be27b7c7a48b39152188a375278c855cee03b601019d28c70176769226ff3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ntp-server": [
+              "192.0.2.123"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-ntp-ipv6-upstream": {
+    "native_sha256": "0438df284540b69b2dc3db80da8ad26eae41c41380a2686ff968dcb604462a62",
+    "statements": 1,
+    "syntax_sha256": "65c8f398c3d17ed5e4bf17ed2caffa92c8e99017316bb7714248f4423989ecfa",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ntp-server": [
+              "2001:db8::123"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-ntp-leap-second-smear": {
+    "native_sha256": "7e7882315569d3a7a677669a78f9538d918a34d7a580af71c02782ef659bc736",
+    "statements": 1,
+    "syntax_sha256": "fb5905be87a7458249eb0a045e501ead9196d0cc652c504ae19e1a71d8e3e831",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vyos-ntp": {
+              "leap-second": "smear"
+            }
+          }
+        }
+      }
+    }
+  },
+  "vyos-ntp-listen-addresses": {
+    "native_sha256": "04a0153f26e27e7f9636a772556a3e08c8adfeca8ef650b7d9e8beb1476272ff",
+    "statements": 2,
+    "syntax_sha256": "21bdda4a5e31766c80fbf6e8559a4f55139acc14369dda1c9ba80012ed1ef9d5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vyos-ntp": {
+              "listen-address": [
+                "192.0.2.1",
+                "2001:db8::1"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "vyos-ntp-local-stratum": {
+    "native_sha256": "8de30ec3afa8440fffcc1a36394510689ec84e3841eb9e1e60716bc27e77a5eb",
+    "statements": 1,
+    "syntax_sha256": "81e8575bb419c72ff9b5ffddd2af005ef1c7535ee4564894eeece8493588895b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vyos-ntp": {
+              "local-stratum": 12
+            }
+          }
+        }
+      }
+    }
+  },
+  "vyos-ntp-loopback-bind": {
+    "native_sha256": "6f94550b5579ee8e2ccb526df3121d2da587e81497376ffef4187fe1e1bdf9c2",
+    "statements": 2,
+    "syntax_sha256": "736d8ab5632af3eeec32534bdf01a7558fb0d0a42af84467bfb611995a20e912",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vyos-ntp": {
+              "listen-address": [
+                "127.0.0.1"
+              ],
+              "source-address": [
+                "127.0.0.1"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
   "vyos-ntp-mixed-transport-peers": {
     "native_sha256": "d0fd8fee421f98a013fa7a35de0b60bdf3dd084f751f26f264fce2b7539fddfc",
     "statements": 3,
@@ -11364,6 +11706,348 @@
         "system": {
           "config": {
             "ntp-ptp": true
+          }
+        }
+      }
+    }
+  },
+  "vyos-ntp-server-f323": {
+    "native_sha256": "f136309be204389ff8e9eafdf1851971bd18d86667267ea94e6974aad65d260e",
+    "statements": 1,
+    "syntax_sha256": "48bb42b8664492f4091d6bc4e08fe4bd3de300f6400cbd62f39e3e9134043796",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ntp-options": [
+              {
+                "address": "192.0.2.123",
+                "config": {
+                  "extfield-f323": true
+                }
+              }
+            ],
+            "ntp-server": [
+              "192.0.2.123"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-ntp-server-interleave": {
+    "native_sha256": "d166b9ab098d86de2c366d1ea92e72d58598a52a4d02981fe4775723636fa3d3",
+    "statements": 1,
+    "syntax_sha256": "8363dcd09429161d4686477a1d4cd32c52e2fe037f5f156196c16d05584c47eb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ntp-options": [
+              {
+                "address": "192.0.2.123",
+                "config": {
+                  "interleave": true
+                }
+              }
+            ],
+            "ntp-server": [
+              "192.0.2.123"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-ntp-server-noselect": {
+    "native_sha256": "133685ab633f7c1eda96305d8df587166d64ad5c5caeb7c78fe92527e8451380",
+    "statements": 1,
+    "syntax_sha256": "2647bf299017f6fd7327d02e62df319bc3e1cb6c19709fcd6e8ba25d5437aeb7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ntp-options": [
+              {
+                "address": "192.0.2.123",
+                "config": {
+                  "noselect": true
+                }
+              }
+            ],
+            "ntp-server": [
+              "192.0.2.123"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-ntp-server-nts": {
+    "native_sha256": "8b36826837f60938542b6951ea24131d84730ec06fbe937aaa9faf9d1db17856",
+    "statements": 1,
+    "syntax_sha256": "f07d133da716c276c4d607586f8b5dff5dd4efb457c93f69f82f0f210dec10f7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ntp-options": [
+              {
+                "address": "nts.example.test",
+                "config": {
+                  "nts": true
+                }
+              }
+            ],
+            "ntp-server": [
+              "nts.example.test"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-ntp-server-poll-bounds": {
+    "native_sha256": "6b324a3fc59f9e9618ba26af60c8ec54b18a9e2cd307f5ef1dde6b5aa20ad3f3",
+    "statements": 2,
+    "syntax_sha256": "e524767c0c0b97c948aa5e906b89ee195e6798cf823bf98d8cdae93ca8b618c9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ntp-options": [
+              {
+                "address": "192.0.2.123",
+                "config": {
+                  "maxpoll": 9,
+                  "minpoll": 6
+                }
+              }
+            ],
+            "ntp-server": [
+              "192.0.2.123"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-ntp-server-prefer": {
+    "native_sha256": "315f25867ee0c7994df93a69a34356504982d07e7f2be3700550c3e2c5a944cf",
+    "statements": 1,
+    "syntax_sha256": "c99ea9534397e5394a02eb942e12073489bd8b30a7a72b70be1cb28f101bd6fc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ntp-options": [
+              {
+                "address": "192.0.2.123",
+                "config": {
+                  "prefer": true
+                }
+              }
+            ],
+            "ntp-server": [
+              "192.0.2.123"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-ntp-server-presend": {
+    "native_sha256": "5e20c1ad24687cd10f6d597f8820b3c59521797b3eadd35ba1aaaeb7548199e0",
+    "statements": 1,
+    "syntax_sha256": "5e5114099aa1cc9a0cec9f797b29f6d2c0b0fc1d77652ec3d1583d3406ad1d80",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ntp-options": [
+              {
+                "address": "192.0.2.123",
+                "config": {
+                  "presend": 3
+                }
+              }
+            ],
+            "ntp-server": [
+              "192.0.2.123"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-ntp-servers-combined": {
+    "native_sha256": "fa929e775e8fd25b624df9d21fc68d3e41f28471c1cd634b2dbfadfc250a7bf9",
+    "statements": 4,
+    "syntax_sha256": "761618d2f86f784fa8a3aa61efe7742f45b00fe2b9781fc36e9433b9f9bd561d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ntp-options": [
+              {
+                "address": "pool.example.org",
+                "config": {
+                  "noselect": true,
+                  "pool": true
+                }
+              },
+              {
+                "address": "time.example.org",
+                "config": {
+                  "nts": true
+                }
+              }
+            ],
+            "ntp-server": [
+              "pool.example.org",
+              "time.example.org",
+              "2001:db8::123"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-ntp-source-addresses": {
+    "native_sha256": "b59c291301c3e4db3ad332d5b3ea94fc78a26af43a429a6bbd2a0226d8b9a900",
+    "statements": 2,
+    "syntax_sha256": "d061577d52fb80fc36770bcbc40ba77bd88c44598285b53ee6c81b5dd9416cd1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vyos-ntp": {
+              "source-address": [
+                "192.0.2.1",
+                "2001:db8::1"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "vyos-ntp-timestamp-all-interfaces": {
+    "native_sha256": "e4524e6c0845728c2f59a17b7bd28733d3d94301c25ee77d9a8314073e899086",
+    "statements": 1,
+    "syntax_sha256": "b4b2a08a94ed170d9cf2e8bb4ff96cc0e83d0ac8ad1481e8e01d16ee20bd9ba0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vyos-ntp": {
+              "timestamp-interface": [
+                {
+                  "name": "all"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "vyos-ntp-timestamp-eth0": {
+    "native_sha256": "c28d78559f91312449f2d6efc0a64a7cbe26eb857d2202365b59d3bd31c2f58d",
+    "statements": 1,
+    "syntax_sha256": "5263781021a344af3a6d7e8dea0a6d6db376f0def18863ff5e95d1efde898b85",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vyos-ntp": {
+              "timestamp-interface": [
+                {
+                  "name": "eth0"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "vyos-ntp-transport-combined": {
+    "native_sha256": "f0308668bcb2e6bea8bbe86aba004d7736e0b969fb6d520d809bce09158b00d2",
+    "statements": 8,
+    "syntax_sha256": "1b7b69b6b58f5fde113da22c1f1cdb4cc8e21bbffae3b36651c12b09d680a1d9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ntp-options": [
+              {
+                "address": "192.0.2.123",
+                "config": {
+                  "extfield-f323": true,
+                  "interleave": true,
+                  "maxpoll": 8,
+                  "minpoll": 4,
+                  "prefer": true,
+                  "presend": 5,
+                  "ptp": true
+                }
+              }
+            ],
+            "ntp-ptp": true,
+            "ntp-ptp-port": 10319,
+            "ntp-server": [
+              "192.0.2.123"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-ntp-vrf-bound": {
+    "native_sha256": "c5606027891b0da02643dde775bde90d0e30eb7f32e669207b8167f77ecaae86",
+    "statements": 8,
+    "syntax_sha256": "482150c15d600c667eca7a68bc339323886fe47b6097007246711026a273b52a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "name": "eth1",
+                "vrf": "NTP-MGMT"
+              },
+              "name": "eth1"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "NTP-MGMT",
+                "table": 1001
+              },
+              "name": "NTP-MGMT"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ntp-server": [
+              "198.51.100.123"
+            ],
+            "vyos-ntp": {
+              "interface": "eth1",
+              "source-address": [
+                "198.51.100.1"
+              ],
+              "source-interface": "eth1",
+              "vrf": "NTP-MGMT"
+            }
           }
         }
       }

@@ -86,6 +86,7 @@ from . import (
     vyos_l2_tunnel,
     vyos_mac_learning,
     vyos_macsec,
+    vyos_ntp,
     vyos_qinq,
     vyos_static,
     xr_bundle,
@@ -191,6 +192,7 @@ class Projection:
     qos: dict = field(default_factory=dict)
     vyos_vpp: dict = field(default_factory=dict)
     vyos_empty_protocols: bool = False
+    vyos_ntp_explicit_ptp: bool = False
     global_source_check: dict = field(default_factory=dict)
     pfcwd: dict = field(default_factory=dict)
     nvgre: dict = field(default_factory=dict)
@@ -542,7 +544,7 @@ class Projection:
         self.scoped_routes.append(row)
 
     def ntp(self, server, **options):
-        addr = ip(server)
+        addr = vyos_ntp.endpoint(server) if self.platform == "vyos" else ip(server)
         servers = self.system.setdefault("ntp-server", [])
         if self.platform == "vyos":
             if addr in servers and not options:
@@ -694,6 +696,9 @@ class Projection:
         if maps := self.maps.data():
             device.setdefault("routing-policy", {}).update(maps)
         if self.system:
+            if self.platform == "vyos" and "ntp-options" in self.system:
+                order = {name: index for index, name in enumerate(self.system["ntp-server"])}
+                self.system["ntp-options"].sort(key=lambda item: order[item["address"]])
             device["system"] = {"config": self.system}
         if netconf_data := self.netconf_config.data():
             device["management-apis"] = netconf_data
@@ -1689,19 +1694,8 @@ class Projection:
                 if len(parts) >= 2 and parts[0] == "interface":
                     return self.vyos_ports.consume(None, kind, prefix, parts[1], parts[2:])
                 return self.vyos_paths.consume(self.routes, None, kind, prefix, parts)
-            case ("set", "service", "ntp", "server", server):
-                self.ntp(server)
-            case ("set", "service", "ntp", "server", server, "prefer"):
-                self.ntp(server, prefer=True)
-            case ("set", "service", "ntp", "server", server, "ptp"):
-                self.ntp(server, ptp=True)
-            case ("set", "service", "ntp", "ptp"):
-                assign(self.system, "ntp-ptp", True)
-            case ("set", "service", "ntp", "ptp", "port", port):
-                value = number(port)
-                if not 1 <= value <= 65535:
-                    raise ConfigError("NTP PTP transport port is outside the valid range")
-                assign(self.system, "ntp-ptp-port", value)
+            case ("set", "service", "ntp", *path):
+                return vyos_ntp.consume(self, path)
             case (
                 "set",
                 "protocols",

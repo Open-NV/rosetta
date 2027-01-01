@@ -1,5 +1,7 @@
 # SONiC VS CONFIG_DB lab
 
+[Compare eight time server configurations](../../docs/vyos-ntp.md) with the stored rows and convert a named pool between SONiC and VyOS.
+
 This runner tests synthetic CONFIG_DB fixtures against the official SONiC VS image. The archive is cached outside the repository at `~/Library/Caches/opennv-rosetta/docker-sonic-vs.gz`. Its SHA-256 is checked before inspection and load.
 
 ## Replay outbound telemetry

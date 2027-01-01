@@ -1,0 +1,1 @@
+set service ntp server pool.example.org pool

@@ -14,6 +14,7 @@ from . import (
     lacp,
     managed_appqoe,
     sonic,
+    vyos_ntp,
     vyos_offload,
     xr_sid,
 )
@@ -110,6 +111,7 @@ def check_references(
             ref("eos-ipsec-external-authentication-material", index, False)
     interfaces = device.get("interfaces", {}).get("interface", [])
     interface_names = {row["name"] for row in interfaces}
+    vyos_ntp.references(device.get("system", {}).get("config", {}), interfaces, vrfs, ref)
     if sdr := device.get("xe-sd-routing"):
         if port := sdr.get("enrollment", {}).get("wan-interface"):
             ref("sd-routing-wan-interface", 1, port in interface_names)
