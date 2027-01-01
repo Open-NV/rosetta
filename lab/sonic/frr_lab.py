@@ -29,8 +29,7 @@ def owned(cid, owner, label):
     return row
 
 
-# Scoped to Docker's isolated network namespace. Only the PBR trial
-# needs a forwarding hop between the synthetic source and two next hops.
+# Forwarding is scoped to Docker's isolated network namespace.
 PBR_SYSCTLS = {
     "net.ipv4.ip_forward": "1",
     "net.ipv4.conf.all.rp_filter": "0",
@@ -38,7 +37,19 @@ PBR_SYSCTLS = {
 }
 
 
-def verify(row, args, *, pbr=False):
+def settings(pbr=False, bgp_replay=False):
+    require(not (pbr and bgp_replay))
+    if bgp_replay:
+        # The packaged manager binds its Unix socket here. Do not make the
+        # image filesystem writable or expose an external network.
+        return (
+            {"net.ipv4.ip_forward": "1", "net.ipv6.conf.all.forwarding": "1"},
+            {**TMPFS, "/etc/frr": "rw,nosuid,nodev,noexec,size=2m"},
+        )
+    return (PBR_SYSCTLS if pbr else {}), TMPFS
+
+
+def verify(row, args, *, pbr=False, bgp_replay=False):
     host, config = row["HostConfig"], row["Config"]
     require(row["State"]["Status"] == "created" and row["Image"] == IMAGE)
     require(
@@ -54,8 +65,9 @@ def verify(row, args, *, pbr=False):
     require(
         not host["Binds"] and not row["Mounts"] and not host["Devices"] and not host["PortBindings"]
     )
-    require((host.get("Sysctls") or {}) == (PBR_SYSCTLS if pbr else {}))
-    require(host["ReadonlyRootfs"] and not host["Privileged"] and host["Tmpfs"] == TMPFS)
+    sysctls, tmpfs = settings(pbr, bgp_replay)
+    require((host.get("Sysctls") or {}) == sysctls)
+    require(host["ReadonlyRootfs"] and not host["Privileged"] and host["Tmpfs"] == tmpfs)
     require(host["SecurityOpt"] == ["no-new-privileges"] and host["CapDrop"] == ["ALL"])
     require({cap.removeprefix("CAP_") for cap in host["CapAdd"]} == set(CAPS))
     require(set(host["GroupAdd"]) == {"frrvty", "frr"})
@@ -63,16 +75,16 @@ def verify(row, args, *, pbr=False):
     require(host["Memory"] == host["MemorySwap"] == 512 * 1024**2)
 
 
-def execute(args, label, *, timeout=85, pbr=False):
+def execute(args, label, *, timeout=85, pbr=False, bgp_replay=False):
     require(not docker("ps", "--all", "--filter", "name=^/" + NAME + "$", "--format", "{{.ID}}"))
     owner = uuid.uuid4().hex
     options = []
-    if pbr:
-        for setting, value in PBR_SYSCTLS.items():
-            options += ["--sysctl", setting + "=" + value]
+    sysctls, tmpfs = settings(pbr, bgp_replay)
+    for setting, value in sysctls.items():
+        options += ["--sysctl", setting + "=" + value]
     for cap in CAPS:
         options += ["--cap-add", cap]
-    for path, flags in TMPFS.items():
+    for path, flags in tmpfs.items():
         options += ["--tmpfs", path + ":" + flags]
     cid = docker(
         "create",
@@ -113,7 +125,7 @@ def execute(args, label, *, timeout=85, pbr=False):
     )
     require(re.fullmatch("[a-f0-9]{64}", cid))
     try:
-        verify(owned(cid, owner, label), args, pbr=pbr)
+        verify(owned(cid, owner, label), args, pbr=pbr, bgp_replay=bgp_replay)
         raw = docker("start", "--attach", cid, timeout=timeout)
         state = owned(cid, owner, label)["State"]
         require(state["Status"] == "exited" and state["ExitCode"] == 0 and not state["OOMKilled"])

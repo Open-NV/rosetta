@@ -253,3 +253,25 @@ def test_forwarding_sysctls_are_specific_to_the_pbr_trial():
     row["HostConfig"]["Sysctls"]["net.ipv4.ip_forward"] = "0"
     with pytest.raises(ValueError):
         frr_lab.verify(row, args, pbr=True)
+
+
+def test_bgp_replay_scopes_forwarding_and_proxy_socket_to_the_guest():
+    args = run.inputs("b")
+    row = container(args, "test")
+    host = row["HostConfig"]
+    host["Sysctls"] = {"net.ipv4.ip_forward": "1", "net.ipv6.conf.all.forwarding": "1"}
+    host["Tmpfs"] = {**frr_lab.TMPFS, "/etc/frr": "rw,nosuid,nodev,noexec,size=2m"}
+    frr_lab.verify(row, args, bgp_replay=True)
+    with pytest.raises(ValueError):
+        frr_lab.verify(row, args)
+    with pytest.raises(ValueError):
+        frr_lab.verify(row, args, pbr=True, bgp_replay=True)
+    for key, value in (
+        ("Sysctls", {}),
+        ("Tmpfs", frr_lab.TMPFS),
+        ("Privileged", True),
+        ("NetworkMode", "host"),
+        ("ReadonlyRootfs", False),
+    ):
+        with pytest.raises(ValueError):
+            frr_lab.verify({**row, "HostConfig": {**host, key: value}}, args, bgp_replay=True)
