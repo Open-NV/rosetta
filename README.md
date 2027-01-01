@@ -236,7 +236,7 @@ Open a table to see what Rosetta can read and write for that OS. Each entry has 
 | BGP | Instance and AS · Neighbors · Templates · Address families · Session protection · Timers and restart · Policy attachment · Prefix limits · Origination · Path selection · Route reflection · RPKI · BGP monitoring · FlowSpec · Link state |
 | Multicast | IGMP and MLD · Snooping · PIM · MSDP and anycast RP · VPN multicast |
 | Transport | MPLS forwarding · LDP · RSVP-TE · L2VPN · VPLS · L3VPN · SR-MPLS · SRv6 · SR policy and PCEP · Ethernet OAM |
-| Overlay | GRE and IP tunnels · DMVPN and NHRP · VXLAN · EVPN · EVPN multihoming · DC interconnect · [LISP ingress settings](docs/lisp-itr.md) · OTV |
+| Overlay | [Routed GRE and Ethernet over GRE](docs/iosxe-eogre.md) · DMVPN and NHRP · VXLAN · EVPN · EVPN multihoming · DC interconnect · [LISP ingress settings](docs/lisp-itr.md) · OTV |
 | Security | Standard IPv4 ACLs · Extended IPv4 ACLs · IPv6 ACLs · MAC ACLs · ACL bindings · Control-plane policing · Firewall · Threat and content policy · MACsec policy · MACsec forwarding · IPsec and IKE · Remote access · TrustSec |
 | Access | BNG and service policies |
 | QoS | Classification · Marking and trust · Policing · Shaping and scheduling · Buffers and WRED · Lossless Ethernet · TCAM and hardware profiles |

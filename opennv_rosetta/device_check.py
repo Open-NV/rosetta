@@ -973,6 +973,23 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         for item in device.get("network-instances", {}).get("network-instance", [])
     ):
         issues.add("sdwan-l3vpn-manager-preview-and-route-exchange-review-required")
+    if profile == "iosxe" and any("iosxe-eogre" in cfg for cfg in port_configs):
+        from .iosxe_eogre import source_addresses, source_findings, source_index
+
+        eogre_index = source_index(port_configs)
+        seen = set()
+        for cfg in port_configs:
+            if not (tunnel := cfg.get("iosxe-eogre")):
+                continue
+            issues.add("iosxe-eogre-endpoint-learning-and-forwarding-review-required")
+            issues.update(source_findings(tunnel, eogre_index))
+            if "address-client" in cfg:
+                issues.add("iosxe-eogre-dhcp-lease-unverified")
+            for endpoint in source_addresses(tunnel, eogre_index) or {tunnel["source-interface"]}:
+                identity = (tunnel["transport"], endpoint, tunnel["tunnel-key"], tunnel["vlan-id"])
+                if identity in seen:
+                    issues.add("iosxe-eogre-overlapping-service-review-required")
+                seen.add(identity)
     if profile == "eos" and any(
         cfg.get("ip-tunnel", {}).get("mode") == "gre-ipv4" for cfg in port_configs
     ):

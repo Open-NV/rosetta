@@ -618,6 +618,10 @@ def validate(candidate):
             ospfv3.validate_attachment(cfg["ospfv3"])
         neighbor_discovery.validate(cfg)
         fhrp.validate_interface(cfg)
+        if "iosxe-eogre" in cfg:
+            from .iosxe_eogre import from_interface
+
+            from_interface(cfg)
         if "ip-tunnel" in cfg:
             settings = cfg["ip-tunnel"]
             if settings.get("profile") == "nxos" and "tunnel" not in system.get("nxos-feature", []):
@@ -1477,7 +1481,7 @@ def merge(candidate, running):
             raise ConfigError("Review NVGRE mapping changes separately")
         if member == "irb-gateway" and old != new:
             raise ConfigError("Review bridge MAC and VLAN changes separately")
-        if member == "ip-tunnel" and old != new:
+        if member in {"ip-tunnel", "iosxe-eogre"} and old != new:
             raise ConfigError("Review replacement of tunnel endpoints separately")
         if member == "dhcpv6" and old != new:
             raise ConfigError("Replace DHCPv6 settings as a reviewed unit")

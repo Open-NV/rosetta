@@ -1,4 +1,4 @@
-"""Offline typed adapter for one autonomous IOS XE EoGRE tunnel fragment."""
+"""Autonomous IOS XE Ethernet over GRE fragments and device interfaces."""
 
 from __future__ import annotations
 
@@ -17,6 +17,9 @@ from .model import ConfigError
 
 ROOT = "opennv-iosxe-eogre:eogre"
 _MAC = re.compile(r"[0-9a-fA-F]{4}(?:\.[0-9a-fA-F]{4}){2}\Z")
+_ETHERNET = re.compile(
+    r"(?:GigabitEthernet|TenGigabitEthernet)(?:0|[1-9][0-9]{0,4})(?:/(?:0|[1-9][0-9]{0,4})){0,3}\Z"
+)
 _LOOPBACK = re.compile(r"Loopback(0|[1-9][0-9]{0,4})\Z")
 
 
@@ -101,11 +104,11 @@ def validate(candidate: object) -> dict:
             not in (interface.network.network_address, interface.network.broadcast_address)
         )
     source = data["source"]
-    _require(type(source) is str and re.fullmatch(r"[A-Za-z0-9:.]+", source) is not None)
+    _require(type(source) is str and re.fullmatch(r"[A-Za-z0-9:./]+", source) is not None)
     match = _LOOPBACK.fullmatch(source)
     if match:
         _require(0 <= int(match[1]) <= 65535)
-    else:
+    elif not _ETHERNET.fullmatch(source):
         transport_ip = _unicast(source)
         _require(("ipv4" if transport_ip.version == 4 else "ipv6") == data["transport"])
         _require(str(transport_ip) == source and source != address.get("ipv4"))
@@ -163,12 +166,16 @@ def parse(text: str) -> dict:
     a = re.fullmatch(r"ip address (dhcp|([^ ]+) ([^ ]+))", values["address"])
     _require(a is not None)
     data["address"] = {"dhcp": True} if a[1] == "dhcp" else {"ipv4": a[2], "mask": a[3]}
-    sm = re.fullmatch(r"(?i)tunnel source (loopback ?[0-9]+|[^ ]+)", values["source"])
+    sm = re.fullmatch(
+        r"(?i)tunnel source ((?:loopback|(?:ten)?gigabitethernet) ?[0-9/]+|[^ ]+)", values["source"]
+    )
     _require(sm is not None)
     source = sm[1]
     loopback_match = re.fullmatch(r"(?i)loopback ?(0|[1-9][0-9]{0,4})", source)
     if loopback_match:
         source = "Loopback" + str(int(loopback_match[1]))
+    elif m := re.fullmatch(r"(?i)(ten)?gigabitethernet ?([0-9/]+)", source):
+        source = ("TenGigabitEthernet" if m[1] else "GigabitEthernet") + m[2]
     elif ":" in source:
         # Compressed IPv6 text and the capital hex used by IOS XE both
         # identify the same numeric address. A zone ID is outside the model.
@@ -201,3 +208,178 @@ def render(candidate: object) -> str:
     lines.append(f" tunnel key {data['tunnel-key']}")
     lines.append(f" tunnel vlan {data['vlan-id']}")
     return "\n".join(lines) + "\n"
+
+
+def _source_field(source: str) -> str:
+    return (
+        "source-interface"
+        if _LOOPBACK.fullmatch(source) or _ETHERNET.fullmatch(source)
+        else "source-address"
+    )
+
+
+def to_interface(candidate: dict) -> dict:
+    """Project the independent tunnel model onto the shared device interface."""
+    data = validate(candidate)[ROOT].copy()
+    cfg = {"name": f"Tunnel{data.pop('tunnel-id')}"}
+    addr = data.pop("address")
+    if "dhcp" in addr:
+        cfg["address-client"] = {"profile": "iosxe", "ipv4": True}
+    else:
+        cfg["address"] = [str(ip_interface(f"{addr['ipv4']}/{addr['mask']}"))]
+    source = data.pop("source")
+    data[_source_field(source)] = source
+    cfg["iosxe-eogre"] = data
+    return cfg
+
+
+def from_interface(cfg: dict) -> dict:
+    """Recover the single-tunnel model. Reject mixed routed and Ethernet modes."""
+    _require(
+        set(cfg)
+        <= {"name", "description", "mtu", "enabled", "address", "address-client", "iosxe-eogre"}
+    )
+    match = re.fullmatch(r"Tunnel([1-9][0-9]{0,4})", cfg.get("name", ""))
+    _require(match is not None)
+    data = cfg["iosxe-eogre"].copy()
+    data["tunnel-id"] = int(match[1])
+    fields = {"source-interface", "source-address"} & data.keys()
+    _require(len(fields) == 1)
+    field = fields.pop()
+    source = data.pop(field)
+    _require(isinstance(source, str) and _source_field(source) == field)
+    data["source"] = source
+    if "address-client" in cfg:
+        _require(
+            cfg["address-client"] == {"profile": "iosxe", "ipv4": True} and "address" not in cfg
+        )
+        data["address"] = {"dhcp": True}
+    else:
+        _require(len(cfg.get("address", [])) == 1)
+        try:
+            addr = ip_interface(cfg["address"][0])
+        except ValueError:
+            raise ConfigError("Invalid EoGRE client address") from None
+        _require(addr.version == 4 and str(addr) == cfg["address"][0])
+        data["address"] = {"ipv4": str(addr.ip), "mask": str(addr.netmask)}
+    return validate({ROOT: data})
+
+
+def device_blocks(statements):
+    """Reserve complete Ethernet tunnels before routed GRE consumes their sources."""
+    from .ospfv3 import interface_name
+
+    headers = {
+        s.parents[0]
+        for s in statements
+        if len(s.parents) == 1
+        and s.command.startswith("tunnel mode ethernet gre ")
+        and s.parents[0].startswith("interface ")
+    }
+    if not headers:
+        return {}
+
+    def name(header):
+        return interface_name("iosxe", header.removeprefix("interface "))
+
+    names = {name(header).casefold() for header in headers}
+    declared = [
+        s.command
+        for s in statements
+        if not s.parents
+        and s.command.startswith("interface ")
+        and name(s.command).casefold() in names
+    ]
+    _require(len(declared) == len(names) and set(declared) == headers)
+    groups = {header: {} for header in headers}
+    for stmt in statements:
+        if not stmt.parents or stmt.parents[0] not in groups:
+            continue
+        _require(len(stmt.parents) == 1)
+        line = stmt.command
+        if is_common(line):
+            continue
+        # Command order in saved IOS XE configurations can differ from entered order.
+        prefixes = (
+            "mac-address ",
+            "ip address ",
+            "tunnel source ",
+            "tunnel mode ",
+            "tunnel key ",
+            "tunnel vlan ",
+        )
+        fields = groups[stmt.parents[0]]
+        position = next(
+            (i for i, prefix in enumerate(prefixes) if line.lower().startswith(prefix)), None
+        )
+        _require(position is not None and position not in fields)
+        fields[position] = line
+    return {
+        header: to_interface(
+            parse(
+                "interface "
+                + name(header)
+                + "\n"
+                + "".join(" " + fields[i] + "\n" for i in sorted(fields))
+            )
+        )
+        for header, fields in groups.items()
+    }
+
+
+def is_common(command):
+    return command in {"shutdown", "no shutdown"} or command.startswith(("description ", "mtu "))
+
+
+def source_index(ports):
+    """Index local address owners once for all tunnels on this device."""
+    names, addresses = {}, {}
+    for port in ports:
+        if "iosxe-eogre" in port or "ip-tunnel" in port:
+            continue
+        names.setdefault(port["name"].casefold(), []).append(port)
+        for address in {str(ip_interface(raw).ip) for raw in port.get("address", ())}:
+            addresses.setdefault(address, []).append(port)
+    return names, addresses
+
+
+def source_ports(settings, index):
+    names, addresses = index
+    if source := settings.get("source-interface"):
+        return names.get(source.casefold(), ())
+    return addresses.get(settings["source-address"], ())
+
+
+def source_addresses(settings, index):
+    """Return possible outer source addresses for one unambiguous interface."""
+    if source := settings.get("source-address"):
+        return {source}
+    matches = source_ports(settings, index)
+    if len(matches) != 1:
+        return set()
+    return {
+        str(addr.ip)
+        for raw in matches[0].get("address", ())
+        if "ipv" + str((addr := ip_interface(raw)).version) == settings["transport"]
+    }
+
+
+def source_findings(settings, index):
+    """Resolve the outer source independently from the address on the tunnel."""
+    matches = source_ports(settings, index)
+    if not matches:
+        return {"iosxe-eogre-source-missing"}
+    if len(matches) != 1:
+        return {"iosxe-eogre-source-ambiguous"}
+    port = matches[0]
+    issues = set()
+    if port.get("enabled") is False:
+        issues.add("iosxe-eogre-source-shutdown")
+    if port.get("routed") is False or "vrf" in port:
+        issues.add("iosxe-eogre-source-scope-review-required")
+    if not any(
+        "ipv" + str(ip_interface(raw).version) == settings["transport"]
+        for raw in port.get("address", ())
+    ):
+        issues.add("iosxe-eogre-source-address-family-unconfirmed")
+    return issues

@@ -7,7 +7,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
 | ios | [244](../fixtures/typed/ios.json) | [559](../fixtures/research/ios.json) | 550 | 0 | 161 |
-| iosxe | [286](../fixtures/typed/iosxe.json) | [763](../fixtures/research/iosxe.json) | 740 | 0 | 180 |
+| iosxe | [286](../fixtures/typed/iosxe.json) | [783](../fixtures/research/iosxe.json) | 760 | 0 | 181 |
 | iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [334](../fixtures/research/iosxe_sdwan.json) | 324 | 0 | 105 |
 | nxos | [246](../fixtures/typed/nxos.json) | [469](../fixtures/research/nxos.json) | 443 | 0 | 150 |
 | iosxr | [192](../fixtures/typed/iosxr.json) | [589](../fixtures/research/iosxr.json) | 514 | 52 | 145 |
@@ -1346,6 +1346,26 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-ospf-paths-8 | ecmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/26-x/command_reference/b_26x_9200_cr/ip_routing_commands.html) |
 | iosxe-ospf-paths-32 | ecmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/26-x/command_reference/b_26x_9200_cr/ip_routing_commands.html) |
 | iosxe-ospf-paths-vrf | ecmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/26-x/command_reference/b_26x_9200_cr/ip_routing_commands.html) |
+| iosxe-device-eogre-ipv4-literal-static-implicit | eogre | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html) |
+| iosxe-device-eogre-ipv4-literal-static-virtual | eogre | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html) |
+| iosxe-device-eogre-ipv4-literal-dhcp-implicit | eogre | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html) |
+| iosxe-device-eogre-ipv4-literal-dhcp-virtual | eogre | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html) |
+| iosxe-device-eogre-ipv4-loopback-static-implicit | eogre | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html) |
+| iosxe-device-eogre-ipv4-loopback-static-virtual | eogre | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html) |
+| iosxe-device-eogre-ipv4-loopback-dhcp-implicit | eogre | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html) |
+| iosxe-device-eogre-ipv4-loopback-dhcp-virtual | eogre | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html) |
+| iosxe-device-eogre-ipv6-literal-static-implicit | eogre | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html) |
+| iosxe-device-eogre-ipv6-literal-static-virtual | eogre | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html) |
+| iosxe-device-eogre-ipv6-literal-dhcp-implicit | eogre | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html) |
+| iosxe-device-eogre-ipv6-literal-dhcp-virtual | eogre | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html) |
+| iosxe-device-eogre-ipv6-loopback-static-implicit | eogre | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html) |
+| iosxe-device-eogre-ipv6-loopback-static-virtual | eogre | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html) |
+| iosxe-device-eogre-ipv6-loopback-dhcp-implicit | eogre | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html) |
+| iosxe-device-eogre-ipv6-loopback-dhcp-virtual | eogre | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html) |
+| iosxe-device-eogre-gigabit-ipv4 | eogre | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html) |
+| iosxe-device-eogre-ten-gigabit-ipv6 | eogre | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html) |
+| iosxe-device-eogre-trial-6 | eogre | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html) |
+| iosxe-device-eogre-mixed | eogre | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html) |
 
 ## iosxe_sdwan
 

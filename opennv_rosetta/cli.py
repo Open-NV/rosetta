@@ -114,6 +114,7 @@ def main():
         *_FILE_COMMANDS,
         *_OSPFV3_CONVERSIONS,
         "check-eos-ztp",
+        "check-iosxe-eogre",
         "check-eos-macsec-status",
         "parse-dell-ptp",
         "translate-dell-ptp",
@@ -169,6 +170,10 @@ def main():
                 help="Repeat for every intended peer",
             )
         cmd.add_argument("input", type=Path)
+        if name == "check-iosxe-eogre":
+            cmd.add_argument(
+                "--status", type=Path, required=True, help="Saved show interface Tunnel output"
+            )
         if name == "check-eos-macsec-status":
             cmd.add_argument(
                 "--status", type=Path, required=True, help="First show mac security status sample"
@@ -645,6 +650,16 @@ def main():
             else:
                 sys.stdout.write(vyos_monitor_traffic.render(decode_json(text)))
             return
+        if args.action == "check-iosxe-eogre":
+            from .iosxe_eogre_status import check as check_eogre
+
+            result = check_eogre(
+                args.input.read_text(encoding="utf-8"), _read_routing_file(args.status)
+            )
+            print(json.dumps(result, indent=2))
+            if not result["consistent"]:
+                raise SystemExit(1)
+            return
         if args.action == "check-eos-macsec-status":
             from .eos_macsec_status import check as check_status
 
@@ -1075,6 +1090,8 @@ def main():
             cli.error("Cannot read or validate the offline declaration")
         if args.action in {"parse-supermicro-igmp", "translate-supermicro-igmp"}:
             cli.error("Cannot read or validate a Supermicro IGMP snooping input")
+        if args.action == "check-iosxe-eogre":
+            cli.error("Cannot compare the IOS XE configuration and EoGRE status sample")
         if args.action == "check-eos-macsec-status":
             cli.error("Cannot compare the EOS configuration and MACsec status samples")
         if args.action in {"parse-eos-license", "translate-eos-license"}:

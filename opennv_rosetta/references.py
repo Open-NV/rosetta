@@ -1668,6 +1668,10 @@ def check_references(
         if any("vyos-ethernet-tunnel" in row["config"] for row in interfaces)
         else set()
     )
+    if any("iosxe-eogre" in row["config"] for row in interfaces):
+        from .iosxe_eogre import source_findings, source_index
+
+        eogre_index = source_index(row["config"] for row in interfaces)
     policies = {r["name"] for r in device.get("macsec", {}).get("policy", [])}
     policies.update(r["name"] for r in device.get("sonic-macsec-profile", []))
     for index, interface in enumerate(interfaces, start=1):
@@ -1687,6 +1691,10 @@ def check_references(
                     ref("gateway-track", index, int(track["object"]) in tracks)
         if source := config.get("vyos-ethernet-tunnel", {}).get("source-address"):
             ref("gretap-local-source", index, source in local_addresses)
+        if eogre := config.get("iosxe-eogre"):
+            for issue in sorted(source_findings(eogre, eogre_index)):
+                if issue in {"iosxe-eogre-source-missing", "iosxe-eogre-source-ambiguous"}:
+                    ref(issue, index, False)
         if source := config.get("ip-tunnel", {}).get("source-interface"):
             ref("gre-source-interface", index, source in interface_names)
         if "managed-macsec" in config and "." in interface["name"]:

@@ -221,7 +221,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| GRE and IP tunnels | V | [local-readback 1130](#source-1130) · [local-incomplete 1131](#source-1131) · [local-incomplete 1132](#source-1132) · [local-incomplete 1133](#source-1133) · [local-incomplete 1134](#source-1134) · [local-incomplete 1135](#source-1135) · [local-readback 1136](#source-1136) | [Path](../schema/search.md#match-iosxe-gre-and-ip-tunnels) | [Strict 1](../../fixtures/research/iosxe.json#L864) | Source/destination, key, keepalives, DF, tunnel VRF, IPv6 and PMTUD |
+| GRE and IP tunnels | V | [local-readback 1130](#source-1130) · [local-incomplete 1131](#source-1131) · [local-incomplete 1132](#source-1132) · [local-incomplete 1133](#source-1133) · [local-incomplete 1134](#source-1134) · [local-incomplete 1135](#source-1135) · [local-readback 1136](#source-1136) · [documented 1768](#source-1768) | [Path](../schema/search.md#match-iosxe-gre-and-ip-tunnels) | [Strict 21](../../fixtures/research/iosxe.json#L864) | Source/destination, key, keepalives, DF, tunnel VRF, IPv6 and PMTUD |
 | DMVPN and NHRP | V | [local-readback 1176](#source-1176) · [local-mismatch 1177](#source-1177) · [local-readback 1215](#source-1215) · [local-mismatch 1216](#source-1216) | [Path](../schema/search.md#match-iosxe-dmvpn-and-nhrp) | [Strict 3](../../fixtures/research/iosxe.json#L2166) · [Inspect 1](../../fixtures/research/iosxe.json#L871) | Hub/spoke, NHS, redirect, shortcut, multicast mapping and tunnel protection |
 | VXLAN | P | — | [Path](../schema/search.md#match-iosxe-vxlan) | [Strict 2](../../fixtures/research/iosxe.json#L878) | VTEP/NVE, source loopback, UDP port, VLAN/VNI, VRF/VNI, replication and flood lists |
 | EVPN | P | [local-incomplete 566](#source-566) · [local-incomplete 592](#source-592) | [Path](../schema/search.md#match-iosxe-evpn) | [Vector 5](../../fixtures/typed/iosxe.json#L3427) · [Strict 2](../../fixtures/research/iosxe.json#L885) | Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB, E-Tree leaf scope and suppression |
@@ -1860,3 +1860,9 @@ The second port rejected separate carrier-delay up 5 and carrier-delay down msec
 **local-mismatch** · [Catalyst 8000V 17.18.5 Ethernet tracking](../../fixtures/captures/iosxe/c8000v-links/trial-1/provenance.json)
 
 Three accepted settings did not appear in the filtered output and four member lines appeared only once. Weight, percentage and object 1000 membership remain incomplete.
+
+### Source 1768
+
+**documented** · [Autonomous IOS XE EoGRE](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html)
+
+Single client VLAN over IPv4 or IPv6 with a literal or interface source. The Ethernet source and status examples are synthetic. Check peer and lease state separately. No GENEVE or GRETAP interoperability is inferred.

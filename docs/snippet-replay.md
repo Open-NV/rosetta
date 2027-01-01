@@ -3,6 +3,7 @@
 Run these commands from the [development checkout](project-guide.md#try-it-offline). They use saved configurations and never start a guest or connect to a device.
 
 ```sh
+python -m tools.replay_snippets --platform iosxe --feature 'GRE and IP tunnels'
 python -m tools.replay_snippets --feature 'Configuration transactions'
 python -m tools.replay_snippets --platform eos --feature Licensing --feature 'MACsec policy'
 python -m tools.replay_snippets --feature EIGRP
@@ -17,6 +18,8 @@ python -m tools.replay_snippets --feature NETCONF --feature 'Static routes'
 python -m tools.replay_snippets --platform ios --platform iosxe --feature routing-static
 python -m tools.replay_snippets --case-id ios-static-route --case-id ios-named-standard-acl
 ```
+
+The [IOS XE tunnel examples](iosxe-eogre.md) include a six-tunnel configuration checked against two saved Catalyst 8000V reads. A local replay of 21 IOS XE GRE examples took 0.73 seconds.
 
 The [MAC learning examples](mac-learning.md) cover IOS, standalone IOS XE, EOS and SONiC. A local replay of 32 saved examples took 0.68 seconds. Repeat the [parallel switch tests](../lab/eos/learning/README.md#repeat-the-check) to verify a change in device behavior.
 

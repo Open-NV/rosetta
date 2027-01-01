@@ -5339,5 +5339,145 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/26-x/command_reference/b_26x_9200_cr/ip_routing_commands.html",
     "assumption": "The Catalyst 9200 26.x reference prints the two-word form. Confirm the spelling and actual ceiling on the target. This does not establish controller qualification.",
     "native": "router ospf 28 vrf LAB27\n router-id 192.0.2.28\n maximum paths 2\n"
+  },
+  {
+    "id": "iosxe-device-eogre-ipv4-literal-static-implicit",
+    "feature": "eogre",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html",
+    "assumption": "Synthetic local source with a single client VLAN. Check the transport, address assignment, MAC learning and forwarding on the intended release.",
+    "native": "interface Loopback10\n ip address 198.51.100.10 255.255.255.255\n!\ninterface Tunnel120\n ip address 192.0.2.9 255.255.255.252\n tunnel source 198.51.100.10\n tunnel mode ethernet gre ipv4\n tunnel key 17\n tunnel vlan 120\n!\n"
+  },
+  {
+    "id": "iosxe-device-eogre-ipv4-literal-static-virtual",
+    "feature": "eogre",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html",
+    "assumption": "Synthetic local source with a single client VLAN. Check the transport, address assignment, MAC learning and forwarding on the intended release.",
+    "native": "interface Loopback11\n ip address 198.51.100.11 255.255.255.255\n!\ninterface Tunnel121\n mac-address 0200.0000.0121\n ip address 192.0.2.13 255.255.255.252\n tunnel source 198.51.100.11\n tunnel mode ethernet gre ipv4\n tunnel key 18\n tunnel vlan 121\n!\n"
+  },
+  {
+    "id": "iosxe-device-eogre-ipv4-literal-dhcp-implicit",
+    "feature": "eogre",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html",
+    "assumption": "Synthetic local source with a single client VLAN. Check the transport, address assignment, MAC learning and forwarding on the intended release.",
+    "native": "interface Loopback12\n ip address 198.51.100.12 255.255.255.255\n!\ninterface Tunnel122\n ip address dhcp\n tunnel source 198.51.100.12\n tunnel mode ethernet gre ipv4\n tunnel key 19\n tunnel vlan 122\n!\n"
+  },
+  {
+    "id": "iosxe-device-eogre-ipv4-literal-dhcp-virtual",
+    "feature": "eogre",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html",
+    "assumption": "Synthetic local source with a single client VLAN. Check the transport, address assignment, MAC learning and forwarding on the intended release.",
+    "native": "interface Loopback13\n ip address 198.51.100.13 255.255.255.255\n!\ninterface Tunnel123\n mac-address 0200.0000.0123\n ip address dhcp\n tunnel source 198.51.100.13\n tunnel mode ethernet gre ipv4\n tunnel key 20\n tunnel vlan 123\n!\n"
+  },
+  {
+    "id": "iosxe-device-eogre-ipv4-loopback-static-implicit",
+    "feature": "eogre",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html",
+    "assumption": "Synthetic local source with a single client VLAN. Check the transport, address assignment, MAC learning and forwarding on the intended release.",
+    "native": "interface Loopback2\n ip address 198.51.100.2 255.255.255.255\n!\ninterface Tunnel124\n ip address 192.0.2.25 255.255.255.252\n tunnel source Loopback2\n tunnel mode ethernet gre ipv4\n tunnel key 21\n tunnel vlan 124\n!\n"
+  },
+  {
+    "id": "iosxe-device-eogre-ipv4-loopback-static-virtual",
+    "feature": "eogre",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html",
+    "assumption": "Synthetic local source with a single client VLAN. Check the transport, address assignment, MAC learning and forwarding on the intended release.",
+    "native": "interface Loopback2\n ip address 198.51.100.2 255.255.255.255\n!\ninterface Tunnel125\n mac-address 0200.0000.0125\n ip address 192.0.2.29 255.255.255.252\n tunnel source Loopback2\n tunnel mode ethernet gre ipv4\n tunnel key 22\n tunnel vlan 125\n!\n"
+  },
+  {
+    "id": "iosxe-device-eogre-ipv4-loopback-dhcp-implicit",
+    "feature": "eogre",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html",
+    "assumption": "Synthetic local source with a single client VLAN. Check the transport, address assignment, MAC learning and forwarding on the intended release.",
+    "native": "interface Loopback2\n ip address 198.51.100.2 255.255.255.255\n!\ninterface Tunnel126\n ip address dhcp\n tunnel source Loopback2\n tunnel mode ethernet gre ipv4\n tunnel key 23\n tunnel vlan 126\n!\n"
+  },
+  {
+    "id": "iosxe-device-eogre-ipv4-loopback-dhcp-virtual",
+    "feature": "eogre",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html",
+    "assumption": "Synthetic local source with a single client VLAN. Check the transport, address assignment, MAC learning and forwarding on the intended release.",
+    "native": "interface Loopback2\n ip address 198.51.100.2 255.255.255.255\n!\ninterface Tunnel127\n mac-address 0200.0000.0127\n ip address dhcp\n tunnel source Loopback2\n tunnel mode ethernet gre ipv4\n tunnel key 24\n tunnel vlan 127\n!\n"
+  },
+  {
+    "id": "iosxe-device-eogre-ipv6-literal-static-implicit",
+    "feature": "eogre",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html",
+    "assumption": "Synthetic local source with a single client VLAN. Check the transport, address assignment, MAC learning and forwarding on the intended release.",
+    "native": "interface Loopback18\n ipv6 address 2001:db8:1::18/128\n!\ninterface Tunnel128\n ip address 192.0.2.41 255.255.255.252\n tunnel source 2001:db8:1::18\n tunnel mode ethernet gre ipv6\n tunnel key 25\n tunnel vlan 128\n!\n"
+  },
+  {
+    "id": "iosxe-device-eogre-ipv6-literal-static-virtual",
+    "feature": "eogre",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html",
+    "assumption": "Synthetic local source with a single client VLAN. Check the transport, address assignment, MAC learning and forwarding on the intended release.",
+    "native": "interface Loopback19\n ipv6 address 2001:db8:1::19/128\n!\ninterface Tunnel129\n mac-address 0200.0000.0129\n ip address 192.0.2.45 255.255.255.252\n tunnel source 2001:db8:1::19\n tunnel mode ethernet gre ipv6\n tunnel key 26\n tunnel vlan 129\n!\n"
+  },
+  {
+    "id": "iosxe-device-eogre-ipv6-literal-dhcp-implicit",
+    "feature": "eogre",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html",
+    "assumption": "Synthetic local source with a single client VLAN. Check the transport, address assignment, MAC learning and forwarding on the intended release.",
+    "native": "interface Loopback20\n ipv6 address 2001:db8:1::20/128\n!\ninterface Tunnel130\n ip address dhcp\n tunnel source 2001:db8:1::20\n tunnel mode ethernet gre ipv6\n tunnel key 27\n tunnel vlan 130\n!\n"
+  },
+  {
+    "id": "iosxe-device-eogre-ipv6-literal-dhcp-virtual",
+    "feature": "eogre",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html",
+    "assumption": "Synthetic local source with a single client VLAN. Check the transport, address assignment, MAC learning and forwarding on the intended release.",
+    "native": "interface Loopback21\n ipv6 address 2001:db8:1::21/128\n!\ninterface Tunnel131\n mac-address 0200.0000.0131\n ip address dhcp\n tunnel source 2001:db8:1::21\n tunnel mode ethernet gre ipv6\n tunnel key 28\n tunnel vlan 131\n!\n"
+  },
+  {
+    "id": "iosxe-device-eogre-ipv6-loopback-static-implicit",
+    "feature": "eogre",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html",
+    "assumption": "Synthetic local source with a single client VLAN. Check the transport, address assignment, MAC learning and forwarding on the intended release.",
+    "native": "interface Loopback2\n ipv6 address 2001:db8:2::2/128\n!\ninterface Tunnel132\n ip address 192.0.2.57 255.255.255.252\n tunnel source Loopback2\n tunnel mode ethernet gre ipv6\n tunnel key 29\n tunnel vlan 132\n!\n"
+  },
+  {
+    "id": "iosxe-device-eogre-ipv6-loopback-static-virtual",
+    "feature": "eogre",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html",
+    "assumption": "Synthetic local source with a single client VLAN. Check the transport, address assignment, MAC learning and forwarding on the intended release.",
+    "native": "interface Loopback2\n ipv6 address 2001:db8:2::2/128\n!\ninterface Tunnel133\n mac-address 0200.0000.0133\n ip address 192.0.2.61 255.255.255.252\n tunnel source Loopback2\n tunnel mode ethernet gre ipv6\n tunnel key 30\n tunnel vlan 133\n!\n"
+  },
+  {
+    "id": "iosxe-device-eogre-ipv6-loopback-dhcp-implicit",
+    "feature": "eogre",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html",
+    "assumption": "Synthetic local source with a single client VLAN. Check the transport, address assignment, MAC learning and forwarding on the intended release.",
+    "native": "interface Loopback2\n ipv6 address 2001:db8:2::2/128\n!\ninterface Tunnel134\n ip address dhcp\n tunnel source Loopback2\n tunnel mode ethernet gre ipv6\n tunnel key 31\n tunnel vlan 134\n!\n"
+  },
+  {
+    "id": "iosxe-device-eogre-ipv6-loopback-dhcp-virtual",
+    "feature": "eogre",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html",
+    "assumption": "Synthetic local source with a single client VLAN. Check the transport, address assignment, MAC learning and forwarding on the intended release.",
+    "native": "interface Loopback2\n ipv6 address 2001:db8:2::2/128\n!\ninterface Tunnel135\n mac-address 0200.0000.0135\n ip address dhcp\n tunnel source Loopback2\n tunnel mode ethernet gre ipv6\n tunnel key 32\n tunnel vlan 135\n!\n"
+  },
+  {
+    "id": "iosxe-device-eogre-gigabit-ipv4",
+    "feature": "eogre",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html",
+    "assumption": "The guide permits an interface source. Verify physical port naming, MTU, controller mode and forwarding on the target hardware.",
+    "native": "interface GigabitEthernet0/0/0\n ip address 198.51.100.2 255.255.255.252\n no shutdown\n!\ninterface Tunnel125\n description LAB-ETHERNET\n mtu 1420\n no shutdown\n mac-address 0200.0000.0125\n ip address 192.0.2.29 255.255.255.252\n tunnel source GigabitEthernet0/0/0\n tunnel mode ethernet gre ipv4\n tunnel key 22\n tunnel vlan 125\n!\n"
+  },
+  {
+    "id": "iosxe-device-eogre-ten-gigabit-ipv6",
+    "feature": "eogre",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html",
+    "assumption": "The guide permits an interface source. Verify physical port naming, MTU, controller mode and forwarding on the target hardware.",
+    "native": "interface TenGigabitEthernet0/1/0/3\n ipv6 address 2001:db8:2::2/64\n no shutdown\n!\ninterface Tunnel135\n description LAB-ETHERNET\n mtu 1420\n no shutdown\n mac-address 0200.0000.0135\n ip address dhcp\n tunnel source TenGigabitEthernet0/1/0/3\n tunnel mode ethernet gre ipv6\n tunnel key 32\n tunnel vlan 135\n!\n"
+  },
+  {
+    "id": "iosxe-device-eogre-trial-6",
+    "feature": "eogre",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html",
+    "assumption": "Reconstructed from the fixed plan after both Catalyst 8000V trial 6 reads matched all 37 selections. No traffic, peer or DHCP lease was checked.",
+    "native": "interface Loopback2\n ip address 198.51.100.2 255.255.255.255\n ipv6 address 2001:DB8:2::2/128\n!\ninterface Loopback10\n ip address 198.51.100.10 255.255.255.255\n!\ninterface Loopback18\n ipv6 address 2001:DB8:1::18/128\n!\ninterface Tunnel120\n ip address 192.0.2.9 255.255.255.252\n tunnel source 198.51.100.10\n tunnel mode ethernet gre ipv4\n tunnel key 17\n tunnel vlan 120\n!\ninterface Tunnel125\n mac-address 0200.0000.0125\n ip address 192.0.2.29 255.255.255.252\n tunnel source Loopback2\n tunnel mode ethernet gre ipv4\n tunnel key 22\n tunnel vlan 125\n!\ninterface Tunnel128\n ip address 192.0.2.41 255.255.255.252\n tunnel source 2001:db8:1::18\n tunnel mode ethernet gre ipv6\n tunnel key 25\n tunnel vlan 128\n!\ninterface Tunnel133\n mac-address 0200.0000.0133\n ip address 192.0.2.61 255.255.255.252\n tunnel source Loopback2\n tunnel mode ethernet gre ipv6\n tunnel key 30\n tunnel vlan 133\n!\ninterface Tunnel126\n ip address dhcp\n tunnel source Loopback2\n tunnel mode ethernet gre ipv4\n tunnel key 23\n tunnel vlan 126\n!\ninterface Tunnel135\n mac-address 0200.0000.0135\n ip address dhcp\n tunnel source Loopback2\n tunnel mode ethernet gre ipv6\n tunnel key 32\n tunnel vlan 135\n!\n"
+  },
+  {
+    "id": "iosxe-device-eogre-mixed",
+    "feature": "eogre",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html",
+    "assumption": "Synthetic coexistence of a routed GRE tunnel and six Ethernet tunnels. Verify shared source behavior, service isolation and forwarding on the target.",
+    "native": "interface Loopback2\n ip address 198.51.100.2 255.255.255.255\n ipv6 address 2001:DB8:2::2/128\n!\ninterface Loopback10\n ip address 198.51.100.10 255.255.255.255\n!\ninterface Loopback18\n ipv6 address 2001:DB8:1::18/128\n!\ninterface Tunnel120\n ip address 192.0.2.9 255.255.255.252\n tunnel source 198.51.100.10\n tunnel mode ethernet gre ipv4\n tunnel key 17\n tunnel vlan 120\n!\ninterface Tunnel125\n mac-address 0200.0000.0125\n ip address 192.0.2.29 255.255.255.252\n tunnel source Loopback2\n tunnel mode ethernet gre ipv4\n tunnel key 22\n tunnel vlan 125\n!\ninterface Tunnel128\n ip address 192.0.2.41 255.255.255.252\n tunnel source 2001:db8:1::18\n tunnel mode ethernet gre ipv6\n tunnel key 25\n tunnel vlan 128\n!\ninterface Tunnel133\n mac-address 0200.0000.0133\n ip address 192.0.2.61 255.255.255.252\n tunnel source Loopback2\n tunnel mode ethernet gre ipv6\n tunnel key 30\n tunnel vlan 133\n!\ninterface Tunnel126\n ip address dhcp\n tunnel source Loopback2\n tunnel mode ethernet gre ipv4\n tunnel key 23\n tunnel vlan 126\n!\ninterface Tunnel135\n mac-address 0200.0000.0135\n ip address dhcp\n tunnel source Loopback2\n tunnel mode ethernet gre ipv6\n tunnel key 32\n tunnel vlan 135\n!\ninterface Tunnel777\n description LAB-GRE\n ip address 192.0.2.81 255.255.255.252\n tunnel source Loopback2\n tunnel destination 203.0.113.17\n tunnel mode gre ip\n!\n"
   }
 ]

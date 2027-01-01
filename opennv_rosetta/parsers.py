@@ -35,6 +35,7 @@ from . import (
     file_services,
     filter_native,
     icmp,
+    iosxe_eogre,
     ipoe,
     irb,
     isis,
@@ -2210,9 +2211,24 @@ def parse(platform, text, *, mirror_platform: str | None = None):
         statements = sorted(statements, key=lambda s: s.parents[0] != "ACL_TABLE_TYPE")
     snooping_only = vyos_bridge.inventory(statements) if platform == "vyos" else set()
     gretap_names = vyos_l2_tunnel.gretap_names(statements) if platform == "vyos" else set()
+    ethernet_gre = iosxe_eogre.device_blocks(statements) if platform == "iosxe" else {}
     flow = extensions.get("flowspec")
     remaining = [ext for ext in extensions.values() if ext is not flow]
     for index, stmt in enumerate(statements):
+        if ethernet_gre:
+            if not stmt.parents and stmt.command in ethernet_gre:
+                cfg = ethernet_gre[stmt.command]
+                if cfg["name"] in project.interfaces:
+                    raise ConfigError("Conflicting Ethernet over GRE interface")
+                project.interfaces[cfg["name"]] = cfg
+                continue
+            if (
+                stmt.parents
+                and stmt.parents[0] in ethernet_gre
+                and not iosxe_eogre.is_common(stmt.command)
+            ):
+                # The complete tunnel was validated before consuming its header.
+                continue
         if platform == "vyos" and stmt.fields == ("set", "protocols"):
             # Check the complete input, including routes consumed by extensions.
             if sum(s.fields[:2] == stmt.fields for s in statements) != 1:

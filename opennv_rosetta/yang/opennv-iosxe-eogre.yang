@@ -29,7 +29,7 @@ module opennv-iosxe-eogre {
         }
       }
     }
-    leaf source { type string { length "1..64"; pattern "[A-Za-z0-9:.]+"; } mandatory true; }
+    leaf source { type string { length "1..64"; pattern "[A-Za-z0-9:./]+"; } mandatory true; }
     leaf transport { type enumeration { enum ipv4; enum ipv6; } mandatory true; }
     leaf tunnel-key { type uint32 { range "1..4294967295"; } mandatory true; }
     leaf vlan-id { type uint16 { range "1..4094"; } mandatory true; }

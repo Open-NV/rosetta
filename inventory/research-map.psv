@@ -4743,3 +4743,23 @@ eos-macsec-management-entropy-frame-control|MACsec policy
 eos-macsec-status-detached|MACsec policy
 eos-macsec-status-attached|MACsec policy
 eos-macsec-status-pair|MACsec policy
+iosxe-device-eogre-ipv4-literal-static-implicit|GRE and IP tunnels
+iosxe-device-eogre-ipv4-literal-static-virtual|GRE and IP tunnels
+iosxe-device-eogre-ipv4-literal-dhcp-implicit|GRE and IP tunnels
+iosxe-device-eogre-ipv4-literal-dhcp-virtual|GRE and IP tunnels
+iosxe-device-eogre-ipv4-loopback-static-implicit|GRE and IP tunnels
+iosxe-device-eogre-ipv4-loopback-static-virtual|GRE and IP tunnels
+iosxe-device-eogre-ipv4-loopback-dhcp-implicit|GRE and IP tunnels
+iosxe-device-eogre-ipv4-loopback-dhcp-virtual|GRE and IP tunnels
+iosxe-device-eogre-ipv6-literal-static-implicit|GRE and IP tunnels
+iosxe-device-eogre-ipv6-literal-static-virtual|GRE and IP tunnels
+iosxe-device-eogre-ipv6-literal-dhcp-implicit|GRE and IP tunnels
+iosxe-device-eogre-ipv6-literal-dhcp-virtual|GRE and IP tunnels
+iosxe-device-eogre-ipv6-loopback-static-implicit|GRE and IP tunnels
+iosxe-device-eogre-ipv6-loopback-static-virtual|GRE and IP tunnels
+iosxe-device-eogre-ipv6-loopback-dhcp-implicit|GRE and IP tunnels
+iosxe-device-eogre-ipv6-loopback-dhcp-virtual|GRE and IP tunnels
+iosxe-device-eogre-gigabit-ipv4|GRE and IP tunnels
+iosxe-device-eogre-ten-gigabit-ipv6|GRE and IP tunnels
+iosxe-device-eogre-trial-6|GRE and IP tunnels
+iosxe-device-eogre-mixed|GRE and IP tunnels

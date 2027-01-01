@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from opennv_rosetta import ConfigError, cli, parse
+from opennv_rosetta import ROOT, ConfigError, cli, parse, translate
 from opennv_rosetta import iosxe_eogre as eogre
 
 FIXTURE = Path(__file__).parents[2] / "fixtures/supplements/iosxe-eogre.json"
@@ -18,8 +18,12 @@ FIXTURE = Path(__file__).parents[2] / "fixtures/supplements/iosxe-eogre.json"
     ids=lambda r: r["id"],
 )
 def test_eogre_expected_model_and_cli_round_trip(row, tmp_path, monkeypatch, capsys):
-    with pytest.raises(ConfigError):
-        parse("iosxe", row["native"])
+    device = parse("iosxe", row["native"])
+    (interface,) = device[ROOT]["interfaces"]["interface"]
+    assert "ip-tunnel" not in interface["config"]
+    assert eogre.from_interface(interface["config"]) == row["expected"]
+    assert translate("iosxe", device) == row["native"] + "!\n"
+    assert parse("iosxe", translate("iosxe", device)) == device
     assert eogre.parse(row["native"]) == row["expected"]
     source = tmp_path / "tunnel.cfg"
     source.write_text(row["native"])

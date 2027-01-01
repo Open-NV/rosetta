@@ -62,6 +62,11 @@ def validate(device: dict) -> None:
         client = cfg["address-client"]
         profile = client.get("profile")
         name = port["name"]
+        if "iosxe-eogre" in cfg:
+            # The tunnel-specific validator also checks its ID, mode and port fields.
+            if client != {"profile": "iosxe", "ipv4": True} or "address" in cfg:
+                raise ConfigError("EoGRE requires a single IPv4 assignment")
+            continue
         if (
             not isinstance(profile, str)
             or profile not in _PORTS

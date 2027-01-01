@@ -1,5 +1,7 @@
 # GRE tunnels and SONiC NVGRE
 
+For Ethernet frames carried inside a Cisco tunnel, see [IOS XE Ethernet over GRE](iosxe-eogre.md). Both kinds of GRE can appear in the same router configuration.
+
 A point-to-point tunnel carries inner addresses on its interface. The
 `ip-tunnel` container stores the outer endpoints, explicit mode and supported
 options. A source address and a source-interface reference are mutually

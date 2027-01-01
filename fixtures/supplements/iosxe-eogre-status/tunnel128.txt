@@ -1,0 +1,8 @@
+Tunnel128 is up, line protocol is up
+  Hardware is Tunnel
+  Internet address is 192.0.2.41/30
+  Tunnel source 2001:DB8:1::18
+  Tunnel Vlan-id 128
+  Tunnel protocol/transport Ethernet-GRE/IPv6
+  Key 0x19, sequencing disabled
+  Checksumming of packets disabled

@@ -170,6 +170,32 @@ def test_parallel_capture_and_per_case_validation(tmp_path):
         batch.case_counts(job, tmp_path)
 
 
+def test_iosxe_eogre_is_schedulable_and_reports_two_read_matches(tmp_path):
+    jobs, _ = batch.arguments(["--iosxe", "eogre", "--eos", *EOS, "--plan"])
+    iosxe = next(job for job in jobs if job.profile == "c8000v")
+    assert iosxe.args == ("eogre",)
+    # The six GiB Catalyst guest remains subject to the same capacity rules.
+    assert [[job.profile for job in group] for group in batch.waves(jobs, 9, 2)] == [
+        ["c8000v", "eos"]
+    ]
+
+    capture_dir = tmp_path / "captures"
+    capture_dir.mkdir()
+    projection = (
+        batch.ROOT / "fixtures/captures/iosxe/c8000v-eogre/trial-6/projection.txt"
+    ).read_bytes()
+    capture = capture_dir / "c8000v-eogre.psv"
+    capture.write_bytes(projection)
+    assert batch.case_counts(iosxe, tmp_path) == {"passed": 37, "failed": 0}
+
+    rows = projection.splitlines()
+    fields = rows[0].split(b"|")
+    fields[-1] = b"0"
+    rows[0] = b"|".join(fields)
+    capture.write_bytes(b"\n".join(rows) + b"\n")
+    assert batch.case_counts(iosxe, tmp_path) == {"passed": 36, "failed": 1}
+
+
 def test_released_memory_counts_other_jobs_at_their_limit(monkeypatch):
     eos = batch.Job("eos", EOS)
     sonic = batch.Job("sonic", SONIC)

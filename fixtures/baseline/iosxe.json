@@ -8577,6 +8577,1017 @@
       }
     }
   },
+  "iosxe-device-eogre-gigabit-ipv4": {
+    "native_sha256": "13070d41125e7523350cdcebd65979b7e551aa9ebb3a8712a11c6a92081ae483",
+    "statements": 13,
+    "syntax_sha256": "451d725b32cf4906248bc70b1cb9f6d485361ed692f87d86b33cca44041c849f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.2/30"
+                ],
+                "enabled": true,
+                "name": "GigabitEthernet0/0/0"
+              },
+              "name": "GigabitEthernet0/0/0"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.29/30"
+                ],
+                "description": "LAB-ETHERNET",
+                "enabled": true,
+                "iosxe-eogre": {
+                  "profile": "iosxe",
+                  "source-interface": "GigabitEthernet0/0/0",
+                  "transport": "ipv4",
+                  "tunnel-key": 22,
+                  "virtual-mac": "0200.0000.0125",
+                  "vlan-id": 125
+                },
+                "mtu": 1420,
+                "name": "Tunnel125"
+              },
+              "name": "Tunnel125"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-device-eogre-ipv4-literal-dhcp-implicit": {
+    "native_sha256": "c9a15c471fa38c6c8d489194822a794829a91e1da86358808c5e440890aa0a64",
+    "statements": 8,
+    "syntax_sha256": "5a456b8bb2f536996ab84fe615e11cc814450f207aeb2fde202163406db35648",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.12/32"
+                ],
+                "name": "Loopback12"
+              },
+              "name": "Loopback12"
+            },
+            {
+              "config": {
+                "address-client": {
+                  "ipv4": true,
+                  "profile": "iosxe"
+                },
+                "iosxe-eogre": {
+                  "profile": "iosxe",
+                  "source-address": "198.51.100.12",
+                  "transport": "ipv4",
+                  "tunnel-key": 19,
+                  "vlan-id": 122
+                },
+                "name": "Tunnel122"
+              },
+              "name": "Tunnel122"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-device-eogre-ipv4-literal-dhcp-virtual": {
+    "native_sha256": "3a376cb07564ee29ff57dd053edaa808c365e895e3029ca3e078627be7f4ec31",
+    "statements": 9,
+    "syntax_sha256": "e1dc4dbe1cf2d61e03edbe86c436079f01fa9e5aa09d172638fab76c83655fcc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.13/32"
+                ],
+                "name": "Loopback13"
+              },
+              "name": "Loopback13"
+            },
+            {
+              "config": {
+                "address-client": {
+                  "ipv4": true,
+                  "profile": "iosxe"
+                },
+                "iosxe-eogre": {
+                  "profile": "iosxe",
+                  "source-address": "198.51.100.13",
+                  "transport": "ipv4",
+                  "tunnel-key": 20,
+                  "virtual-mac": "0200.0000.0123",
+                  "vlan-id": 123
+                },
+                "name": "Tunnel123"
+              },
+              "name": "Tunnel123"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-device-eogre-ipv4-literal-static-implicit": {
+    "native_sha256": "a62f65154b0377b400481a8fb1ee8afbef2ed109ac3010bf7743062f58600377",
+    "statements": 8,
+    "syntax_sha256": "c4571eee189884793d12bbacc88403d01c223c1acfbecf1c86496677c9fcda3d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.10/32"
+                ],
+                "name": "Loopback10"
+              },
+              "name": "Loopback10"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.9/30"
+                ],
+                "iosxe-eogre": {
+                  "profile": "iosxe",
+                  "source-address": "198.51.100.10",
+                  "transport": "ipv4",
+                  "tunnel-key": 17,
+                  "vlan-id": 120
+                },
+                "name": "Tunnel120"
+              },
+              "name": "Tunnel120"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-device-eogre-ipv4-literal-static-virtual": {
+    "native_sha256": "751f38d819a797dd675d4c6bf8a879c5a51e3cb5d9cc0cc56d3106fc0439329e",
+    "statements": 9,
+    "syntax_sha256": "d9da348fea10680118caa6871802d5ae41c2beedef51fa24f16dd786c7c0adab",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.11/32"
+                ],
+                "name": "Loopback11"
+              },
+              "name": "Loopback11"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.13/30"
+                ],
+                "iosxe-eogre": {
+                  "profile": "iosxe",
+                  "source-address": "198.51.100.11",
+                  "transport": "ipv4",
+                  "tunnel-key": 18,
+                  "virtual-mac": "0200.0000.0121",
+                  "vlan-id": 121
+                },
+                "name": "Tunnel121"
+              },
+              "name": "Tunnel121"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-device-eogre-ipv4-loopback-dhcp-implicit": {
+    "native_sha256": "552f99ba09e2a8ea903343618285e26ba762bda13177c2750bcb0f830122abec",
+    "statements": 8,
+    "syntax_sha256": "1747abd8583a3a126664c575d2054b3841460fbb2fa53f5940f3175958482952",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.2/32"
+                ],
+                "name": "Loopback2"
+              },
+              "name": "Loopback2"
+            },
+            {
+              "config": {
+                "address-client": {
+                  "ipv4": true,
+                  "profile": "iosxe"
+                },
+                "iosxe-eogre": {
+                  "profile": "iosxe",
+                  "source-interface": "Loopback2",
+                  "transport": "ipv4",
+                  "tunnel-key": 23,
+                  "vlan-id": 126
+                },
+                "name": "Tunnel126"
+              },
+              "name": "Tunnel126"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-device-eogre-ipv4-loopback-dhcp-virtual": {
+    "native_sha256": "6f056cab46fbb859fc66a394346edbac4c77e7aecd05c0bd15dff84172a38d71",
+    "statements": 9,
+    "syntax_sha256": "a6708bf5073182ca7a7dbc520a32f644c67c37ea0f0cad4627d048b65ecdb8b7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.2/32"
+                ],
+                "name": "Loopback2"
+              },
+              "name": "Loopback2"
+            },
+            {
+              "config": {
+                "address-client": {
+                  "ipv4": true,
+                  "profile": "iosxe"
+                },
+                "iosxe-eogre": {
+                  "profile": "iosxe",
+                  "source-interface": "Loopback2",
+                  "transport": "ipv4",
+                  "tunnel-key": 24,
+                  "virtual-mac": "0200.0000.0127",
+                  "vlan-id": 127
+                },
+                "name": "Tunnel127"
+              },
+              "name": "Tunnel127"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-device-eogre-ipv4-loopback-static-implicit": {
+    "native_sha256": "eaf1f2997b8b1e1f19e408649dcc6a4b456ab620e8a4ec9aed5e58e98be29973",
+    "statements": 8,
+    "syntax_sha256": "a56ce7c0d106fc2dc0bda61f0dc6cfdd404ffb070c6ba4015f63796ce66a2ac2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.2/32"
+                ],
+                "name": "Loopback2"
+              },
+              "name": "Loopback2"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.25/30"
+                ],
+                "iosxe-eogre": {
+                  "profile": "iosxe",
+                  "source-interface": "Loopback2",
+                  "transport": "ipv4",
+                  "tunnel-key": 21,
+                  "vlan-id": 124
+                },
+                "name": "Tunnel124"
+              },
+              "name": "Tunnel124"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-device-eogre-ipv4-loopback-static-virtual": {
+    "native_sha256": "be5f50632ae192526e1727d2a004157db33bf08ac683884a2c4e811837c20245",
+    "statements": 9,
+    "syntax_sha256": "bec4cdeea5ce4db6cd993018f259df723b376a5ceb4766ea0875b16b100486db",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.2/32"
+                ],
+                "name": "Loopback2"
+              },
+              "name": "Loopback2"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.29/30"
+                ],
+                "iosxe-eogre": {
+                  "profile": "iosxe",
+                  "source-interface": "Loopback2",
+                  "transport": "ipv4",
+                  "tunnel-key": 22,
+                  "virtual-mac": "0200.0000.0125",
+                  "vlan-id": 125
+                },
+                "name": "Tunnel125"
+              },
+              "name": "Tunnel125"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-device-eogre-ipv6-literal-dhcp-implicit": {
+    "native_sha256": "72fa1aa6bb04f45900d8b4a325aeaac8c8d674d47eab9768d2e7e3cbca9d9fe3",
+    "statements": 8,
+    "syntax_sha256": "2c79f3e8a6f4eb80c60abd316ea1fcc0fe05be791b151acdc63c019d80da1642",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::20/128"
+                ],
+                "name": "Loopback20"
+              },
+              "name": "Loopback20"
+            },
+            {
+              "config": {
+                "address-client": {
+                  "ipv4": true,
+                  "profile": "iosxe"
+                },
+                "iosxe-eogre": {
+                  "profile": "iosxe",
+                  "source-address": "2001:db8:1::20",
+                  "transport": "ipv6",
+                  "tunnel-key": 27,
+                  "vlan-id": 130
+                },
+                "name": "Tunnel130"
+              },
+              "name": "Tunnel130"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-device-eogre-ipv6-literal-dhcp-virtual": {
+    "native_sha256": "0384230f1273e6004a7a311850581a96d532b2b1d5834cc625eecf1d98636236",
+    "statements": 9,
+    "syntax_sha256": "2500382286ae322fb2786a8482f685837704d4ba86268cc4753bb4f8f28d5053",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::21/128"
+                ],
+                "name": "Loopback21"
+              },
+              "name": "Loopback21"
+            },
+            {
+              "config": {
+                "address-client": {
+                  "ipv4": true,
+                  "profile": "iosxe"
+                },
+                "iosxe-eogre": {
+                  "profile": "iosxe",
+                  "source-address": "2001:db8:1::21",
+                  "transport": "ipv6",
+                  "tunnel-key": 28,
+                  "virtual-mac": "0200.0000.0131",
+                  "vlan-id": 131
+                },
+                "name": "Tunnel131"
+              },
+              "name": "Tunnel131"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-device-eogre-ipv6-literal-static-implicit": {
+    "native_sha256": "7f3bd1e6191ac2e2ef612012e416f1210c31440e23328d1dbb1c34492d338466",
+    "statements": 8,
+    "syntax_sha256": "dcb5b14627e1d68fb185ddb9442fccb9f589fcfd8ff9024cfb9b6bdf52617c26",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::18/128"
+                ],
+                "name": "Loopback18"
+              },
+              "name": "Loopback18"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.41/30"
+                ],
+                "iosxe-eogre": {
+                  "profile": "iosxe",
+                  "source-address": "2001:db8:1::18",
+                  "transport": "ipv6",
+                  "tunnel-key": 25,
+                  "vlan-id": 128
+                },
+                "name": "Tunnel128"
+              },
+              "name": "Tunnel128"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-device-eogre-ipv6-literal-static-virtual": {
+    "native_sha256": "d6814cc2f8bcd4dd0de3a1d14cb4e27d8feae2708405472c3b9a99c4a6b9fd6f",
+    "statements": 9,
+    "syntax_sha256": "bd355e047c1f56c45af57b1c2449cb763c068ef74041565cc7caa274bd235262",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::19/128"
+                ],
+                "name": "Loopback19"
+              },
+              "name": "Loopback19"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.45/30"
+                ],
+                "iosxe-eogre": {
+                  "profile": "iosxe",
+                  "source-address": "2001:db8:1::19",
+                  "transport": "ipv6",
+                  "tunnel-key": 26,
+                  "virtual-mac": "0200.0000.0129",
+                  "vlan-id": 129
+                },
+                "name": "Tunnel129"
+              },
+              "name": "Tunnel129"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-device-eogre-ipv6-loopback-dhcp-implicit": {
+    "native_sha256": "a3008c0ee48f914d05f97da4225dba4bf7e1d289df02a7f918c6f8d4488448a2",
+    "statements": 8,
+    "syntax_sha256": "98d922cd12aed60facb2c619b5c7b66f9df056da3a88a0d16f6ad5e28b769fac",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:2::2/128"
+                ],
+                "name": "Loopback2"
+              },
+              "name": "Loopback2"
+            },
+            {
+              "config": {
+                "address-client": {
+                  "ipv4": true,
+                  "profile": "iosxe"
+                },
+                "iosxe-eogre": {
+                  "profile": "iosxe",
+                  "source-interface": "Loopback2",
+                  "transport": "ipv6",
+                  "tunnel-key": 31,
+                  "vlan-id": 134
+                },
+                "name": "Tunnel134"
+              },
+              "name": "Tunnel134"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-device-eogre-ipv6-loopback-dhcp-virtual": {
+    "native_sha256": "d755c40feaa7ebd74ed7c202c9c0ac6bc77c11047be01499fd5d089ea40941f0",
+    "statements": 9,
+    "syntax_sha256": "94edeacf1b58d0ed83dee6ed7b14c2c598cef3451a6958344d3bfcad6243f630",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:2::2/128"
+                ],
+                "name": "Loopback2"
+              },
+              "name": "Loopback2"
+            },
+            {
+              "config": {
+                "address-client": {
+                  "ipv4": true,
+                  "profile": "iosxe"
+                },
+                "iosxe-eogre": {
+                  "profile": "iosxe",
+                  "source-interface": "Loopback2",
+                  "transport": "ipv6",
+                  "tunnel-key": 32,
+                  "virtual-mac": "0200.0000.0135",
+                  "vlan-id": 135
+                },
+                "name": "Tunnel135"
+              },
+              "name": "Tunnel135"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-device-eogre-ipv6-loopback-static-implicit": {
+    "native_sha256": "e95056dbfe4968c01740e731dd97d1f559ccc6e515c6f2a85284ebb4a0f5771f",
+    "statements": 8,
+    "syntax_sha256": "e92fdfc42740b6c808413095ff4eb9c8ee9ce1e4c668b88b9afdd77c457f0f0e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:2::2/128"
+                ],
+                "name": "Loopback2"
+              },
+              "name": "Loopback2"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.57/30"
+                ],
+                "iosxe-eogre": {
+                  "profile": "iosxe",
+                  "source-interface": "Loopback2",
+                  "transport": "ipv6",
+                  "tunnel-key": 29,
+                  "vlan-id": 132
+                },
+                "name": "Tunnel132"
+              },
+              "name": "Tunnel132"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-device-eogre-ipv6-loopback-static-virtual": {
+    "native_sha256": "c706dab86dfdee7036abf487869a1180975995b1dfa01fa6545218cbf8c9f7f5",
+    "statements": 9,
+    "syntax_sha256": "fc853e7c1dae54fe8d7ab41303d396c86c1ce53b81ba207daef9048d4f3de76c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:2::2/128"
+                ],
+                "name": "Loopback2"
+              },
+              "name": "Loopback2"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.61/30"
+                ],
+                "iosxe-eogre": {
+                  "profile": "iosxe",
+                  "source-interface": "Loopback2",
+                  "transport": "ipv6",
+                  "tunnel-key": 30,
+                  "virtual-mac": "0200.0000.0133",
+                  "vlan-id": 133
+                },
+                "name": "Tunnel133"
+              },
+              "name": "Tunnel133"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-device-eogre-mixed": {
+    "native_sha256": "08f91862d5887f15f37c0030d51a4a79c34c9e96e8756980785fcec75ba34fca",
+    "statements": 52,
+    "syntax_sha256": "f0fa43a232fcf52a41006ec206cdf7646a4bb2b6668efb2d857fb1b34cc37210",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.2/32",
+                  "2001:db8:2::2/128"
+                ],
+                "name": "Loopback2"
+              },
+              "name": "Loopback2"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.10/32"
+                ],
+                "name": "Loopback10"
+              },
+              "name": "Loopback10"
+            },
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::18/128"
+                ],
+                "name": "Loopback18"
+              },
+              "name": "Loopback18"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.9/30"
+                ],
+                "iosxe-eogre": {
+                  "profile": "iosxe",
+                  "source-address": "198.51.100.10",
+                  "transport": "ipv4",
+                  "tunnel-key": 17,
+                  "vlan-id": 120
+                },
+                "name": "Tunnel120"
+              },
+              "name": "Tunnel120"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.29/30"
+                ],
+                "iosxe-eogre": {
+                  "profile": "iosxe",
+                  "source-interface": "Loopback2",
+                  "transport": "ipv4",
+                  "tunnel-key": 22,
+                  "virtual-mac": "0200.0000.0125",
+                  "vlan-id": 125
+                },
+                "name": "Tunnel125"
+              },
+              "name": "Tunnel125"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.41/30"
+                ],
+                "iosxe-eogre": {
+                  "profile": "iosxe",
+                  "source-address": "2001:db8:1::18",
+                  "transport": "ipv6",
+                  "tunnel-key": 25,
+                  "vlan-id": 128
+                },
+                "name": "Tunnel128"
+              },
+              "name": "Tunnel128"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.61/30"
+                ],
+                "iosxe-eogre": {
+                  "profile": "iosxe",
+                  "source-interface": "Loopback2",
+                  "transport": "ipv6",
+                  "tunnel-key": 30,
+                  "virtual-mac": "0200.0000.0133",
+                  "vlan-id": 133
+                },
+                "name": "Tunnel133"
+              },
+              "name": "Tunnel133"
+            },
+            {
+              "config": {
+                "address-client": {
+                  "ipv4": true,
+                  "profile": "iosxe"
+                },
+                "iosxe-eogre": {
+                  "profile": "iosxe",
+                  "source-interface": "Loopback2",
+                  "transport": "ipv4",
+                  "tunnel-key": 23,
+                  "vlan-id": 126
+                },
+                "name": "Tunnel126"
+              },
+              "name": "Tunnel126"
+            },
+            {
+              "config": {
+                "address-client": {
+                  "ipv4": true,
+                  "profile": "iosxe"
+                },
+                "iosxe-eogre": {
+                  "profile": "iosxe",
+                  "source-interface": "Loopback2",
+                  "transport": "ipv6",
+                  "tunnel-key": 32,
+                  "virtual-mac": "0200.0000.0135",
+                  "vlan-id": 135
+                },
+                "name": "Tunnel135"
+              },
+              "name": "Tunnel135"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.81/30"
+                ],
+                "description": "LAB-GRE",
+                "ip-tunnel": {
+                  "destination": "203.0.113.17",
+                  "mode": "gre-ipv4",
+                  "profile": "iosxe",
+                  "source-interface": "Loopback2"
+                },
+                "name": "Tunnel777"
+              },
+              "name": "Tunnel777"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-device-eogre-ten-gigabit-ipv6": {
+    "native_sha256": "0765a0cbbc32f5f3d87ea85ba0f6e26a1b18e4bb60df4d542ff2cf6873fbdbae",
+    "statements": 13,
+    "syntax_sha256": "88b3279c997407f98134abfc041226e0f1f8329170f179bc31b065658e9903dd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:2::2/64"
+                ],
+                "enabled": true,
+                "name": "TenGigabitEthernet0/1/0/3"
+              },
+              "name": "TenGigabitEthernet0/1/0/3"
+            },
+            {
+              "config": {
+                "address-client": {
+                  "ipv4": true,
+                  "profile": "iosxe"
+                },
+                "description": "LAB-ETHERNET",
+                "enabled": true,
+                "iosxe-eogre": {
+                  "profile": "iosxe",
+                  "source-interface": "TenGigabitEthernet0/1/0/3",
+                  "transport": "ipv6",
+                  "tunnel-key": 32,
+                  "virtual-mac": "0200.0000.0135",
+                  "vlan-id": 135
+                },
+                "mtu": 1420,
+                "name": "Tunnel135"
+              },
+              "name": "Tunnel135"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-device-eogre-trial-6": {
+    "native_sha256": "41ab9e26fcc7462d339eeb93e7b0423bfc9ad2dafdd0c9c19033bb76ffca64f1",
+    "statements": 46,
+    "syntax_sha256": "2fc2e494116ffbe5b3b7724403369855583c4a36fd6414e15a959fec3ae5ae70",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.2/32",
+                  "2001:db8:2::2/128"
+                ],
+                "name": "Loopback2"
+              },
+              "name": "Loopback2"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.10/32"
+                ],
+                "name": "Loopback10"
+              },
+              "name": "Loopback10"
+            },
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::18/128"
+                ],
+                "name": "Loopback18"
+              },
+              "name": "Loopback18"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.9/30"
+                ],
+                "iosxe-eogre": {
+                  "profile": "iosxe",
+                  "source-address": "198.51.100.10",
+                  "transport": "ipv4",
+                  "tunnel-key": 17,
+                  "vlan-id": 120
+                },
+                "name": "Tunnel120"
+              },
+              "name": "Tunnel120"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.29/30"
+                ],
+                "iosxe-eogre": {
+                  "profile": "iosxe",
+                  "source-interface": "Loopback2",
+                  "transport": "ipv4",
+                  "tunnel-key": 22,
+                  "virtual-mac": "0200.0000.0125",
+                  "vlan-id": 125
+                },
+                "name": "Tunnel125"
+              },
+              "name": "Tunnel125"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.41/30"
+                ],
+                "iosxe-eogre": {
+                  "profile": "iosxe",
+                  "source-address": "2001:db8:1::18",
+                  "transport": "ipv6",
+                  "tunnel-key": 25,
+                  "vlan-id": 128
+                },
+                "name": "Tunnel128"
+              },
+              "name": "Tunnel128"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.61/30"
+                ],
+                "iosxe-eogre": {
+                  "profile": "iosxe",
+                  "source-interface": "Loopback2",
+                  "transport": "ipv6",
+                  "tunnel-key": 30,
+                  "virtual-mac": "0200.0000.0133",
+                  "vlan-id": 133
+                },
+                "name": "Tunnel133"
+              },
+              "name": "Tunnel133"
+            },
+            {
+              "config": {
+                "address-client": {
+                  "ipv4": true,
+                  "profile": "iosxe"
+                },
+                "iosxe-eogre": {
+                  "profile": "iosxe",
+                  "source-interface": "Loopback2",
+                  "transport": "ipv4",
+                  "tunnel-key": 23,
+                  "vlan-id": 126
+                },
+                "name": "Tunnel126"
+              },
+              "name": "Tunnel126"
+            },
+            {
+              "config": {
+                "address-client": {
+                  "ipv4": true,
+                  "profile": "iosxe"
+                },
+                "iosxe-eogre": {
+                  "profile": "iosxe",
+                  "source-interface": "Loopback2",
+                  "transport": "ipv6",
+                  "tunnel-key": 32,
+                  "virtual-mac": "0200.0000.0135",
+                  "vlan-id": 135
+                },
+                "name": "Tunnel135"
+              },
+              "name": "Tunnel135"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-dhcp-relay": {
     "native_sha256": "f42db2f38037617bca1006d89bbe592d4dee4599feaa8efacc2d576a7c148e1d",
     "statements": 2,

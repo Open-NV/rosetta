@@ -42,6 +42,7 @@ VYOS = (
     "ospfpaths",
 )
 IOSXE = (
+    "eogre",
     "handoff",
     "ethernet",
     "management",
@@ -303,6 +304,13 @@ def case_counts(job, folder):
             "package_table_observed": report["reported_packages"] is not None,
             "usage_observed": report["usage_observations"] is not None,
         }
+    elif job.profile == "c8000v" and job.args == ("eogre",):
+        from lab.c8000v.replay_eogre import replay
+
+        report = replay((folder / "captures/c8000v-eogre.psv").read_bytes())
+        matched = report["counts"].get("matched", 0)
+        total = sum(report["counts"].values())
+        return {"passed": matched, "failed": total - matched}
     elif job.profile == "vyos" and job.args == ("ospfpaths",):
         from lab.vyos.ospfpaths.report import counts
 

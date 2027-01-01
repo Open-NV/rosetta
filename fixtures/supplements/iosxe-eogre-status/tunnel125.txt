@@ -1,0 +1,8 @@
+Tunnel125 is up, line protocol is up
+  Hardware is Tunnel
+  Internet address is 192.0.2.29/30
+  Tunnel source 198.51.100.2
+  Tunnel MAC address 0200.0000.0125
+  Tunnel Vlan-id 125
+  Tunnel protocol/transport Ethernet-GRE/IP
+  Key 0x16, sequencing disabled

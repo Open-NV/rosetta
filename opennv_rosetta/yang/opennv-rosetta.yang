@@ -8268,6 +8268,29 @@ module opennv-rosetta {
             leaf ipv4-unnumbered { type identifier; }
             leaf ipv6-enabled { type boolean; must ". = 'true'"; }
           }
+          container iosxe-eogre {
+            presence "Autonomous IOS XE Ethernet payload over GRE.";
+            must "not(../ip-tunnel)";
+            description
+              "An Ethernet service tunnel on the parent Tunnel interface.
+               The parent provides the IPv4 address or DHCP request.
+               The single customer VLAN is independent of the tunnel identifier.";
+            reference
+              "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html";
+            must "not(../ip-tunnel) and not(../sdwan-tunnel)";
+            leaf profile { type enumeration { enum iosxe; } mandatory true; }
+            leaf transport { type enumeration { enum ipv4; enum ipv6; } mandatory true; }
+            choice source {
+              mandatory true;
+              case by-name { leaf source-interface { type string { length "1..64"; } } }
+              case by-address { leaf source-address { type ip-literal; } }
+            }
+            leaf tunnel-key { type uint32 { range "1..4294967295"; } mandatory true; }
+            leaf vlan-id { type uint16 { range "1..4094"; } mandatory true; }
+            leaf virtual-mac {
+              type string { pattern '[0-9a-f]{4}(\.[0-9a-f]{4}){2}'; }
+            }
+          }
           container ip-tunnel {
             presence "Explicit GRE tunnel settings.";
             description "Outer endpoints and native encapsulation. Inner addresses belong to the parent interface.";

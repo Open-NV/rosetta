@@ -36,6 +36,7 @@ from . import (
     filter_native,
     flowspec,
     icmp,
+    iosxe_eogre,
     ipoe,
     irb,
     isis,
@@ -319,6 +320,17 @@ def _cli(
             + row["name"]
             + (" l2transport" if "xr-efp" in cfg or "xr-l2transport" in cfg else "")
         )
+        if "iosxe-eogre" in cfg:
+            # Emit the validated Ethernet tunnel once, including its inner IP assignment.
+            if "description" in cfg:
+                lines.append(" description " + cfg["description"])
+            if "mtu" in cfg:
+                lines.append(f" mtu {cfg['mtu']}")
+            lines.extend(iosxe_eogre.render(iosxe_eogre.from_interface(cfg)).splitlines()[1:])
+            if "enabled" in cfg:
+                lines.append(" no shutdown" if cfg["enabled"] else " shutdown")
+            lines.append("!")
+            continue
         if "xr-efp" in cfg:
             lines.extend(xr_services.lines(cfg["xr-efp"]))
         if "storm-control" in cfg:
@@ -1031,6 +1043,8 @@ def translate(platform, candidate):
     if vyos_mac_learning.KEY in device and platform != "vyos":
         raise ConfigError("VyOS VPP MAC learning settings require VyOS")
     for port in device.get("interfaces", {}).get("interface", []):
+        if "iosxe-eogre" in port["config"] and platform != "iosxe":
+            raise ConfigError("Ethernet over GRE requires autonomous IOS XE")
         phone = port.get("config", {}).get(catalyst_access.VOICE)
         if phone and phone["profile"] != platform:
             raise ConfigError("Voice VLAN rendering requires the source Catalyst profile")
