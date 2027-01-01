@@ -1,5 +1,7 @@
 # Priority Flow Control
 
+For EOS application priorities, ETS and LLDP advertisements, see the [DCBX guide](eos-dcbx.md). The virtual switch advertised no enabled pause priority after the test request.
+
 This subset models selected per-interface PFC settings for EOS, NX-OS, and IOS XR. PFC pauses selected traffic priorities. It is separate from the `ethernet` model's ordinary link-level pause settings.
 
 | Profile | Mode | Priority rows |

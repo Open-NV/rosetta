@@ -114,7 +114,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Multichassis aggregation | ? | — | — | — | vPC domain, peer link, keepalive, MLAG, ICCP, mLACP, isolation timers and peer consistency checks |
 | Fabric extenders | - | — | — | — | FEX IDs, pinning, parent fabric, host ports, dual homing and XR nV satellite links |
 | TRILL and FabricPath | - | — | — | — | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
-| Storage Ethernet | - | — | — | — | FCoE, VSAN membership, vFC, FIP snooping and zoning |
+| Storage Ethernet | - | — | — | — | iSCSI application priorities, FCoE, VSAN membership, vFC, FIP snooping and zoning |
 | Port security | C | [documented 192](#source-192) · [documented 1647](#source-1647) | [Path](../schema/search.md#match-iosxe_sdwan-port-security) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L584) | Learned MAC limits, secure MAC, aging, violation actions and recovery |
 | 802.1X and MAB | C | [documented 191](#source-191) | [Path](../schema/search.md#match-iosxe_sdwan-802-1x-and-mab) | [Vector 1](../../fixtures/typed/iosxe_sdwan.json#L4316) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L577) | Authenticator, MAC authentication, host mode, order, priority, WebAuth fallback, reauthentication, guest and restricted VLANs, critical data and voice, server recovery, violations, CoA and fallback ACL |
 | DHCP snooping | ? | [caveat 1297](#source-1297) | [Path](../schema/search.md#match-iosxe_sdwan-dhcp-snooping) | — | Trust, rate limits, Option 82, bindings and persistence |

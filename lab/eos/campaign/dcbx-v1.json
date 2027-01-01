@@ -1,0 +1,120 @@
+{
+  "case_set_id": "eos-dcbx-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "dcbx application iscsi priority 5",
+    "dcbx application tcp-sctp 860 priority 3",
+    "dcbx application tcp-sctp 3260 priority 4",
+    "dcbx application ether 35078 priority 3",
+    "dcbx application udp 4791 priority 3",
+    "dcbx application tcp-sctp-udp 443 priority 6",
+    "dcbx ets qos map cos 7 traffic-class 5",
+    "dcbx ets traffic-class 7 bandwidth 70",
+    "dcbx mode ieee",
+    "dcbx mode cee"
+  ],
+  "cases": [
+    {
+      "id": "application-iscsi",
+      "source": "https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control",
+      "assumption": "A matching running-configuration line confirms detached cEOS configuration readback; it does not establish DCBX negotiation with a peer.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "dcbx application iscsi priority 5", "mode": "global"}
+      ],
+      "expected": ["dcbx application iscsi priority 5"]
+    },
+    {
+      "id": "application-tcp-sctp-860",
+      "source": "https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control",
+      "assumption": "A matching running-configuration line confirms detached cEOS configuration readback; it does not establish DCBX negotiation with a peer.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "dcbx application tcp-sctp 860 priority 3", "mode": "global"}
+      ],
+      "expected": ["dcbx application tcp-sctp 860 priority 3"]
+    },
+    {
+      "id": "application-tcp-sctp-3260",
+      "source": "https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control",
+      "assumption": "A matching running-configuration line confirms detached cEOS configuration readback; it does not establish DCBX negotiation with a peer.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "dcbx application tcp-sctp 3260 priority 4", "mode": "global"}
+      ],
+      "expected": ["dcbx application tcp-sctp 3260 priority 4"]
+    },
+    {
+      "id": "application-fcoe-ether-35078",
+      "source": "https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control",
+      "assumption": "A matching running-configuration line confirms detached cEOS configuration readback; it does not establish DCBX negotiation with a peer.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "dcbx application ether 35078 priority 3", "mode": "global"}
+      ],
+      "expected": ["dcbx application ether 35078 priority 3"]
+    },
+    {
+      "id": "application-udp-4791",
+      "source": "https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control",
+      "assumption": "A matching running-configuration line confirms detached cEOS configuration readback; it does not establish DCBX negotiation with a peer.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "dcbx application udp 4791 priority 3", "mode": "global"}
+      ],
+      "expected": ["dcbx application udp 4791 priority 3"]
+    },
+    {
+      "id": "application-tcp-sctp-udp-443",
+      "source": "https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control",
+      "assumption": "A matching running-configuration line confirms detached cEOS configuration readback; it does not establish DCBX negotiation with a peer.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "dcbx application tcp-sctp-udp 443 priority 6", "mode": "global"}
+      ],
+      "expected": ["dcbx application tcp-sctp-udp 443 priority 6"]
+    },
+    {
+      "id": "ets-cos-7-traffic-class-5",
+      "source": "https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control",
+      "assumption": "A matching running-configuration line confirms detached cEOS configuration readback; it does not establish negotiated ETS behavior.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "dcbx ets qos map cos 7 traffic-class 5", "mode": "global"}
+      ],
+      "expected": ["dcbx ets qos map cos 7 traffic-class 5"]
+    },
+    {
+      "id": "ets-traffic-class-7-bandwidth-70",
+      "source": "https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control",
+      "assumption": "A matching running-configuration line confirms detached cEOS configuration readback; it does not establish negotiated ETS behavior.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "dcbx ets traffic-class 7 bandwidth 70", "mode": "global"}
+      ],
+      "expected": ["dcbx ets traffic-class 7 bandwidth 70"]
+    },
+    {
+      "id": "ethernet1-dcbx-mode-ieee",
+      "source": "https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control",
+      "assumption": "A matching line confirms interface configuration readback on detached cEOS; it does not establish peer interoperability.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "interface Ethernet1", "mode": "interface"},
+        {"command": "dcbx mode ieee", "mode": "interface"}
+      ],
+      "expected": ["interface Ethernet1", "dcbx mode ieee"]
+    },
+    {
+      "id": "ethernet1-dcbx-mode-cee",
+      "source": "https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control",
+      "assumption": "A matching line confirms interface configuration readback on detached cEOS; it does not establish peer interoperability.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "interface Ethernet1", "mode": "interface"},
+        {"command": "dcbx mode cee", "mode": "interface"}
+      ],
+      "expected": ["interface Ethernet1", "dcbx mode cee"]
+    }
+  ]
+}

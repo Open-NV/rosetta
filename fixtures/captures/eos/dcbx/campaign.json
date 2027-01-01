@@ -1,0 +1,380 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-dcbx-v1",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "application-iscsi",
+      "expected_readback": [
+        "dcbx application iscsi priority 5"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "dcbx application iscsi priority 5",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [],
+      "missing": [
+        "dcbx application iscsi priority 5"
+      ],
+      "status": "readback_mismatch"
+    },
+    {
+      "id": "application-tcp-sctp-860",
+      "expected_readback": [
+        "dcbx application tcp-sctp 860 priority 3"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "dcbx application tcp-sctp 860 priority 3",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "dcbx application tcp-sctp 860 priority 3"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "application-tcp-sctp-3260",
+      "expected_readback": [
+        "dcbx application tcp-sctp 3260 priority 4"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "dcbx application tcp-sctp 3260 priority 4",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "dcbx application tcp-sctp 3260 priority 4"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "application-fcoe-ether-35078",
+      "expected_readback": [
+        "dcbx application ether 35078 priority 3"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "dcbx application ether 35078 priority 3",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "dcbx application ether 35078 priority 3"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "application-udp-4791",
+      "expected_readback": [
+        "dcbx application udp 4791 priority 3"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "dcbx application udp 4791 priority 3",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "dcbx application udp 4791 priority 3"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "application-tcp-sctp-udp-443",
+      "expected_readback": [
+        "dcbx application tcp-sctp-udp 443 priority 6"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "dcbx application tcp-sctp-udp 443 priority 6",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "dcbx application tcp-sctp-udp 443 priority 6"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "ets-cos-7-traffic-class-5",
+      "expected_readback": [
+        "dcbx ets qos map cos 7 traffic-class 5"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "dcbx ets qos map cos 7 traffic-class 5",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "dcbx ets qos map cos 7 traffic-class 5"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "ets-traffic-class-7-bandwidth-70",
+      "expected_readback": [
+        "dcbx ets traffic-class 7 bandwidth 70"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "dcbx ets traffic-class 7 bandwidth 70",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "dcbx ets traffic-class 7 bandwidth 70"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "ethernet1-dcbx-mode-ieee",
+      "expected_readback": [
+        "interface Ethernet1",
+        "dcbx mode ieee"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "dcbx mode ieee",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet1"
+      ],
+      "missing": [
+        "dcbx mode ieee"
+      ],
+      "status": "readback_mismatch"
+    },
+    {
+      "id": "ethernet1-dcbx-mode-cee",
+      "expected_readback": [
+        "interface Ethernet1",
+        "dcbx mode cee"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "dcbx mode cee",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet1",
+        "dcbx mode cee"
+      ],
+      "missing": [],
+      "status": "passed"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "mismatches",
+  "captured_utc": "2027-01-01T22:11:06.691545+00:00"
+}

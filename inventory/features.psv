@@ -69,7 +69,7 @@ Switching|LLDP|Transmit/receive, timers, optional TLVs, management addresses and
 Switching|Multichassis aggregation|vPC domain, peer link, keepalive, MLAG, ICCP, mLACP, isolation timers and peer consistency checks|H|P|?|T|P|V|P|?
 Switching|Fabric extenders|FEX IDs, pinning, parent fabric, host ports, dual homing and XR nV satellite links|H|?|-|H|H|?|-|-
 Switching|TRILL and FabricPath|Switch IDs, IS-IS fabric, edge ports and multi-destination trees|-|-|-|H|-|-|-|-
-Switching|Storage Ethernet|FCoE, VSAN membership, vFC, FIP snooping and zoning|?|?|-|H|?|?|?|-
+Switching|Storage Ethernet|iSCSI application priorities, FCoE, VSAN membership, vFC, FIP snooping and zoning|?|?|-|H|?|P|?|-
 Switching|Port security|Learned MAC limits, secure MAC, aging, violation actions and recovery|T|P|C|T|P|P|P|?
 Switching|802.1X and MAB|Authenticator, MAC authentication, host mode, order, priority, WebAuth fallback, reauthentication, guest and restricted VLANs, critical data and voice, server recovery, violations, CoA and fallback ACL|P|P|C|P|H|P|P|P
 Switching|DHCP snooping|Trust, rate limits, Option 82, bindings and persistence|T|P|?|P|P|P|P|?

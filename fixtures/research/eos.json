@@ -4618,5 +4618,110 @@
     "source": "https://www.arista.com/en/um-eos/eos-is-is",
     "assumption": "Use a passive loopback to advertise a host address over an active Level 2 Ethernet link. The lab enables global IP routing separately.",
     "native": "interface Ethernet1\n no switchport\n isis enable EOS-ISIS-LAB\n isis network point-to-point\n isis metric 45\n ip address 192.0.2.101/30\n!\ninterface Loopback0\n isis enable EOS-ISIS-LAB\n isis passive\n ip address 198.51.100.1/32\n!\nrouter isis EOS-ISIS-LAB\n  net 49.0001.0000.0000.0101.00\n  is-type level-2\n  address-family ipv4 unicast\n"
+  },
+  {
+    "id": "eos-dcbx-iscsi-shorthand",
+    "feature": "dcbx",
+    "source": "https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control",
+    "assumption": "The EOS manual states this shorthand is equivalent to tcp-sctp ports 860 and 3260 at priority 5. EOS 4.x syntax; DCBX operation also requires LLDP enabled on the interface.",
+    "native": "dcbx application iscsi priority 5\n"
+  },
+  {
+    "id": "eos-dcbx-iscsi-explicit-same",
+    "feature": "dcbx",
+    "source": "https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control",
+    "assumption": "Explicit iSCSI TCP/SCTP port mappings use the same priority 5. EOS 4.x syntax; DCBX operation also requires LLDP enabled on the interface.",
+    "native": "dcbx application tcp-sctp 860 priority 5\ndcbx application tcp-sctp 3260 priority 5\n"
+  },
+  {
+    "id": "eos-dcbx-iscsi-explicit-split",
+    "feature": "dcbx",
+    "source": "https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control",
+    "assumption": "Explicit iSCSI TCP/SCTP port mappings use distinct priorities as shown in the EOS manual. EOS 4.x syntax; DCBX operation also requires LLDP enabled on the interface.",
+    "native": "dcbx application tcp-sctp 860 priority 3\ndcbx application tcp-sctp 3260 priority 4\n"
+  },
+  {
+    "id": "eos-dcbx-ether-fcoe",
+    "feature": "dcbx",
+    "source": "https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control",
+    "assumption": "35078 is FCoE EtherType 0x8906 (https://www.rfc-editor.org/rfc/rfc8519, RFC 8519). EOS documents decimal ethertype values from 1536 through 65535. This advertises an application priority only; it does not enable PFC or establish an FCoE fabric.",
+    "native": "dcbx application ether 35078 priority 3\n"
+  },
+  {
+    "id": "eos-dcbx-ether-ipv4",
+    "feature": "dcbx",
+    "source": "https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control",
+    "assumption": "2048 is the IPv4 EtherType 0x0800. EOS 4.x accepts decimal ethertype values from 1536 through 65535; application priority advertisement does not itself make traffic lossless.",
+    "native": "dcbx application ether 2048 priority 1\n"
+  },
+  {
+    "id": "eos-dcbx-udp",
+    "feature": "dcbx",
+    "source": "https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control",
+    "assumption": "Illustrative UDP port mapping within the documented 1 through 65535 range. Protocol/port choice is an example, not a claim that the application requires lossless treatment.",
+    "native": "dcbx application udp 4791 priority 4\n"
+  },
+  {
+    "id": "eos-dcbx-tcp-sctp-udp",
+    "feature": "dcbx",
+    "source": "https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control",
+    "assumption": "Illustrative TCP/SCTP/UDP port mapping within the documented 1 through 65535 range. Protocol/port choice is an example, not a claim that the application requires lossless treatment.",
+    "native": "dcbx application tcp-sctp-udp 443 priority 2\n"
+  },
+  {
+    "id": "eos-dcbx-tcp-sctp",
+    "feature": "dcbx",
+    "source": "https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control",
+    "assumption": "Illustrative single TCP/SCTP port mapping within the documented 1 through 65535 range; use of port 3260 alone is independent of the paired 860 mapping in the iSCSI shorthand case.",
+    "native": "dcbx application tcp-sctp 3260 priority 5\n"
+  },
+  {
+    "id": "eos-dcbx-ets-cos-map",
+    "feature": "dcbx",
+    "source": "https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control",
+    "assumption": "EOS manual example maps CoS 7 to traffic class 5. This ETS advertisement is separate from PFC enablement.",
+    "native": "dcbx ets qos map cos 7 traffic-class 5\n"
+  },
+  {
+    "id": "eos-dcbx-ets-bandwidth",
+    "feature": "dcbx",
+    "source": "https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control",
+    "assumption": "EOS manual example assigns 70 percent bandwidth to traffic class 7. This ETS configuration is separate from PFC enablement.",
+    "native": "dcbx ets traffic-class 7 bandwidth 70\n"
+  },
+  {
+    "id": "eos-dcbx-mode-ieee",
+    "feature": "dcbx",
+    "source": "https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control",
+    "assumption": "EOS manual documents IEEE DCBX mode; Ethernet1 must exist. DCBX requires LLDP enabled on the interface to function. Mode configuration alone does not assert PFC state.",
+    "native": "interface Ethernet1\n   dcbx mode ieee\n"
+  },
+  {
+    "id": "eos-dcbx-mode-cee",
+    "feature": "dcbx",
+    "source": "https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control",
+    "assumption": "EOS manual documents CEE DCBX mode; Ethernet1 must exist. DCBX requires LLDP enabled on the interface to function. Mode configuration alone does not assert PFC state.",
+    "native": "interface Ethernet1\n   dcbx mode cee\n"
+  },
+  {
+    "id": "eos-dcbx-mode-none",
+    "feature": "dcbx",
+    "source": "https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control",
+    "assumption": "EOS manual documents none as disabling DCBX; Ethernet1 must exist. This case configures DCBX mode only and does not change LLDP or PFC configuration.",
+    "native": "interface Ethernet1\n   dcbx mode none\n"
+  },
+  {
+    "id": "eos-storage-iscsi-port",
+    "feature": "iscsi-priority",
+    "source": "https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control",
+    "assumption": "The EOS iSCSI application selects TCP/SCTP ports 860 and 3260. Check the advertised table on Ethernet1 with LLDP enabled. The included priority does not enable PFC or a storage service.",
+    "native": "lldp run\ndcbx application iscsi priority 5\ninterface Ethernet1\n lldp transmit\n lldp receive\n dcbx mode ieee\n!\n"
+  },
+  {
+    "id": "eos-storage-iscsi-split",
+    "feature": "iscsi-priority",
+    "source": "https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control",
+    "assumption": "The two iSCSI ports deliberately use different priorities. Verify both tuples at the peer. Keeping one common priority would lose a setting.",
+    "native": "lldp run\ndcbx application tcp-sctp 860 priority 3\ndcbx application tcp-sctp 3260 priority 4\ninterface Ethernet1\n lldp transmit\n lldp receive\n dcbx mode ieee\n!\n"
   }
 ]

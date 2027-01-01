@@ -1222,5 +1222,23 @@
     "native": "directflow\n   shutdown\n   flow LAB-PARTNER\n      priority 30\n      match input interface ethernet 4\n      match ethertype ip\n      match source ip 192.0.2.4\n      action egress mirror ethernet 7\n      action set destination mac 0200.0000.0007\n",
     "scope": "An IPv4 endpoint with post-rewrite mirroring.",
     "verification": "Compare a synthetic source and a nearby address on each ingress. Check the mirrored destination MAC, unmirrored control and packet and byte counts."
+  },
+  {
+    "id": "eos-storage-iscsi-pfc",
+    "feature": "Storage Ethernet",
+    "source": "https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control",
+    "assumption": "Assume a DCBX-capable Ethernet storage peer and matching class-to-queue mappings. Validate buffer headroom before generating isolated test traffic.",
+    "native": "lldp run\ndcbx application iscsi priority 5\ninterface Ethernet1\n lldp transmit\n lldp receive\n dcbx mode ieee\n priority-flow-control on\n priority-flow-control priority 5 no-drop\n!\n",
+    "scope": "An EOS switch and a storage adapter with documented IEEE DCBX and PFC support. Confirm the exact hardware and release first.",
+    "verification": "Inspect the advertised and learned priorities for both iSCSI ports. Measure pause frames, per-priority drops, queue occupancy and recovery at both ends with a separate best-effort control."
+  },
+  {
+    "id": "eos-storage-fcoe-ethertypes",
+    "feature": "Storage Ethernet",
+    "source": "https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control",
+    "assumption": "RFC 8519 assigns EtherTypes 35078 and 35092 to FCoE and FIP. Priority 3 is illustrative. These selectors do not enable FCoE switching or FIP snooping.",
+    "native": "lldp run\ndcbx application ether 35078 priority 3\ndcbx application ether 35092 priority 3\ninterface Ethernet1\n lldp transmit\n lldp receive\n dcbx mode ieee\n priority-flow-control on\n priority-flow-control priority 3 no-drop\n!\n",
+    "scope": "A compatible EOS Ethernet port in an isolated test rack, with a DCBX analyzer and a peer supporting these EtherTypes.",
+    "verification": "Verify the two distinct EtherType application entries and PFC priority at the peer. Test the intended queue and pause counters independently. Do not infer VSAN or zoning support."
   }
 ]

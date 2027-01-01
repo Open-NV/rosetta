@@ -1,0 +1,394 @@
+{
+  "started_utc": "2027-01-01T22:13:14.018322+00:00",
+  "worker_sha256": "f0c4277568955c1010e53f7cc1c1105eb3c92643de886419e8562acaa178f1c7",
+  "complete": true,
+  "network": "none",
+  "phases": {
+    "baseline": {
+      "commands": [
+        "lldp run",
+        "lldp timer 5",
+        "lldp hold-time 37",
+        "lldp timer reinitialization 3",
+        "interface Ethernet1",
+        "no shutdown",
+        "lldp transmit",
+        "lldp receive"
+      ],
+      "rejections": [],
+      "lldp": [
+        "lldp timer 5",
+        "lldp hold-time 37",
+        "lldp timer reinitialization 3",
+        "interface Ethernet1"
+      ],
+      "selected": "",
+      "unrecognized": 0,
+      "frames": [
+        {
+          "ttl": 37,
+          "apps": [],
+          "pfc": null,
+          "cee": false
+        },
+        {
+          "ttl": 37,
+          "apps": [],
+          "pfc": null,
+          "cee": false
+        }
+      ]
+    },
+    "iscsi": {
+      "commands": [
+        "dcbx application iscsi priority 5",
+        "interface Ethernet1",
+        "dcbx mode ieee"
+      ],
+      "rejections": [],
+      "lldp": [
+        "lldp timer 5",
+        "lldp hold-time 37",
+        "lldp timer reinitialization 3",
+        "interface Ethernet1"
+      ],
+      "selected": "dcbx application iscsi priority 5\ninterface Ethernet1\n dcbx mode ieee\n!\n",
+      "unrecognized": 0,
+      "frames": [
+        {
+          "ttl": 37,
+          "apps": [
+            [
+              2,
+              860,
+              5
+            ],
+            [
+              2,
+              3260,
+              5
+            ]
+          ],
+          "pfc": 0,
+          "cee": false
+        },
+        {
+          "ttl": 37,
+          "apps": [
+            [
+              2,
+              860,
+              5
+            ],
+            [
+              2,
+              3260,
+              5
+            ]
+          ],
+          "pfc": 0,
+          "cee": false
+        },
+        {
+          "ttl": 37,
+          "apps": [
+            [
+              2,
+              860,
+              5
+            ],
+            [
+              2,
+              3260,
+              5
+            ]
+          ],
+          "pfc": 0,
+          "cee": false
+        }
+      ]
+    },
+    "split": {
+      "commands": [
+        "dcbx application tcp-sctp 860 priority 3",
+        "dcbx application tcp-sctp 3260 priority 4",
+        "dcbx application ether 35078 priority 3",
+        "dcbx application ether 35092 priority 3",
+        "dcbx application udp 4791 priority 3",
+        "dcbx application tcp-sctp-udp 443 priority 6"
+      ],
+      "rejections": [],
+      "lldp": [
+        "lldp timer 5",
+        "lldp hold-time 37",
+        "lldp timer reinitialization 3",
+        "interface Ethernet1"
+      ],
+      "selected": "dcbx application ether 35078 priority 3\ndcbx application ether 35092 priority 3\ndcbx application tcp-sctp 860 priority 3\ndcbx application tcp-sctp 3260 priority 4\ndcbx application tcp-sctp-udp 443 priority 6\ndcbx application udp 4791 priority 3\ninterface Ethernet1\n dcbx mode ieee\n!\n",
+      "unrecognized": 0,
+      "frames": [
+        {
+          "ttl": 37,
+          "apps": [
+            [
+              1,
+              35078,
+              3
+            ],
+            [
+              1,
+              35092,
+              3
+            ],
+            [
+              2,
+              860,
+              3
+            ],
+            [
+              2,
+              3260,
+              4
+            ],
+            [
+              3,
+              4791,
+              3
+            ],
+            [
+              4,
+              443,
+              6
+            ]
+          ],
+          "pfc": 0,
+          "cee": false
+        },
+        {
+          "ttl": 37,
+          "apps": [
+            [
+              1,
+              35078,
+              3
+            ],
+            [
+              1,
+              35092,
+              3
+            ],
+            [
+              2,
+              860,
+              3
+            ],
+            [
+              2,
+              3260,
+              4
+            ],
+            [
+              3,
+              4791,
+              3
+            ],
+            [
+              4,
+              443,
+              6
+            ]
+          ],
+          "pfc": 0,
+          "cee": false
+        }
+      ]
+    },
+    "pfc": {
+      "commands": [
+        "interface Ethernet1",
+        "priority-flow-control on",
+        "priority-flow-control priority 3 no-drop"
+      ],
+      "rejections": [],
+      "lldp": [
+        "lldp timer 5",
+        "lldp hold-time 37",
+        "lldp timer reinitialization 3",
+        "interface Ethernet1"
+      ],
+      "selected": "dcbx application ether 35078 priority 3\ndcbx application ether 35092 priority 3\ndcbx application tcp-sctp 860 priority 3\ndcbx application tcp-sctp 3260 priority 4\ndcbx application tcp-sctp-udp 443 priority 6\ndcbx application udp 4791 priority 3\ninterface Ethernet1\n dcbx mode ieee\n!\n",
+      "unrecognized": 0,
+      "frames": [
+        {
+          "ttl": 37,
+          "apps": [
+            [
+              1,
+              35078,
+              3
+            ],
+            [
+              1,
+              35092,
+              3
+            ],
+            [
+              2,
+              860,
+              3
+            ],
+            [
+              2,
+              3260,
+              4
+            ],
+            [
+              3,
+              4791,
+              3
+            ],
+            [
+              4,
+              443,
+              6
+            ]
+          ],
+          "pfc": 0,
+          "cee": false
+        },
+        {
+          "ttl": 37,
+          "apps": [
+            [
+              1,
+              35078,
+              3
+            ],
+            [
+              1,
+              35092,
+              3
+            ],
+            [
+              2,
+              860,
+              3
+            ],
+            [
+              2,
+              3260,
+              4
+            ],
+            [
+              3,
+              4791,
+              3
+            ],
+            [
+              4,
+              443,
+              6
+            ]
+          ],
+          "pfc": 0,
+          "cee": false
+        }
+      ]
+    },
+    "cee": {
+      "commands": [
+        "interface Ethernet1",
+        "dcbx mode cee"
+      ],
+      "rejections": [],
+      "lldp": [
+        "lldp timer 5",
+        "lldp hold-time 37",
+        "lldp timer reinitialization 3",
+        "interface Ethernet1"
+      ],
+      "selected": "dcbx application ether 35078 priority 3\ndcbx application ether 35092 priority 3\ndcbx application tcp-sctp 860 priority 3\ndcbx application tcp-sctp 3260 priority 4\ndcbx application tcp-sctp-udp 443 priority 6\ndcbx application udp 4791 priority 3\ninterface Ethernet1\n dcbx mode cee\n!\n",
+      "unrecognized": 0,
+      "frames": [
+        {
+          "ttl": 37,
+          "apps": [],
+          "pfc": null,
+          "cee": true
+        },
+        {
+          "ttl": 37,
+          "apps": [],
+          "pfc": null,
+          "cee": true
+        }
+      ]
+    },
+    "disabled": {
+      "commands": [
+        "interface Ethernet1",
+        "dcbx mode none"
+      ],
+      "rejections": [],
+      "lldp": [
+        "lldp timer 5",
+        "lldp hold-time 37",
+        "lldp timer reinitialization 3",
+        "interface Ethernet1"
+      ],
+      "selected": "dcbx application ether 35078 priority 3\ndcbx application ether 35092 priority 3\ndcbx application tcp-sctp 860 priority 3\ndcbx application tcp-sctp 3260 priority 4\ndcbx application tcp-sctp-udp 443 priority 6\ndcbx application udp 4791 priority 3\n",
+      "unrecognized": 0,
+      "frames": [
+        {
+          "ttl": 37,
+          "apps": [],
+          "pfc": null,
+          "cee": false
+        },
+        {
+          "ttl": 37,
+          "apps": [],
+          "pfc": null,
+          "cee": false
+        }
+      ]
+    },
+    "cleared": {
+      "commands": [
+        "no dcbx application",
+        "interface Ethernet1",
+        "dcbx mode ieee"
+      ],
+      "rejections": [],
+      "lldp": [
+        "lldp timer 5",
+        "lldp hold-time 37",
+        "lldp timer reinitialization 3",
+        "interface Ethernet1"
+      ],
+      "selected": "interface Ethernet1\n dcbx mode ieee\n!\n",
+      "unrecognized": 0,
+      "frames": [
+        {
+          "ttl": 37,
+          "apps": [],
+          "pfc": 0,
+          "cee": false
+        },
+        {
+          "ttl": 37,
+          "apps": [],
+          "pfc": 0,
+          "cee": false
+        },
+        {
+          "ttl": 37,
+          "apps": [],
+          "pfc": 0,
+          "cee": false
+        }
+      ]
+    }
+  },
+  "finished_utc": "2027-01-01T22:15:53.446802+00:00"
+}

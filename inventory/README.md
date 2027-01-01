@@ -129,7 +129,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Multichassis aggregation | H | P | ? | T | P | V | P | ? | vPC domain, peer link, keepalive, MLAG, ICCP, mLACP, isolation timers and peer consistency checks |
 | Fabric extenders | H | ? | - | H | H | ? | - | - | FEX IDs, pinning, parent fabric, host ports, dual homing and XR nV satellite links |
 | TRILL and FabricPath | - | - | - | H | - | - | - | - | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
-| Storage Ethernet | ? | ? | - | H | ? | ? | ? | - | FCoE, VSAN membership, vFC, FIP snooping and zoning |
+| Storage Ethernet | ? | ? | - | H | ? | P | ? | - | iSCSI application priorities, FCoE, VSAN membership, vFC, FIP snooping and zoning |
 | Port security | T | P | C | T | P | P | P | ? | Learned MAC limits, secure MAC, aging, violation actions and recovery |
 | 802.1X and MAB | P | P | C | P | H | P | P | P | Authenticator, MAC authentication, host mode, order, priority, WebAuth fallback, reauthentication, guest and restricted VLANs, critical data and voice, server recovery, violations, CoA and fallback ACL |
 | DHCP snooping | T | P | ? | P | P | P | P | ? | Trust, rate limits, Option 82, bindings and persistence |

@@ -115,7 +115,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Multichassis aggregation | P | [caveat 781](#source-781) | — | [Strict 9](../../fixtures/research/iosxr.json#L948) · [Plan 2](../../fixtures/hardware/iosxr.json#L345) | vPC domain, peer link, keepalive, MLAG, ICCP, mLACP, isolation timers and peer consistency checks |
 | Fabric extenders | H | [documented 1289](#source-1289) · [caveat 1290](#source-1290) | [Path](../schema/search.md#match-iosxr-fabric-extenders) | [Plan 3](../../fixtures/hardware/iosxr.json#L453) | FEX IDs, pinning, parent fabric, host ports, dual homing and XR nV satellite links |
 | TRILL and FabricPath | - | — | — | — | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
-| Storage Ethernet | ? | — | — | — | FCoE, VSAN membership, vFC, FIP snooping and zoning |
+| Storage Ethernet | ? | — | — | — | iSCSI application priorities, FCoE, VSAN membership, vFC, FIP snooping and zoning |
 | Port security | P | — | — | [Plan 3](../../fixtures/hardware/iosxr.json#L174) | Learned MAC limits, secure MAC, aging, violation actions and recovery |
 | 802.1X and MAB | H | — | [Path](../schema/search.md#match-iosxr-802-1x-and-mab) | [Plan 3](../../fixtures/hardware/iosxr.json#L201) | Authenticator, MAC authentication, host mode, order, priority, WebAuth fallback, reauthentication, guest and restricted VLANs, critical data and voice, server recovery, violations, CoA and fallback ACL |
 | DHCP snooping | P | — | — | [Vector 3](../../fixtures/typed/iosxr.json#L3653) · [Strict 1](../../fixtures/research/iosxr.json#L955) | Trust, rate limits, Option 82, bindings and persistence |

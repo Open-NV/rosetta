@@ -5246,6 +5246,282 @@
       }
     }
   },
+  "eos-dcbx-ether-fcoe": {
+    "native_sha256": "6d35351c59f191f75531d67a042d6b5aee710daa930e25df933a62b87560dc52",
+    "statements": 1,
+    "syntax_sha256": "bbe81dec6ce876b8a29acee39ff69dbd7a17d217b7cb205490c67ba2c5debfa4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-dcbx": {
+          "dcbx-application": [
+            {
+              "priority": 3,
+              "protocol-id": 35078,
+              "selector": "ether"
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-dcbx-ether-ipv4": {
+    "native_sha256": "f1ec8448a4dc28cbfca5b7e8c036bc3f835109efa36d0f37917bb3d32902b083",
+    "statements": 1,
+    "syntax_sha256": "59561371b557427f14c530d7dfadccea117f43664a0526fdab9c2c88d4b686cd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-dcbx": {
+          "dcbx-application": [
+            {
+              "priority": 1,
+              "protocol-id": 2048,
+              "selector": "ether"
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-dcbx-ets-bandwidth": {
+    "native_sha256": "f9b1f9dc9ef84138ce85e4f998bc05580198045e90574f5df108fc0c10b3e270",
+    "statements": 1,
+    "syntax_sha256": "fc15004c7936c1a2564d3ba5e6e7b28163805713f0c0816ff53a991d13d24312",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-dcbx": {
+          "ets-bandwidth": [
+            {
+              "percent": 70,
+              "traffic-class": 7
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-dcbx-ets-cos-map": {
+    "native_sha256": "7de58c614a73b0869dcc7b59651f3716ef51dc0cc97f56c31c86d51fe01d76cc",
+    "statements": 1,
+    "syntax_sha256": "c7c63f35eccaac95144d34af14dc488b76f96cda9aed99b1f1b027a2bf74e15c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-dcbx": {
+          "ets-map": [
+            {
+              "cos": 7,
+              "traffic-class": 5
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-dcbx-iscsi-explicit-same": {
+    "native_sha256": "e334194c95778ad92032d23495f4a5087c247fa41a7688e1459252d7e2b4cdc7",
+    "statements": 2,
+    "syntax_sha256": "200487ceba992db4d23fc49806b9c055c00bcb4da778a7d35f71bb394f62ef0f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-dcbx": {
+          "dcbx-application": [
+            {
+              "priority": 5,
+              "protocol-id": 860,
+              "selector": "tcp-sctp"
+            },
+            {
+              "priority": 5,
+              "protocol-id": 3260,
+              "selector": "tcp-sctp"
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-dcbx-iscsi-explicit-split": {
+    "native_sha256": "dd26bdfc8037829334c5a9eb611b901ce1e2a2d9b1f372d03d6f3e957a5acf35",
+    "statements": 2,
+    "syntax_sha256": "c6e5a72adf968eee5a2d12c884ee7e52ea4787374cc9b5c47f3d4be84e4d9232",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-dcbx": {
+          "dcbx-application": [
+            {
+              "priority": 3,
+              "protocol-id": 860,
+              "selector": "tcp-sctp"
+            },
+            {
+              "priority": 4,
+              "protocol-id": 3260,
+              "selector": "tcp-sctp"
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-dcbx-iscsi-shorthand": {
+    "native_sha256": "9d7e851064b65f08c684c00778d4164a904893234660ec560b250809895701be",
+    "statements": 1,
+    "syntax_sha256": "545f793e9b89a79e0fc09dde127fa6c8c7b91419d9b887883ebb7473628b88cf",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-dcbx": {
+          "iscsi-priority": 5,
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-dcbx-mode-cee": {
+    "native_sha256": "55f8848fd804e42bf74300296e361eda6ba8280d915e6317ba60c9d625859542",
+    "statements": 2,
+    "syntax_sha256": "c355d5f4300bea3f487c3ad6aa437725fe2bfb408a027f9128c6b07ed909a480",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-dcbx": {
+          "interface": [
+            {
+              "mode": "cee",
+              "name": "Ethernet1"
+            }
+          ],
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-dcbx-mode-ieee": {
+    "native_sha256": "c0ae3b76900fadf7f9c37f47bd7f39c3fca496ecb1891378c1f71cef2dcd1428",
+    "statements": 2,
+    "syntax_sha256": "5c22720d3da1dbb6ee752835347ea24ab0f3e624d058fe7a270a0f3f855d3ba2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-dcbx": {
+          "interface": [
+            {
+              "mode": "ieee",
+              "name": "Ethernet1"
+            }
+          ],
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-dcbx-mode-none": {
+    "native_sha256": "efe6769a2ef55e2222de856915294ed6c50dde093bb844670d8b23f097ebca21",
+    "statements": 2,
+    "syntax_sha256": "6e345d1ef740eae16c1bf3b05d71cafd26a507a7de67a77a254b965ee68d4910",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-dcbx": {
+          "interface": [
+            {
+              "mode": "none",
+              "name": "Ethernet1"
+            }
+          ],
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-dcbx-tcp-sctp": {
+    "native_sha256": "c15b78f069e91aa4dadaac1b733538606c4786f2c40a9299a72f1b3e43376c0b",
+    "statements": 1,
+    "syntax_sha256": "fbb41ee2ef215576901192124ef81c03e83b94e5ef25e322a39177a64ad8dbe6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-dcbx": {
+          "dcbx-application": [
+            {
+              "priority": 5,
+              "protocol-id": 3260,
+              "selector": "tcp-sctp"
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-dcbx-tcp-sctp-udp": {
+    "native_sha256": "4f33d33f55e8358ac117bd6f290cf842359a6e29283537a2db7d2ac2308c11e0",
+    "statements": 1,
+    "syntax_sha256": "c07dd1d352b38209d1421d54d9a15157556da5b91743e0ba7834eb58c76e3844",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-dcbx": {
+          "dcbx-application": [
+            {
+              "priority": 2,
+              "protocol-id": 443,
+              "selector": "tcp-sctp-udp"
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-dcbx-udp": {
+    "native_sha256": "ed1270f0bfbefc30b64bdcdb398ba80f1a896e2eb0d85adcf10bf0a1f1116b3c",
+    "statements": 1,
+    "syntax_sha256": "59556ea2a7052d316f76514e72162ae1667c4672b2f409dff9401523c5e3e184",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-dcbx": {
+          "dcbx-application": [
+            {
+              "priority": 4,
+              "protocol-id": 4791,
+              "selector": "udp"
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
   "eos-dci-multidomain-vrf": {
     "native_sha256": "57abe56919f702be585a40bad460e8ba27e2e1d2654afc86caea0a707f8b19f4",
     "statements": 16,
@@ -22086,6 +22362,89 @@
               "vlan-id": 232
             }
           ]
+        }
+      }
+    }
+  },
+  "eos-storage-iscsi-port": {
+    "native_sha256": "d04b320d41423ab207686c080a194deb9265b50021f788a8cba1112fe7b00994",
+    "statements": 6,
+    "syntax_sha256": "1b54fb441438284d8ba109731a57461a4b2ba057b55c3c24d68a2899a37c9a65",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-dcbx": {
+          "interface": [
+            {
+              "mode": "ieee",
+              "name": "Ethernet1"
+            }
+          ],
+          "iscsi-priority": 5,
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "lldp-receive": true,
+                "lldp-transmit": true,
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lldp-enabled": true
+          }
+        }
+      }
+    }
+  },
+  "eos-storage-iscsi-split": {
+    "native_sha256": "63964b7b4f687a8db675d9709e6e0890be03d834261d7c83743b942fe9515d2b",
+    "statements": 7,
+    "syntax_sha256": "175bdf210ba4404a51526bc6d893e0c3bed4e2776d84cb1239e552c6336e9f0c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-dcbx": {
+          "dcbx-application": [
+            {
+              "priority": 3,
+              "protocol-id": 860,
+              "selector": "tcp-sctp"
+            },
+            {
+              "priority": 4,
+              "protocol-id": 3260,
+              "selector": "tcp-sctp"
+            }
+          ],
+          "interface": [
+            {
+              "mode": "ieee",
+              "name": "Ethernet1"
+            }
+          ],
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "lldp-receive": true,
+                "lldp-transmit": true,
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lldp-enabled": true
+          }
         }
       }
     }

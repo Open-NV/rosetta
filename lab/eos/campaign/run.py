@@ -732,6 +732,8 @@ def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str
         manifest_path = SWITCH_CASE_SET_PATH.with_name("link-v1.json")
     elif case_set_id == "eos-link-openconfig-v1":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("link-openconfig-v1.json")
+    elif case_set_id == "eos-dcbx-v1":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("dcbx-v1.json")
     elif case_set_id == "eos-pbr-v1":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("pbr-v1.json")
     elif case_set_id == "eos-management-retry-v1":

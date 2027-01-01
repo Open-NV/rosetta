@@ -115,7 +115,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Multichassis aggregation | ? | [caveat 900](#source-900) | — | — | vPC domain, peer link, keepalive, MLAG, ICCP, mLACP, isolation timers and peer consistency checks |
 | Fabric extenders | - | — | — | — | FEX IDs, pinning, parent fabric, host ports, dual homing and XR nV satellite links |
 | TRILL and FabricPath | - | — | — | — | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
-| Storage Ethernet | - | — | — | — | FCoE, VSAN membership, vFC, FIP snooping and zoning |
+| Storage Ethernet | - | — | — | — | iSCSI application priorities, FCoE, VSAN membership, vFC, FIP snooping and zoning |
 | Port security | ? | [caveat 1079](#source-1079) · [caveat 1080](#source-1080) | — | — | Learned MAC limits, secure MAC, aging, violation actions and recovery |
 | 802.1X and MAB | P | [documented 829](#source-829) | — | [Strict 8](../../fixtures/research/vyos.json#L1060) | Authenticator, MAC authentication, host mode, order, priority, WebAuth fallback, reauthentication, guest and restricted VLANs, critical data and voice, server recovery, violations, CoA and fallback ACL |
 | DHCP snooping | ? | [caveat 1080](#source-1080) | — | — | Trust, rate limits, Option 82, bindings and persistence |

@@ -161,7 +161,7 @@ Try [a BGP neighbor on EOS or VyOS](docs/openconfig-bgp.md), [a tagged IOS XE li
 
 ## Help test Rosetta on real networks
 
-For [165 of 212 feature families](inventory/qualification.md), we confirmed that a virtual device kept at least one setting. We checked traffic forwarding for 41. A test on one OS covers only the settings we tried. We especially need examples from Cisco IOS, NX-OS, IOS XR and SD-WAN managed IOS XE. For hardware features such as MACsec, tell us whether you checked the settings or also verified encryption on the wire.
+For [166 of 212 feature families](inventory/qualification.md), we confirmed that a virtual device kept at least one setting. We checked traffic forwarding for 41. A test on one OS covers only the settings we tried. We especially need examples from Cisco IOS, NX-OS, IOS XR and SD-WAN managed IOS XE. For hardware features such as MACsec, tell us whether you checked the settings or also verified encryption on the wire.
 
 **Test locally.** Use a copy you have permission to test. Keep the file and report outside the repository. For an Arista EOS file in the parent directory, run the command below. For another OS, replace `eos` with its [Rosetta name](#supported-operating-systems).
 
@@ -187,7 +187,7 @@ Use the Rosetta name as the OS argument in each command. For SONiC, use `sonic` 
 | Cisco IOS XE (SD-WAN managed) | `iosxe_sdwan` | 146 |
 | Cisco NX-OS | `nxos` | 160 |
 | Cisco IOS XR | `iosxr` | 159 |
-| Arista EOS | `eos` | 155 |
+| Arista EOS | `eos` | 156 |
 | SONiC | `sonic` | 124 |
 | VyOS | `vyos` | 144 |
 
@@ -335,7 +335,7 @@ Open a table to see what Rosetta can read and write for that OS. Each entry has 
 | API | NETCONF · RESTCONF · gNMI and OpenConfig · Vendor APIs · Telemetry |
 | Visibility | Syslog · SNMP · NetFlow and IPFIX · sFlow · SPAN and ERSPAN · Packet capture · Active probes · Counters and thresholds · Environmental alarms |
 | Interfaces | Ethernet identity · Administrative state · Frame size · Port speed and duplex · Optics and PHY · Ethernet pause · Breakout and lanes · PoE · Chassis and stacking · Link detection · Loopback · Ethernet WAN · Routed Ethernet · 802.1Q subinterfaces · QinQ and EVC · Port aggregation · LACP |
-| Switching | VLAN database · Access VLAN · Trunk VLANs · SVI and IRB · Private VLAN · Bridging and FDB · STP · STP edge protection · Storm control · LLDP · Multichassis aggregation · Port security · 802.1X and MAB · DHCP snooping · ARP inspection and IP source guard · IPv6 first-hop security · DirectFlow |
+| Switching | VLAN database · Access VLAN · Trunk VLANs · SVI and IRB · Private VLAN · Bridging and FDB · STP · STP edge protection · Storm control · LLDP · Multichassis aggregation · [iSCSI application priorities](docs/eos-dcbx.md) · Port security · 802.1X and MAB · DHCP snooping · ARP inspection and IP source guard · IPv6 first-hop security · DirectFlow |
 | IP | Global IPv4 routing · Global IPv6 unicast routing · IPv4 addressing · IPv6 addressing · Neighbor discovery · PREF64 router advertisements · VRF and route leaking · DHCP server · DHCP relay · DHCPv6 · DNS proxy and forwarding · FHRP VRRP · Anycast gateway · NAT44 · Reverse path validation · ICMP and path discovery |
 | Routing | Static routes · Policy-based routing · ECMP and hashing · BFD · RIP and RIPng · OSPFv2 · OSPFv3 · OSPF areas · OSPF convergence · IS-IS · IGP fast reroute · Redistribution · Prefix sets · Community sets · BGP large communities · AS path lists · Route maps |
 | BGP | Instance and AS · Neighbors · Templates · Address families · Session protection · Timers and restart · Policy attachment · Prefix limits · Origination · Path selection · [Route reflection](docs/openconfig-bgp-reflection.md) · RPKI · BGP monitoring · FlowSpec · Link state |
@@ -343,7 +343,7 @@ Open a table to see what Rosetta can read and write for that OS. Each entry has 
 | Transport | MPLS forwarding · LDP · RSVP-TE · L2VPN · VPLS · L3VPN · SR-MPLS · SRv6 · SR policy and PCEP · Ethernet OAM |
 | Overlay | GRE and IP tunnels · VXLAN · EVPN · EVPN multihoming · DC interconnect |
 | Security | Standard IPv4 ACLs · Extended IPv4 ACLs · IPv6 ACLs · MAC ACLs · ACL bindings · Control-plane policing · MACsec policy · MACsec forwarding · IPsec and IKE |
-| QoS | Classification · Marking and trust · Policing · Shaping and scheduling · Buffers and WRED · Lossless Ethernet · TCAM and hardware profiles |
+| QoS | Classification · Marking and trust · Policing · Shaping and scheduling · Buffers and WRED · [DCBX, ETS and priority flow control](docs/eos-dcbx.md) · TCAM and hardware profiles |
 | Platform | EOS extensions |
 | Scale | Device resource behavior · Failure and upgrade behavior |
 | Services | Application hosting |

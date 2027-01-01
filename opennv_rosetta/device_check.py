@@ -13,6 +13,7 @@ from . import (
     cisco_licensing,
     cisco_rep,
     control_plane_rates,
+    eos_dcbx,
     ethernet,
     ios_instant_access,
     iox,
@@ -354,6 +355,11 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
                 security = port["config"].get("port-security", {})
                 if security.get("violation-log") and security.get("maximum-form") == "mac-address":
                     security["command-order"] = ["violation", "maximum"]
+            if dcbx := intent[ROOT].get("eos-dcbx"):
+                if "iscsi-priority" in dcbx:
+                    rows = eos_dcbx.applications(candidate[ROOT]["eos-dcbx"])
+                    dcbx["dcbx-application"] = normalized(rows, "dcbx-application")
+                    dcbx.pop("iscsi-priority")
             if direct := intent[ROOT].get("eos-directflow"):
                 if direct.get("flow") or direct.get("enabled"):
                     issues.add("eos-directflow-hardware-and-policy-review-required")
@@ -1282,6 +1288,8 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         from . import ipsec_policy
 
         issues.update(ipsec_policy.issues(ipsec))
+    if "eos-dcbx" in device:
+        issues.update(eos_dcbx.review(device))
     if "pfc" in device:
         issues.add("pfc-queue-and-peer-review-required")
     if "xr-trustsec" in device:

@@ -5880,6 +5880,22 @@ EOS 4.37.1F. Use a capture-only Ethernet port and documentation addresses. The g
 
 **Verification required**  Compare a synthetic source and a nearby address on each ingress. Check the mirrored destination MAC, unmirrored control and packet and byte counts.
 
+### eos-storage-iscsi-pfc
+
+**Storage Ethernet** · An EOS switch and a storage adapter with documented IEEE DCBX and PFC support. Confirm the exact hardware and release first. · [Reference](https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control)
+
+Assume a DCBX-capable Ethernet storage peer and matching class-to-queue mappings. Validate buffer headroom before generating isolated test traffic.
+
+**Verification required**  Inspect the advertised and learned priorities for both iSCSI ports. Measure pause frames, per-priority drops, queue occupancy and recovery at both ends with a separate best-effort control.
+
+### eos-storage-fcoe-ethertypes
+
+**Storage Ethernet** · A compatible EOS Ethernet port in an isolated test rack, with a DCBX analyzer and a peer supporting these EtherTypes. · [Reference](https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control)
+
+RFC 8519 assigns EtherTypes 35078 and 35092 to FCoE and FIP. Priority 3 is illustrative. These selectors do not enable FCoE switching or FIP snooping.
+
+**Verification required**  Verify the two distinct EtherType application entries and PFC priority at the peer. Test the intended queue and pause counters independently. Do not infer VSAN or zoning support.
+
 ## [sonic](../fixtures/hardware/sonic.json)
 
 ### sonic-hw-breakout-4x25

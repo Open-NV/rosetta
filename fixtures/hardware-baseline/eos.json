@@ -3886,6 +3886,119 @@
       }
     }
   },
+  "eos-storage-fcoe-ethertypes": {
+    "native_sha256": "98d6d2358d98e70b7edf191b3997acf55f621201a01c7e66ae736b233bf94cf8",
+    "statements": 9,
+    "syntax_sha256": "813861432710f83769a1d211e3837730be2cc4d771c732876289a1838b43bba3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-dcbx": {
+          "dcbx-application": [
+            {
+              "priority": 3,
+              "protocol-id": 35078,
+              "selector": "ether"
+            },
+            {
+              "priority": 3,
+              "protocol-id": 35092,
+              "selector": "ether"
+            }
+          ],
+          "interface": [
+            {
+              "mode": "ieee",
+              "name": "Ethernet1"
+            }
+          ],
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "lldp-receive": true,
+                "lldp-transmit": true,
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "pfc": {
+          "interface": [
+            {
+              "mode": "on",
+              "name": "Ethernet1",
+              "priority": [
+                {
+                  "disposition": "no-drop",
+                  "id": 3
+                }
+              ]
+            }
+          ],
+          "profile": "eos"
+        },
+        "system": {
+          "config": {
+            "lldp-enabled": true
+          }
+        }
+      }
+    }
+  },
+  "eos-storage-iscsi-pfc": {
+    "native_sha256": "24c16114e06fbac663fe61257556e8bc01f344dbc7d18b9db1e23806254e7854",
+    "statements": 8,
+    "syntax_sha256": "8357b15ad73ac05dd094fadb3dd2b39f97da0b4c1786936318af66ae552f20b7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-dcbx": {
+          "interface": [
+            {
+              "mode": "ieee",
+              "name": "Ethernet1"
+            }
+          ],
+          "iscsi-priority": 5,
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "lldp-receive": true,
+                "lldp-transmit": true,
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "pfc": {
+          "interface": [
+            {
+              "mode": "on",
+              "name": "Ethernet1",
+              "priority": [
+                {
+                  "disposition": "no-drop",
+                  "id": 5
+                }
+              ]
+            }
+          ],
+          "profile": "eos"
+        },
+        "system": {
+          "config": {
+            "lldp-enabled": true
+          }
+        }
+      }
+    }
+  },
   "eos-synce-disabled-source-candidate": {
     "native_sha256": "f53ec372a5e5bdeb53e0d69cf91c62d32b2d0df0438df2ae6535dd8a52b7bf6f",
     "statements": 5,

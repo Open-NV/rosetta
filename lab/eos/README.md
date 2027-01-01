@@ -1,5 +1,7 @@
 # Arista cEOS isolated lab
 
+[DCBX and storage traffic priorities](dcbx/README.md) compares switch settings with the LLDP advertisements received at the peer.
+
 [Port-security traffic and MACsec profile trials](ethernet_security/README.md) show how a previously learned address changes the result and which profile settings cEOS returned.
 
 [The restart trial](vlan_restart/README.md) shows how to find unsaved VLAN changes offline. The switch returned to its saved trunk settings and relearned the expected addresses after restart.

@@ -4,14 +4,14 @@
 
 Lab target — [cEOS-lab](https://www.arista.com/en/support/software-download) ARM on Apple Silicon.
 
-Of 212 feature families, **156** have primary examples, **141** have strict offline cases and **126** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 212 feature families, **157** have primary examples, **143** have strict offline cases and **128** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
 | V | 93 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
-| P | 48 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
+| P | 49 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
 | H | 16 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
-| ? | 16 | Unresolved applicability or lab path. Do not assume support. |
+| ? | 15 | Unresolved applicability or lab path. Do not assume support. |
 | - | 39 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
@@ -114,7 +114,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Multichassis aggregation | V | [local-readback 786](#source-786) · [caveat 789](#source-789) | [Path](../schema/search.md#match-eos-multichassis-aggregation) | [Strict 1](../../fixtures/research/eos.json#L38) · [Plan 2](../../fixtures/hardware/eos.json#L183) | vPC domain, peer link, keepalive, MLAG, ICCP, mLACP, isolation timers and peer consistency checks |
 | Fabric extenders | ? | — | — | — | FEX IDs, pinning, parent fabric, host ports, dual homing and XR nV satellite links |
 | TRILL and FabricPath | - | — | — | — | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
-| Storage Ethernet | ? | — | — | — | FCoE, VSAN membership, vFC, FIP snooping and zoning |
+| Storage Ethernet | P | [documented 1813](#source-1813) · [local-readback 1815](#source-1815) · [local-control-plane 1816](#source-1816) | — | [Strict 2](../../fixtures/research/eos.json#L4714) · [Plan 2](../../fixtures/hardware/eos.json#L1227) | iSCSI application priorities, FCoE, VSAN membership, vFC, FIP snooping and zoning |
 | Port security | P | [local-mismatch 528](#source-528) · [documented 1459](#source-1459) · [local-readback 1460](#source-1460) · [local-mismatch 1461](#source-1461) · [local-readback 1462](#source-1462) · [local-software-forwarding 1464](#source-1464) | — | [Vector 4](../../fixtures/typed/eos.json#L397) · [Strict 1](../../fixtures/research/eos.json#L157) | Learned MAC limits, secure MAC, aging, violation actions and recovery |
 | 802.1X and MAB | P | [local-readback 527](#source-527) · [local-mismatch 528](#source-528) · [local-readback 956](#source-956) | — | [Vector 1](../../fixtures/typed/eos.json#L4519) · [Strict 10](../../fixtures/research/eos.json#L801) | Authenticator, MAC authentication, host mode, order, priority, WebAuth fallback, reauthentication, guest and restricted VLANs, critical data and voice, server recovery, violations, CoA and fallback ACL |
 | DHCP snooping | P | [local-mismatch 392](#source-392) · [local-readback 395](#source-395) · [local-mismatch 1341](#source-1341) · [local-readback 1343](#source-1343) · [local-readback 1346](#source-1346) | — | [Strict 8](../../fixtures/research/eos.json#L808) | Trust, rate limits, Option 82, bindings and persistence |
@@ -265,7 +265,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Policing | P | — | [Path](../schema/search.md#match-eos-policing) | [Strict 1](../../fixtures/research/eos.json#L598) | Single/two rate, burst, units, color actions, counters and service hierarchy |
 | Shaping and scheduling | P | [local-readback 416](#source-416) | [Path](../schema/search.md#match-eos-shaping-and-scheduling) | [Strict 1](../../fixtures/research/eos.json#L605) | Hierarchy, weighted queues, priority, WFQ, rates, attachment and fairness |
 | Buffers and WRED | H | [local-mismatch 714](#source-714) · [local-rejection 715](#source-715) · [local-rejection 716](#source-716) | [Path](../schema/search.md#match-eos-buffers-and-wred) | [Strict 7](../../fixtures/research/eos.json#L612) · [Plan 1](../../fixtures/hardware/eos.json#L138) | Pool allocation, headroom, thresholds, ECN, color profiles and microbursts |
-| Lossless Ethernet | H | — | [Path](../schema/search.md#match-eos-lossless-ethernet) | [Inspect 1](../../fixtures/research/eos.json#L619) · [Plan 2](../../fixtures/hardware/eos.json#L12) | PFC, watchdog actions and timers, pause, DCBX, ETS, RoCEv2 congestion and packet loss |
+| Lossless Ethernet | H | [documented 1813](#source-1813) · [local-readback 1814](#source-1814) · [local-readback 1815](#source-1815) · [local-control-plane 1816](#source-1816) · [local-mismatch 1817](#source-1817) | [Path](../schema/search.md#match-eos-lossless-ethernet) | [Strict 13](../../fixtures/research/eos.json#L4623) · [Inspect 1](../../fixtures/research/eos.json#L619) · [Plan 2](../../fixtures/hardware/eos.json#L12) | PFC, watchdog actions and timers, pause, DCBX, ETS, RoCEv2 congestion and packet loss |
 | TCAM and hardware profiles | H | [caveat 814](#source-814) | — | [Plan 4](../../fixtures/hardware/eos.json#L21) | Region carving, ACL slices, scale templates, NPU limits, reload and exhaustion |
 
 ## SD-WAN
@@ -3023,3 +3023,33 @@ Six selected running configurations include an explicitly passive loopback and t
 **local-control-plane** · [cEOSarm 4.35.8M IS-IS to SONiC VS FRR](../../fixtures/captures/extranet/isis/observations.json)
 
 EOS learned a Level 2 host route through Ethernet1 with cost 55, changed to 75 and returned to 55. Its neighbor remained Up when a local loopback left IS-IS.
+
+### Source 1813
+
+**documented** · [Arista EOS 4.37.1F DCBX storage applications](https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control)
+
+Arista documents the iSCSI shortcut, individual transport ports, EtherTypes, ETS and DCBX modes. The selector table does not configure storage forwarding, VSANs, vFC interfaces, FIP snooping or zoning.
+
+### Source 1814
+
+**local-readback** · [cEOSarm-lab 4.35.8M DCBX final readback](../../fixtures/captures/eos/dcbx/campaign.json)
+
+Ten commands accepted. Eight remained visible after all edits, including both ETS settings. Later port assignments and a mode change replaced the other two settings. See the separate measurements after each change.
+
+### Source 1815
+
+**local-readback** · [cEOSarm-lab 4.35.8M DCBX step readback](../../fixtures/captures/eos/dcbx/observations.json)
+
+Ethernet1 returned IEEE and CEE modes, the iSCSI shorthand, the split application ports and the two FCoE-related EtherType selectors. Mode none disappeared from the selected settings and clearing the table removed the priorities.
+
+### Source 1816
+
+**local-control-plane** · [cEOSarm-lab 4.35.8M DCBX peer advertisements](../../fixtures/captures/eos/dcbx/observations.json)
+
+The private link carried 16 LLDP advertisements in seven windows. The iSCSI shortcut announced both ports at priority 5. Later frames separated 860 at priority 3 and 3260 at 4. CEE presence and removal were observed. No storage traffic or peer negotiation tested.
+
+### Source 1817
+
+**local-mismatch** · [cEOSarm-lab 4.35.8M DCBX pause advertisement](../../fixtures/captures/eos/dcbx/observations.json)
+
+The two priority flow control commands produced no CLI rejection. The expected settings were absent in the selected readback and the IEEE PFC enable bitmap remained zero. Verify on a compatible physical port with a peer.

@@ -11,7 +11,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [334](../fixtures/research/iosxe_sdwan.json) | 324 | 0 | 105 |
 | nxos | [249](../fixtures/typed/nxos.json) | [476](../fixtures/research/nxos.json) | 451 | 0 | 151 |
 | iosxr | [192](../fixtures/typed/iosxr.json) | [594](../fixtures/research/iosxr.json) | 519 | 52 | 146 |
-| eos | [274](../fixtures/typed/eos.json) | [660](../fixtures/research/eos.json) | 640 | 0 | 170 |
+| eos | [274](../fixtures/typed/eos.json) | [675](../fixtures/research/eos.json) | 655 | 0 | 172 |
 | sonic | [147](../fixtures/typed/sonic.json) | [771](../fixtures/research/sonic.json) | 759 | 0 | 211 |
 | vyos | [260](../fixtures/typed/vyos.json) | [679](../fixtures/research/vyos.json) | 668 | 0 | 188 |
 
@@ -3492,6 +3492,21 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-cooling-fault-overrides | environmental-alarms | Typed | [Source](https://www.arista.com/en/um-eos/eos-environment-commands) |
 | eos-cooling-mixed-fan-fault | environmental-alarms | Typed | [Source](https://www.arista.com/en/um-eos/eos-environment-commands) |
 | eos-isis-p2p-passive-loopback | isis-passive-loopback | Typed | [Source](https://www.arista.com/en/um-eos/eos-is-is) |
+| eos-dcbx-iscsi-shorthand | dcbx | Typed | [Source](https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control) |
+| eos-dcbx-iscsi-explicit-same | dcbx | Typed | [Source](https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control) |
+| eos-dcbx-iscsi-explicit-split | dcbx | Typed | [Source](https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control) |
+| eos-dcbx-ether-fcoe | dcbx | Typed | [Source](https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control) |
+| eos-dcbx-ether-ipv4 | dcbx | Typed | [Source](https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control) |
+| eos-dcbx-udp | dcbx | Typed | [Source](https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control) |
+| eos-dcbx-tcp-sctp-udp | dcbx | Typed | [Source](https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control) |
+| eos-dcbx-tcp-sctp | dcbx | Typed | [Source](https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control) |
+| eos-dcbx-ets-cos-map | dcbx | Typed | [Source](https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control) |
+| eos-dcbx-ets-bandwidth | dcbx | Typed | [Source](https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control) |
+| eos-dcbx-mode-ieee | dcbx | Typed | [Source](https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control) |
+| eos-dcbx-mode-cee | dcbx | Typed | [Source](https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control) |
+| eos-dcbx-mode-none | dcbx | Typed | [Source](https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control) |
+| eos-storage-iscsi-port | iscsi-priority | Typed | [Source](https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control) |
+| eos-storage-iscsi-split | iscsi-priority | Typed | [Source](https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control) |
 
 ## sonic
 

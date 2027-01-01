@@ -24,6 +24,8 @@ FEATURE_NAMES = {
         "TLS inspection",
     ): "[TLS proxy (Manager-enrolled SD-Routing only)](docs/xe-sd-routing-scope.md)",
     ("iosxe", "GRE and IP tunnels"): "[Routed GRE and Ethernet over GRE](docs/iosxe-eogre.md)",
+    ("eos", "Storage Ethernet"): "[iSCSI application priorities](docs/eos-dcbx.md)",
+    ("eos", "Lossless Ethernet"): "[DCBX, ETS and priority flow control](docs/eos-dcbx.md)",
     ("eos", "Licensing"): "[MACsec license removal](docs/eos-licensing.md)",
     ("iosxe_sdwan", "Link detection"): "[Ethernet link tracking](docs/cisco-link-tracking.md)",
     ("ios", "Cisco REP"): "[Cisco REP](docs/cisco-rep.md)",

@@ -9,6 +9,7 @@ module opennv-rosetta {
   revision 2027-01-01 {
     description
       "Model autonomous IOS XE SD-Routing enrollment and TLS proxy settings.
+       Model EOS DCBX application priorities, ETS and per-port modes.
        Record LLDP timers, advertisement choices and port direction settings.
        Distinguish Cisco physical carrier timers, tracking delays and
        Boolean or threshold lists of tracked Ethernet objects.
@@ -4895,6 +4896,43 @@ module opennv-rosetta {
         must "rx or tx";
       }
       must "profile = 'vyos' and vyos-ring-buffer";
+    }
+    container eos-dcbx {
+      presence "EOS data center bridging exchange settings are present.";
+      leaf profile { type enumeration { enum eos; } mandatory true; }
+      leaf iscsi-priority {
+        type uint8 { range "0..7"; }
+        description "Shorthand for TCP/SCTP ports 860 and 3260 with one priority.";
+      }
+      list dcbx-application {
+        key "selector protocol-id";
+        leaf selector {
+          type enumeration { enum ether; enum tcp-sctp; enum udp; enum tcp-sctp-udp; }
+        }
+        leaf protocol-id {
+          type uint16 { range "1..65535"; }
+          description "EtherType for ether, otherwise a transport port.";
+        }
+        leaf priority { type uint8 { range "0..7"; } mandatory true; }
+        must "selector != 'ether' or protocol-id >= 1536";
+        must "not(../iscsi-priority and selector = 'tcp-sctp' and (protocol-id = 860 or protocol-id = 3260))";
+      }
+      list ets-map {
+        key "cos";
+        leaf cos { type uint8 { range "0..7"; } }
+        leaf traffic-class { type uint8 { range "0..7"; } mandatory true; }
+      }
+      list ets-bandwidth {
+        key "traffic-class";
+        leaf traffic-class { type uint8 { range "0..7"; } }
+        leaf percent { type uint8 { range "0..100"; } mandatory true; }
+      }
+      list interface {
+        key "name";
+        leaf name { type string { pattern 'Ethernet[1-9][0-9]*(/[1-9][0-9]*){0,2}'; } }
+        leaf mode { type enumeration { enum ieee; enum cee; enum none; } mandatory true; }
+      }
+      must "iscsi-priority or dcbx-application or ets-map or ets-bandwidth or interface";
     }
     container pfc {
       presence "Ethernet Priority Flow Control settings are configured.";

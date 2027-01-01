@@ -1,0 +1,31 @@
+{
+  "opennv-rosetta:device": {
+    "eos-dcbx": {
+      "profile": "eos",
+      "iscsi-priority": 5,
+      "interface": [
+        {
+          "name": "Ethernet1",
+          "mode": "ieee"
+        }
+      ]
+    },
+    "system": {
+      "config": {
+        "lldp-enabled": true
+      }
+    },
+    "interfaces": {
+      "interface": [
+        {
+          "name": "Ethernet1",
+          "config": {
+            "name": "Ethernet1",
+            "lldp-transmit": true,
+            "lldp-receive": true
+          }
+        }
+      ]
+    }
+  }
+}

@@ -4897,3 +4897,18 @@ iosxe-eigrp-ethernet-limit|EIGRP
 iosxe-eigrp-ethernet-variance|EIGRP
 iosxe-eigrp-ethernet-variance-only|EIGRP
 iosxe-eigrp-ethernet-explicit-minimum|EIGRP
+eos-dcbx-iscsi-shorthand|Lossless Ethernet
+eos-dcbx-iscsi-explicit-same|Lossless Ethernet
+eos-dcbx-iscsi-explicit-split|Lossless Ethernet
+eos-dcbx-ether-fcoe|Lossless Ethernet
+eos-dcbx-ether-ipv4|Lossless Ethernet
+eos-dcbx-udp|Lossless Ethernet
+eos-dcbx-tcp-sctp-udp|Lossless Ethernet
+eos-dcbx-tcp-sctp|Lossless Ethernet
+eos-dcbx-ets-cos-map|Lossless Ethernet
+eos-dcbx-ets-bandwidth|Lossless Ethernet
+eos-dcbx-mode-ieee|Lossless Ethernet
+eos-dcbx-mode-cee|Lossless Ethernet
+eos-dcbx-mode-none|Lossless Ethernet
+eos-storage-iscsi-port|Storage Ethernet
+eos-storage-iscsi-split|Storage Ethernet
