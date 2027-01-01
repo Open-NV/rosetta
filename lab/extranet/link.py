@@ -32,11 +32,24 @@ def offers(frame):
     return result
 
 
+def complete_udp(frame):
+    """Finish only a Linux-marked pending UDP checksum across the two veths."""
+    length = frame[38:40]
+    payload = frame[34 : 34 + int.from_bytes(length, "big")]
+    data = frame[26:34] + b"\0\x11" + length + payload[:6] + b"\0\0" + payload[8:]
+    total = sum(int.from_bytes(data[i : i + 2], "big") for i in range(0, len(data), 2))
+    while total >> 16:
+        total = (total & 0xFFFF) + (total >> 16)
+    checksum = 0xFFFF - total or 0xFFFF
+    return frame[:40] + checksum.to_bytes(2, "big") + frame[42:]
+
+
 class Cable:
     def __init__(self, workers):
         self.workers = workers
         self.counts = {s: Counter() for s in workers}
         self.prefixes = {s: Counter() for s in workers}
+        self.partial = dict.fromkeys(workers, 0)
         self.failure = None
         self.stop = threading.Event()
         self.thread = threading.Thread(target=self._relay, daemon=True)
@@ -55,15 +68,21 @@ class Cable:
                     pending[s] += data
                     while b"\n" in pending[s]:
                         line, pending[s] = pending[s].split(b"\n", 1)
+                        partial, line = line[:1], line[1:]
+                        require(partial in (b"0", b"1"))
                         frame = bytes.fromhex(line.decode("ascii"))
                         kind = classify(frame, s)
                         require(kind and frame.hex().encode() == line)
+                        if partial == b"1":
+                            require(kind == "rip")
+                            self.partial[s] += 1
+                            line = complete_udp(frame).hex().encode("ascii")
                         self.counts[s][kind] += 1
                         require(sum(self.counts[s].values()) < 512)
                         if kind == "rip":
                             self.prefixes[s].update(offers(frame))
                         self.workers[target].stdin.write(line + b"\n")
-                    require(len(pending[s]) <= 3028)
+                    require(len(pending[s]) <= 3029)
         except Exception as err:
             self.failure = err
 
@@ -73,7 +92,7 @@ class Cable:
         require(self.thread.is_alive() and all(p.poll() is None for p in self.workers.values()))
 
     def report(self):
-        return {"frames": self.counts, "live_prefixes": self.prefixes}
+        return {"frames": self.counts, "live_prefixes": self.prefixes, "udp_offload": self.partial}
 
 
 def ready(p):

@@ -36,8 +36,8 @@ def plan():
     return config
 
 
-def echo(sonic_id, source):
-    require(source in ("203.0.113.1", "203.0.113.129"))
+def echo(sonic_id):
+    source = "203.0.113.1"
     proc = subprocess.run(
         [
             "docker",
@@ -85,7 +85,7 @@ def wait(eos, fr, up, timeout, cable=None):
         if elapsed >= timeout:
             print("Route keys", list(snapshot["eos"]), list(snapshot["sonic"]), flush=True)
             if cable:
-                print("Frame counts", cable.counts, flush=True)
+                print("Frame counts", cable.report(), flush=True)
             raise TimeoutError("Expected route state did not converge")
         time.sleep(1.5)
 
@@ -93,7 +93,7 @@ def wait(eos, fr, up, timeout, cable=None):
 def exchange(eos, fr, endpoint):
     with link.connect(endpoint, fr) as cable:
         result = wait(eos, fr, True, 40, cable)
-        result["echo_replies"] = echo(fr, "203.0.113.1")
+        result["echo_replies"] = echo(fr)
         time.sleep(10)
         result["second"] = sample(eos, fr)
     result.update(cable.report())

@@ -60,15 +60,24 @@ def main(side):
         raise RuntimeError("Guest required")
     with socket.socket(socket.AF_PACKET, socket.SOCK_RAW, socket.htons(3)) as port:
         port.bind((interface, 0))
+        port.setsockopt(263, 8, 1)  # SOL_PACKET, PACKET_AUXDATA
         print("ready", flush=True)
         deadline = time.monotonic() + 300
         pending = b""
         while time.monotonic() < deadline:
             readers, _, _ = select.select([0, port], [], [], 2)
             if port in readers:
-                frame, meta = port.recvfrom(2048)
+                frame, aux, flags, meta = port.recvmsg(2048, 256)
                 if meta[2] != socket.PACKET_OUTGOING and classify(frame, side):
-                    print(frame.hex(), flush=True)
+                    status = [
+                        struct.unpack_from("=I", v)[0]
+                        for level, key, v in aux
+                        if (level, key) == (263, 8)
+                    ]
+                    if flags & socket.MSG_CTRUNC or len(status) != 1:
+                        raise ValueError("Missing checksum status")
+                    # Carry TP_STATUS_CSUMNOTREADY across the pipe.
+                    print(("1" if status[0] & 8 else "0") + frame.hex(), flush=True)
             if 0 in readers:
                 data = os.read(0, 4096)
                 if not data:

@@ -15,7 +15,7 @@ LABEL = "opennv.rosetta.sonic.extranet"
 PINS = {
     "frr.cfg": "df5d6140ccb70948daf609bd5b3b3cf02e573c0e3c4cb7dcf6d26280ff297f74",
     "sonic_guest.py": "3a340b27cf53d7d04f0dd5fba43b5b49aa81f87533c32333e4e84f18cabb0f0f",
-    "wire.py": "623370e9623ff0904402f0096287d3d7f4c205d638de87a5d10cfbfd0fde77b6",
+    "wire.py": "8fbdf952549bf464e14f9b082b0aa56ae54a78cc07b027f54ff65c9e572adce8",
     "../sonic/rip/partner/guest.py": "2df05d7807143d839d39677e2c216e1680d3fb0d93b2f8fa62df601d6ff53e93",
 }
 LOADER = """import sys, types

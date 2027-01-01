@@ -1,0 +1,44 @@
+{
+  "eos_image": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "eos_release": "cEOSarm-lab 4.35.8M",
+  "sonic_image": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "sonic_build": "master.1318746-cbd805516",
+  "frr_release": "10.7.1",
+  "started_utc": "2027-01-01T06:50:38Z",
+  "finished_utc": "2027-01-01T06:52:39Z",
+  "runner_revision": "32c9b77c9cf96c3cc0a0ae3f71bbd8d4aaa503be",
+  "runner_sha256": {
+    "lab/extranet/link.py": "86e277c9110969615306683944b17533beae46345d478a34b74b4f9bff07a933",
+    "lab/extranet/run.py": "3dc8feee1fbbd45b60cae17177206da750e6e52a382a99a239e3178718cedf47",
+    "lab/extranet/sonic.py": "a34ec27b76ac30b47a4406982624dab1ac79b5ca80d374e6a59f86fbfaa23e10",
+    "lab/extranet/sonic_guest.py": "3a340b27cf53d7d04f0dd5fba43b5b49aa81f87533c32333e4e84f18cabb0f0f",
+    "lab/extranet/wire.py": "623370e9623ff0904402f0096287d3d7f4c205d638de87a5d10cfbfd0fde77b6",
+    "lab/extranet/frr.cfg": "df5d6140ccb70948daf609bd5b3b3cf02e573c0e3c4cb7dcf6d26280ff297f74",
+    "lab/sonic/frr_lab.py": "896ee7a094a20d2c15f9590758c4f8486c92fa12b8292df3c11d3be2727c18a8",
+    "lab/sonic/rip/partner/guest.py": "2df05d7807143d839d39677e2c216e1680d3fb0d93b2f8fa62df601d6ff53e93",
+    "lab/sonic/rip/probe.py": "deb5546c0b7d49c887c7a39d629cc5993a0d2ec4ad66fd30205750744156daa3",
+    "lab/eos/run.sh": "ce67c52ecf0c67c24b1d8654a477a4cb88c33ffdf24347fd3c564511c3f28ee7",
+    "lab/eos/campaign/run.py": "e5ae90f3e7cd6cd71728ac46e649e57ca98ce39b01c878aad2564b0e50a60a3d",
+    "lab/eos/campaign/rip-partner-a-v1.json": "e8691f0205976181a2a078a8168796217ed54f7b142beb7b94eae0fe5fa7d2c0",
+    "lab/eos/campaign/validate_report.py": "ed615afceee843de619c51e8d990aa70c40b1bc2ed29863f4c1eb633754b1553",
+    "lab/eos/peer/invoke.py": "d2d5db1df3683302cb44de09cef3c57d6d284b6306ac20088e18d96d6fb7d3d4",
+    "lab/eos/peer/prepare.py": "31b70d5cd78d872070d31af94ed338aec1f40b5fd20251117d10973d051b8962",
+    "lab/eos/rip/invoke.py": "201a17442111348205370fd362f0ef55fe96660cc7d6018f05584ce9973da23f"
+  },
+  "artifact_sha256": {
+    "eos.json": "cb7a452458eb05c8705dd7293ba7a9a9befe385af873fa1e799e7678515569c4",
+    "eos.cfg": "e3955e561fafc410eb598216d8da53c1f4e368979dbc1feadaf67136549cf1e9",
+    "frr.cfg": "4d80cc20398770b74bcc4faee6910fd03c88cea054231d3fb5f593bada77d9cb"
+  },
+  "status": "timeout",
+  "exit_code": 1,
+  "learned_by": {
+    "sonic": true,
+    "eos": false
+  },
+  "rip_frames": {
+    "sonic": 9,
+    "eos": 4
+  },
+  "scope": "Last sample before convergence timeout. The first pipe copied frames without propagating pending checksum metadata. No captured packet contents or proof of the original checksum state."
+}
