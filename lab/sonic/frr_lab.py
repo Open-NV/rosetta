@@ -24,6 +24,8 @@ TMPFS = {
 
 
 def container_name(label):
+    if label == "opennv.rosetta.sonic.ospf.paths":
+        return NAME + "-sonic-ospf-paths"
     if label == "opennv.rosetta.sonic.extranet":
         return NAME + "-extranet"
     if label == "opennv.rosetta.sonic.isis.lfa":

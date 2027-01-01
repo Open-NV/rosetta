@@ -19,7 +19,14 @@ ROOT = Path(__file__).resolve().parents[1]
 LAB = ROOT / "lab"
 PREFIX = "opennv-rosetta-lab"
 GIB = 1024**3
-MEMORY = {"sonic": 3, "eos": 3, "vyos": 3, "c8000v": 6, "nxos": 6}
+MEMORY = {
+    "sonic": 3,
+    "sonic-ospf-paths": 0.5,
+    "eos": 3,
+    "vyos": 3,
+    "c8000v": 6,
+    "nxos": 6,
+}
 VYOS = (
     "basic",
     "extra",
@@ -32,6 +39,7 @@ VYOS = (
     "bridgeisolation",
     "bridgeproxy",
     "cdp-wire",
+    "ospfpaths",
 )
 IOSXE = (
     "handoff",
@@ -99,7 +107,7 @@ def capacity(reserved=()):
     else:
         running = docker("stats", "--no-stream", "--format", "{{.MemUsage}}")
     # Reserve even if a runner is still booting or no longer appears in Docker stats.
-    memory = (info["memory"] - usage_bytes(running) - GIB) // GIB
+    memory = (info["memory"] - usage_bytes(running) - GIB) // (GIB // 2) / 2
     return memory - sum(job.memory for job in reserved), info["cpus"] - len(reserved)
 
 
@@ -152,6 +160,11 @@ def arguments(argv=None):
         help="Combine compatible CONFIG_DB campaigns in one guest",
     )
     parser.add_argument(
+        "--sonic-ospf-paths",
+        action="store_true",
+        help="Run the isolated five-stage SONiC FRR OSPF paths trial",
+    )
+    parser.add_argument(
         "--eos",
         metavar="NAME",
         help="A checked-in cEOS campaign, learning, lldp, ospf-paths or timed-session",
@@ -168,6 +181,8 @@ def arguments(argv=None):
     if opts.sonic:
         sonic_plan(opts.sonic)
         jobs.append(Job("sonic", tuple(opts.sonic)))
+    if opts.sonic_ospf_paths:
+        jobs.append(Job("sonic-ospf-paths", ("ospf-paths",)))
     if opts.eos:
         allowed = re.findall(
             r"^  (campaign(?:-[a-z0-9-]+)?)\) start_container ",
@@ -201,6 +216,8 @@ def prepare(job, folder, cache):
         "PATH": str(Path(sys.executable).parent) + os.pathsep + os.environ["PATH"],
     }
     command = ["bash", str(LAB / profile / "run.sh")]
+    if profile == "sonic-ospf-paths":
+        return [sys.executable, "-m", "lab.sonic.split.ospf.run"], env
     if profile == "sonic":
         for file in ("docker-sonic-vs.gz", "docker-sonic-vs.gz.sha256", "sonic-image.ref"):
             (folder / file).symlink_to((cache / file).resolve(strict=True))
@@ -255,6 +272,16 @@ def case_counts(job, folder):
             for row, key in zip(report["cases"], ids, strict=True)
         )
         total = len(ids)
+    elif job.profile == "sonic-ospf-paths":
+        from lab.sonic.split.ospf.guest import STAGES
+        from lab.sonic.split.ospf.run import issues
+
+        report = json.loads((folder / "runner.log").read_bytes())
+        failures = issues(report)
+        failed_stages = sum(
+            any(issue.startswith(stage + "-") for issue in failures) for stage in STAGES
+        )
+        return {"passed": len(STAGES) - failed_stages, "failed": failed_stages}
     elif job.profile == "c8000v" and job.args == ("links",):
         from lab.c8000v.routing_report import summary
 
@@ -268,6 +295,11 @@ def case_counts(job, folder):
             "package_table_observed": report["reported_packages"] is not None,
             "usage_observed": report["usage_observations"] is not None,
         }
+    elif job.profile == "vyos" and job.args == ("ospfpaths",):
+        from lab.vyos.ospfpaths.report import counts
+
+        report = json.loads((folder / "captures/trial.json").read_bytes())
+        passed, total = counts(report)
     elif job.profile == "vyos" and job.args == ("cdp-wire",):
         from lab.discovery.check import vyos_counts
 
@@ -412,6 +444,10 @@ def execute(group, commands, root, *, waiting=None, vyos_input=None):
             job.profile == "vyos"
             and job.args in {("bridgeisolation",), ("bridgeproxy",)}
             and (root / job.profile / "captures/trial.json").is_file()
+        ) or (
+            job.profile == "sonic-ospf-paths"
+            and result["exit_code"] == 1
+            and (root / job.profile / "runner.log").is_file()
         )
         if result["exit_code"] == 0 or has_trial:
             try:

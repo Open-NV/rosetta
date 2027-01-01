@@ -2,7 +2,7 @@
 
 import hashlib
 import json
-import sys
+import signal
 from pathlib import Path
 
 from lab.sonic import frr_lab
@@ -39,6 +39,14 @@ def issues(report, *, initial=False):
     original = report["observations"]["one"]["red"]["kernel"]
     if not initial:
         require(len(original) == 1 and original[0] in guest.PORTS)
+        messages = report["interface_cli"]
+        require(set(messages) == {"higher-cost", "restored"})
+        for result in messages.values():
+            require(
+                type(result["exit_status"]) is int
+                and result["exit_status"] == 0
+                and result["response"] in {"empty", "no-change-note"}
+            )
         require(
             report["cost_changes"]
             == {
@@ -73,12 +81,20 @@ def issues(report, *, initial=False):
     return failures
 
 
-if __name__ == "__main__":
+def main():
     result = frr_lab.execute(arguments(), OWNER, timeout=165, transit=True)
-    print(json.dumps(result, indent=2))
+    # The batch log combines both output streams. Keep each trial a single JSON object.
     if result.get("phase") != "complete":
-        raise SystemExit(2)
+        print(json.dumps(result, indent=2))
+        return 2
     failures = issues(result)
     if failures:
-        print(", ".join(failures), file=sys.stderr)
-        raise SystemExit(1)
+        result["failed_checks"] = failures
+    print(json.dumps(result, indent=2))
+    return int(bool(failures))
+
+
+if __name__ == "__main__":
+    for sig in (signal.SIGTERM, signal.SIGHUP):
+        signal.signal(sig, signal.default_int_handler)
+    raise SystemExit(main())
