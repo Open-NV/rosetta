@@ -10,6 +10,9 @@ bundle="$here/bundle.py"
 if [[ "${1:-}" == --limits ]]; then
   bundle="$here/../bgp_limits/bundle.py"
   shift
+elif [[ "${1:-}" == --policy ]]; then
+  bundle="$here/../bgp_limits/policy_bundle.py"
+  shift
 fi
 test "$#" -eq 1 && test ! -e "$1" || exit 2
 test -r "$iso" && test -r "$iso.minisig" || exit 2

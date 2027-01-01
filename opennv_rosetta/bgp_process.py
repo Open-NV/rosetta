@@ -52,6 +52,8 @@ def parse_cli(profile: str, command: str) -> dict | None:
         if m:
             return _setting(profile, stale_path_time=int(m[1]))
     if profile == "vyos":
+        if command == "set protocols bgp parameters ebgp-requires-policy":
+            return _setting(profile, ebgp_requires_policy=[None])
         m = re.fullmatch(
             r"set protocols bgp parameters graceful-restart stalepath-time ([0-9]{1,4})",
             command,
@@ -87,6 +89,7 @@ def _validate(tuning: dict) -> None:
         "graceful-restart",
         "restart-time",
         "stale-path-time",
+        "ebgp-requires-policy",
     }
     if set(tuning) - allowed:
         raise ConfigError("Unsupported BGP process tuning")
@@ -133,8 +136,16 @@ def _validate(tuning: dict) -> None:
         or not 1 <= tuning["stale-path-time"] <= 3600
     ):
         raise ConfigError("BGP graceful-restart timer is outside the native range")
-    if profile == "vyos" and set(tuning) - {"profile", "stale-path-time"}:
-        raise ConfigError("VyOS BGP process tuning only supports stale-path time")
+    if "ebgp-requires-policy" in tuning and (
+        profile != "vyos" or tuning["ebgp-requires-policy"] != [None]
+    ):
+        raise ConfigError("Invalid native VyOS eBGP policy requirement")
+    if profile == "vyos" and set(tuning) - {
+        "profile",
+        "stale-path-time",
+        "ebgp-requires-policy",
+    }:
+        raise ConfigError("Unsupported VyOS BGP process tuning")
 
 
 def validate(bgp: dict) -> None:
@@ -175,9 +186,12 @@ def lines(profile: str, tuning: dict) -> list[str]:
             out.append(" graceful-restart")
         if "stale-path-time" in tuning:
             out.append(f" graceful-restart stalepath-time {tuning['stale-path-time']}")
-    elif profile == "vyos" and "stale-path-time" in tuning:
-        out.append(
-            "set protocols bgp parameters graceful-restart stalepath-time "
-            f"'{tuning['stale-path-time']}'"
-        )
+    elif profile == "vyos":
+        if "stale-path-time" in tuning:
+            out.append(
+                "set protocols bgp parameters graceful-restart stalepath-time "
+                f"'{tuning['stale-path-time']}'"
+            )
+        if "ebgp-requires-policy" in tuning:
+            out.append("set protocols bgp parameters ebgp-requires-policy")
     return out

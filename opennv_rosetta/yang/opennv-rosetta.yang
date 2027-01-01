@@ -8,7 +8,8 @@ module opennv-rosetta {
      identify resources. Omitted configuration is unspecified.";
   revision 2027-01-01 {
     description
-      "Preserve IOS XR NAT44 TCP sequence checks and return filtering by inside VRF.
+      "Preserve the VyOS process requirement for explicit eBGP policies.
+       Preserve IOS XR NAT44 TCP sequence checks and return filtering by inside VRF.
        Add managed IOS XE AppQoE service insertion, controllers, service
        nodes, HTTP CONNECT and data redundancy elimination settings.
        Retain EOS port-channel LACP system identity, automatic Ethernet
@@ -11008,7 +11009,7 @@ module opennv-rosetta {
           leaf router-id { type ip-literal; }
           container process-tuning {
             presence "Explicit global BGP controls independent of individual peer settings.";
-            must "keepalive-interval or hold-time or graceful-restart or restart-time or stale-path-time";
+            must "keepalive-interval or hold-time or graceful-restart or restart-time or stale-path-time or ebgp-requires-policy";
             must "boolean(keepalive-interval) = boolean(hold-time)";
             leaf profile {
               type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; enum nxos; enum eos; enum vyos; }
@@ -11030,6 +11031,11 @@ module opennv-rosetta {
             }
             leaf restart-time { type uint16 { range "1..3600"; } units seconds; }
             leaf stale-path-time { type uint16 { range "1..3600"; } units seconds; }
+            leaf ebgp-requires-policy {
+              type empty;
+              must "../profile = 'vyos'";
+              description "Explicit native VyOS eBGP import and export policy requirement.";
+            }
           }
           leaf iosxr-nsr-disabled {
             type boolean;
