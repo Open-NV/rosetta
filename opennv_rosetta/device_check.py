@@ -1837,6 +1837,17 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
             cfg = link["config"]
             if "eos-portfast" in cfg or "eos-bpdu-guard" in cfg:
                 issues.add("eos-spanning-tree-port-review-required")
+    if learning := device.get("mac-learning"):
+        issues.add("mac-learning-platform-and-topology-review-required")
+        if any(
+            not row["enabled"] for scope in ("vlan", "interface") for row in learning.get(scope, [])
+        ):
+            issues.add("mac-learning-disabled-flooding-review-required")
+    if any(
+        "sonic-learn-mode" in port["config"]
+        for port in device.get("interfaces", {}).get("interface", [])
+    ):
+        issues.add("sonic-port-learning-schema-and-forwarding-review-required")
     if timers := device.get("mac-aging"):
         issues.add("mac-aging-platform-and-learning-review-required")
         if 0 in (timers.get("global-seconds"), timers.get("routed-seconds")) or any(

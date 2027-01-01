@@ -4954,5 +4954,54 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-dhcp-utilities/dhcp_utilities/dhcpservd/dhcp_cfggen.py",
     "assumption": "A PORT pool uses the physical port alias as the relay circuit suffix. Synthetic relayed-client lab with a separate Kea process.",
     "native": "{\n  \"VLAN\": {\n    \"Vlan100\": {\n      \"vlanid\": \"100\"\n    }\n  },\n  \"VLAN_INTERFACE\": {\n    \"Vlan100\": {},\n    \"Vlan100|192.0.2.1/24\": {}\n  },\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"admin_status\": \"up\",\n      \"lanes\": \"0,1,2,3\",\n      \"speed\": \"100000\",\n      \"alias\": \"Et1\"\n    }\n  },\n  \"VLAN_MEMBER\": {\n    \"Vlan100|Ethernet0\": {\n      \"tagging_mode\": \"untagged\"\n    }\n  },\n  \"DHCP_SERVER_IPV4\": {\n    \"Vlan100\": {\n      \"gateway\": \"192.0.2.1\",\n      \"lease_time\": \"3600\",\n      \"mode\": \"PORT\",\n      \"netmask\": \"255.255.255.0\",\n      \"state\": \"enabled\"\n    }\n  },\n  \"DHCP_SERVER_IPV4_PORT\": {\n    \"Vlan100|Ethernet0\": {\n      \"ips\": [\n        \"192.0.2.51\",\n        \"192.0.2.52\"\n      ]\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-mac-learning-drop",
+    "feature": "mac-learning",
+    "source": "https://github.com/sonic-net/sonic-buildimage/pull/28531",
+    "assumption": "Physical port learning mode in the proposed SONiC YANG enumeration. Check the installed schema, switch software and ASIC support separately. Database storage alone cannot establish forwarding behavior.",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet8\": {\n      \"learn_mode\": \"drop\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-mac-learning-disable",
+    "feature": "mac-learning",
+    "source": "https://github.com/sonic-net/sonic-buildimage/pull/28531",
+    "assumption": "Physical port learning mode in the proposed SONiC YANG enumeration. Check the installed schema, switch software and ASIC support separately. Database storage alone cannot establish forwarding behavior.",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet8\": {\n      \"learn_mode\": \"disable\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-mac-learning-hardware",
+    "feature": "mac-learning",
+    "source": "https://github.com/sonic-net/sonic-buildimage/pull/28531",
+    "assumption": "Physical port learning mode in the proposed SONiC YANG enumeration. Check the installed schema, switch software and ASIC support separately. Database storage alone cannot establish forwarding behavior.",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet8\": {\n      \"learn_mode\": \"hardware\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-mac-learning-cpu-trap",
+    "feature": "mac-learning",
+    "source": "https://github.com/sonic-net/sonic-buildimage/pull/28531",
+    "assumption": "Physical port learning mode in the proposed SONiC YANG enumeration. Check the installed schema, switch software and ASIC support separately. Database storage alone cannot establish forwarding behavior.",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet8\": {\n      \"learn_mode\": \"cpu_trap\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-mac-learning-cpu-log",
+    "feature": "mac-learning",
+    "source": "https://github.com/sonic-net/sonic-buildimage/pull/28531",
+    "assumption": "Physical port learning mode in the proposed SONiC YANG enumeration. Check the installed schema, switch software and ASIC support separately. Database storage alone cannot establish forwarding behavior.",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet8\": {\n      \"learn_mode\": \"cpu_log\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-mac-learning-notification",
+    "feature": "mac-learning",
+    "source": "https://github.com/sonic-net/sonic-buildimage/pull/28531",
+    "assumption": "Physical port learning mode in the proposed SONiC YANG enumeration. Check the installed schema, switch software and ASIC support separately. Database storage alone cannot establish forwarding behavior.",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet8\": {\n      \"learn_mode\": \"notification\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-mac-learning-mixed",
+    "feature": "mac-learning",
+    "source": "https://github.com/sonic-net/sonic-buildimage/pull/28531",
+    "assumption": "Physical port learning mode in the proposed SONiC YANG enumeration. Check the installed schema, switch software and ASIC support separately. Database storage alone cannot establish forwarding behavior.",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"admin_status\": \"up\",\n      \"learn_mode\": \"disable\"\n    },\n    \"Ethernet8\": {\n      \"learn_mode\": \"hardware\"\n    },\n    \"Ethernet12\": {\n      \"description\": \"lab control\"\n    }\n  }\n}\n"
   }
 ]

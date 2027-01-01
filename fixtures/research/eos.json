@@ -4184,5 +4184,75 @@
     "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
     "assumption": "Both profiles use the same global framing settings. Only one requests immediate retirement. Verify both endpoints independently.",
     "native": "mac security\n   eapol mac destination 0100.5e7f.1234\n   profile WEST\n      mka key-server priority 32\n      key retirement immediate\n   profile EAST\n      mka key-server priority 64\n      mka session rekey-period 900\n"
+  },
+  {
+    "id": "eos-mac-learning-lab-port",
+    "feature": "mac-learning",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "cEOSarm 4.35.8M selected running configuration from the port phase. Separate synthetic source addresses per phase. Confirm forwarding behavior on the intended hardware.",
+    "native": "vlan 314-315\ninterface Port-Channel21\n   switchport trunk allowed vlan 314-315\n   switchport mode trunk\ninterface Port-Channel22\n   switchport trunk allowed vlan 314-315\n   switchport mode trunk\ninterface Ethernet2\n   no switchport mac address learning\n   switchport access vlan 314\ninterface Ethernet3\n   switchport access vlan 314\ninterface Ethernet4\n   switchport access vlan 314\ninterface Ethernet5\n   switchport access vlan 314\ninterface Ethernet6\n   switchport access vlan 315\n"
+  },
+  {
+    "id": "eos-mac-learning-lab-both",
+    "feature": "mac-learning",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "cEOSarm 4.35.8M selected running configuration from the both phase. Separate synthetic source addresses per phase. Confirm forwarding behavior on the intended hardware.",
+    "native": "vlan 314\n   no mac address learning\nvlan 315\ninterface Port-Channel21\n   switchport trunk allowed vlan 314-315\n   switchport mode trunk\ninterface Port-Channel22\n   switchport trunk allowed vlan 314-315\n   switchport mode trunk\ninterface Ethernet2\n   no switchport mac address learning\n   switchport access vlan 314\ninterface Ethernet3\n   switchport access vlan 314\ninterface Ethernet4\n   switchport access vlan 314\ninterface Ethernet5\n   switchport access vlan 314\ninterface Ethernet6\n   switchport access vlan 315\n"
+  },
+  {
+    "id": "eos-mac-learning-lab-vlan",
+    "feature": "mac-learning",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "cEOSarm 4.35.8M selected running configuration from the vlan phase. Separate synthetic source addresses per phase. Confirm forwarding behavior on the intended hardware.",
+    "native": "vlan 314\n   no mac address learning\nvlan 315\ninterface Port-Channel21\n   switchport trunk allowed vlan 314-315\n   switchport mode trunk\ninterface Port-Channel22\n   switchport trunk allowed vlan 314-315\n   switchport mode trunk\ninterface Ethernet2\n   switchport access vlan 314\ninterface Ethernet3\n   switchport access vlan 314\ninterface Ethernet4\n   switchport access vlan 314\ninterface Ethernet5\n   switchport access vlan 314\ninterface Ethernet6\n   switchport access vlan 315\n"
+  },
+  {
+    "id": "eos-mac-learning-lab-other-port",
+    "feature": "mac-learning",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "cEOSarm 4.35.8M selected running configuration from the other-port phase. Separate synthetic source addresses per phase. Confirm forwarding behavior on the intended hardware.",
+    "native": "vlan 314-315\ninterface Port-Channel21\n   switchport trunk allowed vlan 314-315\n   switchport mode trunk\ninterface Port-Channel22\n   switchport trunk allowed vlan 314-315\n   switchport mode trunk\ninterface Ethernet2\n   switchport access vlan 314\ninterface Ethernet3\n   no switchport mac address learning\n   switchport access vlan 314\ninterface Ethernet4\n   switchport access vlan 314\ninterface Ethernet5\n   switchport access vlan 314\ninterface Ethernet6\n   switchport access vlan 315\n"
+  },
+  {
+    "id": "eos-mac-learning-lab-bundle",
+    "feature": "mac-learning",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "cEOSarm 4.35.8M selected running configuration from the bundle phase. Port-Channel21 was empty. Its binding appeared in both reads, but no member traffic was tested.",
+    "native": "vlan 314-315\ninterface Port-Channel21\n   no switchport mac address learning\n   switchport trunk allowed vlan 314-315\n   switchport mode trunk\ninterface Port-Channel22\n   switchport trunk allowed vlan 314-315\n   switchport mode trunk\ninterface Ethernet2\n   switchport access vlan 314\ninterface Ethernet3\n   switchport access vlan 314\ninterface Ethernet4\n   switchport access vlan 314\ninterface Ethernet5\n   switchport access vlan 314\ninterface Ethernet6\n   switchport access vlan 315\n"
+  },
+  {
+    "id": "eos-mac-learning-range",
+    "feature": "mac-learning",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "Two VLANs explicitly suppress learning. Check range acceptance on the target release. Render separate VLAN blocks.",
+    "native": "vlan 314-315\n   no mac address learning\n"
+  },
+  {
+    "id": "eos-mac-learning-enable",
+    "feature": "mac-learning",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "Explicit enable at both levels. The isolated switch removed the corresponding disable lines when re-enabled.",
+    "native": "vlan 314\n   mac address learning\ninterface Ethernet2\n   switchport access vlan 314\n   switchport mac address learning\n"
+  },
+  {
+    "id": "eos-mac-learning-trunk",
+    "feature": "mac-learning",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "A trunk and VLAN have independent learning controls. Do not treat an explicit enable as proof of a learned source on VLAN 314.",
+    "native": "vlan 314\n   no mac address learning\nvlan 315\ninterface Ethernet3/1\n   switchport mode trunk\n   switchport trunk allowed vlan 314-315\n   switchport mac address learning\n"
+  },
+  {
+    "id": "eos-mac-learning-aging",
+    "feature": "mac-learning",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "Disabling automatic aging leaves explicit per-port source learning settings independent.",
+    "native": "mac address-table aging-time 0\ninterface Ethernet5\n   no switchport mac address learning\n"
+  },
+  {
+    "id": "eos-mac-learning-paired-ports",
+    "feature": "mac-learning",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "One port requests normal learning, its neighbor suppresses it. Review the resulting flood domain independently.",
+    "native": "vlan 104\ninterface Ethernet2\n   switchport access vlan 104\n   switchport mac address learning\ninterface Ethernet3\n   switchport access vlan 104\n   no switchport mac address learning\n"
   }
 ]

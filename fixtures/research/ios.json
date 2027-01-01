@@ -3610,5 +3610,54 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_1_e/configuration/guide/scg3750x/swigmp.html",
     "assumption": "Router ports and immediate leave apply independently per VLAN. Confirm joins, leaves, query forwarding and nonmember traffic.",
     "native": "ip igmp snooping\nip igmp snooping vlan 125 mrouter interface GigabitEthernet1/0/2\nip igmp snooping vlan 125 immediate-leave\nip igmp snooping vlan 126 mrouter interface GigabitEthernet1/0/2\nno ip igmp snooping vlan 126 immediate-leave\n"
+  },
+  {
+    "id": "ios-mac-learning-single",
+    "feature": "mac-learning",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_5_e/command_reference/b_1525e_consolidated_2960x_cr/b_1525e_consolidated_2960x_cr_chapter_01011.pdf#page=62",
+    "assumption": "Catalyst 2960-X LAN Base. Exclude internal and RSPAN VLANs. Disable on one named VLAN. Review unknown unicast flooding.",
+    "native": "vlan 223\n name EXTRANET\nno mac address-table learning vlan 223\n"
+  },
+  {
+    "id": "ios-mac-learning-range",
+    "feature": "mac-learning",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_5_e/command_reference/b_1525e_consolidated_2960x_cr/b_1525e_consolidated_2960x_cr_chapter_01011.pdf#page=62",
+    "assumption": "Catalyst 2960-X LAN Base. Exclude internal and RSPAN VLANs. Declare all three affected VLANs and leave the intervening VLAN unspecified.",
+    "native": "vlan 222\nvlan 223\nvlan 225\nno mac address-table learning vlan 222-223, 225\n"
+  },
+  {
+    "id": "ios-mac-learning-enable",
+    "feature": "mac-learning",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_5_e/command_reference/b_1525e_consolidated_2960x_cr/b_1525e_consolidated_2960x_cr_chapter_01011.pdf#page=62",
+    "assumption": "Catalyst 2960-X LAN Base. Exclude internal and RSPAN VLANs. Explicit enable is different from omission. The device may suppress its default in running text.",
+    "native": "vlan 232\nmac address-table learning vlan 232\n"
+  },
+  {
+    "id": "ios-mac-learning-mixed",
+    "feature": "mac-learning",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_5_e/command_reference/b_1525e_consolidated_2960x_cr/b_1525e_consolidated_2960x_cr_chapter_01011.pdf#page=62",
+    "assumption": "Catalyst 2960-X LAN Base. Exclude internal and RSPAN VLANs. Preserve opposite settings and keep a separate aging timer on the enabled VLAN.",
+    "native": "vlan 310\nvlan 311\nvlan 312\nno mac address-table learning vlan 310,312\nmac address-table learning vlan 311\nmac address-table aging-time 600 vlan 311\n"
+  },
+  {
+    "id": "ios-mac-learning-unresolved",
+    "feature": "mac-learning",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_5_e/command_reference/b_1525e_consolidated_2960x_cr/b_1525e_consolidated_2960x_cr_chapter_01011.pdf#page=62",
+    "assumption": "Catalyst 2960-X LAN Base. Exclude internal and RSPAN VLANs. A fragment with missing VLAN declarations should round trip and still require a reference check.",
+    "native": "no mac address-table learning vlan 201-202,211\n"
+  },
+  {
+    "id": "ios-mac-learning-edge",
+    "feature": "mac-learning",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_5_e/command_reference/b_1525e_consolidated_2960x_cr/b_1525e_consolidated_2960x_cr_chapter_01011.pdf#page=62",
+    "assumption": "Catalyst 2960-X LAN Base. Exclude internal and RSPAN VLANs. Documented bounds only. Check internal assignments before using high IDs.",
+    "native": "no mac address-table learning vlan 1,4094\n"
+  },
+  {
+    "id": "ios-mac-learning-two-ports",
+    "feature": "mac-learning",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_5_e/command_reference/b_1525e_consolidated_2960x_cr/b_1525e_consolidated_2960x_cr_chapter_01011.pdf#page=62",
+    "assumption": "Catalyst 2960-X LAN Base. Exclude internal and RSPAN VLANs. Two access ports share a service VLAN. Confirm the switch model and actual packet path.",
+    "native": "vlan 221\ninterface GigabitEthernet1/0/1\n switchport mode access\n switchport access vlan 221\ninterface GigabitEthernet1/0/2\n switchport mode access\n switchport access vlan 221\nno mac address-table learning vlan 221\n"
   }
 ]

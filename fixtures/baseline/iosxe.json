@@ -16655,6 +16655,292 @@
       }
     }
   },
+  "iosxe-mac-learning-9600-release": {
+    "native_sha256": "edeccc6ee7e37f9d2cfea58953664032bcb98ffc584e08b99fa359168b032622",
+    "statements": 2,
+    "syntax_sha256": "139026c383a9b02a638a2d78fe0e05bb58a7d91d835d0cc43396662079108727",
+    "typed": {
+      "opennv-rosetta:device": {
+        "mac-learning": {
+          "profile": "iosxe",
+          "vlan": [
+            {
+              "enabled": true,
+              "vlan-id": 4093
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 4093
+              },
+              "vlan-id": 4093
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-mac-learning-edge": {
+    "native_sha256": "1eb3602c3fd62c21e4dcc76ddc374dc5b9ef6836b1abd4b67d46cb3bbce0ef07",
+    "statements": 1,
+    "syntax_sha256": "0205ad2acb988243d8e75396c9588878086f72102a4ade4affdaf4ea2b9dcb81",
+    "typed": {
+      "opennv-rosetta:device": {
+        "mac-learning": {
+          "profile": "iosxe",
+          "vlan": [
+            {
+              "enabled": false,
+              "vlan-id": 2
+            },
+            {
+              "enabled": false,
+              "vlan-id": 4094
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-mac-learning-enable": {
+    "native_sha256": "30c7488bbfe53b0c6232fe859b964dbde77af0d5acf1d492a497a50ac0a531e9",
+    "statements": 2,
+    "syntax_sha256": "ead3a98047e7466b42efab33050e1c8434fe76db0e0af4f5a617725dbfb191d9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "mac-learning": {
+          "profile": "iosxe",
+          "vlan": [
+            {
+              "enabled": true,
+              "vlan-id": 232
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 232
+              },
+              "vlan-id": 232
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-mac-learning-mixed": {
+    "native_sha256": "07a49e5e5d02ecb10cec72e21a4c95f28bffc4674d3c51c36454c000e3328b47",
+    "statements": 6,
+    "syntax_sha256": "f86b944289286ef12b386aaf5557017fe70fc3ac5ba038baa0dc83bb9a317104",
+    "typed": {
+      "opennv-rosetta:device": {
+        "mac-aging": {
+          "profile": "iosxe",
+          "vlan-timer": [
+            {
+              "seconds": 600,
+              "vlan": 311
+            }
+          ]
+        },
+        "mac-learning": {
+          "profile": "iosxe",
+          "vlan": [
+            {
+              "enabled": false,
+              "vlan-id": 310
+            },
+            {
+              "enabled": true,
+              "vlan-id": 311
+            },
+            {
+              "enabled": false,
+              "vlan-id": 312
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 310
+              },
+              "vlan-id": 310
+            },
+            {
+              "config": {
+                "vlan-id": 311
+              },
+              "vlan-id": 311
+            },
+            {
+              "config": {
+                "vlan-id": 312
+              },
+              "vlan-id": 312
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-mac-learning-range": {
+    "native_sha256": "bc6f05d638b03020eb60b8065469206241a69701528905d1a3f43eb011dc73fa",
+    "statements": 4,
+    "syntax_sha256": "30dc0e2553878f68616c480d383bc0f64f7ad500297b28b470dc18a3972f6ac5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "mac-learning": {
+          "profile": "iosxe",
+          "vlan": [
+            {
+              "enabled": false,
+              "vlan-id": 222
+            },
+            {
+              "enabled": false,
+              "vlan-id": 223
+            },
+            {
+              "enabled": false,
+              "vlan-id": 225
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 222
+              },
+              "vlan-id": 222
+            },
+            {
+              "config": {
+                "vlan-id": 223
+              },
+              "vlan-id": 223
+            },
+            {
+              "config": {
+                "vlan-id": 225
+              },
+              "vlan-id": 225
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-mac-learning-single": {
+    "native_sha256": "608ccf63cb8474e97cf21ccf1ed05dfc5b058dbd53b498b17ad024a232bb6b79",
+    "statements": 3,
+    "syntax_sha256": "8fc28c383f58ef974f8dce897cc915c63c9a4056e3d4a3ef8e3343c1d314d96e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "mac-learning": {
+          "profile": "iosxe",
+          "vlan": [
+            {
+              "enabled": false,
+              "vlan-id": 223
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "EXTRANET",
+                "vlan-id": 223
+              },
+              "vlan-id": 223
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-mac-learning-two-ports": {
+    "native_sha256": "8207dcdf4de44d8e092792ab62082ad49d90225a1b14bf7e676df55940867c99",
+    "statements": 8,
+    "syntax_sha256": "ae20213b899e64fd1a34b08aa2cdd35a5a03c0439633a900dba4946fa9b12e9b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 221,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/1"
+              },
+              "name": "GigabitEthernet1/0/1"
+            },
+            {
+              "config": {
+                "access-vlan": 221,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/2"
+              },
+              "name": "GigabitEthernet1/0/2"
+            }
+          ]
+        },
+        "mac-learning": {
+          "profile": "iosxe",
+          "vlan": [
+            {
+              "enabled": false,
+              "vlan-id": 221
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 221
+              },
+              "vlan-id": 221
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-mac-learning-unresolved": {
+    "native_sha256": "67905f3855b8442520d1b28f0f7c9c12933ac5380f5f05afe6f3a2faeabf1c30",
+    "statements": 1,
+    "syntax_sha256": "a5827ae25b6b6306b8947ecf4ea449e35be50c70347918383f72c51247036f4a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "mac-learning": {
+          "profile": "iosxe",
+          "vlan": [
+            {
+              "enabled": false,
+              "vlan-id": 201
+            },
+            {
+              "enabled": false,
+              "vlan-id": 202
+            },
+            {
+              "enabled": false,
+              "vlan-id": 211
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-macsec-physical-link": {
     "native_sha256": "2621921e63cba51ef1668a7ffba1bab4e7bdf12d9efbe7365009f8630a02977c",
     "statements": 4,

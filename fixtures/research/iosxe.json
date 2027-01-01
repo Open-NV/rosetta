@@ -4989,5 +4989,61 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/26-x/configuration_guide/ip_mcast_rtng/b_26x_ip_mcast_rtng_9300_cg.pdf#page=116",
     "assumption": "Router ports and immediate leave apply independently per VLAN. Confirm joins, leaves, query forwarding and nonmember traffic.",
     "native": "ip igmp snooping\nip igmp snooping vlan 125 mrouter interface GigabitEthernet1/0/2\nip igmp snooping vlan 125 immediate-leave\nip igmp snooping vlan 126 mrouter interface GigabitEthernet1/0/2\nno ip igmp snooping vlan 126 immediate-leave\n"
+  },
+  {
+    "id": "iosxe-mac-learning-single",
+    "feature": "mac-learning",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/17-9/configuration_guide/sys_mgmt/b_179_sys_mgmt_9200_cg.pdf#page=51",
+    "assumption": "Catalyst 9200 IOS XE 17.9, independent of router and managed profiles. Verify the release and internal VLAN usage. Disable on one named VLAN. Review unknown unicast flooding.",
+    "native": "vlan 223\n name EXTRANET\nno mac address-table learning vlan 223\n"
+  },
+  {
+    "id": "iosxe-mac-learning-range",
+    "feature": "mac-learning",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/17-9/configuration_guide/sys_mgmt/b_179_sys_mgmt_9200_cg.pdf#page=51",
+    "assumption": "Catalyst 9200 IOS XE 17.9, independent of router and managed profiles. Verify the release and internal VLAN usage. Declare all three affected VLANs and leave the intervening VLAN unspecified.",
+    "native": "vlan 222\nvlan 223\nvlan 225\nno mac address-table learning vlan 222-223, 225\n"
+  },
+  {
+    "id": "iosxe-mac-learning-enable",
+    "feature": "mac-learning",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/17-9/configuration_guide/sys_mgmt/b_179_sys_mgmt_9200_cg.pdf#page=51",
+    "assumption": "Catalyst 9200 IOS XE 17.9, independent of router and managed profiles. Verify the release and internal VLAN usage. Explicit enable is different from omission. The device may suppress its default in running text.",
+    "native": "vlan 232\nmac address-table learning vlan 232\n"
+  },
+  {
+    "id": "iosxe-mac-learning-mixed",
+    "feature": "mac-learning",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/17-9/configuration_guide/sys_mgmt/b_179_sys_mgmt_9200_cg.pdf#page=51",
+    "assumption": "Catalyst 9200 IOS XE 17.9, independent of router and managed profiles. Verify the release and internal VLAN usage. Preserve opposite settings and keep a separate aging timer on the enabled VLAN.",
+    "native": "vlan 310\nvlan 311\nvlan 312\nno mac address-table learning vlan 310,312\nmac address-table learning vlan 311\nmac address-table aging-time 600 vlan 311\n"
+  },
+  {
+    "id": "iosxe-mac-learning-unresolved",
+    "feature": "mac-learning",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/17-9/configuration_guide/sys_mgmt/b_179_sys_mgmt_9200_cg.pdf#page=51",
+    "assumption": "Catalyst 9200 IOS XE 17.9, independent of router and managed profiles. Verify the release and internal VLAN usage. A fragment with missing VLAN declarations should round trip and still require a reference check.",
+    "native": "no mac address-table learning vlan 201-202,211\n"
+  },
+  {
+    "id": "iosxe-mac-learning-edge",
+    "feature": "mac-learning",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/17-9/configuration_guide/sys_mgmt/b_179_sys_mgmt_9200_cg.pdf#page=51",
+    "assumption": "Catalyst 9200 IOS XE 17.9, independent of router and managed profiles. Verify the release and internal VLAN usage. Documented bounds only. Check internal assignments before using high IDs.",
+    "native": "no mac address-table learning vlan 2,4094\n"
+  },
+  {
+    "id": "iosxe-mac-learning-two-ports",
+    "feature": "mac-learning",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/17-9/configuration_guide/sys_mgmt/b_179_sys_mgmt_9200_cg.pdf#page=51",
+    "assumption": "Catalyst 9200 IOS XE 17.9, independent of router and managed profiles. Verify the release and internal VLAN usage. Two access ports share a service VLAN. Confirm the switch model and actual packet path.",
+    "native": "vlan 221\ninterface GigabitEthernet1/0/1\n switchport mode access\n switchport access vlan 221\ninterface GigabitEthernet1/0/2\n switchport mode access\n switchport access vlan 221\nno mac address-table learning vlan 221\n"
+  },
+  {
+    "id": "iosxe-mac-learning-9600-release",
+    "feature": "mac-learning",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9600/software/release/26-x/configuration_guide/sys_mgmt/b_26x_sys_mgmt_9600_cg/administering_the_device.html",
+    "assumption": "Catalyst 9600 26.x documents VLAN 4093 as the upper limit. Other releases may differ. An explicit enable can be omitted from saved text.",
+    "native": "vlan 4093\nmac address-table learning vlan 4093\n"
   }
 ]

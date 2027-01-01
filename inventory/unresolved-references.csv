@@ -105,6 +105,11 @@ ios,research,ios-lacp-minimum-fragment,lacp-minimum-members,1
 ios,research,ios-lacp-standalone-priority,lacp-member-channel-group,1
 ios,research,ios-ldp-router-id,ldp-router-id-interface,1
 ios,research,ios-mab-global-and-access,dot1x-default-authentication,1
+ios,research,ios-mac-learning-edge,mac-learning-vlan,1
+ios,research,ios-mac-learning-edge,mac-learning-vlan,2
+ios,research,ios-mac-learning-unresolved,mac-learning-vlan,1
+ios,research,ios-mac-learning-unresolved,mac-learning-vlan,2
+ios,research,ios-mac-learning-unresolved,mac-learning-vlan,3
 ios,research,ios-management-aaa-session-auth,aaa-new-model,1
 ios,research,ios-msdp,multicast-interface,1
 ios,research,ios-netflow-interface-attach,flow-interface-monitor,1
@@ -269,6 +274,11 @@ iosxe,research,iosxe-lacp-minimum-fragment,lacp-minimum-members,1
 iosxe,research,iosxe-lacp-standalone-priority,lacp-member-channel-group,1
 iosxe,research,iosxe-ldp-router-id,ldp-router-id-interface,1
 iosxe,research,iosxe-mab-global-and-access,dot1x-default-authentication,1
+iosxe,research,iosxe-mac-learning-edge,mac-learning-vlan,1
+iosxe,research,iosxe-mac-learning-edge,mac-learning-vlan,2
+iosxe,research,iosxe-mac-learning-unresolved,mac-learning-vlan,1
+iosxe,research,iosxe-mac-learning-unresolved,mac-learning-vlan,2
+iosxe,research,iosxe-mac-learning-unresolved,mac-learning-vlan,3
 iosxe,research,iosxe-macsec-physical-link,interface-macsec-policy,1
 iosxe,research,iosxe-mgmt-vrf-port,interface-vrf,1
 iosxe,research,iosxe-msdp-peer,multicast-interface,1

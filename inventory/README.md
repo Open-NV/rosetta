@@ -119,7 +119,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | SVI and IRB | T | P | C | T | P | V | V | V | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
 | VTP and DTP | V | P | ? | P | ? | - | - | - | Version, domain, pruning, server/client/transparent and negotiation |
 | Private VLAN | X | P | H | P | P | P | ? | P | Local protected ports, isolated bridge members, XR attachment split horizon, isolated and community VLANs, promiscuous ports, associations and trunk mapping |
-| Bridging and FDB | P | P | C | V | V | V | V | V | Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast and multicast flood blocking |
+| Bridging and FDB | P | P | C | V | V | V | V | V | Bridge groups, STP domains, global and scoped MAC aging, per-port and VLAN learning, static unicast forwarding and discard, unknown unicast and multicast flood blocking |
 | STP | T | P | C | T | P | V | P | V | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | V | P | C | V | P | V | P | P | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Cisco REP | H | H | - | - | - | - | - | - | Ethernet ring segment IDs, edge roles, link timers, topology change notices, administrative VLANs, alternate ports and preemption |

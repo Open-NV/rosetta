@@ -16450,6 +16450,161 @@
       }
     }
   },
+  "sonic-mac-learning-cpu-log": {
+    "native_sha256": "1e01bac8d769184dcdc9f48e7b01406c20623b65f17b6ebf9b5d31840afab35f",
+    "statements": 1,
+    "syntax_sha256": "98c131e7dd718df6b03386a2b109eab22399441d9e6b9f150bb640755342e4db",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet8",
+                "sonic-learn-mode": "cpu_log"
+              },
+              "name": "Ethernet8"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-mac-learning-cpu-trap": {
+    "native_sha256": "646c7af66094974bb84b81e52639b0b6a3c6902eed4e16f7a2395a53e4e9b411",
+    "statements": 1,
+    "syntax_sha256": "3ff1cec7b28cd54c57db4a63c1a273f6b09d15ae24bf2ec56abe1903601b0be5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet8",
+                "sonic-learn-mode": "cpu_trap"
+              },
+              "name": "Ethernet8"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-mac-learning-disable": {
+    "native_sha256": "601bb07c30d218fb20878479d57d399257e33c702daede96a7c390b5274c72c2",
+    "statements": 1,
+    "syntax_sha256": "3a448cb3217a2f0610bc2f2d12ab285a82efd608055f9105bdad11c6db76d1b4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet8",
+                "sonic-learn-mode": "disable"
+              },
+              "name": "Ethernet8"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-mac-learning-drop": {
+    "native_sha256": "fd35dd632b298d1cbdea5b00c93b149f9e1547384ef2706eca67090e4e395def",
+    "statements": 1,
+    "syntax_sha256": "abb8582bc7776262d39581302ba4d9dcaea96ef23b1becaaa1395727bb42de19",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet8",
+                "sonic-learn-mode": "drop"
+              },
+              "name": "Ethernet8"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-mac-learning-hardware": {
+    "native_sha256": "ca31889b637bd94154540396fa0eeffc36553afa4cfbfb6e453f7bf129002c06",
+    "statements": 1,
+    "syntax_sha256": "b7ed50dea848617c0868ea3eede44ddf0a315c949faa14d24f289f7ffe4f6266",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet8",
+                "sonic-learn-mode": "hardware"
+              },
+              "name": "Ethernet8"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-mac-learning-mixed": {
+    "native_sha256": "2cfc9f31a3b0213bbb136ac4c0ccb71df5a4eff5ec36fd88dce993c9c63b2e72",
+    "statements": 3,
+    "syntax_sha256": "d634c22e5e7a45832c81d64786f9f70ad5102a67421660e4e246da93ef27fe13",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "name": "Ethernet0",
+                "sonic-learn-mode": "disable"
+              },
+              "name": "Ethernet0"
+            },
+            {
+              "config": {
+                "name": "Ethernet8",
+                "sonic-learn-mode": "hardware"
+              },
+              "name": "Ethernet8"
+            },
+            {
+              "config": {
+                "description": "lab control",
+                "name": "Ethernet12"
+              },
+              "name": "Ethernet12"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-mac-learning-notification": {
+    "native_sha256": "83fd29542886f22b3e0a427f2e2e6e9289a4ca7f694aa158d48c72ca3530ae85",
+    "statements": 1,
+    "syntax_sha256": "65de6c603f45aac44b3d416e2b23fde269a7bec6ca3ffd7dd8df0e01bfd98659",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet8",
+                "sonic-learn-mode": "notification"
+              },
+              "name": "Ethernet8"
+            }
+          ]
+        }
+      }
+    }
+  },
   "sonic-macsec-port-binding": {
     "native_sha256": "e6043ae79d4cebf867e4d4c6c254742761c20b21e6be0a030bec5166d4fdd72a",
     "statements": 2,

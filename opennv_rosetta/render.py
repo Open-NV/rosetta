@@ -239,7 +239,10 @@ def _cli(
         # Some standalone renderers include attachments. Emit only their
         # definitions here so each binding stays inside its single port stanza.
         definitions = getattr(module, "render_definitions", None) or module.render
-        if hasattr(module, "vlan_ids"):
+        if hasattr(module, "vlan_commands"):
+            for tag, commands in module.vlan_commands(os, settings).items():
+                embedded_vlans.setdefault(tag, []).extend(commands)
+        elif hasattr(module, "vlan_ids"):
             for tag in module.vlan_ids(settings):
                 embedded_vlans.setdefault(tag, []).extend(module.vlan_lines(os, tag, settings))
         elif hasattr(module, "vlan_lines"):
@@ -1201,6 +1204,8 @@ def translate(platform, candidate):
         raise ConfigError("SONiC buffer configuration requires the SONiC renderer")
     if platform != "sonic" and any("sonic-mtu" in row["config"] for row in args[2]):
         raise ConfigError("A SONiC VLAN MTU requires the SONiC renderer")
+    if platform != "sonic" and any("sonic-learn-mode" in row["config"] for row in args[1]):
+        raise ConfigError("SONiC port learn mode requires the SONiC renderer")
     if platform != "sonic" and any("sonic-portchannel" in row["config"] for row in args[1]):
         raise ConfigError("Explicit SONiC aggregation properties need the SONiC renderer")
     if "sonic-feature" in device and platform != "sonic":

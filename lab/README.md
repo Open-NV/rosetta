@@ -17,6 +17,8 @@ Standalone trials include [SONiC fabric](sonic/README.md#priority-maps-schedulin
 
 ## Parallel lab batches
 
+[Arista and SONiC ran together](eos/learning/README.md) for a MAC learning test. One switch sent and received Ethernet frames while the other returned seven database examples. Both guests were removed in under three minutes.
+
 For parser changes, [replay saved snippets](../docs/snippet-replay.md) across all eight platforms without starting Docker. For live checks, run the following from a development checkout with the [cEOS](eos/README.md) and [SONiC](sonic/README.md) images already verified and cached.
 
 ```sh
@@ -28,7 +30,7 @@ Remove `--plan` to start the guests. Docker runs independent systems together wh
 
 | Option | Example | Memory limit per guest |
 | --- | --- | ---: |
-| `--eos` | `campaign-link-openconfig` | 3 GiB |
+| `--eos` | `campaign-link-openconfig` or [learning](eos/learning/README.md) | 3 GiB |
 | `--sonic` | `campaign-port-rates-7.json` | 3 GiB |
 | `--vyos` | `extra`, `bridgeisolation` or `bridgeproxy` | 3 GiB |
 | `--iosxe` | `handoff` or [software package checks](c8000v/README.md#check-the-reported-software-levels) with `levels` on standalone Catalyst 8000V | 6 GiB |

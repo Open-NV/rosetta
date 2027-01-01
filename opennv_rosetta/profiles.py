@@ -52,6 +52,7 @@ from . import (
     lisp_itr,
     mac_acl,
     mac_aging,
+    mac_learning,
     managed_ha,
     managed_services,
     managed_sig,
@@ -239,6 +240,7 @@ FEATURES = {
     "rip": rip,
     "mac-acl": mac_acl,
     "mac-aging": mac_aging,
+    "mac-learning": mac_learning,
     "sflow": sflow,
     "telemetry": telemetry,
     "mpls": mpls,
@@ -320,7 +322,7 @@ def validate(device):
                 ios_cgn.validate(device[key])
                 ios_cgn.validate_mappings(device[key], device.get("nat44", {}))
                 continue
-            if key == "flowspec":
+            if key in {"flowspec", "mac-learning"}:
                 module.validate_device(device[key], device)
                 continue
             if key in {"nxos-fex", "ios-instant-access", "xr-satellite"}:
@@ -431,6 +433,8 @@ def embedded(profile, device):
         for key in ("qos", "cisco-trustsec", "managed-services"):
             if key in device:
                 yield FEATURES[key], device[key]
+    if profile == "eos" and "mac-learning" in device:
+        yield mac_learning, device["mac-learning"]
     for key in EMBEDDED:
         if key in device:
             data = device[key]

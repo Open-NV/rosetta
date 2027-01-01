@@ -8,7 +8,9 @@ module opennv-rosetta {
      identify resources. Omitted configuration is unspecified.";
   revision 2027-01-01 {
     description
-      "Keep EOS switch-wide EAPoL settings separate from MACsec profiles.
+      "Track explicit Catalyst VLAN and EOS port and VLAN learning settings.
+       Retain physical SONiC port learning modes.
+       Keep EOS switch-wide EAPoL settings separate from MACsec profiles.
        Track immediate key retirement in Arista EOS MACsec profiles.
        Model Cisco REP segment roles, notifications, VLAN blocking and link timers.
        Retain negotiated and explicit pause modes for Cisco Gigabit Ethernet.
@@ -5139,6 +5141,23 @@ module opennv-rosetta {
         leaf bulk-size { type uint32 { range "1..4294967295"; } }
       }
     }
+    container mac-learning {
+      presence "Explicit source MAC learning controls.";
+      must "vlan or interface";
+      leaf profile { type enumeration { enum ios; enum iosxe; enum eos; } mandatory true; }
+      list vlan {
+        key "vlan-id";
+        must "../profile != 'iosxe' or vlan-id >= 2";
+        leaf vlan-id { type uint16 { range "1..4094"; } }
+        leaf enabled { type boolean; mandatory true; }
+      }
+      list interface {
+        key "name";
+        must "../profile = 'eos'";
+        leaf name { type string; }
+        leaf enabled { type boolean; mandatory true; }
+      }
+    }
     container mac-aging {
       presence "Explicit dynamic MAC address-table aging timers.";
       must "global-seconds or routed-seconds or vlan-timer";
@@ -8871,6 +8890,17 @@ module opennv-rosetta {
           leaf sonic-fast-linkup { type boolean; }
           leaf sonic-link-training { type boolean; }
           leaf sonic-autonegotiation { type boolean; }
+          leaf sonic-learn-mode {
+            type enumeration {
+              enum drop;
+              enum disable;
+              enum hardware;
+              enum cpu_trap;
+              enum cpu_log;
+              enum notification;
+            }
+            description "SONiC PORT MAC learning mode.";
+          }
           leaf-list sonic-advertised-speeds {
             type union {
               type uint32 { range "1..1600000"; }

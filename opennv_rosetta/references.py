@@ -534,6 +534,8 @@ def check_references(
             "sonic-fg-ecmp-link", index, not member.get("link") or member["link"] in interface_names
         )
     vlan_ids = {row["vlan-id"] for row in device.get("vlans", {}).get("vlan", [])}
+    for index, row in enumerate(device.get("mac-learning", {}).get("vlan", []), 1):
+        ref("mac-learning-vlan", index, row["vlan-id"] in vlan_ids)
     for index, timer in enumerate(device.get("mac-aging", {}).get("vlan-timer", []), 1):
         ref("mac-aging-vlan", index, timer["vlan"] in vlan_ids)
     if controls := device.get("eos-vlan-controls"):

@@ -6,13 +6,13 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [244](../fixtures/typed/ios.json) | [516](../fixtures/research/ios.json) | 507 | 0 | 158 |
-| iosxe | [286](../fixtures/typed/iosxe.json) | [713](../fixtures/research/iosxe.json) | 690 | 0 | 177 |
+| ios | [244](../fixtures/typed/ios.json) | [523](../fixtures/research/ios.json) | 514 | 0 | 159 |
+| iosxe | [286](../fixtures/typed/iosxe.json) | [721](../fixtures/research/iosxe.json) | 698 | 0 | 178 |
 | iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [315](../fixtures/research/iosxe_sdwan.json) | 305 | 0 | 104 |
 | nxos | [246](../fixtures/typed/nxos.json) | [453](../fixtures/research/nxos.json) | 426 | 0 | 149 |
 | iosxr | [192](../fixtures/typed/iosxr.json) | [574](../fixtures/research/iosxr.json) | 499 | 52 | 144 |
-| eos | [260](../fixtures/typed/eos.json) | [598](../fixtures/research/eos.json) | 577 | 0 | 165 |
-| sonic | [147](../fixtures/typed/sonic.json) | [708](../fixtures/research/sonic.json) | 696 | 0 | 194 |
+| eos | [260](../fixtures/typed/eos.json) | [608](../fixtures/research/eos.json) | 587 | 0 | 166 |
+| sonic | [147](../fixtures/typed/sonic.json) | [715](../fixtures/research/sonic.json) | 703 | 0 | 195 |
 | vyos | [260](../fixtures/typed/vyos.json) | [616](../fixtures/research/vyos.json) | 605 | 0 | 178 |
 
 ## ios
@@ -535,6 +535,13 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-igmp-router-leave | igmp-snooping | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_1_e/configuration/guide/scg3750x/swigmp.html) |
 | ios-igmp-router-leave-off | igmp-snooping | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_1_e/configuration/guide/scg3750x/swigmp.html) |
 | ios-igmp-router-leave-mixed | igmp-snooping | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_1_e/configuration/guide/scg3750x/swigmp.html) |
+| ios-mac-learning-single | mac-learning | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_5_e/command_reference/b_1525e_consolidated_2960x_cr/b_1525e_consolidated_2960x_cr_chapter_01011.pdf#page=62) |
+| ios-mac-learning-range | mac-learning | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_5_e/command_reference/b_1525e_consolidated_2960x_cr/b_1525e_consolidated_2960x_cr_chapter_01011.pdf#page=62) |
+| ios-mac-learning-enable | mac-learning | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_5_e/command_reference/b_1525e_consolidated_2960x_cr/b_1525e_consolidated_2960x_cr_chapter_01011.pdf#page=62) |
+| ios-mac-learning-mixed | mac-learning | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_5_e/command_reference/b_1525e_consolidated_2960x_cr/b_1525e_consolidated_2960x_cr_chapter_01011.pdf#page=62) |
+| ios-mac-learning-unresolved | mac-learning | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_5_e/command_reference/b_1525e_consolidated_2960x_cr/b_1525e_consolidated_2960x_cr_chapter_01011.pdf#page=62) |
+| ios-mac-learning-edge | mac-learning | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_5_e/command_reference/b_1525e_consolidated_2960x_cr/b_1525e_consolidated_2960x_cr_chapter_01011.pdf#page=62) |
+| ios-mac-learning-two-ports | mac-learning | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_5_e/command_reference/b_1525e_consolidated_2960x_cr/b_1525e_consolidated_2960x_cr_chapter_01011.pdf#page=62) |
 
 ## iosxe
 
@@ -1253,6 +1260,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-igmp-router-leave | igmp-snooping | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/26-x/configuration_guide/ip_mcast_rtng/b_26x_ip_mcast_rtng_9300_cg.pdf#page=116) |
 | iosxe-igmp-router-leave-off | igmp-snooping | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/26-x/configuration_guide/ip_mcast_rtng/b_26x_ip_mcast_rtng_9300_cg.pdf#page=116) |
 | iosxe-igmp-router-leave-mixed | igmp-snooping | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/26-x/configuration_guide/ip_mcast_rtng/b_26x_ip_mcast_rtng_9300_cg.pdf#page=116) |
+| iosxe-mac-learning-single | mac-learning | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/17-9/configuration_guide/sys_mgmt/b_179_sys_mgmt_9200_cg.pdf#page=51) |
+| iosxe-mac-learning-range | mac-learning | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/17-9/configuration_guide/sys_mgmt/b_179_sys_mgmt_9200_cg.pdf#page=51) |
+| iosxe-mac-learning-enable | mac-learning | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/17-9/configuration_guide/sys_mgmt/b_179_sys_mgmt_9200_cg.pdf#page=51) |
+| iosxe-mac-learning-mixed | mac-learning | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/17-9/configuration_guide/sys_mgmt/b_179_sys_mgmt_9200_cg.pdf#page=51) |
+| iosxe-mac-learning-unresolved | mac-learning | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/17-9/configuration_guide/sys_mgmt/b_179_sys_mgmt_9200_cg.pdf#page=51) |
+| iosxe-mac-learning-edge | mac-learning | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/17-9/configuration_guide/sys_mgmt/b_179_sys_mgmt_9200_cg.pdf#page=51) |
+| iosxe-mac-learning-two-ports | mac-learning | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/17-9/configuration_guide/sys_mgmt/b_179_sys_mgmt_9200_cg.pdf#page=51) |
+| iosxe-mac-learning-9600-release | mac-learning | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9600/software/release/26-x/configuration_guide/sys_mgmt/b_26x_sys_mgmt_9600_cg/administering_the_device.html) |
 
 ## iosxe_sdwan
 
@@ -3213,6 +3228,16 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-macsec-wan-fips | macsec-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
 | eos-macsec-wan-protected-control | macsec-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
 | eos-macsec-wan-two-profiles | macsec-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
+| eos-mac-learning-lab-port | mac-learning | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-mac-learning-lab-both | mac-learning | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-mac-learning-lab-vlan | mac-learning | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-mac-learning-lab-other-port | mac-learning | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-mac-learning-lab-bundle | mac-learning | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-mac-learning-range | mac-learning | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-mac-learning-enable | mac-learning | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-mac-learning-trunk | mac-learning | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-mac-learning-aging | mac-learning | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-mac-learning-paired-ports | mac-learning | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
 
 ## sonic
 
@@ -3926,6 +3951,13 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-dhcp4-lease-unsupported-domain | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-dhcp-utilities/dhcp_utilities/dhcpservd/dhcp_cfggen.py) |
 | sonic-dhcp4-lease-default-router-option | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-dhcp-utilities/dhcp_utilities/dhcpservd/dhcp_cfggen.py) |
 | sonic-dhcp4-lease-port-alias | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-dhcp-utilities/dhcp_utilities/dhcpservd/dhcp_cfggen.py) |
+| sonic-mac-learning-drop | mac-learning | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/pull/28531) |
+| sonic-mac-learning-disable | mac-learning | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/pull/28531) |
+| sonic-mac-learning-hardware | mac-learning | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/pull/28531) |
+| sonic-mac-learning-cpu-trap | mac-learning | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/pull/28531) |
+| sonic-mac-learning-cpu-log | mac-learning | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/pull/28531) |
+| sonic-mac-learning-notification | mac-learning | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/pull/28531) |
+| sonic-mac-learning-mixed | mac-learning | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/pull/28531) |
 
 ## vyos
 

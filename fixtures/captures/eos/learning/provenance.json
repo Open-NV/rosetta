@@ -1,0 +1,33 @@
+{
+  "platform": "eos",
+  "version": "cEOSarm-lab 4.35.8M",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "docker_image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "container": {
+    "network": "none",
+    "cpu_limit": 1,
+    "memory_limit_bytes": 3221225472,
+    "mounts": 0
+  },
+  "started_utc": "2027-01-01T06:10:31Z",
+  "finished_utc": "2027-01-01T06:13:22Z",
+  "removed": true,
+  "runner_sha256": {
+    "lab/batch.py": "6a88cdc447dae0549f5f67bc35a629f6e5116bc78bf48594cb0d78491cde4537",
+    "lab/eos/run.sh": "707721380cb141cbf454632613da1a979f0283a7f9e5b368a7468e4647fb73a6",
+    "lab/eos/learning/probe.py": "14f4d90e485314006b60ea973bb0208cb9bc8d0be7c4d735a24a53a0dc246c13",
+    "lab/eos/learning/frames.py": "d3609d7584ed645768b86e9d11498b2c9bbfbad9fd4463342eb4dda19b1a39f2",
+    "lab/eos/fdb/probe.py": "b2839097263a3803266bc6cfe7e32c0d8f0a9ee475368f75836a468e3ab921ba",
+    "lab/eos/fdb/frames.py": "3d2aab18a2edeb30af3153147ce22821288f0a18b2de9c5b3142fb82330a03bb",
+    "lab/eos/apis/probe.py": "feaabd9d8d4095427d90a760f20123ced240d8c4244ff62b48019fbc74b2e675",
+    "lab/eos/campaign/run.py": "e5ae90f3e7cd6cd71728ac46e649e57ca98ce39b01c878aad2564b0e50a60a3d",
+    "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38"
+  },
+  "artifact_sha256": {
+    "observations.json": "62f55406111fd566092ce0ff80f4a40198df2e7b56e31ce02a9f5feb8da83982"
+  },
+  "plan_sha256": "f6009feeadd9a20b821fc39170908d60f120f637678aad127e8a7df5c38fa137",
+  "exit_status": 0,
+  "scope": "Batch start and finish include the overlapping SONiC guest. Two private Ethernet sources per stage, eight configuration comparisons, 64 training broadcasts and 64 unicast replies. Port-Channel21 had no members. No hardware, restart or forwarding guarantee.",
+  "runner_base_revision": "baea9631127176c9d3f0679bd5c178fff5486972"
+}

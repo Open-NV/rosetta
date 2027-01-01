@@ -3,11 +3,14 @@
 Run these commands from the [development checkout](project-guide.md#try-it-offline). They use saved configurations and never start a guest or connect to a device.
 
 ```sh
+python -m tools.replay_snippets --feature mac-learning
 python -m tools.replay_snippets --feature 'Port speed and duplex'
 python -m tools.replay_snippets --feature NETCONF --feature 'Static routes'
 python -m tools.replay_snippets --platform ios --platform iosxe --feature routing-static
 python -m tools.replay_snippets --case-id ios-static-route --case-id ios-named-standard-acl
 ```
+
+The [MAC learning examples](mac-learning.md) cover IOS, standalone IOS XE, EOS and SONiC. A local replay of 32 saved examples took 0.68 seconds. Repeat the [parallel switch tests](../lab/eos/learning/README.md#repeat-the-check) to verify a change in device behavior.
 
 Use `python -m tools.replay_snippets --all` to check every indexed configuration snippet in one run. For a faster check, use a feature name from the [inventory](../inventory/matrix.csv), a fixture label such as `routing-static`, a case ID or a platform. Repeat a filter to include several choices. Combining different filters narrows the selection. With no platform filter, Rosetta checks every platform that has a matching example. Missing examples in the inventory stay open.
 

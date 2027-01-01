@@ -18,6 +18,7 @@ PORT_FIELDS = {
     "macsec": "macsec",
     "speed": "speed-mbps",
     "adv_speeds": "sonic-advertised-speeds",
+    "learn_mode": "sonic-learn-mode",
     "fast_linkup": "sonic-fast-linkup",
     "autoneg": "sonic-autonegotiation",
     "link_training": "sonic-link-training",
@@ -31,6 +32,7 @@ PORT_SWITCHES = {
     "link_training": ("off", "on"),
     "fast_linkup": ("false", "true"),
 }
+PORT_LEARN_MODES = {"drop", "disable", "hardware", "cpu_trap", "cpu_log", "notification"}
 LAG_FIELDS = {
     "description": "description",
     "admin_status": "enabled",
@@ -295,6 +297,8 @@ def port_config(table, key, fields):
             if value not in PORT_SWITCHES[field]:
                 raise ConfigError("Invalid SONiC port switch")
             value = value == PORT_SWITCHES[field][1]
+        elif field == "learn_mode" and value not in PORT_LEARN_MODES:
+            raise ConfigError("Invalid SONiC port learn mode")
         elif field == "macsec":
             value = {"policy": value}
         elif field == "admin_status":
@@ -363,6 +367,10 @@ def write_interface(result, row):
         "sonic-ra",
     }:
         raise ConfigError("Unsupported SONiC VLAN subinterface attribute")
+    if "sonic-learn-mode" in cfg and (
+        table != "INTERFACE" or cfg["sonic-learn-mode"] not in PORT_LEARN_MODES
+    ):
+        raise ConfigError("Invalid SONiC port learn mode")
     if "sonic-ra" in cfg:
         validate_ra(name, cfg["sonic-ra"])
     from . import sonic_proxy_arp

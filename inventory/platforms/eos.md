@@ -104,7 +104,7 @@ Example links open the first case in each group. Vector includes independent exp
 | SVI and IRB | V | [local-readback 214](#source-214) · [local-readback 302](#source-302) · [local-readback 786](#source-786) | — | [Strict 2](../../fixtures/research/eos.json#L17) | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
 | VTP and DTP | - | — | — | — | Version, domain, pruning, server/client/transparent and negotiation |
 | Private VLAN | P | [local-readback 614](#source-614) · [local-incomplete 1667](#source-1667) · [local-incomplete 1668](#source-1668) · [local-software-forwarding 1669](#source-1669) | — | [Strict 5](../../fixtures/research/eos.json#L773) | Local protected ports, isolated bridge members, XR attachment split horizon, isolated and community VLANs, promiscuous ports, associations and trunk mapping |
-| Bridging and FDB | V | [local-mismatch 394](#source-394) · [local-readback 396](#source-396) · [local-readback 868](#source-868) · [local-mismatch 1114](#source-1114) · [local-readback 1115](#source-1115) · [local-software-forwarding 1116](#source-1116) · [local-mismatch 1117](#source-1117) · [local-software-forwarding 1118](#source-1118) · [local-readback 1305](#source-1305) · [local-software-forwarding 1306](#source-1306) · [local-control-plane 1495](#source-1495) · [local-software-forwarding 1496](#source-1496) | — | [Vector 3](../../fixtures/typed/eos.json#L4425) · [Strict 16](../../fixtures/research/eos.json#L962) · [Inspect 1](../../fixtures/research/eos.json#L780) | Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast and multicast flood blocking |
+| Bridging and FDB | V | [local-mismatch 394](#source-394) · [local-readback 396](#source-396) · [local-readback 868](#source-868) · [local-mismatch 1114](#source-1114) · [local-readback 1115](#source-1115) · [local-software-forwarding 1116](#source-1116) · [local-mismatch 1117](#source-1117) · [local-software-forwarding 1118](#source-1118) · [local-readback 1305](#source-1305) · [local-software-forwarding 1306](#source-1306) · [local-control-plane 1495](#source-1495) · [local-software-forwarding 1496](#source-1496) · [local-readback 1698](#source-1698) · [local-control-plane 1699](#source-1699) · [local-software-forwarding 1700](#source-1700) | — | [Vector 3](../../fixtures/typed/eos.json#L4425) · [Strict 26](../../fixtures/research/eos.json#L962) · [Inspect 1](../../fixtures/research/eos.json#L780) | Bridge groups, STP domains, global and scoped MAC aging, per-port and VLAN learning, static unicast forwarding and discard, unknown unicast and multicast flood blocking |
 | STP | V | [local-readback 499](#source-499) · [local-readback 786](#source-786) | [Path](../schema/search.md#match-eos-stp) | [Strict 1](../../fixtures/research/eos.json#L164) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | V | [local-readback 499](#source-499) | [Path](../schema/search.md#match-eos-stp-edge-protection) | [Strict 1](../../fixtures/research/eos.json#L787) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Cisco REP | - | — | — | — | Ethernet ring segment IDs, edge roles, link timers, topology change notices, administrative VLANs, alternate ports and preemption |
@@ -2837,3 +2837,21 @@ The switch rejected explicit EAPoL tx, rx physical only and their combination in
 **local-readback** · [cEOSarm-lab 4.35.8M MACsec WAN trial 4](../../fixtures/captures/eos/macsec-wan/trial-4/observations.json)
 
 Two reads per phase retained or removed immediate retirement, showed global EAPoL destinations in colon notation and returned Ethernet flow control encryption and FIPS restrictions. No active key, protected traffic or FIPS certification was tested.
+
+### Source 1698
+
+**local-readback** · [cEOSarm-lab 4.35.8M Ethernet learning](../../fixtures/captures/eos/learning/observations.json)
+
+Two reads matched per phase. Ethernet and VLAN exclusions appeared independently and together. Port-Channel21 was empty. Restoring learning removed the override.
+
+### Source 1699
+
+**local-control-plane** · [cEOSarm-lab 4.35.8M Ethernet learning](../../fixtures/captures/eos/learning/observations.json)
+
+Ten of sixteen fresh lab sources appeared on their expected dynamic MAC table ports. The other six remained absent during port or VLAN suppression.
+
+### Source 1700
+
+**local-software-forwarding** · [cEOSarm-lab 4.35.8M Ethernet learning](../../fixtures/captures/eos/learning/observations.json)
+
+After 64 training broadcasts, 40 replies reached one port and 24 reached all three monitored ports on the same VLAN. None reached the other VLAN. Restoring learning restored directed replies. No hardware claim.

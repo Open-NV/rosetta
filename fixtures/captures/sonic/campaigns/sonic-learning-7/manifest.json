@@ -1,0 +1,47 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-learning-7",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 7,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "sonic-mac-learning-drop",
+      "status": "passed",
+      "input_sha256": "fd35dd632b298d1cbdea5b00c93b149f9e1547384ef2706eca67090e4e395def"
+    },
+    {
+      "case_id": "sonic-mac-learning-disable",
+      "status": "passed",
+      "input_sha256": "601bb07c30d218fb20878479d57d399257e33c702daede96a7c390b5274c72c2"
+    },
+    {
+      "case_id": "sonic-mac-learning-hardware",
+      "status": "passed",
+      "input_sha256": "ca31889b637bd94154540396fa0eeffc36553afa4cfbfb6e453f7bf129002c06"
+    },
+    {
+      "case_id": "sonic-mac-learning-cpu-trap",
+      "status": "passed",
+      "input_sha256": "646c7af66094974bb84b81e52639b0b6a3c6902eed4e16f7a2395a53e4e9b411"
+    },
+    {
+      "case_id": "sonic-mac-learning-cpu-log",
+      "status": "passed",
+      "input_sha256": "1e01bac8d769184dcdc9f48e7b01406c20623b65f17b6ebf9b5d31840afab35f"
+    },
+    {
+      "case_id": "sonic-mac-learning-notification",
+      "status": "passed",
+      "input_sha256": "83fd29542886f22b3e0a427f2e2e6e9289a4ca7f694aa158d48c72ca3530ae85"
+    },
+    {
+      "case_id": "sonic-mac-learning-mixed",
+      "status": "passed",
+      "input_sha256": "2cfc9f31a3b0213bbb136ac4c0ccb71df5a4eff5ec36fd88dce993c9c63b2e72"
+    }
+  ]
+}

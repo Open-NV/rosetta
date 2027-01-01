@@ -11545,6 +11545,264 @@
       }
     }
   },
+  "ios-mac-learning-edge": {
+    "native_sha256": "f7304e53a428319309427f88732e1009c199be12b24158ddc42ed3f9fc84e91a",
+    "statements": 1,
+    "syntax_sha256": "02e3b622f771da07d3ccf3d99d4b7200639fa584bef804694d7d44ac93b6bbcc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "mac-learning": {
+          "profile": "ios",
+          "vlan": [
+            {
+              "enabled": false,
+              "vlan-id": 1
+            },
+            {
+              "enabled": false,
+              "vlan-id": 4094
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-mac-learning-enable": {
+    "native_sha256": "30c7488bbfe53b0c6232fe859b964dbde77af0d5acf1d492a497a50ac0a531e9",
+    "statements": 2,
+    "syntax_sha256": "ead3a98047e7466b42efab33050e1c8434fe76db0e0af4f5a617725dbfb191d9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "mac-learning": {
+          "profile": "ios",
+          "vlan": [
+            {
+              "enabled": true,
+              "vlan-id": 232
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 232
+              },
+              "vlan-id": 232
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-mac-learning-mixed": {
+    "native_sha256": "07a49e5e5d02ecb10cec72e21a4c95f28bffc4674d3c51c36454c000e3328b47",
+    "statements": 6,
+    "syntax_sha256": "f86b944289286ef12b386aaf5557017fe70fc3ac5ba038baa0dc83bb9a317104",
+    "typed": {
+      "opennv-rosetta:device": {
+        "mac-aging": {
+          "profile": "ios",
+          "vlan-timer": [
+            {
+              "seconds": 600,
+              "vlan": 311
+            }
+          ]
+        },
+        "mac-learning": {
+          "profile": "ios",
+          "vlan": [
+            {
+              "enabled": false,
+              "vlan-id": 310
+            },
+            {
+              "enabled": true,
+              "vlan-id": 311
+            },
+            {
+              "enabled": false,
+              "vlan-id": 312
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 310
+              },
+              "vlan-id": 310
+            },
+            {
+              "config": {
+                "vlan-id": 311
+              },
+              "vlan-id": 311
+            },
+            {
+              "config": {
+                "vlan-id": 312
+              },
+              "vlan-id": 312
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-mac-learning-range": {
+    "native_sha256": "bc6f05d638b03020eb60b8065469206241a69701528905d1a3f43eb011dc73fa",
+    "statements": 4,
+    "syntax_sha256": "30dc0e2553878f68616c480d383bc0f64f7ad500297b28b470dc18a3972f6ac5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "mac-learning": {
+          "profile": "ios",
+          "vlan": [
+            {
+              "enabled": false,
+              "vlan-id": 222
+            },
+            {
+              "enabled": false,
+              "vlan-id": 223
+            },
+            {
+              "enabled": false,
+              "vlan-id": 225
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 222
+              },
+              "vlan-id": 222
+            },
+            {
+              "config": {
+                "vlan-id": 223
+              },
+              "vlan-id": 223
+            },
+            {
+              "config": {
+                "vlan-id": 225
+              },
+              "vlan-id": 225
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-mac-learning-single": {
+    "native_sha256": "608ccf63cb8474e97cf21ccf1ed05dfc5b058dbd53b498b17ad024a232bb6b79",
+    "statements": 3,
+    "syntax_sha256": "8fc28c383f58ef974f8dce897cc915c63c9a4056e3d4a3ef8e3343c1d314d96e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "mac-learning": {
+          "profile": "ios",
+          "vlan": [
+            {
+              "enabled": false,
+              "vlan-id": 223
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "EXTRANET",
+                "vlan-id": 223
+              },
+              "vlan-id": 223
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-mac-learning-two-ports": {
+    "native_sha256": "8207dcdf4de44d8e092792ab62082ad49d90225a1b14bf7e676df55940867c99",
+    "statements": 8,
+    "syntax_sha256": "ae20213b899e64fd1a34b08aa2cdd35a5a03c0439633a900dba4946fa9b12e9b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 221,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/1"
+              },
+              "name": "GigabitEthernet1/0/1"
+            },
+            {
+              "config": {
+                "access-vlan": 221,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/2"
+              },
+              "name": "GigabitEthernet1/0/2"
+            }
+          ]
+        },
+        "mac-learning": {
+          "profile": "ios",
+          "vlan": [
+            {
+              "enabled": false,
+              "vlan-id": 221
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 221
+              },
+              "vlan-id": 221
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-mac-learning-unresolved": {
+    "native_sha256": "67905f3855b8442520d1b28f0f7c9c12933ac5380f5f05afe6f3a2faeabf1c30",
+    "statements": 1,
+    "syntax_sha256": "a5827ae25b6b6306b8947ecf4ea449e35be50c70347918383f72c51247036f4a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "mac-learning": {
+          "profile": "ios",
+          "vlan": [
+            {
+              "enabled": false,
+              "vlan-id": 201
+            },
+            {
+              "enabled": false,
+              "vlan-id": 202
+            },
+            {
+              "enabled": false,
+              "vlan-id": 211
+            }
+          ]
+        }
+      }
+    }
+  },
   "ios-management-aaa-session-auth": {
     "native_sha256": "d8be6fc4ac8eedc477e86af276c980e5b89aae78415f23a9d0ab37ab9e5913cf",
     "statements": 1,

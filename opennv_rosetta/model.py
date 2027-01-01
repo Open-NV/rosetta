@@ -590,6 +590,8 @@ def validate(candidate):
     }
     for row in ports:
         cfg = row["config"]
+        if "sonic-learn-mode" in cfg and not re.fullmatch(r"Ethernet[0-9]+", row["name"]):
+            raise ConfigError("SONiC learn mode requires a physical Ethernet interface")
         validate_tags(cfg)
         if clear_tag_parents or "macsec-transport" in cfg:
             check_transport(cfg, clear_tag_parents)
@@ -1486,6 +1488,8 @@ def merge(candidate, running):
             raise ConfigError(
                 "Supply a complete SONiC PFC watchdog table instead of merging partial controls"
             )
+        if member == "mac-learning" and old != new:
+            raise ConfigError("Review MAC learning changes as a unit")
         if member == "mac-aging" and old != new:
             raise ConfigError("Review replacement of MAC aging timers separately")
         if member == "nxos-name-server" and old != new:

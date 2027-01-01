@@ -4492,3 +4492,35 @@ eos-macsec-wan-encrypt-control|MACsec policy
 eos-macsec-wan-fips|MACsec policy
 eos-macsec-wan-protected-control|MACsec policy
 eos-macsec-wan-two-profiles|MACsec policy
+ios-mac-learning-single|Bridging and FDB
+ios-mac-learning-range|Bridging and FDB
+ios-mac-learning-enable|Bridging and FDB
+ios-mac-learning-mixed|Bridging and FDB
+ios-mac-learning-unresolved|Bridging and FDB
+ios-mac-learning-edge|Bridging and FDB
+ios-mac-learning-two-ports|Bridging and FDB
+iosxe-mac-learning-single|Bridging and FDB
+iosxe-mac-learning-range|Bridging and FDB
+iosxe-mac-learning-enable|Bridging and FDB
+iosxe-mac-learning-mixed|Bridging and FDB
+iosxe-mac-learning-unresolved|Bridging and FDB
+iosxe-mac-learning-edge|Bridging and FDB
+iosxe-mac-learning-two-ports|Bridging and FDB
+iosxe-mac-learning-9600-release|Bridging and FDB
+sonic-mac-learning-drop|Bridging and FDB
+sonic-mac-learning-disable|Bridging and FDB
+sonic-mac-learning-hardware|Bridging and FDB
+sonic-mac-learning-cpu-trap|Bridging and FDB
+sonic-mac-learning-cpu-log|Bridging and FDB
+sonic-mac-learning-notification|Bridging and FDB
+sonic-mac-learning-mixed|Bridging and FDB
+eos-mac-learning-lab-port|Bridging and FDB
+eos-mac-learning-lab-both|Bridging and FDB
+eos-mac-learning-lab-vlan|Bridging and FDB
+eos-mac-learning-lab-other-port|Bridging and FDB
+eos-mac-learning-lab-bundle|Bridging and FDB
+eos-mac-learning-range|Bridging and FDB
+eos-mac-learning-enable|Bridging and FDB
+eos-mac-learning-trunk|Bridging and FDB
+eos-mac-learning-aging|Bridging and FDB
+eos-mac-learning-paired-ports|Bridging and FDB

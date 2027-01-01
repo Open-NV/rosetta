@@ -61,7 +61,11 @@ def test_one_pinned_guest_restarted_and_removed():
     assert result["inputs"] == meta["inputs"]
     current = probe.inputs()
     for name, digest in result["inputs"].items():
-        if name != "lab/eos/run.sh":
+        # Shared launchers evolve between trials. tools.runner_history verifies
+        # their actual bytes at the recorded revision.
+        if name in {"lab/eos/run.sh", "lab/eos/campaign/run.py"}:
+            assert meta["runner_sha256"][name] == digest
+        else:
             assert current[name] == digest
     assert "vlan_restart/probe.py" in (BASE / "lab/eos/run.sh").read_text()
 

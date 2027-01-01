@@ -1,0 +1,33 @@
+{
+  "results": {
+    "sonic": {
+      "inputs": [
+        "campaign-learning-7.json"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 57.5,
+      "passed": 7,
+      "failed": 0
+    },
+    "eos": {
+      "inputs": [
+        "learning"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 171.3,
+      "passed": 8,
+      "failed": 0
+    }
+  },
+  "simultaneously_running": [
+    "eos",
+    "sonic"
+  ],
+  "observed_overlaps": [
+    [
+      "eos",
+      "sonic"
+    ]
+  ],
+  "elapsed_seconds": 171.4
+}

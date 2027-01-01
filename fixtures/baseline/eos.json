@@ -12443,6 +12443,674 @@
       }
     }
   },
+  "eos-mac-learning-aging": {
+    "native_sha256": "266f2fb1f429186ff6878c1965354ead5b9db9e424ae78e866e5407e5d9e1b34",
+    "statements": 3,
+    "syntax_sha256": "13dd62b7628fb0e1a6f6dfb1261fbfd84b03a51ffe670b953831b9248e179bd6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet5"
+              },
+              "name": "Ethernet5"
+            }
+          ]
+        },
+        "mac-aging": {
+          "global-seconds": 0,
+          "profile": "eos"
+        },
+        "mac-learning": {
+          "interface": [
+            {
+              "enabled": false,
+              "name": "Ethernet5"
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-mac-learning-enable": {
+    "native_sha256": "dd026012cd4a2ad6a24657ecdf2db522c2ca3c27d4e19ed512746456319cb46e",
+    "statements": 5,
+    "syntax_sha256": "55a0f677f1284cb6ee774a977dd47f4484df27382bd7ab2054019a4ad5d5084a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 314,
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            }
+          ]
+        },
+        "mac-learning": {
+          "interface": [
+            {
+              "enabled": true,
+              "name": "Ethernet2"
+            }
+          ],
+          "profile": "eos",
+          "vlan": [
+            {
+              "enabled": true,
+              "vlan-id": 314
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 314
+              },
+              "vlan-id": 314
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-mac-learning-lab-both": {
+    "native_sha256": "264d91008eb9d347f881b1d165ccb0009a814ee32334b38c1e044ac56e229191",
+    "statements": 20,
+    "syntax_sha256": "6fef69fafaf7a6c52f4c275a72e4ea0bcbde954a8d6bff807bd3dc49b0bab63b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Port-Channel21",
+                "trunk-allowed": "314-315"
+              },
+              "name": "Port-Channel21"
+            },
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Port-Channel22",
+                "trunk-allowed": "314-315"
+              },
+              "name": "Port-Channel22"
+            },
+            {
+              "config": {
+                "access-vlan": 314,
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "access-vlan": 314,
+                "name": "Ethernet3"
+              },
+              "name": "Ethernet3"
+            },
+            {
+              "config": {
+                "access-vlan": 314,
+                "name": "Ethernet4"
+              },
+              "name": "Ethernet4"
+            },
+            {
+              "config": {
+                "access-vlan": 314,
+                "name": "Ethernet5"
+              },
+              "name": "Ethernet5"
+            },
+            {
+              "config": {
+                "access-vlan": 315,
+                "name": "Ethernet6"
+              },
+              "name": "Ethernet6"
+            }
+          ]
+        },
+        "mac-learning": {
+          "interface": [
+            {
+              "enabled": false,
+              "name": "Ethernet2"
+            }
+          ],
+          "profile": "eos",
+          "vlan": [
+            {
+              "enabled": false,
+              "vlan-id": 314
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 314
+              },
+              "vlan-id": 314
+            },
+            {
+              "config": {
+                "vlan-id": 315
+              },
+              "vlan-id": 315
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-mac-learning-lab-bundle": {
+    "native_sha256": "49d9e010c01e2851edba9f42023687fc5c54e387304701d4fe8ef64348d5a5e4",
+    "statements": 18,
+    "syntax_sha256": "1a76eb801ce17fc3c34d74302b7f9a78d3ea9ee5e898de8fc875787620d99098",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Port-Channel21",
+                "trunk-allowed": "314-315"
+              },
+              "name": "Port-Channel21"
+            },
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Port-Channel22",
+                "trunk-allowed": "314-315"
+              },
+              "name": "Port-Channel22"
+            },
+            {
+              "config": {
+                "access-vlan": 314,
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "access-vlan": 314,
+                "name": "Ethernet3"
+              },
+              "name": "Ethernet3"
+            },
+            {
+              "config": {
+                "access-vlan": 314,
+                "name": "Ethernet4"
+              },
+              "name": "Ethernet4"
+            },
+            {
+              "config": {
+                "access-vlan": 314,
+                "name": "Ethernet5"
+              },
+              "name": "Ethernet5"
+            },
+            {
+              "config": {
+                "access-vlan": 315,
+                "name": "Ethernet6"
+              },
+              "name": "Ethernet6"
+            }
+          ]
+        },
+        "mac-learning": {
+          "interface": [
+            {
+              "enabled": false,
+              "name": "Port-Channel21"
+            }
+          ],
+          "profile": "eos"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 314
+              },
+              "vlan-id": 314
+            },
+            {
+              "config": {
+                "vlan-id": 315
+              },
+              "vlan-id": 315
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-mac-learning-lab-other-port": {
+    "native_sha256": "48f52c5adbf3166ebd8e10a819535d9020690d0e88b3f0fb1b94768ee6e1a32a",
+    "statements": 18,
+    "syntax_sha256": "2e368299a6884a12c3c34eb73317a60976931f9b9376fb3af077acf0c0536a32",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Port-Channel21",
+                "trunk-allowed": "314-315"
+              },
+              "name": "Port-Channel21"
+            },
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Port-Channel22",
+                "trunk-allowed": "314-315"
+              },
+              "name": "Port-Channel22"
+            },
+            {
+              "config": {
+                "access-vlan": 314,
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "access-vlan": 314,
+                "name": "Ethernet3"
+              },
+              "name": "Ethernet3"
+            },
+            {
+              "config": {
+                "access-vlan": 314,
+                "name": "Ethernet4"
+              },
+              "name": "Ethernet4"
+            },
+            {
+              "config": {
+                "access-vlan": 314,
+                "name": "Ethernet5"
+              },
+              "name": "Ethernet5"
+            },
+            {
+              "config": {
+                "access-vlan": 315,
+                "name": "Ethernet6"
+              },
+              "name": "Ethernet6"
+            }
+          ]
+        },
+        "mac-learning": {
+          "interface": [
+            {
+              "enabled": false,
+              "name": "Ethernet3"
+            }
+          ],
+          "profile": "eos"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 314
+              },
+              "vlan-id": 314
+            },
+            {
+              "config": {
+                "vlan-id": 315
+              },
+              "vlan-id": 315
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-mac-learning-lab-port": {
+    "native_sha256": "0f6be9c705aa070ba669e16732c416e5a425b1dc059e04b2b8752a9e76634050",
+    "statements": 18,
+    "syntax_sha256": "25fa3342df5b50e6709baf3e845c70fadd980958f38b3d551fda73f7aefc8184",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Port-Channel21",
+                "trunk-allowed": "314-315"
+              },
+              "name": "Port-Channel21"
+            },
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Port-Channel22",
+                "trunk-allowed": "314-315"
+              },
+              "name": "Port-Channel22"
+            },
+            {
+              "config": {
+                "access-vlan": 314,
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "access-vlan": 314,
+                "name": "Ethernet3"
+              },
+              "name": "Ethernet3"
+            },
+            {
+              "config": {
+                "access-vlan": 314,
+                "name": "Ethernet4"
+              },
+              "name": "Ethernet4"
+            },
+            {
+              "config": {
+                "access-vlan": 314,
+                "name": "Ethernet5"
+              },
+              "name": "Ethernet5"
+            },
+            {
+              "config": {
+                "access-vlan": 315,
+                "name": "Ethernet6"
+              },
+              "name": "Ethernet6"
+            }
+          ]
+        },
+        "mac-learning": {
+          "interface": [
+            {
+              "enabled": false,
+              "name": "Ethernet2"
+            }
+          ],
+          "profile": "eos"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 314
+              },
+              "vlan-id": 314
+            },
+            {
+              "config": {
+                "vlan-id": 315
+              },
+              "vlan-id": 315
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-mac-learning-lab-vlan": {
+    "native_sha256": "e79fc7779951b25d97d31a9daabf8e4f1614d66817751212e966d53af947c979",
+    "statements": 19,
+    "syntax_sha256": "406a667dbc6126d536569ab009529df8cfce8da8e7ab38868756a5c7953930ef",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Port-Channel21",
+                "trunk-allowed": "314-315"
+              },
+              "name": "Port-Channel21"
+            },
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Port-Channel22",
+                "trunk-allowed": "314-315"
+              },
+              "name": "Port-Channel22"
+            },
+            {
+              "config": {
+                "access-vlan": 314,
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "access-vlan": 314,
+                "name": "Ethernet3"
+              },
+              "name": "Ethernet3"
+            },
+            {
+              "config": {
+                "access-vlan": 314,
+                "name": "Ethernet4"
+              },
+              "name": "Ethernet4"
+            },
+            {
+              "config": {
+                "access-vlan": 314,
+                "name": "Ethernet5"
+              },
+              "name": "Ethernet5"
+            },
+            {
+              "config": {
+                "access-vlan": 315,
+                "name": "Ethernet6"
+              },
+              "name": "Ethernet6"
+            }
+          ]
+        },
+        "mac-learning": {
+          "profile": "eos",
+          "vlan": [
+            {
+              "enabled": false,
+              "vlan-id": 314
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 314
+              },
+              "vlan-id": 314
+            },
+            {
+              "config": {
+                "vlan-id": 315
+              },
+              "vlan-id": 315
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-mac-learning-paired-ports": {
+    "native_sha256": "587e3cada7b7e782cb9f63c9e54b7b77e080d1274bf94d3fbce8716f6576ed52",
+    "statements": 7,
+    "syntax_sha256": "3b841126bccdec2794f14c6757be33938a2c1f6a88962455eb2995089299463b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 104,
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "access-vlan": 104,
+                "name": "Ethernet3"
+              },
+              "name": "Ethernet3"
+            }
+          ]
+        },
+        "mac-learning": {
+          "interface": [
+            {
+              "enabled": true,
+              "name": "Ethernet2"
+            },
+            {
+              "enabled": false,
+              "name": "Ethernet3"
+            }
+          ],
+          "profile": "eos"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 104
+              },
+              "vlan-id": 104
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-mac-learning-range": {
+    "native_sha256": "6eb645f8ac0deac2525531d0db39bc120af2557a73f8f32b3328ad3f338eedcd",
+    "statements": 2,
+    "syntax_sha256": "cf010f830b39a4abd83fc1e6740cc73f5816e584e9360d1bbdb04ce4eb5baef4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "mac-learning": {
+          "profile": "eos",
+          "vlan": [
+            {
+              "enabled": false,
+              "vlan-id": 314
+            },
+            {
+              "enabled": false,
+              "vlan-id": 315
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 314
+              },
+              "vlan-id": 314
+            },
+            {
+              "config": {
+                "vlan-id": 315
+              },
+              "vlan-id": 315
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-mac-learning-trunk": {
+    "native_sha256": "f70864d20a25d769fcb05e9f87a6f9ea2609351813f6344001a25857ebc610e8",
+    "statements": 7,
+    "syntax_sha256": "11c5ba373b88d78f7b939af3d9f576da60d52c45e64a32ce8deca67afd87e3da",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Ethernet3/1",
+                "trunk-allowed": "314-315"
+              },
+              "name": "Ethernet3/1"
+            }
+          ]
+        },
+        "mac-learning": {
+          "interface": [
+            {
+              "enabled": true,
+              "name": "Ethernet3/1"
+            }
+          ],
+          "profile": "eos",
+          "vlan": [
+            {
+              "enabled": false,
+              "vlan-id": 314
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 314
+              },
+              "vlan-id": 314
+            },
+            {
+              "config": {
+                "vlan-id": 315
+              },
+              "vlan-id": 315
+            }
+          ]
+        }
+      }
+    }
+  },
   "eos-macsec-fallback-allowed-a": {
     "native_sha256": "484992b51e3c3f8eb44ff8bf1c71c2c2a984c1c6805ef0675bf45cc8d699c3a9",
     "statements": 11,

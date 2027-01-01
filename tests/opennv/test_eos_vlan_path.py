@@ -84,7 +84,11 @@ def test_provenance_and_isolation():
     assert result["inputs"] == meta["inputs"]
     current = probe.inputs()
     for k, digest in result["inputs"].items():
-        if k != "lab/eos/run.sh":
+        # Shared launchers evolve between trials. tools.runner_history verifies
+        # their actual bytes at the recorded revision.
+        if k in {"lab/eos/run.sh", "lab/eos/campaign/run.py"}:
+            assert meta["runner_sha256"][k] == digest
+        else:
             assert current[k] == digest
     assert "vlan_path/probe.py" in (BASE / "lab/eos/run.sh").read_text()
 

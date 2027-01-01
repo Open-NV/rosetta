@@ -149,7 +149,9 @@ def arguments(argv=None):
         metavar="campaign-NAME.json",
         help="Combine compatible CONFIG_DB campaigns in one guest",
     )
-    parser.add_argument("--eos", metavar="campaign-NAME", help="A checked-in cEOS campaign")
+    parser.add_argument(
+        "--eos", metavar="NAME", help="A checked-in cEOS campaign or learning trial"
+    )
     parser.add_argument("--vyos", choices=VYOS)
     parser.add_argument("--iosxe", choices=IOSXE, help="A standalone Catalyst 8000V batch")
     parser.add_argument("--nxos", action="store_true", help="Attempt the experimental Nexus VM")
@@ -168,7 +170,7 @@ def arguments(argv=None):
             (LAB / "eos/run.sh").read_text(),
             re.M,
         )
-        if opts.eos not in allowed:
+        if opts.eos != "learning" and opts.eos not in allowed:
             parser.error("Unknown EOS campaign. See bash lab/eos/run.sh help")
         jobs.append(Job("eos", (opts.eos,)))
     if opts.vyos:
@@ -262,6 +264,11 @@ def case_counts(job, folder):
 
         evidence = json.loads((folder / "captures/trial.json").read_bytes())
         passed, total = isolation.counts(evidence)
+    elif job.profile == "eos" and job.args == ("learning",):
+        from lab.eos.learning.probe import counts
+
+        report = json.loads((folder / "captures/learning/observations.json").read_bytes())
+        passed, total = counts(report)
     elif job.profile == "eos":
         (report,) = (folder / "captures/campaign").glob("campaign-*.json")
         # The validator checks the exact owner name at import time. Use the

@@ -105,7 +105,7 @@ Example links open the first case in each group. Vector includes independent exp
 | SVI and IRB | V | [local-readback 26](#source-26) · [local-readback 37](#source-37) | [Path](../schema/search.md#match-sonic-svi-and-irb) | [Vector 2](../../fixtures/typed/sonic.json#L401) · [Strict 2](../../fixtures/research/sonic.json#L24) | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
 | VTP and DTP | - | — | — | — | Version, domain, pruning, server/client/transparent and negotiation |
 | Private VLAN | ? | [caveat 1662](#source-1662) | — | — | Local protected ports, isolated bridge members, XR attachment split horizon, isolated and community VLANs, promiscuous ports, associations and trunk mapping |
-| Bridging and FDB | V | [local-readback 310](#source-310) | — | [Strict 1](../../fixtures/research/sonic.json#L892) | Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast and multicast flood blocking |
+| Bridging and FDB | V | [local-readback 310](#source-310) · [local-readback 1701](#source-1701) | — | [Strict 8](../../fixtures/research/sonic.json#L892) | Bridge groups, STP domains, global and scoped MAC aging, per-port and VLAN learning, static unicast forwarding and discard, unknown unicast and multicast flood blocking |
 | STP | P | [local-readback 42](#source-42) | [Path](../schema/search.md#match-sonic-stp) | [Strict 1](../../fixtures/research/sonic.json#L143) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | P | [local-readback 235](#source-235) | [Path](../schema/search.md#match-sonic-stp-edge-protection) | [Strict 1](../../fixtures/research/sonic.json#L444) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Cisco REP | - | — | — | — | Ethernet ring segment IDs, edge roles, link timers, topology change notices, administrative VLANs, alternate ports and preemption |
@@ -3108,3 +3108,9 @@ The level 2 pair formed across distinct areas. Asymmetric hello timers retained 
 **local-mismatch** · [SONiC VS FRR 10.7.1 IS-IS interval display](../../fixtures/captures/sonic/split/link/isis.json)
 
 The scoped running configuration omitted the explicit three-second hello interval. It displayed the one-second value after a change. Keep omitted settings distinct from explicit values in offline comparisons.
+
+### Source 1701
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 physical port learning](../../fixtures/captures/sonic/campaigns/sonic-learning-7/manifest.json)
+
+All six learn_mode values and a three-port mix matched CONFIG_DB. This checks database storage only. Installed schema acceptance and ASIC behavior remain unverified.

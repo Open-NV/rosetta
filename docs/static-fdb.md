@@ -1,5 +1,7 @@
 # Static FDB entries
 
+See [MAC address learning](mac-learning.md) for dynamic source addresses, VLAN overrides and traffic tests.
+
 The unicast part of the typed `static-fdb` subset models an explicit static unicast destination MAC, one existing VLAN, and either one existing Layer 2 access or trunk interface or an explicit drop action for IOS, IOS XE, NX-OS, and EOS. It uses Cisco dotted hexadecimal MAC notation and stores the canonical lowercase form.
 
 A candidate must define the VLAN. A forwarding entry also needs a modeled interface. A complete port declaration needs `switchport`, explicit mode and matching access or allowed trunk membership. A drop entry has no forwarding interface and rejects multicast, broadcast, and zero MAC addresses. The subset also rejects routed interfaces, addresses/VRFs, port-channel members, duplicate `(VLAN, MAC)` entries, and other destinations. To target an EtherChannel, model and name the port-channel interface itself with its explicit Layer 2 membership.

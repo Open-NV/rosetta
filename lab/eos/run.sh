@@ -43,6 +43,7 @@ Commands:
   bfd-auto     repeat static route tracking without a manually declared peer
   bfd-distance use distance 25 on both BFD-tracked primary routes
   bfd-static   measure direct static BFD withdrawal and floating route recovery
+  learning  check port and VLAN MAC learning with private Ethernet frames
   fdb-context  measure static unicast access and trunk transitions
   fdb  measure static MAC destinations and link status settings on private ports
   repo-update  compare a nested repository before and after changing its URL
@@ -358,7 +359,7 @@ run_configuration() {
       run_bounded 420 "$relay_dir/session.log" python3 "$SCRIPT_DIR/smart_relay/probe.py" "$cid" "$relay_dir/observations.json" || return $?
       return 0
       ;;
-    views|secondary|macsec|l2_forwarding)
+    views|secondary|macsec|l2_forwarding|learning)
       local views_dir="$CAPTURE_DIR/$mode"
       mkdir -m700 "$views_dir" || return 1
       run_bounded 420 "$views_dir/session.log" python3 "$SCRIPT_DIR/$mode/probe.py" "$cid" "$views_dir/observations.json" || return $?
@@ -902,6 +903,7 @@ start_container() {
   if [[ "$scenario" == static-traffic ]]; then mode=static-paths; fi
   # Use the same isolated switch as the view check. No network peer is needed.
   if [[ "$scenario" == macsec ]]; then mode=views; fi
+  if [[ "$scenario" == learning ]]; then mode=fdb; fi
   if [[ "$scenario" == l2_forwarding ]]; then mode=ethernet-security; fi
   if [[ "$scenario" == bgp-openconfig ]]; then mode=peer; fi
   if [[ "$scenario" == policy-openconfig ]]; then mode=policy; fi
@@ -1160,6 +1162,7 @@ case "$command_name" in
   vlan-restart|vlan-path|ethernet-security|source-guard|views|secondary|smart-relay|client-lease|static-paths|management|transactions|fdb|fdb-context|bfd-static|bfd-auto|bfd-distance|bfd-help|declarations|repositories|hierarchy|repo-update) start_container "$command_name" ;;
   static-traffic) start_container static-traffic ;;
   macsec) start_container macsec ;;
+  learning) start_container learning ;;
   l2-forwarding) start_container l2_forwarding ;;
   bindings) start_container bindings ;;
   routing) start_container routing ;;
