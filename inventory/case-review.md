@@ -6,15 +6,15 @@ Each example appears once. The four outcome columns partition the examples. The 
 
 | Profile | Examples | Offline pass | Typed with flags | Separate artifact | Other untyped | Mixed round trips | Missing example |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| [ios](platforms/ios.md) | 920 | 308 | 599 | 2 | 11 | 11 | 21 |
-| [iosxe](platforms/iosxe.md) | 1,180 | 300 | 856 | 3 | 21 | 21 | 7 |
+| [ios](platforms/ios.md) | 932 | 308 | 612 | 2 | 10 | 10 | 21 |
+| [iosxe](platforms/iosxe.md) | 1,192 | 300 | 868 | 3 | 21 | 21 | 7 |
 | [iosxe_sdwan](platforms/iosxe_sdwan.md) | 832 | 277 | 536 | 8 | 11 | 12 | 46 |
-| [nxos](platforms/nxos.md) | 788 | 281 | 481 | 3 | 23 | 17 | 14 |
+| [nxos](platforms/nxos.md) | 793 | 281 | 487 | 3 | 22 | 17 | 14 |
 | [iosxr](platforms/iosxr.md) | 922 | 220 | 619 | 60 | 23 | 40 | 13 |
 | [eos](platforms/eos.md) | 1,049 | 289 | 738 | 3 | 19 | 18 | 17 |
 | [sonic](platforms/sonic.md) | 909 | 294 | 602 | 0 | 13 | 5 | 45 |
 | [vyos](platforms/vyos.md) | 918 | 193 | 713 | 0 | 12 | 11 | 17 |
-| Total | 7,518 | 2,162 | 5,144 | 79 | 133 | 135 | 180 |
+| Total | 7,547 | 2,162 | 5,175 | 79 | 131 | 134 | 180 |
 
 An offline pass requires a stable native → model → native → model round trip with no review flags or unresolved references. Each input is checked in isolation. A complete device may supply missing objects. The CSV records only issue and dependency types. Locate the original text by fixture path and ID, then compare its UTF-8 SHA-256 digest.
 

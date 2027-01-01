@@ -6624,5 +6624,246 @@
         }
       }
     }
+  },
+  {
+    "id": "dhcpv6-static-implicit",
+    "native": "ipv6 dhcp pool SITE\n prefix-delegation 2001:DB8:100::/56 0003000102000000000A\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "server-pool": [
+            {
+              "profile": "iosxe",
+              "name": "SITE",
+              "mode": "stateful",
+              "dns-server": [],
+              "static-delegation": [
+                {
+                  "prefix": "2001:db8:100::/56",
+                  "client-duid": "0003000102000000000a"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "dhcpv6-static-zero",
+    "native": "ipv6 dhcp pool SITE\n prefix-delegation 2001:DB8:100::/56 0003000102000000000A iaid 0\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "server-pool": [
+            {
+              "profile": "iosxe",
+              "name": "SITE",
+              "mode": "stateful",
+              "dns-server": [],
+              "static-delegation": [
+                {
+                  "prefix": "2001:db8:100::/56",
+                  "client-duid": "0003000102000000000a",
+                  "iaid": 0
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "dhcpv6-static-max",
+    "native": "ipv6 dhcp pool SITE\n prefix-delegation 2001:DB8:100::/56 0003000102000000000A iaid 4294967295\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "server-pool": [
+            {
+              "profile": "iosxe",
+              "name": "SITE",
+              "mode": "stateful",
+              "dns-server": [],
+              "static-delegation": [
+                {
+                  "prefix": "2001:db8:100::/56",
+                  "client-duid": "0003000102000000000a",
+                  "iaid": 4294967295
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "dhcpv6-static-finite",
+    "native": "ipv6 dhcp pool SITE\n prefix-delegation 2001:DB8:100::/56 0003000102000000000A iaid 7 lifetime 7200 1800\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "server-pool": [
+            {
+              "profile": "iosxe",
+              "name": "SITE",
+              "mode": "stateful",
+              "dns-server": [],
+              "static-delegation": [
+                {
+                  "prefix": "2001:db8:100::/56",
+                  "client-duid": "0003000102000000000a",
+                  "iaid": 7,
+                  "valid-lifetime": 7200,
+                  "preferred-lifetime": 1800
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "dhcpv6-static-unlimited",
+    "native": "ipv6 dhcp pool SITE\n prefix-delegation 2001:DB8:100::/56 0003000102000000000A lifetime infinite infinite\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "server-pool": [
+            {
+              "profile": "iosxe",
+              "name": "SITE",
+              "mode": "stateful",
+              "dns-server": [],
+              "static-delegation": [
+                {
+                  "prefix": "2001:db8:100::/56",
+                  "client-duid": "0003000102000000000a",
+                  "valid-lifetime": "infinite",
+                  "preferred-lifetime": "infinite"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "dhcpv6-static-preferred",
+    "native": "ipv6 dhcp pool SITE\n prefix-delegation 2001:DB8:100::/56 0003000102000000000A lifetime infinite 900\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "server-pool": [
+            {
+              "profile": "iosxe",
+              "name": "SITE",
+              "mode": "stateful",
+              "dns-server": [],
+              "static-delegation": [
+                {
+                  "prefix": "2001:db8:100::/56",
+                  "client-duid": "0003000102000000000a",
+                  "valid-lifetime": "infinite",
+                  "preferred-lifetime": 900
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "dhcpv6-dynamic-56",
+    "native": "ipv6 local pool 0 2001:db8:200::/48 56\nipv6 dhcp pool SITE\n prefix-delegation pool 0\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "local-pool": [
+            {
+              "name": "0",
+              "prefix": "2001:db8:200::/48",
+              "delegated-length": 56
+            }
+          ],
+          "server-pool": [
+            {
+              "profile": "iosxe",
+              "name": "SITE",
+              "mode": "stateful",
+              "dns-server": [],
+              "prefix-delegation": {
+                "local-pool": "0"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "dhcpv6-dynamic-60",
+    "native": "ipv6 local pool DYNAMIC 2001:db8:200::/48 60\nipv6 dhcp pool SITE\n prefix-delegation pool DYNAMIC lifetime 7200 900\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "local-pool": [
+            {
+              "name": "DYNAMIC",
+              "prefix": "2001:db8:200::/48",
+              "delegated-length": 60
+            }
+          ],
+          "server-pool": [
+            {
+              "profile": "iosxe",
+              "name": "SITE",
+              "mode": "stateful",
+              "dns-server": [],
+              "prefix-delegation": {
+                "local-pool": "DYNAMIC",
+                "valid-lifetime": 7200,
+                "preferred-lifetime": 900
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "dhcpv6-dynamic-64",
+    "native": "ipv6 local pool SUBNETS 2001:db8:200::/48 64\nipv6 dhcp pool SITE\n prefix-delegation pool SUBNETS lifetime infinite 3600\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "local-pool": [
+            {
+              "name": "SUBNETS",
+              "prefix": "2001:db8:200::/48",
+              "delegated-length": 64
+            }
+          ],
+          "server-pool": [
+            {
+              "profile": "iosxe",
+              "name": "SITE",
+              "mode": "stateful",
+              "dns-server": [],
+              "prefix-delegation": {
+                "local-pool": "SUBNETS",
+                "valid-lifetime": "infinite",
+                "preferred-lifetime": 3600
+              }
+            }
+          ]
+        }
+      }
+    }
   }
 ]

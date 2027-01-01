@@ -3220,6 +3220,146 @@
       }
     }
   },
+  "nxos-dhcpv6-explicit-source-egress": {
+    "native_sha256": "e9a0d88f28fe771358049f6daa1c9faa4cb8b783186729301248af07dde31dff",
+    "statements": 11,
+    "syntax_sha256": "bbe38ffb89d9aaa432f5c186edc63e111ecc12e871d2bb7a18da0717601bab07",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "relay": [
+            {
+              "interface": "Ethernet1/6",
+              "outgoing-interface": "Ethernet1/7",
+              "profile": "nxos",
+              "servers": [
+                "2001:db8:7::53"
+              ],
+              "source-interface": "Loopback12"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:12::1/128"
+                ],
+                "name": "Loopback12"
+              },
+              "name": "Loopback12"
+            },
+            {
+              "config": {
+                "address": [
+                  "2001:db8:7::1/64"
+                ],
+                "name": "Ethernet1/7",
+                "routed": true
+              },
+              "name": "Ethernet1/7"
+            },
+            {
+              "config": {
+                "address": [
+                  "2001:db8:6::1/64"
+                ],
+                "name": "Ethernet1/6",
+                "routed": true
+              },
+              "name": "Ethernet1/6"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "dhcp"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-dhcpv6-inherit-and-override": {
+    "native_sha256": "2bf995d5bb1768631caf5f0486dde40926f6e02fb37dd226a5409ee6bc73e846",
+    "statements": 15,
+    "syntax_sha256": "fede2bea756532fae3abd31394dcc7f14af433610ce743bdca88043d35b74aad",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "nxos-source-interface": "Loopback2",
+          "relay": [
+            {
+              "interface": "Ethernet1/1",
+              "profile": "nxos",
+              "servers": [
+                "2001:db8:4::53"
+              ]
+            },
+            {
+              "interface": "Ethernet1/2",
+              "profile": "nxos",
+              "servers": [
+                "2001:db8:4::53"
+              ],
+              "source-interface": "Loopback3"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:2::1/128"
+                ],
+                "name": "loopback2"
+              },
+              "name": "loopback2"
+            },
+            {
+              "config": {
+                "address": [
+                  "2001:db8:3::1/128"
+                ],
+                "name": "loopback3"
+              },
+              "name": "loopback3"
+            },
+            {
+              "config": {
+                "address": [
+                  "2001:db8:11::1/64"
+                ],
+                "name": "Ethernet1/1",
+                "routed": true
+              },
+              "name": "Ethernet1/1"
+            },
+            {
+              "config": {
+                "address": [
+                  "2001:db8:12::1/64"
+                ],
+                "name": "Ethernet1/2",
+                "routed": true
+              },
+              "name": "Ethernet1/2"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "dhcp"
+            ]
+          }
+        }
+      }
+    }
+  },
   "nxos-dhcpv6-relay-global": {
     "native_sha256": "43dfad1e25e6b7562e2305144bdc17d200fe54a9d7e1a7e4f80c08c8d82be84c",
     "statements": 3,
@@ -5923,7 +6063,13 @@
     "native_sha256": "f3cadf59a693efb06eec5863764086650aee1cc6e19d9e662757df1a9516e52a",
     "statements": 1,
     "syntax_sha256": "4d2b72f5b8ba54e6151bbc722b70a7c432156f6de491aca5b240ab8b1594a94c",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "nxos-source-interface": "Loopback2"
+        }
+      }
+    }
   },
   "nxos-ipv6-static-route": {
     "native_sha256": "8efa47ac530615e85af056090ea127c54f2218bee0cf3c8a8aead05ebb7c816d",

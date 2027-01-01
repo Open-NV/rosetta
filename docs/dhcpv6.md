@@ -12,12 +12,7 @@ Classic IOS stateless information pools retain DNS server and domain options
 and their `ipv6 dhcp server` interface bindings. Classic IOS and autonomous IOS XE can retain
 several stateful address prefixes in one pool, preserving the difference
 between default lifetimes, explicit infinite lifetimes and separate valid
-and preferred values. The latter may not exceed the valid interval. Autonomous IOS XE also models local prefix delegation. Each delegating pool
-refers to a named local aggregate and an explicit delegated length.
-The three examples allocate /48, /56 and /64 prefixes. The model checks
-that the delegated length is longer than the aggregate prefix, that named
-pools resolve and that local ranges do not overlap. Allocation, renewal
-and routing of a delegated prefix require a live client.
+and preferred values. The latter may not exceed the valid interval.
 
 EOS stores an
 IPv6 subnet and up to two per-subnet DNS servers. Its interface-to-subnet
@@ -30,6 +25,49 @@ under an IPv6 subnet. The first trial preserved a failed attempt to put the
 family keyword under a subnet. The second matched both levels. The parser
 rejects the failed spelling. A combined offline example merges IPv4 and IPv6
 subnets into one server section and preserves a separate relay interface.
+
+## Which customer receives the prefix?
+
+On classic IOS and autonomous IOS XE, the server can reserve a network for a
+client, draw networks from a named local pool, or do both. Rosetta keeps the
+client identifier (DUID) as hexadecimal text, including leading zeros. The
+identity association (IAID) identifies a particular request by that client.
+Omitting it can change the allocation. Rosetta never fills in a missing ID
+with zero.
+
+```text
+ipv6 local pool BRANCHES 2001:db8:5100::/48 56
+ipv6 dhcp pool ACCESS
+ prefix-delegation 2001:db8:200::/56 00030001020000000002 iaid 7 lifetime 7200 1800
+ prefix-delegation 2001:db8:200:100::/56 00030001020000000002 iaid 7
+ prefix-delegation pool BRANCHES
+interface GigabitEthernet1
+ ipv6 dhcp server ACCESS
+```
+
+The first two networks belong to the same association. The first stays
+valid for two hours and preferred for 30 minutes. The second inherits the
+router defaults. The named pool supplies /56 networks from a separate /48.
+An operator can check all three choices in `dhcpv6.server-pool`, using
+`static-delegation` for reservations and `prefix-delegation.local-pool`
+for the dynamic pool.
+
+- The model accepts paired valid and preferred lifetimes in seconds
+  (60 through 4294967295) or `infinite`. The preferred period cannot
+  exceed the valid period. Absolute expiration dates remain outside this model.
+- Rosetta rejects overlapping reservations, local aggregates, and conflicts
+  with address assignments or FlexVPN pools. It keeps managed IOS XE
+  separate because its service VPN and interface binding require Manager context.
+- The [Cisco command reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-m1.html)
+  describes manual and named delegation. [RFC 9915](https://www.rfc-editor.org/rfc/rfc9915.html#section-11.1)
+  defines the client identifier size. Treat real identifiers as sensitive.
+  Replace them consistently before sharing a sample.
+
+Run `python -m tools.replay_snippets --feature DHCPv6 --jobs 4` to check
+saved examples across all platforms. The [Catalyst probe](../lab/c8000v/README.md#dhcpv6-prefix-delegation)
+checks what the virtual router saves. To verify service, request both
+associations from a client, renew the leases, check which prefix an unknown
+client gets, and verify return routes on the upstream router.
 
 ## Client and server context
 
@@ -46,7 +84,27 @@ flags missing interfaces and VRFs across the relay profiles.
 
 IOS and IOS XE use interface-scoped `ipv6 dhcp relay destination` statements. IOS XE documentation permits an optional outgoing interface. This implementation stores it in compact form and restores the native separated type and number. EOS supports a relay `source-address` option on the destination command. The interface's IPv6 address and VRF remain in their existing interface model, so a relay row does not replace or infer those settings.
 
-NX-OS uses `ipv6 dhcp relay address`, with optional `use-vrf` and destination interface. The model requires the explicit `feature dhcp` activation already supported by the NX-OS system profile. VyOS uses its independent `service dhcpv6-relay` tree with listener interfaces, optional listener addresses, per-upstream server addresses, maximum hop count, and interface-ID option. Validation requires each listener to have an assigned global IPv6 address. An explicit listener address must match that assignment. SONiC uses `DHCP_RELAY` keyed by an existing VLAN interface with `dhcpv6_servers`, `interface_id`, and `rfc6939_support`. These field names and leaf-list shape match the pinned upstream YANG.
+NX-OS uses `ipv6 dhcp relay address`, with optional `use-vrf` and destination interface. An active relay requires explicit `feature dhcp` activation.
+
+### Which address does a Nexus relay use?
+
+A global `ipv6 dhcp relay source-interface loopback 2` selects the default
+source. The same command under an interface overrides it for that interface.
+Rosetta preserves both settings separately from the server address,
+server VRF and outgoing interface. An isolated global command stays isolated.
+Reference checks flag a missing DHCP feature or missing source interface.
+Rosetta never adds the feature or creates a loopback implicitly.
+
+The [Nexus configuration guide](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html)
+documents the override. The [NX-OS command reference](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/command-reference/config/b_n9k_config_commands_104x/m_i_cmds.html)
+lists both command modes. The examples in [the Nexus test set](../fixtures/research/nxos.json)
+are documentation-based. Verify the selected IPv6 address, routing table and
+return path in a packet capture. The [Nexus lab attempts](../lab/nxos/README.md#trial-outcomes)
+did not reach the CLI.
+
+### VyOS and SONiC
+
+VyOS uses its independent `service dhcpv6-relay` tree with listener interfaces, optional listener addresses, per-upstream server addresses, maximum hop count, and interface-ID option. Validation requires each listener to have an assigned global IPv6 address. An explicit listener address must match that assignment. SONiC uses `DHCP_RELAY` keyed by an existing VLAN interface with `dhcpv6_servers`, `interface_id`, and `rfc6939_support`. These field names and leaf-list shape match the pinned upstream YANG.
 
 Validation rejects IPv4 addresses, duplicate destinations, unknown fields, unsupported profile-specific fields, mismatched platform translation, commands in the wrong configuration mode, incomplete VyOS relay setup, and malformed SONiC row types. Examples use documentation addresses and synthetic link-local servers. Relay changes require complete replacement of the modeled group.
 

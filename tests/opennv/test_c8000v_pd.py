@@ -105,3 +105,19 @@ def test_cli_prints_only_safe_summary_and_accepts_mismatches(tmp_path):
     )
     assert result.returncode != 0
     assert "Invalid DHCPv6 PD projection" in result.stderr
+
+
+def test_batch_pairs_small_job_and_reports_mismatches(tmp_path):
+    from lab import batch
+
+    jobs, _ = batch.arguments(["--iosxe", "dhcpv6-pd", "--sonic-ospf-paths", "--plan"])
+    waves = batch.waves(jobs, 6.5, 2)
+    assert len(waves) == 1
+    assert {job.profile for job in waves[0]} == {"c8000v", "sonic-ospf-paths"}
+    iosxe = next(job for job in jobs if job.profile == "c8000v")
+    target = tmp_path / "captures/c8000v-dhcpv6-pd.psv"
+    target.parent.mkdir()
+    target.write_bytes(
+        projection({"manual": ("accepted", "1", "0"), "zero": ("rejected", "0", "0")})
+    )
+    assert batch.case_counts(iosxe, tmp_path) == {"passed": 14, "failed": 2}

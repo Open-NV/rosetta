@@ -1519,8 +1519,14 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
             issues.add("nxos-srte-pce-reachability-and-policy-review-required")
     if "rpki" in device or origin_maps(device):
         issues.add("rpki-cache-reachability-and-origin-policy-review-required")
+    if "nxos-source-interface" in device.get("dhcpv6", {}) or any(
+        "source-interface" in row for row in device.get("dhcpv6", {}).get("relay", [])
+    ):
+        issues.add("nxos-dhcpv6-relay-source-address-and-reachability-review-required")
     if device.get("dhcpv6", {}).keys() & {"server-pool", "eos-global-dns-server"}:
         issues.add("dhcp-server-allocation-and-binding-review-required")
+    if any("static-delegation" in pool for pool in device.get("dhcpv6", {}).get("server-pool", [])):
+        issues.add("dhcpv6-client-identity-and-delegated-prefix-review-required")
     if device.keys() & {"cisco-dhcp", "dhcp-scopes"}:
         issues.add("dhcp-server-allocation-and-binding-review-required")
         if profile == "vyos" and any(

@@ -198,6 +198,10 @@ def validate_device(data, device):
         _require(pool["name"] not in names, "Duplicate VPN and delegated pool name")
         network = _v6_prefix(pool["prefix"])
         families[6].append((network.network_address, network.broadcast_address))
+    for pool in device.get("dhcpv6", {}).get("server-pool", []):
+        for entry in pool.get("static-delegation", []):
+            network = ipaddress.IPv6Network(entry["prefix"])
+            families[6].append((network.network_address, network.broadcast_address))
     for ranges in families.values():
         ranges.sort()
         _require(all(a[1] < b[0] for a, b in zip(ranges, ranges[1:])), "Overlapping local pools")

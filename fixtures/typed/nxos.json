@@ -5634,6 +5634,154 @@
     }
   },
   {
+    "id": "dhcpv6-relay-source-default",
+    "native": "feature dhcp\nipv6 dhcp relay source-interface loopback 2\ninterface Loopback2\n ipv6 address 2001:db8:2::1/128\ninterface Ethernet1/1\n ipv6 dhcp relay address 2001:db8::53\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "dhcp"
+            ]
+          }
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Loopback2",
+              "config": {
+                "name": "Loopback2",
+                "address": [
+                  "2001:db8:2::1/128"
+                ]
+              }
+            },
+            {
+              "name": "Ethernet1/1",
+              "config": {
+                "name": "Ethernet1/1"
+              }
+            }
+          ]
+        },
+        "dhcpv6": {
+          "nxos-source-interface": "Loopback2",
+          "relay": [
+            {
+              "profile": "nxos",
+              "interface": "Ethernet1/1",
+              "servers": [
+                "2001:db8::53"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "dhcpv6-relay-source-local",
+    "native": "feature dhcp\ninterface Loopback3\n ipv6 address 2001:db8:3::1/128\ninterface Ethernet1/1\n ipv6 dhcp relay source-interface loopback 3\n ipv6 dhcp relay address 2001:db8::53\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "dhcp"
+            ]
+          }
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Loopback3",
+              "config": {
+                "name": "Loopback3",
+                "address": [
+                  "2001:db8:3::1/128"
+                ]
+              }
+            },
+            {
+              "name": "Ethernet1/1",
+              "config": {
+                "name": "Ethernet1/1"
+              }
+            }
+          ]
+        },
+        "dhcpv6": {
+          "relay": [
+            {
+              "profile": "nxos",
+              "interface": "Ethernet1/1",
+              "servers": [
+                "2001:db8::53"
+              ],
+              "source-interface": "Loopback3"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "dhcpv6-relay-source-both",
+    "native": "feature dhcp\nipv6 dhcp relay source-interface loopback 2\ninterface Loopback2\n ipv6 address 2001:db8:2::1/128\ninterface Loopback3\n ipv6 address 2001:db8:3::1/128\ninterface Ethernet1/1\n ipv6 dhcp relay source-interface loopback 3\n ipv6 dhcp relay address 2001:db8::53\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "dhcp"
+            ]
+          }
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Loopback2",
+              "config": {
+                "name": "Loopback2",
+                "address": [
+                  "2001:db8:2::1/128"
+                ]
+              }
+            },
+            {
+              "name": "Loopback3",
+              "config": {
+                "name": "Loopback3",
+                "address": [
+                  "2001:db8:3::1/128"
+                ]
+              }
+            },
+            {
+              "name": "Ethernet1/1",
+              "config": {
+                "name": "Ethernet1/1"
+              }
+            }
+          ]
+        },
+        "dhcpv6": {
+          "nxos-source-interface": "Loopback2",
+          "relay": [
+            {
+              "profile": "nxos",
+              "interface": "Ethernet1/1",
+              "servers": [
+                "2001:db8::53"
+              ],
+              "source-interface": "Loopback3"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "esi-manual",
     "native": "evpn multihoming\ninterface port-channel 52\n switchport\n ethernet-segment\n  esi 0011.2233.4455.6677.8899\n",
     "expected": {

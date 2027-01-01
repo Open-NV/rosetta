@@ -680,6 +680,8 @@ nxos,research,nxos-hsrp-uplink-track,tracked-interface,1
 nxos,research,nxos-igmp-snooping-vlan,snooping-vlan,1
 nxos,research,nxos-ipv4-rip-redistribute-connected,rip-nxos-feature,1
 nxos,research,nxos-ipv4-rip-redistribute-connected,rip-route-map,1
+nxos,research,nxos-ipv6-dhcp-relay-source,dhcpv6-global-source-interface,1
+nxos,research,nxos-ipv6-dhcp-relay-source,dhcpv6-source-feature,1
 nxos,research,nxos-isis-interface-hello-auth-reference,isis-external-hello-key-chain,1
 nxos,research,nxos-l2vpn-vpws-access-circuit,nx-l2vpn-evc-feature,1
 nxos,research,nxos-l2vpn-vpws-access-circuit,nx-l2vpn-feature,1

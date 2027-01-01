@@ -24,6 +24,7 @@ VECTOR_FEATURE = {
     "iosrr": "FlowSpec",
     "eoslog": "Syslog",
     "medhcp6": "DHCPv6",
+    "dhcpv6": "DHCPv6",
     "medhcp4": "DHCP relay",
     "metrack": "Endpoint tracking",
     "mebgp": "Redistribution",

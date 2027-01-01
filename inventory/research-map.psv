@@ -4798,3 +4798,11 @@ vyos-rr-interchange-mixed|Route reflection
 vyos-rr-interchange-ipv6|Route reflection
 vyos-rr-interchange-dual|Route reflection
 vyos-rr-interchange-limit|Route reflection
+ios-dhcpv6-two-client-associations|DHCPv6
+ios-dhcpv6-fixed-and-dynamic|DHCPv6
+ios-dhcpv6-timed-static-and-dns|DHCPv6
+iosxe-dhcpv6-two-client-associations|DHCPv6
+iosxe-dhcpv6-fixed-and-dynamic|DHCPv6
+iosxe-dhcpv6-timed-static-and-dns|DHCPv6
+nxos-dhcpv6-inherit-and-override|DHCPv6
+nxos-dhcpv6-explicit-source-egress|DHCPv6

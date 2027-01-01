@@ -5514,5 +5514,26 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-int-features-0.html",
     "assumption": "Only the first client has an explicit address-family receive limit. Check BGP adjacency, reflected paths, loop prevention and withdrawal separately.",
     "native": "router bgp 64512\n bgp router-id 192.0.2.101\n neighbor 192.0.2.102 remote-as 64512\n neighbor 192.0.2.99 remote-as 64512\n address-family ipv4 unicast\n  neighbor 192.0.2.102 activate\n  neighbor 192.0.2.102 route-reflector-client\n  neighbor 192.0.2.102 maximum-prefix 407\n  neighbor 192.0.2.99 activate\n  neighbor 192.0.2.99 route-reflector-client\n exit-address-family\n!\n"
+  },
+  {
+    "id": "iosxe-dhcpv6-two-client-associations",
+    "feature": "dhcpv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-m1.html",
+    "assumption": "Synthetic client with two prefixes on one association and a third on another. Verify which prefixes the router actually offers and renews with both client requests.",
+    "native": "ipv6 dhcp pool FIXED\n prefix-delegation 2001:db8:200::/56 00030001020000000002 iaid 7\n prefix-delegation 2001:db8:200:100::/56 00030001020000000002 iaid 7\n prefix-delegation 2001:db8:200:200::/56 00030001020000000002 iaid 8 lifetime 7200 1800\ninterface GigabitEthernet1\n ipv6 dhcp server FIXED\n"
+  },
+  {
+    "id": "iosxe-dhcpv6-fixed-and-dynamic",
+    "feature": "dhcpv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-m1.html",
+    "assumption": "Static delegation and a disjoint local pool on the same Ethernet service. Verify client identity and fallback for a client with no static binding. No lifetime was supplied for the dynamic pool.",
+    "native": "ipv6 local pool LAB-V6PD 2001:DB8:5100::/48 56\nipv6 dhcp pool LAB-MANUAL\n prefix-delegation 2001:DB8:100::/48 00030001000000000001\n prefix-delegation pool LAB-V6PD\ninterface GigabitEthernet1\n ipv6 dhcp server LAB-MANUAL\n"
+  },
+  {
+    "id": "iosxe-dhcpv6-timed-static-and-dns",
+    "feature": "dhcpv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-m1.html",
+    "assumption": "Keep address leases, delegated networks and DNS settings separate. Client and RA behavior require a live test. An explicit zero identity association must remain distinct from an omitted ID.",
+    "native": "ipv6 dhcp pool ACCESS\n address prefix 2001:db8:5::/64 lifetime 3600 1800\n prefix-delegation 2001:db8:600::/56 00030001020000000006 lifetime infinite 900\n prefix-delegation 2001:db8:700::/56 00030001020000000007 iaid 0\n dns-server 2001:db8:10::53\ninterface GigabitEthernet1\n ipv6 dhcp server ACCESS\n"
   }
 ]

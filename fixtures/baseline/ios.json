@@ -7354,6 +7354,54 @@
       }
     }
   },
+  "ios-dhcpv6-fixed-and-dynamic": {
+    "native_sha256": "e20990dfa87c5fc9100b4b167dfad1ce083623c288482847fe2eadcfce5916f6",
+    "statements": 6,
+    "syntax_sha256": "d74ab5c6fdbd26bdd46aa3f1780bdbe1e7a9dabe1be7acb5dcd0febbb6f5313c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "local-pool": [
+            {
+              "delegated-length": 56,
+              "name": "LAB-V6PD",
+              "prefix": "2001:db8:5100::/48"
+            }
+          ],
+          "server-pool": [
+            {
+              "dns-server": [],
+              "interfaces": [
+                "GigabitEthernet0/1"
+              ],
+              "mode": "stateful",
+              "name": "LAB-MANUAL",
+              "prefix-delegation": {
+                "local-pool": "LAB-V6PD"
+              },
+              "profile": "ios",
+              "static-delegation": [
+                {
+                  "client-duid": "00030001000000000001",
+                  "prefix": "2001:db8:100::/48"
+                }
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/1"
+              },
+              "name": "GigabitEthernet0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
   "ios-dhcpv6-info-one-dns": {
     "native_sha256": "e1818f0336f7d36886d75872fa4ad17c31662e021e6f133a41ab259632a75e37",
     "statements": 4,
@@ -7578,6 +7626,111 @@
               "mode": "stateful",
               "name": "LAB-MULTIPLE",
               "profile": "ios"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-dhcpv6-timed-static-and-dns": {
+    "native_sha256": "e06596d2b699e4da8b9b2d48e2a004190017c26873d0ff02cb6efe467d4877b4",
+    "statements": 7,
+    "syntax_sha256": "609615700ef0116c92fc40e0e92c609ba3187630e59f76ff1a3dd854c3e99f14",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "server-pool": [
+            {
+              "address-prefix": [
+                {
+                  "preferred-lifetime": 1800,
+                  "prefix": "2001:db8:5::/64",
+                  "valid-lifetime": 3600
+                }
+              ],
+              "dns-server": [
+                "2001:db8:10::53"
+              ],
+              "interfaces": [
+                "GigabitEthernet0/1"
+              ],
+              "mode": "stateful",
+              "name": "ACCESS",
+              "profile": "ios",
+              "static-delegation": [
+                {
+                  "client-duid": "00030001020000000006",
+                  "preferred-lifetime": 900,
+                  "prefix": "2001:db8:600::/56",
+                  "valid-lifetime": "infinite"
+                },
+                {
+                  "client-duid": "00030001020000000007",
+                  "iaid": 0,
+                  "prefix": "2001:db8:700::/56"
+                }
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/1"
+              },
+              "name": "GigabitEthernet0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-dhcpv6-two-client-associations": {
+    "native_sha256": "26306fba09b1f20f43369fab1102854304b2225ba7857a0cf84ef0c4d0eaf586",
+    "statements": 6,
+    "syntax_sha256": "b24b1de9853fc00bf7159fad3bcb18184c2c6a730271e0467ecb171aff4b5d6e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "server-pool": [
+            {
+              "dns-server": [],
+              "interfaces": [
+                "GigabitEthernet0/1"
+              ],
+              "mode": "stateful",
+              "name": "FIXED",
+              "profile": "ios",
+              "static-delegation": [
+                {
+                  "client-duid": "00030001020000000002",
+                  "iaid": 7,
+                  "prefix": "2001:db8:200::/56"
+                },
+                {
+                  "client-duid": "00030001020000000002",
+                  "iaid": 7,
+                  "prefix": "2001:db8:200:100::/56"
+                },
+                {
+                  "client-duid": "00030001020000000002",
+                  "iaid": 8,
+                  "preferred-lifetime": 1800,
+                  "prefix": "2001:db8:200:200::/56",
+                  "valid-lifetime": 7200
+                }
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/1"
+              },
+              "name": "GigabitEthernet0/1"
             }
           ]
         }
@@ -10202,7 +10355,26 @@
     "native_sha256": "fe7e8dec6106f7df8fc2f43c30b012cc503aeaeb5628c6bfb63bae8251e0e98f",
     "statements": 2,
     "syntax_sha256": "f968eb2130aa8cd97dfb4e70e2f47ff58c154a18b35782b469b1802e3b7efa7c",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "server-pool": [
+            {
+              "dns-server": [],
+              "mode": "stateful",
+              "name": "LAB-PD",
+              "profile": "ios",
+              "static-delegation": [
+                {
+                  "client-duid": "00030001000000000001",
+                  "prefix": "2001:db8:100::/48"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-ipv6-fhs": {
     "native_sha256": "11a87aa51aa688f249007baf2c2a15ee2cb1dd515da8ffe895c457329b04f94d",

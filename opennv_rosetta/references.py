@@ -1849,7 +1849,23 @@ def check_references(
             ref("static-inspection-vlan", index, vlan in vlans)
     for index, vlan in enumerate(protection.get("dhcp-vlan", []), start=1):
         ref("snooping-vlan", index, vlan in vlans)
-    for index, row in enumerate(device.get("dhcpv6", {}).get("relay", []), start=1):
+    dhcpv6 = device.get("dhcpv6", {})
+    if "nxos-source-interface" in dhcpv6 or any(
+        "source-interface" in row for row in dhcpv6.get("relay", [])
+    ):
+        # A global default can be inspected separately from a working relay.
+        # Preserve missing prerequisites as findings rather than enabling DHCP.
+        ref("dhcpv6-source-feature", 1, "dhcp" in nxos_features)
+        nx_sources = {name.lower() for name in interface_names}
+        if "nxos-source-interface" in dhcpv6:
+            ref(
+                "dhcpv6-global-source-interface",
+                1,
+                dhcpv6["nxos-source-interface"].lower() in nx_sources,
+            )
+    for index, row in enumerate(dhcpv6.get("relay", []), start=1):
+        if "source-interface" in row:
+            ref("dhcpv6-source-interface", index, row["source-interface"].lower() in nx_sources)
         if row["profile"] not in {"sonic", "vyos"}:
             ref("dhcpv6-relay-interface", index, row["interface"] in interface_names)
         if row["profile"] == "vyos":

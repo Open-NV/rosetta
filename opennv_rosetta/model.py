@@ -1239,6 +1239,7 @@ KEYS = {
     "vyos-af-policy": ("family", "kind", "direction"),
     "server-pool": ("profile", "name"),
     "local-pool": ("name",),
+    "static-delegation": ("prefix",),
     "address-prefix": ("prefix",),
     "omp-family": ("family",),
     "service": ("name",),

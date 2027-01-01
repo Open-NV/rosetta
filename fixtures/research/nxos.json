@@ -3316,5 +3316,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html",
     "assumption": "Only the first client has an explicit address-family receive limit. Check BGP adjacency, reflected paths, loop prevention and withdrawal separately.",
     "native": "router bgp 64512\n router-id 192.0.2.101\n neighbor 192.0.2.102\n  remote-as 64512\n  address-family ipv4 unicast\n   maximum-prefix 407\n   route-reflector-client\n neighbor 192.0.2.99\n  remote-as 64512\n  address-family ipv4 unicast\n   route-reflector-client\n!\n"
+  },
+  {
+    "id": "nxos-dhcpv6-inherit-and-override",
+    "feature": "dhcpv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html",
+    "assumption": "Compare the inherited global loopback on Ethernet1/1 with the explicit override on Ethernet1/2. Confirm actual IPv6 packet sources, return paths and DHCP activation on Nexus hardware.",
+    "native": "feature dhcp\nipv6 dhcp relay source-interface loopback 2\ninterface loopback2\n ipv6 address 2001:db8:2::1/128\ninterface loopback3\n ipv6 address 2001:db8:3::1/128\ninterface Ethernet1/1\n no switchport\n ipv6 address 2001:db8:11::1/64\n ipv6 dhcp relay address 2001:db8:4::53\ninterface Ethernet1/2\n no switchport\n ipv6 address 2001:db8:12::1/64\n ipv6 dhcp relay source-interface loopback 3\n ipv6 dhcp relay address 2001:db8:4::53\n"
+  },
+  {
+    "id": "nxos-dhcpv6-explicit-source-egress",
+    "feature": "dhcpv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/command-reference/config/b_n9k_config_commands_104x/m_i_cmds.html",
+    "assumption": "The source interface and server-facing egress are independent. Confirm that the egress reaches the server and that the return route reaches the selected loopback.",
+    "native": "feature dhcp\ninterface Loopback12\n ipv6 address 2001:db8:12::1/128\ninterface Ethernet1/7\n no switchport\n ipv6 address 2001:db8:7::1/64\ninterface Ethernet1/6\n no switchport\n ipv6 address 2001:db8:6::1/64\n ipv6 dhcp relay address 2001:db8:7::53 interface Ethernet 1/7\n ipv6 dhcp relay source-interface Loopback12\n"
   }
 ]

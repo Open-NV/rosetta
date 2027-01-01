@@ -9972,6 +9972,54 @@
       }
     }
   },
+  "iosxe-dhcpv6-fixed-and-dynamic": {
+    "native_sha256": "62788d232d24a985087486c89b0e6d48c7e98ce747fca38650097bc3c42b3d26",
+    "statements": 6,
+    "syntax_sha256": "3fe7a8cec23963fa4c6d4d4e06235389ebfd5e5a89490cf2764624b122afd0a3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "local-pool": [
+            {
+              "delegated-length": 56,
+              "name": "LAB-V6PD",
+              "prefix": "2001:db8:5100::/48"
+            }
+          ],
+          "server-pool": [
+            {
+              "dns-server": [],
+              "interfaces": [
+                "GigabitEthernet1"
+              ],
+              "mode": "stateful",
+              "name": "LAB-MANUAL",
+              "prefix-delegation": {
+                "local-pool": "LAB-V6PD"
+              },
+              "profile": "iosxe",
+              "static-delegation": [
+                {
+                  "client-duid": "00030001000000000001",
+                  "prefix": "2001:db8:100::/48"
+                }
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-dhcpv6-prefix-default": {
     "native_sha256": "c85a2e9dde01127242d57d36180e815524b0c31cdf12760b223dbba0a79edbff",
     "statements": 3,
@@ -10214,6 +10262,111 @@
                 }
               },
               "name": "GigabitEthernet0/0/3"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-dhcpv6-timed-static-and-dns": {
+    "native_sha256": "faa3990f0e7c2aaeb118a919a279f1aa21b559fd8342ba8555326a28c181ab86",
+    "statements": 7,
+    "syntax_sha256": "f6ef4d49c83f371e5edbf27837921d345ab049f2fa8e542a9173b793e1426580",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "server-pool": [
+            {
+              "address-prefix": [
+                {
+                  "preferred-lifetime": 1800,
+                  "prefix": "2001:db8:5::/64",
+                  "valid-lifetime": 3600
+                }
+              ],
+              "dns-server": [
+                "2001:db8:10::53"
+              ],
+              "interfaces": [
+                "GigabitEthernet1"
+              ],
+              "mode": "stateful",
+              "name": "ACCESS",
+              "profile": "iosxe",
+              "static-delegation": [
+                {
+                  "client-duid": "00030001020000000006",
+                  "preferred-lifetime": 900,
+                  "prefix": "2001:db8:600::/56",
+                  "valid-lifetime": "infinite"
+                },
+                {
+                  "client-duid": "00030001020000000007",
+                  "iaid": 0,
+                  "prefix": "2001:db8:700::/56"
+                }
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-dhcpv6-two-client-associations": {
+    "native_sha256": "3eeea58b63596320acd0b43b87d5584bc953a570e147bc36831df86c9171e6b2",
+    "statements": 6,
+    "syntax_sha256": "82549c32e136cbade99012035b219764bd41b02c0423132690c6c4c5c84c1c00",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "server-pool": [
+            {
+              "dns-server": [],
+              "interfaces": [
+                "GigabitEthernet1"
+              ],
+              "mode": "stateful",
+              "name": "FIXED",
+              "profile": "iosxe",
+              "static-delegation": [
+                {
+                  "client-duid": "00030001020000000002",
+                  "iaid": 7,
+                  "prefix": "2001:db8:200::/56"
+                },
+                {
+                  "client-duid": "00030001020000000002",
+                  "iaid": 7,
+                  "prefix": "2001:db8:200:100::/56"
+                },
+                {
+                  "client-duid": "00030001020000000002",
+                  "iaid": 8,
+                  "preferred-lifetime": 1800,
+                  "prefix": "2001:db8:200:200::/56",
+                  "valid-lifetime": 7200
+                }
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
             }
           ]
         }

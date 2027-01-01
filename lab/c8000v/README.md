@@ -926,3 +926,17 @@ python -m lab.c8000v.survey_report --points fixtures/captures/iosxe/c8000v-surve
 ```
 
 The second attempt timed out on `show running-config | include ^license boot level`. Only the point checks survived. Before another run, save the version and summary results separately and isolate the slow command.
+
+## DHCPv6 prefix delegation
+
+Run `lab/c8000v/run.sh build` and then `python -m lab.batch --iosxe dhcpv6-pd`
+from the repository root with the verified private image available. The
+[fixed plan](dhcpv6-pd.psv) sends 16 commands in one boot, including two
+local pools, static reservations, automatic delegation and Ethernet attachment.
+The run checks that targets are absent before it starts, then checks each
+command in its original context in two independent running configurations.
+
+Only the case ID, command outcome and two exact-match flags leave the guest.
+The [offline reader](replay_pd.py) rejects missing, reordered and contradictory
+results. A missing match can mean different output formatting or an omitted
+default. The probe cannot establish what a DHCP client receives.

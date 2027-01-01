@@ -3737,6 +3737,102 @@ def directflow_vectors(case):
     )
 
 
+def dhcpv6_vectors(platform, case):
+    """Independent expectations for client identity, lifetime pairs and relay scope."""
+    if platform in {"ios", "iosxe"}:
+        pool = {"profile": platform, "name": "SITE", "mode": "stateful", "dns-server": []}
+        binding = {"prefix": "2001:db8:100::/56", "client-duid": "0003000102000000000a"}
+        for tag, suffix, expected in (
+            ("implicit", "", {}),
+            ("zero", " iaid 0", {"iaid": 0}),
+            ("max", " iaid 4294967295", {"iaid": 4294967295}),
+            (
+                "finite",
+                " iaid 7 lifetime 7200 1800",
+                {"iaid": 7, "valid-lifetime": 7200, "preferred-lifetime": 1800},
+            ),
+            (
+                "unlimited",
+                " lifetime infinite infinite",
+                {"valid-lifetime": "infinite", "preferred-lifetime": "infinite"},
+            ),
+            (
+                "preferred",
+                " lifetime infinite 900",
+                {"valid-lifetime": "infinite", "preferred-lifetime": 900},
+            ),
+        ):
+            yield case(
+                "dhcpv6-static-" + tag,
+                "ipv6 dhcp pool SITE\n prefix-delegation 2001:DB8:100::/56 0003000102000000000A"
+                + suffix,
+                dhcpv6={"server-pool": [{**pool, "static-delegation": [{**binding, **expected}]}]},
+            )
+        for name, length, suffix, expected in (
+            ("0", 56, "", {}),
+            (
+                "DYNAMIC",
+                60,
+                " lifetime 7200 900",
+                {"valid-lifetime": 7200, "preferred-lifetime": 900},
+            ),
+            (
+                "SUBNETS",
+                64,
+                " lifetime infinite 3600",
+                {"valid-lifetime": "infinite", "preferred-lifetime": 3600},
+            ),
+        ):
+            yield case(
+                f"dhcpv6-dynamic-{length}",
+                f"ipv6 local pool {name} 2001:db8:200::/48 {length}\n"
+                f"ipv6 dhcp pool SITE\n prefix-delegation pool {name}{suffix}",
+                dhcpv6={
+                    "local-pool": [
+                        {"name": name, "prefix": "2001:db8:200::/48", "delegated-length": length}
+                    ],
+                    "server-pool": [
+                        {**pool, "prefix-delegation": {"local-pool": name, **expected}}
+                    ],
+                },
+            )
+    if platform == "nxos":
+        port = "Ethernet1/1"
+        for name, default, override in (
+            ("default", True, False),
+            ("local", False, True),
+            ("both", True, True),
+        ):
+            commands = ["feature dhcp"]
+            config = {}
+            if default:
+                commands.append("ipv6 dhcp relay source-interface loopback 2")
+                config["nxos-source-interface"] = "Loopback2"
+            interfaces = []
+            for number, enabled in ((2, default), (3, override)):
+                if enabled:
+                    source = f"Loopback{number}"
+                    address = f"2001:db8:{number}::1/128"
+                    commands.extend([f"interface {source}", f" ipv6 address {address}"])
+                    interfaces.append(
+                        {"name": source, "config": {"name": source, "address": [address]}}
+                    )
+            interfaces.append({"name": port, "config": {"name": port}})
+            commands.append(f"interface {port}")
+            relay = {"profile": platform, "interface": port, "servers": ["2001:db8::53"]}
+            if override:
+                commands.append(" ipv6 dhcp relay source-interface loopback 3")
+                relay["source-interface"] = "Loopback3"
+            commands.append(" ipv6 dhcp relay address 2001:db8::53")
+            yield case(
+                "dhcpv6-relay-source-" + name,
+                "\n".join(commands),
+                system={"config": {"nxos-feature": ["dhcp"]}},
+                interfaces={"interface": interfaces},
+                dhcpv6={**config, "relay": [relay]},
+            )
+
+
 def vectors(platform):
     port = PORTS[platform]
     xr = platform == "iosxr"
@@ -5807,6 +5903,7 @@ def vectors(platform):
     if platform == "eos":
         yield from directflow_vectors(case)
     yield from interface_icmp_vectors(platform, port, case)
+    yield from dhcpv6_vectors(platform, case)
     if managed:
         yield from managed_group_vectors(case)
         for enabled in (True, False):

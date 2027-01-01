@@ -214,6 +214,24 @@ module opennv-rosetta {
       must "profile = 'eos' or not(interface)";
     }
   }
+  typedef dhcpv6-delegation-lifetime {
+    type union {
+      type uint32 { range "60..max"; }
+      type enumeration { enum infinite; }
+    }
+  }
+
+  grouping dhcpv6-delegation-lifetimes {
+    leaf valid-lifetime {
+      type dhcpv6-delegation-lifetime;
+      must "../preferred-lifetime";
+    }
+    leaf preferred-lifetime {
+      type dhcpv6-delegation-lifetime;
+      must "../valid-lifetime = 'infinite' or . <= ../valid-lifetime";
+    }
+  }
+
   grouping ospfv2-intervals {
     leaf hello-interval { type uint16 { range "1..65535"; } units seconds; }
     leaf dead-interval { type uint16 { range "1..65535"; } units seconds; }
@@ -6907,6 +6925,7 @@ module opennv-rosetta {
     }
     container dhcpv6 {
       description "Profile-bound DHCPv6 relay and selected server-pool declarations.";
+      leaf nxos-source-interface { type identifier; }
       list relay {
         key "profile interface";
         ordered-by user;
@@ -6916,6 +6935,11 @@ module opennv-rosetta {
         leaf outgoing-interface { type identifier; }
         leaf relay-profile { type identifier; }
         leaf source-address { type ip-literal; }
+        leaf source-interface {
+          type identifier;
+          must "../profile = 'nxos'";
+          description "Explicit per-interface override of the global DHCPv6 relay source.";
+        }
         leaf server-vrf { type identifier; }
         leaf-list listen-interface { type identifier; ordered-by user; }
         list listen-address {
@@ -6937,7 +6961,7 @@ module opennv-rosetta {
       list local-pool {
         key name;
         ordered-by user;
-        description "Local IPv6 address space referenced for IOS XE prefix delegation.";
+        description "Local IPv6 address space referenced for IOS and autonomous IOS XE prefix delegation.";
         leaf name { type identifier; }
         leaf prefix { type string { length "2..64"; } mandatory true; }
         leaf delegated-length { type uint8 { range "1..128"; } mandatory true; }
@@ -6958,16 +6982,28 @@ module opennv-rosetta {
         leaf domain-name { type string { length "1..253"; } }
         container prefix-delegation {
           presence "A local prefix pool is bound to the server.";
+          must "(../profile = 'ios' or ../profile = 'iosxe') and ../mode = 'stateful'";
           leaf local-pool {
             type leafref { path "../../../local-pool/name"; }
             mandatory true;
           }
-          leaf valid-lifetime { type uint32 { range "1..max"; } mandatory true; }
-          leaf preferred-lifetime {
-            type uint32 { range "1..max"; }
+          uses dhcpv6-delegation-lifetimes;
+        }
+        list static-delegation {
+          key prefix;
+          ordered-by user;
+          must "(../profile = 'ios' or ../profile = 'iosxe') and ../mode = 'stateful'";
+          leaf prefix { type string { length "2..64"; } }
+          leaf client-duid {
+            type string { pattern '([0-9a-f]{2}){3,130}'; }
             mandatory true;
-            must ". <= ../valid-lifetime";
+            description "Opaque client identifier in hexadecimal, including leading zeros.";
           }
+          leaf iaid {
+            type uint32;
+            description "Explicit identity association ID. Absence is different from zero.";
+          }
+          uses dhcpv6-delegation-lifetimes;
         }
         list address-prefix {
           key prefix;
