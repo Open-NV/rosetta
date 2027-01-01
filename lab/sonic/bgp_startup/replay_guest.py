@@ -178,8 +178,56 @@ class Replay(base.Trial):
         require(json.loads(run("sonic-cfggen", "-d", "--print-data")) == self.config)
         require(active() == base.EXPECTED_ACTIVE)
 
+    def originate(self, add, all_routes=False):
+        if all_routes or len(sys.argv) == 5:
+            return super().originate(add, all_routes)
+        # Keep the networks in the local BGP table. Only the export policy
+        # changes during this second experiment.
+        self.report["phase"] = "release" if add else "hold"
+        hold = json.loads(sys.argv[5])
+        target = self.config if add else {"DEVICE_METADATA": self.config["DEVICE_METADATA"], **hold}
+        expected = list(base.EXPECTED_ACTIVE)
+        for suffix in ("", "-V6"):
+            name = "TO-PARTNER" + suffix
+            key = name + "|5"
+            db_key = "ROUTE_MAP|" + key
+            if add:
+                require(redis("DEL", db_key) == "1")
+            else:
+                rule = hold["ROUTE_MAP"][key]
+                require(rule == {"route_operation": "deny", "match_prefix_set": "LOCAL" + suffix})
+                require(
+                    redis(
+                        "HSET",
+                        db_key,
+                        "route_operation",
+                        "deny",
+                        "match_prefix_set",
+                        rule["match_prefix_set"],
+                    )
+                    == "2"
+                )
+                start = expected.index("route-map " + name + " permit 10")
+                expected[start:start] = ["route-map " + name + " deny 5", expected[start + 1]]
+        require(json.loads(run("sonic-cfggen", "-d", "--print-data")) == target)
+        wait_for(lambda: active() == expected, 12)
+        snapshot = active()
+        require(snapshot == expected)
+        self.report.setdefault("live_rules", {})["release" if add else "hold"] = snapshot
+
     def observe(self, stage):
-        super().observe(stage)
+        if len(sys.argv) == 6 and stage == "removed":
+            # The peer has confirmed withdrawal. Both local routes must
+            # still be present along with the permitted partner route.
+            for version in (4, 6):
+                routes = json.loads(vty(f"show bgp ipv{version} unicast json"))["routes"]
+                prefixes = (*base.REMOTE[version], *base.LOCAL[version])
+                require(set(routes) <= set(prefixes))
+                bits = "".join("1" if routes.get(prefix) else "0" for prefix in prefixes)
+                self.report["routes"].setdefault(stage, {})[str(version)] = bits
+                require(bits == "1011")
+        else:
+            super().observe(stage)
         require(self.manager.poll() is None)
         if stage not in ("before", "advertised", "withdrawn", "restored"):
             return
