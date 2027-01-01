@@ -104,6 +104,7 @@ def main() -> int:
         "dns-probe",
         "pref64",
         "pref64-wire",
+        "cdp-wire",
         "bridgeaging",
         "bridgepolicy",
         "bridgeisolation",
@@ -156,6 +157,8 @@ def main() -> int:
     )
     if phase == "ipfix":
         guest_probe = "observability"
+    if phase == "cdp-wire":
+        guest_probe = "cdp_wire"
     if phase == "pref64-wire":
         guest_probe = "pref64_wire"
     extra = phase == "extra"
@@ -292,6 +295,7 @@ def main() -> int:
             "ethernet_tunnels",
             "lacp",
             "pref64_wire",
+            "cdp_wire",
             "bridgeaging",
             "bridgepolicy",
             "bridgeisolation",
@@ -557,9 +561,17 @@ def main() -> int:
             f"type=bind,src={sig_path},dst=/inputs/{iso_name}.minisig,readonly",
             "--volume",
             f"{scratch_dir}:/scratch:rw",
-            *(bridge_launch_options() if phase in {"bridgeisolation", "bridgeproxy"} else []),
+            *(
+                bridge_launch_options()
+                if phase in {"bridgeisolation", "bridgeproxy", "cdp-wire"}
+                else []
+            ),
             image_name,
-            *(["/lab/run-container.sh"] if phase in {"bridgeisolation", "bridgeproxy"} else []),
+            *(
+                ["/lab/run-container.sh"]
+                if phase in {"bridgeisolation", "bridgeproxy", "cdp-wire"}
+                else []
+            ),
             *phase_args,
         ]
         container_id = subprocess.run(

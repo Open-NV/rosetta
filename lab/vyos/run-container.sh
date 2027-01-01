@@ -15,7 +15,7 @@ if [ "${1:-basic}" = extra ]; then
     exec timeout --signal=TERM --kill-after=20s 22m expect -f /lab/run-vyos-extra.exp "$iso" /scratch
 fi
 case "${1:-basic}" in
-    bridgepolicy|bridgeaging|bridgeisolation|bridgeproxy|observability|ipfix|rpfpolicy|urpf|ethernet-tunnels|vrrp|rip|rip-guard|rip-static|rip-export|bfd-static|vxlan|macsec|packet-monitor|vpn-policy|vpn-role|macsec-policy|macsec-recovery|qos|qinq|forwarding|nat44|gre|failover|lacp|dns-probe|relayguard|relayprobe|pref64-wire|dhcp-lease|pref64)
+    bridgepolicy|bridgeaging|bridgeisolation|bridgeproxy|observability|ipfix|rpfpolicy|urpf|ethernet-tunnels|vrrp|rip|rip-guard|rip-static|rip-export|bfd-static|vxlan|macsec|packet-monitor|vpn-policy|vpn-role|macsec-policy|macsec-recovery|qos|qinq|forwarding|nat44|gre|failover|lacp|dns-probe|relayguard|relayprobe|cdp-wire|pref64-wire|dhcp-lease|pref64)
         probe=/scratch/probe.py
         # Supply only the probe to the guest. Pad the raw read-only disk to a block boundary.
         n=$(stat -c %s "$probe")

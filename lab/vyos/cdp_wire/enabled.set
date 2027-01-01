@@ -1,0 +1,2 @@
+set service lldp interface eth0
+set service lldp legacy-protocols cdp
