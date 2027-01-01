@@ -1,0 +1,31 @@
+{
+  "platform": "iosxe",
+  "release": "17.18.5",
+  "image": "c8000v-universalk9_8G_serial.17.18.05.qcow2",
+  "image_sha512": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "source": "https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5",
+  "emulator": "QEMU x86_64 TCG, snapshot disk, isolated NICs",
+  "resources": {
+    "cpus": 1,
+    "container_memory_gib": 6,
+    "network": "none",
+    "host_mounts": false
+  },
+  "started_utc": "2027-01-01T05:32:51Z",
+  "runner_image_id": "sha256:de07a69784df4e89badf8b2030f91a2049d2f64c2298fd339b079aa09e85db0a",
+  "runner_sha256": {
+    "lab/c8000v/Dockerfile": "55dc159f1effe29444e37c70c2e70587984f317be019c5341e3cf6e3aa17daf6",
+    "lab/c8000v/run.sh": "dfaa6975ff1f0c55e03ca929bdcf44672c94943a966050e074c9381a64495db9",
+    "lab/c8000v/run-container.sh": "7410fa2e76ba9774f0dedc9a9a49b64a4fe60a91c113165aba70a2e1d3870ddf",
+    "lab/c8000v/run-c8000v.exp": "89b5497093da051c82842297221e1cd2fdf8512c8370c0029909706242ca2735",
+    "lab/c8000v/run-c8000v-survey.exp": "9be212f564ef8c38d2591052c3b309006b83e048965b64d985d74dff05cc7d60",
+    "lab/c8000v/survey_report.py": "77275ec2ec8834ea28bedb54a0c89887d4777dde78e04ce8e2ed7255a99345c3"
+  },
+  "artifact_sha256": {
+    "levels.psv": "43104837704a4040d548e489eb1f0a455ed888611c37484a72661d3049d2e4a2",
+    "observations.json": "de1d8211950e3e713011a2d72293e626a11315d7c411561c2a569b2e31b323bb"
+  },
+  "outcome": "partial",
+  "scope": "Two independent reads on the same isolated boot matched the C8000V, IOS XE 17.18.5 and autonomous mode. Both license summaries reported no licenses in use. No recognized current or next package pair was captured. This does not establish entitlement, explain a command rejection or qualify a feature. Only EXEC session display settings changed.",
+  "finished_utc": "2027-01-01T05:52:36Z"
+}

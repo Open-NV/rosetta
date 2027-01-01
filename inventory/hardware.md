@@ -790,6 +790,118 @@ Assume copper RJ45 with every selected rate supported. Check the advertised set 
 
 **Verification required**  Confirm the saved speed list and reported partner capabilities. Test a peer with one common rate and a peer with no common rate.
 
+### ios-rep-transit
+
+**Cisco REP** · Catalyst 3750, IOS 15.0(2)SE · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/configuration/guide/scg3750/swrep.html)
+
+Ordinary transit port at the lowest segment number. Other segment ports are outside the fragment.
+
+**Verification required**  Check that the port joins the expected segment without an edge role.
+
+### ios-rep-preferred
+
+**Cisco REP** · Catalyst 3750, IOS 15.0(2)SE · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/configuration/guide/scg3750/swrep.html)
+
+An internal port requests preference on the highest segment ID.
+
+**Verification required**  Check the alternate port after a failure. Preference alone cannot prove election.
+
+### ios-rep-edge-stp
+
+**Cisco REP** · Catalyst 3750, IOS 15.0(2)SE · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/configuration/guide/scg3750/swrep.html)
+
+An edge without the primary flag requests topology notifications to an adjacent STP network.
+
+**Verification required**  Inspect the secondary designation and confirm a remote MAC flush on a topology change.
+
+### ios-rep-boundary
+
+**Cisco REP** · Catalyst 3750, IOS 15.0(2)SE · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/configuration/guide/scg3750/swrep.html)
+
+One end faces equipment that does not speak REP. The local preference is explicit.
+
+**Verification required**  Check the boundary role and forwarding on the adjacent non-REP network.
+
+### ios-rep-boundary-primary
+
+**Cisco REP** · Catalyst 3750, IOS 15.0(2)SE · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/configuration/guide/scg3750/swrep.html)
+
+The primary edge requests change notifications on a disjoint list of other segments.
+
+**Verification required**  Verify receipt on each named segment and absence on an unrelated segment.
+
+### ios-rep-notify-port
+
+**Cisco REP** · Catalyst 3750, IOS 15.0(2)SE · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/configuration/guide/scg3750/swrep.html)
+
+The change notification targets a different physical port.
+
+**Verification required**  Verify the configured destination and observe topology change notification delivery.
+
+### ios-rep-primary-offset
+
+**Cisco REP** · Catalyst 3750, IOS 15.0(2)SE · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/configuration/guide/scg3750/swrep.html)
+
+The secondary edge is the alternate for two VLANs. Time automatic preemption after a single failure.
+
+**Verification required**  Verify that the secondary blocks VLANs 20 and 21 after recovery. Check VLAN 22 independently.
+
+### ios-rep-partner
+
+**Cisco REP** · Catalyst 3750, IOS 15.0(2)SE · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/configuration/guide/scg3750/swrep.html)
+
+A synthetic neighbor of the primary edge uses the same explicit link timer and VLAN list.
+
+**Verification required**  Verify adjacency, matching link timers, and bidirectional forwarding under load.
+
+### ios-rep-primary-preferred
+
+**Cisco REP** · Catalyst 3750, IOS 15.0(2)SE · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/configuration/guide/scg3750/swrep.html)
+
+A preferred alternate is expected elsewhere on this segment. Leave the delay at its upper bound.
+
+**Verification required**  Confirm the elected alternate and measure the delay after restoring the failed link.
+
+### ios-rep-primary-id
+
+**Cisco REP** · Catalyst 3750, IOS 15.0(2)SE · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/configuration/guide/scg3750/swrep.html)
+
+The 16-digit hexadecimal alternate identifier is synthetic and must be replaced with an observed port ID.
+
+**Verification required**  Match the alternate by ID, confirm VLAN 92 is blocked there and measure the shortest automatic delay.
+
+### ios-rep-primary-positive
+
+**Cisco REP** · Catalyst 3750, IOS 15.0(2)SE · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/configuration/guide/scg3750/swrep.html)
+
+Offset 4 counts from the primary edge. No automatic preemption is requested.
+
+**Verification required**  Confirm which port is fourth and check the blocked VLANs after supervised manual preemption.
+
+### ios-rep-two-edges
+
+**Cisco REP** · Catalyst 3750, IOS 15.0(2)SE · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/configuration/guide/scg3750/swrep.html)
+
+Both ring ends terminate on this switch. The administrative VLAN is explicitly selected.
+
+**Verification required**  Read back both edge roles and test recovery after a single transit link fails.
+
+### ios-rep-bundle
+
+**Cisco REP** · Catalyst 3750, IOS 15.0(2)SE · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/configuration/guide/scg3750/swrep.html)
+
+Apply REP to the logical trunk at the top of the documented channel range. The members are omitted.
+
+**Verification required**  Verify member loss and total bundle loss separately while observing the alternate port.
+
+### ios-rep-bare-id
+
+**Cisco REP** · Catalyst 3750, IOS 15.0(2)SE · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/configuration/guide/scg3750/swrep.html)
+
+The Catalyst example omits the id keyword used in the syntax table. Retain that spelling for review.
+
+**Verification required**  Check acceptance of the bare synthetic ID on this exact release and compare the displayed configuration.
+
 ## [iosxe](../fixtures/hardware/iosxe.json)
 
 ### iosxe-c9300-ptp-boundary
@@ -1351,6 +1463,118 @@ Assume copper RJ45 with every selected rate supported. Check the advertised set 
 Assume copper RJ45 with every selected rate supported. Check the advertised set and peer capabilities before testing the negotiated rate.
 
 **Verification required**  Confirm the saved speed list and reported partner capabilities. Test a peer with one common rate and a peer with no common rate.
+
+### iosxe-rep-transit
+
+**Cisco REP** · Standalone IOS XE 17.x with a REP-capable Ethernet switch port · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_lsw-cfg-rep.html)
+
+Ordinary transit port at the lowest segment number. Other segment ports are outside the fragment.
+
+**Verification required**  Check that the port joins the expected segment without an edge role.
+
+### iosxe-rep-preferred
+
+**Cisco REP** · Standalone IOS XE 17.x with a REP-capable Ethernet switch port · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_lsw-cfg-rep.html)
+
+An internal port requests preference on the highest segment ID.
+
+**Verification required**  Check the alternate port after a failure. Preference alone cannot prove election.
+
+### iosxe-rep-edge-stp
+
+**Cisco REP** · Standalone IOS XE 17.x with a REP-capable Ethernet switch port · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_lsw-cfg-rep.html)
+
+An edge without the primary flag requests topology notifications to an adjacent STP network.
+
+**Verification required**  Inspect the secondary designation and confirm a remote MAC flush on a topology change.
+
+### iosxe-rep-boundary
+
+**Cisco REP** · Standalone IOS XE 17.x with a REP-capable Ethernet switch port · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_lsw-cfg-rep.html)
+
+One end faces equipment that does not speak REP. The local preference is explicit.
+
+**Verification required**  Check the boundary role and forwarding on the adjacent non-REP network.
+
+### iosxe-rep-boundary-primary
+
+**Cisco REP** · Standalone IOS XE 17.x with a REP-capable Ethernet switch port · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_lsw-cfg-rep.html)
+
+The primary edge requests change notifications on a disjoint list of other segments.
+
+**Verification required**  Verify receipt on each named segment and absence on an unrelated segment.
+
+### iosxe-rep-notify-port
+
+**Cisco REP** · Standalone IOS XE 17.x with a REP-capable Ethernet switch port · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_lsw-cfg-rep.html)
+
+The change notification targets a different physical port.
+
+**Verification required**  Verify the configured destination and observe topology change notification delivery.
+
+### iosxe-rep-primary-offset
+
+**Cisco REP** · Standalone IOS XE 17.x with a REP-capable Ethernet switch port · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_lsw-cfg-rep.html)
+
+The secondary edge is the alternate for two VLANs. Time automatic preemption after a single failure.
+
+**Verification required**  Verify that the secondary blocks VLANs 20 and 21 after recovery. Check VLAN 22 independently.
+
+### iosxe-rep-partner
+
+**Cisco REP** · Standalone IOS XE 17.x with a REP-capable Ethernet switch port · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_lsw-cfg-rep.html)
+
+A synthetic neighbor of the primary edge uses the same explicit link timer and VLAN list.
+
+**Verification required**  Verify adjacency, matching link timers, and bidirectional forwarding under load.
+
+### iosxe-rep-primary-preferred
+
+**Cisco REP** · Standalone IOS XE 17.x with a REP-capable Ethernet switch port · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_lsw-cfg-rep.html)
+
+A preferred alternate is expected elsewhere on this segment. Leave the delay at its upper bound.
+
+**Verification required**  Confirm the elected alternate and measure the delay after restoring the failed link.
+
+### iosxe-rep-primary-id
+
+**Cisco REP** · Standalone IOS XE 17.x with a REP-capable Ethernet switch port · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_lsw-cfg-rep.html)
+
+The 16-digit hexadecimal alternate identifier is synthetic and must be replaced with an observed port ID.
+
+**Verification required**  Match the alternate by ID, confirm VLAN 92 is blocked there and measure the shortest automatic delay.
+
+### iosxe-rep-primary-positive
+
+**Cisco REP** · Standalone IOS XE 17.x with a REP-capable Ethernet switch port · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_lsw-cfg-rep.html)
+
+Offset 4 counts from the primary edge. No automatic preemption is requested.
+
+**Verification required**  Confirm which port is fourth and check the blocked VLANs after supervised manual preemption.
+
+### iosxe-rep-two-edges
+
+**Cisco REP** · Standalone IOS XE 17.x with a REP-capable Ethernet switch port · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_lsw-cfg-rep.html)
+
+Both ring ends terminate on this switch. The administrative VLAN is explicitly selected.
+
+**Verification required**  Read back both edge roles and test recovery after a single transit link fails.
+
+### iosxe-rep-append-vlans
+
+**Cisco REP** · Standalone IOS XE 17.x with a REP-capable Ethernet switch port · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_lsw-cfg-rep.html)
+
+IOS XE appends nonoverlapping VLANs for the same alternate port.
+
+**Verification required**  Confirm that all four VLANs are present on the alternate and the intervening VLANs are unaffected.
+
+### iosxe-rep-fast-timers
+
+**Cisco REP** · Catalyst 9400, IOS XE 17.13, REP link status layer timers · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9400/software/release/17-13/command_reference/b_1713_9400_cr/layer_2_3_commands.pdf#page=55)
+
+Synthetic fast timers on a supported platform. Verify both ends and observe CPU load before introducing failures.
+
+**Verification required**  Read back retries before the age timer and measure fault detection during a controlled single-link loss.
 
 ## [iosxe_sdwan](../fixtures/hardware/iosxe_sdwan.json)
 

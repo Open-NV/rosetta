@@ -4,14 +4,14 @@
 
 Lab target — [Catalyst 8000V](https://developer.cisco.com/docs/modeling-labs/cat-8000v/) for routing. Check Catalyst hardware for switching.
 
-Of 211 feature families, **171** have primary examples, **156** have strict offline cases and **81** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 212 feature families, **172** have primary examples, **156** have strict offline cases and **81** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
 | T | 8 | Cisco reports a passing CML test for a subset. See the image-specific references below. |
 | V | 79 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
 | P | 67 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
-| H | 18 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
+| H | 19 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
 | ? | 7 | Unresolved applicability or lab path. Do not assume support. |
 | - | 32 | Outside this profile's intended role. No equivalent is asserted. |
 
@@ -45,7 +45,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Configuration transactions | V | [local-readback 1147](#source-1147) · [local-readback 1187](#source-1187) | [Path](../schema/search.md#match-iosxe-configuration-transactions) | [Strict 5](../../fixtures/research/iosxe.json#L1060) | Archive, checkpoint, rollback, commit confirmed and persistence |
 | Event automation | V | [local-readback 1397](#source-1397) | — | [Strict 7](../../fixtures/research/iosxe.json#L451) | Applet, scheduler, event trigger, on-box script and restricted runtime |
 | Zero-touch provisioning | P | — | — | [Vector 5](../../fixtures/typed/iosxe.json#L5915) · [Strict 4](../../fixtures/research/iosxe.json#L1277) | DHCP options, identity, bootstrap, template assignment, image drift |
-| Licensing | P | [documented 1422](#source-1422) · [documented 1423](#source-1423) · [local-incomplete 1426](#source-1426) · [local-incomplete 1428](#source-1428) | [Path](../schema/search.md#match-iosxe-licensing) | [Vector 2](../../fixtures/typed/iosxe.json#L4771) · [Strict 17](../../fixtures/research/iosxe.json#L1284) | Entitlements, evaluation tags, feature gates and offline registration |
+| Licensing | P | [documented 1422](#source-1422) · [documented 1423](#source-1423) · [local-incomplete 1426](#source-1426) · [local-incomplete 1428](#source-1428) · [local-incomplete 1688](#source-1688) · [local-incomplete 1689](#source-1689) | [Path](../schema/search.md#match-iosxe-licensing) | [Vector 2](../../fixtures/typed/iosxe.json#L4771) · [Strict 17](../../fixtures/research/iosxe.json#L1284) | Entitlements, evaluation tags, feature gates and offline registration |
 
 ## API
 
@@ -108,6 +108,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Bridging and FDB | P | [documented 1649](#source-1649) | [Path](../schema/search.md#match-iosxe-bridging-and-fdb) | [Vector 3](../../fixtures/typed/iosxe.json#L4071) · [Strict 12](../../fixtures/research/iosxe.json#L1515) · [Inspect 1](../../fixtures/research/iosxe.json#L1074) | Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast and multicast flood blocking |
 | STP | P | — | [Path](../schema/search.md#match-iosxe-stp) | [Strict 3](../../fixtures/research/iosxe.json#L563) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | P | [documented 1281](#source-1281) | [Path](../schema/search.md#match-iosxe-stp-edge-protection) | [Vector 1](../../fixtures/typed/iosxe.json#L2993) · [Strict 4](../../fixtures/research/iosxe.json#L3573) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
+| Cisco REP | H | — | — | [Plan 14](../../fixtures/hardware/iosxe.json#L633) | Ethernet ring segment IDs, edge roles, link timers, topology change notices, administrative VLANs, alternate ports and preemption |
 | Storm control | P | [documented 896](#source-896) | [Path](../schema/search.md#match-iosxe-storm-control) | [Strict 1](../../fixtures/research/iosxe.json#L556) · [Plan 3](../../fixtures/hardware/iosxe.json#L345) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
 | CDP | T | [vendor-pass 12](#source-12) | [Path](../schema/search.md#match-iosxe-cdp) | [Strict 3](../../fixtures/research/iosxe.json#L941) | Version, timers, holdtime, global and per-interface overrides |
 | LLDP | V | [local-readback 1142](#source-1142) · [local-readback 1183](#source-1183) | [Path](../schema/search.md#match-iosxe-lldp) | [Vector 6](../../fixtures/typed/iosxe.json#L1851) · [Strict 1](../../fixtures/research/iosxe.json#L353) | Transmit/receive, timers, optional TLVs, management addresses and MED |
@@ -1829,3 +1830,15 @@ Explicit controls for unknown multicast and unicast flooding on switched egress.
 **documented** · [Catalyst 9300 IOS XE 17.15](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/ip_multicast_routing.html)
 
 Add or remove a static router port per VLAN. Check dynamic discovery, group state and forwarding on the target.
+
+### Source 1688
+
+**local-incomplete** · [Catalyst 8000V 17.18.05 software levels trial 1](../../fixtures/captures/iosxe/c8000v-levels/trial-1/provenance.json)
+
+The router reached the privileged prompt. The shared setup timed out before either software query, so the dedicated check now stays in EXEC mode.
+
+### Source 1689
+
+**local-incomplete** · [Catalyst 8000V 17.18.05 software levels trial 2](../../fixtures/captures/iosxe/c8000v-levels/trial-2/provenance.json)
+
+Two version and usage checks on one autonomous guest matched. The summary reported no licenses in use. The reader could not verify the active and next software packages. No settings were saved or licenses changed.

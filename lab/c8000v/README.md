@@ -871,6 +871,32 @@ Use the [saved observations](../../docs/iosxe-management.md) for routine tests. 
 
 The [management script](run-c8000v-management.exp) supplies fresh random material for the synthetic user, checks its privilege without storing any credentials and recognizes only the exact synthetic banner. No login, applet execution, file transfer or external connection is part of this test. It checks temporary capture parameters twice before issuing the removal command. There is no capture start or payload display. The guest and its temporary configuration disappear on teardown.
 
+## Check the reported software levels
+
+The `levels` run checks what the standalone router reports about its software. It takes two readings of `show version` and `show license summary` in one boot. It skips the packet capture setup and the filtered running configuration query that timed out in the previous survey. Only recognized labels go into the result. The runner never sets a license level or registers the router.
+
+Our [first attempt](../../fixtures/captures/iosxe/c8000v-levels/trial-1/provenance.json) timed out when the shared runner tried to set up a test hostname. The dedicated check now stays at the factory command prompt and only sets terminal length and width for that session.
+
+The [second boot](../../fixtures/captures/iosxe/c8000v-levels/trial-2/provenance.json) took 19 minutes and 45 seconds including setup and cleanup. Both reads identified the autonomous Catalyst 8000V running IOS XE 17.18.5. The license summary twice reported no licenses in use. We could not identify the current or next package. This finding applies to this guest alone.
+
+Replay the saved observations in seconds without starting Docker.
+
+```sh
+python -m lab.c8000v.survey_report --levels fixtures/captures/iosxe/c8000v-levels/trial-2/levels.psv
+```
+
+For a fresh measurement, use the verified image and a private cache after rebuilding the local runner. From the repository root, run the following commands.
+
+```sh
+export ROSETTA_CACHE_DIR="$(mktemp -d)"
+bash lab/c8000v/run.sh levels
+python -m lab.c8000v.survey_report --levels "$ROSETTA_CACHE_DIR/captures/c8000v-levels.psv"
+```
+
+The [batch scheduler](../README.md#parallel-lab-batches) also accepts `--iosxe levels`. For that option, use the `c8000v/captures` directory in the private batch folder. A completed boot can still leave the package unknown. The reader requires matching version observations, an identifiable platform, release and mode, and one current and next value for each package row. A missing or ambiguous table yields `null`. The separate usage output cannot establish entitlement or explain a specific command rejection.
+
+Cisco describes the [current and next reboot columns for Catalyst 8000V](https://www.cisco.com/c/en/us/td/docs/routers/C8000V/configure-licenses-throughput-c8000v.pdf#page=5).
+
 ## Software levels and inactive capture points
 
 Use the saved reports for ordinary testing. A new `survey` boot checks software information and two temporary Ethernet capture setups in one isolated guest. It leaves licensing unchanged. It never starts recording, displays buffers, sends traffic or exports data.

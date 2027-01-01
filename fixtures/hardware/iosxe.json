@@ -628,5 +628,131 @@
     "native": "interface GigabitEthernet1/0/1\n port-settings speed auto-list 10 100 1000 autoneg enable\n!\n",
     "scope": "Cisco Catalyst 9400, IOS XE 26.x copper port",
     "verification": "Confirm the saved speed list and reported partner capabilities. Test a peer with one common rate and a peer with no common rate."
+  },
+  {
+    "id": "iosxe-rep-transit",
+    "feature": "Cisco REP",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_lsw-cfg-rep.html",
+    "assumption": "Ordinary transit port at the lowest segment number. Other segment ports are outside the fragment.",
+    "native": "interface GigabitEthernet1/0/1\n switchport mode trunk\n rep segment 1\n!\n",
+    "scope": "Standalone IOS XE 17.x with a REP-capable Ethernet switch port",
+    "verification": "Check that the port joins the expected segment without an edge role."
+  },
+  {
+    "id": "iosxe-rep-preferred",
+    "feature": "Cisco REP",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_lsw-cfg-rep.html",
+    "assumption": "An internal port requests preference on the highest segment ID.",
+    "native": "interface GigabitEthernet1/0/1\n switchport mode trunk\n rep segment 1024 preferred\n!\n",
+    "scope": "Standalone IOS XE 17.x with a REP-capable Ethernet switch port",
+    "verification": "Check the alternate port after a failure. Preference alone cannot prove election."
+  },
+  {
+    "id": "iosxe-rep-edge-stp",
+    "feature": "Cisco REP",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_lsw-cfg-rep.html",
+    "assumption": "An edge without the primary flag requests topology notifications to an adjacent STP network.",
+    "native": "interface GigabitEthernet1/0/1\n switchport mode trunk\n rep segment 32 edge\n rep stcn stp\n!\n",
+    "scope": "Standalone IOS XE 17.x with a REP-capable Ethernet switch port",
+    "verification": "Inspect the secondary designation and confirm a remote MAC flush on a topology change."
+  },
+  {
+    "id": "iosxe-rep-boundary",
+    "feature": "Cisco REP",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_lsw-cfg-rep.html",
+    "assumption": "One end faces equipment that does not speak REP. The local preference is explicit.",
+    "native": "interface GigabitEthernet1/0/1\n switchport mode trunk\n rep segment 32 edge no-neighbor preferred\n!\n",
+    "scope": "Standalone IOS XE 17.x with a REP-capable Ethernet switch port",
+    "verification": "Check the boundary role and forwarding on the adjacent non-REP network."
+  },
+  {
+    "id": "iosxe-rep-boundary-primary",
+    "feature": "Cisco REP",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_lsw-cfg-rep.html",
+    "assumption": "The primary edge requests change notifications on a disjoint list of other segments.",
+    "native": "interface GigabitEthernet1/0/1\n switchport mode trunk\n rep segment 33 edge no-neighbor primary\n rep stcn segment 34-37,40\n!\n",
+    "scope": "Standalone IOS XE 17.x with a REP-capable Ethernet switch port",
+    "verification": "Verify receipt on each named segment and absence on an unrelated segment."
+  },
+  {
+    "id": "iosxe-rep-notify-port",
+    "feature": "Cisco REP",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_lsw-cfg-rep.html",
+    "assumption": "The change notification targets a different physical port.",
+    "native": "interface GigabitEthernet1/0/1\n switchport mode trunk\n rep segment 41 edge\n rep stcn interface GigabitEthernet1/0/7\n!\n",
+    "scope": "Standalone IOS XE 17.x with a REP-capable Ethernet switch port",
+    "verification": "Verify the configured destination and observe topology change notification delivery."
+  },
+  {
+    "id": "iosxe-rep-primary-offset",
+    "feature": "Cisco REP",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_lsw-cfg-rep.html",
+    "assumption": "The secondary edge is the alternate for two VLANs. Time automatic preemption after a single failure.",
+    "native": "rep admin vlan 210\ninterface GigabitEthernet1/0/1\n switchport mode trunk\n switchport trunk allowed vlan 20-22,210\n rep segment 47 edge primary\n rep block port -1 vlan 20-21\n rep lsl-age-timer 5000\n rep preempt delay 60\n!\n",
+    "scope": "Standalone IOS XE 17.x with a REP-capable Ethernet switch port",
+    "verification": "Verify that the secondary blocks VLANs 20 and 21 after recovery. Check VLAN 22 independently."
+  },
+  {
+    "id": "iosxe-rep-partner",
+    "feature": "Cisco REP",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_lsw-cfg-rep.html",
+    "assumption": "A synthetic neighbor of the primary edge uses the same explicit link timer and VLAN list.",
+    "native": "rep admin vlan 210\ninterface GigabitEthernet1/0/2\n switchport mode trunk\n switchport trunk allowed vlan 20-22,210\n rep segment 47\n rep lsl-age-timer 5000\n!\n",
+    "scope": "Standalone IOS XE 17.x with a REP-capable Ethernet switch port",
+    "verification": "Verify adjacency, matching link timers, and bidirectional forwarding under load."
+  },
+  {
+    "id": "iosxe-rep-primary-preferred",
+    "feature": "Cisco REP",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_lsw-cfg-rep.html",
+    "assumption": "A preferred alternate is expected elsewhere on this segment. Leave the delay at its upper bound.",
+    "native": "interface GigabitEthernet1/0/1\n switchport mode trunk\n rep segment 48 edge primary\n rep block port preferred vlan all\n rep preempt delay 300\n!\n",
+    "scope": "Standalone IOS XE 17.x with a REP-capable Ethernet switch port",
+    "verification": "Confirm the elected alternate and measure the delay after restoring the failed link."
+  },
+  {
+    "id": "iosxe-rep-primary-id",
+    "feature": "Cisco REP",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_lsw-cfg-rep.html",
+    "assumption": "The 16-digit hexadecimal alternate identifier is synthetic and must be replaced with an observed port ID.",
+    "native": "interface GigabitEthernet1/0/1\n switchport mode trunk\n rep segment 49 edge primary\n rep block port id 0001020000000011 vlan 92\n rep preempt delay 15\n!\n",
+    "scope": "Standalone IOS XE 17.x with a REP-capable Ethernet switch port",
+    "verification": "Match the alternate by ID, confirm VLAN 92 is blocked there and measure the shortest automatic delay."
+  },
+  {
+    "id": "iosxe-rep-primary-positive",
+    "feature": "Cisco REP",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_lsw-cfg-rep.html",
+    "assumption": "Offset 4 counts from the primary edge. No automatic preemption is requested.",
+    "native": "interface GigabitEthernet1/0/1\n switchport mode trunk\n rep segment 50 edge primary\n rep block port 4 vlan 120-122\n!\n",
+    "scope": "Standalone IOS XE 17.x with a REP-capable Ethernet switch port",
+    "verification": "Confirm which port is fourth and check the blocked VLANs after supervised manual preemption."
+  },
+  {
+    "id": "iosxe-rep-two-edges",
+    "feature": "Cisco REP",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_lsw-cfg-rep.html",
+    "assumption": "Both ring ends terminate on this switch. The administrative VLAN is explicitly selected.",
+    "native": "rep admin vlan 4094\ninterface GigabitEthernet1/0/1\n switchport mode trunk\n rep segment 58 edge primary\n!\ninterface GigabitEthernet1/0/2\n switchport mode trunk\n rep segment 58 edge\n!\n",
+    "scope": "Standalone IOS XE 17.x with a REP-capable Ethernet switch port",
+    "verification": "Read back both edge roles and test recovery after a single transit link fails."
+  },
+  {
+    "id": "iosxe-rep-append-vlans",
+    "feature": "Cisco REP",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_lsw-cfg-rep.html",
+    "assumption": "IOS XE appends nonoverlapping VLANs for the same alternate port.",
+    "native": "interface GigabitEthernet1/0/1\n switchport mode trunk\n rep segment 63 edge primary\n rep block port 3 vlan 31-33\n rep block port 3 vlan 41\n!\n",
+    "scope": "Standalone IOS XE 17.x with a REP-capable Ethernet switch port",
+    "verification": "Confirm that all four VLANs are present on the alternate and the intervening VLANs are unaffected."
+  },
+  {
+    "id": "iosxe-rep-fast-timers",
+    "feature": "Cisco REP",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9400/software/release/17-13/command_reference/b_1713_9400_cr/layer_2_3_commands.pdf#page=55",
+    "assumption": "Synthetic fast timers on a supported platform. Verify both ends and observe CPU load before introducing failures.",
+    "native": "interface GigabitEthernet1/0/1\n switchport mode trunk\n rep segment 64\n rep lsl-retries 3\n rep lsl-age-timer 200\n!\n",
+    "scope": "Catalyst 9400, IOS XE 17.13, REP link status layer timers",
+    "verification": "Read back retries before the age timer and measure fault detection during a controlled single-link loss."
   }
 ]

@@ -20,6 +20,7 @@ from . import (
     bmp,
     campus_switch,
     catalyst_access,
+    cisco_rep,
     dhcp_relay,
     dhcpv6,
     dot1x,
@@ -420,6 +421,8 @@ def _cli(
             lines.append(f" switchport trunk native vlan {cfg['native-vlan']}")
         if "trunk-allowed" in cfg:
             lines.extend(trunk_commands(cfg["trunk-allowed"]))
+        if "rep" in cfg:
+            lines.extend(" " + line for line in cisco_rep.lines(cfg["rep"]))
         if cfg.get("dtp-nonegotiate"):
             lines.append(" switchport nonegotiate")
         if "dot1x" in cfg:

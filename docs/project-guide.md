@@ -191,6 +191,7 @@ Review [tracked static routes on IOS and IOS XE](tracked-static-routes.md), [man
 - [Ethernet OAM](ethernet-oam.md) covers link discovery, CFM and EOS link fault signaling.
 - [NetFlow and IPFIX](flow-export.md) describes source-specific exporters and managed traffic visibility.
 - [sFlow](sflow.md) covers collectors, sampling and export settings on six profiles.
+- [Cisco REP](cisco-rep.md) compares segment membership, timers and administrative VLANs across two Ethernet ports. Ring failover needs physical testing.
 - [Ethernet controls](ethernet-controls.md) covers speed, duplex, negotiation, pause, FEC, optical monitoring and link detection.
 - [Storm control](storm-control.md) covers interface rates and bridge attachments.
 - [Reverse-path validation](urpf.md) covers exception ACLs, the [dual-stack VyOS receiver results](../fixtures/captures/vyos/urpf/trial.json) and [AsterNOS distribution commands](sonic-asternos-urpf.md).

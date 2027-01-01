@@ -2,6 +2,8 @@
 
 The [candidate](../fixtures/devices/iosxe-transport/candidate.cfg) is a parser input assembled from the [49 lab commands](../lab/c8000v/transport.psv). It connects a fictional partner VRF, two VPN families, a BGP monitoring station, two sources of topology data and an Ethernet link in one test. The addresses are for documentation. The router has no live neighbor or collector.
 
+A [separate software check](../lab/c8000v/README.md#check-the-reported-software-levels) on the same image identified autonomous mode but left the active package unknown. Recheck the rejected commands on a router with a confirmed package before drawing conclusions about IOS XE support.
+
 ## Reading the results
 
 A CLI prompt means the router returned control. We count a new setting only if it also appears in the right section of two separate reads of the running configuration. For example, seeing a neighbor activated for VPNv4 tells us nothing about VPNv6 on that same neighbor. Existing settings, rejected commands and missing lines stay separate. A missing line can be a default or an incomplete response.

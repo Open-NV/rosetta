@@ -92,8 +92,10 @@ proc survey_fact {kind line} {
     return ""
 }
 
-proc survey_query {kind command} {
+proc survey_query {kind command {name ROSETTA-C8000V}} {
     global timeout terms_prompt_pattern readback_timeout_seconds
+    if {$name ni {ROSETTA-C8000V Router C8000V C8000v}} { error "unexpected EXEC name" }
+    set prompt [format {^([ \t]|\x1b\[[0-9;]*[mK])*%s#([ \t]|\x1b\[[0-9;]*[mK])*$} $name]
     set_stage_timeout "survey $kind" $readback_timeout_seconds "filtered observation"
     puts stderr "C8000V stage: survey querying $kind"
     set facts {}
@@ -103,7 +105,8 @@ proc survey_query {kind command} {
         -nocase -re $terms_prompt_pattern { exit 2 }
         -re {([^\r\n]*)[\r\n]+} {
             set line [string trim $expect_out(1,string)]
-            if {$line ne "" && $line ne $command && $line ne "ROSETTA-C8000V#$command"} {
+            if {[regexp $prompt $line]} { return [survey_result $facts $count] }
+            if {$line ne "" && $line ne $command && $line ne "$name#$command"} {
                 incr count
                 if {$count > 1024} { error "excess output in survey" }
                 set token [survey_fact $kind $line]
@@ -111,24 +114,73 @@ proc survey_query {kind command} {
             }
             exp_continue -continue_timer
         }
-        -re {^([ \t]|\x1b\[[0-9;]*[mK])*ROSETTA-C8000V#([ \t]|\x1b\[[0-9;]*[mK])*$} {}
+        -re $prompt {}
         timeout {
             puts stderr "C8000V stage: survey $kind timeout after $count lines and [llength $facts] recognized labels"
             exit 124
         }
         eof { qemu_failure "survey query" }
     }
+    return [survey_result $facts $count]
+}
+
+proc survey_result {facts count} {
     if {![llength $facts]} { return [expr {$count ? "unrecognized" : "empty"}] }
     return [join $facts "|"]
 }
 
-proc survey_run {} {
-    global capture
+proc survey_prepare {} {
     set exec {ROSETTA-C8000V# *$}
     checked_command end $exec "leave survey setup"
     checked_command "terminal length 0" $exec "disable pagination"
     checked_command "terminal width 200" $exec "avoid line wrapping"
     eogre_settle 30 survey
+    return $exec
+}
+
+# Stream the two reports without IOS output filters. Keep only the fixed
+# vocabulary emitted by survey_fact. No packet setup or boot-setting query.
+proc survey_levels {name} {
+    global capture timeout terms_prompt_pattern command_timeout_seconds
+    if {$name ni {Router C8000V C8000v}} { error "unexpected factory prompt" }
+    # Keep this branch entirely in privileged EXEC. Drain asynchronous
+    # startup notices before disabling pagination for the two full reports.
+    if {[info exists ::env(ROSETTA_C8000V_SETTLE)] && $::env(ROSETTA_C8000V_SETTLE) eq "1"} {
+        set_stage_timeout "levels settle" 60 "drain startup notices"
+        set notices 0
+        expect {
+            -nocase -re $terms_prompt_pattern { exit 2 }
+            -re {[^\r\n]*[\r\n]+} {
+                incr notices
+                if {$notices > 2048} { exit 1 }
+                exp_continue -continue_timer
+            }
+            timeout { puts stderr "C8000V stage: software check settled after $notices lines" }
+            eof { qemu_failure "levels settling" }
+        }
+    }
+    set command_timeout_seconds 180
+    set prompt [format {%s#([ \t]|\x1b\[[0-9;]*[mK])*$} $name]
+    checked_command "terminal length 0" $prompt "disable pagination"
+    checked_command "terminal width 200" $prompt "avoid line wrapping"
+    set result {}
+    foreach pass {first second} {
+        foreach {kind command} {version {show version} summary {show license summary}} {
+            set facts [survey_query $kind $command $name]
+            lappend result "$pass|$kind|$facts"
+            puts stderr "C8000V stage: levels $pass $kind $facts"
+        }
+    }
+    set output [open "$capture.part" {WRONLY CREAT EXCL} 0600]
+    puts $output [join $result "\n"]
+    close $output
+    file rename "$capture.part" $capture
+    puts stderr "C8000V stage: software level checks complete"
+}
+
+proc survey_run {} {
+    global capture
+    set exec [survey_prepare]
     set result {}
     # Two different, sequential, inactive points. No start, dump or export.
     foreach {point port side size} {LAB-CAP 1 both 10 ROSE2 2 in 5} {

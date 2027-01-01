@@ -4,7 +4,7 @@
 
 Lab target — [Signed rolling ISO](https://vyos.io/vyos-rolling-release) in an isolated VM.
 
-Of 211 feature families, **144** have primary examples, **142** have strict offline cases and **122** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 212 feature families, **144** have primary examples, **142** have strict offline cases and **122** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -13,7 +13,7 @@ Of 211 feature families, **144** have primary examples, **142** have strict offl
 | H | 4 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
 | N | 4 | The cited platform source expressly limits support. Check the exact vendor distribution and release. |
 | ? | 15 | Unresolved applicability or lab path. Do not assume support. |
-| - | 46 | Outside this profile's intended role. No equivalent is asserted. |
+| - | 47 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
 
@@ -108,6 +108,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Bridging and FDB | V | [local-readback 529](#source-529) · [local-readback 582](#source-582) · [local-readback 620](#source-620) · [local-incomplete 1084](#source-1084) · [local-readback 1085](#source-1085) · [local-readback 1091](#source-1091) · [local-software-forwarding 1092](#source-1092) · [local-readback 1653](#source-1653) · [local-software-forwarding 1654](#source-1654) | — | [Vector 7](../../fixtures/typed/vyos.json#L2741) · [Strict 8](../../fixtures/research/vyos.json#L24) | Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast and multicast flood blocking |
 | STP | V | [local-readback 921](#source-921) | [Path](../schema/search.md#match-vyos-stp) | [Vector 12](../../fixtures/typed/vyos.json#L2423) · [Strict 2](../../fixtures/research/vyos.json#L1018) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | P | — | [Path](../schema/search.md#match-vyos-stp-edge-protection) | [Vector 2](../../fixtures/typed/vyos.json#L2687) · [Strict 1](../../fixtures/research/vyos.json#L759) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
+| Cisco REP | - | — | — | — | Ethernet ring segment IDs, edge roles, link timers, topology change notices, administrative VLANs, alternate ports and preemption |
 | Storm control | ? | [caveat 1080](#source-1080) | — | — | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
 | CDP | P | [caveat 429](#source-429) · [local-readback 446](#source-446) | [Path](../schema/search.md#match-vyos-cdp) | [Strict 2](../../fixtures/research/vyos.json#L1382) | Version, timers, holdtime, global and per-interface overrides |
 | LLDP | V | [local-readback 210](#source-210) · [local-readback 446](#source-446) | [Path](../schema/search.md#match-vyos-lldp) | [Vector 1](../../fixtures/typed/vyos.json#L1143) · [Strict 2](../../fixtures/research/vyos.json#L178) | Transmit/receive, timers, optional TLVs, management addresses and MED |

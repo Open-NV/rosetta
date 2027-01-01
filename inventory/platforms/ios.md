@@ -4,14 +4,14 @@
 
 Lab target — [IOSv](https://developer.cisco.com/docs/modeling-labs/iosv/) and [IOSvL2](https://developer.cisco.com/docs/modeling-labs/iosvl2/) separately.
 
-Of 211 feature families, **155** have primary examples, **137** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 212 feature families, **156** have primary examples, **137** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
 | T | 12 | Cisco reports a passing CML test for a subset. See the image-specific references below. |
 | V | 76 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
 | P | 42 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
-| H | 19 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
+| H | 20 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
 | X | 6 | Documented limitation of the selected virtual image. This says nothing about all physical SKUs. |
 | ? | 21 | Unresolved applicability or lab path. Do not assume support. |
 | - | 35 | Outside this profile's intended role. No equivalent is asserted. |
@@ -109,6 +109,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Bridging and FDB | P | [documented 1648](#source-1648) | — | [Vector 4](../../fixtures/typed/ios.json#L3624) · [Strict 12](../../fixtures/research/ios.json#L1312) · [Inspect 1](../../fixtures/research/ios.json#L948) | Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast and multicast flood blocking |
 | STP | T | [excluded 9](#source-9) · [vendor-pass 10](#source-10) | — | [Strict 3](../../fixtures/research/ios.json#L444) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | V | [documented 1280](#source-1280) | — | [Vector 1](../../fixtures/typed/ios.json#L2631) · [Strict 5](../../fixtures/research/ios.json#L451) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
+| Cisco REP | H | — | — | [Plan 14](../../fixtures/hardware/ios.json#L885) | Ethernet ring segment IDs, edge roles, link timers, topology change notices, administrative VLANs, alternate ports and preemption |
 | Storm control | P | — | — | [Strict 1](../../fixtures/research/ios.json#L458) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
 | CDP | T | [vendor-pass 7](#source-7) | — | [Strict 4](../../fixtures/research/ios.json#L864) | Version, timers, holdtime, global and per-interface overrides |
 | LLDP | V | — | — | [Vector 6](../../fixtures/typed/ios.json#L1605) · [Strict 1](../../fixtures/research/ios.json#L367) | Transmit/receive, timers, optional TLVs, management addresses and MED |

@@ -1,0 +1,29 @@
+{
+  "platform": "iosxe",
+  "release": "17.18.5",
+  "image": "c8000v-universalk9_8G_serial.17.18.05.qcow2",
+  "image_sha512": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "source": "https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5",
+  "emulator": "QEMU x86_64 TCG, snapshot disk, isolated NICs",
+  "resources": {
+    "cpus": 1,
+    "container_memory_gib": 6,
+    "network": "none",
+    "host_mounts": false
+  },
+  "started_utc": "2027-01-01T05:11:46Z",
+  "runner_image_id": "sha256:c5f19f00e55436cdd07785b29d07f3d65b6cb616d3b3d1c11e68eb5a8abc3d0c",
+  "runner_sha256": {
+    "lab/c8000v/Dockerfile": "55dc159f1effe29444e37c70c2e70587984f317be019c5341e3cf6e3aa17daf6",
+    "lab/c8000v/run.sh": "dfaa6975ff1f0c55e03ca929bdcf44672c94943a966050e074c9381a64495db9",
+    "lab/c8000v/run-container.sh": "7410fa2e76ba9774f0dedc9a9a49b64a4fe60a91c113165aba70a2e1d3870ddf",
+    "lab/c8000v/run-c8000v.exp": "752b804d6fd379c05deb20594f3c162c80dca93de9cda4d620dd40b23fdac63d",
+    "lab/c8000v/run-c8000v-eogre.exp": "db0b150bb067b627289a9920b441265f240ebf02f6e376ef1a2beee6ed15b36b",
+    "lab/c8000v/run-c8000v-handoff.exp": "a182ad16974a5085713a9adf684e89e1579cd9820d96c46fa1d696cddef9c15a",
+    "lab/c8000v/run-c8000v-survey.exp": "0a66b1ef0708780b5c7bfebe3e4e073cdc05d75b8a2f6ab5f3f5764bfc7c570d"
+  },
+  "artifact_sha256": {},
+  "outcome": "timeout",
+  "scope": "The guest reached privileged EXEC. The earlier runner timed out waiting to enter configuration mode for a synthetic hostname. It never requested either software report. No package observation or configuration acceptance is claimed.",
+  "finished_utc": "2027-01-01T05:31:50Z"
+}

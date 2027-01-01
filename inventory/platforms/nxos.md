@@ -4,7 +4,7 @@
 
 Lab target — [Nexus 9000v](https://developer.cisco.com/docs/modeling-labs/nx-os-9000/), CML 9500v test subset.
 
-Of 211 feature families, **161** have primary examples, **144** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 212 feature families, **161** have primary examples, **144** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -14,7 +14,7 @@ Of 211 feature families, **161** have primary examples, **144** have strict offl
 | H | 23 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
 | X | 2 | Documented limitation of the selected virtual image. This says nothing about all physical SKUs. |
 | ? | 13 | Unresolved applicability or lab path. Do not assume support. |
-| - | 36 | Outside this profile's intended role. No equivalent is asserted. |
+| - | 37 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
 
@@ -109,6 +109,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Bridging and FDB | V | [documented 1650](#source-1650) | — | [Vector 3](../../fixtures/typed/nxos.json#L3690) · [Strict 12](../../fixtures/research/nxos.json#L1571) · [Inspect 1](../../fixtures/research/nxos.json#L836) | Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast and multicast flood blocking |
 | STP | T | [vendor-pass 14](#source-14) · [documented 16](#source-16) | [Path](../schema/search.md#match-nxos-stp) | [Strict 5](../../fixtures/research/nxos.json#L1207) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | V | — | [Path](../schema/search.md#match-nxos-stp-edge-protection) | [Vector 1](../../fixtures/typed/nxos.json#L2407) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
+| Cisco REP | - | — | — | — | Ethernet ring segment IDs, edge roles, link timers, topology change notices, administrative VLANs, alternate ports and preemption |
 | Storm control | P | — | — | [Strict 1](../../fixtures/research/nxos.json#L843) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
 | CDP | T | [vendor-pass 14](#source-14) · [documented 17](#source-17) | [Path](../schema/search.md#match-nxos-cdp) | [Strict 3](../../fixtures/research/nxos.json#L1179) | Version, timers, holdtime, global and per-interface overrides |
 | LLDP | V | [documented 16](#source-16) | [Path](../schema/search.md#match-nxos-lldp) | [Strict 1](../../fixtures/research/nxos.json#L346) | Transmit/receive, timers, optional TLVs, management addresses and MED |

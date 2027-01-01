@@ -1,0 +1,12 @@
+{
+  "matched_platform_and_release": true,
+  "reported_mode": "autonomous",
+  "reported_packages": null,
+  "stable": {
+    "summary": true,
+    "version": true
+  },
+  "usage_observations": [
+    "no-usage"
+  ]
+}

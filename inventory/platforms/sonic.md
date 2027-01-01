@@ -4,7 +4,7 @@
 
 Lab target — [SONiC VS](https://github.com/sonic-net/sonic-buildimage/blob/master/platform/vs/README.vsdocker.md) CONFIG_DB and software paths.
 
-Of 211 feature families, **124** have primary examples, **122** have strict offline cases and **126** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 212 feature families, **124** have primary examples, **122** have strict offline cases and **126** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -13,7 +13,7 @@ Of 211 feature families, **124** have primary examples, **122** have strict offl
 | H | 12 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
 | N | 1 | The cited platform source expressly limits support. Check the exact vendor distribution and release. |
 | ? | 37 | Unresolved applicability or lab path. Do not assume support. |
-| - | 41 | Outside this profile's intended role. No equivalent is asserted. |
+| - | 42 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
 
@@ -108,6 +108,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Bridging and FDB | V | [local-readback 310](#source-310) | — | [Strict 1](../../fixtures/research/sonic.json#L892) | Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast and multicast flood blocking |
 | STP | P | [local-readback 42](#source-42) | [Path](../schema/search.md#match-sonic-stp) | [Strict 1](../../fixtures/research/sonic.json#L143) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | P | [local-readback 235](#source-235) | [Path](../schema/search.md#match-sonic-stp-edge-protection) | [Strict 1](../../fixtures/research/sonic.json#L444) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
+| Cisco REP | - | — | — | — | Ethernet ring segment IDs, edge roles, link timers, topology change notices, administrative VLANs, alternate ports and preemption |
 | Storm control | P | [local-readback 233](#source-233) · [local-readback 234](#source-234) | — | [Strict 2](../../fixtures/research/sonic.json#L430) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
 | CDP | ? | — | — | — | Version, timers, holdtime, global and per-interface overrides |
 | LLDP | V | [local-mismatch 86](#source-86) · [local-readback 398](#source-398) | [Path](../schema/search.md#match-sonic-lldp) | [Vector 2](../../fixtures/typed/sonic.json#L1118) · [Strict 2](../../fixtures/research/sonic.json#L339) | Transmit/receive, timers, optional TLVs, management addresses and MED |

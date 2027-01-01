@@ -4,7 +4,7 @@
 
 Lab target — [IOS XRv 9000](https://developer.cisco.com/docs/modeling-labs/2-9/ios-xrv-9000/) or separately licensed XRd.
 
-Of 211 feature families, **160** have primary examples, **137** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 212 feature families, **160** have primary examples, **137** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -13,7 +13,7 @@ Of 211 feature families, **160** have primary examples, **137** have strict offl
 | P | 53 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
 | H | 20 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
 | ? | 12 | Unresolved applicability or lab path. Do not assume support. |
-| - | 38 | Outside this profile's intended role. No equivalent is asserted. |
+| - | 39 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
 
@@ -108,6 +108,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Bridging and FDB | V | [documented 1658](#source-1658) | [Path](../schema/search.md#match-iosxr-bridging-and-fdb) | [Strict 5](../../fixtures/research/iosxr.json#L1830) · [Inspect 1](../../fixtures/research/iosxr.json#L920) | Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast and multicast flood blocking |
 | STP | P | [documented 578](#source-578) | [Path](../schema/search.md#match-iosxr-stp) | [Strict 1](../../fixtures/research/iosxr.json#L927) · [Plan 1](../../fixtures/hardware/iosxr.json#L273) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | P | — | [Path](../schema/search.md#match-iosxr-stp-edge-protection) | [Plan 2](../../fixtures/hardware/iosxr.json#L192) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
+| Cisco REP | - | — | — | — | Ethernet ring segment IDs, edge roles, link timers, topology change notices, administrative VLANs, alternate ports and preemption |
 | Storm control | P | — | [Path](../schema/search.md#match-iosxr-storm-control) | [Strict 1](../../fixtures/research/iosxr.json#L934) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
 | CDP | V | — | [Path](../schema/search.md#match-iosxr-cdp) | [Strict 4](../../fixtures/research/iosxr.json#L941) | Version, timers, holdtime, global and per-interface overrides |
 | LLDP | V | — | [Path](../schema/search.md#match-iosxr-lldp) | [Vector 1](../../fixtures/typed/iosxr.json#L1417) · [Candidate 1](../../fixtures/research/iosxr.json#L353) | Transmit/receive, timers, optional TLVs, management addresses and MED |

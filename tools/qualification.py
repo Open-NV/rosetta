@@ -235,6 +235,14 @@ SUPPLEMENT_FILES = {
 }
 
 LAB_OBJECTIVES = {
+    ("ios", "Cisco REP"): (
+        "Compare trunk membership, administrative VLANs, link timers and both elected edges on a "
+        "supported Catalyst ring. Verify blocked VLANs, interrupt one link and time recovery and preemption."
+    ),
+    ("iosxe", "Cisco REP"): (
+        "Check elected ports and repeated block commands on an isolated ring. Compare link timers "
+        "at both ends. Verify forwarding per VLAN, topology notices, loss and recovery after a single failure."
+    ),
     ("iosxr", "Private VLAN"): (
         "Verify group 2 attachment isolation and unrestricted group 0 access in a single bridge. "
         "Test E-Tree leaf traffic between sites separately. Full private VLAN associations remain unverified."

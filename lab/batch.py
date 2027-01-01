@@ -42,6 +42,7 @@ IOSXE = (
     "servers",
     "probe",
     "survey",
+    "levels",
     "rip",
     "bgp",
     "policy",
@@ -245,6 +246,14 @@ def case_counts(job, folder):
             for row, key in zip(report["cases"], ids, strict=True)
         )
         total = len(ids)
+    elif job.profile == "c8000v" and job.args == ("levels",):
+        from lab.c8000v.survey_report import levels
+
+        report = levels(folder / "captures/c8000v-levels.psv")
+        return {
+            "package_table_observed": report["reported_packages"] is not None,
+            "usage_observed": report["usage_observations"] is not None,
+        }
     elif job.profile == "vyos" and job.args in {("bridgeisolation",), ("bridgeproxy",)}:
         if job.args == ("bridgeproxy",):
             from lab.vyos.bridgeproxy import report as isolation

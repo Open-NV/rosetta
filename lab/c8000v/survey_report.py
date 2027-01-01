@@ -51,7 +51,12 @@ def rows(path, *, points_only=False):
         expected.append((name, "setup"))
         expected.extend((name, p + "-" + kind) for p in PASSES for kind in ("parameter", "status"))
         expected.extend(((name, "cleanup"), (name, "after")))
-    raw = Path(path).read_bytes()
+    return _read_rows(path, expected)
+
+
+def _read_rows(path, expected):
+    with Path(path).open("rb") as stream:
+        raw = stream.read(65537)
     if len(raw) > 65536 or not raw.endswith(b"\n") or not re.fullmatch(rb"[-a-zA-Z0-9.|:\n]+", raw):
         raise ValueError("invalid survey input")
     lines = raw.decode("ascii").splitlines()
@@ -98,6 +103,31 @@ def _packages(version):
                 return None
         result[kind] = {"current": current, "next_boot": next_boot}
     return result
+
+
+def levels(path):
+    """Read the standalone two-pass check. Usage never supplies a missing package."""
+    kinds = ("version", "summary")
+    data = _read_rows(path, [(p, kind) for p in PASSES for kind in kinds])
+    stable = {kind: data["first", kind] == data["second", kind] for kind in kinds}
+    version = data["first", "version"] if stable["version"] else []
+    usage = data["first", "summary"] if stable["summary"] else []
+    modes = [v for v in version if v in {"autonomous", "controller-managed"}]
+    identified = all(version.count(key) == 1 for key in ("c8000v", "xe-17.18.5"))
+    clean = not OTHER.intersection(version)
+    observed = usage.count("usage-heading") == 1 and not OTHER.intersection(usage)
+    records = [item for item in usage if item != "usage-heading"]
+    if "no-usage" in records and len(records) != 1:
+        observed = False
+    return {
+        "stable": stable,
+        "matched_platform_and_release": identified and clean,
+        "reported_mode": modes[0] if clean and len(modes) == 1 else None,
+        "reported_packages": _packages(version)
+        if clean and identified and len(modes) == 1
+        else None,
+        "usage_observations": records if observed and records else None,
+    }
 
 
 def _point(data, name):
@@ -170,9 +200,14 @@ def summary(path):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "--levels":
+        print(json.dumps(levels(sys.argv[2]), indent=2, sort_keys=True))
+        raise SystemExit(0)
     if len(sys.argv) == 3 and sys.argv[1] == "--points":
         print(json.dumps(checkpoint(sys.argv[2]), indent=2, sort_keys=True))
         raise SystemExit(0)
     if len(sys.argv) != 2:
-        raise SystemExit("usage: python -m lab.c8000v.survey_report SURVEY.psv")
+        raise SystemExit(
+            "usage: python -m lab.c8000v.survey_report [--points | --levels] SURVEY.psv"
+        )
     print(json.dumps(summary(sys.argv[1]), indent=2, sort_keys=True))

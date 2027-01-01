@@ -15,6 +15,8 @@ NAMES = {
 }
 # Some inventory rows group several protocols. Name just the part represented here.
 FEATURE_NAMES = {
+    ("ios", "Cisco REP"): "[Cisco REP](docs/cisco-rep.md)",
+    ("iosxe", "Cisco REP"): "[Cisco REP](docs/cisco-rep.md)",
     (
         "iosxe_sdwan",
         "Private VLAN",

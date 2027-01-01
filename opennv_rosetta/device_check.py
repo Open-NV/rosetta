@@ -11,6 +11,7 @@ from . import (
     bgp_paths,
     catalyst_access,
     cisco_licensing,
+    cisco_rep,
     control_plane_rates,
     ethernet,
     ios_instant_access,
@@ -1491,6 +1492,8 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         )
         if any(not name.isascii() or not name.isalnum() for name in objects):
             issues.add("eos-track-name-punctuation-rejected-on-ceos")
+    if profile in cisco_rep.PROFILES:
+        issues.update(cisco_rep.review(system, port_configs))
     if profile == "eos":
         issues.update(
             ethernet.eos_review(system, device.get("interfaces", {}).get("interface", []))

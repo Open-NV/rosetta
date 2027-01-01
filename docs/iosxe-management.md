@@ -24,7 +24,7 @@ On a second [survey run](../fixtures/captures/iosxe/c8000v-survey/trial-2/proven
 
 The [saved observations](../fixtures/captures/iosxe/c8000v-survey/trial-2/points.txt) show an empty result after each cleanup. The name, port, direction and buffer size all changed between setups. To test whether the hyphen matters, keep the other settings fixed and change only the name.
 
-A later query for the configured software level [timed out](../fixtures/captures/iosxe/c8000v-survey/trial-2/status.txt). We could not verify the active or next boot level. No license settings changed.
+A later query for the configured software level [timed out](../fixtures/captures/iosxe/c8000v-survey/trial-2/status.txt). A [later read-only check](../lab/c8000v/README.md#check-the-reported-software-levels) identified standalone IOS XE 17.18.5. The license summary reported no licenses in use. Neither reading established the active or next boot level. No license settings changed.
 
 ## Reuse the saved results
 

@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from . import cisco_pause
+from . import cisco_pause, cisco_rep
 from .ethernet import CATALYST, PORTS, XR_MTU, paired_negotiation, xr_mtu_review, xr_payload
 from .model import ROOT, ConfigError
 from .parsers import parse
@@ -165,6 +165,17 @@ def _endpoint(profile, text, selected):
     config = ports[0]["config"]
     values = dict(config.get("ethernet", {}))
     values["port-name"] = ports[0]["name"]
+    if "rep" in config:
+        values["rep"] = config["rep"]
+        admin = (
+            model[ROOT]
+            .get("system", {})
+            .get("config", {})
+            .get("ethernet", {})
+            .get("rep-admin-vlan")
+        )
+        if admin is not None:
+            values["rep-admin-vlan"] = admin
     values["switching"] = _vlans(profile, model[ROOT], config)
     if profile == "nxos" and values.get("autonegotiation") is False:
         # The negative form disables negotiation without fixing a line rate.
@@ -295,6 +306,7 @@ def check_ethernet_pair(
     except (ConfigError, ValueError, TypeError, KeyError, IndexError, RecursionError):
         return EthernetPairResult(False, ("invalid-or-ambiguous-endpoint",), tuple(reviews), ())
 
+    rep_checked = cisco_rep.compare(a, b, issues, reviews, compared)
     for side, profile, settings, text in (
         ("left", left_profile, a, left_flowcontrol),
         ("right", right_profile, b, right_flowcontrol),
@@ -369,7 +381,7 @@ def check_ethernet_pair(
     mtu_checked = _compare_mtu(left_profile, a, right_profile, b, issues, reviews, compared)
     vlans_checked = _compare_vlans(a, b, issues, reviews, compared)
     rate_checked = bool(compared & {"speed-mbps", "advertised-speeds"})
-    passed = mtu_checked and vlans_checked and not issues and rate_checked
+    passed = mtu_checked and vlans_checked and rep_checked and not issues and rate_checked
     return EthernetPairResult(
         passed, tuple(sorted(issues)), tuple(sorted(reviews)), tuple(sorted(compared))
     )

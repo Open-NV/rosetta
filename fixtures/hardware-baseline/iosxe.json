@@ -1794,6 +1794,428 @@
       }
     }
   },
+  "iosxe-rep-append-vlans": {
+    "native_sha256": "6764476f7f8b37422f211570685b44d1aaa2111c3aa0b21763eaa5113a3ab4f3",
+    "statements": 5,
+    "syntax_sha256": "9c9993638229c8791f574ec65e2814bcc74f1ea31b0ea0a724e748465469b4af",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "GigabitEthernet1/0/1",
+                "rep": {
+                  "block": {
+                    "offset": 3,
+                    "vlans": "31-33,41"
+                  },
+                  "profile": "iosxe",
+                  "role": "primary",
+                  "segment-id": 63
+                }
+              },
+              "name": "GigabitEthernet1/0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-rep-boundary": {
+    "native_sha256": "0b95fd7e5d46a7a5f6f63739ec5e5a7686b5e6fadd1c79faf71bc1f5ab128f16",
+    "statements": 3,
+    "syntax_sha256": "f57e0c99bbd14c7fb49c3f642b0127a7e36cae71555c9aa62def916d08129f72",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "GigabitEthernet1/0/1",
+                "rep": {
+                  "no-neighbor": true,
+                  "preferred": true,
+                  "profile": "iosxe",
+                  "role": "secondary",
+                  "segment-id": 32
+                }
+              },
+              "name": "GigabitEthernet1/0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-rep-boundary-primary": {
+    "native_sha256": "345a899d3c5b1c2ef5ac3562fd9c05aa5d3f537fad29b9a230aac15cba91a993",
+    "statements": 4,
+    "syntax_sha256": "7ed4bff0ce1354df2b8ab36f00ad0930d9663c2b738770c202f978c5075e0145",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "GigabitEthernet1/0/1",
+                "rep": {
+                  "no-neighbor": true,
+                  "notify-segments": "34-37,40",
+                  "profile": "iosxe",
+                  "role": "primary",
+                  "segment-id": 33
+                }
+              },
+              "name": "GigabitEthernet1/0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-rep-edge-stp": {
+    "native_sha256": "2ac12763f25d508327b3cef6e925f6e569f026da8f4f96a6fd0625555e6901dc",
+    "statements": 4,
+    "syntax_sha256": "c13261517209cac478de90d0fa045e5d958db89403387a5554f774f8fd783479",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "GigabitEthernet1/0/1",
+                "rep": {
+                  "notify-stp": true,
+                  "profile": "iosxe",
+                  "role": "secondary",
+                  "segment-id": 32
+                }
+              },
+              "name": "GigabitEthernet1/0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-rep-fast-timers": {
+    "native_sha256": "bcd6bb66e309bc4adf4a3cc99e7839bdd0856893ed40224d008e768a63e0b1ad",
+    "statements": 5,
+    "syntax_sha256": "f9451805bc3f954f1efaf69dff0e79e12ee9145969aad72d2d3043697d32e8fc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "GigabitEthernet1/0/1",
+                "rep": {
+                  "lsl-age-ms": 200,
+                  "lsl-retries": 3,
+                  "profile": "iosxe",
+                  "role": "internal",
+                  "segment-id": 64
+                }
+              },
+              "name": "GigabitEthernet1/0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-rep-notify-port": {
+    "native_sha256": "06a445ab603352fb406b56b46a9c2ad7d6d0376e4f3f7d69acbbb8b93ad887cc",
+    "statements": 4,
+    "syntax_sha256": "50acfce17646b35eb25d220122e43d0a9d797bca0ddc1f7eb8ee201586b18b83",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "GigabitEthernet1/0/1",
+                "rep": {
+                  "notify-interface": "GigabitEthernet1/0/7",
+                  "profile": "iosxe",
+                  "role": "secondary",
+                  "segment-id": 41
+                }
+              },
+              "name": "GigabitEthernet1/0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-rep-partner": {
+    "native_sha256": "4eda275f48596ec5dd451e4bcd26fa43cdadc78162e01ed371dfc2806b072961",
+    "statements": 6,
+    "syntax_sha256": "53af2fa154ad68b0f9155edae900112a2fdaf2eceeee2db67346af283bb92ab6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "GigabitEthernet1/0/2",
+                "rep": {
+                  "lsl-age-ms": 5000,
+                  "profile": "iosxe",
+                  "role": "internal",
+                  "segment-id": 47
+                },
+                "trunk-allowed": "20-22,210"
+              },
+              "name": "GigabitEthernet1/0/2"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ethernet": {
+              "profile": "iosxe",
+              "rep-admin-vlan": 210
+            }
+          }
+        }
+      }
+    }
+  },
+  "iosxe-rep-preferred": {
+    "native_sha256": "9f6036fc8030c11c2a457d82d05a3b4dc0eaa1672ef2bede939d1fffe313c3c6",
+    "statements": 3,
+    "syntax_sha256": "0e0715ed39f94ba5150e2e771358387e8b25ad30ed7363abd59eefa1e38b4fda",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "GigabitEthernet1/0/1",
+                "rep": {
+                  "preferred": true,
+                  "profile": "iosxe",
+                  "role": "internal",
+                  "segment-id": 1024
+                }
+              },
+              "name": "GigabitEthernet1/0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-rep-primary-id": {
+    "native_sha256": "a1deb70a07e77a87099b7813a0b2eb30a6425cdccc1eed6747b1ba9fe49be13f",
+    "statements": 5,
+    "syntax_sha256": "6d107a8aedf643cf8a285a4d770b1b18d9f85fcbc39c8868acb117036c082899",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "GigabitEthernet1/0/1",
+                "rep": {
+                  "block": {
+                    "port-id": "0001020000000011",
+                    "vlans": "92"
+                  },
+                  "preempt-delay-s": 15,
+                  "profile": "iosxe",
+                  "role": "primary",
+                  "segment-id": 49
+                }
+              },
+              "name": "GigabitEthernet1/0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-rep-primary-offset": {
+    "native_sha256": "577bf6675687acc5572023353d498fbcd526435af73635a3db7be1a3f6bfbe70",
+    "statements": 8,
+    "syntax_sha256": "459c357aa130e2e5f474f5aa03dedd5dcbba130885a2fe0d3a613aa5562f7d99",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "GigabitEthernet1/0/1",
+                "rep": {
+                  "block": {
+                    "offset": -1,
+                    "vlans": "20-21"
+                  },
+                  "lsl-age-ms": 5000,
+                  "preempt-delay-s": 60,
+                  "profile": "iosxe",
+                  "role": "primary",
+                  "segment-id": 47
+                },
+                "trunk-allowed": "20-22,210"
+              },
+              "name": "GigabitEthernet1/0/1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ethernet": {
+              "profile": "iosxe",
+              "rep-admin-vlan": 210
+            }
+          }
+        }
+      }
+    }
+  },
+  "iosxe-rep-primary-positive": {
+    "native_sha256": "fdcbb7bb51236abbefd3296e0bc8a04dbf9e0d6b678d692ed546d831e97ca5c6",
+    "statements": 4,
+    "syntax_sha256": "f70f3ad5f88066a9ead64fbb285f3ddb5e8c4b29d64857237d992a78ee3527ff",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "GigabitEthernet1/0/1",
+                "rep": {
+                  "block": {
+                    "offset": 4,
+                    "vlans": "120-122"
+                  },
+                  "profile": "iosxe",
+                  "role": "primary",
+                  "segment-id": 50
+                }
+              },
+              "name": "GigabitEthernet1/0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-rep-primary-preferred": {
+    "native_sha256": "3f9b9ae77ff350a8920ee71a36c3b566a12c357def8ad6ff0dfe0e41888e78e2",
+    "statements": 5,
+    "syntax_sha256": "3319803db9d9fd23ddd408342e67a7ec88f9e35839544cd36d5fae891c1d9a97",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "GigabitEthernet1/0/1",
+                "rep": {
+                  "block": {
+                    "preferred": true,
+                    "vlans": "all"
+                  },
+                  "preempt-delay-s": 300,
+                  "profile": "iosxe",
+                  "role": "primary",
+                  "segment-id": 48
+                }
+              },
+              "name": "GigabitEthernet1/0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-rep-transit": {
+    "native_sha256": "eacb02f432b02c11fc343f9fa3e868e61e36a3b7dd8683d619f7f3df83d55699",
+    "statements": 3,
+    "syntax_sha256": "038bd9d3b8ffb597955edccbc0422181ac46d963e710ff27317dbc1d3f780d60",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "GigabitEthernet1/0/1",
+                "rep": {
+                  "profile": "iosxe",
+                  "role": "internal",
+                  "segment-id": 1
+                }
+              },
+              "name": "GigabitEthernet1/0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-rep-two-edges": {
+    "native_sha256": "809f121f34b58f95abda0bf81ca129b079cb26b5fbdb4aebfb3f879f9311cc6d",
+    "statements": 7,
+    "syntax_sha256": "aef0fd69903df7bc79535dfeb1eda6756b3d45297de3fc0dc93801456cdbf4c9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "GigabitEthernet1/0/1",
+                "rep": {
+                  "profile": "iosxe",
+                  "role": "primary",
+                  "segment-id": 58
+                }
+              },
+              "name": "GigabitEthernet1/0/1"
+            },
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "GigabitEthernet1/0/2",
+                "rep": {
+                  "profile": "iosxe",
+                  "role": "secondary",
+                  "segment-id": 58
+                }
+              },
+              "name": "GigabitEthernet1/0/2"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ethernet": {
+              "profile": "iosxe",
+              "rep-admin-vlan": 4094
+            }
+          }
+        }
+      }
+    }
+  },
   "iosxe-resources-distribution": {
     "native_sha256": "a893c1dd7ed7d3559b63484ddc481428a50c35b169944919630f52114d79deb1",
     "statements": 1,

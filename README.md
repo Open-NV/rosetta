@@ -161,7 +161,7 @@ Try [a BGP neighbor on EOS or VyOS](docs/openconfig-bgp.md), [a tagged IOS XE li
 
 ## Help test Rosetta on real networks
 
-For [165 of 211 feature families](inventory/qualification.md), we confirmed that a virtual device kept at least one setting. We checked traffic forwarding for 41. A test on one OS covers only the settings we tried. We especially need examples from Cisco IOS, NX-OS, IOS XR and SD-WAN managed IOS XE. For hardware features such as MACsec, tell us whether you checked the settings or also verified encryption on the wire.
+For [165 of 212 feature families](inventory/qualification.md), we confirmed that a virtual device kept at least one setting. We checked traffic forwarding for 41. A test on one OS covers only the settings we tried. We especially need examples from Cisco IOS, NX-OS, IOS XR and SD-WAN managed IOS XE. For hardware features such as MACsec, tell us whether you checked the settings or also verified encryption on the wire.
 
 **Test locally.** Use a copy you have permission to test. Keep the file and report outside the repository. For an Arista EOS file in the parent directory, run the command below. For another OS, replace `eos` with its [Rosetta name](#supported-operating-systems).
 
@@ -182,8 +182,8 @@ Use the Rosetta name as the OS argument in each command. For SONiC, use `sonic` 
 <!-- BEGIN OS TABLES -->
 | Operating system | Rosetta name | Features with examples |
 |---|---|---:|
-| Cisco IOS | `ios` | 153 |
-| Cisco IOS XE (standalone) | `iosxe` | 170 |
+| Cisco IOS | `ios` | 154 |
+| Cisco IOS XE (standalone) | `iosxe` | 171 |
 | Cisco IOS XE (SD-WAN managed) | `iosxe_sdwan` | 145 |
 | Cisco NX-OS | `nxos` | 160 |
 | Cisco IOS XR | `iosxr` | 159 |
@@ -204,7 +204,7 @@ Open a table to see what Rosetta can read and write for that OS. Each entry has 
 | API | NETCONF |
 | Visibility | Syslog · SNMP · NetFlow and IPFIX · sFlow · SPAN and ERSPAN · Active probes · Counters and thresholds · Environmental alarms |
 | Interfaces | Ethernet identity · Administrative state · Frame size · Port speed and duplex · Optics and PHY · Ethernet pause · Breakout and lanes · PoE · Chassis and stacking · Link detection · Loopback · Ethernet WAN · Routed Ethernet · 802.1Q subinterfaces · QinQ and EVC · Port aggregation · LACP |
-| Switching | VLAN database · Access VLAN · Trunk VLANs · SVI and IRB · VTP and DTP · Private VLAN · Bridging and FDB · STP · STP edge protection · Storm control · CDP · LLDP · Multichassis aggregation · Fabric extenders · Port security · 802.1X and MAB · DHCP snooping · ARP inspection and IP source guard · IPv6 first-hop security |
+| Switching | VLAN database · Access VLAN · Trunk VLANs · SVI and IRB · VTP and DTP · Private VLAN · Bridging and FDB · STP · STP edge protection · [Cisco REP](docs/cisco-rep.md) · Storm control · CDP · LLDP · Multichassis aggregation · Fabric extenders · Port security · 802.1X and MAB · DHCP snooping · ARP inspection and IP source guard · IPv6 first-hop security |
 | IP | Global IPv4 routing · Global IPv6 unicast routing · IPv4 addressing · IPv6 addressing · Neighbor discovery · VRF and route leaking · DHCP server · DHCP relay · DHCPv6 · DNS proxy and forwarding · FHRP HSRP · FHRP VRRP · FHRP GLBP · NAT44 · NAT64 and NPTv6 · Reverse path validation · ICMP and path discovery |
 | Routing | Static routes · Policy-based routing · ECMP and hashing · BFD · RIP and RIPng · EIGRP · OSPFv2 · OSPFv3 · OSPF areas · OSPF convergence · IS-IS · IGP fast reroute · Redistribution · Prefix sets · Community sets · AS path lists · Route maps |
 | BGP | Instance and AS · Neighbors · Templates · Address families · Session protection · Timers and restart · Policy attachment · Prefix limits · Origination · Path selection · Route reflection · RPKI · BGP monitoring · FlowSpec |
@@ -230,7 +230,7 @@ Open a table to see what Rosetta can read and write for that OS. Each entry has 
 | API | NETCONF · RESTCONF · gNMI and OpenConfig · Vendor APIs · Telemetry |
 | Visibility | Syslog · SNMP · NetFlow and IPFIX · SPAN and ERSPAN · Active probes · Counters and thresholds · Environmental alarms |
 | Interfaces | Ethernet identity · Administrative state · Frame size · Port speed and duplex · Optics and PHY · Ethernet pause · Breakout and lanes · PoE · Chassis and stacking · Link detection · Loopback · Ethernet WAN · Routed Ethernet · 802.1Q subinterfaces · QinQ and EVC · Port aggregation · LACP |
-| Switching | VLAN database · Access VLAN · Trunk VLANs · SVI and IRB · VTP and DTP · Private VLAN · Bridging and FDB · STP · STP edge protection · Storm control · CDP · LLDP · Multichassis aggregation · Port security · 802.1X and MAB · DHCP snooping · ARP inspection and IP source guard · IPv6 first-hop security |
+| Switching | VLAN database · Access VLAN · Trunk VLANs · SVI and IRB · VTP and DTP · Private VLAN · Bridging and FDB · STP · STP edge protection · [Cisco REP](docs/cisco-rep.md) · Storm control · CDP · LLDP · Multichassis aggregation · Port security · 802.1X and MAB · DHCP snooping · ARP inspection and IP source guard · IPv6 first-hop security |
 | IP | Global IPv4 routing · Global IPv6 unicast routing · IPv4 addressing · IPv6 addressing · Neighbor discovery · PREF64 router advertisements · VRF and route leaking · DHCP server · DHCP relay · DHCPv6 · DNS proxy and forwarding · FHRP HSRP · FHRP VRRP · FHRP GLBP · Anycast gateway · NAT44 · NAT64 and NPTv6 · Carrier-grade NAT · Reverse path validation · ICMP and path discovery |
 | Routing | Static routes · Policy-based routing · ECMP and hashing · BFD · RIP and RIPng · EIGRP · OSPFv2 · OSPFv3 · OSPF areas · OSPF convergence · IS-IS · IGP fast reroute · Redistribution · Prefix sets · Community sets · BGP large communities · AS path lists · Route maps |
 | BGP | Instance and AS · Neighbors · Templates · Address families · Session protection · Timers and restart · Policy attachment · Prefix limits · Origination · Path selection · Route reflection · RPKI · BGP monitoring · FlowSpec · Link state |

@@ -4,7 +4,7 @@
 
 Lab target — [cEOS-lab](https://www.arista.com/en/support/software-download) ARM on Apple Silicon.
 
-Of 211 feature families, **155** have primary examples, **139** have strict offline cases and **124** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 212 feature families, **155** have primary examples, **139** have strict offline cases and **124** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -12,7 +12,7 @@ Of 211 feature families, **155** have primary examples, **139** have strict offl
 | P | 48 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
 | H | 16 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
 | ? | 16 | Unresolved applicability or lab path. Do not assume support. |
-| - | 38 | Outside this profile's intended role. No equivalent is asserted. |
+| - | 39 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
 
@@ -107,6 +107,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Bridging and FDB | V | [local-mismatch 394](#source-394) · [local-readback 396](#source-396) · [local-readback 868](#source-868) · [local-mismatch 1114](#source-1114) · [local-readback 1115](#source-1115) · [local-software-forwarding 1116](#source-1116) · [local-mismatch 1117](#source-1117) · [local-software-forwarding 1118](#source-1118) · [local-readback 1305](#source-1305) · [local-software-forwarding 1306](#source-1306) · [local-control-plane 1495](#source-1495) · [local-software-forwarding 1496](#source-1496) | — | [Vector 3](../../fixtures/typed/eos.json#L4425) · [Strict 16](../../fixtures/research/eos.json#L962) · [Inspect 1](../../fixtures/research/eos.json#L780) | Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast and multicast flood blocking |
 | STP | V | [local-readback 499](#source-499) · [local-readback 786](#source-786) | [Path](../schema/search.md#match-eos-stp) | [Strict 1](../../fixtures/research/eos.json#L164) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | V | [local-readback 499](#source-499) | [Path](../schema/search.md#match-eos-stp-edge-protection) | [Strict 1](../../fixtures/research/eos.json#L787) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
+| Cisco REP | - | — | — | — | Ethernet ring segment IDs, edge roles, link timers, topology change notices, administrative VLANs, alternate ports and preemption |
 | Storm control | P | [local-rejection 523](#source-523) | — | [Strict 2](../../fixtures/research/eos.json#L752) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
 | CDP | ? | [caveat 389](#source-389) · [caveat 588](#source-588) | — | — | Version, timers, holdtime, global and per-interface overrides |
 | LLDP | V | [local-readback 904](#source-904) | [Path](../schema/search.md#match-eos-lldp) | [Vector 6](../../fixtures/typed/eos.json#L1682) · [Strict 2](../../fixtures/research/eos.json#L171) | Transmit/receive, timers, optional TLVs, management addresses and MED |

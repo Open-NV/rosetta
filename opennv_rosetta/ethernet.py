@@ -3,7 +3,7 @@
 import re
 from collections import Counter
 
-from . import xr_interfaces
+from . import cisco_rep, xr_interfaces
 from .model import ConfigError
 
 IOS = {"ios", "iosxe"}
@@ -89,7 +89,9 @@ def global_command(profile, stmt, system):
             return True
     if stmt.parents:
         return False
-    if profile in IOS and cmd == "transceiver type all":
+    if profile in IOS and (m := re.fullmatch(r"rep admin vlan ([1-9][0-9]{0,3})", cmd)):
+        _add(system.setdefault("ethernet", {"profile": profile}), {"rep-admin-vlan": int(m[1])})
+    elif profile in IOS and cmd == "transceiver type all":
         _add(system.setdefault("ethernet", {"profile": profile}), {"dom-interval-s": 0})
     elif profile == "iosxe" and (m := re.fullmatch(r"udld message time ([1-9][0-9]?)", cmd)):
         _add(
@@ -142,6 +144,8 @@ def fast_linkup(key, fields, system):
 def global_lines(system):
     settings = system.get("ethernet", {})
     result = []
+    if "rep-admin-vlan" in settings:
+        result.append(f"rep admin vlan {settings['rep-admin-vlan']}")
     if "udld-message-time-s" in settings:
         result.append(f"udld message time {settings['udld-message-time-s']}")
     thresholds = {r["name"]: r["minimum-links"] for r in settings.get("tracking-threshold", [])}
@@ -330,6 +334,8 @@ def _power_lines(settings):
 
 
 def consume(profile, name, command, config):
+    if cisco_rep.consume(profile, command, config):
+        return True
     if power := _power_command(profile, command):
         target = config.setdefault("ethernet", {"profile": profile})
         _add(target.setdefault("poe", {}), power)
@@ -443,8 +449,8 @@ def lines(settings):
 def _validate_globals(settings):
     profile = settings["profile"]
     allowed = {
-        "ios": {"dom-interval-s"},
-        "iosxe": {"dom-interval-s", "udld-message-time-s"},
+        "ios": {"dom-interval-s", "rep-admin-vlan"},
+        "iosxe": {"dom-interval-s", "udld-message-time-s", "rep-admin-vlan"},
         "sonic": {"fast-linkup"},
         "eos": {
             "tracking-group",
@@ -479,6 +485,9 @@ def validate(system, interfaces):
         profiles.add(system["ethernet"]["profile"])
     for row in interfaces:
         name, cfg = row["name"], row["config"]
+        if "rep" in cfg:
+            cisco_rep.validate(name, cfg)
+            profiles.add(cfg["rep"]["profile"])
         if cfg.keys() & XR_MTU.keys():
             _require(
                 re.fullmatch(
@@ -631,7 +640,7 @@ def require_profile(platform, system, interfaces):
     _require(system.get("ethernet", {}).get("profile", platform) == platform)
     for row in interfaces:
         cfg = row["config"]
-        for key in ("ethernet", "urpf", "storm-control", "port-security"):
+        for key in ("ethernet", "urpf", "storm-control", "port-security", "rep"):
             _require(cfg.get(key, {}).get("profile", platform) == platform)
         if cfg.keys() & XR_MTU.keys() and platform != "iosxr":
             raise ConfigError("Review IOS XR frame and IP MTUs before changing platforms")

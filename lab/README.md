@@ -31,7 +31,7 @@ Remove `--plan` to start the guests. Docker runs independent systems together wh
 | `--eos` | `campaign-link-openconfig` | 3 GiB |
 | `--sonic` | `campaign-port-rates-7.json` | 3 GiB |
 | `--vyos` | `extra`, `bridgeisolation` or `bridgeproxy` | 3 GiB |
-| `--iosxe` | `handoff` on standalone Catalyst 8000V | 6 GiB |
+| `--iosxe` | `handoff` or [software package checks](c8000v/README.md#check-the-reported-software-levels) with `levels` on standalone Catalyst 8000V | 6 GiB |
 | `--nxos` | Experimental Nexus 9300v boot attempt | 6 GiB |
 
 Each guest uses at most one CPU. The planner subtracts current container memory use and reserves 1 GiB for Docker. The plan shows which jobs fit together at startup. Among jobs with equal memory limits, VyOS starts first because it has to boot a full virtual machine. This lets shorter checks finish during that boot. When a job ends, the runner checks that its guest was removed and refreshes the available memory. The next job that fits can start while other guests continue. Each active job reserves its full memory limit, including during boot. A single guest that cannot fit stops the plan. Use `python -m lab.batch --help` for the available VM checks. Repeat `--sonic` for non-overlapping CONFIG_DB campaigns on the same image. FRR template checks have their own runner.

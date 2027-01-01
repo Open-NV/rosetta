@@ -8,7 +8,8 @@ module opennv-rosetta {
      identify resources. Omitted configuration is unspecified.";
   revision 2027-01-01 {
     description
-      "Retain negotiated and explicit pause modes for Cisco Gigabit Ethernet.
+      "Model Cisco REP segment roles, notifications, VLAN blocking and link timers.
+       Retain negotiated and explicit pause modes for Cisco Gigabit Ethernet.
        Preserve the VyOS process requirement for explicit eBGP policies.
        Preserve IOS XR NAT44 TCP sequence checks and return filtering by inside VRF.
        Add managed IOS XE AppQoE service insertion, controllers, service
@@ -7251,6 +7252,7 @@ module opennv-rosetta {
           presence "Global physical interface settings.";
           leaf profile { type cli-profile; mandatory true; }
           leaf dom-interval-s { type uint16 { range "30..3600"; } units seconds; }
+          leaf rep-admin-vlan { type uint16 { range "2..4094"; } }
           leaf udld-message-time-s { type uint8 { range "1..90"; } units seconds; }
           leaf-list tracking-group { type identifier; ordered-by user; }
           list tracking-threshold {
@@ -8501,6 +8503,35 @@ module opennv-rosetta {
             leaf nd-mtu { type uint32 { range "1..65535"; } units octets; }
           }
           leaf vrf { type identifier; }
+          container rep {
+            presence "Cisco Resilient Ethernet Protocol segment membership.";
+            description "Configured port roles and timers, independent of the elected topology.";
+            leaf profile { type enumeration { enum ios; enum iosxe; } mandatory true; }
+            leaf segment-id { type uint16 { range "1..1024"; } mandatory true; }
+            leaf role {
+              type enumeration { enum internal; enum primary; enum secondary; }
+              mandatory true;
+            }
+            leaf no-neighbor { type boolean; }
+            leaf preferred { type boolean; }
+            leaf notify-stp { type boolean; }
+            leaf notify-segments { type string { pattern '[0-9,\-]+'; } }
+            leaf notify-interface { type string { length "1..64"; } }
+            container block {
+              presence "VLANs to block on an alternate port.";
+              choice alternate {
+                mandatory true;
+                leaf preferred { type boolean; }
+                leaf offset { type int16 { range "-256..-1 | 2..256"; } }
+                leaf port-id { type string { pattern '[0-9a-fA-F]{16}'; } }
+              }
+              leaf omit-id-keyword { type boolean; }
+              leaf vlans { type string { pattern 'all|[0-9,\-]+'; } mandatory true; }
+            }
+            leaf preempt-delay-s { type uint16 { range "15..300"; } units seconds; }
+            leaf lsl-retries { type uint8 { range "3..10"; } }
+            leaf lsl-age-ms { type uint16 { range "120..10000"; } units milliseconds; }
+          }
           container ethernet {
             presence "Explicit physical Ethernet link controls on this profile.";
             leaf profile { type cli-profile; mandatory true; }

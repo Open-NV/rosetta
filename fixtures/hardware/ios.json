@@ -880,5 +880,131 @@
     "native": "interface GigabitEthernet0/1\n speed auto 10 100 1000\n!\n",
     "scope": "Cisco Catalyst 2960, IOS 15.2(3)E Gigabit copper port",
     "verification": "Confirm the saved speed list and reported partner capabilities. Test a peer with one common rate and a peer with no common rate."
+  },
+  {
+    "id": "ios-rep-transit",
+    "feature": "Cisco REP",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/configuration/guide/scg3750/swrep.html",
+    "assumption": "Ordinary transit port at the lowest segment number. Other segment ports are outside the fragment.",
+    "native": "interface GigabitEthernet1/0/1\n switchport mode trunk\n rep segment 1\n!\n",
+    "scope": "Catalyst 3750, IOS 15.0(2)SE",
+    "verification": "Check that the port joins the expected segment without an edge role."
+  },
+  {
+    "id": "ios-rep-preferred",
+    "feature": "Cisco REP",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/configuration/guide/scg3750/swrep.html",
+    "assumption": "An internal port requests preference on the highest segment ID.",
+    "native": "interface GigabitEthernet1/0/1\n switchport mode trunk\n rep segment 1024 preferred\n!\n",
+    "scope": "Catalyst 3750, IOS 15.0(2)SE",
+    "verification": "Check the alternate port after a failure. Preference alone cannot prove election."
+  },
+  {
+    "id": "ios-rep-edge-stp",
+    "feature": "Cisco REP",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/configuration/guide/scg3750/swrep.html",
+    "assumption": "An edge without the primary flag requests topology notifications to an adjacent STP network.",
+    "native": "interface GigabitEthernet1/0/1\n switchport mode trunk\n rep segment 32 edge\n rep stcn stp\n!\n",
+    "scope": "Catalyst 3750, IOS 15.0(2)SE",
+    "verification": "Inspect the secondary designation and confirm a remote MAC flush on a topology change."
+  },
+  {
+    "id": "ios-rep-boundary",
+    "feature": "Cisco REP",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/configuration/guide/scg3750/swrep.html",
+    "assumption": "One end faces equipment that does not speak REP. The local preference is explicit.",
+    "native": "interface GigabitEthernet1/0/1\n switchport mode trunk\n rep segment 32 edge no-neighbor preferred\n!\n",
+    "scope": "Catalyst 3750, IOS 15.0(2)SE",
+    "verification": "Check the boundary role and forwarding on the adjacent non-REP network."
+  },
+  {
+    "id": "ios-rep-boundary-primary",
+    "feature": "Cisco REP",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/configuration/guide/scg3750/swrep.html",
+    "assumption": "The primary edge requests change notifications on a disjoint list of other segments.",
+    "native": "interface GigabitEthernet1/0/1\n switchport mode trunk\n rep segment 33 edge no-neighbor primary\n rep stcn segment 34-37,40\n!\n",
+    "scope": "Catalyst 3750, IOS 15.0(2)SE",
+    "verification": "Verify receipt on each named segment and absence on an unrelated segment."
+  },
+  {
+    "id": "ios-rep-notify-port",
+    "feature": "Cisco REP",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/configuration/guide/scg3750/swrep.html",
+    "assumption": "The change notification targets a different physical port.",
+    "native": "interface GigabitEthernet1/0/1\n switchport mode trunk\n rep segment 41 edge\n rep stcn interface GigabitEthernet1/0/7\n!\n",
+    "scope": "Catalyst 3750, IOS 15.0(2)SE",
+    "verification": "Verify the configured destination and observe topology change notification delivery."
+  },
+  {
+    "id": "ios-rep-primary-offset",
+    "feature": "Cisco REP",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/configuration/guide/scg3750/swrep.html",
+    "assumption": "The secondary edge is the alternate for two VLANs. Time automatic preemption after a single failure.",
+    "native": "rep admin vlan 210\ninterface GigabitEthernet1/0/1\n switchport mode trunk\n switchport trunk allowed vlan 20-22,210\n rep segment 47 edge primary\n rep block port -1 vlan 20-21\n rep lsl-age-timer 5000\n rep preempt delay 60\n!\n",
+    "scope": "Catalyst 3750, IOS 15.0(2)SE",
+    "verification": "Verify that the secondary blocks VLANs 20 and 21 after recovery. Check VLAN 22 independently."
+  },
+  {
+    "id": "ios-rep-partner",
+    "feature": "Cisco REP",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/configuration/guide/scg3750/swrep.html",
+    "assumption": "A synthetic neighbor of the primary edge uses the same explicit link timer and VLAN list.",
+    "native": "rep admin vlan 210\ninterface GigabitEthernet1/0/2\n switchport mode trunk\n switchport trunk allowed vlan 20-22,210\n rep segment 47\n rep lsl-age-timer 5000\n!\n",
+    "scope": "Catalyst 3750, IOS 15.0(2)SE",
+    "verification": "Verify adjacency, matching link timers, and bidirectional forwarding under load."
+  },
+  {
+    "id": "ios-rep-primary-preferred",
+    "feature": "Cisco REP",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/configuration/guide/scg3750/swrep.html",
+    "assumption": "A preferred alternate is expected elsewhere on this segment. Leave the delay at its upper bound.",
+    "native": "interface GigabitEthernet1/0/1\n switchport mode trunk\n rep segment 48 edge primary\n rep block port preferred vlan all\n rep preempt delay 300\n!\n",
+    "scope": "Catalyst 3750, IOS 15.0(2)SE",
+    "verification": "Confirm the elected alternate and measure the delay after restoring the failed link."
+  },
+  {
+    "id": "ios-rep-primary-id",
+    "feature": "Cisco REP",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/configuration/guide/scg3750/swrep.html",
+    "assumption": "The 16-digit hexadecimal alternate identifier is synthetic and must be replaced with an observed port ID.",
+    "native": "interface GigabitEthernet1/0/1\n switchport mode trunk\n rep segment 49 edge primary\n rep block port id 0001020000000011 vlan 92\n rep preempt delay 15\n!\n",
+    "scope": "Catalyst 3750, IOS 15.0(2)SE",
+    "verification": "Match the alternate by ID, confirm VLAN 92 is blocked there and measure the shortest automatic delay."
+  },
+  {
+    "id": "ios-rep-primary-positive",
+    "feature": "Cisco REP",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/configuration/guide/scg3750/swrep.html",
+    "assumption": "Offset 4 counts from the primary edge. No automatic preemption is requested.",
+    "native": "interface GigabitEthernet1/0/1\n switchport mode trunk\n rep segment 50 edge primary\n rep block port 4 vlan 120-122\n!\n",
+    "scope": "Catalyst 3750, IOS 15.0(2)SE",
+    "verification": "Confirm which port is fourth and check the blocked VLANs after supervised manual preemption."
+  },
+  {
+    "id": "ios-rep-two-edges",
+    "feature": "Cisco REP",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/configuration/guide/scg3750/swrep.html",
+    "assumption": "Both ring ends terminate on this switch. The administrative VLAN is explicitly selected.",
+    "native": "rep admin vlan 4094\ninterface GigabitEthernet1/0/1\n switchport mode trunk\n rep segment 58 edge primary\n!\ninterface GigabitEthernet1/0/2\n switchport mode trunk\n rep segment 58 edge\n!\n",
+    "scope": "Catalyst 3750, IOS 15.0(2)SE",
+    "verification": "Read back both edge roles and test recovery after a single transit link fails."
+  },
+  {
+    "id": "ios-rep-bundle",
+    "feature": "Cisco REP",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/configuration/guide/scg3750/swrep.html",
+    "assumption": "Apply REP to the logical trunk at the top of the documented channel range. The members are omitted.",
+    "native": "interface Port-channel48\n switchport mode trunk\n rep segment 62 preferred\n rep lsl-age-timer 3040\n!\n",
+    "scope": "Catalyst 3750, IOS 15.0(2)SE",
+    "verification": "Verify member loss and total bundle loss separately while observing the alternate port."
+  },
+  {
+    "id": "ios-rep-bare-id",
+    "feature": "Cisco REP",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/configuration/guide/scg3750/swrep.html",
+    "assumption": "The Catalyst example omits the id keyword used in the syntax table. Retain that spelling for review.",
+    "native": "interface GigabitEthernet1/0/1\n switchport mode trunk\n rep segment 64 edge primary\n rep block port 0001020000000042 vlan all\n!\n",
+    "scope": "Catalyst 3750, IOS 15.0(2)SE",
+    "verification": "Check acceptance of the bare synthetic ID on this exact release and compare the displayed configuration."
   }
 ]
