@@ -19,6 +19,7 @@ from opennv_rosetta import (
     sonic_asternos_rip,
     sonic_asternos_source_guard,
     sonic_asternos_urpf,
+    sonic_dell_ospfv3,
     sonic_dell_poe,
     sonic_dell_ptp,
     sonic_dhcp_snooping,
@@ -78,6 +79,7 @@ def smoke():
                 managed_cnim_snooping.parse(managed_cnim_snooping.render_candidate(model)) == model
             )
     for name, adapter in (
+        ("dell-ospfv3", sonic_dell_ospfv3),
         ("dell-poe", sonic_dell_poe),
         ("asternos-source-guard", sonic_asternos_source_guard),
         ("asternos-qinq", sonic_asternos_qinq),

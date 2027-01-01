@@ -17,6 +17,7 @@ from . import (
     sonic_asternos_qinq,
     sonic_asternos_raguard,
     sonic_asternos_source_guard,
+    sonic_dell_ospfv3,
     sonic_dell_poe,
     sonic_frr_bgp,
     sonic_frr_routing,
@@ -47,9 +48,14 @@ _DISTRIBUTION_COMMANDS = {
         "asternos-qinq": sonic_asternos_qinq,
         "asternos-raguard": sonic_asternos_raguard,
         "asternos-source-guard": sonic_asternos_source_guard,
+        "dell-ospfv3": sonic_dell_ospfv3,
         "dell-poe": sonic_dell_poe,
     }.items()
     for verb in ("parse", "translate")
+}
+_OSPFV3_CONVERSIONS = {
+    "dell-ospfv3-to-frr": sonic_dell_ospfv3.to_frr,
+    "frr-to-dell-ospfv3": sonic_dell_ospfv3.from_frr,
 }
 _FILE_COMMANDS = {
     **_DISTRIBUTION_COMMANDS,
@@ -91,6 +97,7 @@ def main():
         "parse-sonic-frr-rip",
         "translate-sonic-frr-rip",
         *_FILE_COMMANDS,
+        *_OSPFV3_CONVERSIONS,
         "check-eos-ztp",
         "parse-dell-ptp",
         "translate-dell-ptp",
@@ -183,13 +190,17 @@ def main():
             cmd.add_argument(
                 "--vyos-tree", action="store_true", help="Write nested VyOS configuration blocks"
             )
-        if name in {"translate", "validate"}:
+        if name in {"translate", "validate"} or name in _OSPFV3_CONVERSIONS:
             cmd.add_argument(
                 "--rename-interface",
                 action="append",
                 default=[],
                 metavar="SOURCE=TARGET",
-                help="Rename an OpenConfig parent and its subinterfaces (repeat for each port)",
+                help=(
+                    "Supply an explicit mapping for every Ethernet port and loopback"
+                    if name in _OSPFV3_CONVERSIONS
+                    else "Rename an OpenConfig parent and its subinterfaces (repeat for each port)"
+                ),
             )
         if name in {"parse", "check-device"}:
             cmd.add_argument(
@@ -353,7 +364,7 @@ def main():
             raise ConfigError("--target requires --openconfig")
         ports = {}
         for pair in getattr(args, "rename_interface", ()):
-            if not args.openconfig:
+            if args.action not in _OSPFV3_CONVERSIONS and not args.openconfig:
                 raise ConfigError("--rename-interface requires --openconfig")
             if args.action == "validate" and not args.platform:
                 raise ConfigError("Supply --target to validate an interface rename")
@@ -592,6 +603,10 @@ def main():
             print(json.dumps(report, indent=2))
             if not report["passed_offline_checks"]:
                 raise SystemExit(1)
+            return
+        if args.action in _OSPFV3_CONVERSIONS:
+            convert = _OSPFV3_CONVERSIONS[args.action]
+            sys.stdout.write(convert(_read_routing_file(args.input), interface_map=ports))
             return
         if args.action in _FILE_COMMANDS:
             adapter = _FILE_COMMANDS[args.action]
@@ -928,6 +943,8 @@ def main():
             cli.error("Cannot read or validate a Supermicro IGMP snooping input")
         if args.action in {"parse-eos-ztp", "translate-eos-ztp", "check-eos-ztp"}:
             cli.error("Cannot read or validate the EOS provisioning file")
+        if args.action in _OSPFV3_CONVERSIONS:
+            cli.error("Cannot convert OSPFv3 input with these interface mappings")
         if args.action in _DISTRIBUTION_COMMANDS:
             cli.error("Cannot read or validate the SONiC distribution input")
         if args.action in {"parse-dell-ptp", "translate-dell-ptp"}:

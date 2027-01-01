@@ -1,0 +1,233 @@
+[
+  {
+    "id": "sonic-dell-ospfv3-router-id-default",
+    "feature": "OSPFv3",
+    "profile": "dell-enterprise",
+    "source": "https://docs.ansible.com/projects/ansible/15/collections/dellemc/enterprise_sonic/sonic_ospfv3_module.html",
+    "assumption": "Dell documents the router-id setting and its generated running configuration. The test-net router ID is synthetic.",
+    "native": "router ospfv3\n ospfv3 router-id 192.0.2.1\n!",
+    "scope": "Dell Enterprise SONiC Ansible OSPFv3 global resource; documented running-configuration syntax and range coverage, not device validation.",
+    "verification": "show running-configuration ospfv3; confirm the default VRF router ID.",
+    "expected": {"opennv-sonic-dell-ospfv3:ospfv3": {"profile": "dell-enterprise", "router": [{"vrf": "default", "router-id": "192.0.2.1"}]}}
+  },
+  {
+    "id": "sonic-dell-ospfv3-distance-all-min",
+    "feature": "OSPFv3",
+    "profile": "dell-enterprise",
+    "source": "https://docs.ansible.com/projects/ansible/15/collections/dellemc/enterprise_sonic/sonic_ospfv3_module.html",
+    "assumption": "The documented all-route administrative distance accepts the inclusive minimum 1.",
+    "native": "router ospfv3\n distance 1\n!",
+    "scope": "Dell Enterprise SONiC Ansible OSPFv3 global resource; syntax and documented range coverage only.",
+    "verification": "show running-configuration ospfv3; confirm distance 1.",
+    "expected": {"opennv-sonic-dell-ospfv3:ospfv3": {"profile": "dell-enterprise", "router": [{"vrf": "default", "distance": {"all": 1}}]}}
+  },
+  {
+    "id": "sonic-dell-ospfv3-distance-all-max",
+    "feature": "OSPFv3",
+    "profile": "dell-enterprise",
+    "source": "https://docs.ansible.com/projects/ansible/15/collections/dellemc/enterprise_sonic/sonic_ospfv3_module.html",
+    "assumption": "The documented all-route administrative distance accepts the inclusive maximum 255.",
+    "native": "router ospfv3\n distance 255\n!",
+    "scope": "Dell Enterprise SONiC Ansible OSPFv3 global resource; syntax and documented range coverage only.",
+    "verification": "show running-configuration ospfv3; confirm distance 255.",
+    "expected": {"opennv-sonic-dell-ospfv3:ospfv3": {"profile": "dell-enterprise", "router": [{"vrf": "default", "distance": {"all": 255}}]}}
+  },
+  {
+    "id": "sonic-dell-ospfv3-distance-external",
+    "feature": "OSPFv3",
+    "profile": "dell-enterprise",
+    "source": "https://docs.ansible.com/projects/ansible/15/collections/dellemc/enterprise_sonic/sonic_ospfv3_module.html",
+    "assumption": "The module documents external-route distance; the CLI spelling follows its generated running configuration example.",
+    "native": "router ospfv3\n distance ospfv3 external 20\n!",
+    "scope": "Dell Enterprise SONiC Ansible OSPFv3 global resource; syntax coverage only.",
+    "verification": "show running-configuration ospfv3; confirm the external route distance.",
+    "expected": {"opennv-sonic-dell-ospfv3:ospfv3": {"profile": "dell-enterprise", "router": [{"vrf": "default", "distance": {"external": 20}}]}}
+  },
+  {
+    "id": "sonic-dell-ospfv3-spf-boundaries",
+    "feature": "OSPFv3",
+    "profile": "dell-enterprise",
+    "source": "https://docs.ansible.com/projects/ansible/15/collections/dellemc/enterprise_sonic/sonic_ospfv3_module.html",
+    "assumption": "All three SPF throttle values are configured together, as required by the module; zero is within each documented millisecond range.",
+    "native": "router ospfv3\n timers throttle spf 0 0 0\n!",
+    "scope": "Dell Enterprise SONiC Ansible OSPFv3 global resource; documented parameter range coverage only.",
+    "verification": "show running-configuration ospfv3; confirm SPF throttle values.",
+    "expected": {"opennv-sonic-dell-ospfv3:ospfv3": {"profile": "dell-enterprise", "router": [{"vrf": "default", "spf": {"delay": 0, "initial-hold": 0, "maximum-hold": 0}}]}}
+  },
+  {
+    "id": "sonic-dell-ospfv3-spf-upper-bounds",
+    "feature": "OSPFv3",
+    "profile": "dell-enterprise",
+    "source": "https://docs.ansible.com/projects/ansible/15/collections/dellemc/enterprise_sonic/sonic_ospfv3_module.html",
+    "assumption": "All three SPF throttle values are configured together at the documented inclusive maximum.",
+    "native": "router ospfv3\n timers throttle spf 600000 600000 600000\n!",
+    "scope": "Dell Enterprise SONiC Ansible OSPFv3 global resource; documented parameter range coverage only.",
+    "verification": "show running-configuration ospfv3; confirm SPF throttle values.",
+    "expected": {"opennv-sonic-dell-ospfv3:ospfv3": {"profile": "dell-enterprise", "router": [{"vrf": "default", "spf": {"delay": 600000, "initial-hold": 600000, "maximum-hold": 600000}}]}}
+  },
+  {
+    "id": "sonic-dell-ospfv3-redistribute-bgp",
+    "feature": "OSPFv3",
+    "profile": "dell-enterprise",
+    "source": "https://docs.ansible.com/projects/ansible/15/collections/dellemc/enterprise_sonic/sonic_ospfv3_module.html",
+    "assumption": "BGP redistribution, metric, metric type, and a preconfigured route map are shown in Dell's module running-configuration example.",
+    "native": "router ospfv3 vrf Vrf_1\n redistribute bgp metric 15 metric-type 2 route-map RM1\n!",
+    "scope": "Dell Enterprise SONiC Ansible OSPFv3 global resource; RM1 is a synthetic pre-existing route map.",
+    "verification": "show running-configuration ospfv3; confirm redistribution under Vrf_1.",
+    "expected": {"opennv-sonic-dell-ospfv3:ospfv3": {"profile": "dell-enterprise", "router": [{"vrf": "Vrf_1", "redistribute": [{"protocol": "bgp", "metric": 15, "metric-type": 2, "route-map": "RM1"}]}]}}
+  },
+  {
+    "id": "sonic-dell-ospfv3-redistribute-connected",
+    "feature": "OSPFv3",
+    "profile": "dell-enterprise",
+    "source": "https://docs.ansible.com/projects/ansible/15/collections/dellemc/enterprise_sonic/sonic_ospfv3_module.html",
+    "assumption": "Connected is a documented redistribution source; metric 0 is the documented lower bound.",
+    "native": "router ospfv3\n redistribute connected metric 0 metric-type 1\n!",
+    "scope": "Dell Enterprise SONiC Ansible OSPFv3 global resource; syntax and documented range coverage only.",
+    "verification": "show running-configuration ospfv3; confirm connected redistribution.",
+    "expected": {"opennv-sonic-dell-ospfv3:ospfv3": {"profile": "dell-enterprise", "router": [{"vrf": "default", "redistribute": [{"protocol": "connected", "metric": 0, "metric-type": 1}]}]}}
+  },
+  {
+    "id": "sonic-dell-ospfv3-redistribute-static-max",
+    "feature": "OSPFv3",
+    "profile": "dell-enterprise",
+    "source": "https://docs.ansible.com/projects/ansible/15/collections/dellemc/enterprise_sonic/sonic_ospfv3_module.html",
+    "assumption": "Static is a documented redistribution source; metric 16777214 is the documented upper bound.",
+    "native": "router ospfv3\n redistribute static metric 16777214 metric-type 2\n!",
+    "scope": "Dell Enterprise SONiC Ansible OSPFv3 global resource; documented parameter range coverage only.",
+    "verification": "show running-configuration ospfv3; confirm static redistribution.",
+    "expected": {"opennv-sonic-dell-ospfv3:ospfv3": {"profile": "dell-enterprise", "router": [{"vrf": "default", "redistribute": [{"protocol": "static", "metric": 16777214, "metric-type": 2}]}]}}
+  },
+  {
+    "id": "sonic-dell-ospfv3-multiple-vrfs",
+    "feature": "OSPFv3",
+    "profile": "dell-enterprise",
+    "source": "https://docs.ansible.com/projects/ansible/15/collections/dellemc/enterprise_sonic/sonic_ospfv3_module.html",
+    "assumption": "The module accepts one list entry per VRF and documents configuring a VRF before OSPFv3. Both VRF names are synthetic.",
+    "native": "router ospfv3\n ospfv3 router-id 192.0.2.10\n!\nrouter ospfv3 vrf Vrf_1\n ospfv3 router-id 192.0.2.11\n!\nrouter ospfv3 vrf VrfBlue\n ospfv3 router-id 192.0.2.12\n!",
+    "scope": "Dell Enterprise SONiC Ansible OSPFv3 global resource; three VRF-scoped rows, without asserting prior VRF provisioning.",
+    "verification": "show running-configuration ospfv3; confirm default, Vrf_1, and VrfBlue instances.",
+    "expected": {"opennv-sonic-dell-ospfv3:ospfv3": {"profile": "dell-enterprise", "router": [{"vrf": "default", "router-id": "192.0.2.10"}, {"vrf": "Vrf_1", "router-id": "192.0.2.11"}, {"vrf": "VrfBlue", "router-id": "192.0.2.12"}]}}
+  },
+  {
+    "id": "sonic-dell-ospfv3-interface-area-network",
+    "feature": "OSPFv3",
+    "profile": "dell-enterprise",
+    "source": "https://docs.ansible.com/projects/ansible/15/collections/dellemc/enterprise_sonic/sonic_ospfv3_interfaces_module.html",
+    "assumption": "Area and point-to-point network settings use Dell's documented interface running-configuration spellings.",
+    "native": "interface Eth1/1\n ipv6 ospfv3 area 0.0.0.0\n ipv6 ospfv3 network point-to-point\n!",
+    "scope": "Dell Enterprise SONiC Ansible OSPFv3 interface resource; syntax coverage only.",
+    "verification": "show running-configuration interface; inspect Eth1/1 OSPFv3 area and network type.",
+    "expected": {"opennv-sonic-dell-ospfv3:ospfv3": {"profile": "dell-enterprise", "interface": [{"name": "Eth1/1", "area": "0.0.0.0", "network": "point-to-point"}]}}
+  },
+  {
+    "id": "sonic-dell-ospfv3-interface-bfd-profile",
+    "feature": "OSPFv3",
+    "profile": "dell-enterprise",
+    "source": "https://docs.ansible.com/projects/ansible/15/collections/dellemc/enterprise_sonic/sonic_ospfv3_interfaces_module.html",
+    "assumption": "Dell's documented example renders BFD enable and profile as separate interface commands. The profile is synthetic and assumed preconfigured.",
+    "native": "interface Eth1/2\n ipv6 ospfv3 bfd\n ipv6 ospfv3 bfd profile live\n!",
+    "scope": "Dell Enterprise SONiC Ansible OSPFv3 interface resource; BFD profile creation is outside this fixture.",
+    "verification": "show running-configuration interface; confirm OSPFv3 BFD and profile on Eth1/2.",
+    "expected": {"opennv-sonic-dell-ospfv3:ospfv3": {"profile": "dell-enterprise", "interface": [{"name": "Eth1/2", "bfd": true, "bfd-profile": "live"}]}}
+  },
+  {
+    "id": "sonic-dell-ospfv3-interface-passive-mtu",
+    "feature": "OSPFv3",
+    "profile": "dell-enterprise",
+    "source": "https://docs.ansible.com/projects/ansible/15/collections/dellemc/enterprise_sonic/sonic_ospfv3_interfaces_module.html",
+    "assumption": "Passive and MTU-ignore are documented boolean interface settings.",
+    "native": "interface Eth1/3\n ipv6 ospfv3 passive\n ipv6 ospfv3 mtu-ignore\n!",
+    "scope": "Dell Enterprise SONiC Ansible OSPFv3 interface resource; syntax coverage only.",
+    "verification": "show running-configuration interface; confirm passive and MTU-ignore on Eth1/3.",
+    "expected": {"opennv-sonic-dell-ospfv3:ospfv3": {"profile": "dell-enterprise", "interface": [{"name": "Eth1/3", "passive": true, "mtu-ignore": true}]}}
+  },
+  {
+    "id": "sonic-dell-ospfv3-interface-advertise",
+    "feature": "OSPFv3",
+    "profile": "dell-enterprise",
+    "source": "https://docs.ansible.com/projects/ansible/15/collections/dellemc/enterprise_sonic/sonic_ospfv3_interfaces_module.html",
+    "assumption": "The advertised prefix list is named PL6 for this synthetic fixture; Dell's example uses the running-config form `advertise prefix-list`.",
+    "native": "interface Eth1/4\n ipv6 ospfv3 advertise prefix-list PL6\n!",
+    "scope": "Dell Enterprise SONiC Ansible OSPFv3 interface resource; PL6 must exist separately.",
+    "verification": "show running-configuration interface; confirm the OSPFv3 advertise prefix-list on Eth1/4.",
+    "expected": {"opennv-sonic-dell-ospfv3:ospfv3": {"profile": "dell-enterprise", "interface": [{"name": "Eth1/4", "advertise": "PL6"}]}}
+  },
+  {
+    "id": "sonic-dell-ospfv3-interface-cost-priority-bounds",
+    "feature": "OSPFv3",
+    "profile": "dell-enterprise",
+    "source": "https://docs.ansible.com/projects/ansible/15/collections/dellemc/enterprise_sonic/sonic_ospfv3_interfaces_module.html",
+    "assumption": "Cost 1 and priority 0 are inclusive lower bounds in the documented module ranges.",
+    "native": "interface Eth1/5\n ipv6 ospfv3 cost 1\n ipv6 ospfv3 priority 0\n!",
+    "scope": "Dell Enterprise SONiC Ansible OSPFv3 interface resource; documented range coverage only.",
+    "verification": "show running-configuration interface; confirm cost and priority on Eth1/5.",
+    "expected": {"opennv-sonic-dell-ospfv3:ospfv3": {"profile": "dell-enterprise", "interface": [{"name": "Eth1/5", "cost": 1, "priority": 0}]}}
+  },
+  {
+    "id": "sonic-dell-ospfv3-interface-cost-priority-max",
+    "feature": "OSPFv3",
+    "profile": "dell-enterprise",
+    "source": "https://docs.ansible.com/projects/ansible/15/collections/dellemc/enterprise_sonic/sonic_ospfv3_interfaces_module.html",
+    "assumption": "Cost 65535 and priority 255 are inclusive upper bounds in the documented module ranges.",
+    "native": "interface Eth1/6\n ipv6 ospfv3 cost 65535\n ipv6 ospfv3 priority 255\n!",
+    "scope": "Dell Enterprise SONiC Ansible OSPFv3 interface resource; documented range coverage only.",
+    "verification": "show running-configuration interface; confirm cost and priority on Eth1/6.",
+    "expected": {"opennv-sonic-dell-ospfv3:ospfv3": {"profile": "dell-enterprise", "interface": [{"name": "Eth1/6", "cost": 65535, "priority": 255}]}}
+  },
+  {
+    "id": "sonic-dell-ospfv3-interface-timer-lower-bounds",
+    "feature": "OSPFv3",
+    "profile": "dell-enterprise",
+    "source": "https://docs.ansible.com/projects/ansible/15/collections/dellemc/enterprise_sonic/sonic_ospfv3_interfaces_module.html",
+    "assumption": "Hello and dead intervals are independently documented in the 1 to 65535 range.",
+    "native": "interface Eth1/7\n ipv6 ospfv3 hello-interval 1\n ipv6 ospfv3 dead-interval 1\n!",
+    "scope": "Dell Enterprise SONiC Ansible OSPFv3 interface resource; documented range coverage only.",
+    "verification": "show running-configuration interface; confirm both intervals on Eth1/7.",
+    "expected": {"opennv-sonic-dell-ospfv3:ospfv3": {"profile": "dell-enterprise", "interface": [{"name": "Eth1/7", "hello-interval": 1, "dead-interval": 1}]}}
+  },
+  {
+    "id": "sonic-dell-ospfv3-interface-timer-upper-bounds",
+    "feature": "OSPFv3",
+    "profile": "dell-enterprise",
+    "source": "https://docs.ansible.com/projects/ansible/15/collections/dellemc/enterprise_sonic/sonic_ospfv3_interfaces_module.html",
+    "assumption": "Hello and dead intervals are independently documented up to 65535.",
+    "native": "interface Eth1/8\n ipv6 ospfv3 hello-interval 65535\n ipv6 ospfv3 dead-interval 65535\n!",
+    "scope": "Dell Enterprise SONiC Ansible OSPFv3 interface resource; documented range coverage only.",
+    "verification": "show running-configuration interface; confirm both intervals on Eth1/8.",
+    "expected": {"opennv-sonic-dell-ospfv3:ospfv3": {"profile": "dell-enterprise", "interface": [{"name": "Eth1/8", "hello-interval": 65535, "dead-interval": 65535}]}}
+  },
+  {
+    "id": "sonic-dell-ospfv3-interface-combined",
+    "feature": "OSPFv3",
+    "profile": "dell-enterprise",
+    "source": "https://docs.ansible.com/projects/ansible/15/collections/dellemc/enterprise_sonic/sonic_ospfv3_interfaces_module.html",
+    "assumption": "The combined settings are each present in Dell's documented interface module example. PL6 and BFD profile live are synthetic dependencies.",
+    "native": "interface Eth1/9\n ipv6 ospfv3 area 0.0.0.0\n ipv6 ospfv3 network point-to-point\n ipv6 ospfv3 cost 30\n ipv6 ospfv3 priority 0\n ipv6 ospfv3 hello-interval 2\n ipv6 ospfv3 dead-interval 8\n ipv6 ospfv3 bfd\n ipv6 ospfv3 bfd profile live\n ipv6 ospfv3 passive\n ipv6 ospfv3 mtu-ignore\n ipv6 ospfv3 advertise prefix-list PL6\n!",
+    "scope": "Dell Enterprise SONiC Ansible OSPFv3 interface resource; combines documented fields without asserting operational adjacency.",
+    "verification": "show running-configuration interface; inspect all OSPFv3 fields on Eth1/9.",
+    "expected": {"opennv-sonic-dell-ospfv3:ospfv3": {"profile": "dell-enterprise", "interface": [{"name": "Eth1/9", "area": "0.0.0.0", "network": "point-to-point", "cost": 30, "priority": 0, "hello-interval": 2, "dead-interval": 8, "bfd": true, "bfd-profile": "live", "passive": true, "mtu-ignore": true, "advertise": "PL6"}]}}
+  },
+  {
+    "id": "sonic-dell-ospfv3-red",
+    "feature": "OSPFv3",
+    "profile": "dell-enterprise",
+    "source": "https://docs.ansible.com/projects/ansible/15/collections/dellemc/enterprise_sonic/sonic_ospfv3_interfaces_module.html",
+    "assumption": "Adapted from the local red OSPFv3 lab intent. Dell documents Eth interface settings, but this fixture assumes the same interface-mode parameters apply to Loopback0; loopback syntax is not Dell-tested.",
+    "native": "router ospfv3\n ospfv3 router-id 192.0.2.1\n!\ninterface Eth1/1\n ipv6 ospfv3 area 0.0.0.0\n ipv6 ospfv3 network point-to-point\n ipv6 ospfv3 cost 30\n ipv6 ospfv3 hello-interval 2\n ipv6 ospfv3 dead-interval 8\n!\ninterface Loopback0\n ipv6 ospfv3 area 0.0.0.0\n ipv6 ospfv3 passive\n!",
+    "scope": "Dell Enterprise SONiC model-shaped adaptation of the local red lab; Loopback0 syntax is an unverified assumption and has no Dell test evidence.",
+    "verification": "On Dell Enterprise SONiC, inspect OSPFv3 running config for router, Eth1/1, and Loopback0; specifically verify loopback support before relying on it.",
+    "expected": {"opennv-sonic-dell-ospfv3:ospfv3": {"profile": "dell-enterprise", "router": [{"vrf": "default", "router-id": "192.0.2.1"}], "interface": [{"name": "Eth1/1", "area": "0.0.0.0", "network": "point-to-point", "cost": 30, "hello-interval": 2, "dead-interval": 8}, {"name": "Loopback0", "area": "0.0.0.0", "passive": true}]}}
+  },
+  {
+    "id": "sonic-dell-ospfv3-blue",
+    "feature": "OSPFv3",
+    "profile": "dell-enterprise",
+    "source": "https://docs.ansible.com/projects/ansible/15/collections/dellemc/enterprise_sonic/sonic_ospfv3_interfaces_module.html",
+    "assumption": "Adapted from the local blue OSPFv3 lab intent. Dell documents Eth interface settings, but this fixture assumes the same interface-mode parameters apply to Loopback0; loopback syntax is not Dell-tested.",
+    "native": "router ospfv3\n ospfv3 router-id 192.0.2.2\n!\ninterface Eth1/1\n ipv6 ospfv3 area 0.0.0.0\n ipv6 ospfv3 network point-to-point\n ipv6 ospfv3 cost 30\n ipv6 ospfv3 hello-interval 2\n ipv6 ospfv3 dead-interval 8\n!\ninterface Loopback0\n ipv6 ospfv3 area 0.0.0.0\n ipv6 ospfv3 passive\n!",
+    "scope": "Dell Enterprise SONiC model-shaped adaptation of the local blue lab; Loopback0 syntax is an unverified assumption and has no Dell test evidence.",
+    "verification": "On Dell Enterprise SONiC, inspect OSPFv3 running config for router, Eth1/1, and Loopback0; specifically verify loopback support before relying on it.",
+    "expected": {"opennv-sonic-dell-ospfv3:ospfv3": {"profile": "dell-enterprise", "router": [{"vrf": "default", "router-id": "192.0.2.2"}], "interface": [{"name": "Eth1/1", "area": "0.0.0.0", "network": "point-to-point", "cost": 30, "hello-interval": 2, "dead-interval": 8}, {"name": "Loopback0", "area": "0.0.0.0", "passive": true}]}}
+  }
+]

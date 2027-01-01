@@ -1,0 +1,108 @@
+module opennv-sonic-dell-ospfv3 {
+  yang-version 1.1;
+  namespace "urn:opennv:sonic-dell-ospfv3";
+  prefix osdo;
+  organization "OpenNV";
+  description
+    "Selected Enterprise SONiC OSPFv3 router and interface settings.
+     VRFs, BFD profiles, prefix lists and route maps are references
+     to external configuration. Interface membership in a VRF is
+     not implied by the position of the stanza.";
+
+  revision 2027-01-01 {
+    description "Add Dell OSPFv3 configuration and Ethernet link settings.";
+    reference
+      "https://docs.ansible.com/projects/ansible/15/collections/dellemc/enterprise_sonic/sonic_ospfv3_module.html
+       https://docs.ansible.com/projects/ansible/15/collections/dellemc/enterprise_sonic/sonic_ospfv3_interfaces_module.html";
+  }
+
+  typedef identifier {
+    type string {
+      length "1..64";
+      pattern '[a-zA-Z0-9_][a-zA-Z0-9_.-]*';
+    }
+  }
+  typedef dotted-id {
+    type string {
+      pattern '[0-9]{1,3}(\.[0-9]{1,3}){3}';
+    }
+    description "Four decimal octets, also checked for canonical form.";
+  }
+  typedef flag {
+    type boolean;
+    description "Positive command. Omit to leave unspecified.";
+  }
+  typedef distance {
+    type uint8 { range "1..255"; }
+  }
+  typedef spf-delay {
+    type uint32 { range "0..600000"; }
+    units milliseconds;
+  }
+
+  container ospfv3 {
+    must "router or interface";
+    leaf profile {
+      type enumeration { enum dell-enterprise; }
+      mandatory true;
+    }
+    list router {
+      key "vrf";
+      ordered-by user;
+      leaf vrf {
+        type string {
+          length "1..64";
+          pattern 'default|Vrf[a-zA-Z0-9_.-]+';
+        }
+      }
+      leaf router-id { type dotted-id; }
+      leaf write-multiplier { type uint8 { range "1..100"; } }
+      container distance {
+        presence "One or more explicit administrative distances";
+        must "all or external or inter-area or intra-area";
+        leaf all { type distance; }
+        leaf external { type distance; }
+        leaf inter-area { type distance; }
+        leaf intra-area { type distance; }
+      }
+      container spf {
+        presence "Shortest path calculation timers";
+        leaf delay { type spf-delay; mandatory true; }
+        leaf initial-hold { type spf-delay; mandatory true; }
+        leaf maximum-hold { type spf-delay; mandatory true; }
+      }
+      list redistribute {
+        key "protocol";
+        ordered-by user;
+        leaf protocol {
+          type enumeration { enum bgp; enum connected; enum kernel; enum static; }
+        }
+        leaf metric { type uint32 { range "0..16777214"; } }
+        leaf metric-type { type uint8 { range "1..2"; } }
+        leaf route-map { type identifier; }
+      }
+    }
+    list interface {
+      key "name";
+      ordered-by user;
+      leaf name {
+        type string {
+          pattern '(Eth([1-9][0-9]{0,2}/){1,2}[1-9][0-9]{0,2}|(Ethernet|Loopback)(0|[1-9][0-9]{0,6}))';
+        }
+      }
+      leaf area { type dotted-id; }
+      leaf network { type enumeration { enum point-to-point; enum broadcast; } }
+      leaf cost { type uint16 { range "1..65535"; } }
+      leaf priority { type uint8; }
+      leaf hello-interval { type uint16 { range "1..65535"; } units seconds; }
+      leaf dead-interval { type uint16 { range "1..65535"; } units seconds; }
+      leaf retransmit-interval { type uint16 { range "2..65535"; } units seconds; }
+      leaf transmit-delay { type uint16 { range "1..65535"; } units seconds; }
+      leaf advertise { type identifier; description "IPv6 prefix list name."; }
+      leaf bfd { type flag; must ". = 'true'"; }
+      leaf bfd-profile { type identifier; }
+      leaf passive { type flag; must ". = 'true'"; }
+      leaf mtu-ignore { type flag; must ". = 'true'"; }
+    }
+  }
+}
