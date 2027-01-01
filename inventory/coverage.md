@@ -12,7 +12,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos | [249](../fixtures/typed/nxos.json) | [476](../fixtures/research/nxos.json) | 451 | 0 | 151 |
 | iosxr | [192](../fixtures/typed/iosxr.json) | [594](../fixtures/research/iosxr.json) | 519 | 52 | 146 |
 | eos | [274](../fixtures/typed/eos.json) | [659](../fixtures/research/eos.json) | 639 | 0 | 169 |
-| sonic | [147](../fixtures/typed/sonic.json) | [747](../fixtures/research/sonic.json) | 735 | 0 | 196 |
+| sonic | [147](../fixtures/typed/sonic.json) | [767](../fixtures/research/sonic.json) | 755 | 0 | 210 |
 | vyos | [260](../fixtures/typed/vyos.json) | [649](../fixtures/research/vyos.json) | 638 | 0 | 180 |
 
 ## ios
@@ -4217,6 +4217,26 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-chassis-thermal-slow-enabled | sonic-asic-sensors | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-asic-sensors.yang) |
 | sonic-chassis-thermal-min-interval | sonic-asic-sensors | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-asic-sensors.yang) |
 | sonic-chassis-thermal-max-interval | sonic-asic-sensors | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-asic-sensors.yang) |
+| sonic-dialout-periodic | telemetry-dialout-periodic | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/doc/Configuration.md#telemetry-client) |
+| sonic-dialout-underscore | telemetry-dialout-underscore | Typed | [Source](https://github.com/sonic-net/sonic-gnmi/blob/aba556a18e3296f649cecec14e1f51edfd77d2c9/dialout/dialout_client/dialout_client.go) |
+| sonic-dialout-stream | telemetry-dialout-stream | Typed | [Source](https://github.com/sonic-net/sonic-gnmi/blob/aba556a18e3296f649cecec14e1f51edfd77d2c9/dialout/dialout_client/dialout_client.go) |
+| sonic-dialout-once | telemetry-dialout-once | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/doc/Configuration.md#telemetry-client) |
+| sonic-dialout-oc-paths | telemetry-dialout-oc-paths | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-telemetry_client.yang) |
+| sonic-dialout-source-v6 | telemetry-dialout-source-v6 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-telemetry_client.yang) |
+| sonic-dialout-multi | telemetry-dialout-multi | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/doc/Configuration.md#telemetry-client) |
+| sonic-dialout-defaults | telemetry-dialout-defaults | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-telemetry_client.yang) |
+| sonic-client-gnmi-certs | gnmi-client-certificates | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-gnmi-client.yang) |
+| sonic-client-grpc-mutual | grpc-client-mutual | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/doc/Configuration.md#grpcclient) |
+| sonic-client-grpc-server | grpc-client-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/doc/Configuration.md#grpcclient) |
+| sonic-client-grpc-insecure | grpc-client-insecure | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/doc/Configuration.md#grpcclient) |
+| sonic-client-grpc-unsupported | grpc-client-unsupported | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/doc/Configuration.md#grpcclient) |
+| sonic-hft-port-basic | sonic-high-frequency-telemetry | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-high-frequency-telemetry.yang) |
+| sonic-hft-buffer-pool | sonic-high-frequency-telemetry | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-high-frequency-telemetry.yang) |
+| sonic-hft-queue-group | sonic-high-frequency-telemetry | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-high-frequency-telemetry.yang) |
+| sonic-hft-ingress-priority-group | sonic-high-frequency-telemetry | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-high-frequency-telemetry.yang) |
+| sonic-hft-secure-collector | sonic-high-frequency-telemetry | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-high-frequency-telemetry.yang) |
+| sonic-hft-local-collector | sonic-high-frequency-telemetry | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-high-frequency-telemetry.yang) |
+| sonic-hft-insecure-endpoint-review | sonic-high-frequency-telemetry | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-high-frequency-telemetry.yang) |
 
 ## vyos
 

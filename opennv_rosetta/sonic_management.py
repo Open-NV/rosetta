@@ -13,6 +13,9 @@ _ROWS = {
     ("SSH_SERVER", "POLICIES"): "ssh",
     ("GNMI", "gnmi"): "gnmi",
     ("GNMI", "certs"): "gnmi-certificates",
+    ("GNMI_CLIENT", "certs"): "gnmi-client-certificates",
+    ("GRPCCLIENT", "config"): "grpc-client",
+    ("GRPCCLIENT", "certs"): "grpc-client-certificates",
     ("TELEMETRY", "gnmi"): "telemetry",
     ("TELEMETRY", "certs"): "telemetry-certificates",
     ("RESTAPI", "config"): "rest",
@@ -29,6 +32,11 @@ _GRPC = {
     "vrf": {"default", "mgmt"},
 }
 _CERTIFICATES = {"ca-crt": "path", "server-crt": "path", "server-key": "path"}
+_CLIENT_CERTIFICATES = {
+    "ca-crt": "path",
+    "client-crt": "path",
+    "client-key": "path",
+}
 _FIELDS = {
     "management-vrf": {"enabled": bool},
     "password-hardening": {
@@ -54,6 +62,18 @@ _FIELDS = {
     },
     "gnmi": _GRPC,
     "gnmi-certificates": _CERTIFICATES,
+    "gnmi-client-certificates": _CLIENT_CERTIFICATES,
+    "grpc-client": {
+        "type": {"secure", "insecure"},
+        "auth-level": {"server", "client", "mutual"},
+        "log-level": {"info", "notice", "debug", "warning", "critical"},
+    },
+    "grpc-client-certificates": {
+        "client-crt": "path",
+        "client-key": "path",
+        "ca-crt": "path",
+        "tls-server-name": "dns-name",
+    },
     "telemetry": _GRPC,
     "telemetry-certificates": _CERTIFICATES,
     "rest": {"client-auth": bool, "allow-insecure": bool, "log-level": {"trace", "info"}},
@@ -72,6 +92,7 @@ def _field(key):
     if key == "enabled":
         return "mgmtVrfEnabled"
     return {
+        "tls-server-name": "grpc_ssl_credential",
         "expiration-warning": "expiration_warning",
         "history-count": "history_cnt",
         "minimum-length": "len_min",
@@ -115,6 +136,15 @@ def _check(key, kind, value):
         _require(type(value) is int and kind[0] <= value <= kind[1])
     elif isinstance(kind, set):
         _require(isinstance(value, str) and value in kind)
+    elif kind == "dns-name":
+        _require(
+            isinstance(value, str)
+            and len(value) <= 253
+            and all(
+                re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?", label)
+                for label in value.split(".")
+            )
+        )
     elif kind == "ports":
         _require(
             isinstance(value, list)
@@ -124,7 +154,7 @@ def _check(key, kind, value):
         )
     else:
         _require(isinstance(value, str) and len(value) <= 255 and _PATH.fullmatch(value))
-        _require(value.endswith(".key") == (key == "server-key"))
+        _require(value.endswith(".key") == key.endswith("-key"))
 
 
 def needs_vrf(data):
@@ -140,6 +170,8 @@ def validate(data):
         for key, value in fields.items():
             _require(key in _FIELDS[name])
             _check(key, _FIELDS[name][key], value)
+            if name == "gnmi-client-certificates" and key != "client-key":
+                _require(value.endswith(".cer"))
     if needs_vrf(data) and "management-vrf" in data:
         _require(data["management-vrf"]["enabled"])
 
@@ -167,6 +199,20 @@ def issues(data):
                 if key != "server-key" and not (name == "rest" and key == "ca-crt")
             ):
                 result.add("sonic-certificate-extension-schema-review-required")
+    if data.get("gnmi-client-certificates") or data.get("grpc-client-certificates"):
+        result.add("sonic-certificate-files-and-permissions-unverified")
+    grpc = data.get("grpc-client", {})
+    if grpc or "grpc-client-certificates" in data:
+        if grpc.get("type") != "secure":
+            result.add("sonic-grpc-client-plaintext-review-required")
+        if grpc.get("auth-level") == "client":
+            result.add("sonic-grpc-client-ycabled-auth-level-unsupported")
+        if grpc.get("type") == "secure":
+            need = {"ca-crt", "tls-server-name"}
+            if grpc.get("auth-level") == "mutual":
+                need.update({"client-key", "client-crt"})
+            if not need <= data.get("grpc-client-certificates", {}).keys():
+                result.add("sonic-grpc-client-certificate-references-incomplete")
     if data.get("ssh", {}).get("permit-root-login") == "yes":
         result.add("sonic-ssh-root-access-review-required")
     if data.get("password-hardening"):

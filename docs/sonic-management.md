@@ -1,5 +1,7 @@
 # SONiC management services
 
+[Configure outbound telemetry](sonic-dialout.md) covers the client side, collector selection, TLS references and high-frequency counters.
+
 Rosetta projects a subset of community SONiC CONFIG_DB into the
 `sonic-management` container. Absent rows and absent fields stay absent.
 Rosetta requires string scalar values in CONFIG_DB, including lowercase

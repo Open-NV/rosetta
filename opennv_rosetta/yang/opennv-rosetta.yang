@@ -14,6 +14,8 @@ module opennv-rosetta {
        Boolean or threshold lists of tracked Ethernet objects.
        Track explicit Catalyst VLAN and EOS port and VLAN learning settings.
        Retain physical SONiC port learning modes.
+       Map SONiC telemetry client destinations, subscriptions, high-frequency
+       counter groups and client certificate references.
        Keep EOS switch-wide EAPoL settings separate from MACsec profiles.
        Track immediate key retirement in Arista EOS MACsec profiles.
        Model Cisco REP segment roles, notifications, VLAN blocking and link timers.
@@ -5111,6 +5113,103 @@ module opennv-rosetta {
       container gnmi-certificates { presence "GNMI certs"; uses certificate-paths; }
       container telemetry-certificates { presence "TELEMETRY certs"; uses certificate-paths; }
       container rest-certificates { presence "RESTAPI certs"; uses certificate-paths; }
+      container gnmi-client-certificates {
+        presence "GNMI_CLIENT certs";
+        leaf ca-crt { type string { length "1..255"; } }
+        leaf client-crt { type string { length "1..255"; } }
+        leaf client-key { type string { length "1..255"; } }
+      }
+      container grpc-client {
+        presence "GRPCCLIENT config";
+        leaf type {
+          type enumeration { enum secure; enum insecure; }
+        }
+        leaf auth-level {
+          type enumeration { enum server; enum client; enum mutual; }
+        }
+        leaf log-level {
+          type enumeration {
+            enum info; enum notice; enum debug; enum warning; enum critical;
+          }
+        }
+      }
+      container grpc-client-certificates {
+        presence "GRPCCLIENT certs";
+        leaf client-crt { type string { length "1..255"; } }
+        leaf client-key { type string { length "1..255"; } }
+        leaf ca-crt { type string { length "1..255"; } }
+        leaf tls-server-name { type string { length "1..255"; } }
+      }
+    }
+    container sonic-hft {
+      presence "High-frequency telemetry profiles and counter selections.";
+      leaf profile { type enumeration { enum sonic; } mandatory true; }
+      list hft-profile {
+        min-elements 1;
+        key "name";
+        leaf name { type string { length "1..128"; } }
+        leaf stream-state { type enumeration { enum enabled; enum disabled; } mandatory true; }
+        leaf poll-interval { type uint32; units milliseconds; mandatory true; }
+        leaf otel-endpoint { type string { length "1..4096"; } }
+        leaf otel-certs { type string { length "1..4096"; } }
+      }
+      list hft-group {
+        key "profile-name group-name";
+        leaf profile-name { type leafref { path "../../hft-profile/name"; } }
+        leaf group-name { type enumeration { enum PORT; enum BUFFER_POOL; enum QUEUE; enum INGRESS_PRIORITY_GROUP; } }
+        leaf-list object-names { type string; ordered-by user; min-elements 1; }
+        leaf-list object-counters { type string; ordered-by user; min-elements 1; }
+      }
+    }
+    container sonic-dialout {
+      presence "Explicit SONiC telemetry client rows.";
+      leaf profile { type enumeration { enum sonic; } mandatory true; }
+      grouping native-key {
+        leaf name { type string { length "1..128"; } }
+        leaf key-format {
+          type enumeration { enum pipe; enum underscore; }
+          mandatory true;
+          description "Native separator between row type and name.";
+        }
+      }
+      container global {
+        presence "TELEMETRY_CLIENT Global";
+        leaf source-address { type string; }
+        leaf retry-interval { type uint64; units seconds; }
+        leaf unidirectional { type boolean; }
+        leaf encoding {
+          type enumeration { enum JSON_IETF; enum ASCII; enum BYTES; enum PROTO; }
+        }
+      }
+      list destination-group {
+        key "name";
+        uses native-key;
+        list dialout-receiver {
+          key "address port";
+          min-elements 1;
+          ordered-by user;
+          leaf address { type string; }
+          leaf port { type uint16 { range "1..65535"; } }
+        }
+      }
+      list subscription {
+        key "name";
+        uses native-key;
+        leaf destination-group {
+          type leafref { path "../../destination-group/name"; }
+          mandatory true;
+        }
+        leaf path-target {
+          type enumeration {
+            enum APPL_DB; enum CONFIG_DB; enum COUNTERS_DB;
+            enum STATE_DB; enum OC_YANG; enum OTHERS;
+          }
+          mandatory true;
+        }
+        leaf-list path { type string; min-elements 1; ordered-by user; }
+        leaf report-type { type enumeration { enum periodic; enum stream; enum once; } }
+        leaf report-interval { type uint64; units milliseconds; }
+      }
     }
     container sonic-chassis {
       presence "Explicit SONiC thermal sensor, chassis module or VoQ settings";

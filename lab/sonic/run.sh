@@ -52,16 +52,14 @@ need_cmd() {
 }
 
 container_identity() {
-  local cid="$1" expected_run="${2:-}" label name run
+  local cid="$1" expected_run="${2:-}" expected_state="${3:-}" values label name run state
   [[ "$cid" =~ ^[a-f0-9]{12,64}$ ]] || return 1
-  label="$(docker_call inspect --format '{{ index .Config.Labels "opennv.rosetta.owner" }}' "$cid")" || return 1
-  name="$(docker_call inspect --format '{{.Name}}' "$cid")" || return 1
+  # Read all ownership fields in one snapshot. Empty labels must never shift columns.
+  values="$(docker_call inspect --format '{{ index .Config.Labels "opennv.rosetta.owner" }}|{{.Name}}|{{ index .Config.Labels "opennv.rosetta.run" }}|{{.State.Status}}' "$cid")" || return 1
+  IFS='|' read -r label name run state <<< "$values"
   [[ "$label" == 'lab-sonic' && "$name" == "/${LAB_NAME}" ]] || return 1
-  if [[ -n "$expected_run" ]]; then
-    run="$(docker_call inspect --format '{{ index .Config.Labels "opennv.rosetta.run" }}' "$cid")" || return 1
-    [[ "$run" == "$expected_run" ]] || return 1
-  fi
-  return 0
+  [[ -z "$expected_run" || "$run" == "$expected_run" ]] || return 1
+  [[ -z "$expected_state" || "$state" == "$expected_state" ]]
 }
 
 verify_container_isolation() {
@@ -82,7 +80,8 @@ verify_container_isolation() {
 }
 
 docker_call() {
-  python3 - "$DOCKER_COMMAND_DEADLINE" "$@" <<'PY_DEADLINE'
+  # Keep standard input available for streaming a fixture to docker exec.
+  python3 -c '
 import subprocess
 import sys
 
@@ -94,7 +93,7 @@ except subprocess.TimeoutExpired:
     print("Docker command exceeded its deadline.", file=sys.stderr)
     raise SystemExit(124)
 raise SystemExit(completed.returncode)
-PY_DEADLINE
+' "$DOCKER_COMMAND_DEADLINE" "$@"
 }
 
 verify_cache() {
@@ -267,10 +266,8 @@ start_standalone() {
 
 require_running_container() {
   need_cmd docker
-  local cid state
-  cid="$(owned_container_id)"
-  state="$(docker_call inspect --format '{{.State.Status}}' "$cid")"
-  [[ "$state" == 'running' ]] || { echo "Owned container is not running (state: $state)." >&2; exit 1; }
+  local cid
+  cid="$(owned_container_id running)" || return 1
   printf '%s\n' "$cid"
 }
 
@@ -293,12 +290,11 @@ db_start() {
 }
 
 apply_fixture() {
-  local fixture_id="$1" cid payload container_path readback_path result_path
+  local fixture_id="$1" cid payload readback_path result_path stage
   [[ -n "$fixture_id" ]] || { echo 'Specify a SONiC fixture ID.' >&2; exit 2; }
   [[ "$fixture_id" =~ ^sonic-[a-z0-9-]+$ ]] || { echo 'Invalid SONiC fixture ID.' >&2; return 2; }
-  cid="$(require_running_container)"
+  cid="$(require_running_container)" || return 1
   payload="${CASE_ROOT}/${fixture_id}.json"
-  container_path="/tmp/rosetta-${fixture_id}.json"
   readback_path="${CASE_ROOT}/${fixture_id}.readback.json"
   result_path="${CASE_ROOT}/${fixture_id}.result.json"
   if ! python3 - "$fixture_id" "$payload" <<'PY_EXTRACT'
@@ -320,24 +316,32 @@ PY_EXTRACT
     write_case_failure "$fixture_id" "$result_path" fixture-extraction-failed
     return 1
   fi
-  if ! docker_call exec "$cid" redis-cli -s /var/run/redis/redis.sock -n 4 FLUSHDB >/dev/null; then
-    write_case_failure "$fixture_id" "$result_path" database-reset-failed
-    return 1
-  fi
-  if ! docker_call exec "$cid" redis-cli -s /var/run/redis/redis.sock -n 4 SET CONFIG_DB_INITIALIZED 1 >/dev/null; then
-    write_case_failure "$fixture_id" "$result_path" database-init-marker-failed
-    return 1
-  fi
-  if ! docker_call cp "$payload" "$cid:$container_path" >/dev/null; then
-    write_case_failure "$fixture_id" "$result_path" fixture-stage-failed
-    return 1
-  fi
-  if ! docker_call exec "$cid" timeout 30s sonic-cfggen -j "$container_path" --write-to-db; then
-    write_case_failure "$fixture_id" "$result_path" configgen-write-failed
-    return 1
-  fi
-  if ! docker_call exec "$cid" timeout 30s sonic-cfggen -d --print-data > "$readback_path"; then
-    write_case_failure "$fixture_id" "$result_path" configgen-readback-failed
+  # Execute the same two stock cfggen commands in a single guest session.
+  # Only JSON crosses stdin. The fixed command never interpolates fixture text.
+  if DOCKER_COMMAND_DEADLINE="${PROBE_DOCKER_DEADLINE:-75}" docker_call exec -i "$cid" bash -c '
+    set -eu
+    umask 077
+    payload=$(mktemp /tmp/rosetta-XXXXXXXX.json) || exit 41
+    remove_payload() { rm -f -- "$payload"; }
+    trap remove_payload EXIT
+    cat > "$payload" || exit 41
+    db=(redis-cli -s /var/run/redis/redis.sock -n 4)
+    [[ "$("${db[@]}" FLUSHDB)" == OK ]] || exit 42
+    [[ "$("${db[@]}" SET CONFIG_DB_INITIALIZED 1)" == OK ]] || exit 43
+    timeout 30s sonic-cfggen -j "$payload" --write-to-db >&2 || exit 44
+    timeout 30s sonic-cfggen -d --print-data || exit 45
+  ' <"$payload" >"$readback_path"; then
+    :
+  else
+    case "$?" in
+      41) stage=fixture-stage-failed ;;
+      42) stage=database-reset-failed ;;
+      43) stage=database-init-marker-failed ;;
+      44) stage=configgen-write-failed ;;
+      45) stage=configgen-readback-failed ;;
+      *) stage=guest-command-failed ;;
+    esac
+    write_case_failure "$fixture_id" "$result_path" "$stage"
     return 1
   fi
   if [[ "$OSPF_RENDER" == 1 ]] && grep -Fqx "$fixture_id" "$CASE_ROOT/ospf-ids"; then
@@ -370,8 +374,13 @@ owned_container_id() {
   [[ -s "$CONTAINER_PATH" ]] || { echo 'No recorded owned container ID.' >&2; exit 1; }
   local cid
   cid="$(cat "$CONTAINER_PATH")"
-  container_identity "$cid" || {
-    echo 'Recorded container does not match the owned lab label and exact name; refusing action.' >&2
+  local expected_run=''
+  if [[ -n "$OWNED_CONTAINER_ID" ]]; then
+    [[ "$OWNED_CONTAINER_ID" == "$cid" ]] || exit 1
+    expected_run="$RUN_TOKEN"
+  fi
+  container_identity "$cid" "$expected_run" "${1:-}" || {
+    echo 'Recorded container ownership or state check failed.' >&2
     exit 1
   }
   printf '%s\n' "$cid"

@@ -1,0 +1,20 @@
+{
+  "TELEMETRY_CLIENT": {
+    "Global": {
+      "encoding": "JSON_IETF",
+      "retry_interval": "30",
+      "src_ip": "192.0.2.12",
+      "unidirectional": "true"
+    },
+    "DestinationGroup|east": {
+      "dst_addr": "192.0.2.40:8081,192.0.2.41:8081"
+    },
+    "Subscription|port_stats": {
+      "dst_group": "east",
+      "path_target": "COUNTERS_DB",
+      "paths": "COUNTERS/Ethernet*,COUNTERS_PORT_NAME_MAP",
+      "report_type": "periodic",
+      "report_interval": "5000"
+    }
+  }
+}

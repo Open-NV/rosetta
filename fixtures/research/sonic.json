@@ -5227,5 +5227,145 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-asic-sensors.yang",
     "assumption": "Boundary polling intervals are valid at the declared YANG range endpoints (1 and 999 seconds). Exercise both explicit administrative states at each endpoint and confirm sensor availability and cadence on physical silicon separately.",
     "native": "{\n  \"ASIC_SENSORS\": {\n    \"ASIC_SENSORS_POLLER_INTERVAL\": {\n      \"interval\": \"999\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-dialout-periodic",
+    "feature": "telemetry-dialout-periodic",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/doc/Configuration.md#telemetry-client",
+    "assumption": "Keep receiver failover order, Ethernet counter paths and the two timer units. Verify actual delivery with a separate collector.",
+    "native": "{\n  \"TELEMETRY_CLIENT\": {\n    \"Global\": {\n      \"encoding\": \"JSON_IETF\",\n      \"retry_interval\": \"30\",\n      \"src_ip\": \"192.0.2.12\",\n      \"unidirectional\": \"true\"\n    },\n    \"DestinationGroup|east\": {\n      \"dst_addr\": \"192.0.2.40:8081,192.0.2.41:8081\"\n    },\n    \"Subscription|port_stats\": {\n      \"dst_group\": \"east\",\n      \"path_target\": \"COUNTERS_DB\",\n      \"paths\": \"COUNTERS/Ethernet*,COUNTERS_PORT_NAME_MAP\",\n      \"report_type\": \"periodic\",\n      \"report_interval\": \"5000\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-dialout-underscore",
+    "feature": "telemetry-dialout-underscore",
+    "source": "https://github.com/sonic-net/sonic-gnmi/blob/aba556a18e3296f649cecec14e1f51edfd77d2c9/dialout/dialout_client/dialout_client.go",
+    "assumption": "Historical CLI spellings are understood by the cited client. Schema-aware tooling can require pipe-separated row keys.",
+    "native": "{\n  \"TELEMETRY_CLIENT\": {\n    \"DestinationGroup_east\": {\n      \"dst_addr\": \"192.0.2.40:8081,192.0.2.41:8081\"\n    },\n    \"Subscription_port_stats\": {\n      \"dst_group\": \"east\",\n      \"path_target\": \"COUNTERS_DB\",\n      \"paths\": \"COUNTERS/Ethernet*,COUNTERS_PORT_NAME_MAP\",\n      \"report_type\": \"periodic\",\n      \"report_interval\": \"5000\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-dialout-stream",
+    "feature": "telemetry-dialout-stream",
+    "source": "https://github.com/sonic-net/sonic-gnmi/blob/aba556a18e3296f649cecec14e1f51edfd77d2c9/dialout/dialout_client/dialout_client.go",
+    "assumption": "Mixed native delimiters. Do not invent a stream interval or a global row. Verify support for the chosen state path.",
+    "native": "{\n  \"TELEMETRY_CLIENT\": {\n    \"DestinationGroup|east\": {\n      \"dst_addr\": \"192.0.2.40:8081,192.0.2.41:8081\"\n    },\n    \"Subscription_live\": {\n      \"dst_group\": \"east\",\n      \"path_target\": \"STATE_DB\",\n      \"paths\": \"PORT_TABLE/Ethernet0\",\n      \"report_type\": \"stream\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-dialout-once",
+    "feature": "telemetry-dialout-once",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/doc/Configuration.md#telemetry-client",
+    "assumption": "Check exact forward references and review which configuration data may be exported. No telemetry is transmitted in this storage test.",
+    "native": "{\n  \"TELEMETRY_CLIENT\": {\n    \"Subscription|info\": {\n      \"dst_group\": \"east\",\n      \"path_target\": \"CONFIG_DB\",\n      \"paths\": \"DEVICE_METADATA/localhost/hostname\",\n      \"report_type\": \"once\"\n    },\n    \"DestinationGroup|east\": {\n      \"dst_addr\": \"198.51.100.2:4317\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-dialout-oc-paths",
+    "feature": "telemetry-dialout-oc-paths",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-telemetry_client.yang",
+    "assumption": "Synthetic OpenConfig paths. Check the actual target, keyed paths and encoding support on the installed dial-out client.",
+    "native": "{\n  \"TELEMETRY_CLIENT\": {\n    \"DestinationGroup|east\": {\n      \"dst_addr\": \"192.0.2.40:8081,192.0.2.41:8081\"\n    },\n    \"Subscription|ethernet\": {\n      \"dst_group\": \"east\",\n      \"path_target\": \"OC_YANG\",\n      \"paths\": \"/interfaces/interface[name=Ethernet0]/state/counters,/system/state/hostname\",\n      \"report_type\": \"periodic\",\n      \"report_interval\": \"1000\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-dialout-source-v6",
+    "feature": "telemetry-dialout-source-v6",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-telemetry_client.yang",
+    "assumption": "Source address family, non-default encoding and explicit zero are schema examples only. Review client support and retry handling before use.",
+    "native": "{\n  \"TELEMETRY_CLIENT\": {\n    \"Global\": {\n      \"src_ip\": \"2001:db8:1::15\",\n      \"unidirectional\": \"false\",\n      \"encoding\": \"PROTO\",\n      \"retry_interval\": \"0\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-dialout-multi",
+    "feature": "telemetry-dialout-multi",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/doc/Configuration.md#telemetry-client",
+    "assumption": "Multiple groups must keep their own targets and polling periods. Verify collector routing separately.",
+    "native": "{\n  \"TELEMETRY_CLIENT\": {\n    \"Global\": {\n      \"retry_interval\": \"10\"\n    },\n    \"DestinationGroup|east\": {\n      \"dst_addr\": \"192.0.2.40:8081,192.0.2.41:8081\"\n    },\n    \"DestinationGroup|west\": {\n      \"dst_addr\": \"198.51.100.3:9200\"\n    },\n    \"Subscription|routes\": {\n      \"dst_group\": \"west\",\n      \"path_target\": \"APPL_DB\",\n      \"paths\": \"ROUTE_TABLE/*\",\n      \"report_type\": \"periodic\",\n      \"report_interval\": \"20000\"\n    },\n    \"Subscription|counters\": {\n      \"dst_group\": \"east\",\n      \"path_target\": \"COUNTERS_DB\",\n      \"paths\": \"COUNTERS/Ethernet*,COUNTERS_PORT_NAME_MAP\",\n      \"report_type\": \"periodic\",\n      \"report_interval\": \"5000\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-dialout-defaults",
+    "feature": "telemetry-dialout-defaults",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-telemetry_client.yang",
+    "assumption": "Omitted reporting mode and interval stay omitted. Confirm the actual defaults on the target.",
+    "native": "{\n  \"TELEMETRY_CLIENT\": {\n    \"DestinationGroup|east\": {\n      \"dst_addr\": \"203.0.113.8:65535\"\n    },\n    \"Subscription|links\": {\n      \"dst_group\": \"east\",\n      \"path_target\": \"COUNTERS_DB\",\n      \"paths\": \"COUNTERS/Ethernet0\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-client-gnmi-certs",
+    "feature": "gnmi-client-certificates",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-gnmi-client.yang",
+    "assumption": "Synthetic client certificate file references only. No key contents, credentials, real files or remote gNMI behavior are present. Only exact CONFIG_DB values are reviewed; check consumer path visibility and client authentication on the selected image.",
+    "native": "{\n  \"GNMI_CLIENT\": {\n    \"certs\": {\n      \"ca_crt\": \"/etc/sonic/lab/gnmi_root.cer\",\n      \"client_crt\": \"/etc/sonic/lab/gnmi_client.cer\",\n      \"client_key\": \"/etc/sonic/lab/gnmi_client.key\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-client-grpc-mutual",
+    "feature": "grpc-client-mutual",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/doc/Configuration.md#grpcclient",
+    "assumption": "Client certificate paths and expected peer name on a dual-ToR smart cable. Check the ycabled process and peer certificate separately.",
+    "native": "{\n  \"GRPCCLIENT\": {\n    \"config\": {\n      \"type\": \"secure\",\n      \"auth_level\": \"mutual\",\n      \"log_level\": \"info\"\n    },\n    \"certs\": {\n      \"ca_crt\": \"/etc/sonic/lab/root.pem\",\n      \"client_crt\": \"/etc/sonic/lab/device.crt\",\n      \"client_key\": \"/etc/sonic/lab/device.key\",\n      \"grpc_ssl_credential\": \"soc.lab.example\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-client-grpc-server",
+    "feature": "grpc-client-server",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/doc/Configuration.md#grpcclient",
+    "assumption": "Verify the remote name and trust chain against a test device.",
+    "native": "{\n  \"GRPCCLIENT\": {\n    \"config\": {\n      \"type\": \"secure\",\n      \"auth_level\": \"server\",\n      \"log_level\": \"notice\"\n    },\n    \"certs\": {\n      \"ca_crt\": \"/etc/sonic/lab/root.pem\",\n      \"grpc_ssl_credential\": \"soc.lab.example\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-client-grpc-insecure",
+    "feature": "grpc-client-insecure",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/doc/Configuration.md#grpcclient",
+    "assumption": "Isolated negative example. The documented channel has no TLS. Flag it for review.",
+    "native": "{\n  \"GRPCCLIENT\": {\n    \"config\": {\n      \"type\": \"insecure\",\n      \"log_level\": \"warning\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-client-grpc-unsupported",
+    "feature": "grpc-client-unsupported",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/doc/Configuration.md#grpcclient",
+    "assumption": "YANG permits the client enum. The documented ycabled version cannot start this channel. Preserve it with a review warning.",
+    "native": "{\n  \"GRPCCLIENT\": {\n    \"config\": {\n      \"type\": \"secure\",\n      \"auth_level\": \"client\",\n      \"log_level\": \"critical\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-hft-port-basic",
+    "feature": "sonic-high-frequency-telemetry",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-high-frequency-telemetry.yang",
+    "assumption": "Synthetic profile and Ethernet port counters. Object names and counter names follow the pinned high-frequency telemetry YANG. confirm supported counters on the target ASIC.",
+    "native": "{\n  \"HIGH_FREQUENCY_TELEMETRY_PROFILE\": {\n    \"port-fast\": {\n      \"stream_state\": \"enabled\",\n      \"poll_interval\": \"100\"\n    }\n  },\n  \"HIGH_FREQUENCY_TELEMETRY_GROUP\": {\n    \"port-fast|PORT\": {\n      \"object_names\": [\n        \"Ethernet0\",\n        \"Ethernet4\"\n      ],\n      \"object_counters\": [\n        \"IF_IN_OCTETS\",\n        \"IF_OUT_OCTETS\",\n        \"IF_IN_ERRORS\"\n      ]\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-hft-buffer-pool",
+    "feature": "sonic-high-frequency-telemetry",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-high-frequency-telemetry.yang",
+    "assumption": "Synthetic buffer pool object and occupancy counter names. Hardware counter availability and sampling rate are platform dependent.",
+    "native": "{\n  \"HIGH_FREQUENCY_TELEMETRY_PROFILE\": {\n    \"buffer-watch\": {\n      \"stream_state\": \"enabled\",\n      \"poll_interval\": \"250\"\n    }\n  },\n  \"HIGH_FREQUENCY_TELEMETRY_GROUP\": {\n    \"buffer-watch|BUFFER_POOL\": {\n      \"object_names\": [\n        \"ingress_lossless_pool\"\n      ],\n      \"object_counters\": [\n        \"CURR_OCCUPANCY_BYTES\",\n        \"WATERMARK_BYTES\"\n      ]\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-hft-queue-group",
+    "feature": "sonic-high-frequency-telemetry",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-high-frequency-telemetry.yang",
+    "assumption": "Synthetic queue object uses the SONiC port|queue-index key form. Counter support depends on the ASIC and queue configuration.",
+    "native": "{\n  \"HIGH_FREQUENCY_TELEMETRY_PROFILE\": {\n    \"queue-watch\": {\n      \"stream_state\": \"enabled\",\n      \"poll_interval\": \"500\"\n    }\n  },\n  \"HIGH_FREQUENCY_TELEMETRY_GROUP\": {\n    \"queue-watch|QUEUE\": {\n      \"object_names\": [\n        \"Ethernet8|0\",\n        \"Ethernet8|7\"\n      ],\n      \"object_counters\": [\n        \"PACKETS\",\n        \"BYTES\",\n        \"DROPPED_PACKETS\"\n      ]\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-hft-ingress-priority-group",
+    "feature": "sonic-high-frequency-telemetry",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-high-frequency-telemetry.yang",
+    "assumption": "Synthetic ingress priority group key uses SONiC port|priority-index form. Counter support and XOFF behavior require hardware review.",
+    "native": "{\n  \"HIGH_FREQUENCY_TELEMETRY_PROFILE\": {\n    \"ingress-watch\": {\n      \"stream_state\": \"enabled\",\n      \"poll_interval\": \"1000\"\n    }\n  },\n  \"HIGH_FREQUENCY_TELEMETRY_GROUP\": {\n    \"ingress-watch|INGRESS_PRIORITY_GROUP\": {\n      \"object_names\": [\n        \"Ethernet12|3\"\n      ],\n      \"object_counters\": [\n        \"PACKETS\",\n        \"BYTES\",\n        \"XOFF_ROOM_WATERMARK_BYTES\"\n      ]\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-hft-secure-collector",
+    "feature": "sonic-high-frequency-telemetry",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-high-frequency-telemetry.yang",
+    "assumption": "Sanitized HTTPS collector endpoint and certificate path reference only. no certificate or credential material is included.",
+    "native": "{\n  \"HIGH_FREQUENCY_TELEMETRY_PROFILE\": {\n    \"secure-collector\": {\n      \"stream_state\": \"enabled\",\n      \"poll_interval\": \"100\",\n      \"otel_endpoint\": \"collector.example.invalid:4318\",\n      \"otel_certs\": \"/etc/sonic/telemetry/collector-ca.pem\"\n    }\n  },\n  \"HIGH_FREQUENCY_TELEMETRY_GROUP\": {\n    \"secure-collector|PORT\": {\n      \"object_names\": [\n        \"Ethernet16\"\n      ],\n      \"object_counters\": [\n        \"IF_IN_UCAST_PKTS\",\n        \"IF_OUT_UCAST_PKTS\"\n      ]\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-hft-local-collector",
+    "feature": "sonic-high-frequency-telemetry",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-high-frequency-telemetry.yang",
+    "assumption": "No endpoint selects the local OpenTelemetry collector described by the pinned YANG. review local collector access controls and runtime behavior.",
+    "native": "{\n  \"HIGH_FREQUENCY_TELEMETRY_PROFILE\": {\n    \"local-collector\": {\n      \"stream_state\": \"enabled\",\n      \"poll_interval\": \"2000\"\n    }\n  },\n  \"HIGH_FREQUENCY_TELEMETRY_GROUP\": {\n    \"local-collector|BUFFER_POOL\": {\n      \"object_names\": [\n        \"egress_lossy_pool\"\n      ],\n      \"object_counters\": [\n        \"DROPPED_PACKETS\",\n        \"CURR_OCCUPANCY_CELLS\"\n      ]\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-hft-insecure-endpoint-review",
+    "feature": "sonic-high-frequency-telemetry",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-high-frequency-telemetry.yang",
+    "assumption": "Synthetic non-TLS endpoint intentionally triggers security review. no credentials or secrets are present.",
+    "native": "{\n  \"HIGH_FREQUENCY_TELEMETRY_PROFILE\": {\n    \"review-endpoint\": {\n      \"stream_state\": \"disabled\",\n      \"poll_interval\": \"250\",\n      \"otel_endpoint\": \"collector.example.invalid:4318\"\n    }\n  },\n  \"HIGH_FREQUENCY_TELEMETRY_GROUP\": {\n    \"review-endpoint|QUEUE\": {\n      \"object_names\": [\n        \"Ethernet20|3\"\n      ],\n      \"object_counters\": [\n        \"PACKETS\",\n        \"WRED_ECN_MARKED_PACKETS\"\n      ]\n    }\n  }\n}"
   }
 ]

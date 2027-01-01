@@ -1499,6 +1499,18 @@ def merge(candidate, running):
             raise ConfigError("Review changes to IOS BPDU guard separately")
         if member in {"eos-spanning-tree", "eos-portfast", "eos-bpdu-guard"} and old != new:
             raise ConfigError("Review changes to EOS spanning tree separately")
+        if (
+            member
+            in {
+                "sonic-hft",
+                "sonic-dialout",
+                "grpc-client",
+                "grpc-client-certificates",
+                "gnmi-client-certificates",
+            }
+            and old != new
+        ):
+            raise ConfigError("Review SONiC telemetry and collector changes as a unit")
         if member == "sonic-pfc-watchdog" and old != new:
             raise ConfigError(
                 "Supply a complete SONiC PFC watchdog table instead of merging partial controls"

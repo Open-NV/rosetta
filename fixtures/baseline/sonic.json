@@ -3220,6 +3220,100 @@
       }
     }
   },
+  "sonic-client-gnmi-certs": {
+    "native_sha256": "92e31c126936ed95ff2ea7c3b2e55db5fd1d8314296d4c39563435b203af787b",
+    "statements": 1,
+    "syntax_sha256": "6c8efc2e2137986c494d049f9fab7751ba317d5e08f8c0373d9538f993b22f87",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-management": {
+          "gnmi-client-certificates": {
+            "ca-crt": "/etc/sonic/lab/gnmi_root.cer",
+            "client-crt": "/etc/sonic/lab/gnmi_client.cer",
+            "client-key": "/etc/sonic/lab/gnmi_client.key"
+          },
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-client-grpc-insecure": {
+    "native_sha256": "f92ac6745ac7328795974d3e1b651bdfc45be7c5e28a003051f7b2274852a797",
+    "statements": 1,
+    "syntax_sha256": "4d6b7b98598a48845a7ba6295e1cfb14a2432d95435c1e998a2dbf32c1ce8fbb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-management": {
+          "grpc-client": {
+            "log-level": "warning",
+            "type": "insecure"
+          },
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-client-grpc-mutual": {
+    "native_sha256": "780a20f8588bfeec9f73afe3ea062e0e527292c10254129c22b4432bff0a8f4b",
+    "statements": 2,
+    "syntax_sha256": "0cdd429b208ce3c87d20c49c571029f131bab2e3bbb16842709c1e2012fb8238",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-management": {
+          "grpc-client": {
+            "auth-level": "mutual",
+            "log-level": "info",
+            "type": "secure"
+          },
+          "grpc-client-certificates": {
+            "ca-crt": "/etc/sonic/lab/root.pem",
+            "client-crt": "/etc/sonic/lab/device.crt",
+            "client-key": "/etc/sonic/lab/device.key",
+            "tls-server-name": "soc.lab.example"
+          },
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-client-grpc-server": {
+    "native_sha256": "f1e1d2e1cee26bbec2f2edb12edffc9d2f7f04f0011780e5ebedba2cee489f87",
+    "statements": 2,
+    "syntax_sha256": "140f3d2e3dd386e2b0dd04bfcbf6da8a5dfc929ee2fcc31ae4f187c91cdadbb4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-management": {
+          "grpc-client": {
+            "auth-level": "server",
+            "log-level": "notice",
+            "type": "secure"
+          },
+          "grpc-client-certificates": {
+            "ca-crt": "/etc/sonic/lab/root.pem",
+            "tls-server-name": "soc.lab.example"
+          },
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-client-grpc-unsupported": {
+    "native_sha256": "73da3914531abfb4010ddff651c4dd72f9f6af6b8066b6e665a586cbc790a577",
+    "statements": 1,
+    "syntax_sha256": "697099b01f0de2e341893ea74d06af79bd9df8f6ef4a7f4f31c79ef60e3a936b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-management": {
+          "grpc-client": {
+            "auth-level": "client",
+            "log-level": "critical",
+            "type": "secure"
+          },
+          "profile": "sonic"
+        }
+      }
+    }
+  },
   "sonic-clock-ntp-pool": {
     "native_sha256": "e241c0d5affe521ab0dda693f55b2982fd71808e5993b96d03155601ba2db2bc",
     "statements": 1,
@@ -8437,6 +8531,333 @@
                 "vlan-id": 101
               },
               "vlan-id": 101
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-dialout-defaults": {
+    "native_sha256": "dd90ca06ad7721db0a55f8ede9d5be4f5cc29114079dd775b29a1ecec6b25358",
+    "statements": 2,
+    "syntax_sha256": "8dfba067b994a0e8551c2c822708b6279bbe61bdb07f21bfd8af70cec7dc1da8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-dialout": {
+          "destination-group": [
+            {
+              "dialout-receiver": [
+                {
+                  "address": "203.0.113.8",
+                  "port": 65535
+                }
+              ],
+              "key-format": "pipe",
+              "name": "east"
+            }
+          ],
+          "profile": "sonic",
+          "subscription": [
+            {
+              "destination-group": "east",
+              "key-format": "pipe",
+              "name": "links",
+              "path": [
+                "COUNTERS/Ethernet0"
+              ],
+              "path-target": "COUNTERS_DB"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-dialout-multi": {
+    "native_sha256": "66f29c5d0933ca11be585e13716450cb355c3122980d7bf5ce946a971344caa9",
+    "statements": 5,
+    "syntax_sha256": "efdbaf966907686113ca590143ce366bfc8bcf3ae9769c6ea009f87018bc46b2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-dialout": {
+          "destination-group": [
+            {
+              "dialout-receiver": [
+                {
+                  "address": "192.0.2.40",
+                  "port": 8081
+                },
+                {
+                  "address": "192.0.2.41",
+                  "port": 8081
+                }
+              ],
+              "key-format": "pipe",
+              "name": "east"
+            },
+            {
+              "dialout-receiver": [
+                {
+                  "address": "198.51.100.3",
+                  "port": 9200
+                }
+              ],
+              "key-format": "pipe",
+              "name": "west"
+            }
+          ],
+          "global": {
+            "retry-interval": "10"
+          },
+          "profile": "sonic",
+          "subscription": [
+            {
+              "destination-group": "west",
+              "key-format": "pipe",
+              "name": "routes",
+              "path": [
+                "ROUTE_TABLE/*"
+              ],
+              "path-target": "APPL_DB",
+              "report-interval": "20000",
+              "report-type": "periodic"
+            },
+            {
+              "destination-group": "east",
+              "key-format": "pipe",
+              "name": "counters",
+              "path": [
+                "COUNTERS/Ethernet*",
+                "COUNTERS_PORT_NAME_MAP"
+              ],
+              "path-target": "COUNTERS_DB",
+              "report-interval": "5000",
+              "report-type": "periodic"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-dialout-oc-paths": {
+    "native_sha256": "ff6a8eebec3526176a30d0943e4187e703d326c1e626766d026196598e29ede0",
+    "statements": 2,
+    "syntax_sha256": "d362c49acd2d9c71e32223574eee143a6cfe24c3bdb106e4f9843f95b84bab95",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-dialout": {
+          "destination-group": [
+            {
+              "dialout-receiver": [
+                {
+                  "address": "192.0.2.40",
+                  "port": 8081
+                },
+                {
+                  "address": "192.0.2.41",
+                  "port": 8081
+                }
+              ],
+              "key-format": "pipe",
+              "name": "east"
+            }
+          ],
+          "profile": "sonic",
+          "subscription": [
+            {
+              "destination-group": "east",
+              "key-format": "pipe",
+              "name": "ethernet",
+              "path": [
+                "/interfaces/interface[name=Ethernet0]/state/counters",
+                "/system/state/hostname"
+              ],
+              "path-target": "OC_YANG",
+              "report-interval": "1000",
+              "report-type": "periodic"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-dialout-once": {
+    "native_sha256": "8df7184cedadb4b8c17016d04504e4f9264c13bd064f435f83b2c68168598375",
+    "statements": 2,
+    "syntax_sha256": "b2aba8c0d08c0c06b6f0fce0853d1d35583b79467ce5db4f19f7a13d1ed77e67",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-dialout": {
+          "destination-group": [
+            {
+              "dialout-receiver": [
+                {
+                  "address": "198.51.100.2",
+                  "port": 4317
+                }
+              ],
+              "key-format": "pipe",
+              "name": "east"
+            }
+          ],
+          "profile": "sonic",
+          "subscription": [
+            {
+              "destination-group": "east",
+              "key-format": "pipe",
+              "name": "info",
+              "path": [
+                "DEVICE_METADATA/localhost/hostname"
+              ],
+              "path-target": "CONFIG_DB",
+              "report-type": "once"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-dialout-periodic": {
+    "native_sha256": "be3194057a5bba1026c6082583c2bf17724175018f68d5701ec53a1f5b41c3db",
+    "statements": 3,
+    "syntax_sha256": "59519e549875cb218743789df7e25ccafd4c28ff209d65cb97677df6640034c2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-dialout": {
+          "destination-group": [
+            {
+              "dialout-receiver": [
+                {
+                  "address": "192.0.2.40",
+                  "port": 8081
+                },
+                {
+                  "address": "192.0.2.41",
+                  "port": 8081
+                }
+              ],
+              "key-format": "pipe",
+              "name": "east"
+            }
+          ],
+          "global": {
+            "encoding": "JSON_IETF",
+            "retry-interval": "30",
+            "source-address": "192.0.2.12",
+            "unidirectional": true
+          },
+          "profile": "sonic",
+          "subscription": [
+            {
+              "destination-group": "east",
+              "key-format": "pipe",
+              "name": "port_stats",
+              "path": [
+                "COUNTERS/Ethernet*",
+                "COUNTERS_PORT_NAME_MAP"
+              ],
+              "path-target": "COUNTERS_DB",
+              "report-interval": "5000",
+              "report-type": "periodic"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-dialout-source-v6": {
+    "native_sha256": "00f58400200306298de7987dbc806405e8e201191b7a8c1ff799912a9befb79f",
+    "statements": 1,
+    "syntax_sha256": "89aa67adff07c49b85f9ded523158ea417788b1ccca9359d59ff1bcb29f5be7c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-dialout": {
+          "global": {
+            "encoding": "PROTO",
+            "retry-interval": "0",
+            "source-address": "2001:db8:1::15",
+            "unidirectional": false
+          },
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-dialout-stream": {
+    "native_sha256": "385120db5121c6ef94d2ce67729be56ac4770c0e1cee75ea9c3e09c6fa24ef09",
+    "statements": 2,
+    "syntax_sha256": "cf2368e9a66c637f63c0fa811c810260d77a68ac78dc0c8fe4152e04dff489b6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-dialout": {
+          "destination-group": [
+            {
+              "dialout-receiver": [
+                {
+                  "address": "192.0.2.40",
+                  "port": 8081
+                },
+                {
+                  "address": "192.0.2.41",
+                  "port": 8081
+                }
+              ],
+              "key-format": "pipe",
+              "name": "east"
+            }
+          ],
+          "profile": "sonic",
+          "subscription": [
+            {
+              "destination-group": "east",
+              "key-format": "underscore",
+              "name": "live",
+              "path": [
+                "PORT_TABLE/Ethernet0"
+              ],
+              "path-target": "STATE_DB",
+              "report-type": "stream"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-dialout-underscore": {
+    "native_sha256": "0135d71fe0e6b706d651f24d9a7d798df6eb7d1b875d249de999696ccf717181",
+    "statements": 2,
+    "syntax_sha256": "b53383bdea5660d1bd854caa2e0d7a9a424987eddf1f647dbe551b04cb90c0c1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-dialout": {
+          "destination-group": [
+            {
+              "dialout-receiver": [
+                {
+                  "address": "192.0.2.40",
+                  "port": 8081
+                },
+                {
+                  "address": "192.0.2.41",
+                  "port": 8081
+                }
+              ],
+              "key-format": "underscore",
+              "name": "east"
+            }
+          ],
+          "profile": "sonic",
+          "subscription": [
+            {
+              "destination-group": "east",
+              "key-format": "underscore",
+              "name": "port_stats",
+              "path": [
+                "COUNTERS/Ethernet*",
+                "COUNTERS_PORT_NAME_MAP"
+              ],
+              "path-target": "COUNTERS_DB",
+              "report-interval": "5000",
+              "report-type": "periodic"
             }
           ]
         }
@@ -14288,6 +14709,238 @@
             "user-auth": "cert",
             "vrf": "mgmt"
           },
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-hft-buffer-pool": {
+    "native_sha256": "94d8b2d0a94c3e172aa302405a694778cbde2852ed0d2dd18d20f9235c9a8342",
+    "statements": 2,
+    "syntax_sha256": "4bf8683225c1c541646e7f1c4d096f8ef64b531789a7469651f09aa86b87687c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-hft": {
+          "hft-group": [
+            {
+              "group-name": "BUFFER_POOL",
+              "object-counters": [
+                "CURR_OCCUPANCY_BYTES",
+                "WATERMARK_BYTES"
+              ],
+              "object-names": [
+                "ingress_lossless_pool"
+              ],
+              "profile-name": "buffer-watch"
+            }
+          ],
+          "hft-profile": [
+            {
+              "name": "buffer-watch",
+              "poll-interval": 250,
+              "stream-state": "enabled"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-hft-ingress-priority-group": {
+    "native_sha256": "6c25c91f67c74505486ba08077b11ddc8835bcdb1627535305b5c15ec4939921",
+    "statements": 2,
+    "syntax_sha256": "4c55ddb781eeabc77b8d787186493441cae23b7a78a6132805fdbdcf75a50bbf",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-hft": {
+          "hft-group": [
+            {
+              "group-name": "INGRESS_PRIORITY_GROUP",
+              "object-counters": [
+                "PACKETS",
+                "BYTES",
+                "XOFF_ROOM_WATERMARK_BYTES"
+              ],
+              "object-names": [
+                "Ethernet12|3"
+              ],
+              "profile-name": "ingress-watch"
+            }
+          ],
+          "hft-profile": [
+            {
+              "name": "ingress-watch",
+              "poll-interval": 1000,
+              "stream-state": "enabled"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-hft-insecure-endpoint-review": {
+    "native_sha256": "2d240ba3b54e8182ac5e5c2f8649b5af9e235ae7e50d1a6ae76cf7cb4320b5ab",
+    "statements": 2,
+    "syntax_sha256": "37ebf7613798fb5370a8c5d2710d4bbbac1c6c60684306e8b213dee8698936f3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-hft": {
+          "hft-group": [
+            {
+              "group-name": "QUEUE",
+              "object-counters": [
+                "PACKETS",
+                "WRED_ECN_MARKED_PACKETS"
+              ],
+              "object-names": [
+                "Ethernet20|3"
+              ],
+              "profile-name": "review-endpoint"
+            }
+          ],
+          "hft-profile": [
+            {
+              "name": "review-endpoint",
+              "otel-endpoint": "collector.example.invalid:4318",
+              "poll-interval": 250,
+              "stream-state": "disabled"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-hft-local-collector": {
+    "native_sha256": "cb8f510dac50da3c6d8da662486334eecc734e34162ad1edd6412ba615c49552",
+    "statements": 2,
+    "syntax_sha256": "7d3b3390cd5bc231a9d0f423b824f46fa3109bba4a32c52f9ceaf282529138a3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-hft": {
+          "hft-group": [
+            {
+              "group-name": "BUFFER_POOL",
+              "object-counters": [
+                "DROPPED_PACKETS",
+                "CURR_OCCUPANCY_CELLS"
+              ],
+              "object-names": [
+                "egress_lossy_pool"
+              ],
+              "profile-name": "local-collector"
+            }
+          ],
+          "hft-profile": [
+            {
+              "name": "local-collector",
+              "poll-interval": 2000,
+              "stream-state": "enabled"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-hft-port-basic": {
+    "native_sha256": "e5d321b770989db421bf1cea2bece8da0420f5478be4d30afa23eb03ead2294b",
+    "statements": 2,
+    "syntax_sha256": "2fc7721664553bf94fd6e3a418d7682ca5b56bc89f7518b861a0ba0ae3923adb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-hft": {
+          "hft-group": [
+            {
+              "group-name": "PORT",
+              "object-counters": [
+                "IF_IN_OCTETS",
+                "IF_OUT_OCTETS",
+                "IF_IN_ERRORS"
+              ],
+              "object-names": [
+                "Ethernet0",
+                "Ethernet4"
+              ],
+              "profile-name": "port-fast"
+            }
+          ],
+          "hft-profile": [
+            {
+              "name": "port-fast",
+              "poll-interval": 100,
+              "stream-state": "enabled"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-hft-queue-group": {
+    "native_sha256": "d4f10135f765c878430a651767a84bba8469a7b5f6de2eaa9980874352472c33",
+    "statements": 2,
+    "syntax_sha256": "35ed1cb71015b1a488b7446ef25c9335f8f9213415101b4ecbd945040b919322",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-hft": {
+          "hft-group": [
+            {
+              "group-name": "QUEUE",
+              "object-counters": [
+                "PACKETS",
+                "BYTES",
+                "DROPPED_PACKETS"
+              ],
+              "object-names": [
+                "Ethernet8|0",
+                "Ethernet8|7"
+              ],
+              "profile-name": "queue-watch"
+            }
+          ],
+          "hft-profile": [
+            {
+              "name": "queue-watch",
+              "poll-interval": 500,
+              "stream-state": "enabled"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-hft-secure-collector": {
+    "native_sha256": "6e5a0b4d30dc7983d2ab84b442ea1bd61201da24be5781da1d9bf0c1b391aeaa",
+    "statements": 2,
+    "syntax_sha256": "adc396e51b1e8209e183558b9074a15548d05f526fab57a99349e40a9fb7b6df",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-hft": {
+          "hft-group": [
+            {
+              "group-name": "PORT",
+              "object-counters": [
+                "IF_IN_UCAST_PKTS",
+                "IF_OUT_UCAST_PKTS"
+              ],
+              "object-names": [
+                "Ethernet16"
+              ],
+              "profile-name": "secure-collector"
+            }
+          ],
+          "hft-profile": [
+            {
+              "name": "secure-collector",
+              "otel-certs": "/etc/sonic/telemetry/collector-ca.pem",
+              "otel-endpoint": "collector.example.invalid:4318",
+              "poll-interval": 100,
+              "stream-state": "enabled"
+            }
+          ],
           "profile": "sonic"
         }
       }

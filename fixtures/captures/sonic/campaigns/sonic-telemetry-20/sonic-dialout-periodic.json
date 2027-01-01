@@ -1,0 +1,73 @@
+{
+  "schema": "opennv-rosetta-sonic-configdb-capture/v1",
+  "case_id": "sonic-dialout-periodic",
+  "status": "passed",
+  "input_sha256": "a57aac2552c77027ff35f961d3a66d8a327e038f70afda3cb308174df3ae4d71",
+  "artifact": {
+    "endpoint": "https://sonic-build.azurewebsites.net/api/sonic/artifacts?branchName=master&platform=vs&target=target/docker-sonic-vs.gz",
+    "branch": "master",
+    "target": "docker-sonic-vs.gz",
+    "sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+    "image_tag": "docker-sonic-vs:latest",
+    "platform_notice": "linux/amd64 image run under linux/arm64 host emulation",
+    "build_label": "master.1318746-cbd805516",
+    "config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934"
+  },
+  "provenance": {
+    "source_repository": "sonic-net/sonic-buildimage",
+    "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+    "db_config_source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/platform/vs/docker-sonic-vs/database_config.json",
+    "database": "CONFIG_DB",
+    "redis_database_id": 4,
+    "redis_socket": "/var/run/redis/redis.sock",
+    "isolated_container": {
+      "network": "none",
+      "cpus": 1,
+      "memory_bytes": 3221225472
+    },
+    "campaign_id": "sonic-telemetry-20",
+    "source_fixture_id": "sonic-dialout-periodic",
+    "normalization": "JSON parser types preserved; no coercion"
+  },
+  "expected_config": {
+    "TELEMETRY_CLIENT": {
+      "Global": {
+        "encoding": "JSON_IETF",
+        "retry_interval": "30",
+        "src_ip": "192.0.2.12",
+        "unidirectional": "true"
+      },
+      "DestinationGroup|east": {
+        "dst_addr": "192.0.2.40:8081,192.0.2.41:8081"
+      },
+      "Subscription|port_stats": {
+        "dst_group": "east",
+        "path_target": "COUNTERS_DB",
+        "paths": "COUNTERS/Ethernet*,COUNTERS_PORT_NAME_MAP",
+        "report_type": "periodic",
+        "report_interval": "5000"
+      }
+    }
+  },
+  "sanitized_readback_config": {
+    "TELEMETRY_CLIENT": {
+      "Global": {
+        "encoding": "JSON_IETF",
+        "retry_interval": "30",
+        "src_ip": "192.0.2.12",
+        "unidirectional": "true"
+      },
+      "DestinationGroup|east": {
+        "dst_addr": "192.0.2.40:8081,192.0.2.41:8081"
+      },
+      "Subscription|port_stats": {
+        "dst_group": "east",
+        "path_target": "COUNTERS_DB",
+        "paths": "COUNTERS/Ethernet*,COUNTERS_PORT_NAME_MAP",
+        "report_type": "periodic",
+        "report_interval": "5000"
+      }
+    }
+  },
+  "issues": []
+}

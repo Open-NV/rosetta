@@ -4816,3 +4816,23 @@ eos-cooling-default-resets|Environmental alarms
 eos-cooling-fixed-speed-monitor|Environmental alarms
 eos-cooling-fault-overrides|Environmental alarms
 eos-cooling-mixed-fan-fault|Environmental alarms
+sonic-dialout-periodic|Telemetry
+sonic-dialout-underscore|Telemetry
+sonic-dialout-stream|Telemetry
+sonic-dialout-once|Telemetry
+sonic-dialout-oc-paths|Telemetry
+sonic-dialout-source-v6|Telemetry
+sonic-dialout-multi|Telemetry
+sonic-dialout-defaults|Telemetry
+sonic-client-gnmi-certs|gNMI and OpenConfig
+sonic-client-grpc-mutual|TLS and trust
+sonic-client-grpc-server|TLS and trust
+sonic-client-grpc-insecure|TLS and trust
+sonic-client-grpc-unsupported|TLS and trust
+sonic-hft-port-basic|Telemetry
+sonic-hft-buffer-pool|Telemetry
+sonic-hft-queue-group|Telemetry
+sonic-hft-ingress-priority-group|Telemetry
+sonic-hft-secure-collector|Telemetry
+sonic-hft-local-collector|Telemetry
+sonic-hft-insecure-endpoint-review|Telemetry

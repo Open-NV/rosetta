@@ -1,0 +1,112 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-telemetry-20",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 20,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "sonic-dialout-periodic",
+      "status": "passed",
+      "input_sha256": "a57aac2552c77027ff35f961d3a66d8a327e038f70afda3cb308174df3ae4d71"
+    },
+    {
+      "case_id": "sonic-dialout-underscore",
+      "status": "passed",
+      "input_sha256": "57256abbba8546271aeacef2d4fef900dc47436aefdbaba0f5126298268b7c50"
+    },
+    {
+      "case_id": "sonic-dialout-stream",
+      "status": "passed",
+      "input_sha256": "66e39f441a0edbf47bab1deca75351ed1895fd4c91c6608c54b4d7f30898c487"
+    },
+    {
+      "case_id": "sonic-dialout-once",
+      "status": "passed",
+      "input_sha256": "68ed23b3ac37fad4c0ec699c8d1218fc54d7efda36ae501c3dc551fc92697ea8"
+    },
+    {
+      "case_id": "sonic-dialout-oc-paths",
+      "status": "passed",
+      "input_sha256": "21828ba37b338eeaffbe8b27544a9e82bb60dd71edc46b8045914c65edad2fd1"
+    },
+    {
+      "case_id": "sonic-dialout-source-v6",
+      "status": "passed",
+      "input_sha256": "0e67f19479ea816ecf171cf8fdd5dfe5993dbbfd18c0d1347491521cea1b33b8"
+    },
+    {
+      "case_id": "sonic-dialout-multi",
+      "status": "passed",
+      "input_sha256": "29bd87b8f14e2ec21048469a7510ce91c7349a3f98ad7b9e197555e3c64f6d0a"
+    },
+    {
+      "case_id": "sonic-dialout-defaults",
+      "status": "passed",
+      "input_sha256": "f58969429cd90a145d21a54a5f696622de98a6edee5690212e24377a8b4b8096"
+    },
+    {
+      "case_id": "sonic-client-gnmi-certs",
+      "status": "passed",
+      "input_sha256": "2612bb9924af2800b73cfbbca1828af179867959bef5e16d412a7af6d8e1ec2d"
+    },
+    {
+      "case_id": "sonic-client-grpc-mutual",
+      "status": "passed",
+      "input_sha256": "e15a2af3d4638bf7632e3bfb194b07d1ca7625bd55896dc0c8d02882b34204fb"
+    },
+    {
+      "case_id": "sonic-client-grpc-server",
+      "status": "passed",
+      "input_sha256": "0910baa2084abe715708cad1ba1340ed6187914567fa611f7409f19eefe29348"
+    },
+    {
+      "case_id": "sonic-client-grpc-insecure",
+      "status": "passed",
+      "input_sha256": "911b0da2a75918923daaaedd9f98b1128a8de6e75a3418145be4695cc6af150e"
+    },
+    {
+      "case_id": "sonic-client-grpc-unsupported",
+      "status": "passed",
+      "input_sha256": "726202c025282496580565028702fdb0f3e7a1eb18ad097945e5639f3572920a"
+    },
+    {
+      "case_id": "sonic-hft-port-basic",
+      "status": "passed",
+      "input_sha256": "d030f6bec26d9ef2ece6d32dad725eb330184b10b9a489221796c02a4039a4c5"
+    },
+    {
+      "case_id": "sonic-hft-buffer-pool",
+      "status": "passed",
+      "input_sha256": "76bcb6e1f7ee354e09d63fc05cab5e62d1e30ea1273482b2d81b9bad2cae857f"
+    },
+    {
+      "case_id": "sonic-hft-queue-group",
+      "status": "passed",
+      "input_sha256": "16aec077427785c568b762bb741a38de69a7b04eb258a1b974f0a4dc88471bc6"
+    },
+    {
+      "case_id": "sonic-hft-ingress-priority-group",
+      "status": "passed",
+      "input_sha256": "a66d20b65a9949c45db33e96f21b71d20c5be15322af7da5372fe6f2e0ed7f37"
+    },
+    {
+      "case_id": "sonic-hft-secure-collector",
+      "status": "passed",
+      "input_sha256": "0bb5029287c2a3fb11956a094f2fb018c5bd056f4791689a2241ddd25bb820cd"
+    },
+    {
+      "case_id": "sonic-hft-local-collector",
+      "status": "passed",
+      "input_sha256": "e872cb27ea13a92e38b56ed91c31fb4fe3d5552183dcda4112a7f08bffb41328"
+    },
+    {
+      "case_id": "sonic-hft-insecure-endpoint-review",
+      "status": "passed",
+      "input_sha256": "9fd7a258e0cebcd36664b9a50cbef0272132a6a75e47caff4b8af79774e466f0"
+    }
+  ]
+}

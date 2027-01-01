@@ -25,7 +25,9 @@ from . import (
     sdwan_bootstrap,
     sonic,
     sonic_dhcp_checks,
+    sonic_dialout,
     sonic_features,
+    sonic_hft,
     sonic_management,
     sonic_mux,
     sonic_ops,
@@ -1347,6 +1349,10 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         issues.add("sonic-lldp-daemon-delivery-and-advertisement-review-required")
     if firewall := device.get("vyos-firewall-base"):
         issues.update(vyos_firewall_base.issues(firewall))
+    if hft := device.get("sonic-hft"):
+        issues.update(sonic_hft.issues(hft))
+    if dialout := device.get("sonic-dialout"):
+        issues.update(sonic_dialout.issues(dialout))
     if services := device.get("sonic-management"):
         issues.update(sonic_management.issues(services))
     if features := device.get("sonic-feature"):

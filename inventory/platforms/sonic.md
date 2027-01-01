@@ -38,7 +38,7 @@ Example links open the first case in each group. Vector includes independent exp
 | RADIUS | V | [local-readback 224](#source-224) | [Path](../schema/search.md#match-sonic-radius) | [Strict 1](../../fixtures/research/sonic.json#L367) | Servers, groups, ports, retransmit, source, VRF and failover |
 | TACACS+ | V | [local-readback 225](#source-225) | [Path](../schema/search.md#match-sonic-tacacs) | [Strict 1](../../fixtures/research/sonic.json#L374) | Endpoints, VRFs, ordered groups, deadtime and command authorization |
 | SSH | V | [local-readback 226](#source-226) · [local-readback 294](#source-294) · [local-readback 622](#source-622) | [Path](../schema/search.md#match-sonic-ssh) | [Strict 4](../../fixtures/research/sonic.json#L381) | Version, client source interface and VRF, source filtering, authentication and idle timeouts, host key references and algorithms |
-| TLS and trust | P | [local-readback 284](#source-284) · [local-readback 622](#source-622) | — | [Strict 2](../../fixtures/research/sonic.json#L787) | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
+| TLS and trust | P | [local-readback 284](#source-284) · [local-readback 622](#source-622) · [local-readback 1782](#source-1782) | — | [Strict 6](../../fixtures/research/sonic.json#L787) | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
 | File services | ? | [caveat 701](#source-701) | — | — | SCP, SFTP and TFTP source, VRF and permissions |
 | Redundancy | H | [local-readback 676](#source-676) · [local-readback 677](#source-677) | — | [Strict 2](../../fixtures/research/sonic.json#L2264) · [Plan 2](../../fixtures/hardware/sonic.json#L66) | Standby supervisor, SSO, NSF, BGP NSR, switchover, redundant power feeds and managed application HA |
 | Boot and upgrade | P | [local-readback 682](#source-682) · [local-readback 683](#source-683) · [local-readback 684](#source-684) · [local-readback 685](#source-685) · [local-readback 686](#source-686) · [local-readback 687](#source-687) | — | [Strict 6](../../fixtures/research/sonic.json#L2341) | Image variables, install/boot modes, rollback, ISSU, warm restart, automatic firmware upgrades and line-card reloads |
@@ -53,9 +53,9 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | NETCONF | P | [caveat 301](#source-301) · [caveat 703](#source-703) · [documented 1639](#source-1639) · [documented 1640](#source-1640) · [caveat 1641](#source-1641) · [local-incomplete 1642](#source-1642) · [local-readback 1643](#source-1643) | — | [Strict 6](../../fixtures/research/sonic.json#L4420) | Capabilities, candidate, edit-config, locks, error handling and rollback |
 | RESTCONF | P | [local-readback 346](#source-346) | — | [Strict 1](../../fixtures/research/sonic.json#L1214) | Data paths, media types, PATCH, DELETE and errors |
-| gNMI and OpenConfig | V | [local-readback 227](#source-227) · [local-readback 622](#source-622) | [Path](../schema/search.md#match-sonic-gnmi-and-openconfig) | [Strict 3](../../fixtures/research/sonic.json#L388) | Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE |
+| gNMI and OpenConfig | V | [local-readback 227](#source-227) · [local-readback 622](#source-622) · [local-readback 1782](#source-1782) | [Path](../schema/search.md#match-sonic-gnmi-and-openconfig) | [Strict 4](../../fixtures/research/sonic.json#L388) | Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE |
 | Vendor APIs | V | [local-readback 229](#source-229) · [local-readback 622](#source-622) | — | [Strict 2](../../fixtures/research/sonic.json#L402) | NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework |
-| Telemetry | V | [local-readback 45](#source-45) · [local-readback 622](#source-622) | [Path](../schema/search.md#match-sonic-telemetry) | [Strict 2](../../fixtures/research/sonic.json#L164) | Dial-in/out, subscriptions, sensor paths, encoding, TLS, sample intervals |
+| Telemetry | V | [local-readback 45](#source-45) · [local-readback 622](#source-622) · [local-readback 1782](#source-1782) | [Path](../schema/search.md#match-sonic-telemetry) | [Strict 17](../../fixtures/research/sonic.json#L164) | Dial-in/out, subscriptions, sensor paths, encoding, TLS, sample intervals |
 
 ## Visibility
 
@@ -3348,3 +3348,9 @@ All six CONFIG_DB reads matched the submitted rows. Includes mixed roles, two un
 **local-readback** · [Docker VS master.1318746-cbd805516 thermal limits](../../fixtures/captures/sonic/campaigns/sonic-thermal-4/manifest.json)
 
 All four additional ASIC_SENSORS inputs matched stored fields, including one and 999 seconds with and without a status. Nine earlier chassis cases were replayed in the same batch. No physical sensor or sampling timing was tested.
+
+### Source 1782
+
+**local-readback** · [Docker VS master.1318746-cbd805516 telemetry client and counters](../../fixtures/captures/sonic/campaigns/sonic-telemetry-20/manifest.json)
+
+All 20 inputs matched stored rows including both dial-out key spellings, ordered destinations, subscription paths, client certificate references and four counter object families. Collector delivery, certificate validation and hardware polling remain unverified.
