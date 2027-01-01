@@ -13,7 +13,10 @@ CASES = {
     r["id"]: r["native"]
     for r in json.loads((ROOT_DIR / "fixtures/research/sonic.json").read_text())
 }
-PLANS = json.loads((ROOT_DIR / "lab/sonic/campaign-dhcp-6.json").read_text())["source_fixture_ids"]
+OLD_PLANS = json.loads((ROOT_DIR / "lab/sonic/campaign-dhcp-6.json").read_text())[
+    "source_fixture_ids"
+]
+PLANS = [name.replace("dhcp4-", "dhcp4-yang-") for name in OLD_PLANS]
 GATE = "dhcp-server-allocation-and-binding-review-required"
 BINDING = "DHCP_SERVER_IPV4_BINDING"
 MATCH = "DHCP_SERVER_IPV4_MATCH"
@@ -29,7 +32,7 @@ def test_named_assignment_roundtrip_and_operational_caveats(case_id):
     assert model == parse("sonic", rendered)
     issues = check_device("sonic", native, readback=rendered).candidate.issues
     assert GATE in issues
-    assert "dhcp-server-vlan" in {r.code for r in check_references(model)}
+    assert not check_references(model)
     with pytest.raises(ConfigError):
         translate("vyos", model)
 
@@ -63,26 +66,26 @@ def test_target_record_cannot_imply_local_service():
     ],
 )
 def test_match_assignment_rejects_impossible_or_ambiguous_policy(change):
-    data = json.loads(CASES["sonic-dhcp4-and-ranges"])
+    data = json.loads(CASES["sonic-dhcp4-yang-and-ranges"])
     row = data[BINDING]["Vlan100|DEVICES"]
     if change == "missing-match":
-        row["matches"] = "ABSENT"
+        row["matches"] = ["ABSENT"]
     elif change == "duplicate-kind":
         data[MATCH]["CIRCUIT"]["type"] = "option60"
     elif change == "same-match":
-        row["matches"] = "CLASS,CLASS"
+        row["matches"] = ["CLASS", "CLASS"]
     elif change == "empty":
-        row["matches"] = ""
+        row["matches"] = []
     elif change == "three":
-        row["matches"] = "CIRCUIT,CLASS,OTHER"
+        row["matches"] = ["CIRCUIT", "CLASS", "OTHER"]
     elif change == "both":
-        row["ips"] = "192.0.2.77"
+        row["ips"] = ["192.0.2.77"]
     elif change == "neither":
         del row["ranges"]
     elif change == "incompatible":
         data[VLAN]["Vlan100"]["mode"] = "PORT"
     elif change == "range":
-        row["ranges"] = "UNKNOWN"
+        row["ranges"] = ["UNKNOWN"]
     elif change == "mask":
         data[VLAN]["Vlan100"]["netmask"] = "0.0.0.255"
     elif change == "name":
@@ -92,13 +95,13 @@ def test_match_assignment_rejects_impossible_or_ambiguous_policy(change):
             change
         ]
         del row["ranges"]
-        row["ips"] = address
+        row["ips"] = [address]
     with pytest.raises(ConfigError):
         parse("sonic", json.dumps(data))
 
 
 def test_external_references_are_reported_without_disclosing_values():
-    raw = json.loads(CASES["sonic-dhcp4-and-ranges"])
+    raw = json.loads(CASES["sonic-dhcp4-yang-and-ranges"])
     isolated = json.dumps({BINDING: raw[BINDING]})
     refs = check_references(parse("sonic", isolated))
     assert {r.code for r in refs} == {
@@ -126,9 +129,19 @@ def test_circuit_id_requires_exactly_one_match(table, rows, target, unique):
     assert ("dhcp-binding-circuit-id" in {r.code for r in issues}) is not unique
 
 
+@pytest.mark.parametrize("case_id", OLD_PLANS)
+def test_previously_stored_rows_are_preserved_as_rejections(case_id):
+    path = ROOT_DIR / "fixtures/captures/sonic/campaigns/sonic-dhcp-6" / (case_id + ".json")
+    capture = json.loads(path.read_text())
+    assert capture["status"] == "passed"
+    assert capture["sanitized_readback_config"] == json.loads(CASES[case_id])
+    with pytest.raises(ConfigError):
+        parse("sonic", CASES[case_id])
+
+
 @pytest.mark.parametrize("case_id", PLANS)
 def test_typed_render_equals_live_config_db_fields(case_id):
-    path = ROOT_DIR / "fixtures/captures/sonic/campaigns/sonic-dhcp-6" / (case_id + ".json")
+    path = ROOT_DIR / "fixtures/captures/sonic/campaigns/sonic-dhcp-yang-20" / (case_id + ".json")
     capture = json.loads(path.read_text())
     assert capture["status"] == "passed"
     observed = capture["sanitized_readback_config"]

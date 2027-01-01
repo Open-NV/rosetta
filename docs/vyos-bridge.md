@@ -6,6 +6,8 @@ describe VLAN filtering, membership, port protection and spanning tree.
 [EVPN anycast gateways](https://docs.vyos.io/en/rolling/configuration/interfaces/pseudo-ethernet.html)
 use a pseudo-Ethernet interface with an explicit MAC and a bridge or bridge VIF parent.
 
+[Local proxy ARP and isolated ports](port-isolation.md#vyos-bridge-ip-settings) can interact when a bridge serves as the IPv4 gateway. Check both the direct and routed paths.
+
 Rosetta stores the bridge on the interface configuration. A member command
 can name a port by itself or carry a setting. Both forms survive a round trip.
 A native VLAN controls untagged traffic. Allowed VLANs preserve explicit

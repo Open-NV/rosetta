@@ -1,0 +1,140 @@
+{
+  "captured_utc": "2027-01-01T04:34:55.874993+00:00",
+  "cases_sha256": "9c52bbd534ca1f2887032f880378017a4862348305b9c960d178178c29b4def3",
+  "config_db_applied": false,
+  "daemons_started": false,
+  "guest_sha256": "ea29e58ce8888c911dbcb7f74b678cfb2069b3490625e0c19910cdb751373d41",
+  "hashes": {
+    "dhcp_cfggen.py": "772b519c9d6015b6b75ca62f2075488925dcad7004d94ae613b82597d40c0a08",
+    "utils.py": "012528d3badb0cef21ae668e6f4081a8a2e56be31b4e78914242bbbb616e855c"
+  },
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "network": "none",
+  "results": {
+    "control-equal-priority": "ambiguous-match",
+    "control-multi-prefix": "multiple-prefixes",
+    "control-no-address": {
+      "classes": 0,
+      "exclusion": false,
+      "pools": 0
+    },
+    "control-no-circuit-member": {
+      "classes": 0,
+      "exclusion": false,
+      "pools": 0
+    },
+    "control-no-port-member": {
+      "classes": 0,
+      "exclusion": false,
+      "pools": 0
+    },
+    "control-off-subnet": {
+      "classes": 0,
+      "exclusion": false,
+      "pools": 0
+    },
+    "control-overlapping-prefixes": "ambiguous-prefix",
+    "control-partial-overlap": "partial-overlap",
+    "sonic-dhcp4-yang-alias": {
+      "classes": 1,
+      "exclusion": false,
+      "pools": 2
+    },
+    "sonic-dhcp4-yang-and-ranges": {
+      "classes": 1,
+      "exclusion": false,
+      "pools": 2
+    },
+    "sonic-dhcp4-yang-boundary-ranges": {
+      "classes": 1,
+      "exclusion": false,
+      "pools": 2
+    },
+    "sonic-dhcp4-yang-circuit-range": {
+      "classes": 1,
+      "exclusion": false,
+      "pools": 1
+    },
+    "sonic-dhcp4-yang-custom-port": {
+      "classes": 0,
+      "exclusion": false,
+      "pools": 1
+    },
+    "sonic-dhcp4-yang-fallback": {
+      "classes": 2,
+      "exclusion": true,
+      "pools": 3
+    },
+    "sonic-dhcp4-yang-fallback-reversed": {
+      "classes": 2,
+      "exclusion": true,
+      "pools": 3
+    },
+    "sonic-dhcp4-yang-independent-classes": {
+      "classes": 2,
+      "exclusion": false,
+      "pools": 2
+    },
+    "sonic-dhcp4-yang-match-disabled": {
+      "classes": 0,
+      "exclusion": false,
+      "pools": 0
+    },
+    "sonic-dhcp4-yang-multi-address": {
+      "classes": 0,
+      "exclusion": false,
+      "pools": 2
+    },
+    "sonic-dhcp4-yang-no-gateway": {
+      "classes": 0,
+      "exclusion": false,
+      "pools": 2
+    },
+    "sonic-dhcp4-yang-one-range": {
+      "classes": 0,
+      "exclusion": false,
+      "pools": 2
+    },
+    "sonic-dhcp4-yang-option60-address": {
+      "classes": 1,
+      "exclusion": false,
+      "pools": 1
+    },
+    "sonic-dhcp4-yang-port-disabled": {
+      "classes": 0,
+      "exclusion": false,
+      "pools": 0
+    },
+    "sonic-dhcp4-yang-port-ips": {
+      "classes": 0,
+      "exclusion": false,
+      "pools": 2
+    },
+    "sonic-dhcp4-yang-port-ranges": {
+      "classes": 0,
+      "exclusion": false,
+      "pools": 2
+    },
+    "sonic-dhcp4-yang-shared-pool": {
+      "classes": 1,
+      "exclusion": false,
+      "pools": 2
+    },
+    "sonic-dhcp4-yang-two-access-ports": {
+      "classes": 0,
+      "exclusion": false,
+      "pools": 3
+    },
+    "sonic-dhcp4-yang-two-circuits": {
+      "classes": 2,
+      "exclusion": false,
+      "pools": 2
+    },
+    "sonic-dhcp4-yang-two-vlans": {
+      "classes": 2,
+      "exclusion": false,
+      "pools": 2
+    }
+  },
+  "worker_sha256": "9f1cccfabc419a230d166af8f4fb4d46c379232da8dffe105282f12c5344a319"
+}

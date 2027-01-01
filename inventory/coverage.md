@@ -12,8 +12,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos | [246](../fixtures/typed/nxos.json) | [453](../fixtures/research/nxos.json) | 426 | 0 | 149 |
 | iosxr | [192](../fixtures/typed/iosxr.json) | [574](../fixtures/research/iosxr.json) | 499 | 52 | 144 |
 | eos | [260](../fixtures/typed/eos.json) | [579](../fixtures/research/eos.json) | 558 | 0 | 165 |
-| sonic | [147](../fixtures/typed/sonic.json) | [661](../fixtures/research/sonic.json) | 658 | 0 | 194 |
-| vyos | [260](../fixtures/typed/vyos.json) | [587](../fixtures/research/vyos.json) | 576 | 0 | 175 |
+| sonic | [147](../fixtures/typed/sonic.json) | [692](../fixtures/research/sonic.json) | 680 | 0 | 194 |
+| vyos | [260](../fixtures/typed/vyos.json) | [616](../fixtures/research/vyos.json) | 605 | 0 | 178 |
 
 ## ios
 
@@ -3296,9 +3296,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-more-dns-nameserver-v6 | domain-and-resolver | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dns.yang) |
 | sonic-more-dns-resolver-options | domain-and-resolver | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dns.yang) |
 | sonic-more-dhcp-server-interface-address | dhcp-relay | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server.yang) |
-| sonic-more-dhcp-server-vlan-pool | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
-| sonic-more-dhcp-server-range | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
-| sonic-more-dhcp-server-port-ranges | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
+| sonic-more-dhcp-server-vlan-pool | dhcp-server | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
+| sonic-more-dhcp-server-range | dhcp-server | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
+| sonic-more-dhcp-server-port-ranges | dhcp-server | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
 | sonic-more-dhcp-server-option60-match | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
 | sonic-more-dhcp-server-custom-option | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
 | sonic-more-qos-dscp-to-tc | classification | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dscp-tc-map.yang) |
@@ -3451,12 +3451,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-sag-gateway-alternate | anycast-gateway | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-anycast-gateway.yang) |
 | sonic-evpn-mh-global-startup-delay | evpn-multihoming | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-evpn.yang) |
 | sonic-evpn-mh-global-default-delay | evpn-multihoming | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-evpn.yang) |
-| sonic-dhcp4-port-ips | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
-| sonic-dhcp4-port-ranges | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
-| sonic-dhcp4-option60-address | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
-| sonic-dhcp4-and-ranges | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
-| sonic-dhcp4-circuit-range | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
-| sonic-dhcp4-custom-port | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
+| sonic-dhcp4-port-ips | dhcp-server | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
+| sonic-dhcp4-port-ranges | dhcp-server | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
+| sonic-dhcp4-option60-address | dhcp-server | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
+| sonic-dhcp4-and-ranges | dhcp-server | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
+| sonic-dhcp4-circuit-range | dhcp-server | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
+| sonic-dhcp4-custom-port | dhcp-server | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
 | sonic-chassis-thermal-fast | sonic-asic-sensors | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-asic-sensors.yang) |
 | sonic-chassis-thermal-slow | sonic-asic-sensors | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-asic-sensors.yang) |
 | sonic-chassis-thermal-status | sonic-asic-sensors | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-asic-sensors.yang) |
@@ -3860,6 +3860,37 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-mclag-lanes-maximum-timers | mclag-unique-ip | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang) |
 | sonic-mclag-lanes-absent | mclag-unique-ip | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang) |
 | sonic-mclag-lanes-minimum-timers | mclag-unique-ip | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang) |
+| sonic-dhcp4-yang-port-ips | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
+| sonic-dhcp4-yang-port-ranges | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
+| sonic-dhcp4-yang-option60-address | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
+| sonic-dhcp4-yang-and-ranges | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
+| sonic-dhcp4-yang-circuit-range | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
+| sonic-dhcp4-yang-custom-port | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
+| sonic-dhcp4-yang-port-disabled | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
+| sonic-dhcp4-yang-match-disabled | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
+| sonic-dhcp4-yang-no-gateway | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
+| sonic-dhcp4-yang-one-range | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
+| sonic-dhcp4-yang-alias | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
+| sonic-dhcp4-yang-fallback | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
+| sonic-dhcp4-yang-fallback-reversed | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
+| sonic-dhcp4-yang-shared-pool | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
+| sonic-dhcp4-yang-independent-classes | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
+| sonic-dhcp4-yang-two-access-ports | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
+| sonic-dhcp4-yang-two-circuits | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
+| sonic-dhcp4-yang-two-vlans | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
+| sonic-dhcp4-yang-boundary-ranges | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
+| sonic-dhcp4-yang-multi-address | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
+| sonic-dhcp4-yang-server-only | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
+| sonic-dhcp4-yang-range-only | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
+| sonic-dhcp4-yang-port-only | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
+| sonic-dhcp4-risk-equal-priority | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-dhcp-utilities/dhcp_utilities/dhcpservd/dhcp_cfggen.py) |
+| sonic-dhcp4-risk-partial-overlap | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-dhcp-utilities/dhcp_utilities/dhcpservd/dhcp_cfggen.py) |
+| sonic-dhcp4-risk-no-port-member | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-dhcp-utilities/dhcp_utilities/dhcpservd/dhcp_cfggen.py) |
+| sonic-dhcp4-risk-no-circuit-member | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-dhcp-utilities/dhcp_utilities/dhcpservd/dhcp_cfggen.py) |
+| sonic-dhcp4-risk-no-address | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-dhcp-utilities/dhcp_utilities/dhcpservd/dhcp_cfggen.py) |
+| sonic-dhcp4-risk-off-subnet | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-dhcp-utilities/dhcp_utilities/dhcpservd/dhcp_cfggen.py) |
+| sonic-dhcp4-risk-overlapping-prefixes | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-dhcp-utilities/dhcp_utilities/dhcpservd/dhcp_cfggen.py) |
+| sonic-dhcp4-risk-multi-prefix | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-dhcp-utilities/dhcp_utilities/dhcpservd/dhcp_cfggen.py) |
 
 ## vyos
 
@@ -4452,3 +4483,32 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-isolation-bridge-one | protected-ports | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bridge.xml.in) |
 | vyos-isolation-bridge-two | protected-ports | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bridge.xml.in) |
 | vyos-isolation-bridge-reverse | protected-ports | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bridge.xml.in) |
+| vyos-isolation-gateway | bridge-isolation | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
+| vyos-isolation-local-proxy | bridge-isolation | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
+| vyos-isolation-routed-proxy | bridge-isolation | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
+| vyos-isolation-both-proxies | bridge-isolation | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
+| vyos-arp-bridge-enable-arp-accept | bridge-arp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
+| vyos-arp-bridge-enable-arp-announce | bridge-arp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
+| vyos-arp-bridge-enable-arp-ignore | bridge-arp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
+| vyos-arp-bridge-enable-proxy-arp | bridge-arp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
+| vyos-arp-bridge-proxy-arp-pvlan | bridge-arp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
+| vyos-rpf-bridge-ip-strict | bridge-rpf | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
+| vyos-rpf-bridge-ip-loose | bridge-rpf | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
+| vyos-rpf-bridge-ip-disable | bridge-rpf | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
+| vyos-rpf-bridge-ipv6-strict | bridge-rpf | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bridge.xml.in) |
+| vyos-rpf-bridge-ipv6-loose | bridge-rpf | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bridge.xml.in) |
+| vyos-rpf-bridge-ipv6-disable | bridge-rpf | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bridge.xml.in) |
+| vyos-rpf-bridge-dual | bridge-rpf | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bridge.xml.in) |
+| vyos-arp-vif-enable-arp-accept | bridge-arp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
+| vyos-arp-vif-enable-arp-announce | bridge-arp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
+| vyos-arp-vif-enable-arp-ignore | bridge-arp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
+| vyos-arp-vif-enable-proxy-arp | bridge-arp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
+| vyos-arp-vif-proxy-arp-pvlan | bridge-arp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
+| vyos-rpf-vif-ip-strict | bridge-rpf | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
+| vyos-rpf-vif-ip-loose | bridge-rpf | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
+| vyos-rpf-vif-ip-disable | bridge-rpf | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
+| vyos-rpf-vif-ipv6-strict | bridge-rpf | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bridge.xml.in) |
+| vyos-rpf-vif-ipv6-loose | bridge-rpf | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bridge.xml.in) |
+| vyos-rpf-vif-ipv6-disable | bridge-rpf | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bridge.xml.in) |
+| vyos-rpf-vif-dual | bridge-rpf | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bridge.xml.in) |
+| vyos-arp-vif-mixed | bridge-arp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |

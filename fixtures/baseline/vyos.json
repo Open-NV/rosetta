@@ -811,6 +811,325 @@
       }
     }
   },
+  "vyos-arp-bridge-enable-arp-accept": {
+    "native_sha256": "a7464629dbfcc2f921e3897873bda047131e7953062c2e7d10e258a12d9fb495",
+    "statements": 2,
+    "syntax_sha256": "4ec88fc3c33dbdab750ed00d6ef2cc5db39426abb2a37c6cde66eff5da51f695",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "name": "br80",
+                "vyos-bridge": {
+                  "enable-arp-accept": true
+                }
+              },
+              "name": "br80"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-arp-bridge-enable-arp-announce": {
+    "native_sha256": "8ce5cbfcdbcb138513ba056cb511556ec467ad2e10b1882e7e9da66cf56928a1",
+    "statements": 2,
+    "syntax_sha256": "7b52550e8ffb69868485985c587ba7dbc0607418360032d8b21bcab00613c2ba",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "name": "br80",
+                "vyos-bridge": {
+                  "enable-arp-announce": true
+                }
+              },
+              "name": "br80"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-arp-bridge-enable-arp-ignore": {
+    "native_sha256": "ebfd0639df294c34fe06a148d7fba5ff7c9b428fb78667f06193432c0f1495aa",
+    "statements": 2,
+    "syntax_sha256": "55100429ea9799468b8fa447f0a0cfd0504ad47d43b578c0c33b4719d871235a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "name": "br80",
+                "vyos-bridge": {
+                  "enable-arp-ignore": true
+                }
+              },
+              "name": "br80"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-arp-bridge-enable-proxy-arp": {
+    "native_sha256": "a19a537c10704a6daa8f47bdf0c486e6734d2deeb3cb2c239ad7f8962255025d",
+    "statements": 2,
+    "syntax_sha256": "94d10ccc6cfcf3a67fa5103f6d70e744f9237292e285b09ee88799ee298d93b6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "name": "br80",
+                "vyos-bridge": {
+                  "enable-proxy-arp": true
+                }
+              },
+              "name": "br80"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-arp-bridge-proxy-arp-pvlan": {
+    "native_sha256": "493252560d53bad59d3379c1368631d58e36c88c6a00ccd1d8f4d4347c866af8",
+    "statements": 2,
+    "syntax_sha256": "120b5390bebda781fc2ef5bad13398ec49579865179f3eb11787fe858d8265c0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "name": "br80",
+                "vyos-bridge": {
+                  "proxy-arp-pvlan": true
+                }
+              },
+              "name": "br80"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-arp-vif-enable-arp-accept": {
+    "native_sha256": "ec856667402db496c60e707af517a2a74b0404f0a50d87d2c87979ee2a696258",
+    "statements": 3,
+    "syntax_sha256": "23521ff2566ea13f829a35e2ebd05d5f82bbacc69cb9bbf5e5b317dc26953708",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "br80",
+                "vyos-bridge": {
+                  "bridge-vif": [
+                    {
+                      "enable-arp-accept": true,
+                      "vif-address": [
+                        "198.51.100.1/24"
+                      ],
+                      "vlan-id": 120
+                    }
+                  ],
+                  "enable-vlan": true
+                }
+              },
+              "name": "br80"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-arp-vif-enable-arp-announce": {
+    "native_sha256": "2205b8fa41fdc40ef77f93fc15b09fc7a982f5ecfa27f565bd537927e622620a",
+    "statements": 3,
+    "syntax_sha256": "d47c1f1a4654892b00e8726b32c1d1cdaa78b8ef7e91fc8f0abd1f010789be91",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "br80",
+                "vyos-bridge": {
+                  "bridge-vif": [
+                    {
+                      "enable-arp-announce": true,
+                      "vif-address": [
+                        "198.51.100.1/24"
+                      ],
+                      "vlan-id": 120
+                    }
+                  ],
+                  "enable-vlan": true
+                }
+              },
+              "name": "br80"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-arp-vif-enable-arp-ignore": {
+    "native_sha256": "170ce04b60f9b5ffdb51bad731a68a2fc999b6b1f3a75a600b8bba3d55f79784",
+    "statements": 3,
+    "syntax_sha256": "58adb57d2c395fcbb6ff657ffa4e1afa6593c9dd9610c860e42863f4caa5f5b4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "br80",
+                "vyos-bridge": {
+                  "bridge-vif": [
+                    {
+                      "enable-arp-ignore": true,
+                      "vif-address": [
+                        "198.51.100.1/24"
+                      ],
+                      "vlan-id": 120
+                    }
+                  ],
+                  "enable-vlan": true
+                }
+              },
+              "name": "br80"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-arp-vif-enable-proxy-arp": {
+    "native_sha256": "41e6ea54132ad7389cd44ddb47cdaa4613e5413e3da877bc85d341047f0acab0",
+    "statements": 3,
+    "syntax_sha256": "ef358e0634a6b332c67182dc148d8c91e6349e22668ac85e43b13c9948a85a27",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "br80",
+                "vyos-bridge": {
+                  "bridge-vif": [
+                    {
+                      "enable-proxy-arp": true,
+                      "vif-address": [
+                        "198.51.100.1/24"
+                      ],
+                      "vlan-id": 120
+                    }
+                  ],
+                  "enable-vlan": true
+                }
+              },
+              "name": "br80"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-arp-vif-mixed": {
+    "native_sha256": "cfc597c8975ac5c14f830b4e3f23275c35552e52ec32402c250e24ad3283407e",
+    "statements": 6,
+    "syntax_sha256": "40bf0f0b0696b947cca6850a3809d1beb5fbbb4853de11b094093567e3d16a5f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "br80",
+                "vyos-bridge": {
+                  "bridge-vif": [
+                    {
+                      "proxy-arp-pvlan": true,
+                      "vif-address": [
+                        "192.0.2.1/24"
+                      ],
+                      "vlan-id": 120
+                    },
+                    {
+                      "enable-arp-ignore": true,
+                      "vif-address": [
+                        "198.51.100.1/24"
+                      ],
+                      "vlan-id": 122
+                    }
+                  ],
+                  "enable-proxy-arp": true,
+                  "enable-vlan": true
+                }
+              },
+              "name": "br80"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-arp-vif-proxy-arp-pvlan": {
+    "native_sha256": "4ef76fcd7b87215819018ac0bc36472b88de9a96db5332a45abf103bfecfee47",
+    "statements": 3,
+    "syntax_sha256": "98c5016b67bd82c8ef60f845385c156f4c87c4e72f8a4457f8608de7080c7c43",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "br80",
+                "vyos-bridge": {
+                  "bridge-vif": [
+                    {
+                      "proxy-arp-pvlan": true,
+                      "vif-address": [
+                        "198.51.100.1/24"
+                      ],
+                      "vlan-id": 120
+                    }
+                  ],
+                  "enable-vlan": true
+                }
+              },
+              "name": "br80"
+            }
+          ]
+        }
+      }
+    }
+  },
   "vyos-banner-distinct-stages": {
     "native_sha256": "cd0e6a508d970e4be7b5b318545ef047712a69d2eb28b28561cd00a0c42034cd",
     "statements": 2,
@@ -7740,6 +8059,42 @@
       }
     }
   },
+  "vyos-isolation-both-proxies": {
+    "native_sha256": "e07b899e30a85421dd625bb04b8755d45d1b7f739a07d1e8bfb770ffe5501e9d",
+    "statements": 5,
+    "syntax_sha256": "f7ea2ce5cd53835568292727522df316035ee8e76cf94a0118c93e564367422c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "br70",
+                "vyos-bridge": {
+                  "bridge-member": [
+                    {
+                      "interface": "eth0",
+                      "isolated": true
+                    },
+                    {
+                      "interface": "eth1",
+                      "isolated": true
+                    }
+                  ],
+                  "enable-proxy-arp": true,
+                  "proxy-arp-pvlan": true
+                }
+              },
+              "name": "br70"
+            }
+          ]
+        }
+      }
+    }
+  },
   "vyos-isolation-bridge-one": {
     "native_sha256": "67712360ae55aecd95d990f083bdca1aa26c4dbffdc02ab86dad1701e1a9be73",
     "statements": 2,
@@ -7824,6 +8179,110 @@
                       "isolated": true
                     }
                   ]
+                }
+              },
+              "name": "br70"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-isolation-gateway": {
+    "native_sha256": "478cab6d15d03743a88277f556b15a80748c032788ab657e490c66f10229a55c",
+    "statements": 3,
+    "syntax_sha256": "eade3a4946a861d227ba12c535c2a1c5ddce1055b52ddc267ac465d6021d946e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "br70",
+                "vyos-bridge": {
+                  "bridge-member": [
+                    {
+                      "interface": "eth0",
+                      "isolated": true
+                    },
+                    {
+                      "interface": "eth1",
+                      "isolated": true
+                    }
+                  ]
+                }
+              },
+              "name": "br70"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-isolation-local-proxy": {
+    "native_sha256": "e211834a4f9502e8f19478aad77c1bea810a94089e37361f19fa20a8999b39a5",
+    "statements": 4,
+    "syntax_sha256": "2f858476a7ab0d663e9abbe9a41137ec81d7bcd11e12966017b299899fcd7822",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "br70",
+                "vyos-bridge": {
+                  "bridge-member": [
+                    {
+                      "interface": "eth0",
+                      "isolated": true
+                    },
+                    {
+                      "interface": "eth1",
+                      "isolated": true
+                    }
+                  ],
+                  "proxy-arp-pvlan": true
+                }
+              },
+              "name": "br70"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-isolation-routed-proxy": {
+    "native_sha256": "bfa926d4efb889d87e412b3dbb0d305b54d573aac0135dd3227ca01b0fa8e732",
+    "statements": 4,
+    "syntax_sha256": "070611c28f24a0afe9bfa3f421752af2062e0cc456ec10ad132b9e9ef5c766ba",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "br70",
+                "vyos-bridge": {
+                  "bridge-member": [
+                    {
+                      "interface": "eth0",
+                      "isolated": true
+                    },
+                    {
+                      "interface": "eth1",
+                      "isolated": true
+                    }
+                  ],
+                  "enable-proxy-arp": true
                 }
               },
               "name": "br70"
@@ -15875,6 +16334,414 @@
                   "sequence": 20
                 }
               ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-rpf-bridge-dual": {
+    "native_sha256": "25785463c4fcb423addd24f68c20f862b06bb894250be6544eb147d86500b550",
+    "statements": 4,
+    "syntax_sha256": "4ad1fe87bf9fbc86474fe5faacc9a2e17f14df77928947382d64fcb17f482d85",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24",
+                  "2001:db8:80::1/64"
+                ],
+                "name": "br80",
+                "vyos-bridge": {
+                  "ipv4-source-validation": "loose",
+                  "ipv6-source-validation": "strict"
+                }
+              },
+              "name": "br80"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-rpf-bridge-ip-disable": {
+    "native_sha256": "f7dd71b868cfb3dbe3a2c6568ed65ef45a0ca589204735ee877488219e9eeeee",
+    "statements": 3,
+    "syntax_sha256": "98601129f8c63b2ba60f1484f4b28e2e115da19258353ff2df77c92d8ec6e57b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24",
+                  "2001:db8:80::1/64"
+                ],
+                "name": "br80",
+                "vyos-bridge": {
+                  "ipv4-source-validation": "disabled"
+                }
+              },
+              "name": "br80"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-rpf-bridge-ip-loose": {
+    "native_sha256": "aca26d70e338cd275274483c8dd449c38937efa1a1f96f937cdd8427e1225838",
+    "statements": 3,
+    "syntax_sha256": "11499145b5ba781f4499e2a836f19731d0e515aaf48b8c79b85243dc13a062cb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24",
+                  "2001:db8:80::1/64"
+                ],
+                "name": "br80",
+                "vyos-bridge": {
+                  "ipv4-source-validation": "loose"
+                }
+              },
+              "name": "br80"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-rpf-bridge-ip-strict": {
+    "native_sha256": "d8eff6ae2faa0b3f1d007b2c05b6a0fb57b79bd68c885415544a395adb620187",
+    "statements": 3,
+    "syntax_sha256": "e2c55c5b7da1736b37f21e15eea0743ad783e92c14044e664c68855f2c694177",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24",
+                  "2001:db8:80::1/64"
+                ],
+                "name": "br80",
+                "vyos-bridge": {
+                  "ipv4-source-validation": "strict"
+                }
+              },
+              "name": "br80"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-rpf-bridge-ipv6-disable": {
+    "native_sha256": "9639fac78109a6fceaf399c6417a1adc6f76a163c7fa2761da37503d8cbaf0a9",
+    "statements": 3,
+    "syntax_sha256": "1a03f99469240e96a344f6961915f866ab0c84ce56f06b0ae341b756c089fd6a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24",
+                  "2001:db8:80::1/64"
+                ],
+                "name": "br80",
+                "vyos-bridge": {
+                  "ipv6-source-validation": "disabled"
+                }
+              },
+              "name": "br80"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-rpf-bridge-ipv6-loose": {
+    "native_sha256": "7b413666165b51ef492adb7869d3e564030dab132198e505046f9b19acdaccee",
+    "statements": 3,
+    "syntax_sha256": "0bc6182316c2909c25d09ee1562d300ba428c62a605f3e05c838fa78a185e5f0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24",
+                  "2001:db8:80::1/64"
+                ],
+                "name": "br80",
+                "vyos-bridge": {
+                  "ipv6-source-validation": "loose"
+                }
+              },
+              "name": "br80"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-rpf-bridge-ipv6-strict": {
+    "native_sha256": "4a8291a34546645ec1fc1ce373a4ab1a2d86fb66a7778f14a1c07dc8e398e221",
+    "statements": 3,
+    "syntax_sha256": "2bcf6ee323fe5ce83d8f3ddedf16d7d93b6e1e607a1e4c18d5c39afdd1f9e6b0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24",
+                  "2001:db8:80::1/64"
+                ],
+                "name": "br80",
+                "vyos-bridge": {
+                  "ipv6-source-validation": "strict"
+                }
+              },
+              "name": "br80"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-rpf-vif-dual": {
+    "native_sha256": "485177a8d7fbc3753bac460f9f5a2935e3f23110464708e9f121a693483db2dd",
+    "statements": 5,
+    "syntax_sha256": "048be32fdb9b77dc6dc339ae494a2c01fe091f9a1d083d08d5c56f2f696067b0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "br80",
+                "vyos-bridge": {
+                  "bridge-vif": [
+                    {
+                      "ipv4-source-validation": "loose",
+                      "ipv6-source-validation": "strict",
+                      "vif-address": [
+                        "198.51.100.1/24",
+                        "2001:db8:80::1/64"
+                      ],
+                      "vlan-id": 120
+                    }
+                  ],
+                  "enable-vlan": true
+                }
+              },
+              "name": "br80"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-rpf-vif-ip-disable": {
+    "native_sha256": "6d51959f10366f92386918da972269b26913fb9d6835fec63e4cf1052c0a215d",
+    "statements": 4,
+    "syntax_sha256": "747771bc819451f1533290fde71709433fd6264c853acb79fb67f87aee36fba2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "br80",
+                "vyos-bridge": {
+                  "bridge-vif": [
+                    {
+                      "ipv4-source-validation": "disabled",
+                      "vif-address": [
+                        "198.51.100.1/24",
+                        "2001:db8:80::1/64"
+                      ],
+                      "vlan-id": 120
+                    }
+                  ],
+                  "enable-vlan": true
+                }
+              },
+              "name": "br80"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-rpf-vif-ip-loose": {
+    "native_sha256": "17492449869111025d3ca79774add95623d5d12f63117f6bde7c8fa24f49146b",
+    "statements": 4,
+    "syntax_sha256": "8682c9d8339a862eeb1e2beb76935b5d62ac15db2b8f0d4c340912403b171a10",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "br80",
+                "vyos-bridge": {
+                  "bridge-vif": [
+                    {
+                      "ipv4-source-validation": "loose",
+                      "vif-address": [
+                        "198.51.100.1/24",
+                        "2001:db8:80::1/64"
+                      ],
+                      "vlan-id": 120
+                    }
+                  ],
+                  "enable-vlan": true
+                }
+              },
+              "name": "br80"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-rpf-vif-ip-strict": {
+    "native_sha256": "032075186ec81494b1cc3cb874f30bb1946322ea14b1b34f0ec5112bdb487fe4",
+    "statements": 4,
+    "syntax_sha256": "0a540e8987bfe1e47de5616f35101436db8516448565d6cda1b332c4ed91a264",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "br80",
+                "vyos-bridge": {
+                  "bridge-vif": [
+                    {
+                      "ipv4-source-validation": "strict",
+                      "vif-address": [
+                        "198.51.100.1/24",
+                        "2001:db8:80::1/64"
+                      ],
+                      "vlan-id": 120
+                    }
+                  ],
+                  "enable-vlan": true
+                }
+              },
+              "name": "br80"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-rpf-vif-ipv6-disable": {
+    "native_sha256": "3e0eae61138a73ae1960662d0d8eaa8893d540f821404b11bde40b55b80d5ed9",
+    "statements": 4,
+    "syntax_sha256": "e7e0bdfef44ba310adb9d1d7f86bbc48b28184253fcb4b2fa5fe468e4f9d228a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "br80",
+                "vyos-bridge": {
+                  "bridge-vif": [
+                    {
+                      "ipv6-source-validation": "disabled",
+                      "vif-address": [
+                        "198.51.100.1/24",
+                        "2001:db8:80::1/64"
+                      ],
+                      "vlan-id": 120
+                    }
+                  ],
+                  "enable-vlan": true
+                }
+              },
+              "name": "br80"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-rpf-vif-ipv6-loose": {
+    "native_sha256": "9c29dd4c65e35d8f2e1dffda22d138f7829f5ecd6a26ad89119ed0fb01699bb4",
+    "statements": 4,
+    "syntax_sha256": "bd0895074a9d6b6efd78c8cdfd949d972e7148cf4c7af80363bae9aadecc892c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "br80",
+                "vyos-bridge": {
+                  "bridge-vif": [
+                    {
+                      "ipv6-source-validation": "loose",
+                      "vif-address": [
+                        "198.51.100.1/24",
+                        "2001:db8:80::1/64"
+                      ],
+                      "vlan-id": 120
+                    }
+                  ],
+                  "enable-vlan": true
+                }
+              },
+              "name": "br80"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-rpf-vif-ipv6-strict": {
+    "native_sha256": "5eb00071d29a7a3372823ea416fb2b1dd96dcee42b011f9e15a82b5e7b139265",
+    "statements": 4,
+    "syntax_sha256": "aa1af23a69fe897f5cd2cec1ff177020dc5585a93091236c6178bda2d255a606",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "br80",
+                "vyos-bridge": {
+                  "bridge-vif": [
+                    {
+                      "ipv6-source-validation": "strict",
+                      "vif-address": [
+                        "198.51.100.1/24",
+                        "2001:db8:80::1/64"
+                      ],
+                      "vlan-id": 120
+                    }
+                  ],
+                  "enable-vlan": true
+                }
+              },
+              "name": "br80"
             }
           ]
         }

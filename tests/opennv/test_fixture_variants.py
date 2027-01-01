@@ -60,8 +60,11 @@ def test_changed_sequential_values_are_not_object_reordering():
 
 
 def test_malformed_dhcp_range_cannot_be_equal_by_object_sorting():
-    original = sonic_fixture("sonic-dhcp4-port-ranges")
-    wrong = original.replace("192.0.2.100,192.0.2.130", "192.0.2.130,192.0.2.100")
+    original = sonic_fixture("sonic-dhcp4-yang-port-ranges")
+    modified = json.loads(original)
+    modified["DHCP_SERVER_IPV4_RANGE"]["GUEST"]["range"].reverse()
+    wrong = json.dumps(modified)
+    assert parse("sonic", original)
     assert check_device("sonic", original, readback=wrong).comparison == "unavailable"
 
 

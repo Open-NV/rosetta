@@ -30,6 +30,7 @@ VYOS = (
     "largecomm",
     "staticpaths",
     "bridgeisolation",
+    "bridgeproxy",
 )
 IOSXE = (
     "handoff",
@@ -244,8 +245,11 @@ def case_counts(job, folder):
             for row, key in zip(report["cases"], ids, strict=True)
         )
         total = len(ids)
-    elif job.profile == "vyos" and job.args == ("bridgeisolation",):
-        from lab.vyos.bridgeisolation import report as isolation
+    elif job.profile == "vyos" and job.args in {("bridgeisolation",), ("bridgeproxy",)}:
+        if job.args == ("bridgeproxy",):
+            from lab.vyos.bridgeproxy import report as isolation
+        else:
+            from lab.vyos.bridgeisolation import report as isolation
 
         evidence = json.loads((folder / "captures/trial.json").read_bytes())
         passed, total = isolation.counts(evidence)
@@ -354,7 +358,14 @@ def execute(group, commands, root, *, waiting=None, vyos_input=None):
     verify_removed(started_at)
     for job in started_at:
         result = results[job.profile]
-        if result["exit_code"] == 0:
+        # A completed traffic trial exits nonzero if a measurement disagrees.
+        # Keep the failure visible alongside the verified per-stage counts.
+        has_trial = (
+            job.profile == "vyos"
+            and job.args in {("bridgeisolation",), ("bridgeproxy",)}
+            and (root / job.profile / "captures/trial.json").is_file()
+        )
+        if result["exit_code"] == 0 or has_trial:
             try:
                 result.update(case_counts(job, root / job.profile))
             except (KeyError, OSError, TypeError, ValueError):

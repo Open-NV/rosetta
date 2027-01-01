@@ -53,7 +53,8 @@ for a target build.
 | [Resource monitoring](../fixtures/captures/sonic/campaigns/sonic-resources-8/manifest.json) | 8 of 8 | CRM thresholds |
 | [Password policy](../fixtures/captures/sonic/campaigns/sonic-passwh-9/manifest.json) | 9 of 9 | Expiration, history and complexity settings |
 | [Restart and events](../fixtures/captures/sonic/campaigns/sonic-restart-events-14/manifest.json) | 14 of 14 | Timers and event controls |
-| [DHCP server](../fixtures/captures/sonic/campaigns/sonic-dhcp-6/manifest.json) | 6 of 6 | Static addresses and ranges |
+| [Original DHCP inputs](../fixtures/captures/sonic/campaigns/sonic-dhcp-6/manifest.json) | 6 of 6 | Stored successfully. [Invalid server states and list formats](sonic-dhcp.md) prevent typed conversion. |
+| [Corrected DHCP inputs](../fixtures/captures/sonic/campaigns/sonic-dhcp-yang-20/manifest.json) | 20 of 20 | Arrays, active and disabled scopes, class and circuit selection |
 | [Chassis](../fixtures/captures/sonic/campaigns/sonic-chassis-9/manifest.json) | 9 of 9 | Thermal and platform settings |
 | [Management](../fixtures/captures/sonic/campaigns/sonic-management-9/manifest.json) | 9 of 9 | Management VRF and SSH settings |
 | [ECMP and router advertisements](../fixtures/captures/sonic/campaigns/sonic-ecmp-ra-9/manifest.json) | 9 of 9 | Fine-grained paths and IPv6 announcements |

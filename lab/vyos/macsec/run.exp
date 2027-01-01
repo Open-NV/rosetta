@@ -3,7 +3,7 @@
 log_user 0
 set timeout 720
 lassign $argv iso work disk size sha phase
-if {$phase ni {{} bridgepolicy bridgeaging bridgeisolation urpf observability ipfix rpfpolicy ethernet-tunnels vrrp macsec packet-monitor vpn-policy vpn-role macsec-policy macsec-recovery qos qinq forwarding nat44 gre failover lacp vxlan dhcp-lease dns-probe pref64 pref64-wire rip rip-guard rip-static rip-export bfd-static bgp-transit relayprobe relayguard}} { exit 2 }
+if {$phase ni {{} bridgepolicy bridgeaging bridgeisolation bridgeproxy urpf observability ipfix rpfpolicy ethernet-tunnels vrrp macsec packet-monitor vpn-policy vpn-role macsec-policy macsec-recovery qos qinq forwarding nat44 gre failover lacp vxlan dhcp-lease dns-probe pref64 pref64-wire rip rip-guard rip-static rip-export bfd-static bgp-transit relayprobe relayguard}} { exit 2 }
 if {![regexp {^[1-9][0-9]{1,5}$} $size] || ![regexp {^[a-f0-9]{64}$} $sha]} {
     exit 2
 }
@@ -26,7 +26,7 @@ if {$phase eq "rip-guard"} { set count 6 }
 if {$phase eq "rip-static"} { set count 6 }
 if {$phase in {rip-export bfd-static}} { set count 4 }
 if {$phase eq "bgp-transit"} { set count 4 }
-if {$phase in {bridgeaging urpf observability ipfix rpfpolicy bridgepolicy bridgeisolation}} { set count 4 }
+if {$phase in {bridgeaging urpf observability ipfix rpfpolicy bridgepolicy bridgeisolation bridgeproxy}} { set count 4 }
 for {set index 0} {$index < $count} {incr index} {
     set hub [expr {$phase in {vrrp qos qinq forwarding nat44 failover lacp} ? $index % 2 : 0}]
     # Relay server on eth2 connects to eth0. The client on eth3 connects only to eth1.
@@ -34,7 +34,7 @@ for {set index 0} {$index < $count} {incr index} {
     # RIP pairs eth0 with the peer eth1. The two exported networks have private hubs.
     if {$phase eq "rip" && $index > 1} { set hub $index }
     # The guard trial pairs 0/1, 2/4 and 3/5 on three separate private hubs.
-    if {$phase in {bridgeaging urpf observability ipfix rpfpolicy bridgepolicy bridgeisolation}} { set hub [expr {$index % 2}] }
+    if {$phase in {bridgeaging urpf observability ipfix rpfpolicy bridgepolicy bridgeisolation bridgeproxy}} { set hub [expr {$index % 2}] }
     if {$phase eq "rip-guard"} { set hub [lindex {0 0 1 2 1 2} $index] }
     if {$phase eq "rip-static"} { set hub $index }
     # The RIP peer and static next-hop endpoint are on separate wires.
@@ -118,7 +118,7 @@ if {$phase eq "bgp-transit"} {
     send -s -- {timeout 560 python3 -I /run/rosetta.py 2>/dev/null; printf '\nROSETTA_EXIT %s\n' "$?"}
 } elseif {$phase eq "vpn-role"} {
     send -s -- {timeout 320 python3 -I /run/rosetta.py vpn-role 2>/dev/null; printf '\nROSETTA_EXIT %s\n' "$?"}
-} elseif {$phase in {packet-monitor vpn-policy macsec-policy relayprobe relayguard lacp pref64 pref64-wire urpf bridgeaging observability ipfix rpfpolicy bridgepolicy bridgeisolation rip-static rip-export}} {
+} elseif {$phase in {packet-monitor vpn-policy macsec-policy relayprobe relayguard lacp pref64 pref64-wire urpf bridgeaging observability ipfix rpfpolicy bridgepolicy bridgeisolation bridgeproxy rip-static rip-export}} {
     send -s -- {timeout 320 python3 -I /run/rosetta.py 2>/dev/null; printf '\nROSETTA_EXIT %s\n' "$?"}
 } else {
     send -s -- {timeout 320 python3 -I /run/rosetta.py 2>/dev/null; printf '\nROSETTA_EXIT\n'}
@@ -534,11 +534,15 @@ if {$phase eq "bridgeaging"} {
         eof { exit 1 }
     }
 }
-if {$phase in {urpf observability ipfix rpfpolicy bridgepolicy bridgeisolation}} {
+if {$phase in {urpf observability ipfix rpfpolicy bridgepolicy bridgeisolation bridgeproxy}} {
     set completed 0
     if {$phase eq "bridgeisolation"} {
         set envelope {(^|\n)ROSETTA_ISOLATION ([^\r\n]{1,100})\r*\n}
         set valid {^((baseline|one_isolated|both_isolated|restored) [01] [01]|cleanup)$}
+        set failure {^fail (preflight|isolation|configure|commit|show|readback|topology|peer|cleanup|internal)$}
+    } elseif {$phase eq "bridgeproxy"} {
+        set envelope {(^|\n)ROSETTA_PROXY ([^\r\n]{1,100})\r*\n}
+        set valid {^((baseline|proxy_arp_pvlan|reverted)(_warm|_reverse|_arp)? [01] [01] [01] [01]|cleanup)$}
         set failure {^fail (preflight|isolation|configure|commit|show|readback|topology|peer|cleanup|internal)$}
     } elseif {$phase in {observability ipfix}} {
         set envelope {(^|\n)ROSETTA_OBSERVABILITY ([^\r\n]{1,86})\r*\n}

@@ -1,0 +1,160 @@
+{
+  "schema": "opennv.vyos.bridge-proxy.v2",
+  "probe_sha256": "6602d8976e290fd314d319edea6c136f2b263b4c83db3f097b939e11b5d84211",
+  "exit_code": 0,
+  "status": "mismatch",
+  "last_step": "exit",
+  "expected": {
+    "baseline": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "baseline_warm": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "baseline_reverse": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "baseline_arp": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "proxy_arp_pvlan": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "proxy_arp_pvlan_warm": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "proxy_arp_pvlan_reverse": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "proxy_arp_pvlan_arp": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "reverted": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "reverted_warm": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "reverted_reverse": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "reverted_arp": [
+      0,
+      0,
+      1,
+      1
+    ]
+  },
+  "observations": {
+    "baseline": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "baseline_warm": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "baseline_reverse": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "baseline_arp": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "proxy_arp_pvlan": [
+      0,
+      1,
+      1,
+      1
+    ],
+    "proxy_arp_pvlan_warm": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "proxy_arp_pvlan_reverse": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "proxy_arp_pvlan_arp": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "reverted": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "reverted_warm": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "reverted_reverse": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "reverted_arp": [
+      0,
+      0,
+      1,
+      1
+    ]
+  },
+  "mismatch": 1,
+  "mismatches": [
+    "proxy_arp_pvlan"
+  ],
+  "capture_time_utc": "2027-01-01T04:41:30.118976+00:00"
+}

@@ -2580,7 +2580,7 @@
   },
   {
     "id": "dhcpserver-vlan-pool",
-    "native": "{\n  \"DHCP_SERVER_IPV4\": {\n    \"Vlan100\": {\n      \"gateway\": \"192.0.2.1\",\n      \"lease_time\": \"3600\",\n      \"mode\": \"PORT\",\n      \"netmask\": \"255.255.255.0\",\n      \"state\": \"up\"\n    }\n  }\n}\n",
+    "native": "{\n  \"DHCP_SERVER_IPV4\": {\n    \"Vlan100\": {\n      \"gateway\": \"192.0.2.1\",\n      \"lease_time\": \"3600\",\n      \"mode\": \"PORT\",\n      \"netmask\": \"255.255.255.0\",\n      \"state\": \"enabled\"\n    }\n  }\n}\n",
     "expected": {
       "opennv-rosetta:device": {
         "sonic-dhcp": {
@@ -2592,7 +2592,7 @@
               "mode": "PORT",
               "name": "Vlan100",
               "netmask": "255.255.255.0",
-              "state": "up"
+              "state": "enabled"
             }
           ]
         }
@@ -2601,7 +2601,7 @@
   },
   {
     "id": "dhcpserver-range",
-    "native": "{\n  \"DHCP_SERVER_IPV4_RANGE\": {\n    \"LAB_RANGE\": {\n      \"range\": \"192.0.2.100,192.0.2.199\"\n    }\n  }\n}\n",
+    "native": "{\n  \"DHCP_SERVER_IPV4_RANGE\": {\n    \"LAB_RANGE\": {\n      \"range\": [\n        \"192.0.2.100\",\n        \"192.0.2.199\"\n      ]\n    }\n  }\n}\n",
     "expected": {
       "opennv-rosetta:device": {
         "sonic-dhcp": {
@@ -2621,7 +2621,7 @@
   },
   {
     "id": "dhcpserver-port-ranges",
-    "native": "{\n  \"DHCP_SERVER_IPV4_PORT\": {\n    \"Vlan100|Ethernet0\": {\n      \"ranges\": \"LAB_RANGE\"\n    }\n  }\n}\n",
+    "native": "{\n  \"DHCP_SERVER_IPV4_PORT\": {\n    \"Vlan100|Ethernet0\": {\n      \"ranges\": [\n        \"LAB_RANGE\"\n      ]\n    }\n  }\n}\n",
     "expected": {
       "opennv-rosetta:device": {
         "sonic-dhcp": {
@@ -2679,7 +2679,7 @@
   },
   {
     "id": "dhcpserver-match-ips",
-    "native": "{\n  \"DHCP_SERVER_IPV4_BINDING\": {\n    \"Vlan100|PARTNER\": {\n      \"ips\": \"192.0.2.50,192.0.2.51\",\n      \"matches\": \"CLASS,CIRCUIT\"\n    }\n  }\n}\n",
+    "native": "{\n  \"DHCP_SERVER_IPV4_BINDING\": {\n    \"Vlan100|PARTNER\": {\n      \"ips\": [\n        \"192.0.2.50\",\n        \"192.0.2.51\"\n      ],\n      \"matches\": [\n        \"CLASS\",\n        \"CIRCUIT\"\n      ]\n    }\n  }\n}\n",
     "expected": {
       "opennv-rosetta:device": {
         "sonic-dhcp": {
@@ -2704,7 +2704,7 @@
   },
   {
     "id": "dhcpserver-match-ranges",
-    "native": "{\n  \"DHCP_SERVER_IPV4_BINDING\": {\n    \"Vlan100|PARTNER\": {\n      \"matches\": \"CLASS,CIRCUIT\",\n      \"ranges\": \"GUEST,VOICE\"\n    }\n  }\n}\n",
+    "native": "{\n  \"DHCP_SERVER_IPV4_BINDING\": {\n    \"Vlan100|PARTNER\": {\n      \"matches\": [\n        \"CLASS\",\n        \"CIRCUIT\"\n      ],\n      \"ranges\": [\n        \"GUEST\",\n        \"VOICE\"\n      ]\n    }\n  }\n}\n",
     "expected": {
       "opennv-rosetta:device": {
         "sonic-dhcp": {

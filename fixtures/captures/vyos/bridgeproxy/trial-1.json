@@ -1,0 +1,52 @@
+{
+  "schema": "opennv.vyos.bridge-proxy.v1",
+  "probe_sha256": "648b0a9f541f87265f4bee28a584f3cd0bc8e883c30f07624bcca9a6e76f97b0",
+  "exit_code": 0,
+  "status": "mismatch",
+  "last_step": "exit",
+  "expected": {
+    "baseline": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "proxy_arp_pvlan": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "reverted": [
+      0,
+      0,
+      1,
+      1
+    ]
+  },
+  "observations": {
+    "baseline": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "proxy_arp_pvlan": [
+      0,
+      1,
+      1,
+      1
+    ],
+    "reverted": [
+      0,
+      0,
+      1,
+      1
+    ]
+  },
+  "mismatch": 1,
+  "mismatches": [
+    "proxy_arp_pvlan"
+  ],
+  "capture_time_utc": "2027-01-01T04:35:26.521446+00:00"
+}

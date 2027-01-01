@@ -133,7 +133,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Neighbor discovery | V | [local-readback 237](#source-237) · [local-readback 631](#source-631) · [local-readback 1093](#source-1093) · [local-readback 1101](#source-1101) | [Path](../schema/search.md#match-sonic-neighbor-discovery) | [Vector 12](../../fixtures/typed/sonic.json#L2731) · [Strict 24](../../fixtures/research/sonic.json#L458) | Static ARP/ND, proxy ARP, timeouts, RA intervals, solicited and unsolicited RA controls, flags and prefix lifetimes |
 | PREF64 router advertisements | ? | — | — | — | RFC 8781 lengths, lifetime, same-link replacement or coexistence and client reception |
 | VRF and route leaking | V | [local-readback 32](#source-32) · [local-readback 310](#source-310) · [local-mismatch 342](#source-342) · [local-mismatch 410](#source-410) · [local-readback 632](#source-632) · [local-readback 634](#source-634) · [local-readback 948](#source-948) | [Path](../schema/search.md#match-sonic-vrf-and-route-leaking) | [Vector 5](../../fixtures/typed/sonic.json#L236) · [Strict 15](../../fixtures/research/sonic.json#L66) | RD, import/export RTs, address families, shared services, default VRF |
-| DHCP server | P | [local-readback 269](#source-269) · [local-readback 270](#source-270) · [local-readback 271](#source-271) · [local-readback 272](#source-272) · [local-readback 273](#source-273) · [local-readback 567](#source-567) · [local-readback 568](#source-568) · [local-readback 569](#source-569) · [local-readback 570](#source-570) · [local-readback 571](#source-571) · [local-readback 572](#source-572) · [documented 576](#source-576) | [Path](../schema/search.md#match-sonic-dhcp-server) | [Vector 7](../../fixtures/typed/sonic.json#L2582) · [Strict 11](../../fixtures/research/sonic.json#L682) | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
+| DHCP server | P | [local-readback 269](#source-269) · [local-readback 270](#source-270) · [local-readback 271](#source-271) · [local-readback 272](#source-272) · [local-readback 273](#source-273) · [local-readback 567](#source-567) · [local-readback 568](#source-568) · [local-readback 569](#source-569) · [local-readback 570](#source-570) · [local-readback 571](#source-571) · [local-readback 572](#source-572) · [documented 576](#source-576) · [documented 1670](#source-1670) · [local-readback 1671](#source-1671) · [local-rejection 1672](#source-1672) · [local-syntax 1673](#source-1673) · [local-syntax 1674](#source-1674) | [Path](../schema/search.md#match-sonic-dhcp-server) | [Vector 7](../../fixtures/typed/sonic.json#L2582) · [Strict 33](../../fixtures/research/sonic.json#L703) · [Inspect 9](../../fixtures/research/sonic.json#L682) | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
 | DHCP relay | V | [local-readback 43](#source-43) · [local-readback 268](#source-268) · [local-readback 949](#source-949) | [Path](../schema/search.md#match-sonic-dhcp-relay) | [Vector 2](../../fixtures/typed/sonic.json#L1819) · [Strict 3](../../fixtures/research/sonic.json#L150) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
 | DHCPv6 | V | [local-readback 238](#source-238) · [local-readback 397](#source-397) | [Path](../schema/search.md#match-sonic-dhcpv6) | [Strict 3](../../fixtures/research/sonic.json#L465) | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
 | DNS proxy and forwarding | ? | — | — | — | Listen addresses, conditional forwarding, cache and static mappings |
@@ -3017,3 +3017,33 @@ All twelve independent CONFIG_DB inputs with physical lane assignments matched s
 **local-syntax** · [SONiC VS master.1318746-cbd805516 MCLAG with port lanes](../../fixtures/captures/sonic/mclag/schema-with-lanes.json)
 
 All twelve revised inputs passed packaged YANG validation. The loader rejected six deliberately invalid inputs. Physical lane wiring and dual-switch operation remain untested.
+
+### Source 1670
+
+**documented** · [Upstream SONiC DHCP pool generation](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-dhcp-utilities/dhcp_utilities/dhcpservd/dhcp_cfggen.py)
+
+Enabled scopes use connected VLAN prefixes. Port and circuit matches require VLAN membership. Reject ambiguous equally specific matches and partially shared pools. Compare the actual generated pool set before testing clients.
+
+### Source 1671
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 DHCP server with array fields](../../fixtures/captures/sonic/campaigns/sonic-dhcp-yang-20/manifest.json)
+
+Twenty complete CONFIG_DB candidates returned all supplied fields. Previous storage successes with up or scalar lists remain counterexamples for the schema test.
+
+### Source 1672
+
+**local-rejection** · [SONiC VS master.1318746-cbd805516 DHCP server states and lists](../../fixtures/captures/sonic/dhcp/dhcp-schema.json)
+
+The packaged validator rejected up and down plus scalar encodings of all five leaf-lists. The twenty corrected inputs and eight allocation controls passed the schema.
+
+### Source 1673
+
+**local-syntax** · [SONiC VS master.1318746-cbd805516 DHCP server states and lists](../../fixtures/captures/sonic/dhcp/dhcp-schema.json)
+
+The twenty corrected inputs cover both server modes and enabled and disabled states. Validation alone does not establish allocation.
+
+### Source 1674
+
+**local-syntax** · [Upstream pool generator 07b0b1a0 in isolated SONiC VS](../../fixtures/captures/sonic/dhcp/dhcp-gen.json)
+
+The pinned pool methods built pools for 18 enabled examples and none for two disabled examples. Four accepted controls produced no pools and four raised generation errors. No lease exchange or Kea process.

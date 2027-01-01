@@ -9,6 +9,14 @@ from .model import ConfigError, ip
 NAME = re.compile(r"br(?:0|[1-9][0-9]{0,4})")
 PORT = re.compile(r"(?:eth|bond)(?:0|[1-9][0-9]{0,4})(?:\.([1-9][0-9]{0,3}))?")
 FLAGS = ("enable-vlan", "stp")
+ARP_FLAGS = (
+    "enable-arp-accept",
+    "enable-arp-announce",
+    "enable-arp-ignore",
+    "enable-proxy-arp",
+    "proxy-arp-pvlan",
+)
+FAMILIES = {"ip": "ipv4-source-validation", "ipv6": "ipv6-source-validation"}
 TIMERS = ("priority", "hello-time", "forwarding-delay", "max-age")
 PORT_FLAGS = ("isolated", "bpdu-guard", "root-guard", "disable-learning")
 PORT_INTS = ("native-vlan", "cost", "priority")
@@ -51,6 +59,28 @@ def inventory(statements):
     return pure - extended
 
 
+def _ip_setting(row, tail):
+    match tail:
+        case ["ip", flag] if flag in ARP_FLAGS:
+            add(row, flag, True)
+        case [family, "source-validation", mode] if family in FAMILIES:
+            require(mode in ("strict", "loose", "disable"))
+            add(row, FAMILIES[family], "disabled" if mode == "disable" else mode)
+        case _:
+            return False
+    return True
+
+
+def _ip_lines(base, row):
+    for flag in ARP_FLAGS:
+        if row.get(flag):
+            yield f"{base} ip {flag}"
+    for family, field in FAMILIES.items():
+        if field in row:
+            mode = "disable" if row[field] == "disabled" else row[field]
+            yield f"{base} {family} source-validation {mode}"
+
+
 def consume(cfg, tail):
     require(NAME.fullmatch(cfg["name"]))
     bridge = cfg.setdefault("vyos-bridge", {})
@@ -65,15 +95,21 @@ def consume(cfg, tail):
             add(bridge, "protocol", value)
         case ["igmp", ("snooping" | "querier") as key]:
             add(bridge, "igmp-" + key, True)
-        case ["vif", vlan, "address", address]:
-            require("/" in address)
+        case ["ip" | "ipv6", *_]:
+            return _ip_setting(bridge, tail)
+        case ["vif", vlan, *settings]:
             vid = number(vlan)
             vifs = bridge.setdefault("bridge-vif", [])
             row = next((v for v in vifs if v["vlan-id"] == vid), None)
             if row is None:
-                row = {"vlan-id": vid, "vif-address": []}
+                row = {"vlan-id": vid}
                 vifs.append(row)
-            row["vif-address"].append(ip(address, "interface"))
+            if len(settings) == 2 and settings[0] == "address":
+                address = settings[1]
+                require("/" in address)
+                row.setdefault("vif-address", []).append(ip(address, "interface"))
+            else:
+                require(_ip_setting(row, settings))
         case ["member", "interface", name, *params]:
             ports = bridge.setdefault("bridge-member", [])
             port = next((member for member in ports if member["interface"] == name), None)
@@ -179,7 +215,10 @@ def validate_interfaces(rows, multicast):
             check_ranges(port.get("allowed-vlan", []))
         for vif in bridge.get("bridge-vif", []):
             require(bridge.get("enable-vlan"))
-            for address in vif["vif-address"]:
+            require(
+                vif.get("vif-address") or any(k in vif for k in (*ARP_FLAGS, *FAMILIES.values()))
+            )
+            for address in vif.get("vif-address", []):
                 require("/" in address and ip(address, "interface") == address)
 
 
@@ -193,6 +232,7 @@ def render(base, bridge):
     for field in ("snooping", "querier"):
         if bridge.get("igmp-" + field):
             output.append(f"{base} igmp {field}")
+    output.extend(_ip_lines(base, bridge))
     for port in bridge.get("bridge-member", []):
         prefix = f"{base} member interface {port['interface']}"
         if port.get("explicit-member"):
@@ -204,7 +244,27 @@ def render(base, bridge):
                 )
         output.extend(f"{prefix} allowed-vlan {value}" for value in port.get("allowed-vlan", []))
     for vif in bridge.get("bridge-vif", []):
-        output.extend(
-            f"{base} vif {vif['vlan-id']} address {value}" for value in vif["vif-address"]
-        )
+        prefix = f"{base} vif {vif['vlan-id']}"
+        output.extend(f"{prefix} address {value}" for value in vif.get("vif-address", []))
+        output.extend(_ip_lines(prefix, vif))
     return output
+
+
+def review(configs):
+    """An isolated bridge member can still communicate through a local IP gateway."""
+    issues = set()
+    for cfg in configs:
+        bridge = cfg.get("vyos-bridge")
+        if not bridge:
+            continue
+        isolated = any(p.get("isolated") for p in bridge.get("bridge-member", []))
+        for row in (bridge, *bridge.get("bridge-vif", [])):
+            if any(field in row for field in FAMILIES.values()):
+                issues.add("urpf-return-path-review-required")
+            if row.get("proxy-arp-pvlan"):
+                issues.add("vyos-bridge-local-proxy-arp-review-required")
+                if isolated:
+                    issues.add("vyos-isolated-members-routed-path-review-required")
+            if row.get("enable-proxy-arp"):
+                issues.add("vyos-bridge-proxy-arp-route-review-required")
+    return issues

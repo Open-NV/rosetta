@@ -23,12 +23,14 @@ from . import (
     resource_controls,
     sdwan_bootstrap,
     sonic,
+    sonic_dhcp_checks,
     sonic_features,
     sonic_management,
     sonic_mux,
     sonic_ops,
     sonic_paths,
     sonic_resolver,
+    vyos_bridge,
     vyos_firewall_base,
     vyos_ipsec,
     vyos_management,
@@ -1422,6 +1424,7 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
             issues.add("dhcp-relay-target-review-required")
         if sonic_dhcp.keys() - {"profile", "relay-target"}:
             issues.add("dhcp-server-allocation-and-binding-review-required")
+            issues.update(sonic_dhcp_checks.issues(device))
     if "ethernet-oam" in device:
         issues.add("ethernet-oam-peer-and-hardware-review-required")
     clients = [cfg["address-client"] for cfg in port_configs if "address-client" in cfg]
@@ -1646,6 +1649,7 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         issues.add("vyos-anycast-peer-and-fdb-review-required")
     if any("vyos-bridge" in cfg for cfg in port_configs):
         issues.add("vyos-bridge-vlan-and-loop-review-required")
+        issues.update(vyos_bridge.review(port_configs))
     if "vyos-qos" in device:
         issues.add("vyos-qos-qdisc-capacity-and-traffic-review-required")
     if any("vyos-qinq" in cfg for cfg in port_configs):

@@ -4,7 +4,7 @@
 
 [Open checks by platform and feature](gaps.csv) · [Operational examples](operations.md) · [Case IDs](matrix.csv) · [Lab plan legend](README.md) · [Image, scope and source](virtual-evidence.psv) · [Live trial results](../lab/README.md)
 
-Across 211 feature families, we read back at least one setting on a virtual device for 165. We tested packet forwarding in software for 40 families. Each family counts once here, even if several operating systems passed. These checks leave other options, releases and hardware behavior open.
+Across 211 feature families, we read back at least one setting on a virtual device for 165. We tested packet forwarding in software for 41 families. Each family counts once here, even if several operating systems passed. These checks leave other options, releases and hardware behavior open.
 
 The table counts each platform and feature pair separately. The working set excludes only the N and – plans. It includes unresolved applicability and image exclusions so they stay visible. A virtual limitation leaves physical support open. The unresolved column overlaps the working set.
 
@@ -16,9 +16,9 @@ The table counts each platform and feature pair separately. The working set excl
 | [nxos](platforms/nxos.md) | 175 | 13 | 14 | 1 | 160 | 0 | 0 | 0 | 0 |
 | [iosxr](platforms/iosxr.md) | 173 | 12 | 13 | 1 | 159 | 0 | 0 | 0 | 0 |
 | [eos](platforms/eos.md) | 173 | 16 | 18 | 1 | 154 | 124 | 24 | 29 | 67 |
-| [sonic](platforms/sonic.md) | 169 | 37 | 45 | 0 | 124 | 126 | 18 | 10 | 27 |
-| [vyos](platforms/vyos.md) | 161 | 15 | 17 | 0 | 144 | 122 | 22 | 27 | 14 |
-| Total | 1402 | 163 | 183 | 10 | 1209 | 453 | 71 | 71 | 149 |
+| [sonic](platforms/sonic.md) | 169 | 37 | 45 | 0 | 124 | 126 | 18 | 10 | 28 |
+| [vyos](platforms/vyos.md) | 161 | 15 | 17 | 0 | 144 | 122 | 22 | 28 | 16 |
+| Total | 1402 | 163 | 183 | 10 | 1209 | 453 | 71 | 72 | 152 |
 
 Missing, native only and typed example partition the working set. The CSV indexes [SONiC PAC setup commands](../docs/sonic-pac.md), [SONiC host files](../docs/sonic-host.md), [IOS XR ZTP host files](../docs/iosxr-host.md), [EOS flash and USB ZTP inputs](../docs/eos-host.md), [VyOS cloud-init](../docs/vyos-cloud.md) and operational commands separately. These do not close a native configuration gap. A typed example requires a primary vector, a strict research fragment or a hardware/controller fragment with a typed round trip. The [platform pages](README.md#platform-and-image-references) count hardware/controller cases separately as plans. [Native only](../docs/audit.md#what-to-do-if-the-file-is-unsupported) includes separate checks for operations, transactions and Controller policies as well as deliberate rejections. Some cases in a family can remain unsupported even when one is typed.
 

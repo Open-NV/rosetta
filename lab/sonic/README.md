@@ -284,10 +284,25 @@ route installation and forwarding open.
 
 ## DHCP server and binding combinations
 
-Run `bash lab/sonic/run.sh campaign lab/sonic/campaign-dhcp-6.json` with the pinned
-artifact and a fresh campaign cache. The six fixed configurations use
-`DHCP_SERVER_IPV4` with port or match-based assignments. They test exact field
-readback only. See the [field and reference model](../../docs/sonic-dhcp.md).
+The [initial campaign](campaign-dhcp-6.json) demonstrates how a database can
+accept invalid input. For [current DHCP examples](../../docs/sonic-dhcp.md),
+use a fresh campaign cache with the pinned image. Run each step in order.
+
+```sh
+bash lab/sonic/run.sh campaign lab/sonic/campaign-dhcp-yang-20.json
+python -m lab.sonic.dhcp_schema
+```
+
+The validator in the image checks 20 corrected inputs and 15 controls.
+The separate pool check uses two reviewed Python files from the
+[upstream snapshot](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-dhcp-utilities/dhcp_utilities).
+Store [utils.py](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-dhcp-utilities/dhcp_utilities/common/utils.py)
+and [dhcp_cfggen.py](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-dhcp-utilities/dhcp_utilities/dhcpservd/dhcp_cfggen.py) together outside the checkout.
+Pass that directory to `python -m lab.sonic.dhcp_schema --source /path/to/files`.
+The runner verifies both digests and executes only the pool checks in an
+unprivileged networkless guest. Compare the [saved generator results](../../fixtures/captures/sonic/dhcp/dhcp-gen.json)
+with the [separate validator results](../../fixtures/captures/sonic/dhcp/dhcp-schema.json).
+The experiment did not start a DHCP service or issue leases.
 
 ## Management and telemetry
 

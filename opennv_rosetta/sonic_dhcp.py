@@ -72,10 +72,21 @@ def _uint_string(value, low, high):
     return number
 
 
-def _csv(value, parser, *, minimum=1, maximum=None):
-    if not isinstance(value, str) or not value:
+def _match_value(value):
+    if not isinstance(value, str) or not value or value != value.strip():
         _fail()
-    values = value.split(",")
+    try:
+        size = len(value.encode("utf-8"))
+    except UnicodeEncodeError:
+        _fail()
+    if size > 255:
+        _fail()
+    return value
+
+
+def _leaf_list(values, parser, *, minimum=1, maximum=None):
+    if not isinstance(values, list) or any(not isinstance(item, str) for item in values):
+        _fail()
     if len(values) < minimum or (maximum is not None and len(values) > maximum):
         _fail()
     parsed = [parser(item) for item in values]
@@ -101,8 +112,12 @@ def _row_fields(fields, allowed, required=()):
         or not set(required) <= set(fields)
     ):
         _fail()
-    if any(not isinstance(value, str) for value in fields.values()):
-        _fail()
+    for key, value in fields.items():
+        expected = (
+            list if key in {"customized_options", "range", "ranges", "matches", "ips"} else str
+        )
+        if not isinstance(value, expected):
+            _fail()
     return fields
 
 
@@ -164,11 +179,11 @@ class Projection:
                 _fail()
             row["mode"] = fields["mode"]
             row["netmask"] = _mask(fields["netmask"])
-            if fields["state"] not in {"up", "down"}:
+            if fields["state"] not in {"enabled", "disabled"}:
                 _fail()
             row["state"] = fields["state"]
             if "customized_options" in fields:
-                row["customized-options"] = _csv(
+                row["customized-options"] = _leaf_list(
                     fields["customized_options"], lambda value: _name(value)
                 )
             self._append("vlan-server", row, "name")
@@ -176,7 +191,7 @@ class Projection:
         if table == "DHCP_SERVER_IPV4_RANGE":
             name = _name(key)
             fields = _row_fields(fields, {"range"}, {"range"})
-            values = _csv(fields["range"], _v4, minimum=1, maximum=2)
+            values = _leaf_list(fields["range"], _v4, minimum=1, maximum=2)
             if len(values) == 2 and int(ipaddress.IPv4Address(values[0])) > int(
                 ipaddress.IPv4Address(values[1])
             ):
@@ -195,9 +210,9 @@ class Projection:
                 _fail()
             row = {"name": name, "port": port}
             if "ips" in fields:
-                row["ips"] = _csv(fields["ips"], _v4)
+                row["ips"] = _leaf_list(fields["ips"], _v4)
             if "ranges" in fields:
-                row["ranges"] = _csv(fields["ranges"], lambda value: _name(value))
+                row["ranges"] = _leaf_list(fields["ranges"], lambda value: _name(value))
             self._append("port-binding", row, ("name", "port"))
             return True
         if table == "DHCP_SERVER_IPV4_BINDING":
@@ -211,8 +226,8 @@ class Projection:
             row = {
                 "name": name,
                 "binding": _name(binding, delimiters="|"),
-                "matches": _csv(fields["matches"], _name, maximum=2),
-                alloc: _csv(fields[alloc], _v4 if alloc == "ips" else _name),
+                "matches": _leaf_list(fields["matches"], _name, maximum=2),
+                alloc: _leaf_list(fields[alloc], _v4 if alloc == "ips" else _name),
             }
             self._append("match-binding", row, ("name", "binding"))
             return True
@@ -221,12 +236,7 @@ class Projection:
             fields = _row_fields(fields, {"type", "value"}, {"type", "value"})
             if fields["type"] not in {"circuit_id", "option60"}:
                 _fail()
-            if (
-                not fields["value"]
-                or len(fields["value"]) > 255
-                or fields["value"] != fields["value"].strip()
-            ):
-                _fail()
+            _match_value(fields["value"])
             self._append(
                 "match-condition",
                 {"name": name, "type": fields["type"], "value": fields["value"]},
@@ -340,7 +350,7 @@ def validate(data):
                     _fail()
                 if not isinstance(row["mode"], str) or row["mode"] not in {"PORT", "MATCH"}:
                     _fail()
-                if not isinstance(row["state"], str) or row["state"] not in {"up", "down"}:
+                if not isinstance(row["state"], str) or row["state"] not in {"enabled", "disabled"}:
                     _fail()
                 if _mask(row["netmask"]) != row["netmask"]:
                     _fail()
@@ -401,13 +411,7 @@ def validate(data):
                     "option60",
                 }:
                     _fail()
-                if (
-                    not isinstance(row["value"], str)
-                    or not row["value"]
-                    or len(row["value"]) > 255
-                    or row["value"] != row["value"].strip()
-                ):
-                    _fail()
+                _match_value(row["value"])
             else:
                 if set(row) - {"name", "id", "type", "value", "always-send"}:
                     _fail()
@@ -480,7 +484,7 @@ def config_db(data):
             if "gateway" in row:
                 fields["gateway"] = row["gateway"]
             if "customized-options" in row:
-                fields["customized_options"] = ",".join(row["customized-options"])
+                fields["customized_options"] = list(row["customized-options"])
             rows[row["name"]] = fields
         result["DHCP_SERVER_IPV4"] = rows
     if data.get("custom-option"):
@@ -495,21 +499,21 @@ def config_db(data):
         result["DHCP_SERVER_IPV4_CUSTOMIZED_OPTIONS"] = rows
     if data.get("range"):
         result["DHCP_SERVER_IPV4_RANGE"] = {
-            row["name"]: {"range": ",".join(row["addresses"])} for row in data["range"]
+            row["name"]: {"range": list(row["addresses"])} for row in data["range"]
         }
     if data.get("port-binding"):
         table = {}
         for row in data["port-binding"]:
             list_key = "ips" if "ips" in row else "ranges"
-            table[f"{row['name']}|{row['port']}"] = {list_key: ",".join(row[list_key])}
+            table[f"{row['name']}|{row['port']}"] = {list_key: list(row[list_key])}
         result["DHCP_SERVER_IPV4_PORT"] = table
     if data.get("match-binding"):
         table = {}
         for row in data["match-binding"]:
             alloc = "ips" if "ips" in row else "ranges"
             table[f"{row['name']}|{row['binding']}"] = {
-                "matches": ",".join(row["matches"]),
-                alloc: ",".join(row[alloc]),
+                "matches": list(row["matches"]),
+                alloc: list(row[alloc]),
             }
         result["DHCP_SERVER_IPV4_BINDING"] = table
     if data.get("match-condition"):

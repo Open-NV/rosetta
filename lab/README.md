@@ -30,7 +30,7 @@ Remove `--plan` to start the guests. Docker runs independent systems together wh
 | --- | --- | ---: |
 | `--eos` | `campaign-link-openconfig` | 3 GiB |
 | `--sonic` | `campaign-port-rates-7.json` | 3 GiB |
-| `--vyos` | `extra` or `bridgeisolation` | 3 GiB |
+| `--vyos` | `extra`, `bridgeisolation` or `bridgeproxy` | 3 GiB |
 | `--iosxe` | `handoff` on standalone Catalyst 8000V | 6 GiB |
 | `--nxos` | Experimental Nexus 9300v boot attempt | 6 GiB |
 
@@ -38,7 +38,7 @@ Each guest uses at most one CPU. The planner subtracts current container memory 
 
 For batches that include VyOS, use an interactive terminal. The runner asks for the live ISO console password once before booting any guest and sends it through a private pipe to the VyOS launcher. The other runners get no console input. The `--plan` option skips this prompt.
 
-Each run prints its private directory under the lab cache. Check `summary.json` for observed overlap, elapsed time, runner exit codes and validated counts for EOS, SONiC and the four VyOS bridge isolation stages. For other VM tests, check the phase report for the actual outcome. A completed VM process alone says nothing about which commands worked. Keep raw logs, credentials and images private.
+Each run prints its private directory under the lab cache. Check `summary.json` for observed overlap, elapsed time, runner exit codes and validated counts for EOS, SONiC and the VyOS bridge tests. The [local proxy ARP test](vyos/bridgeproxy/README.md) repeats the pings in both orders and compares the clients' neighbor entries. A completed traffic trial with a mismatch shows the counts and retains its failing exit code. For other VM tests, check the phase report for the actual outcome. A completed VM process alone says nothing about which commands worked. Keep raw logs, credentials and images private.
 
 ### Reproduce the three-system check
 

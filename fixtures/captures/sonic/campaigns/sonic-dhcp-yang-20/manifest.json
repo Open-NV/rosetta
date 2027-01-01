@@ -1,0 +1,112 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-dhcp-yang-20",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 20,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "sonic-dhcp4-yang-port-ips",
+      "status": "passed",
+      "input_sha256": "70cdeea6ae1731b76de7f81e9f0fa9a8ef75e82d2e0d6253cb779bccd474ddde"
+    },
+    {
+      "case_id": "sonic-dhcp4-yang-port-ranges",
+      "status": "passed",
+      "input_sha256": "9e9a627d183ae13ffdf2c790845f295469e4af57181625947a4455efc34a22b1"
+    },
+    {
+      "case_id": "sonic-dhcp4-yang-option60-address",
+      "status": "passed",
+      "input_sha256": "376b8d0f27c5dd68448830321b9282f7d72d139954918846d33db2172641c77e"
+    },
+    {
+      "case_id": "sonic-dhcp4-yang-and-ranges",
+      "status": "passed",
+      "input_sha256": "23f6e6bca7ce78aa9cac78d1ac15e47f357d551a8894516515ba0d53b17bcde6"
+    },
+    {
+      "case_id": "sonic-dhcp4-yang-circuit-range",
+      "status": "passed",
+      "input_sha256": "d989271e505b949fb6e86cba4464b26452b0e17fa42ed089708d8b50a2af470c"
+    },
+    {
+      "case_id": "sonic-dhcp4-yang-custom-port",
+      "status": "passed",
+      "input_sha256": "fb1fcdd55a7bd4c4b8628013fe45768d05df3a1ed2aa1876c72040eb31393622"
+    },
+    {
+      "case_id": "sonic-dhcp4-yang-port-disabled",
+      "status": "passed",
+      "input_sha256": "490d7722258d6d1f14852d0d7a4b3a4ffb3d2d7e8e9899116cec165a0ca52b51"
+    },
+    {
+      "case_id": "sonic-dhcp4-yang-match-disabled",
+      "status": "passed",
+      "input_sha256": "d5ef9e6d1a97e29a20e25917fcf6d24ba4f669b36d1cca82c05b6b3277d5960b"
+    },
+    {
+      "case_id": "sonic-dhcp4-yang-no-gateway",
+      "status": "passed",
+      "input_sha256": "1cfecb70ba7b446a4c7051f64d1280ef6811a11d3d0018195fc4f1aec8c2f048"
+    },
+    {
+      "case_id": "sonic-dhcp4-yang-one-range",
+      "status": "passed",
+      "input_sha256": "04a799c8ea18d555d2dc87c30de065c53ceaf766e4bf48acef828efe4fb5dad7"
+    },
+    {
+      "case_id": "sonic-dhcp4-yang-alias",
+      "status": "passed",
+      "input_sha256": "f5e7fa08d09f14b243e5d81e9bf90c1f4f684bb330fcabafc430ea7569344cba"
+    },
+    {
+      "case_id": "sonic-dhcp4-yang-fallback",
+      "status": "passed",
+      "input_sha256": "610b92183522654cccd52b001af9f20115a879ef3d04084043d8d08724f50719"
+    },
+    {
+      "case_id": "sonic-dhcp4-yang-fallback-reversed",
+      "status": "passed",
+      "input_sha256": "be1c2b6055e1ebf9d282df30445d6bebb4905f628d19786f15cae064cedb6dd7"
+    },
+    {
+      "case_id": "sonic-dhcp4-yang-shared-pool",
+      "status": "passed",
+      "input_sha256": "fd5e830142e839112920f8983e9d4b7bfcd563f8a3e41a6b553d60a9d36169e1"
+    },
+    {
+      "case_id": "sonic-dhcp4-yang-independent-classes",
+      "status": "passed",
+      "input_sha256": "68cdd19376f8c3b68db6496e6b166631d0434b2824edbe539636a1eccfb011f0"
+    },
+    {
+      "case_id": "sonic-dhcp4-yang-two-access-ports",
+      "status": "passed",
+      "input_sha256": "eae1ad105294ff6bf67ade9b0cb0bc9a3906dbba1f73cc913fbe3c2d1cde00fb"
+    },
+    {
+      "case_id": "sonic-dhcp4-yang-two-circuits",
+      "status": "passed",
+      "input_sha256": "6a3ba09d158422d085444c94e47aa017105313dca0fceaee8e314fd19ea15e7b"
+    },
+    {
+      "case_id": "sonic-dhcp4-yang-two-vlans",
+      "status": "passed",
+      "input_sha256": "8c61925c8dad579770c7c20c011cd70871506bc8a626968bd1b83f0bd1db56f4"
+    },
+    {
+      "case_id": "sonic-dhcp4-yang-boundary-ranges",
+      "status": "passed",
+      "input_sha256": "22311e826604de74276d88c07f01597b868e758a3aacfea96f8d4e10ae2f8a0a"
+    },
+    {
+      "case_id": "sonic-dhcp4-yang-multi-address",
+      "status": "passed",
+      "input_sha256": "e1e89c5ec00fcfc7142e8ea7a631ec8ed6ebba3df9788e0b2d840e5d1c3960b4"
+    }
+  ]
+}

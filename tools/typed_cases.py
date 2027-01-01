@@ -1303,7 +1303,7 @@ def sonic_address_vectors(platform, case):
                     "lease_time": "3600",
                     "mode": "PORT",
                     "netmask": "255.255.255.0",
-                    "state": "up",
+                    "state": "enabled",
                 }
             }
         },
@@ -1317,7 +1317,7 @@ def sonic_address_vectors(platform, case):
                         "mode": "PORT",
                         "name": "Vlan100",
                         "netmask": "255.255.255.0",
-                        "state": "up",
+                        "state": "enabled",
                     }
                 ],
             }
@@ -1325,7 +1325,7 @@ def sonic_address_vectors(platform, case):
     )
     yield case(
         "dhcpserver-range",
-        {"DHCP_SERVER_IPV4_RANGE": {"LAB_RANGE": {"range": "192.0.2.100,192.0.2.199"}}},
+        {"DHCP_SERVER_IPV4_RANGE": {"LAB_RANGE": {"range": ["192.0.2.100", "192.0.2.199"]}}},
         **{
             "sonic-dhcp": {
                 "profile": "sonic",
@@ -1335,7 +1335,7 @@ def sonic_address_vectors(platform, case):
     )
     yield case(
         "dhcpserver-port-ranges",
-        {"DHCP_SERVER_IPV4_PORT": {"Vlan100|Ethernet0": {"ranges": "LAB_RANGE"}}},
+        {"DHCP_SERVER_IPV4_PORT": {"Vlan100|Ethernet0": {"ranges": ["LAB_RANGE"]}}},
         **{
             "sonic-dhcp": {
                 "port-binding": [{"name": "Vlan100", "port": "Ethernet0", "ranges": ["LAB_RANGE"]}],
@@ -1385,7 +1385,7 @@ def sonic_address_vectors(platform, case):
     for leaf, items in (("ips", ["192.0.2.50", "192.0.2.51"]), ("ranges", ["GUEST", "VOICE"])):
         db = {
             "DHCP_SERVER_IPV4_BINDING": {
-                "Vlan100|PARTNER": {"matches": "CLASS,CIRCUIT", leaf: ",".join(items)}
+                "Vlan100|PARTNER": {"matches": ["CLASS", "CIRCUIT"], leaf: items}
             }
         }
         expected = {

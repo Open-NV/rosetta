@@ -4397,3 +4397,63 @@ sonic-mclag-lanes-explicit-defaults|Multichassis aggregation
 sonic-mclag-lanes-maximum-timers|Multichassis aggregation
 sonic-mclag-lanes-absent|Multichassis aggregation
 sonic-mclag-lanes-minimum-timers|Multichassis aggregation
+sonic-dhcp4-yang-port-ips|DHCP server
+sonic-dhcp4-yang-port-ranges|DHCP server
+sonic-dhcp4-yang-option60-address|DHCP server
+sonic-dhcp4-yang-and-ranges|DHCP server
+sonic-dhcp4-yang-circuit-range|DHCP server
+sonic-dhcp4-yang-custom-port|DHCP server
+sonic-dhcp4-yang-port-disabled|DHCP server
+sonic-dhcp4-yang-match-disabled|DHCP server
+sonic-dhcp4-yang-no-gateway|DHCP server
+sonic-dhcp4-yang-one-range|DHCP server
+sonic-dhcp4-yang-alias|DHCP server
+sonic-dhcp4-yang-fallback|DHCP server
+sonic-dhcp4-yang-fallback-reversed|DHCP server
+sonic-dhcp4-yang-shared-pool|DHCP server
+sonic-dhcp4-yang-independent-classes|DHCP server
+sonic-dhcp4-yang-two-access-ports|DHCP server
+sonic-dhcp4-yang-two-circuits|DHCP server
+sonic-dhcp4-yang-two-vlans|DHCP server
+sonic-dhcp4-yang-boundary-ranges|DHCP server
+sonic-dhcp4-yang-multi-address|DHCP server
+sonic-dhcp4-yang-server-only|DHCP server
+sonic-dhcp4-yang-range-only|DHCP server
+sonic-dhcp4-yang-port-only|DHCP server
+vyos-isolation-gateway|Private VLAN
+vyos-isolation-local-proxy|Private VLAN
+vyos-isolation-routed-proxy|Private VLAN
+vyos-isolation-both-proxies|Private VLAN
+vyos-arp-bridge-enable-arp-accept|Neighbor discovery
+vyos-arp-bridge-enable-arp-announce|Neighbor discovery
+vyos-arp-bridge-enable-arp-ignore|Neighbor discovery
+vyos-arp-bridge-enable-proxy-arp|Neighbor discovery
+vyos-arp-bridge-proxy-arp-pvlan|Neighbor discovery
+vyos-rpf-bridge-ip-strict|Reverse path validation
+vyos-rpf-bridge-ip-loose|Reverse path validation
+vyos-rpf-bridge-ip-disable|Reverse path validation
+vyos-rpf-bridge-ipv6-strict|Reverse path validation
+vyos-rpf-bridge-ipv6-loose|Reverse path validation
+vyos-rpf-bridge-ipv6-disable|Reverse path validation
+vyos-rpf-bridge-dual|Reverse path validation
+vyos-arp-vif-enable-arp-accept|Neighbor discovery
+vyos-arp-vif-enable-arp-announce|Neighbor discovery
+vyos-arp-vif-enable-arp-ignore|Neighbor discovery
+vyos-arp-vif-enable-proxy-arp|Neighbor discovery
+vyos-arp-vif-proxy-arp-pvlan|Neighbor discovery
+vyos-rpf-vif-ip-strict|Reverse path validation
+vyos-rpf-vif-ip-loose|Reverse path validation
+vyos-rpf-vif-ip-disable|Reverse path validation
+vyos-rpf-vif-ipv6-strict|Reverse path validation
+vyos-rpf-vif-ipv6-loose|Reverse path validation
+vyos-rpf-vif-ipv6-disable|Reverse path validation
+vyos-rpf-vif-dual|Reverse path validation
+vyos-arp-vif-mixed|Neighbor discovery
+sonic-dhcp4-risk-equal-priority|DHCP server
+sonic-dhcp4-risk-partial-overlap|DHCP server
+sonic-dhcp4-risk-no-port-member|DHCP server
+sonic-dhcp4-risk-no-circuit-member|DHCP server
+sonic-dhcp4-risk-no-address|DHCP server
+sonic-dhcp4-risk-off-subnet|DHCP server
+sonic-dhcp4-risk-overlapping-prefixes|DHCP server
+sonic-dhcp4-risk-multi-prefix|DHCP server

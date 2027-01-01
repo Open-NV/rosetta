@@ -152,6 +152,17 @@ module opennv-rosetta {
   revision 2026-12-27 {
     description "Initial OpenNV common configuration profile.";
   }
+  grouping vyos-bridge-ip {
+    description "Independent ARP and reverse-path settings on a VyOS bridge or bridge VLAN interface.";
+    leaf enable-arp-accept { type boolean; must ". = 'true'"; }
+    leaf enable-arp-announce { type boolean; must ". = 'true'"; }
+    leaf enable-arp-ignore { type boolean; must ". = 'true'"; }
+    leaf enable-proxy-arp { type boolean; must ". = 'true'"; }
+    leaf proxy-arp-pvlan { type boolean; must ". = 'true'"; }
+    leaf ipv4-source-validation { type enumeration { enum strict; enum loose; enum disabled; } }
+    leaf ipv6-source-validation { type enumeration { enum strict; enum loose; enum disabled; } }
+  }
+
   grouping eos-ti-lfa {
     leaf scope { type enumeration { enum both; enum level-1; enum level-2; } }
     leaf protection {
@@ -3435,7 +3446,7 @@ module opennv-rosetta {
         leaf lease-time { type uint32 { range '1..4294967295'; } mandatory true; }
         leaf mode { type enumeration { enum PORT; enum MATCH; } mandatory true; }
         leaf netmask { type ip-literal; mandatory true; }
-        leaf state { type enumeration { enum up; enum down; } mandatory true; }
+        leaf state { type enumeration { enum enabled; enum disabled; } mandatory true; }
         leaf-list customized-options { type string; ordered-by user; }
       }
       list custom-option {
@@ -8964,6 +8975,7 @@ module opennv-rosetta {
           }
           container vyos-bridge {
             presence "VyOS software bridge.";
+            uses vyos-bridge-ip;
             leaf aging {
               type uint32;
               must ". = 0 or (. >= 10 and . <= 1000000)";
@@ -8995,7 +9007,10 @@ module opennv-rosetta {
             list bridge-vif {
               key "vlan-id";
               leaf vlan-id { type uint16 {range "1..4094";} }
-              leaf-list vif-address { type prefix; min-elements 1; ordered-by user; }
+              uses vyos-bridge-ip;
+              must "vif-address or enable-arp-accept or enable-arp-announce or enable-arp-ignore"
+                 + " or enable-proxy-arp or proxy-arp-pvlan or ipv4-source-validation or ipv6-source-validation";
+              leaf-list vif-address { type prefix; ordered-by user; }
             }
           }
           container vyos-bonding {

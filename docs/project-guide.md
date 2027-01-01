@@ -141,7 +141,7 @@ Review [tracked static routes on IOS and IOS XE](tracked-static-routes.md), [man
 - [Route redistribution](redistribution.md) covers selected OSPF, IS-IS and RIP export policies and [SONiC exports into BGP](sonic-redistribution.md).
 - [RPKI cache clients](rpki.md) cover endpoint settings and dependencies for five profiles.
 - [SONiC chassis](sonic-chassis.md) covers internal thermal polling, module settings and distributed Ethernet system ports.
-- [SONiC DHCP tables](sonic-dhcp.md) distinguish relay targets from server scopes, options and port or match assignments.
+- [SONiC DHCP tables](sonic-dhcp.md) distinguish relay targets from server scopes. [Pool checks](sonic-dhcp.md#how-rosetta-checks-allocation) flag unusable assignments and conflicting rules.
 - [DNS forwarding and proxy controls](dns.md) distinguish resolver clients, local mappings and exposed services.
 - [Cisco DHCP servers](cisco-dhcp.md) and [EOS and VyOS address pools](dhcp-scopes.md) keep server settings separate from relay behavior.
 - [VPN route target check](vpn-pair.md) compares explicit export and import directions, including one-way partner agreements. [VyOS VPN policy](vyos-vpn.md) covers its VRF-specific settings.

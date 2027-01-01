@@ -4107,5 +4107,208 @@
     "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bridge.xml.in",
     "assumption": "One software bridge with two untagged member ports. Check forwarding in both directions and the Linux bridge flags after commit. Recheck after a separate restart.",
     "native": "set interfaces bridge br70 member interface eth0\nset interfaces bridge br70 member interface eth1 isolated\n"
+  },
+  {
+    "id": "vyos-isolation-gateway",
+    "feature": "bridge-isolation",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html",
+    "assumption": "Two isolated clients share a gateway. Test bridge and routed traffic independently, then remove the proxy setting and verify recovery.",
+    "native": "set interfaces bridge br70 address 192.0.2.1/24\nset interfaces bridge br70 member interface eth0 isolated\nset interfaces bridge br70 member interface eth1 isolated\n"
+  },
+  {
+    "id": "vyos-isolation-local-proxy",
+    "feature": "bridge-isolation",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html",
+    "assumption": "Two isolated clients share a gateway. Test bridge and routed traffic independently, then remove the proxy setting and verify recovery.",
+    "native": "set interfaces bridge br70 address 192.0.2.1/24\nset interfaces bridge br70 member interface eth0 isolated\nset interfaces bridge br70 member interface eth1 isolated\nset interfaces bridge br70 ip proxy-arp-pvlan\n"
+  },
+  {
+    "id": "vyos-isolation-routed-proxy",
+    "feature": "bridge-isolation",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html",
+    "assumption": "Two isolated clients share a gateway. Test bridge and routed traffic independently, then remove the proxy setting and verify recovery.",
+    "native": "set interfaces bridge br70 address 192.0.2.1/24\nset interfaces bridge br70 member interface eth0 isolated\nset interfaces bridge br70 member interface eth1 isolated\nset interfaces bridge br70 ip enable-proxy-arp\n"
+  },
+  {
+    "id": "vyos-isolation-both-proxies",
+    "feature": "bridge-isolation",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html",
+    "assumption": "Two isolated clients share a gateway. Test bridge and routed traffic independently, then remove the proxy setting and verify recovery.",
+    "native": "set interfaces bridge br70 address 192.0.2.1/24\nset interfaces bridge br70 member interface eth0 isolated\nset interfaces bridge br70 member interface eth1 isolated\nset interfaces bridge br70 ip proxy-arp-pvlan\nset interfaces bridge br70 ip enable-proxy-arp\n"
+  },
+  {
+    "id": "vyos-arp-bridge-enable-arp-accept",
+    "feature": "bridge-arp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html",
+    "assumption": "Check enable-arp-accept on this bridge scope, the neighbor cache and the forwarding path. Do not infer DHCP binding validation.",
+    "native": "set interfaces bridge br80 address 198.51.100.1/24\nset interfaces bridge br80 ip enable-arp-accept\n"
+  },
+  {
+    "id": "vyos-arp-bridge-enable-arp-announce",
+    "feature": "bridge-arp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html",
+    "assumption": "Check enable-arp-announce on this bridge scope, the neighbor cache and the forwarding path. Do not infer DHCP binding validation.",
+    "native": "set interfaces bridge br80 address 198.51.100.1/24\nset interfaces bridge br80 ip enable-arp-announce\n"
+  },
+  {
+    "id": "vyos-arp-bridge-enable-arp-ignore",
+    "feature": "bridge-arp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html",
+    "assumption": "Check enable-arp-ignore on this bridge scope, the neighbor cache and the forwarding path. Do not infer DHCP binding validation.",
+    "native": "set interfaces bridge br80 address 198.51.100.1/24\nset interfaces bridge br80 ip enable-arp-ignore\n"
+  },
+  {
+    "id": "vyos-arp-bridge-enable-proxy-arp",
+    "feature": "bridge-arp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html",
+    "assumption": "Check enable-proxy-arp on this bridge scope, the neighbor cache and the forwarding path. Do not infer DHCP binding validation.",
+    "native": "set interfaces bridge br80 address 198.51.100.1/24\nset interfaces bridge br80 ip enable-proxy-arp\n"
+  },
+  {
+    "id": "vyos-arp-bridge-proxy-arp-pvlan",
+    "feature": "bridge-arp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html",
+    "assumption": "Check proxy-arp-pvlan on this bridge scope, the neighbor cache and the forwarding path. Do not infer DHCP binding validation.",
+    "native": "set interfaces bridge br80 address 198.51.100.1/24\nset interfaces bridge br80 ip proxy-arp-pvlan\n"
+  },
+  {
+    "id": "vyos-rpf-bridge-ip-strict",
+    "feature": "bridge-rpf",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html",
+    "assumption": "Check the selected address family against the return route, its interface and the global validation policy. Validate permitted asymmetric routing separately.",
+    "native": "set interfaces bridge br80 address 198.51.100.1/24\nset interfaces bridge br80 address 2001:db8:80::1/64\nset interfaces bridge br80 ip source-validation strict\n"
+  },
+  {
+    "id": "vyos-rpf-bridge-ip-loose",
+    "feature": "bridge-rpf",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html",
+    "assumption": "Check the selected address family against the return route, its interface and the global validation policy. Validate permitted asymmetric routing separately.",
+    "native": "set interfaces bridge br80 address 198.51.100.1/24\nset interfaces bridge br80 address 2001:db8:80::1/64\nset interfaces bridge br80 ip source-validation loose\n"
+  },
+  {
+    "id": "vyos-rpf-bridge-ip-disable",
+    "feature": "bridge-rpf",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html",
+    "assumption": "Check the selected address family against the return route, its interface and the global validation policy. Validate permitted asymmetric routing separately.",
+    "native": "set interfaces bridge br80 address 198.51.100.1/24\nset interfaces bridge br80 address 2001:db8:80::1/64\nset interfaces bridge br80 ip source-validation disable\n"
+  },
+  {
+    "id": "vyos-rpf-bridge-ipv6-strict",
+    "feature": "bridge-rpf",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bridge.xml.in",
+    "assumption": "Check the selected address family against the return route, its interface and the global validation policy. Validate permitted asymmetric routing separately.",
+    "native": "set interfaces bridge br80 address 198.51.100.1/24\nset interfaces bridge br80 address 2001:db8:80::1/64\nset interfaces bridge br80 ipv6 source-validation strict\n"
+  },
+  {
+    "id": "vyos-rpf-bridge-ipv6-loose",
+    "feature": "bridge-rpf",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bridge.xml.in",
+    "assumption": "Check the selected address family against the return route, its interface and the global validation policy. Validate permitted asymmetric routing separately.",
+    "native": "set interfaces bridge br80 address 198.51.100.1/24\nset interfaces bridge br80 address 2001:db8:80::1/64\nset interfaces bridge br80 ipv6 source-validation loose\n"
+  },
+  {
+    "id": "vyos-rpf-bridge-ipv6-disable",
+    "feature": "bridge-rpf",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bridge.xml.in",
+    "assumption": "Check the selected address family against the return route, its interface and the global validation policy. Validate permitted asymmetric routing separately.",
+    "native": "set interfaces bridge br80 address 198.51.100.1/24\nset interfaces bridge br80 address 2001:db8:80::1/64\nset interfaces bridge br80 ipv6 source-validation disable\n"
+  },
+  {
+    "id": "vyos-rpf-bridge-dual",
+    "feature": "bridge-rpf",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bridge.xml.in",
+    "assumption": "Test separate reverse path decisions for each address family and verify the interface after commit.",
+    "native": "set interfaces bridge br80 address 198.51.100.1/24\nset interfaces bridge br80 address 2001:db8:80::1/64\nset interfaces bridge br80 ip source-validation loose\nset interfaces bridge br80 ipv6 source-validation strict\n"
+  },
+  {
+    "id": "vyos-arp-vif-enable-arp-accept",
+    "feature": "bridge-arp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html",
+    "assumption": "Check enable-arp-accept on this bridge scope, the neighbor cache and the forwarding path. Do not infer DHCP binding validation.",
+    "native": "set interfaces bridge br80 enable-vlan\nset interfaces bridge br80 vif 120 address 198.51.100.1/24\nset interfaces bridge br80 vif 120 ip enable-arp-accept\n"
+  },
+  {
+    "id": "vyos-arp-vif-enable-arp-announce",
+    "feature": "bridge-arp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html",
+    "assumption": "Check enable-arp-announce on this bridge scope, the neighbor cache and the forwarding path. Do not infer DHCP binding validation.",
+    "native": "set interfaces bridge br80 enable-vlan\nset interfaces bridge br80 vif 120 address 198.51.100.1/24\nset interfaces bridge br80 vif 120 ip enable-arp-announce\n"
+  },
+  {
+    "id": "vyos-arp-vif-enable-arp-ignore",
+    "feature": "bridge-arp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html",
+    "assumption": "Check enable-arp-ignore on this bridge scope, the neighbor cache and the forwarding path. Do not infer DHCP binding validation.",
+    "native": "set interfaces bridge br80 enable-vlan\nset interfaces bridge br80 vif 120 address 198.51.100.1/24\nset interfaces bridge br80 vif 120 ip enable-arp-ignore\n"
+  },
+  {
+    "id": "vyos-arp-vif-enable-proxy-arp",
+    "feature": "bridge-arp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html",
+    "assumption": "Check enable-proxy-arp on this bridge scope, the neighbor cache and the forwarding path. Do not infer DHCP binding validation.",
+    "native": "set interfaces bridge br80 enable-vlan\nset interfaces bridge br80 vif 120 address 198.51.100.1/24\nset interfaces bridge br80 vif 120 ip enable-proxy-arp\n"
+  },
+  {
+    "id": "vyos-arp-vif-proxy-arp-pvlan",
+    "feature": "bridge-arp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html",
+    "assumption": "Check proxy-arp-pvlan on this bridge scope, the neighbor cache and the forwarding path. Do not infer DHCP binding validation.",
+    "native": "set interfaces bridge br80 enable-vlan\nset interfaces bridge br80 vif 120 address 198.51.100.1/24\nset interfaces bridge br80 vif 120 ip proxy-arp-pvlan\n"
+  },
+  {
+    "id": "vyos-rpf-vif-ip-strict",
+    "feature": "bridge-rpf",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html",
+    "assumption": "Check the selected address family against the return route, its interface and the global validation policy. Validate permitted asymmetric routing separately.",
+    "native": "set interfaces bridge br80 enable-vlan\nset interfaces bridge br80 vif 120 address 198.51.100.1/24\nset interfaces bridge br80 vif 120 address 2001:db8:80::1/64\nset interfaces bridge br80 vif 120 ip source-validation strict\n"
+  },
+  {
+    "id": "vyos-rpf-vif-ip-loose",
+    "feature": "bridge-rpf",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html",
+    "assumption": "Check the selected address family against the return route, its interface and the global validation policy. Validate permitted asymmetric routing separately.",
+    "native": "set interfaces bridge br80 enable-vlan\nset interfaces bridge br80 vif 120 address 198.51.100.1/24\nset interfaces bridge br80 vif 120 address 2001:db8:80::1/64\nset interfaces bridge br80 vif 120 ip source-validation loose\n"
+  },
+  {
+    "id": "vyos-rpf-vif-ip-disable",
+    "feature": "bridge-rpf",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html",
+    "assumption": "Check the selected address family against the return route, its interface and the global validation policy. Validate permitted asymmetric routing separately.",
+    "native": "set interfaces bridge br80 enable-vlan\nset interfaces bridge br80 vif 120 address 198.51.100.1/24\nset interfaces bridge br80 vif 120 address 2001:db8:80::1/64\nset interfaces bridge br80 vif 120 ip source-validation disable\n"
+  },
+  {
+    "id": "vyos-rpf-vif-ipv6-strict",
+    "feature": "bridge-rpf",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bridge.xml.in",
+    "assumption": "Check the selected address family against the return route, its interface and the global validation policy. Validate permitted asymmetric routing separately.",
+    "native": "set interfaces bridge br80 enable-vlan\nset interfaces bridge br80 vif 120 address 198.51.100.1/24\nset interfaces bridge br80 vif 120 address 2001:db8:80::1/64\nset interfaces bridge br80 vif 120 ipv6 source-validation strict\n"
+  },
+  {
+    "id": "vyos-rpf-vif-ipv6-loose",
+    "feature": "bridge-rpf",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bridge.xml.in",
+    "assumption": "Check the selected address family against the return route, its interface and the global validation policy. Validate permitted asymmetric routing separately.",
+    "native": "set interfaces bridge br80 enable-vlan\nset interfaces bridge br80 vif 120 address 198.51.100.1/24\nset interfaces bridge br80 vif 120 address 2001:db8:80::1/64\nset interfaces bridge br80 vif 120 ipv6 source-validation loose\n"
+  },
+  {
+    "id": "vyos-rpf-vif-ipv6-disable",
+    "feature": "bridge-rpf",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bridge.xml.in",
+    "assumption": "Check the selected address family against the return route, its interface and the global validation policy. Validate permitted asymmetric routing separately.",
+    "native": "set interfaces bridge br80 enable-vlan\nset interfaces bridge br80 vif 120 address 198.51.100.1/24\nset interfaces bridge br80 vif 120 address 2001:db8:80::1/64\nset interfaces bridge br80 vif 120 ipv6 source-validation disable\n"
+  },
+  {
+    "id": "vyos-rpf-vif-dual",
+    "feature": "bridge-rpf",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bridge.xml.in",
+    "assumption": "Test separate reverse path decisions for each address family and verify the interface after commit.",
+    "native": "set interfaces bridge br80 enable-vlan\nset interfaces bridge br80 vif 120 address 198.51.100.1/24\nset interfaces bridge br80 vif 120 address 2001:db8:80::1/64\nset interfaces bridge br80 vif 120 ip source-validation loose\nset interfaces bridge br80 vif 120 ipv6 source-validation strict\n"
+  },
+  {
+    "id": "vyos-arp-vif-mixed",
+    "feature": "bridge-arp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html",
+    "assumption": "Preserve the parent setting and two distinct VLAN overrides. Test each gateway independently.",
+    "native": "set interfaces bridge br80 enable-vlan\nset interfaces bridge br80 ip enable-proxy-arp\nset interfaces bridge br80 vif 120 ip proxy-arp-pvlan\nset interfaces bridge br80 vif 122 ip enable-arp-ignore\nset interfaces bridge br80 vif 120 address 192.0.2.1/24\nset interfaces bridge br80 vif 122 address 198.51.100.1/24\n"
   }
 ]

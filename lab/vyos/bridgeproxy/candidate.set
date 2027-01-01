@@ -1,0 +1,3 @@
+set interfaces bridge br70 address 192.0.2.1/24
+set interfaces bridge br70 member interface eth0 isolated
+set interfaces bridge br70 member interface eth1 isolated

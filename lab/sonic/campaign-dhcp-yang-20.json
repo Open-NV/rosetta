@@ -1,0 +1,41 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign/v1",
+  "campaign_id": "sonic-dhcp-yang-20",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "source_fixture_ids": [
+    "sonic-dhcp4-yang-port-ips",
+    "sonic-dhcp4-yang-port-ranges",
+    "sonic-dhcp4-yang-option60-address",
+    "sonic-dhcp4-yang-and-ranges",
+    "sonic-dhcp4-yang-circuit-range",
+    "sonic-dhcp4-yang-custom-port",
+    "sonic-dhcp4-yang-port-disabled",
+    "sonic-dhcp4-yang-match-disabled",
+    "sonic-dhcp4-yang-no-gateway",
+    "sonic-dhcp4-yang-one-range",
+    "sonic-dhcp4-yang-alias",
+    "sonic-dhcp4-yang-fallback",
+    "sonic-dhcp4-yang-fallback-reversed",
+    "sonic-dhcp4-yang-shared-pool",
+    "sonic-dhcp4-yang-independent-classes",
+    "sonic-dhcp4-yang-two-access-ports",
+    "sonic-dhcp4-yang-two-circuits",
+    "sonic-dhcp4-yang-two-vlans",
+    "sonic-dhcp4-yang-boundary-ranges",
+    "sonic-dhcp4-yang-multi-address"
+  ],
+  "excluded": [
+    "MACsec fixtures"
+  ],
+  "limits": {
+    "container_name": "opennv-rosetta-lab",
+    "network": "none",
+    "cpus": 1,
+    "memory_bytes": 3221225472,
+    "host_mounts": false,
+    "privileged": false
+  }
+}

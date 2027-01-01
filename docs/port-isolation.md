@@ -80,3 +80,47 @@ The [VyOS bridge experiment](../lab/vyos/bridgeisolation/README.md) ran on 2026.
 | Isolation removed | Passed | Passed |
 
 The result covers this IPv4 ping test in a software bridge. Verify IPv6, multicast, traffic under load and physical switches separately.
+
+## VyOS bridge IP settings
+
+A bridge may block direct Ethernet frames between clients while a gateway
+answers on behalf of another host. Check both paths before depending on
+isolation. VyOS documents [local proxy ARP](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html)
+as a separate setting from ordinary proxy ARP.
+
+```text
+set interfaces bridge br70 address 192.0.2.1/24
+set interfaces bridge br70 member interface eth0 isolated
+set interfaces bridge br70 member interface eth1 isolated
+set interfaces bridge br70 ip proxy-arp-pvlan
+```
+
+The address and the two member settings form the [starting configuration](../lab/vyos/bridgeproxy/candidate.set).
+Rosetta flags a routed path for review when the bridge has isolated members
+and local proxy ARP. It keeps `ip enable-proxy-arp` separate. Each bridge
+and each VLAN interface can also carry its own ARP accept, announce and ignore
+settings and IPv4 or IPv6 [source validation](urpf.md). An explicit
+`disable` survives conversion. These settings do not check DHCP leases.
+
+In the [first VyOS run](../fixtures/captures/vyos/bridgeproxy/trial-1.json)
+both clients reached the gateway throughout. Neither reached its peer before
+the change or after removing it. While local proxy ARP was enabled only
+the second of the two pings reached its peer. One ping in each direction
+could not establish steady-state behavior.
+
+In the [repeat trial](../fixtures/captures/vyos/bridgeproxy/trial-2.json)
+we cleared the clients' neighbor caches at each change, then sent three
+pairs of pings, reversing the order for the last pair.
+
+| Local proxy ARP | Pings between clients delivered | Pings to gateway delivered | Clients that learned the bridge MAC for their peer |
+| --- | ---: | ---: | ---: |
+| Off | 0 of 6 | 6 of 6 | 0 of 2 |
+| On | 5 of 6 | 6 of 6 | 2 of 2 |
+| Removed | 0 of 6 | 6 of 6 | 0 of 2 |
+
+The first ping from A to B with local proxy ARP enabled still failed.
+The [lab procedure](../lab/vyos/bridgeproxy/README.md) keeps that mismatch
+in the result. Both clients then reached each other through the gateway.
+If customers must stay separated, verify the gateway's forwarding policy
+as well as the bridge ports. This test covers IPv4 on the tested VyOS
+software bridge.

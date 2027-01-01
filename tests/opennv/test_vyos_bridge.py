@@ -179,3 +179,84 @@ def test_full_bridge_with_snooping_has_one_owner_regardless_of_line_order():
         model = roundtrip("\n".join(commands))
         assert "multicast" not in model[ROOT]
         assert translate("vyos", model).count("igmp snooping") == 1
+
+
+@pytest.mark.parametrize(
+    "family,key", [("ip", "ipv4-source-validation"), ("ipv6", "ipv6-source-validation")]
+)
+def test_vif_policy_does_not_override_bridge_or_sibling(family, key):
+    candidate = (
+        "\n".join(
+            (
+                VLAN,
+                f"set interfaces bridge br10 {family} source-validation strict",
+                f"set interfaces bridge br10 vif 120 {family} source-validation disable",
+                "set interfaces bridge br10 vif 120 ip enable-proxy-arp",
+                "set interfaces bridge br10 vif 122 ip proxy-arp-pvlan",
+                "set interfaces bridge br10 vif 120 address 192.0.2.1/24",
+                "set interfaces bridge br10 vif 120 address 2001:db8::1/64",
+            )
+        )
+        + "\n"
+    )
+    model = roundtrip(candidate)
+    bridge = model[ROOT]["interfaces"]["interface"][0]["config"]["vyos-bridge"]
+    assert bridge[key] == "strict" and "proxy-arp-pvlan" not in bridge
+    assert bridge["bridge-vif"] == [
+        {
+            "vlan-id": 120,
+            key: "disabled",
+            "enable-proxy-arp": True,
+            "vif-address": ["192.0.2.1/24", "2001:db8::1/64"],
+        },
+        {"vlan-id": 122, "proxy-arp-pvlan": True},
+    ]
+    assert "urpf-return-path-review-required" in check_device("vyos", candidate).candidate.issues
+    with pytest.raises(ConfigError):
+        translate("eos", model)
+
+
+def test_local_proxy_and_ordinary_proxy_have_different_risks():
+    def codes(key):
+        return set(check_device("vyos", CASES["vyos-isolation-" + key]).candidate.issues)
+
+    routed = "vyos-isolated-members-routed-path-review-required"
+    normal = "vyos-bridge-proxy-arp-route-review-required"
+    assert routed not in codes("gateway")
+    assert normal in codes("routed-proxy") and routed not in codes("routed-proxy")
+    assert routed in codes("local-proxy") and normal not in codes("local-proxy")
+    assert {normal, routed} <= codes("both-proxies")
+    different = CASES["vyos-isolation-gateway"] + "set interfaces bridge br99 ip proxy-arp-pvlan\n"
+    assert routed not in check_device("vyos", different).candidate.issues
+
+
+@pytest.mark.parametrize(
+    "tail",
+    [
+        "ip proxy-arp-pvlan enable",
+        "ipv6 proxy-arp-pvlan",
+        "ip source-validation any",
+        "vif 120 ip enable-arp-ignore false",
+        "vif 120 ip source-validation disabled",
+        "vif 4095 ip proxy-arp-pvlan",
+        "vif 12",
+        "vif 120 ip enable-proxy-arp command",
+    ],
+)
+def test_invalid_bridge_controls_are_rejected(tail):
+    with pytest.raises(ConfigError):
+        parse("vyos", VLAN + "\nset interfaces bridge br10 " + tail + "\n")
+
+
+def test_bridge_controls_reject_unset_flags_and_empty_vif():
+    candidate = VLAN + "\nset interfaces bridge br10 vif 123 ip proxy-arp-pvlan\n"
+    with pytest.raises(ConfigError):
+        parse("vyos", candidate + candidate.splitlines()[-1] + "\n")
+    model = roundtrip(candidate)
+    vif = model[ROOT]["interfaces"]["interface"][0]["config"]["vyos-bridge"]["bridge-vif"][0]
+    vif["proxy-arp-pvlan"] = False
+    with pytest.raises(ConfigError):
+        validate(model)
+    del vif["proxy-arp-pvlan"]
+    with pytest.raises(ConfigError):
+        validate(model)
