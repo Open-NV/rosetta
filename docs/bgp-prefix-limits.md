@@ -17,6 +17,8 @@ A prefix limit needs a neighbor, a direction, a routing instance and, on several
 
 [Managed BGP configuration](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/border-gateway-protocol/configure-bgp.html) also includes service VPN placement. Validate the release-specific workflow, controller preview, attachment and resulting device state. Successful parsing of a snippet cannot establish these steps.
 
+For cross-platform conversion, see [per-neighbor limits in OpenConfig](openconfig-bgp-limits.md).
+
 ## Changing the policy
 
 [Eight combined examples](../fixtures/devices/prefix-limits/) pair an inbound limit with an outbound export policy. [Mutations](../tests/opennv/test_bgp_limit_policy_bindings.py) check five receive limits, a one-prefix drift and a missing outbound policy independently for each profile.

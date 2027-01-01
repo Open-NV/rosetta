@@ -1,0 +1,24 @@
+start ab91315dd77300242ae3c0ac78e3ae635471913e7bed2c0f2028da37a1a7e803
+login
+shell
+verified
+started
+step baseline
+read initial 0-32,1-32,2-128,4-128,5-128,3-128,6-128,7-128
+read initial 8-128,10-128,11-128,9-128,12-128,13-128,14-128,15-1024
+read initial 18-128,19-1024,16-128,17-1024,20-128,21-1024,25-256,28-512
+read initial 29-512,24-64,27-256,30-512,31-512,26-64,23-32,22-16
+step backend 1 1
+step peer-before
+state before 0000 absent absent absent absent 0000 absent absent absent absent
+step peer-at-limit
+state at-limit 1000 peer absent absent absent 1000 peer absent absent absent
+step peer-repeat
+state repeat 1000 peer absent absent absent 1000 peer absent absent absent
+step peer-over4-6-1
+state over4 0000 absent absent absent absent 1000 peer absent absent absent
+step peer-over6-6-1
+state over6 0000 absent absent absent absent 0000 absent absent absent absent
+step peer-finish
+step cleanup
+pass

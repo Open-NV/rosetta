@@ -39,7 +39,8 @@
   "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
   "guest_sha256": "3914077f66a20026b1013a1a010fd5b54aad240882df95c0e1d9636466a9aafd",
   "artifacts": {
-    "progress.txt": "4e8b52fe1ac872b618ea2a255a28cb3971a995abedd896d02b75834e9e029ba3"
+    "progress.txt": "4e8b52fe1ac872b618ea2a255a28cb3971a995abedd896d02b75834e9e029ba3",
+    "readback.set": "e87bf6c7c1564c766a854e86bc7bce9a42c11cf00b00483371a7c1b74c4ab4e8"
   },
   "scope": "Two connected test peers. VyOS retained the limits but the first advertised IPv4 and IPv6 routes were absent after the observation period. Neither withdrawal nor overflow was tested."
 }

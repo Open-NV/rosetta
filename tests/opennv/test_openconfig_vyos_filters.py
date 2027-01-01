@@ -97,7 +97,7 @@ def test_filtered_and_unfiltered_families_on_one_neighbor():
         (V4, V4.replace("192.0.2.102", "PEER-GROUP")),
         (IN, IN + "set protocols bgp neighbor 192.0.2.102 ttl-security hops 1\n"),
         (IN, IN + "set protocols bgp neighbor 192.0.2.102 graceful-restart enable\n"),
-        (IN, IN + V4 + " maximum-prefix 25\n"),
+        (IN, IN + V4 + " maximum-prefix-out 25\n"),
         ("BLOCKED rule 10 action permit", "BLOCKED rule 10 action deny"),
         ("match ip address prefix-list PARTNER", "match ip address prefix-list MISSING"),
         ("match ip address prefix-list PARTNER", "set local-preference 200"),

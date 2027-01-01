@@ -74,6 +74,8 @@ One isolated Arista cEOSarm switch running 4.35.8M kept [the translated settings
 
 We shut down EOS before starting VyOS 2026.12.24-0014 rolling. VyOS kept the [seven translated commands](../lab/vyos/bgp_review/candidate.set#L1-L7). We then added an IPv6 neighbor in AS 64514. [Two checks after each change](../fixtures/captures/vyos/openconfig-bgp/observations.json) matched all seven commands, then all nine. This router had no live peer. [Repeat the VyOS check](../lab/vyos/commit_review/README.md#reproduction).
 
+For a maximum number of inbound routes, see [preserving BGP prefix limits](openconfig-bgp-limits.md). Warning percentages, restart times and overflow actions depend on the target OS.
+
 ## Where the conversion stops
 
 - The [offline tests](../tests/opennv/test_openconfig_bgp_matrix.py) translate 31 saved configurations to all eight profiles and check every result against the original OpenConfig settings. [Additional tests](../tests/opennv/test_openconfig_bgp.py) cover four-byte AS numbers, multihop, multiple peers and explicit IPv4 and IPv6 unicast activation.

@@ -55,7 +55,7 @@ Each record applies only to the named build, interface type and measured operati
 
 These facts describe one local campaign. They are not software support statements. A reference platform supplied by Cisco Modeling Labs is [restricted to its licensed environment](https://developer.cisco.com/docs/modeling-labs/vm-images-for-cml-labs/) unless independent rights are available. Keep all images and credentials outside this repository. Local lab runs are opt-in and separate from CI.
 
-The [BGP prefix limit tests](../docs/bgp-prefix-limits.md) and [community checks](../docs/bgp-templates.md) share a [serial run ledger](bgp-guest-runs.json). Select the exact image and observation before comparing a local result.
+The [BGP prefix limit tests](../docs/bgp-prefix-limits.md), [VyOS limit checks](vyos/bgp_limits/) and [community checks](../docs/bgp-templates.md) share a [serial run ledger](bgp-guest-runs.json). Select the exact image and observation before comparing a local result.
 
 ## Identify a local image
 

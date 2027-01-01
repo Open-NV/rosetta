@@ -127,6 +127,20 @@
       "record_sha256": "fb10e5b16361bb8fce0ef5071e421567a8367a48c617d58b6b7dbd12606dc8f2",
       "started_utc": "2026-12-29T14:29:35Z",
       "finished_utc": "2026-12-29T14:59:51Z"
+    },
+    {
+      "platform": "vyos",
+      "record": "fixtures/captures/vyos/bgp-limits/trial-1/provenance.json",
+      "record_sha256": "63c75280bc19338ab87f6145e95a18ce7eb483d87db6c471b0bdc6237531ba8f",
+      "started_utc": "2027-01-01T01:16:35Z",
+      "finished_utc": "2027-01-01T01:21:30Z"
+    },
+    {
+      "platform": "vyos",
+      "record": "fixtures/captures/vyos/bgp-limits/trial-2/provenance.json",
+      "record_sha256": "99cc81978bb143244465f8a215ea4584dbd5c58cc3b1cd629a6af1be6f1faf75",
+      "started_utc": "2027-01-01T01:22:27Z",
+      "finished_utc": "2027-01-01T01:27:13Z"
     }
   ]
 }

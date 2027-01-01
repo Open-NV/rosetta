@@ -182,7 +182,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Session protection | V | [local-readback 646](#source-646) | — | [Vector 3](../../fixtures/typed/vyos.json#L1726) · [Strict 2](../../fixtures/research/vyos.json#L402) | TTL security, multihop, password reference, update source and allowed AS |
 | Timers and restart | V | [local-readback 369](#source-369) · [local-readback 646](#source-646) · [local-commit 1564](#source-1564) · [local-readback 1565](#source-1565) | [Path](../schema/search.md#match-vyos-timers-and-restart) | [Vector 3](../../fixtures/typed/vyos.json#L1700) · [Strict 3](../../fixtures/research/vyos.json#L409) | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |
 | Policy attachment | V | [local-readback 646](#source-646) · [local-commit 1579](#source-1579) · [local-readback 1580](#source-1580) · [local-incomplete 1581](#source-1581) · [local-commit 1582](#source-1582) · [local-readback 1583](#source-1583) · [local-control-plane 1584](#source-1584) · [local-software-forwarding 1585](#source-1585) | — | [Strict 7](../../fixtures/research/vyos.json#L416) | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
-| Prefix limits | V | [local-readback 369](#source-369) · [local-readback 1022](#source-1022) | [Path](../schema/search.md#match-vyos-prefix-limits) | [Strict 9](../../fixtures/research/vyos.json#L423) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
+| Prefix limits | V | [local-readback 369](#source-369) · [local-readback 1022](#source-1022) · [local-readback 1617](#source-1617) · [local-incomplete 1618](#source-1618) · [local-readback 1619](#source-1619) · [local-control-plane 1620](#source-1620) | [Path](../schema/search.md#match-vyos-prefix-limits) | [Strict 9](../../fixtures/research/vyos.json#L423) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
 | Origination | V | [local-readback 208](#source-208) · [local-readback 369](#source-369) · [local-commit 1582](#source-1582) · [local-readback 1583](#source-1583) · [local-control-plane 1584](#source-1584) | — | [Vector 2](../../fixtures/typed/vyos.json#L1807) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
 | Path selection | V | [local-readback 924](#source-924) · [local-readback 926](#source-926) | [Path](../schema/search.md#match-vyos-path-selection) | [Strict 2](../../fixtures/research/vyos.json#L430) | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
 | Route reflection | V | [local-readback 369](#source-369) | [Path](../schema/search.md#match-vyos-route-reflection) | [Strict 3](../../fixtures/research/vyos.json#L437) | Client, cluster ID, advertise additional paths, route server and next hop |
@@ -1655,3 +1655,27 @@ The IPv4 and IPv6 peers each sent two routes. Only the permitted route entered e
 **local-software-forwarding** · [VyOS 2026.12.24-0014 rolling BGP transit trial 2](../../fixtures/captures/vyos/bgp-transit/trial-2/observations.json)
 
 Across four stages, all 64 control packets arrived. Both permitted destinations received eight packets each while advertised and after restoration, zero before advertisement and during withdrawal. Neither blocked destination received traffic.
+
+### Source 1617
+
+**local-readback** · [VyOS rolling 2026.12.24-0014 inbound route limits trial 1](../../fixtures/captures/vyos/bgp-limits/trial-1/readback.set)
+
+VyOS returned both one-prefix limits and the two related Ethernet addresses. The guest did not learn either advertised route in the last sample.
+
+### Source 1618
+
+**local-incomplete** · [VyOS rolling 2026.12.24-0014 inbound route limits trial 1](../../fixtures/captures/vyos/bgp-limits/trial-1/progress.txt)
+
+Both sessions connected. Neither first route appeared in the final BGP or kernel table sample. The trial stopped before overflow. The cause remains open.
+
+### Source 1619
+
+**local-readback** · [VyOS rolling 2026.12.24-0014 inbound route limits trial 2](../../fixtures/captures/vyos/bgp-limits/trial-2/readback.set)
+
+All 32 commands returned, including both receive limits and the explicit import and export filters generated from the IOS XE example through OpenConfig.
+
+### Source 1620
+
+**local-control-plane** · [VyOS rolling 2026.12.24-0014 inbound route limits trial 2](../../fixtures/captures/vyos/bgp-limits/trial-2/observations.json)
+
+Each session retained one route across a repeated announcement. On a second distinct IPv4 prefix the peer received Cease 6/1 and only the IPv4 path disappeared. Repeating with IPv6 cleared the remaining route. No packet test.

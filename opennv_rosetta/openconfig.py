@@ -445,8 +445,16 @@ def _import_port(item, bindings, clients):
 
 
 def _ordered(data):
-    """Compare keyed unit and VRF lists independently of order and expand default ports."""
+    """Compare keyed lists independently of order and expand default ports."""
     result = deepcopy(data)
+    if policy.ROOT in result:
+        # VyOS can reorder independent definitions. Preserve statement order
+        # within each policy and the order of policies applied to a peer.
+        rules = result[policy.ROOT]
+        sets = rules.get("defined-sets", {}).get("prefix-sets", {}).get("prefix-set", [])
+        definitions = rules.get("policy-definitions", {}).get("policy-definition", [])
+        for rows in (sets, definitions):
+            rows.sort(key=lambda row: row["name"])
     if SYSTEM in data:
         expand_default_ports(result[SYSTEM])
     result.get(INSTANCES, {}).get("network-instance", []).sort(key=lambda row: row["name"])

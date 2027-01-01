@@ -38,6 +38,7 @@ def _decision(statements, sets, route):
 
 def _attachments(data):
     bindings = {}
+    limits = 0
     for table in data.get(INSTANCES, {}).get("network-instance", []):
         if table["name"] != "default":
             continue
@@ -48,10 +49,15 @@ def _attachments(data):
                 if "apply-policy" in peer:
                     bindings[address, 4] = peer["apply-policy"]["config"]
                 for family in peer.get("afi-safis", {}).get("afi-safi", []):
+                    if any(
+                        "prefix-limit" in family.get(key, {})
+                        for key in ("ipv4-unicast", "ipv6-unicast")
+                    ):
+                        limits += 1
                     if "apply-policy" in family:
                         version = 4 if family["afi-safi-name"].endswith(":IPV4_UNICAST") else 6
                         bindings[address, version] = family["apply-policy"]["config"]
-    return bindings
+    return bindings, limits
 
 
 def check_filters(platform, model, cases):
@@ -72,7 +78,7 @@ def check_filters(platform, model, cases):
         if "network" in family and (family.get("peer") or platform in {"iosxr", "nxos"}):
             networks += len(family.pop("network"))
     data = to_openconfig(candidate, platform=platform)
-    bindings = _attachments(data)
+    bindings, limits = _attachments(data)
     if not bindings:
         raise ConfigError("Include complete BGP import and export filters")
     policy = data[ROOT]
@@ -110,5 +116,6 @@ def check_filters(platform, model, cases):
     return {
         "passed": all(row["expected"] == row["actual"] for row in results),
         "network-statements-not-evaluated": networks,
+        **({"prefix-limits-not-evaluated": limits} if limits else {}),
         "routes": results,
     }

@@ -21,6 +21,8 @@ def test_guest_windows_are_sequential_and_bound_to_recorded_results():
         "eos/community-selection/provenance.json",
         "sonic/campaigns/sonic-prefix-limits-9/manifest.json",
         "vyos/aflimits/provenance.json",
+        "vyos/bgp-limits/trial-1/provenance.json",
+        "vyos/bgp-limits/trial-2/provenance.json",
         *(
             f"eos/prefix-limits/{trial}/trial.json"
             for trial in (

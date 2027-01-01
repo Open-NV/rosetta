@@ -81,7 +81,9 @@ def test_over_command_prints_command_and_actual_notification_code_subcode(monkey
 
 def test_empty_eor_and_keepalive_are_accepted_but_routes_are_rejected(monkeypatch):
     sock = Mock()
-    messages = iter(((4, b""), (2, b"\x00\x00\x00\x00"), (2, v4.make_update(transit.INBOUND[4][0])[19:])))
+    messages = iter(
+        ((4, b""), (2, b"\x00\x00\x00\x00"), (2, v4.make_update(transit.INBOUND[4][0])[19:]))
+    )
     monkeypatch.setattr(v4, "recv_message", lambda _sock: next(messages))
 
     peer._receive_active(4, sock)

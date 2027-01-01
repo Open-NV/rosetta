@@ -1,0 +1,72 @@
+{
+  "before": {
+    "ipv4": {
+      "bgp": "0000",
+      "first_route": "absent",
+      "second_route": "absent"
+    },
+    "ipv6": {
+      "bgp": "0000",
+      "first_route": "absent",
+      "second_route": "absent"
+    }
+  },
+  "at-limit": {
+    "ipv4": {
+      "bgp": "1000",
+      "first_route": "peer",
+      "second_route": "absent"
+    },
+    "ipv6": {
+      "bgp": "1000",
+      "first_route": "peer",
+      "second_route": "absent"
+    }
+  },
+  "repeat": {
+    "ipv4": {
+      "bgp": "1000",
+      "first_route": "peer",
+      "second_route": "absent"
+    },
+    "ipv6": {
+      "bgp": "1000",
+      "first_route": "peer",
+      "second_route": "absent"
+    }
+  },
+  "over4": {
+    "ipv4": {
+      "bgp": "0000",
+      "first_route": "absent",
+      "second_route": "absent"
+    },
+    "ipv6": {
+      "bgp": "1000",
+      "first_route": "peer",
+      "second_route": "absent"
+    },
+    "notification": {
+      "session": "ipv4",
+      "code": 6,
+      "subcode": 1
+    }
+  },
+  "over6": {
+    "ipv4": {
+      "bgp": "0000",
+      "first_route": "absent",
+      "second_route": "absent"
+    },
+    "ipv6": {
+      "bgp": "0000",
+      "first_route": "absent",
+      "second_route": "absent"
+    },
+    "notification": {
+      "session": "ipv6",
+      "code": 6,
+      "subcode": 1
+    }
+  }
+}

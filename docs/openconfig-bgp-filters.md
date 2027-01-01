@@ -111,6 +111,8 @@ List the networks you expect a peer to send or receive. [IPv4 cases](../examples
 .venv/bin/rosetta check-bgp-filters vyos filters.set --routes examples/bgp-routes-ipv4.json
 ```
 
+If the report includes `prefix-limits-not-evaluated`, that number counts configured receive limits. Each test route is checked separately. A passing filter test cannot predict whether the combined routes would exceed a [neighbor’s prefix limit](openconfig-bgp-limits.md).
+
 The first route matches rule 20. The second matches rule 10 first and is denied. A null `statement` means no rule matched and the default rejected the route. The command returns 0 when every expectation matches, 1 when a decision differs and 2 when it cannot check the input. Cases must use canonical network addresses and unique combinations of neighbor, direction and prefix.
 
 The checker evaluates the prefix filters offline. A permit does not guarantee that BGP selects or advertises the route. The report counts plain BGP `network` statements separately. It does not evaluate route origination. Keep those statements outside the file you translate through OpenConfig.
