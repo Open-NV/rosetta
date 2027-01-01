@@ -18,8 +18,7 @@ must be `permit` or `deny`. Prefix families must match the effective set mode.
 The candidate reference path for BGP bindings is
 `sonic-prefix-sets.prefix-set[].name`. BGP inbound/outbound binding checks are
 owned by the BGP/reference projection and can resolve only names present in the
-combined candidate. This profile does not model policy evaluation behavior or
-daemon application.
+combined candidate. For paired route maps, [check individual routes offline](openconfig-bgp-filters.md#check-specific-routes-before-a-migration) or review [what the virtual router accepted and advertised](../lab/sonic/bgp_filters/README.md).
 
 The schema source is the pinned SONiC
 [`sonic-routing-policy-sets.yang`](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-routing-policy-sets.yang).

@@ -2,6 +2,10 @@
 
 This runner tests synthetic CONFIG_DB fixtures against the official SONiC VS image. The archive is cached outside the repository at `~/Library/Caches/opennv-rosetta/docker-sonic-vs.gz`. Its SHA-256 is checked before inspection and load.
 
+## IPv4 and IPv6 BGP filters
+
+[Replay the filter test](bgp_filters/README.md) to compare the translated database rows, active route maps and actual BGP advertisements and withdrawals. The runner delivers rows directly to the packaged routing handlers. The results are separate from the [database comparison totals](../../docs/sonic-readbacks.md#isolated-database-comparisons).
+
 ## OpenConfig VLAN translations
 
 Rosetta translated [eight switch configurations](../../fixtures/openconfig-vlan-sources.json) from IOS, standalone and managed IOS XE, NX-OS and EOS through OpenConfig. The [SONiC VS results](../../fixtures/captures/sonic/campaigns/sonic-oc-vlan-8/manifest.json) matched every supplied CONFIG_DB field, including 28 VLAN memberships. The [EOS trunk example](../../docs/openconfig.md#move-a-switched-trunk-from-eos-to-sonic) uses selected lines previously returned by cEOS. All other source configurations were synthetic.

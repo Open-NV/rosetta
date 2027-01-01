@@ -27,7 +27,9 @@ def test_readme_examples_match_output(tmp_path, monkeypatch, capsys):
         return capsys.readouterr().out
 
     eos_before, eos_after, xe, xr = re.findall(r"```text\n(.*?)```", text, re.S)
-    system, loopback = [json.loads(s) for s in re.findall(r"```json\n(.*?)```", text, re.S)]
+    system, loopback, xr_loopback = [
+        json.loads(s) for s in re.findall(r"```json\n(.*?)```", text, re.S)
+    ]
     assert eos_before == (ROOT / "examples/eos-system.cfg").read_text()
     assert xe == (ROOT / "examples/iosxe-loopback.cfg").read_text()
     checkout = tmp_path / "checkout"
@@ -52,6 +54,7 @@ def test_readme_examples_match_output(tmp_path, monkeypatch, capsys):
     assert translated == xr
     (tmp_path / "iosxr.cfg").write_text(translated)
     observed = run("parse", "iosxr", "iosxr.cfg", "--openconfig")
+    assert json.loads(observed) == xr_loopback == loopback
     assert observed == (tmp_path / "loopback.json").read_text()
     assert "diff -u loopback.json iosxr.json" in text
 

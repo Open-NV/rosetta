@@ -8,6 +8,7 @@ import pytest
 
 from opennv_rosetta import ConfigError, parse, translate
 from opennv_rosetta.bgp_filter_check import check_filters
+from opennv_rosetta.device_check import check_device
 from opennv_rosetta.openconfig import INSTANCES, from_openconfig, to_openconfig
 from opennv_rosetta.openconfig_policy import ROOT as POLICY_ROOT
 from opennv_rosetta.references import check_references
@@ -170,3 +171,37 @@ def test_openconfig_filter_edits_that_lose_or_change_meaning_are_rejected(versio
     with pytest.raises(ConfigError):
         from_openconfig(broken, platform="sonic")
     assert broken == before
+
+
+def test_separate_ipv6_match_is_native_only_and_requires_renderer_review():
+    _, native = _native_for(6)
+    row = native["ROUTE_MAP"]["FROM-PARTNER-V6|10"]
+    row["match_ipv6_prefix_set"] = row.pop("match_prefix_set")
+    raw = json.dumps(native)
+    device = parse("sonic", raw)
+    assert json.loads(translate("sonic", device)) == native
+    assert (
+        "sonic-ipv6-prefix-field-renderer-support-unverified"
+        in check_device("sonic", raw).candidate.issues
+    )
+    with pytest.raises(ConfigError):
+        to_openconfig(device, platform="sonic")
+    row["match_prefix_set"] = "BLOCKED-V6"
+    with pytest.raises(ConfigError):
+        parse("sonic", json.dumps(native))
+
+
+@pytest.mark.parametrize("edit", ["wrong-family", "scalar", "absent-declarations", "missing-out"])
+def test_partial_or_ambiguous_sonic_bindings_do_not_export(edit):
+    native = json.loads((EXAMPLES / "sonic-bgp-filters.json").read_bytes())
+    family = native["BGP_NEIGHBOR_AF"]["default|192.0.2.102|ipv4_unicast"]
+    if edit == "wrong-family":
+        family["route_map_in"] = ["FROM-PARTNER-V6"]
+    elif edit == "scalar":
+        family["route_map_in"] = "FROM-PARTNER"
+    elif edit == "absent-declarations":
+        del native["ROUTE_MAP_SET"]
+    else:
+        del family["route_map_out"]
+    with pytest.raises(ConfigError):
+        to_openconfig(parse("sonic", json.dumps(native)), platform="sonic")

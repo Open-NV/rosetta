@@ -1,0 +1,478 @@
+{
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "started_utc": "2027-01-01T00:14:22+00:00",
+  "finished_utc": "2027-01-01T00:14:44+00:00",
+  "guest_sha256": "a1152ba68e34670209c1570c6567680ae0e75489b121fc752be8e24b60129c8e",
+  "input_sha256": "e6a6e55a4f2b3c67347af27bb546594093c1ad0081cb45ef2a53c20d81f57caf",
+  "peer_sha256": "7e85325b78a026c26191a78147b178446155d607e787e5228561331dc25101e7",
+  "result": {
+    "phase": "complete",
+    "dispatch": [
+      [
+        "BGP_GLOBALS",
+        [
+          "configure terminal",
+          "router bgp 64512 vrf default",
+          "no bgp default ipv4-unicast"
+        ],
+        true
+      ],
+      [
+        "BGP_GLOBALS",
+        [
+          "configure terminal",
+          "router bgp 64512 vrf default",
+          "bgp router-id 192.0.2.101"
+        ],
+        true
+      ],
+      [
+        "PREFIX",
+        [
+          "configure terminal",
+          "ip prefix-list BLOCKED seq 10 permit 203.0.113.128/25 le 32"
+        ],
+        true
+      ],
+      [
+        "PREFIX",
+        [
+          "configure terminal",
+          "ipv6 prefix-list BLOCKED-V6 seq 10 permit 2001:db8:111::/48 le 128"
+        ],
+        true
+      ],
+      [
+        "PREFIX",
+        [
+          "configure terminal",
+          "ip prefix-list LOCAL seq 10 permit 198.51.100.0/25"
+        ],
+        true
+      ],
+      [
+        "PREFIX",
+        [
+          "configure terminal",
+          "ipv6 prefix-list LOCAL-V6 seq 10 permit 2001:db8:210::/64"
+        ],
+        true
+      ],
+      [
+        "PREFIX",
+        [
+          "configure terminal",
+          "ip prefix-list PARTNER seq 10 permit 203.0.113.0/24 ge 25 le 26"
+        ],
+        true
+      ],
+      [
+        "PREFIX",
+        [
+          "configure terminal",
+          "ipv6 prefix-list PARTNER-V6 seq 10 permit 2001:db8:110::/47 ge 64 le 72"
+        ],
+        true
+      ],
+      [
+        "ROUTE_MAP",
+        [
+          "configure terminal",
+          "route-map FROM-PARTNER deny 10"
+        ],
+        true
+      ],
+      [
+        "ROUTE_MAP",
+        [
+          "configure terminal",
+          "route-map FROM-PARTNER deny 10",
+          "match ip address prefix-list BLOCKED"
+        ],
+        true
+      ],
+      [
+        "ROUTE_MAP",
+        [
+          "configure terminal",
+          "route-map FROM-PARTNER permit 20"
+        ],
+        true
+      ],
+      [
+        "ROUTE_MAP",
+        [
+          "configure terminal",
+          "route-map FROM-PARTNER permit 20",
+          "match ip address prefix-list PARTNER"
+        ],
+        true
+      ],
+      [
+        "ROUTE_MAP",
+        [
+          "configure terminal",
+          "route-map FROM-PARTNER-V6 deny 10"
+        ],
+        true
+      ],
+      [
+        "ROUTE_MAP",
+        [
+          "configure terminal",
+          "route-map FROM-PARTNER-V6 deny 10",
+          "match ipv6 address prefix-list BLOCKED-V6"
+        ],
+        true
+      ],
+      [
+        "ROUTE_MAP",
+        [
+          "configure terminal",
+          "route-map FROM-PARTNER-V6 permit 20"
+        ],
+        true
+      ],
+      [
+        "ROUTE_MAP",
+        [
+          "configure terminal",
+          "route-map FROM-PARTNER-V6 permit 20",
+          "match ipv6 address prefix-list PARTNER-V6"
+        ],
+        true
+      ],
+      [
+        "ROUTE_MAP",
+        [
+          "configure terminal",
+          "route-map TO-PARTNER permit 10"
+        ],
+        true
+      ],
+      [
+        "ROUTE_MAP",
+        [
+          "configure terminal",
+          "route-map TO-PARTNER permit 10",
+          "match ip address prefix-list LOCAL"
+        ],
+        true
+      ],
+      [
+        "ROUTE_MAP",
+        [
+          "configure terminal",
+          "route-map TO-PARTNER-V6 permit 10"
+        ],
+        true
+      ],
+      [
+        "ROUTE_MAP",
+        [
+          "configure terminal",
+          "route-map TO-PARTNER-V6 permit 10",
+          "match ipv6 address prefix-list LOCAL-V6"
+        ],
+        true
+      ],
+      [
+        "BGP_NEIGHBOR",
+        [
+          "configure terminal",
+          "router bgp 64512 vrf default",
+          "neighbor 192.0.2.102 remote-as 64513"
+        ],
+        true
+      ],
+      [
+        "BGP_NEIGHBOR_AF",
+        [
+          "configure terminal",
+          "router bgp 64512 vrf default",
+          "address-family ipv4 unicast",
+          "neighbor 192.0.2.102 activate"
+        ],
+        true
+      ],
+      [
+        "BGP_NEIGHBOR_AF",
+        [
+          "configure terminal",
+          "router bgp 64512 vrf default",
+          "address-family ipv4 unicast",
+          "neighbor 192.0.2.102 route-map FROM-PARTNER in"
+        ],
+        true
+      ],
+      [
+        "BGP_NEIGHBOR_AF",
+        [
+          "configure terminal",
+          "router bgp 64512 vrf default",
+          "address-family ipv4 unicast",
+          "neighbor 192.0.2.102 route-map TO-PARTNER out"
+        ],
+        true
+      ],
+      [
+        "BGP_NEIGHBOR",
+        [
+          "configure terminal",
+          "router bgp 64512 vrf default",
+          "neighbor 2001:db8:1::2 remote-as 64513"
+        ],
+        true
+      ],
+      [
+        "BGP_NEIGHBOR_AF",
+        [
+          "configure terminal",
+          "router bgp 64512 vrf default",
+          "address-family ipv6 unicast",
+          "neighbor 2001:db8:1::2 activate"
+        ],
+        true
+      ],
+      [
+        "BGP_NEIGHBOR_AF",
+        [
+          "configure terminal",
+          "router bgp 64512 vrf default",
+          "address-family ipv6 unicast",
+          "neighbor 2001:db8:1::2 route-map FROM-PARTNER-V6 in"
+        ],
+        true
+      ],
+      [
+        "BGP_NEIGHBOR_AF",
+        [
+          "configure terminal",
+          "router bgp 64512 vrf default",
+          "address-family ipv6 unicast",
+          "neighbor 2001:db8:1::2 route-map TO-PARTNER-V6 out"
+        ],
+        true
+      ]
+    ],
+    "database": {
+      "BGP_GLOBALS": {
+        "default": {
+          "local_asn": "64512",
+          "router_id": "192.0.2.101"
+        }
+      },
+      "BGP_NEIGHBOR": {
+        "default|192.0.2.102": {
+          "asn": "64513"
+        },
+        "default|2001:db8:1::2": {
+          "asn": "64513"
+        }
+      },
+      "BGP_NEIGHBOR_AF": {
+        "default|192.0.2.102|ipv4_unicast": {
+          "admin_status": "up",
+          "route_map_in": [
+            "FROM-PARTNER"
+          ],
+          "route_map_out": [
+            "TO-PARTNER"
+          ]
+        },
+        "default|2001:db8:1::2|ipv6_unicast": {
+          "admin_status": "up",
+          "route_map_in": [
+            "FROM-PARTNER-V6"
+          ],
+          "route_map_out": [
+            "TO-PARTNER-V6"
+          ]
+        }
+      },
+      "PREFIX": {
+        "BLOCKED-V6|10|2001:db8:111::/48|48..128": {
+          "action": "permit"
+        },
+        "BLOCKED|10|203.0.113.128/25|25..32": {
+          "action": "permit"
+        },
+        "LOCAL-V6|10|2001:db8:210::/64|exact": {
+          "action": "permit"
+        },
+        "LOCAL|10|198.51.100.0/25|exact": {
+          "action": "permit"
+        },
+        "PARTNER-V6|10|2001:db8:110::/47|64..72": {
+          "action": "permit"
+        },
+        "PARTNER|10|203.0.113.0/24|25..26": {
+          "action": "permit"
+        }
+      },
+      "PREFIX_SET": {
+        "BLOCKED": {
+          "mode": "IPv4"
+        },
+        "BLOCKED-V6": {
+          "mode": "IPv6"
+        },
+        "LOCAL": {
+          "mode": "IPv4"
+        },
+        "LOCAL-V6": {
+          "mode": "IPv6"
+        },
+        "PARTNER": {
+          "mode": "IPv4"
+        },
+        "PARTNER-V6": {
+          "mode": "IPv6"
+        }
+      },
+      "ROUTE_MAP": {
+        "FROM-PARTNER-V6|10": {
+          "match_prefix_set": "BLOCKED-V6",
+          "route_operation": "deny"
+        },
+        "FROM-PARTNER-V6|20": {
+          "match_prefix_set": "PARTNER-V6",
+          "route_operation": "permit"
+        },
+        "FROM-PARTNER|10": {
+          "match_prefix_set": "BLOCKED",
+          "route_operation": "deny"
+        },
+        "FROM-PARTNER|20": {
+          "match_prefix_set": "PARTNER",
+          "route_operation": "permit"
+        },
+        "TO-PARTNER-V6|10": {
+          "match_prefix_set": "LOCAL-V6",
+          "route_operation": "permit"
+        },
+        "TO-PARTNER|10": {
+          "match_prefix_set": "LOCAL",
+          "route_operation": "permit"
+        }
+      },
+      "ROUTE_MAP_SET": {
+        "FROM-PARTNER": {
+          "name": "FROM-PARTNER"
+        },
+        "FROM-PARTNER-V6": {
+          "name": "FROM-PARTNER-V6"
+        },
+        "TO-PARTNER": {
+          "name": "TO-PARTNER"
+        },
+        "TO-PARTNER-V6": {
+          "name": "TO-PARTNER-V6"
+        }
+      }
+    },
+    "notes": [
+      [
+        "match ip address prefix-list BLOCKED",
+        "% Configuration applied with notes:\nNo changes found to be committed!\n"
+      ],
+      [
+        "match ip address prefix-list PARTNER",
+        "% Configuration applied with notes:\nNo changes found to be committed!\n"
+      ],
+      [
+        "match ipv6 address prefix-list BLOCKED-V6",
+        "% Configuration applied with notes:\nNo changes found to be committed!\n"
+      ],
+      [
+        "match ipv6 address prefix-list PARTNER-V6",
+        "% Configuration applied with notes:\nNo changes found to be committed!\n"
+      ],
+      [
+        "match ip address prefix-list LOCAL",
+        "% Configuration applied with notes:\nNo changes found to be committed!\n"
+      ],
+      [
+        "match ipv6 address prefix-list LOCAL-V6",
+        "% Configuration applied with notes:\nNo changes found to be committed!\n"
+      ]
+    ],
+    "active": [
+      "ip prefix-list BLOCKED seq 10 permit 203.0.113.128/25 le 32",
+      "ip prefix-list LOCAL seq 10 permit 198.51.100.0/25",
+      "ip prefix-list PARTNER seq 10 permit 203.0.113.0/24 ge 25 le 26",
+      "ipv6 prefix-list BLOCKED-V6 seq 10 permit 2001:db8:111::/48 le 128",
+      "ipv6 prefix-list LOCAL-V6 seq 10 permit 2001:db8:210::/64",
+      "ipv6 prefix-list PARTNER-V6 seq 10 permit 2001:db8:110::/47 ge 64 le 72",
+      "route-map FROM-PARTNER deny 10",
+      "match ip address prefix-list BLOCKED",
+      "route-map FROM-PARTNER permit 20",
+      "match ip address prefix-list PARTNER",
+      "route-map FROM-PARTNER-V6 deny 10",
+      "match ipv6 address prefix-list BLOCKED-V6",
+      "route-map FROM-PARTNER-V6 permit 20",
+      "match ipv6 address prefix-list PARTNER-V6",
+      "route-map TO-PARTNER permit 10",
+      "match ip address prefix-list LOCAL",
+      "route-map TO-PARTNER-V6 permit 10",
+      "match ipv6 address prefix-list LOCAL-V6",
+      "router bgp 64512",
+      "bgp router-id 192.0.2.101",
+      "neighbor 192.0.2.102 remote-as 64513",
+      "neighbor 2001:db8:1::2 remote-as 64513",
+      "address-family ipv4 unicast",
+      "neighbor 192.0.2.102 activate",
+      "neighbor 192.0.2.102 route-map FROM-PARTNER in",
+      "neighbor 192.0.2.102 route-map TO-PARTNER out",
+      "exit-address-family",
+      "address-family ipv6 unicast",
+      "neighbor 2001:db8:1::2 activate",
+      "neighbor 2001:db8:1::2 route-map FROM-PARTNER-V6 in",
+      "neighbor 2001:db8:1::2 route-map TO-PARTNER-V6 out",
+      "exit-address-family"
+    ],
+    "peer_events": [
+      "before",
+      "check",
+      "advertised",
+      "check",
+      "withdrawn",
+      "check",
+      "restored",
+      "check",
+      "remove",
+      "removed",
+      "replace",
+      "replaced",
+      "finish"
+    ],
+    "routes": {
+      "before": {
+        "4": "0011",
+        "6": "0011"
+      },
+      "advertised": {
+        "4": "1011",
+        "6": "1011"
+      },
+      "withdrawn": {
+        "4": "0011",
+        "6": "0011"
+      },
+      "restored": {
+        "4": "1011",
+        "6": "1011"
+      },
+      "removed": {
+        "4": "1001",
+        "6": "1001"
+      },
+      "replaced": {
+        "4": "1011",
+        "6": "1011"
+      }
+    }
+  }
+}

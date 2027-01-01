@@ -233,7 +233,11 @@ FEATURE = json.loads((ROOT / "lab/sonic/campaign-feature-24.json").read_text())
 COPP_TRAPS = json.loads((ROOT / "lab/sonic/campaign-copp-traps-16.json").read_text())
 LINK_MTU = json.loads((ROOT / "lab/sonic/campaign-mtu-12.json").read_text())
 ACL_REDIRECT = json.loads((ROOT / "lab/sonic/campaign-acl-redirect-14.json").read_text())
+LAG_MODES = json.loads((ROOT / "lab/sonic/campaign-lag-modes-6.json").read_text())
+OC_VLAN = json.loads((ROOT / "lab/sonic/campaign-oc-vlan-8.json").read_text())
 CAMPAIGNS = [
+    (LAG_MODES, 6, 0),
+    (OC_VLAN, 8, 0),
     (ACL_REDIRECT, 14, 0),
     (LINK_MTU, 12, 0),
     (COPP_TRAPS, 16, 0),
@@ -388,6 +392,8 @@ def test_sonic_campaign_pins_exact_observed_values(plan, key):
             ROUTE_MAP_ACTIONS,
             PREFIX_LIMITS,
             ACL_REDIRECT,
+            LAG_MODES,
+            OC_VLAN,
         )
         for key in plan["source_fixture_ids"]
     ],
@@ -441,8 +447,8 @@ def test_all_database_campaigns_are_accounted_for_without_double_counting():
         for manifest in CAPTURES.rglob("manifest.json")
         for case in json.loads(manifest.read_text())["cases"]
     ]
-    assert len(results) == len({row["case_id"] for row in results}) == 575
-    assert sum(row["status"] == "passed" for row in results) == 569
+    assert len(results) == len({row["case_id"] for row in results}) == 589
+    assert sum(row["status"] == "passed" for row in results) == 583
     assert {row["case_id"] for row in results if row["status"] == "failed"} == set(OBSERVED_TYPES)
 
 

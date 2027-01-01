@@ -1,4 +1,4 @@
-# Move BGP route filters from Cisco IOS XE to IOS XR, Arista EOS or VyOS
+# Move BGP route filters from Cisco IOS XE to IOS XR, Arista EOS, SONiC or VyOS
 
 A partner advertises two networks. Both match a broad permit rule, but one also matches an earlier deny rule. Reversing those rules would let the blocked network through.
 
@@ -179,11 +179,29 @@ A [separate VyOS test with a live BGP peer](../lab/vyos/bgp_transit/README.md) u
 
 The peer also saw VyOS withdraw and restore the two permitted exports. The [saved observations](../fixtures/captures/vyos/bgp-transit/trial-2/observations.json) cover one virtual router and one release. Persistence across a VyOS reboot remains untested.
 
+## How SONiC applies the filters
+
+The [combined SONiC example](../examples/sonic-bgp-filters.json) has one IPv4 and one IPv6 neighbor. Convert the [same two neighbors on VyOS](../lab/vyos/filter_review/candidate.set) and check the expected routes with these commands.
+
+```sh
+.venv/bin/rosetta parse vyos lab/vyos/filter_review/candidate.set --openconfig > dual.json
+.venv/bin/rosetta translate sonic dual.json --openconfig > sonic.json
+diff -u examples/sonic-bgp-filters.json sonic.json
+.venv/bin/rosetta check-bgp-filters sonic sonic.json --routes examples/bgp-routes-ipv4.json
+.venv/bin/rosetta check-bgp-filters sonic sonic.json --routes examples/bgp-routes-ipv6.json
+```
+
+Each `BGP_NEIGHBOR_AF` row enables one family. Its [inbound and outbound lists](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-common.yang#L356-L412) each name one declared route map. Use `PREFIX_SET` to specify the address family and `PREFIX` for the networks and lengths. Each rule in `ROUTE_MAP` uses `match_prefix_set` for either family.
+
+The [SONiC schema](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-map.yang#L171-L185) also defines `match_ipv6_prefix_set`. The [routing software in this image](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/frrcfgd/frrcfgd.py#L1983-L1984) chooses the command from the mode of the referenced set. Rosetta preserves the separate IPv6 field for native configurations, flags it for review and declines OpenConfig conversion for that form.
+
+In [SONiC VS trial 4](../lab/sonic/bgp_filters/README.md), all seven database tables matched the input. We also checked the active filters and exchanged routes with a BGP peer. In each family, the router accepted one of two partner routes and exported one of two local routes. We withdrew and restored the allowed routes in both directions. The trial used the image’s routing services directly. Automatic startup, packet forwarding and hardware behavior remain unverified for this example.
+
 ## Supported combinations
 
 | Filter location | Profiles tested offline |
 |---|---|
-| Explicit IPv4 or IPv6 unicast family | Cisco IOS, standalone IOS XE, SD-WAN managed IOS XE, IOS XR, NX-OS, Arista EOS and VyOS |
+| Explicit IPv4 or IPv6 unicast family | Cisco IOS, standalone IOS XE, SD-WAN managed IOS XE, IOS XR, NX-OS, Arista EOS, SONiC and VyOS |
 | Direct IPv4 neighbor in router mode | Cisco IOS, standalone IOS XE and Arista EOS |
 
 Keep the inbound and outbound policies together with all referenced prefix lists or sets. The conversion preserves the attachment location. Router mode can affect additional address families on EOS. Check the [Arista BGP guide](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp), [Arista route maps](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) and [Cisco IOS XE eBGP guide](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_irg-external-sp-0.html) for native behavior.

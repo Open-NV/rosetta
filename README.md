@@ -4,7 +4,7 @@ Rosetta checks network configuration files and translates supported settings bet
 
 **Pre-alpha.** Review the output and test it in a lab before deploying it.
 
-**Help test Rosetta.** We developed and tested most features in virtual labs. [Try a copy of a production config offline](#help-test-rosetta-on-real-networks) and [share a sanitized example](CONTRIBUTING.md#share-a-production-example) of what worked or what Rosetta missed.
+**Help test Rosetta with real production configs.** We developed and tested most features in virtual labs. [Test an authorized copy offline](#help-test-rosetta-on-real-networks) and [contribute a sanitized example](CONTRIBUTING.md#share-a-production-example). We welcome both successful conversions and cases where Rosetta missed or changed a setting.
 
 OpenNV Rosetta is a fork of [NTC Rosetta](https://github.com/networktocode/ntc-rosetta) by **Network to Code**. [Credits](NOTICE) · [Apache 2.0 license](LICENSE)
 
@@ -71,7 +71,7 @@ interface Loopback10
 cat loopback.json
 ```
 
-**OpenConfig JSON · identical before and after translation**
+**OpenConfig JSON from IOS XE**
 
 ```json
 {
@@ -123,11 +123,45 @@ IOS XR uses `ipv4 address` where IOS XE uses `ip address`. To check that the set
 diff -u loopback.json iosxr.json
 ```
 
+<details>
+<summary>Show the OpenConfig JSON read back from the IOS XR commands</summary>
+
+```json
+{
+  "openconfig-interfaces:interfaces": {
+    "interface": [{
+      "name": "Loopback10",
+      "config": {
+        "name": "Loopback10",
+        "type": "iana-if-type:softwareLoopback",
+        "description": "Lab router ID"
+      },
+      "subinterfaces": {
+        "subinterface": [{
+          "index": 0,
+          "config": { "index": 0 },
+          "openconfig-if-ip:ipv4": {
+            "addresses": {
+              "address": [{
+                "ip": "192.0.2.10",
+                "config": { "ip": "192.0.2.10", "prefix-length": 32 }
+              }]
+            }
+          }
+        }]
+      }
+    }]
+  }
+}
+```
+
+</details>
+
 Try [a BGP neighbor on EOS or VyOS](docs/openconfig-bgp.md), [a tagged IOS XE link on EOS](docs/openconfig.md#move-a-tagged-ethernet-link-from-ios-xe-to-eos) or [an EOS VLAN trunk on SONiC](docs/openconfig.md#move-a-switched-trunk-from-eos-to-sonic). Omit `--openconfig` on both commands to use Rosetta’s broader network model.
 
 ## Help test Rosetta on real networks
 
-For [165 of 211 feature families](inventory/qualification.md), we confirmed that a virtual device kept at least one setting. We checked traffic forwarding for 39. Your examples help us catch differences across hardware models, software releases and ways of writing the same configuration.
+For [165 of 211 feature families](inventory/qualification.md), we confirmed that a virtual device kept at least one setting. We checked traffic forwarding for 39. A test on one OS covers only the settings we tried. Examples from physical switches, WAN routers and SD-WAN controllers help us find differences across models and software releases.
 
 **Test locally.** Use a copy you have permission to test. Keep the file and report outside the repository. For an Arista EOS file in the parent directory, run the command below. For another OS, replace `eos` with its [Rosetta name](#supported-operating-systems).
 
@@ -137,7 +171,7 @@ For [165 of 211 feature families](inventory/qualification.md), we confirmed that
 
 [Review the report](docs/audit.md#what-to-do-if-the-file-is-unsupported) for commands Rosetta missed. A clean report means Rosetta could read and recreate the settings it checked. It cannot tell you whether a device will behave as expected.
 
-**[Share a sanitized example](CONTRIBUTING.md#share-a-production-example).** Include the device model, OS version, the few lines needed to show the behavior, and what you expected and observed. We can turn your example into an automated test. No coding required.
+**[Share a sanitized example](CONTRIBUTING.md#share-a-production-example).** Use the short template to tell us the device model, OS version, what you expected and what happened. Include only the lines needed to reproduce it. For example, if Rosetta dropped a VLAN from a trunk, show the original and resulting VLAN lists. We can turn your example into an automated test. No coding required.
 
 **Keep full configs, audit reports, secrets and identifying details private.**
 

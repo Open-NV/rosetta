@@ -1,0 +1,16 @@
+{
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "started_utc": "2027-01-01T00:10:48+00:00",
+  "finished_utc": "2027-01-01T00:10:53+00:00",
+  "guest_sha256": "0b3ee8b8ba4295f1ee7e085912a70cb6a632e9c98fa4418aaa863eff7d2c7d15",
+  "input_sha256": "e6a6e55a4f2b3c67347af27bb546594093c1ad0081cb45ef2a53c20d81f57caf",
+  "peer_sha256": "7e85325b78a026c26191a78147b178446155d607e787e5228561331dc25101e7",
+  "result": {
+    "phase": "baseline",
+    "dispatch": [],
+    "error": "TypeError",
+    "guest_line": 161
+  }
+}

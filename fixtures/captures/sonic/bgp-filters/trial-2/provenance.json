@@ -1,0 +1,38 @@
+{
+  "runner_revision": "5e60640d7001bd5b7f79425041e5a3f1c7438cc7",
+  "runner_sha256": {
+    "lab/eos/peer/peer_worker.py": "d24d261d970cd6b81bb7ad309e5aa25130b238271c449c4eb3dfac870ae50cc9",
+    "lab/eos/ipv6/peer_worker.py": "69a9e5b55360475a7cfd1ab4995b2dd14639e7ec2ac679faf23e70892b7babb1",
+    "lab/vyos/bgp_transit/peer.py": "82390984e6afbf1b5d52fc43302a7fc83ca273755344bb2c5fe5a71bd9bf8787",
+    "lab/sonic/bgp_filters/guest.py": "eb3040e6d3340ffb3bc3df88cea982fd95f0ea83908f7bc474da92e2d4739955",
+    "lab/sonic/bgp_filters/run.py": "41b30e3d7e2f63ea23e1da994081ab0f36be3cd275fefe0a03b1836e4b48efdc",
+    "lab/sonic/rip/probe.py": "deb5546c0b7d49c887c7a39d629cc5993a0d2ec4ad66fd30205750744156daa3",
+    "lab/sonic/campaign-wan-6.json": "a1e7f9366da9b287fa9988021702cf0f76dd1d29d83ac813253526fb7a1a1e86",
+    "lab/sonic/frr_lab.py": "13de5691e0f0b93145616fa835543013e7029da473f25dd132a6c0cda40b3114",
+    "lab/vyos/filter_review/candidate.set": "820663ac22ed3a8555ac99ab3567d58a0a792c11eb0e84dbe2e345a17f836303",
+    "lab/vyos/filter_review/preflight.py": "a14113f6530c380f293bbc23914e9e15565c79de93535f3e8d53fd6323f12b53",
+    "lab/vyos/commit_review/sanitize.py": "99124705669be597ca06a51be01c3c6877467fcc12a684eaeb7e82ba6ac2a078"
+  },
+  "conversion_sha256": {
+    "opennv_rosetta/openconfig.py": "21396b1878484b8ff4c2d0a67914a85614fd98a543c3b239c5517af4926b02fa",
+    "opennv_rosetta/openconfig_policy.py": "944d5ca3fbd549cecab98736a86423e2ec547be1cf705c07400fde6bba1ae7d1",
+    "opennv_rosetta/openconfig_sonic_policy.py": "69bc6a7bb19122da9c667f2f87b9b50d45987b500f2b139377d570899836da45",
+    "opennv_rosetta/openconfig_bgp.py": "d58913472af55528e2a71f94b924ea8675d4906cf7f6d1ffe9b4b416f07bc729",
+    "opennv_rosetta/sonic_redistribution.py": "034a639ee193b3a9d3499d65a8aee8c8d46a9c0f34da5878de1c78dc00dfd641",
+    "opennv_rosetta/sonic_bgp.py": "e3bee6d90776ddb913bfacccb88cd653d39f5360d9171d14b575daf9c259b071",
+    "opennv_rosetta/sonic_prefix_sets.py": "df58b22a05ae493017d5298db86418e469579bb877753f6f77c4cbfaa943573c",
+    "opennv_rosetta/bgp_filter_check.py": "18bb07a9fcd99be8a51b4be35aca9429cd29073e0cb82958c11a215aadd969a9",
+    "opennv_rosetta/references.py": "d2166ac507a720387e7b433376f56fd7576c6b2dbed5dad3a9f0819fde7d0d09",
+    "opennv_rosetta/yang/opennv-rosetta.yang": "cf5489c0bae459c2eeb813431cef5f9a402e9556f53e2e70db517da76659e67b",
+    "examples/sonic-bgp-filters.json": "e6a6e55a4f2b3c67347af27bb546594093c1ad0081cb45ef2a53c20d81f57caf",
+    "examples/iosxe-bgp-filters.cfg": "cbd94eb02d8ea427c4296f0f07d047b0948f3e5ae947379605f6e8790cc67d76",
+    "examples/iosxe-bgp-ipv6-filters.cfg": "d56ed4c523b4c7bf7ad6591899cfcd6a3f12920efde9915f1bd389ffa4715805",
+    "examples/bgp-routes-ipv4.json": "e9238c830b8f6b07f2f7afb77bed1917b2196d63598943f2b062ff9bc8eaa607",
+    "examples/bgp-routes-ipv6.json": "bcd69f465ed6c28d3e92cfc5688b6482968553c06a60f056ceec3f3a80ed3990"
+  },
+  "artifacts": {
+    "trial.json": "249e3c511e94476b1418a96cf97ecf44dec5e3c9f2d36048c63d6bb2e3d2f84b"
+  },
+  "outcome": "Stopped before loading the candidate. The disposable runtime directory lacked the packaged database mapping.",
+  "environment": "One isolated Docker SONiC VS guest, 0.5 CPU, 512 MiB, no external network or host mounts. Packaged FRR daemons with direct handler delivery."
+}

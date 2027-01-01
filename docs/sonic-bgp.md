@@ -4,6 +4,8 @@ Use `parse("sonic", text)` with generic FRR management CONFIG_DB JSON. The share
 
 A group member can omit inherited options. Explicit false values, a disabled family and a missing family have different meanings. Rosetta checks the explicit values against session dependencies without writing inherited values into members. Each route-map leaf-list permits a single entry. The older scalar spelling can be round-tripped and triggers a separate review warning.
 
+[Translate paired route filters through OpenConfig](openconfig-bgp-filters.md#how-sonic-applies-the-filters) for explicitly enabled unicast families in the default table. The [SONiC VS trial](../lab/sonic/bgp_filters/README.md) checks both directions against a live BGP peer.
+
 ## Evidence and dependencies
 
 All [18 original tests](../fixtures/captures/sonic/campaigns/sonic-routing-18/manifest.json) matched the supplied rows, field names and JSON types on Docker VS. Five also demonstrate that Redis accepts incomplete policy references.
