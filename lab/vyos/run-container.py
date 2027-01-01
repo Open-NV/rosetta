@@ -105,6 +105,7 @@ def main() -> int:
         "pref64",
         "pref64-wire",
         "cdp-wire",
+        "ospfpaths",
         "bridgeaging",
         "bridgepolicy",
         "bridgeisolation",
@@ -157,6 +158,8 @@ def main() -> int:
     )
     if phase == "ipfix":
         guest_probe = "observability"
+    if phase == "ospfpaths":
+        guest_probe = "ospfpaths"
     if phase == "cdp-wire":
         guest_probe = "cdp_wire"
     if phase == "pref64-wire":
@@ -296,6 +299,7 @@ def main() -> int:
             "lacp",
             "pref64_wire",
             "cdp_wire",
+            "ospfpaths",
             "bridgeaging",
             "bridgepolicy",
             "bridgeisolation",
@@ -563,13 +567,13 @@ def main() -> int:
             f"{scratch_dir}:/scratch:rw",
             *(
                 bridge_launch_options()
-                if phase in {"bridgeisolation", "bridgeproxy", "cdp-wire"}
+                if phase in {"bridgeisolation", "bridgeproxy", "cdp-wire", "ospfpaths"}
                 else []
             ),
             image_name,
             *(
                 ["/lab/run-container.sh"]
-                if phase in {"bridgeisolation", "bridgeproxy", "cdp-wire"}
+                if phase in {"bridgeisolation", "bridgeproxy", "cdp-wire", "ospfpaths"}
                 else []
             ),
             *phase_args,

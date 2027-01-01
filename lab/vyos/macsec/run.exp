@@ -3,7 +3,7 @@
 log_user 0
 set timeout 720
 lassign $argv iso work disk size sha phase
-if {$phase ni {{} bridgepolicy bridgeaging bridgeisolation bridgeproxy urpf observability ipfix rpfpolicy ethernet-tunnels vrrp macsec packet-monitor vpn-policy vpn-role macsec-policy macsec-recovery qos qinq forwarding nat44 gre failover lacp vxlan dhcp-lease dns-probe cdp-wire pref64 pref64-wire rip rip-guard rip-static rip-export bfd-static bgp-transit relayprobe relayguard}} { exit 2 }
+if {$phase ni {{} bridgepolicy bridgeaging bridgeisolation bridgeproxy urpf observability ipfix rpfpolicy ethernet-tunnels vrrp macsec packet-monitor vpn-policy vpn-role macsec-policy macsec-recovery qos qinq forwarding nat44 gre failover lacp vxlan dhcp-lease dns-probe cdp-wire ospfpaths pref64 pref64-wire rip rip-guard rip-static rip-export bfd-static bgp-transit relayprobe relayguard}} { exit 2 }
 if {![regexp {^[1-9][0-9]{1,5}$} $size] || ![regexp {^[a-f0-9]{64}$} $sha]} {
     exit 2
 }
@@ -118,7 +118,7 @@ if {$phase eq "bgp-transit"} {
     send -s -- {timeout 560 python3 -I /run/rosetta.py 2>/dev/null; printf '\nROSETTA_EXIT %s\n' "$?"}
 } elseif {$phase eq "vpn-role"} {
     send -s -- {timeout 320 python3 -I /run/rosetta.py vpn-role 2>/dev/null; printf '\nROSETTA_EXIT %s\n' "$?"}
-} elseif {$phase in {packet-monitor vpn-policy macsec-policy relayprobe relayguard lacp cdp-wire pref64 pref64-wire urpf bridgeaging observability ipfix rpfpolicy bridgepolicy bridgeisolation bridgeproxy rip-static rip-export}} {
+} elseif {$phase in {packet-monitor vpn-policy macsec-policy relayprobe relayguard lacp cdp-wire ospfpaths pref64 pref64-wire urpf bridgeaging observability ipfix rpfpolicy bridgepolicy bridgeisolation bridgeproxy rip-static rip-export}} {
     send -s -- {timeout 320 python3 -I /run/rosetta.py 2>/dev/null; printf '\nROSETTA_EXIT %s\n' "$?"}
 } else {
     send -s -- {timeout 320 python3 -I /run/rosetta.py 2>/dev/null; printf '\nROSETTA_EXIT\n'}
@@ -752,6 +752,27 @@ if {$phase eq "pref64"} {
         -re {(^|\n)ROSETTA_EXIT [0-9]{1,3}\r*\n} { puts $out "fail internal"; exit 1 }
         timeout { puts $out "fail internal"; exit 124 }
         eof { puts $out "fail internal"; exit 1 }
+    }
+}
+if {$phase eq "ospfpaths"} {
+    set timeout 520
+    expect {
+        -re {(^|\n)(OSPF_PATHS stage=(2|1|4|64|implicit|restored) configured=(2|1|4|64|absent|baseline|empty-parent|other) frr=([0-9]{1,3}|absent|unavailable|other|not-queried))\r*\n} {
+            puts $out $expect_out(2,string)
+            exp_continue -continue_timer
+        }
+        -re {(^|\n)(OSPF_PATHS_FAILED (preflight|interfaces|routes|baseline|configure|commit|readback|control|internal))\r*\n} {
+            puts $out $expect_out(2,string)
+            exit 1
+        }
+        -re {(^|\n)OSPF_PATHS_DONE\r*\n} {
+            puts $out "done"
+            exp_continue -continue_timer
+        }
+        -re {(^|\n)ROSETTA_EXIT 0\r*\n} { puts $out "exit 0"; exit 0 }
+        -re {(^|\n)ROSETTA_EXIT [0-9]{1,3}\r*\n} { exit 1 }
+        timeout { exit 124 }
+        eof { exit 1 }
     }
 }
 if {$phase eq "cdp-wire"} {
