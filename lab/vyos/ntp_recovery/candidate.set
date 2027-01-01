@@ -1,0 +1,6 @@
+set service ntp timestamp interface eth0
+delete service ntp timestamp
+set service ntp timestamp interface eth0 receive-filter none
+delete service ntp timestamp
+set service ntp timestamp interface all
+delete service ntp timestamp

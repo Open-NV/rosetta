@@ -24,6 +24,8 @@ if {$plan eq "commit_review" && [llength $lines]==10} {
     set peer 192.0.2.102
 } elseif {$plan eq "ntp_review" && [llength $lines] == 24} {
     set groups {missing-transport 0 0 transport 1 8 servers 9 12 clock 13 16 bind 17 18 timestamp 19 19 rx-none 20 20 rx-ptp 21 21 rx-ntp 22 22 rx-all 23 23}
+} elseif {$plan eq "ntp_recovery" && [llength $lines] == 6} {
+    set groups {eth0 0 0 remove-eth0 1 1 none 2 2 remove-none 3 3 wildcard 4 4 remove-wildcard 5 5}
 } else { exit 2 }
 spawn qemu-system-x86_64 -machine pc,accel=tcg -cpu qemu64 -smp 1 -m 2048 \
     -drive file=/inputs/live.iso,media=cdrom,readonly=on -boot order=d \
@@ -66,7 +68,7 @@ proc snapshot {tag} {
     foreach raw [split $text "\n"] {
         set line [string trim $raw]
         if {[string match "set system host-name *" $line]} { incr anchor }
-        if {$plan eq "ntp_review"} {
+        if {$plan in {ntp_review ntp_recovery}} {
             if {[regexp {^set service ntp( |$)} $line]} {
                 lappend rows $line
             } elseif {[string match "*set service ntp*" $line]} {
@@ -100,7 +102,7 @@ proc snapshot {tag} {
     puts $record "begin\t$tag"
     for {set i 0} {$i < $suspect} {incr i} { puts $record "row\tunframed" }
     foreach row $rows { puts $record "row\t$row" }
-    if {$plan eq "ntp_review"} {
+    if {$plan in {ntp_review ntp_recovery}} {
         # Only selected directives for the fixed test servers and interfaces.
         set text [command "sudo cat /run/chrony/chrony.conf" $op]
         regsub -all {\x1b\[[0-?]*[ -/]*[@-~]} $text {} text
@@ -113,6 +115,20 @@ proc snapshot {tag} {
         set status [command "systemctl is-active chrony" $op]
         set active [regexp {(^|[\r\n])active[\r\n]} $status]
         puts $record "active\t$active"
+        if {$plan eq "ntp_recovery"} {
+            set status [command "systemctl show chrony -p ActiveState -p Result --no-pager" $op]
+            set service unknown
+            set result unknown
+            regexp {[\r\n]ActiveState=(active|activating|inactive|failed|deactivating)[\r\n]} $status _ service
+            regexp {[\r\n]Result=(success|exit-code|signal|timeout|start-limit-hit)[\r\n]} $status _ result
+            set tracking [command "sudo chronyc -n tracking" $op]
+            set responding [regexp {(?m)^Leap status\s*:} $tracking]
+            set failed [regexp -nocase {cannot talk to daemon|could not open connection} $tracking]
+            # Only classify the current service invocation, never publish journal lines.
+            set journal [command "sudo systemctl status chrony --no-pager --full" $op]
+            set hw_error [regexp -nocase {(could not|cannot|failed to|unable to|unsupported)[^\r\n]{0,60}(hw|hardware) timestamp} $journal]
+            puts $record "health\t$service\t$result\t$responding\t$failed\t$hw_error"
+        }
     }
     puts $record "end\t$tag"
 }
@@ -140,7 +156,7 @@ foreach {stage first last} $groups {
     } else {
         set result [command commit $cfg]
         set state [outcome $result]
-        if {$plan eq "ntp_review"} {
+        if {$plan in {ntp_review ntp_recovery}} {
             set reason unspecified
             if {[regexp -nocase {does not support hardware timestamping|No interface supports hardware timestamp|does not support hardware timestamp receive-filter} $result]} {
                 set reason hardware
@@ -154,10 +170,10 @@ foreach {stage first last} $groups {
     if {$state in {discarded diagnostic}} { required discard $cfg }
     required exit $op
     snapshot "$stage-1"
-    after 1800
+    if {$plan eq "ntp_recovery"} { after 8000 } else { after 1800 }
     snapshot "$stage-2"
 }
-if {$plan ne "ntp_review"} {
+if {$plan ni {ntp_review ntp_recovery}} {
 # Foreground only. No packets are generated or saved, and no payload is logged.
 set timeout 12
 send -- "monitor traffic interface eth0 filter 'icmp and host $peer'\r"

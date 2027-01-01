@@ -9,6 +9,7 @@ case "$1" in
     bgp_review) expected=4a814a2caec75b251179b962bd51dae73976f1ae93e081e79e33698f62c8e833 ;;
     filter_review) expected=820663ac22ed3a8555ac99ab3567d58a0a792c11eb0e84dbe2e345a17f836303 ;;
     ntp_review) expected=c6934b77a0f24182ffd568f7f0e8dbcc47473db5da55bb53d244f81ac2e25bc1 ;;
+    ntp_recovery) expected=c49cf2200c3f98596d9ef2b9bd67be3fea0ab9946669f1efeb0884399f895ab5 ;;
     *) exit 2 ;;
 esac
 sha256sum -c - <<CHECK
