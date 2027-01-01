@@ -120,4 +120,4 @@ def test_batch_pairs_small_job_and_reports_mismatches(tmp_path):
     target.write_bytes(
         projection({"manual": ("accepted", "1", "0"), "zero": ("rejected", "0", "0")})
     )
-    assert batch.case_counts(iosxe, tmp_path) == {"passed": 14, "failed": 2}
+    assert batch.case_counts(iosxe, tmp_path) == {"passed": 22, "failed": 2}

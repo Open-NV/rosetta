@@ -259,6 +259,7 @@ if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = dhcpv6-pd ]; th
     target=/captures/c8000v-dhcpv6-pd.psv
     test ! -e "$target"
     echo '7e23df076589f73dd08edfb9e69cb19d73fec35ae083d672b0343fe222fd9767  /lab/dhcpv6-pd.psv' | sha256sum -c - >/dev/null
+    echo '13c03b9cff26d347326ce94a131b8395323b33bcb8b7536b3335d60f497f230f  /lab/dhcpv6-iaid.psv' | sha256sum -c - >/dev/null
     export ROSETTA_C8000V_SETTLE=1
     timeout --signal=TERM --kill-after=30s 50m expect -f /lab/run-c8000v.exp "$image" "$target"
     test -s "$target"

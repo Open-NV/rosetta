@@ -84,9 +84,9 @@ def test_prefix_delegation_console(tmp_path, scenario):
     assert result.returncode == 0, result.stderr
     observed = replay(selected.read_bytes())
     expected = {
-        "ok": {"matched": 16},
-        "changed": {"matched": 15, "changed": 1},
-        "rejected": {"matched": 15, "rejected": 1},
-        "no-pool": {"matched": 4, "parent-rejected": 12},
+        "ok": {"matched": 24},
+        "changed": {"matched": 23, "changed": 1},
+        "rejected": {"matched": 23, "rejected": 1},
+        "no-pool": {"matched": 12, "parent-rejected": 12},
     }
     assert observed["counts"] == expected[scenario]

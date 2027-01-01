@@ -1,0 +1,8 @@
+decimal-looking|ipv6 dhcp pool LAB-IAID|prefix-delegation 2001:DB8:1100::/56 00030001020000000011 iaid 10
+hex-letter|ipv6 dhcp pool LAB-IAID|prefix-delegation 2001:DB8:1200::/56 00030001020000000012 iaid 1a
+padded|ipv6 dhcp pool LAB-IAID|prefix-delegation 2001:DB8:1300::/56 00030001020000000013 iaid 00000010
+padded-mixed|ipv6 dhcp pool LAB-IAID|prefix-delegation 2001:DB8:1400::/56 00030001020000000014 iaid 0012ab34
+high-bit|ipv6 dhcp pool LAB-IAID|prefix-delegation 2001:DB8:1500::/56 00030001020000000015 iaid 80000000
+all-bits|ipv6 dhcp pool LAB-IAID|prefix-delegation 2001:DB8:1600::/56 00030001020000000016 iaid FFFFFFFF
+prefixed|ipv6 dhcp pool LAB-IAID|prefix-delegation 2001:DB8:1700::/56 00030001020000000017 iaid 0x10
+leading-zeros|ipv6 dhcp pool LAB-IAID|prefix-delegation 2001:DB8:1800::/56 00030001020000000018 iaid 00000007 lifetime 7200 1800
