@@ -40,3 +40,25 @@ The [VyOS 1.5 cloud-init guide](https://docs.vyos.io/en/1.5/automation/cloud-ini
 documents automatic commit and save when these commands are supplied to a
 guest. Treat the files as offline examples and review every change before
 using a provisioning system.
+
+## Which image can test first boot?
+
+We verified the signature and SHA-256 of the lab’s generic VyOS rolling ISO
+(`2026.12.24-0014`). The [package summary](../fixtures/captures/vyos/cloud/manifest.json)
+records 791 entries in `live/filesystem.packages`. It lists no `cloud-init`
+package. An ordinary configuration test on this image cannot confirm that
+first boot will apply the provisioning file.
+
+After [verifying the image](../lab/vyos/run-container.sh), reproduce the
+summary with Python 3.11 or later and `bsdtar`. The helper checks the pinned
+digest before reading the manifest.
+
+```sh
+python3 lab/vyos/cloud/manifest.py /path/to/image.iso
+```
+
+The [VyOS NoCloud guide](https://docs.vyos.io/en/1.5/automation/cloud-init.html#nocloud)
+describes building an image with `cloud_init=true` and `cloud_init_ds=NoCloud`,
+then attaching seed media. [VyOS also offers subscriber images](https://docs.vyos.io/en/1.5/installation/virtual/proxmox.html).
+A live test still needs to read back the settings after first boot and again
+after a restart without the seed attached.

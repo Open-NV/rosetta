@@ -1,0 +1,443 @@
+[
+  {
+    "phase": "disabled",
+    "started_utc": "2027-01-01T21:44:08.410703+00:00",
+    "finished_utc": "2027-01-01T21:45:30.595743+00:00",
+    "image": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+    "guest_sha256": "abb4bc700030a4ba3722e6703030533d89b43dfbe1fe4e9b856d3f485b7381ea",
+    "network": "none",
+    "artifact_sha256": "77a5bcb1b1ac86dc45610ea3702075a61161a5407af09362eacb50b1555cbfba",
+    "observations": {
+      "baseline": {
+        "red": {
+          "neighbors": {
+            "Ethernet0": "203.0.113.2"
+          },
+          "installed_paths": {
+            "Ethernet0": "203.0.113.2"
+          },
+          "elapsed_ms": 18916,
+          "stable": true,
+          "ingress_packets": {
+            "Ethernet0": 24,
+            "Ethernet4": 0
+          },
+          "issues": []
+        },
+        "blue": {
+          "neighbors": {
+            "Ethernet0": "203.0.113.1"
+          },
+          "installed_paths": {
+            "Ethernet0": "203.0.113.1"
+          },
+          "elapsed_ms": 20687,
+          "stable": true,
+          "ingress_packets": {
+            "Ethernet0": 24,
+            "Ethernet4": 0
+          },
+          "issues": []
+        }
+      },
+      "passive": {
+        "red": {
+          "neighbors": {
+            "Ethernet0": "203.0.113.2",
+            "Ethernet4": "203.0.113.6"
+          },
+          "installed_paths": {
+            "Ethernet0": "203.0.113.2",
+            "Ethernet4": "203.0.113.6"
+          },
+          "elapsed_ms": 18935,
+          "stable": true,
+          "ingress_packets": {
+            "Ethernet0": 11,
+            "Ethernet4": 13
+          },
+          "issues": [
+            "unexpected-neighbor",
+            "unexpected-installed-path",
+            "neighbor-on-passive-interface"
+          ]
+        },
+        "blue": {
+          "neighbors": {
+            "Ethernet0": "203.0.113.1",
+            "Ethernet4": "203.0.113.5"
+          },
+          "installed_paths": {
+            "Ethernet0": "203.0.113.1",
+            "Ethernet4": "203.0.113.5"
+          },
+          "elapsed_ms": 20636,
+          "stable": true,
+          "ingress_packets": {
+            "Ethernet0": 11,
+            "Ethernet4": 13
+          },
+          "issues": [
+            "unexpected-neighbor",
+            "unexpected-installed-path",
+            "neighbor-on-passive-interface"
+          ]
+        }
+      },
+      "removed": {
+        "red": {
+          "neighbors": {
+            "Ethernet0": "203.0.113.2"
+          },
+          "installed_paths": {
+            "Ethernet0": "203.0.113.2",
+            "Ethernet4": "203.0.113.6"
+          },
+          "elapsed_ms": 19008,
+          "stable": true,
+          "ingress_packets": {
+            "Ethernet0": 11,
+            "Ethernet4": 13
+          },
+          "issues": [
+            "path-without-neighbor",
+            "unexpected-installed-path"
+          ]
+        },
+        "blue": {
+          "neighbors": {
+            "Ethernet0": "203.0.113.1"
+          },
+          "installed_paths": {
+            "Ethernet0": "203.0.113.1",
+            "Ethernet4": "203.0.113.5"
+          },
+          "elapsed_ms": 20642,
+          "stable": true,
+          "ingress_packets": {
+            "Ethernet0": 11,
+            "Ethernet4": 13
+          },
+          "issues": [
+            "path-without-neighbor",
+            "unexpected-installed-path"
+          ]
+        }
+      },
+      "disabled": {
+        "red": {
+          "process_present": false,
+          "rib": {},
+          "kernel": [],
+          "elapsed_ms": 5312
+        },
+        "blue": {
+          "process_present": false,
+          "rib": {},
+          "kernel": [],
+          "elapsed_ms": 5705
+        }
+      }
+    },
+    "missing": "A guest process ended during the disabled stage. The first trial did not record which child or its exit status."
+  },
+  {
+    "phase": "complete",
+    "started_utc": "2027-01-01T21:45:51.748852+00:00",
+    "finished_utc": "2027-01-01T21:48:54.496270+00:00",
+    "image": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+    "guest_sha256": "6fe20b66b3e075cd5498a592210bd3ed206988e63755991bebe59b714eab0a96",
+    "network": "none",
+    "artifact_sha256": "10890c65f01fcc706f978887cf96bf2f1a97df57faf211b8e654e5b7965b0629",
+    "observations": {
+      "baseline": {
+        "red": {
+          "neighbors": {
+            "Ethernet0": "203.0.113.2"
+          },
+          "installed_paths": {
+            "Ethernet0": "203.0.113.2"
+          },
+          "elapsed_ms": 18933,
+          "stable": true,
+          "ingress_packets": {
+            "Ethernet0": 24,
+            "Ethernet4": 0
+          },
+          "issues": []
+        },
+        "blue": {
+          "neighbors": {
+            "Ethernet0": "203.0.113.1"
+          },
+          "installed_paths": {
+            "Ethernet0": "203.0.113.1"
+          },
+          "elapsed_ms": 20690,
+          "stable": true,
+          "ingress_packets": {
+            "Ethernet0": 24,
+            "Ethernet4": 0
+          },
+          "issues": []
+        }
+      },
+      "passive": {
+        "red": {
+          "neighbors": {
+            "Ethernet0": "203.0.113.2",
+            "Ethernet4": "203.0.113.6"
+          },
+          "installed_paths": {
+            "Ethernet0": "203.0.113.2",
+            "Ethernet4": "203.0.113.6"
+          },
+          "elapsed_ms": 18985,
+          "stable": true,
+          "ingress_packets": {
+            "Ethernet0": 11,
+            "Ethernet4": 13
+          },
+          "issues": [
+            "unexpected-neighbor",
+            "unexpected-installed-path",
+            "neighbor-on-passive-interface"
+          ]
+        },
+        "blue": {
+          "neighbors": {
+            "Ethernet0": "203.0.113.1",
+            "Ethernet4": "203.0.113.5"
+          },
+          "installed_paths": {
+            "Ethernet0": "203.0.113.1",
+            "Ethernet4": "203.0.113.5"
+          },
+          "elapsed_ms": 20621,
+          "stable": true,
+          "ingress_packets": {
+            "Ethernet0": 11,
+            "Ethernet4": 13
+          },
+          "issues": [
+            "unexpected-neighbor",
+            "unexpected-installed-path",
+            "neighbor-on-passive-interface"
+          ]
+        }
+      },
+      "removed": {
+        "red": {
+          "neighbors": {
+            "Ethernet0": "203.0.113.2"
+          },
+          "installed_paths": {
+            "Ethernet0": "203.0.113.2",
+            "Ethernet4": "203.0.113.6"
+          },
+          "elapsed_ms": 18865,
+          "stable": true,
+          "ingress_packets": {
+            "Ethernet0": 11,
+            "Ethernet4": 13
+          },
+          "issues": [
+            "path-without-neighbor",
+            "unexpected-installed-path"
+          ]
+        },
+        "blue": {
+          "neighbors": {
+            "Ethernet0": "203.0.113.1"
+          },
+          "installed_paths": {
+            "Ethernet0": "203.0.113.1",
+            "Ethernet4": "203.0.113.5"
+          },
+          "elapsed_ms": 20495,
+          "stable": true,
+          "ingress_packets": {
+            "Ethernet0": 11,
+            "Ethernet4": 13
+          },
+          "issues": [
+            "path-without-neighbor",
+            "unexpected-installed-path"
+          ]
+        }
+      },
+      "disabled": {
+        "red": {
+          "process_present": false,
+          "rib": {},
+          "kernel": [],
+          "elapsed_ms": 5296,
+          "daemon_exit": -11
+        },
+        "blue": {
+          "process_present": false,
+          "rib": {},
+          "kernel": [],
+          "elapsed_ms": 5694,
+          "daemon_exit": -11
+        }
+      },
+      "reloaded": {
+        "red": {
+          "neighbors": {
+            "Ethernet0": "203.0.113.2"
+          },
+          "installed_paths": {
+            "Ethernet0": "203.0.113.2"
+          },
+          "elapsed_ms": 18986,
+          "stable": true,
+          "ingress_packets": {
+            "Ethernet0": 24,
+            "Ethernet4": 0
+          },
+          "issues": []
+        },
+        "blue": {
+          "neighbors": {
+            "Ethernet0": "203.0.113.1"
+          },
+          "installed_paths": {
+            "Ethernet0": "203.0.113.1"
+          },
+          "elapsed_ms": 20688,
+          "stable": true,
+          "ingress_packets": {
+            "Ethernet0": 24,
+            "Ethernet4": 0
+          },
+          "issues": []
+        }
+      },
+      "both-active": {
+        "red": {
+          "neighbors": {
+            "Ethernet0": "203.0.113.2",
+            "Ethernet4": "203.0.113.6"
+          },
+          "installed_paths": {
+            "Ethernet0": "203.0.113.2",
+            "Ethernet4": "203.0.113.6"
+          },
+          "elapsed_ms": 18980,
+          "stable": true,
+          "ingress_packets": {
+            "Ethernet0": 11,
+            "Ethernet4": 13
+          },
+          "issues": []
+        },
+        "blue": {
+          "neighbors": {
+            "Ethernet0": "203.0.113.1",
+            "Ethernet4": "203.0.113.5"
+          },
+          "installed_paths": {
+            "Ethernet0": "203.0.113.1",
+            "Ethernet4": "203.0.113.5"
+          },
+          "elapsed_ms": 20473,
+          "stable": true,
+          "ingress_packets": {
+            "Ethernet0": 11,
+            "Ethernet4": 13
+          },
+          "issues": []
+        }
+      },
+      "removed-active": {
+        "red": {
+          "neighbors": {
+            "Ethernet0": "203.0.113.2"
+          },
+          "installed_paths": {
+            "Ethernet0": "203.0.113.2",
+            "Ethernet4": "203.0.113.6"
+          },
+          "elapsed_ms": 19116,
+          "stable": true,
+          "ingress_packets": {
+            "Ethernet0": 11,
+            "Ethernet4": 13
+          },
+          "issues": [
+            "path-without-neighbor",
+            "unexpected-installed-path"
+          ]
+        },
+        "blue": {
+          "neighbors": {
+            "Ethernet0": "203.0.113.1"
+          },
+          "installed_paths": {
+            "Ethernet0": "203.0.113.1",
+            "Ethernet4": "203.0.113.5"
+          },
+          "elapsed_ms": 20821,
+          "stable": true,
+          "ingress_packets": {
+            "Ethernet0": 11,
+            "Ethernet4": 13
+          },
+          "issues": [
+            "path-without-neighbor",
+            "unexpected-installed-path"
+          ]
+        }
+      },
+      "disabled-again": {
+        "red": {
+          "process_present": false,
+          "rib": {},
+          "kernel": [],
+          "elapsed_ms": 5227,
+          "daemon_exit": -11
+        },
+        "blue": {
+          "process_present": false,
+          "rib": {},
+          "kernel": [],
+          "elapsed_ms": 5625,
+          "daemon_exit": -11
+        }
+      },
+      "final": {
+        "red": {
+          "neighbors": {
+            "Ethernet0": "203.0.113.2"
+          },
+          "installed_paths": {
+            "Ethernet0": "203.0.113.2"
+          },
+          "elapsed_ms": 18911,
+          "stable": true,
+          "ingress_packets": {
+            "Ethernet0": 24,
+            "Ethernet4": 0
+          },
+          "issues": []
+        },
+        "blue": {
+          "neighbors": {
+            "Ethernet0": "203.0.113.1"
+          },
+          "installed_paths": {
+            "Ethernet0": "203.0.113.1"
+          },
+          "elapsed_ms": 20645,
+          "stable": true,
+          "ingress_packets": {
+            "Ethernet0": 24,
+            "Ethernet4": 0
+          },
+          "issues": []
+        }
+      }
+    }
+  }
+]

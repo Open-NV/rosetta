@@ -151,6 +151,11 @@ def main():
                 "--routes", type=Path, help="Saved ip -4 -j route show exact PREFIX output"
             )
             cmd.add_argument(
+                "--frr-route",
+                type=Path,
+                help="Saved show ip route PREFIX json output (requires --prefix and --routes)",
+            )
+            cmd.add_argument(
                 "--running",
                 type=Path,
                 required=True,
@@ -723,6 +728,8 @@ def main():
             sys.stdout.write(convert(args.platform, _read_routing_file(args.input)))
             return
         if args.action == "check-sonic-frr-eigrp":
+            if args.frr_route is not None and (args.prefix is None or args.routes is None):
+                cli.error("--frr-route requires both --prefix and --routes")
             result = sonic_frr_eigrp.check(
                 _read_routing_file(args.input),
                 _read_routing_file(args.running),
@@ -730,6 +737,9 @@ def main():
                 args.expect_neighbor,
                 prefix=args.prefix,
                 routes=_read_routing_file(args.routes) if args.routes is not None else None,
+                frr_route=(
+                    _read_routing_file(args.frr_route) if args.frr_route is not None else None
+                ),
             )
             print(json.dumps(result, indent=2))
             if not result["matched"]:

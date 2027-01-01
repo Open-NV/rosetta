@@ -6,6 +6,8 @@ On the tested virtual switch, the routing software returned `passive-interface E
 
 Rosetta reads EIGRP configuration files for FRRouting (FRR) separately from the SONiC switch database. The [virtual lab](../lab/sonic/split/eigrp/README.md) started the routing processes directly. The packaged EIGRP process was disabled by default. Verify who loads the files, which services start and what survives a reboot on your own release.
 
+[Two independent follow-up trials](../lab/sonic/split/eigrp/README.md#what-happens-after-withdrawal) found the extra path after removing a network with and without a passive setting. Removing the entire EIGRP process interrupted routing and the daemons exited abnormally. Keep production deployment blocked for this case.
+
 ## Convert a Cisco configuration
 
 The [classic Cisco IOS example](../lab/sonic/split/eigrp/red-ios.cfg) selects one loopback address and the Ethernet link to a partner.
@@ -73,6 +75,33 @@ rosetta check-sonic-frr-eigrp partner.cfg --running running.cfg --neighbors peer
 ```
 
 Rosetta checks every gateway and interface in that Linux route against both the neighbor table and your allowed peers. An empty result, an unexpected path or a path with no neighbor fails the check. The route must be an IPv4 EIGRP route in the main table. An omitted route file leaves `installed_paths` null. An allowed neighbor need not be a selected path for every destination.
+
+### Compare FRR and Linux before accepting a rollback
+
+Save the output of `show ip route 192.0.2.2/32 json` in FRR and
+`ip -4 -j route show exact 192.0.2.2/32` in the matching Linux network
+namespace. Take both readings during the same stable interval. Use
+`--frr-route` alongside `--prefix` and `--routes` to check the FRR selection
+against the kernel. For a saved lab example, run this from the checkout.
+
+```sh
+sample=fixtures/captures/sonic/split/eigrp-recovery/removed
+rosetta check-sonic-frr-eigrp lab/sonic/split/eigrp/red-frr.cfg \
+  --running "$sample/running.cfg" --neighbors "$sample/neighbors.txt" \
+  --expect-neighbor Ethernet0=203.0.113.2 --prefix 192.0.2.2/32 \
+  --routes "$sample/kernel.json" --frr-route "$sample/frr.json"
+```
+
+In this example both tables agree. Both still include a path through a port
+that has lost its neighbor. The check exits with status 1 and reports
+`path-without-neighbor` and `unexpected-installed-path`. A path present only
+in Linux produces `frr-path-missing`. A path present only in FRR produces
+`frr-unexpected-path`. An incomplete or ambiguous file causes an input error.
+No addresses or port names appear in the summary.
+
+The comparison covers the default IPv4 table and one EIGRP destination.
+It cannot tell which link a packet used. For that, see the [paired Ethernet
+tests](../lab/sonic/split/eigrp/README.md#what-happens-after-withdrawal).
 
 ## Other FRR settings
 

@@ -30,6 +30,9 @@ def container_name(label):
         return NAME + "-extranet"
     if label == "opennv.rosetta.sonic.isis.lfa":
         return NAME + "-isis-lfa"
+    for variant in ("passive", "both-active"):
+        if label == "opennv.rosetta.sonic.eigrp.recovery." + variant:
+            return NAME + "-eigrp-" + variant
     # The two link trials have independent endpoint namespaces and ownership.
     for protocol in ("ospf6", "isis"):
         if label == "opennv.rosetta.sonic.link." + protocol:

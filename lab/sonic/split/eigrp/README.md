@@ -20,6 +20,29 @@ The clocks start after applying each change to both routers. The [records](../..
 
 Run `python -m lab.sonic.split.eigrp.paths` to repeat the live check. Exit code 1 flags a discrepancy. Exit code 2 means the trial was incomplete. To replay just the stored measurements, run `python -m pytest -q tests/opennv/test_sonic_frr_eigrp_paths.py`.
 
+## What happens after withdrawal?
+
+**Removing the network left a second forwarding path even when we never configured a passive port.** Two fresh pairs ran at the same time. Each pair used two Ethernet links and two FRR instances in one isolated SONiC VS container. The first started from a [Cisco IOS file](red-ios.cfg) and the second endpoint from an [IOS XE file](blue-iosxe.cfg). Rosetta converted both to FRR. Neither Cisco OS ran in these trials.
+
+| Check on each endpoint | [Passive trial](../../../../fixtures/captures/sonic/split/eigrp-recovery/passive.json) | [Both links active](../../../../fixtures/captures/sonic/split/eigrp-recovery/both-active.json) |
+| --- | --- | --- |
+| Original settings | 24 packets on Ethernet0 | 24 packets on Ethernet0 |
+| Add the second network | Unexpected second neighbor | Expected second neighbor |
+| Remove the second network | One neighbor, two installed paths | One neighbor, two installed paths |
+| Packets received after removal | 11 on Ethernet0, 13 on Ethernet4 | 11 on Ethernet0, 13 on Ethernet4 |
+| Remove the entire EIGRP process in the disposable lab | Route absent, daemon exited abnormally | Route absent, daemon exited abnormally |
+| Start fresh routing processes and reload the original files | All 24 on Ethernet0 | All 24 on Ethernet0 |
+
+Each traffic row describes one direction. Both directions gave the same counts. Both virtual links stayed up. The withdrawal samples started at least 18 seconds after the configuration change. The [earlier serial trials](../../../../fixtures/captures/sonic/split/eigrp-recovery/earlier.json) include an incomplete first attempt and a repeat that tracked the process exit.
+
+**Keep production deployment blocked.** Removing the [FRR EIGRP process](https://docs.frrouting.org/en/latest/eigrpd.html) interrupted routing. All four EIGRP daemons in the parallel trials exited with status `-11`. The lab restarted the affected children before restoring the files. We have no evidence that a production system would recover automatically. These tests don't establish the cause of the exit, normal SONiC startup behavior, Cisco interoperability or transit forwarding.
+
+### Repeat the comparison
+
+Replay the archived observations offline with `python -m pytest -q tests/opennv/test_sonic_eigrp_recovery.py`. The [operator example](../../../../docs/sonic-frr-eigrp.md#compare-frr-and-linux-before-accepting-a-rollback) compares the saved neighbor table, FRR paths and Linux routes.
+
+To run both isolated experiments on the pinned image, use `python -m lab.sonic.split.eigrp.recovery`. Each guest is capped at half a CPU and 512 MiB. The command prints measurements as JSON. Exit 1 reports discrepancies, including the unwanted path and process exits observed here. Exit 2 reports an incomplete guest measurement. The offline tests verify that Rosetta detects the recorded problems.
+
 ## What the image did
 
 The isolated SONiC VS image contains FRR 10.7.1. EIGRP was disabled in its daemon settings. The [guest program](guest.py) started two independent instances of zebra, mgmtd and eigrpd inside private network namespaces. Each had an Ethernet0 address in 203.0.113.0/30, an Ethernet4 address in 203.0.113.4/30 and a separate 192.0.2.1 or 192.0.2.2 loopback. Both links stayed up. Only Ethernet0 was supposed to form neighbors.

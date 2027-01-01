@@ -1,0 +1,23 @@
+[
+  {
+    "dst": "192.0.2.2",
+    "nhid": 25,
+    "protocol": "eigrp",
+    "metric": 20,
+    "flags": [],
+    "nexthops": [
+      {
+        "gateway": "203.0.113.2",
+        "dev": "Ethernet0",
+        "weight": 1,
+        "flags": []
+      },
+      {
+        "gateway": "203.0.113.6",
+        "dev": "Ethernet4",
+        "weight": 1,
+        "flags": []
+      }
+    ]
+  }
+]

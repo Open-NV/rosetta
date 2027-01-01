@@ -386,7 +386,59 @@ def _paths(prefix, routes):
     return result
 
 
-def check(intended, running, table, expected, *, prefix=None, routes=None):
+def _frr_paths(prefix, routes):
+    """Read active, installed paths from saved FRR ``show ip route ... json``."""
+    from .native import decode_json
+
+    _require(isinstance(prefix, str) and isinstance(routes, str) and len(routes) <= 65536)
+    try:
+        net = _prefix(prefix)
+    except ValueError:
+        raise ConfigError(ERROR) from None
+    rows = decode_json(routes)
+    _require(type(rows) is dict and len(rows) <= 1)
+    if not rows:
+        return set()
+    _require(set(rows) == {prefix})
+    entries = rows[prefix]
+    _require(type(entries) is list and len(entries) == 1)
+    row = entries[0]
+    _require(
+        isinstance(row, dict)
+        and row.get("prefix") == prefix
+        and row.get("protocol") == "eigrp"
+        and row.get("distance") == 90
+        and row.get("table") == 254
+        and row.get("vrfName") == "default"
+        and type(row.get("vrfId", 0)) is int
+        and row.get("vrfId", 0) == 0
+        and type(row.get("prefixLen", net.prefixlen)) is int
+        and row.get("prefixLen", net.prefixlen) == net.prefixlen
+        and all(row.get(key) is True for key in ("selected", "destSelected", "installed"))
+        and type(row.get("nexthops")) is list
+    )
+    paths = set()
+    seen = set()
+    for hop in row["nexthops"]:
+        _require(isinstance(hop, dict) and type(hop.get("fib")) is bool)
+        _require(hop.get("afi", "ipv4") == "ipv4" and type(hop.get("active")) is bool)
+        _require(isinstance(hop.get("interfaceName"), str) and isinstance(hop.get("ip"), str))
+        peer = _peer(hop["interfaceName"], hop["ip"])
+        _require(peer not in seen)
+        seen.add(peer)
+        if hop["fib"]:
+            _require(hop["active"])
+            paths.add(peer)
+    for key, count in (
+        ("internalNextHopNum", len(seen)),
+        ("internalNextHopActiveNum", sum(h["active"] for h in row["nexthops"])),
+        ("internalNextHopFibInstalledNum", len(paths)),
+    ):
+        _require(key not in row or (type(row[key]) is int and row[key] == count))
+    return paths
+
+
+def check(intended, running, table, expected, *, prefix=None, routes=None, frr_route=None):
     """Compare saved settings and all peers without printing addresses or port names."""
     wanted = parse(intended)[ROOT]
     current = parse(running)[ROOT]
@@ -406,7 +458,9 @@ def check(intended, running, table, expected, *, prefix=None, routes=None):
     if targets - actual:
         issues.append("expected-neighbor-missing")
     paths = None
-    if prefix is not None or routes is not None:
+    frr_paths = None
+    if prefix is not None or routes is not None or frr_route is not None:
+        _require(prefix is not None and routes is not None)
         paths = _paths(prefix, routes)
         if not paths:
             issues.append("missing-installed-route")
@@ -414,6 +468,12 @@ def check(intended, running, table, expected, *, prefix=None, routes=None):
             issues.append("path-without-neighbor")
         if paths - targets:
             issues.append("unexpected-installed-path")
+        if frr_route is not None:
+            frr_paths = _frr_paths(prefix, frr_route)
+            if paths - frr_paths:
+                issues.append("frr-path-missing")
+            if frr_paths - paths:
+                issues.append("frr-unexpected-path")
     for settings in (wanted, current):
         specific = {item["name"]: item["passive"] for item in settings.get("passive-interface", [])}
         if any(specific.get(port, settings.get("passive-default", False)) for port, _ in actual):
@@ -424,6 +484,7 @@ def check(intended, running, table, expected, *, prefix=None, routes=None):
         "expected_neighbors": len(targets),
         "observed_neighbors": len(actual),
         "installed_paths": None if paths is None else len(paths),
+        **({"frr_installed_paths": len(frr_paths)} if frr_paths is not None else {}),
         "issues": issues,
         "deployment_blocked": True,
     }

@@ -1,0 +1,10 @@
+{
+  "cloud_init_present": false,
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "manifest_sha256": "64a61af1f3c4c07bda5459b54d63962478eda7ad448a235514580711ab081af7",
+  "package_count": 791,
+  "versions": {
+    "systemd": "252.39-1~deb12u2",
+    "vyos-1x": "999.0-15632-g7c14251f8"
+  }
+}

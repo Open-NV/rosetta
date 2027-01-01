@@ -44,7 +44,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Boot and upgrade | P | [local-readback 845](#source-845) | — | [Vector 1](../../fixtures/typed/vyos.json#L4625) · [Strict 5](../../fixtures/research/vyos.json#L1319) | Image variables, install/boot modes, rollback, ISSU, warm restart, automatic firmware upgrades and line-card reloads |
 | Configuration transactions | V | [local-incomplete 1225](#source-1225) · [local-readback 1227](#source-1227) | [Path](../schema/search.md#match-vyos-configuration-transactions) | [Strict 1](../../fixtures/research/vyos.json#L927) | Archive, checkpoint, rollback, commit confirmed and persistence |
 | Event automation | V | [local-readback 806](#source-806) | [Path](../schema/search.md#match-vyos-event-automation) | [Strict 2](../../fixtures/research/vyos.json#L710) · [Inspect 1](../../fixtures/research/vyos.json#L983) | Applet, scheduler, event trigger, on-box script and restricted runtime |
-| Zero-touch provisioning | P | — | — | — | DHCP options, identity, bootstrap, template assignment, image drift |
+| Zero-touch provisioning | P | [local-incomplete 1802](#source-1802) · [documented 1803](#source-1803) | — | — | DHCP options, identity, bootstrap, template assignment, image drift |
 | Licensing | - | — | — | — | Entitlements, evaluation tags, feature gates and offline registration |
 
 ## API
@@ -1812,3 +1812,15 @@ A peer using PTP without the global transport and three explicit timestamp filte
 **local-mismatch** · [VyOS 2026.12.24-0014 rolling NTP timestamp recovery](../../fixtures/captures/vyos/ntp-review/recovery.json)
 
 The guest saved eth0 timestamping both alone and with receive-filter none. Both times chrony stopped responding and recovered after removal. The wildcard left chrony responsive. Physical timestamps and clock accuracy remain unverified.
+
+### Source 1802
+
+**local-incomplete** · [VyOS 2026.12.24-0014 generic rolling ISO](../../fixtures/captures/vyos/cloud/manifest.json)
+
+The signed live ISO manifest lists 791 packages and no cloud-init package. Use a cloud-init-enabled image to test first boot, save and restart.
+
+### Source 1803
+
+**documented** · [VyOS 1.5 cloud-init NoCloud](https://docs.vyos.io/en/1.5/automation/cloud-init.html#nocloud)
+
+The cloud image build and seed file are separate deployment inputs. Verify the ordered command payload on first boot and confirm settings survive removal of the seed.
