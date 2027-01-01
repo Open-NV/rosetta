@@ -9,6 +9,7 @@ python -m tools.replay_snippets --feature 'Route reflection'
 python -m tools.replay_snippets --platform vyos --feature 'Packet capture'
 python -m tools.replay_snippets --platform iosxe --feature 'TLS inspection'
 python -m tools.replay_snippets --feature 'Configuration transactions'
+python -m tools.replay_snippets --feature 'MACsec policy' --feature 'MACsec forwarding' --jobs 4
 python -m tools.replay_snippets --platform eos --feature Licensing --feature 'MACsec policy'
 python -m tools.replay_snippets --feature 'Environmental alarms' --jobs 4
 python -m tools.replay_snippets --feature DHCPv6 --jobs 4

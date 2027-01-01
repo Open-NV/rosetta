@@ -1,0 +1,19 @@
+{
+  "openconfig-macsec:macsec": {
+    "mka": {
+      "policies": {
+        "policy": [
+          {
+            "name": "LAB",
+            "config": {
+              "name": "LAB",
+              "macsec-cipher-suite": ["GCM_AES_XPN_256"],
+              "key-server-priority": 96,
+              "include-sci": true
+            }
+          }
+        ]
+      }
+    }
+  }
+}

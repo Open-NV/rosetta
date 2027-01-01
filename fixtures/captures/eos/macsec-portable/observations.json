@@ -1,0 +1,289 @@
+{
+  "complete": true,
+  "observations": {
+    "xe": {
+      "candidate": {
+        "platform": "iosxe",
+        "source": "mka policy LAB\n macsec-cipher-suite gcm-aes-xpn-256\n key-server priority 32\n",
+        "openconfig": {
+          "openconfig-macsec:macsec": {
+            "mka": {
+              "policies": {
+                "policy": [
+                  {
+                    "name": "LAB",
+                    "config": {
+                      "name": "LAB",
+                      "key-server-priority": 32,
+                      "macsec-cipher-suite": [
+                        "GCM_AES_XPN_256"
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "target": "mac security\n profile LAB\n  cipher aes256-gcm-xpn\n  mka key-server priority 32\n !\n!\n"
+      },
+      "outcomes": [
+        "prompt",
+        "prompt",
+        "prompt",
+        "prompt"
+      ],
+      "readback": [
+        "mac security\n profile LAB\n  cipher aes256-gcm-xpn\n  mka key-server priority 32\n",
+        "mac security\n profile LAB\n  cipher aes256-gcm-xpn\n  mka key-server priority 32\n"
+      ],
+      "removed": [
+        "",
+        ""
+      ]
+    },
+    "xr": {
+      "candidate": {
+        "platform": "iosxr",
+        "source": "macsec-policy LAB\n cipher-suite GCM-AES-XPN-256\n key-server-priority 7\n",
+        "openconfig": {
+          "openconfig-macsec:macsec": {
+            "mka": {
+              "policies": {
+                "policy": [
+                  {
+                    "name": "LAB",
+                    "config": {
+                      "name": "LAB",
+                      "key-server-priority": 7,
+                      "macsec-cipher-suite": [
+                        "GCM_AES_XPN_256"
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "target": "mac security\n profile LAB\n  cipher aes256-gcm-xpn\n  mka key-server priority 7\n !\n!\n"
+      },
+      "outcomes": [
+        "prompt",
+        "prompt",
+        "prompt",
+        "prompt"
+      ],
+      "readback": [
+        "mac security\n profile LAB\n  cipher aes256-gcm-xpn\n  mka key-server priority 7\n",
+        "mac security\n profile LAB\n  cipher aes256-gcm-xpn\n  mka key-server priority 7\n"
+      ],
+      "removed": [
+        "",
+        ""
+      ]
+    },
+    "nx-sci": {
+      "candidate": {
+        "platform": "nxos",
+        "source": "macsec policy LAB\n cipher-suite GCM-AES-XPN-256\n key-server-priority 96\n include-sci\n",
+        "openconfig": {
+          "openconfig-macsec:macsec": {
+            "mka": {
+              "policies": {
+                "policy": [
+                  {
+                    "name": "LAB",
+                    "config": {
+                      "name": "LAB",
+                      "key-server-priority": 96,
+                      "include-sci": true,
+                      "macsec-cipher-suite": [
+                        "GCM_AES_XPN_256"
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "target": "mac security\n profile LAB\n  cipher aes256-gcm-xpn\n  mka key-server priority 96\n  sci\n !\n!\n"
+      },
+      "outcomes": [
+        "prompt",
+        "prompt",
+        "prompt",
+        "prompt",
+        "prompt"
+      ],
+      "readback": [
+        "mac security\n profile LAB\n  cipher aes256-gcm-xpn\n  mka key-server priority 96\n  sci\n",
+        "mac security\n profile LAB\n  cipher aes256-gcm-xpn\n  mka key-server priority 96\n  sci\n"
+      ],
+      "removed": [
+        "",
+        ""
+      ]
+    },
+    "nx-zero": {
+      "candidate": {
+        "platform": "nxos",
+        "source": "macsec policy LAB\n key-server-priority 0\n",
+        "openconfig": {
+          "openconfig-macsec:macsec": {
+            "mka": {
+              "policies": {
+                "policy": [
+                  {
+                    "name": "LAB",
+                    "config": {
+                      "name": "LAB",
+                      "key-server-priority": 0
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "target": "mac security\n profile LAB\n  mka key-server priority 0\n !\n!\n"
+      },
+      "outcomes": [
+        "prompt",
+        "prompt",
+        "prompt"
+      ],
+      "readback": [
+        "mac security\n profile LAB\n  mka key-server priority 0\n",
+        "mac security\n profile LAB\n  mka key-server priority 0\n"
+      ],
+      "removed": [
+        "",
+        ""
+      ]
+    },
+    "xe-managed-rekey": {
+      "candidate": {
+        "platform": "iosxe_sdwan",
+        "source": "mka policy LAB\n macsec-cipher-suite gcm-aes-xpn-256\n key-server priority 10\n sak-rekey interval 600\n",
+        "openconfig": {
+          "openconfig-macsec:macsec": {
+            "mka": {
+              "policies": {
+                "policy": [
+                  {
+                    "name": "LAB",
+                    "config": {
+                      "name": "LAB",
+                      "key-server-priority": 10,
+                      "sak-rekey-interval": 600,
+                      "macsec-cipher-suite": [
+                        "GCM_AES_XPN_256"
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "target": "mac security\n profile LAB\n  cipher aes256-gcm-xpn\n  mka key-server priority 10\n  mka session rekey-period 600\n !\n!\n"
+      },
+      "outcomes": [
+        "prompt",
+        "prompt",
+        "prompt",
+        "prompt",
+        "prompt"
+      ],
+      "readback": [
+        "mac security\n profile LAB\n  cipher aes256-gcm-xpn\n  mka key-server priority 10\n  mka session rekey-period 600\n",
+        "mac security\n profile LAB\n  cipher aes256-gcm-xpn\n  mka key-server priority 10\n  mka session rekey-period 600\n"
+      ],
+      "removed": [
+        "",
+        ""
+      ]
+    },
+    "xe-managed-min": {
+      "candidate": {
+        "platform": "iosxe_sdwan",
+        "source": "mka policy LAB\n key-server priority 11\n sak-rekey interval 30\n",
+        "openconfig": {
+          "openconfig-macsec:macsec": {
+            "mka": {
+              "policies": {
+                "policy": [
+                  {
+                    "name": "LAB",
+                    "config": {
+                      "name": "LAB",
+                      "key-server-priority": 11,
+                      "sak-rekey-interval": 30
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "target": "mac security\n profile LAB\n  mka key-server priority 11\n  mka session rekey-period 30\n !\n!\n"
+      },
+      "outcomes": [
+        "prompt",
+        "prompt",
+        "prompt",
+        "prompt"
+      ],
+      "readback": [
+        "mac security\n profile LAB\n  mka key-server priority 11\n  mka session rekey-period 30\n",
+        "mac security\n profile LAB\n  mka key-server priority 11\n  mka session rekey-period 30\n"
+      ],
+      "removed": [
+        "",
+        ""
+      ]
+    },
+    "xe-managed-max": {
+      "candidate": {
+        "platform": "iosxe_sdwan",
+        "source": "mka policy LAB\n key-server priority 12\n sak-rekey interval 65535\n",
+        "openconfig": {
+          "openconfig-macsec:macsec": {
+            "mka": {
+              "policies": {
+                "policy": [
+                  {
+                    "name": "LAB",
+                    "config": {
+                      "name": "LAB",
+                      "key-server-priority": 12,
+                      "sak-rekey-interval": 65535
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "target": "mac security\n profile LAB\n  mka key-server priority 12\n  mka session rekey-period 65535\n !\n!\n"
+      },
+      "outcomes": [
+        "prompt",
+        "prompt",
+        "prompt",
+        "prompt"
+      ],
+      "readback": [
+        "mac security\n profile LAB\n  mka key-server priority 12\n  mka session rekey-period 65535\n",
+        "mac security\n profile LAB\n  mka key-server priority 12\n  mka session rekey-period 65535\n"
+      ],
+      "removed": [
+        "",
+        ""
+      ]
+    }
+  },
+  "before": ""
+}

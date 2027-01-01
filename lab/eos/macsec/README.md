@@ -1,5 +1,7 @@
 # How EOS reports two MACsec settings
 
+[Translate seven Cisco policies in one cEOS boot](../../../docs/openconfig-macsec.md) with `python -m lab.batch --eos macsec-portable --sonic-macsec`.
+
 See the [license and status trials](../../../docs/eos-licensing.md) for a separate comparison of a saved profile, the license indicator and the number of secured interfaces.
 
 **cEOS returned an explicit permission for unprotected traffic in the running configuration.** It removed that line when we withdrew the permission. It also kept the secure channel identifier (SCI) setting independent. Both reads agreed at every step.
@@ -29,7 +31,7 @@ Replay the saved results locally without Docker.
 python -m pytest -q tests/opennv/test_eos_macsec_profile.py
 ```
 
-To repeat the device trial, use the [verified local cEOS image](../README.md) with no other network guest running. The runner launches one isolated switch with a one-CPU limit and removes it on exit.
+To repeat the device trial, use the [verified local cEOS image](../README.md) in its own isolated container. The runner launches one isolated switch with a one-CPU limit and removes it on exit.
 
 ```sh
 cache=$(mktemp -d)

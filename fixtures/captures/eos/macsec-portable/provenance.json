@@ -1,0 +1,68 @@
+{
+  "platform": "eos",
+  "version": "cEOSarm-lab 4.35.8M",
+  "docker_image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "container": {
+    "network": "none",
+    "cpu_limit": 1,
+    "memory_limit_bytes": 3221225472,
+    "mounts": 0
+  },
+  "runner_revision": "5dc3f81e1ece5cd35477f20da508bc2893a6a891",
+  "runner_sha256": {
+    "lab/batch.py": "73a510e9b8f25b8bd3e44fe50f65bdfff42d36ba5c6c89724beb91c68ee01360",
+    "lab/eos/run.sh": "126b396004b65567fba334ecbbe26169c14a3ef87c94794ad8306ac216fa72f6",
+    "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+    "lab/eos/campaign/run.py": "e5ae90f3e7cd6cd71728ac46e649e57ca98ce39b01c878aad2564b0e50a60a3d",
+    "lab/eos/macsec/probe.py": "130688f3544339df1b6010ea3f43d80a37e018018661287eca10126f5da0ca62",
+    "lab/eos/macsec/portable.py": "35e1eb2519b48115f65ad6bbdf830524d5e10047d7d0954f433062827bc84695",
+    "lab/sonic/run.sh": "7c1ad73029c34dae83ede36da3d96c60ca9179abc1aa8d4ae1281d09988a64c0",
+    "lab/sonic/macsec/probe.py": "6f635240f26aa952c22cb68fddbd1207d0675860445311a72381bdfb6ab1a384",
+    "lab/sonic/macsec/report.py": "bd064ecea4431c0976d70e166d24adcdef2f4adae4903a9cee1fce6c29a9c7b8",
+    "opennv_rosetta/openconfig.py": "8a3bc843b637c89c1a48bb8a3ee5b821f520c15f60e0b25c92e7759822e14192",
+    "opennv_rosetta/macsec.py": "ae30fb217abc2758702c7275d7c3fedc441adbe97d47073b296cf05c18ddc5c8",
+    "opennv_rosetta/openconfig_macsec.py": "32c94b35760f24975c176f4aee66d5c52859b716a473042beb1e1e0f705554e0"
+  },
+  "started_utc": "2027-01-01T20:19:18Z",
+  "finished_utc": "2027-01-01T20:20:40Z",
+  "batch": {
+    "results": {
+      "sonic-macsec": {
+        "inputs": [
+          "macsec-metadata"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 37.2,
+        "passed": 4,
+        "failed": 0
+      },
+      "eos": {
+        "inputs": [
+          "macsec-portable"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 80.4,
+        "passed": 7,
+        "failed": 0
+      }
+    },
+    "simultaneously_running": [
+      "eos",
+      "sonic-macsec"
+    ],
+    "observed_overlaps": [
+      [
+        "eos",
+        "sonic-macsec"
+      ]
+    ],
+    "elapsed_seconds": 81.6
+  },
+  "removed": true,
+  "artifact_sha256": {
+    "fixtures/captures/eos/macsec-portable/observations.json": "c0fe7cd2ab8d25ae1fecf2bc3e4c261a08569c68675c752aad7c7423d16e2fd6",
+    "fixtures/captures/sonic/macsec/parallel.json": "ce95beea9bc0ab45ff598c48b0b247e9c1c331a748214f58612e41147f04d022"
+  },
+  "scope": "One unbound EOS profile per translation, two configuration reads and two checks after removal. SONiC compares two stored tables. No physical port, key exchange, controller or traffic test."
+}

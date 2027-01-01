@@ -1,5 +1,7 @@
 # MACsec profile boundaries
 
+[Translate a Cisco policy to Arista EOS through OpenConfig](openconfig-macsec.md). The example carries the cipher, key server priority and SCI setting. It contains no keys.
+
 [The Arista Ethernet WAN test](../lab/eos/l2_forwarding/README.md) found that a destination entered from a MACsec profile affected the entire switch. Rosetta separates EOS global EAPoL settings, flow control encryption and FIPS restrictions from profile-specific key retirement.
 
 **IOS XR satellite exception.** Cisco [excludes MACsec on ASR 9000-hosted 8011 satellite port extenders in XR 26.2.1](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/nv-systems/configuration/guide/b-nv-system-cg-asr9000-26xx.pdf#page=57). Check the [satellite model, host line card and release](xr-satellite.md) independently of local port capabilities.

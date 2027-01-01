@@ -1,0 +1,100 @@
+{
+  "scope": "isolated CONFIG_DB equality for two synthetic tables",
+  "archive_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "probe_sha256": "6f635240f26aa952c22cb68fddbd1207d0675860445311a72381bdfb6ab1a384",
+  "limits": {
+    "container_name": "opennv-rosetta-lab-sonic",
+    "network": "none",
+    "cpus": 1,
+    "memory_bytes": 3221225472,
+    "host_mounts": false,
+    "privileged": false
+  },
+  "checks": [
+    {
+      "name": "base",
+      "public_input": {
+        "MACSEC_PROFILE": {
+          "LAB_PROFILE": {
+            "priority": "64",
+            "cipher_suite": "GCM-AES-128",
+            "policy": "security"
+          }
+        },
+        "PORT": {
+          "Ethernet0": {
+            "macsec": "LAB_PROFILE"
+          }
+        }
+      },
+      "exact_match_in_guest": true
+    },
+    {
+      "name": "sci",
+      "public_input": {
+        "MACSEC_PROFILE": {
+          "LAB_PROFILE": {
+            "priority": "64",
+            "cipher_suite": "GCM-AES-128",
+            "policy": "security",
+            "enable_replay_protect": "true",
+            "send_sci": "true"
+          }
+        },
+        "PORT": {
+          "Ethernet0": {
+            "macsec": "LAB_PROFILE"
+          }
+        }
+      },
+      "exact_match_in_guest": true
+    },
+    {
+      "name": "window",
+      "public_input": {
+        "MACSEC_PROFILE": {
+          "LAB_PROFILE": {
+            "priority": "32",
+            "cipher_suite": "GCM-AES-256",
+            "policy": "security",
+            "enable_replay_protect": "true",
+            "replay_window": "128",
+            "send_sci": "false"
+          }
+        },
+        "PORT": {
+          "Ethernet0": {
+            "macsec": "LAB_PROFILE"
+          }
+        }
+      },
+      "exact_match_in_guest": true
+    },
+    {
+      "name": "xpn",
+      "public_input": {
+        "MACSEC_PROFILE": {
+          "LAB_PROFILE": {
+            "priority": "128",
+            "cipher_suite": "GCM-AES-XPN-256",
+            "policy": "security",
+            "rekey_period": "3600",
+            "enable_replay_protect": "false",
+            "send_sci": "true"
+          }
+        },
+        "PORT": {
+          "Ethernet0": {
+            "macsec": "LAB_PROFILE"
+          }
+        }
+      },
+      "exact_match_in_guest": true
+    }
+  ],
+  "forwarding_verified": false,
+  "credential_validity_verified": false,
+  "observed_utc": "2027-01-01T20:19:34.898528+00:00"
+}

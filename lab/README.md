@@ -17,6 +17,8 @@ Standalone trials include [SONiC fabric](sonic/README.md#priority-maps-schedulin
 
 ## Parallel lab batches
 
+[MACsec policy checks](../docs/openconfig-macsec.md) run seven Cisco translations on one cEOS switch alongside four SONiC database comparisons. Run `python -m lab.batch --eos macsec-portable --sonic-macsec`. Add `--plan` to check capacity without starting guests.
+
 [The route reflector test](../docs/openconfig-bgp-reflection.md) ran two local BGP clients on cEOS alongside six SONiC database checks in 60.5 seconds. Preview it with `python -m lab.batch --eos bgp-reflector --sonic campaign-reflector-6.json --plan`.
 
 [Arista and SONiC ran together](eos/learning/README.md) for a MAC learning test. One switch sent and received Ethernet frames while the other returned seven database examples. Both guests were removed in under three minutes.
