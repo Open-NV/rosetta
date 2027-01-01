@@ -60,6 +60,8 @@ Preview the [OSPFv2 path tests](../docs/ospf-paths.md) with `python -m lab.batch
 
 ## Individual lab checks
 
+For [Arista licensing and MACsec status](../docs/eos-licensing.md), `--eos license-help` checks command help and the hardware entropy setting. A separate `--eos macsec-status` run samples an unused guest before adding and removing a detached profile. Neither trial changes licenses.
+
 [VyOS bridge isolation](vyos/bridgeisolation/README.md) checks traffic in both directions before, during and after protection. The [saved trial](../fixtures/captures/vyos/bridgeisolation/trial-1.json) includes the one-port control and the two-port block.
 
 The [Catalyst Ethernet handoff](../docs/iosxe-handoff.md) links a combined model and 99 individual configuration changes to an [isolated serial plan](c8000v/README.md#ethernet-handoff). [Two fresh guests](../docs/iosxe-handoff.md#catalyst-8000v-171805-results) matched 29 of 54 settings across all four post-change reads and rejected the same two commands.

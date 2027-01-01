@@ -4,7 +4,7 @@
 
 Lab target — [cEOS-lab](https://www.arista.com/en/support/software-download) ARM on Apple Silicon.
 
-Of 212 feature families, **155** have primary examples, **139** have strict offline cases and **125** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 212 feature families, **156** have primary examples, **140** have strict offline cases and **125** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -44,7 +44,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Configuration transactions | V | [local-readback 1121](#source-1121) · [local-readback 1122](#source-1122) · [local-readback 1722](#source-1722) | — | [Inspect 1](../../fixtures/research/eos.json#L724) | Archive, checkpoint, rollback, commit confirmed and persistence |
 | Event automation | V | [local-readback 1108](#source-1108) | — | [Vector 3](../../fixtures/typed/eos.json#L5807) · [Strict 3](../../fixtures/research/eos.json#L1095) | Applet, scheduler, event trigger, on-box script and restricted runtime |
 | Zero-touch provisioning | P | [documented 390](#source-390) · [local-incomplete 1576](#source-1576) · [local-readback 1577](#source-1577) · [local-operation 1578](#source-1578) | — | — | DHCP options, identity, bootstrap, template assignment, image drift |
-| Licensing | P | — | — | — | Entitlements, evaluation tags, feature gates and offline registration |
+| Licensing | P | [documented 1760](#source-1760) · [caveat 1761](#source-1761) · [local-syntax 1762](#source-1762) · [local-incomplete 1763](#source-1763) · [local-mismatch 1765](#source-1765) · [local-operation 1766](#source-1766) | — | [Strict 4](../../fixtures/research/eos.json#L4469) | Entitlements, evaluation tags, feature gates and offline registration |
 
 ## API
 
@@ -242,7 +242,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Control-plane policing | P | [local-incomplete 851](#source-851) · [local-incomplete 852](#source-852) · [local-incomplete 853](#source-853) · [local-incomplete 854](#source-854) · [local-rejection 855](#source-855) | — | [Vector 1](../../fixtures/typed/eos.json#L4827) · [Strict 6](../../fixtures/research/eos.json#L2131) · [Inspect 1](../../fixtures/research/eos.json#L577) | Class maps, system policies, ACL match, exception rates and punt paths |
 | Firewall | ? | — | — | — | Zones, pairs, state, inspect, default actions, groups, logs, session timeouts, CGN TCP sequence checks and return filters |
 | Threat and content policy | - | — | — | — | IDS/IPS, URL filtering, app classification, update feeds and inspection |
-| MACsec policy | P | [documented 1458](#source-1458) · [local-readback 1460](#source-1460) · [local-mismatch 1461](#source-1461) · [local-readback 1462](#source-1462) · [local-rejection 1463](#source-1463) · [documented 1558](#source-1558) · [local-readback 1559](#source-1559) · [documented 1690](#source-1690) · [local-incomplete 1693](#source-1693) · [local-incomplete 1694](#source-1694) · [local-rejection 1696](#source-1696) · [local-readback 1697](#source-1697) | [Path](../schema/search.md#match-eos-macsec-policy) | [Vector 24](../../fixtures/typed/eos.json#L515) · [Strict 22](../../fixtures/research/eos.json#L4014) · [Inspect 2](../../fixtures/research/eos.json#L87) | MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay |
+| MACsec policy | P | [documented 1458](#source-1458) · [local-readback 1460](#source-1460) · [local-mismatch 1461](#source-1461) · [local-readback 1462](#source-1462) · [local-rejection 1463](#source-1463) · [documented 1558](#source-1558) · [local-readback 1559](#source-1559) · [documented 1690](#source-1690) · [local-incomplete 1693](#source-1693) · [local-incomplete 1694](#source-1694) · [local-rejection 1696](#source-1696) · [local-readback 1697](#source-1697) · [documented 1760](#source-1760) · [local-rejection 1764](#source-1764) · [local-mismatch 1765](#source-1765) · [local-operation 1766](#source-1766) · [local-readback 1767](#source-1767) | [Path](../schema/search.md#match-eos-macsec-policy) | [Vector 24](../../fixtures/typed/eos.json#L515) · [Strict 29](../../fixtures/research/eos.json#L4014) · [Inspect 2](../../fixtures/research/eos.json#L87) | MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay |
 | MACsec forwarding | H | [documented 1263](#source-1263) · [documented 1691](#source-1691) · [local-rejection 1692](#source-1692) · [local-rejection 1695](#source-1695) | — | [Vector 2](../../fixtures/typed/eos.json#L5279) · [Strict 11](../../fixtures/research/eos.json#L3321) · [Plan 3](../../fixtures/hardware/eos.json#L57) | Endpoint key rollover, peer fallback, encrypted packet counters, replay drops, line rate and separate tagged frame transit |
 | IPsec and IKE | P | — | — | [Strict 2](../../fixtures/research/eos.json#L955) | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD, rekey and OSPFv3 transport protection where applicable |
 | Remote access | - | — | — | — | IKEv2, TLS VPNs, user pools, split routing, accounting and policy |
@@ -2921,3 +2921,51 @@ The first readback selector stopped at an unexpected setting. The second run tim
 **local-readback** · [cEOSarm 4.35.8M OSPFv2 paths in two VRFs](../../fixtures/captures/ospf-paths/eos-3.json)
 
 In the default table and LAB27, two reads per step matched eight explicit values from 1 through 128, reset and cleanup. These are configured ceilings. The trial did not install 128 paths or measure an ASIC.
+
+### Source 1760
+
+**documented** · [Arista EOS 4.37.1F MACsec licensing](https://www.arista.com/en/um-eos/eos-data-plane-security)
+
+JSON-backed license import and update are actions. The two in-configuration removals are specific to the compatibility form under mac security. Confirm product, entitlement, impact and recovery on the real switch.
+
+### Source 1761
+
+**caveat** · [Arista vEOS and CloudEOS Router license management](https://www.arista.com/en/cg-veos-router/veos-router-license-management)
+
+Router license files and show commands are release-specific. A command or file name alone does not establish an entitlement. No registration, import or update was performed.
+
+### Source 1762
+
+**local-syntax** · [cEOSarm 4.35.8M license command help](../../fixtures/captures/eos/licensing/help.json)
+
+Two samples showed import and update in EXEC and global configuration. The MAC security mode separately offered license under no and default. No license material or activation action was used.
+
+### Source 1763
+
+**local-incomplete** · [cEOSarm 4.35.8M license command help](../../fixtures/captures/eos/licensing/help.json)
+
+No recognized argument keywords followed license import. The probe did not establish usable local file syntax, installation or entitlement.
+
+### Source 1764
+
+**local-rejection** · [cEOSarm 4.35.8M management security entropy](../../fixtures/captures/eos/licensing/help.json)
+
+The hardware entropy request returned a diagnostic. Two configuration reads omitted the setting. This does not determine support on physical switches.
+
+### Source 1765
+
+**local-mismatch** · [cEOSarm 4.35.8M MACsec status trial 1](../../fixtures/captures/eos/licensing/status-1.json)
+
+With a saved unbound profile, successive status reads changed from disabled to enabled. Both active profiles and secured interfaces stayed at zero. The original scorer also rejected lower-case status labels.
+
+### Source 1766
+
+**local-operation** · [cEOSarm 4.35.8M MACsec status repeat](../../fixtures/captures/eos/licensing/status-2.json)
+
+The switch reported disabled in seven startup samples and two baseline samples. The status changed to enabled with the detached profile and remained enabled after removal. Zero active profiles and zero secured interfaces throughout. No entitlement or protected traffic inference.
+
+### Source 1767
+
+**local-readback** · [cEOSarm 4.35.8M MACsec detached profile repeat](../../fixtures/captures/eos/licensing/status-2.json)
+
+Two reads each of the initial configuration, detached LAB profile with priority 32 and removal matched. No port was attached.

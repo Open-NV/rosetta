@@ -11,7 +11,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [334](../fixtures/research/iosxe_sdwan.json) | 324 | 0 | 105 |
 | nxos | [246](../fixtures/typed/nxos.json) | [469](../fixtures/research/nxos.json) | 443 | 0 | 150 |
 | iosxr | [192](../fixtures/typed/iosxr.json) | [589](../fixtures/research/iosxr.json) | 514 | 52 | 145 |
-| eos | [260](../fixtures/typed/eos.json) | [638](../fixtures/research/eos.json) | 617 | 0 | 167 |
+| eos | [260](../fixtures/typed/eos.json) | [649](../fixtures/research/eos.json) | 628 | 0 | 168 |
 | sonic | [147](../fixtures/typed/sonic.json) | [737](../fixtures/research/sonic.json) | 725 | 0 | 195 |
 | vyos | [260](../fixtures/typed/vyos.json) | [644](../fixtures/research/vyos.json) | 633 | 0 | 179 |
 
@@ -3396,6 +3396,17 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-ospf-paths-vrf-64 | ecmp | Typed | [Source](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2) |
 | eos-ospf-paths-128 | ecmp | Typed | [Source](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2) |
 | eos-ospf-paths-vrf-128 | ecmp | Typed | [Source](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2) |
+| eos-license-no-macsec | licensing | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
+| eos-license-no-with-profile | licensing | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
+| eos-license-default-macsec | licensing | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
+| eos-license-default-with-profile | licensing | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
+| eos-macsec-management-entropy | macsec-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
+| eos-macsec-management-entropy-fips | macsec-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
+| eos-macsec-management-entropy-profile | macsec-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
+| eos-macsec-management-entropy-frame-control | macsec-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
+| eos-macsec-status-detached | macsec-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
+| eos-macsec-status-attached | macsec-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
+| eos-macsec-status-pair | macsec-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
 
 ## sonic
 

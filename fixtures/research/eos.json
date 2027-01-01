@@ -4464,5 +4464,82 @@
     "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2",
     "assumption": "EOS limits vary by ASIC. Verify the platform maximum, provision any named VRF and check installed routes separately.",
     "native": "router ospf 28 vrf LAB27\n router-id 192.0.2.28\n maximum-paths 128\n"
+  },
+  {
+    "id": "eos-license-no-macsec",
+    "feature": "licensing",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "assumption": "Offline removal request for the in-configuration MACsec license. Check entitlement and rollback before any change. No import or status is implied.",
+    "native": "mac security\n   no license\n"
+  },
+  {
+    "id": "eos-license-no-with-profile",
+    "feature": "licensing",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "assumption": "Offline removal request for the in-configuration MACsec license. Check entitlement and rollback before any change. No import or status is implied. Preserve the independent, detached profile.",
+    "native": "mac security\n   no license\n   profile LAB\n      mka key-server priority 32\n"
+  },
+  {
+    "id": "eos-license-default-macsec",
+    "feature": "licensing",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "assumption": "Offline removal request for the in-configuration MACsec license. Check entitlement and rollback before any change. No import or status is implied.",
+    "native": "mac security\n   default license\n"
+  },
+  {
+    "id": "eos-license-default-with-profile",
+    "feature": "licensing",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "assumption": "Offline removal request for the in-configuration MACsec license. Check entitlement and rollback before any change. No import or status is implied. Preserve the independent, detached profile.",
+    "native": "mac security\n   default license\n   profile LAB\n      mka key-server priority 32\n"
+  },
+  {
+    "id": "eos-macsec-management-entropy",
+    "feature": "macsec-policy",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "assumption": "The EOS reference places this request under management security. cEOSarm 4.35.8M returned a diagnostic and did not retain it. Verify availability on the target hardware.",
+    "native": "management security\n   entropy source hardware\n"
+  },
+  {
+    "id": "eos-macsec-management-entropy-fips",
+    "feature": "macsec-policy",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "assumption": "The EOS reference places this request under management security. cEOSarm 4.35.8M returned a diagnostic and did not retain it. Verify availability on the target hardware. Synthetic combination with a separate MAC security stanza.",
+    "native": "management security\n   entropy source hardware\n!\nmac security\n   fips restrictions\n"
+  },
+  {
+    "id": "eos-macsec-management-entropy-profile",
+    "feature": "macsec-policy",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "assumption": "The EOS reference places this request under management security. cEOSarm 4.35.8M returned a diagnostic and did not retain it. Verify availability on the target hardware. Synthetic combination with a separate MAC security stanza.",
+    "native": "management security\n   entropy source hardware\n!\nmac security\n   profile LAB\n      mka key-server priority 32\n"
+  },
+  {
+    "id": "eos-macsec-management-entropy-frame-control",
+    "feature": "macsec-policy",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "assumption": "The EOS reference places this request under management security. cEOSarm 4.35.8M returned a diagnostic and did not retain it. Verify availability on the target hardware. Synthetic combination with a separate MAC security stanza.",
+    "native": "management security\n   entropy source hardware\n!\nmac security\n   l2-protocol ethernet-flow-control encrypt\n"
+  },
+  {
+    "id": "eos-macsec-status-detached",
+    "feature": "macsec-policy",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "assumption": "Keyless example for comparing configuration against switch-wide MACsec status. The count of secured ports cannot identify which link is encrypted.",
+    "native": "mac security\n profile LAB\n  mka key-server priority 32\n"
+  },
+  {
+    "id": "eos-macsec-status-attached",
+    "feature": "macsec-policy",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "assumption": "Keyless example for comparing configuration against switch-wide MACsec status. The count of secured ports cannot identify which link is encrypted.",
+    "native": "mac security\n profile LAB\n  mka key-server priority 32\n!\ninterface Ethernet1\n mac security profile LAB\n"
+  },
+  {
+    "id": "eos-macsec-status-pair",
+    "feature": "macsec-policy",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "assumption": "Keyless example for comparing configuration against switch-wide MACsec status. The count of secured ports cannot identify which link is encrypted.",
+    "native": "mac security\n profile LAB\n  mka key-server priority 32\n!\ninterface Ethernet1\n mac security profile LAB\n!\ninterface Ethernet2\n mac security profile LAB\n"
   }
 ]

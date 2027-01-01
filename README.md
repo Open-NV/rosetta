@@ -187,7 +187,7 @@ Use the Rosetta name as the OS argument in each command. For SONiC, use `sonic` 
 | Cisco IOS XE (SD-WAN managed) | `iosxe_sdwan` | 146 |
 | Cisco NX-OS | `nxos` | 160 |
 | Cisco IOS XR | `iosxr` | 159 |
-| Arista EOS | `eos` | 154 |
+| Arista EOS | `eos` | 155 |
 | SONiC | `sonic` | 124 |
 | VyOS | `vyos` | 144 |
 
@@ -331,7 +331,7 @@ Open a table to see what Rosetta can read and write for that OS. Each entry has 
 
 | Area | Features |
 |---|---|
-| System | Hostname · Domain and resolver · Banners · Clock · NTP · PTP and SyncE · Management VRF · Console and VTY · Local users and RBAC · AAA method lists · RADIUS · TACACS+ · SSH · TLS and trust · File services · Redundancy · Boot and upgrade · Event automation |
+| System | Hostname · Domain and resolver · Banners · Clock · NTP · PTP and SyncE · Management VRF · Console and VTY · Local users and RBAC · AAA method lists · RADIUS · TACACS+ · SSH · TLS and trust · File services · Redundancy · Boot and upgrade · Event automation · [MACsec license removal](docs/eos-licensing.md) |
 | API | NETCONF · RESTCONF · gNMI and OpenConfig · Vendor APIs · Telemetry |
 | Visibility | Syslog · SNMP · NetFlow and IPFIX · sFlow · SPAN and ERSPAN · Packet capture · Active probes · Counters and thresholds · Environmental alarms |
 | Interfaces | Ethernet identity · Administrative state · Frame size · Port speed and duplex · Optics and PHY · Ethernet pause · Breakout and lanes · PoE · Chassis and stacking · Link detection · Loopback · Ethernet WAN · Routed Ethernet · 802.1Q subinterfaces · QinQ and EVC · Port aggregation · LACP |

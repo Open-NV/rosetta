@@ -1,0 +1,43 @@
+module opennv-eos-license {
+  yang-version 1.1;
+  namespace "urn:opennv:eos-license";
+  prefix oel;
+  organization "OpenNV";
+  description
+    "One validated EOS offline license import/update request or read-only
+     license observation. This model does not execute commands or contain keys.";
+  revision 2027-01-01 {
+    description "Initial bounded EOS license operation model.";
+  }
+
+  typedef safe-json-basename {
+    type string {
+      length "6..256";
+      pattern '[A-Za-z0-9][A-Za-z0-9_-]{0,63}(\.[A-Za-z0-9_-]{1,63})*\.json';
+    }
+    description
+      "A local flash basename only. Paths, hidden names and traversal are excluded.";
+  }
+
+  container license-operation {
+    leaf profile {
+      type enumeration { enum eos; }
+      mandatory true;
+    }
+    leaf action {
+      type enumeration {
+        enum license-import;
+        enum license-update;
+        enum show-license;
+        enum show-license-files;
+      }
+      mandatory true;
+    }
+    leaf filename {
+      when "../action = 'license-import'";
+      type safe-json-basename;
+      mandatory true;
+      description "Only the basename in a flash: import command; never file content.";
+    }
+  }
+}

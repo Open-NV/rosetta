@@ -1,0 +1,71 @@
+[
+  {
+    "id": "eos-license-operation-switch-file",
+    "feature": "Licensing",
+    "native": "license import flash:LAB-switch.json\n",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "typed": {
+      "profile": "eos",
+      "action": "license-import",
+      "filename": "LAB-switch.json"
+    },
+    "assumption": "Review an offline action without executing it. The synthetic filename does not identify a real license."
+  },
+  {
+    "id": "eos-license-operation-router-file",
+    "feature": "Licensing",
+    "native": "license import flash:LAB-WAN-01.json\n",
+    "source": "https://www.arista.com/en/cg-veos-router/veos-router-license-management",
+    "typed": {
+      "profile": "eos",
+      "action": "license-import",
+      "filename": "LAB-WAN-01.json"
+    },
+    "assumption": "Review an offline action without executing it. The synthetic filename does not identify a real license."
+  },
+  {
+    "id": "eos-license-operation-dated-file",
+    "feature": "Licensing",
+    "native": "license import flash:2027.01.01_LAB.json\n",
+    "source": "https://www.arista.com/en/cg-veos-router/veos-router-license-management",
+    "typed": {
+      "profile": "eos",
+      "action": "license-import",
+      "filename": "2027.01.01_LAB.json"
+    },
+    "assumption": "Review an offline action without executing it. The synthetic filename does not identify a real license."
+  },
+  {
+    "id": "eos-license-operation-update",
+    "feature": "Licensing",
+    "native": "license update\n",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "typed": {
+      "profile": "eos",
+      "action": "license-update"
+    },
+    "assumption": "One offline command only. Confirm product, command mode and release before use."
+  },
+  {
+    "id": "eos-license-operation-show",
+    "feature": "Licensing",
+    "native": "show license\n",
+    "source": "https://www.arista.com/en/cg-veos-router/veos-router-license-management",
+    "typed": {
+      "profile": "eos",
+      "action": "show-license"
+    },
+    "assumption": "One offline command only. Confirm product, command mode and release before use."
+  },
+  {
+    "id": "eos-license-operation-files",
+    "feature": "Licensing",
+    "native": "show license files\n",
+    "source": "https://www.arista.com/en/cg-veos-router/veos-router-license-management",
+    "typed": {
+      "profile": "eos",
+      "action": "show-license-files"
+    },
+    "assumption": "One offline command only. Confirm product, command mode and release before use."
+  }
+]

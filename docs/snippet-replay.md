@@ -4,6 +4,7 @@ Run these commands from the [development checkout](project-guide.md#try-it-offli
 
 ```sh
 python -m tools.replay_snippets --feature 'Configuration transactions'
+python -m tools.replay_snippets --platform eos --feature Licensing --feature 'MACsec policy'
 python -m tools.replay_snippets --feature EIGRP
 python -m tools.replay_snippets --platform sonic --feature 'IGP fast reroute'
 python -m tools.replay_snippets --feature OSPFv3
@@ -26,6 +27,8 @@ Small selections run in one process. Larger ones use up to eight CPU cores autom
 When only lab observations change, refresh the reports with `python tools/inventory.py --from-baselines` followed by `python tools/explorer.py`. This checks the saved example IDs and input hashes and reuses their last recorded results. It skips the parser. After changing code or examples, replay the affected cases and use the normal inventory command.
 
 On the development laptop, `python -m tools.replay_snippets --feature OSPFv2 --feature 'ECMP and hashing' --jobs 1` checked 135 device snippets and 11 separate FRR snippets in 0.87 seconds. Two of the 135 supported inspection only. The [live routing tests](ospf-paths.md) check what the virtual routers actually install.
+
+After an EOS-only change, `python -m tools.case_review --platform eos --jobs 1` refreshes the per-example results for EOS. Repeat `--platform` for other affected systems. The report reuses earlier results for unselected systems only if their input hashes, sources and feature assignments still agree. Use a full review for shared behavior changes. The full `--check` command always replays every example.
 
 The runner also repeats the [separate checks](../inventory/qualification.md#examples-outside-normal-device-configuration) listed in the case review. For instance, it checks the saved checkpoint name and verifies that a pending SD-WAN change stays pending. These checks overlap the primary examples.
 

@@ -10,6 +10,7 @@ from . import (
     PLATFORMS,
     ConfigError,
     check_device,
+    eos_license,
     eos_ztp_host,
     inspect,
     merge,
@@ -70,6 +71,8 @@ _FILE_COMMANDS = {
     "translate-sonic-frr-routing": sonic_frr_routing,
     "parse-sonic-frr-bgp": sonic_frr_bgp,
     "translate-sonic-frr-bgp": sonic_frr_bgp,
+    "parse-eos-license": eos_license,
+    "translate-eos-license": eos_license,
     "parse-eos-ztp": eos_ztp_host,
     "translate-eos-ztp": eos_ztp_host,
 }
@@ -111,6 +114,7 @@ def main():
         *_FILE_COMMANDS,
         *_OSPFV3_CONVERSIONS,
         "check-eos-ztp",
+        "check-eos-macsec-status",
         "parse-dell-ptp",
         "translate-dell-ptp",
         "parse-asternos-urpf",
@@ -165,6 +169,16 @@ def main():
                 help="Repeat for every intended peer",
             )
         cmd.add_argument("input", type=Path)
+        if name == "check-eos-macsec-status":
+            cmd.add_argument(
+                "--status", type=Path, required=True, help="First show mac security status sample"
+            )
+            cmd.add_argument(
+                "--repeat",
+                type=Path,
+                required=True,
+                help="Second status sample from the same switch",
+            )
         if name == "check-eos-ztp":
             cmd.add_argument(
                 "--status", type=Path, required=True, help="Saved show zerotouch output"
@@ -631,6 +645,16 @@ def main():
             else:
                 sys.stdout.write(vyos_monitor_traffic.render(decode_json(text)))
             return
+        if args.action == "check-eos-macsec-status":
+            from .eos_macsec_status import check as check_status
+
+            result = check_status(
+                *(_read_routing_file(path) for path in (args.input, args.status, args.repeat))
+            )
+            print(json.dumps(result, indent=2))
+            if not result["consistent"]:
+                raise SystemExit(1)
+            return
         if args.action == "check-eos-ztp":
             with args.input.open("rb") as source, args.status.open("rb") as status:
                 result = eos_ztp_host.check_flash(
@@ -1051,6 +1075,10 @@ def main():
             cli.error("Cannot read or validate the offline declaration")
         if args.action in {"parse-supermicro-igmp", "translate-supermicro-igmp"}:
             cli.error("Cannot read or validate a Supermicro IGMP snooping input")
+        if args.action == "check-eos-macsec-status":
+            cli.error("Cannot compare the EOS configuration and MACsec status samples")
+        if args.action in {"parse-eos-license", "translate-eos-license"}:
+            cli.error("Cannot read or validate an offline EOS license command")
         if args.action in {"parse-eos-ztp", "translate-eos-ztp", "check-eos-ztp"}:
             cli.error("Cannot read or validate the EOS provisioning file")
         if args.action in _OSPFV3_CONVERSIONS:

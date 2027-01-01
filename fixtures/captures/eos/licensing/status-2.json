@@ -1,0 +1,150 @@
+{
+  "complete": true,
+  "observations": {
+    "initial": [
+      {
+        "configuration": "",
+        "status": {
+          "Active Profiles": "0",
+          "Data Delay Protection": "no",
+          "FIPS Mode": "no",
+          "Secured Interfaces": "0",
+          "License": "disabled"
+        }
+      },
+      {
+        "configuration": "",
+        "status": {
+          "Active Profiles": "0",
+          "Data Delay Protection": "no",
+          "FIPS Mode": "no",
+          "Secured Interfaces": "0",
+          "License": "disabled"
+        }
+      }
+    ],
+    "detached": [
+      {
+        "configuration": "mac security\n profile LAB\n  mka key-server priority 32\n",
+        "status": {
+          "Active Profiles": "0",
+          "Data Delay Protection": "no",
+          "FIPS Mode": "no",
+          "Secured Interfaces": "0",
+          "License": "enabled"
+        }
+      },
+      {
+        "configuration": "mac security\n profile LAB\n  mka key-server priority 32\n",
+        "status": {
+          "Active Profiles": "0",
+          "Data Delay Protection": "no",
+          "FIPS Mode": "no",
+          "Secured Interfaces": "0",
+          "License": "enabled"
+        }
+      }
+    ],
+    "removed": [
+      {
+        "configuration": "",
+        "status": {
+          "Active Profiles": "0",
+          "Data Delay Protection": "no",
+          "FIPS Mode": "no",
+          "Secured Interfaces": "0",
+          "License": "enabled"
+        }
+      },
+      {
+        "configuration": "",
+        "status": {
+          "Active Profiles": "0",
+          "Data Delay Protection": "no",
+          "FIPS Mode": "no",
+          "Secured Interfaces": "0",
+          "License": "enabled"
+        }
+      }
+    ]
+  },
+  "startup": [
+    {
+      "seconds": 28.3,
+      "configuration": "",
+      "status": {
+        "Active Profiles": "0",
+        "Data Delay Protection": "no",
+        "FIPS Mode": "no",
+        "Secured Interfaces": "0",
+        "License": "disabled"
+      }
+    },
+    {
+      "seconds": 33.4,
+      "configuration": "",
+      "status": {
+        "Active Profiles": "0",
+        "Data Delay Protection": "no",
+        "FIPS Mode": "no",
+        "Secured Interfaces": "0",
+        "License": "disabled"
+      }
+    },
+    {
+      "seconds": 38.47,
+      "configuration": "",
+      "status": {
+        "Active Profiles": "0",
+        "Data Delay Protection": "no",
+        "FIPS Mode": "no",
+        "Secured Interfaces": "0",
+        "License": "disabled"
+      }
+    },
+    {
+      "seconds": 43.54,
+      "configuration": "",
+      "status": {
+        "Active Profiles": "0",
+        "Data Delay Protection": "no",
+        "FIPS Mode": "no",
+        "Secured Interfaces": "0",
+        "License": "disabled"
+      }
+    },
+    {
+      "seconds": 48.61,
+      "configuration": "",
+      "status": {
+        "Active Profiles": "0",
+        "Data Delay Protection": "no",
+        "FIPS Mode": "no",
+        "Secured Interfaces": "0",
+        "License": "disabled"
+      }
+    },
+    {
+      "seconds": 53.69,
+      "configuration": "",
+      "status": {
+        "Active Profiles": "0",
+        "Data Delay Protection": "no",
+        "FIPS Mode": "no",
+        "Secured Interfaces": "0",
+        "License": "disabled"
+      }
+    },
+    {
+      "seconds": 58.74,
+      "configuration": "",
+      "status": {
+        "Active Profiles": "0",
+        "Data Delay Protection": "no",
+        "FIPS Mode": "no",
+        "Secured Interfaces": "0",
+        "License": "disabled"
+      }
+    }
+  ]
+}

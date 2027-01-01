@@ -163,6 +163,7 @@ class Projection:
     instance_routing: dict = field(default_factory=dict)
     policies: dict = field(default_factory=dict)
     eos_security: dict = field(default_factory=dict)
+    eos_management_security: bool = False
     routing_policy: Policy = field(default_factory=Policy)
     filters: filter_native.FilterNative = field(default_factory=filter_native.FilterNative)
     access_lists: acl.Lists = field(default_factory=acl.Lists)
@@ -717,6 +718,8 @@ class Projection:
                 device[parent] = {key: [{leaf: k, "config": v} for k, v in items.items()]}
         if self.eos_security:
             device.setdefault("macsec", {})["eos-global"] = self.eos_security
+        if self.eos_management_security and "eos-entropy-source" not in self.system:
+            raise ConfigError("Missing EOS management security setting")
         if fdb := self.fdb_config.data(
             interface_rows=device.get("interfaces", {}).get("interface", [])
         ):
@@ -910,6 +913,16 @@ class Projection:
                 raise ConfigError("Repeated EOS banner stage")
             text = "\n".join(s.fields)
             assign(self.system, management.eos_banner_leaf(kind, text), text)
+            return True
+        if os == "eos" and not s.parents and line == "management security":
+            if self.eos_management_security:
+                raise ConfigError("Duplicate EOS management security context")
+            self.eos_management_security = True
+            return True
+        if os == "eos" and s.parents == ("management security",):
+            if line != "entropy source hardware" or "eos-entropy-source" in self.system:
+                raise ConfigError("Unsupported or duplicate EOS management security setting")
+            self.system["eos-entropy-source"] = "hardware"
             return True
         if not s.parents and os == "eos" and eos_tracking.consume(line, self.system):
             return True

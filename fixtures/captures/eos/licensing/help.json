@@ -1,0 +1,111 @@
+{
+  "complete": true,
+  "help": {
+    "exec": {
+      "license": [
+        [
+          "import",
+          "update"
+        ],
+        [
+          "import",
+          "update"
+        ]
+      ],
+      "show license": [
+        [
+          "<cr>",
+          "files"
+        ],
+        [
+          "<cr>",
+          "files"
+        ]
+      ],
+      "show mac security": [
+        [
+          "counters",
+          "interface",
+          "participants",
+          "profile",
+          "sak",
+          "status"
+        ],
+        [
+          "counters",
+          "interface",
+          "participants",
+          "profile",
+          "sak",
+          "status"
+        ]
+      ]
+    },
+    "global": {
+      "license": [
+        [
+          "import",
+          "update"
+        ],
+        [
+          "import",
+          "update"
+        ]
+      ],
+      "license import": [
+        [],
+        []
+      ]
+    },
+    "mac": {
+      "license": [
+        [
+          "WORD"
+        ],
+        [
+          "WORD"
+        ]
+      ],
+      "no": [
+        [
+          "license",
+          "profile"
+        ],
+        [
+          "license",
+          "profile"
+        ]
+      ],
+      "default": [
+        [
+          "license",
+          "profile"
+        ],
+        [
+          "license",
+          "profile"
+        ]
+      ]
+    },
+    "management": {
+      "entropy": [
+        [
+          "source"
+        ],
+        [
+          "source"
+        ]
+      ],
+      "entropy source": [
+        [],
+        []
+      ]
+    }
+  },
+  "after": [
+    false,
+    false
+  ],
+  "before": false,
+  "entropy_command": "diagnostic"
+}

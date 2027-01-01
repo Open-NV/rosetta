@@ -1,0 +1,5 @@
+Active Profiles: 0
+Data Delay Protection: No
+FIPS Mode: no
+Secured Interfaces: 0
+License: disabled

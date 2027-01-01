@@ -349,6 +349,8 @@ def policy_setting(platform, line):
 
 def eos_global_setting(line):
     """Scope these settings to mac security, never to a particular key or port."""
+    if line in {"no license", "default license"}:
+        return "license-reset", line.split()[0]
     if line == "fips restrictions":
         return "fips-restrictions", True
     if line == "l2-protocol ethernet-flow-control encrypt":
@@ -377,6 +379,8 @@ def eos_global_setting(line):
 
 def eos_global_reviews(settings):
     issues = {"eos-macsec-switch-wide-settings-review-required"}
+    if "license-reset" in settings:
+        issues.add("eos-macsec-license-removal-review-required")
     if "fips-restrictions" in settings:
         issues.add("eos-macsec-fips-implementation-review-required")
     if "ethernet-flow-control" in settings:
@@ -391,6 +395,10 @@ def eos_global_reviews(settings):
 
 
 def eos_global_lines(settings):
+    if "license-reset" in settings:
+        if settings["license-reset"] not in ("no", "default"):
+            raise ConfigError("Invalid EOS MACsec license removal form")
+        yield settings["license-reset"] + " license"
     if settings.get("fips-restrictions"):
         yield "fips restrictions"
     if "ethernet-flow-control" in settings:

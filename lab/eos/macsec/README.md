@@ -1,5 +1,7 @@
 # How EOS reports two MACsec settings
 
+See the [license and status trials](../../../docs/eos-licensing.md) for a separate comparison of a saved profile, the license indicator and the number of secured interfaces.
+
 **cEOS returned an explicit permission for unprotected traffic in the running configuration.** It removed that line when we withdrew the permission. It also kept the secure channel identifier (SCI) setting independent. Both reads agreed at every step.
 
 We tested one detached profile called LAB on cEOSarm-lab 4.35.8M. No port used the profile. The lab had no keys, connected peers or test traffic. The [recorded commands and responses](../../../fixtures/captures/eos/macsec-profile/observations.json) contain only approved settings. The [run record](../../../fixtures/captures/eos/macsec-profile/provenance.json) identifies the image, runner and cleanup result.

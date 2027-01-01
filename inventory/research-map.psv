@@ -4732,3 +4732,14 @@ vyos-ospf-paths-2|ECMP and hashing
 vyos-ospf-paths-1|ECMP and hashing
 vyos-ospf-paths-4|ECMP and hashing
 vyos-ospf-paths-64|ECMP and hashing
+eos-license-no-macsec|Licensing
+eos-license-no-with-profile|Licensing
+eos-license-default-macsec|Licensing
+eos-license-default-with-profile|Licensing
+eos-macsec-management-entropy|MACsec policy
+eos-macsec-management-entropy-fips|MACsec policy
+eos-macsec-management-entropy-profile|MACsec policy
+eos-macsec-management-entropy-frame-control|MACsec policy
+eos-macsec-status-detached|MACsec policy
+eos-macsec-status-attached|MACsec policy
+eos-macsec-status-pair|MACsec policy

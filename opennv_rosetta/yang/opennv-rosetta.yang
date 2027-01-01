@@ -7200,6 +7200,12 @@ module opennv-rosetta {
       description "Explicit MACsec policy properties only. Key chains are provisioned separately.";
       container eos-global {
         presence "Switch-wide EOS MAC security configuration.";
+        leaf license-reset {
+          type enumeration { enum no; enum default; }
+          description
+            "Explicit request to remove an older in-configuration MACsec license.
+             It does not express a JSON file import or the entitlement status.";
+        }
         leaf fips-restrictions {
           type boolean;
           must ". = 'true'";
@@ -7296,6 +7302,10 @@ module opennv-rosetta {
     }
     container system {
       container config {
+        leaf eos-entropy-source {
+          type enumeration { enum hardware; }
+          description "Management security entropy source requested on EOS.";
+        }
         container campus-switching {
           presence "Explicit campus VTP and MST settings.";
           leaf vtp-mode { type enumeration { enum transparent; enum off; } }

@@ -1,0 +1,8 @@
+{
+  "ietf-yang-library:modules-state": {
+    "module-set-id": "opennv-eos-license-2027-01-01",
+    "module": [
+      { "name": "opennv-eos-license", "revision": "2027-01-01", "conformance-type": "implement" }
+    ]
+  }
+}

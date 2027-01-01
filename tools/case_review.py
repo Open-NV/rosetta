@@ -151,6 +151,17 @@ def examples():
     return cases
 
 
+def _identity(row, collection, case):
+    return {
+        **{k: row[k] for k in ("platform", "domain", "feature", "lab_plan")},
+        "collection": collection,
+        "id": case["id"],
+        "fixture": f"fixtures/{collection}/{row['platform']}.json",
+        "native_sha256": hashlib.sha256(case["native"].encode()).hexdigest(),
+        "source": case.get("source", ""),
+    }
+
+
 def review_one(item):
     row, field, collection, case = item
     platform, name = row["platform"], case["id"]
@@ -164,24 +175,19 @@ def review_one(item):
     ):
         raise ValueError(f"Reconcile typed baseline for {platform} {name}")
     record = {
-        **{k: row[k] for k in ("platform", "domain", "feature", "lab_plan")},
-        "collection": collection,
-        "id": name,
-        "fixture": f"fixtures/{collection}/{platform}.json",
-        "native_sha256": hashlib.sha256(native.encode()).hexdigest(),
+        **_identity(row, collection, case),
         "round_trip": "yes" if result.round_trip else "no",
         "offline_pass": "yes" if result.passed else "no",
         "special_handling": special,
         "review_codes": " ".join(sorted(set(result.issues))),
         "missing_references": " ".join(sorted({item.code for item in result.unresolved})),
-        "source": case.get("source", ""),
     }
     if any(v.lstrip().startswith(("=", "+", "-", "@")) for v in record.values()):
         raise ValueError("Unsafe spreadsheet cell")
     return record
 
 
-def review(matrix, jobs=1):
+def review(matrix, jobs=1, *, platforms=()):
     cases = examples()
     work = []
     for row in matrix:
@@ -191,7 +197,54 @@ def review(matrix, jobs=1):
                 work.append((row, field, collection, case))
     if cases:
         raise ValueError("Unmapped primary examples")
-    yield from ordered_results(review_one, work, jobs)
+    if not platforms:
+        yield from ordered_results(review_one, work, jobs)
+        return
+    cached = _prior_rows(platforms)
+    selected = [item for item in work if item[0]["platform"] in platforms]
+    # Check every reusable row before spending time running the selected cases.
+    for row, field, collection, case in work:
+        if row["platform"] in platforms:
+            continue
+        name = row["platform"], collection, case["id"]
+        previous = cached.get(name)
+        expected = _identity(row, collection, case)
+        if not previous or any(previous[k] != v for k, v in expected.items()):
+            raise ValueError(f"Missing or stale case review for {name}")
+        if collection != "hardware" and (previous["round_trip"] == "yes") != (
+            field in {"typed_vectors", "typed_research"}
+        ):
+            raise ValueError(f"Stale round-trip class for {name}")
+    if len(cached) + len(selected) != len(work):
+        raise ValueError("Extra prior case review")
+    refreshed = iter(ordered_results(review_one, selected, jobs))
+    for row, _, collection, case in work:
+        if row["platform"] in platforms:
+            yield next(refreshed)
+        else:
+            yield cached[row["platform"], collection, case["id"]]
+
+
+def _prior_rows(platforms):
+    cached = {}
+    with (INV / "case-review.csv").open(encoding="utf-8", newline="") as stream:
+        reader = csv.DictReader(stream)
+        if tuple(reader.fieldnames or ()) != FIELDS:
+            raise ValueError("Unexpected prior case-review header")
+        for line, row in enumerate(reader, 2):
+            if None in row or None in row.values():
+                raise ValueError(f"Malformed prior case on line {line}")
+            if row["platform"] in platforms:
+                continue
+            if (
+                key(row) in cached
+                or row["round_trip"] not in {"yes", "no"}
+                or row["offline_pass"] not in {"yes", "no"}
+                or any(v.lstrip().startswith(("=", "+", "-", "@")) for v in row.values())
+            ):
+                raise ValueError(f"Invalid or duplicate prior case on line {line}")
+            cached[key(row)] = row
+    return cached
 
 
 _REVIEW_FIELDS = (
@@ -294,10 +347,13 @@ def report(matrix, rows):
     return "\n".join(lines)
 
 
-def build(jobs=1):
+def build(jobs=1, *, platforms=()):
+    platforms = frozenset(platforms)
+    if not platforms <= set(PLATFORMS):
+        raise ValueError("Unknown platform")
     with (INV / "matrix.csv").open() as source:
         matrix = list(csv.DictReader(source))
-    rows = list(review(matrix, jobs))
+    rows = list(review(matrix, jobs, platforms=platforms))
     untyped_reviews(rows)
     out = io.StringIO()
     writer = csv.DictWriter(out, fieldnames=FIELDS, lineterminator="\n")
@@ -310,10 +366,19 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--check", action="store_true")
     cli.add_argument(
+        "--platform",
+        action="append",
+        choices=PLATFORMS,
+        help="Refresh one platform. Repeat to select more",
+    )
+    cli.add_argument(
         "--jobs", type=int, choices=range(1, 9), help="Worker processes (default automatic)"
     )
     args = cli.parse_args()
-    for name, data in build(jobs=args.jobs).items():
+    if args.check and args.platform:
+        cli.error("--check cannot be combined with --platform")
+    results = build(jobs=args.jobs, platforms=args.platform or ())
+    for name, data in results.items():
         path = INV / name
         if args.check:
             if not path.is_file() or path.read_text() != data:

@@ -274,6 +274,8 @@ def _cli(
         for name in module.interface_names(settings):
             commands = module.interface_lines(os, name, settings)
             embedded_ports.setdefault(name, []).extend(" " + line for line in commands)
+    if "eos-entropy-source" in system:
+        lines.extend(["management security", " entropy source hardware", "!"])
     lines.extend(management.classic_netconf_lines(os, system))
     lines.extend(policy_lines(os, policies, eos_security))
     lines.extend(policy.render(os, rules))
@@ -1037,6 +1039,8 @@ def translate(platform, candidate):
     nxos_fabric.require_profile(platform, device)
     nbar.validate_device(platform, device.get("interfaces", {}).get("interface", []))
     system_config = device.get("system", {}).get("config", {})
+    if platform != "eos" and "eos-entropy-source" in system_config:
+        raise ConfigError("EOS management security requires an EOS target")
     lldp.require_profile(platform, system_config)
     object_tracking.require_profile(platform, system_config)
     if platform != "nxos" and (

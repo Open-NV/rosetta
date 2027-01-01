@@ -170,6 +170,7 @@ def select(
                     selected[key] = entry
     for profile, collection, filename, folder in (
         ("eos", "sessions", "eos", "sessions"),
+        ("eos", "license actions", "operations", "supplements/eos-license"),
         ("sonic", "FRR", "sonic-frr-eigrp", "supplements"),
         ("sonic", "FRR", "sonic-frr-isis-lfa", "supplements"),
         ("sonic", "FRR", "sonic-frr-ospf-paths", "supplements"),
@@ -214,6 +215,13 @@ def select(
 def replay(case: dict) -> list[str]:
     platform, native = case["platform"], case["native"]
     try:
+        if case["collection"] == "license actions":
+            from opennv_rosetta import eos_license
+
+            model = eos_license.parse(native)
+            if model != case["typed"] or eos_license.render(model) != native:
+                return ["license-action"]
+            return []
         if case["collection"] == "FRR":
             from opennv_rosetta import sonic_frr_eigrp, sonic_frr_routing
 
@@ -299,7 +307,10 @@ def main(argv: list[str] | None = None) -> int:
         print(f"replay-snippets: {exc}", file=sys.stderr)
         return 2
     counts = {"OK": 0, "MISMATCH": 0, "CANDIDATE-ONLY": 0, "INSPECT-ONLY": 0}
-    extra_counts = {key: {"OK": 0, "MISMATCH": 0} for key in ("distribution", "sessions", "FRR")}
+    extra_counts = {
+        key: {"OK": 0, "MISMATCH": 0}
+        for key in ("distribution", "sessions", "FRR", "license actions")
+    }
     examples = []
     workflows_passed = 0
     for case, mismatches in zip(cases, ordered_results(replay, cases, args.jobs), strict=True):

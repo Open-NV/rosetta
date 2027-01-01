@@ -1043,6 +1043,9 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         for cfg in port_configs:
             issues.update(transport_reviews(cfg.get("macsec-transport")))
     if profile == "eos":
+        if "eos-entropy-source" in system:
+            issues.add("eos-hardware-entropy-source-verification-required")
+            issues.add("eos-hardware-entropy-ceos-4-35-8m-not-retained")
         if settings := device.get("macsec", {}).get("eos-global"):
             from .macsec import eos_global_reviews
 

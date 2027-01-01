@@ -12259,6 +12259,80 @@
       }
     }
   },
+  "eos-license-default-macsec": {
+    "native_sha256": "3fda76445bd3be285dc1c3cb5a55d928a2a5f1efae7cf046b3d1008fa5a68ccc",
+    "statements": 2,
+    "syntax_sha256": "20786da926188d4dd10ecebef41d4b051b0d903da7cd9e84b18114675bacfad9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "eos-global": {
+            "license-reset": "default"
+          }
+        }
+      }
+    }
+  },
+  "eos-license-default-with-profile": {
+    "native_sha256": "bbe1db601e8e458e6835886a49809b43d8f8f5e6d37f252bfc9b0374af9145da",
+    "statements": 4,
+    "syntax_sha256": "a4ad50da28bc675c80aea4892e2df6c1177d8f8d15f8e2902df2ad24c2c0b178",
+    "typed": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "eos-global": {
+            "license-reset": "default"
+          },
+          "policy": [
+            {
+              "config": {
+                "key-server-priority": 32,
+                "name": "LAB"
+              },
+              "name": "LAB"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-license-no-macsec": {
+    "native_sha256": "f1cdd889b452c8120549c594de05b0c248b864d614bd1ae4bc2417a7dfe86b17",
+    "statements": 2,
+    "syntax_sha256": "fc9ac34a588463cc765b3022a12ffd5dcfbf752e30092ff3e56536b5f470ceb0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "eos-global": {
+            "license-reset": "no"
+          }
+        }
+      }
+    }
+  },
+  "eos-license-no-with-profile": {
+    "native_sha256": "16520cf1b69f60b3d27c2eaba66065476a399c31ccb299c3e5198203673a39ee",
+    "statements": 4,
+    "syntax_sha256": "6b8a7bbc5631b30a01967e18a238aa031db07ee2923df150dec0d9000ba2ec35",
+    "typed": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "eos-global": {
+            "license-reset": "no"
+          },
+          "policy": [
+            {
+              "config": {
+                "key-server-priority": 32,
+                "name": "LAB"
+              },
+              "name": "LAB"
+            }
+          ]
+        }
+      }
+    }
+  },
   "eos-link-tracking-upstream-downstream": {
     "native_sha256": "397523ab797903c42d50df87b7bae537b672230e54a3e31b23233eb5fabc6834",
     "statements": 5,
@@ -14018,6 +14092,83 @@
       }
     }
   },
+  "eos-macsec-management-entropy": {
+    "native_sha256": "d64490e224dc59e9616dc989b121b3566374a49eec334ec3011d47beaa2cadaa",
+    "statements": 2,
+    "syntax_sha256": "8618ea329237fe503f0e764a793e8b157891ed5d125ab3e56c77e58228a2e47f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "eos-entropy-source": "hardware"
+          }
+        }
+      }
+    }
+  },
+  "eos-macsec-management-entropy-fips": {
+    "native_sha256": "88075d0c203b0a79b473f6c0a326e98f4a7d864d9999959c8f520f2da034c885",
+    "statements": 4,
+    "syntax_sha256": "f9563e1ab460391fb661eebdbd2aca4ef9ae9a14afd5e60908bd7dd70616690c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "eos-global": {
+            "fips-restrictions": true
+          }
+        },
+        "system": {
+          "config": {
+            "eos-entropy-source": "hardware"
+          }
+        }
+      }
+    }
+  },
+  "eos-macsec-management-entropy-frame-control": {
+    "native_sha256": "a26ef00443296ba4c9d45db9e7cb05b7c6e02262c4ad35e4973fb17dc57568df",
+    "statements": 4,
+    "syntax_sha256": "eb0e21f96804cda0b0a2a6f9436be8baed5311ba21babc30a5c723cef81ec548",
+    "typed": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "eos-global": {
+            "ethernet-flow-control": "encrypt"
+          }
+        },
+        "system": {
+          "config": {
+            "eos-entropy-source": "hardware"
+          }
+        }
+      }
+    }
+  },
+  "eos-macsec-management-entropy-profile": {
+    "native_sha256": "f91e0aea4bdd8dcae75d52f879f12e0046e9d557cc11370db6757da3afc8d58e",
+    "statements": 5,
+    "syntax_sha256": "cd29566cbf1745f961f158d88e36f60a4aeb013395ed7730d99bd17d665aaa63",
+    "typed": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "policy": [
+            {
+              "config": {
+                "key-server-priority": 32,
+                "name": "LAB"
+              },
+              "name": "LAB"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "eos-entropy-source": "hardware"
+          }
+        }
+      }
+    }
+  },
   "eos-macsec-mka-profile": {
     "native_sha256": "3c9525a23faca423e24964d5e08ac84c79eaa9ee37f0e92f283f0446979938c4",
     "statements": 7,
@@ -14029,6 +14180,101 @@
     "statements": 9,
     "syntax_sha256": "256bd26c3a77d0f269eba8ade7c2b45d3a1dce4482cbf14a1f2d85590a3549bb",
     "typed": null
+  },
+  "eos-macsec-status-attached": {
+    "native_sha256": "77822cb75b757f7c1139934104c3129886b1d164fbcdacbf5747fa43f6170d60",
+    "statements": 5,
+    "syntax_sha256": "56814acfa3d05f2fcb2faa8b507b405763ce08de0897caa381e5d3040dc667f6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "macsec": {
+                  "policy": "LAB"
+                },
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "macsec": {
+          "policy": [
+            {
+              "config": {
+                "key-server-priority": 32,
+                "name": "LAB"
+              },
+              "name": "LAB"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-macsec-status-detached": {
+    "native_sha256": "0464fc417eb95616c391e7931f0074d88d94dd16163cc4512e9b757cae27b165",
+    "statements": 3,
+    "syntax_sha256": "0bd2423f998b694fded59a05a23eb77482c215008a398576d119bcb8948f8171",
+    "typed": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "policy": [
+            {
+              "config": {
+                "key-server-priority": 32,
+                "name": "LAB"
+              },
+              "name": "LAB"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-macsec-status-pair": {
+    "native_sha256": "60ae2a4cca39a777f41ed64538d831f819ca4e38c17846dd40c19a9ea54fa913",
+    "statements": 7,
+    "syntax_sha256": "e049f4b5c9974d529d5b4bc6029ff7d7ad92ff4a45f7c05fe5e21ab260cada33",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "macsec": {
+                  "policy": "LAB"
+                },
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            },
+            {
+              "config": {
+                "macsec": {
+                  "policy": "LAB"
+                },
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            }
+          ]
+        },
+        "macsec": {
+          "policy": [
+            {
+              "config": {
+                "key-server-priority": 32,
+                "name": "LAB"
+              },
+              "name": "LAB"
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-macsec-wan-both": {
     "native_sha256": "357b1ace6c18d87d4bb1628d2ef126ef5d49e2b117b7550207141109ed630ba2",

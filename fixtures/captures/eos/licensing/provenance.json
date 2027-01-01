@@ -1,0 +1,74 @@
+{
+  "platform": "eos",
+  "version": "cEOSarm-lab 4.35.8M",
+  "docker_image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "network": "none",
+  "scope": "Fresh isolated guests. No license installation, removal or update, key provisioning or port attachment. Only filtered CLI data retained.",
+  "trials": [
+    {
+      "file": "help.json",
+      "sha256": "1846301e89c8758bad0fea67882290cb2361ab7e7bd951e02dc5713ae5522548",
+      "runner_revision": "71d8cab434225d6bf8ac86c3082b68d65e56522b",
+      "runner_sha256": {
+        "lab/batch.py": "988d8bc1c51beedccc0a1a365253c6089749c0492322e18ed8ecec1071dd866d",
+        "lab/eos/run.sh": "75ff4658c8789333e16ae2190c258bd87b2974a8f85e7faa15ef1f2758aef694",
+        "lab/eos/macsec/licensing.py": "5bf61e138b076f0e01111bfd6086260dbd50348ed8a7ff427cc68e22c15e3ba9",
+        "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+        "lab/eos/campaign/run.py": "e5ae90f3e7cd6cd71728ac46e649e57ca98ce39b01c878aad2564b0e50a60a3d"
+      },
+      "started_utc": "2027-01-01T17:47:27Z",
+      "finished_utc": "2027-01-01T17:49:01Z",
+      "batch_exit": 1,
+      "original_counts": {
+        "passed": 8,
+        "failed": 3
+      },
+      "observation": "Eight repeated nonempty help comparisons. Two incomplete selections and one unretained hardware entropy request. No licensing changes."
+    },
+    {
+      "file": "status-1.json",
+      "sha256": "28493975beb09dc0993d29e171af71c15b62cd6c2d94bc27f43412c350ef71e9",
+      "runner_revision": "5ef15c1d43506ffaf72674336e127622daca5670",
+      "runner_sha256": {
+        "lab/batch.py": "61d64b39e524d96173b233062c22f1526b4ddfbb0f23d10067dbf75dd9265931",
+        "lab/eos/run.sh": "4221c28c1d411c93de655b31083253d857bfc9aab21d25783425d697d4eb3aff",
+        "lab/eos/macsec/status.py": "100aa4c86e094620bfd924cf98154b53f00561c6008facdb891bad95d009b5b0",
+        "lab/eos/macsec/probe.py": "a5e7718b6acfab195403564272bff5d7736cb021b99de499b6cdb70a55752805",
+        "lab/eos/ethernet_security/probe.py": "147dab01816d63b6dbe409cebc5db605a4ccf5abc8ca7029b0154903cd04a0d4",
+        "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+        "lab/eos/campaign/run.py": "e5ae90f3e7cd6cd71728ac46e649e57ca98ce39b01c878aad2564b0e50a60a3d"
+      },
+      "started_utc": "2027-01-01T17:49:45Z",
+      "finished_utc": "2027-01-01T17:50:58Z",
+      "batch_exit": 1,
+      "original_counts": {
+        "passed": 3,
+        "failed": 3
+      },
+      "observation": "Entered a detached profile. The original comparison required title-case license labels. The first two reads of the saved profile show different license states. With case-insensitive labels the score is 5 of 6."
+    },
+    {
+      "file": "status-2.json",
+      "sha256": "006df4d2cb81524408531196dd5c8371ac361e59d6e8d42fde79fbfe8353361f",
+      "runner_revision": "e0fcb15d28ff901cf35f80d6669cdaaf81c4c616",
+      "runner_sha256": {
+        "lab/batch.py": "61d64b39e524d96173b233062c22f1526b4ddfbb0f23d10067dbf75dd9265931",
+        "lab/eos/run.sh": "4221c28c1d411c93de655b31083253d857bfc9aab21d25783425d697d4eb3aff",
+        "lab/eos/macsec/status.py": "110de4ae3be69ea3e91a74a9738909710a6ff6e09c62ee24390bffc630e1a6f8",
+        "lab/eos/macsec/probe.py": "a5e7718b6acfab195403564272bff5d7736cb021b99de499b6cdb70a55752805",
+        "lab/eos/ethernet_security/probe.py": "147dab01816d63b6dbe409cebc5db605a4ccf5abc8ca7029b0154903cd04a0d4",
+        "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+        "lab/eos/campaign/run.py": "e5ae90f3e7cd6cd71728ac46e649e57ca98ce39b01c878aad2564b0e50a60a3d"
+      },
+      "started_utc": "2027-01-01T17:51:20Z",
+      "finished_utc": "2027-01-01T17:53:03Z",
+      "batch_exit": 0,
+      "original_counts": {
+        "passed": 6,
+        "failed": 0
+      },
+      "observation": "Seven unconfigured startup samples, plus two baseline samples, returned disabled. Two samples with a detached profile and two after removal returned enabled. Active profiles and secured interfaces remained at zero throughout."
+    }
+  ]
+}

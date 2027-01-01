@@ -1,0 +1,1 @@
+license import flash:LAB-switch.json
