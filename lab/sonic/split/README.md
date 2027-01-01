@@ -10,6 +10,8 @@ The [separate OSPFv3 and IS-IS pair trials](interior/) load four fixed
 candidates into directly started daemons and exercise route loss and
 recovery. The PBR examples here remain syntax checks. The [separate forwarding trial](pbr/) uses a source match and a control over two possible next hops.
 
+The [three-router IS-IS trial](lfa/) compares a calculated backup with the path used after losing a link. The [EIGRP trial](eigrp/) identifies the receiving port of each packet after rollback. The two labs can run concurrently in separate containers.
+
 ## Offline tests
 
 Run `python -m pytest -q tests/opennv/test_sonic_split_frr.py`. Tests exercise fixture hashes, expected parser outcomes, no-configuration claims and the owned-container lifecycle through a mocked Docker CLI. No guest starts during those tests.

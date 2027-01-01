@@ -1,0 +1,505 @@
+[
+  {
+    "id": "sonic-frr-isis-lfa-red",
+    "feature": "IGP fast reroute",
+    "native": "interface Ethernet0\n ip router isis LAB\n ipv6 router isis LAB\n isis network point-to-point\n isis fast-reroute lfa level-2\n isis metric level-1 10\n isis metric level-2 30\n isis hello-interval 2\n isis hello-multiplier 4\n!\ninterface Ethernet4\n ip router isis LAB\n ipv6 router isis LAB\n isis network point-to-point\n isis metric level-1 10\n isis metric level-2 20\n isis hello-interval 2\n isis hello-multiplier 4\n!\ninterface Loopback0\n ip router isis LAB\n ipv6 router isis LAB\n isis passive\n!\nrouter isis LAB\n net 49.0001.0000.0000.0001.00\n is-type level-2-only\n topology ipv6-unicast\n lsp-gen-interval 2\n!\n",
+    "expected": {
+      "opennv-sonic-frr-routing:routing-config": {
+        "isis-interface": [
+          {
+            "name": "Ethernet0",
+            "process": "LAB",
+            "ipv6": true,
+            "point-to-point": true,
+            "ipv4": true,
+            "hello-interval": 2,
+            "hello-multiplier": 4,
+            "metric-level1": 10,
+            "metric-level2": 30,
+            "lfa-level2": true
+          },
+          {
+            "name": "Ethernet4",
+            "process": "LAB",
+            "ipv6": true,
+            "point-to-point": true,
+            "ipv4": true,
+            "hello-interval": 2,
+            "hello-multiplier": 4,
+            "metric-level1": 10,
+            "metric-level2": 20
+          },
+          {
+            "name": "Loopback0",
+            "process": "LAB",
+            "ipv6": true,
+            "ipv4": true,
+            "passive": true
+          }
+        ],
+        "isis-router": {
+          "name": "LAB",
+          "net": "49.0001.0000.0000.0001.00",
+          "level": "level-2-only",
+          "ipv6-unicast": true,
+          "lsp-gen-interval": 2
+        }
+      }
+    },
+    "assumption": "Dual-stack triangle. Protect Ethernet0. Ethernet4 leads to the transit router.",
+    "source": "https://docs.frrouting.org/en/stable-10.7/isisd.html"
+  },
+  {
+    "id": "sonic-frr-isis-lfa-red-exclude",
+    "feature": "IGP fast reroute",
+    "native": "interface Ethernet0\n ip router isis LAB\n ipv6 router isis LAB\n isis network point-to-point\n isis fast-reroute lfa level-2\n isis fast-reroute lfa level-2 exclude interface Ethernet4\n isis metric level-1 10\n isis metric level-2 30\n isis hello-interval 2\n isis hello-multiplier 4\n!\ninterface Ethernet4\n ip router isis LAB\n ipv6 router isis LAB\n isis network point-to-point\n isis metric level-1 10\n isis metric level-2 20\n isis hello-interval 2\n isis hello-multiplier 4\n!\ninterface Loopback0\n ip router isis LAB\n ipv6 router isis LAB\n isis passive\n!\nrouter isis LAB\n net 49.0001.0000.0000.0001.00\n is-type level-2-only\n topology ipv6-unicast\n lsp-gen-interval 2\n!\n",
+    "expected": {
+      "opennv-sonic-frr-routing:routing-config": {
+        "isis-interface": [
+          {
+            "name": "Ethernet0",
+            "process": "LAB",
+            "ipv6": true,
+            "point-to-point": true,
+            "ipv4": true,
+            "hello-interval": 2,
+            "hello-multiplier": 4,
+            "metric-level1": 10,
+            "metric-level2": 30,
+            "lfa-level2": true,
+            "lfa-exclude-interfaces": [
+              "Ethernet4"
+            ]
+          },
+          {
+            "name": "Ethernet4",
+            "process": "LAB",
+            "ipv6": true,
+            "point-to-point": true,
+            "ipv4": true,
+            "hello-interval": 2,
+            "hello-multiplier": 4,
+            "metric-level1": 10,
+            "metric-level2": 20
+          },
+          {
+            "name": "Loopback0",
+            "process": "LAB",
+            "ipv6": true,
+            "ipv4": true,
+            "passive": true
+          }
+        ],
+        "isis-router": {
+          "name": "LAB",
+          "net": "49.0001.0000.0000.0001.00",
+          "level": "level-2-only",
+          "ipv6-unicast": true,
+          "lsp-gen-interval": 2
+        }
+      }
+    },
+    "assumption": "Request exclusion of the only alternate. Compare the returned configuration and calculated backup independently.",
+    "source": "https://docs.frrouting.org/en/stable-10.7/isisd.html"
+  },
+  {
+    "id": "sonic-frr-isis-lfa-blue",
+    "feature": "IGP fast reroute",
+    "native": "interface Ethernet0\n ip router isis LAB\n ipv6 router isis LAB\n isis network point-to-point\n isis fast-reroute lfa level-2\n isis metric level-1 10\n isis metric level-2 30\n isis hello-interval 2\n isis hello-multiplier 4\n!\ninterface Ethernet4\n ip router isis LAB\n ipv6 router isis LAB\n isis network point-to-point\n isis metric level-1 10\n isis metric level-2 20\n isis hello-interval 2\n isis hello-multiplier 4\n!\ninterface Loopback0\n ip router isis LAB\n ipv6 router isis LAB\n isis passive\n!\nrouter isis LAB\n net 49.0001.0000.0000.0002.00\n is-type level-2-only\n topology ipv6-unicast\n lsp-gen-interval 2\n!\n",
+    "expected": {
+      "opennv-sonic-frr-routing:routing-config": {
+        "isis-interface": [
+          {
+            "name": "Ethernet0",
+            "process": "LAB",
+            "ipv6": true,
+            "point-to-point": true,
+            "ipv4": true,
+            "hello-interval": 2,
+            "hello-multiplier": 4,
+            "metric-level1": 10,
+            "metric-level2": 30,
+            "lfa-level2": true
+          },
+          {
+            "name": "Ethernet4",
+            "process": "LAB",
+            "ipv6": true,
+            "point-to-point": true,
+            "ipv4": true,
+            "hello-interval": 2,
+            "hello-multiplier": 4,
+            "metric-level1": 10,
+            "metric-level2": 20
+          },
+          {
+            "name": "Loopback0",
+            "process": "LAB",
+            "ipv6": true,
+            "ipv4": true,
+            "passive": true
+          }
+        ],
+        "isis-router": {
+          "name": "LAB",
+          "net": "49.0001.0000.0000.0002.00",
+          "level": "level-2-only",
+          "ipv6-unicast": true,
+          "lsp-gen-interval": 2
+        }
+      }
+    },
+    "assumption": "Dual-stack triangle. Protect Ethernet0. Ethernet4 leads to the transit router.",
+    "source": "https://docs.frrouting.org/en/stable-10.7/isisd.html"
+  },
+  {
+    "id": "sonic-frr-isis-lfa-blue-exclude",
+    "feature": "IGP fast reroute",
+    "native": "interface Ethernet0\n ip router isis LAB\n ipv6 router isis LAB\n isis network point-to-point\n isis fast-reroute lfa level-2\n isis fast-reroute lfa level-2 exclude interface Ethernet4\n isis metric level-1 10\n isis metric level-2 30\n isis hello-interval 2\n isis hello-multiplier 4\n!\ninterface Ethernet4\n ip router isis LAB\n ipv6 router isis LAB\n isis network point-to-point\n isis metric level-1 10\n isis metric level-2 20\n isis hello-interval 2\n isis hello-multiplier 4\n!\ninterface Loopback0\n ip router isis LAB\n ipv6 router isis LAB\n isis passive\n!\nrouter isis LAB\n net 49.0001.0000.0000.0002.00\n is-type level-2-only\n topology ipv6-unicast\n lsp-gen-interval 2\n!\n",
+    "expected": {
+      "opennv-sonic-frr-routing:routing-config": {
+        "isis-interface": [
+          {
+            "name": "Ethernet0",
+            "process": "LAB",
+            "ipv6": true,
+            "point-to-point": true,
+            "ipv4": true,
+            "hello-interval": 2,
+            "hello-multiplier": 4,
+            "metric-level1": 10,
+            "metric-level2": 30,
+            "lfa-level2": true,
+            "lfa-exclude-interfaces": [
+              "Ethernet4"
+            ]
+          },
+          {
+            "name": "Ethernet4",
+            "process": "LAB",
+            "ipv6": true,
+            "point-to-point": true,
+            "ipv4": true,
+            "hello-interval": 2,
+            "hello-multiplier": 4,
+            "metric-level1": 10,
+            "metric-level2": 20
+          },
+          {
+            "name": "Loopback0",
+            "process": "LAB",
+            "ipv6": true,
+            "ipv4": true,
+            "passive": true
+          }
+        ],
+        "isis-router": {
+          "name": "LAB",
+          "net": "49.0001.0000.0000.0002.00",
+          "level": "level-2-only",
+          "ipv6-unicast": true,
+          "lsp-gen-interval": 2
+        }
+      }
+    },
+    "assumption": "Request exclusion of the only alternate. Compare the returned configuration and calculated backup independently.",
+    "source": "https://docs.frrouting.org/en/stable-10.7/isisd.html"
+  },
+  {
+    "id": "sonic-frr-isis-lfa-green",
+    "feature": "IGP fast reroute",
+    "native": "interface Ethernet0\n ip router isis LAB\n ipv6 router isis LAB\n isis network point-to-point\n isis metric level-1 10\n isis metric level-2 20\n isis hello-interval 2\n isis hello-multiplier 4\n!\ninterface Ethernet4\n ip router isis LAB\n ipv6 router isis LAB\n isis network point-to-point\n isis metric level-1 10\n isis metric level-2 20\n isis hello-interval 2\n isis hello-multiplier 4\n!\nrouter isis LAB\n net 49.0001.0000.0000.0003.00\n is-type level-2-only\n topology ipv6-unicast\n lsp-gen-interval 2\n!\n",
+    "expected": {
+      "opennv-sonic-frr-routing:routing-config": {
+        "isis-interface": [
+          {
+            "name": "Ethernet0",
+            "process": "LAB",
+            "ipv6": true,
+            "point-to-point": true,
+            "ipv4": true,
+            "hello-interval": 2,
+            "hello-multiplier": 4,
+            "metric-level1": 10,
+            "metric-level2": 20
+          },
+          {
+            "name": "Ethernet4",
+            "process": "LAB",
+            "ipv6": true,
+            "point-to-point": true,
+            "ipv4": true,
+            "hello-interval": 2,
+            "hello-multiplier": 4,
+            "metric-level1": 10,
+            "metric-level2": 20
+          }
+        ],
+        "isis-router": {
+          "name": "LAB",
+          "net": "49.0001.0000.0000.0003.00",
+          "level": "level-2-only",
+          "ipv6-unicast": true,
+          "lsp-gen-interval": 2
+        }
+      }
+    },
+    "assumption": "Dual-stack triangle. Transit router supplies the longer path.",
+    "source": "https://docs.frrouting.org/en/stable-10.7/isisd.html"
+  },
+  {
+    "id": "sonic-frr-isis-lfa-ipv4-numbered",
+    "feature": "IGP fast reroute",
+    "native": "interface Ethernet0\n ip router isis LAB\n isis network point-to-point\n isis fast-reroute lfa level-2\n!\nrouter isis LAB\n net 49.0001.0000.0000.0001.00\n is-type level-2-only\n!\n",
+    "expected": {
+      "opennv-sonic-frr-routing:routing-config": {
+        "isis-interface": [
+          {
+            "name": "Ethernet0",
+            "process": "LAB",
+            "point-to-point": true,
+            "ipv4": true,
+            "lfa-level2": true
+          }
+        ],
+        "isis-router": {
+          "name": "LAB",
+          "net": "49.0001.0000.0000.0001.00",
+          "level": "level-2-only"
+        }
+      }
+    },
+    "assumption": "Standalone FRR syntax example. Interface creation and any backup topology are external assumptions. No live results are inferred for this variant.",
+    "source": "https://docs.frrouting.org/en/stable-10.7/isisd.html"
+  },
+  {
+    "id": "sonic-frr-isis-lfa-ipv4-aggregate",
+    "feature": "IGP fast reroute",
+    "native": "interface PortChannel10\n ip router isis LAB\n isis network point-to-point\n isis fast-reroute lfa level-2\n isis fast-reroute lfa level-2 exclude interface PortChannel11\n!\nrouter isis LAB\n net 49.0001.0000.0000.0001.00\n is-type level-2-only\n!\n",
+    "expected": {
+      "opennv-sonic-frr-routing:routing-config": {
+        "isis-interface": [
+          {
+            "name": "PortChannel10",
+            "process": "LAB",
+            "point-to-point": true,
+            "ipv4": true,
+            "lfa-level2": true,
+            "lfa-exclude-interfaces": [
+              "PortChannel11"
+            ]
+          }
+        ],
+        "isis-router": {
+          "name": "LAB",
+          "net": "49.0001.0000.0000.0001.00",
+          "level": "level-2-only"
+        }
+      }
+    },
+    "assumption": "Standalone FRR syntax example. Interface creation and any backup topology are external assumptions. No live results are inferred for this variant.",
+    "source": "https://docs.frrouting.org/en/stable-10.7/isisd.html"
+  },
+  {
+    "id": "sonic-frr-isis-lfa-ipv4-tagged",
+    "feature": "IGP fast reroute",
+    "native": "interface Ethernet0.333\n ip router isis LAB\n isis network point-to-point\n isis fast-reroute lfa level-2\n isis fast-reroute lfa level-2 exclude interface Ethernet4.333\n isis fast-reroute lfa level-2 exclude interface Ethernet8.333\n!\nrouter isis LAB\n net 49.0001.0000.0000.0001.00\n is-type level-2-only\n!\n",
+    "expected": {
+      "opennv-sonic-frr-routing:routing-config": {
+        "isis-interface": [
+          {
+            "name": "Ethernet0.333",
+            "process": "LAB",
+            "point-to-point": true,
+            "ipv4": true,
+            "lfa-level2": true,
+            "lfa-exclude-interfaces": [
+              "Ethernet4.333",
+              "Ethernet8.333"
+            ]
+          }
+        ],
+        "isis-router": {
+          "name": "LAB",
+          "net": "49.0001.0000.0000.0001.00",
+          "level": "level-2-only"
+        }
+      }
+    },
+    "assumption": "Standalone FRR syntax example. Interface creation and any backup topology are external assumptions. No live results are inferred for this variant.",
+    "source": "https://docs.frrouting.org/en/stable-10.7/isisd.html"
+  },
+  {
+    "id": "sonic-frr-isis-lfa-ipv6-numbered",
+    "feature": "IGP fast reroute",
+    "native": "interface Ethernet0\n ipv6 router isis LAB\n isis network point-to-point\n isis fast-reroute lfa level-2\n!\nrouter isis LAB\n net 49.0001.0000.0000.0001.00\n is-type level-2-only\n topology ipv6-unicast\n!\n",
+    "expected": {
+      "opennv-sonic-frr-routing:routing-config": {
+        "isis-interface": [
+          {
+            "name": "Ethernet0",
+            "process": "LAB",
+            "ipv6": true,
+            "point-to-point": true,
+            "lfa-level2": true
+          }
+        ],
+        "isis-router": {
+          "name": "LAB",
+          "net": "49.0001.0000.0000.0001.00",
+          "level": "level-2-only",
+          "ipv6-unicast": true
+        }
+      }
+    },
+    "assumption": "Standalone FRR syntax example. Interface creation and any backup topology are external assumptions. No live results are inferred for this variant.",
+    "source": "https://docs.frrouting.org/en/stable-10.7/isisd.html"
+  },
+  {
+    "id": "sonic-frr-isis-lfa-ipv6-aggregate",
+    "feature": "IGP fast reroute",
+    "native": "interface PortChannel10\n ipv6 router isis LAB\n isis network point-to-point\n isis fast-reroute lfa level-2\n isis fast-reroute lfa level-2 exclude interface PortChannel11\n!\nrouter isis LAB\n net 49.0001.0000.0000.0001.00\n is-type level-2-only\n topology ipv6-unicast\n!\n",
+    "expected": {
+      "opennv-sonic-frr-routing:routing-config": {
+        "isis-interface": [
+          {
+            "name": "PortChannel10",
+            "process": "LAB",
+            "ipv6": true,
+            "point-to-point": true,
+            "lfa-level2": true,
+            "lfa-exclude-interfaces": [
+              "PortChannel11"
+            ]
+          }
+        ],
+        "isis-router": {
+          "name": "LAB",
+          "net": "49.0001.0000.0000.0001.00",
+          "level": "level-2-only",
+          "ipv6-unicast": true
+        }
+      }
+    },
+    "assumption": "Standalone FRR syntax example. Interface creation and any backup topology are external assumptions. No live results are inferred for this variant.",
+    "source": "https://docs.frrouting.org/en/stable-10.7/isisd.html"
+  },
+  {
+    "id": "sonic-frr-isis-lfa-ipv6-tagged",
+    "feature": "IGP fast reroute",
+    "native": "interface Ethernet0.333\n ipv6 router isis LAB\n isis network point-to-point\n isis fast-reroute lfa level-2\n isis fast-reroute lfa level-2 exclude interface Ethernet4.333\n isis fast-reroute lfa level-2 exclude interface Ethernet8.333\n!\nrouter isis LAB\n net 49.0001.0000.0000.0001.00\n is-type level-2-only\n topology ipv6-unicast\n!\n",
+    "expected": {
+      "opennv-sonic-frr-routing:routing-config": {
+        "isis-interface": [
+          {
+            "name": "Ethernet0.333",
+            "process": "LAB",
+            "ipv6": true,
+            "point-to-point": true,
+            "lfa-level2": true,
+            "lfa-exclude-interfaces": [
+              "Ethernet4.333",
+              "Ethernet8.333"
+            ]
+          }
+        ],
+        "isis-router": {
+          "name": "LAB",
+          "net": "49.0001.0000.0000.0001.00",
+          "level": "level-2-only",
+          "ipv6-unicast": true
+        }
+      }
+    },
+    "assumption": "Standalone FRR syntax example. Interface creation and any backup topology are external assumptions. No live results are inferred for this variant.",
+    "source": "https://docs.frrouting.org/en/stable-10.7/isisd.html"
+  },
+  {
+    "id": "sonic-frr-isis-lfa-dual-numbered",
+    "feature": "IGP fast reroute",
+    "native": "interface Ethernet0\n ip router isis LAB\n ipv6 router isis LAB\n isis network point-to-point\n isis fast-reroute lfa level-2\n!\nrouter isis LAB\n net 49.0001.0000.0000.0001.00\n is-type level-2-only\n topology ipv6-unicast\n!\n",
+    "expected": {
+      "opennv-sonic-frr-routing:routing-config": {
+        "isis-interface": [
+          {
+            "name": "Ethernet0",
+            "process": "LAB",
+            "ipv6": true,
+            "point-to-point": true,
+            "ipv4": true,
+            "lfa-level2": true
+          }
+        ],
+        "isis-router": {
+          "name": "LAB",
+          "net": "49.0001.0000.0000.0001.00",
+          "level": "level-2-only",
+          "ipv6-unicast": true
+        }
+      }
+    },
+    "assumption": "Standalone FRR syntax example. Interface creation and any backup topology are external assumptions. No live results are inferred for this variant.",
+    "source": "https://docs.frrouting.org/en/stable-10.7/isisd.html"
+  },
+  {
+    "id": "sonic-frr-isis-lfa-dual-aggregate",
+    "feature": "IGP fast reroute",
+    "native": "interface PortChannel10\n ip router isis LAB\n ipv6 router isis LAB\n isis network point-to-point\n isis fast-reroute lfa level-2\n isis fast-reroute lfa level-2 exclude interface PortChannel11\n!\nrouter isis LAB\n net 49.0001.0000.0000.0001.00\n is-type level-2-only\n topology ipv6-unicast\n!\n",
+    "expected": {
+      "opennv-sonic-frr-routing:routing-config": {
+        "isis-interface": [
+          {
+            "name": "PortChannel10",
+            "process": "LAB",
+            "ipv6": true,
+            "point-to-point": true,
+            "ipv4": true,
+            "lfa-level2": true,
+            "lfa-exclude-interfaces": [
+              "PortChannel11"
+            ]
+          }
+        ],
+        "isis-router": {
+          "name": "LAB",
+          "net": "49.0001.0000.0000.0001.00",
+          "level": "level-2-only",
+          "ipv6-unicast": true
+        }
+      }
+    },
+    "assumption": "Standalone FRR syntax example. Interface creation and any backup topology are external assumptions. No live results are inferred for this variant.",
+    "source": "https://docs.frrouting.org/en/stable-10.7/isisd.html"
+  },
+  {
+    "id": "sonic-frr-isis-lfa-dual-tagged",
+    "feature": "IGP fast reroute",
+    "native": "interface Ethernet0.333\n ip router isis LAB\n ipv6 router isis LAB\n isis network point-to-point\n isis fast-reroute lfa level-2\n isis fast-reroute lfa level-2 exclude interface Ethernet4.333\n isis fast-reroute lfa level-2 exclude interface Ethernet8.333\n!\nrouter isis LAB\n net 49.0001.0000.0000.0001.00\n is-type level-2-only\n topology ipv6-unicast\n!\n",
+    "expected": {
+      "opennv-sonic-frr-routing:routing-config": {
+        "isis-interface": [
+          {
+            "name": "Ethernet0.333",
+            "process": "LAB",
+            "ipv6": true,
+            "point-to-point": true,
+            "ipv4": true,
+            "lfa-level2": true,
+            "lfa-exclude-interfaces": [
+              "Ethernet4.333",
+              "Ethernet8.333"
+            ]
+          }
+        ],
+        "isis-router": {
+          "name": "LAB",
+          "net": "49.0001.0000.0000.0001.00",
+          "level": "level-2-only",
+          "ipv6-unicast": true
+        }
+      }
+    },
+    "assumption": "Standalone FRR syntax example. Interface creation and any backup topology are external assumptions. No live results are inferred for this variant.",
+    "source": "https://docs.frrouting.org/en/stable-10.7/isisd.html"
+  }
+]

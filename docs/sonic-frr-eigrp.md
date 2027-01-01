@@ -1,6 +1,8 @@
 # Review EIGRP on SONiC
 
-**Check the live neighbors even when the configuration looks correct.** On the tested virtual switch, the routing software returned `passive-interface Ethernet4` on both routers. Both still formed a neighbor relationship on Ethernet4 and installed a path through it. All the test pings in that stage succeeded. A ping alone would have missed the unwanted path.
+**Check the installed route even when the configuration and neighbors look correct.** Two minutes after we removed the second network, [two separate trials](../lab/sonic/split/eigrp/README.md#which-link-carried-the-packets) still delivered 13 of 24 packets in each direction over Ethernet4. Both routers showed the original settings and only the Ethernet0 neighbor.
+
+On the tested virtual switch, the routing software returned `passive-interface Ethernet4` on both routers. Both still formed a neighbor relationship on Ethernet4 and installed a path through it. All the test pings in that stage succeeded. A ping alone would have missed the unwanted path.
 
 Rosetta reads EIGRP configuration files for FRRouting (FRR) separately from the SONiC switch database. The [virtual lab](../lab/sonic/split/eigrp/README.md) started the routing processes directly. The packaged EIGRP process was disabled by default. Verify who loads the files, which services start and what survives a reboot on your own release.
 

@@ -6,6 +6,12 @@ The [SONiC cases](../fixtures/research/sonic.json) identify their sources and as
 
 The [standalone FRR file checker](sonic-frr-eigrp.md) compares intended settings, returned settings, neighbors and optional installed paths. On the tested build, the shell could return success after rejecting a file. The experiment used directly started processes and leaves SONiC startup and CONFIG_DB integration open.
 
+In two [rollback tests](../lab/sonic/split/eigrp/README.md#which-link-carried-the-packets), the removed path still carried packets after two minutes. Check the route and traffic as well as the settings and neighbor list.
+
+## IS-IS backup paths
+
+Two [three-router trials](../lab/sonic/split/lfa/) exercised level 2 local repair. Both routers calculated a backup, stopped offering it when the port was excluded, and used the longer path after the direct link failed with the backup restored. One IPv6 reply was lost in the first trial. We still need to check native SONiC startup, hardware forwarding and repair timing.
+
 ## IPv6 routing
 
 [Dell Enterprise SONiC OSPFv3](sonic-dell-ospfv3.md) has its own CLI. The community VS trial used the translated FRR configuration. Neither proves that upstream CONFIG_DB can store and activate these settings.

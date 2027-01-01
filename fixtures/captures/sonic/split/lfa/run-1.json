@@ -1,0 +1,353 @@
+{
+  "phase": "complete",
+  "observations": {
+    "protected": {
+      "red": {
+        "config": "interface Ethernet0\n ip router isis LAB\n ipv6 router isis LAB\n isis fast-reroute lfa level-2\n isis hello-interval 2\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 30\n isis network point-to-point\n!\ninterface Ethernet4\n ip router isis LAB\n ipv6 router isis LAB\n isis hello-interval 2\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 20\n isis network point-to-point\n!\ninterface Loopback0\n ip router isis LAB\n ipv6 router isis LAB\n isis passive\n!\nrouter isis LAB\n is-type level-2-only\n net 49.0001.0000.0000.0001.00\n lsp-gen-interval 2\n topology ipv6-unicast\n!\n",
+        "4": {
+          "metric": 40,
+          "installed": [
+            "Ethernet0",
+            "203.0.113.2"
+          ],
+          "backup": [
+            [
+              "Ethernet4",
+              "203.0.113.6"
+            ]
+          ],
+          "replies": 3,
+          "repeated": true
+        },
+        "6": {
+          "metric": 40,
+          "installed": [
+            "Ethernet0",
+            "fe80::2"
+          ],
+          "backup": [
+            [
+              "Ethernet4",
+              "fe80::6"
+            ]
+          ],
+          "replies": 3,
+          "repeated": true
+        }
+      },
+      "blue": {
+        "config": "interface Ethernet0\n ip router isis LAB\n ipv6 router isis LAB\n isis fast-reroute lfa level-2\n isis hello-interval 2\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 30\n isis network point-to-point\n!\ninterface Ethernet4\n ip router isis LAB\n ipv6 router isis LAB\n isis hello-interval 2\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 20\n isis network point-to-point\n!\ninterface Loopback0\n ip router isis LAB\n ipv6 router isis LAB\n isis passive\n!\nrouter isis LAB\n is-type level-2-only\n net 49.0001.0000.0000.0002.00\n lsp-gen-interval 2\n topology ipv6-unicast\n!\n",
+        "4": {
+          "metric": 40,
+          "installed": [
+            "Ethernet0",
+            "203.0.113.1"
+          ],
+          "backup": [
+            [
+              "Ethernet4",
+              "203.0.113.10"
+            ]
+          ],
+          "replies": 3,
+          "repeated": true
+        },
+        "6": {
+          "metric": 40,
+          "installed": [
+            "Ethernet0",
+            "fe80::1"
+          ],
+          "backup": [
+            [
+              "Ethernet4",
+              "fe80::10"
+            ]
+          ],
+          "replies": 3,
+          "repeated": true
+        }
+      },
+      "green": {
+        "config": "interface Ethernet0\n ip router isis LAB\n ipv6 router isis LAB\n isis hello-interval 2\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 20\n isis network point-to-point\n!\ninterface Ethernet4\n ip router isis LAB\n ipv6 router isis LAB\n isis hello-interval 2\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 20\n isis network point-to-point\n!\nrouter isis LAB\n is-type level-2-only\n net 49.0001.0000.0000.0003.00\n lsp-gen-interval 2\n topology ipv6-unicast\n!\n"
+      }
+    },
+    "excluded": {
+      "commands": {
+        "red": "no-change-note",
+        "blue": "no-change-note"
+      },
+      "red": {
+        "config": "interface Ethernet0\n ip router isis LAB\n ipv6 router isis LAB\n isis fast-reroute lfa level-2\n isis fast-reroute lfa level-2 exclude interface Ethernet4\n isis hello-interval 2\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 30\n isis network point-to-point\n!\ninterface Ethernet4\n ip router isis LAB\n ipv6 router isis LAB\n isis hello-interval 2\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 20\n isis network point-to-point\n!\ninterface Loopback0\n ip router isis LAB\n ipv6 router isis LAB\n isis passive\n!\nrouter isis LAB\n is-type level-2-only\n net 49.0001.0000.0000.0001.00\n lsp-gen-interval 2\n topology ipv6-unicast\n!\n",
+        "4": {
+          "metric": 40,
+          "installed": [
+            "Ethernet0",
+            "203.0.113.2"
+          ],
+          "backup": [],
+          "replies": 3,
+          "repeated": true
+        },
+        "6": {
+          "metric": 40,
+          "installed": [
+            "Ethernet0",
+            "fe80::2"
+          ],
+          "backup": [],
+          "replies": 3,
+          "repeated": true
+        }
+      },
+      "blue": {
+        "config": "interface Ethernet0\n ip router isis LAB\n ipv6 router isis LAB\n isis fast-reroute lfa level-2\n isis fast-reroute lfa level-2 exclude interface Ethernet4\n isis hello-interval 2\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 30\n isis network point-to-point\n!\ninterface Ethernet4\n ip router isis LAB\n ipv6 router isis LAB\n isis hello-interval 2\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 20\n isis network point-to-point\n!\ninterface Loopback0\n ip router isis LAB\n ipv6 router isis LAB\n isis passive\n!\nrouter isis LAB\n is-type level-2-only\n net 49.0001.0000.0000.0002.00\n lsp-gen-interval 2\n topology ipv6-unicast\n!\n",
+        "4": {
+          "metric": 40,
+          "installed": [
+            "Ethernet0",
+            "203.0.113.1"
+          ],
+          "backup": [],
+          "replies": 3,
+          "repeated": true
+        },
+        "6": {
+          "metric": 40,
+          "installed": [
+            "Ethernet0",
+            "fe80::1"
+          ],
+          "backup": [],
+          "replies": 3,
+          "repeated": true
+        }
+      },
+      "green": {
+        "config": "interface Ethernet0\n ip router isis LAB\n ipv6 router isis LAB\n isis hello-interval 2\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 20\n isis network point-to-point\n!\ninterface Ethernet4\n ip router isis LAB\n ipv6 router isis LAB\n isis hello-interval 2\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 20\n isis network point-to-point\n!\nrouter isis LAB\n is-type level-2-only\n net 49.0001.0000.0000.0003.00\n lsp-gen-interval 2\n topology ipv6-unicast\n!\n"
+      }
+    },
+    "reinstated": {
+      "commands": {
+        "red": "no-change-note",
+        "blue": "no-change-note"
+      },
+      "red": {
+        "config": "interface Ethernet0\n ip router isis LAB\n ipv6 router isis LAB\n isis fast-reroute lfa level-2\n isis hello-interval 2\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 30\n isis network point-to-point\n!\ninterface Ethernet4\n ip router isis LAB\n ipv6 router isis LAB\n isis hello-interval 2\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 20\n isis network point-to-point\n!\ninterface Loopback0\n ip router isis LAB\n ipv6 router isis LAB\n isis passive\n!\nrouter isis LAB\n is-type level-2-only\n net 49.0001.0000.0000.0001.00\n lsp-gen-interval 2\n topology ipv6-unicast\n!\n",
+        "4": {
+          "metric": 40,
+          "installed": [
+            "Ethernet0",
+            "203.0.113.2"
+          ],
+          "backup": [
+            [
+              "Ethernet4",
+              "203.0.113.6"
+            ]
+          ],
+          "replies": 3,
+          "repeated": true
+        },
+        "6": {
+          "metric": 40,
+          "installed": [
+            "Ethernet0",
+            "fe80::2"
+          ],
+          "backup": [
+            [
+              "Ethernet4",
+              "fe80::6"
+            ]
+          ],
+          "replies": 3,
+          "repeated": true
+        }
+      },
+      "blue": {
+        "config": "interface Ethernet0\n ip router isis LAB\n ipv6 router isis LAB\n isis fast-reroute lfa level-2\n isis hello-interval 2\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 30\n isis network point-to-point\n!\ninterface Ethernet4\n ip router isis LAB\n ipv6 router isis LAB\n isis hello-interval 2\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 20\n isis network point-to-point\n!\ninterface Loopback0\n ip router isis LAB\n ipv6 router isis LAB\n isis passive\n!\nrouter isis LAB\n is-type level-2-only\n net 49.0001.0000.0000.0002.00\n lsp-gen-interval 2\n topology ipv6-unicast\n!\n",
+        "4": {
+          "metric": 40,
+          "installed": [
+            "Ethernet0",
+            "203.0.113.1"
+          ],
+          "backup": [
+            [
+              "Ethernet4",
+              "203.0.113.10"
+            ]
+          ],
+          "replies": 3,
+          "repeated": true
+        },
+        "6": {
+          "metric": 40,
+          "installed": [
+            "Ethernet0",
+            "fe80::1"
+          ],
+          "backup": [
+            [
+              "Ethernet4",
+              "fe80::10"
+            ]
+          ],
+          "replies": 3,
+          "repeated": true
+        }
+      },
+      "green": {
+        "config": "interface Ethernet0\n ip router isis LAB\n ipv6 router isis LAB\n isis hello-interval 2\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 20\n isis network point-to-point\n!\ninterface Ethernet4\n ip router isis LAB\n ipv6 router isis LAB\n isis hello-interval 2\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 20\n isis network point-to-point\n!\nrouter isis LAB\n is-type level-2-only\n net 49.0001.0000.0000.0003.00\n lsp-gen-interval 2\n topology ipv6-unicast\n!\n"
+      }
+    },
+    "cut": {
+      "during": {
+        "link_command_ms": 87,
+        "4": {
+          "sent": 60,
+          "replies": 60,
+          "missing_sequences": [],
+          "last_reply_before_ms": -12,
+          "first_reply_after_ms": 54,
+          "diagnostics_present": false
+        },
+        "6": {
+          "sent": 60,
+          "replies": 59,
+          "missing_sequences": [
+            13
+          ],
+          "last_reply_before_ms": -82,
+          "first_reply_after_ms": 160,
+          "diagnostics_present": false
+        }
+      },
+      "red": {
+        "config": "interface Ethernet0\n ip router isis LAB\n ipv6 router isis LAB\n isis fast-reroute lfa level-2\n isis hello-interval 2\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 30\n isis network point-to-point\n!\ninterface Ethernet4\n ip router isis LAB\n ipv6 router isis LAB\n isis hello-interval 2\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 20\n isis network point-to-point\n!\ninterface Loopback0\n ip router isis LAB\n ipv6 router isis LAB\n isis passive\n!\nrouter isis LAB\n is-type level-2-only\n net 49.0001.0000.0000.0001.00\n lsp-gen-interval 2\n topology ipv6-unicast\n!\n",
+        "4": {
+          "metric": 50,
+          "installed": [
+            "Ethernet4",
+            "203.0.113.6"
+          ],
+          "backup": [],
+          "replies": 3,
+          "repeated": true
+        },
+        "6": {
+          "metric": 50,
+          "installed": [
+            "Ethernet4",
+            "fe80::6"
+          ],
+          "backup": [],
+          "replies": 3,
+          "repeated": true
+        }
+      },
+      "blue": {
+        "config": "interface Ethernet0\n ip router isis LAB\n ipv6 router isis LAB\n isis fast-reroute lfa level-2\n isis hello-interval 2\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 30\n isis network point-to-point\n!\ninterface Ethernet4\n ip router isis LAB\n ipv6 router isis LAB\n isis hello-interval 2\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 20\n isis network point-to-point\n!\ninterface Loopback0\n ip router isis LAB\n ipv6 router isis LAB\n isis passive\n!\nrouter isis LAB\n is-type level-2-only\n net 49.0001.0000.0000.0002.00\n lsp-gen-interval 2\n topology ipv6-unicast\n!\n",
+        "4": {
+          "metric": 50,
+          "installed": [
+            "Ethernet4",
+            "203.0.113.10"
+          ],
+          "backup": [],
+          "replies": 3,
+          "repeated": true
+        },
+        "6": {
+          "metric": 50,
+          "installed": [
+            "Ethernet4",
+            "fe80::10"
+          ],
+          "backup": [],
+          "replies": 3,
+          "repeated": true
+        }
+      },
+      "green": {
+        "config": "interface Ethernet0\n ip router isis LAB\n ipv6 router isis LAB\n isis hello-interval 2\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 20\n isis network point-to-point\n!\ninterface Ethernet4\n ip router isis LAB\n ipv6 router isis LAB\n isis hello-interval 2\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 20\n isis network point-to-point\n!\nrouter isis LAB\n is-type level-2-only\n net 49.0001.0000.0000.0003.00\n lsp-gen-interval 2\n topology ipv6-unicast\n!\n"
+      }
+    },
+    "recovered": {
+      "ipv6_reapplied": [
+        "fe80::1",
+        "2001:db8:100::1"
+      ],
+      "red": {
+        "config": "interface Ethernet0\n ip router isis LAB\n ipv6 router isis LAB\n isis fast-reroute lfa level-2\n isis hello-interval 2\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 30\n isis network point-to-point\n!\ninterface Ethernet4\n ip router isis LAB\n ipv6 router isis LAB\n isis hello-interval 2\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 20\n isis network point-to-point\n!\ninterface Loopback0\n ip router isis LAB\n ipv6 router isis LAB\n isis passive\n!\nrouter isis LAB\n is-type level-2-only\n net 49.0001.0000.0000.0001.00\n lsp-gen-interval 2\n topology ipv6-unicast\n!\n",
+        "4": {
+          "metric": 40,
+          "installed": [
+            "Ethernet0",
+            "203.0.113.2"
+          ],
+          "backup": [
+            [
+              "Ethernet4",
+              "203.0.113.6"
+            ]
+          ],
+          "replies": 3,
+          "repeated": true
+        },
+        "6": {
+          "metric": 40,
+          "installed": [
+            "Ethernet0",
+            "fe80::2"
+          ],
+          "backup": [
+            [
+              "Ethernet4",
+              "fe80::6"
+            ]
+          ],
+          "replies": 3,
+          "repeated": true
+        }
+      },
+      "blue": {
+        "config": "interface Ethernet0\n ip router isis LAB\n ipv6 router isis LAB\n isis fast-reroute lfa level-2\n isis hello-interval 2\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 30\n isis network point-to-point\n!\ninterface Ethernet4\n ip router isis LAB\n ipv6 router isis LAB\n isis hello-interval 2\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 20\n isis network point-to-point\n!\ninterface Loopback0\n ip router isis LAB\n ipv6 router isis LAB\n isis passive\n!\nrouter isis LAB\n is-type level-2-only\n net 49.0001.0000.0000.0002.00\n lsp-gen-interval 2\n topology ipv6-unicast\n!\n",
+        "4": {
+          "metric": 40,
+          "installed": [
+            "Ethernet0",
+            "203.0.113.1"
+          ],
+          "backup": [
+            [
+              "Ethernet4",
+              "203.0.113.10"
+            ]
+          ],
+          "replies": 3,
+          "repeated": true
+        },
+        "6": {
+          "metric": 40,
+          "installed": [
+            "Ethernet0",
+            "fe80::1"
+          ],
+          "backup": [
+            [
+              "Ethernet4",
+              "fe80::10"
+            ]
+          ],
+          "replies": 3,
+          "repeated": true
+        }
+      },
+      "green": {
+        "config": "interface Ethernet0\n ip router isis LAB\n ipv6 router isis LAB\n isis hello-interval 2\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 20\n isis network point-to-point\n!\ninterface Ethernet4\n ip router isis LAB\n ipv6 router isis LAB\n isis hello-interval 2\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 20\n isis network point-to-point\n!\nrouter isis LAB\n is-type level-2-only\n net 49.0001.0000.0000.0003.00\n lsp-gen-interval 2\n topology ipv6-unicast\n!\n"
+      }
+    }
+  }
+}

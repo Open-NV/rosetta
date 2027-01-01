@@ -1,8 +1,24 @@
 # EIGRP on two Ethernet links
 
-**An extra path remained installed after its neighbor disappeared.** In [trial 5](../../../../fixtures/captures/sonic/split/eigrp/run-5.json) both routers again showed the original configuration and just the intended Ethernet0 neighbor. FRR and the Linux routing table still listed Ethernet4 as a second next hop to the remote loopback. The first check started just over 18 seconds after the change. Repeated checks around three pings in each direction agreed. We did not measure when the extra path finally disappeared.
+**An extra path remained installed after its neighbor disappeared.** In [trial 5](../../../../fixtures/captures/sonic/split/eigrp/run-5.json) both routers again showed the original configuration and just the intended Ethernet0 neighbor. FRR and the Linux routing table still listed Ethernet4 as a second next hop to the remote loopback. The first check started just over 18 seconds after the change. Repeated checks around three pings in each direction agreed. A follow-up trial checked which link actually carried packets.
 
 The [offline checker](../../../../docs/sonic-frr-eigrp.md) accepts the intended process, running settings, a neighbor table and the installed route. It flags this condition even if the configuration matches. A check without a route file leaves the next hops unverified.
+
+## Which link carried the packets?
+
+**Ethernet4 was still carrying traffic two minutes after rollback.** In [run 1](../../../../fixtures/captures/sonic/split/eigrp-paths/run-1.json) and [run 2](../../../../fixtures/captures/sonic/split/eigrp-paths/run-2.json), we selected the second network, marked its interface passive, then removed both settings. Each run started in a fresh guest. These observations are for each direction in each run.
+
+| When we sampled | Neighbors | Installed paths | Arrived on Ethernet0 | Arrived on Ethernet4 |
+|---|---|---|---:|---:|
+| Original settings | Ethernet0 | Ethernet0 | 24 | 0 |
+| Ethernet4 marked passive | Both | Both | 11 | 13 |
+| 5, 18, 60 and 120 seconds after rollback, per sample | Ethernet0 | Both | 11 | 13 |
+
+At each checkpoint each router sent one UDP packet from each of 24 synthetic loopback addresses to the peer's original loopback. The receiving socket recorded the incoming Ethernet interface for each sequence using Linux `IP_PKTINFO`. Both routers returned the same settings, peers and routes before and after their respective bursts. All 576 packets arrived. Each run reported a mismatch because traffic used a link we expected to be idle.
+
+The clocks start after applying each change to both routers. The [records](../../../../fixtures/captures/sonic/split/eigrp-paths/provenance.json) include actual elapsed times for each sender. The first checker also flagged a harmless change in command order. Replaying both reports as structured settings removed those two false alarms. We have no observation beyond the last sample and cannot say when the route clears.
+
+Run `python -m lab.sonic.split.eigrp.paths` to repeat the live check. Exit code 1 flags a discrepancy. Exit code 2 means the trial was incomplete. To replay just the stored measurements, run `python -m pytest -q tests/opennv/test_sonic_frr_eigrp_paths.py`.
 
 ## What the image did
 
@@ -15,7 +31,7 @@ The isolated SONiC VS image contains FRR 10.7.1. EIGRP was disabled in its daemo
 | Explicit | Mark Ethernet4 passive by name and select its network | The named setting failed before selecting the network. In this disposable guest we tested the reverse order. The returned settings showed Ethernet4 as passive. Both ports nevertheless had neighbors and installed paths. |
 | Restored | Remove the second network and its passive setting | The extra neighbor disappeared. The second installed path remained at both reads. |
 
-All 24 loopback pings in this completed trial succeeded. The checks establish endpoint reachability. They do not establish which link carried each packet, switch hardware behavior, transit forwarding, boot persistence, CONFIG_DB support or interoperability with a live Cisco router. Avoid using the sequence as a deployment procedure.
+All 24 loopback pings in trial 5 succeeded. The checks establish endpoint reachability. They do not establish which link carried each packet, switch hardware behavior, transit forwarding, boot persistence, CONFIG_DB support or interoperability with a live Cisco router. Avoid using the sequence as a deployment procedure.
 
 ## Reproduce the checks
 

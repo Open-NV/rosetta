@@ -164,7 +164,7 @@ Example links open the first case in each group. Vector includes independent exp
 | OSPF areas | V | — | — | [Strict 4](../../fixtures/research/ios.json#L535) | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
 | OSPF convergence | V | — | — | [Strict 1](../../fixtures/research/ios.json#L94) | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
 | IS-IS | V | [documented 4](#source-4) · [excluded 11](#source-11) | — | [Strict 1](../../fixtures/research/ios.json#L570) | NET, levels, topology, circuit type, wide metrics, authentication and overload |
-| IGP fast reroute | P | [caveat 412](#source-412) | — | [Vector 10](../../fixtures/typed/ios.json#L3090) · [Strict 6](../../fixtures/research/ios.json#L1340) | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
+| IGP fast reroute | P | [caveat 412](#source-412) | — | [Vector 10](../../fixtures/typed/ios.json#L3090) · [Strict 6](../../fixtures/research/ios.json#L1340) | LFA, remote LFA, TI-LFA, repair paths and link/node protection. SONiC VS runs standalone FRR for classic IS-IS LFA |
 | Redistribution | V | [documented 988](#source-988) | — | [Vector 2](../../fixtures/typed/ios.json#L3308) · [Strict 3](../../fixtures/research/ios.json#L577) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
 | Prefix sets | V | — | — | [Vector 7](../../fixtures/typed/ios.json#L918) · [Strict 7](../../fixtures/research/ios.json#L73) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
 | Community sets | V | — | — | [Strict 1](../../fixtures/research/ios.json#L990) | Standard, expanded, extended, regex, exact and additive |

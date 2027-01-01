@@ -7,6 +7,8 @@ CONFIG_DB change replaces them.
 
 For Dell Enterprise SONiC, [convert OSPFv3 settings and preview link changes](sonic-dell-ospfv3.md). The preview shows the forward commands and the rollback for a single Ethernet link.
 
+For [IS-IS backup paths](../lab/sonic/split/lfa/), see the three-router trial with IPv4 and IPv6, a link failure and an excluded alternate.
+
 For [EIGRP on two Ethernet links](sonic-frr-eigrp.md), use the separate file commands. Verify the actual neighbors and installed next hops even when the requested settings appear in the running configuration.
 
 ## Convert a routing file

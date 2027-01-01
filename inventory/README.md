@@ -177,7 +177,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | OSPF areas | V | V | C | V | V | V | P | V | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
 | OSPF convergence | V | V | C | V | V | V | P | V | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
 | IS-IS | V | V | ? | V | V | V | P | V | NET, levels, topology, circuit type, wide metrics, authentication and overload |
-| IGP fast reroute | P | P | ? | ? | P | P | ? | P | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
+| IGP fast reroute | P | P | ? | ? | P | P | P | P | LFA, remote LFA, TI-LFA, repair paths and link/node protection. SONiC VS runs standalone FRR for classic IS-IS LFA |
 | Redistribution | V | V | C | V | V | V | V | V | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
 | Prefix sets | V | V | C | V | V | V | V | V | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
 | Community sets | V | V | C | V | V | V | V | V | Standard, expanded, extended, regex, exact and additive |

@@ -171,6 +171,7 @@ def select(
     for profile, collection, filename, folder in (
         ("eos", "sessions", "eos", "sessions"),
         ("sonic", "FRR", "sonic-frr-eigrp", "supplements"),
+        ("sonic", "FRR", "sonic-frr-isis-lfa", "supplements"),
     ):
         if platforms and profile not in platforms:
             continue
@@ -213,12 +214,17 @@ def replay(case: dict) -> list[str]:
     platform, native = case["platform"], case["native"]
     try:
         if case["collection"] == "FRR":
-            from opennv_rosetta import sonic_frr_eigrp
+            from opennv_rosetta import sonic_frr_eigrp, sonic_frr_routing
 
-            model = sonic_frr_eigrp.parse(native)
+            adapter = {"EIGRP": sonic_frr_eigrp, "IGP fast reroute": sonic_frr_routing}.get(
+                case["feature"]
+            )
+            if adapter is None:
+                raise ValueError("Unknown standalone FRR feature")
+            model = adapter.parse(native)
             if model != case["expected"]:
                 return ["typed-model"]
-            return [] if sonic_frr_eigrp.render(model) == native else ["render-roundtrip"]
+            return [] if adapter.render(model) == native else ["render-roundtrip"]
         if case["collection"] == "sessions":
             from opennv_rosetta.eos_session import parse_eos_session, render_eos_session
 

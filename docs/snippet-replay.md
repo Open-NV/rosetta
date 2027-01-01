@@ -5,6 +5,7 @@ Run these commands from the [development checkout](project-guide.md#try-it-offli
 ```sh
 python -m tools.replay_snippets --feature 'Configuration transactions'
 python -m tools.replay_snippets --feature EIGRP
+python -m tools.replay_snippets --platform sonic --feature 'IGP fast reroute'
 python -m tools.replay_snippets --feature OSPFv3
 python -m tools.replay_snippets --feature LLDP
 python -m tools.replay_snippets --feature ethernet-tracking
@@ -23,7 +24,7 @@ Small selections run in one process. Larger ones use up to eight CPU cores autom
 
 The runner also repeats the [separate checks](../inventory/qualification.md#examples-outside-normal-device-configuration) listed in the case review. For instance, it checks the saved checkpoint name and verifies that a pending SD-WAN change stays pending. These checks overlap the primary examples.
 
-Matching [standalone FRR EIGRP files](sonic-frr-eigrp.md), [EOS session transcripts](eos-session.md) and [SONiC distribution examples](../inventory/qualification.md#sonic-distribution-examples) each have their own parser, renderer and result line. A mismatch in any group fails the run.
+Matching [standalone FRR EIGRP files](sonic-frr-eigrp.md), [IS-IS backup paths](../lab/sonic/split/lfa/), [EOS session transcripts](eos-session.md) and [SONiC distribution examples](../inventory/qualification.md#sonic-distribution-examples) each have their own parser, renderer and result line. A mismatch in any group fails the run.
 
 The runner reads the saved input and expected result once per collection. It checks the parser, the generated configuration and the structured data after parsing it again. It also checks recorded syntax and input fingerprints for research and hardware examples. Output includes counts and up to 12 mismatch IDs. Configuration values stay private.
 
