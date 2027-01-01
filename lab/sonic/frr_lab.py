@@ -26,6 +26,8 @@ TMPFS = {
 def container_name(label):
     if label == "opennv.rosetta.sonic.extranet":
         return NAME + "-extranet"
+    if label == "opennv.rosetta.sonic.isis.lfa":
+        return NAME + "-isis-lfa"
     # The two link trials have independent endpoint namespaces and ownership.
     for protocol in ("ospf6", "isis"):
         if label == "opennv.rosetta.sonic.link." + protocol:
@@ -48,8 +50,10 @@ PBR_SYSCTLS = {
 }
 
 
-def settings(pbr=False, bgp_replay=False):
-    require(not (pbr and bgp_replay))
+def settings(pbr=False, bgp_replay=False, transit=False):
+    require(sum((pbr, bgp_replay, transit)) <= 1)
+    if transit:
+        return {"net.ipv4.ip_forward": "1", "net.ipv6.conf.all.forwarding": "1"}, TMPFS
     if bgp_replay:
         # The packaged manager binds its Unix socket here. Do not make the
         # image filesystem writable or expose an external network.
@@ -60,7 +64,7 @@ def settings(pbr=False, bgp_replay=False):
     return (PBR_SYSCTLS if pbr else {}), TMPFS
 
 
-def verify(row, args, *, pbr=False, bgp_replay=False):
+def verify(row, args, *, pbr=False, bgp_replay=False, transit=False):
     host, config = row["HostConfig"], row["Config"]
     require(row["State"]["Status"] == "created" and row["Image"] == IMAGE)
     require(
@@ -76,7 +80,7 @@ def verify(row, args, *, pbr=False, bgp_replay=False):
     require(
         not host["Binds"] and not row["Mounts"] and not host["Devices"] and not host["PortBindings"]
     )
-    sysctls, tmpfs = settings(pbr, bgp_replay)
+    sysctls, tmpfs = settings(pbr, bgp_replay, transit)
     require((host.get("Sysctls") or {}) == sysctls)
     require(host["ReadonlyRootfs"] and not host["Privileged"] and host["Tmpfs"] == tmpfs)
     require(host["SecurityOpt"] == ["no-new-privileges"] and host["CapDrop"] == ["ALL"])
@@ -87,13 +91,13 @@ def verify(row, args, *, pbr=False, bgp_replay=False):
 
 
 @contextmanager
-def created(args, label, *, pbr=False, bgp_replay=False):
+def created(args, label, *, pbr=False, bgp_replay=False, transit=False):
     """Reserve one verified guest and remove only the container this run created."""
     name = container_name(label)
     require(not docker("ps", "--all", "--filter", "name=^/" + name + "$", "--format", "{{.ID}}"))
     owner = uuid.uuid4().hex
     options = []
-    sysctls, tmpfs = settings(pbr, bgp_replay)
+    sysctls, tmpfs = settings(pbr, bgp_replay, transit)
     for setting, value in sysctls.items():
         options += ["--sysctl", setting + "=" + value]
     for cap in CAPS:
@@ -139,15 +143,15 @@ def created(args, label, *, pbr=False, bgp_replay=False):
     )
     require(re.fullmatch("[a-f0-9]{64}", cid))
     try:
-        verify(owned(cid, owner, label), args, pbr=pbr, bgp_replay=bgp_replay)
+        verify(owned(cid, owner, label), args, pbr=pbr, bgp_replay=bgp_replay, transit=transit)
         yield cid, owner
     finally:
         owned(cid, owner, label)
         docker("rm", "--force", cid)
 
 
-def execute(args, label, *, timeout=85, pbr=False, bgp_replay=False):
-    with created(args, label, pbr=pbr, bgp_replay=bgp_replay) as (cid, owner):
+def execute(args, label, *, timeout=85, pbr=False, bgp_replay=False, transit=False):
+    with created(args, label, pbr=pbr, bgp_replay=bgp_replay, transit=transit) as (cid, owner):
         raw = docker("start", "--attach", cid, timeout=timeout)
         state = owned(cid, owner, label)["State"]
         require(state["Status"] == "exited" and state["ExitCode"] == 0 and not state["OOMKilled"])

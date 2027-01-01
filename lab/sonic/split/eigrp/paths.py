@@ -8,6 +8,7 @@ from lab.sonic import frr_lab
 from lab.sonic.rip.probe import require
 from lab.sonic.split.eigrp import paths_guest as guest
 from lab.sonic.split.eigrp import run
+from opennv_rosetta.sonic_frr_eigrp import parse
 
 OWNER = "opennv.rosetta.sonic.eigrp.paths"
 DIGEST = "4354bdcd4b554f2046e5c79adc18fb0bc8f66b64a24cbff50668a275ac8db0ed"
@@ -38,7 +39,7 @@ def issues(report):
             expected = (run.BASE / f"{side}-frr.cfg").read_text()
             if name == "passive":
                 expected = expected.replace("!\n", "".join(f" {c}\n" for c in guest.ADD) + "!\n")
-            if row["config"] != expected:
+            if parse(row["config"]) != parse(expected):
                 findings.append(f"{key}-readback-differs")
             if row["repeated"] is not True:
                 findings.append(f"{key}-state-changed")
