@@ -12330,6 +12330,322 @@
       }
     }
   },
+  "eos-lldp-campus": {
+    "native_sha256": "f399e3e3cf94f6ad470880d166850ce88187a4448776f664d29c5fd7d9a66394",
+    "statements": 4,
+    "syntax_sha256": "4c7a24b72d2309ca2aa170f5c18d9fa45fddd4dd04a91748c472de7f432031d1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-enabled": true,
+            "lldp-holdtime": 120,
+            "lldp-reinit": 2,
+            "lldp-timer": 30
+          }
+        }
+      }
+    }
+  },
+  "eos-lldp-details": {
+    "native_sha256": "0c081eda44958bd0e5de6dfc67d208467f4481db95216f5a37e28dba66bd5b73",
+    "statements": 4,
+    "syntax_sha256": "234a03060bef4a4fe2b385eb80a06d5ffca3794d404925d00c2cb90a49423a6c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-tlv": [
+              {
+                "enabled": true,
+                "name": "link-aggregation"
+              },
+              {
+                "enabled": true,
+                "name": "max-frame-size"
+              },
+              {
+                "enabled": true,
+                "name": "port-vlan"
+              },
+              {
+                "enabled": false,
+                "name": "power-via-mdi"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "eos-lldp-duplex": {
+    "native_sha256": "7b1a2fcb283091cf45da4c2476bd3593fa69f9dc6c3001d71747e7b144eb9343",
+    "statements": 4,
+    "syntax_sha256": "a0449b8893ba17cafcda0fe733dc9984746162d4622964208161b22cdd4c3150",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "lldp-receive": true,
+                "lldp-transmit": true,
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lldp-enabled": true
+          }
+        }
+      }
+    }
+  },
+  "eos-lldp-fast": {
+    "native_sha256": "ec43a81e6cae8e1bf6d50c35ba9b140c6268264e8e5ac6af6f5903245811f7e5",
+    "statements": 4,
+    "syntax_sha256": "016e15cec07b4ef4f8347e940bee3a30b0b7da04846efc611d912fd985e10ede",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-enabled": true,
+            "lldp-holdtime": 37,
+            "lldp-reinit": 3,
+            "lldp-timer": 5
+          }
+        }
+      }
+    }
+  },
+  "eos-lldp-global-off": {
+    "native_sha256": "b621af562eda6dc7ef3c9e647c5c815e27f456b49f153f8d82c5751cae915166",
+    "statements": 1,
+    "syntax_sha256": "e10c257af1d2586fbb2bcce2340185481224ded709071a97491f70fdbe9bba78",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-enabled": false
+          }
+        }
+      }
+    }
+  },
+  "eos-lldp-global-on": {
+    "native_sha256": "bf16a439da72bfd0944c1a72b21b80653a658e53e59b23722b61d84c0271ccc2",
+    "statements": 1,
+    "syntax_sha256": "c984b6e07e3c8d3ef0e8c75313ed49c4d5fc6be9b52647b062037fd70ab09407",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-enabled": true
+          }
+        }
+      }
+    }
+  },
+  "eos-lldp-interval": {
+    "native_sha256": "a233e660823c5a65687962544bab201ed4925b0908a3034817dec720ba35593b",
+    "statements": 2,
+    "syntax_sha256": "248ade3dee99530099ca19ed161ee81191922c6b009e1d02c4c2d376f8525de7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-enabled": true,
+            "lldp-timer": 15
+          }
+        }
+      }
+    }
+  },
+  "eos-lldp-listen": {
+    "native_sha256": "77072b7145f126f8d9af0360eee60ffde5d5d36866cf8c3700661c210632de1a",
+    "statements": 4,
+    "syntax_sha256": "aa86cf7daa54bc74bc30a5b016cdbc8af7d07e50b5806d6b45e5b8069d6565fc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "lldp-receive": true,
+                "lldp-transmit": false,
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lldp-enabled": true
+          }
+        }
+      }
+    }
+  },
+  "eos-lldp-observed": {
+    "native_sha256": "f2d8172047af16f441eef30f8f983083445e1b5a7f8493318fa6aefac5f367e2",
+    "statements": 4,
+    "syntax_sha256": "b074cba37c71772ccd06b1c19d8a4b054eb80530992142bb1dd4fa3a312c587d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lldp-holdtime": 37,
+            "lldp-reinit": 3,
+            "lldp-timer": 5
+          }
+        }
+      }
+    }
+  },
+  "eos-lldp-private": {
+    "native_sha256": "5c4afcd7d131a61a738304f46422b2e3e4e1ac59aecb8621eabeaf44dff2c489",
+    "statements": 3,
+    "syntax_sha256": "353f5b850371f0a9add418f120075353ed30ac324495d360174cf735f48a5a87",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-enabled": true,
+            "lldp-tlv": [
+              {
+                "enabled": false,
+                "name": "management-address"
+              },
+              {
+                "enabled": false,
+                "name": "port-description"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "eos-lldp-rx-disabled": {
+    "native_sha256": "45d91aecdf6f1ecfb391326ec3322edaa82d0a192150abe0a230b78edc48ae5d",
+    "statements": 5,
+    "syntax_sha256": "05e732ad26416dcb7656068b1dde54ea7b445e936bea8ca3c561e762d8d1ceeb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "lldp-receive": false,
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lldp-holdtime": 37,
+            "lldp-reinit": 3,
+            "lldp-timer": 5
+          }
+        }
+      }
+    }
+  },
+  "eos-lldp-send": {
+    "native_sha256": "f9e0c2da351f2bf5960c184d99961ae2d0be1cb98ceb4c50b742afbb8e2c5390",
+    "statements": 4,
+    "syntax_sha256": "c5a888eac890a8697a3bd3cf5b8c5c21454ad444e5010e7804f9b1fc4e6e1a2c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "lldp-receive": false,
+                "lldp-transmit": true,
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lldp-enabled": true
+          }
+        }
+      }
+    }
+  },
+  "eos-lldp-silent": {
+    "native_sha256": "c0c6bc2970baedacd34b8ceb10f31cb989a993603bb3acd36681903427ef8458",
+    "statements": 4,
+    "syntax_sha256": "661e895a775376c8dcde6e9c0b83a6539c0daf20d7fc56308f0b1a8e8a0fe9d5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "lldp-receive": false,
+                "lldp-transmit": false,
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lldp-enabled": true
+          }
+        }
+      }
+    }
+  },
+  "eos-lldp-tx-disabled": {
+    "native_sha256": "4f4b3a2557bbef34a724386d94b3823df2bfbda7ff502a6badaaea9ec7d7fccd",
+    "statements": 5,
+    "syntax_sha256": "f37efee98d89bdef763f0e872f8d14a07a35a7c4ff5098c01b2b5e17f2b0155b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "lldp-transmit": false,
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lldp-holdtime": 37,
+            "lldp-reinit": 3,
+            "lldp-timer": 5
+          }
+        }
+      }
+    }
+  },
   "eos-local-user-role-reference": {
     "native_sha256": "cec9b93d351fc7609e35f6d5386f478e12c434acd3910e477a1e97c390009073",
     "statements": 1,

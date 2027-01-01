@@ -4016,5 +4016,61 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/25xx/configuration/guide/b-l2vpn-cg-ncs5500-25xx/m-configure-evpn-irb-ncs5500.html",
     "assumption": "Root peer of the leaf-label case. A missing leaf role remains omitted. Test imported MACs and both traffic directions with the leaf PE.",
     "native": "evpn\n evi 305\n  bgp\n   route-target import 64512:305\n   route-target export 64512:305\n  advertise-mac\ninterface TenGigE0/0/0/0.305 l2transport\n encapsulation dot1q 305\n rewrite ingress tag pop 1 symmetric\nl2vpn\n bridge group ACCESS\n  bridge-domain RETAIL\n   interface TenGigE0/0/0/0.305\n   evi 305\n"
+  },
+  {
+    "id": "iosxr-lldp-global-on",
+    "feature": "lldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/ethernet-interface-commands.html",
+    "assumption": "XR Ethernet candidate without commit. Explicit disable applies to the named direction. Omitting the other direction leaves it unspecified. Check line card support.",
+    "native": "lldp\n"
+  },
+  {
+    "id": "iosxr-lldp-fast",
+    "feature": "lldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/ethernet-interface-commands.html",
+    "assumption": "XR Ethernet candidate without commit. Explicit disable applies to the named direction. Omitting the other direction leaves it unspecified. Check line card support.",
+    "native": "lldp\n timer 5\n holdtime 37\n reinit 3\n!\n"
+  },
+  {
+    "id": "iosxr-lldp-campus",
+    "feature": "lldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/ethernet-interface-commands.html",
+    "assumption": "XR Ethernet candidate without commit. Explicit disable applies to the named direction. Omitting the other direction leaves it unspecified. Check line card support.",
+    "native": "lldp\n timer 30\n holdtime 120\n reinit 2\n!\n"
+  },
+  {
+    "id": "iosxr-lldp-interval",
+    "feature": "lldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/ethernet-interface-commands.html",
+    "assumption": "XR Ethernet candidate without commit. Explicit disable applies to the named direction. Omitting the other direction leaves it unspecified. Check line card support.",
+    "native": "lldp\n timer 15\n!\n"
+  },
+  {
+    "id": "iosxr-lldp-listen",
+    "feature": "lldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/ethernet-interface-commands.html",
+    "assumption": "XR Ethernet candidate without commit. Explicit disable applies to the named direction. Omitting the other direction leaves it unspecified. Check line card support.",
+    "native": "lldp\ninterface TenGigE0/0/0/0\n lldp\n  transmit disable\n !\n!\n"
+  },
+  {
+    "id": "iosxr-lldp-send",
+    "feature": "lldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/ethernet-interface-commands.html",
+    "assumption": "XR Ethernet candidate without commit. Explicit disable applies to the named direction. Omitting the other direction leaves it unspecified. Check line card support.",
+    "native": "lldp\ninterface TenGigE0/0/0/0\n lldp\n  receive disable\n !\n!\n"
+  },
+  {
+    "id": "iosxr-lldp-silent",
+    "feature": "lldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/ethernet-interface-commands.html",
+    "assumption": "XR Ethernet candidate without commit. Explicit disable applies to the named direction. Omitting the other direction leaves it unspecified. Check line card support.",
+    "native": "lldp\ninterface TenGigE0/0/0/0\n lldp\n  transmit disable\n  receive disable\n !\n!\n"
+  },
+  {
+    "id": "iosxr-lldp-flat",
+    "feature": "lldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/ethernet-interface-commands.html",
+    "assumption": "XR Ethernet candidate without commit. Explicit disable applies to the named direction. Omitting the other direction leaves it unspecified. Check line card support.",
+    "native": "lldp timer 15\nlldp holdtime 90\nlldp reinit 4\n"
   }
 ]

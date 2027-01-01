@@ -1,0 +1,62 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-lldp-10",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 10,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "sonic-lldp-global-off",
+      "status": "passed",
+      "input_sha256": "8cb6daf0019a0075000e928bf47dd35d8d1c4c0d83fa181451f63403ecc9ecd7"
+    },
+    {
+      "case_id": "sonic-lldp-fast",
+      "status": "passed",
+      "input_sha256": "f3532c99b7aa2d6d915c6ea4c0cc02266289e1078d7c2e00f55c479c163cb85d"
+    },
+    {
+      "case_id": "sonic-lldp-long",
+      "status": "passed",
+      "input_sha256": "a6f38d16b54ce510275fc39c9e60be8efba85c0d4d6b06b6ac8d4e6a8c60fb87"
+    },
+    {
+      "case_id": "sonic-lldp-port-off",
+      "status": "passed",
+      "input_sha256": "24443b44e69375896d6f67a85954340483353bcd78f8710c80ca9c059acf22ee"
+    },
+    {
+      "case_id": "sonic-lldp-port-on",
+      "status": "passed",
+      "input_sha256": "6e2ef8933ee5c0214b35f40e01c1ba86ea8b830a6387ca043cd7839baa974809"
+    },
+    {
+      "case_id": "sonic-lldp-global-rx",
+      "status": "passed",
+      "input_sha256": "045420733b430ada4c66dfd1910c30d0b15d6d6541f92796a22337db708dc221"
+    },
+    {
+      "case_id": "sonic-lldp-global-tx",
+      "status": "passed",
+      "input_sha256": "d77bc399d57f87912ebe33c02c8332ce6d09b5ee56e7112efb34ec00fb1de95c"
+    },
+    {
+      "case_id": "sonic-lldp-port-rx",
+      "status": "passed",
+      "input_sha256": "e82a46bbe71c554e1dfbf338e742bfe732fcff055a59fbcde8f724172e06665c"
+    },
+    {
+      "case_id": "sonic-lldp-port-tx",
+      "status": "passed",
+      "input_sha256": "65bde3137b16a9c1002f1a0c5453682196d41b29e1b2b7cc1ab5e1aaaa9c8a7e"
+    },
+    {
+      "case_id": "sonic-lldp-mixed",
+      "status": "passed",
+      "input_sha256": "1e3a1051037117060446f7ae9a71ffb556ccd9dbfffd06fab43a61015ce1b488"
+    }
+  ]
+}

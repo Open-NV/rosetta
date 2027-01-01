@@ -41,6 +41,7 @@ from . import (
     isis,
     l2_protection,
     lacp,
+    lldp,
     local_access,
     mac_acl,
     managed_lan,
@@ -340,10 +341,7 @@ def _cli(
         if "cdp-enabled" in cfg:
             cdp_command = management.cdp_interface_command(os, row["name"])
             lines.append((" " if cfg["cdp-enabled"] else " no ") + cdp_command)
-        for action in ("transmit", "receive"):
-            if "lldp-" + action in cfg:
-                keyword = "" if cfg["lldp-" + action] else "no "
-                lines.append(f" {keyword}lldp {action}")
+        lines.extend(lldp.port_lines(os, row["name"], cfg))
 
         lines.extend(eigrp.interface_lines(cfg))
         if "nxos-ospf-passive" in cfg:
@@ -1037,6 +1035,7 @@ def translate(platform, candidate):
     nxos_fabric.require_profile(platform, device)
     nbar.validate_device(platform, device.get("interfaces", {}).get("interface", []))
     system_config = device.get("system", {}).get("config", {})
+    lldp.require_profile(platform, system_config)
     object_tracking.require_profile(platform, system_config)
     if platform != "nxos" and (
         "nxos-name-server" in system_config

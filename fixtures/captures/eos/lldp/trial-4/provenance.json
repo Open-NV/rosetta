@@ -1,0 +1,30 @@
+{
+  "platform": "eos",
+  "version": "cEOSarm-lab 4.35.8M",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "docker_image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "container": {
+    "network": "none",
+    "cpu_limit": 1,
+    "memory_limit_bytes": 3221225472,
+    "mounts": 0
+  },
+  "started_utc": "2027-01-01T07:09:10Z",
+  "finished_utc": "2027-01-01T07:11:36Z",
+  "removed": true,
+  "observed_overlaps": [],
+  "elapsed_seconds": 145.0,
+  "exit_status": 0,
+  "runner_revision": "2f3c06790f4c7b8d6246fa348d6a712e5249b3a1",
+  "runner_sha256": {
+    "lab/batch.py": "08cb68d928df84a408d7d96067e5ebb4464c3fe3eca7405f9e9977f01c36141a",
+    "lab/eos/run.sh": "7a0bef3263a2a4be0489aacd37d45b946af9054a304ef1b9ea24da38c13125c5",
+    "lab/eos/lldp/frames.py": "cfad0837b1cddabd851dbfebfde61e157d35230ced8b3ba3d9ac88b5a55ad725",
+    "lab/eos/lldp/run.py": "7de03e0602679a5c4efa4ad903fc8cc82642f52fdbc59abae0d7276b7a9019dc",
+    "lab/eos/campaign/run.py": "e5ae90f3e7cd6cd71728ac46e649e57ca98ce39b01c878aad2564b0e50a60a3d"
+  },
+  "artifact_sha256": {
+    "observations.json": "f2c7a4d000b0a3b261b64d87441fe2591e70bdb9160212fbc12c5f0519b17bfc"
+  },
+  "scope": "Private peer observations from four 12-second windows after 8 seconds of settling each. Each phase used a different synthetic neighbor. Only selected settings, matching neighbor presence, frame counts and advertised lifetimes were retained. No proof of precise spacing, expiry or hardware behavior."
+}

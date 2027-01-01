@@ -16382,6 +16382,237 @@
       }
     }
   },
+  "sonic-lldp-fast": {
+    "native_sha256": "f3532c99b7aa2d6d915c6ea4c0cc02266289e1078d7c2e00f55c479c163cb85d",
+    "statements": 1,
+    "syntax_sha256": "b04d0e24cae7853b5ec15114e813afa571e196104742348e4956f6d4fdc05d1d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-enabled": true,
+            "lldp-multiplier": 2,
+            "lldp-timer": 5
+          }
+        }
+      }
+    }
+  },
+  "sonic-lldp-global-off": {
+    "native_sha256": "8cb6daf0019a0075000e928bf47dd35d8d1c4c0d83fa181451f63403ecc9ecd7",
+    "statements": 1,
+    "syntax_sha256": "fa5dbecb7e9c497cc8f0f7e30ae13fdc669d3a5e28307a09f7cbeef13b4adea5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-enabled": false
+          }
+        }
+      }
+    }
+  },
+  "sonic-lldp-global-rx": {
+    "native_sha256": "045420733b430ada4c66dfd1910c30d0b15d6d6541f92796a22337db708dc221",
+    "statements": 1,
+    "syntax_sha256": "b8c6703602eb4538ba26008ef43fc1ff18a1f1b2130947dc4454d2da522d6e1e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-mode": "RECEIVE"
+          }
+        }
+      }
+    }
+  },
+  "sonic-lldp-global-tx": {
+    "native_sha256": "d77bc399d57f87912ebe33c02c8332ce6d09b5ee56e7112efb34ec00fb1de95c",
+    "statements": 1,
+    "syntax_sha256": "891f0b3aa76158bd70f7d83d716c9b9dc35fd5fbe4894d8722411be272ef45b1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-enabled": true,
+            "lldp-mode": "TRANSMIT"
+          }
+        }
+      }
+    }
+  },
+  "sonic-lldp-long": {
+    "native_sha256": "a6f38d16b54ce510275fc39c9e60be8efba85c0d4d6b06b6ac8d4e6a8c60fb87",
+    "statements": 1,
+    "syntax_sha256": "6e31ef4db2483e5e7cf6b614899bdcb19bbbb9fedf2ee0d70a6974dddf92a5a6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-multiplier": 10,
+            "lldp-timer": 254
+          }
+        }
+      }
+    }
+  },
+  "sonic-lldp-mixed": {
+    "native_sha256": "1e3a1051037117060446f7ae9a71ffb556ccd9dbfffd06fab43a61015ce1b488",
+    "statements": 3,
+    "syntax_sha256": "e79d71e5765f156f4774941cf3f6f57a746bb280d4a14652f91c37950206fe66",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "name": "Ethernet0"
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lldp-enabled": true,
+            "lldp-mode": "RECEIVE",
+            "lldp-port": [
+              {
+                "mode": "TRANSMIT",
+                "name": "Ethernet0"
+              }
+            ],
+            "lldp-timer": 10
+          }
+        }
+      }
+    }
+  },
+  "sonic-lldp-port-off": {
+    "native_sha256": "24443b44e69375896d6f67a85954340483353bcd78f8710c80ca9c059acf22ee",
+    "statements": 3,
+    "syntax_sha256": "0097ff49329dd1826e05f81154e54a39f3ff8c521d9b1f25d5e75ccbd9e4ad33",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "name": "Ethernet0"
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lldp-enabled": true,
+            "lldp-port": [
+              {
+                "enabled": false,
+                "name": "Ethernet0"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "sonic-lldp-port-on": {
+    "native_sha256": "6e2ef8933ee5c0214b35f40e01c1ba86ea8b830a6387ca043cd7839baa974809",
+    "statements": 3,
+    "syntax_sha256": "360298cc563b142d021568c37a255b354e23d2e6d7479733576aecb396e2951a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "name": "Ethernet0"
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lldp-enabled": true,
+            "lldp-port": [
+              {
+                "enabled": true,
+                "name": "Ethernet0"
+              }
+            ],
+            "lldp-timer": 15
+          }
+        }
+      }
+    }
+  },
+  "sonic-lldp-port-rx": {
+    "native_sha256": "e82a46bbe71c554e1dfbf338e742bfe732fcff055a59fbcde8f724172e06665c",
+    "statements": 2,
+    "syntax_sha256": "743d30ebb8ae1cb9748fb4223af163f53e50d147a7ee034e98e4ae1d5db25d4f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "name": "Ethernet0"
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lldp-port": [
+              {
+                "mode": "RECEIVE",
+                "name": "Ethernet0"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "sonic-lldp-port-tx": {
+    "native_sha256": "65bde3137b16a9c1002f1a0c5453682196d41b29e1b2b7cc1ab5e1aaaa9c8a7e",
+    "statements": 2,
+    "syntax_sha256": "315aa8c86122ae71532374296a31b8b5d47aeac3bc63d2985197ffd309340d21",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "name": "Ethernet0"
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lldp-port": [
+              {
+                "enabled": true,
+                "mode": "TRANSMIT",
+                "name": "Ethernet0"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "sonic-local-auth-order": {
     "native_sha256": "a31cc0cc165a4ac982deb9627423fe9f6d6d434c29fd959b63430b4b1603c79d",
     "statements": 1,

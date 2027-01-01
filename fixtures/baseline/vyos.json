@@ -8963,6 +8963,127 @@
       }
     }
   },
+  "vyos-lldp-mode-disable": {
+    "native_sha256": "4031b8c9225dc0c3faeac5b4df1eedad0bbf50d6201ca2a2a42885db0c7a6c55",
+    "statements": 1,
+    "syntax_sha256": "f0becede3d730d909ac6ca582997ba7970e01c0301e55a21bbf4996483dff01b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vyos-lldp-mode": [
+              {
+                "mode": "disable",
+                "name": "eth0"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-lldp-mode-rx": {
+    "native_sha256": "aaa360bcdc82be7f1a35fbf385f79c697523ed92dc36d6f74d0c46c63617bada",
+    "statements": 1,
+    "syntax_sha256": "49adbe954ab561ab1d15d8881571fe8ab988d5a95b990dfcd582bc811078cc1b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vyos-lldp-mode": [
+              {
+                "mode": "rx",
+                "name": "eth0"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-lldp-mode-rx-tx": {
+    "native_sha256": "ec1d1c588f15502a3713625dde6a1b7e5bfdbc3e55d5ac61129a686b14a2ce2f",
+    "statements": 1,
+    "syntax_sha256": "b01bd5b24561440964b9d94d88af83a621c062b03ef937486851f2c8efc49a8e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vyos-lldp-mode": [
+              {
+                "mode": "rx-tx",
+                "name": "eth0"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-lldp-mode-tx": {
+    "native_sha256": "30ff9750b0a3ce1e2c420edf12f9564d8475f204b563693704a19793946ee681",
+    "statements": 1,
+    "syntax_sha256": "29d878920dde5aad0fbcac95535c5a366c9cc765d395310a956308860e3806c4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vyos-lldp-mode": [
+              {
+                "mode": "tx",
+                "name": "eth0"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-lldp-selected": {
+    "native_sha256": "ab817588cc03be6d8eab2d3d7ea2a99eead09160fd4893286005ab54dd03ed8b",
+    "statements": 2,
+    "syntax_sha256": "2a10216588b6c616f4a8c44fbbeba0d1cce6fe7d1187bc10f81c6263b7d286d5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-interface": [
+              "eth0"
+            ],
+            "vyos-lldp-mode": [
+              {
+                "mode": "disable",
+                "name": "eth1"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-lldp-split": {
+    "native_sha256": "58fab791f4b53aa51106122f9dab7fdbbb3c0d2bab8515997374f949bdcd735e",
+    "statements": 2,
+    "syntax_sha256": "70cd329aebb1faa4a443284669df5cada31c08d9a2cc1ee2034044ab8835357c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vyos-lldp-mode": [
+              {
+                "mode": "rx",
+                "name": "eth0"
+              },
+              {
+                "mode": "tx",
+                "name": "eth1"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "vyos-loopback-management-address": {
     "native_sha256": "47e12d9aa5e421d8c5778397082806e211fa3357be112b2c4aec7f822b88798f",
     "statements": 2,

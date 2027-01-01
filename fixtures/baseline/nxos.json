@@ -8225,6 +8225,203 @@
       }
     }
   },
+  "nxos-lldp-campus": {
+    "native_sha256": "c4ff53f500e7cf05762873fef564db92a3bcf7fd241e55c00d7b87212d99adf7",
+    "statements": 4,
+    "syntax_sha256": "6823665cd5dbdcee8b03e60ae43f80f8260f9cc51558896d73505848f3b7b491",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-holdtime": 120,
+            "lldp-reinit": 2,
+            "lldp-timer": 30,
+            "nxos-feature": [
+              "lldp"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-lldp-duplex": {
+    "native_sha256": "1dee17a4471286a7ffc98f8295249afb417111d48065a05ae3bb8ce0a3f69f1b",
+    "statements": 4,
+    "syntax_sha256": "37a4b98aa774e625366ca80576d346db68946c3b605afc7392a66298b5cb32ab",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "lldp-receive": true,
+                "lldp-transmit": true,
+                "name": "Ethernet1/1"
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "lldp"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-lldp-fast": {
+    "native_sha256": "be2efec5e9972c69e60a2337dce70cd5af473f93191f1a9c7f42247545a052ee",
+    "statements": 4,
+    "syntax_sha256": "c619b3aa3c9695f138538a8d96e6f0013ab28834df08b6d32e773388ae9316d4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-holdtime": 37,
+            "lldp-reinit": 3,
+            "lldp-timer": 5,
+            "nxos-feature": [
+              "lldp"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-lldp-global-off": {
+    "native_sha256": "b4631d69123d439515d52d30cfb5cbcbbe04e77083e9f93044b5bc900352f6c6",
+    "statements": 1,
+    "syntax_sha256": "3b21b8f6f95bd1beaa2c9dd816e8d8fb9f8fb9924a51fe1961f2c1830d2bf519",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-enabled": false
+          }
+        }
+      }
+    }
+  },
+  "nxos-lldp-global-on": {
+    "native_sha256": "4bf51d4600e41d412aec377dd8745a6637c22879f88b5fa98c6510cacab9c1ad",
+    "statements": 1,
+    "syntax_sha256": "9f9ab3d91e320d68ac08d469c9b99e20340e98f34877849e1ed880d5548dceb4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "lldp"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-lldp-interval": {
+    "native_sha256": "79ef1b1e76ec3da1179e17e474e24669996d5e675604e288bfb43074ecff8828",
+    "statements": 2,
+    "syntax_sha256": "31d40ac7830b4121136f31d64668830910d704d121867f86bf75645e6d5d8e26",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-timer": 15,
+            "nxos-feature": [
+              "lldp"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-lldp-listen": {
+    "native_sha256": "802a7ceb3f4defce9273a8b95e54297fff78eebc84fceacd43d41a0514057d13",
+    "statements": 4,
+    "syntax_sha256": "76acd3522a8d030a0f0ff53cbc7514bc74ba32d7075d96b4cf9537932dd290a3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "lldp-receive": true,
+                "lldp-transmit": false,
+                "name": "Ethernet1/1"
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "lldp"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-lldp-send": {
+    "native_sha256": "df4e00023a035d11093f88fe7f4bff7048c2b2c4b9f09c41d12714428b4b16b0",
+    "statements": 4,
+    "syntax_sha256": "e8b0dae9e3ddb8888ccd980215b92c67d708301dda99984af1642eb3a8cb7945",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "lldp-receive": false,
+                "lldp-transmit": true,
+                "name": "Ethernet1/1"
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "lldp"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-lldp-silent": {
+    "native_sha256": "d89c4759cba101601436a535bab80ec55e6ded80e34dcc801929ba6bb9237d41",
+    "statements": 4,
+    "syntax_sha256": "0f10061fd29e802d08fa282f3d089f5f7dd57332d410d71eda8dcae3e13b55bb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "lldp-receive": false,
+                "lldp-transmit": false,
+                "name": "Ethernet1/1"
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "lldp"
+            ]
+          }
+        }
+      }
+    }
+  },
   "nxos-logging-server-defaults-elided": {
     "native_sha256": "8c6c2e58fecec21d351a314f458ffb68c159e7c2908cc9116175b0514a342a3b",
     "statements": 1,

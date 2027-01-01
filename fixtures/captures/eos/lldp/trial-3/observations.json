@@ -1,0 +1,19 @@
+{
+  "complete": false,
+  "failure": "configured LLDP timer or TTL was not observed",
+  "states": {
+    "configured": [
+      "lldp timer 5",
+      "lldp hold-time 37",
+      "lldp timer reinitialization 3",
+      "interface Ethernet1"
+    ]
+  },
+  "windows": {
+    "configured": {
+      "frames": 0,
+      "ttls": []
+    }
+  },
+  "worker_sha256": "a3ac9d666ead5e5c64dfbf16b23f0091e41b64b0b7b1697b1eaecb6d1f2b206f"
+}

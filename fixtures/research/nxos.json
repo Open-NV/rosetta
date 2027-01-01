@@ -3169,5 +3169,68 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-port-security.html",
     "assumption": "Compare a static entry followed by a shutdown policy at the single-address limit. Verify the recovery procedure in an isolated lab.",
     "native": "feature port-security\ninterface Ethernet1/18\n switchport mode access\n switchport access vlan 125\n switchport port-security\n switchport port-security maximum 1\n switchport port-security mac-address 0200.0000.00ff\n switchport port-security violation shutdown\n"
+  },
+  {
+    "id": "nxos-lldp-global-on",
+    "feature": "lldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/sw/105x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-105x/m-configuring-lldp-10x.html",
+    "assumption": "Nexus 9000 Ethernet candidate. Verify feature activation and port eligibility on the target. Removing a feature may also remove associated settings.",
+    "native": "feature lldp\n"
+  },
+  {
+    "id": "nxos-lldp-global-off",
+    "feature": "lldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/sw/105x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-105x/m-configuring-lldp-10x.html",
+    "assumption": "Nexus 9000 Ethernet candidate. Verify feature activation and port eligibility on the target. Removing a feature may also remove associated settings.",
+    "native": "no feature lldp\n"
+  },
+  {
+    "id": "nxos-lldp-fast",
+    "feature": "lldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/sw/105x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-105x/m-configuring-lldp-10x.html",
+    "assumption": "Nexus 9000 Ethernet candidate. Verify feature activation and port eligibility on the target. Removing a feature may also remove associated settings.",
+    "native": "feature lldp\nlldp timer 5\nlldp holdtime 37\nlldp reinit 3\n"
+  },
+  {
+    "id": "nxos-lldp-campus",
+    "feature": "lldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/sw/105x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-105x/m-configuring-lldp-10x.html",
+    "assumption": "Nexus 9000 Ethernet candidate. Verify feature activation and port eligibility on the target. Removing a feature may also remove associated settings.",
+    "native": "feature lldp\nlldp timer 30\nlldp holdtime 120\nlldp reinit 2\n"
+  },
+  {
+    "id": "nxos-lldp-interval",
+    "feature": "lldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/sw/105x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-105x/m-configuring-lldp-10x.html",
+    "assumption": "Nexus 9000 Ethernet candidate. Verify feature activation and port eligibility on the target. Removing a feature may also remove associated settings.",
+    "native": "feature lldp\nlldp timer 15\n"
+  },
+  {
+    "id": "nxos-lldp-listen",
+    "feature": "lldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/sw/105x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-105x/m-configuring-lldp-10x.html",
+    "assumption": "Nexus 9000 Ethernet candidate. Verify feature activation and port eligibility on the target. Removing a feature may also remove associated settings.",
+    "native": "feature lldp\ninterface Ethernet1/1\n no lldp transmit\n lldp receive\n!\n"
+  },
+  {
+    "id": "nxos-lldp-send",
+    "feature": "lldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/sw/105x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-105x/m-configuring-lldp-10x.html",
+    "assumption": "Nexus 9000 Ethernet candidate. Verify feature activation and port eligibility on the target. Removing a feature may also remove associated settings.",
+    "native": "feature lldp\ninterface Ethernet1/1\n lldp transmit\n no lldp receive\n!\n"
+  },
+  {
+    "id": "nxos-lldp-silent",
+    "feature": "lldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/sw/105x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-105x/m-configuring-lldp-10x.html",
+    "assumption": "Nexus 9000 Ethernet candidate. Verify feature activation and port eligibility on the target. Removing a feature may also remove associated settings.",
+    "native": "feature lldp\ninterface Ethernet1/1\n no lldp transmit\n no lldp receive\n!\n"
+  },
+  {
+    "id": "nxos-lldp-duplex",
+    "feature": "lldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/sw/105x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-105x/m-configuring-lldp-10x.html",
+    "assumption": "Nexus 9000 Ethernet candidate. Verify feature activation and port eligibility on the target. Removing a feature may also remove associated settings.",
+    "native": "feature lldp\ninterface Ethernet1/1\n lldp transmit\n lldp receive\n!\n"
   }
 ]

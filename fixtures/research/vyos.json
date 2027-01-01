@@ -4310,5 +4310,47 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html",
     "assumption": "Preserve the parent setting and two distinct VLAN overrides. Test each gateway independently.",
     "native": "set interfaces bridge br80 enable-vlan\nset interfaces bridge br80 ip enable-proxy-arp\nset interfaces bridge br80 vif 120 ip proxy-arp-pvlan\nset interfaces bridge br80 vif 122 ip enable-arp-ignore\nset interfaces bridge br80 vif 120 address 192.0.2.1/24\nset interfaces bridge br80 vif 122 address 198.51.100.1/24\n"
+  },
+  {
+    "id": "vyos-lldp-mode-rx",
+    "feature": "lldp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/lldp.html",
+    "assumption": "The named ports select the scope of the service. Check the effective behavior of unlisted ports and the link partner separately.",
+    "native": "set service lldp interface eth0 mode rx\n"
+  },
+  {
+    "id": "vyos-lldp-mode-tx",
+    "feature": "lldp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/lldp.html",
+    "assumption": "The named ports select the scope of the service. Check the effective behavior of unlisted ports and the link partner separately.",
+    "native": "set service lldp interface eth0 mode tx\n"
+  },
+  {
+    "id": "vyos-lldp-mode-rx-tx",
+    "feature": "lldp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/lldp.html",
+    "assumption": "The named ports select the scope of the service. Check the effective behavior of unlisted ports and the link partner separately.",
+    "native": "set service lldp interface eth0 mode rx-tx\n"
+  },
+  {
+    "id": "vyos-lldp-mode-disable",
+    "feature": "lldp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/lldp.html",
+    "assumption": "The named ports select the scope of the service. Check the effective behavior of unlisted ports and the link partner separately.",
+    "native": "set service lldp interface eth0 mode disable\n"
+  },
+  {
+    "id": "vyos-lldp-split",
+    "feature": "lldp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/lldp.html",
+    "assumption": "The named ports select the scope of the service. Check the effective behavior of unlisted ports and the link partner separately.",
+    "native": "set service lldp interface eth0 mode rx\nset service lldp interface eth1 mode tx\n"
+  },
+  {
+    "id": "vyos-lldp-selected",
+    "feature": "lldp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/lldp.html",
+    "assumption": "The named ports select the scope of the service. Check the effective behavior of unlisted ports and the link partner separately.",
+    "native": "set service lldp interface eth0\nset service lldp interface eth1 mode disable\n"
   }
 ]

@@ -8,7 +8,8 @@ module opennv-rosetta {
      identify resources. Omitted configuration is unspecified.";
   revision 2027-01-01 {
     description
-      "Distinguish Cisco physical carrier timers, tracking delays and
+      "Record LLDP timers, advertisement choices and port direction settings.
+       Distinguish Cisco physical carrier timers, tracking delays and
        Boolean or threshold lists of tracked Ethernet objects.
        Track explicit Catalyst VLAN and EOS port and VLAN learning settings.
        Retain physical SONiC port learning modes.
@@ -7541,10 +7542,13 @@ module opennv-rosetta {
           leaf priority { type uint8 { range "1..255"; } mandatory true; }
         }
         leaf lldp-multiplier { type uint8 { range "1..10"; } }
+        leaf lldp-mode { type enumeration { enum RECEIVE; enum TRANSMIT; } }
         list lldp-port {
           key "name";
+          must "enabled or mode";
           leaf name { type identifier; }
-          leaf enabled { type boolean; mandatory true; }
+          leaf enabled { type boolean; }
+          leaf mode { type enumeration { enum RECEIVE; enum TRANSMIT; } }
         }
         leaf log-all-level { type identifier; }
         container sonic-dns-options {
@@ -7668,8 +7672,22 @@ module opennv-rosetta {
           }
         }
         leaf lldp-enabled { type boolean; }
-        leaf lldp-timer { type uint16 { range "5..254"; } }
-        leaf lldp-holdtime { type uint16 { range "10..255"; } }
+        leaf lldp-timer { type uint16 { range "5..65534"; } units seconds; }
+        leaf lldp-holdtime { type uint16; units seconds; }
+        leaf lldp-reinit { type uint8 { range "1..20"; } units seconds; }
+        list lldp-tlv {
+          key "name";
+          leaf name { type identifier; }
+          leaf enabled { type boolean; mandatory true; }
+        }
+        list vyos-lldp-mode {
+          key "name";
+          leaf name { type identifier; }
+          leaf mode {
+            type enumeration { enum disable; enum rx; enum tx; enum rx-tx; }
+            mandatory true;
+          }
+        }
         leaf vyos-lldp-service { type boolean; must ". = 'true'"; }
         leaf vyos-lldp-cdp { type boolean; must ". = 'true'"; }
         leaf-list lldp-interface { type identifier; ordered-by user; }

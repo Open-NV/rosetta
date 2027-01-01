@@ -1,0 +1,7 @@
+{
+  "complete": false,
+  "failure": "selected LLDP readback mismatch. Present commands ['lldp timer 5', 'lldp hold-time 37', 'lldp timer reinitialization 3', 'interface Ethernet1']",
+  "states": {},
+  "windows": {},
+  "worker_sha256": "a3ac9d666ead5e5c64dfbf16b23f0091e41b64b0b7b1697b1eaecb6d1f2b206f"
+}

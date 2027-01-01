@@ -3,7 +3,7 @@
 import re
 import shlex
 
-from . import nexus_mgmt_vrf, sonic_resolver
+from . import lldp, nexus_mgmt_vrf, sonic_resolver
 from .model import ConfigError, ip, text_value
 from .policy import decimal, store
 from .switching import expand
@@ -335,12 +335,8 @@ def cli(platform, cfg, line):
         store(cfg["ios-netconf"], m[1], decimal(m[2], 2147483))
     elif line in TOGGLES and platform == "iosxe":
         store(cfg, TOGGLES[line], True)
-    elif line == "no lldp run" and platform in {"ios", "iosxe", "eos"}:
-        store(cfg, "lldp-enabled", False)
-    elif line == ("lldp" if platform == "iosxr" else "lldp run") and platform != "nxos":
-        store(cfg, "lldp-enabled", True)
-    elif platform == "nxos" and (m := re.fullmatch(r"lldp (timer|holdtime) ([0-9]+)", line)):
-        store(cfg, "lldp-" + m[1], decimal(m[2], 65535))
+    elif lldp.global_command(platform, cfg, line):
+        return True
     elif m := re.fullmatch(r"clock timezone (\S+)(?: (-?[0-9]+)(?: ([0-9]+))?)?", line):
         if (m[2] is None) != (platform == "eos"):
             return False
@@ -453,6 +449,8 @@ def vyos(cfg, fields):
             store(cfg, "vyos-lldp-service", True)
         case ("set", "service", "lldp", "legacy-protocols", "cdp"):
             store(cfg, "vyos-lldp-cdp", True)
+        case ("set", "service", "lldp", "interface", value, "mode", mode):
+            append_unique(cfg, "vyos-lldp-mode", {"name": value, "mode": mode})
         case ("set", "service", "lldp", "interface", value):
             append_unique(cfg, "lldp-interface", value)
         case ("set", "system", "login", "banner", "pre-login", value):
@@ -566,16 +564,7 @@ def lines(platform, cfg):
             if platform != "iosxe":
                 raise ConfigError("Management service requires autonomous IOS XE")
             out.append(command)
-    if "lldp-enabled" in cfg:
-        if cfg["lldp-enabled"]:
-            out.append("lldp" if platform == "iosxr" else "lldp run")
-        elif platform in {"ios", "iosxe", "eos"}:
-            out.append("no lldp run")
-        else:
-            raise ConfigError("No global LLDP disable mapping for this profile")
-    for key in ("timer", "holdtime"):
-        if "lldp-" + key in cfg:
-            out.append(f"lldp {key} {cfg['lldp-' + key]}")
+    out.extend(lldp.global_lines(platform, cfg))
     if vy:
         if "vyos-commit-revisions" in cfg:
             out.append(
@@ -595,6 +584,8 @@ def lines(platform, cfg):
         if cfg.get("vyos-lldp-cdp"):
             out.append("set service lldp legacy-protocols cdp")
         out.extend("set service lldp interface " + name for name in cfg.get("lldp-interface", []))
+        for row in cfg.get("vyos-lldp-mode", []):
+            out.append(f"set service lldp interface {row['name']} mode {row['mode']}")
         if value := cfg.get("pre-login-banner"):
             out.append("set system login banner pre-login " + shlex.quote(value))
         if value := cfg.get("post-login-banner"):
@@ -672,6 +663,12 @@ def lines(platform, cfg):
     return out
 
 
+def lldp_boolean(value):
+    if value in ("true", "false"):
+        return value == "true"
+    return sonic_boolean(value)
+
+
 def sonic_boolean(value):
     if type(value) is bool:
         return value
@@ -723,18 +720,21 @@ def sonic(cfg, table, key, fields):
         table == "LLDP"
         and key == "GLOBAL"
         and fields
-        and not fields.keys() - {"enabled", "hello_time", "multiplier"}
+        and not fields.keys() - {"enabled", "hello_time", "multiplier", "mode"}
     ):
         for k, v in fields.items():
             if k == "enabled":
-                v = sonic_boolean(v)
+                v = lldp_boolean(v)
             elif k == "hello_time":
                 v = sonic_uint(v, 5, 254)
             elif k == "multiplier":
                 v = sonic_uint(v, 1, 10)
             store(cfg, "lldp-" + ("timer" if k == "hello_time" else k), v)
-    elif table == "LLDP_PORT" and set(fields) == {"enabled"}:
-        append_unique(cfg, "lldp-port", {"name": key, "enabled": sonic_boolean(fields["enabled"])})
+    elif table == "LLDP_PORT" and fields and set(fields) <= {"enabled", "mode"}:
+        port = {"name": key, **fields}
+        if "enabled" in port:
+            port["enabled"] = lldp_boolean(port["enabled"])
+        append_unique(cfg, "lldp-port", port)
     elif (
         table == "NTP"
         and key == "global"
@@ -774,13 +774,14 @@ def sonic_db(cfg, db):
             db.setdefault("BANNER_MESSAGE", {}).setdefault("global", {})[native] = cfg[key]
     for key, native in (
         ("lldp-enabled", "enabled"),
+        ("lldp-mode", "mode"),
         ("lldp-timer", "hello_time"),
         ("lldp-multiplier", "multiplier"),
     ):
         if key in cfg:
             db.setdefault("LLDP", {}).setdefault("GLOBAL", {})[native] = cfg[key]
     for row in cfg.get("lldp-port", []):
-        db.setdefault("LLDP_PORT", {})[row["name"]] = {"enabled": row["enabled"]}
+        db.setdefault("LLDP_PORT", {})[row["name"]] = {k: v for k, v in row.items() if k != "name"}
     for target in cfg.get("log-server", []):
         fields = {
             native: target[key]

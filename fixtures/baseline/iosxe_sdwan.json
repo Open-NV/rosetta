@@ -6026,6 +6026,124 @@
       }
     }
   },
+  "iosxe-sdwan-lldp-duplex": {
+    "native_sha256": "552879d9a993c1ea4196f32adc261364391c466f953078f4511b39d6cf62c9b1",
+    "statements": 4,
+    "syntax_sha256": "ee5d82f784981fa46feac041b6b0e8757083d5e9045c78a570070a991b8ce50e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "lldp-receive": true,
+                "lldp-transmit": true,
+                "name": "GigabitEthernet0/0/1"
+              },
+              "name": "GigabitEthernet0/0/1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lldp-enabled": true
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-lldp-global-on": {
+    "native_sha256": "bf16a439da72bfd0944c1a72b21b80653a658e53e59b23722b61d84c0271ccc2",
+    "statements": 1,
+    "syntax_sha256": "c984b6e07e3c8d3ef0e8c75313ed49c4d5fc6be9b52647b062037fd70ab09407",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-enabled": true
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-lldp-listen": {
+    "native_sha256": "993302efc95b1457b9e55fff49f6df8aeb1c9787c15afd76b4c329be5a705fea",
+    "statements": 4,
+    "syntax_sha256": "d1bb3239176a5efcc9e7bff00ef4a8ce5fa2d74d95bf7ace63b73a42d5710d5b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "lldp-receive": true,
+                "lldp-transmit": false,
+                "name": "GigabitEthernet0/0/1"
+              },
+              "name": "GigabitEthernet0/0/1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lldp-enabled": true
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-lldp-send": {
+    "native_sha256": "e01bfd62ab94eb51486c88a05cc9eae5aeaa713032ee0da1dc82d30c0d7ac145",
+    "statements": 4,
+    "syntax_sha256": "81f247121eb1818b371652d3952414c1b3524662776959937ceaaf4ed0bf8aeb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "lldp-receive": false,
+                "lldp-transmit": true,
+                "name": "GigabitEthernet0/0/1"
+              },
+              "name": "GigabitEthernet0/0/1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lldp-enabled": true
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-lldp-silent": {
+    "native_sha256": "8c5b4d05b38c3bb57edac94827867a75bec4eb4259583374ba66f70968371f59",
+    "statements": 4,
+    "syntax_sha256": "42dbf8ab99911c2b91ece28f597522e49ade4bf6a2ce4dbe1761aad1e751f2df",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "lldp-receive": false,
+                "lldp-transmit": false,
+                "name": "GigabitEthernet0/0/1"
+              },
+              "name": "GigabitEthernet0/0/1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lldp-enabled": true
+          }
+        }
+      }
+    }
+  },
   "iosxe-sdwan-local-view-privilege": {
     "native_sha256": "9c734534a9e1660cda2a42de18053f2c823676e388e5439f488d3dcf7f3ad500",
     "statements": 1,

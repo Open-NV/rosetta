@@ -1,0 +1,30 @@
+{
+  "platform": "eos",
+  "version": "cEOSarm-lab 4.35.8M",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "docker_image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "container": {
+    "network": "none",
+    "cpu_limit": 1,
+    "memory_limit_bytes": 3221225472,
+    "mounts": 0
+  },
+  "started_utc": "2027-01-01T07:07:50Z",
+  "finished_utc": "2027-01-01T07:08:41Z",
+  "removed": true,
+  "observed_overlaps": [],
+  "elapsed_seconds": 50.4,
+  "exit_status": 1,
+  "runner_revision": "34552c5116aaec73ed6cc9c3266a98512bc3f5e4",
+  "runner_sha256": {
+    "lab/batch.py": "08cb68d928df84a408d7d96067e5ebb4464c3fe3eca7405f9e9977f01c36141a",
+    "lab/eos/run.sh": "7a0bef3263a2a4be0489aacd37d45b946af9054a304ef1b9ea24da38c13125c5",
+    "lab/eos/lldp/frames.py": "a3ac9d666ead5e5c64dfbf16b23f0091e41b64b0b7b1697b1eaecb6d1f2b206f",
+    "lab/eos/lldp/run.py": "9eaee17d1b1f33e3baff65223ccb5c086b7212b99d664331a453be75a55bdb2d",
+    "lab/eos/campaign/run.py": "e5ae90f3e7cd6cd71728ac46e649e57ca98ce39b01c878aad2564b0e50a60a3d"
+  },
+  "artifact_sha256": {
+    "observations.json": "ff07a509c4b4a16fcb9f349d2d78b434aeb8a3bd13011509f070b5cc9026d3ce"
+  },
+  "scope": "The guest-side outgoing socket reported zero frames. This alone cannot distinguish packet loss from the observation point."
+}

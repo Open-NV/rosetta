@@ -12714,6 +12714,187 @@
       }
     }
   },
+  "ios-lldp-campus": {
+    "native_sha256": "6d74e25d571a5ab817df230951eb6820da00e97cf0a95bb5637b0437fc9721b5",
+    "statements": 4,
+    "syntax_sha256": "808b87cbd9c9ec6d1889add7f223fb8a565031a4534c763dba049fa69438648f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-enabled": true,
+            "lldp-holdtime": 120,
+            "lldp-reinit": 2,
+            "lldp-timer": 30
+          }
+        }
+      }
+    }
+  },
+  "ios-lldp-duplex": {
+    "native_sha256": "bf58873251d29546e801d6427367e3ed6ab41f620d34c7eb3eaaa3b2a832bb80",
+    "statements": 4,
+    "syntax_sha256": "dff5a5e04a3c3d8cccf462f153ee95c8077c761b3e786406b0e83e1201c4df85",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "lldp-receive": true,
+                "lldp-transmit": true,
+                "name": "GigabitEthernet0/1"
+              },
+              "name": "GigabitEthernet0/1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lldp-enabled": true
+          }
+        }
+      }
+    }
+  },
+  "ios-lldp-fast": {
+    "native_sha256": "bc870f36549a7ddba06ec59d1a01611af303bb7a853f3e54d63ea3c22d7752c8",
+    "statements": 4,
+    "syntax_sha256": "a0d8e587ffb32f89e50ee2b9b597c816b074eb4f973cb4374a00b5425c602fb2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-enabled": true,
+            "lldp-holdtime": 37,
+            "lldp-reinit": 3,
+            "lldp-timer": 5
+          }
+        }
+      }
+    }
+  },
+  "ios-lldp-global-off": {
+    "native_sha256": "b621af562eda6dc7ef3c9e647c5c815e27f456b49f153f8d82c5751cae915166",
+    "statements": 1,
+    "syntax_sha256": "e10c257af1d2586fbb2bcce2340185481224ded709071a97491f70fdbe9bba78",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-enabled": false
+          }
+        }
+      }
+    }
+  },
+  "ios-lldp-global-on": {
+    "native_sha256": "bf16a439da72bfd0944c1a72b21b80653a658e53e59b23722b61d84c0271ccc2",
+    "statements": 1,
+    "syntax_sha256": "c984b6e07e3c8d3ef0e8c75313ed49c4d5fc6be9b52647b062037fd70ab09407",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-enabled": true
+          }
+        }
+      }
+    }
+  },
+  "ios-lldp-interval": {
+    "native_sha256": "a233e660823c5a65687962544bab201ed4925b0908a3034817dec720ba35593b",
+    "statements": 2,
+    "syntax_sha256": "248ade3dee99530099ca19ed161ee81191922c6b009e1d02c4c2d376f8525de7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-enabled": true,
+            "lldp-timer": 15
+          }
+        }
+      }
+    }
+  },
+  "ios-lldp-listen": {
+    "native_sha256": "f62d9a86ad8776e942e7db941bd8d1ac5c53baa7bd7b175880202f66d9999f71",
+    "statements": 4,
+    "syntax_sha256": "4765e90309498bf5c080f6e811d5413f5e8a4cd03feff39996d1a9ec63ca9298",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "lldp-receive": true,
+                "lldp-transmit": false,
+                "name": "GigabitEthernet0/1"
+              },
+              "name": "GigabitEthernet0/1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lldp-enabled": true
+          }
+        }
+      }
+    }
+  },
+  "ios-lldp-send": {
+    "native_sha256": "89b75893ee7247d3df5e312ba72ee199f67128dae2a468295f325cdfc31d1748",
+    "statements": 4,
+    "syntax_sha256": "89c525f00f75bd547115b4319356fee52d3d63642e37cb10b11dc51da5e88702",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "lldp-receive": false,
+                "lldp-transmit": true,
+                "name": "GigabitEthernet0/1"
+              },
+              "name": "GigabitEthernet0/1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lldp-enabled": true
+          }
+        }
+      }
+    }
+  },
+  "ios-lldp-silent": {
+    "native_sha256": "65d12c83db4f1ef20d9d59a5aad8c974f82b881fdab1ce4ed33389929943e5ef",
+    "statements": 4,
+    "syntax_sha256": "464046fac540c3db5e6420bcef0415eaeb194ff1bff1e087c045c61f859fc7e3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "lldp-receive": false,
+                "lldp-transmit": false,
+                "name": "GigabitEthernet0/1"
+              },
+              "name": "GigabitEthernet0/1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lldp-enabled": true
+          }
+        }
+      }
+    }
+  },
   "ios-local-operator-privilege": {
     "native_sha256": "63fe864c40c6d42b18600359f4da85e910eddf4fc13d56e32e02e36ce02d80c4",
     "statements": 1,

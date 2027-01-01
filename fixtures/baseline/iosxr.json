@@ -13294,6 +13294,161 @@
       }
     }
   },
+  "iosxr-lldp-campus": {
+    "native_sha256": "8347e0d3d90520604e77ca209374144a019036fd86366180b54b3df5266db71c",
+    "statements": 4,
+    "syntax_sha256": "0694bca2ede759406c22ac34fcb1e69e1f4163066b506278abfcee4c6459e86c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-enabled": true,
+            "lldp-holdtime": 120,
+            "lldp-reinit": 2,
+            "lldp-timer": 30
+          }
+        }
+      }
+    }
+  },
+  "iosxr-lldp-fast": {
+    "native_sha256": "bee1b52ab4c7b5d556a41b84ae401841896c23211807282f2bbb6a79a8c00b01",
+    "statements": 4,
+    "syntax_sha256": "2574c61397ed402ed17348a7d59c2ccedb633e87139b0079db3455886eab6389",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-enabled": true,
+            "lldp-holdtime": 37,
+            "lldp-reinit": 3,
+            "lldp-timer": 5
+          }
+        }
+      }
+    }
+  },
+  "iosxr-lldp-flat": {
+    "native_sha256": "6f35ea6ab155aa9696ece8f4d8555acd005a17cd54624c3156666ac74f624ad8",
+    "statements": 3,
+    "syntax_sha256": "2866defb622861a541af30dacc1385ded6c7a53848cc315d24aadc3d508e2bc0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-holdtime": 90,
+            "lldp-reinit": 4,
+            "lldp-timer": 15
+          }
+        }
+      }
+    }
+  },
+  "iosxr-lldp-global-on": {
+    "native_sha256": "e6dcca78ce79f26876c879c138f84cf035de34a1732903e2ab955dc1ff0ac383",
+    "statements": 1,
+    "syntax_sha256": "ea6673298dc44cb0d1e312f3d0f5b28dd1e4150af34a1ab90ba16452ba5758ea",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-enabled": true
+          }
+        }
+      }
+    }
+  },
+  "iosxr-lldp-interval": {
+    "native_sha256": "5b1da465577f090392a378506c2fb3addd81f263618b191f1ea18a5a1927d402",
+    "statements": 2,
+    "syntax_sha256": "6bf50189e43f2c897e6c3f71931d42a83f20bc29e60c5b038d86589a24c2b646",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-enabled": true,
+            "lldp-timer": 15
+          }
+        }
+      }
+    }
+  },
+  "iosxr-lldp-listen": {
+    "native_sha256": "85c17e31bf8fef077b2d4a5c7b5464a2b5ca5429050fc1e037f0a8b1d5a4cb7f",
+    "statements": 4,
+    "syntax_sha256": "1f42ac1542f97cbccddcda22a53de3aff0561c9522552998bfa9e91238999e6f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "lldp-transmit": false,
+                "name": "TenGigE0/0/0/0"
+              },
+              "name": "TenGigE0/0/0/0"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lldp-enabled": true
+          }
+        }
+      }
+    }
+  },
+  "iosxr-lldp-send": {
+    "native_sha256": "055869aca842a0e7c02940ad04d30a0fe39a70ced34f4857fd4dd7342345ea79",
+    "statements": 4,
+    "syntax_sha256": "296342eccdb897d083fe3a780fc48f6fbdc41e89c25b3338af6d2a86014dfa59",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "lldp-receive": false,
+                "name": "TenGigE0/0/0/0"
+              },
+              "name": "TenGigE0/0/0/0"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lldp-enabled": true
+          }
+        }
+      }
+    }
+  },
+  "iosxr-lldp-silent": {
+    "native_sha256": "5fc02f1c7567b34bc2b09f6667bd930edf8c9ded7fed8f12d27e3fdd5a323904",
+    "statements": 5,
+    "syntax_sha256": "f35980cd5c53464f7c83489e16f95903f0ac35589bbfc8d94efb5dc6986989ed",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "lldp-receive": false,
+                "lldp-transmit": false,
+                "name": "TenGigE0/0/0/0"
+              },
+              "name": "TenGigE0/0/0/0"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lldp-enabled": true
+          }
+        }
+      }
+    }
+  },
   "iosxr-local-user-taskgroup": {
     "native_sha256": "cd780a26b7f43e88884ff72d182408d9bff589ff570a09cc098e7cf47198d1d9",
     "statements": 3,

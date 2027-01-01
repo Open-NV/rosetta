@@ -1,6 +1,6 @@
 {
   "ietf-yang-library:modules-state": {
-    "module-set-id": "7667497e-955c-45d2-8319-1e11d03c169b",
+    "module-set-id": "9ada22f4-51dc-45a0-bea6-63a7956b03a5",
     "module": [
       {
         "name": "ietf-interfaces",
@@ -396,6 +396,16 @@
       {
         "name": "openconfig-system",
         "revision": "2019-01-29",
+        "conformance-type": "implement"
+      },
+      {
+        "name": "openconfig-lldp",
+        "revision": "2018-11-21",
+        "conformance-type": "implement"
+      },
+      {
+        "name": "openconfig-lldp-types",
+        "revision": "2018-11-21",
         "conformance-type": "implement"
       },
       {

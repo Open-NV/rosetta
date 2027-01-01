@@ -2301,5 +2301,40 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/vrrp-interface-tracking.html",
     "assumption": "Exercise the documented service VPN membership limit using distinct Ethernet objects. Actual port count varies.",
     "native": "interface GigabitEthernet1/0/1\ntrack 1 interface GigabitEthernet1/0/1 line-protocol\ninterface GigabitEthernet1/0/2\ntrack 2 interface GigabitEthernet1/0/2 line-protocol\ninterface GigabitEthernet1/0/3\ntrack 3 interface GigabitEthernet1/0/3 line-protocol\ninterface GigabitEthernet1/0/4\ntrack 4 interface GigabitEthernet1/0/4 line-protocol\ninterface GigabitEthernet1/0/5\ntrack 5 interface GigabitEthernet1/0/5 line-protocol\ninterface GigabitEthernet1/0/6\ntrack 6 interface GigabitEthernet1/0/6 line-protocol\ninterface GigabitEthernet1/0/7\ntrack 7 interface GigabitEthernet1/0/7 line-protocol\ninterface GigabitEthernet1/0/8\ntrack 8 interface GigabitEthernet1/0/8 line-protocol\ninterface GigabitEthernet1/0/9\ntrack 9 interface GigabitEthernet1/0/9 line-protocol\ninterface GigabitEthernet1/0/10\ntrack 10 interface GigabitEthernet1/0/10 line-protocol\ninterface GigabitEthernet1/0/11\ntrack 11 interface GigabitEthernet1/0/11 line-protocol\ninterface GigabitEthernet1/0/12\ntrack 12 interface GigabitEthernet1/0/12 line-protocol\ninterface GigabitEthernet1/0/13\ntrack 13 interface GigabitEthernet1/0/13 line-protocol\ninterface GigabitEthernet1/0/14\ntrack 14 interface GigabitEthernet1/0/14 line-protocol\ninterface GigabitEthernet1/0/15\ntrack 15 interface GigabitEthernet1/0/15 line-protocol\ninterface GigabitEthernet1/0/16\ntrack 16 interface GigabitEthernet1/0/16 line-protocol\ntrack 50 list boolean or\n object 1\n object 2\n object 3\n object 4\n object 5\n object 6\n object 7\n object 8\n object 9\n object 10\n object 11\n object 12\n object 13\n object 14\n object 15\n object 16\n"
+  },
+  {
+    "id": "iosxe-sdwan-lldp-global-on",
+    "feature": "lldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/config-groups/configuration-group-guide/m-system-profile-config-group.html",
+    "assumption": "The system profile exposes LLDP. The commands represent candidate Ethernet CLI fragments. Verify template ownership and the allowed CLI list on an onboarded cEdge before use.",
+    "native": "lldp run\n"
+  },
+  {
+    "id": "iosxe-sdwan-lldp-listen",
+    "feature": "lldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/config-groups/configuration-group-guide/m-system-profile-config-group.html",
+    "assumption": "The system profile exposes LLDP. The commands represent candidate Ethernet CLI fragments. Verify template ownership and the allowed CLI list on an onboarded cEdge before use.",
+    "native": "lldp run\ninterface GigabitEthernet0/0/1\n no lldp transmit\n lldp receive\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-lldp-send",
+    "feature": "lldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/config-groups/configuration-group-guide/m-system-profile-config-group.html",
+    "assumption": "The system profile exposes LLDP. The commands represent candidate Ethernet CLI fragments. Verify template ownership and the allowed CLI list on an onboarded cEdge before use.",
+    "native": "lldp run\ninterface GigabitEthernet0/0/1\n lldp transmit\n no lldp receive\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-lldp-silent",
+    "feature": "lldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/config-groups/configuration-group-guide/m-system-profile-config-group.html",
+    "assumption": "The system profile exposes LLDP. The commands represent candidate Ethernet CLI fragments. Verify template ownership and the allowed CLI list on an onboarded cEdge before use.",
+    "native": "lldp run\ninterface GigabitEthernet0/0/1\n no lldp transmit\n no lldp receive\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-lldp-duplex",
+    "feature": "lldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/config-groups/configuration-group-guide/m-system-profile-config-group.html",
+    "assumption": "The system profile exposes LLDP. The commands represent candidate Ethernet CLI fragments. Verify template ownership and the allowed CLI list on an onboarded cEdge before use.",
+    "native": "lldp run\ninterface GigabitEthernet0/0/1\n lldp transmit\n lldp receive\n!\n"
   }
 ]

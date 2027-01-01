@@ -40,6 +40,7 @@ from . import (
     isis,
     l2_protection,
     lacp,
+    lldp,
     local_access,
     managed_lan,
     managed_nat,
@@ -909,6 +910,8 @@ class Projection:
             return True
         if not s.parents and os == "eos" and eos_tracking.consume(line, self.system):
             return True
+        if xr and lldp.xr_command(self.system, self.interfaces, s):
+            return True
         if object_tracking.consume(os, self.system, s):
             return True
         if not s.parents and fhrp.global_command(os, self.system, line):
@@ -1257,10 +1260,10 @@ class Projection:
                 if line.removeprefix("no ") != cdp_command:
                     return False
                 assign(cfg, "cdp-enabled", line == cdp_command)
-            elif os in {"ios", "iosxe", "iosxe_sdwan", "eos"} and (
-                lldp := re.fullmatch(r"(no )?lldp (transmit|receive)", line)
+            elif os in {"ios", "iosxe", "iosxe_sdwan", "eos", "nxos"} and (
+                direction := re.fullmatch(r"(no )?lldp (transmit|receive)", line)
             ):
-                assign(cfg, "lldp-" + lldp[2], not lldp[1])
+                assign(cfg, "lldp-" + direction[2], not direction[1])
             elif nd := neighbor_discovery.parse(os, line):
                 neighbor_discovery.add(cfg, nd)
             elif tags := encapsulation.cli(os, line):
@@ -2135,6 +2138,8 @@ def parse(platform, text, *, mirror_platform: str | None = None):
     )
     process = {"sonic": project.sonic, "vyos": project.vyos}.get(platform, project.cli)
     statements = snapshot.statements
+    if platform == "iosxr":
+        lldp.xr_headers(statements)
     if platform == "iosxe_sdwan":
         sdwan_bfd.check_headers(statements)
         project.sdwan_tunnels = sdwan_bootstrap.tunnel_names(statements)

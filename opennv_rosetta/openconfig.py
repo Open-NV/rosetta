@@ -11,6 +11,7 @@ from yangson.exceptions import YangsonException
 from . import encapsulation, ethernet, openconfig_bgp, openconfig_static, sonic, xr_interfaces
 from . import openconfig_ethernet as media
 from . import openconfig_lag as lag
+from . import openconfig_lldp as lldp
 from . import openconfig_policy as policy
 from . import openconfig_sonic_policy as sonic_policy
 from . import openconfig_switching as switched
@@ -44,7 +45,7 @@ def _check_schema(data):
     if (
         not isinstance(data, dict)
         or not data
-        or data.keys() - {SYSTEM, INTERFACES, INSTANCES, lag.LACP, policy.ROOT}
+        or data.keys() - {SYSTEM, INTERFACES, INSTANCES, lag.LACP, policy.ROOT, lldp.LLDP}
     ):
         raise ConfigError(_ERROR)
     try:
@@ -218,6 +219,7 @@ def _export(
     imported_controls=None,
 ):
     device = deepcopy(candidate[ROOT])
+    lldp_controls = lldp.take_native(device, platform)
     for row in device.get("interfaces", {}).get("interface", []):
         cfg = row["config"]
         if imported_clients is not None:
@@ -241,7 +243,7 @@ def _export(
     openconfig_bgp.attach_vyos_maps(device, platform)
     sonic_policy.prepare_source(device, platform)
     groups = lag.take_native(device, platform) if imported_groups is None else imported_groups
-    if not device or device.keys() - {
+    if (not device and not any(lldp_controls.values())) or device.keys() - {
         "system",
         "interfaces",
         "network-instances",
@@ -283,6 +285,9 @@ def _export(
         result[INTERFACES] = {"interface": ports}
         lag.emit(groups, ports, result)
         media.emit(controls, ports)
+    if any(not _ETHERNET.fullmatch(name) for name in lldp_controls["ports"]):
+        raise ConfigError("Expected a physical LLDP interface")
+    result.update(lldp.export(lldp_controls, result.get(INTERFACES, {})))
     return result
 
 
@@ -461,6 +466,9 @@ def _import_port(item, bindings, clients, controls):
 def _ordered(data):
     """Compare keyed lists independently of order and expand default ports."""
     result = deepcopy(data)
+    result.get(lldp.LLDP, {}).get("interfaces", {}).get("interface", []).sort(
+        key=lambda row: row["name"]
+    )
     if policy.ROOT in result:
         # VyOS can reorder independent definitions. Preserve statement order
         # within each policy and the order of policies applied to a peer.
@@ -585,11 +593,18 @@ def from_openconfig(data, *, platform=None, interface_map=None, vrf_tables=None)
     egresses = {}
     groups = {}
     controls = {}
+    port_cfg = {}
     try:
         if policy.ROOT in data:
             device["routing-policy"] = policy.import_policy(data[policy.ROOT], platform)
         if SYSTEM in data:
             device["system"] = import_system(data[SYSTEM])
+        if lldp.LLDP in data:
+            global_cfg, port_cfg = lldp.import_lldp(data[lldp.LLDP])
+            if global_cfg:
+                device.setdefault("system", {"config": {}}).setdefault("config", {}).update(
+                    global_cfg
+                )
         if INSTANCES in data:
             _import_vrfs(deepcopy(data[INSTANCES]), bindings, device, egresses, platform)
         if INTERFACES in data:
@@ -601,6 +616,20 @@ def from_openconfig(data, *, platform=None, interface_map=None, vrf_tables=None)
                     for row in _import_port(item, bindings, clients, controls)
                 ]
             }
+        if port_cfg:
+            present = {row["name"] for row in device.get("interfaces", {}).get("interface", [])}
+            if not port_cfg.keys() <= present or not all(
+                _ETHERNET.fullmatch(name) for name in port_cfg
+            ):
+                raise ConfigError("LLDP interfaces must reference declared base interfaces")
+            for row in device["interfaces"]["interface"]:
+                if row["name"] in port_cfg:
+                    row["config"].update(
+                        {
+                            "lldp-transmit": port_cfg[row["name"]],
+                            "lldp-receive": port_cfg[row["name"]],
+                        }
+                    )
         if platform == "sonic":
             sonic_policy.prepare_target(device)
         candidate = validate({ROOT: device})
@@ -630,6 +659,7 @@ def from_openconfig(data, *, platform=None, interface_map=None, vrf_tables=None)
     if platform is not None:
         _require_ipv4_roles(device, platform)
     _target_ports(device, platform, {} if interface_map is None else interface_map, clients, groups)
+    lldp.bind(device, platform, _ETHERNET)
     lag.bind(device, groups, platform, interface_map or {})
     media.bind(device, controls, platform, interface_map or {})
     openconfig_static.bind_egresses(device, egresses, platform, interface_map or {})

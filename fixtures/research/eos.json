@@ -4254,5 +4254,103 @@
     "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
     "assumption": "One port requests normal learning, its neighbor suppresses it. Review the resulting flood domain independently.",
     "native": "vlan 104\ninterface Ethernet2\n   switchport access vlan 104\n   switchport mac address learning\ninterface Ethernet3\n   switchport access vlan 104\n   no switchport mac address learning\n"
+  },
+  {
+    "id": "eos-lldp-global-on",
+    "feature": "lldp",
+    "source": "https://www.arista.com/en/um-eos/eos-link-layer-discovery-protocol",
+    "assumption": "Ethernet discovery fragment. Preserve explicit directions and timer units in seconds. Verify optional command support, actual advertisements and neighbor expiry on the target release.",
+    "native": "lldp run\n"
+  },
+  {
+    "id": "eos-lldp-global-off",
+    "feature": "lldp",
+    "source": "https://www.arista.com/en/um-eos/eos-link-layer-discovery-protocol",
+    "assumption": "Ethernet discovery fragment. Preserve explicit directions and timer units in seconds. Verify optional command support, actual advertisements and neighbor expiry on the target release.",
+    "native": "no lldp run\n"
+  },
+  {
+    "id": "eos-lldp-fast",
+    "feature": "lldp",
+    "source": "https://www.arista.com/en/um-eos/eos-link-layer-discovery-protocol",
+    "assumption": "Ethernet discovery fragment. Preserve explicit directions and timer units in seconds. Verify optional command support, actual advertisements and neighbor expiry on the target release.",
+    "native": "lldp run\nlldp timer 5\nlldp hold-time 37\nlldp timer reinitialization 3\n"
+  },
+  {
+    "id": "eos-lldp-campus",
+    "feature": "lldp",
+    "source": "https://www.arista.com/en/um-eos/eos-link-layer-discovery-protocol",
+    "assumption": "Ethernet discovery fragment. Preserve explicit directions and timer units in seconds. Verify optional command support, actual advertisements and neighbor expiry on the target release.",
+    "native": "lldp run\nlldp timer 30\nlldp hold-time 120\nlldp timer reinitialization 2\n"
+  },
+  {
+    "id": "eos-lldp-interval",
+    "feature": "lldp",
+    "source": "https://www.arista.com/en/um-eos/eos-link-layer-discovery-protocol",
+    "assumption": "Ethernet discovery fragment. Preserve explicit directions and timer units in seconds. Verify optional command support, actual advertisements and neighbor expiry on the target release.",
+    "native": "lldp run\nlldp timer 15\n"
+  },
+  {
+    "id": "eos-lldp-listen",
+    "feature": "lldp",
+    "source": "https://www.arista.com/en/um-eos/eos-link-layer-discovery-protocol",
+    "assumption": "Ethernet discovery fragment. Preserve explicit directions and timer units in seconds. Verify optional command support, actual advertisements and neighbor expiry on the target release.",
+    "native": "lldp run\ninterface Ethernet1\n no lldp transmit\n lldp receive\n!\n"
+  },
+  {
+    "id": "eos-lldp-send",
+    "feature": "lldp",
+    "source": "https://www.arista.com/en/um-eos/eos-link-layer-discovery-protocol",
+    "assumption": "Ethernet discovery fragment. Preserve explicit directions and timer units in seconds. Verify optional command support, actual advertisements and neighbor expiry on the target release.",
+    "native": "lldp run\ninterface Ethernet1\n lldp transmit\n no lldp receive\n!\n"
+  },
+  {
+    "id": "eos-lldp-silent",
+    "feature": "lldp",
+    "source": "https://www.arista.com/en/um-eos/eos-link-layer-discovery-protocol",
+    "assumption": "Ethernet discovery fragment. Preserve explicit directions and timer units in seconds. Verify optional command support, actual advertisements and neighbor expiry on the target release.",
+    "native": "lldp run\ninterface Ethernet1\n no lldp transmit\n no lldp receive\n!\n"
+  },
+  {
+    "id": "eos-lldp-duplex",
+    "feature": "lldp",
+    "source": "https://www.arista.com/en/um-eos/eos-link-layer-discovery-protocol",
+    "assumption": "Ethernet discovery fragment. Preserve explicit directions and timer units in seconds. Verify optional command support, actual advertisements and neighbor expiry on the target release.",
+    "native": "lldp run\ninterface Ethernet1\n lldp transmit\n lldp receive\n!\n"
+  },
+  {
+    "id": "eos-lldp-private",
+    "feature": "lldp",
+    "source": "https://www.arista.com/en/um-eos/eos-link-layer-discovery-protocol",
+    "assumption": "Ethernet discovery fragment. Preserve explicit directions and timer units in seconds. Verify optional command support, actual advertisements and neighbor expiry on the target release.",
+    "native": "lldp run\nno lldp tlv transmit management-address\nno lldp tlv transmit port-description\n"
+  },
+  {
+    "id": "eos-lldp-details",
+    "feature": "lldp",
+    "source": "https://www.arista.com/en/um-eos/eos-link-layer-discovery-protocol",
+    "assumption": "Ethernet discovery fragment. Preserve explicit directions and timer units in seconds. Verify optional command support, actual advertisements and neighbor expiry on the target release.",
+    "native": "lldp tlv transmit link-aggregation\nlldp tlv transmit max-frame-size\nlldp tlv transmit port-vlan\nno lldp tlv transmit power-via-mdi\n"
+  },
+  {
+    "id": "eos-lldp-observed",
+    "feature": "lldp",
+    "source": "https://www.arista.com/en/um-eos/eos-link-layer-discovery-protocol",
+    "assumption": "Selected cEOS running configuration. Retain only explicit nondefault commands and the Ethernet header. The image omits the positive global setting.",
+    "native": "lldp timer 5\nlldp hold-time 37\nlldp timer reinitialization 3\ninterface Ethernet1\n!\n"
+  },
+  {
+    "id": "eos-lldp-tx-disabled",
+    "feature": "lldp",
+    "source": "https://www.arista.com/en/um-eos/eos-link-layer-discovery-protocol",
+    "assumption": "Selected cEOS running configuration. Retain only explicit nondefault commands and the Ethernet header. The image omits the positive global setting.",
+    "native": "lldp timer 5\nlldp hold-time 37\nlldp timer reinitialization 3\ninterface Ethernet1\n no lldp transmit\n!\n"
+  },
+  {
+    "id": "eos-lldp-rx-disabled",
+    "feature": "lldp",
+    "source": "https://www.arista.com/en/um-eos/eos-link-layer-discovery-protocol",
+    "assumption": "Selected cEOS running configuration. Retain only explicit nondefault commands and the Ethernet header. The image omits the positive global setting.",
+    "native": "lldp timer 5\nlldp hold-time 37\nlldp timer reinitialization 3\ninterface Ethernet1\n no lldp receive\n!\n"
   }
 ]

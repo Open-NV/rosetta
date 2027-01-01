@@ -1,0 +1,7 @@
+{
+  "complete": false,
+  "failure": "selected LLDP readback did not match requested state",
+  "states": {},
+  "windows": {},
+  "worker_sha256": "da00468f4cb8cdf6ef10e044009005681d2a645b9eac21eb5ee761dc68d66cbd"
+}

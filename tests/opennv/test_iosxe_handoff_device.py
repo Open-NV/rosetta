@@ -99,7 +99,7 @@ def test_global_lldp_disablement_survives_translation(profile):
             parse(profile, disabled + second)
 
 
-@pytest.mark.parametrize("profile", ["iosxr", "nxos", "iosxe_sdwan", "vyos"])
+@pytest.mark.parametrize("profile", ["iosxr", "iosxe_sdwan", "vyos"])
 def test_do_not_drop_an_explicit_negative_lldp_setting(profile):
     model = parse("iosxe", "no lldp run\n")
     with pytest.raises(ConfigError):

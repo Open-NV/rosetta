@@ -281,6 +281,7 @@ def validate(candidate):
         ipoe,
         irb,
         isis,
+        lldp,
         local_access,
         managed_lan,
         managed_nat,
@@ -533,6 +534,7 @@ def validate(candidate):
             if row["profile"] == "sonic" and row["interface"] not in vlan_names:
                 raise ConfigError("SONiC DHCPv6 relay interface must reference a configured VLAN")
     fhrp.validate_system(system)
+    lldp.validate(system)
     object_tracking.validate(device)
     if "packet-filters" in device:
         validate_filters(device["packet-filters"])
@@ -1169,6 +1171,8 @@ KEYS = {
     "priority-track": ("object",),
     "vrrp-group": ("name",),
     "lldp-port": ("name",),
+    "lldp-tlv": ("name",),
+    "vyos-lldp-mode": ("name",),
     "scoped-resolver": ("vrf", "address"),
     "nxos-name-server": ("vrf",),
     "log-server": ("address",),

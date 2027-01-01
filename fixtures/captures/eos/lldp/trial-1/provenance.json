@@ -1,0 +1,35 @@
+{
+  "platform": "eos",
+  "version": "cEOSarm-lab 4.35.8M",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "docker_image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "container": {
+    "network": "none",
+    "cpu_limit": 1,
+    "memory_limit_bytes": 3221225472,
+    "mounts": 0
+  },
+  "started_utc": "2027-01-01T07:04:56Z",
+  "finished_utc": "2027-01-01T07:06:18Z",
+  "removed": true,
+  "observed_overlaps": [
+    [
+      "eos",
+      "sonic"
+    ]
+  ],
+  "elapsed_seconds": 30.3,
+  "exit_status": 1,
+  "runner_revision": "72b7658d606356988b5a1706bac6f986d8cf7716",
+  "runner_sha256": {
+    "lab/batch.py": "08cb68d928df84a408d7d96067e5ebb4464c3fe3eca7405f9e9977f01c36141a",
+    "lab/eos/run.sh": "7a0bef3263a2a4be0489aacd37d45b946af9054a304ef1b9ea24da38c13125c5",
+    "lab/eos/lldp/frames.py": "da00468f4cb8cdf6ef10e044009005681d2a645b9eac21eb5ee761dc68d66cbd",
+    "lab/eos/lldp/run.py": "4419646ec866a524d16cf5d5ced12baa573bfa68300c58066159228d91d1ce86",
+    "lab/eos/campaign/run.py": "e5ae90f3e7cd6cd71728ac46e649e57ca98ce39b01c878aad2564b0e50a60a3d"
+  },
+  "artifact_sha256": {
+    "observations.json": "2de28d6dd825da3331103bdddebff6fe7ef3e75f069e7e0142e6e9751f37d123"
+  },
+  "scope": "Ran concurrently with SONiC VS. Times include both guests. Configuration comparison stopped before any packet check."
+}

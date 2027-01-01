@@ -1,0 +1,63 @@
+{
+  "complete": true,
+  "failure": null,
+  "neighbors": {
+    "configured": true,
+    "receive_disabled": false,
+    "restored": true,
+    "transmit_disabled": true
+  },
+  "states": {
+    "configured": [
+      "lldp timer 5",
+      "lldp hold-time 37",
+      "lldp timer reinitialization 3",
+      "interface Ethernet1"
+    ],
+    "receive_disabled": [
+      "lldp timer 5",
+      "lldp hold-time 37",
+      "lldp timer reinitialization 3",
+      "interface Ethernet1",
+      "no lldp receive"
+    ],
+    "restored": [
+      "lldp timer 5",
+      "lldp hold-time 37",
+      "lldp timer reinitialization 3",
+      "interface Ethernet1"
+    ],
+    "transmit_disabled": [
+      "lldp timer 5",
+      "lldp hold-time 37",
+      "lldp timer reinitialization 3",
+      "interface Ethernet1",
+      "no lldp transmit"
+    ]
+  },
+  "windows": {
+    "configured": {
+      "frames": 3,
+      "ttls": [
+        37
+      ]
+    },
+    "receive_disabled": {
+      "frames": 2,
+      "ttls": [
+        37
+      ]
+    },
+    "restored": {
+      "frames": 3,
+      "ttls": [
+        37
+      ]
+    },
+    "transmit_disabled": {
+      "frames": 0,
+      "ttls": []
+    }
+  },
+  "worker_sha256": "cfad0837b1cddabd851dbfebfde61e157d35230ced8b3ba3d9ac88b5a55ad725"
+}

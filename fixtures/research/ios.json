@@ -3806,5 +3806,68 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp/command/iap-cr-book/iap-t1.html",
     "assumption": "Track reachability separately from line state. The operation and its tracking number differ. Both inputs feed the primary route.",
     "native": "interface GigabitEthernet1\n ip address 192.0.2.1 255.255.255.252\ninterface GigabitEthernet2\n ip address 198.51.100.1 255.255.255.252\ntrack 11 interface GigabitEthernet1 line-protocol\nip sla 101\n icmp-echo 192.0.2.2 source-interface GigabitEthernet1\n frequency 10\n timeout 1000\nip sla schedule 101 life forever start-time now\ntrack 31 ip sla 101 reachability\n delay up 10 down 5\ntrack 91 list boolean and\n object 11\n object 31\nip route 203.0.113.0 255.255.255.0 192.0.2.2 track 91\nip route 203.0.113.0 255.255.255.0 198.51.100.2 230\n"
+  },
+  {
+    "id": "ios-lldp-global-on",
+    "feature": "lldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst_digital_building_series_switches/software/15-2_6_e/configuration_guide/b_1526e_consolidated_cdb_cg/m_1525ex_lldp_cg.html",
+    "assumption": "Ethernet discovery fragment. Preserve explicit directions and timer units in seconds. Verify optional command support, actual advertisements and neighbor expiry on the target release.",
+    "native": "lldp run\n"
+  },
+  {
+    "id": "ios-lldp-global-off",
+    "feature": "lldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst_digital_building_series_switches/software/15-2_6_e/configuration_guide/b_1526e_consolidated_cdb_cg/m_1525ex_lldp_cg.html",
+    "assumption": "Ethernet discovery fragment. Preserve explicit directions and timer units in seconds. Verify optional command support, actual advertisements and neighbor expiry on the target release.",
+    "native": "no lldp run\n"
+  },
+  {
+    "id": "ios-lldp-fast",
+    "feature": "lldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst_digital_building_series_switches/software/15-2_6_e/configuration_guide/b_1526e_consolidated_cdb_cg/m_1525ex_lldp_cg.html",
+    "assumption": "Ethernet discovery fragment. Preserve explicit directions and timer units in seconds. Verify optional command support, actual advertisements and neighbor expiry on the target release.",
+    "native": "lldp run\nlldp timer 5\nlldp holdtime 37\nlldp reinit 3\n"
+  },
+  {
+    "id": "ios-lldp-campus",
+    "feature": "lldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst_digital_building_series_switches/software/15-2_6_e/configuration_guide/b_1526e_consolidated_cdb_cg/m_1525ex_lldp_cg.html",
+    "assumption": "Ethernet discovery fragment. Preserve explicit directions and timer units in seconds. Verify optional command support, actual advertisements and neighbor expiry on the target release.",
+    "native": "lldp run\nlldp timer 30\nlldp holdtime 120\nlldp reinit 2\n"
+  },
+  {
+    "id": "ios-lldp-interval",
+    "feature": "lldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst_digital_building_series_switches/software/15-2_6_e/configuration_guide/b_1526e_consolidated_cdb_cg/m_1525ex_lldp_cg.html",
+    "assumption": "Ethernet discovery fragment. Preserve explicit directions and timer units in seconds. Verify optional command support, actual advertisements and neighbor expiry on the target release.",
+    "native": "lldp run\nlldp timer 15\n"
+  },
+  {
+    "id": "ios-lldp-listen",
+    "feature": "lldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst_digital_building_series_switches/software/15-2_6_e/configuration_guide/b_1526e_consolidated_cdb_cg/m_1525ex_lldp_cg.html",
+    "assumption": "Ethernet discovery fragment. Preserve explicit directions and timer units in seconds. Verify optional command support, actual advertisements and neighbor expiry on the target release.",
+    "native": "lldp run\ninterface GigabitEthernet0/1\n no lldp transmit\n lldp receive\n!\n"
+  },
+  {
+    "id": "ios-lldp-send",
+    "feature": "lldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst_digital_building_series_switches/software/15-2_6_e/configuration_guide/b_1526e_consolidated_cdb_cg/m_1525ex_lldp_cg.html",
+    "assumption": "Ethernet discovery fragment. Preserve explicit directions and timer units in seconds. Verify optional command support, actual advertisements and neighbor expiry on the target release.",
+    "native": "lldp run\ninterface GigabitEthernet0/1\n lldp transmit\n no lldp receive\n!\n"
+  },
+  {
+    "id": "ios-lldp-silent",
+    "feature": "lldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst_digital_building_series_switches/software/15-2_6_e/configuration_guide/b_1526e_consolidated_cdb_cg/m_1525ex_lldp_cg.html",
+    "assumption": "Ethernet discovery fragment. Preserve explicit directions and timer units in seconds. Verify optional command support, actual advertisements and neighbor expiry on the target release.",
+    "native": "lldp run\ninterface GigabitEthernet0/1\n no lldp transmit\n no lldp receive\n!\n"
+  },
+  {
+    "id": "ios-lldp-duplex",
+    "feature": "lldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst_digital_building_series_switches/software/15-2_6_e/configuration_guide/b_1526e_consolidated_cdb_cg/m_1525ex_lldp_cg.html",
+    "assumption": "Ethernet discovery fragment. Preserve explicit directions and timer units in seconds. Verify optional command support, actual advertisements and neighbor expiry on the target release.",
+    "native": "lldp run\ninterface GigabitEthernet0/1\n lldp transmit\n lldp receive\n!\n"
   }
 ]

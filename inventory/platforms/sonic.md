@@ -111,7 +111,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Cisco REP | - | — | — | — | Ethernet ring segment IDs, edge roles, link timers, topology change notices, administrative VLANs, alternate ports and preemption |
 | Storm control | P | [local-readback 233](#source-233) · [local-readback 234](#source-234) | — | [Strict 2](../../fixtures/research/sonic.json#L430) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
 | CDP | ? | — | — | — | Version, timers, holdtime, global and per-interface overrides |
-| LLDP | V | [local-mismatch 86](#source-86) · [local-readback 398](#source-398) | [Path](../schema/search.md#match-sonic-lldp) | [Vector 2](../../fixtures/typed/sonic.json#L1118) · [Strict 2](../../fixtures/research/sonic.json#L339) | Transmit/receive, timers, optional TLVs, management addresses and MED |
+| LLDP | V | [local-mismatch 86](#source-86) · [local-readback 398](#source-398) · [local-readback 1711](#source-1711) | [Path](../schema/search.md#match-sonic-lldp) | [Vector 2](../../fixtures/typed/sonic.json#L1118) · [Strict 12](../../fixtures/research/sonic.json#L339) | Transmit/receive, timers, optional TLVs, management addresses and MED |
 | Multichassis aggregation | P | [local-readback 236](#source-236) · [local-readback 676](#source-676) · [local-readback 677](#source-677) · [caveat 1662](#source-1662) · [local-readback 1663](#source-1663) · [local-rejection 1664](#source-1664) · [local-readback 1665](#source-1665) · [local-syntax 1666](#source-1666) | [Path](../schema/search.md#match-sonic-multichassis-aggregation) | [Strict 25](../../fixtures/research/sonic.json#L451) | vPC domain, peer link, keepalive, MLAG, ICCP, mLACP, isolation timers and peer consistency checks |
 | Fabric extenders | - | — | — | — | FEX IDs, pinning, parent fabric, host ports, dual homing and XR nV satellite links |
 | TRILL and FabricPath | - | — | — | — | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
@@ -3126,3 +3126,9 @@ Manually started FRR advertised one of two local subnets, installed the permitte
 **local-reachability** · [SONiC VS FRR 10.7.1 to cEOSarm extranet trial 3](../../fixtures/captures/extranet/trial-3/provenance.json)
 
 Three source-specific echo replies before interruption and three after recovery with matching timers and an explicit passive LAN import filter. Linux endpoints only.
+
+### Source 1711
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 LLDP](../../fixtures/captures/sonic/campaigns/sonic-lldp-10/manifest.json)
+
+All ten examples matched in CONFIG_DB. These cover global and port controls, timers, multipliers and one-way modes. No service or packet check.

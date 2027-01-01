@@ -84,3 +84,49 @@ def test_valid_window_counts(value):
 def test_window_validation_rejects_bad_or_unbounded_observations(value):
     with pytest.raises(CampaignError):
         run.validate_window(value)
+
+
+def test_four_fresh_local_peers_have_distinct_ids_and_finite_lifetime():
+    packets = [frames.beacon(n) for n in range(1, 5)]
+    assert len({packet[6:12] for packet in packets}) == 4
+    assert all(frames.ttl(packet) == 20 for packet in packets)
+    with pytest.raises(ValueError):
+        frames.beacon(5)
+
+
+def test_missing_default_differs_from_explicit_global_disablement():
+    lines = [*run.GLOBAL[1:], run.INTERFACE]
+    assert run.state_matches(lines)
+    assert not run.state_matches(lines + ["no lldp run"])
+
+
+def test_recheck_both_directions_and_replay_every_selected_configuration():
+    import json
+    from pathlib import Path
+
+    from opennv_rosetta import parse, translate
+
+    fixtures = Path(__file__).parents[2] / "fixtures"
+    folder = fixtures / "captures/eos/lldp"
+    for attempt in range(1, 4):
+        earlier = json.loads((folder / f"trial-{attempt}/observations.json").read_bytes())
+        with pytest.raises(CampaignError):
+            run.counts(earlier)
+    live = json.loads((folder / "trial-4/observations.json").read_bytes())
+    assert run.counts(live) == (4, 4)
+    samples = {
+        x["id"]: x["native"] for x in json.loads((fixtures / "research/eos.json").read_bytes())
+    }
+    for phase, suffix in (
+        ("configured", "observed"),
+        ("transmit_disabled", "tx-disabled"),
+        ("receive_disabled", "rx-disabled"),
+        ("restored", "observed"),
+    ):
+        native = samples["eos-lldp-" + suffix]
+        assert run.project_config(native) == live["states"][phase]
+        assert translate("eos", parse("eos", native)) == native
+    live["neighbors"]["receive_disabled"] = True
+    assert run.counts(live) == (3, 4)
+    live["windows"]["transmit_disabled"] = {"frames": 1, "ttls": [37]}
+    assert run.counts(live) == (2, 4)

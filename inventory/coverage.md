@@ -6,14 +6,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [244](../fixtures/typed/ios.json) | [544](../fixtures/research/ios.json) | 535 | 0 | 160 |
-| iosxe | [286](../fixtures/typed/iosxe.json) | [748](../fixtures/research/iosxe.json) | 725 | 0 | 179 |
-| iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [329](../fixtures/research/iosxe_sdwan.json) | 319 | 0 | 105 |
-| nxos | [246](../fixtures/typed/nxos.json) | [453](../fixtures/research/nxos.json) | 426 | 0 | 149 |
-| iosxr | [192](../fixtures/typed/iosxr.json) | [574](../fixtures/research/iosxr.json) | 499 | 52 | 144 |
-| eos | [260](../fixtures/typed/eos.json) | [608](../fixtures/research/eos.json) | 587 | 0 | 166 |
-| sonic | [147](../fixtures/typed/sonic.json) | [715](../fixtures/research/sonic.json) | 703 | 0 | 195 |
-| vyos | [260](../fixtures/typed/vyos.json) | [616](../fixtures/research/vyos.json) | 605 | 0 | 178 |
+| ios | [244](../fixtures/typed/ios.json) | [553](../fixtures/research/ios.json) | 544 | 0 | 160 |
+| iosxe | [286](../fixtures/typed/iosxe.json) | [757](../fixtures/research/iosxe.json) | 734 | 0 | 179 |
+| iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [334](../fixtures/research/iosxe_sdwan.json) | 324 | 0 | 105 |
+| nxos | [246](../fixtures/typed/nxos.json) | [462](../fixtures/research/nxos.json) | 435 | 0 | 149 |
+| iosxr | [192](../fixtures/typed/iosxr.json) | [582](../fixtures/research/iosxr.json) | 507 | 52 | 144 |
+| eos | [260](../fixtures/typed/eos.json) | [622](../fixtures/research/eos.json) | 601 | 0 | 166 |
+| sonic | [147](../fixtures/typed/sonic.json) | [725](../fixtures/research/sonic.json) | 713 | 0 | 195 |
+| vyos | [260](../fixtures/typed/vyos.json) | [622](../fixtures/research/vyos.json) | 611 | 0 | 178 |
 
 ## ios
 
@@ -563,6 +563,15 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-links-sla-state | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp/command/iap-cr-book/iap-t1.html) |
 | ios-links-sla-default | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp/command/iap-cr-book/iap-t1.html) |
 | ios-links-sla-reachability | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp/command/iap-cr-book/iap-t1.html) |
+| ios-lldp-global-on | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst_digital_building_series_switches/software/15-2_6_e/configuration_guide/b_1526e_consolidated_cdb_cg/m_1525ex_lldp_cg.html) |
+| ios-lldp-global-off | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst_digital_building_series_switches/software/15-2_6_e/configuration_guide/b_1526e_consolidated_cdb_cg/m_1525ex_lldp_cg.html) |
+| ios-lldp-fast | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst_digital_building_series_switches/software/15-2_6_e/configuration_guide/b_1526e_consolidated_cdb_cg/m_1525ex_lldp_cg.html) |
+| ios-lldp-campus | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst_digital_building_series_switches/software/15-2_6_e/configuration_guide/b_1526e_consolidated_cdb_cg/m_1525ex_lldp_cg.html) |
+| ios-lldp-interval | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst_digital_building_series_switches/software/15-2_6_e/configuration_guide/b_1526e_consolidated_cdb_cg/m_1525ex_lldp_cg.html) |
+| ios-lldp-listen | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst_digital_building_series_switches/software/15-2_6_e/configuration_guide/b_1526e_consolidated_cdb_cg/m_1525ex_lldp_cg.html) |
+| ios-lldp-send | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst_digital_building_series_switches/software/15-2_6_e/configuration_guide/b_1526e_consolidated_cdb_cg/m_1525ex_lldp_cg.html) |
+| ios-lldp-silent | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst_digital_building_series_switches/software/15-2_6_e/configuration_guide/b_1526e_consolidated_cdb_cg/m_1525ex_lldp_cg.html) |
+| ios-lldp-duplex | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst_digital_building_series_switches/software/15-2_6_e/configuration_guide/b_1526e_consolidated_cdb_cg/m_1525ex_lldp_cg.html) |
 
 ## iosxe
 
@@ -1316,6 +1325,15 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-links-sla-reachability | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp/command/iap-cr-book/iap-t1.html) |
 | iosxe-links-asymmetric | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-c1.html) |
 | iosxe-links-directional-zero | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-c1.html) |
+| iosxe-lldp-global-on | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/application-services/application-services/m_ce-lldp-multivend.html) |
+| iosxe-lldp-global-off | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/application-services/application-services/m_ce-lldp-multivend.html) |
+| iosxe-lldp-fast | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/application-services/application-services/m_ce-lldp-multivend.html) |
+| iosxe-lldp-campus | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/application-services/application-services/m_ce-lldp-multivend.html) |
+| iosxe-lldp-interval | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/application-services/application-services/m_ce-lldp-multivend.html) |
+| iosxe-lldp-listen | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/application-services/application-services/m_ce-lldp-multivend.html) |
+| iosxe-lldp-send | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/application-services/application-services/m_ce-lldp-multivend.html) |
+| iosxe-lldp-silent | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/application-services/application-services/m_ce-lldp-multivend.html) |
+| iosxe-lldp-duplex | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/application-services/application-services/m_ce-lldp-multivend.html) |
 
 ## iosxe_sdwan
 
@@ -1650,6 +1668,11 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-links-tloc | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.pdf#page=986) |
 | iosxe-sdwan-links-service-or-link | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.pdf#page=986) |
 | iosxe-sdwan-links-sixteen | ethernet-tracking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/vrrp-interface-tracking.html) |
+| iosxe-sdwan-lldp-global-on | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/config-groups/configuration-group-guide/m-system-profile-config-group.html) |
+| iosxe-sdwan-lldp-listen | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/config-groups/configuration-group-guide/m-system-profile-config-group.html) |
+| iosxe-sdwan-lldp-send | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/config-groups/configuration-group-guide/m-system-profile-config-group.html) |
+| iosxe-sdwan-lldp-silent | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/config-groups/configuration-group-guide/m-system-profile-config-group.html) |
+| iosxe-sdwan-lldp-duplex | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/config-groups/configuration-group-guide/m-system-profile-config-group.html) |
 
 ## nxos
 
@@ -2108,6 +2131,15 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-secure-mac-trunk | port-security | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-port-security.html) |
 | nxos-secure-mac-short | port-security | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-port-security.html) |
 | nxos-secure-mac-boundary | port-security | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-port-security.html) |
+| nxos-lldp-global-on | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/sw/105x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-105x/m-configuring-lldp-10x.html) |
+| nxos-lldp-global-off | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/sw/105x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-105x/m-configuring-lldp-10x.html) |
+| nxos-lldp-fast | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/sw/105x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-105x/m-configuring-lldp-10x.html) |
+| nxos-lldp-campus | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/sw/105x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-105x/m-configuring-lldp-10x.html) |
+| nxos-lldp-interval | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/sw/105x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-105x/m-configuring-lldp-10x.html) |
+| nxos-lldp-listen | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/sw/105x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-105x/m-configuring-lldp-10x.html) |
+| nxos-lldp-send | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/sw/105x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-105x/m-configuring-lldp-10x.html) |
+| nxos-lldp-silent | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/sw/105x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-105x/m-configuring-lldp-10x.html) |
+| nxos-lldp-duplex | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/sw/105x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-105x/m-configuring-lldp-10x.html) |
 
 ## iosxr
 
@@ -2687,6 +2719,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-etree-rt-control-word | evpn-etree | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/evpn/evpn-config-cisco8000/wrapper-evpn-e-tree-for-evpn-e-lan/e-tree-implementation-scenarios.html) |
 | iosxr-etree-rt-root | evpn-etree | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/evpn/evpn-config-cisco8000/wrapper-evpn-e-tree-for-evpn-e-lan/e-tree-implementation-scenarios.html) |
 | iosxr-etree-only-root | evpn-etree | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/25xx/configuration/guide/b-l2vpn-cg-ncs5500-25xx/m-configure-evpn-irb-ncs5500.html) |
+| iosxr-lldp-global-on | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/ethernet-interface-commands.html) |
+| iosxr-lldp-fast | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/ethernet-interface-commands.html) |
+| iosxr-lldp-campus | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/ethernet-interface-commands.html) |
+| iosxr-lldp-interval | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/ethernet-interface-commands.html) |
+| iosxr-lldp-listen | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/ethernet-interface-commands.html) |
+| iosxr-lldp-send | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/ethernet-interface-commands.html) |
+| iosxr-lldp-silent | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/ethernet-interface-commands.html) |
+| iosxr-lldp-flat | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/ethernet-interface-commands.html) |
 
 ## eos
 
@@ -3300,6 +3340,20 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-mac-learning-trunk | mac-learning | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
 | eos-mac-learning-aging | mac-learning | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
 | eos-mac-learning-paired-ports | mac-learning | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-lldp-global-on | lldp | Typed | [Source](https://www.arista.com/en/um-eos/eos-link-layer-discovery-protocol) |
+| eos-lldp-global-off | lldp | Typed | [Source](https://www.arista.com/en/um-eos/eos-link-layer-discovery-protocol) |
+| eos-lldp-fast | lldp | Typed | [Source](https://www.arista.com/en/um-eos/eos-link-layer-discovery-protocol) |
+| eos-lldp-campus | lldp | Typed | [Source](https://www.arista.com/en/um-eos/eos-link-layer-discovery-protocol) |
+| eos-lldp-interval | lldp | Typed | [Source](https://www.arista.com/en/um-eos/eos-link-layer-discovery-protocol) |
+| eos-lldp-listen | lldp | Typed | [Source](https://www.arista.com/en/um-eos/eos-link-layer-discovery-protocol) |
+| eos-lldp-send | lldp | Typed | [Source](https://www.arista.com/en/um-eos/eos-link-layer-discovery-protocol) |
+| eos-lldp-silent | lldp | Typed | [Source](https://www.arista.com/en/um-eos/eos-link-layer-discovery-protocol) |
+| eos-lldp-duplex | lldp | Typed | [Source](https://www.arista.com/en/um-eos/eos-link-layer-discovery-protocol) |
+| eos-lldp-private | lldp | Typed | [Source](https://www.arista.com/en/um-eos/eos-link-layer-discovery-protocol) |
+| eos-lldp-details | lldp | Typed | [Source](https://www.arista.com/en/um-eos/eos-link-layer-discovery-protocol) |
+| eos-lldp-observed | lldp | Typed | [Source](https://www.arista.com/en/um-eos/eos-link-layer-discovery-protocol) |
+| eos-lldp-tx-disabled | lldp | Typed | [Source](https://www.arista.com/en/um-eos/eos-link-layer-discovery-protocol) |
+| eos-lldp-rx-disabled | lldp | Typed | [Source](https://www.arista.com/en/um-eos/eos-link-layer-discovery-protocol) |
 
 ## sonic
 
@@ -4020,6 +4074,16 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-mac-learning-cpu-log | mac-learning | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/pull/28531) |
 | sonic-mac-learning-notification | mac-learning | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/pull/28531) |
 | sonic-mac-learning-mixed | mac-learning | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/pull/28531) |
+| sonic-lldp-global-off | lldp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-lldp.yang) |
+| sonic-lldp-fast | lldp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-lldp.yang) |
+| sonic-lldp-long | lldp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-lldp.yang) |
+| sonic-lldp-port-off | lldp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-lldp.yang) |
+| sonic-lldp-port-on | lldp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-lldp.yang) |
+| sonic-lldp-global-rx | lldp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-lldp.yang) |
+| sonic-lldp-global-tx | lldp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-lldp.yang) |
+| sonic-lldp-port-rx | lldp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-lldp.yang) |
+| sonic-lldp-port-tx | lldp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-lldp.yang) |
+| sonic-lldp-mixed | lldp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-lldp.yang) |
 
 ## vyos
 
@@ -4641,3 +4705,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-rpf-vif-ipv6-disable | bridge-rpf | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bridge.xml.in) |
 | vyos-rpf-vif-dual | bridge-rpf | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bridge.xml.in) |
 | vyos-arp-vif-mixed | bridge-arp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
+| vyos-lldp-mode-rx | lldp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/lldp.html) |
+| vyos-lldp-mode-tx | lldp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/lldp.html) |
+| vyos-lldp-mode-rx-tx | lldp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/lldp.html) |
+| vyos-lldp-mode-disable | lldp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/lldp.html) |
+| vyos-lldp-split | lldp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/lldp.html) |
+| vyos-lldp-selected | lldp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/lldp.html) |

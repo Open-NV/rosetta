@@ -30,8 +30,8 @@ Remove `--plan` to start the guests. Docker runs independent systems together wh
 
 | Option | Example | Memory limit per guest |
 | --- | --- | ---: |
-| `--eos` | `campaign-link-openconfig` or [learning](eos/learning/README.md) | 3 GiB |
-| `--sonic` | `campaign-port-rates-7.json` | 3 GiB |
+| `--eos` | `campaign-link-openconfig`, [learning](eos/learning/README.md) or [lldp](eos/lldp/README.md) | 3 GiB |
+| `--sonic` | `campaign-port-rates-7.json` or `campaign-lldp-10.json` | 3 GiB |
 | `--vyos` | `extra`, `bridgeisolation` or `bridgeproxy` | 3 GiB |
 | `--iosxe` | [Ethernet uplink tracking](c8000v/README.md#ethernet-link-tracking) with `links`, `handoff` or [software package checks](c8000v/README.md#check-the-reported-software-levels) with `levels` on standalone Catalyst 8000V | 6 GiB |
 | `--nxos` | Experimental Nexus 9300v boot attempt | 6 GiB |

@@ -5234,5 +5234,68 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-c1.html",
     "assumption": "Set only the down delay, leaving recovery unspecified.",
     "native": "interface TenGigabitEthernet0/1/0\n carrier-delay down msec 0\n"
+  },
+  {
+    "id": "iosxe-lldp-global-on",
+    "feature": "lldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/application-services/application-services/m_ce-lldp-multivend.html",
+    "assumption": "Ethernet discovery fragment. Preserve explicit directions and timer units in seconds. Verify optional command support, actual advertisements and neighbor expiry on the target release.",
+    "native": "lldp run\n"
+  },
+  {
+    "id": "iosxe-lldp-global-off",
+    "feature": "lldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/application-services/application-services/m_ce-lldp-multivend.html",
+    "assumption": "Ethernet discovery fragment. Preserve explicit directions and timer units in seconds. Verify optional command support, actual advertisements and neighbor expiry on the target release.",
+    "native": "no lldp run\n"
+  },
+  {
+    "id": "iosxe-lldp-fast",
+    "feature": "lldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/application-services/application-services/m_ce-lldp-multivend.html",
+    "assumption": "Ethernet discovery fragment. Preserve explicit directions and timer units in seconds. Verify optional command support, actual advertisements and neighbor expiry on the target release.",
+    "native": "lldp run\nlldp timer 5\nlldp holdtime 37\nlldp reinit 3\n"
+  },
+  {
+    "id": "iosxe-lldp-campus",
+    "feature": "lldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/application-services/application-services/m_ce-lldp-multivend.html",
+    "assumption": "Ethernet discovery fragment. Preserve explicit directions and timer units in seconds. Verify optional command support, actual advertisements and neighbor expiry on the target release.",
+    "native": "lldp run\nlldp timer 30\nlldp holdtime 120\nlldp reinit 2\n"
+  },
+  {
+    "id": "iosxe-lldp-interval",
+    "feature": "lldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/application-services/application-services/m_ce-lldp-multivend.html",
+    "assumption": "Ethernet discovery fragment. Preserve explicit directions and timer units in seconds. Verify optional command support, actual advertisements and neighbor expiry on the target release.",
+    "native": "lldp run\nlldp timer 15\n"
+  },
+  {
+    "id": "iosxe-lldp-listen",
+    "feature": "lldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/application-services/application-services/m_ce-lldp-multivend.html",
+    "assumption": "Ethernet discovery fragment. Preserve explicit directions and timer units in seconds. Verify optional command support, actual advertisements and neighbor expiry on the target release.",
+    "native": "lldp run\ninterface GigabitEthernet0/0/1\n no lldp transmit\n lldp receive\n!\n"
+  },
+  {
+    "id": "iosxe-lldp-send",
+    "feature": "lldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/application-services/application-services/m_ce-lldp-multivend.html",
+    "assumption": "Ethernet discovery fragment. Preserve explicit directions and timer units in seconds. Verify optional command support, actual advertisements and neighbor expiry on the target release.",
+    "native": "lldp run\ninterface GigabitEthernet0/0/1\n lldp transmit\n no lldp receive\n!\n"
+  },
+  {
+    "id": "iosxe-lldp-silent",
+    "feature": "lldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/application-services/application-services/m_ce-lldp-multivend.html",
+    "assumption": "Ethernet discovery fragment. Preserve explicit directions and timer units in seconds. Verify optional command support, actual advertisements and neighbor expiry on the target release.",
+    "native": "lldp run\ninterface GigabitEthernet0/0/1\n no lldp transmit\n no lldp receive\n!\n"
+  },
+  {
+    "id": "iosxe-lldp-duplex",
+    "feature": "lldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/application-services/application-services/m_ce-lldp-multivend.html",
+    "assumption": "Ethernet discovery fragment. Preserve explicit directions and timer units in seconds. Verify optional command support, actual advertisements and neighbor expiry on the target release.",
+    "native": "lldp run\ninterface GigabitEthernet0/0/1\n lldp transmit\n lldp receive\n!\n"
   }
 ]

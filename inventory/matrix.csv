@@ -65,7 +65,7 @@ ios,Switching,STP edge protection,V,Catalyst 2960 IOS 15.0(1)SE (documented),128
 ios,Switching,Cisco REP,H,,,,,,,ios-rep-bare-id ios-rep-boundary ios-rep-boundary-primary ios-rep-bundle ios-rep-edge-stp ios-rep-notify-port ios-rep-partner ios-rep-preferred ios-rep-primary-id ios-rep-primary-offset ios-rep-primary-positive ios-rep-primary-preferred ios-rep-transit ios-rep-two-edges
 ios,Switching,Storm control,P,,,,ios-storm-control,,,
 ios,Switching,CDP,T,IOSv (vendor-pass),7,,ios-cdp-advertisement-timer ios-cdp-suppression ios-cdp-v1-edge ios-cdp-v2-edge,,,
-ios,Switching,LLDP,V,,,discovery-global discovery-global-off discovery-receive-0 discovery-receive-1 discovery-transmit-0 discovery-transmit-1,ios-system-lldp-interface,,,
+ios,Switching,LLDP,V,,,discovery-global discovery-global-off discovery-receive-0 discovery-receive-1 discovery-transmit-0 discovery-transmit-1,ios-lldp-campus ios-lldp-duplex ios-lldp-fast ios-lldp-global-off ios-lldp-global-on ios-lldp-interval ios-lldp-listen ios-lldp-send ios-lldp-silent ios-system-lldp-interface,,,
 ios,Switching,Multichassis aggregation,H,Catalyst 6500 VSS 15.5SY (caveat),428,,ios-c6500-vss-domain-switch-one ios-c6500-vss-domain-switch-two ios-c6500-vss-switch-priority ios-catalyst6500-vss-deferred-activation ios-catalyst6500-vss-domain-membership,,,
 ios,Switching,Fabric extenders,H,Catalyst 6500 VSS with Supervisor 2T (documented),1123,,,,,ios-instant-access-descriptions ios-instant-access-distinct-association ios-instant-access-documented-pair ios-instant-access-dual-chassis ios-instant-access-first-chassis ios-instant-access-high-id ios-instant-access-low-id ios-instant-access-mixed-ports ios-instant-access-parent-only ios-instant-access-reverse-pair ios-instant-access-second-chassis ios-instant-access-spaced-member ios-instant-access-spaced-parent ios-instant-access-staged-shutdown ios-instant-access-two-clients ios-instant-access-two-static-pairs
 ios,Switching,TRILL and FabricPath,-,,,,,,,
@@ -277,7 +277,7 @@ iosxe,Switching,STP edge protection,P,Catalyst 9300 IOS XE 17.9 (documented),128
 iosxe,Switching,Cisco REP,H,,,,,,,iosxe-rep-append-vlans iosxe-rep-boundary iosxe-rep-boundary-primary iosxe-rep-edge-stp iosxe-rep-fast-timers iosxe-rep-notify-port iosxe-rep-partner iosxe-rep-preferred iosxe-rep-primary-id iosxe-rep-primary-offset iosxe-rep-primary-positive iosxe-rep-primary-preferred iosxe-rep-transit iosxe-rep-two-edges
 iosxe,Switching,Storm control,P,Catalyst 8300 with C-NIM-8T switched LAN port (documented),896,,iosxe-storm-control,,,iosxe-cnim-8t-storm-broadcast iosxe-cnim-8t-storm-multicast iosxe-cnim-8t-storm-unicast
 iosxe,Switching,CDP,T,CML Catalyst 8000V (vendor-pass),12,,iosxe-cdp-suppression iosxe-cdp-v1-edge iosxe-cdp-v2-edge,,,
-iosxe,Switching,LLDP,V,Catalyst 8000V 17.18.05 Ethernet handoff trial 1 (local-readback) / Catalyst 8000V 17.18.05 Ethernet handoff trial 2 (local-readback),1142 1183,discovery-global discovery-global-off discovery-receive-0 discovery-receive-1 discovery-transmit-0 discovery-transmit-1,iosxe-system-lldp-interface,,,
+iosxe,Switching,LLDP,V,Catalyst 8000V 17.18.05 Ethernet handoff trial 1 (local-readback) / Catalyst 8000V 17.18.05 Ethernet handoff trial 2 (local-readback),1142 1183,discovery-global discovery-global-off discovery-receive-0 discovery-receive-1 discovery-transmit-0 discovery-transmit-1,iosxe-lldp-campus iosxe-lldp-duplex iosxe-lldp-fast iosxe-lldp-global-off iosxe-lldp-global-on iosxe-lldp-interval iosxe-lldp-listen iosxe-lldp-send iosxe-lldp-silent iosxe-system-lldp-interface,,,
 iosxe,Switching,Multichassis aggregation,P,Catalyst StackWise Virtual (caveat),782,,iosxe-stackwise-virtual-domain,,,
 iosxe,Switching,Fabric extenders,?,,,,,,,
 iosxe,Switching,TRILL and FabricPath,-,,,,,,,
@@ -489,7 +489,7 @@ iosxe_sdwan,Switching,STP edge protection,C,cEdge qualified CLI guide (documente
 iosxe_sdwan,Switching,Cisco REP,-,,,,,,,
 iosxe_sdwan,Switching,Storm control,?,Catalyst 8000 LAN/WAN module family (caveat) / Catalyst SD-WAN qualified LAN switching CLI (caveat) / Catalyst 8300 C-NIM-8T hardware guide (caveat),897 936 1113,,,,,
 iosxe_sdwan,Switching,CDP,C,cEdge qualified CLI guide (documented),157,,iosxe-sdwan-cdp-global iosxe-sdwan-cdp-port,,,iosxe-sdwan-discovery-cdp
-iosxe_sdwan,Switching,LLDP,C,,,discovery-global discovery-receive-0 discovery-receive-1 discovery-transmit-0 discovery-transmit-1,iosxe-sdwan-system-lldp,,,
+iosxe_sdwan,Switching,LLDP,C,,,discovery-global discovery-receive-0 discovery-receive-1 discovery-transmit-0 discovery-transmit-1,iosxe-sdwan-lldp-duplex iosxe-sdwan-lldp-global-on iosxe-sdwan-lldp-listen iosxe-sdwan-lldp-send iosxe-sdwan-lldp-silent iosxe-sdwan-system-lldp,,,
 iosxe_sdwan,Switching,Multichassis aggregation,?,,,,,,,
 iosxe_sdwan,Switching,Fabric extenders,-,,,,,,,
 iosxe_sdwan,Switching,TRILL and FabricPath,-,,,,,,,
@@ -701,7 +701,7 @@ nxos,Switching,STP edge protection,V,,,edge,,,,
 nxos,Switching,Cisco REP,-,,,,,,,
 nxos,Switching,Storm control,P,,,,nxos-storm-control-broadcast,,,
 nxos,Switching,CDP,T,CML 9500v (vendor-pass) / 9300v Lite 10.7(x) (documented),14 17,,nxos-cdp-suppression nxos-cdp-v1-edge nxos-cdp-v2-edge,,,
-nxos,Switching,LLDP,V,9300v Lite 10.7(x) (documented),16,,nxos-system-lldp,,,
+nxos,Switching,LLDP,V,9300v Lite 10.7(x) (documented),16,,nxos-lldp-campus nxos-lldp-duplex nxos-lldp-fast nxos-lldp-global-off nxos-lldp-global-on nxos-lldp-interval nxos-lldp-listen nxos-lldp-send nxos-lldp-silent nxos-system-lldp,,,
 nxos,Switching,Multichassis aggregation,T,CML 9500v (vendor-pass) / 9300v Lite 10.7(x) (documented),14 16,,nxos-vpc-domain,,,nxos-ethernet-pair-a nxos-ethernet-pair-b nxos-n9k-vpc-domain-priority
 nxos,Switching,Fabric extenders,H,Nexus 9000 NX-OS 10.5(x) FEX parent (documented) / Nexus 6000 static Ethernet fabric links (documented),830 835,,,,,nxos-fex-static-pinning-4 nxos-fex-static-pinning-8 nxos-n6k-fex-ethernet-fabric-uplink nxos-n9k-fex-multiple-port-channel-associations nxos-n9k-fex-port-channel-fex-id-199 nxos-n9k-hardware-fex-uplink
 nxos,Switching,TRILL and FabricPath,H,,,fabricpath-port-2-10 fabricpath-port-3-1,,,,nxos-n7k-fabricpath-core
@@ -913,7 +913,7 @@ iosxr,Switching,STP edge protection,P,,,,,,,iosxr-8000-mstp-edge-bpduguard iosxr
 iosxr,Switching,Cisco REP,-,,,,,,,
 iosxr,Switching,Storm control,P,,,,iosxr-storm-control-broadcast,,,
 iosxr,Switching,CDP,V,,,,iosxr-cdp-globally-off iosxr-cdp-hundredgig iosxr-cdp-interface-enable iosxr-cdp-port-selection,,,
-iosxr,Switching,LLDP,V,,,discovery-global,,iosxr-system-lldp,,
+iosxr,Switching,LLDP,V,,,discovery-global,iosxr-lldp-campus iosxr-lldp-fast iosxr-lldp-flat iosxr-lldp-global-on iosxr-lldp-interval iosxr-lldp-listen iosxr-lldp-send iosxr-lldp-silent,iosxr-system-lldp,,
 iosxr,Switching,Multichassis aggregation,P,ASR 9000 ICCP and mLACP (caveat),781,,iosxr-ethernet-bundle-member-active iosxr-iccp-backbone-ethernet-monitor iosxr-iccp-group-neighbor iosxr-iccp-isolation-recovery-delay iosxr-iccp-multichassis-bundle iosxr-mlacp-bundle-binding iosxr-mlacp-bundle-timers iosxr-mlacp-system-mac iosxr-mlacp-system-priority-node,,,iosxr-iccp-attachment-1 iosxr-iccp-attachment-2
 iosxr,Switching,Fabric extenders,H,ASR 9000 XR 26.2.1 nV 8011 hosts (documented) / ASR 9000 XR 26.2.1 nV 8011 satellite restrictions (caveat),1289 1290,,,,,iosxr-asr9k-nv-8011-32y iosxr-asr9k-nv-8011-4g24y iosxr-asr9k-nv-8011-dual
 iosxr,Switching,TRILL and FabricPath,-,,,,,,,
@@ -1125,7 +1125,7 @@ eos,Switching,STP edge protection,V,cEOSarm-lab 4.35.8M spanning tree trial 1 (l
 eos,Switching,Cisco REP,-,,,,,,,
 eos,Switching,Storm control,P,cEOSarm-lab 4.35.8M link trial 3 (local-rejection),523,,eos-storm-control-broadcast eos-storm-control-unknown-unicast,,,
 eos,Switching,CDP,?,Arista 7050S interoperability trial (caveat) / EOS VM Tracer for VMware (caveat),389 588,,,,,
-eos,Switching,LLDP,V,cEOSarm-lab 4.35.8M Ethernet policy trial 1 (local-readback),904,discovery-global discovery-global-off discovery-receive-0 discovery-receive-1 discovery-transmit-0 discovery-transmit-1,eos-lldp eos-system-lldp-interface,,,
+eos,Switching,LLDP,V,cEOSarm-lab 4.35.8M Ethernet policy trial 1 (local-readback) / cEOSarm-lab 4.35.8M LLDP trial 1 (local-incomplete) / cEOSarm-lab 4.35.8M LLDP trial 2 (local-incomplete) / cEOSarm-lab 4.35.8M LLDP trial 3 (local-incomplete) / cEOSarm-lab 4.35.8M LLDP trial 4 (local-readback) / cEOSarm-lab 4.35.8M LLDP trial 4 (local-control-plane),904 1712 1713 1714 1715 1716,discovery-global discovery-global-off discovery-receive-0 discovery-receive-1 discovery-transmit-0 discovery-transmit-1,eos-lldp eos-lldp-campus eos-lldp-details eos-lldp-duplex eos-lldp-fast eos-lldp-global-off eos-lldp-global-on eos-lldp-interval eos-lldp-listen eos-lldp-observed eos-lldp-private eos-lldp-rx-disabled eos-lldp-send eos-lldp-silent eos-lldp-tx-disabled eos-system-lldp-interface,,,
 eos,Switching,Multichassis aggregation,V,cEOSarm-lab 4.35.8M MLAG control settings (local-readback) / EOS IPv4 configuration guide (caveat),786 789,,eos-mlag-peer-link,,,eos-ethernet-pair-a eos-ethernet-pair-b
 eos,Switching,Fabric extenders,?,,,,,,,
 eos,Switching,TRILL and FabricPath,-,,,,,,,
@@ -1337,7 +1337,7 @@ sonic,Switching,STP edge protection,P,SONiC VS 70edc086 CONFIG_DB (local-readbac
 sonic,Switching,Cisco REP,-,,,,,,,
 sonic,Switching,Storm control,P,SONiC VS 70edc086 CONFIG_DB (local-readback) / SONiC VS 70edc086 CONFIG_DB (local-readback),233 234,,sonic-storm-broadcast sonic-storm-unknown,,,
 sonic,Switching,CDP,?,,,,,,,
-sonic,Switching,LLDP,V,SONiC VS 70edc086 CONFIG_DB (local-mismatch) / SONiC VS 70edc086 CONFIG_DB relay and PAC (local-readback),86 398,discovery-0 discovery-1,sonic-system-lldp sonic-system-lldp-observed-strings,,,
+sonic,Switching,LLDP,V,SONiC VS 70edc086 CONFIG_DB (local-mismatch) / SONiC VS 70edc086 CONFIG_DB relay and PAC (local-readback) / SONiC VS master.1318746-cbd805516 LLDP (local-readback),86 398 1711,discovery-0 discovery-1,sonic-lldp-fast sonic-lldp-global-off sonic-lldp-global-rx sonic-lldp-global-tx sonic-lldp-long sonic-lldp-mixed sonic-lldp-port-off sonic-lldp-port-on sonic-lldp-port-rx sonic-lldp-port-tx sonic-system-lldp sonic-system-lldp-observed-strings,,,
 sonic,Switching,Multichassis aggregation,P,SONiC VS 70edc086 CONFIG_DB (local-readback) / SONiC VS 70edc086 CONFIG_DB resources (local-readback) / SONiC VS 70edc086 CONFIG_DB resources (local-readback) / Upstream MCLAG isolation group design (caveat) / SONiC VS master.1318746-cbd805516 MCLAG without port lanes (local-readback) / SONiC VS master.1318746-cbd805516 MCLAG without port lanes (local-rejection) / SONiC VS master.1318746-cbd805516 MCLAG with port lanes (local-readback) / SONiC VS master.1318746-cbd805516 MCLAG with port lanes (local-syntax),236 676 677 1662 1663 1664 1665 1666,,sonic-mclag-domain-and-member sonic-mclag-lanes-absent sonic-mclag-lanes-explicit-defaults sonic-mclag-lanes-keepalive-only sonic-mclag-lanes-maximum sonic-mclag-lanes-maximum-timers sonic-mclag-lanes-minimum sonic-mclag-lanes-minimum-timers sonic-mclag-lanes-peer-a sonic-mclag-lanes-peer-b sonic-mclag-lanes-physical sonic-mclag-lanes-timeout-only sonic-mclag-lanes-two sonic-mclag-unique-absent sonic-mclag-unique-explicit-defaults sonic-mclag-unique-keepalive-only sonic-mclag-unique-maximum sonic-mclag-unique-maximum-timers sonic-mclag-unique-minimum sonic-mclag-unique-minimum-timers sonic-mclag-unique-peer-a sonic-mclag-unique-peer-b sonic-mclag-unique-physical sonic-mclag-unique-timeout-only sonic-mclag-unique-two,,,
 sonic,Switching,Fabric extenders,-,,,,,,,
 sonic,Switching,TRILL and FabricPath,-,,,,,,,
@@ -1549,7 +1549,7 @@ vyos,Switching,STP edge protection,P,,,brguard-bpdu-guard brguard-root-guard,vyo
 vyos,Switching,Cisco REP,-,,,,,,,
 vyos,Switching,Storm control,?,VyOS pinned command paths 879ddc3 (caveat),1080,,,,,
 vyos,Switching,CDP,P,VyOS rolling LLDP (caveat) / VyOS rolling 2026.12.24-0014 discovery trial 1 (local-readback),429 446,,vyos-cdp-legacy-interface vyos-cdp-legacy-protocol-global,,,
-vyos,Switching,LLDP,V,2026.12.24-0014-rolling second services pass (local-readback) / VyOS rolling 2026.12.24-0014 discovery trial 1 (local-readback),210 446,discovery-interface,vyos-lldp vyos-system-lldp,,,
+vyos,Switching,LLDP,V,2026.12.24-0014-rolling second services pass (local-readback) / VyOS rolling 2026.12.24-0014 discovery trial 1 (local-readback),210 446,discovery-interface,vyos-lldp vyos-lldp-mode-disable vyos-lldp-mode-rx vyos-lldp-mode-rx-tx vyos-lldp-mode-tx vyos-lldp-selected vyos-lldp-split vyos-system-lldp,,,
 vyos,Switching,Multichassis aggregation,?,VyOS 1.5.x bonding and multihoming (caveat),900,,,,,
 vyos,Switching,Fabric extenders,-,,,,,,,
 vyos,Switching,TRILL and FabricPath,-,,,,,,,

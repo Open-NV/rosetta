@@ -110,7 +110,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Cisco REP | - | — | — | — | Ethernet ring segment IDs, edge roles, link timers, topology change notices, administrative VLANs, alternate ports and preemption |
 | Storm control | P | [local-rejection 523](#source-523) | — | [Strict 2](../../fixtures/research/eos.json#L752) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
 | CDP | ? | [caveat 389](#source-389) · [caveat 588](#source-588) | — | — | Version, timers, holdtime, global and per-interface overrides |
-| LLDP | V | [local-readback 904](#source-904) | [Path](../schema/search.md#match-eos-lldp) | [Vector 6](../../fixtures/typed/eos.json#L1682) · [Strict 2](../../fixtures/research/eos.json#L171) | Transmit/receive, timers, optional TLVs, management addresses and MED |
+| LLDP | V | [local-readback 904](#source-904) · [local-incomplete 1712](#source-1712) · [local-incomplete 1713](#source-1713) · [local-incomplete 1714](#source-1714) · [local-readback 1715](#source-1715) · [local-control-plane 1716](#source-1716) | [Path](../schema/search.md#match-eos-lldp) | [Vector 6](../../fixtures/typed/eos.json#L1682) · [Strict 16](../../fixtures/research/eos.json#L171) | Transmit/receive, timers, optional TLVs, management addresses and MED |
 | Multichassis aggregation | V | [local-readback 786](#source-786) · [caveat 789](#source-789) | [Path](../schema/search.md#match-eos-multichassis-aggregation) | [Strict 1](../../fixtures/research/eos.json#L38) · [Plan 2](../../fixtures/hardware/eos.json#L183) | vPC domain, peer link, keepalive, MLAG, ICCP, mLACP, isolation timers and peer consistency checks |
 | Fabric extenders | ? | — | — | — | FEX IDs, pinning, parent fabric, host ports, dual homing and XR nV satellite links |
 | TRILL and FabricPath | - | — | — | — | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
@@ -2873,3 +2873,33 @@ With a live FRR peer, EOS advertised only its approved loopback and installed th
 **local-reachability** · [cEOSarm 4.35.8M to SONiC VS FRR extranet trial 2](../../fixtures/captures/extranet/trial-2/provenance.json)
 
 Three loopback replies before the outage and three after recovery even though timers differed and the FRR passive LAN had no inbound deny filter.
+
+### Source 1712
+
+**local-incomplete** · [cEOSarm-lab 4.35.8M LLDP trial 1](../../fixtures/captures/eos/lldp/trial-1/observations.json)
+
+Configuration comparison stopped the initial trial before the first packet check.
+
+### Source 1713
+
+**local-incomplete** · [cEOSarm-lab 4.35.8M LLDP trial 2](../../fixtures/captures/eos/lldp/trial-2/observations.json)
+
+The image printed all three timers but omitted the explicit global enable. The original comparison expected that command.
+
+### Source 1714
+
+**local-incomplete** · [cEOSarm-lab 4.35.8M LLDP trial 3](../../fixtures/captures/eos/lldp/trial-3/observations.json)
+
+No frames appeared at the switch-side outgoing socket. This did not establish what arrived at a peer.
+
+### Source 1715
+
+**local-readback** · [cEOSarm-lab 4.35.8M LLDP trial 4](../../fixtures/captures/eos/lldp/trial-4/observations.json)
+
+All four states preserved a 5 second interval, 37 second lifetime and 3 second restart delay. The image printed only the negative direction overrides.
+
+### Source 1716
+
+**local-control-plane** · [cEOSarm-lab 4.35.8M LLDP trial 4](../../fixtures/captures/eos/lldp/trial-4/observations.json)
+
+The isolated peer saw 3, 0, 2 and 3 advertisements across four windows. Each advertised 37 seconds. EOS learned fresh neighbors in all phases except when receive was disabled. No hardware or expiry test.
