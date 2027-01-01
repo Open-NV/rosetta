@@ -164,24 +164,24 @@ Example links open the first case in each group. Vector includes independent exp
 | IS-IS | V | — | [Path](../schema/search.md#match-iosxr-is-is) | [Strict 4](../../fixtures/research/iosxr.json#L2712) · [Candidate 1](../../fixtures/research/iosxr.json#L150) | NET, levels, topology, circuit type, wide metrics, authentication and overload |
 | IGP fast reroute | P | — | [Path](../schema/search.md#match-iosxr-igp-fast-reroute) | [Strict 5](../../fixtures/research/iosxr.json#L1046) | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
 | Redistribution | V | — | [Path](../schema/search.md#match-iosxr-redistribution) | [Vector 2](../../fixtures/typed/iosxr.json#L2263) · [Strict 6](../../fixtures/research/iosxr.json#L1053) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
-| Prefix sets | V | — | [Path](../schema/search.md#match-iosxr-prefix-sets) | [Vector 7](../../fixtures/typed/iosxr.json#L1000) · [Strict 5](../../fixtures/research/iosxr.json#L17) · [Candidate 1](../../fixtures/research/iosxr.json#L164) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
+| Prefix sets | V | [documented 1587](#source-1587) | [Path](../schema/search.md#match-iosxr-prefix-sets) | [Vector 7](../../fixtures/typed/iosxr.json#L1000) · [Strict 7](../../fixtures/research/iosxr.json#L17) · [Candidate 1](../../fixtures/research/iosxr.json#L164) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
 | Community sets | V | — | [Path](../schema/search.md#match-iosxr-community-sets) | [Strict 1](../../fixtures/research/iosxr.json#L1060) | Standard, expanded, extended, regex, exact and additive |
 | BGP large communities | V | [documented 1051](#source-1051) | [Path](../schema/search.md#match-iosxr-bgp-large-communities) | [Vector 6](../../fixtures/typed/iosxr.json#L3848) · [Strict 5](../../fixtures/research/iosxr.json#L3370) | RFC 8092 triples, lists, regex, exact matching, add, replace, selective delete, clear and peer export |
 | AS path lists | V | — | [Path](../schema/search.md#match-iosxr-as-path-lists) | [Strict 1](../../fixtures/research/iosxr.json#L1067) | Regex, AS sets, dotted notation, private AS and ordering |
 | Route maps | - | — | — | — | Sequence, match groups, set actions, next and numbered continuation, call, permit and deny |
-| Routing Policy Language | V | [documented 993](#source-993) | [Path](../schema/search.md#match-iosxr-routing-policy-language) | [Vector 6](../../fixtures/typed/iosxr.json#L903) · [Strict 14](../../fixtures/research/iosxr.json#L24) · [Candidate 2](../../fixtures/research/iosxr.json#L157) | Parameter sets, nested apply, pass/drop/done, elseif and end-policy |
+| Routing Policy Language | V | [documented 993](#source-993) · [documented 1588](#source-1588) | [Path](../schema/search.md#match-iosxr-routing-policy-language) | [Vector 6](../../fixtures/typed/iosxr.json#L903) · [Strict 16](../../fixtures/research/iosxr.json#L24) · [Candidate 2](../../fixtures/research/iosxr.json#L157) | Parameter sets, nested apply, pass/drop/done, elseif and end-policy |
 
 ## BGP
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Instance and AS | V | — | [Path](../schema/search.md#match-iosxr-instance-and-as) | [Strict 1](../../fixtures/research/iosxr.json#L1207) | 16/32-bit, asdot, local AS, router ID, VRF, confederation and defaults |
-| Neighbors | V | — | [Path](../schema/search.md#match-iosxr-neighbors) | [Vector 3](../../fixtures/typed/iosxr.json#L1857) | iBGP/eBGP, numbered/unnumbered, dynamic ranges, passive and transport family |
+| Neighbors | V | [documented 1586](#source-1586) | [Path](../schema/search.md#match-iosxr-neighbors) | [Vector 3](../../fixtures/typed/iosxr.json#L1857) | iBGP/eBGP, numbered/unnumbered, dynamic ranges, passive and transport family |
 | Templates | V | — | [Path](../schema/search.md#match-iosxr-templates) | [Strict 2](../../fixtures/research/iosxr.json#L1074) | Peer groups, session/policy templates, inheritance order and overrides |
-| Address families | V | — | — | [Strict 8](../../fixtures/research/iosxr.json#L738) | IPv4/v6 unicast, multicast, VPNv4/v6, labeled unicast, activation and teardown |
+| Address families | V | [documented 1586](#source-1586) | — | [Strict 8](../../fixtures/research/iosxr.json#L738) | IPv4/v6 unicast, multicast, VPNv4/v6, labeled unicast, activation and teardown |
 | Session protection | V | — | — | [Vector 3](../../fixtures/typed/iosxr.json#L1955) | TTL security, multihop, password reference, update source and allowed AS |
 | Timers and restart | V | — | [Path](../schema/search.md#match-iosxr-timers-and-restart) | [Vector 1](../../fixtures/typed/iosxr.json#L1929) · [Strict 1](../../fixtures/research/iosxr.json#L752) · [Candidate 1](../../fixtures/research/iosxr.json#L1669) | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |
-| Policy attachment | V | — | — | [Strict 5](../../fixtures/research/iosxr.json#L2768) · [Candidate 3](../../fixtures/research/iosxr.json#L31) | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
+| Policy attachment | V | [documented 1586](#source-1586) | — | [Strict 7](../../fixtures/research/iosxr.json#L2768) · [Candidate 3](../../fixtures/research/iosxr.json#L31) | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
 | Prefix limits | V | — | [Path](../schema/search.md#match-iosxr-prefix-limits) | [Strict 12](../../fixtures/research/iosxr.json#L1312) · [Candidate 2](../../fixtures/research/iosxr.json#L1655) · [Inspect 1](../../fixtures/research/iosxr.json#L178) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
 | Origination | V | — | — | [Vector 2](../../fixtures/typed/iosxr.json#L2036) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
 | Path selection | V | — | — | [Strict 2](../../fixtures/research/iosxr.json#L745) | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
@@ -617,3 +617,21 @@ IPv4 and IPv6 unicast proxy roles with an IPv4 proxy ingress source and a separa
 **documented** · [ASR 9000 IOS XR 26.x](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/routing/configuration/guide/b-routing-cg-asr9000-26xx/implementing-data-plane-security.html)
 
 Per-instance xTR and map server examples. High Density 100GE cards exclude LISP IPv6 RLOC and data plane security support. Check other cards individually.
+
+### Source 1586
+
+**documented** · [Cisco NCS 540 IOS XR 25.1.x to 25.4.x BGP neighbor policy](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/25xx/b-routing-cg-25xx-ncs540.pdf#page=184)
+
+Attach each direction under the explicit neighbor address family. The examples assume a configured BGP process and a reachable peer. Check both ends of the session on the target release.
+
+### Source 1587
+
+**documented** · [Cisco NCS 540 IOS XR 25.1.x to 25.4.x prefix sets](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/25xx/b-routing-cg-25xx-ncs540.pdf#page=195)
+
+Use canonical IPv4 or IPv6 prefixes with exact or bounded lengths. The offline examples cover ordinary single-family sets only. Verify wildcard and mixed-family sets separately.
+
+### Source 1588
+
+**documented** · [Cisco NCS 540 IOS XR 25.1.x to 25.4.x RPL](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/25xx/b-routing-cg-25xx-ncs540.pdf#page=206)
+
+A pass can be overridden by later actions. Only a single ordered destination chain with no attribute changes or later actions is mapped to OpenConfig. No device trial.

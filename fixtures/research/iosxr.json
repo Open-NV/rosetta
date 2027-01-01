@@ -3813,5 +3813,47 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/routing/configuration/guide/b-routing-cg-asr9000-26xx/implementing-data-plane-security.html",
     "assumption": "Two isolated VRFs can reuse the same customer prefix. This paired example combines two instances of the documented mapping pattern. Test for cross-tenant leakage with real peers.",
     "native": "router lisp\n eid-table vrf BLUE instance-id 201\n  address-family ipv4 unicast\n   itr map-resolver 192.0.2.53\n   itr\n   database-mapping 203.0.113.0/24 192.0.2.8 priority 1 weight 100\n  !\n !\n eid-table vrf RED instance-id 202\n  address-family ipv4 unicast\n   itr map-resolver 192.0.2.54\n   itr\n   database-mapping 203.0.113.0/24 192.0.2.9 priority 1 weight 100\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-rpl-destination-ipv4-pair",
+    "feature": "routing-bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/25xx/b-routing-cg-25xx-ncs540.pdf#page=184",
+    "assumption": "NCS 540 IOS XR 25.x syntax. Assume a reachable IPv4 neighbor and existing unicast process settings. The earlier blocked prefix takes priority. Verify import and export on both peers before activation.",
+    "native": "prefix-set BLOCKED\n 203.0.113.128/25 le 32\nend-set\nprefix-set PARTNER\n 203.0.113.0/24 ge 25 le 26\nend-set\nprefix-set LOCAL\n 198.51.100.0/25\nend-set\nroute-policy FROM-PARTNER\n if destination in BLOCKED then\n  drop\n elseif destination in PARTNER then\n  pass\n else\n  drop\n endif\nend-policy\nroute-policy TO-PARTNER\n if destination in LOCAL then\n  pass\n else\n  drop\n endif\nend-policy\nrouter bgp 64512\n bgp router-id 192.0.2.101\n neighbor 192.0.2.102\n  remote-as 64513\n  address-family ipv4 unicast\n   route-policy FROM-PARTNER in\n   route-policy TO-PARTNER out\n!\n"
+  },
+  {
+    "id": "iosxr-rpl-destination-ipv6-pair",
+    "feature": "routing-bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/25xx/b-routing-cg-25xx-ncs540.pdf#page=184",
+    "assumption": "NCS 540 IOS XR 25.x syntax. Assume a reachable IPv6 neighbor and existing unicast process settings. The earlier blocked prefix takes priority. Verify import and export on both peers before activation.",
+    "native": "prefix-set BLOCKED-V6\n 2001:db8:111::/48 le 128\nend-set\nprefix-set PARTNER-V6\n 2001:db8:110::/47 ge 64 le 72\nend-set\nprefix-set LOCAL-V6\n 2001:db8:210::/64\nend-set\nroute-policy FROM-PARTNER-V6\n if destination in BLOCKED-V6 then\n  drop\n elseif destination in PARTNER-V6 then\n  pass\n else\n  drop\n endif\nend-policy\nroute-policy TO-PARTNER-V6\n if destination in LOCAL-V6 then\n  pass\n else\n  drop\n endif\nend-policy\nrouter bgp 64512\n bgp router-id 192.0.2.101\n neighbor 2001:db8:1::2\n  remote-as 64513\n  address-family ipv6 unicast\n   route-policy FROM-PARTNER-V6 in\n   route-policy TO-PARTNER-V6 out\n!\n"
+  },
+  {
+    "id": "iosxr-rpl-destination-multilevel",
+    "feature": "routing-policy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/25xx/b-routing-cg-25xx-ncs540.pdf#page=206",
+    "assumption": "A permitted host is more specific than a blocked range. Evaluation must honor the first matching branch. This pure chain omits else and does not set any attributes.",
+    "native": "prefix-set EXCEPTION\n 203.0.113.135/32\nend-set\nprefix-set BLOCK\n 203.0.113.128/25 le 32\nend-set\nprefix-set PARTNER\n 203.0.113.0/24 ge 25 le 32\nend-set\nroute-policy FIRST-MATCH\n if destination in EXCEPTION then\n  pass\n elseif destination in BLOCK then\n  drop\n elseif destination in PARTNER then\n  pass\n endif\nend-policy\n"
+  },
+  {
+    "id": "iosxr-rpl-destination-permit-otherwise",
+    "feature": "routing-policy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/25xx/b-routing-cg-25xx-ncs540.pdf#page=206",
+    "assumption": "This inverted filter explicitly permits routes outside the denied range. Review the fallback before binding it. There are no policies or attribute changes after endif.",
+    "native": "prefix-set PARTNER\n 2001:db8:111::/48 le 128\nend-set\nroute-policy DENY-PARTNER\n if destination in PARTNER then\n  drop\n else\n  pass\n endif\nend-policy\n"
+  },
+  {
+    "id": "iosxr-rpl-destination-ipv4-lengths",
+    "feature": "routing-policy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/25xx/b-routing-cg-25xx-ncs540.pdf#page=195",
+    "assumption": "Exact length and range entries test separate prefixes. Assume ordinary CIDR masks. Check both ends of each interval and sibling networks.",
+    "native": "prefix-set BRANCHES\n 192.0.2.0/24 eq 28,\n 198.51.100.0/24 ge 25 le 27,\n 203.0.113.0/24 ge 26\nend-set\nroute-policy BRANCH-ONLY\n if destination in BRANCHES then\n  pass\n else\n  drop\n endif\nend-policy\n"
+  },
+  {
+    "id": "iosxr-rpl-destination-ipv6-lengths",
+    "feature": "routing-policy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/25xx/b-routing-cg-25xx-ncs540.pdf#page=195",
+    "assumption": "Only /64s under the first network qualify. The second also permits the aggregate and more specific routes through /72. Test adjacent lengths outside the interval.",
+    "native": "prefix-set BRANCHES-V6\n 2001:db8:110::/48 eq 64, 2001:db8:111::/48 le 72\nend-set\nroute-policy BRANCH-V6-ONLY\n if destination in BRANCHES-V6 then\n  pass\n endif\nend-policy\n"
   }
 ]

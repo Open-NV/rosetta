@@ -16029,6 +16029,383 @@
       }
     }
   },
+  "iosxr-rpl-destination-ipv4-lengths": {
+    "native_sha256": "8317e689bd4ebdaa9bb7788eadd31e8c80745103bd92b8ca123814ec6351f14c",
+    "statements": 12,
+    "syntax_sha256": "10518f147b233153fffe2908ed3a8d0736e1c5bd49b08e26026a4407b82916fb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-set": [
+            {
+              "name": "BRANCHES",
+              "prefix-entry": [
+                {
+                  "eq": 28,
+                  "position": 1,
+                  "prefix": "192.0.2.0/24"
+                },
+                {
+                  "ge": 25,
+                  "le": 27,
+                  "position": 2,
+                  "prefix": "198.51.100.0/24"
+                },
+                {
+                  "ge": 26,
+                  "position": 3,
+                  "prefix": "203.0.113.0/24"
+                }
+              ]
+            }
+          ],
+          "route-policy": [
+            {
+              "name": "BRANCH-ONLY",
+              "prefix-set-ref": "BRANCHES"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-rpl-destination-ipv4-pair": {
+    "native_sha256": "843722b124e229763173e7ad235c2ee626054215398c4d7fe4fa29d15f923fc7",
+    "statements": 32,
+    "syntax_sha256": "c4ac3e3ca2459692e263f991f106861ee0bb3a7d5606428153d276fd5f7fa4e7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.101"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.102",
+                "config": {
+                  "remote-as": 64513
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true,
+                      "route-policy-in": "FROM-PARTNER",
+                      "route-policy-out": "TO-PARTNER"
+                    },
+                    "name": "ipv4-unicast",
+                    "profile": "iosxr"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "routing-policy": {
+          "prefix-set": [
+            {
+              "name": "BLOCKED",
+              "prefix-entry": [
+                {
+                  "le": 32,
+                  "position": 1,
+                  "prefix": "203.0.113.128/25"
+                }
+              ]
+            },
+            {
+              "name": "PARTNER",
+              "prefix-entry": [
+                {
+                  "ge": 25,
+                  "le": 26,
+                  "position": 1,
+                  "prefix": "203.0.113.0/24"
+                }
+              ]
+            },
+            {
+              "name": "LOCAL",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "198.51.100.0/25"
+                }
+              ]
+            }
+          ],
+          "route-policy": [
+            {
+              "destination-filter": {
+                "destination-branch": [
+                  {
+                    "disposition": "drop",
+                    "position": 1,
+                    "prefix-set-ref": "BLOCKED"
+                  },
+                  {
+                    "disposition": "pass",
+                    "position": 2,
+                    "prefix-set-ref": "PARTNER"
+                  }
+                ],
+                "otherwise": "drop"
+              },
+              "name": "FROM-PARTNER"
+            },
+            {
+              "name": "TO-PARTNER",
+              "prefix-set-ref": "LOCAL"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-rpl-destination-ipv6-lengths": {
+    "native_sha256": "81c29032797d43c907dd432235383061b1fe354ff9bf02a24e41542ced5a1663",
+    "statements": 8,
+    "syntax_sha256": "3478c8e6ed0f28c0ff2dd6c097e317bb48b85b4f445705a4d0a338bfc7d5d521",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-set": [
+            {
+              "name": "BRANCHES-V6",
+              "prefix-entry": [
+                {
+                  "eq": 64,
+                  "position": 1,
+                  "prefix": "2001:db8:110::/48"
+                },
+                {
+                  "le": 72,
+                  "position": 2,
+                  "prefix": "2001:db8:111::/48"
+                }
+              ]
+            }
+          ],
+          "route-policy": [
+            {
+              "destination-filter": {
+                "destination-branch": [
+                  {
+                    "disposition": "pass",
+                    "position": 1,
+                    "prefix-set-ref": "BRANCHES-V6"
+                  }
+                ],
+                "otherwise": "implicit-drop"
+              },
+              "name": "BRANCH-V6-ONLY"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-rpl-destination-ipv6-pair": {
+    "native_sha256": "41d13dd0c5cf19440f9ad18a87cb083b7bff7decf016d202383c01b9fd0a1b5c",
+    "statements": 32,
+    "syntax_sha256": "5e7f3e99de02810d77dfd75331f6dfb42aa150292e055a7f9ee776485f82a4d6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.101"
+            },
+            "neighbor": [
+              {
+                "address": "2001:db8:1::2",
+                "config": {
+                  "remote-as": 64513
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true,
+                      "route-policy-in": "FROM-PARTNER-V6",
+                      "route-policy-out": "TO-PARTNER-V6"
+                    },
+                    "name": "ipv6-unicast",
+                    "profile": "iosxr"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "routing-policy": {
+          "prefix-set": [
+            {
+              "name": "BLOCKED-V6",
+              "prefix-entry": [
+                {
+                  "le": 128,
+                  "position": 1,
+                  "prefix": "2001:db8:111::/48"
+                }
+              ]
+            },
+            {
+              "name": "PARTNER-V6",
+              "prefix-entry": [
+                {
+                  "ge": 64,
+                  "le": 72,
+                  "position": 1,
+                  "prefix": "2001:db8:110::/47"
+                }
+              ]
+            },
+            {
+              "name": "LOCAL-V6",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "2001:db8:210::/64"
+                }
+              ]
+            }
+          ],
+          "route-policy": [
+            {
+              "destination-filter": {
+                "destination-branch": [
+                  {
+                    "disposition": "drop",
+                    "position": 1,
+                    "prefix-set-ref": "BLOCKED-V6"
+                  },
+                  {
+                    "disposition": "pass",
+                    "position": 2,
+                    "prefix-set-ref": "PARTNER-V6"
+                  }
+                ],
+                "otherwise": "drop"
+              },
+              "name": "FROM-PARTNER-V6"
+            },
+            {
+              "name": "TO-PARTNER-V6",
+              "prefix-set-ref": "LOCAL-V6"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-rpl-destination-multilevel": {
+    "native_sha256": "db568123070477bbfe87f1bd5b666eb7a1435cdf668468d986a5729ad6d94b99",
+    "statements": 18,
+    "syntax_sha256": "6f2588ccd53c69e0ad0a6c481eedda9906596f9e069c4659692556ee5d133ba8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-set": [
+            {
+              "name": "EXCEPTION",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "203.0.113.135/32"
+                }
+              ]
+            },
+            {
+              "name": "BLOCK",
+              "prefix-entry": [
+                {
+                  "le": 32,
+                  "position": 1,
+                  "prefix": "203.0.113.128/25"
+                }
+              ]
+            },
+            {
+              "name": "PARTNER",
+              "prefix-entry": [
+                {
+                  "ge": 25,
+                  "le": 32,
+                  "position": 1,
+                  "prefix": "203.0.113.0/24"
+                }
+              ]
+            }
+          ],
+          "route-policy": [
+            {
+              "destination-filter": {
+                "destination-branch": [
+                  {
+                    "disposition": "pass",
+                    "position": 1,
+                    "prefix-set-ref": "EXCEPTION"
+                  },
+                  {
+                    "disposition": "drop",
+                    "position": 2,
+                    "prefix-set-ref": "BLOCK"
+                  },
+                  {
+                    "disposition": "pass",
+                    "position": 3,
+                    "prefix-set-ref": "PARTNER"
+                  }
+                ],
+                "otherwise": "implicit-drop"
+              },
+              "name": "FIRST-MATCH"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-rpl-destination-permit-otherwise": {
+    "native_sha256": "b97cea8f4358a9fa7c9a978a38d0cdf1eacfd8241461f81f92e762e204031468",
+    "statements": 10,
+    "syntax_sha256": "3ef332d2597b0a8b374005847c3fe4755b4d23cdb7690ba44a42386aa1808a97",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-set": [
+            {
+              "name": "PARTNER",
+              "prefix-entry": [
+                {
+                  "le": 128,
+                  "position": 1,
+                  "prefix": "2001:db8:111::/48"
+                }
+              ]
+            }
+          ],
+          "route-policy": [
+            {
+              "destination-filter": {
+                "destination-branch": [
+                  {
+                    "disposition": "drop",
+                    "position": 1,
+                    "prefix-set-ref": "PARTNER"
+                  }
+                ],
+                "otherwise": "pass"
+              },
+              "name": "DENY-PARTNER"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxr-rpl-med-absolute": {
     "native_sha256": "0c71f0a2a946e581e10ba40b11717159a7cc95b86ac9236445ae55a1619cd4be",
     "statements": 4,

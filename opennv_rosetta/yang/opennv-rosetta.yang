@@ -8,7 +8,8 @@ module opennv-rosetta {
      identify resources. Omitted configuration is unspecified.";
   revision 2026-12-31 {
     description
-      "Preserve autonomous IOS XE UTD inspection scope, sensor handoff,
+      "Keep first-match IOS XR destination branches and their fallback disposition.
+       Preserve autonomous IOS XE UTD inspection scope, sensor handoff,
        engine selection, failure action and advanced sensor rate.
        Distinguish explicit EOS replay settings and MKA session periods.
        Add managed IOS XE SD-WAN IPv4 and IPv6 ACL match fields and
@@ -6967,7 +6968,8 @@ module opennv-rosetta {
       list route-policy {
         key "name";
         description "IOS XR unconditional drop, unconditional action then pass, or
-          action and pass conditional on a prefix set or large communities with an explicit drop otherwise.";
+          action and pass conditional on a prefix set or large communities with an explicit drop otherwise.
+          Ordered destination filters also support elseif branches and a final disposition.";
         leaf drop-all {
           type boolean;
           must ". = 'true' and not(../prefix-set-ref or ../add-community or ../local-preference or ../set-med or ../match-large-community or ../set-large-community)";
@@ -6975,6 +6977,23 @@ module opennv-rosetta {
         }
         leaf name { type identifier; }
         leaf prefix-set-ref { type identifier; }
+        container destination-filter {
+          presence "One ordered destination test chain without attribute actions.";
+          must "not(../prefix-set-ref or ../drop-all or ../add-community or ../local-preference or ../set-med or ../match-large-community or ../set-large-community)";
+          list destination-branch {
+            key "position";
+            min-elements 1;
+            ordered-by user;
+            leaf position { type uint32 { range "1..4294967295"; } }
+            leaf prefix-set-ref { type identifier; mandatory true; }
+            leaf disposition { type enumeration { enum pass; enum drop; } mandatory true; }
+          }
+          leaf otherwise {
+            type enumeration { enum pass; enum drop; enum implicit-drop; }
+            mandatory true;
+            description "An omitted else rejects unmodified routes at the end of this policy.";
+          }
+        }
         container set-med {
           presence "Set the IOS XR BGP multi-exit discriminator.";
           choice expression {

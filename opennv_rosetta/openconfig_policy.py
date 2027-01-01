@@ -3,13 +3,15 @@
 import re
 from ipaddress import ip_network
 
+from . import openconfig_xr_policy as xr
 from .model import ConfigError
 from .policy import LIST_PLATFORMS, decimal, validate_rule
 
 ROOT = "openconfig-routing-policy:routing-policy"
-POLICY_PLATFORMS = LIST_PLATFORMS | {"vyos"}
+POLICY_PLATFORMS = LIST_PLATFORMS | {"vyos", "iosxr"}
 SESSION_PLATFORMS = {"ios", "iosxe", "eos"}
 ATTACHMENTS = {"route-map-in": "import-policy", "route-map-out": "export-policy"}
+XR_ATTACHMENTS = {"route-policy-in": "import-policy", "route-policy-out": "export-policy"}
 _RESULTS = {"permit": "ACCEPT_ROUTE", "deny": "REJECT_ROUTE"}
 _ACTIONS = {value: key for key, value in _RESULTS.items()}
 _MATCH = {"ipv4": "match-ipv4-prefix-list", "ipv6": "match-ipv6-prefix-list"}
@@ -90,6 +92,11 @@ def _definition(group, families):
 
 
 def export_policy(policy, platform):
+    is_xr = bool(policy.keys() & {"prefix-set", "route-policy"})
+    if platform is not None and is_xr != (platform == "iosxr"):
+        raise ConfigError("XR destination policies require a matching source profile")
+    if is_xr:
+        policy = xr.to_lists(policy)
     if (
         (platform is not None and platform not in POLICY_PLATFORMS)
         or policy.keys() - {"prefix-list", "route-map"}
@@ -117,7 +124,7 @@ def export_policy(policy, platform):
     definitions = []
     for group in policy.get("route-map", []):
         definition, family = _definition(group, families)
-        bindings[group["name"]] = family
+        bindings[is_xr, group["name"]] = family
         definitions.append(definition)
     if definitions:
         result["policy-definitions"] = {"policy-definition": definitions}
@@ -153,27 +160,30 @@ def import_policy(policy, platform):
                 row[_MATCH[families[match]]] = match
             statements.append(row)
         result.setdefault("route-map", []).append({"name": group["name"], "statement": statements})
-    return result
+    return xr.from_lists(result) if platform == "iosxr" else result
 
 
 def apply_policy(config, family, bindings):
     """Never let the model's implicit default reject change an unfiltered direction."""
-    if config.keys() != ATTACHMENTS.keys():
+    is_xr = config.keys() == XR_ATTACHMENTS.keys()
+    attachments = XR_ATTACHMENTS if is_xr else ATTACHMENTS
+    if config.keys() != attachments.keys():
         raise ConfigError("Supply both inbound and outbound route maps in the same scope")
     applied = {}
-    for field, direction in ATTACHMENTS.items():
+    for field, direction in attachments.items():
         name = config[field]
-        if bindings.get(name) != family:
+        if bindings.get((is_xr, name)) != family:
             raise ConfigError("Include the route map and prefix lists for this address family")
         applied[direction] = [name]
         applied["default-" + direction] = "REJECT_ROUTE"
     return {"config": applied}
 
 
-def read_policy(row):
+def read_policy(row, platform=None):
     config = row["apply-policy"]["config"]
     result = {}
-    for field, direction in ATTACHMENTS.items():
+    attachments = XR_ATTACHMENTS if platform == "iosxr" else ATTACHMENTS
+    for field, direction in attachments.items():
         if (
             len(config.get(direction, [])) != 1
             or config.get("default-" + direction) != "REJECT_ROUTE"

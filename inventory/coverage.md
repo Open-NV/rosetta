@@ -10,7 +10,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe | [286](../fixtures/typed/iosxe.json) | [689](../fixtures/research/iosxe.json) | 666 | 0 | 174 |
 | iosxe_sdwan | [309](../fixtures/typed/iosxe_sdwan.json) | [307](../fixtures/research/iosxe_sdwan.json) | 297 | 0 | 102 |
 | nxos | [236](../fixtures/typed/nxos.json) | [441](../fixtures/research/nxos.json) | 414 | 0 | 148 |
-| iosxr | [189](../fixtures/typed/iosxr.json) | [545](../fixtures/research/iosxr.json) | 470 | 52 | 142 |
+| iosxr | [189](../fixtures/typed/iosxr.json) | [551](../fixtures/research/iosxr.json) | 476 | 52 | 142 |
 | eos | [255](../fixtures/typed/eos.json) | [577](../fixtures/research/eos.json) | 556 | 0 | 165 |
 | sonic | [147](../fixtures/typed/sonic.json) | [624](../fixtures/research/sonic.json) | 621 | 0 | 191 |
 | vyos | [258](../fixtures/typed/vyos.json) | [584](../fixtures/research/vyos.json) | 573 | 0 | 174 |
@@ -2513,6 +2513,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-lisp-distribution-add | lisp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/routing/configuration/guide/b-routing-cg-asr9000-26xx/implementing-data-plane-security.html) |
 | iosxr-lisp-distribution-override | lisp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/routing/configuration/guide/b-routing-cg-asr9000-26xx/implementing-data-plane-security.html) |
 | iosxr-lisp-overlapping-tenants | lisp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/routing/configuration/guide/b-routing-cg-asr9000-26xx/implementing-data-plane-security.html) |
+| iosxr-rpl-destination-ipv4-pair | routing-bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/25xx/b-routing-cg-25xx-ncs540.pdf#page=184) |
+| iosxr-rpl-destination-ipv6-pair | routing-bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/25xx/b-routing-cg-25xx-ncs540.pdf#page=184) |
+| iosxr-rpl-destination-multilevel | routing-policy | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/25xx/b-routing-cg-25xx-ncs540.pdf#page=206) |
+| iosxr-rpl-destination-permit-otherwise | routing-policy | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/25xx/b-routing-cg-25xx-ncs540.pdf#page=206) |
+| iosxr-rpl-destination-ipv4-lengths | routing-policy | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/25xx/b-routing-cg-25xx-ncs540.pdf#page=195) |
+| iosxr-rpl-destination-ipv6-lengths | routing-policy | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/25xx/b-routing-cg-25xx-ncs540.pdf#page=195) |
 
 ## eos
 

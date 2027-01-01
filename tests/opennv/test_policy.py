@@ -153,11 +153,6 @@ def test_match_and_additive_community_stay_on_correct_clauses(target):
         ("sonic", '{"ROUTE_MAP":{"A|1":{"route_operation":"permit","set_local_pref":1}}}'),
         ("iosxr", "route-policy A\n pass"),
         ("iosxr", "route-policy A\n pass\n set local-preference 20\nend-policy"),
-        ("iosxr", "route-policy A\n if destination in S then\n  pass\n endif\nend-policy"),
-        (
-            "iosxr",
-            "route-policy A\n if destination in S then\n  pass\n else\n  pass\n endif\nend-policy",
-        ),
         ("iosxr", "route-policy A\n if destination in S then\n  pass\n else\n  drop\nend-policy"),
         (
             "iosxr",
@@ -245,3 +240,21 @@ def test_eos_ipv6_rule_uses_list_submode_for_all_sequences():
         "   seq 20 deny ::/0 le 128",
     ]
     assert parse("eos", native) == model
+
+
+@pytest.mark.parametrize(
+    "platform,native",
+    [
+        ("iosxr", "route-policy A\n if destination in S then\n  pass\n endif\nend-policy"),
+        (
+            "iosxr",
+            "route-policy A\n if destination in S then\n  pass\n else\n  pass\n endif\nend-policy",
+        ),
+    ],
+)
+def test_pure_xr_destination_branches_keep_their_fallback(platform, native):
+    from opennv_rosetta.references import check_references
+
+    candidate = parse(platform, native)
+    assert translate(platform, candidate).rstrip() == native
+    assert [issue.code for issue in check_references(candidate)] == ["route-policy-prefix-set"]

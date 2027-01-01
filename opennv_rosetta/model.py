@@ -1164,6 +1164,7 @@ KEYS = {
     "route-map": ("name",),
     "statement": ("sequence",),
     "route-policy": ("name",),
+    "destination-branch": ("position",),
     "bgp-filter": ("kind", "name"),
     "bmp-target": ("name",),
     "monitored-peer": ("address",),
@@ -1391,6 +1392,10 @@ def merge(candidate, running):
                     )
                 ):
                     raise ConfigError("Review an IOS XR large-community policy as a unit")
+                if prior and item != prior and "destination-filter" in (item.keys() | prior.keys()):
+                    raise ConfigError(
+                        "Review changes to an ordered XR destination filter as a unit"
+                    )
                 if prior and item != prior and ("set-med" in item or "set-med" in prior):
                     raise ConfigError("Review an IOS XR MED policy as a unit")
             before = {item["name"]: item.get("drop-all") for item in old}

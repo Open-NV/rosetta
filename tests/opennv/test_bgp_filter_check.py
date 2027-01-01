@@ -31,7 +31,7 @@ def checked(target, text, cases):
     return result["routes"]
 
 
-@pytest.mark.parametrize("target", ["ios", "iosxe", "iosxe_sdwan", "nxos", "eos", "vyos"])
+@pytest.mark.parametrize("target", ["ios", "iosxe", "iosxe_sdwan", "nxos", "eos", "vyos", "iosxr"])
 def test_import_export_and_range_limits_across_all_profiles(target):
     data = to_openconfig(parse("vyos", NATIVE), platform="vyos")
     config = translate(target, from_openconfig(data, platform=target))

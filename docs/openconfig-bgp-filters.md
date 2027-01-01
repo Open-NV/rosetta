@@ -1,4 +1,4 @@
-# Move BGP route filters from Cisco IOS XE to Arista EOS or VyOS
+# Move BGP route filters from Cisco IOS XE to IOS XR, Arista EOS or VyOS
 
 A partner advertises two networks. Both match a broad permit rule, but one also matches an earlier deny rule. Reversing those rules would let the blocked network through.
 
@@ -115,6 +115,40 @@ The first route matches rule 20. The second matches rule 10 first and is denied.
 
 The checker evaluates the prefix filters offline. A permit does not guarantee that BGP selects or advertises the route. The report counts plain BGP `network` statements separately. It does not evaluate route origination. Keep those statements outside the file you translate through OpenConfig.
 
+## How IOS XR evaluates the filters
+
+IOS XR uses named prefix sets and Routing Policy Language (RPL). In the [IPv4 configuration](../examples/iosxr-bgp-filters.cfg), `203.0.113.128/25` matches both sets. The earlier drop wins. The other half of the network, `203.0.113.0/25`, matches only the second set and passes.
+
+```text
+route-policy FROM-PARTNER
+ if destination in BLOCKED then
+  drop
+ elseif destination in PARTNER then
+  pass
+ else
+  drop
+ endif
+end-policy
+```
+
+The neighbor uses `route-policy FROM-PARTNER in` and `route-policy TO-PARTNER out` under `address-family ipv4 unicast`. Both directions stay with that family. The [IPv6 example](../examples/iosxr-bgp-ipv6-filters.cfg) uses a separate peer and a separate pair of policies.
+
+```sh
+.venv/bin/rosetta parse iosxe examples/iosxe-bgp-filters.cfg --openconfig > filters.json
+.venv/bin/rosetta translate iosxr filters.json --openconfig > xr.cfg
+.venv/bin/rosetta check-bgp-filters iosxr xr.cfg --routes examples/bgp-routes-ipv4.json
+.venv/bin/rosetta parse iosxr xr.cfg --openconfig > returned.json
+diff -u filters.json returned.json
+.venv/bin/rosetta check-bgp-filters iosxr examples/iosxr-bgp-ipv6-filters.cfg --routes examples/bgp-routes-ipv6.json
+```
+
+Both reports should show `"passed": true` for 12 routes each. The comparison should print nothing. These are offline checks against synthetic configurations based on the Cisco NCS 540 guide for IOS XR 25.1.x through 25.4.x. We have yet to check them on [an XR router](../lab/README.md).
+
+- [Prefix sets](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/25xx/b-routing-cg-25xx-ncs540.pdf#page=195) can use exact networks, `eq`, `ge` and `le`. Rosetta represents an exact length above the base mask as an equal lower and upper bound in OpenConfig. Keep IPv4 and IPv6 in separate sets.
+- [RPL can continue after a pass](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/25xx/b-routing-cg-25xx-ncs540.pdf#page=206). Rosetta converts one ordered chain ending at `endif`. It rejects attribute changes, nested policies and later actions during this conversion. With no attribute changes, an omitted `else` and an explicit `else drop` both become default rejection. An `else pass` becomes a final unconditional permit.
+- XR branches have no sequence numbers. Rosetta assigns statement names `10`, `20`, and so on in evaluation order. For conversion to XR, use that numbering and express an unmatched rejection through the default action.
+- [Neighbor attachments](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/25xx/b-routing-cg-25xx-ncs540.pdf#page=184) are separate from process settings. If a file also declares a global unicast family, Rosetta preserves it between XR and NX-OS. Other targets reject that additional scope. The examples assume the process and peer reachability are already in place.
+
 ## How VyOS attaches the filters
 
 VyOS configures the family directly on each neighbor. Both lines create the `ipv4-unicast` node. No additional activation command is needed for this family.
@@ -149,10 +183,10 @@ The peer also saw VyOS withdraw and restore the two permitted exports. The [save
 
 | Filter location | Profiles tested offline |
 |---|---|
-| Explicit IPv4 or IPv6 unicast family | Cisco IOS, standalone IOS XE, SD-WAN managed IOS XE, NX-OS, Arista EOS and VyOS |
+| Explicit IPv4 or IPv6 unicast family | Cisco IOS, standalone IOS XE, SD-WAN managed IOS XE, IOS XR, NX-OS, Arista EOS and VyOS |
 | Direct IPv4 neighbor in router mode | Cisco IOS, standalone IOS XE and Arista EOS |
 
-Keep the inbound and outbound route maps together with all referenced prefix lists. The conversion preserves the attachment location. Router mode can affect additional address families on EOS. Check the [Arista BGP guide](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp), [Arista route maps](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) and [Cisco IOS XE eBGP guide](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_irg-external-sp-0.html) for native behavior.
+Keep the inbound and outbound policies together with all referenced prefix lists or sets. The conversion preserves the attachment location. Router mode can affect additional address families on EOS. Check the [Arista BGP guide](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp), [Arista route maps](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) and [Cisco IOS XE eBGP guide](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_irg-external-sp-0.html) for native behavior.
 
 - Use single-family, permit-only prefix lists numbered 10, 20 and so on. The bundled [OpenConfig prefix set](../ntc_rosetta/yang/openconfig/release/models/policy/openconfig-routing-policy.yang) has no field for native list numbers or deny actions. Express a rejection in a route-map statement.
 - Use exact networks or a canonical length range. A lower bound above the network length uses `ge`. An upper bound below the family maximum uses `le`. Use `le` alone to include the original network and its more specific routes.

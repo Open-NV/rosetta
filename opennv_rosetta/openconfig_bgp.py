@@ -8,6 +8,7 @@ from .model import ConfigError
 
 PROTOCOL = {"identifier": "openconfig-policy-types:BGP", "name": "BGP"}
 _NESTED = {"iosxr", "nxos", "sonic", "vyos"}
+_SEPARATE_GLOBAL = {"iosxr", "nxos"}
 _FAMILIES = {
     "ipv4-unicast": "openconfig-bgp-types:IPV4_UNICAST",
     "ipv6-unicast": "openconfig-bgp-types:IPV6_UNICAST",
@@ -117,7 +118,20 @@ def export_bgp(bgp, platform, policies):
             if family["profile"] not in _NESTED or platform not in (None, family["profile"]):
                 raise ConfigError("BGP neighbor family requires its matching source platform")
             _activate(row, family["name"], family["config"], policies)
+    global_families = []
     for family in bgp.get("afi-safi", []):
+        # A process-level family in XR and NX-OS is independent of any
+        # neighbor activation. Never infer one from the other.
+        if (
+            family.keys() == {"name"}
+            and family["name"] in _FAMILIES
+            and (platform is None or platform in _SEPARATE_GLOBAL)
+        ):
+            af = _FAMILIES[family["name"]]
+            global_families.append(
+                {"afi-safi-name": af, "config": {"afi-safi-name": af, "enabled": True}}
+            )
+            continue
         if (
             (platform is not None and platform not in PEER_ACTIVATION)
             or family.keys() != {"name", "peer"}
@@ -132,6 +146,8 @@ def export_bgp(bgp, platform, policies):
         "global": {"config": global_config},
         "neighbors": {"neighbor": list(neighbors.values())},
     }
+    if global_families:
+        settings["global"]["afi-safis"] = {"afi-safi": global_families}
     return {**PROTOCOL, "config": dict(PROTOCOL), "bgp": settings}
 
 
@@ -162,6 +178,11 @@ def import_bgp(bgp, platform, device):
         cfg["router-id"] = config["router-id"]
     result = {"config": cfg, "neighbor": []}
     families = {}
+    for af in bgp["global"].get("afi-safis", {}).get("afi-safi", []):
+        name = _NAMES.get(af["afi-safi-name"])
+        if platform not in _SEPARATE_GLOBAL or not name or af["config"].get("enabled") is not True:
+            raise ConfigError("Expected an explicit global unicast family on IOS XR or NX-OS")
+        families[name] = {"name": name}
     for row in bgp["neighbors"]["neighbor"]:
         peer = _import_neighbor(row)
         if "apply-policy" in row:
@@ -178,7 +199,7 @@ def import_bgp(bgp, platform, device):
             if "apply-policy" in af:
                 if platform not in policy.POLICY_PLATFORMS:
                     raise ConfigError("Target cannot preserve address-family route maps")
-                maps = policy.read_policy(af)
+                maps = policy.read_policy(af, platform)
                 if platform == "vyos":
                     for direction, key in _VYOS_DIRECTIONS.items():
                         vyos_maps.append(

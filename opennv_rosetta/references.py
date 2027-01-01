@@ -1006,6 +1006,8 @@ def check_references(
         large_refs(row, index)
         if "prefix-set-ref" in row:
             ref("route-policy-prefix-set", index, row["prefix-set-ref"] in prefix_sets)
+        for branch in row.get("destination-filter", {}).get("destination-branch", []):
+            ref("route-policy-prefix-set", index, branch["prefix-set-ref"] in prefix_sets)
 
     bgp = routing.get("bgp", {})
     for index, neighbor in enumerate(device.get("vyos-bgp-policy", {}).get("neighbor", []), 1):

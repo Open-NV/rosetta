@@ -4258,3 +4258,9 @@ eos-macsec-fallback-allowed-a|MACsec policy
 eos-macsec-fallback-removal-a|MACsec policy
 eos-macsec-fallback-allowed-b|MACsec policy
 eos-macsec-fallback-removal-b|MACsec policy
+iosxr-rpl-destination-ipv4-pair|Policy attachment
+iosxr-rpl-destination-ipv6-pair|Policy attachment
+iosxr-rpl-destination-multilevel|Routing Policy Language
+iosxr-rpl-destination-permit-otherwise|Routing Policy Language
+iosxr-rpl-destination-ipv4-lengths|Prefix sets
+iosxr-rpl-destination-ipv6-lengths|Prefix sets

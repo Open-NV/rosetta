@@ -3,7 +3,7 @@
 import re
 from dataclasses import dataclass, field
 
-from . import bgp_filters, pbr, route_metric, sonic_policy_actions
+from . import bgp_filters, pbr, route_metric, sonic_policy_actions, xr_rpl
 from . import large_community as large
 from . import xr_large_community as xr_large
 from .bgp_filters import community
@@ -168,6 +168,7 @@ def validate_maps(policy):
             if len(set(MATCH.values()).intersection(row)) > 1:
                 raise ConfigError("Combining match families is outside this profile")
     for row in policy.get("route-policy", []):
+        xr_rpl.validate(row)
         large.validate(row, large_lists, xr=True)
         if "drop-all" in row and (row["drop-all"] is not True or set(row) != {"name", "drop-all"}):
             raise ConfigError("An unconditional drop cannot carry actions or match conditions")
@@ -204,6 +205,8 @@ class RouteMaps:
         if self.phase == "start" and (m := re.fullmatch(r"if destination in (\S+) then", cmd)):
             row["prefix-set-ref"] = m[1]
             self.phase = "actions"
+        elif next_phase := xr_rpl.advance(row, self.phase, cmd):
+            self.phase = next_phase
         elif self.phase == "start" and (condition := xr_large.parse_condition(cmd)):
             row[large.MATCH] = condition
             self.phase = "actions"
@@ -344,6 +347,10 @@ def render(platform, policy, db=None):
         if platform != "iosxr":
             raise ConfigError("XR policy control flow requires an explicit target mapping")
         lines.append("route-policy " + row["name"])
+        if xr_rpl.FILTER in row:
+            lines.extend(xr_rpl.render(row[xr_rpl.FILTER]))
+            lines.append("end-policy")
+            continue
         if row.get("drop-all"):
             lines.extend([" drop", "end-policy"])
             continue

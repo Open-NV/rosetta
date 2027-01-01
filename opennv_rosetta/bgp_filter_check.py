@@ -69,7 +69,7 @@ def check_filters(platform, model, cases):
     bgp = candidate[DEVICE].get("routing", {}).get("bgp", {})
     networks = 0
     for family in bgp.get("afi-safi", []):
-        if family.get("peer") and "network" in family:
+        if "network" in family and (family.get("peer") or platform in {"iosxr", "nxos"}):
             networks += len(family.pop("network"))
     data = to_openconfig(candidate, platform=platform)
     bindings = _attachments(data)
