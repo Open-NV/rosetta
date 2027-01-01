@@ -64,7 +64,7 @@ Switching|STP|Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid P
 Switching|STP edge protection|PortFast/edge, BPDU guard/filter, root/loop guard and recovery|V|P|C|V|P|V|P|P
 Switching|Cisco REP|Ethernet ring segment IDs, edge roles, link timers, topology change notices, administrative VLANs, alternate ports and preemption|H|H|-|-|-|-|-|-
 Switching|Storm control|Broadcast/multicast thresholds, pps/bps, traps and shutdown action|P|P|?|P|P|P|P|?
-Switching|CDP|Version, timers, holdtime, global and per-interface overrides|T|T|C|T|V|?|?|P
+Switching|CDP|Version, timers, holdtime, global and per-interface overrides|T|T|C|T|V|?|P|P
 Switching|LLDP|Transmit/receive, timers, optional TLVs, management addresses and MED|V|V|C|V|V|V|V|V
 Switching|Multichassis aggregation|vPC domain, peer link, keepalive, MLAG, ICCP, mLACP, isolation timers and peer consistency checks|H|P|?|T|P|V|P|?
 Switching|Fabric extenders|FEX IDs, pinning, parent fabric, host ports, dual homing and XR nV satellite links|H|?|-|H|H|?|-|-

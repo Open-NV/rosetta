@@ -469,6 +469,9 @@ def _ordered(data):
     result.get(lldp.LLDP, {}).get("interfaces", {}).get("interface", []).sort(
         key=lambda row: row["name"]
     )
+    suppressions = result.get(lldp.LLDP, {}).get("config", {}).get(lldp.SUPPRESS)
+    if suppressions is not None:
+        suppressions.sort()
     if policy.ROOT in result:
         # VyOS can reorder independent definitions. Preserve statement order
         # within each policy and the order of policies applied to a peer.
@@ -600,7 +603,7 @@ def from_openconfig(data, *, platform=None, interface_map=None, vrf_tables=None)
         if SYSTEM in data:
             device["system"] = import_system(data[SYSTEM])
         if lldp.LLDP in data:
-            global_cfg, port_cfg = lldp.import_lldp(data[lldp.LLDP])
+            global_cfg, port_cfg = lldp.import_lldp(data[lldp.LLDP], platform)
             if global_cfg:
                 device.setdefault("system", {"config": {}}).setdefault("config", {}).update(
                     global_cfg

@@ -31,6 +31,7 @@ VYOS = (
     "staticpaths",
     "bridgeisolation",
     "bridgeproxy",
+    "cdp-wire",
 )
 IOSXE = (
     "handoff",
@@ -262,6 +263,11 @@ def case_counts(job, folder):
             "package_table_observed": report["reported_packages"] is not None,
             "usage_observed": report["usage_observations"] is not None,
         }
+    elif job.profile == "vyos" and job.args == ("cdp-wire",):
+        from lab.discovery.check import vyos_counts
+
+        report = json.loads((folder / "captures/observation.json").read_bytes())
+        return vyos_counts(report)
     elif job.profile == "vyos" and job.args in {("bridgeisolation",), ("bridgeproxy",)}:
         if job.args == ("bridgeproxy",):
             from lab.vyos.bridgeproxy import report as isolation

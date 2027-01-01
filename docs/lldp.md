@@ -66,13 +66,43 @@ A single `no lldp transmit` still allows the other direction to be configured in
 | [NX-OS](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/sw/105x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-105x/m-configuring-lldp-10x.html) | Feature on or off, port directions and three timers | Timer from 5 through 254 seconds. Review feature removal for side effects |
 | [IOS XR](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/ethernet-interface-commands.html) | Global enable, flat or nested timers and separate disable commands on a physical port | Both port directions can be disabled together. No inferred enable commands |
 | [Arista EOS](https://www.arista.com/en/um-eos/eos-link-layer-discovery-protocol) | Global switch, port directions, three timers and six optional advertisement fields | Global switch, timer, matching port directions and suppression of the management address or port description |
-| [SONiC](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-lldp.yang) | CONFIG_DB global and port enable flags, receive or transmit mode, hello time and multiplier | Global switch, timer and port switch with a declared base port. Mode and multiplier stay native |
-| [VyOS](https://docs.vyos.io/en/rolling/configuration/service/lldp.html) | Service, selected interfaces, CDP compatibility and per-port `rx`, `tx`, `rx-tx` or `disable` | Global service enable only. Listing interfaces can change which other ports participate |
+| [SONiC](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-lldp.yang) | Global and port settings, mode, timers, system name and description, management address and system capabilities advertisements | Global switch, timer, port switch with a declared base port, and explicit suppression of management address or system capabilities |
+| [VyOS](https://docs.vyos.io/en/rolling/configuration/service/lldp.html) | Service, CDP compatibility, interface selection and mode, management addresses, SNMP, coordinates or emergency location number (ELIN) | Global service enable only. Listing interfaces can change which other ports participate |
 
 Rosetta checks accepted timer ranges when parsing and again for the destination. The inventory links to [configuration examples](../inventory/case-review.csv) and their assumptions. A syntax check cannot establish whether a switch actually sends a field.
 
+## Hide the management address on SONiC and EOS
+
+This SONiC CONFIG_DB entry asks LLDP to omit the management address.
+
+```json
+{"LLDP":{"GLOBAL":{"supp_mgmt_address_tlv":"true"}}}
+```
+
+Running `rosetta parse sonic sonic.json --openconfig` produces the following JSON.
+
+```json
+{
+  "openconfig-lldp:lldp": {
+    "config": {
+      "suppress-tlv-advertisement": [
+        "openconfig-lldp-types:MANAGEMENT_ADDRESS"
+      ]
+    }
+  }
+}
+```
+
+Save that result as `lldp.json`. Running `rosetta translate eos lldp.json --openconfig` produces one command.
+
+```text
+no lldp tlv transmit management-address
+```
+
+An explicit `false` tells SONiC to allow an advertisement. An omitted OpenConfig entry could also mean the setting was never supplied. Rosetta refuses that conversion to preserve the distinction. System names and descriptions stay in the SONiC model. The EOS profile does not accept suppression of system capabilities.
+
 ## What ran in the lab
 
-The [isolated cEOS trial](../lab/eos/lldp/README.md) tested both directions using real discovery frames. [SONiC VS](../fixtures/captures/sonic/campaigns/sonic-lldp-10/manifest.json) stored and returned ten configurations. That test ends at the database. A [previous VyOS trial](../fixtures/captures/vyos/discovery/) checked service settings. The new VyOS modes passed offline checks against the saved command paths.
+The [isolated cEOS trial](../lab/eos/lldp/README.md) tested both directions using real discovery frames. [SONiC VS](../fixtures/captures/sonic/campaigns/sonic-lldp-10/manifest.json) stored and returned ten configurations. That test ends at the database. A [previous VyOS trial](../fixtures/captures/vyos/discovery/) checked service settings. The [Ethernet peer tests](../lab/discovery/README.md) show what happened when VyOS enabled and removed CDP. They also explain why the 12 new SONiC database checks leave a question about advertisements on the wire.
 
 To help test other releases, share a short sanitized configuration, the platform and release, and the discovery behavior observed from both ends. Remove identifying addresses, names, serial numbers and credentials. Avoid attaching complete device configurations or packet captures.

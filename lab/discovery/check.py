@@ -9,6 +9,15 @@ def issues(report):
     for name in steps:
         expected = name in ("version1", "version2")
         row = report["observations"][name]
+        keys = {"before", "after", "learned"}
+        if expected:
+            keys |= {"age_seconds", "still_present"}
+        if (
+            set(row) != keys
+            or type(row["learned"]) is not bool
+            or (expected and type(row["still_present"]) is not bool)
+        ):
+            raise ValueError("Bad discovery sample")
         for boundary in ("before", "after"):
             sample = row[boundary]
             if (
@@ -33,3 +42,34 @@ def issues(report):
             if row["still_present"] is not False:
                 problems.append(name + "-did-not-expire")
     return problems
+
+
+def vyos_counts(report):
+    """Keep a changed command tree visible even if discovery stops on the link."""
+    import hashlib
+
+    from lab.vyos.cdp_wire import bundle
+
+    problems = issues(report)
+    rollback = report["rollback"]
+    options = report["location_and_management"]
+    expected = ["plain", "version2"]
+    if rollback == "clean":
+        expected.append("removed")
+    if (
+        report["archive_sha256"] != hashlib.sha256(bundle.archive()).hexdigest()
+        or rollback not in {"clean", "empty-parent", "still-enabled", "other"}
+        or report["readbacks"] != expected
+        or options not in {"exact", "with-port-parent", "changed", "skipped"}
+        or (options == "skipped") != (rollback in {"still-enabled", "other"})
+    ):
+        raise ValueError("Bad discovery readbacks")
+    failed = len({item.partition("-")[0] for item in problems})
+    failed += int(rollback != "clean") + int(options not in {"exact", "with-port-parent"})
+    return {
+        "passed": 6 - failed,
+        "failed": failed,
+        "rollback": rollback,
+        "location_and_management": options,
+        "protocol_issues": problems,
+    }

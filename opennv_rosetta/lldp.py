@@ -2,6 +2,7 @@
 
 import re
 
+from . import vyos_lldp
 from .model import ConfigError
 from .policy import decimal, store
 from .xr_interfaces import ETHERNET
@@ -26,7 +27,13 @@ EOS_TLVS = {
 }
 DIRECTIONS = ("transmit", "receive")
 PORT_KEYS = {"lldp-" + action for action in DIRECTIONS}
-VYOS = {"vyos-lldp-service", "vyos-lldp-cdp", "lldp-interface", "vyos-lldp-mode"}
+VYOS = {
+    "vyos-lldp-service",
+    "vyos-lldp-cdp",
+    "vyos-lldp-legacy-parent",
+    "lldp-interface",
+    "vyos-lldp-mode",
+} | vyos_lldp.KEYS
 SONIC = {
     "lldp-port",
     "lldp-multiplier",
@@ -112,6 +119,10 @@ def xr_command(system, interfaces, stmt):
 
 
 def validate(cfg):
+    if "vyos-lldp-legacy-parent" in cfg and "vyos-lldp-cdp" in cfg:
+        raise ConfigError("Empty VyOS legacy-protocols conflicts with CDP")
+    if vyos_lldp.KEYS & cfg.keys():
+        vyos_lldp.validate(cfg)
     if "lldp-enabled" in cfg and "lldp" in cfg.get("nxos-feature", []):
         raise ConfigError("Conflicting LLDP activation")
     if any(row["name"] in cfg.get("lldp-interface", []) for row in cfg.get("vyos-lldp-mode", [])):

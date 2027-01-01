@@ -2,9 +2,8 @@
 
 import re
 import shlex
-import unicodedata
 
-from . import lldp, nexus_mgmt_vrf, sonic_resolver
+from . import lldp, nexus_mgmt_vrf, sonic_resolver, vyos_lldp
 from .model import ConfigError, ip, text_value
 from .policy import decimal, store
 from .switching import expand
@@ -106,6 +105,9 @@ def eos_banner_leaf(kind, value):
 
 
 def validate(cfg):
+    for key in ("lldp-system-name", "lldp-system-description"):
+        if key in cfg:
+            sonic_lldp_text(cfg[key])
     if "eos-log-buffer" in cfg:
         buf = cfg["eos-log-buffer"]
         if "log-buffer" in cfg or ("severity" in buf and buf["severity"] not in SEVERITIES):
@@ -411,6 +413,8 @@ def cli(platform, cfg, line):
 
 
 def vyos(cfg, fields):
+    if fields[:3] == ("set", "service", "lldp") and vyos_lldp.consume(cfg, fields):
+        return True
     match fields:
         case ("set", "system", "domain-search", value):
             append_unique(cfg, "domain-search", value)
@@ -448,6 +452,8 @@ def vyos(cfg, fields):
             store(cfg, "ssh-port", decimal(value, 65535))
         case ("set", "service", "lldp"):
             store(cfg, "vyos-lldp-service", True)
+        case ("set", "service", "lldp", "legacy-protocols"):
+            store(cfg, "vyos-lldp-legacy-parent", True)
         case ("set", "service", "lldp", "legacy-protocols", "cdp"):
             store(cfg, "vyos-lldp-cdp", True)
         case ("set", "service", "lldp", "interface", value, "mode", mode):
@@ -582,11 +588,14 @@ def lines(platform, cfg):
                 out.append(f"set system watchdog {field} {watchdog[field]}")
         if cfg.get("vyos-lldp-service"):
             out.append("set service lldp")
+        if cfg.get("vyos-lldp-legacy-parent"):
+            out.append("set service lldp legacy-protocols")
         if cfg.get("vyos-lldp-cdp"):
             out.append("set service lldp legacy-protocols cdp")
         out.extend("set service lldp interface " + name for name in cfg.get("lldp-interface", []))
         for row in cfg.get("vyos-lldp-mode", []):
             out.append(f"set service lldp interface {row['name']} mode {row['mode']}")
+        out.extend(vyos_lldp.lines(cfg))
         if value := cfg.get("pre-login-banner"):
             out.append("set system login banner pre-login " + shlex.quote(value))
         if value := cfg.get("post-login-banner"):
@@ -697,7 +706,7 @@ def sonic_uint(value, low, high):
 
 
 def sonic_lldp_text(value):
-    if not isinstance(value, str) or any(unicodedata.category(char) == "Cc" for char in value):
+    if not isinstance(value, str) or not value.isprintable():
         raise ConfigError("Invalid SONiC LLDP text value")
     return value
 
@@ -740,7 +749,7 @@ def sonic(cfg, table, key, fields):
         }
     ):
         for k, v in fields.items():
-            if k == "enabled":
+            if k in {"enabled", "supp_mgmt_address_tlv", "supp_system_capabilities_tlv"}:
                 v = lldp_boolean(v)
             elif k == "hello_time":
                 v = sonic_uint(v, 5, 254)
@@ -748,8 +757,6 @@ def sonic(cfg, table, key, fields):
                 v = sonic_uint(v, 1, 10)
             elif k in {"system_name", "system_description"}:
                 v = sonic_lldp_text(v)
-            elif k in {"supp_mgmt_address_tlv", "supp_system_capabilities_tlv"}:
-                v = lldp_boolean(v)
             internal = {
                 "hello_time": "lldp-timer",
                 "system_name": "lldp-system-name",

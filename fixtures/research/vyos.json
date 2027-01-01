@@ -4352,5 +4352,131 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/service/lldp.html",
     "assumption": "The named ports select the scope of the service. Check the effective behavior of unlisted ports and the link partner separately.",
     "native": "set service lldp interface eth0\nset service lldp interface eth1 mode disable\n"
+  },
+  {
+    "id": "vyos-lldp-management-v4",
+    "feature": "lldp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/lldp.html",
+    "assumption": "Assume each address belongs to this router. Verify inclusion on the intended ports and that unauthorized neighbors cannot see management details.",
+    "native": "set service lldp management-address 192.0.2.45\n"
+  },
+  {
+    "id": "vyos-lldp-management-v6",
+    "feature": "lldp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/lldp.html",
+    "assumption": "Assume each address belongs to this router. Verify inclusion on the intended ports and that unauthorized neighbors cannot see management details.",
+    "native": "set service lldp management-address 2001:db8:25::4\n"
+  },
+  {
+    "id": "vyos-lldp-management-dual",
+    "feature": "lldp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/lldp.html",
+    "assumption": "Assume each address belongs to this router. Verify inclusion on the intended ports and that unauthorized neighbors cannot see management details.",
+    "native": "set service lldp management-address 198.51.100.2\nset service lldp management-address 2001:db8:20::21\n"
+  },
+  {
+    "id": "vyos-lldp-management-two-ipv4",
+    "feature": "lldp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/lldp.html",
+    "assumption": "Assume each address belongs to this router. Verify inclusion on the intended ports and that unauthorized neighbors cannot see management details.",
+    "native": "set service lldp management-address 192.0.2.12\nset service lldp management-address 192.0.2.13\n"
+  },
+  {
+    "id": "vyos-lldp-snmp-agent",
+    "feature": "lldp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/lldp.html",
+    "assumption": "The SNMP service must be configured separately. Verify the LLDP MIB and access policy before deployment.",
+    "native": "set service lldp snmp\n"
+  },
+  {
+    "id": "vyos-lldp-snmp-address",
+    "feature": "lldp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/lldp.html",
+    "assumption": "Assume SNMP and the platform address already exist. Check which ports are visible through the agent.",
+    "native": "set service lldp snmp\nset service lldp management-address 192.0.2.65\nset service lldp interface eth1 mode rx-tx\n"
+  },
+  {
+    "id": "vyos-lldp-med-northeast",
+    "feature": "lldp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/lldp.html",
+    "assumption": "Synthetic location data for parser review only. Verify port support, datum, precision and the LLDP-MED advertisement on the target. Never use test locations or numbers for emergency calling.",
+    "native": "set service lldp interface eth0 location coordinate-based latitude 12.125N\nset service lldp interface eth0 location coordinate-based longitude 21.0125E\n"
+  },
+  {
+    "id": "vyos-lldp-med-southwest",
+    "feature": "lldp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/lldp.html",
+    "assumption": "Synthetic location data for parser review only. Verify port support, datum, precision and the LLDP-MED advertisement on the target. Never use test locations or numbers for emergency calling.",
+    "native": "set service lldp interface eth0 location coordinate-based latitude 07.125S\nset service lldp interface eth0 location coordinate-based longitude 13.0W\nset service lldp interface eth0 location coordinate-based altitude -5\nset service lldp interface eth0 location coordinate-based datum WGS84\n"
+  },
+  {
+    "id": "vyos-lldp-med-datum-nad83",
+    "feature": "lldp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/lldp.html",
+    "assumption": "Synthetic location data for parser review only. Verify port support, datum, precision and the LLDP-MED advertisement on the target. Never use test locations or numbers for emergency calling.",
+    "native": "set service lldp interface eth1 location coordinate-based latitude 38.25N\nset service lldp interface eth1 location coordinate-based longitude 99.125W\nset service lldp interface eth1 location coordinate-based altitude 12\nset service lldp interface eth1 location coordinate-based datum NAD83\n"
+  },
+  {
+    "id": "vyos-lldp-med-datum-mllw",
+    "feature": "lldp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/lldp.html",
+    "assumption": "Synthetic location data for parser review only. Verify port support, datum, precision and the LLDP-MED advertisement on the target. Never use test locations or numbers for emergency calling.",
+    "native": "set service lldp interface eth2 location coordinate-based latitude 1.000N\nset service lldp interface eth2 location coordinate-based longitude 2.250E\nset service lldp interface eth2 location coordinate-based altitude 0\nset service lldp interface eth2 location coordinate-based datum MLLW\n"
+  },
+  {
+    "id": "vyos-lldp-med-vif-coordinate",
+    "feature": "lldp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/lldp.html",
+    "assumption": "Synthetic location data for parser review only. Verify port support, datum, precision and the LLDP-MED advertisement on the target. Never use test locations or numbers for emergency calling.",
+    "native": "set service lldp interface eth0.25 mode tx\nset service lldp interface eth0.25 location coordinate-based latitude 0.125S\nset service lldp interface eth0.25 location coordinate-based longitude 7.25E\n"
+  },
+  {
+    "id": "vyos-lldp-med-elin",
+    "feature": "lldp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/lldp.html",
+    "assumption": "Synthetic location data for parser review only. Verify port support, datum, precision and the LLDP-MED advertisement on the target. Never use test locations or numbers for emergency calling.",
+    "native": "set service lldp interface eth0 location elin 0000000000\n"
+  },
+  {
+    "id": "vyos-lldp-med-long-elin",
+    "feature": "lldp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/lldp.html",
+    "assumption": "Synthetic location data for parser review only. Verify port support, datum, precision and the LLDP-MED advertisement on the target. Never use test locations or numbers for emergency calling.",
+    "native": "set service lldp interface eth1 location elin 0000000000000000000000000\n"
+  },
+  {
+    "id": "vyos-lldp-med-two-locations",
+    "feature": "lldp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/lldp.html",
+    "assumption": "Synthetic location data for parser review only. Verify port support, datum, precision and the LLDP-MED advertisement on the target. Never use test locations or numbers for emergency calling.",
+    "native": "set service lldp interface eth0 location elin 0000000001\nset service lldp interface eth1 location coordinate-based latitude 5N\nset service lldp interface eth1 location coordinate-based longitude 3W\n"
+  },
+  {
+    "id": "vyos-lldp-med-mode-elin",
+    "feature": "lldp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/lldp.html",
+    "assumption": "Synthetic location data for parser review only. Verify port support, datum, precision and the LLDP-MED advertisement on the target. Never use test locations or numbers for emergency calling.",
+    "native": "set service lldp interface eth0 mode rx-tx\nset service lldp interface eth0 location elin 0000000002\n"
+  },
+  {
+    "id": "vyos-lldp-med-mixed",
+    "feature": "lldp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/lldp.html",
+    "assumption": "Synthetic location data for parser review only. Verify port support, datum, precision and the LLDP-MED advertisement on the target. Never use test locations or numbers for emergency calling.",
+    "native": "set service lldp legacy-protocols cdp\nset service lldp management-address 192.0.2.55\nset service lldp interface eth0 mode rx-tx\nset service lldp interface eth0 location coordinate-based latitude 1.5N\nset service lldp interface eth0 location coordinate-based longitude 3.4E\nset service lldp interface eth0 location coordinate-based altitude 8\nset service lldp interface eth0 location coordinate-based datum WGS84\n"
+  },
+  {
+    "id": "vyos-lldp-cdp-removed",
+    "feature": "lldp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/lldp.html",
+    "assumption": "The VyOS 2026.12.24 live ISO retained this empty container after CDP removal. The isolated peer observed LLDP and no CDP reply in the post-removal window.",
+    "native": "set service lldp interface eth0\nset service lldp legacy-protocols\n"
+  },
+  {
+    "id": "vyos-lldp-med-live",
+    "feature": "lldp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/lldp.html",
+    "assumption": "The VyOS 2026.12.24 live ISO returned these six commands after commit. The coordinates and address are synthetic. Check advertisements separately with a MED peer.",
+    "native": "set interfaces ethernet eth0 address 192.0.2.45/24\nset service lldp management-address 192.0.2.45\nset service lldp interface eth0 location coordinate-based latitude 12.125N\nset service lldp interface eth0 location coordinate-based longitude 21.0125E\nset service lldp interface eth0 location coordinate-based altitude 12\nset service lldp interface eth0 location coordinate-based datum NAD83\n"
   }
 ]

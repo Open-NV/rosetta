@@ -9,10 +9,10 @@ Of 212 feature families, **124** have primary examples, **122** have strict offl
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
 | V | 57 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
-| P | 65 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
+| P | 66 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
 | H | 12 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
 | N | 1 | The cited platform source expressly limits support. Check the exact vendor distribution and release. |
-| ? | 35 | Unresolved applicability or lab path. Do not assume support. |
+| ? | 34 | Unresolved applicability or lab path. Do not assume support. |
 | - | 42 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
@@ -110,8 +110,8 @@ Example links open the first case in each group. Vector includes independent exp
 | STP edge protection | P | [local-readback 235](#source-235) | [Path](../schema/search.md#match-sonic-stp-edge-protection) | [Strict 1](../../fixtures/research/sonic.json#L444) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Cisco REP | - | — | — | — | Ethernet ring segment IDs, edge roles, link timers, topology change notices, administrative VLANs, alternate ports and preemption |
 | Storm control | P | [local-readback 233](#source-233) · [local-readback 234](#source-234) | — | [Strict 2](../../fixtures/research/sonic.json#L430) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
-| CDP | ? | — | — | — | Version, timers, holdtime, global and per-interface overrides |
-| LLDP | V | [local-mismatch 86](#source-86) · [local-readback 398](#source-398) · [local-readback 1711](#source-1711) | [Path](../schema/search.md#match-sonic-lldp) | [Vector 2](../../fixtures/typed/sonic.json#L1118) · [Strict 12](../../fixtures/research/sonic.json#L339) | Transmit/receive, timers, optional TLVs, management addresses and MED |
+| CDP | P | [local-control-plane 1739](#source-1739) | — | — | Version, timers, holdtime, global and per-interface overrides |
+| LLDP | V | [local-mismatch 86](#source-86) · [local-readback 398](#source-398) · [local-readback 1711](#source-1711) · [local-readback 1737](#source-1737) · [local-mismatch 1738](#source-1738) | [Path](../schema/search.md#match-sonic-lldp) | [Vector 2](../../fixtures/typed/sonic.json#L1118) · [Strict 24](../../fixtures/research/sonic.json#L339) | Transmit/receive, timers, optional TLVs, management addresses and MED |
 | Multichassis aggregation | P | [local-readback 236](#source-236) · [local-readback 676](#source-676) · [local-readback 677](#source-677) · [caveat 1662](#source-1662) · [local-readback 1663](#source-1663) · [local-rejection 1664](#source-1664) · [local-readback 1665](#source-1665) · [local-syntax 1666](#source-1666) | [Path](../schema/search.md#match-sonic-multichassis-aggregation) | [Strict 25](../../fixtures/research/sonic.json#L451) | vPC domain, peer link, keepalive, MLAG, ICCP, mLACP, isolation timers and peer consistency checks |
 | Fabric extenders | - | — | — | — | FEX IDs, pinning, parent fabric, host ports, dual homing and XR nV satellite links |
 | TRILL and FabricPath | - | — | — | — | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
@@ -3246,3 +3246,21 @@ The first run returned three echoes for each direction and family in each of fiv
 **local-mismatch** · [SONiC VS FRR 10.7.1 IS-IS link interruption](../../fixtures/captures/sonic/split/lfa/run-1.json)
 
 In the first run the red router received 60 of 60 IPv4 replies and 59 of 60 IPv6 replies while disabling Ethernet0. Echo sampling cannot establish a hardware repair time or distinguish immediate repair from reconvergence.
+
+### Source 1737
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 identity and advertisement fields](../../fixtures/captures/sonic/campaigns/sonic-lldp-identity-12/manifest.json)
+
+All 12 configurations returned the expected name, description and explicit advertisement settings from CONFIG_DB. This checks database storage only.
+
+### Source 1738
+
+**local-mismatch** · [SONiC VS master.1318746-cbd805516 startup templates](../../fixtures/captures/discovery/sonic-1.json)
+
+Neither startup template changed for any of the 12 inputs with the same device metadata. Delivery through the SONiC manager remains untested.
+
+### Source 1739
+
+**local-control-plane** · [SONiC VS lldpd 1.0.16 manual launch](../../fixtures/captures/discovery/sonic-1.json)
+
+Only the manual -c runs learned and answered a private Ethernet peer for CDPv1 and CDPv2. Both entries were absent at the 22 second check. SONiC service control and restart persistence remain open.

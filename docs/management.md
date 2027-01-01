@@ -12,6 +12,8 @@ The [system configuration tree](../opennv_rosetta/yang/opennv-rosetta.yang) repr
 
 These examples have separate assumptions under [IOS](../fixtures/research/ios.json), [XE](../fixtures/research/iosxe.json), [managed XE](../fixtures/research/iosxe_sdwan.json), [NX-OS](../fixtures/research/nxos.json), [XR](../fixtures/research/iosxr.json), [EOS](../fixtures/research/eos.json), [SONiC](../fixtures/research/sonic.json) and [VyOS](../fixtures/research/vyos.json). Verify configuration access, effective service state, isolation, persistence, failover and rollback in an authorized lab.
 
+[CDP on VyOS and SONiC](../lab/discovery/README.md) covers the packet tests, configuration examples and what changed after CDP was disabled.
+
 ## Discovery and spanning tree on Cisco profiles
 
 The [classic IOS switch guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst_digital_building_series_switches/software/15-2_6_e/configuration_guide/b_1526e_consolidated_cdb_cg/m_1525e_cdp_cg.html), [Catalyst IOS XE 17.15 guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/nmgmt/b_1715_nmgmt_9300_cg.pdf#page=75) and [NX-OS CDP guide](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/configuration/system-management/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-103x/m-configuring-cdp.html) describe independent global and port controls. `system/config/cdp-enabled` maps to `cdp run` on IOS and IOS XE, and `cdp enable` on NX-OS. The same NX-OS spelling in interface mode belongs to the port. The model preserves explicit false and omission separately. CDP advertisements and LLDP transmission are independent.

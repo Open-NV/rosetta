@@ -1,0 +1,60 @@
+{
+  "archive_sha256": "bd923adc8e9e747969750c4dbba40c6a9333bea109b3dd5ea23e46400b081a9d",
+  "phase": "incomplete",
+  "readbacks": [
+    "plain",
+    "version2"
+  ],
+  "observations": {
+    "plain": {
+      "before": {
+        "lldp": 1,
+        "v1": 0,
+        "v2": 0,
+        "hold": 0
+      },
+      "after": {
+        "lldp": 1,
+        "v1": 0,
+        "v2": 0,
+        "hold": 0
+      },
+      "learned": false
+    },
+    "version2": {
+      "before": {
+        "lldp": 1,
+        "v1": 0,
+        "v2": 0,
+        "hold": 0
+      },
+      "after": {
+        "lldp": 0,
+        "v1": 0,
+        "v2": 1,
+        "hold": 120
+      },
+      "learned": true,
+      "age_seconds": 22,
+      "still_present": false
+    },
+    "version1": {
+      "before": {
+        "lldp": 1,
+        "v1": 0,
+        "v2": 0,
+        "hold": 0
+      },
+      "after": {
+        "lldp": 0,
+        "v1": 1,
+        "v2": 0,
+        "hold": 120
+      },
+      "learned": true,
+      "age_seconds": 22,
+      "still_present": false
+    }
+  },
+  "error": "readback"
+}

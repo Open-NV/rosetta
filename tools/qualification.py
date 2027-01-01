@@ -761,6 +761,10 @@ LAB_OBJECTIVES = {
         "Verify native SONiC integration and persistence. Compare the calculated IS-IS "
         "backup, the installed repair and traffic during a link failure on target hardware"
     ),
+    ("sonic", "CDP"): (
+        "Verify which SONiC setting enables CDP, confirm persistence after service restart "
+        "and check both versions with an Ethernet peer before and after removal"
+    ),
     ("sonic", "EIGRP"): (
         "Verify SONiC startup and persistence. Check each intended and forbidden "
         "EIGRP neighbor and installed path before and after removing a network"

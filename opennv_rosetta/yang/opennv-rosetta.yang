@@ -7693,7 +7693,25 @@ module opennv-rosetta {
           }
         }
         leaf vyos-lldp-service { type boolean; must ". = 'true'"; }
+        leaf vyos-lldp-legacy-parent {
+          type boolean;
+          must ". = 'true' and not(../vyos-lldp-cdp)";
+          description "Empty legacy-protocols container observed after removing CDP.";
+        }
         leaf vyos-lldp-cdp { type boolean; must ". = 'true'"; }
+        leaf vyos-lldp-snmp { type boolean; must ". = 'true'"; }
+        leaf-list vyos-lldp-management-address { type ip-literal; ordered-by user; }
+        list vyos-lldp-location {
+          key "name";
+          must "latitude or elin";
+          must "not(latitude or longitude or altitude or datum) or (latitude and longitude)";
+          leaf name { type identifier; }
+          leaf latitude { type string { pattern '[0-9]+(\.[0-9]+)?[nNsS]'; } }
+          leaf longitude { type string { pattern '[0-9]+(\.[0-9]+)?[eEwW]'; } }
+          leaf altitude { type int32; units "meters"; }
+          leaf datum { type enumeration { enum WGS84; enum NAD83; enum MLLW; } }
+          leaf elin { type string { pattern '[0-9]{10,25}'; } }
+        }
         leaf-list lldp-interface { type identifier; ordered-by user; }
         leaf login-banner { type string { length "1..2048"; } }
         leaf motd-banner { type string { length "1..2048"; } }

@@ -12,8 +12,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos | [246](../fixtures/typed/nxos.json) | [462](../fixtures/research/nxos.json) | 435 | 0 | 149 |
 | iosxr | [192](../fixtures/typed/iosxr.json) | [582](../fixtures/research/iosxr.json) | 507 | 52 | 144 |
 | eos | [260](../fixtures/typed/eos.json) | [622](../fixtures/research/eos.json) | 601 | 0 | 166 |
-| sonic | [147](../fixtures/typed/sonic.json) | [725](../fixtures/research/sonic.json) | 713 | 0 | 195 |
-| vyos | [260](../fixtures/typed/vyos.json) | [622](../fixtures/research/vyos.json) | 611 | 0 | 178 |
+| sonic | [147](../fixtures/typed/sonic.json) | [737](../fixtures/research/sonic.json) | 725 | 0 | 195 |
+| vyos | [260](../fixtures/typed/vyos.json) | [640](../fixtures/research/vyos.json) | 629 | 0 | 178 |
 
 ## ios
 
@@ -4084,6 +4084,18 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-lldp-port-rx | lldp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-lldp.yang) |
 | sonic-lldp-port-tx | lldp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-lldp.yang) |
 | sonic-lldp-mixed | lldp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-lldp.yang) |
+| sonic-lldp-alias | lldp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-lldp.yang) |
+| sonic-lldp-description | lldp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-lldp.yang) |
+| sonic-lldp-identity | lldp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-lldp.yang) |
+| sonic-lldp-hide-management | lldp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-lldp.yang) |
+| sonic-lldp-show-management | lldp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-lldp.yang) |
+| sonic-lldp-hide-capabilities | lldp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-lldp.yang) |
+| sonic-lldp-show-capabilities | lldp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-lldp.yang) |
+| sonic-lldp-hide-both | lldp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-lldp.yang) |
+| sonic-lldp-show-both | lldp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-lldp.yang) |
+| sonic-lldp-management-only | lldp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-lldp.yang) |
+| sonic-lldp-capabilities-only | lldp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-lldp.yang) |
+| sonic-lldp-identity-disabled | lldp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-lldp.yang) |
 
 ## vyos
 
@@ -4711,3 +4723,21 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-lldp-mode-disable | lldp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/lldp.html) |
 | vyos-lldp-split | lldp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/lldp.html) |
 | vyos-lldp-selected | lldp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/lldp.html) |
+| vyos-lldp-management-v4 | lldp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/lldp.html) |
+| vyos-lldp-management-v6 | lldp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/lldp.html) |
+| vyos-lldp-management-dual | lldp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/lldp.html) |
+| vyos-lldp-management-two-ipv4 | lldp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/lldp.html) |
+| vyos-lldp-snmp-agent | lldp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/lldp.html) |
+| vyos-lldp-snmp-address | lldp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/lldp.html) |
+| vyos-lldp-med-northeast | lldp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/lldp.html) |
+| vyos-lldp-med-southwest | lldp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/lldp.html) |
+| vyos-lldp-med-datum-nad83 | lldp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/lldp.html) |
+| vyos-lldp-med-datum-mllw | lldp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/lldp.html) |
+| vyos-lldp-med-vif-coordinate | lldp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/lldp.html) |
+| vyos-lldp-med-elin | lldp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/lldp.html) |
+| vyos-lldp-med-long-elin | lldp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/lldp.html) |
+| vyos-lldp-med-two-locations | lldp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/lldp.html) |
+| vyos-lldp-med-mode-elin | lldp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/lldp.html) |
+| vyos-lldp-med-mixed | lldp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/lldp.html) |
+| vyos-lldp-cdp-removed | lldp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/lldp.html) |
+| vyos-lldp-med-live | lldp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/lldp.html) |

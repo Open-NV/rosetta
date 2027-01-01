@@ -1173,6 +1173,7 @@ KEYS = {
     "lldp-port": ("name",),
     "lldp-tlv": ("name",),
     "vyos-lldp-mode": ("name",),
+    "vyos-lldp-location": ("name",),
     "scoped-resolver": ("vrf", "address"),
     "nxos-name-server": ("vrf",),
     "log-server": ("address",),

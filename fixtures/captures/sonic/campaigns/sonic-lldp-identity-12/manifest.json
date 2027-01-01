@@ -1,0 +1,72 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-lldp-identity-12",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 12,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "sonic-lldp-alias",
+      "status": "passed",
+      "input_sha256": "b5abc0b2ce552726da755a56cf97b2e3db8391db12da9a93804d5c56aa822df3"
+    },
+    {
+      "case_id": "sonic-lldp-description",
+      "status": "passed",
+      "input_sha256": "9f3da967cf393da4d763aae6bdf590cfedcccc3f17f181a909b72c664174d960"
+    },
+    {
+      "case_id": "sonic-lldp-identity",
+      "status": "passed",
+      "input_sha256": "ef05b37dd6572dae72f8817ecc58df8b564afa6d055c5293a9555a6c8d13d49f"
+    },
+    {
+      "case_id": "sonic-lldp-hide-management",
+      "status": "passed",
+      "input_sha256": "ca37c1e950bb5810185364e99908e4a9d6abe981c26350b1cfa52f631e1d0889"
+    },
+    {
+      "case_id": "sonic-lldp-show-management",
+      "status": "passed",
+      "input_sha256": "4969e97a0fae9425081d5a3e0ffce299f3b238da3bc7c4921f474c08ed42d9eb"
+    },
+    {
+      "case_id": "sonic-lldp-hide-capabilities",
+      "status": "passed",
+      "input_sha256": "3e53661f99808184efd21d24d2a485ad2e701b0f377d16ee29b8fdf80fab3034"
+    },
+    {
+      "case_id": "sonic-lldp-show-capabilities",
+      "status": "passed",
+      "input_sha256": "aa3d58f730d4a1992150d4655d112ff9edce97f319541a17529966c18cbc03ae"
+    },
+    {
+      "case_id": "sonic-lldp-hide-both",
+      "status": "passed",
+      "input_sha256": "896d740420a1fe48967189122e58b97ca817181e776b3768e26bb01dc55cd644"
+    },
+    {
+      "case_id": "sonic-lldp-show-both",
+      "status": "passed",
+      "input_sha256": "fb2accd6984da45cc672b4f35a2366106f1b6c60f0dd9a8d32aa12ae08497313"
+    },
+    {
+      "case_id": "sonic-lldp-management-only",
+      "status": "passed",
+      "input_sha256": "260316616496f68945c1976634940723d16de2354d8a9a6e960beb9180e6bfa3"
+    },
+    {
+      "case_id": "sonic-lldp-capabilities-only",
+      "status": "passed",
+      "input_sha256": "9c76b1bf141984fefdec398d8494bb73c51018a2cf9d72d6e0fad9b82ad63194"
+    },
+    {
+      "case_id": "sonic-lldp-identity-disabled",
+      "status": "passed",
+      "input_sha256": "5c49e500c2c1d214aa0a5fcab1ce1f7b996d33c8300e647886236a67a6db4802"
+    }
+  ]
+}

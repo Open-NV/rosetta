@@ -110,8 +110,8 @@ Example links open the first case in each group. Vector includes independent exp
 | STP edge protection | P | — | [Path](../schema/search.md#match-vyos-stp-edge-protection) | [Vector 2](../../fixtures/typed/vyos.json#L2687) · [Strict 1](../../fixtures/research/vyos.json#L759) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Cisco REP | - | — | — | — | Ethernet ring segment IDs, edge roles, link timers, topology change notices, administrative VLANs, alternate ports and preemption |
 | Storm control | ? | [caveat 1080](#source-1080) | — | — | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
-| CDP | P | [caveat 429](#source-429) · [local-readback 446](#source-446) | [Path](../schema/search.md#match-vyos-cdp) | [Strict 2](../../fixtures/research/vyos.json#L1382) | Version, timers, holdtime, global and per-interface overrides |
-| LLDP | V | [local-readback 210](#source-210) · [local-readback 446](#source-446) | [Path](../schema/search.md#match-vyos-lldp) | [Vector 1](../../fixtures/typed/vyos.json#L1143) · [Strict 8](../../fixtures/research/vyos.json#L178) | Transmit/receive, timers, optional TLVs, management addresses and MED |
+| CDP | P | [caveat 429](#source-429) · [local-readback 446](#source-446) · [local-incomplete 1740](#source-1740) · [local-control-plane 1741](#source-1741) · [local-mismatch 1742](#source-1742) | [Path](../schema/search.md#match-vyos-cdp) | [Strict 2](../../fixtures/research/vyos.json#L1382) | Version, timers, holdtime, global and per-interface overrides |
+| LLDP | V | [local-readback 210](#source-210) · [local-readback 446](#source-446) · [local-control-plane 1741](#source-1741) · [local-readback 1743](#source-1743) | [Path](../schema/search.md#match-vyos-lldp) | [Vector 1](../../fixtures/typed/vyos.json#L1143) · [Strict 26](../../fixtures/research/vyos.json#L178) | Transmit/receive, timers, optional TLVs, management addresses and MED |
 | Multichassis aggregation | ? | [caveat 900](#source-900) | — | — | vPC domain, peer link, keepalive, MLAG, ICCP, mLACP, isolation timers and peer consistency checks |
 | Fabric extenders | - | — | — | — | FEX IDs, pinning, parent fabric, host ports, dual homing and XR nV satellite links |
 | TRILL and FabricPath | - | — | — | — | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
@@ -1752,3 +1752,27 @@ Both clients reached the gateway. Neither reached the other before or after loca
 **local-software-forwarding** · [VyOS rolling 2026.12.24-0014 isolated clients with local proxy ARP repeated measurements](../../fixtures/captures/vyos/bridgeproxy/trial-2.json)
 
 Peer pings arrived 0 of 6 before, 5 of 6 with local proxy ARP and 0 of 6 after removal. Both clients learned the bridge MAC for their peer only while enabled. All 18 gateway pings arrived. First peer ping missed with proxy enabled, so the trial retains a mismatch.
+
+### Source 1740
+
+**local-incomplete** · [VyOS 2026.12.24 CDP rollback trial 1](../../fixtures/captures/discovery/vyos-1.json)
+
+The first run stopped at a configuration difference after removing CDP. It recorded both protocol versions before removal. The post-removal behavior was unmeasured.
+
+### Source 1741
+
+**local-control-plane** · [VyOS 2026.12.24 CDP rollback trial 2](../../fixtures/captures/discovery/vyos-2.json)
+
+The Ethernet peer observed LLDP in all four control windows. VyOS learned and answered CDPv1 and CDPv2 when enabled. Both entries were gone at the 22 second checks. No CDP neighbor or reply was seen before activation or after removal.
+
+### Source 1742
+
+**local-mismatch** · [VyOS 2026.12.24 CDP rollback trial 2](../../fixtures/captures/discovery/vyos-2.json)
+
+Removing only the CDP child left an empty legacy-protocols container. Explicitly removing the empty container restored the expected command tree in the subsequent location test.
+
+### Source 1743
+
+**local-readback** · [VyOS 2026.12.24 management address and LLDP-MED coordinates](../../fixtures/captures/discovery/vyos-2.json)
+
+The Ethernet address, management address, latitude, longitude, altitude and datum matched the six input commands after commit. The trial did not inspect location advertisements or emergency calls.

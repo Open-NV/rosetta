@@ -1,0 +1,96 @@
+{
+  "phase": "complete",
+  "observations": {
+    "plain": {
+      "before": {
+        "lldp": 2,
+        "v1": 0,
+        "v2": 0,
+        "hold": 0
+      },
+      "after": {
+        "lldp": 2,
+        "v1": 0,
+        "v2": 0,
+        "hold": 0
+      },
+      "learned": false
+    },
+    "version2": {
+      "before": {
+        "lldp": 2,
+        "v1": 0,
+        "v2": 0,
+        "hold": 0
+      },
+      "after": {
+        "lldp": 0,
+        "v1": 0,
+        "v2": 2,
+        "hold": 6
+      },
+      "learned": true,
+      "age_seconds": 22,
+      "still_present": false
+    },
+    "version1": {
+      "before": {
+        "lldp": 2,
+        "v1": 0,
+        "v2": 0,
+        "hold": 0
+      },
+      "after": {
+        "lldp": 0,
+        "v1": 2,
+        "v2": 0,
+        "hold": 6
+      },
+      "learned": true,
+      "age_seconds": 22,
+      "still_present": false
+    },
+    "removed": {
+      "before": {
+        "lldp": 2,
+        "v1": 0,
+        "v2": 0,
+        "hold": 0
+      },
+      "after": {
+        "lldp": 2,
+        "v1": 0,
+        "v2": 0,
+        "hold": 0
+      },
+      "learned": false
+    }
+  },
+  "monitor_root": {
+    "plain": true,
+    "version2": true,
+    "version1": true,
+    "removed": true
+  },
+  "sources": {
+    "/usr/sbin/lldpd": "24650ca3e9d8fc9eb9c7b070fa8f72984069c04f143d7b5d3dd89f2272cbe958",
+    "/usr/bin/lldpmgrd": "02c5e516a6a417c67c2c9026e419e1aa5cdb339cac8d5f28ca756d6186494b49",
+    "/usr/local/yang-models/sonic-lldp.yang": "a7c9b3993685afb7276abeef24ceb76ce5604b13e0a26677d00b9716218f2ecd",
+    "/usr/share/sonic/templates/lldpd.conf.j2": "b77cc193953ea77494f5677a35fb94babacd40ecab67d47a3322b4629dfe4515",
+    "/usr/share/sonic/templates/lldpdSysDescr.conf.j2": "ef54ff2debdb4f08e088fc97ef768900a66e1436859ecc7d6cc7df4c405b0bb4"
+  },
+  "template_matches_baseline": {
+    "sonic-lldp-alias": true,
+    "sonic-lldp-capabilities-only": true,
+    "sonic-lldp-description": true,
+    "sonic-lldp-hide-both": true,
+    "sonic-lldp-hide-capabilities": true,
+    "sonic-lldp-hide-management": true,
+    "sonic-lldp-identity": true,
+    "sonic-lldp-identity-disabled": true,
+    "sonic-lldp-management-only": true,
+    "sonic-lldp-show-both": true,
+    "sonic-lldp-show-capabilities": true,
+    "sonic-lldp-show-management": true
+  }
+}

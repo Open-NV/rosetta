@@ -142,6 +142,52 @@ def test_only_explicit_suppressions_map_to_the_openconfig_suppression_list():
         from_openconfig(oc, platform="iosxe")
 
 
+def test_sonic_management_address_suppression_round_trips_and_rejects_false():
+    model = native(**{"lldp-suppress-mgmt-address-tlv": True})
+    oc = to_openconfig(model, platform="sonic")
+    assert oc["openconfig-lldp:lldp"]["config"]["suppress-tlv-advertisement"] == [
+        "openconfig-lldp-types:MANAGEMENT_ADDRESS"
+    ]
+    assert from_openconfig(oc, platform="sonic") == model
+    with pytest.raises(ConfigError):
+        to_openconfig(native(**{"lldp-suppress-mgmt-address-tlv": False}), platform="sonic")
+
+
+def test_sonic_suppressions_are_order_independent_and_capabilities_are_sonic_only():
+    suppress = [
+        "openconfig-lldp-types:SYSTEM_CAPABILITIES",
+        "openconfig-lldp-types:MANAGEMENT_ADDRESS",
+    ]
+    oc = {"openconfig-lldp:lldp": {"config": {"suppress-tlv-advertisement": suppress}}}
+    model = from_openconfig(oc, platform="sonic")
+    assert model[ROOT]["system"]["config"] == {
+        "lldp-suppress-mgmt-address-tlv": True,
+        "lldp-suppress-system-capabilities-tlv": True,
+    }
+    assert to_openconfig(model, platform="sonic")["openconfig-lldp:lldp"]["config"][
+        "suppress-tlv-advertisement"
+    ] == sorted(suppress)
+    with pytest.raises(ConfigError):
+        from_openconfig(oc, platform="eos")
+
+
+def test_sonic_unmapped_lldp_text_and_eos_sonic_flags_fail_closed():
+    for field in ("lldp-system-name", "lldp-system-description"):
+        with pytest.raises(ConfigError):
+            to_openconfig(native(**{field: "switch"}), platform="sonic")
+    with pytest.raises(ConfigError):
+        to_openconfig(native(**{"lldp-suppress-system-capabilities-tlv": True}), platform="eos")
+
+
+def test_eos_management_address_suppression_round_trips():
+    from opennv_rosetta import parse
+
+    oc = to_openconfig(parse("eos", "no lldp tlv transmit management-address\n"), platform="eos")
+    assert from_openconfig(oc, platform="eos") == parse(
+        "eos", "no lldp tlv transmit management-address\n"
+    )
+
+
 @pytest.mark.parametrize(
     "p, raw",
     [

@@ -9,6 +9,10 @@ TLVS = {
     "management-address": "openconfig-lldp-types:MANAGEMENT_ADDRESS",
     "port-description": "openconfig-lldp-types:PORT_DESCRIPTION",
 }
+SONIC_TLV_FLAGS = {
+    "lldp-suppress-mgmt-address-tlv": TLVS["management-address"],
+    "lldp-suppress-system-capabilities-tlv": "openconfig-lldp-types:SYSTEM_CAPABILITIES",
+}
 ERROR = "Outside the supported OpenConfig LLDP subset"
 
 
@@ -23,6 +27,15 @@ def take_native(device, platform):
     global_cfg = {}
     if platform is not None:
         lldp.require_profile(platform, system)
+    if SONIC_TLV_FLAGS.keys() & system.keys():
+        _require("lldp-tlv" not in system, "LLDP controls from different profiles")
+        for native, tlv in SONIC_TLV_FLAGS.items():
+            if native in system:
+                _require(
+                    system.pop(native) is True,
+                    "OpenConfig cannot preserve an explicit LLDP advertisement",
+                )
+                global_cfg.setdefault(SUPPRESS, []).append(tlv)
     if platform == "nxos":
         features = system.get("nxos-feature", [])
         if "lldp" in features:
@@ -96,13 +109,22 @@ def export(controls, interfaces):
     return {LLDP: result} if result else {}
 
 
-def import_lldp(obj):
+def import_lldp(obj, platform=None):
     cfg = obj.get("config", {})
     global_cfg = {}
     if SUPPRESS in cfg:
-        names = {v: k for k, v in TLVS.items()}
-        _require(all(tlv in names for tlv in cfg[SUPPRESS]))
-        global_cfg["lldp-tlv"] = [{"name": names[tlv], "enabled": False} for tlv in cfg[SUPPRESS]]
+        suppressions = cfg[SUPPRESS]
+        _require(isinstance(suppressions, list) and suppressions)
+        mapping = SONIC_TLV_FLAGS if platform == "sonic" else TLVS
+        names = {v: k for k, v in mapping.items()}
+        _require(all(isinstance(tlv, str) and tlv in names for tlv in suppressions))
+        _require(len(suppressions) == len(set(suppressions)))
+        if platform == "sonic":
+            global_cfg.update({names[tlv]: True for tlv in suppressions})
+        else:
+            global_cfg["lldp-tlv"] = [
+                {"name": names[tlv], "enabled": False} for tlv in suppressions
+            ]
     if "enabled" in cfg:
         _require(type(cfg["enabled"]) is bool)
         global_cfg["lldp-enabled"] = cfg["enabled"]

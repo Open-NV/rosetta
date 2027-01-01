@@ -8963,6 +8963,358 @@
       }
     }
   },
+  "vyos-lldp-cdp-removed": {
+    "native_sha256": "7b7c4b6582309006ebe7b97c50430c59a19f08211cea87409d433078e6e87a08",
+    "statements": 2,
+    "syntax_sha256": "a874eaa6f5ec972cbf6ae7e875864e89302666ae0cc61557dbd51ddfa67bfc47",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-interface": [
+              "eth0"
+            ],
+            "vyos-lldp-legacy-parent": true
+          }
+        }
+      }
+    }
+  },
+  "vyos-lldp-management-dual": {
+    "native_sha256": "5aa48998d6ec69e3ed2fa45c9811fd8b62d4b7bb50335d3cd77fac14aa49d890",
+    "statements": 2,
+    "syntax_sha256": "2b18d9babbe8674ea249fa778233aa9fa75732b69c66da606ebbbcaa5fc4ccd0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vyos-lldp-management-address": [
+              "198.51.100.2",
+              "2001:db8:20::21"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-lldp-management-two-ipv4": {
+    "native_sha256": "ca51b099593b21042a545d0182d4411e72462898896176cbac9c069b725afbcc",
+    "statements": 2,
+    "syntax_sha256": "1bf417b2dce66a566507f10c1603cb6f1d61e791aa5afeb35ff505ce00e4d969",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vyos-lldp-management-address": [
+              "192.0.2.12",
+              "192.0.2.13"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-lldp-management-v4": {
+    "native_sha256": "30fb924a024bdebcdb009cadb90987b2e1502eefd28287bef2399c3d534b5a65",
+    "statements": 1,
+    "syntax_sha256": "f2ce57e5ee9cd5b3568a6d3ddfe5c967148ceaa14c93c4cf641b1f3379965d43",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vyos-lldp-management-address": [
+              "192.0.2.45"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-lldp-management-v6": {
+    "native_sha256": "cbeb153dd255c570c874d5dceda68b81b9770a708c037d975da19106fe00e2b2",
+    "statements": 1,
+    "syntax_sha256": "a78ae666d1238dcf6286ce557e75b7ba5e0b0628af2d452ee8900b23f416d0b6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vyos-lldp-management-address": [
+              "2001:db8:25::4"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-lldp-med-datum-mllw": {
+    "native_sha256": "10105db5e33204f2b1e0559be4fd6f54af878731ea8e7a6c3d92aabdbc22fb2f",
+    "statements": 4,
+    "syntax_sha256": "7fba8e677eed649d164addfe69113365effe634a933cc9127f2df592970176fd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vyos-lldp-location": [
+              {
+                "altitude": 0,
+                "datum": "MLLW",
+                "latitude": "1.000N",
+                "longitude": "2.250E",
+                "name": "eth2"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-lldp-med-datum-nad83": {
+    "native_sha256": "88375fd944639123728d411179b8cb915d92e360091d6e183fa3c1f9258b29e7",
+    "statements": 4,
+    "syntax_sha256": "54fdd0cf3701f6788a88cfe966957b590f884b2f00c3ed725df79ec9091edb4e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vyos-lldp-location": [
+              {
+                "altitude": 12,
+                "datum": "NAD83",
+                "latitude": "38.25N",
+                "longitude": "99.125W",
+                "name": "eth1"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-lldp-med-elin": {
+    "native_sha256": "6a3c2a36739ac1982f12ca683703d9839e7bda9718493041a97311fff53901ba",
+    "statements": 1,
+    "syntax_sha256": "2c1abe19dcbb33a2e8a4e74dad37929eae0fdde604774541aee8f1ca0386288b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vyos-lldp-location": [
+              {
+                "elin": "0000000000",
+                "name": "eth0"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-lldp-med-live": {
+    "native_sha256": "5da6491c585410df4798debf44ad28fbda093005c46d9318bcf08df9bccb9e04",
+    "statements": 6,
+    "syntax_sha256": "79d3394abf055c6aed592a5d11b6cbeb1f72f34f1d0c7c79489c06e8d51503ef",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.45/24"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "vyos-lldp-location": [
+              {
+                "altitude": 12,
+                "datum": "NAD83",
+                "latitude": "12.125N",
+                "longitude": "21.0125E",
+                "name": "eth0"
+              }
+            ],
+            "vyos-lldp-management-address": [
+              "192.0.2.45"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-lldp-med-long-elin": {
+    "native_sha256": "6ddda3a4ba7772373c450e70d8b42eccb4534e7ee0ade8474d453dc69695d8ef",
+    "statements": 1,
+    "syntax_sha256": "e171b6f0d77c71e43bf96e7ca1e439ecadd50e5eff08813f19c9f5d292e27d7b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vyos-lldp-location": [
+              {
+                "elin": "0000000000000000000000000",
+                "name": "eth1"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-lldp-med-mixed": {
+    "native_sha256": "470725123572b14bec51d50dfabc3d75b8e48ec6eeedb4642a04b66748db60f7",
+    "statements": 7,
+    "syntax_sha256": "bf160654682e76925d79de81a36bc1e81d3847b78fce16ec3ef324cd910b359b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vyos-lldp-cdp": true,
+            "vyos-lldp-location": [
+              {
+                "altitude": 8,
+                "datum": "WGS84",
+                "latitude": "1.5N",
+                "longitude": "3.4E",
+                "name": "eth0"
+              }
+            ],
+            "vyos-lldp-management-address": [
+              "192.0.2.55"
+            ],
+            "vyos-lldp-mode": [
+              {
+                "mode": "rx-tx",
+                "name": "eth0"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-lldp-med-mode-elin": {
+    "native_sha256": "f455cc0f131c75de601266830eaefdaa4dd9027f1cdc3a7724741a6f471516eb",
+    "statements": 2,
+    "syntax_sha256": "a7ea1a7730af77a023042579bca0b67dd77011a8ac9d884d3b94b0b0fcfe72e3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vyos-lldp-location": [
+              {
+                "elin": "0000000002",
+                "name": "eth0"
+              }
+            ],
+            "vyos-lldp-mode": [
+              {
+                "mode": "rx-tx",
+                "name": "eth0"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-lldp-med-northeast": {
+    "native_sha256": "6dfea1bb13141c3826b9189a8d0d8eb3811f0eaecf1500656d40c2c9a3cffeed",
+    "statements": 2,
+    "syntax_sha256": "728bc7aa02e51bbe5a25d6b14e689743a9d651b88a1bf195016b05cb0ef5ecc2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vyos-lldp-location": [
+              {
+                "latitude": "12.125N",
+                "longitude": "21.0125E",
+                "name": "eth0"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-lldp-med-southwest": {
+    "native_sha256": "5b24f90a4fc8784050b264564095c8b8d4b68b9aca99f1b1abc44fd0d76a83db",
+    "statements": 4,
+    "syntax_sha256": "8bbdd8a076a88b1c6583db0756eb3dc96544613451a0a83fa2fef461fad4edcf",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vyos-lldp-location": [
+              {
+                "altitude": -5,
+                "datum": "WGS84",
+                "latitude": "07.125S",
+                "longitude": "13.0W",
+                "name": "eth0"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-lldp-med-two-locations": {
+    "native_sha256": "20be4cbadb1972a33a013baa8b6232e8e13298c66326607af4a8a170f8c1ad15",
+    "statements": 3,
+    "syntax_sha256": "4645f1b6489834156f911e7778ebb069a1798fb5117edd4803306b46deb3d81d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vyos-lldp-location": [
+              {
+                "elin": "0000000001",
+                "name": "eth0"
+              },
+              {
+                "latitude": "5N",
+                "longitude": "3W",
+                "name": "eth1"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-lldp-med-vif-coordinate": {
+    "native_sha256": "552a9b3d3b697379dbe7edd4c7c7f7e3d169d92549288ca52143133f15fc2aa4",
+    "statements": 3,
+    "syntax_sha256": "573eec1c2070a71350166764726646fd9d4b58610c7b1ea4e9cc676727398332",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vyos-lldp-location": [
+              {
+                "latitude": "0.125S",
+                "longitude": "7.25E",
+                "name": "eth0.25"
+              }
+            ],
+            "vyos-lldp-mode": [
+              {
+                "mode": "tx",
+                "name": "eth0.25"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "vyos-lldp-mode-disable": {
     "native_sha256": "4031b8c9225dc0c3faeac5b4df1eedad0bbf50d6201ca2a2a42885db0c7a6c55",
     "statements": 1,
@@ -9056,6 +9408,43 @@
                 "name": "eth1"
               }
             ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-lldp-snmp-address": {
+    "native_sha256": "ea052d5834091e6c4539347a6832d9dbedb7d344b05b13059799794bcb9d37c9",
+    "statements": 3,
+    "syntax_sha256": "9a80b078111a6496c1a0453e2b70528e060670ebb4cc1116b4999d87eb610764",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vyos-lldp-management-address": [
+              "192.0.2.65"
+            ],
+            "vyos-lldp-mode": [
+              {
+                "mode": "rx-tx",
+                "name": "eth1"
+              }
+            ],
+            "vyos-lldp-snmp": true
+          }
+        }
+      }
+    }
+  },
+  "vyos-lldp-snmp-agent": {
+    "native_sha256": "6198796c040ac05eec8d16631e7339c0f67083ec0b93d4041ed6839109ab417d",
+    "statements": 1,
+    "syntax_sha256": "28dffd66c17204614906da3e3edb4ccd6da196fa175d1b1eb1ee2259019d6af8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vyos-lldp-snmp": true
           }
         }
       }

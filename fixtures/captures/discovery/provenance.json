@@ -1,0 +1,77 @@
+{
+  "scope": "Isolated synthetic Ethernet peer. Only the observed samples are retained. No production connection or hardware forwarding test.",
+  "sonic": {
+    "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+    "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+    "build_label": "master.1318746-cbd805516",
+    "limit": "Manual lldpd startup, root monitor in the restricted guest. Configuration template output is separate from manager or daemon consumption."
+  },
+  "vyos": {
+    "image_config_id": "sha256:5844fa41e1bff50b9983d3d56b70a46a0e1df4dbbcebb575a7e5016d602eba4f",
+    "artifact_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+    "build_label": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+    "limit": "Signed live ISO. Command comparison and peer observations apply only to the active configuration in this boot."
+  },
+  "trials": [
+    {
+      "file": "sonic-1.json",
+      "sha256": "66bb1dba5cfea51c0c4a4f2b5025e5211207def8840aed6cdc482d7c924d0ba8",
+      "runner_revision": "215be2fa10580f38f123f62273263de9923959b9",
+      "runner_sha256": {
+        "lab/sonic/cdp/guest.py": "5d62f6168782ab8528ea9aace9ab357beeff7e93206ab6782012b15d72f32c41",
+        "lab/sonic/cdp/run.py": "89f5f6ad481101c3be62e0ab3606c8e5993e171b07c14af65e1c469e17cd0043",
+        "lab/discovery/exchange.py": "93b78c42f3a7886b49cda87eef480de182799bbacfd3de409cade7a719815c87",
+        "lab/discovery/cdp.py": "435edc26e99db6c0cbc67b2b40121e5b79a31b8d11e469421dd73f83560112ee",
+        "lab/discovery/check.py": "eea740b9d9599bee68791125f9e37488b1d516c1ef57357710c111ca4f73cf0b",
+        "lab/sonic/campaign-lldp-identity-12.json": "084cf23db2acfa7e00f78c2e9af90422ef93e335af4fa0c0c92707fcbc69c9cd",
+        "lab/sonic/rip/probe.py": "deb5546c0b7d49c887c7a39d629cc5993a0d2ec4ad66fd30205750744156daa3"
+      },
+      "started_utc": "2027-01-01T08:16:24Z",
+      "finished_utc": "2027-01-01T08:18:02Z",
+      "exit_status": 0
+    },
+    {
+      "file": "vyos-1.json",
+      "sha256": "e325a8871333e29a7a3e2bfad54a5f5e3996597eb3d899c2fa6b0c5bc12febb1",
+      "runner_revision": "22e63b32f64686dc7d2b2d9c894eb8949a7c4689",
+      "runner_sha256": {
+        "lab/vyos/cdp_wire/bundle.py": "5236cd62204587b633f636824eda28603854abce799b1e7439f77a7720feed64",
+        "lab/vyos/cdp_wire/probe.py": "6a3b9db9d4279fba91ab0e5e1e4e2be52b0d09be121d7238d11a402e8c50292f",
+        "lab/vyos/cdp_wire/report.py": "afac09b1e8e28cfef4139fe7cb1d41a8dc119221756bdbc286d0c5d51601bc93",
+        "lab/vyos/cdp_wire/enabled.set": "e6aaafb7a47051e5a93b3168edf6b3371ec4ef02253c38911efae1ebfb02414e",
+        "lab/vyos/cdp_wire/plain.set": "8e55ed7c4dfb089489536fd255d7ecd38a0b85b307ef80321df8fc42aacfa614",
+        "lab/vyos/run-container.py": "5655b296217ee6db864745d5353c394bd5a2e700b2d0c151bfd330d335dc6477",
+        "lab/vyos/run-container.sh": "8eef3bfe486e99dc95a0dc81e9fb1497ba6c3e0776979d58daca0cdffdbdad7b",
+        "lab/vyos/macsec/run.exp": "f396d7d0fb6a6b01f6d15e59cff6776be3ad67997984b254f51da5b17797c4ce",
+        "lab/vyos/pref64/probe.py": "dd1738dbc2c85a3443d792d8ecce93671086c7640ede24e465cf19c6be7bf3c9",
+        "lab/discovery/cdp.py": "435edc26e99db6c0cbc67b2b40121e5b79a31b8d11e469421dd73f83560112ee",
+        "lab/discovery/exchange.py": "93b78c42f3a7886b49cda87eef480de182799bbacfd3de409cade7a719815c87"
+      },
+      "started_utc": "2027-01-01T08:12:51Z",
+      "finished_utc": "2027-01-01T08:18:27Z",
+      "exit_status": 2
+    },
+    {
+      "file": "vyos-2.json",
+      "sha256": "9e4f79d551190926d4758a3855a6dd637c7b97aeaf2d49efd5874b89033f2bcc",
+      "runner_revision": "b0112e438479e48b91aded75e02db16c81d5eaf9",
+      "runner_sha256": {
+        "lab/vyos/cdp_wire/bundle.py": "5236cd62204587b633f636824eda28603854abce799b1e7439f77a7720feed64",
+        "lab/vyos/cdp_wire/probe.py": "1969ce18d400bb9066ad9801c4bf651060cd339777681f1aada25b5076bc61b3",
+        "lab/vyos/cdp_wire/report.py": "d8b82be33ff1f00c091499f38d16cc70891e0ab35ec16fd9bad1d8bbd59fe72e",
+        "lab/vyos/cdp_wire/enabled.set": "e6aaafb7a47051e5a93b3168edf6b3371ec4ef02253c38911efae1ebfb02414e",
+        "lab/vyos/cdp_wire/med.set": "5da6491c585410df4798debf44ad28fbda093005c46d9318bcf08df9bccb9e04",
+        "lab/vyos/cdp_wire/plain.set": "8e55ed7c4dfb089489536fd255d7ecd38a0b85b307ef80321df8fc42aacfa614",
+        "lab/vyos/run-container.py": "5655b296217ee6db864745d5353c394bd5a2e700b2d0c151bfd330d335dc6477",
+        "lab/vyos/run-container.sh": "8eef3bfe486e99dc95a0dc81e9fb1497ba6c3e0776979d58daca0cdffdbdad7b",
+        "lab/vyos/macsec/run.exp": "a9dddfb0bb633631baa9ffbad447d6a39bdf188f88edc34f85d96413788aa65a",
+        "lab/vyos/pref64/probe.py": "dd1738dbc2c85a3443d792d8ecce93671086c7640ede24e465cf19c6be7bf3c9",
+        "lab/discovery/cdp.py": "435edc26e99db6c0cbc67b2b40121e5b79a31b8d11e469421dd73f83560112ee",
+        "lab/discovery/exchange.py": "93b78c42f3a7886b49cda87eef480de182799bbacfd3de409cade7a719815c87"
+      },
+      "started_utc": "2027-01-01T08:19:19Z",
+      "finished_utc": "2027-01-01T08:25:13Z",
+      "exit_status": 0
+    }
+  ]
+}

@@ -124,7 +124,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | STP edge protection | V | P | C | V | P | V | P | P | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Cisco REP | H | H | - | - | - | - | - | - | Ethernet ring segment IDs, edge roles, link timers, topology change notices, administrative VLANs, alternate ports and preemption |
 | Storm control | P | P | ? | P | P | P | P | ? | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
-| CDP | T | T | C | T | V | ? | ? | P | Version, timers, holdtime, global and per-interface overrides |
+| CDP | T | T | C | T | V | ? | P | P | Version, timers, holdtime, global and per-interface overrides |
 | LLDP | V | V | C | V | V | V | V | V | Transmit/receive, timers, optional TLVs, management addresses and MED |
 | Multichassis aggregation | H | P | ? | T | P | V | P | ? | vPC domain, peer link, keepalive, MLAG, ICCP, mLACP, isolation timers and peer consistency checks |
 | Fabric extenders | H | ? | - | H | H | ? | - | - | FEX IDs, pinning, parent fabric, host ports, dual homing and XR nV satellite links |

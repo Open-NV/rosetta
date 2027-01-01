@@ -1,0 +1,76 @@
+{
+  "archive_sha256": "42ee74bcacb00b3675e4be0346bf5b7b5af1490db8b90be97a6bb56f58670ca5",
+  "phase": "complete",
+  "readbacks": [
+    "plain",
+    "version2"
+  ],
+  "observations": {
+    "plain": {
+      "before": {
+        "lldp": 1,
+        "v1": 0,
+        "v2": 0,
+        "hold": 0
+      },
+      "after": {
+        "lldp": 1,
+        "v1": 0,
+        "v2": 0,
+        "hold": 0
+      },
+      "learned": false
+    },
+    "version2": {
+      "before": {
+        "lldp": 1,
+        "v1": 0,
+        "v2": 0,
+        "hold": 0
+      },
+      "after": {
+        "lldp": 0,
+        "v1": 0,
+        "v2": 1,
+        "hold": 120
+      },
+      "learned": true,
+      "age_seconds": 22,
+      "still_present": false
+    },
+    "version1": {
+      "before": {
+        "lldp": 1,
+        "v1": 0,
+        "v2": 0,
+        "hold": 0
+      },
+      "after": {
+        "lldp": 0,
+        "v1": 1,
+        "v2": 0,
+        "hold": 120
+      },
+      "learned": true,
+      "age_seconds": 22,
+      "still_present": false
+    },
+    "removed": {
+      "before": {
+        "lldp": 1,
+        "v1": 0,
+        "v2": 0,
+        "hold": 0
+      },
+      "after": {
+        "lldp": 1,
+        "v1": 0,
+        "v2": 0,
+        "hold": 0
+      },
+      "learned": false
+    }
+  },
+  "rollback": "empty-parent",
+  "location_and_management": "exact"
+}
