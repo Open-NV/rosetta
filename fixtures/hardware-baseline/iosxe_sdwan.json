@@ -661,6 +661,75 @@
       }
     }
   },
+  "iosxe-sdwan-gigabit-pause-advertise": {
+    "native_sha256": "aa123ce6eb49b063adbb63b86d63cbdc1f2b657dd598a5cae1353d4067a55dca",
+    "statements": 2,
+    "syntax_sha256": "3a37a037dbc3b94ca66a694faa83e1bee59afd818fa39a385213a9ca8af70488",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "autonegotiation": true,
+                  "profile": "iosxe_sdwan"
+                },
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-gigabit-pause-disabled": {
+    "native_sha256": "6db2677a14020d6644dbe1e50a3c9315d4a70189102f03f5a70bb075161d0abc",
+    "statements": 2,
+    "syntax_sha256": "56d6c650232512d40ca64e691a961ac0ff563da1c61fffb807ae0d18042433db",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "autonegotiation": false,
+                  "profile": "iosxe_sdwan"
+                },
+                "name": "GigabitEthernet0/0/3"
+              },
+              "name": "GigabitEthernet0/0/3"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-gigabit-pause-disabled-short": {
+    "native_sha256": "6e1811545fc86241340f20e5cd7bd54e71440eb09f95d3979c5c1d887239992c",
+    "statements": 2,
+    "syntax_sha256": "d9c63d3bd099fd9531008dd17f0437738dc9e0f2b2d8a9b11082260fc57a3cbf",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "autonegotiation": false,
+                  "profile": "iosxe_sdwan"
+                },
+                "name": "GigabitEthernet0/0/5"
+              },
+              "name": "GigabitEthernet0/0/5"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-sdwan-ha-application-scope": {
     "native_sha256": "0b60cb0bba1db6a19066e956b5d251fb6f2cbf789079b5de8f3ea524c7600828",
     "statements": 2,

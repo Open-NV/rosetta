@@ -4,14 +4,14 @@
 
 Lab target — [Catalyst 8000V SD-WAN](https://software.cisco.com/download/home/286327102/type) plus managed lab.
 
-Of 211 feature families, **147** have primary examples, **118** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 211 feature families, **148** have primary examples, **118** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
 | P | 2 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
 | C | 138 | Controller-managed. Use an onboarded virtual cEdge and compatible Manager and control components. A standalone CLI cannot prove policy delivery. |
-| H | 12 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
-| ? | 44 | Unresolved applicability or lab path. Do not assume support. |
+| H | 13 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
+| ? | 43 | Unresolved applicability or lab path. Do not assume support. |
 | - | 15 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
@@ -79,7 +79,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Frame size | C | [documented 140](#source-140) | [Path](../schema/search.md#match-iosxe_sdwan-frame-size) | [Vector 3](../../fixtures/typed/iosxe_sdwan.json#L3453) | System MTU, L2/L3 MTU, jumbo, MSS, DF and encapsulation overhead |
 | Port speed and duplex | H | [documented 139](#source-139) · [documented 763](#source-763) | [Path](../schema/search.md#match-iosxe_sdwan-port-speed-and-duplex) | [Plan 8](../../fixtures/hardware/iosxe_sdwan.json#L48) | Autonegotiation, advertise sets, forced mode and partner mismatch |
 | Optics and PHY | H | — | [Path](../schema/search.md#match-iosxe_sdwan-optics-and-phy) | [Plan 3](../../fixtures/hardware/iosxe_sdwan.json#L1533) | Media type, DOM, laser controls, FEC, polarity and signal loss |
-| Ethernet pause | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-ethernet-pause) | — | Transmit and receive control, advertisement, peer response and pause counters |
+| Ethernet pause | H | [documented 1629](#source-1629) · [caveat 1630](#source-1630) | [Path](../schema/search.md#match-iosxe_sdwan-ethernet-pause) | [Plan 3](../../fixtures/hardware/iosxe_sdwan.json#L1560) | Transmit and receive control, advertisement, peer response and pause counters |
 | NIC offload | ? | — | — | — | Checksum, segmentation, merging, switchdev, driver capability and packet captures |
 | Hardware flow offload | ? | — | — | — | Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback |
 | Breakout and lanes | H | [documented 144](#source-144) | [Path](../schema/search.md#match-iosxe_sdwan-breakout-and-lanes) | [Plan 3](../../fixtures/hardware/iosxe_sdwan.json#L93) | Profile selection, child interfaces, naming, reload and dependency order |
@@ -1342,3 +1342,15 @@ An IPv6 cluster control plane requires external service nodes. The controller mu
 **caveat** · [AppQoE 17.x service group names in the controller example](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/appqoe/ios-xe-17/appqoe-book-xe.pdf#page=46)
 
 The IPv4 example defines Test-ACgroup and Test-SNGroup but the context refers to ACG-APPQOE and SNG-APPQOE. Check both references. Our synthetic examples use consistent names.
+
+### Source 1629
+
+**documented** · [IOS XE Catalyst SD-WAN qualified interface commands 17.2.1v](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html)
+
+Gigabit Ethernet negotiation advertises flow control with speed and duplex. The command and both documented negative forms set negotiation. They do not independently force send or receive pause.
+
+### Source 1630
+
+**caveat** · [Cisco managed Gigabit Ethernet with a physical link partner](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html)
+
+The advertised capabilities and traffic response require physical ports. Check the Manager template and actual status. Separate directional flowcontrol commands remain unqualified on this profile.

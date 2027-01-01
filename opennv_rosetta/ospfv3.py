@@ -23,6 +23,10 @@ def interface_name(profile, value):
     """Normalize supported CLI forms at both headers and references."""
     if profile == "eos" and (m := re.fullmatch(r"(?i:vxlan)([1-9][0-9]{0,3})", value)):
         return "Vxlan" + m[1]
+    if profile == "iosxe_sdwan" and (
+        m := re.fullmatch(r"(?i:gigabitethernet) ([0-9]+(?:/[0-9]+){0,3})", value)
+    ):
+        return "GigabitEthernet" + m[1]
     if profile in {"nxos", "iosxe", "iosxe_sdwan"}:
         for prefix, pattern in (
             (

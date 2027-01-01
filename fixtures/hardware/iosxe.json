@@ -556,5 +556,50 @@
     "native": "ip nat settings mode cgn\nip nat settings pap limit 120 bpa set-size 512 step-size 8\nip nat log translations flow-export v9 udp destination 192.0.2.90 2055\ninterface GigabitEthernet0/0/0\n ip address 192.0.2.1 255.255.255.0\n ip nat inside\n!\ninterface GigabitEthernet0/0/1\n ip address 198.51.100.1 255.255.255.0\n ip nat outside\n!\naccess-list 10 permit 192.0.2.0 0.0.0.255\nip nat pool LAB-PUBLIC 198.51.100.100 198.51.100.103 prefix-length 24\nip nat inside source list 10 pool LAB-PUBLIC\n",
     "scope": "Autonomous Cisco IOS XE on ASR 1000, verify release and forwarding hardware",
     "verification": "Check both interface roles and the pool match. Compare port block allocation and release with version 9 events at the collector."
+  },
+  {
+    "id": "iosxe-gigabit-pause-both-desired",
+    "feature": "Ethernet pause",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst4500/XE3-11-0E/command/reference/xe-311-cmd/ch2a_ins.html",
+    "assumption": "Either direction can negotiate independently. Verify the actual media and both partners before assuming support.",
+    "native": "interface GigabitEthernet3/3\n flowcontrol send desired\n flowcontrol receive desired\n",
+    "scope": "Catalyst 4500 running autonomous IOS XE 3.11.xE with a supported Gigabit Ethernet port and isolated physical partner.",
+    "verification": "Compare the saved commands with administrative and operational pause settings at both ends. Record receive and transmit counter changes for each direction under controlled load, then restore the original settings."
+  },
+  {
+    "id": "iosxe-gigabit-pause-send-only",
+    "feature": "Ethernet pause",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst4500/XE3-11-0E/command/reference/xe-311-cmd/ch2a_ins.html",
+    "assumption": "The port requests transmission of pause frames and ignores received pause. A peer must support the complementary directions.",
+    "native": "interface GigabitEthernet3/4\n flowcontrol send on\n flowcontrol receive off\n",
+    "scope": "Catalyst 4500 running autonomous IOS XE 3.11.xE with a supported Gigabit Ethernet port and isolated physical partner.",
+    "verification": "Compare the saved commands with administrative and operational pause settings at both ends. Record receive and transmit counter changes for each direction under controlled load, then restore the original settings."
+  },
+  {
+    "id": "iosxe-gigabit-pause-receive-only",
+    "feature": "Ethernet pause",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst4500/XE3-11-0E/command/reference/xe-311-cmd/ch2a_ins.html",
+    "assumption": "Explicit send off and receive on apply only to the specified module. Never substitute an assumed default for either setting.",
+    "native": "interface GigabitEthernet3/5\n flowcontrol receive on\n flowcontrol send off\n",
+    "scope": "Catalyst 4500 running autonomous IOS XE 3.11.xE with a supported Gigabit Ethernet port and isolated physical partner.",
+    "verification": "Compare the saved commands with administrative and operational pause settings at both ends. Record receive and transmit counter changes for each direction under controlled load, then restore the original settings."
+  },
+  {
+    "id": "iosxe-gigabit-pause-send-desired",
+    "feature": "Ethernet pause",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst4500/XE3-11-0E/command/reference/xe-311-cmd/ch2a_ins.html",
+    "assumption": "Leave local receive behavior unspecified. Negotiated transmission depends on peer advertisement.",
+    "native": "interface GigabitEthernet3/6\n flowcontrol send desired\n",
+    "scope": "Catalyst 4500 running autonomous IOS XE 3.11.xE with a supported Gigabit Ethernet port and isolated physical partner.",
+    "verification": "Compare the saved commands with administrative and operational pause settings at both ends. Record receive and transmit counter changes for each direction under controlled load, then restore the original settings."
+  },
+  {
+    "id": "iosxe-gigabit-pause-receive-desired",
+    "feature": "Ethernet pause",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst4500/XE3-11-0E/command/reference/xe-311-cmd/ch2a_ins.html",
+    "assumption": "Preserve negotiated reception separately from an explicit on or off. A supported full-duplex port is assumed.",
+    "native": "interface GigabitEthernet3/7\n flowcontrol receive desired\n",
+    "scope": "Catalyst 4500 running autonomous IOS XE 3.11.xE with a supported Gigabit Ethernet port and isolated physical partner.",
+    "verification": "Compare the saved commands with administrative and operational pause settings at both ends. Record receive and transmit counter changes for each direction under controlled load, then restore the original settings."
   }
 ]

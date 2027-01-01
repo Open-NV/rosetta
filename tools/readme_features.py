@@ -15,6 +15,9 @@ NAMES = {
 }
 # Some inventory rows group several protocols. Name just the part represented here.
 FEATURE_NAMES = {
+    ("iosxe_sdwan", "Ethernet pause"): (
+        "[Gigabit Ethernet pause advertisement](docs/ethernet-controls.md#ethernet-pause)"
+    ),
     ("ios", "Application hosting"): "[IR800 application hosting](docs/ios-ir800.md)",
     (
         "iosxe_sdwan",

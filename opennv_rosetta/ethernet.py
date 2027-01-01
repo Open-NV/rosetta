@@ -175,10 +175,11 @@ def _decode(profile, cmd):
     if profile in IOS | {"vyos"} and (m := re.fullmatch(r"duplex (auto|full|half)", cmd)):
         return {"duplex": m[1]}
     if profile in IOS | {"eos", "nxos"} and (
-        m := re.fullmatch(r"flowcontrol (receive|send) (on|off)", cmd)
+        m := re.fullmatch(r"flowcontrol (receive|send) (on|off|desired)", cmd)
     ):
-        _require(m[1] == "receive" or profile == "eos")
-        return {m[1] + "-pause": m[2] == "on"}
+        _require(m[1] == "receive" or profile != "nxos")
+        _require(m[2] != "desired" or profile in IOS)
+        return {m[1] + "-pause": "desired" if m[2] == "desired" else m[2] == "on"}
     if profile in IOS and cmd in {"udld port", "udld port aggressive", "udld port disable"}:
         return {
             "udld": {
@@ -204,6 +205,8 @@ def _decode(profile, cmd):
         if m[3]:
             options["autonegotiation"] = m[3] == "enable"
         return options
+    if profile == "iosxe_sdwan" and cmd == "no negotiation":
+        return {"autonegotiation": False}
     if profile in {"iosxe", "iosxe_sdwan"} and cmd in {"negotiation auto", "no negotiation auto"}:
         return {"autonegotiation": cmd == "negotiation auto"}
     if profile == "eos":
@@ -304,6 +307,8 @@ def consume(profile, name, command, config):
         target = config.setdefault("ethernet", {"profile": profile})
         _add(target.setdefault("poe", {}), power)
         return True
+    if profile == "iosxe_sdwan" and command == "no negotiation":
+        _require(re.fullmatch(r"GigabitEthernet[0-9]+(?:/[0-9]+){0,3}", name, re.IGNORECASE))
     values = _decode(profile, command)
     if not values:
         return False
@@ -365,7 +370,10 @@ def lines(settings):
             if profile == "iosxr":
                 output.append("flow-control ingress")
             else:
-                output.append(f"flowcontrol {direction} " + ("on" if settings[key] else "off"))
+                value = settings[key]
+                _require(type(value) is bool or (profile in IOS and value == "desired"))
+                mode = "desired" if value == "desired" else "on" if value else "off"
+                output.append(f"flowcontrol {direction} " + mode)
     if "udld" in settings:
         output.append(
             "udld aggressive"
@@ -457,13 +465,21 @@ def validate(system, interfaces):
                 PORTS.get(profile, CATALYST), name, re.IGNORECASE if profile != "vyos" else 0
             )
         )
+        gigabit = re.fullmatch(r"GigabitEthernet[0-9]+(?:/[0-9]+){0,3}", name, re.IGNORECASE)
+        if profile in IOS and (
+            "send-pause" in settings or settings.get("receive-pause") == "desired"
+        ):
+            _require(gigabit)
         if (
             profile == "iosxe_sdwan"
             and not settings.get("port-settings")
-            and settings.get("autonegotiation") is False
+            and "autonegotiation" in settings
         ):
-            # SD-WAN Manager can send an explicit OFF on 10G SFP+ ports.
-            _require(re.fullmatch(r"TenGigabitEthernet[0-9]+/[0-9]+/[0-9]+", name, re.IGNORECASE))
+            # Managed Gigabit Ethernet negotiation and documented 10G SFP+ templates.
+            _require(
+                gigabit
+                or re.fullmatch(r"TenGigabitEthernet[0-9]+/[0-9]+/[0-9]+", name, re.IGNORECASE)
+            )
         if settings.get("port-settings") and profile == "iosxe_sdwan":
             _require(re.fullmatch(r"GigabitEthernet[0-9]+/[0-9]+/[0-9]+", name, re.IGNORECASE))
             _require(

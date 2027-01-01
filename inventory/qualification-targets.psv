@@ -23,7 +23,6 @@ TLS inspection|peer|Check documented management mode, trustpoint references and 
 sFlow|peer|Check agent address, sample direction and polling interval. Confirm collector receipt and interface indices under a known packet count.
 Fabric extenders|hardware|Confirm parent switch, extender model and supported host ports. Check pinning, port identity and uplink loss with a real extender.
 Application optimization|peer|Identify the optimization role and service node. Verify the policy match and service bypass on loss of the test node.
-Ethernet pause|hardware|Check receive and transmit pause independently. Compare negotiated state and counters on both Ethernet ports under load.
 Link detection|hardware|Verify link-debounce timers, carrier loss and one-way fault policy on real ports. Record recovery timing and alarm clearance.
 VTP and DTP|peer|Confirm each protocol independently on a closed test segment. Check VLAN learning and trunk negotiation separately from a static trunk.
 Private VLAN|peer|Verify isolated, community and promiscuous mappings. Test both permitted and prohibited paths across two switching ports.

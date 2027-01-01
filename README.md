@@ -184,7 +184,7 @@ Use the Rosetta name as the OS argument in each command.
 |---|---|---:|
 | Cisco IOS | `ios` | 153 |
 | Cisco IOS XE (standalone) | `iosxe` | 170 |
-| Cisco IOS XE (SD-WAN managed) | `iosxe_sdwan` | 143 |
+| Cisco IOS XE (SD-WAN managed) | `iosxe_sdwan` | 144 |
 | Cisco NX-OS | `nxos` | 160 |
 | Cisco IOS XR | `iosxr` | 158 |
 | Arista EOS | `eos` | 154 |
@@ -255,7 +255,7 @@ Open a table to see what Rosetta can read and write for that OS. Each entry has 
 | System | Hostname · Domain and resolver · Banners · Clock · NTP · PTP and SyncE · Management VRF · Console and VTY · Local users and RBAC · AAA method lists · RADIUS · TACACS+ · SSH · TLS and trust · File services · Redundancy · Boot and upgrade · Event automation · Zero-touch provisioning · Licensing |
 | API | NETCONF · Telemetry |
 | Visibility | Syslog · SNMP · NetFlow and IPFIX · Active probes · Counters and thresholds |
-| Interfaces | Ethernet identity · Administrative state · Frame size · Port speed and duplex · Optics and PHY · Breakout and lanes · PoE · Loopback · Ethernet WAN · Routed Ethernet · 802.1Q subinterfaces · QinQ and EVC · Port aggregation · LACP |
+| Interfaces | Ethernet identity · Administrative state · Frame size · Port speed and duplex · Optics and PHY · [Gigabit Ethernet pause advertisement](docs/ethernet-controls.md#ethernet-pause) · Breakout and lanes · PoE · Loopback · Ethernet WAN · Routed Ethernet · 802.1Q subinterfaces · QinQ and EVC · Port aggregation · LACP |
 | Switching | VLAN database · Access VLAN · Trunk VLANs · SVI and IRB · Bridging and FDB · STP · STP edge protection · CDP · LLDP · Port security · 802.1X and MAB |
 | IP | Global IPv6 unicast routing · IPv4 addressing · IPv6 addressing · Neighbor discovery · VRF and route leaking · DHCP server · DHCP relay · DHCPv6 · DNS proxy and forwarding · FHRP HSRP · FHRP VRRP · NAT44 · NAT64 and NPTv6 · ICMP and path discovery |
 | Routing | Static routes · Policy-based routing · ECMP and hashing · BFD · RIP and RIPng · EIGRP · OSPFv2 · OSPFv3 · OSPF areas · OSPF convergence · Redistribution · Prefix sets · Community sets · AS path lists · Route maps |

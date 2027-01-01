@@ -80,7 +80,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Frame size | P | — | [Path](../schema/search.md#match-iosxe-frame-size) | [Vector 3](../../fixtures/typed/iosxe.json#L2157) | System MTU, L2/L3 MTU, jumbo, MSS, DF and encapsulation overhead |
 | Port speed and duplex | H | — | [Path](../schema/search.md#match-iosxe-port-speed-and-duplex) | [Plan 3](../../fixtures/hardware/iosxe.json#L21) | Autonegotiation, advertise sets, forced mode and partner mismatch |
 | Optics and PHY | H | [caveat 63](#source-63) | [Path](../schema/search.md#match-iosxe-optics-and-phy) | [Plan 2](../../fixtures/hardware/iosxe.json#L129) | Media type, DOM, laser controls, FEC, polarity and signal loss |
-| Ethernet pause | H | — | [Path](../schema/search.md#match-iosxe-ethernet-pause) | [Plan 1](../../fixtures/hardware/iosxe.json#L93) | Transmit and receive control, advertisement, peer response and pause counters |
+| Ethernet pause | H | [documented 1632](#source-1632) | [Path](../schema/search.md#match-iosxe-ethernet-pause) | [Plan 6](../../fixtures/hardware/iosxe.json#L93) | Transmit and receive control, advertisement, peer response and pause counters |
 | NIC offload | ? | — | — | — | Checksum, segmentation, merging, switchdev, driver capability and packet captures |
 | Hardware flow offload | ? | — | — | — | Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback |
 | Breakout and lanes | H | — | [Path](../schema/search.md#match-iosxe-breakout-and-lanes) | [Plan 4](../../fixtures/hardware/iosxe.json#L30) | Profile selection, child interfaces, naming, reload and dependency order |
@@ -1799,3 +1799,9 @@ Two connected route queries agreed at all seven steps, including withdrawal of o
 **documented** · [Autonomous IOS XE 17.x WAN MACsec](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_wan_macsec_MKA_support_enhancements.html)
 
 Physical Ethernet EAPoL mappings, parent tag visibility and subinterface key-chain references. Verify the provider handoff, available ports and inherited settings on the specific router.
+
+### Source 1632
+
+**documented** · [Catalyst 4500 IOS XE 3.11.xE](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst4500/XE3-11-0E/command/reference/xe-311-cmd/ch2a_ins.html)
+
+Directional pause controls include desired. Defaults depend on the module and port. Check other Catalyst families separately.

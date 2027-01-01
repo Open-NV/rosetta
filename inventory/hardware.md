@@ -726,6 +726,46 @@ Composite lab example for IR829. The TEST-NET /30 is documentation-only. Confirm
 
 **Verification required**  In an offline lab, verify interface state, IPv4 /30 connectivity, IPv6 autoconfiguration, DHCP lease and gateway, IOx registration and disabled recovery.
 
+### ios-gigabit-pause-both-desired
+
+**Ethernet pause** · Catalyst 6500 running IOS 15.4SY with a supported Gigabit Ethernet port and isolated physical partner. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup6T/15_3_sy_swcg_6T/configuring_interfaces.html)
+
+Either direction can negotiate independently. Verify the actual media and both partners before assuming support.
+
+**Verification required**  Compare the saved commands with administrative and operational pause settings at both ends. Record receive and transmit counter changes for each direction under controlled load, then restore the original settings.
+
+### ios-gigabit-pause-send-only
+
+**Ethernet pause** · Catalyst 6500 running IOS 15.4SY with a supported Gigabit Ethernet port and isolated physical partner. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup6T/15_3_sy_swcg_6T/configuring_interfaces.html)
+
+The port requests transmission of pause frames and ignores received pause. A peer must support the complementary directions.
+
+**Verification required**  Compare the saved commands with administrative and operational pause settings at both ends. Record receive and transmit counter changes for each direction under controlled load, then restore the original settings.
+
+### ios-gigabit-pause-receive-only
+
+**Ethernet pause** · Catalyst 6500 running IOS 15.4SY with a supported Gigabit Ethernet port and isolated physical partner. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup6T/15_3_sy_swcg_6T/configuring_interfaces.html)
+
+Explicit send off and receive on apply only to the specified module. Never substitute an assumed default for either setting.
+
+**Verification required**  Compare the saved commands with administrative and operational pause settings at both ends. Record receive and transmit counter changes for each direction under controlled load, then restore the original settings.
+
+### ios-gigabit-pause-send-desired
+
+**Ethernet pause** · Catalyst 6500 running IOS 15.4SY with a supported Gigabit Ethernet port and isolated physical partner. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup6T/15_3_sy_swcg_6T/configuring_interfaces.html)
+
+Leave local receive behavior unspecified. Negotiated transmission depends on peer advertisement.
+
+**Verification required**  Compare the saved commands with administrative and operational pause settings at both ends. Record receive and transmit counter changes for each direction under controlled load, then restore the original settings.
+
+### ios-gigabit-pause-receive-desired
+
+**Ethernet pause** · Catalyst 6500 running IOS 15.4SY with a supported Gigabit Ethernet port and isolated physical partner. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup6T/15_3_sy_swcg_6T/configuring_interfaces.html)
+
+Preserve negotiated reception separately from an explicit on or off. A supported full-duplex port is assumed.
+
+**Verification required**  Compare the saved commands with administrative and operational pause settings at both ends. Record receive and transmit counter changes for each direction under controlled load, then restore the original settings.
+
 ## [iosxe](../fixtures/hardware/iosxe.json)
 
 ### iosxe-c9300-ptp-boundary
@@ -1223,6 +1263,46 @@ Explicit limit, size and step exercise the documented range. Capacity depends on
 Synthetic subscriber ACL, public pool and version 9 collector. The collector and test clients must be isolated.
 
 **Verification required**  Check both interface roles and the pool match. Compare port block allocation and release with version 9 events at the collector.
+
+### iosxe-gigabit-pause-both-desired
+
+**Ethernet pause** · Catalyst 4500 running autonomous IOS XE 3.11.xE with a supported Gigabit Ethernet port and isolated physical partner. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst4500/XE3-11-0E/command/reference/xe-311-cmd/ch2a_ins.html)
+
+Either direction can negotiate independently. Verify the actual media and both partners before assuming support.
+
+**Verification required**  Compare the saved commands with administrative and operational pause settings at both ends. Record receive and transmit counter changes for each direction under controlled load, then restore the original settings.
+
+### iosxe-gigabit-pause-send-only
+
+**Ethernet pause** · Catalyst 4500 running autonomous IOS XE 3.11.xE with a supported Gigabit Ethernet port and isolated physical partner. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst4500/XE3-11-0E/command/reference/xe-311-cmd/ch2a_ins.html)
+
+The port requests transmission of pause frames and ignores received pause. A peer must support the complementary directions.
+
+**Verification required**  Compare the saved commands with administrative and operational pause settings at both ends. Record receive and transmit counter changes for each direction under controlled load, then restore the original settings.
+
+### iosxe-gigabit-pause-receive-only
+
+**Ethernet pause** · Catalyst 4500 running autonomous IOS XE 3.11.xE with a supported Gigabit Ethernet port and isolated physical partner. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst4500/XE3-11-0E/command/reference/xe-311-cmd/ch2a_ins.html)
+
+Explicit send off and receive on apply only to the specified module. Never substitute an assumed default for either setting.
+
+**Verification required**  Compare the saved commands with administrative and operational pause settings at both ends. Record receive and transmit counter changes for each direction under controlled load, then restore the original settings.
+
+### iosxe-gigabit-pause-send-desired
+
+**Ethernet pause** · Catalyst 4500 running autonomous IOS XE 3.11.xE with a supported Gigabit Ethernet port and isolated physical partner. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst4500/XE3-11-0E/command/reference/xe-311-cmd/ch2a_ins.html)
+
+Leave local receive behavior unspecified. Negotiated transmission depends on peer advertisement.
+
+**Verification required**  Compare the saved commands with administrative and operational pause settings at both ends. Record receive and transmit counter changes for each direction under controlled load, then restore the original settings.
+
+### iosxe-gigabit-pause-receive-desired
+
+**Ethernet pause** · Catalyst 4500 running autonomous IOS XE 3.11.xE with a supported Gigabit Ethernet port and isolated physical partner. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst4500/XE3-11-0E/command/reference/xe-311-cmd/ch2a_ins.html)
+
+Preserve negotiated reception separately from an explicit on or off. A supported full-duplex port is assumed.
+
+**Verification required**  Compare the saved commands with administrative and operational pause settings at both ends. Record receive and transmit counter changes for each direction under controlled load, then restore the original settings.
 
 ## [iosxe_sdwan](../fixtures/hardware/iosxe_sdwan.json)
 
@@ -2609,6 +2689,30 @@ An OFF value in the interface feature template is required for this optic on the
 The port keeps the TenGigabitEthernet name even when fitted with a supported 1GE SFP. Verify module PID and partner capability before provisioning.
 
 **Verification required**  Check the transceiver PID and release against Cisco compatibility data. Compare the Manager preview and push result with show running-config interface TenGigabitEthernet0/0/1, then check link type, speed, errors and successful two-way traffic with the intended peer.
+
+### iosxe-sdwan-gigabit-pause-advertise
+
+**Ethernet pause** · Cisco IOS XE Catalyst SD-WAN qualified CLI template, 17.2.1v or supported successor with a supported Gigabit Ethernet port and isolated physical partner. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html)
+
+The spaced interface form is from the qualified example. Automatic negotiation includes pause capability. It does not specify either active direction.
+
+**Verification required**  On an isolated physical pair, compare Manager preview and both device configuration views. Record advertised pause, active directions, speed and duplex and per-end pause counters before and after a controlled test.
+
+### iosxe-sdwan-gigabit-pause-disabled
+
+**Ethernet pause** · Cisco IOS XE Catalyst SD-WAN qualified CLI template, 17.2.1v or supported successor with a supported Gigabit Ethernet port and isolated physical partner. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html)
+
+Explicitly disable automatic negotiation on a supported port. The peer, media, speed and duplex must be checked before a link change.
+
+**Verification required**  On an isolated physical pair, compare Manager preview and both device configuration views. Record advertised pause, active directions, speed and duplex and per-end pause counters before and after a controlled test.
+
+### iosxe-sdwan-gigabit-pause-disabled-short
+
+**Ethernet pause** · Cisco IOS XE Catalyst SD-WAN qualified CLI template, 17.2.1v or supported successor with a supported Gigabit Ethernet port and isolated physical partner. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html)
+
+Short negative form from the optional auto syntax. Rosetta emits the full negative form. Confirm the Manager preview and device meaning agree.
+
+**Verification required**  On an isolated physical pair, compare Manager preview and both device configuration views. Record advertised pause, active directions, speed and duplex and per-end pause counters before and after a controlled test.
 
 ## [nxos](../fixtures/hardware/nxos.json)
 

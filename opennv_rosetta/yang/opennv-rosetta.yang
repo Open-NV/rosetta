@@ -8,7 +8,8 @@ module opennv-rosetta {
      identify resources. Omitted configuration is unspecified.";
   revision 2027-01-01 {
     description
-      "Preserve the VyOS process requirement for explicit eBGP policies.
+      "Retain negotiated and explicit pause modes for Cisco Gigabit Ethernet.
+       Preserve the VyOS process requirement for explicit eBGP policies.
        Preserve IOS XR NAT44 TCP sequence checks and return filtering by inside VRF.
        Add managed IOS XE AppQoE service insertion, controllers, service
        nodes, HTTP CONNECT and data redundancy elimination settings.
@@ -477,6 +478,15 @@ module opennv-rosetta {
     leaf ebgp-multihop { type uint8 { range "1..255"; } }
     leaf keepalive { type uint16 { range "1..65535"; } units "seconds"; }
     leaf hold-time { type uint16 { range "0 | 3..65535"; } units "seconds"; }
+  }
+  typedef ethernet-pause-mode {
+    type union {
+      type boolean;
+      type enumeration { enum desired; }
+    }
+    description
+      "True and false retain explicit on and off. Desired requests negotiation
+       with the partner without claiming an operational state.";
   }
   grouping prefix-match {
     leaf prefix { type prefix; mandatory true; }
@@ -8564,8 +8574,8 @@ module opennv-rosetta {
               must "(../profile = 'eos' and . = 'open') or (../profile = 'iosxr' and . = 'standard') or (../profile = 'nxos' and . != 'open' and . != 'standard')";
               description "Explicit interface FEC request. Verify the operational mode on both physical endpoints.";
             }
-            leaf receive-pause { type boolean; }
-            leaf send-pause { type boolean; }
+            leaf receive-pause { type ethernet-pause-mode; }
+            leaf send-pause { type ethernet-pause-mode; }
             leaf disable-flow-control { type boolean; must ". = 'true'"; }
             leaf disable-link-detect { type boolean; must ". = 'true'"; }
             leaf udld { type enumeration { enum normal; enum aggressive; enum disabled; } }

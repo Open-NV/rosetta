@@ -1187,6 +1187,124 @@
       }
     }
   },
+  "iosxe-gigabit-pause-both-desired": {
+    "native_sha256": "756e1c5b9a024dac6c5b36337a308e77745c06d8573cc7eac2f1e121977f667b",
+    "statements": 3,
+    "syntax_sha256": "e53b358d07874f4b11ae8e52f6a0edea50e87173ebc0ccd5be4385aba5a2e8f2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "profile": "iosxe",
+                  "receive-pause": "desired",
+                  "send-pause": "desired"
+                },
+                "name": "GigabitEthernet3/3"
+              },
+              "name": "GigabitEthernet3/3"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-gigabit-pause-receive-desired": {
+    "native_sha256": "8dfe6850d7fb3aeb0df79693017b2f9ab10a75b9bdb5f9c43fd7f1f1cb073250",
+    "statements": 2,
+    "syntax_sha256": "2fcad7069f044a52a261632a2915c0816e0450b1719907ba3b6c8050019e569d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "profile": "iosxe",
+                  "receive-pause": "desired"
+                },
+                "name": "GigabitEthernet3/7"
+              },
+              "name": "GigabitEthernet3/7"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-gigabit-pause-receive-only": {
+    "native_sha256": "cba364f3fa808ef292155b0f448b7c2321daa6984e75cb4bd8e146c34418e28d",
+    "statements": 3,
+    "syntax_sha256": "7c50f78c3280c1fceb97ff7e7ff8860250ad0769ba7c3d17389125217d73be04",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "profile": "iosxe",
+                  "receive-pause": true,
+                  "send-pause": false
+                },
+                "name": "GigabitEthernet3/5"
+              },
+              "name": "GigabitEthernet3/5"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-gigabit-pause-send-desired": {
+    "native_sha256": "32e696073ea0674fd0a7cc1449f24504895d3851e7db0eb2e9490b7f1d715c72",
+    "statements": 2,
+    "syntax_sha256": "156bbe69e14a6541e2814b0cca5da38d333be03a5c19a4c329a57cc076b56009",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "profile": "iosxe",
+                  "send-pause": "desired"
+                },
+                "name": "GigabitEthernet3/6"
+              },
+              "name": "GigabitEthernet3/6"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-gigabit-pause-send-only": {
+    "native_sha256": "e50492669c79a96a5aa4903deb6ad926cc2fe47006c95a1ee73e3ab7b4f5a6d2",
+    "statements": 3,
+    "syntax_sha256": "e77fb844344ba0764b1ec517c47e27e22f8ed2b4118bab1408c398324f533dd9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "profile": "iosxe",
+                  "receive-pause": false,
+                  "send-pause": true
+                },
+                "name": "GigabitEthernet3/4"
+              },
+              "name": "GigabitEthernet3/4"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-lab-asr1000-ethernet-cfm-oam": {
     "native_sha256": "bdf7cf03f36e193ac74d6800c0188e8e894023ca1c0d52cb4126417d4e066aef",
     "statements": 5,

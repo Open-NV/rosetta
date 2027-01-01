@@ -39,7 +39,7 @@ ios,Interfaces,Administrative state,V,,,enabled-false enabled-true,,,,
 ios,Interfaces,Frame size,P,,,mtu-1500 mtu-9000 mtu-9216,,,,
 ios,Interfaces,Port speed and duplex,H,,,,,,,ios-3750x-port-speed-duplex ios-c3750x-partner-auto
 ios,Interfaces,Optics and PHY,H,Catalyst 3750-X transceiver monitoring (caveat),62,,,,,ios-cgs2520-dom-polling
-ios,Interfaces,Ethernet pause,H,,,,,,,ios-c3750x-pause-off ios-lab-hardware-pause-receive
+ios,Interfaces,Ethernet pause,H,Catalyst 6500 IOS 15.4SY (documented),1631,,,,,ios-c3750x-pause-off ios-gigabit-pause-both-desired ios-gigabit-pause-receive-desired ios-gigabit-pause-receive-only ios-gigabit-pause-send-desired ios-gigabit-pause-send-only ios-lab-hardware-pause-receive
 ios,Interfaces,NIC offload,?,,,,,,,
 ios,Interfaces,Hardware flow offload,?,,,,,,,
 ios,Interfaces,Breakout and lanes,H,Catalyst 6500 and 6800 FourX adapters (documented) / Catalyst Supervisor 6T IOS 15.4SY (documented),1125 1126,,,,,ios-catalyst-fourx-standalone ios-catalyst-fourx-two-groups ios-catalyst-fourx-vss-first ios-catalyst-fourx-vss-second ios-catalyst-reverse-eight ios-catalyst-reverse-sixteen ios-catalyst-reverse-thirty-two
@@ -250,7 +250,7 @@ iosxe,Interfaces,Administrative state,V,Catalyst 8000V 17.18.5 (local-incomplete
 iosxe,Interfaces,Frame size,P,,,mtu-1500 mtu-9000 mtu-9216,,,,
 iosxe,Interfaces,Port speed and duplex,H,,,,,,,iosxe-c9300-combined-negotiation iosxe-c9300-legacy-cli-full iosxe-c9300-port-autoneg
 iosxe,Interfaces,Optics and PHY,H,Catalyst 9300 IOS XE 17.18.x transceiver monitoring (caveat),63,,,,,iosxe-c9300-dom-minimum iosxe-c9300-monitor-interval
-iosxe,Interfaces,Ethernet pause,H,,,,,,,iosxe-lab-c9300-pause-receive
+iosxe,Interfaces,Ethernet pause,H,Catalyst 4500 IOS XE 3.11.xE (documented),1632,,,,,iosxe-gigabit-pause-both-desired iosxe-gigabit-pause-receive-desired iosxe-gigabit-pause-receive-only iosxe-gigabit-pause-send-desired iosxe-gigabit-pause-send-only iosxe-lab-c9300-pause-receive
 iosxe,Interfaces,NIC offload,?,,,,,,,
 iosxe,Interfaces,Hardware flow offload,?,,,,,,,
 iosxe,Interfaces,Breakout and lanes,H,,,,,,,iosxe-c9300-breakout-4x10 iosxe-c9300-breakout-port1-variant iosxe-c9300-breakout-stack iosxe-c9300x-nm4c-breakout
@@ -461,7 +461,7 @@ iosxe_sdwan,Interfaces,Administrative state,C,,,enabled-false enabled-true,,,,
 iosxe_sdwan,Interfaces,Frame size,C,cEdge qualified CLI guide (documented),140,mtu-1500 mtu-9000 mtu-9216,,,,
 iosxe_sdwan,Interfaces,Port speed and duplex,H,cEdge qualified CLI guide (documented) / IOS XE Catalyst SD-WAN 26.2.1 RJ45 (documented),139 763,,,,,iosxe-sdwan-c8200-physical-negotiation iosxe-sdwan-port-settings-autoneg iosxe-sdwan-port-settings-duplex iosxe-sdwan-port-settings-duplex-autoneg iosxe-sdwan-port-settings-fixed-rj45 iosxe-sdwan-port-settings-fixed-speed iosxe-sdwan-port-settings-speed-autoneg iosxe-sdwan-port-settings-speed-duplex
 iosxe_sdwan,Interfaces,Optics and PHY,H,,,,,,,iosxe-sdwan-c8300-sfpplus iosxe-sdwan-c8500-sfp-fiber iosxe-sdwan-c8500-sfpplus-off
-iosxe_sdwan,Interfaces,Ethernet pause,?,,,,,,,
+iosxe_sdwan,Interfaces,Ethernet pause,H,IOS XE Catalyst SD-WAN qualified interface commands 17.2.1v (documented) / Cisco managed Gigabit Ethernet with a physical link partner (caveat),1629 1630,,,,,iosxe-sdwan-gigabit-pause-advertise iosxe-sdwan-gigabit-pause-disabled iosxe-sdwan-gigabit-pause-disabled-short
 iosxe_sdwan,Interfaces,NIC offload,?,,,,,,,
 iosxe_sdwan,Interfaces,Hardware flow offload,?,,,,,,,
 iosxe_sdwan,Interfaces,Breakout and lanes,H,cEdge qualified CLI guide (documented),144,,,,,iosxe-sdwan-breakout-all-ports-variant iosxe-sdwan-breakout-native-port-4-variant iosxe-sdwan-subslot-10g-lanes

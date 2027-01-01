@@ -81,7 +81,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Frame size | P | — | — | [Vector 3](../../fixtures/typed/ios.json#L1859) | System MTU, L2/L3 MTU, jumbo, MSS, DF and encapsulation overhead |
 | Port speed and duplex | H | — | — | [Plan 2](../../fixtures/hardware/ios.json#L30) | Autonegotiation, advertise sets, forced mode and partner mismatch |
 | Optics and PHY | H | [caveat 62](#source-62) | — | [Plan 1](../../fixtures/hardware/ios.json#L147) | Media type, DOM, laser controls, FEC, polarity and signal loss |
-| Ethernet pause | H | — | — | [Plan 2](../../fixtures/hardware/ios.json#L102) | Transmit and receive control, advertisement, peer response and pause counters |
+| Ethernet pause | H | [documented 1631](#source-1631) | — | [Plan 7](../../fixtures/hardware/ios.json#L102) | Transmit and receive control, advertisement, peer response and pause counters |
 | NIC offload | ? | — | — | — | Checksum, segmentation, merging, switchdev, driver capability and packet captures |
 | Hardware flow offload | ? | — | — | — | Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback |
 | Breakout and lanes | H | [documented 1125](#source-1125) · [documented 1126](#source-1126) | — | [Plan 7](../../fixtures/hardware/ios.json#L444) | Profile selection, child interfaces, naming, reload and dependency order |
@@ -558,3 +558,9 @@ An earlier IR800 guide documents the VDS allocation as 10 to 90 percent of a sha
 **documented** · [IR800 Guest OS configuration guide, client and services](https://www.cisco.com/c/en/us/td/docs/routers/access/800/829/software/configuration/guide/b_IR800config/b_guestos.html)
 
 Classic IOS uses GigabitEthernet2 on the IR809 and GigabitEthernet5 on the IR829 for Guest OS. Verify IPv6 guest registration, login method list and Host Device Management package on that hardware. Automatic recovery may reinstall the guest.
+
+### Source 1631
+
+**documented** · [Catalyst 6500 IOS 15.4SY](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup6T/15_3_sy_swcg_6T/configuring_interfaces.html)
+
+Gigabit Ethernet send and receive each permit on, off and desired. A negotiated request alone cannot prove active pause behavior.

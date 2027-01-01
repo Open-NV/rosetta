@@ -1,0 +1,4 @@
+Port   Send-Flowcontrol   Receive-Flowcntl   RxPause   TxPause
+       Admin   Oper       Admin   Oper
+-----  ----------------   ----------------   -------   -------
+3/7    desired on         desired off        0         42

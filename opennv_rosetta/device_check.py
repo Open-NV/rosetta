@@ -1495,6 +1495,22 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         )
     ):
         issues.add("ethernet-port-and-peer-review-required")
+        if any(
+            "desired"
+            in (
+                cfg.get("ethernet", {}).get("send-pause"),
+                cfg.get("ethernet", {}).get("receive-pause"),
+            )
+            for cfg in port_configs
+        ):
+            issues.add("cisco-pause-negotiated-direction-review-required")
+        if profile == "iosxe_sdwan" and any(
+            port["name"].lower().startswith("gigabitethernet")
+            and "autonegotiation" in port["config"].get("ethernet", {})
+            and "port-settings" not in port["config"]["ethernet"]
+            for port in device.get("interfaces", {}).get("interface", [])
+        ):
+            issues.add("managed-gigabit-pause-advertisement-and-partner-review-required")
         if profile == "iosxe_sdwan" and any(
             port["name"].lower().startswith("tengigabitethernet")
             and "autonegotiation" in port["config"].get("ethernet", {})

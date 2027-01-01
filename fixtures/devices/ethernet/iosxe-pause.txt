@@ -1,0 +1,4 @@
+Port   Send FlowControl   Receive FlowControl   RxPause   TxPause
+       admin   oper       admin   oper
+-----  ------- --------   ------- --------      -------   -------
+Gi3/8  desired off        desired on            38        0

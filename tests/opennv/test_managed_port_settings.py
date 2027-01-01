@@ -144,9 +144,9 @@ def test_managed_sfp_template_retains_explicit_off_and_on(command, enabled):
 
 
 @pytest.mark.parametrize(
-    "port", ["GigabitEthernet0/0/4", "TenGigabitEthernet0/1", "TenGigabitEthernet0/0/4.10"]
+    "port", ["FastEthernet0/0/4", "TenGigabitEthernet0/1", "TenGigabitEthernet0/0/4.10"]
 )
-def test_managed_sfp_explicit_off_does_not_extend_to_other_ports(port):
+def test_managed_negotiation_off_rejects_unqualified_port_types(port):
     with pytest.raises(ConfigError):
         parse("iosxe_sdwan", native("no negotiation auto", port=port))
 

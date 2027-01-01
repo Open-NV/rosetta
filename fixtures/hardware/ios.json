@@ -808,5 +808,50 @@
     "native": "interface GigabitEthernet5\n ip address 192.0.2.1 255.255.255.252\n ipv6 address autoconfig\n ipv6 enable\n no shutdown\niox client enable interface GigabitEthernet5\nno iox recovery-enable\nip dhcp pool LAB-IOX\n network 192.0.2.0 255.255.255.252\n default-router 192.0.2.1",
     "scope": "Cisco IR829 example with an internal Ethernet client interface and IPv4 DHCP pool. Confirm model-specific syntax and addressing.",
     "verification": "In an offline lab, verify interface state, IPv4 /30 connectivity, IPv6 autoconfiguration, DHCP lease and gateway, IOx registration and disabled recovery."
+  },
+  {
+    "id": "ios-gigabit-pause-both-desired",
+    "feature": "Ethernet pause",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup6T/15_3_sy_swcg_6T/configuring_interfaces.html",
+    "assumption": "Either direction can negotiate independently. Verify the actual media and both partners before assuming support.",
+    "native": "interface GigabitEthernet3/3\n flowcontrol send desired\n flowcontrol receive desired\n",
+    "scope": "Catalyst 6500 running IOS 15.4SY with a supported Gigabit Ethernet port and isolated physical partner.",
+    "verification": "Compare the saved commands with administrative and operational pause settings at both ends. Record receive and transmit counter changes for each direction under controlled load, then restore the original settings."
+  },
+  {
+    "id": "ios-gigabit-pause-send-only",
+    "feature": "Ethernet pause",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup6T/15_3_sy_swcg_6T/configuring_interfaces.html",
+    "assumption": "The port requests transmission of pause frames and ignores received pause. A peer must support the complementary directions.",
+    "native": "interface GigabitEthernet3/4\n flowcontrol send on\n flowcontrol receive off\n",
+    "scope": "Catalyst 6500 running IOS 15.4SY with a supported Gigabit Ethernet port and isolated physical partner.",
+    "verification": "Compare the saved commands with administrative and operational pause settings at both ends. Record receive and transmit counter changes for each direction under controlled load, then restore the original settings."
+  },
+  {
+    "id": "ios-gigabit-pause-receive-only",
+    "feature": "Ethernet pause",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup6T/15_3_sy_swcg_6T/configuring_interfaces.html",
+    "assumption": "Explicit send off and receive on apply only to the specified module. Never substitute an assumed default for either setting.",
+    "native": "interface GigabitEthernet3/5\n flowcontrol receive on\n flowcontrol send off\n",
+    "scope": "Catalyst 6500 running IOS 15.4SY with a supported Gigabit Ethernet port and isolated physical partner.",
+    "verification": "Compare the saved commands with administrative and operational pause settings at both ends. Record receive and transmit counter changes for each direction under controlled load, then restore the original settings."
+  },
+  {
+    "id": "ios-gigabit-pause-send-desired",
+    "feature": "Ethernet pause",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup6T/15_3_sy_swcg_6T/configuring_interfaces.html",
+    "assumption": "Leave local receive behavior unspecified. Negotiated transmission depends on peer advertisement.",
+    "native": "interface GigabitEthernet3/6\n flowcontrol send desired\n",
+    "scope": "Catalyst 6500 running IOS 15.4SY with a supported Gigabit Ethernet port and isolated physical partner.",
+    "verification": "Compare the saved commands with administrative and operational pause settings at both ends. Record receive and transmit counter changes for each direction under controlled load, then restore the original settings."
+  },
+  {
+    "id": "ios-gigabit-pause-receive-desired",
+    "feature": "Ethernet pause",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup6T/15_3_sy_swcg_6T/configuring_interfaces.html",
+    "assumption": "Preserve negotiated reception separately from an explicit on or off. A supported full-duplex port is assumed.",
+    "native": "interface GigabitEthernet3/7\n flowcontrol receive desired\n",
+    "scope": "Catalyst 6500 running IOS 15.4SY with a supported Gigabit Ethernet port and isolated physical partner.",
+    "verification": "Compare the saved commands with administrative and operational pause settings at both ends. Record receive and transmit counter changes for each direction under controlled load, then restore the original settings."
   }
 ]

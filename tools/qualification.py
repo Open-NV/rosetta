@@ -494,6 +494,10 @@ LAB_OBJECTIVES = {
         "Use supported alarm simulation on an isolated chassis to verify fan, power and "
         "temperature events, clearance and logs"
     ),
+    ("iosxe_sdwan", "Ethernet pause"): (
+        "Check Manager preview and Gigabit Ethernet negotiation on both ends. Compare "
+        "advertised pause capability, active send and receive settings and pause counters"
+    ),
     ("iosxe_sdwan", "Ethernet WAN"): (
         "Preview and attach the intended transport or service VPN on the managed edge. Check "
         "VLAN tags, underlay MTU, route isolation, loss and rollback"

@@ -4,9 +4,9 @@ Rosetta records explicit port settings in `interfaces/interface/config/ethernet`
 
 | Profile | What the model records | Dependencies to check |
 |---|---|---|
-| [IOS](../fixtures/hardware/ios.json) | Numeric or automatic speed, duplex, receive pause, UDLD port state, transceiver polling | Copper and optical modes vary by port. The [CGS 2520 polling case](https://www.cisco.com/c/en/us/td/docs/switches/connectedgrid/cgs2520/software/release/15-2-3-ea/tempwrdom.html) uses 30–599 seconds. |
-| [Autonomous XE](../fixtures/hardware/iosxe.json) | Separate controls or a combined `port-settings` command, receive pause, UDLD interval and port state, optics polling | The [Catalyst 9300 combined form](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/int_hw/b_1718_int_and_hw_9300_cg/configuring_interface_characteristics.html) orders speed, duplex and negotiation. Its [17.13 polling example](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-13/command_reference/b_1713_9300_cr/interface_and_hardware_commands.pdf#page=68) uses 300–3600 seconds. |
-| [Managed XE](../fixtures/hardware/iosxe_sdwan.json) | Explicit negotiation controls on 10G SFP+ ports and selected 26.2.1 RJ45 `port-settings` combinations | Confirm [qualified syntax](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html), controller ownership, preview, attachment and deployed configuration for the exact model. |
+| [IOS](../fixtures/hardware/ios.json) | Numeric or automatic speed, duplex, Gigabit Ethernet send and receive pause, UDLD port state, transceiver polling | Copper and optical modes vary by port. The [CGS 2520 polling case](https://www.cisco.com/c/en/us/td/docs/switches/connectedgrid/cgs2520/software/release/15-2-3-ea/tempwrdom.html) uses 30–599 seconds. |
+| [Autonomous XE](../fixtures/hardware/iosxe.json) | Separate controls or a combined `port-settings` command, Gigabit Ethernet send and receive pause, UDLD interval and port state, optics polling | The [Catalyst 9300 combined form](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/int_hw/b_1718_int_and_hw_9300_cg/configuring_interface_characteristics.html) orders speed, duplex and negotiation. Its [17.13 polling example](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-13/command_reference/b_1713_9300_cr/interface_and_hardware_commands.pdf#page=68) uses 300–3600 seconds. |
+| [Managed XE](../fixtures/hardware/iosxe_sdwan.json) | Negotiation on Gigabit Ethernet and 10G SFP+ ports and selected 26.2.1 RJ45 `port-settings` combinations | Confirm [qualified syntax](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html), controller ownership, preview, attachment and deployed configuration for the exact model. |
 | [NX-OS](../fixtures/hardware/nxos.json) | 25G negotiation, RS-IEEE FEC, receive pause, UDLD feature and aggressive mode | [Copper 25G](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-105x/m_configuring_basic_interface_parameters_93x.html) requires a matching negotiated link. The disabled variant is a negative test. |
 | [IOS XR](../fixtures/hardware/iosxr.json) | Speed, ingress flow control, standard FEC and explicit carrier timers | The [Cisco 8000 carrier-delay reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/ethernet-interface-commands.html) gives an effective floor of 10 ms. Smaller configured values trigger review. Separate timer commands can overwrite each other, so the parser requires a single statement. |
 | [EOS](../fixtures/hardware/eos.json) | Numeric speed and duplex with optional forced or auto mode, independent pause directions, open error correction and upstream/downstream tracking roles | Consult the [Ethernet ports guide](https://www.arista.com/en/um-eos/eos-ethernet-ports) for media and breakout constraints. Confirm sibling lanes are unused before any isolated breakout test. |
@@ -14,6 +14,36 @@ Rosetta records explicit port settings in `interfaces/interface/config/ethernet`
 | [VyOS](../fixtures/hardware/vyos.json) | Numeric or automatic speed, duplex, disabled flow control and disabled link detection | Check [Ethernet configuration](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) and NIC driver support. [The guest trial](../fixtures/captures/vyos/links/) verified commit and readback of disabled link detection. |
 
 `check-device` reports configuration equality separately from hardware review. The [cEOS trials](../fixtures/captures/eos/link/) show why this matters. A 100 Mbps command persisted where a 1 Gbps command was rejected. The virtual guest retained both pause directions. These results cannot measure advertised capabilities, link stability, pause response or errors on a wire.
+
+## Ethernet pause
+
+A congested port can send a pause frame to ask its neighbor to slow down. Check each direction separately. The sender needs a neighbor that honors the request.
+
+On supported [IOS Catalyst 6500](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup6T/15_3_sy_swcg_6T/configuring_interfaces.html) and [standalone IOS XE Catalyst 4500](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst4500/XE3-11-0E/command/reference/xe-311-cmd/ch2a_ins.html) ports, `flowcontrol send` and `flowcontrol receive` set the two directions. Rosetta stores `on` as `true`, `off` as `false` and `desired` as `"desired"` in `send-pause` and `receive-pause`. With `desired`, check the negotiated result. An omitted command leaves that direction unspecified. Use explicit settings in the saved config. Rosetta does not interpret `no flowcontrol` as a fixed value.
+
+Rosetta limits the new send and `desired` forms to Gigabit Ethernet ports. Check the switch model, module and release first. The [Catalyst 3850 reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-xe-3se-3850-cr-book.pdf#page=38) documents port restrictions and the [Catalyst 9200 guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/26-x/configuration_guide/int_hw/b_26x_int_and_hw_9200_cg/configuring_interface_characteristics.html) describes receive-only control.
+
+For [SD-WAN managed IOS XE](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html), `negotiation auto` on Gigabit Ethernet allows the port to advertise speed, duplex and flow control. Rosetta records the negotiation setting alone. It writes both `no negotiation` and `no negotiation auto` as `no negotiation auto`. Disabling negotiation leaves the actual pause directions unknown. Check the controller preview, saved device configuration and both ends of the link.
+
+### Compare two saved port reports
+
+These **synthetic** examples follow the [IOS `show port flowcontrol`](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/lanswitch/command/lsw-cr-book/lsw-s1.html) and [standalone IOS XE `show flowcontrol`](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst4500/XE3-10-0E/command/reference/xe-310-cmd/show1.html) tables. Run from the repository root with Rosetta installed.
+
+```sh
+rosetta check-ethernet-pair ios fixtures/devices/ethernet/ios-pause.cfg \
+  iosxe fixtures/devices/ethernet/iosxe-pause.cfg \
+  --left-flowcontrol fixtures/devices/ethernet/ios-pause.txt \
+  --right-flowcontrol fixtures/devices/ethernet/iosxe-pause.txt
+```
+
+| Port | Configured send / receive | Reported send / receive |
+|---|---|---|
+| [IOS 3/7](../fixtures/devices/ethernet/ios-pause.txt) | desired / desired | on / off |
+| [IOS XE Gi3/8](../fixtures/devices/ethernet/iosxe-pause.txt) | desired / desired | off / on |
+
+The check passes. IOS can send pause frames and IOS XE reports that it will honor them. Neither port uses pause in the reverse direction. If the IOS XE receiver reports `off` while IOS sends, the check fails.
+
+For your own comparison, save just the two header lines, separator and Gigabit Ethernet rows in the same format. Omit prompts and command echoes. One table lets Rosetta check that port against its saved settings. Both tables let it compare each sender with the opposite receiver. A disagreement or a mismatch with a fixed setting fails the check. Each snapshot can cover a different time period, so Rosetta checks the counter format and leaves `pause-counter-history-unverified` for review. Measure changes under controlled load on physical ports to verify that traffic actually pauses.
 
 ## Physical verification
 
@@ -87,4 +117,4 @@ The [Cisco upgrade and template guide](https://www.cisco.com/c/en/us/td/docs/rou
 | C8500-12X, 17.6.4, supported 1GE SFP | `negotiation auto` | Check the detected speed and partner on the 10G interface. |
 | C8300, 17.15.1 or later, 10GE SFP+ | `negotiation auto` | Check Manager delivery, effective link type and traffic at both ends. |
 
-The guide also identifies the C8500L-8S4X at the 17.15.1 boundary. On some combinations the reported link type stays forced regardless of the configured value. The [C8500 bay guide](https://www.cisco.com/c/en/us/td/docs/routers/cloud_edge/c8500/software-configuration-guide/c8500-software-config-guide/overview-of-c8500/bay-configuration-c8500-12x4qc.html) explains why a 1G module can retain a TenGigabitEthernet interface name. Confirm the exact PID, slot and software release in the [transceiver matrix](https://tmgmatrix.cisco.com/). The parser constrains the standalone negative form in the managed profile to a three-component TenGigabitEthernet port. It cannot determine the installed optic. These are documentation-based examples awaiting a managed edge and physical peer.
+The guide also identifies the C8500L-8S4X at the 17.15.1 boundary. On some combinations the reported link type stays forced regardless of the configured value. The [C8500 bay guide](https://www.cisco.com/c/en/us/td/docs/routers/cloud_edge/c8500/software-configuration-guide/c8500-software-config-guide/overview-of-c8500/bay-configuration-c8500-12x4qc.html) explains why a 1G module can retain a TenGigabitEthernet interface name. Confirm the exact PID, slot and software release in the [transceiver matrix](https://tmgmatrix.cisco.com/). For these 10G examples, the managed profile accepts `no negotiation auto` on a three-component TenGigabitEthernet port. The [Gigabit Ethernet forms](#ethernet-pause) have their own rules. It cannot determine the installed optic. These are documentation-based examples awaiting a managed edge and physical peer.

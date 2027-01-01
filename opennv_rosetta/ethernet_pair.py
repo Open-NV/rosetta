@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
+from . import cisco_pause
 from .ethernet import CATALYST, PORTS, XR_MTU, xr_mtu_review, xr_payload
 from .model import ROOT, ConfigError
 from .parsers import parse
@@ -163,6 +164,7 @@ def _endpoint(profile, text, selected):
         raise ConfigError("Expected one unambiguous Ethernet port")
     config = ports[0]["config"]
     values = dict(config.get("ethernet", {}))
+    values["port-name"] = ports[0]["name"]
     values["switching"] = _vlans(profile, model[ROOT], config)
     if profile == "sonic":
         for field, key in (
@@ -236,9 +238,17 @@ def _compare_mtu(left, a, right, b, issues, reviews, compared):
 
 
 def check_ethernet_pair(
-    left_profile, left, right_profile, right, *, left_port=None, right_port=None
+    left_profile,
+    left,
+    right_profile,
+    right,
+    *,
+    left_port=None,
+    right_port=None,
+    left_flowcontrol=None,
+    right_flowcontrol=None,
 ):
-    """Compare explicit intent only. Never return input interface names or configuration."""
+    """Compare saved intent and optional Cisco pause observations without exposing inputs."""
     reviews = {"physical-link-and-negotiated-state-unverified"}
     issues = set()
     compared = set()
@@ -247,6 +257,20 @@ def check_ethernet_pair(
         b = _endpoint(right_profile, right, right_port)
     except (ConfigError, ValueError, TypeError, KeyError, IndexError, RecursionError):
         return EthernetPairResult(False, ("invalid-or-ambiguous-endpoint",), tuple(reviews), ())
+
+    for side, profile, settings, text in (
+        ("left", left_profile, a, left_flowcontrol),
+        ("right", right_profile, b, right_flowcontrol),
+    ):
+        if text is None:
+            continue
+        try:
+            table = cisco_pause.read_table(profile, settings["port-name"], text)
+        except ConfigError:
+            issues.add(f"pause-{side}-invalid-observation")
+            continue
+        settings["observed-pause"] = table
+        cisco_pause.compare(side, settings, table, issues, reviews, compared)
 
     if a.get("enabled") is False or b.get("enabled") is False:
         issues.add("port-administratively-disabled")
@@ -279,9 +303,19 @@ def check_ethernet_pair(
 
     # Each transmitting port is compared to the receiver on the opposite end.
     for direction, sender, receiver in (("left-to-right", a, b), ("right-to-left", b, a)):
+        if "observed-pause" in sender and "observed-pause" in receiver:
+            tx = sender["observed-pause"]["send"][1]
+            rx = receiver["observed-pause"]["receive"][1]
+            if "disagree" not in (tx, rx):
+                compared.add("pause-" + direction + "-operational")
+                if tx == "on" and rx == "off":
+                    issues.add("pause-" + direction + "-active-receiver-disabled")
+        elif "desired" in (sender.get("send-pause"), receiver.get("receive-pause")):
+            reviews.add("pause-" + direction + "-negotiation-unverified")
         if "send-pause" in sender and "receive-pause" in receiver:
-            compared.add("pause-" + direction)
-            if sender["send-pause"] and not receiver["receive-pause"]:
+            if "desired" not in (sender["send-pause"], receiver["receive-pause"]):
+                compared.add("pause-" + direction)
+            if sender["send-pause"] is True and receiver["receive-pause"] is False:
                 issues.add("pause-" + direction + "-receiver-disabled")
         elif "send-pause" in sender or "receive-pause" in receiver:
             reviews.add("pause-" + direction + "-incomplete")

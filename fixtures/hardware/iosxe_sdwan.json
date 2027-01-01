@@ -1555,5 +1555,32 @@
     "native": "interface TenGigabitEthernet0/0/1\n negotiation auto\n",
     "scope": "C8500-12X running IOS XE SD-WAN 17.6.4 with a 1GE optical SFP in the 10G port",
     "verification": "Check the transceiver PID and release against Cisco compatibility data. Compare the Manager preview and push result with show running-config interface TenGigabitEthernet0/0/1, then check link type, speed, errors and successful two-way traffic with the intended peer."
+  },
+  {
+    "id": "iosxe-sdwan-gigabit-pause-advertise",
+    "feature": "Ethernet pause",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html",
+    "assumption": "The spaced interface form is from the qualified example. Automatic negotiation includes pause capability. It does not specify either active direction.",
+    "native": "interface GigabitEthernet 1\n negotiation auto\n",
+    "scope": "Cisco IOS XE Catalyst SD-WAN qualified CLI template, 17.2.1v or supported successor with a supported Gigabit Ethernet port and isolated physical partner.",
+    "verification": "On an isolated physical pair, compare Manager preview and both device configuration views. Record advertised pause, active directions, speed and duplex and per-end pause counters before and after a controlled test."
+  },
+  {
+    "id": "iosxe-sdwan-gigabit-pause-disabled",
+    "feature": "Ethernet pause",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html",
+    "assumption": "Explicitly disable automatic negotiation on a supported port. The peer, media, speed and duplex must be checked before a link change.",
+    "native": "interface GigabitEthernet0/0/3\n no negotiation auto\n",
+    "scope": "Cisco IOS XE Catalyst SD-WAN qualified CLI template, 17.2.1v or supported successor with a supported Gigabit Ethernet port and isolated physical partner.",
+    "verification": "On an isolated physical pair, compare Manager preview and both device configuration views. Record advertised pause, active directions, speed and duplex and per-end pause counters before and after a controlled test."
+  },
+  {
+    "id": "iosxe-sdwan-gigabit-pause-disabled-short",
+    "feature": "Ethernet pause",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html",
+    "assumption": "Short negative form from the optional auto syntax. Rosetta emits the full negative form. Confirm the Manager preview and device meaning agree.",
+    "native": "interface GigabitEthernet 0/0/5\n no negotiation\n",
+    "scope": "Cisco IOS XE Catalyst SD-WAN qualified CLI template, 17.2.1v or supported successor with a supported Gigabit Ethernet port and isolated physical partner.",
+    "verification": "On an isolated physical pair, compare Manager preview and both device configuration views. Record advertised pause, active directions, speed and duplex and per-end pause counters before and after a controlled test."
   }
 ]
