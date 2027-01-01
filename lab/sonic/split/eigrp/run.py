@@ -15,7 +15,7 @@ from lab.sonic.split.eigrp.guest import PORTS, STEPS
 BASE = Path(__file__).resolve().parent
 OWNER = "opennv.rosetta.sonic.eigrp"
 SOURCES = {
-    "guest.py": "eff54cf752582e3af39a57685fadec0e394dcef68cc869048af2ba1a7ebbb8a5",
+    "guest.py": "d18fc2bf480971ee8db0f72487aed46145007595a50a1e34f07c31c0292d12a4",
     "../interior/guest.py": "00f078f820da1a0575a97d92bce985c8a353edfcd13067bb86efa0e724d63607",
     "red-frr.cfg": "a67f2c51481c5d80dbe55c039336e3a78b8865dceff2448a6406fbcbe6efdfb3",
     "blue-frr.cfg": "5584626c28adec051f692ad46131b5c57d7c70a4b61b477dfdcf4352b3e563df",

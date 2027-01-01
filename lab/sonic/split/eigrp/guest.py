@@ -127,7 +127,62 @@ def measure(base, lab, result):
     for stage, changes in STEPS.items():
         result["phase"] = stage
         for side in base["SIDES"]:
-            if changes:
+            if stage == "default":
+                # Check the individual interactive command separately from the
+                # complete file load. A negative result must not disappear.
+                path = str(base["ROOT"] / side)
+                proc = base["command"](
+                    [
+                        *lab.ns[side],
+                        "vtysh",
+                        "--config_dir",
+                        "/tmp/" + side,
+                        "--vty_socket",
+                        path,
+                        "-c",
+                        "configure terminal",
+                        "-c",
+                        "router eigrp 100",
+                        "-c",
+                        "passive-interface default",
+                    ],
+                    check=False,
+                )
+                if (
+                    proc.returncode == 1
+                    and proc.stdout.strip() == "% Configuration failed.\n\nError type: validation"
+                ):
+                    outcome = "validation-rejected"
+                else:
+                    require(proc.returncode == 0 and not proc.stdout.strip())
+                    outcome = "accepted"
+                    lab.vty(
+                        side,
+                        "-c",
+                        "configure terminal",
+                        "-c",
+                        "router eigrp 100",
+                        "-c",
+                        "no passive-interface default",
+                    )
+                require(not proc.stderr.strip())
+                result.setdefault("interactive_default", {})[side] = outcome
+                f = Path("/tmp") / (side + "-default.conf")
+                lines = lab.source[side].splitlines()
+                f.write_text(
+                    "\n".join(
+                        [
+                            *lines[:2],
+                            *(" " + cmd for cmd in changes[:2]),
+                            *lines[2:-1],
+                            " " + changes[2],
+                            "!",
+                            "",
+                        ]
+                    )
+                )
+                lab.vty(side, "-f", str(f))
+            elif changes:
                 opts = [item for cmd in changes for item in ("-c", cmd)]
                 lab.vty(side, "-c", "configure terminal", "-c", "router eigrp 100", *opts)
         start = time.monotonic()
