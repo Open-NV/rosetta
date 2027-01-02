@@ -1,10 +1,10 @@
 {
   "ietf-yang-library:modules-state": {
-    "module-set-id": "opennv-sonic-frr-bgp-2027-01-01",
+    "module-set-id": "opennv-sonic-frr-bgp-2027-01-02",
     "module": [
       {
         "name": "opennv-sonic-frr-bgp",
-        "revision": "2027-01-01",
+        "revision": "2027-01-02",
         "conformance-type": "implement"
       }
     ]

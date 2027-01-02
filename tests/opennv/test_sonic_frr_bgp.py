@@ -118,7 +118,7 @@ def test_rejects_invalid_asn_duplicate_or_unresolved_statements(native):
         lambda data: data[ROOT].update({"unexpected": True}),
         lambda data: data[ROOT]["neighbor"].append({"address": "192.0.2.102", "remote-as": 64512}),
         lambda data: data[ROOT]["afi-safi"].append(
-            {"name": "ipv4-unicast", "activate": ["192.0.2.102"]}
+            {"name": "ipv4-multicast", "activate": ["192.0.2.102"]}
         ),
     ],
 )

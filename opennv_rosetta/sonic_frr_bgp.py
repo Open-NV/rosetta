@@ -1,4 +1,4 @@
-"""Offline adapter for a standalone FRR FlowSpec and BGP-LS routing file."""
+"""Offline adapter for a standalone FRR unicast, FlowSpec and BGP-LS routing file."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ import json
 import re
 from copy import deepcopy
 from functools import lru_cache
-from ipaddress import ip_address
+from ipaddress import ip_address, ip_network
 from pathlib import Path
 
 from yangson.datamodel import DataModel
@@ -17,6 +17,8 @@ from .model import ConfigError
 
 ROOT = "opennv-sonic-frr-bgp:bgp-config"
 _FAMILIES = {
+    "ipv4-unicast": "ipv4 unicast",
+    "ipv6-unicast": "ipv6 unicast",
     "ipv4-flowspec": "ipv4 flowspec",
     "ipv6-flowspec": "ipv6 flowspec",
     "link-state": "link-state link-state",
@@ -65,6 +67,25 @@ def validate(candidate: object) -> None:
             if _address(neighbor["address"]) != neighbor["address"]:
                 raise _bad()
         for family in config["afi-safi"]:
+            name = family["name"]
+            if name in {"ipv4-unicast", "ipv6-unicast"}:
+                expected_version = 4 if name == "ipv4-unicast" else 6
+                if set(family) - {"name", "activate", "network"}:
+                    raise _bad()
+                if not family.get("activate") and not family.get("network"):
+                    raise _bad()
+                networks = family.get("network", [])
+                if len(networks) != len(set(networks)):
+                    raise _bad()
+                for prefix in networks:
+                    if not isinstance(prefix, str) or "%" in prefix:
+                        raise _bad()
+                    try:
+                        network = ip_network(prefix, strict=True)
+                    except ValueError:
+                        raise _bad() from None
+                    if network.version != expected_version or str(network) != prefix:
+                        raise _bad()
             if "local-install" in family:
                 ports = family["local-install"]
                 if not ports or ("any" in ports and len(ports) != 1):
@@ -98,11 +119,15 @@ def _family_line(family, words):
     match words:
         case ["neighbor", addr, "activate"]:
             family["activate"].append(_address(addr))
-        case ["local-install", port]:
+        case ["network", prefix] if family["name"] in {"ipv4-unicast", "ipv6-unicast"}:
+            family.setdefault("network", []).append(prefix)
+        case ["local-install", port] if family["name"] in {"ipv4-flowspec", "ipv6-flowspec"}:
             family.setdefault("local-install", []).append(port)
-        case ["distribute", "bgp-fabric-link-state"]:
+        case ["distribute", "bgp-fabric-link-state"] if family["name"] == "link-state":
             _once(family, "fabric", {})
-        case ["distribute", "bgp-fabric-link-state", "instance-id", ident]:
+        case ["distribute", "bgp-fabric-link-state", "instance-id", ident] if (
+            family["name"] == "link-state"
+        ):
             _once(family, "fabric", {"instance-id": ident})
         case _:
             raise _bad()
@@ -186,7 +211,8 @@ def render(candidate: dict) -> str:
             if "instance-id" in family["fabric"]:
                 command += f" instance-id {family['fabric']['instance-id']}"
             lines.append(command)
-        lines.extend(f"  neighbor {addr} activate" for addr in family["activate"])
+        lines.extend(f"  neighbor {addr} activate" for addr in family.get("activate", []))
+        lines.extend(f"  network {prefix}" for prefix in family.get("network", []))
         lines.extend(f"  local-install {port}" for port in family.get("local-install", []))
         lines.append(" exit-address-family")
     lines.append("exit")

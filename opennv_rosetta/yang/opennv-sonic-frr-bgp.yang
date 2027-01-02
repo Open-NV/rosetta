@@ -5,8 +5,13 @@ module opennv-sonic-frr-bgp {
 
   organization "OpenNV";
   description
-    "A standalone FRRouting BGP file for FlowSpec reception and BGP-LS
+    "A standalone FRRouting BGP file for unicast and FlowSpec routing and BGP-LS
      fabric export. The SONiC configuration database is managed separately.";
+
+  revision 2027-01-02 {
+    description "Add selected IPv4 and IPv6 unicast controls.";
+    reference "https://docs.frrouting.org/en/stable-10.7/bgp.html";
+  }
 
   revision 2027-01-01 {
     description "Add selected IPv4 and IPv6 FlowSpec and BGP-LS controls.";
@@ -48,9 +53,12 @@ module opennv-sonic-frr-bgp {
     }
     list afi-safi {
       key "name";
+      must "activate or network";
       min-elements 1;
       leaf name {
         type enumeration {
+          enum ipv4-unicast;
+          enum ipv6-unicast;
           enum ipv4-flowspec;
           enum ipv6-flowspec;
           enum link-state;
@@ -60,10 +68,14 @@ module opennv-sonic-frr-bgp {
         type leafref {
           path "../../neighbor/address";
         }
-        min-elements 1;
+      }
+      leaf-list network {
+        when "../name = 'ipv4-unicast' or ../name = 'ipv6-unicast'";
+        type string;
+        description "Canonical IPv4 or IPv6 network prefix advertised by this address family.";
       }
       leaf-list local-install {
-        when "../name != 'link-state'";
+        when "../name = 'ipv4-flowspec' or ../name = 'ipv6-flowspec'";
         type string {
           pattern 'any|Ethernet(0|[1-9][0-9]{0,6})';
         }
