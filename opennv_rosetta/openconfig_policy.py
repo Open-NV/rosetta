@@ -10,6 +10,8 @@ from .policy import LIST_PLATFORMS, decimal, validate_rule
 ROOT = "openconfig-routing-policy:routing-policy"
 POLICY_PLATFORMS = LIST_PLATFORMS | {"vyos", "iosxr", "sonic"}
 SESSION_PLATFORMS = {"ios", "iosxe", "eos"}
+LOCAL_PREF_PLATFORMS = SESSION_PLATFORMS
+_BGP_ACTIONS = "openconfig-bgp-policy:bgp-actions"
 ATTACHMENTS = {"route-map-in": "import-policy", "route-map-out": "export-policy"}
 XR_ATTACHMENTS = {"route-policy-in": "import-policy", "route-policy-out": "export-policy"}
 _RESULTS = {"permit": "ACCEPT_ROUTE", "deny": "REJECT_ROUTE"}
@@ -56,7 +58,7 @@ def _member(row, index):
     return {**keys, "config": dict(keys)}
 
 
-def _definition(group, families):
+def _definition(group, families, platform):
     name = group["name"]
     if group.keys() != {"name", "statement"} or not group["statement"]:
         raise ConfigError("Expected an ordered route map")
@@ -73,7 +75,13 @@ def _definition(group, families):
             "config": {"name": key},
             "actions": {"config": {"policy-result": _RESULTS[row["action"]]}},
         }
-        extra = row.keys() - {"sequence", "action"}
+        extra = row.keys() - {"sequence", "action", "local-preference"}
+        if "local-preference" in row:
+            if (platform is not None and platform not in LOCAL_PREF_PLATFORMS) or row[
+                "action"
+            ] != "permit":
+                raise ConfigError("Target cannot preserve this local-preference action")
+            item["actions"][_BGP_ACTIONS] = {"config": {"set-local-pref": row["local-preference"]}}
         if not extra:
             if row is not group["statement"][-1] or not family:
                 raise ConfigError("Only a final fallback after a prefix match may be unconditional")
@@ -81,14 +89,22 @@ def _definition(group, families):
             kind = next((af for af, field in _MATCH.items() if extra == {field}), None)
             if not kind or family not in (None, kind):
                 raise ConfigError("Expected a single address family and only prefix-list matches")
+            if "local-preference" in row and kind != "ipv4":
+                raise ConfigError("Local preference requires an IPv4 prefix-list match")
             family = kind
             match = row[_MATCH[kind]]
             if families.get(match) != family:
                 raise ConfigError("A route-map match requires its own same-family prefix list")
             condition = {"prefix-set": match, "match-set-options": "ANY"}
             item["conditions"] = {"match-prefix-set": {"config": condition}}
+        if "local-preference" in row and "conditions" not in item:
+            raise ConfigError("Local preference requires a prefix-list match")
         statements.append(item)
-    return {"name": name, "config": {"name": name}, "statements": {"statement": statements}}, family
+    return (
+        {"name": name, "config": {"name": name}, "statements": {"statement": statements}},
+        family,
+        any("local-preference" in row for row in group["statement"]),
+    )
 
 
 def export_policy(policy, platform):
@@ -123,8 +139,8 @@ def export_policy(policy, platform):
     bindings = {}
     definitions = []
     for group in policy.get("route-map", []):
-        definition, family = _definition(group, families)
-        bindings[is_xr, group["name"]] = family
+        definition, family, sets_local_pref = _definition(group, families, platform)
+        bindings[is_xr, group["name"]] = (family, sets_local_pref)
         definitions.append(definition)
     if definitions:
         result["policy-definitions"] = {"policy-definition": definitions}
@@ -151,10 +167,23 @@ def import_policy(policy, platform):
     for group in policy.get("policy-definitions", {}).get("policy-definition", []):
         statements = []
         for item in group["statements"]["statement"]:
+            if item["actions"].keys() - {"config", _BGP_ACTIONS}:
+                raise ConfigError("Unsupported OpenConfig route-map action")
+            actions = item["actions"]["config"]
+            bgp_container = item["actions"].get(_BGP_ACTIONS, {})
+            if bgp_container.keys() - {"config"}:
+                raise ConfigError("Unsupported OpenConfig BGP route-map action")
+            bgp_actions = bgp_container.get("config", {})
+            if actions.keys() != {"policy-result"} or bgp_actions.keys() - {"set-local-pref"}:
+                raise ConfigError("Unsupported OpenConfig route-map action")
             row = {
                 "sequence": decimal(item["name"], 4294967295),
-                "action": _ACTIONS[item["actions"]["config"]["policy-result"]],
+                "action": _ACTIONS[actions["policy-result"]],
             }
+            if "set-local-pref" in bgp_actions:
+                if platform not in LOCAL_PREF_PLATFORMS or row["action"] != "permit":
+                    raise ConfigError("Target cannot preserve this local-preference action")
+                row["local-preference"] = bgp_actions["set-local-pref"]
             if "conditions" in item:
                 match = item["conditions"]["match-prefix-set"]["config"]["prefix-set"]
                 row[_MATCH[families[match]]] = match
@@ -172,8 +201,11 @@ def apply_policy(config, family, bindings):
     applied = {}
     for field, direction in attachments.items():
         name = config[field]
-        if bindings.get((is_xr, name)) != family:
+        binding = bindings.get((is_xr, name))
+        if not binding or binding[0] != family:
             raise ConfigError("Include the route map and prefix lists for this address family")
+        if binding[1] and (field != "route-map-in" or family != "ipv4"):
+            raise ConfigError("Local preference requires an inbound IPv4 route map")
         applied[direction] = [name]
         applied["default-" + direction] = "REJECT_ROUTE"
     return {"config": applied}

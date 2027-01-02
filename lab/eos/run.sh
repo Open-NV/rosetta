@@ -175,6 +175,7 @@ Commands:
   peer     run routing mode with one isolated local BGP speaker and withdrawal
   bgp-reflector  check two iBGP clients and withdrawals after OpenConfig conversion
   bgp-openconfig  exchange routes with an IOS XE peer translated through OpenConfig
+  policy-competing test translated local preference, backup selection and UDP delivery
   policy-preference check local preference on accepted routes and verify outbound filtering
   policy-continue check BGP route-map next and numbered jumps with a single isolated peer
   limit-hard        test a three-prefix eBGP ceiling and the fourth route
@@ -347,6 +348,13 @@ run_configuration() {
       mkdir -m700 "$acl_dir" || return 1
       run_bounded 360 "$acl_dir/session.log" python3 "$SCRIPT_DIR/link/$acl_script" "$cid" "$acl_dir/observations.json" || return $?
       test -s "$acl_dir/observations.json"
+      return $?
+      ;;
+    policy-competing)
+      local compete_dir="$CAPTURE_DIR/$mode"
+      mkdir -m700 "$compete_dir" || return 1
+      run_bounded 420 "$compete_dir/session.log" python3 "$SCRIPT_DIR/policy/competing.py" "$cid" "$compete_dir" || return $?
+      test -s "$compete_dir/exchange.json"
       return $?
       ;;
     bgp-reflector)
@@ -1030,7 +1038,7 @@ start_container() {
   if [[ "$scenario" == dcbx || "$scenario" == lldp || "$scenario" == vmtracer || "$scenario" == extranet || "$scenario" == extranet-offset ]]; then mode=rip-peer; fi
   if [[ "$scenario" == l2_forwarding || "$scenario" == link-alerts ]]; then mode=ethernet-security; fi
   if [[ "$scenario" == bgp-openconfig || "$scenario" == bgp-reflector ]]; then mode=peer; fi
-  if [[ "$scenario" == policy-openconfig || "$scenario" == policy-preference ]]; then mode=policy; fi
+  if [[ "$scenario" == policy-openconfig || "$scenario" == policy-preference || "$scenario" == policy-competing ]]; then mode=policy; fi
   if [[ "$scenario" == ipv6-filter-restart ]]; then mode=ipv6-policy; fi
   if [[ "$scenario" == ztp-boot ]]; then mode=views; fi
   if [[ "$scenario" == campaign-esi || "$scenario" == campaign-esi-replay ]]; then mode=campaign-fabric; fi
@@ -1162,7 +1170,9 @@ exec /sbin/init "$@"'
       campaign_env+=(--env ROSETTA_EOS_VRF_STACKS=1)
       ;;
   esac
-  if [[ "$mode" == 'vrrp' || "$mode" == 'campaign' || "$mode" == 'campaign-mirror-security' || "$mode" == 'campaign-mirror-routing' || "$mode" == 'campaign-span-compact' || "$mode" == 'campaign-https-disabled' ]]; then
+  if [[ "$scenario" == policy-competing ]]; then
+    campaign_env+=(--env ROSETTA_EOS_ACCESS=1)
+  elif [[ "$mode" == 'vrrp' || "$mode" == 'campaign' || "$mode" == 'campaign-mirror-security' || "$mode" == 'campaign-mirror-routing' || "$mode" == 'campaign-span-compact' || "$mode" == 'campaign-https-disabled' ]]; then
     campaign_env+=(--env ROSETTA_EOS_CAMPAIGN=1)
   elif [[ "$mode" == 'campaign-dcbx' || "$mode" == 'campaign-ethernet-policy' || "$mode" == 'campaign-standard-acl' || "$mode" == 'campaign-icmp6' || "$mode" == 'campaign-icmp6-names' || "$mode" == 'campaign-icmp6-neighbors' || "$mode" == 'campaign-route-metric' || "$mode" == 'campaign-route-metric-2' || "$mode" == 'campaign-prefix-limits' || "$mode" == 'campaign-prefix-limits-2' || "$mode" == 'campaign-pref64' || "$mode" == 'campaign-pref64-multi' || "$mode" == 'campaign-communities' || "$mode" == 'campaign-largecomm' || "$mode" == 'campaign-largecomm-decimal' || "$mode" == 'campaign-access-edge' || "$mode" == 'campaign-ethernet-policy-4' || "$mode" == 'campaign-ethernet-policy-3' || "$mode" == 'campaign-ethernet-policy-2' || "$mode" == 'campaign-isis-mt' || "$mode" == 'campaign-pbr' || "$mode" == 'campaign-pbr-numbered' || "$mode" == 'campaign-access' || "$mode" == 'campaign-fabric' || "$mode" == 'campaign-management-retry' || "$mode" == 'campaign-management' || "$mode" == 'campaign-pvlan' || "$mode" == 'campaign-servers' || "$mode" == 'qinq' || "$mode" == 'campaign-rip-filters' || "$mode" == 'campaign-aaa' || "$mode" == 'campaign-ospfv3' || "$mode" == 'campaign-flowspec' || "$mode" == 'campaign-queues' || "$mode" == 'campaign-segment' || "$mode" == 'campaign-carrier' || "$mode" == 'campaign-dhcpv6' || "$mode" == 'campaign-fabric-canonical' ]]; then
     campaign_env+=(--env ROSETTA_EOS_ACCESS=1)
@@ -1326,6 +1336,7 @@ case "$command_name" in
   bgp-openconfig) start_container bgp-openconfig ;;
   policy) start_container policy ;;
   policy-openconfig) start_container policy-openconfig ;;
+  policy-competing) start_container policy-competing ;;
   policy-preference) start_container policy-preference ;;
   policy-continue) start_container policy-continue ;;
   policy-med) start_container policy-med ;;

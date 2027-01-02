@@ -182,14 +182,14 @@ def wait_control(
     raise BgpError("local orchestration control timed out")
 
 
-def establish(sock: socket.socket) -> None:
+def establish(sock: socket.socket, *, local_as=LOCAL_AS, peer_ip=PEER_IP) -> None:
     kind, payload = recv_message(sock)
     if kind != 1:
         raise BgpError("first peer message was not an OPEN")
     remote_as, _hold, remote_id = parse_open(payload)
     if remote_as != REMOTE_AS or remote_id != EOS_IP:
         raise BgpError("BGP OPEN did not match the pinned EOS ASN and router ID")
-    sock.sendall(make_open(LOCAL_AS, PEER_IP))
+    sock.sendall(make_open(local_as, peer_ip))
     sock.sendall(encode_message(4))
     while True:
         kind, _payload = recv_message(sock)
@@ -200,13 +200,13 @@ def establish(sock: socket.socket) -> None:
         raise BgpError("unexpected BGP message before establishment")
 
 
-def connect_peer() -> socket.socket:
+def connect_peer(*, peer_ip=PEER_IP, eos_ip=EOS_IP) -> socket.socket:
     """Connect only inside the fixed namespace, accepting the pinned router address."""
     listener = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     listener.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
     listener.settimeout(12)
     try:
-        listener.bind((PEER_IP, 179))
+        listener.bind((peer_ip, 179))
         listener.listen(1)
         event("peer_listener_ready")
         try:
@@ -214,14 +214,14 @@ def connect_peer() -> socket.socket:
         except socket.timeout:
             # EOS retry intervals can exceed this short-lived lab. Initiate the
             # same synthetic connection from the isolated end of the veth.
-            conn = socket.create_connection((EOS_IP, 179), timeout=12, source_address=(PEER_IP, 0))
+            conn = socket.create_connection((eos_ip, 179), timeout=12, source_address=(peer_ip, 0))
             peer = conn.getpeername()
     except (OSError, socket.timeout) as exc:
         raise BgpError("could not accept the configured local EOS peer") from exc
     finally:
         listener.close()
 
-    if peer[0] != EOS_IP:
+    if peer[0] != eos_ip:
         conn.close()
         raise BgpError("BGP TCP connection did not come from the pinned EOS address")
     conn.settimeout(12)

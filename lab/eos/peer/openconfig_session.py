@@ -75,6 +75,10 @@ def select(running, filtered=False):
     """Require exact commands in the expected BGP scopes. Do not save other sections."""
     expected_lines = FILTERED if filtered else EXPECTED
     networks = ROUTES if filtered else (NETWORK,)
+    return select_policy(running, expected_lines, networks)
+
+
+def select_policy(running, expected_lines, networks=()):
     allowed = {line.strip() for line in expected_lines} | set(networks)
     lines = []
     root = False
@@ -84,7 +88,7 @@ def select(running, filtered=False):
             continue
         if command == line:
             root = command == EXPECTED[0] or (
-                filtered and command.startswith(("ip prefix-list ", "route-map "))
+                expected_lines != EXPECTED and command.startswith(("ip prefix-list ", "route-map "))
             )
         if root:
             if command not in allowed:
@@ -97,6 +101,22 @@ def select(running, filtered=False):
     if _model(readback) != _model(expected):
         raise CampaignError("BGP settings changed on readback")
     return readback
+
+
+def send_policy(send, rendered):
+    mode = "global"
+    for line in rendered.splitlines()[:-1]:
+        if line == "!":
+            send("exit", "global")
+            mode = "global"
+            continue
+        if line.startswith("route-map "):
+            mode = "route-map"
+        elif line.startswith("router bgp "):
+            mode = "bgp"
+        elif line.strip() == "address-family ipv4":
+            mode = "bgp-af"
+        send(line.strip(), mode)
 
 
 def run(cid, directory, filtered=False):
@@ -135,19 +155,7 @@ def run(cid, directory, filtered=False):
         send("exit", "global")
         for command in static:
             send(command, "global")
-        mode = "global"
-        for line in rendered.splitlines()[:-1]:
-            if line == "!":
-                send("exit", "global")
-                mode = "global"
-                continue
-            if line.startswith("route-map "):
-                mode = "route-map"
-            elif line.startswith("router bgp "):
-                mode = "bgp"
-            elif line.strip() == "address-family ipv4":
-                mode = "bgp-af"
-            send(line.strip(), mode)
+        send_policy(send, rendered)
         for command in networks:
             send(command, "bgp-af")
         send("end")

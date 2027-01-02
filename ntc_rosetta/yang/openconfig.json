@@ -1,6 +1,6 @@
 {
   "ietf-yang-library:modules-state": {
-    "module-set-id": "d4d94626-0f1d-5de3-86a1-31b308ec7822",
+    "module-set-id": "8cae73c5-f01f-571c-a03b-9dd7819af96c",
     "module": [
       {
         "name": "ietf-interfaces",
@@ -204,6 +204,11 @@
       {
         "name": "openconfig-bgp-types",
         "revision": "2018-11-21",
+        "conformance-type": "implement"
+      },
+      {
+        "name": "openconfig-bgp-policy",
+        "revision": "2019-02-01",
         "conformance-type": "implement"
       },
       {

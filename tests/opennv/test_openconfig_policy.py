@@ -78,6 +78,7 @@ def test_native_filter_must_be_representable_and_self_contained(original, replac
         "empty",
         "overlap",
         "two-sets",
+        "other-action",
     ],
 )
 def test_invalid_or_lossy_import(change):
@@ -115,6 +116,8 @@ def test_invalid_or_lossy_import(change):
         peer["apply-policy"] = deepcopy(af["apply-policy"])
     elif change == "two-sets":
         sets.append(deepcopy(sets[0]))
+    elif change == "other-action":
+        statements[1]["actions"]["openconfig-bgp-policy:bgp-actions"] = {"config": {"set-med": 42}}
     original = deepcopy(data)
     with pytest.raises(ConfigError):
         from_openconfig(data, platform="eos")
@@ -133,3 +136,51 @@ def test_terminal_permit_and_minimum_length_are_distinct_from_default_rejection(
     candidate = from_openconfig(data, platform="eos")
     assert candidate[ROOT]["routing-policy"] == parse("iosxe", text)[ROOT]["routing-policy"]
     assert to_openconfig(parse("eos", translate("eos", candidate)), platform="eos") == data
+
+
+@pytest.mark.parametrize("target", ["ios", "iosxe", "eos"])
+def test_inbound_ipv4_prefix_match_can_set_local_preference(target):
+    text = SOURCE.replace(
+        " match ip address prefix-list PARTNER\n!",
+        " match ip address prefix-list PARTNER\n set local-preference 150\n!",
+    )
+    data = to_openconfig(parse("iosxe", text), platform="iosxe")
+    definition = data[POLICY]["policy-definitions"]["policy-definition"][0]
+    statement = definition["statements"]["statement"][1]
+    assert statement["actions"]["config"] == {"policy-result": "ACCEPT_ROUTE"}
+    assert statement["actions"]["openconfig-bgp-policy:bgp-actions"]["config"] == {
+        "set-local-pref": 150
+    }
+    candidate = from_openconfig(data, platform=target)
+    translated = translate(target, candidate)
+    assert "set local-preference 150" in translated
+    assert to_openconfig(parse(target, translated), platform=target) == data
+
+
+@pytest.mark.parametrize(
+    ("platform", "edit"),
+    [
+        ("nxos", None),
+        ("sonic", None),
+        ("iosxe", "outbound"),
+        ("iosxe", "ipv6"),
+    ],
+)
+def test_local_preference_rejects_unsupported_scope(platform, edit):
+    text = SOURCE.replace(
+        " match ip address prefix-list PARTNER\n!",
+        " match ip address prefix-list PARTNER\n set local-preference 150\n!",
+    )
+    if edit == "outbound":
+        text = text.replace("route-map TO-PARTNER out", "route-map FROM-PARTNER out")
+    elif edit == "ipv6":
+        text = text.replace(
+            "match ip address prefix-list PARTNER", "match ipv6 address prefix-list PARTNER"
+        )
+    if edit is None:
+        data = to_openconfig(parse("iosxe", text), platform="iosxe")
+        with pytest.raises(ConfigError):
+            from_openconfig(data, platform=platform)
+    else:
+        with pytest.raises(ConfigError):
+            to_openconfig(parse("iosxe", text), platform=platform)
