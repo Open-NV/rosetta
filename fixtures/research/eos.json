@@ -5129,5 +5129,33 @@
     "source": "https://www.arista.com/en/um-eos/eos-ip-nat",
     "assumption": "Bind a source translation to an IPv4 filter on a port channel. Preserve the ACL, its order and the original destination on a second VLAN rule. Check platform table scope independently.",
     "native": "ip access-list PARTNERS\n   10 permit ip any 203.0.113.0/24\n!\ninterface Port-Channel10\n   no switchport\n   ip nat source static 192.0.2.12 access-list PARTNERS 198.51.100.12\n!\ninterface Vlan200\n   ip nat destination static 198.51.100.55 53 192.0.2.55 53 protocol udp\n"
+  },
+  {
+    "id": "eos-evpn-tenant-targets",
+    "feature": "evpn",
+    "source": "https://www.arista.com/en/um-eos/eos-evpn-and-vcs-commands",
+    "assumption": "Two VLANs reuse a host MAC and use distinct route targets in each direction. Check export of local addresses, import of remote MAC routes and withdrawal without static flood peers.",
+    "native": "ip routing\nvlan 120\n name TENANT-A\n!\nvlan 130\n name TENANT-B\n!\ninterface Loopback20\n ip address 192.0.2.20/32\n!\ninterface Ethernet1\n no switchport\n ip address 192.0.2.101/29\n!\ninterface Ethernet2\n switchport access vlan 120\n spanning-tree portfast edge\n!\ninterface Ethernet3\n switchport access vlan 130\n spanning-tree portfast edge\n!\ninterface Vxlan1\n vxlan source-interface Loopback20\n vxlan udp-port 4789\n vxlan vlan 120 vni 10120\n vxlan vlan 130 vni 10130\n!\nrouter bgp 64512\n router-id 192.0.2.20\n no bgp default ipv4-unicast\n neighbor 192.0.2.102 remote-as 64512\n neighbor 192.0.2.102 send-community\n vlan 120\n  rd 192.0.2.20:120\n  route-target import 64512:10120\n  route-target export 64512:20120\n  redistribute learned\n vlan 130\n  rd 192.0.2.20:130\n  route-target import 64512:10130\n  route-target export 64512:20130\n  redistribute learned\n address-family evpn\n  neighbor 192.0.2.102 activate\n!\n"
+  },
+  {
+    "id": "eos-evpn-multiple-targets",
+    "feature": "evpn",
+    "source": "https://www.arista.com/en/um-eos/eos-evpn-and-vcs-commands",
+    "assumption": "An extra import on one VLAN and an extra export on the other must stay independent. Verify the complete set on both peers before using these additional targets.",
+    "native": "ip routing\nvlan 120\n name TENANT-A\n!\nvlan 130\n name TENANT-B\n!\ninterface Loopback20\n ip address 192.0.2.20/32\n!\ninterface Ethernet1\n no switchport\n ip address 192.0.2.101/29\n!\ninterface Ethernet2\n switchport access vlan 120\n spanning-tree portfast edge\n!\ninterface Ethernet3\n switchport access vlan 130\n spanning-tree portfast edge\n!\ninterface Vxlan1\n vxlan source-interface Loopback20\n vxlan udp-port 4789\n vxlan vlan 120 vni 10120\n vxlan vlan 130 vni 10130\n!\nrouter bgp 64512\n router-id 192.0.2.20\n no bgp default ipv4-unicast\n neighbor 192.0.2.102 remote-as 64512\n neighbor 192.0.2.102 send-community\n vlan 120\n  rd 192.0.2.20:120\n  route-target import 64512:10120\n  route-target import 64512:30120\n  route-target export 64512:20120\n  redistribute learned\n vlan 130\n  rd 192.0.2.20:130\n  route-target import 64512:10130\n  route-target export 64512:20130\n  route-target export 64512:30130\n  redistribute learned\n address-family evpn\n  neighbor 192.0.2.102 activate\n!\n"
+  },
+  {
+    "id": "eos-evpn-multiple-shared-targets",
+    "feature": "evpn",
+    "source": "https://www.arista.com/en/um-eos/eos-evpn-and-vcs-commands",
+    "assumption": "Two shared route targets apply in both directions. Keep explicit default unicast activation separate from the EVPN neighbor. The switch may omit a default command on readback.",
+    "native": "ip routing\nvlan 120\n name TENANT-A\n!\nvlan 130\n name TENANT-B\n!\ninterface Loopback20\n ip address 192.0.2.20/32\n!\ninterface Ethernet1\n no switchport\n ip address 192.0.2.101/29\n!\ninterface Ethernet2\n switchport access vlan 120\n spanning-tree portfast edge\n!\ninterface Ethernet3\n switchport access vlan 130\n spanning-tree portfast edge\n!\ninterface Vxlan1\n vxlan source-interface Loopback20\n vxlan udp-port 4789\n vxlan vlan 120 vni 10120\n vxlan vlan 130 vni 10130\n!\nrouter bgp 64512\n router-id 192.0.2.20\n bgp default ipv4-unicast\n neighbor 192.0.2.102 remote-as 64512\n neighbor 192.0.2.102 send-community\n vlan 120\n  rd 192.0.2.20:120\n  route-target both 64512:10120\n  route-target both 64512:30120\n  redistribute learned\n vlan 130\n  rd 192.0.2.20:130\n  route-target import 64512:10130\n  route-target export 64512:20130\n  redistribute learned\n address-family evpn\n  neighbor 192.0.2.102 activate\n!\n"
+  },
+  {
+    "id": "eos-evpn-tenant-peer",
+    "feature": "evpn",
+    "source": "https://www.arista.com/en/um-eos/eos-evpn-and-vcs-commands",
+    "assumption": "Synthetic counterpart for the two-VLAN route target example. Each export matches the other side's import for the same VNI. This is an offline comparison fixture, not an additional switch capture.",
+    "native": "ip routing\nvlan 120\n name TENANT-A\n!\nvlan 130\n name TENANT-B\n!\ninterface Loopback20\n ip address 192.0.2.21/32\n!\ninterface Ethernet1\n no switchport\n ip address 192.0.2.102/29\n!\ninterface Ethernet2\n switchport access vlan 120\n spanning-tree portfast edge\n!\ninterface Ethernet3\n switchport access vlan 130\n spanning-tree portfast edge\n!\ninterface Vxlan1\n vxlan source-interface Loopback20\n vxlan udp-port 4789\n vxlan vlan 120 vni 10120\n vxlan vlan 130 vni 10130\n!\nrouter bgp 64512\n router-id 192.0.2.21\n no bgp default ipv4-unicast\n neighbor 192.0.2.101 remote-as 64512\n neighbor 192.0.2.101 send-community\n vlan 120\n  rd 192.0.2.21:120\n  route-target import 64512:20120\n  route-target export 64512:10120\n  redistribute learned\n vlan 130\n  rd 192.0.2.21:130\n  route-target import 64512:20130\n  route-target export 64512:10130\n  redistribute learned\n address-family evpn\n  neighbor 192.0.2.101 activate\n!\n"
   }
 ]

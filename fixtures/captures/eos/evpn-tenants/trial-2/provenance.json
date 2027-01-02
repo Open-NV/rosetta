@@ -1,0 +1,39 @@
+{
+  "platform": "eos",
+  "release": "4.35.8M",
+  "image": "cEOSarm-lab-4.35.8M.tar.xz",
+  "image_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "source": "https://www.arista.com/en/support/software-download",
+  "trial": 2,
+  "mode": "evpn-multiple",
+  "started_utc": "2027-01-02T14:34:03Z",
+  "finished_utc": "2027-01-02T14:36:03Z",
+  "container_image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "removed": true,
+  "resources": {
+    "cpus": 1,
+    "container_memory_gib": 3,
+    "network": "none",
+    "host_mounts": false
+  },
+  "runner_revision": "84b53d5da2b4e1654b6d36bf8dd393b297db7298",
+  "runner_sha256": {
+    "examples/eos-evpn-multiple.cfg": "222736ce7d28887c7999a0ece889799aeb8961e685daf6e32b645b63de0cc6ef",
+    "lab/eos/run.sh": "ff757a02f3f7277b6b460b995cf56cb058dec89e76c7916dac867bc9a23453c3",
+    "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+    "lab/eos/campaign/run.py": "0c2c7235b966448602208710dd62cacf4bd6aa5e115115fdc8086a50452dce31",
+    "lab/eos/vxlan/probe.py": "7e79a8e5599ac57ee216d6ed04a28af4b9caed1624970812e025a1a219e7c71f",
+    "lab/eos/vxlan/evpn_probe.py": "afa60e0eb32d3f33b6100158687ff96041c0da688b32905628c7a35c42d61940",
+    "lab/eos/vxlan/wire.py": "3015c95824a04032066d3118bf9f19a118f6cb4ec396b6b49fb8485813c140ac",
+    "lab/eos/vxlan/peer.py": "d4bc5d845fd743704c3b2c20eb3e8f9325eed07b1758adcc5cc301bfdad546eb",
+    "lab/eos/vxlan/evpn_wire.py": "b2707d2c96647a51b3c68fcdf71bf2129662e77f2182d0ed31fd0d664c350d50",
+    "lab/eos/vxlan/evpn_guest.py": "1c18467f2a1dd37d2c0d56df056b88eabeaaf61fda63ad13629bb52d689115d4"
+  },
+  "runner_exit": 0,
+  "observations_sha256": "f0193f4dbbc898d17db08001fbce977f6bc138030f8539d2edd45bb6d2408e3e",
+  "result": "matched",
+  "scope": "VLAN 120 imported a second target and VLAN 130 exported a second target. Eighteen VXLAN deliveries matched over eight rounds. Only VLAN 120 forwarded when the peer sent the extra targets. Both exported MAC routes contained the expected target sets.",
+  "candidate": "examples/eos-evpn-multiple.cfg",
+  "readback_sha256": "db5d7b4902ab5cef027f8299b1e8e5fb3a3637c354392ed2fa242e9f157a211c",
+  "selected_lines": 40
+}

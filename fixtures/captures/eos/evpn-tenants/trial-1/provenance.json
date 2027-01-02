@@ -1,0 +1,39 @@
+{
+  "platform": "eos",
+  "release": "4.35.8M",
+  "image": "cEOSarm-lab-4.35.8M.tar.xz",
+  "image_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "source": "https://www.arista.com/en/support/software-download",
+  "trial": 1,
+  "mode": "evpn-traffic",
+  "started_utc": "2027-01-02T14:31:03Z",
+  "finished_utc": "2027-01-02T14:32:46Z",
+  "container_image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "removed": true,
+  "resources": {
+    "cpus": 1,
+    "container_memory_gib": 3,
+    "network": "none",
+    "host_mounts": false
+  },
+  "runner_revision": "0ba227134f98e7c661e5e64bba9568d4ecf12738",
+  "runner_sha256": {
+    "examples/eos-evpn-tenants.cfg": "8f2cc83f5e793c091370ac7c98760e9e2a4668f5dc04bdd6ec49a2896d1df078",
+    "lab/eos/run.sh": "fa7cd89c9efd614078de3e53ff5e743f7815b0945351974f547373b7c342beae",
+    "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+    "lab/eos/campaign/run.py": "0c2c7235b966448602208710dd62cacf4bd6aa5e115115fdc8086a50452dce31",
+    "lab/eos/vxlan/probe.py": "7e79a8e5599ac57ee216d6ed04a28af4b9caed1624970812e025a1a219e7c71f",
+    "lab/eos/vxlan/evpn_probe.py": "d834cb0106249a8fe53fe4f5bf364b02c443e90ea0a625f365bd8865e3dd2133",
+    "lab/eos/vxlan/wire.py": "3015c95824a04032066d3118bf9f19a118f6cb4ec396b6b49fb8485813c140ac",
+    "lab/eos/vxlan/peer.py": "d4bc5d845fd743704c3b2c20eb3e8f9325eed07b1758adcc5cc301bfdad546eb",
+    "lab/eos/vxlan/evpn_wire.py": "f2d3152552ec188b0fd80fd767186f94a7f1136f0e4a055e3db9a2c809c4648d",
+    "lab/eos/vxlan/evpn_guest.py": "c5d58c2ea17cdad112e8dfecf74f872faa0bacd4b4aa98d1f237a1be0d5f7443"
+  },
+  "runner_exit": 0,
+  "observations_sha256": "035eb4666881bcfab5db27337922cb3e58724a9d7c923704d8485bb9284ef6e3",
+  "result": "matched",
+  "scope": "The two VLANs used the same local and remote MAC addresses and distinct import and export targets. Fifteen unicast VXLAN frames arrived through the expected tunnels. No marked frame arrived without an imported route. Both local client routes had the expected export targets.",
+  "candidate": "examples/eos-evpn-tenants.cfg",
+  "readback_sha256": "95beb49c1981c3f7474bd78f44bedcba7ce4c2aec3a0f6c17ca3b4a4df971b52",
+  "selected_lines": 38
+}

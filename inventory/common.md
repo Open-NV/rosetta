@@ -14,7 +14,7 @@ Start with the settings below. Keep existing support for other features. Revisit
 
 The [working list](common.psv) has **57 topics**. We count a topic once per operating system. **407** combinations have at least one example that Rosetta can read and write. **4** need a native example and **9** need confirmation that the feature applies.
 
-Virtual labs returned at least one saved setting for **188** combinations and recorded software packet forwarding for **64**. A test can cover a separate routing process even when the operating system has no native example. This evidence covers the specific test. It does not prove every variation, packet forwarding, alert delivery or production readiness.
+Virtual labs returned at least one saved setting for **188** combinations and recorded software packet forwarding for **65**. A test can cover a separate routing process even when the operating system has no native example. This evidence covers the specific test. It does not prove every variation, packet forwarding, alert delivery or production readiness.
 
 | Area | OS and topic pairs with examples | Pairs read back | Topics |
 |---|---:|---:|---|

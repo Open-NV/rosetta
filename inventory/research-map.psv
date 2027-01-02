@@ -5299,3 +5299,7 @@ iosxe-vrf-nat-wan-filter|NAT44
 eos-nat44-static-ethernet|NAT44
 eos-nat44-static-ports|NAT44
 eos-nat44-static-filter|NAT44
+eos-evpn-tenant-targets|EVPN
+eos-evpn-multiple-targets|EVPN
+eos-evpn-multiple-shared-targets|EVPN
+eos-evpn-tenant-peer|EVPN

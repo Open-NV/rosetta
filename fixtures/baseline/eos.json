@@ -7893,6 +7893,638 @@
       }
     }
   },
+  "eos-evpn-multiple-shared-targets": {
+    "native_sha256": "98712db3a8c22fb6d425f41aff865a1e6abc125fed217f9930044381ad347b74",
+    "statements": 38,
+    "syntax_sha256": "6a1562d166c3d8054fd6df064184ee353f97d90f79d95398bc0cb28ad2ea7ddc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-vxlan": {
+          "bgp-vlan": [
+            {
+              "export-target": [
+                "64512:10120",
+                "64512:30120"
+              ],
+              "import-target": [
+                "64512:10120",
+                "64512:30120"
+              ],
+              "rd": "192.0.2.20:120",
+              "redistribute-learned": true,
+              "vlan": 120
+            },
+            {
+              "export-target": [
+                "64512:20130"
+              ],
+              "import-target": [
+                "64512:10130"
+              ],
+              "rd": "192.0.2.20:130",
+              "redistribute-learned": true,
+              "vlan": 130
+            }
+          ],
+          "profile": "eos",
+          "vxlan-interface": [
+            {
+              "name": "Vxlan1",
+              "source-interface": "Loopback20",
+              "udp-port": 4789,
+              "vlan-map": [
+                {
+                  "vlan": 120,
+                  "vni": 10120
+                },
+                {
+                  "vlan": 130,
+                  "vni": 10130
+                }
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.20/32"
+                ],
+                "name": "Loopback20"
+              },
+              "name": "Loopback20"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.101/29"
+                ],
+                "name": "Ethernet1",
+                "routed": true
+              },
+              "name": "Ethernet1"
+            },
+            {
+              "config": {
+                "access-vlan": 120,
+                "eos-portfast": "edge",
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "access-vlan": 130,
+                "eos-portfast": "edge",
+                "name": "Ethernet3"
+              },
+              "name": "Ethernet3"
+            },
+            {
+              "config": {
+                "name": "Vxlan1"
+              },
+              "name": "Vxlan1"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "process-tuning": {
+                "default-ipv4-unicast": true,
+                "profile": "eos"
+              },
+              "router-id": "192.0.2.20"
+            },
+            "evpn": {
+              "evpn-peer": [
+                {
+                  "activate": true,
+                  "address": "192.0.2.102"
+                }
+              ],
+              "global-family": true,
+              "profile": "eos"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.102",
+                "config": {
+                  "peer-controls": {
+                    "eos-send-community": [
+                      "bare"
+                    ],
+                    "profile": "eos"
+                  },
+                  "remote-as": 64512
+                }
+              }
+            ]
+          }
+        },
+        "system": {
+          "config": {
+            "ipv4-routing": true
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "TENANT-A",
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            },
+            {
+              "config": {
+                "name": "TENANT-B",
+                "vlan-id": 130
+              },
+              "vlan-id": 130
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-evpn-multiple-targets": {
+    "native_sha256": "222736ce7d28887c7999a0ece889799aeb8961e685daf6e32b645b63de0cc6ef",
+    "statements": 40,
+    "syntax_sha256": "758e8827c9d08a4344cf6d88fcf1765c986998e6f7228742896313c80984caf3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-vxlan": {
+          "bgp-vlan": [
+            {
+              "export-target": [
+                "64512:20120"
+              ],
+              "import-target": [
+                "64512:10120",
+                "64512:30120"
+              ],
+              "rd": "192.0.2.20:120",
+              "redistribute-learned": true,
+              "vlan": 120
+            },
+            {
+              "export-target": [
+                "64512:20130",
+                "64512:30130"
+              ],
+              "import-target": [
+                "64512:10130"
+              ],
+              "rd": "192.0.2.20:130",
+              "redistribute-learned": true,
+              "vlan": 130
+            }
+          ],
+          "profile": "eos",
+          "vxlan-interface": [
+            {
+              "name": "Vxlan1",
+              "source-interface": "Loopback20",
+              "udp-port": 4789,
+              "vlan-map": [
+                {
+                  "vlan": 120,
+                  "vni": 10120
+                },
+                {
+                  "vlan": 130,
+                  "vni": 10130
+                }
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.20/32"
+                ],
+                "name": "Loopback20"
+              },
+              "name": "Loopback20"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.101/29"
+                ],
+                "name": "Ethernet1",
+                "routed": true
+              },
+              "name": "Ethernet1"
+            },
+            {
+              "config": {
+                "access-vlan": 120,
+                "eos-portfast": "edge",
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "access-vlan": 130,
+                "eos-portfast": "edge",
+                "name": "Ethernet3"
+              },
+              "name": "Ethernet3"
+            },
+            {
+              "config": {
+                "name": "Vxlan1"
+              },
+              "name": "Vxlan1"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "process-tuning": {
+                "default-ipv4-unicast": false,
+                "profile": "eos"
+              },
+              "router-id": "192.0.2.20"
+            },
+            "evpn": {
+              "evpn-peer": [
+                {
+                  "activate": true,
+                  "address": "192.0.2.102"
+                }
+              ],
+              "global-family": true,
+              "profile": "eos"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.102",
+                "config": {
+                  "peer-controls": {
+                    "eos-send-community": [
+                      "bare"
+                    ],
+                    "profile": "eos"
+                  },
+                  "remote-as": 64512
+                }
+              }
+            ]
+          }
+        },
+        "system": {
+          "config": {
+            "ipv4-routing": true
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "TENANT-A",
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            },
+            {
+              "config": {
+                "name": "TENANT-B",
+                "vlan-id": 130
+              },
+              "vlan-id": 130
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-evpn-tenant-peer": {
+    "native_sha256": "ad9a42d111d8f453dd50f3205ce22fae3e69247a5892012cf2658f6203ec20de",
+    "statements": 38,
+    "syntax_sha256": "4775b59969d59133ec16fd87edac2405045a4237b00ec8d0a87c108f9a1350a2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-vxlan": {
+          "bgp-vlan": [
+            {
+              "export-target": [
+                "64512:10120"
+              ],
+              "import-target": [
+                "64512:20120"
+              ],
+              "rd": "192.0.2.21:120",
+              "redistribute-learned": true,
+              "vlan": 120
+            },
+            {
+              "export-target": [
+                "64512:10130"
+              ],
+              "import-target": [
+                "64512:20130"
+              ],
+              "rd": "192.0.2.21:130",
+              "redistribute-learned": true,
+              "vlan": 130
+            }
+          ],
+          "profile": "eos",
+          "vxlan-interface": [
+            {
+              "name": "Vxlan1",
+              "source-interface": "Loopback20",
+              "udp-port": 4789,
+              "vlan-map": [
+                {
+                  "vlan": 120,
+                  "vni": 10120
+                },
+                {
+                  "vlan": 130,
+                  "vni": 10130
+                }
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.21/32"
+                ],
+                "name": "Loopback20"
+              },
+              "name": "Loopback20"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.102/29"
+                ],
+                "name": "Ethernet1",
+                "routed": true
+              },
+              "name": "Ethernet1"
+            },
+            {
+              "config": {
+                "access-vlan": 120,
+                "eos-portfast": "edge",
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "access-vlan": 130,
+                "eos-portfast": "edge",
+                "name": "Ethernet3"
+              },
+              "name": "Ethernet3"
+            },
+            {
+              "config": {
+                "name": "Vxlan1"
+              },
+              "name": "Vxlan1"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "process-tuning": {
+                "default-ipv4-unicast": false,
+                "profile": "eos"
+              },
+              "router-id": "192.0.2.21"
+            },
+            "evpn": {
+              "evpn-peer": [
+                {
+                  "activate": true,
+                  "address": "192.0.2.101"
+                }
+              ],
+              "global-family": true,
+              "profile": "eos"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.101",
+                "config": {
+                  "peer-controls": {
+                    "eos-send-community": [
+                      "bare"
+                    ],
+                    "profile": "eos"
+                  },
+                  "remote-as": 64512
+                }
+              }
+            ]
+          }
+        },
+        "system": {
+          "config": {
+            "ipv4-routing": true
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "TENANT-A",
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            },
+            {
+              "config": {
+                "name": "TENANT-B",
+                "vlan-id": 130
+              },
+              "vlan-id": 130
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-evpn-tenant-targets": {
+    "native_sha256": "8f2cc83f5e793c091370ac7c98760e9e2a4668f5dc04bdd6ec49a2896d1df078",
+    "statements": 38,
+    "syntax_sha256": "65d0480089818556b4cd38b2c97e8a0ef85e0378823a1f09e6a1208f53647392",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-vxlan": {
+          "bgp-vlan": [
+            {
+              "export-target": [
+                "64512:20120"
+              ],
+              "import-target": [
+                "64512:10120"
+              ],
+              "rd": "192.0.2.20:120",
+              "redistribute-learned": true,
+              "vlan": 120
+            },
+            {
+              "export-target": [
+                "64512:20130"
+              ],
+              "import-target": [
+                "64512:10130"
+              ],
+              "rd": "192.0.2.20:130",
+              "redistribute-learned": true,
+              "vlan": 130
+            }
+          ],
+          "profile": "eos",
+          "vxlan-interface": [
+            {
+              "name": "Vxlan1",
+              "source-interface": "Loopback20",
+              "udp-port": 4789,
+              "vlan-map": [
+                {
+                  "vlan": 120,
+                  "vni": 10120
+                },
+                {
+                  "vlan": 130,
+                  "vni": 10130
+                }
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.20/32"
+                ],
+                "name": "Loopback20"
+              },
+              "name": "Loopback20"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.101/29"
+                ],
+                "name": "Ethernet1",
+                "routed": true
+              },
+              "name": "Ethernet1"
+            },
+            {
+              "config": {
+                "access-vlan": 120,
+                "eos-portfast": "edge",
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "access-vlan": 130,
+                "eos-portfast": "edge",
+                "name": "Ethernet3"
+              },
+              "name": "Ethernet3"
+            },
+            {
+              "config": {
+                "name": "Vxlan1"
+              },
+              "name": "Vxlan1"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "process-tuning": {
+                "default-ipv4-unicast": false,
+                "profile": "eos"
+              },
+              "router-id": "192.0.2.20"
+            },
+            "evpn": {
+              "evpn-peer": [
+                {
+                  "activate": true,
+                  "address": "192.0.2.102"
+                }
+              ],
+              "global-family": true,
+              "profile": "eos"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.102",
+                "config": {
+                  "peer-controls": {
+                    "eos-send-community": [
+                      "bare"
+                    ],
+                    "profile": "eos"
+                  },
+                  "remote-as": 64512
+                }
+              }
+            ]
+          }
+        },
+        "system": {
+          "config": {
+            "ipv4-routing": true
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "TENANT-A",
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            },
+            {
+              "config": {
+                "name": "TENANT-B",
+                "vlan-id": 130
+              },
+              "vlan-id": 130
+            }
+          ]
+        }
+      }
+    }
+  },
   "eos-evpn-two-peers": {
     "native_sha256": "0921a98f0a2988bd231e674612c7338576e2173bd3a68e202e7ed6cc04f65626",
     "statements": 6,

@@ -41,7 +41,7 @@ from .manager import audit_preview, audit_readbacks
 from .native import decode_json
 from .openconfig import from_openconfig, to_openconfig
 from .operation_audit import KINDS, MAX_INPUT, PROFILES, audit_operation
-from .peer_check import check_pair
+from .peer_check import check_evpn_pair, check_pair
 from .sdwan_pair import check_sdwan_pair
 from .sonic_frr import check_ospf_template
 from .vpn_pair import EXPECTATIONS, check_vpn_pair
@@ -388,6 +388,12 @@ def main():
     pair.add_argument(
         "--topology", type=Path, help="Expected managed XE RII and tracker mappings in JSON"
     )
+    evpn_pair = commands.add_parser(
+        "check-evpn-pair",
+        help="Compare two EOS leaves intended to share the same isolated VXLAN networks",
+    )
+    evpn_pair.add_argument("input", type=Path, metavar="LEFT")
+    evpn_pair.add_argument("peer", type=Path, metavar="RIGHT")
     campus_pair = commands.add_parser(
         "check-campus-pair",
         help="Check saved classic IOS Campus Fabric border and control-plane configurations",
@@ -1029,13 +1035,16 @@ def main():
         if args.action in {
             "check-pair",
             "check-campus-pair",
+            "check-evpn-pair",
             "check-macsec-pair",
             "check-sdwan-pair",
             "check-ethernet-pair",
             "check-vpn-pair",
         }:
             peer = args.peer.read_bytes().decode()
-            if args.action == "check-campus-pair":
+            if args.action == "check-evpn-pair":
+                result = check_evpn_pair(text, peer)
+            elif args.action == "check-campus-pair":
                 result = check_campus_pair(text, peer)
             elif args.action == "check-pair":
                 topology = None
@@ -1320,6 +1329,7 @@ def main():
             "check-macsec-pair",
             "check-sdwan-pair",
             "check-campus-pair",
+            "check-evpn-pair",
             "check-vpn-pair",
             "check-ethernet-pair",
             "check-fleet",

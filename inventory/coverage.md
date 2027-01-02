@@ -11,7 +11,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [359](../fixtures/research/iosxe_sdwan.json) | 338 | 0 | 110 |
 | nxos | [249](../fixtures/typed/nxos.json) | [536](../fixtures/research/nxos.json) | 514 | 0 | 155 |
 | iosxr | [192](../fixtures/typed/iosxr.json) | [608](../fixtures/research/iosxr.json) | 533 | 52 | 149 |
-| eos | [274](../fixtures/typed/eos.json) | [733](../fixtures/research/eos.json) | 714 | 0 | 175 |
+| eos | [274](../fixtures/typed/eos.json) | [737](../fixtures/research/eos.json) | 718 | 0 | 175 |
 | sonic | [147](../fixtures/typed/sonic.json) | [789](../fixtures/research/sonic.json) | 777 | 0 | 213 |
 | vyos | [260](../fixtures/typed/vyos.json) | [691](../fixtures/research/vyos.json) | 680 | 0 | 191 |
 
@@ -3864,6 +3864,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-nat44-static-ethernet | nat44 | Typed | [Source](https://www.arista.com/en/um-eos/eos-ip-nat) |
 | eos-nat44-static-ports | nat44 | Typed | [Source](https://www.arista.com/en/um-eos/eos-ip-nat) |
 | eos-nat44-static-filter | nat44 | Typed | [Source](https://www.arista.com/en/um-eos/eos-ip-nat) |
+| eos-evpn-tenant-targets | evpn | Typed | [Source](https://www.arista.com/en/um-eos/eos-evpn-and-vcs-commands) |
+| eos-evpn-multiple-targets | evpn | Typed | [Source](https://www.arista.com/en/um-eos/eos-evpn-and-vcs-commands) |
+| eos-evpn-multiple-shared-targets | evpn | Typed | [Source](https://www.arista.com/en/um-eos/eos-evpn-and-vcs-commands) |
+| eos-evpn-tenant-peer | evpn | Typed | [Source](https://www.arista.com/en/um-eos/eos-evpn-and-vcs-commands) |
 
 ## sonic
 

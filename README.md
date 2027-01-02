@@ -161,7 +161,7 @@ Try [a BGP neighbor on EOS or VyOS](docs/openconfig-bgp.md), [a tagged IOS XE li
 
 ## Help test Rosetta on real networks
 
-For <!-- BEGIN LAB COUNTS -->[166 of 212 feature families](inventory/qualification.md), we confirmed that a virtual device kept at least one setting. We checked traffic forwarding for 45.<!-- END LAB COUNTS --> A test on one OS covers only the settings we tried. We especially need examples from Cisco IOS, NX-OS, IOS XR and SD-WAN managed IOS XE. For [MACsec](docs/openconfig-macsec.md#what-happened-without-keys), tell us whether you checked the settings or also verified encryption on the wire.
+For <!-- BEGIN LAB COUNTS -->[166 of 212 feature families](inventory/qualification.md), we confirmed that a virtual device kept at least one setting. We checked traffic forwarding for 46.<!-- END LAB COUNTS --> A test on one OS covers only the settings we tried. We especially need examples from Cisco IOS, NX-OS, IOS XR and SD-WAN managed IOS XE. For [MACsec](docs/openconfig-macsec.md#what-happened-without-keys), tell us whether you checked the settings or also verified encryption on the wire.
 
 **Test locally.** Use a copy you have permission to test. Keep the file and report outside the repository. For an Arista EOS file in the parent directory, run the command below. For another OS, replace `eos` with its [Rosetta name](#supported-operating-systems).
 

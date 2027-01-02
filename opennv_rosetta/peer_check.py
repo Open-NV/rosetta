@@ -43,6 +43,144 @@ _MLAG_REVIEW = {
 }
 
 
+@dataclass(frozen=True)
+class _MacService:
+    imports: frozenset[str]
+    exports: frozenset[str]
+    rd: str
+    udp_port: int | None
+    source: str | None
+
+
+@dataclass(frozen=True)
+class _EvpnLeaf:
+    services: dict[int, _MacService]
+    addresses: frozenset[str]
+    local_as: int | None
+    peers: dict[str, int | None]
+
+
+def _evpn_services(text, side, issues, reviews):
+    """Index local VLAN policy by the VNI carried between switches."""
+    report = check_device("eos", text).candidate
+    if not report.round_trip:
+        raise ConfigError("Cannot project the EOS tenant configuration")
+    if report.unresolved:
+        issues.add(f"{side}-unresolved-local-reference")
+    reviews.update(report.issues)
+    device = parse("eos", text)[ROOT]
+    bgp = device.get("routing", {}).get("bgp", {})
+    activated = {
+        p["address"] for p in bgp.get("evpn", {}).get("evpn-peer", []) if p.get("activate")
+    }
+    if not activated:
+        issues.add(f"{side}-no-active-evpn-neighbor")
+    peers = dict.fromkeys(activated)
+    for neighbor in bgp.get("neighbor", []):
+        if neighbor["address"] in activated:
+            config = neighbor["config"]
+            peers[neighbor["address"]] = config.get("remote-as")
+            controls = config.get("peer-controls", {})
+            communities = controls.get("eos-send-community", [])
+            if communities and not {"bare", "extended"}.intersection(communities):
+                issues.add(f"{side}-evpn-extended-communities-excluded")
+            elif not communities:
+                reviews.add(f"{side}-verify-inherited-extended-communities")
+
+    ports = {p["name"]: p["config"] for p in device.get("interfaces", {}).get("interface", [])}
+    fabric = device.get("eos-vxlan", {})
+    policies = {p["vlan"]: p for p in fabric.get("bgp-vlan", [])}
+    services = {}
+    used = set()
+    for tunnel in fabric.get("vxlan-interface", []):
+        loopback = ports.get(tunnel["source-interface"], {})
+        if not loopback.get("enabled", True) or not ports.get(tunnel["name"], {}).get(
+            "enabled", True
+        ):
+            issues.add(f"{side}-evpn-endpoint-disabled")
+        addresses = [str(ip_interface(a).ip) for a in loopback.get("address", []) if ":" not in a]
+        if len(addresses) != 1:
+            issues.add(f"{side}-evpn-source-address-unclear")
+        for mapping in tunnel.get("vlan-map", []):
+            policy = policies.get(mapping["vlan"])
+            if not policy:
+                issues.add(f"{side}-missing-vlan-policy")
+                continue
+            if not policy.get("redistribute-learned"):
+                issues.add(f"{side}-learned-mac-export-missing")
+            if policy["rd"] in used:
+                issues.add(f"{side}-duplicate-route-distinguisher")
+            used.add(policy["rd"])
+            shared = [policy["route-target"]] if "route-target" in policy else []
+            services[mapping["vni"]] = _MacService(
+                frozenset(policy.get("import-target", shared)),
+                frozenset(policy.get("export-target", shared)),
+                policy["rd"],
+                tunnel.get("udp-port"),
+                addresses[0] if len(addresses) == 1 else None,
+            )
+    if not services:
+        issues.add(f"{side}-no-mapped-evpn-service")
+    addresses = frozenset(
+        str(ip_interface(prefix).ip)
+        for port in ports.values()
+        if not port.get("vrf")
+        for prefix in port.get("address", [])
+    )
+    return _EvpnLeaf(services, addresses, bgp.get("config", {}).get("local-as"), peers)
+
+
+def _check_peer_as(local, remote, side, issues, reviews):
+    for address, remote_as in local.peers.items():
+        if address not in remote.addresses:
+            # A route reflector or spine may sit between these leaves.
+            reviews.add("evpn-intermediate-peer-routing-review-required")
+        elif remote_as is None or remote.local_as is None:
+            reviews.add(f"{side}-verify-inherited-evpn-peer-as")
+        elif remote_as != remote.local_as:
+            issues.add(f"{side}-evpn-peer-as-mismatch")
+
+
+def _check_targets(sender, receiver, direction, issues):
+    by_target = {}
+    for vni, service in receiver.items():
+        for target in service.imports:
+            by_target.setdefault(target, set()).add(vni)
+    for vni, service in sender.items():
+        matched = set()
+        for target in service.exports:
+            matched.update(by_target.get(target, ()))
+        if vni not in matched:
+            issues.add(f"{direction}-no-matching-import")
+        if matched - {vni}:
+            issues.add(f"{direction}-cross-vni-import")
+
+
+def check_evpn_pair(left: str, right: str) -> ReviewedPeerCheck:
+    """Check two EOS leaves intended to share the same isolated, bidirectional VNIs."""
+    issues = set()
+    reviews = {"evpn-control-plane-and-traffic-review-required"}
+    first = _evpn_services(left, "left", issues, reviews)
+    second = _evpn_services(right, "right", issues, reviews)
+    _check_peer_as(first, second, "left", issues, reviews)
+    _check_peer_as(second, first, "right", issues, reviews)
+    a, b = first.services, second.services
+    if a.keys() != b.keys():
+        issues.add("evpn-vni-set-mismatch")
+    if {s.rd for s in a.values()} & {s.rd for s in b.values()}:
+        issues.add("evpn-route-distinguisher-reused")
+    for vni in a.keys() & b.keys():
+        if a[vni].source and a[vni].source == b[vni].source:
+            issues.add("evpn-source-address-reused")
+        if a[vni].udp_port is None or b[vni].udp_port is None:
+            reviews.add("evpn-default-udp-port-review-required")
+        elif a[vni].udp_port != b[vni].udp_port:
+            issues.add("evpn-udp-port-mismatch")
+    _check_targets(a, b, "left-to-right", issues)
+    _check_targets(b, a, "right-to-left", issues)
+    return ReviewedPeerCheck("eos", not issues, tuple(sorted(issues)), tuple(sorted(reviews)))
+
+
 def _heartbeat(mc, ports, control, issues):
     """Check one directly connected, non-control heartbeat path."""
     if not (spec := mc.get("heartbeat")):

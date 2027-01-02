@@ -1475,6 +1475,15 @@ KEYS = {
 }
 
 
+def list_key_fields(name, fields):
+    """Resolve the key of a validated row when separate YANG lists share a name."""
+    if name == "rule" and "class-name" in fields:
+        if "sequence" in fields:
+            raise ConfigError("Ambiguous rule key")
+        return ("class-name",)
+    return KEYS[name]
+
+
 @lru_cache(maxsize=1)
 def ordered_lists():
     """Honor explicit list order in the same schema used by validate()."""
@@ -1835,9 +1844,12 @@ def merge(candidate, running):
             if new or not old or not isinstance(old[0], dict):
                 return new
         if isinstance(new, list) and member in KEYS:
+            fields = list_key_fields(member, new[0] if new else old[0])
 
             def key(row):
-                return tuple(row[k] for k in KEYS[member])
+                if list_key_fields(member, row) != fields:
+                    raise ConfigError("Cannot merge lists with different keys")
+                return tuple(row[k] for k in fields)
 
             index = {key(row): row for row in old}
             for row in new:

@@ -492,7 +492,10 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
     if profile == "iosxe":
         for family in global_bgp.get("afi-safi", []):
             issues.update(bgp_paths.iosxe_add_path_review(family))
-    if "process-tuning" in global_bgp.get("config", {}):
+    tuning = global_bgp.get("config", {}).get("process-tuning", {})
+    if "default-ipv4-unicast" in tuning:
+        issues.add("eos-bgp-default-family-activation-review-required")
+    if tuning.keys() - {"profile", "default-ipv4-unicast"}:
         issues.add("bgp-global-session-timers-and-restart-review-required")
         if profile == "iosxe_sdwan":
             issues.add("sdwan-bgp-manager-template-release-and-omp-review-required")

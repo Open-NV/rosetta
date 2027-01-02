@@ -1,6 +1,6 @@
 # EOS VXLAN and EVPN fabric subset
 
-This subset models EOS VXLAN interfaces with a loopback source, optional UDP port, one-to-one VLAN/VNI mappings, and static head-end-replication flood lists. A global virtual-router MAC can be paired with IPv4 virtual gateway addresses on VLAN interfaces. Ethernet segments support an explicit identifier or `identifier auto lacp`, an explicit import route target, single-active redundancy and a designated forwarder preference. The [LACP system ID](lacp.md) belongs to the port channel. BGP VLAN MAC-VRF policies support RD, one `route-target both` value, and `redistribute learned`.
+This subset models EOS VXLAN interfaces with a loopback source, optional UDP port, one-to-one VLAN/VNI mappings, and static head-end-replication flood lists. A global virtual-router MAC can be paired with IPv4 virtual gateway addresses on VLAN interfaces. Ethernet segments support an explicit identifier or `identifier auto lacp`, an explicit import route target, single-active redundancy and a designated forwarder preference. The [LACP system ID](lacp.md) belongs to the port channel. BGP VLAN MAC-VRF policies support a route distinguisher, shared or directional route targets and `redistribute learned`.
 
 The projection does not own global VLAN definitions, interface headers, ordinary interface IP settings, BGP headers, EVPN address-family settings, or neighbor configuration. A static flood list is the documented VXLAN flood-list mechanism; it does not represent dynamically learned EVPN flood state. BGP VLAN policies must refer to VLANs with a VXLAN VNI mapping. One device-wide virtual-router MAC is used for all modeled VARP addresses.
 
@@ -10,6 +10,47 @@ The syntax follows the Arista EOS 4.37 VXLAN configuration and command guides, t
 - [VXLAN commands](https://www.arista.com/en/um-eos/eos-vxlan-commands)
 - [EOS sample configurations](https://www.arista.com/en/um-eos/eos-sample-configurations)
 - [VRRP and VARP commands](https://www.arista.com/en/um-eos/eos-vrrp-and-varp)
+
+## Keep EVPN route targets on the right VLAN
+
+An import target selects which remote routes a VLAN can use. An export target tags routes advertised from that VLAN. Rosetta preserves the distinction, including policies with several values. These are [EOS MAC-VRF settings](https://www.arista.com/en/um-eos/eos-evpn-and-vcs-commands) under `router bgp`.
+
+```text
+router bgp 64512
+ vlan 120
+  rd 192.0.2.20:120
+  route-target import 64512:10120
+  route-target import 64512:30120
+  route-target export 64512:20120
+  redistribute learned
+```
+
+The interface and neighbor definitions are in the [full example](../examples/eos-evpn-multiple.cfg). Run these commands from the checkout with Rosetta installed.
+
+```sh
+rosetta parse eos examples/eos-evpn-multiple.cfg > leaf.json
+rosetta translate eos leaf.json
+```
+
+Check the `bgp-vlan` rows under `eos-vxlan`. A single shared target still uses `route-target`. Separate targets use `import-target` and `export-target` lists. A shared value applies to both lists. The parser sorts each list and rejects repeated values in a direction. It preserves a one-sided policy without adding a target in the other direction. The renderer may spell multiple shared targets as separate import and export lines.
+
+The [BGP process setting](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) `no bgp default ipv4-unicast` keeps IPv4 unicast from activating by default. Explicit EVPN neighbor activation stays under `address-family evpn`. Omitting the default command leaves that choice to EOS.
+
+The [virtual switch results](../fixtures/captures/eos/evpn-tenants/README.md) include the two locally advertised MAC routes and the observed VXLAN paths. For a deployment, check remote policy, return traffic and multicast or broadcast replication separately.
+
+## Check two EOS leaves before a change
+
+Use this check when both switches should carry the same isolated networks and exchange learned MAC routes in both directions. Rosetta matches networks by VNI, so the local VLAN numbers can differ. The [first switch](../examples/eos-evpn-tenants.cfg) was tested with a software peer. The [second switch](../examples/eos-evpn-peer.cfg) is a matching example for this offline check.
+
+```sh
+rosetta check-evpn-pair examples/eos-evpn-tenants.cfg examples/eos-evpn-peer.cfg
+```
+
+Look for `"passed_pair_checks": true` and read the remaining reviews. The command reports issue codes without printing addresses or route targets. It exits with 0 for a match, 1 for a failed check and 2 for unreadable or unsupported input.
+
+Try adding `route-target import 64512:20130` under BGP VLAN 120 on a copy of the second switch. Both expected imports still match, but VLAN 120 can now also import routes exported by VLAN 130 on the first switch. The check flags `left-to-right-cross-vni-import`. Intentional route sharing or one-way service policies need separate review.
+
+Rosetta also checks the tunnel sources, explicit UDP ports, route distinguishers, learned MAC export, EVPN activation and explicit community settings. When a neighbor address belongs to the other switch, it compares the configured remote AS with that switch's BGP AS. Review intermediate peers such as route reflectors, inherited settings, defaults and route policies separately. A passing result cannot establish that a BGP session is up or traffic reaches the intended endpoint.
 
 ## Move static VXLAN between Nexus and Arista
 

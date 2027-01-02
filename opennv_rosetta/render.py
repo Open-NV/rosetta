@@ -118,7 +118,7 @@ from .bgp import (
 from .instances import instances, ipv4_route_command, render_vrf_routes, xr_static_routes
 from .macsec import check_binding_interface, check_xe_fallback, policy_lines, transport_lines
 from .macsec import lines as macsec_lines
-from .model import KEYS, PLATFORMS, ROOT, ConfigError, ordered_lists, validate
+from .model import KEYS, PLATFORMS, ROOT, ConfigError, list_key_fields, ordered_lists, validate
 from .parsers import parse
 from .switching import SWITCHES, trunk_commands
 
@@ -1049,7 +1049,7 @@ def normalized(data, field=None):
     if isinstance(data, list) and field in ordered_lists():
         return [normalized(row) for row in data]
     if isinstance(data, list) and field in KEYS:
-        return {tuple(row[k] for k in KEYS[field]): normalized(row) for row in data}
+        return {tuple(row[k] for k in list_key_fields(field, row)): normalized(row) for row in data}
     return data
 
 
