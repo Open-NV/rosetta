@@ -41,6 +41,7 @@ COPY bfd_path.py bfd_wire.py rip_peer.py /peer/lab/c8000v/
 COPY acl_portable_peer.py acl-portable.psv run-c8000v-acl-portable.exp /lab/
 COPY acl6_peer.py acl6.psv acl6-messages.psv run-c8000v-acl6.exp /lab/
 COPY probe.psv run-c8000v-probe.exp /lab/
+COPY appnav.psv run-c8000v-appnav.exp /lab/
 COPY run-c8000v-utd.exp run-c8000v-secondary.exp /lab/
 COPY dhcpv6-pd.psv dhcpv6-iaid.psv replay_pd.py run-c8000v-pd.exp /lab/
 COPY handoff.psv run-c8000v-handoff.exp /lab/

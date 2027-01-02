@@ -46,6 +46,7 @@ VYOS = (
     "ntp-recovery",
 )
 IOSXE = (
+    "appnav",
     "dhcpv6-pd",
     "eogre",
     "handoff",
@@ -395,6 +396,19 @@ def case_counts(job, folder):
         matched = report["counts"].get("matched", 0)
         total = sum(report["counts"].values())
         return {"passed": matched, "failed": total - matched}
+    elif job.profile == "c8000v" and job.args == ("appnav",):
+        from lab.c8000v.replay_appnav import replay
+
+        report = replay((folder / "captures/c8000v-appnav.psv").read_bytes().decode("ascii"))
+        states = report["by_status"]
+        first, repeat = (set(report["readback"][key]) for key in ("first", "repeat"))
+        # A default interface may be present without any WAAS settings.
+        accepted = set(states["accepted"]) - {"interface"}
+        return {
+            "matched_twice": len(accepted & first & repeat),
+            "accepted_without_two_matches": len(accepted - (first & repeat)),
+            **{key: len(ids) for key, ids in states.items() if key != "accepted"},
+        }
     elif job.profile == "c8000v" and job.args == ("eogre",):
         from lab.c8000v.replay_eogre import replay
 

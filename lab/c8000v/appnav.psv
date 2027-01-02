@@ -1,0 +1,15 @@
+acg|global|service-insertion appnav-controller-group LAB-AC|config-service-insertion-acg
+acg-ip|acg|appnav-controller 192.0.2.1|config-service-insertion-acg
+sng|global|service-insertion service-node-group LAB-SN|config-service-insertion-sng
+sng-ip|sng|service-node 198.51.100.11|config-service-insertion-sng
+class|global|class-map type appnav match-any LAB-MAPI|config-cmap
+match|class|match protocol mapi|config-cmap
+policy|global|policy-map type appnav LAB-OPT|config-pmap
+policy-class|policy|class LAB-MAPI|config-pmap-c
+policy-distribute|policy-class|distribute service-node-group LAB-SN|config-pmap-c
+context|global|service-insertion service-context waas/1|config-service-insertion-context
+context-acg|context|appnav-controller-group LAB-AC|config-service-insertion-context
+context-sng|context|service-node-group LAB-SN|config-service-insertion-context
+context-policy|context|service-policy LAB-OPT|config-service-insertion-context
+interface|global|interface GigabitEthernet1|config-if
+intercept|interface|service-insertion waas|config-if

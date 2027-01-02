@@ -250,6 +250,23 @@ if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = probe ]; then
     exit 0
 fi
 
+if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = appnav ]; then
+    target=/captures/c8000v-appnav.psv
+    status=/captures/c8000v-appnav-status.txt
+    test ! -e "$target"
+    rm -f "$status" "$status.part"
+    echo 'bde7c9ae6edc7717e766a33023ca4002eefc8e1844513e6064bd90e64637bd15  /lab/appnav.psv' | sha256sum -c - >/dev/null
+    export ROSETTA_C8000V_SETTLE=1
+    runner_status=0
+    timeout --signal=TERM --kill-after=30s 50m \
+        expect -f /lab/run-c8000v.exp "$image" "$target" || runner_status=$?
+    test -s "$status" || { echo 'C8000V AppNav probe did not produce a fixed result status.' >&2; exit 1; }
+    [ "$(cat "$status")" = complete ] && [ "$runner_status" -eq 0 ] && test -s "$target" || {
+        echo 'C8000V AppNav command probe or selected readback did not complete.' >&2; exit 1;
+    }
+    exit 0
+fi
+
 case "${ROSETTA_C8000V_READBACK:-}" in
   utd|secondary)
     target="/captures/c8000v-$ROSETTA_C8000V_READBACK.psv"

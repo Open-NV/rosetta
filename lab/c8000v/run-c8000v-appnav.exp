@@ -1,0 +1,105 @@
+# Fixed, disabled WAAS context. Never issue children below a rejected header.
+proc appnav_probe {id command before enters} {
+    global timeout terms_prompt_pattern command_timeout_seconds
+    set_stage_timeout "AppNav command" $command_timeout_seconds $id
+    set state accepted
+    send -- "$command\r"
+    expect {
+        -nocase -re $terms_prompt_pattern { exit 2 }
+        -nocase -re {(% *(invalid input|invalid command|incomplete command|ambiguous command|command rejected)|unknown command)} {
+            set state rejected
+            exp_continue -continue_timer
+        }
+        -nocase -re {% *(error|authorization|not authorized|failed|permission|inconsistent|cannot|not supported|unsupported)} {
+            if {$state ne "rejected"} { set state error }
+            exp_continue -continue_timer
+        }
+        -re {ROSETTA-C8000V\((config[-a-zA-Z0-9_]*)\)# *$} {
+            set after $expect_out(1,string)
+            if {$after eq $before && $enters && $state eq "accepted"} { set state unchanged }
+            if {$after ne $before && (!$enters || $state ne "accepted")} { exit 1 }
+            return [list $state $after]
+        }
+        timeout { puts stderr "C8000V AppNav prompt timeout at $id"; exit 124 }
+        eof { qemu_failure "AppNav command" }
+    }
+}
+
+proc appnav_readback {allowed} {
+    global timeout terms_prompt_pattern readback_timeout_seconds
+    set_stage_timeout "AppNav readback" $readback_timeout_seconds "selected synthetic lines"
+    set selected {}
+    send -- "show running-config\r"
+    expect {
+        -nocase -re $terms_prompt_pattern { exit 2 }
+        -re {([^\r\n]*)[\r\n]+} {
+            regsub -all {\x1b\[[0-9;]*m} $expect_out(1,string) "" line
+            set line [string trim $line]
+            if {[dict exists $allowed $line]} { lappend selected [dict get $allowed $line] }
+            exp_continue -continue_timer
+        }
+        -re {ROSETTA-C8000V#[ \t]*$} { }
+        timeout { puts stderr "C8000V AppNav readback timeout"; exit 124 }
+        eof { qemu_failure "AppNav readback" }
+    }
+    return $selected
+}
+
+proc appnav_run {} {
+    global capture
+    set f [open [file join [file dirname [info script]] appnav.psv] r]
+    set rows [split [string trimright [read $f]] "\n"]
+    close $f
+    if {[llength $rows] != 15} { exit 1 }
+    set allowed {}
+    set ids {}
+    foreach row $rows {
+        set fields [split $row "|"]
+        lassign $fields id parent text mode
+        if {[llength $fields] != 4 || ![regexp {^[a-z-]+$} $id] ||
+            ![regexp {^[a-z-]+$} $mode] || [info exists command($id)] ||
+            ($parent ne "global" && ![info exists command($parent)]) ||
+            ![regexp {^[a-zA-Z0-9 /.-]+$} $text]} { exit 1 }
+        set command($id) $text
+        set owner($id) $parent
+        set enters($id) [expr {$parent eq "global" || $mode ne $modes($parent)}]
+        set modes($id) $mode
+        set state($id) skipped
+        dict set allowed $text $id
+        lappend ids $id
+    }
+    set config {ROSETTA-C8000V\(config\)# *$}
+    set exec {ROSETTA-C8000V# *$}
+    checked_command "interface Loopback0" {ROSETTA-C8000V\(config-if\)# *$} "local controller port"
+    checked_command "ip address 192.0.2.1 255.255.255.255" {ROSETTA-C8000V\(config-if\)# *$} "local controller address"
+    checked_command exit $config "leave controller port"
+    set actual(global) config
+    set active global
+    foreach id $ids {
+        set parent $owner($id)
+        if {$parent eq "global" && $active ne "global"} {
+            checked_command end $exec "close AppNav section"
+            checked_command "configure terminal" $config "enter global configuration"
+            set active global
+        }
+        if {$parent ne "global" && $state($parent) ne "accepted"} { continue }
+        if {$parent ne $active} { exit 1 }
+        lassign [appnav_probe $id $command($id) $actual($parent) $enters($id)] state($id) actual($id)
+        if {$enters($id) && $state($id) eq "accepted"} { set active $id }
+        puts stderr "C8000V AppNav $id $state($id)"
+    }
+    checked_command end $exec "close AppNav probe"
+    checked_command "terminal length 0" $exec "disable pagination"
+    set out [open "$capture.part" {WRONLY CREAT EXCL} 0600]
+    foreach id $ids { puts $out "command|$id|$state($id)" }
+    foreach stage {first repeat} {
+        after 2000
+        puts $out "read|$stage|[join [appnav_readback $allowed] ,]"
+    }
+    close $out
+    file rename "$capture.part" $capture
+    set status [open "/captures/c8000v-appnav-status.txt.part" {WRONLY CREAT EXCL} 0600]
+    puts $status complete
+    close $status
+    file rename "/captures/c8000v-appnav-status.txt.part" "/captures/c8000v-appnav-status.txt"
+}
