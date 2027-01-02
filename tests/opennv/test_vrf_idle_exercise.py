@@ -1,8 +1,21 @@
 """Deterministic simulated-link coverage for the IOS XE idle NAT exercise."""
 
+import socket
+import struct
+
 import pytest
 
 from lab.c8000v import vrf_idle_peer as peer
+
+
+def background_udp(src="198.51.100.1", dst="255.255.255.255", sport=67, dport=68, payload=b"other"):
+    udp = struct.pack("!HHHH", sport, dport, 8 + len(payload), 0) + payload
+    return (
+        b"\xff" * 6
+        + peer.edge.ROUTER_MAC[peer.WAN]
+        + b"\x08\x00"
+        + peer.edge.datagram(socket.inet_aton(src), socket.inet_aton(dst), 17, udp, 64, 1)
+    )
 
 
 class SimLink:
@@ -58,6 +71,8 @@ class SimLink:
                 port = self.state["resume_port"]
                 self.state["ports"][vlan] = port
 
+        if self.state["fault"] == "background":
+            self.state["inbox"][peer.WAN].append(background_udp())
         if phase.startswith("stale"):
             if self.state["fault"] == "stale_delivery":
                 response = peer.frame(vlan, True, port, routed=True, phase=phase)
@@ -191,3 +206,25 @@ def test_idle_replay_rejects_early_probe_or_short_silence(monkeypatch):
             stale[4] = stale[3] + 2999
         with pytest.raises(ValueError, match="invalid elapsed time"):
             peer.replay(peer.edge.encode(changed), capture)
+
+
+def test_background_udp_does_not_restart_the_deadline_or_replace_controls(monkeypatch, capsys):
+    report = _run(monkeypatch, fault="background")
+    assert peer.replay(peer.edge.encode(report), b"simulated readback")["complete"]
+    assert "other UDP packets outside test flows 36" in capsys.readouterr().out
+
+
+def test_unrelated_udp_requires_all_identifiers_to_differ():
+    ports = [5062, 5063]
+    assert peer.unrelated_udp(background_udp(), ports)
+    for packet in (
+        background_udp(src="198.51.100.10"),
+        background_udp(dst="192.0.2.21"),
+        background_udp(sport=9500),
+        background_udp(dport=45000),
+        background_udp(sport=5062),
+        background_udp(dport=5063),
+        background_udp(payload=peer.edge.MARKER),
+        background_udp()[:-1],
+    ):
+        assert not peer.unrelated_udp(packet, ports)

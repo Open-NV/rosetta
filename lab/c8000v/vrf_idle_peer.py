@@ -141,11 +141,48 @@ def replay(raw, capture):
     return report
 
 
+def unrelated_udp(data, ports):
+    """Exclude only other UDP traffic on the isolated links, never a damaged test reply."""
+    if edge.MARKER in data:
+        return False
+    offset = 18 if data[12:14] == b"\x81\x00" else 14
+    ip = data[offset:]
+    if (
+        data[offset - 2 : offset] != b"\x08\x00"
+        or len(ip) < 28
+        or ip[0] != 0x45
+        or ip[9] != 17
+        or int.from_bytes(ip[6:8], "big") & 0x3FFF
+        or not 28 <= int.from_bytes(ip[2:4], "big") <= len(ip)
+        or int.from_bytes(ip[24:26], "big") + 20 != int.from_bytes(ip[2:4], "big")
+    ):
+        return False
+    udp = ip[20 : int.from_bytes(ip[2:4], "big")]
+    pseudo = ip[12:20] + b"\0\x11" + udp[4:6]
+    if edge.checksum(ip[:20]) or (udp[6:8] != b"\0\0" and edge.checksum(pseudo + udp)):
+        return False
+    addresses = {socket.inet_aton(trunk.CLIENT), socket.inet_aton(edge.REMOTE)}
+    services = {45000, 9500, *ports}
+    return (
+        ip[12:16] not in addresses
+        and ip[16:20] not in addresses
+        and int.from_bytes(ip[20:22], "big") not in services
+        and int.from_bytes(ip[22:24], "big") not in services
+    )
+
+
 def exercise(links, report):
     confirmed = set()
+    other_udp = 0
 
     def receive(seconds):
-        return next(trunk.receive(links, seconds, confirmed, all_udp=True), None)
+        nonlocal other_udp
+        # Keep the original deadline across unrelated frames.
+        for side, data in trunk.receive(links, seconds, confirmed, all_udp=True):
+            if not unrelated_udp(data, report["ports"]):
+                return side, data
+            other_udp += 1
+        return None
 
     def quiet(seconds):
         if receive(seconds) is not None:
@@ -199,6 +236,7 @@ def exercise(links, report):
     before = elapsed()
     quiet(QUIET)
     report["final_quiet_ms"] = elapsed() - before
+    print(f"C8000V stage: other UDP packets outside test flows {other_udp}", flush=True)
     report["complete"] = True
 
 
