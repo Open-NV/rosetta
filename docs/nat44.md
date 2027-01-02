@@ -56,6 +56,7 @@ Both addresses and ports describe the packet before translation. Use `inbound` f
 | `interface-overload` | Address source `interface` and its primary IPv4 `address` |
 | `pool` or `pool-overload` | `pool` name and inclusive `first` and `last` addresses |
 | `no-match` | No additional fields apart from the inside VRF when present |
+| `blocked-at-ingress` | Include the inside VRF when present. Add a separate `ingress-acl` expectation with action `deny`. |
 
 A result of `no-match` means the supplied rules do not select a translation for that new flow. **It does not establish that a firewall dropped the packet.** For example, in the [mixed IOS XE test](../fixtures/captures/iosxe/c8000v-vrf-mixed/README.md) both excluded packets reached the simulated WAN untranslated. The report includes a `review` reminder even when `no-match` is expected.
 
@@ -65,9 +66,32 @@ The command returns 0 for a match, 1 for a difference and 2 for an invalid or un
 
 These checks assume the supplied path and a new connection. Interface address selection assumes the configured primary IPv4 address when secondary addresses exist. DHCP-assigned public addresses need a runtime check. Verify routing, ACL enforcement, allocated ports, existing sessions, return traffic and live failover separately.
 
+## Check the input filter before translation
+
+A client connects to a public address on port 8443. An input access list on the WAN interface checks that public address and port. If the packet passes, the router translates the destination to a private server on port 443. An output access list on the inside interface can then check the private address and port. This example follows [Cisco's NAT processing order](https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/6209-5.html).
+
+Run the [two-filter configuration](../examples/ios-nat-dual-filter.cfg) against [four new connections](../examples/ios-nat-dual-filter-flows.json). Use `iosxe` for standalone IOS XE or `ios` for IOS.
+
+```sh
+rosetta check-nat iosxe examples/ios-nat-dual-filter.cfg --flows examples/ios-nat-dual-filter-flows.json
+```
+
+| Connection | WAN input | Translation | Inside output |
+|---|---|---|---|
+| TCP from 198.51.100.10 | Permit | 192.0.2.10 port 443 | Permit |
+| UDP from 198.51.100.10 | Permit | 192.0.2.11 port 443 | Permit |
+| TCP from 203.0.113.35 | Deny | Skipped | Skipped |
+| UDP from 198.51.100.11 | Permit | 192.0.2.11 port 443 | Deny |
+
+Rosetta automatically checks an IPv4 input list bound to the specified incoming interface. For inbound traffic this is the outside interface. For outbound traffic it is the inside interface. Include `ingress-acl` to catch a removed, renamed or changed filter. A sequence number is optional. The first matching rule wins.
+
+For an expected input denial, set `"expected": {"kind": "blocked-at-ingress"}` and `"ingress-acl": {"name": "WAN-IN", "action": "deny", "sequence": 30}` on the same flow. Omit `egress-acl` because processing stops at the input filter. A missing expected binding or a list without usable rules yields `unverified-ingress` and fails the check. A denial in an ACL used only for NAT selection leaves the packet eligible for forwarding without translation.
+
+These are offline configuration checks. The two-filter example still needs a packet test on a router.
+
 ## Verify the output filter after translation
 
-An address excluded from NAT can still reach the WAN. In the [IOS XE packet test](../fixtures/captures/iosxe/c8000v-vrf-filter/README.md), both untranslated hosts reached the WAN only while the output filter was removed. To check both decisions, add `"egress-acl": {"name": "WAN-EGRESS", "action": "deny", "sequence": 10}` next to `expected` in a flow. Omit `egress-acl` to check translation alone.
+An address excluded from NAT can still reach the WAN. In the [IOS XE packet test](../fixtures/captures/iosxe/c8000v-vrf-filter/README.md), both untranslated hosts reached the WAN only while the output filter was removed. To check both decisions, add `"egress-acl": {"name": "WAN-EGRESS", "action": "deny", "sequence": 10}` next to `expected` in a flow. Omit `egress-acl` to skip the output check. Any configured input list still applies.
 
 ```sh
 rosetta check-nat iosxe lab/c8000v/vrf-filter.cfg --flows examples/iosxe-nat-vrf-filter-flows.json

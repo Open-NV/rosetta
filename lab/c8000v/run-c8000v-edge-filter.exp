@@ -1,0 +1,78 @@
+# Confirm both edge ACL bindings after each isolated packet-path stage.
+proc edge_filter_state {phase gi1_in gi1_out gi2_in gi2_out} {
+    foreach {interface expected_in expected_out} [list \
+        GigabitEthernet1 $gi1_in $gi1_out \
+        GigabitEthernet2 $gi2_in $gi2_out] {
+        set matched 0
+        for {set attempt 0} {$attempt < 4} {incr attempt} {
+            set text [alert_query "show ip interface $interface"]
+            set links {}
+            set inbound {}
+            set outbound {}
+            foreach raw [split $text "\n"] {
+                set line [string trim $raw]
+                if {[regexp {^(\S+) is (.+), line protocol is (.+)$} $line]} {
+                    lappend links $line
+                }
+                if {[regexp {^Inbound +access list is +(.+)$} $line -> value]} {
+                    lappend inbound $value
+                }
+                if {[regexp {^Outgoing +access list is +(.+)$} $line -> value]} {
+                    lappend outbound $value
+                }
+            }
+            if {$links eq [list "$interface is up, line protocol is up"] &&
+                $inbound eq [list $expected_in] && $outbound eq [list $expected_out]} {
+                set matched 1
+                break
+            }
+            after 1500
+        }
+        if {!$matched} { full_mismatch "edge-filter-$phase-$interface" }
+    }
+    puts stderr "C8000V stage: edge filters verified $phase"
+}
+
+proc edge_filter_trial {} {
+    set channel [open {|timeout 480 python3 -I /lab/edge_filter_peer.py 2>@stderr} r+]
+    fconfigure $channel -buffering line -translation lf
+    set exec_prompt {ROSETTA-C8000V# *$}
+    set cfg_prompt {ROSETTA-C8000V\(config\)# *$}
+    set iface_prompt {ROSETTA-C8000V\(config-if\)# *$}
+
+    foreach {phase gi1in gi1out gi2in gi2out} {
+        before not\ set SERVER-OUT WAN-IN not\ set
+        input_open not\ set SERVER-OUT not\ set not\ set
+        output_open not\ set not\ set WAN-IN not\ set
+        restored not\ set SERVER-OUT WAN-IN not\ set
+    } {
+        alert_wait $channel $phase
+        switch -- $phase {
+            before { }
+            input_open {
+                checked_command "configure terminal" $cfg_prompt "open edge inbound filter stage"
+                checked_command "interface GigabitEthernet2" $iface_prompt "select WAN interface"
+                checked_command "no ip access-group WAN-IN in" $iface_prompt "remove WAN-IN inbound"
+                checked_command end $exec_prompt "finish inbound filter stage"
+            }
+            output_open {
+                checked_command "configure terminal" $cfg_prompt "open edge outbound filter stage"
+                checked_command "interface GigabitEthernet2" $iface_prompt "select WAN interface"
+                checked_command "ip access-group WAN-IN in" $iface_prompt "restore WAN-IN inbound"
+                checked_command "interface GigabitEthernet1" $iface_prompt "select server interface"
+                checked_command "no ip access-group SERVER-OUT out" $iface_prompt "remove SERVER-OUT outbound"
+                checked_command end $exec_prompt "finish outbound filter stage"
+            }
+            restored {
+                checked_command "configure terminal" $cfg_prompt "restore edge outbound filter"
+                checked_command "interface GigabitEthernet1" $iface_prompt "select server interface"
+                checked_command "ip access-group SERVER-OUT out" $iface_prompt "restore SERVER-OUT outbound"
+                checked_command end $exec_prompt "finish edge filter restore"
+            }
+        }
+        edge_filter_state $phase $gi1in $gi1out $gi2in $gi2out
+        puts $channel $phase
+    }
+    alert_wait $channel finished
+    close $channel
+}

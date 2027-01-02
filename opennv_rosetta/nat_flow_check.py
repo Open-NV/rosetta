@@ -25,6 +25,7 @@ _OUTCOMES = {
     "pool": {"pool", "first", "last"},
     "pool-overload": {"pool", "first", "last"},
     "no-match": set(),
+    "blocked-at-ingress": set(),
 }
 
 
@@ -43,9 +44,10 @@ def _ip(value):
 
 def _case(flow):
     tag_keys = {"inside-vlan", "outside-vlan"}
-    _require(isinstance(flow, dict) and flow.keys() - tag_keys - {"egress-acl"} == _FIELDS)
-    if "egress-acl" in flow:
-        acl = flow["egress-acl"]
+    filters = {"ingress-acl", "egress-acl"}
+    _require(isinstance(flow, dict) and flow.keys() - tag_keys - filters == _FIELDS)
+    for field in filters & flow.keys():
+        acl = flow[field]
         _require(isinstance(acl, dict) and acl.keys() - {"sequence"} == {"name", "action"})
         _require(
             isinstance(acl["name"], str)
@@ -68,6 +70,10 @@ def _case(flow):
     _require(isinstance(want, dict) and isinstance(want.get("kind"), str))
     kind = want["kind"]
     _require(kind in _OUTCOMES and want.keys() - {"vrf", "kind"} == _OUTCOMES[kind])
+    if kind == "blocked-at-ingress":
+        _require(flow.get("ingress-acl", {}).get("action") == "deny" and "egress-acl" not in flow)
+    elif "ingress-acl" in flow:
+        _require(flow["ingress-acl"]["action"] == "permit")
     for key in want.keys() - {"kind"}:
         if key == "port":
             _require(type(want[key]) is int and 1 <= want[key] <= 65535)
@@ -280,33 +286,42 @@ class _Rules:
                 value["vrf"] = vrf
             yield rule["position"], value
 
-    def _egress(self, flow, actual, different):
-        want = flow["egress-acl"]
-        output = flow["inside" if flow["direction"] == "inbound" else "outside"]
+    def _filter(self, flow, different, *, translation=None):
+        ingress = translation is None
+        field = "ingress-acl" if ingress else "egress-acl"
+        want = flow.get(field, {})
+        direction = "in" if ingress else "out"
+        source, destination = (
+            ("outside", "inside") if flow["direction"] == "inbound" else ("inside", "outside")
+        )
+        port = self.ports[flow[source if ingress else destination]]
         bindings = [
             binding["name"]
-            for binding in self.ports[output].get("access-group", [])
-            if binding["family"] == "ipv4" and binding["direction"] == "out"
+            for binding in port.get("access-group", [])
+            if binding["family"] == "ipv4" and binding["direction"] == direction
         ]
         _require(len(bindings) <= 1)
         name = bindings[0] if bindings else None
-        if name != want["name"]:
-            different.add("egress-acl.name")
+        if not want and name is None:
+            return None
+        if want and name != want["name"]:
+            different.add(field + ".name")
         if name is None:
             result = {"action": "unbound"}
         elif not any("action" in entry for entry in self.acls.get(name, [])):
             # An absent or empty list must never count as an implicit denial.
             result = {"action": "undefined"}
         else:
-            entry = _first_match(self.acls[name], _after_translation(flow, actual))
+            packet = flow if ingress else _after_translation(flow, translation)
+            entry = _first_match(self.acls[name], packet)
             result = {
                 "action": entry["action"] if entry else "deny",
                 "sequence": entry.get("sequence") if entry else None,
                 "implicit": entry is None,
             }
-        for field in ("action", "sequence"):
-            if field in want and want[field] != result.get(field):
-                different.add("egress-acl." + field)
+        for key in ("action", "sequence"):
+            if key in want and want[key] != result.get(key):
+                different.add(field + "." + key)
         return result
 
     def check(self, flow, index):
@@ -325,6 +340,27 @@ class _Rules:
         vrf = self.ports[flow["inside"]].get("vrf")
         _require(vrf is None or vrf in self.vrfs)
         inbound = flow["direction"] == "inbound"
+        ingress = self._filter(flow, different)
+        if ingress and ingress["action"] != "permit":
+            # Do not select a NAT rule or predict the output header on a blocked
+            # packet. An absent or undefined list cannot establish a denial.
+            denied = ingress["action"] == "deny"
+            actual_kind = "blocked-at-ingress" if denied else "unverified-ingress"
+            if actual_kind != want["kind"]:
+                different.add("kind")
+            if want.get("vrf") != vrf:
+                different.add("vrf")
+            if not denied:
+                different.add("ingress-acl.action")
+            return {
+                "row": index,
+                "matched": not different,
+                "actual": actual_kind,
+                "mapping": None,
+                "different": sorted(different),
+                "ingress-acl": ingress,
+            }
+
         choices = list(self._static(flow, inbound, vrf))
         if not inbound:
             choices.extend(self._dynamic(flow, vrf))
@@ -340,7 +376,7 @@ class _Rules:
         different.update(k for k in want.keys() | actual.keys() if want.get(k) != actual.get(k))
         if actual.get("vrf") != vrf:
             different.add("vrf")
-        egress = self._egress(flow, actual, different) if "egress-acl" in flow else None
+        egress = self._filter(flow, different, translation=actual) if "egress-acl" in flow else None
         result = {
             "row": index,
             "matched": not different,
@@ -348,6 +384,8 @@ class _Rules:
             "mapping": position,
             "different": sorted(different),
         }
+        if ingress is not None:
+            result["ingress-acl"] = ingress
         if egress is not None:
             result["egress-acl"] = egress
         if not choices and egress and egress["action"] == "deny":
@@ -364,7 +402,7 @@ class _Rules:
 
 
 def check_nat_flows(platform, configuration, flows):
-    """Check address selection and optional output filtering without echoing addresses."""
+    """Check input filtering, NAT selection and optional output filtering without echoing addresses."""
     _require(platform in ("ios", "iosxe"))
     _require(isinstance(configuration, str) and isinstance(flows, str))
     rows = decode_json(flows)

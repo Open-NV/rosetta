@@ -356,7 +356,7 @@ def main():
     for part in ("hello", "request", "reply"):
         netconf_read.add_argument("--" + part, type=Path, required=True)
     nat = commands.add_parser(
-        "check-nat", help="Check IOS and standalone IOS XE NAT44 rules and optional output ACLs"
+        "check-nat", help="Check IOS and standalone IOS XE NAT44 rules and input and output ACLs"
     )
     nat.add_argument("platform", choices=("ios", "iosxe"))
     nat.add_argument("input", type=Path)

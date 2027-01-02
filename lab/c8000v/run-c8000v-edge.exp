@@ -1,10 +1,10 @@
 # One fixed, isolated edge-router configuration. Save only exact matches
 # from the expected parent scope. Never write the whole running config.
 proc edge_readback {{file_name edge.cfg}} {
-    if {$file_name ni {edge.cfg vrf-static.cfg vrf-mixed.cfg vrf-filter.cfg vrf-pat.cfg vrf-tcp.cfg vrf-idle.cfg dual-wan.cfg}} { full_mismatch "unknown-edge-input" }
+    if {$file_name ni {edge.cfg edge-filter.cfg vrf-static.cfg vrf-mixed.cfg vrf-filter.cfg vrf-pat.cfg vrf-tcp.cfg vrf-idle.cfg dual-wan.cfg}} { full_mismatch "unknown-edge-input" }
     global full_command full_lines edge_parent edge_need edge_seen edge_banner edge_end
     global edge_header edge_echo
-    set ::edge_retry_readback [expr {$file_name in {"vrf-static.cfg" "vrf-mixed.cfg" "vrf-filter.cfg" "vrf-pat.cfg" "vrf-tcp.cfg" "vrf-idle.cfg" "dual-wan.cfg"}}]
+    set ::edge_retry_readback [expr {$file_name in {"edge-filter.cfg" "vrf-static.cfg" "vrf-mixed.cfg" "vrf-filter.cfg" "vrf-pat.cfg" "vrf-tcp.cfg" "vrf-idle.cfg" "dual-wan.cfg"}}]
     set ::edge_trailer 0
     set edge_header 0
     set edge_echo 0
@@ -39,6 +39,7 @@ proc edge_readback {{file_name edge.cfg}} {
                 "vrf definition *" { set prompt {ROSETTA-C8000V\(config-vrf\)# *$} }
                 "interface GigabitEthernet1.*" { set prompt {ROSETTA-C8000V\(config-subif\)# *$} }
                 "interface *" { set prompt {ROSETTA-C8000V\(config-if\)# *$} }
+                "ip access-list extended *" { set prompt {ROSETTA-C8000V\(config-ext-nacl\)# *$} }
                 "ip access-list *" { set prompt {ROSETTA-C8000V\(config-std-nacl\)# *$} }
                 "route-map *" { set prompt {ROSETTA-C8000V\(config-route-map\)# *$} }
                 "router bgp *" { set prompt {ROSETTA-C8000V\(config-router\)# *$} }
@@ -162,7 +163,7 @@ proc edge_complete {} {
     }
 }
 
-proc edge_traffic_run {} {
+proc edge_neighbors {} {
     # Fixed lab neighbors after readback. The packet endpoints share two
     # separate QEMU links, with no host adapter or external network.
     set cfg {ROSETTA-C8000V\(config\)# *$}
@@ -172,6 +173,10 @@ proc edge_traffic_run {} {
     }
     checked_command "arp 198.51.100.10 0200.0000.0080 arpa" $cfg "WAN test peer"
     checked_command end {ROSETTA-C8000V# *$} "return to privileged EXEC"
+}
+
+proc edge_traffic_run {} {
+    edge_neighbors
     if {[catch {exec timeout 270 python3 -I /lab/edge_peer.py >&@ stderr}]} {
         puts stderr "C8000V stage: isolated NAT check failed"
         exit 1

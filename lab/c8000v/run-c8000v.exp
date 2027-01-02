@@ -64,7 +64,7 @@ set acl6 [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000
 set portable [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "acl-portable"}]
 set cdp_wire [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "cdp-wire"}]
 set epc [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "epc"}]
-set edge_traffic [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "edge-traffic"}]
+set edge_traffic [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) in {"edge-traffic" "edge-filter"}}]
 set vrf_pat [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) in {"vrf-static" "vrf-mixed" "vrf-filter" "vrf-pat" "vrf-tcp" "vrf-idle"}}]
 set vrf_filter [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "vrf-filter"}]
 set link_alerts [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "link-alerts"}]
@@ -447,7 +447,7 @@ if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) 
     ipsec_readback
     exit 0
 }
-if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) in {"edge" "edge-traffic" "link-alerts" "vrf-static" "vrf-mixed" "vrf-filter" "vrf-pat" "vrf-tcp" "vrf-idle" "dual-wan"}} {
+if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) in {"edge" "edge-traffic" "edge-filter" "link-alerts" "vrf-static" "vrf-mixed" "vrf-filter" "vrf-pat" "vrf-tcp" "vrf-idle" "dual-wan"}} {
     source [file join [file dirname [info script]] run-c8000v-full-readback.exp]
     source [file join [file dirname [info script]] run-c8000v-edge.exp]
     if {$dual_wan} {
@@ -455,6 +455,14 @@ if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) 
         source [file join [file dirname [info script]] run-c8000v-alerts.exp]
         source [file join [file dirname [info script]] run-c8000v-dual-wan.exp]
         dual_wan_trial
+        exit 0
+    }
+    if {$env(ROSETTA_C8000V_READBACK) eq "edge-filter"} {
+        edge_readback edge-filter.cfg
+        edge_neighbors
+        source [file join [file dirname [info script]] run-c8000v-alerts.exp]
+        source [file join [file dirname [info script]] run-c8000v-edge-filter.exp]
+        edge_filter_trial
         exit 0
     }
     if {$vrf_filter} {

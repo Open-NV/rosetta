@@ -1,0 +1,95 @@
+[
+  {
+    "direction": "inbound",
+    "inside": "GigabitEthernet0/0",
+    "outside": "GigabitEthernet0/1",
+    "protocol": "tcp",
+    "source": "198.51.100.10",
+    "source-port": 50001,
+    "destination": "198.51.100.1",
+    "destination-port": 8443,
+    "expected": {
+      "kind": "static-port",
+      "address": "192.0.2.10",
+      "port": 443
+    },
+    "ingress-acl": {
+      "name": "WAN-IN",
+      "action": "permit",
+      "sequence": 10
+    },
+    "egress-acl": {
+      "name": "SERVER-OUT",
+      "action": "permit",
+      "sequence": 10
+    }
+  },
+  {
+    "direction": "inbound",
+    "inside": "GigabitEthernet0/0",
+    "outside": "GigabitEthernet0/1",
+    "protocol": "udp",
+    "source": "198.51.100.10",
+    "source-port": 50001,
+    "destination": "198.51.100.1",
+    "destination-port": 8443,
+    "expected": {
+      "kind": "static-port",
+      "address": "192.0.2.11",
+      "port": 443
+    },
+    "ingress-acl": {
+      "name": "WAN-IN",
+      "action": "permit",
+      "sequence": 20
+    },
+    "egress-acl": {
+      "name": "SERVER-OUT",
+      "action": "permit",
+      "sequence": 20
+    }
+  },
+  {
+    "direction": "inbound",
+    "inside": "GigabitEthernet0/0",
+    "outside": "GigabitEthernet0/1",
+    "protocol": "tcp",
+    "source": "203.0.113.35",
+    "source-port": 50001,
+    "destination": "198.51.100.1",
+    "destination-port": 8443,
+    "expected": {
+      "kind": "blocked-at-ingress"
+    },
+    "ingress-acl": {
+      "name": "WAN-IN",
+      "action": "deny",
+      "sequence": 30
+    }
+  },
+  {
+    "direction": "inbound",
+    "inside": "GigabitEthernet0/0",
+    "outside": "GigabitEthernet0/1",
+    "protocol": "udp",
+    "source": "198.51.100.11",
+    "source-port": 50001,
+    "destination": "198.51.100.1",
+    "destination-port": 8443,
+    "expected": {
+      "kind": "static-port",
+      "address": "192.0.2.11",
+      "port": 443
+    },
+    "ingress-acl": {
+      "name": "WAN-IN",
+      "action": "permit",
+      "sequence": 20
+    },
+    "egress-acl": {
+      "name": "SERVER-OUT",
+      "action": "deny",
+      "sequence": 30
+    }
+  }
+]

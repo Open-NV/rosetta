@@ -422,6 +422,10 @@ case "${ROSETTA_C8000V_READBACK:-scoped}" in
         test ! -e /captures/vrf-pat.json
         echo '4bb97f4191b6ec7a4c5612fc6a4c9be72dfcb69fa9f11e8be68a05070e0e84d7  /lab/vrf-pat.cfg' | sha256sum -c - >/dev/null
         readback_heading='Allowlisted lines matched while streaming full show running-config output:' ;;
+    edge-filter)
+        test ! -e /captures/edge-filter.json
+        echo 'afed2170066ec021100a9a1db59d0d8d660a091024021665789221f2791f5fba  /lab/edge-filter.cfg' | sha256sum -c - >/dev/null
+        readback_heading='Allowlisted lines matched while streaming full show running-config output:' ;;
     edge|edge-traffic|link-alerts)
         test ! -e /captures/link-alerts.json
         test ! -e /captures/edge-traffic.json
@@ -463,6 +467,12 @@ fi
 if [ "${ROSETTA_C8000V_READBACK:-scoped}" = vrf-mixed ]; then
     test -s /captures/vrf-mixed.json
     python3 -I /lab/vrf_mixed_peer.py --verify /captures/vrf-mixed.json "$capture"
+    exit 0
+fi
+if [ "${ROSETTA_C8000V_READBACK:-scoped}" = edge-filter ]; then
+    test -s /captures/edge-filter.json
+    python3 -I /lab/edge_filter_peer.py --verify /captures/edge-filter.json "$capture"
+    [ "$(printf '%s\n' "$readback" | wc -l | tr -d ' ')" = 18 ] || exit 1
     exit 0
 fi
 if [ "${ROSETTA_C8000V_READBACK:-scoped}" = vrf-filter ]; then
