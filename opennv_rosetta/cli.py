@@ -183,7 +183,7 @@ def main():
                 "--flows",
                 type=Path,
                 required=True,
-                help="JSON array of TCP and UDP examples and expected decisions",
+                help="JSON array of TCP, UDP or ICMPv6 examples and expected decisions",
             )
             cmd.add_argument(
                 "--interface",

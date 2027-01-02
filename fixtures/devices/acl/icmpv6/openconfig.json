@@ -1,0 +1,216 @@
+{
+  "openconfig-acl:acl": {
+    "acl-sets": {
+      "acl-set": [
+        {
+          "name": "WEB6",
+          "type": "openconfig-acl:ACL_IPV6",
+          "config": {
+            "name": "WEB6",
+            "type": "openconfig-acl:ACL_IPV6"
+          },
+          "acl-entries": {
+            "acl-entry": [
+              {
+                "sequence-id": 10,
+                "config": {
+                  "sequence-id": 10
+                },
+                "ipv6": {
+                  "config": {
+                    "source-address": "2001:db8:1::53/128",
+                    "destination-address": "::/0",
+                    "protocol": 17
+                  }
+                },
+                "actions": {
+                  "config": {
+                    "forwarding-action": "openconfig-acl:ACCEPT"
+                  }
+                },
+                "transport": {
+                  "config": {
+                    "destination-port": 5300
+                  }
+                }
+              },
+              {
+                "sequence-id": 30,
+                "config": {
+                  "sequence-id": 30
+                },
+                "ipv6": {
+                  "config": {
+                    "source-address": "::/0",
+                    "destination-address": "::/0",
+                    "protocol": 58
+                  },
+                  "icmpv6": {
+                    "config": {
+                      "type": "openconfig-icmpv6-types:PACKET_TOO_BIG",
+                      "code": "openconfig-icmpv6-types:PACKET_TOO_BIG_NO_CODE"
+                    }
+                  }
+                },
+                "actions": {
+                  "config": {
+                    "forwarding-action": "openconfig-acl:ACCEPT"
+                  }
+                }
+              },
+              {
+                "sequence-id": 40,
+                "config": {
+                  "sequence-id": 40
+                },
+                "ipv6": {
+                  "config": {
+                    "source-address": "::/0",
+                    "destination-address": "::/0",
+                    "protocol": 58
+                  },
+                  "icmpv6": {
+                    "config": {
+                      "type": "openconfig-icmpv6-types:NEIGHBOR_SOLICITATION"
+                    }
+                  }
+                },
+                "actions": {
+                  "config": {
+                    "forwarding-action": "openconfig-acl:ACCEPT"
+                  }
+                }
+              },
+              {
+                "sequence-id": 50,
+                "config": {
+                  "sequence-id": 50
+                },
+                "ipv6": {
+                  "config": {
+                    "source-address": "::/0",
+                    "destination-address": "::/0",
+                    "protocol": 58
+                  },
+                  "icmpv6": {
+                    "config": {
+                      "type": "openconfig-icmpv6-types:NEIGHBOR_ADVERTISEMENT"
+                    }
+                  }
+                },
+                "actions": {
+                  "config": {
+                    "forwarding-action": "openconfig-acl:ACCEPT"
+                  }
+                }
+              },
+              {
+                "sequence-id": 60,
+                "config": {
+                  "sequence-id": 60
+                },
+                "ipv6": {
+                  "config": {
+                    "source-address": "::/0",
+                    "destination-address": "::/0",
+                    "protocol": 58
+                  },
+                  "icmpv6": {
+                    "config": {
+                      "type": "openconfig-icmpv6-types:DESTINATION_UNREACHABLE",
+                      "code": "openconfig-icmpv6-types:DST_UNREACHABLE_PORT"
+                    }
+                  }
+                },
+                "actions": {
+                  "config": {
+                    "forwarding-action": "openconfig-acl:ACCEPT"
+                  }
+                }
+              },
+              {
+                "sequence-id": 70,
+                "config": {
+                  "sequence-id": 70
+                },
+                "ipv6": {
+                  "config": {
+                    "source-address": "::/0",
+                    "destination-address": "::/0",
+                    "protocol": 58
+                  },
+                  "icmpv6": {
+                    "config": {
+                      "type": "openconfig-icmpv6-types:ECHO_REQUEST"
+                    }
+                  }
+                },
+                "actions": {
+                  "config": {
+                    "forwarding-action": "openconfig-acl:ACCEPT"
+                  }
+                }
+              },
+              {
+                "sequence-id": 90,
+                "config": {
+                  "sequence-id": 90
+                },
+                "ipv6": {
+                  "config": {
+                    "source-address": "::/0",
+                    "destination-address": "::/0"
+                  }
+                },
+                "actions": {
+                  "config": {
+                    "forwarding-action": "openconfig-acl:DROP"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "interfaces": {
+      "interface": [
+        {
+          "id": "GigabitEthernet1",
+          "config": {
+            "id": "GigabitEthernet1"
+          },
+          "interface-ref": {
+            "config": {
+              "interface": "GigabitEthernet1"
+            }
+          },
+          "egress-acl-sets": {
+            "egress-acl-set": [
+              {
+                "set-name": "WEB6",
+                "type": "openconfig-acl:ACL_IPV6",
+                "config": {
+                  "set-name": "WEB6",
+                  "type": "openconfig-acl:ACL_IPV6"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "openconfig-interfaces:interfaces": {
+    "interface": [
+      {
+        "name": "GigabitEthernet1",
+        "config": {
+          "name": "GigabitEthernet1",
+          "type": "iana-if-type:ethernetCsmacd",
+          "description": "ROSETTA-ACL"
+        }
+      }
+    ]
+  }
+}

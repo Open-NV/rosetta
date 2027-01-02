@@ -26,6 +26,8 @@ for IPv4 address roles from OpenConfig public revision 5c3a90c948f933626acf95148
 OpenNV added openconfig-macsec, openconfig-macsec-types and their keychain
 dependencies and updated openconfig-yang-types from OpenConfig public
 revision 966c94ea195b33f7d597e438cd667bf1e98fe15c (Apache License 2.0).
+OpenNV added openconfig-icmpv6-types and backported the ICMPv6 config
+leaves into openconfig-packet-match from the same OpenConfig revision.
 The internal compatibility copy of Yangify 0.1.3 by David Barroso
 (https://github.com/networktocode/yangify, Apache License 2.0) is under
 ntc_rosetta/_vendor/yangify. OpenNV changed imports, instance route

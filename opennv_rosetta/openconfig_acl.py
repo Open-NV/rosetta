@@ -3,7 +3,7 @@
 import re
 from ipaddress import IPv4Address, ip_network
 
-from . import acl
+from . import acl, openconfig_icmp
 from . import openconfig_packet_filters as filters
 from .model import ConfigError
 
@@ -78,12 +78,16 @@ def _read_port(value):
 
 
 def _entry(entry, family, platform):
-    require(_BASE_KEYS <= entry.keys() <= _BASE_KEYS.union(_PORTS))
+    icmp = family == "ipv6" and entry.get("protocol") in ("icmp", "icmpv6")
+    extras = ("icmp-type", "icmp-type-number", "icmp-code") if icmp else _PORTS
+    require(_BASE_KEYS <= entry.keys() <= _BASE_KEYS.union(extras))
     number = entry["sequence"]
     require(type(number) is int and 1 <= number <= 65535)
     protocol = entry["protocol"]
     header = {key + "-address": _prefix(entry[key], family) for key in ("source", "destination")}
-    if protocol != _any_protocol(family, platform):
+    if icmp:
+        header["protocol"] = 58
+    elif protocol != _any_protocol(family, platform):
         require(protocol in PROTOCOLS)
         header["protocol"] = PROTOCOLS[protocol]
     result = {
@@ -92,6 +96,8 @@ def _entry(entry, family, platform):
         family: {"config": header},
         "actions": {"config": {"forwarding-action": ACTIONS[entry["action"]]}},
     }
+    if icmp:
+        result["ipv6"]["icmpv6"] = {"config": openconfig_icmp.export(entry, platform)}
     ports = {key: _port(entry[key]) for key in _PORTS if key in entry}
     if ports:
         require(protocol in PROTOCOLS)
@@ -126,19 +132,22 @@ def _read_definition(row, platform):
     for pos, entry in enumerate(row["acl-entries"]["acl-entry"], 1):
         header = entry[family]["config"]
         action = entry["actions"]["config"]["forwarding-action"]
-        protocol = _any_protocol(family, platform)
-        if "protocol" in header:
-            protocol = {6: "tcp", 17: "udp"}[header["protocol"]]
+        match = {"protocol": _any_protocol(family, platform)}
+        if header.get("protocol") == 58:
+            require(family == "ipv6")
+            match = openconfig_icmp.native(entry[family]["icmpv6"]["config"], platform)
+        elif "protocol" in header:
+            match["protocol"] = {6: "tcp", 17: "udp"}[header["protocol"]]
         rule = {
             "position": pos,
             "sequence": entry["sequence-id"],
             "action": {v: k for k, v in ACTIONS.items()}[action],
-            "protocol": protocol,
+            **match,
         }
         for key in ("source", "destination"):
             rule[key] = _address(header[key + "-address"], family, platform)
         for key, value in entry.get("transport", {}).get("config", {}).items():
-            require(key in _PORTS and protocol in PROTOCOLS)
+            require(key in _PORTS and rule["protocol"] in PROTOCOLS)
             rule[key] = _read_port(value)
         entries.append(rule)
     group = {

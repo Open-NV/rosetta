@@ -33,19 +33,29 @@ def _entry(table, rule, index):
     matches = {item["kind"]: item["value"] for item in rule["match"]}
     if sonic and family == "ipv6":
         value = matches.pop("next-header", None)
-        _check(value is None or value in _NEXT)
-        protocol = _NEXT.get(value)
+        _check(value is None or value in {*_NEXT, "58"})
+        protocol = {**_NEXT, "58": "icmpv6"}.get(value)
     else:
         protocol = matches.pop("protocol", None)
         if not sonic and protocol == "all":
             protocol = None
-        _check(protocol in {None, "tcp", "udp"})
+        _check(protocol in {None, "tcp", "udp", "icmpv6"})
+    icmp_type = matches.pop("icmpv6-type", None)
+    icmp_code = matches.pop("icmpv6-code", None)
+    if icmp_type is not None or icmp_code is not None:
+        _check(family == "ipv6" and protocol == "icmpv6")
+    _check(icmp_type is None or icmp_type.isdecimal())
+    _check(icmp_code is None or icmp_code.isdecimal())
     result = {
         "position": index,
         "sequence": sequence,
         "protocol": protocol or _BASE[family],
         "action": _ACTION[rule["action"]],
     }
+    if icmp_type is not None:
+        result["icmp-type-number"] = int(icmp_type)
+    if icmp_code is not None:
+        result["icmp-code"] = int(icmp_code)
     for side in _DIRECTIONS:
         address = matches.pop(side + "-prefix", _ANY[family])
         result[side] = {"any": True} if address == _ANY[family] else {"prefix": address}
@@ -100,9 +110,11 @@ def _selectors(entry, family, sonic):
         else:
             _check(entry[side] == {"any": True})
     proto = entry["protocol"]
-    if proto in {"tcp", "udp"}:
+    if proto in {"tcp", "udp", "icmpv6"}:
         if sonic and family == "ipv6":
-            matches.append({"kind": "next-header", "value": {"tcp": "6", "udp": "17"}[proto]})
+            matches.append(
+                {"kind": "next-header", "value": {"tcp": "6", "udp": "17", "icmpv6": "58"}[proto]}
+            )
         else:
             matches.append({"kind": "protocol", "value": proto})
     elif not matches:
@@ -122,6 +134,26 @@ def _selectors(entry, family, sonic):
                 key += "-range"
                 value += "-" + str(port["last"])
             matches.append({"kind": key, "value": value})
+    if "icmp-type-number" in entry:
+        value = entry["icmp-type-number"]
+        _check(
+            family == "ipv6"
+            and proto == "icmpv6"
+            and isinstance(value, int)
+            and not isinstance(value, bool)
+            and 0 <= value <= 255
+        )
+        matches.append({"kind": "icmpv6-type", "value": str(value)})
+    if "icmp-code" in entry:
+        value = entry["icmp-code"]
+        _check(
+            family == "ipv6"
+            and proto == "icmpv6"
+            and isinstance(value, int)
+            and not isinstance(value, bool)
+            and 0 <= value <= 255
+        )
+        matches.append({"kind": "icmpv6-code", "value": str(value)})
     return matches
 
 

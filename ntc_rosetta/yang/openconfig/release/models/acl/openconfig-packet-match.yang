@@ -12,6 +12,7 @@ module openconfig-packet-match {
   import openconfig-yang-types { prefix oc-yang; }
   import openconfig-packet-match-types { prefix oc-pkt-match-types; }
   import openconfig-extensions { prefix oc-ext; }
+  import openconfig-icmpv6-types { prefix oc-icmpv6-types; }
 
   // meta
   organization "OpenConfig working group";
@@ -298,6 +299,22 @@ module openconfig-packet-match {
           "Configuration data for IPv6 match fields";
 
         uses ipv6-protocol-fields-config;
+      }
+
+      // OpenNV backport of the OpenConfig ICMPv6 configuration leaves.
+      container icmpv6 {
+        description "ICMPv6 header fields for IPv6 packet matching.";
+        container config {
+          description "Match the message type and optionally the code.";
+          leaf type {
+            type identityref { base oc-icmpv6-types:TYPE; }
+            description "ICMPv6 message type.";
+          }
+          leaf code {
+            type identityref { base oc-icmpv6-types:CODE; }
+            description "ICMPv6 message code.";
+          }
+        }
       }
 
       container state {

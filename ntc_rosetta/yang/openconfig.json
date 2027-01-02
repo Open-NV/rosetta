@@ -231,6 +231,11 @@
         ]
       },
       {
+        "name": "openconfig-icmpv6-types",
+        "revision": "2023-05-02",
+        "conformance-type": "implement"
+      },
+      {
         "name": "openconfig-packet-match",
         "revision": "2018-11-21",
         "conformance-type": "import"

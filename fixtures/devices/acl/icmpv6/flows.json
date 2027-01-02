@@ -1,0 +1,92 @@
+[
+  {
+    "acl": "WEB6",
+    "direction": "egress",
+    "protocol": "icmpv6",
+    "source": "2001:db8:1::53",
+    "destination": "2001:db8:2::10",
+    "icmp-type": 128,
+    "icmp-code": 0,
+    "expected": "permit"
+  },
+  {
+    "acl": "WEB6",
+    "direction": "egress",
+    "protocol": "icmpv6",
+    "source": "2001:db8:1::53",
+    "destination": "2001:db8:2::10",
+    "icmp-type": 129,
+    "icmp-code": 0,
+    "expected": "deny"
+  },
+  {
+    "acl": "WEB6",
+    "direction": "egress",
+    "protocol": "icmpv6",
+    "source": "2001:db8:1::53",
+    "destination": "2001:db8:2::10",
+    "icmp-type": 2,
+    "icmp-code": 0,
+    "expected": "permit"
+  },
+  {
+    "acl": "WEB6",
+    "direction": "egress",
+    "protocol": "icmpv6",
+    "source": "2001:db8:1::53",
+    "destination": "2001:db8:2::10",
+    "icmp-type": 1,
+    "icmp-code": 4,
+    "expected": "permit"
+  },
+  {
+    "acl": "WEB6",
+    "direction": "egress",
+    "protocol": "icmpv6",
+    "source": "2001:db8:1::53",
+    "destination": "2001:db8:2::10",
+    "icmp-type": 1,
+    "icmp-code": 3,
+    "expected": "deny"
+  },
+  {
+    "acl": "WEB6",
+    "direction": "egress",
+    "protocol": "icmpv6",
+    "source": "fe80::1",
+    "destination": "ff02::1:ff00:10",
+    "icmp-type": 135,
+    "icmp-code": 0,
+    "expected": "permit"
+  },
+  {
+    "acl": "WEB6",
+    "direction": "egress",
+    "protocol": "icmpv6",
+    "source": "fe80::1",
+    "destination": "fe80::10",
+    "icmp-type": 136,
+    "icmp-code": 0,
+    "expected": "permit"
+  },
+  {
+    "acl": "WEB6",
+    "direction": "egress",
+    "protocol": "icmpv6",
+    "source": "fe80::1",
+    "destination": "ff02::1",
+    "icmp-type": 134,
+    "icmp-code": 0,
+    "expected": "deny"
+  },
+  {
+    "acl": "WEB6",
+    "direction": "egress",
+    "protocol": "icmpv6",
+    "source": "2001:db8:1::53",
+    "destination": "2001:db8:2::10",
+    "icmp-type": 2,
+    "icmp-code": 1,
+    "expected": "deny"
+  }
+]

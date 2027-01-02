@@ -43,6 +43,7 @@ Commands:
   macsec-status  compare switch status with a detached MACsec profile
   license-help   check licensing command help and keyless hardware entropy selection
   ospf-paths     verify OSPF equal-cost path limits across two routing contexts
+  acl-icmp       test ICMPv6 filters and first contact with new IPv6 neighbors
   acl-traffic    test translated IPv4 and IPv6 rules across two isolated Ethernet links
   acl-portable   read back dual-stack filters and Ethernet1 bindings
   pause-priority check whether priority rules survive PFC mode changes on Ethernet1
@@ -321,10 +322,12 @@ run_configuration() {
     return 0
   fi
   case "$mode" in
-    acl-traffic)
+    acl-traffic|acl-icmp)
+      local acl_script="acl_traffic.py"
+      if [[ "$mode" == acl-icmp ]]; then acl_script="acl_icmp.py"; fi
       local acl_dir="$CAPTURE_DIR/$mode"
       mkdir -m700 "$acl_dir" || return 1
-      run_bounded 360 "$acl_dir/session.log" python3 "$SCRIPT_DIR/link/acl_traffic.py" "$cid" "$acl_dir/observations.json" || return $?
+      run_bounded 360 "$acl_dir/session.log" python3 "$SCRIPT_DIR/link/$acl_script" "$cid" "$acl_dir/observations.json" || return $?
       test -s "$acl_dir/observations.json"
       return $?
       ;;
@@ -984,7 +987,7 @@ run_configuration() {
 start_container() {
   local mode="${1:-baseline}" scenario="${1:-baseline}"
   # These tests share the isolated routing guest and private Ethernet links.
-  if [[ "$scenario" == static-traffic || "$scenario" == acl-traffic ]]; then mode=static-paths; fi
+  if [[ "$scenario" == static-traffic || "$scenario" == acl-traffic || "$scenario" == acl-icmp ]]; then mode=static-paths; fi
   # Use the same isolated switch as the view check. No network peer is needed.
   if [[ "$scenario" == macsec || "$scenario" == macsec-portable || "$scenario" == environment ]]; then mode=views; fi
   if [[ "$scenario" == learning ]]; then mode=fdb; fi
@@ -1133,7 +1136,7 @@ exec /sbin/init "$@"'
     campaign_env+=(--env ROSETTA_EOS_ACCESS=1 --env ROSETTA_EOS_RIP_TAGGED=1)
   elif [[ "$mode" == 'static-paths' ]]; then
     campaign_env+=(--env ROSETTA_EOS_ACCESS=1 --env ROSETTA_EOS_STATIC_PATHS=1)
-    if [[ "$scenario" == static-traffic || "$scenario" == acl-traffic ]]; then
+    if [[ "$scenario" == static-traffic || "$scenario" == acl-traffic || "$scenario" == acl-icmp ]]; then
       campaign_env+=(--env ROSETTA_EOS_STATIC_TRAFFIC=1)
     fi
   elif [[ "$mode" == 'client-lease' ]]; then
@@ -1256,6 +1259,7 @@ case "$command_name" in
   fdb-openconfig) start_container fdb-context ;;
   static-traffic) start_container static-traffic ;;
   acl-traffic) start_container acl-traffic ;;
+  acl-icmp) start_container acl-icmp ;;
   environment) start_container environment ;;
   macsec) start_container macsec ;;
   dcbx) start_container dcbx ;;

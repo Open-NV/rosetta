@@ -1,0 +1,62 @@
+{
+  "ACL_TABLE": {
+    "WEB6": {
+      "type": "L3V6",
+      "stage": "EGRESS",
+      "ports": [
+        "Ethernet0"
+      ]
+    }
+  },
+  "ACL_RULE": {
+    "WEB6|RULE_10": {
+      "priority": "7",
+      "PACKET_ACTION": "FORWARD",
+      "SRC_IPV6": "2001:db8:1::53/128",
+      "NEXT_HEADER": "17",
+      "L4_DST_PORT": "5300"
+    },
+    "WEB6|RULE_30": {
+      "priority": "6",
+      "PACKET_ACTION": "FORWARD",
+      "NEXT_HEADER": "58",
+      "ICMPV6_TYPE": "2",
+      "ICMPV6_CODE": "0"
+    },
+    "WEB6|RULE_40": {
+      "priority": "5",
+      "PACKET_ACTION": "FORWARD",
+      "NEXT_HEADER": "58",
+      "ICMPV6_TYPE": "135"
+    },
+    "WEB6|RULE_50": {
+      "priority": "4",
+      "PACKET_ACTION": "FORWARD",
+      "NEXT_HEADER": "58",
+      "ICMPV6_TYPE": "136"
+    },
+    "WEB6|RULE_60": {
+      "priority": "3",
+      "PACKET_ACTION": "FORWARD",
+      "NEXT_HEADER": "58",
+      "ICMPV6_TYPE": "1",
+      "ICMPV6_CODE": "4"
+    },
+    "WEB6|RULE_70": {
+      "priority": "2",
+      "PACKET_ACTION": "FORWARD",
+      "NEXT_HEADER": "58",
+      "ICMPV6_TYPE": "128"
+    },
+    "WEB6|RULE_90": {
+      "priority": "1",
+      "PACKET_ACTION": "DROP",
+      "SRC_IPV6": "::/0"
+    }
+  },
+  "PORT": {
+    "Ethernet0": {
+      "description": "ROSETTA-ACL"
+    }
+  }
+}

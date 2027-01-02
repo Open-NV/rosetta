@@ -1,22 +1,26 @@
-"""Evaluate explicit TCP/UDP examples against Rosetta's portable IP ACL subset."""
+"""Evaluate explicit TCP/UDP and ICMPv6 examples against portable IP ACLs."""
 
 from ipaddress import ip_address, ip_network
 
 from .model import ConfigError
 from .native import decode_json
 from .openconfig_acl import ACTIONS, PROTOCOLS, ROOT, TYPES
+from .openconfig_icmp import numbers as icmpv6_numbers
 from .parsers import parse
 
-FIELDS = {
+BASE_FIELDS = {
     "acl",
     "direction",
     "protocol",
     "expected",
     "source",
     "destination",
+}
+PORT_FIELDS = {
     "source-port",
     "destination-port",
 }
+ICMPV6_FIELDS = {"icmp-type", "icmp-code"}
 DECISIONS = {value: key for key, value in ACTIONS.items()}
 
 
@@ -26,18 +30,30 @@ def _require(ok):
 
 
 def _addresses(row):
-    _require(isinstance(row, dict) and row.keys() == FIELDS)
-    _require(all(isinstance(row[key], str) for key in FIELDS if not key.endswith("-port")))
+    _require(isinstance(row, dict) and BASE_FIELDS <= row.keys())
+    _require(all(isinstance(row[key], str) for key in BASE_FIELDS))
     _require(row["direction"] in ("ingress", "egress"))
-    _require(row["expected"] in ACTIONS and row["protocol"] in PROTOCOLS)
-    for key in ("source-port", "destination-port"):
-        _require(type(row[key]) is int and 1 <= row[key] <= 65535)
+    _require(
+        isinstance(row["expected"], str)
+        and row["expected"] in ACTIONS
+        and isinstance(row["protocol"], str)
+        and row["protocol"] in {*PROTOCOLS, "icmpv6"}
+    )
+    if row["protocol"] == "icmpv6":
+        _require(row.keys() == BASE_FIELDS | ICMPV6_FIELDS)
+        for key in ICMPV6_FIELDS:
+            _require(type(row[key]) is int and 0 <= row[key] <= 255)
+    else:
+        _require(row.keys() == BASE_FIELDS | PORT_FIELDS)
+        for key in PORT_FIELDS:
+            _require(type(row[key]) is int and 1 <= row[key] <= 65535)
     _require("%" not in row["source"] and "%" not in row["destination"])
     try:
         src, dst = ip_address(row["source"]), ip_address(row["destination"])
     except ValueError:
         raise ConfigError("Expected two IP addresses") from None
     _require(src.version == dst.version)
+    _require(row["protocol"] != "icmpv6" or src.version == 6)
     return src, dst
 
 
@@ -49,18 +65,29 @@ def _port_matches(value, port):
 
 
 def _decision(entries, family, src, dst, flow):
+    protocol = 58 if flow["protocol"] == "icmpv6" else PROTOCOLS[flow["protocol"]]
     for entry in entries:
         header = entry[family]["config"]
-        if "protocol" in header and header["protocol"] != PROTOCOLS[flow["protocol"]]:
+        if "protocol" in header and header["protocol"] != protocol:
             continue
         if src not in ip_network(header["source-address"]):
             continue
         if dst not in ip_network(header["destination-address"]):
             continue
-        transport = entry.get("transport", {}).get("config", {})
-        if all(_port_matches(value, flow[key]) for key, value in transport.items()):
-            action = entry["actions"]["config"]["forwarding-action"]
-            return DECISIONS[action], entry["sequence-id"]
+        if flow["protocol"] == "icmpv6":
+            icmpv6 = entry.get("ipv6", {}).get("icmpv6", {}).get("config")
+            if icmpv6 is not None:
+                type_number, code_number = icmpv6_numbers(icmpv6)
+                if type_number != flow["icmp-type"] or (
+                    code_number is not None and code_number != flow["icmp-code"]
+                ):
+                    continue
+        else:
+            transport = entry.get("transport", {}).get("config", {})
+            if not all(_port_matches(value, flow[key]) for key, value in transport.items()):
+                continue
+        action = entry["actions"]["config"]["forwarding-action"]
+        return DECISIONS[action], entry["sequence-id"]
     raise ConfigError("Missing terminal ACL rule")
 
 
