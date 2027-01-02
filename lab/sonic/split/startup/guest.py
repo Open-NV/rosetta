@@ -123,7 +123,79 @@ def selected_bgp(raw, allowed):
     return result, other
 
 
-def sample(db, plan, allowed):
+def selected_rip(raw, plans):
+    """Accept only the known test lines in the correct IPv4 or IPv6 context."""
+    result = {}
+    for daemon in ("ripd", "ripngd"):
+        header = "router " + PROCESS[daemon]
+        prefix = "ip prefix-list " if daemon == "ripd" else "ipv6 prefix-list "
+        allowed = {
+            line.strip() for plan in plans.values() for line in plan[daemon + ".conf"].splitlines()
+        }
+        active = False
+        lines = []
+        other = 0
+        for line in raw.splitlines():
+            text = line.strip()
+            if text == header:
+                active = True
+            elif not text or text == "!":
+                continue
+            elif not line.startswith(" ") or text == "exit":
+                active = False
+            if not active and not text.startswith(prefix):
+                continue
+            if text in allowed:
+                lines.append((" " if active and text != header else "") + text)
+            else:
+                other += 1
+        result[daemon] = {"selected": lines, "other": other}
+    return result
+
+
+def actual_processes():
+    processes = set()
+    for path in Path("/proc").glob("[0-9]*/comm"):
+        try:
+            processes.add(path.read_text().strip())
+        except (FileNotFoundError, ProcessLookupError):
+            pass
+    return sorted(processes.intersection(DAEMONS))
+
+
+def bound(family, port):
+    """Check the active network namespace for the standard local UDP port."""
+    rows = Path("/proc/net/" + family).read_text().splitlines()[1:]
+    return any(int(row.split()[1].split(":")[-1], 16) == port for row in rows)
+
+
+def bgp_status():
+    report = {}
+    for family, peer, route in (
+        ("ipv4", "192.0.2.1", "203.0.113.0/24"),
+        ("ipv6", "2001:db8:12::1", "2001:db8:34::/64"),
+    ):
+        summary = command("vtysh", "-c", "show bgp neighbors " + peer + " json")
+        table = command("vtysh", "-c", f"show bgp {family} unicast json")
+        state = {}
+        try:
+            if summary.returncode == 0:
+                data = json.loads(summary.stdout).get(peer, {})
+                state["configured"] = bool(data)
+                state["established"] = data.get("bgpState") == "Established"
+                state["remote_as"] = (
+                    data.get("remoteAs") if data.get("remoteAs") in (64513, 64514) else None
+                )
+            if table.returncode == 0:
+                rows = json.loads(table.stdout)["routes"]
+                state["in_bgp_table"] = route in rows
+        except (ValueError, KeyError, AttributeError, TypeError):
+            state["unavailable"] = True
+        report[family] = state
+    return report
+
+
+def sample(db, plan, allowed, plans):
     wanted = json.loads(plan["config_db.json"])
     checks = {}
     for table, rows in wanted.items():
@@ -163,6 +235,10 @@ def sample(db, plan, allowed):
         "responding": sorted(set(names) & set(DAEMONS)),
         "router_sections": sorted(d for d, process in PROCESS.items() if process in headers),
         "selected_bgp": active,
+        "processes": actual_processes(),
+        "udp_bound": {"ripd": bound("udp", 520), "ripngd": bound("udp6", 521)},
+        "rip": selected_rip(config, plans),
+        "bgp": bgp_status() if "bgp" in headers else {},
         "other_bgp_lines": others,
     }
 
@@ -182,7 +258,7 @@ def observe(phase, plans, report):
     report["samples"] = []
     for _ in range(2):
         time.sleep(12)
-        report["samples"].append(sample(db, plan, allowed))
+        report["samples"].append(sample(db, plan, allowed, plans))
     if phase != "baseline":
         report["syntax"] = {}
         for name in FILES:
