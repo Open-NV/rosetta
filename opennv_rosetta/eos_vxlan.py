@@ -36,6 +36,21 @@ def _vlan(value: str) -> int:
     return number
 
 
+def _vlan_list(value: str) -> list[int]:
+    """Expand the VLAN list syntax used by EOS per-VLAN flood statements."""
+    _require(isinstance(value, str) and bool(value))
+    result = []
+    for item in value.split(","):
+        match = re.fullmatch(r"([0-9]+)(?:-([0-9]+))?", item)
+        _require(match is not None)
+        first = _vlan(match[1])
+        last = _vlan(match[2]) if match[2] is not None else first
+        _require(first <= last and len(result) + last - first + 1 <= 4094)
+        result.extend(range(first, last + 1))
+    _require(len(result) == len(set(result)))
+    return result
+
+
 def _vni(value: str) -> int:
     _require(isinstance(value, str) and _VNI.fullmatch(value) is not None)
     number = int(value)
@@ -288,9 +303,10 @@ class Projection:
                 rows = vti.setdefault("vlan-map", [])
                 rows.append({"vlan": int(match[1]), "vni": int(match[2])})
                 return True
-            if match := re.fullmatch(r"vxlan vlan ([0-9]+) flood vtep (.+)", line, re.IGNORECASE):
+            if match := re.fullmatch(r"vxlan vlan ([0-9,-]+) flood vtep (.+)", line, re.IGNORECASE):
                 rows = vti.setdefault("vlan-flood", [])
-                rows.append({"vlan": int(match[1]), "vtep": match[2].split()})
+                peers = match[2].split()
+                rows.extend({"vlan": vlan, "vtep": list(peers)} for vlan in _vlan_list(match[1]))
                 return True
             if match := re.fullmatch(r"vxlan flood vtep (.+)", line, re.IGNORECASE):
                 _one(vti, "flood-vtep", match[1].split())

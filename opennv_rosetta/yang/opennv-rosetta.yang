@@ -12,6 +12,7 @@ module opennv-rosetta {
        Keep a static IOS port mapping bound to its global address or interface.
        Preserve the inside VRF on IOS XE dynamic pool and interface mappings.
        Retain explicit IOS and IOS XE NAT44 timers, including never.
+       Preserve NX-OS static ingress replication peers per Layer 2 VNI.
        Keep Ethernet exits, route names and redistribution tags on IPv4 static paths.
        Model dynamic NAT selection by route map, ACL and outgoing Ethernet interface.
        Preserve global next-hop lookup for static IPv4 routes in IOS and IOS XE VRFs.
@@ -3331,13 +3332,20 @@ module opennv-rosetta {
           must "../../multisite-site-id and . != ../source-interface";
           description "Explicit NX-OS border gateway virtual IP loopback.";
         }
-        leaf host-reachability { type enumeration { enum bgp; } mandatory true; }
+        leaf host-reachability { type enumeration { enum bgp; } }
         leaf no-ip-address { type empty; }
         list member-vni {
           key vni;
           ordered-by user;
           leaf vni { type uint32; }
-          leaf replication { type enumeration { enum ingress; enum ingress-bgp; } mandatory true; }
+          leaf replication { type enumeration { enum ingress; enum ingress-bgp; enum ingress-static; } mandatory true; }
+          leaf-list peer-ip {
+            type string { pattern '[0-9]{1,3}(\.[0-9]{1,3}){3}'; }
+            ordered-by user;
+            must "../replication = 'ingress-static'";
+            description "IPv4 remote VTEP peer for static NX-OS ingress replication.";
+          }
+          must "(replication = 'ingress-static' and ../../profile = 'nxos' and count(peer-ip) > 0 and not(../host-reachability)) or (replication != 'ingress-static' and not(peer-ip) and ../host-reachability = 'bgp')";
           leaf multisite-ingress-replication {
             type boolean;
             must ". = 'true' and ../../multisite-border-gateway-interface and ../replication = 'ingress-bgp'";

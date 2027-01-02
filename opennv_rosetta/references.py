@@ -1714,7 +1714,8 @@ def check_references(
         ref("anycast-gateway-mac", index, "anycast-gateway-mac" in nve)
         ref("anycast-gateway-vni", index, int(svi[4:]) in by_vlan)
     for index, vtep in enumerate(nve.get("nve-interface", []), 1):
-        ref("nve-bgp-evpn", index, "evpn" in bgp)
+        if vtep.get("host-reachability") == "bgp":
+            ref("nve-bgp-evpn", index, "evpn" in bgp)
         if nve.get("profile") == "nxos":
             ref(
                 "nve-vlan-mapping",

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import ipaddress
 import re
 
 from . import nxos_esi
@@ -53,6 +54,14 @@ def _find(rows, key, value):
     row = {key: value}
     rows.append(row)
     return row
+
+
+def _is_vtep(value):
+    try:
+        ip = ipaddress.IPv4Address(value)
+        return not (ip.is_multicast or ip.is_loopback or ip.is_reserved or int(ip) < 1 << 24)
+    except ValueError:
+        return False
 
 
 def validate(data):
@@ -127,7 +136,7 @@ def validate(data):
                 "no-ip-address",
                 "multisite-border-gateway-interface",
             }
-            or not {"name", "source-interface", "host-reachability", "member-vni"} <= set(row)
+            or not {"name", "source-interface", "member-vni"} <= set(row)
         ):
             _fail("Incomplete NVE interface")
         if "no-ip-address" in row and (profile != "iosxe" or row["no-ip-address"] != [None]):
@@ -138,7 +147,9 @@ def validate(data):
         seen_nve.add(name)
         if not _canonical(_name(row["source-interface"])).startswith("Loopback"):
             _fail("NVE source-interface must be a loopback")
-        if row["host-reachability"] != "bgp":
+        if (profile == "iosxe" or "host-reachability" in row) and row.get(
+            "host-reachability"
+        ) != "bgp":
             _fail("NVE requires BGP host reachability")
         if "multisite-border-gateway-interface" in row:
             border_gateway = _canonical(_name(row["multisite-border-gateway-interface"]))
@@ -158,7 +169,8 @@ def validate(data):
             if (
                 not isinstance(member, dict)
                 or not {"vni", "replication"} <= member.keys()
-                or member.keys() - {"vni", "replication", "multisite-ingress-replication"}
+                or member.keys()
+                - {"vni", "replication", "peer-ip", "multisite-ingress-replication"}
             ):
                 _fail("Invalid NVE member")
             if "multisite-ingress-replication" in member and (
@@ -172,8 +184,27 @@ def validate(data):
             if type(vni) is not int or not minimum <= vni <= maximum or vni in seen_vni:
                 _fail("Duplicate or invalid VNI")
             seen_vni.add(vni)
-            if member["replication"] != ("ingress-bgp" if profile == "nxos" else "ingress"):
+            replication = member["replication"]
+            if replication not in (
+                {"ingress-bgp", "ingress-static"} if profile == "nxos" else {"ingress"}
+            ):
                 _fail("Unsupported or cross-profile VNI replication")
+            peers = member.get("peer-ip")
+            if replication == "ingress-static":
+                if (
+                    not isinstance(peers, list)
+                    or not peers
+                    or any(not isinstance(peer, str) or not _is_vtep(peer) for peer in peers)
+                    or len(peers) != len(set(peers))
+                    or "multisite-ingress-replication" in member
+                ):
+                    _fail("Static ingress replication requires unique IPv4 peer addresses")
+            elif peers is not None:
+                _fail("Peer IP addresses require static ingress replication")
+            if replication == "ingress-bgp" and "host-reachability" not in row:
+                _fail("BGP ingress replication requires BGP host reachability")
+            if replication == "ingress-static" and "host-reachability" in row:
+                _fail("Static ingress replication cannot be combined with host reachability")
     if profile == "nxos" and nves and "nv-overlay" not in data.get("feature", []):
         _fail("NX-OS NVE requires feature nv overlay")
     multisite_nves = [row for row in nves if "multisite-border-gateway-interface" in row]
@@ -381,6 +412,9 @@ class Projection:
                     item = row["member-vni"][-1]
                     if cmd == "ingress-replication protocol bgp" and "replication" not in item:
                         item["replication"] = "ingress-bgp"
+                    elif cmd == "ingress-replication protocol static" and "replication" not in item:
+                        item["replication"] = "ingress-static"
+                        item["peer-ip"] = []
                     elif (
                         cmd == "multisite ingress-replication"
                         and "multisite-ingress-replication" not in item
@@ -388,6 +422,23 @@ class Projection:
                         item["multisite-ingress-replication"] = True
                     else:
                         _fail("Unsupported or repeated VNI command")
+                    return True
+                if (
+                    len(parents) == 3
+                    and re.fullmatch(r"member vni ([1-9][0-9]{0,7})", parents[1])
+                    and parents[2] == "ingress-replication protocol static"
+                    and (peer := re.fullmatch(r"peer-ip (\S+)", cmd))
+                ):
+                    if not row["member-vni"] or row["member-vni"][-1]["vni"] != int(
+                        re.fullmatch(r"member vni ([1-9][0-9]{0,7})", parents[1])[1]
+                    ):
+                        _fail("Unexpected VNI context")
+                    item = row["member-vni"][-1]
+                    if item.get("replication") != "ingress-static" or not _is_vtep(peer[1]):
+                        _fail("Invalid static ingress replication peer")
+                    if peer[1] in item["peer-ip"]:
+                        _fail("Duplicate static ingress replication peer")
+                    item["peer-ip"].append(peer[1])
                     return True
             if len(parents) == 1 and (
                 member := re.fullmatch(
@@ -466,8 +517,8 @@ class Projection:
         if len(self.row) == 1 and not self.no_ip_interfaces:
             return None
         for nve in self.row.get("nve-interface", []):
-            if "source-interface" not in nve or "host-reachability" not in nve:
-                _fail("NVE requires source-interface and BGP host reachability")
+            if "source-interface" not in nve:
+                _fail("NVE requires a source interface")
         if self.no_ip_interfaces:
             self.row["cisco-no-ip-interface"] = [
                 {"name": name, "no-ip-address": [None]} for name in self.no_ip_interfaces
@@ -522,7 +573,8 @@ def interface_lines(profile, name, data):
             if row.get("no-ip-address") == [None]:
                 lines.append("no ip address")
             lines.append("source-interface " + row["source-interface"])
-            lines.append("host-reachability protocol bgp")
+            if "host-reachability" in row:
+                lines.append("host-reachability protocol bgp")
             if "multisite-border-gateway-interface" in row:
                 lines.append(
                     "multisite border-gateway interface "
@@ -530,9 +582,12 @@ def interface_lines(profile, name, data):
                 )
             for member in row["member-vni"]:
                 if profile == "nxos":
-                    lines.extend(
-                        [f"member vni {member['vni']}", " ingress-replication protocol bgp"]
-                    )
+                    lines.append(f"member vni {member['vni']}")
+                    if member["replication"] == "ingress-static":
+                        lines.append(" ingress-replication protocol static")
+                        lines.extend(f"  peer-ip {peer}" for peer in member["peer-ip"])
+                    else:
+                        lines.append(" ingress-replication protocol bgp")
                     if member.get("multisite-ingress-replication"):
                         lines.append(" multisite ingress-replication")
                 else:
