@@ -5976,5 +5976,89 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/16-10/command_reference/b_1610_9300_cr/interface_and_hardware_commands.html",
     "assumption": "Isolated multi-VLAN host example. Verify which VLAN is disabled by an incoming BPDU and whether the other continues forwarding. No live Catalyst scope test.",
     "native": "errdisable detect cause bpduguard shutdown vlan\nerrdisable recovery cause bpduguard\nerrdisable recovery interval 300\ninterface GigabitEthernet1/0/9\n switchport mode trunk\n switchport trunk allowed vlan 53,54\n spanning-tree portfast edge trunk\n spanning-tree bpduguard enable\n"
+  },
+  {
+    "id": "iosxe-cdp-filter-default",
+    "feature": "cdp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/cdp-15-mt-book_chapter_01.html",
+    "assumption": "Check the outgoing platform and software fields on an enabled port that inherits a global list.",
+    "native": "cdp run\ncdp tlv-list INVENTORY\n platform\n version\n!\ncdp filter-tlv-list INVENTORY\ninterface GigabitEthernet0/1\n cdp enable\n"
+  },
+  {
+    "id": "iosxe-cdp-filter-per-port",
+    "feature": "cdp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/cdp-15-mt-book_chapter_01.html",
+    "assumption": "Only the partner port has a list. Check the Management Address field independently from the mandatory Address field.",
+    "native": "cdp tlv-list EXTRANET\n mgmt-address\n ip-prefix\n hello-protocol\n!\ninterface GigabitEthernet0/2\n cdp filter-tlv-list EXTRANET\ninterface GigabitEthernet0/3\n cdp enable\n"
+  },
+  {
+    "id": "iosxe-cdp-filter-override",
+    "feature": "cdp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/cdp-15-mt-book_chapter_01.html",
+    "assumption": "The Ethernet port selects LAB-EDGE in place of LAB-GLOBAL. Verify all six fields with a peer before trusting this on a handoff.",
+    "native": "cdp tlv-list LAB-GLOBAL\n platform\n capability\n cos\n!\ncdp filter-tlv-list LAB-GLOBAL\ncdp tlv-list LAB-EDGE\n version\n native-vlan\n mgmt-address\n!\ninterface GigabitEthernet1\n cdp filter-tlv-list LAB-EDGE\n"
+  },
+  {
+    "id": "iosxe-cdp-filter-same-list",
+    "feature": "cdp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/cdp-15-mt-book_chapter_01.html",
+    "assumption": "Retain the explicit Ethernet binding even when it currently names the global list.",
+    "native": "cdp tlv-list BRANCH_1\n vtp-mgmt-domain\n native-vlan\n!\ncdp filter-tlv-list BRANCH_1\ninterface TenGigabitEthernet0/1\n cdp filter-tlv-list BRANCH_1\n"
+  },
+  {
+    "id": "iosxe-cdp-filter-voice",
+    "feature": "cdp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/cdp-15-mt-book_chapter_01.html",
+    "assumption": "Verify the effect on phone VLAN selection and traffic priority before applying these filters to a voice port.",
+    "native": "cdp advertise-v2\ncdp tlv-list VOICE\n cos\n trust\n vvid\n!\ninterface GigabitEthernet1/0/4\n cdp enable\n cdp filter-tlv-list VOICE\n"
+  },
+  {
+    "id": "iosxe-cdp-filter-power",
+    "feature": "cdp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/cdp-15-mt-book_chapter_01.html",
+    "assumption": "Check release-specific power field availability and negotiation with a powered endpoint. The parser test supplies no power.",
+    "native": "cdp tlv-list POWER\n power-available\n powernet\n spare-pair-poe\n!\ninterface GigabitEthernet1/0/5\n cdp filter-tlv-list POWER\n"
+  },
+  {
+    "id": "iosxe-cdp-filter-port-identity",
+    "feature": "cdp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/cdp-15-mt-book_chapter_01.html",
+    "assumption": "Check the member names on the target release and verify peer identification on hardware with a suitable external port.",
+    "native": "cdp tlv-list LINK\n port-id\n ext-port-id\n duplex\n unidirectional-mode\n!\ninterface GigabitEthernet1/0/6\n cdp filter-tlv-list LINK\n"
+  },
+  {
+    "id": "iosxe-cdp-filter-disabled-port",
+    "feature": "cdp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/cdp-15-mt-book_chapter_01.html",
+    "assumption": "Preserve a configured filter separately from port activation. No advertisement is assumed while the port is disabled.",
+    "native": "cdp run\ncdp tlv-list PUBLIC\n capability\n platform\n!\ninterface GigabitEthernet1/0/7\n no cdp enable\n cdp filter-tlv-list PUBLIC\n"
+  },
+  {
+    "id": "iosxe-cdp-filter-range",
+    "feature": "cdp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/cdp-15-mt-book_chapter_01.html",
+    "assumption": "Expand one common binding to three physical Ethernet ports and verify each port separately after translation.",
+    "native": "cdp tlv-list Partner.2\n version\n mgmt-address\n!\ninterface range Gi1/0/8 - 10\n cdp enable\n cdp filter-tlv-list Partner.2\n"
+  },
+  {
+    "id": "iosxe-cdp-filter-staged",
+    "feature": "cdp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/cdp-15-mt-book_chapter_01.html",
+    "assumption": "Keep a prepared list with no binding. The saved list alone cannot establish that a field is suppressed.",
+    "native": "cdp tlv-list FUTURE\n hello-protocol\n ip-prefix\n exit\n"
+  },
+  {
+    "id": "iosxe-cdp-filter-two-ports",
+    "feature": "cdp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/cdp-15-mt-book_chapter_01.html",
+    "assumption": "Two ports use separate named filters at the same advertisement interval. Check each port independently.",
+    "native": "cdp timer 20\ncdp holdtime 80\ncdp tlv-list LOCAL\n capability\n!\ncdp tlv-list PARTNER\n platform\n version\n!\ninterface GigabitEthernet0/1\n cdp filter-tlv-list LOCAL\ninterface GigabitEthernet0/2\n cdp filter-tlv-list PARTNER\n"
+  },
+  {
+    "id": "iosxe-cdp-filter-forward-reference",
+    "feature": "cdp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/cdp-15-mt-book_chapter_01.html",
+    "assumption": "Resolve an out-of-order saved configuration fragment before rendering its definition ahead of the port binding. Pasting the input order into a router is untested.",
+    "native": "interface GigabitEthernet1/0/11\n cdp filter-tlv-list LATER\n!\ncdp tlv-list LATER\n platform\n!\n"
   }
 ]

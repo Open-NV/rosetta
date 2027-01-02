@@ -19,6 +19,8 @@ FEATURE_NAMES = {
         (profile, "STP edge protection"): "[STP port guards](docs/openconfig-stp.md)"
         for profile in ("ios", "iosxe", "iosxe_sdwan", "nxos", "eos")
     },
+    ("ios", "CDP"): "[CDP and outgoing filters](docs/cdp-filters.md)",
+    ("iosxe", "CDP"): "[CDP and outgoing filters](docs/cdp-filters.md)",
     ("ios", "VXLAN"): "[Campus VXLAN border and control plane](docs/ios-campus.md)",
     ("iosxe", "Application optimization"): "[AppNav-XE and WAAS](docs/appnav.md)",
     ("iosxe_sdwan", "Application optimization"): "AppQoE · [WAAS interception](docs/appnav.md)",

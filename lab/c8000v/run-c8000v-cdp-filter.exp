@@ -1,0 +1,138 @@
+# Bounded CDP TLV filter probe. Only approved commands from cdp-filter.psv.
+proc cdp_filter_probe {id command before enters expected_scope} {
+    global timeout terms_prompt_pattern command_timeout_seconds
+    set_stage_timeout "CDP TLV filter command" $command_timeout_seconds $id
+    set state accepted
+    send -- "$command\r"
+    expect {
+        -nocase -re $terms_prompt_pattern { exit 2 }
+        -nocase -re {(% *(invalid input|invalid command|incomplete command|ambiguous command|command rejected)|unknown command)} {
+            set state rejected
+            exp_continue -continue_timer
+        }
+        -nocase -re {% *(error|authorization|not authorized|failed|permission|inconsistent|cannot|not supported|unsupported)} {
+            if {$state ne "rejected"} { set state error }
+            exp_continue -continue_timer
+        }
+        -re {ROSETTA-C8000V\((config[-a-zA-Z0-9_]*)\)# *$} {
+            set actual $expect_out(1,string)
+            if {$state eq "accepted" && $enters && $actual eq $before} { set state unchanged }
+            if {$state eq "accepted" && $actual ne $expected_scope} { exit 1 }
+            if {$state ne "accepted" && $actual ne $before} { exit 1 }
+            if {$expected_scope eq "config" && $actual ne "config"} { exit 1 }
+            return $state
+        }
+        timeout { puts stderr "C8000V CDP filter prompt timeout at $id"; exit 124 }
+        eof { qemu_failure "CDP TLV filter command" }
+    }
+}
+
+proc cdp_filter_readback {stage} {
+    global timeout terms_prompt_pattern readback_timeout_seconds
+    set_stage_timeout "CDP TLV filter readback" $readback_timeout_seconds $stage
+    set scope global
+    set selected {}
+    send -- "show running-config\r"
+    expect {
+        -nocase -re $terms_prompt_pattern { exit 2 }
+        -re {([^\r\n]*)[\r\n]+} {
+            regsub -all {\x1b\[[0-9;]*m} $expect_out(1,string) "" line
+            if {[string trim $line] ne ""} {
+                if {![regexp {^\s} $line]} {
+                    set scope global
+                    switch -exact -- [string trimright $line] {
+                        "cdp tlv-list LAB-GLOBAL" { set scope global-list }
+                        "cdp tlv-list LAB-EDGE" { set scope edge-list }
+                        "interface GigabitEthernet1" { set scope interface }
+                    }
+                    if {$scope ne "global"} { lappend selected $scope }
+                    set key "global|[string trimright $line]"
+                } elseif {[regexp {^ [^ \t]} $line] && $scope ne "global"} {
+                    set key "$scope|[string trim $line]"
+                } else {
+                    set key ""
+                }
+                if {[dict exists $::cdp_filter_allowed $key]} {
+                    lappend selected [dict get $::cdp_filter_allowed $key]
+                }
+            }
+            exp_continue -continue_timer
+        }
+        -re {ROSETTA-C8000V#[ \t]*$} { }
+        timeout { puts stderr "C8000V CDP filter readback timeout"; exit 124 }
+        eof { qemu_failure "CDP TLV filter readback" }
+    }
+    return $selected
+}
+
+proc cdp_filter_run {} {
+    global capture cdp_filter_allowed
+    set f [open [file join [file dirname [info script]] cdp-filter.psv] r]
+    set rows [split [string trimright [read $f]] "\n"]
+    close $f
+    set ids {global-list global-platform global-capability global-cos global-exit global-apply edge-list edge-version edge-native-vlan edge-mgmt-address edge-exit interface interface-apply}
+    if {[llength $rows] != [llength $ids]} { exit 1 }
+    set commands {}
+    set n 0
+    foreach row $rows {
+        set fields [split $row "|"]
+        if {[llength $fields] != 2 || [lindex $fields 0] ne [lindex $ids $n] ||
+            ![regexp {^[a-z-]+$} [lindex $fields 0]] ||
+            ![regexp {^[a-zA-Z0-9 -]+$} [lindex $fields 1]]} { exit 1 }
+        dict set commands [lindex $fields 0] [lindex $fields 1]
+        incr n
+    }
+    set cdp_filter_allowed {}
+    foreach {key id} {
+        {global|cdp filter-tlv-list LAB-GLOBAL} global-apply
+        {global-list|platform} global-platform
+        {global-list|capability} global-capability
+        {global-list|cos} global-cos
+        {edge-list|version} edge-version
+        {edge-list|native-vlan} edge-native-vlan
+        {edge-list|mgmt-address} edge-mgmt-address
+        {interface|cdp filter-tlv-list LAB-EDGE} interface-apply
+    } { dict set cdp_filter_allowed $key $id }
+    array set state {}
+    foreach id $ids { set state($id) skipped }
+
+    set state(global-list) [cdp_filter_probe global-list [dict get $commands global-list] config 1 config-tlv-list]
+    foreach id {global-platform global-capability global-cos} {
+        if {$state(global-list) eq "accepted"} {
+            set state($id) [cdp_filter_probe $id [dict get $commands $id] config-tlv-list 0 config-tlv-list]
+        }
+    }
+    if {$state(global-list) eq "accepted"} {
+        set state(global-exit) [cdp_filter_probe global-exit [dict get $commands global-exit] config-tlv-list 1 config]
+    }
+    set state(global-apply) [cdp_filter_probe global-apply [dict get $commands global-apply] config 0 config]
+
+    set state(edge-list) [cdp_filter_probe edge-list [dict get $commands edge-list] config 1 config-tlv-list]
+    foreach id {edge-version edge-native-vlan edge-mgmt-address} {
+        if {$state(edge-list) eq "accepted"} {
+            set state($id) [cdp_filter_probe $id [dict get $commands $id] config-tlv-list 0 config-tlv-list]
+        }
+    }
+    if {$state(edge-list) eq "accepted"} {
+        set state(edge-exit) [cdp_filter_probe edge-exit [dict get $commands edge-exit] config-tlv-list 1 config]
+    }
+    set state(interface) [cdp_filter_probe interface [dict get $commands interface] config 1 config-if]
+    if {$state(interface) eq "accepted"} {
+        set state(interface-apply) [cdp_filter_probe interface-apply [dict get $commands interface-apply] config-if 0 config-if]
+    }
+    checked_command end {ROSETTA-C8000V# *$} "close CDP filter probe"
+    checked_command "terminal length 0" {ROSETTA-C8000V# *$} "disable pagination"
+    set out [open "$capture.part" {WRONLY CREAT EXCL} 0600]
+    foreach id $ids { puts $out "command|$id|$state($id)" }
+    foreach stage {first repeat} {
+        after 2000
+        puts $out "read|$stage|[join [cdp_filter_readback $stage] ,]"
+    }
+    close $out
+    file rename "$capture.part" $capture
+    set status_path "[file rootname $capture]-status.txt"
+    set status [open "$status_path.part" {WRONLY CREAT EXCL} 0600]
+    puts $status complete
+    close $status
+    file rename "$status_path.part" $status_path
+}

@@ -1,5 +1,7 @@
 # Does an Ethernet neighbor actually see CDP?
 
+For Cisco list selection and the isolated Arista VM Tracer trial, see [outgoing discovery filters](../../docs/cdp-filters.md).
+
 VyOS and the discovery daemon shipped with SONiC VS both learned a synthetic peer and answered in the peer's CDP version. **VyOS used its normal configuration commands. SONiC required a manual daemon option in this trial.** We still need a supported SONiC setting that survives a service restart.
 
 | What the peer tested | [VyOS live ISO](../../fixtures/captures/discovery/vyos-2.json) | [SONiC VS](../../fixtures/captures/discovery/sonic-1.json) |

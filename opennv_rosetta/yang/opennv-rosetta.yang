@@ -8,7 +8,9 @@ module opennv-rosetta {
      identify resources. Omitted configuration is unspecified.";
   revision 2027-01-01 {
     description
-      "Add explicit per-port BPDU filter settings, root and loop guard overrides and NX-OS BPDU Guard.
+      "Preserve IOS and IOS XE outgoing CDP field lists and interface overrides.
+       Track the EOS VMware VM Tracer port setting separately from CDP.
+       Add explicit per-port BPDU filter settings, root and loop guard overrides and NX-OS BPDU Guard.
        Model Catalyst 6500 campus VXLAN control planes and borders.
        Keep resolver search order, source interfaces, per-VRF settings and host mappings.
        Model IOS XE AppNav-XE controllers, service nodes and traffic policies.
@@ -8099,6 +8101,27 @@ module opennv-rosetta {
           description "Explicit global IPv6 unicast routing selection. Omission leaves the state unspecified.";
         }
         leaf cdp-enabled { type boolean; }
+        list cdp-tlv-list {
+          key "name";
+          description "Named selection of fields to omit from outgoing CDP advertisements.";
+          leaf name {
+            type string { length "1..64"; pattern '[A-Za-z0-9_][A-Za-z0-9_.-]*'; }
+          }
+          leaf-list blocked-tlv {
+            type enumeration {
+              enum capability; enum cos; enum duplex; enum ext-port-id;
+              enum hello-protocol; enum ip-prefix; enum mgmt-address; enum native-vlan;
+              enum platform; enum port-id; enum power-available; enum powernet;
+              enum spare-pair-poe; enum unidirectional-mode;
+              enum trust; enum version; enum vtp-mgmt-domain; enum vvid;
+            }
+            min-elements 1;
+          }
+        }
+        leaf cdp-filter-tlv-list {
+          type leafref { path "../cdp-tlv-list/name"; }
+          description "Default outbound CDP list for ports without their own binding.";
+        }
         leaf cdp-version { type uint8 { range "1..2"; } }
         leaf cdp-timer { type uint8 { range "5..254"; } units "seconds"; }
         leaf cdp-holdtime { type uint8 { range "10..255"; } units "seconds"; }
@@ -9138,7 +9161,15 @@ module opennv-rosetta {
               }
             }
           }
+          leaf eos-vmtracer-vmware-esx {
+            type boolean;
+            description "Explicit VM Tracer setting on an EOS port connected to a VMware host.";
+          }
           leaf cdp-enabled { type boolean; }
+          leaf cdp-filter-tlv-list {
+            type leafref { path "../../../../system/config/cdp-tlv-list/name"; }
+            description "This outbound filter takes precedence over the global list.";
+          }
           leaf vyos-proxy-arp-pvlan {
             type boolean;
             must ". = 'true'";

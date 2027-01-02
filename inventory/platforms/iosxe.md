@@ -110,7 +110,7 @@ Example links open the first case in each group. Vector includes independent exp
 | STP edge protection | P | [documented 1281](#source-1281) · [documented 1861](#source-1861) · [documented 1867](#source-1867) · [documented 1869](#source-1869) | [Path](../schema/search.md#match-iosxe-stp-edge-protection) | [Vector 1](../../fixtures/typed/iosxe.json#L2993) · [Strict 40](../../fixtures/research/iosxe.json#L3573) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Cisco REP | H | — | — | [Plan 14](../../fixtures/hardware/iosxe.json#L633) | Ethernet ring segment IDs, edge roles, link timers, topology change notices, administrative VLANs, alternate ports and preemption |
 | Storm control | P | [documented 896](#source-896) | [Path](../schema/search.md#match-iosxe-storm-control) | [Strict 1](../../fixtures/research/iosxe.json#L556) · [Plan 3](../../fixtures/hardware/iosxe.json#L345) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
-| CDP | T | [vendor-pass 12](#source-12) | [Path](../schema/search.md#match-iosxe-cdp) | [Strict 3](../../fixtures/research/iosxe.json#L941) | Version, timers, holdtime, global and per-interface overrides |
+| CDP | T | [vendor-pass 12](#source-12) · [documented 1879](#source-1879) | [Path](../schema/search.md#match-iosxe-cdp) | [Strict 15](../../fixtures/research/iosxe.json#L941) | Version, timers, holdtime, global and per-interface overrides |
 | LLDP | V | [local-readback 1142](#source-1142) · [local-readback 1183](#source-1183) | [Path](../schema/search.md#match-iosxe-lldp) | [Vector 6](../../fixtures/typed/iosxe.json#L1851) · [Strict 10](../../fixtures/research/iosxe.json#L353) | Transmit/receive, timers, optional TLVs, management addresses and MED |
 | Multichassis aggregation | P | [caveat 782](#source-782) | [Path](../schema/search.md#match-iosxe-multichassis-aggregation) | [Strict 1](../../fixtures/research/iosxe.json#L1291) | vPC domain, peer link, keepalive, MLAG, ICCP, mLACP, isolation timers and peer consistency checks |
 | Fabric extenders | ? | — | — | — | FEX IDs, pinning, parent fabric, host ports, dual homing and XR nV satellite links |
@@ -1974,3 +1974,9 @@ The shorter PortFast default command applies to nontrunking ports. Verify the re
 **documented** · [Catalyst 9300 IOS XE 16.10 guard shutdown scope](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/16-10/command_reference/b_1610_9300_cr/interface_and_hardware_commands.html)
 
 The per-VLAN shutdown command is separate from enabling recovery and selecting a shared retry interval. Verify containment on physical VLANs.
+
+### Source 1879
+
+**documented** · [IOS XE Secure CDP](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/command/cdp-cr-book/cdp-cr-a1.html)
+
+A port list takes precedence over a global list. Confirm member support, peer behavior and persistence after role changes or reload on the target image.

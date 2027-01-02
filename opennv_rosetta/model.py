@@ -343,6 +343,7 @@ def validate(candidate):
         bfd,
         bmp,
         campus_switch,
+        cdp,
         dhcp_relay,
         dhcpv6,
         eigrp,
@@ -691,6 +692,12 @@ def validate(candidate):
             arp_config["grat_arp"] = cfg["sonic-grat-arp"]
         if arp_config:
             sonic_proxy_arp.validate(row["name"], arp_config)
+        if cdp.BINDING in cfg and not re.fullmatch(ethernet.CATALYST, row["name"]):
+            raise ConfigError("CDP filtering requires a physical Ethernet port")
+        if "eos-vmtracer-vmware-esx" in cfg and not re.fullmatch(
+            ethernet.PORTS["eos"], row["name"]
+        ):
+            raise ConfigError("EOS VM Tracer requires a physical Ethernet port")
         port_security.validate(row["name"], cfg)
         port_isolation.validate(row["name"], cfg)
         storm_control.validate(row["name"], cfg)
@@ -1268,6 +1275,7 @@ KEYS = {
     "track-member": ("id",),
     "priority-track": ("object",),
     "vrrp-group": ("name",),
+    "cdp-tlv-list": ("name",),
     "lldp-port": ("name",),
     "lldp-tlv": ("name",),
     "vyos-lldp-mode": ("name",),

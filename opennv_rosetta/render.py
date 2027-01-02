@@ -20,6 +20,7 @@ from . import (
     bmp,
     campus_switch,
     catalyst_access,
+    cdp,
     cisco_rep,
     dhcp_relay,
     dhcpv6,
@@ -210,6 +211,7 @@ def _cli(
             client_after_ports.append(line)
         else:
             lines.append(line)
+    lines.extend(cdp.global_lines(system))
     lines.extend(managed_switching.global_lines(system))
     if "lacp" in system:
         lines.extend(lacp.global_lines(os, system))
@@ -372,6 +374,11 @@ def _cli(
         if "cdp-enabled" in cfg:
             cdp_command = management.cdp_interface_command(os, row["name"])
             lines.append((" " if cfg["cdp-enabled"] else " no ") + cdp_command)
+        if "eos-vmtracer-vmware-esx" in cfg:
+            prefix = " " if cfg["eos-vmtracer-vmware-esx"] else " no "
+            lines.append(prefix + "vmtracer vmware-esx")
+        if cdp.BINDING in cfg:
+            lines.append(" " + cdp.APPLY + cfg[cdp.BINDING])
         lines.extend(lldp.port_lines(os, row["name"], cfg))
 
         lines.extend(eigrp.interface_lines(cfg))
@@ -1034,6 +1041,9 @@ def _merge_relay_cli(base, fragment):
 def normalized(data, field=None):
     if isinstance(data, dict):
         return {k: normalized(v, k) for k, v in data.items()}
+    if field == "blocked-tlv" and isinstance(data, list):
+        # CDP suppression is a set. Keep the supplied order when rendering.
+        return sorted(data)
     # A leaf-list can share a name with a keyed list in another container
     # (community member strings vs VLAN member rows).
     if isinstance(data, list) and (not data or not isinstance(data[0], dict)):
@@ -1083,6 +1093,13 @@ def translate(platform, candidate):
     system_config = device.get("system", {}).get("config", {})
     if platform != "eos" and "eos-entropy-source" in system_config:
         raise ConfigError("EOS management security requires an EOS target")
+    if platform != "eos" and any(
+        "eos-vmtracer-vmware-esx" in row["config"]
+        for row in device.get("interfaces", {}).get("interface", [])
+    ):
+        raise ConfigError("VMware VM Tracer port settings require EOS")
+    if platform not in cdp.PROFILES and cdp.LISTS in system_config:
+        raise ConfigError("Named CDP filters require IOS or autonomous IOS XE")
     lldp.require_profile(platform, system_config)
     object_tracking.require_profile(platform, system_config)
     if platform != "nxos" and (

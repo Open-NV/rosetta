@@ -5121,3 +5121,27 @@ nxos-bpdu-recovery-long|STP edge protection
 nxos-bpdu-recovery-no-retry|STP edge protection
 nxos-bpdu-recovery-numeric-reset|STP edge protection
 nxos-bpdu-recovery-shared-reset|STP edge protection
+ios-cdp-filter-default|CDP
+ios-cdp-filter-per-port|CDP
+ios-cdp-filter-override|CDP
+ios-cdp-filter-same-list|CDP
+ios-cdp-filter-voice|CDP
+ios-cdp-filter-power|CDP
+ios-cdp-filter-port-identity|CDP
+ios-cdp-filter-disabled-port|CDP
+ios-cdp-filter-range|CDP
+ios-cdp-filter-staged|CDP
+ios-cdp-filter-two-ports|CDP
+ios-cdp-filter-forward-reference|CDP
+iosxe-cdp-filter-default|CDP
+iosxe-cdp-filter-per-port|CDP
+iosxe-cdp-filter-override|CDP
+iosxe-cdp-filter-same-list|CDP
+iosxe-cdp-filter-voice|CDP
+iosxe-cdp-filter-power|CDP
+iosxe-cdp-filter-port-identity|CDP
+iosxe-cdp-filter-disabled-port|CDP
+iosxe-cdp-filter-range|CDP
+iosxe-cdp-filter-staged|CDP
+iosxe-cdp-filter-two-ports|CDP
+iosxe-cdp-filter-forward-reference|CDP

@@ -109,7 +109,7 @@ Example links open the first case in each group. Vector includes independent exp
 | STP edge protection | V | [local-readback 499](#source-499) · [local-readback 1856](#source-1856) · [local-readback 1858](#source-1858) · [caveat 1859](#source-1859) · [local-readback 1863](#source-1863) · [local-control-plane 1864](#source-1864) · [local-software-forwarding 1865](#source-1865) · [local-readback 1871](#source-1871) · [local-software-forwarding 1872](#source-1872) · [local-mismatch 1873](#source-1873) · [local-control-plane 1874](#source-1874) · [local-software-forwarding 1875](#source-1875) | [Path](../schema/search.md#match-eos-stp-edge-protection) | [Strict 33](../../fixtures/research/eos.json#L787) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Cisco REP | - | — | — | — | Ethernet ring segment IDs, edge roles, link timers, topology change notices, administrative VLANs, alternate ports and preemption |
 | Storm control | P | [local-rejection 523](#source-523) | — | [Strict 2](../../fixtures/research/eos.json#L752) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
-| CDP | ? | [caveat 389](#source-389) · [caveat 588](#source-588) | — | — | Version, timers, holdtime, global and per-interface overrides |
+| CDP | ? | [caveat 389](#source-389) · [caveat 588](#source-588) · [local-rejection 1880](#source-1880) | — | — | Version, timers, holdtime, global and per-interface overrides |
 | LLDP | V | [local-readback 904](#source-904) · [local-incomplete 1712](#source-1712) · [local-incomplete 1713](#source-1713) · [local-incomplete 1714](#source-1714) · [local-readback 1715](#source-1715) · [local-control-plane 1716](#source-1716) | [Path](../schema/search.md#match-eos-lldp) | [Vector 6](../../fixtures/typed/eos.json#L1682) · [Strict 16](../../fixtures/research/eos.json#L171) | Transmit/receive, timers, optional TLVs, management addresses and MED |
 | Multichassis aggregation | V | [local-readback 786](#source-786) · [caveat 789](#source-789) | [Path](../schema/search.md#match-eos-multichassis-aggregation) | [Strict 1](../../fixtures/research/eos.json#L38) · [Plan 2](../../fixtures/hardware/eos.json#L183) | vPC domain, peer link, keepalive, MLAG, ICCP, mLACP, isolation timers and peer consistency checks |
 | Fabric extenders | ? | — | — | — | FEX IDs, pinning, parent fabric, host ports, dual homing and XR nV satellite links |
@@ -3203,3 +3203,9 @@ A fresh switch named bpduguard on both shutdowns with the port filter enabled. D
 **local-software-forwarding** · [cEOSarm-lab 4.35.8M filtered edge delivery](../../fixtures/captures/eos/stp-precedence/observations.json)
 
 With the interface filter held on, the guarded port received zero, four and zero of four broadcasts as the guard was enabled, disabled and restored. The same-VLAN control received all frames. The other VLAN received none.
+
+### Source 1880
+
+**local-rejection** · [cEOSarm-lab 4.35.8M VM Tracer interface command](../../fixtures/captures/eos/vmtracer/observations.json)
+
+The isolated switch rejected vmtracer vmware-esx on Ethernet1 without a VMware session. The peer counted three then two LLDP frames in two 12-second windows. No CDP appeared. Generic CDP remains unconfirmed.

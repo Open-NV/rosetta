@@ -1,0 +1,27 @@
+{
+  "activation": "rejected",
+  "complete": true,
+  "failure": null,
+  "states": {
+    "after_rejection": [
+      "lldp timer 5",
+      "interface Ethernet1"
+    ],
+    "before": [
+      "lldp timer 5",
+      "interface Ethernet1"
+    ]
+  },
+  "summary": "EOS rejected the documented VM Tracer interface command. Before and after-rejection windows are limited control observations.",
+  "windows": {
+    "after_rejection": {
+      "cdp": 0,
+      "lldp": 2
+    },
+    "before": {
+      "cdp": 0,
+      "lldp": 3
+    }
+  },
+  "worker_sha256": "da9ed447813364c3d8c1caed1abcebb22462a0b00a7fe159abffae9261ba7f52"
+}

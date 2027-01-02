@@ -20,6 +20,7 @@ from . import (
     bgp_templates,
     bmp,
     campus_switch,
+    cdp,
     dhcp_relay,
     dhcpv6,
     dot1x,
@@ -937,6 +938,8 @@ class Projection:
             return True
         if not s.parents and os == "eos" and eos_tracking.consume(line, self.system):
             return True
+        if cdp.consume(os, self.system, s):
+            return True
         if xr and lldp.xr_command(self.system, self.interfaces, s):
             return True
         if object_tracking.consume(os, self.system, s):
@@ -1293,6 +1296,11 @@ class Projection:
             if ospf.interface_option(os, cfg, line):
                 return True
             if eigrp.interface(os, cfg, line) or ospfv3.interface(os, cfg, line):
+                return True
+            if os == "eos" and line in {"vmtracer vmware-esx", "no vmtracer vmware-esx"}:
+                assign(cfg, "eos-vmtracer-vmware-esx", not line.startswith("no "))
+                return True
+            if os in cdp.PROFILES and cdp.bind(cfg, line):
                 return True
             if line in {"cdp", "no cdp", "cdp enable", "no cdp enable"} and os in management.CDP:
                 cdp_command = management.cdp_interface_command(os, interface_name)

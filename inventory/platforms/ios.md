@@ -111,7 +111,7 @@ Example links open the first case in each group. Vector includes independent exp
 | STP edge protection | V | [documented 1280](#source-1280) · [documented 1860](#source-1860) · [documented 1866](#source-1866) · [documented 1868](#source-1868) | — | [Vector 1](../../fixtures/typed/ios.json#L2631) · [Strict 37](../../fixtures/research/ios.json#L451) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Cisco REP | H | — | — | [Plan 14](../../fixtures/hardware/ios.json#L885) | Ethernet ring segment IDs, edge roles, link timers, topology change notices, administrative VLANs, alternate ports and preemption |
 | Storm control | P | — | — | [Strict 1](../../fixtures/research/ios.json#L458) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
-| CDP | T | [vendor-pass 7](#source-7) | — | [Strict 4](../../fixtures/research/ios.json#L864) | Version, timers, holdtime, global and per-interface overrides |
+| CDP | T | [vendor-pass 7](#source-7) · [documented 1878](#source-1878) | — | [Strict 16](../../fixtures/research/ios.json#L864) | Version, timers, holdtime, global and per-interface overrides |
 | LLDP | V | — | — | [Vector 6](../../fixtures/typed/ios.json#L1605) · [Strict 10](../../fixtures/research/ios.json#L367) | Transmit/receive, timers, optional TLVs, management addresses and MED |
 | Multichassis aggregation | H | [caveat 428](#source-428) | — | [Strict 5](../../fixtures/research/ios.json#L1403) | vPC domain, peer link, keepalive, MLAG, ICCP, mLACP, isolation timers and peer consistency checks |
 | Fabric extenders | H | [documented 1123](#source-1123) | — | [Plan 16](../../fixtures/hardware/ios.json#L507) | FEX IDs, pinning, parent fabric, host ports, dual homing and XR nV satellite links |
@@ -625,3 +625,9 @@ The global PortFast command omits the role keyword. Do not assume SXI syntax on 
 **documented** · [IOS configuration fundamentals errdisable recovery](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/fundamentals/command/Cisco_IOS_Configuration_Fundamentals_Command_Reference/D_through_E.html)
 
 Guard cause and shared retry interval with numeric reset. Check the hardware role and repeated fault behavior on the intended IOS release.
+
+### Source 1878
+
+**documented** · [IOS 15.4(1)T Secure CDP](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/nm-cdp-secure-cdp.pdf#page=15)
+
+Named outgoing field lists and port overrides require release-specific member checks. Do not rely on filtering the mandatory Address or Device ID fields.

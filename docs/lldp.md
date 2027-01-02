@@ -2,6 +2,8 @@
 
 LLDP lets devices announce themselves to the other end of a link. A switch can send announcements, listen for them, do both or do neither. Those choices matter at a customer or partner handoff.
 
+A port can also run other discovery protocols. Review [outgoing CDP fields and VMware discovery](cdp-filters.md) separately.
+
 ## Move a silent port from IOS XE to NX-OS
 
 This IOS XE example enables discovery globally every 15 seconds and disables both directions on one Ethernet port.

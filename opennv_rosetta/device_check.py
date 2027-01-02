@@ -648,6 +648,8 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
     if profile == "iosxr":
         issues.update(ethernet.xr_mtu_review(port_configs))
     for port in port_configs:
+        if "eos-vmtracer-vmware-esx" in port:
+            issues.add("eos-vmtracer-image-and-vswitch-review-required")
         issues.update(catalyst_access.issues(port))
         nd = port.get("neighbor-discovery", {})
         if "xr-solicited-ra" in nd or "xr-unsolicited-ra-disabled" in nd:
@@ -949,6 +951,14 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         issues.add("file-service-exposure-and-authorization-review-required")
     if profile == "nxos" and system.keys() & {"nxos-ssh-source-interface", "nxos-ssh-vrf-source"}:
         issues.add("ssh-source-address-and-vrf-review-required")
+    if "cdp-tlv-list" in system:
+        issues.add("cdp-filter-advertisement-and-reload-review-required")
+        if "cdp-filter-tlv-list" in system and any(
+            cfg.get("cdp-filter-tlv-list", system["cdp-filter-tlv-list"])
+            != system["cdp-filter-tlv-list"]
+            for cfg in port_configs
+        ):
+            issues.add("cdp-interface-filter-overrides-global")
     if profile == "iosxr":
         if any(c.get("cdp-enabled") for c in port_configs) and not system.get("cdp-enabled"):
             issues.add("xr-cdp-global-activation-review-required")

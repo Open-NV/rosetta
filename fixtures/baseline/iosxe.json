@@ -8854,6 +8854,451 @@
       }
     }
   },
+  "iosxe-cdp-filter-default": {
+    "native_sha256": "e6be82cb3e47bfb3c4396be04e661149a45279837214486cc0974b493991b775",
+    "statements": 7,
+    "syntax_sha256": "d91fdc59465e77d42796ac7e78eb05a41a193f4c0f2da755a6b091fbb703a7ee",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "cdp-enabled": true,
+                "name": "GigabitEthernet0/1"
+              },
+              "name": "GigabitEthernet0/1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "cdp-enabled": true,
+            "cdp-filter-tlv-list": "INVENTORY",
+            "cdp-tlv-list": [
+              {
+                "blocked-tlv": [
+                  "platform",
+                  "version"
+                ],
+                "name": "INVENTORY"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-cdp-filter-disabled-port": {
+    "native_sha256": "4812cac99be7d10f2d7c146e133c2e21339adbf4108e48243cd4e908ba7a4f0c",
+    "statements": 7,
+    "syntax_sha256": "bfd01234dd5a59589c4d4c3bc3f5d9b4c82d195dba773a5edfac801301e3fe06",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "cdp-enabled": false,
+                "cdp-filter-tlv-list": "PUBLIC",
+                "name": "GigabitEthernet1/0/7"
+              },
+              "name": "GigabitEthernet1/0/7"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "cdp-enabled": true,
+            "cdp-tlv-list": [
+              {
+                "blocked-tlv": [
+                  "capability",
+                  "platform"
+                ],
+                "name": "PUBLIC"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-cdp-filter-forward-reference": {
+    "native_sha256": "5ec266a472c79a8282472cd92f34aa02fd5f68e84080610250c65699279b91ca",
+    "statements": 4,
+    "syntax_sha256": "0b9951ac691e078216d02753cb166700836b9c487eb89d3fdc882a3a918333e6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "cdp-filter-tlv-list": "LATER",
+                "name": "GigabitEthernet1/0/11"
+              },
+              "name": "GigabitEthernet1/0/11"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "cdp-tlv-list": [
+              {
+                "blocked-tlv": [
+                  "platform"
+                ],
+                "name": "LATER"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-cdp-filter-override": {
+    "native_sha256": "83bdc5a1c4bcde90691c09b0bb74f1ad28e52121a11fccab9695036c5efa28f4",
+    "statements": 11,
+    "syntax_sha256": "bd0d28f5f93f2d57e61fdc7cb891c54c179556ca4bb3ee1bff7e32c414e99bfa",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "cdp-filter-tlv-list": "LAB-EDGE",
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "cdp-filter-tlv-list": "LAB-GLOBAL",
+            "cdp-tlv-list": [
+              {
+                "blocked-tlv": [
+                  "platform",
+                  "capability",
+                  "cos"
+                ],
+                "name": "LAB-GLOBAL"
+              },
+              {
+                "blocked-tlv": [
+                  "version",
+                  "native-vlan",
+                  "mgmt-address"
+                ],
+                "name": "LAB-EDGE"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-cdp-filter-per-port": {
+    "native_sha256": "b5cc51b3ca2e2b2955b61a0046fddd25f239c07cc2d8d1f6c29a7e41f2200e94",
+    "statements": 8,
+    "syntax_sha256": "4fb11afb28caad0ca25dbdfb18de429598664217df2f7be87cbfd72110891916",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "cdp-filter-tlv-list": "EXTRANET",
+                "name": "GigabitEthernet0/2"
+              },
+              "name": "GigabitEthernet0/2"
+            },
+            {
+              "config": {
+                "cdp-enabled": true,
+                "name": "GigabitEthernet0/3"
+              },
+              "name": "GigabitEthernet0/3"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "cdp-tlv-list": [
+              {
+                "blocked-tlv": [
+                  "mgmt-address",
+                  "ip-prefix",
+                  "hello-protocol"
+                ],
+                "name": "EXTRANET"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-cdp-filter-port-identity": {
+    "native_sha256": "5ff6094fcb002f45176c3fb61f15c306b0803eb975a5823b72e2a78a4545ba96",
+    "statements": 7,
+    "syntax_sha256": "bd7d7fd8785761d945524794a6b0b8f9e39dd1387c34868daae5e32d9ca637a5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "cdp-filter-tlv-list": "LINK",
+                "name": "GigabitEthernet1/0/6"
+              },
+              "name": "GigabitEthernet1/0/6"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "cdp-tlv-list": [
+              {
+                "blocked-tlv": [
+                  "port-id",
+                  "ext-port-id",
+                  "duplex",
+                  "unidirectional-mode"
+                ],
+                "name": "LINK"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-cdp-filter-power": {
+    "native_sha256": "5dc15e1ede2b1a67848851b1172c57819f19bc26023335b93e8e9b3f0a5ca8a6",
+    "statements": 6,
+    "syntax_sha256": "5e6de4028616ee1175dc186f0b563f196e98042ee455759d88c4d04e904e5b50",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "cdp-filter-tlv-list": "POWER",
+                "name": "GigabitEthernet1/0/5"
+              },
+              "name": "GigabitEthernet1/0/5"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "cdp-tlv-list": [
+              {
+                "blocked-tlv": [
+                  "power-available",
+                  "powernet",
+                  "spare-pair-poe"
+                ],
+                "name": "POWER"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-cdp-filter-range": {
+    "native_sha256": "9e5df56359dff440a27f2498cc5097a20155e7f57a5cf3abf79088963ee359eb",
+    "statements": 6,
+    "syntax_sha256": "f7265972e0d71899748ac9b508e937daa2a7ceeff3f9ef107481e71de433f504",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "cdp-enabled": true,
+                "cdp-filter-tlv-list": "Partner.2",
+                "name": "GigabitEthernet1/0/8"
+              },
+              "name": "GigabitEthernet1/0/8"
+            },
+            {
+              "config": {
+                "cdp-enabled": true,
+                "cdp-filter-tlv-list": "Partner.2",
+                "name": "GigabitEthernet1/0/9"
+              },
+              "name": "GigabitEthernet1/0/9"
+            },
+            {
+              "config": {
+                "cdp-enabled": true,
+                "cdp-filter-tlv-list": "Partner.2",
+                "name": "GigabitEthernet1/0/10"
+              },
+              "name": "GigabitEthernet1/0/10"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "cdp-tlv-list": [
+              {
+                "blocked-tlv": [
+                  "version",
+                  "mgmt-address"
+                ],
+                "name": "Partner.2"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-cdp-filter-same-list": {
+    "native_sha256": "5024d5396767443b77fc8d8922e588d67f14a1638d97b305556b5a3c7420b298",
+    "statements": 6,
+    "syntax_sha256": "a87effa4310da727938fa42301ebc322ac872a59cc964661b9fbcd9abd060bf6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "cdp-filter-tlv-list": "BRANCH_1",
+                "name": "TenGigabitEthernet0/1"
+              },
+              "name": "TenGigabitEthernet0/1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "cdp-filter-tlv-list": "BRANCH_1",
+            "cdp-tlv-list": [
+              {
+                "blocked-tlv": [
+                  "vtp-mgmt-domain",
+                  "native-vlan"
+                ],
+                "name": "BRANCH_1"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-cdp-filter-staged": {
+    "native_sha256": "ade1ebdc863a9c8998059cf214ace3cace8e273053c48102d77ce20b25111680",
+    "statements": 3,
+    "syntax_sha256": "c9525678fe62a2c697af577493c801ae421d0d5102e436c9169cedb1442129dd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "cdp-tlv-list": [
+              {
+                "blocked-tlv": [
+                  "hello-protocol",
+                  "ip-prefix"
+                ],
+                "name": "FUTURE"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-cdp-filter-two-ports": {
+    "native_sha256": "41198754c5ad895627160a1ec7b39eb090b59af3258e8113f24c99baa86c19c7",
+    "statements": 11,
+    "syntax_sha256": "885e8247f40921da668b5b893303ffae6387144fdd1d7282f3fa0f43cf5f6525",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "cdp-filter-tlv-list": "LOCAL",
+                "name": "GigabitEthernet0/1"
+              },
+              "name": "GigabitEthernet0/1"
+            },
+            {
+              "config": {
+                "cdp-filter-tlv-list": "PARTNER",
+                "name": "GigabitEthernet0/2"
+              },
+              "name": "GigabitEthernet0/2"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "cdp-holdtime": 80,
+            "cdp-timer": 20,
+            "cdp-tlv-list": [
+              {
+                "blocked-tlv": [
+                  "capability"
+                ],
+                "name": "LOCAL"
+              },
+              {
+                "blocked-tlv": [
+                  "platform",
+                  "version"
+                ],
+                "name": "PARTNER"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-cdp-filter-voice": {
+    "native_sha256": "db609092437703a9f856bb7b8425dc8024b45b0f96b045b93bc12bbce644765f",
+    "statements": 8,
+    "syntax_sha256": "17a4cf84a1bb0b6bb440acff90e6e58cfe80b44814f011e7effde091bd746860",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "cdp-enabled": true,
+                "cdp-filter-tlv-list": "VOICE",
+                "name": "GigabitEthernet1/0/4"
+              },
+              "name": "GigabitEthernet1/0/4"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "cdp-tlv-list": [
+              {
+                "blocked-tlv": [
+                  "cos",
+                  "trust",
+                  "vvid"
+                ],
+                "name": "VOICE"
+              }
+            ],
+            "cdp-version": 2
+          }
+        }
+      }
+    }
+  },
   "iosxe-cdp-suppression": {
     "native_sha256": "a7f8052fb17683ecef1b02e83e23d957bb3e8548fbbcafb1b74f7d43818aa3f3",
     "statements": 3,

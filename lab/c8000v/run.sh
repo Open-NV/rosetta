@@ -46,6 +46,7 @@ Commands:
   handoff  compare the isolated Ethernet handoff plan to baseline and two full reads
   eogre    check six fixed Ethernet over GRE fragments and two independent reads
   appnav   probe fixed, disabled AppNav-XE group, class, policy, context and interface commands
+  cdp-filter  test global and interface CDP TLV filter lists and scoped running-config readback
   te       probe Ethernet RSVP, OSPF repairs and segment routing in one disposable boot
   servers  check DHCP server scope, then probe one BGP RPKI cache command
   ipsec    verify only the independently allowlisted non-secret IKEv2 proposal and policy
@@ -260,6 +261,9 @@ start_container() {
   elif [[ "$readback_mode" == 'appnav' ]]; then
     readback_env=(-e ROSETTA_C8000V_READBACK=appnav)
     test ! -e "$CAPTURE_DIR/c8000v-appnav.psv" || { echo 'Use a fresh cache for AppNav.' >&2; exit 1; }
+  elif [[ "$readback_mode" == 'cdp-filter' ]]; then
+    readback_env=(-e ROSETTA_C8000V_READBACK=cdp-filter)
+    test ! -e "$CAPTURE_DIR/c8000v-cdp-filter.psv" || { echo 'Use a fresh cache for CDP filter.' >&2; exit 1; }
   elif [[ "$readback_mode" == 'te' ]]; then
     readback_env=(-e ROSETTA_C8000V_READBACK=te)
     test ! -e "$CAPTURE_DIR/c8000v-te.psv" || { echo 'Use a fresh cache for TE.' >&2; exit 1; }
@@ -483,6 +487,14 @@ PY
     chmod 600 "$selected"
     test -s "$selected" || return 1
     return 0
+  fi
+  if [[ "$readback_mode" == 'cdp-filter' ]]; then
+    [[ "$start_status" == 0 ]] || return "$start_status"
+    local selected="$CAPTURE_DIR/c8000v-cdp-filter.psv"
+    docker cp "$OWNED_CID:/captures/c8000v-cdp-filter.psv" "$selected" >/dev/null || return 1
+    chmod 600 "$selected"
+    python3 "$SCRIPT_DIR/replay_cdp_filter.py" "$selected"
+    return $?
   fi
   if [[ "$readback_mode" == 'te' ]]; then
     [[ "$start_status" == 0 ]] || return "$start_status"
@@ -718,6 +730,7 @@ case "$command_name" in
   handoff) start_container handoff ;;
   eogre) start_container eogre ;;
   appnav) start_container appnav ;;
+  cdp-filter) start_container cdp-filter ;;
   te) start_container te ;;
   servers) start_container servers ;;
   ipsec) start_container ipsec ;;

@@ -1,0 +1,24 @@
+{
+  "platform": "eos",
+  "image": "cEOSarm-lab 4.35.8M",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "docker_image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "network": "none",
+  "removed": true,
+  "command": "python -m lab.batch --eos vmtracer",
+  "requested": "interface Ethernet1\n vmtracer vmware-esx\n",
+  "source_fixture_id": "eos-vmtracer-private-peer",
+  "diagnostic": "cli_rejected",
+  "capture_sha256": "72c6e3d84ae7961e2e3f0c14dabb6dcbf6b2c64f0cc26679715629a1515b12dd",
+  "trial": {
+    "inputs": [
+      "vmtracer"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 86.5,
+    "passed": 0,
+    "failed": 1
+  },
+  "window_seconds": 12,
+  "scope": "The switch rejected the interface setting. LLDP was visible at the isolated peer in both windows. There was no vCenter session or VMware host. This run does not measure CDP after successful activation."
+}

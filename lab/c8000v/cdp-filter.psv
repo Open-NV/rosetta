@@ -1,0 +1,13 @@
+global-list|cdp tlv-list LAB-GLOBAL
+global-platform|platform
+global-capability|capability
+global-cos|cos
+global-exit|exit
+global-apply|cdp filter-tlv-list LAB-GLOBAL
+edge-list|cdp tlv-list LAB-EDGE
+edge-version|version
+edge-native-vlan|native-vlan
+edge-mgmt-address|mgmt-address
+edge-exit|exit
+interface|interface GigabitEthernet1
+interface-apply|cdp filter-tlv-list LAB-EDGE

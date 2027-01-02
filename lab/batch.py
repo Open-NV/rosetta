@@ -47,6 +47,7 @@ VYOS = (
 )
 IOSXE = (
     "appnav",
+    "cdp-filter",
     "dhcpv6-pd",
     "eogre",
     "handoff",
@@ -229,6 +230,7 @@ def arguments(argv=None):
                 "bgp-reflector",
                 "learning",
                 "lldp",
+                "vmtracer",
                 "timed-session",
                 "ospf-paths",
                 "dns-order",
@@ -402,14 +404,19 @@ def case_counts(job, folder):
         matched = report["counts"].get("matched", 0)
         total = sum(report["counts"].values())
         return {"passed": matched, "failed": total - matched}
-    elif job.profile == "c8000v" and job.args == ("appnav",):
-        from lab.c8000v.replay_appnav import replay
+    elif job.profile == "c8000v" and job.args in {("appnav",), ("cdp-filter",)}:
+        if job.args == ("appnav",):
+            from lab.c8000v.replay_appnav import replay
+        else:
+            from lab.c8000v.replay_cdp_filter import replay
 
-        report = replay((folder / "captures/c8000v-appnav.psv").read_bytes().decode("ascii"))
+        report = replay(
+            (folder / f"captures/c8000v-{job.args[0]}.psv").read_bytes().decode("ascii")
+        )
         states = report["by_status"]
         first, repeat = (set(report["readback"][key]) for key in ("first", "repeat"))
-        # A default interface may be present without any WAAS settings.
-        accepted = set(states["accepted"]) - {"interface"}
+        # Default interfaces and command-mode changes are not service settings.
+        accepted = set(states["accepted"]) - {"interface", "global-exit", "edge-exit"}
         return {
             "matched_twice": len(accepted & first & repeat),
             "accepted_without_two_matches": len(accepted - (first & repeat)),
@@ -527,6 +534,11 @@ def case_counts(job, folder):
         from lab.eos.transactions.timed import counts
 
         report = json.loads((folder / "captures/timed-session/observations.json").read_bytes())
+        passed, total = counts(report)
+    elif job.profile == "eos" and job.args == ("vmtracer",):
+        from lab.eos.vmtracer.run import counts
+
+        report = json.loads((folder / "captures/vmtracer/observations.json").read_bytes())
         passed, total = counts(report)
     elif job.profile == "eos" and job.args == ("lldp",):
         from lab.eos.lldp.run import counts

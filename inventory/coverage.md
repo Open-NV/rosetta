@@ -6,8 +6,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [256](../fixtures/typed/ios.json) | [626](../fixtures/research/ios.json) | 618 | 0 | 167 |
-| iosxe | [303](../fixtures/typed/iosxe.json) | [854](../fixtures/research/iosxe.json) | 831 | 0 | 187 |
+| ios | [256](../fixtures/typed/ios.json) | [638](../fixtures/research/ios.json) | 630 | 0 | 167 |
+| iosxe | [303](../fixtures/typed/iosxe.json) | [866](../fixtures/research/iosxe.json) | 843 | 0 | 187 |
 | iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [340](../fixtures/research/iosxe_sdwan.json) | 330 | 0 | 108 |
 | nxos | [249](../fixtures/typed/nxos.json) | [517](../fixtures/research/nxos.json) | 493 | 0 | 153 |
 | iosxr | [192](../fixtures/typed/iosxr.json) | [598](../fixtures/research/iosxr.json) | 523 | 52 | 147 |
@@ -645,6 +645,18 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-bpdu-recovery-long | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/fundamentals/command/Cisco_IOS_Configuration_Fundamentals_Command_Reference/D_through_E.html) |
 | ios-bpdu-recovery-no-retry | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/fundamentals/command/Cisco_IOS_Configuration_Fundamentals_Command_Reference/D_through_E.html) |
 | ios-bpdu-recovery-numeric-reset | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/fundamentals/command/Cisco_IOS_Configuration_Fundamentals_Command_Reference/D_through_E.html) |
+| ios-cdp-filter-default | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/nm-cdp-secure-cdp.pdf#page=15) |
+| ios-cdp-filter-per-port | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/nm-cdp-secure-cdp.pdf#page=15) |
+| ios-cdp-filter-override | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/nm-cdp-secure-cdp.pdf#page=15) |
+| ios-cdp-filter-same-list | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/nm-cdp-secure-cdp.pdf#page=15) |
+| ios-cdp-filter-voice | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/nm-cdp-secure-cdp.pdf#page=15) |
+| ios-cdp-filter-power | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/nm-cdp-secure-cdp.pdf#page=15) |
+| ios-cdp-filter-port-identity | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/nm-cdp-secure-cdp.pdf#page=15) |
+| ios-cdp-filter-disabled-port | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/nm-cdp-secure-cdp.pdf#page=15) |
+| ios-cdp-filter-range | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/nm-cdp-secure-cdp.pdf#page=15) |
+| ios-cdp-filter-staged | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/nm-cdp-secure-cdp.pdf#page=15) |
+| ios-cdp-filter-two-ports | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/nm-cdp-secure-cdp.pdf#page=15) |
+| ios-cdp-filter-forward-reference | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/nm-cdp-secure-cdp.pdf#page=15) |
 
 ## iosxe
 
@@ -1504,6 +1516,18 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-bpdu-recovery-vlan-only | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/16-10/command_reference/b_1610_9300_cr/interface_and_hardware_commands.html) |
 | iosxe-bpdu-recovery-vlan-reset | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/16-10/command_reference/b_1610_9300_cr/interface_and_hardware_commands.html) |
 | iosxe-bpdu-recovery-multi-vlan | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/16-10/command_reference/b_1610_9300_cr/interface_and_hardware_commands.html) |
+| iosxe-cdp-filter-default | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/cdp-15-mt-book_chapter_01.html) |
+| iosxe-cdp-filter-per-port | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/cdp-15-mt-book_chapter_01.html) |
+| iosxe-cdp-filter-override | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/cdp-15-mt-book_chapter_01.html) |
+| iosxe-cdp-filter-same-list | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/cdp-15-mt-book_chapter_01.html) |
+| iosxe-cdp-filter-voice | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/cdp-15-mt-book_chapter_01.html) |
+| iosxe-cdp-filter-power | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/cdp-15-mt-book_chapter_01.html) |
+| iosxe-cdp-filter-port-identity | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/cdp-15-mt-book_chapter_01.html) |
+| iosxe-cdp-filter-disabled-port | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/cdp-15-mt-book_chapter_01.html) |
+| iosxe-cdp-filter-range | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/cdp-15-mt-book_chapter_01.html) |
+| iosxe-cdp-filter-staged | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/cdp-15-mt-book_chapter_01.html) |
+| iosxe-cdp-filter-two-ports | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/cdp-15-mt-book_chapter_01.html) |
+| iosxe-cdp-filter-forward-reference | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/cdp-15-mt-book_chapter_01.html) |
 
 ## iosxe_sdwan
 

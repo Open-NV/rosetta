@@ -135,7 +135,15 @@ def expand(statements, *, eos=False, instant_access=False):
         while offset < len(statements) and statements[offset].parents:
             entry = statements[offset]
             if entry.parents != (header.command,) or (
-                not pair and not _CHILD.fullmatch(entry.command)
+                not pair
+                and not _CHILD.fullmatch(entry.command)
+                and (
+                    eos
+                    or not re.fullmatch(
+                        r"(?:no )?cdp enable|cdp filter-tlv-list [A-Za-z0-9_][A-Za-z0-9_.-]{0,63}",
+                        entry.command,
+                    )
+                )
             ):
                 raise ConfigError(f"Unsupported interface range child at line {entry.index}")
             children.append(entry)

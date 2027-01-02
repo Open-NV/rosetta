@@ -267,6 +267,23 @@ if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = appnav ]; then
     exit 0
 fi
 
+if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = cdp-filter ]; then
+    target=/captures/c8000v-cdp-filter.psv
+    status=/captures/c8000v-cdp-filter-status.txt
+    test ! -e "$target"
+    rm -f "$status" "$status.part"
+    echo '5728a5b4631fa40ee1cabef23b6253469475d95e018f418e2e90eb2d3bb06c0d  /lab/cdp-filter.psv' | sha256sum -c - >/dev/null
+    export ROSETTA_C8000V_SETTLE=1
+    runner_status=0
+    timeout --signal=TERM --kill-after=30s 50m \
+        expect -f /lab/run-c8000v.exp "$image" "$target" || runner_status=$?
+    test -s "$status" || { echo 'C8000V CDP filter probe did not produce a fixed result status.' >&2; exit 1; }
+    [ "$(cat "$status")" = complete ] && [ "$runner_status" -eq 0 ] && test -s "$target" || {
+        echo 'C8000V CDP filter command probe or selected readback did not complete.' >&2; exit 1;
+    }
+    exit 0
+fi
+
 case "${ROSETTA_C8000V_READBACK:-}" in
   utd|secondary)
     target="/captures/c8000v-$ROSETTA_C8000V_READBACK.psv"

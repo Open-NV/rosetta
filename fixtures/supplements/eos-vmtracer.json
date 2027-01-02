@@ -1,0 +1,39 @@
+[
+  {
+    "id": "eos-vmtracer-private-peer",
+    "source": "https://www.arista.com/en/um-eos/eos-vm-tracer",
+    "native": "lldp timer 5\ninterface Ethernet1\n vmtracer vmware-esx\n",
+    "ports": {
+      "Ethernet1": true
+    },
+    "assumption": "This port request was rejected on the isolated cEOSarm-lab 4.35.8M guest. No vCenter session was supplied."
+  },
+  {
+    "id": "eos-vmtracer-off",
+    "source": "https://www.arista.com/en/um-eos/eos-vm-tracer",
+    "native": "interface Ethernet3\n no vmtracer vmware-esx\n",
+    "ports": {
+      "Ethernet3": false
+    },
+    "assumption": "Preserve explicit removal on a VMware-facing Ethernet port. The virtual trial could not reach removal."
+  },
+  {
+    "id": "eos-vmtracer-mixed",
+    "source": "https://www.arista.com/en/um-eos/eos-vm-tracer",
+    "native": "interface Ethernet3\n vmtracer vmware-esx\n!\ninterface Ethernet4\n no vmtracer vmware-esx\n",
+    "ports": {
+      "Ethernet3": true,
+      "Ethernet4": false
+    },
+    "assumption": "A VMware host and a separate port have opposite settings. This is an offline example without a connected vSwitch."
+  },
+  {
+    "id": "eos-vmtracer-lldp-independent",
+    "source": "https://www.arista.com/en/um-eos/eos-vm-tracer",
+    "native": "interface Ethernet5\n vmtracer vmware-esx\n no lldp transmit\n lldp receive\n",
+    "ports": {
+      "Ethernet5": true
+    },
+    "assumption": "Preserve the independent LLDP directions. Which discovery protocol is sent remains an open question for a supported EOS switch and VMware peer."
+  }
+]

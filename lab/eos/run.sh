@@ -63,6 +63,7 @@ Commands:
   bfd-static   measure direct static BFD withdrawal and floating route recovery
   dcbx      compare storage priority settings with advertisements on an isolated link
   lldp      check discovery advertisements and directional controls
+  vmtracer  observe discovery announcements before, during and after a VM Tracer probe
   learning  check port and VLAN MAC learning with private Ethernet frames
   fdb-openconfig  translate Cisco static MAC entries and measure access and trunk forwarding
   fdb-context  measure static unicast access and trunk transitions
@@ -599,6 +600,12 @@ run_configuration() {
     run_bounded 390 "$dcbx_dir/session.log" python3 "$SCRIPT_DIR/dcbx/run.py" "$cid" "$dcbx_dir" || return $?
     return 0
   fi
+  if [[ "$mode" == vmtracer ]]; then
+    local vmtracer_dir="$CAPTURE_DIR/vmtracer"
+    mkdir -m 700 "$vmtracer_dir" || return 1
+    run_bounded 340 "$vmtracer_dir/session.log" python3 "$SCRIPT_DIR/vmtracer/run.py" "$cid" "$vmtracer_dir" || return $?
+    return 0
+  fi
   if [[ "$mode" == lldp ]]; then
     local lldp_dir="$CAPTURE_DIR/lldp"
     mkdir -m 700 "$lldp_dir" || return 1
@@ -1008,7 +1015,7 @@ start_container() {
   if [[ "$scenario" == learning || "$scenario" == stp_live || "$scenario" == stp-recovery || "$scenario" == stp-precedence ]]; then mode=fdb; fi
   if [[ "$scenario" == isis-exchange ]]; then mode=isis-peer; fi
   if [[ "$scenario" == ospf-portable || "$scenario" == pause-link || "$scenario" == pause-priority || "$scenario" == acl-portable ]]; then mode=rip-peer; fi
-  if [[ "$scenario" == dcbx || "$scenario" == lldp || "$scenario" == extranet || "$scenario" == extranet-offset ]]; then mode=rip-peer; fi
+  if [[ "$scenario" == dcbx || "$scenario" == lldp || "$scenario" == vmtracer || "$scenario" == extranet || "$scenario" == extranet-offset ]]; then mode=rip-peer; fi
   if [[ "$scenario" == l2_forwarding ]]; then mode=ethernet-security; fi
   if [[ "$scenario" == bgp-openconfig || "$scenario" == bgp-reflector ]]; then mode=peer; fi
   if [[ "$scenario" == policy-openconfig ]]; then mode=policy; fi
@@ -1279,6 +1286,7 @@ case "$command_name" in
   macsec) start_container macsec ;;
   dcbx) start_container dcbx ;;
   lldp) start_container lldp ;;
+  vmtracer) start_container vmtracer ;;
   ospf-portable|pause-link|pause-priority|acl-portable) start_container "$command_name" ;;
   learning) start_container learning ;;
   stp-live) start_container stp_live ;;
