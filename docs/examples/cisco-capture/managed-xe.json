@@ -1,0 +1,26 @@
+{
+  "opennv-cisco-capture-setup:capture-setup": {
+    "iosxe-sdwan": {
+      "capture": {
+        "name": "WAN",
+        "match": {
+          "family": "ipv6",
+          "source": {
+            "kind": "prefix",
+            "prefix": "2001:db8:1::/64"
+          },
+          "destination": {
+            "kind": "host",
+            "address": "2001:db8:2::53"
+          },
+          "protocol": "udp",
+          "destination-port": {
+            "operator": "eq",
+            "port": 53
+          },
+          "bidirectional": true
+        }
+      }
+    }
+  }
+}

@@ -201,12 +201,13 @@ def test_fake_console_rejects_malformed_or_trailing_readback(tmp_path):
 
 def test_launcher_wires_bfd_runner_after_helpers():
     source = RUNNER.read_text(encoding="utf-8")
-    assert 'eq "bfd"' in source
+    # Other profiles import these same helpers in independent branches.
+    branch = source.split('eq "bfd"} {', 1)[1].split("\n}", 1)[0]
     ordered = [
         "source [file join [file dirname [info script]] run-c8000v-te.exp]",
         "source [file join [file dirname [info script]] run-c8000v-eogre.exp]",
         "source [file join [file dirname [info script]] run-c8000v-handoff.exp]",
         "source [file join [file dirname [info script]] run-c8000v-bfd.exp]",
     ]
-    positions = [source.index(line) for line in ordered]
+    positions = [branch.index(line) for line in [*ordered, "bfd_run", "exit 0"]]
     assert positions == sorted(positions)

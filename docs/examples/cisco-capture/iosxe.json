@@ -1,0 +1,29 @@
+{
+  "opennv-cisco-capture-setup:capture-setup": {
+    "iosxe": {
+      "capture": [
+        {
+          "name": "IN1",
+          "interface": "GigabitEthernet1",
+          "direction": "in",
+          "match": {
+            "family": "ipv4",
+            "source": {
+              "kind": "host",
+              "address": "192.0.2.53"
+            },
+            "destination": {
+              "kind": "host",
+              "address": "198.51.100.10"
+            }
+          },
+          "buffer": {
+            "mode": "circular",
+            "size-mb": 5
+          },
+          "duration-seconds": 60
+        }
+      ]
+    }
+  }
+}

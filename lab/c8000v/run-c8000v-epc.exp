@@ -1,0 +1,149 @@
+# Three fixed points on an isolated pair of QEMU Ethernet ports. No external
+# traffic, packet display, export, arbitrary commands or console recording.
+proc epc_fact {line} {
+    regsub -all {\x1b\[[0-9;]*[mK]} $line {} line
+    regsub -all {[ \t]+} [string tolower [string trim $line]] { } line
+    if {$line eq ""} { return "" }
+    if {[regexp {^monitor capture (in1|out2|rev2) (.+)$} $line -> point tail]} {
+        set prefix "config:[string toupper $point]"
+        if {[regexp {^interface gigabitethernet ?([12]) (in|out|both)$} $tail -> port direction]} {
+            return "$prefix:interface:$port:$direction"
+        }
+        if {$tail eq "match ipv4 host 192.0.2.53 host 198.51.100.10"} { return "$prefix:forward" }
+        if {$tail eq "match ipv4 host 198.51.100.10 host 192.0.2.53"} { return "$prefix:reverse" }
+        if {[regexp {^(buffer|limit)( (size|circular|linear|duration|packet-length|packets|pps|[0-9]{1,5})){1,9}$} $tail]} {
+            return "$prefix:[string map {{ } :} $tail]"
+        }
+        return "$prefix:other"
+    }
+    if {[regexp {^status information for capture (in1|out2|rev2)$} $line -> point]} {
+        return "point:[string toupper $point]"
+    }
+    if {[regexp {^interface: gigabitethernet ?([12]), direction: (in|out|both)$} $line -> port direction]} {
+        return "interface:$port:$direction"
+    }
+    if {[regexp {^status *: *(inactive|active|stopped)$} $line -> status]} { return "status:$status" }
+    if {[regexp {^buffer type: (linear|circular)( \(default\))?$} $line -> mode]} { return "buffer:$mode" }
+    if {[regexp {^buffer size \(in mb\): ([0-9]{1,3})( \(default\))?$} $line -> size]} { return "size:$size" }
+    if {[regexp {^packet capture duration: ([0-9]{1,5})( \(no limit\)| seconds?)?$} $line -> seconds]} { return "duration:$seconds" }
+    if {[regexp {^packets in buf(fer)? *: *([0-9]{1,6})$} $line -> suffix n]} { return "packets:$n" }
+    if {[regexp {^packets dropped *: *([0-9]{1,6})$} $line -> n]} { return "dropped:$n" }
+    if {[regexp {^buffer size \(kb\) *: *([0-9]{1,6})$} $line -> n]} { return "kib:$n" }
+    if {[regexp {^buffer used \(kb\) *: *[0-9]+$|^packets per sec *: *[0-9]+$} $line]} { return statistic }
+    if {[regexp {^(target type|buffer details|filter details|limit details):$} $line]} { return section }
+    if {[regexp {^(number of packets to capture|packet size to capture|packet sampling rate): 0 \(no (limit|sampling)\)$} $line]} { return unlimited }
+    if {[regexp {(^| )192\.0\.2\.53 .*198\.51\.100\.10( |$)} $line]} { return forward-pair }
+    if {[regexp {(^| )198\.51\.100\.10 .*192\.0\.2\.53( |$)} $line]} { return reverse-pair }
+    if {[regexp {^%? *no capture (points?|configured|available|present)} $line]} { return absent }
+    if {[regexp {^%|invalid |(not |un)supported|failed|ambiguous|incomplete|error|not found|--more--} $line]} { return diagnostic }
+    if {[regexp {^.*(capture|buffer).*(started|stopped|cleared|removed|deleted|created|activated|deactivated)} $line]} { return transition }
+    return unknown
+}
+
+proc epc_query {name command} {
+    global timeout terms_prompt_pattern
+    set prompt [format {^([ \t]|\x1b\[[0-9;]*[mK])*%s#([ \t]|\x1b\[[0-9;]*[mK])*$} $name]
+    set_stage_timeout "EPC query" 120 "count or setting"
+    set facts {}
+    set count 0
+    send -- "$command\r"
+    expect {
+        -nocase -re $terms_prompt_pattern { exit 2 }
+        -re {([^\r\n]*)[\r\n]+} {
+            if {[incr count] > 256} { error "excess EPC output" }
+            set line [string trim $expect_out(1,string)]
+            if {[regexp $prompt $line]} { return [epc_result $facts] }
+            if {$line ne "" && $line ne $command && $line ne "$name#$command"} {
+                set token [epc_fact $line]
+                if {$token ne ""} { lappend facts $token }
+            }
+            exp_continue -continue_timer
+        }
+        -re $prompt {}
+        timeout { puts stderr "C8000V stage: EPC timeout after $count lines"; exit 124 }
+        eof { qemu_failure "EPC observation" }
+    }
+    return [epc_result $facts]
+}
+
+proc epc_result {facts} {
+    if {![llength $facts]} { return empty }
+    return [join $facts |]
+}
+
+proc epc_wire {out point group} {
+    if {[catch {exec timeout 35 python3 -I /lab/epc_peer.py $point $group} result] ||
+        ![regexp {^wire\|(IN1|OUT2|REV2)\|(warm|match|control)(\|[0-9]{1,2}){3}\|[01]$} $result] ||
+        [lrange [split $result |] 1 2] ne [list $point $group]} {
+        error "incomplete EPC probe counts"
+    }
+    puts $out $result
+    flush $out
+}
+
+proc epc_run {name} {
+    global capture command_timeout_seconds timeout terms_prompt_pattern
+    if {$name ni {Router C8000V C8000v}} { error "unexpected factory prompt" }
+    set command_timeout_seconds 180
+    set_stage_timeout "EPC settle" 60 "drain startup notices"
+    expect {
+        -nocase -re $terms_prompt_pattern { exit 2 }
+        -re {[^\r\n]*[\r\n]+} { exp_continue -continue_timer }
+        timeout {}
+        eof { qemu_failure "EPC startup" }
+    }
+    set exec [format {%s# *$} $name]
+    set cfg [format {%s\(config\)# *$} $name]
+    set portcfg [format {%s\(config-if\)# *$} $name]
+    checked_command "terminal length 0" $exec "disable pagination"
+    checked_command "terminal width 200" $exec "avoid line wrapping"
+    set out [open "$capture.part" {WRONLY CREAT EXCL} 0600]
+    puts $out "guest|version|[survey_query version {show version} $name]"
+    checked_command "configure terminal" $cfg "enter configuration"
+    checked_command "no logging console" $cfg "quiet test console"
+    foreach {port address} {1 192.0.2.1 2 198.51.100.1} {
+        checked_command "interface GigabitEthernet$port" $portcfg "port $port"
+        checked_command "ip address $address 255.255.255.0" $portcfg "IPv4 address"
+        checked_command "no shutdown" $portcfg "activate port"
+        checked_command "exit" $cfg "leave port"
+    }
+    checked_command "arp 192.0.2.53 0200.0000.0010 arpa" $cfg "left endpoint"
+    checked_command "arp 198.51.100.10 0200.0000.0080 arpa" $cfg "right endpoint"
+    checked_command "end" $exec "leave test setup"
+    foreach {point port side size} {IN1 1 in 5 OUT2 2 out 10 REV2 2 in 5} {
+        puts stderr "C8000V stage: EPC $point"
+        epc_wire $out $point warm
+        set hosts "192.0.2.53 host 198.51.100.10"
+        if {$point eq "REV2"} { set hosts "198.51.100.10 host 192.0.2.53" }
+        set prefix "monitor capture $point"
+        set before [epc_query $name "show monitor capture"]
+        puts $out "$point|before|$before"
+        if {$before ni {empty absent}} { error "EPC inventory not empty" }
+        foreach {op setup} [list port "interface GigabitEthernet $port $side" \
+            hosts "match ipv4 host $hosts" buffer "buffer circular size $size" limit "limit duration 60"] {
+            puts $out "$point|$op|[epc_query $name "$prefix $setup"]"
+        }
+        foreach pass {first second} {
+            puts $out "$point|$pass-parameters|[epc_query $name "show $prefix parameter"]"
+            puts $out "$point|$pass-status|[epc_query $name "show $prefix"]"
+        }
+        puts $out "$point|start|[epc_query $name "$prefix start"]"
+        after 1000
+        puts $out "$point|active|[epc_query $name "show $prefix"]"
+        epc_wire $out $point control
+        puts $out "$point|control-count|[epc_query $name "show $prefix buffer"]"
+        epc_wire $out $point match
+        puts $out "$point|match-count|[epc_query $name "show $prefix buffer"]"
+        puts $out "$point|stop|[epc_query $name "$prefix stop"]"
+        puts $out "$point|stopped|[epc_query $name "show $prefix"]"
+        puts $out "$point|final-count|[epc_query $name "show $prefix buffer"]"
+        puts $out "$point|clear|[epc_query $name "$prefix clear"]"
+        puts $out "$point|clear-count|[epc_query $name "show $prefix buffer"]"
+        puts $out "$point|remove|[epc_query $name "no $prefix"]"
+        puts $out "$point|after|[epc_query $name "show monitor capture"]"
+        flush $out
+        puts stderr "C8000V stage: EPC $point complete"
+    }
+    close $out
+    file rename "$capture.part" $capture
+}

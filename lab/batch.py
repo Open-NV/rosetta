@@ -63,6 +63,7 @@ IOSXE = (
     "probe",
     "survey",
     "levels",
+    "epc",
     "rip",
     "bgp",
     "policy",
@@ -392,6 +393,12 @@ def case_counts(job, folder):
 
         report = summary(folder / "captures/c8000v-links.psv", links=True)
         return {"confirmed": report["confirmed"], "grades": report["counts"]}
+    elif job.profile == "c8000v" and job.args == ("epc",):
+        from lab.c8000v.replay_epc import summary
+
+        report = summary(folder / "captures/c8000v-epc.psv")
+        passed = sum(row["passed"] for row in report.values())
+        return {"passed": passed, "failed": len(report) - passed}
     elif job.profile == "c8000v" and job.args == ("levels",):
         from lab.c8000v.survey_report import levels
 

@@ -984,3 +984,36 @@ client checks can explain them. Neither trial measured leases or forwarding.
 ## Dual-stack access list traffic
 
 With the local image prepared, run `bash lab/c8000v/run.sh acl-portable` using a fresh private `ROSETTA_CACHE_DIR`. The [test instructions and saved results](../../docs/openconfig-acl.md#repeat-the-live-trials) explain the port directions, expected packets and offline replay. Check the replay exit code before treating the observation as complete.
+
+## Check temporary capture filters on two Ethernet ports
+
+The `epc` lab uses a fresh autonomous Catalyst 8000V snapshot and two private QEMU Ethernet links. Each peer sends only fixed synthetic IPv4 UDP frames. The container has no host networking or mounted host directories. The runner retains settings and counters. It never asks for a packet listing, buffer dump or file export.
+
+| Point | Port | Selected source and destination | Circular buffer |
+|---|---|---|---|
+| IN1 | GigabitEthernet1 in | 192.0.2.53 to 198.51.100.10 | 5 MB |
+| OUT2 | GigabitEthernet2 out | 192.0.2.53 to 198.51.100.10 | 10 MB |
+| REV2 | GigabitEthernet2 in | 198.51.100.10 to 192.0.2.53 | 5 MB |
+
+Each point has a 60 second upper limit. The runner uses one at a time. The [console script](run-c8000v-epc.exp) sends fixed commands from the repository. The script takes no configuration from the user and never saves a startup configuration.
+
+1. Establish forwarding in each direction and confirm there are no existing capture points.
+2. Read the parameters and inactive status twice. Check that the same filter, port, direction and buffer come back.
+3. Start the point and send four packets that should be excluded. Two have a different source address and two travel in the opposite direction from the selected pair. Check the buffer for zero packets.
+4. Send three matching packets and check the count again. [The synthetic peers](epc_peer.py) check the full forwarded frames independently, including the changed Ethernet headers, TTL and IPv4 checksum. A missing control packet or a duplicate fails the forwarding check.
+5. Stop the point and check its count, clear the buffer, check for zero again, then remove the point and check the inventory.
+
+A buffer count measures how many packets were retained. It cannot establish packet identity on its own. No timeout expiry, buffer wrap, export, high-rate loss, physical port or managed edge is tested. The two forward trials combine port and direction changes. Hold the port and packet flow fixed when isolating direction in a follow-up test.
+
+The [Cisco router guide](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services/m_nm-packet-capture-xe.html) documents the temporary settings. A [Cisco Community example](https://community.cisco.com/t5/%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC-%EC%9D%B8%ED%94%84%EB%9D%BC-sr-%EC%BB%AC%EB%A0%89%EC%85%98-%EB%AC%B4%EC%84%A0-sr-%EC%BB%AC%EB%A0%89%EC%85%98/ios-xe-epc-embedded-packet-capture-%EC%9D%84-%EC%82%AC%EC%9A%A9%ED%95%9C-%ED%8C%A8%ED%82%B7-%EC%BA%A1%EC%B2%98-%EB%B0%A9%EB%B2%95/ta-p/5575218) illustrates the parameter and buffer views. The [Rosetta setup commands](../../docs/capture-plan.md) read and translate only the declarative portion.
+
+For a new measurement, follow the image and capacity instructions above and use a new private cache. The [batch scheduler](../README.md#parallel-lab-batches) also accepts `--iosxe epc`.
+
+```sh
+export ROSETTA_CACHE_DIR="$(mktemp -d)"
+bash lab/c8000v/run.sh build
+bash lab/c8000v/run.sh epc
+python -m lab.c8000v.replay_epc "$ROSETTA_CACHE_DIR/captures/c8000v-epc.psv"
+```
+
+The reader exits with status 1 for failed comparisons and status 2 for incomplete or unrecognized records. A successful boot alone does not qualify any filters.

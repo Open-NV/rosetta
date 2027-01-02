@@ -9,7 +9,7 @@ import io
 import json
 from collections import Counter
 
-from opennv_rosetta import check_device, stack_election
+from opennv_rosetta import capture_setup, check_device, stack_election
 from opennv_rosetta.capture_plan import parse_capture_plan, render_capture_plan
 from opennv_rosetta.change_marker import parse_change_marker, render_change_marker
 from opennv_rosetta.controller import audit as audit_controller
@@ -44,6 +44,35 @@ CENTRAL_POLICIES = {
     "iosxe-sdwan-sig-action",
 }
 CAPTURE_PLANS = {
+    ("ios", "ios-epc-v4-in"),
+    ("ios", "ios-epc-v4-out"),
+    ("ios", "ios-epc-v6-in"),
+    ("ios", "ios-epc-v6-both"),
+    ("iosxe", "iosxe-epc-c8000v-in1"),
+    ("iosxe", "iosxe-epc-c8000v-out2"),
+    ("iosxe", "iosxe-epc-c8000v-rev2"),
+    ("iosxe", "iosxe-epc-three-ethernet-points"),
+    ("iosxe", "iosxe-epc-core-acl"),
+    ("iosxe", "iosxe-epc-udp-sampled"),
+    ("iosxe", "iosxe-epc-tcp-bounded"),
+    ("iosxe", "iosxe-epc-mac-source"),
+    ("iosxe", "iosxe-epc-mac-destination"),
+    ("iosxe", "iosxe-epc-mac-pair"),
+    ("iosxe", "iosxe-epc-all-frames"),
+    ("iosxe", "iosxe-epc-ipv6-pair"),
+    ("iosxe", "iosxe-epc-ipv6-any"),
+    ("iosxe", "iosxe-epc-ipv6-udp"),
+    ("iosxe_sdwan", "iosxe-sdwan-epc-named-acl"),
+    ("iosxe_sdwan", "iosxe-sdwan-epc-named-class"),
+    ("iosxe_sdwan", "iosxe-sdwan-epc-attached-acl"),
+    ("iosxe_sdwan", "iosxe-sdwan-epc-attached-class"),
+    ("iosxe_sdwan", "iosxe-sdwan-epc-partner-v4"),
+    ("iosxe_sdwan", "iosxe-sdwan-epc-v6-dns"),
+    ("iosxe_sdwan", "iosxe-sdwan-epc-v6-tcp-range"),
+    ("iosxe_sdwan", "iosxe-sdwan-epc-v6-tcp-bounds"),
+    ("iosxe_sdwan", "iosxe-sdwan-epc-v6-excluded-port"),
+    ("iosxe_sdwan", "iosxe-sdwan-epc-v6-number"),
+    ("iosxe_sdwan", "iosxe-sdwan-epc-v6-udp-number"),
     ("ios", "ios-epc-buffer-and-point"),
     ("iosxe", "iosxe-packet-capture-epc"),
     ("iosxe_sdwan", "iosxe-sdwan-capture-filter-v4-source-host"),
@@ -118,7 +147,14 @@ def check_special(platform, field, case):
         return "XR transaction"
     if field == "inspect_only_research" and (platform, case["id"]) in CAPTURE_PLANS:
         plan = parse_capture_plan(platform, native)
-        if render_capture_plan(platform, plan) != native.removesuffix("\n") + "\n":
+        expected = json.loads((BASE / "fixtures/operation-models.json").read_bytes())[case["id"]]
+        setup = capture_setup.parse(platform, native)
+        canonical = native.removesuffix("\n") + "\n"
+        if (
+            plan != expected
+            or render_capture_plan(platform, plan) != canonical
+            or capture_setup.render(platform, setup) != canonical
+        ):
             raise ValueError("Capture selection changed")
         return "Capture setup"
     if field == "inspect_only_research" and (platform, case["id"]) in CHANGE_MARKERS:

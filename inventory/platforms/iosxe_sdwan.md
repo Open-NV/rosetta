@@ -65,7 +65,7 @@ Example links open the first case in each group. Vector includes independent exp
 | NetFlow and IPFIX | C | — | [Path](../schema/search.md#match-iosxe_sdwan-netflow-and-ipfix) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L696) | Records, exporters, caches, sampling, templates and direction |
 | sFlow | ? | [caveat 1034](#source-1034) | — | — | Collectors, polling, agent ID, ingress/egress and sample rates |
 | SPAN and ERSPAN | H | [caveat 541](#source-541) · [caveat 589](#source-589) | [Path](../schema/search.md#match-iosxe_sdwan-span-and-erspan) | — | Local, remote, tunnel session ID, filtering, truncation and replication |
-| Packet capture | C | — | — | [Inspect 3](../../fixtures/research/iosxe_sdwan.json#L1151) | Embedded capture, direction, circular buffer, ACL and export |
+| Packet capture | C | — | — | [Inspect 14](../../fixtures/research/iosxe_sdwan.json#L1151) | Embedded capture, direction, circular buffer, ACL and export |
 | Active probes | C | [documented 175](#source-175) | [Path](../schema/search.md#match-iosxe_sdwan-active-probes) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L570) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
 | Counters and thresholds | P | [documented 134](#source-134) | — | [Strict 4](../../fixtures/research/iosxe_sdwan.json#L514) | Counter width, refresh, clear, link transitions, rates and storms |
 | Environmental alarms | H | — | [Path](../schema/search.md#match-iosxe_sdwan-environmental-alarms) | — | Power budget, sensors, fan thresholds and failure notifications |

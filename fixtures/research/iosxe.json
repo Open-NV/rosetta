@@ -6165,5 +6165,103 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irr-cfg-info-prot-0.html",
     "native": "interface GigabitEthernet0/1.217\n encapsulation dot1Q 217\n ip address 192.0.2.1 255.255.255.252\n no ip split-horizon\n!\nrouter rip\n version 2\n no auto-summary\n network 192.0.2.0\n",
     "assumption": "Review disabled IPv4 split horizon on one tagged Ethernet handoff. Confirm the subinterface setting and partner routes on the target release."
+  },
+  {
+    "id": "iosxe-epc-c8000v-in1",
+    "feature": "packet-capture",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services/m_nm-packet-capture-xe.html",
+    "native": "monitor capture IN1 interface GigabitEthernet1 in\nmonitor capture IN1 match ipv4 host 192.0.2.53 host 198.51.100.10\nmonitor capture IN1 buffer circular size 5\nmonitor capture IN1 limit duration 60\n",
+    "assumption": "Synthetic C8000V Ethernet setup. The bench sends a spaced port number. Check both parameter reads and packet counters separately. The 60 second limit is a backstop."
+  },
+  {
+    "id": "iosxe-epc-c8000v-out2",
+    "feature": "packet-capture",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services/m_nm-packet-capture-xe.html",
+    "native": "monitor capture OUT2 interface GigabitEthernet2 out\nmonitor capture OUT2 match ipv4 host 192.0.2.53 host 198.51.100.10\nmonitor capture OUT2 buffer circular size 10\nmonitor capture OUT2 limit duration 60\n",
+    "assumption": "Synthetic C8000V Ethernet setup. The bench sends a spaced port number. Check both parameter reads and packet counters separately. The 60 second limit is a backstop."
+  },
+  {
+    "id": "iosxe-epc-c8000v-rev2",
+    "feature": "packet-capture",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services/m_nm-packet-capture-xe.html",
+    "native": "monitor capture REV2 interface GigabitEthernet2 in\nmonitor capture REV2 match ipv4 host 198.51.100.10 host 192.0.2.53\nmonitor capture REV2 buffer circular size 5\nmonitor capture REV2 limit duration 60\n",
+    "assumption": "Synthetic C8000V Ethernet setup. The bench sends a spaced port number. Check both parameter reads and packet counters separately. The 60 second limit is a backstop."
+  },
+  {
+    "id": "iosxe-epc-three-ethernet-points",
+    "feature": "packet-capture",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services/m_nm-packet-capture-xe.html",
+    "native": "monitor capture IN1 interface GigabitEthernet1 in\nmonitor capture IN1 match ipv4 host 192.0.2.53 host 198.51.100.10\nmonitor capture IN1 buffer circular size 5\nmonitor capture IN1 limit duration 60\nmonitor capture OUT2 interface GigabitEthernet2 out\nmonitor capture OUT2 match ipv4 host 192.0.2.53 host 198.51.100.10\nmonitor capture OUT2 buffer circular size 10\nmonitor capture OUT2 limit duration 60\nmonitor capture REV2 interface GigabitEthernet2 in\nmonitor capture REV2 match ipv4 host 198.51.100.10 host 192.0.2.53\nmonitor capture REV2 buffer circular size 5\nmonitor capture REV2 limit duration 60\n",
+    "assumption": "Three sequential setup examples in original point order for offline review. Each point was designed for its own test. No simultaneous device capacity assumed."
+  },
+  {
+    "id": "iosxe-epc-core-acl",
+    "feature": "packet-capture",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services/m_nm-packet-capture-xe.html",
+    "native": "monitor capture ACL4 interface GigabitEthernet0/0/1 both\nmonitor capture ACL4 access-list v4acl\nmonitor capture ACL4 buffer circular size 10\nmonitor capture ACL4 limit duration 1000\n",
+    "assumption": "Router guide example with a separately defined ACL. Verify its ordered rules and memory allocation. The filter can select both directions."
+  },
+  {
+    "id": "iosxe-epc-udp-sampled",
+    "feature": "packet-capture",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/epc/command/epc-cr-book/epc-cr-m1.html",
+    "native": "monitor capture PSAMP interface GigabitEthernet0/0/1 in\nmonitor capture PSAMP match ipv4 protocol udp host 192.0.2.53 any\nmonitor capture PSAMP buffer circular size 2\nmonitor capture PSAMP limit duration 10 every 10 packet-length 128 packets 100 pps 1000\n",
+    "assumption": "Offline sampling and rate limits combined per command grammar. Confirm coexistence and rate semantics on the router before use."
+  },
+  {
+    "id": "iosxe-epc-tcp-bounded",
+    "feature": "packet-capture",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/epc/command/epc-cr-book/epc-cr-m1.html",
+    "native": "monitor capture TCP4 interface GigabitEthernet0/0/2 out\nmonitor capture TCP4 match ipv4 protocol tcp any host 198.51.100.10\nmonitor capture TCP4 buffer linear size 1\nmonitor capture TCP4 limit duration 10 packet-length 128 packets 100\n",
+    "assumption": "A bounded header sample for TCP to a test host. Linear mode, packet length, packet count and timeout require device verification."
+  },
+  {
+    "id": "iosxe-epc-mac-source",
+    "feature": "packet-capture",
+    "source": "https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9300-switch/222771-understand-unexpected-mac-learning-on-ca.html",
+    "native": "monitor capture SRCMAC interface GigabitEthernet1/0/2 in\nmonitor capture SRCMAC match mac host 0200.0000.0053 any\nmonitor capture SRCMAC buffer circular size 5\nmonitor capture SRCMAC limit duration 20\n",
+    "assumption": "Catalyst 9000 MAC source example normalized to separate setup lines. Synthetic address. Check the actual switch and ingress direction."
+  },
+  {
+    "id": "iosxe-epc-mac-destination",
+    "feature": "packet-capture",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/command_reference/b_1712_9300_cr/network_management_commands.html",
+    "native": "monitor capture DSTMAC interface GigabitEthernet1/0/1 out\nmonitor capture DSTMAC match mac any host 0200.0000.0010\nmonitor capture DSTMAC buffer linear size 1\nmonitor capture DSTMAC limit duration 5\n",
+    "assumption": "Destination MAC variation on a Catalyst switch. Confirm port direction and CPU mirror support on target hardware."
+  },
+  {
+    "id": "iosxe-epc-mac-pair",
+    "feature": "packet-capture",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/command_reference/b_1712_9300_cr/network_management_commands.html",
+    "native": "monitor capture PAIR interface GigabitEthernet1/0/1 both\nmonitor capture PAIR match mac host 0200.0000.0053 host 0200.0000.0010\nmonitor capture PAIR buffer circular size 3\nmonitor capture PAIR limit duration 10\n",
+    "assumption": "Two explicit MAC addresses on Ethernet. Check filtering on hardware. Both port directions still use one ordered address pair."
+  },
+  {
+    "id": "iosxe-epc-all-frames",
+    "feature": "packet-capture",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/command_reference/b_1712_9300_cr/network_management_commands.html",
+    "native": "monitor capture L2ALL interface GigabitEthernet1/0/3 in\nmonitor capture L2ALL match any\nmonitor capture L2ALL buffer circular size 1\nmonitor capture L2ALL limit duration 1 packets 3\n",
+    "assumption": "Offline review of a broad match. The reader flags the absence of a filter. No device activation or packet data."
+  },
+  {
+    "id": "iosxe-epc-ipv6-pair",
+    "feature": "packet-capture",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/command_reference/b_1712_9300_cr/network_management_commands.html",
+    "native": "monitor capture PAIR6 interface GigabitEthernet1/0/3 both\nmonitor capture PAIR6 match ipv6 host 2001:db8:1::53 host 2001:db8:2::10\nmonitor capture PAIR6 buffer circular size 5\nmonitor capture PAIR6 limit duration 20\n",
+    "assumption": "Two IPv6 hosts under the Catalyst 9300 inline filter grammar. Device translation and ASIC selection need verification."
+  },
+  {
+    "id": "iosxe-epc-ipv6-any",
+    "feature": "packet-capture",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/command_reference/b_1712_9300_cr/network_management_commands.html",
+    "native": "monitor capture V6ALL interface GigabitEthernet1/0/3 in\nmonitor capture V6ALL match ipv6 any any\nmonitor capture V6ALL buffer circular size 1\nmonitor capture V6ALL limit duration 5\n",
+    "assumption": "All IPv6 on one ingress port. Validate whether the target switch limits or mirrors control traffic."
+  },
+  {
+    "id": "iosxe-epc-ipv6-udp",
+    "feature": "packet-capture",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/command_reference/b_1712_9300_cr/network_management_commands.html",
+    "native": "monitor capture UDP6 interface GigabitEthernet1/0/3 out\nmonitor capture UDP6 match ipv6 protocol udp any host 2001:db8:2::53\nmonitor capture UDP6 buffer circular size 5\nmonitor capture UDP6 limit duration 10 packet-length 128\n",
+    "assumption": "IPv6 protocol selector candidate based on the Catalyst grammar. Confirm UDP syntax and capture truncation on hardware."
   }
 ]

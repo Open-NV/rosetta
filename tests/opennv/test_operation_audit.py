@@ -69,3 +69,25 @@ def test_rejection_diagnostics_omit_input_and_location(
     assert out == ""
     assert "Cannot read or validate the offline declaration" in err
     assert "PRIVATE" not in err
+
+
+def test_capture_setup_audit_round_trips_multiple_named_filtered_points():
+    source = """monitor capture IN1 interface GigabitEthernet 1 in
+monitor capture IN1 match ipv4 host 192.0.2.53 host 198.51.100.10
+monitor capture IN1 buffer circular size 5
+monitor capture IN1 limit duration 60
+monitor capture OUT2 interface GigabitEthernet 2 out
+monitor capture OUT2 match ipv4 host 192.0.2.53 host 198.51.100.10
+monitor capture OUT2 buffer circular size 10
+monitor capture OUT2 limit duration 60
+monitor capture REV2 interface GigabitEthernet 2 in
+monitor capture REV2 match ipv4 host 198.51.100.10 host 192.0.2.53
+monitor capture REV2 buffer circular size 5
+monitor capture REV2 limit duration 60
+"""
+    result = audit_operation("capture-setup", "iosxe", source)
+    assert result["round_trip"] is True
+    assert result["deployment_blocked"] is True
+    assert result["review_reasons"] == [
+        "capture-authorization-filter-interface-and-memory-review-required"
+    ]

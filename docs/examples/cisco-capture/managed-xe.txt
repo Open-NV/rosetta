@@ -1,0 +1,1 @@
+monitor capture WAN match ipv6 protocol udp 2001:db8:1::/64 host 2001:db8:2::53 eq 53 bidirectional

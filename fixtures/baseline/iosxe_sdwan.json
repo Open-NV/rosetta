@@ -3886,6 +3886,72 @@
       }
     }
   },
+  "iosxe-sdwan-epc-attached-acl": {
+    "native_sha256": "1b12af7128e0e047830e89cb73c1ec4cc09974fbae69dae3a06c8f092f134908",
+    "statements": 2,
+    "syntax_sha256": "6933a23361348b632bd1aa98be632ded300124a17268f409ab036182b0dccdf7",
+    "typed": null
+  },
+  "iosxe-sdwan-epc-attached-class": {
+    "native_sha256": "15625088ac267b100a9483a571583f95fc2fe62ed8d228c0e39a36a7a8955eb8",
+    "statements": 2,
+    "syntax_sha256": "7a5f684d2ada4c69be1e3579d36944f553416b81f189f635b77c79ea9b63e73c",
+    "typed": null
+  },
+  "iosxe-sdwan-epc-named-acl": {
+    "native_sha256": "57dfab627bce6fd4d4ca98b639bba16ec2fb5d515ae97606b12efc1f78a594f5",
+    "statements": 1,
+    "syntax_sha256": "539df9fa95bd4cd0ccdd2c47c21382fa65f7ad9cd89a584c7ddaa8f375284c00",
+    "typed": null
+  },
+  "iosxe-sdwan-epc-named-class": {
+    "native_sha256": "3e7f6d35ce4d285c06d109e2c8248a0df06992d86e3e76ef46f8add1f529e27f",
+    "statements": 1,
+    "syntax_sha256": "c5b3a1e9f2e916dd4eda34b4c34a2006b307f888e47a3bc1186fdd747696632f",
+    "typed": null
+  },
+  "iosxe-sdwan-epc-partner-v4": {
+    "native_sha256": "7fa230de65718fa44d302c1b1b5c12086825d5f11eaf4d4042e8cc3f8e08e846",
+    "statements": 1,
+    "syntax_sha256": "d956bcdd4060d84fd41e432351a720b0e898c929ebcbccce166b4d197c8ba652",
+    "typed": null
+  },
+  "iosxe-sdwan-epc-v6-dns": {
+    "native_sha256": "6b22c1b07bc5d9b5c4fd7e7a69dc6af4903900f704c1a3a0d49a721435526094",
+    "statements": 1,
+    "syntax_sha256": "c62e617db9064b93ab42a35a8488798f36bd07a8d81edeee986283289b452e67",
+    "typed": null
+  },
+  "iosxe-sdwan-epc-v6-excluded-port": {
+    "native_sha256": "49664e2d873ee2f771f19dd9c3616687261e26178e55f81e69a62498a0db22b8",
+    "statements": 1,
+    "syntax_sha256": "5d47e2252dea732b200550667561feb3f47885492d6c0b24f3bcf45dee4218a8",
+    "typed": null
+  },
+  "iosxe-sdwan-epc-v6-number": {
+    "native_sha256": "3f380d658ca4a8cf2c1e9e5ea245e8382ad1db4c44740b4e17c9a44026fc1c64",
+    "statements": 1,
+    "syntax_sha256": "5dc20743953ff918a2d0efb39335af0cb126c37341f8cc29338691d6d5860ed1",
+    "typed": null
+  },
+  "iosxe-sdwan-epc-v6-tcp-bounds": {
+    "native_sha256": "a1d86ee2da5879efa81e7999e1695831e161ff7ee7a0a50da8fcdd7e97114006",
+    "statements": 1,
+    "syntax_sha256": "2c35b3783abe9fbfec3617c5a45bff350fbb835406acecb242135bd62dbc1c24",
+    "typed": null
+  },
+  "iosxe-sdwan-epc-v6-tcp-range": {
+    "native_sha256": "01a9a6f8f8d96fa96da715edc9c0480ac8c17310cbc1f1276c677e550468fe59",
+    "statements": 1,
+    "syntax_sha256": "ccd0b6c1e151746e789f3c6c6c983a74c6a82617beef89ed5058d52270610fab",
+    "typed": null
+  },
+  "iosxe-sdwan-epc-v6-udp-number": {
+    "native_sha256": "1a2360e6ff5051cf2e278c65af1041936b6f03535b7396f0c2fa30b0b26873f2",
+    "statements": 1,
+    "syntax_sha256": "b9db3fc55ba4129d3640d8238769b60800b2acb7e67796971c9db5877d2932e9",
+    "typed": null
+  },
   "iosxe-sdwan-ethernet-icmp-redirect-off": {
     "native_sha256": "a1e7aff4240828787b73998c7b28a3393c90e8c4d0ea27d0161534723dca19ea",
     "statements": 3,

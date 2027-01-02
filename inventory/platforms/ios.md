@@ -67,7 +67,7 @@ Example links open the first case in each group. Vector includes independent exp
 | NetFlow and IPFIX | P | [documented 3](#source-3) | — | [Strict 5](../../fixtures/research/ios.json#L164) | Records, exporters, caches, sampling, templates and direction |
 | sFlow | H | [caveat 427](#source-427) | — | [Strict 2](../../fixtures/research/ios.json#L1389) | Collectors, polling, agent ID, ingress/egress and sample rates |
 | SPAN and ERSPAN | X | [excluded 11](#source-11) | — | [Strict 1](../../fixtures/research/ios.json#L1536) · [Plan 1](../../fixtures/hardware/ios.json#L75) | Local, remote, tunnel session ID, filtering, truncation and replication |
-| Packet capture | P | [caveat 1086](#source-1086) | — | [Inspect 1](../../fixtures/research/ios.json#L1137) | Embedded capture, direction, circular buffer, ACL and export |
+| Packet capture | P | [caveat 1086](#source-1086) | — | [Inspect 5](../../fixtures/research/ios.json#L1137) | Embedded capture, direction, circular buffer, ACL and export |
 | Active probes | V | [documented 3](#source-3) | — | [Strict 10](../../fixtures/research/ios.json#L206) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
 | Counters and thresholds | P | — | — | [Strict 2](../../fixtures/research/ios.json#L1144) | Counter width, refresh, clear, link transitions, rates and storms |
 | Environmental alarms | H | — | — | [Plan 2](../../fixtures/hardware/ios.json#L111) | Power budget, sensors, fan thresholds and failure notifications |

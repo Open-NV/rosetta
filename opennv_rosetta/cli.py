@@ -126,6 +126,8 @@ def main():
         "translate-asternos-rip",
         "parse-cisco-epc",
         "translate-cisco-epc",
+        "parse-capture-setup",
+        "translate-capture-setup",
         "parse-vyos-monitor-traffic",
         "translate-vyos-monitor-traffic",
         "parse-cnim-storm",
@@ -147,6 +149,8 @@ def main():
         cmd = commands.add_parser(name)
         if name in {"parse", "translate", "inspect", "audit", "check-device", "check-acl"}:
             cmd.add_argument("platform", choices=PLATFORMS)
+        if name in {"parse-capture-setup", "translate-capture-setup"}:
+            cmd.add_argument("platform", choices=("ios", "iosxe", "iosxe_sdwan"))
         if name in _EIGRP_CONVERSIONS:
             cmd.add_argument("platform", choices=("ios", "iosxe"))
         if name == "check-sonic-frr-eigrp":
@@ -607,6 +611,19 @@ def main():
                 print(json.dumps(sonic_snooping.parse(text), indent=2))
             else:
                 sys.stdout.write(sonic_snooping.render(decode_json(text)))
+            return
+        if args.action in {"parse-capture-setup", "translate-capture-setup"}:
+            from . import capture_setup
+
+            with args.input.open("rb") as stream:
+                payload = stream.read(1048577)
+            if len(payload) > 1048576:
+                raise ConfigError("Oversized capture setup")
+            text = payload.decode("ascii")
+            if args.action == "parse-capture-setup":
+                print(json.dumps(capture_setup.parse(args.platform, text), indent=2))
+            else:
+                sys.stdout.write(capture_setup.render(args.platform, decode_json(text)))
             return
         if args.action in {"parse-cisco-epc", "translate-cisco-epc"}:
             from . import cisco_ethernet_capture as epc
@@ -1210,6 +1227,8 @@ def main():
             cli.error("Cannot read or validate an AsterNOS RIP input")
         if args.action in {"parse-cnim-snooping", "translate-cnim-snooping"}:
             cli.error("Cannot read or validate a bounded C-NIM DHCP snooping candidate")
+        if args.action in {"parse-capture-setup", "translate-capture-setup"}:
+            cli.error("Cannot read or validate the Cisco capture setup")
         if args.action in {"parse-cisco-epc", "translate-cisco-epc"}:
             cli.error("Cannot read or validate a bounded Cisco EPC example")
         if args.action in {"parse-cnim-storm", "translate-cnim-storm"}:

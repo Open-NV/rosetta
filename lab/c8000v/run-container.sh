@@ -98,7 +98,7 @@ if [ "${ROSETTA_C8000V_READBACK:-scoped}" = aaa ]; then
 fi
 rm -f /captures/c8000v-fabric-bgp-checkpoint.txt /captures/c8000v-fabric-base.txt
 
-if [ "${ROSETTA_C8000V_READBACK:-}" = survey ] || [ "${ROSETTA_C8000V_READBACK:-}" = levels ]; then
+if [ "${ROSETTA_C8000V_READBACK:-}" = survey ] || [ "${ROSETTA_C8000V_READBACK:-}" = levels ] || [ "${ROSETTA_C8000V_READBACK:-}" = epc ]; then
     target="/captures/c8000v-$ROSETTA_C8000V_READBACK.psv"
     test ! -e "$target"
     export ROSETTA_C8000V_SETTLE=1

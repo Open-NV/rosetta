@@ -63,14 +63,32 @@ def audit_operation(
             else "nxos-checkpoint-name-and-storage-review-required"
         ]
     model = parse(profile, native)
-    if (
-        kind == "capture-setup"
-        and profile == "iosxe"
-        and not re.fullmatch(r"[A-Za-z0-9_]{1,8}", model["capture"]["name"])
-    ):
-        # The switch guide constrains names. Keep other documented dialects
-        # readable and warn before assuming a command will create the point.
-        reviews.append("iosxe-capture-name-length-and-characters-review-required")
+    if kind == "capture-setup" and profile in {"iosxe", "iosxe_sdwan"}:
+        captures = model["captures"] if "captures" in model else [model["capture"]]
+        if profile == "iosxe" and any(
+            not re.fullmatch(r"[A-Za-z0-9_]{1,8}", point["name"]) for point in captures
+        ):
+            reviews.append("iosxe-capture-name-length-and-characters-review-required")
+        if any("match" not in point for point in captures):
+            reviews.append(
+                "iosxe-capture-acl-binding-and-rules-review-required"
+                if profile == "iosxe"
+                else "managed-capture-filter-definition-review-required"
+            )
+        wide = {
+            match["family"]
+            for point in captures
+            if (match := point.get("match"))
+            and "protocol" not in match
+            and (
+                match["family"] == "any"
+                or match["source"]["kind"] == match["destination"]["kind"] == "any"
+            )
+        }
+        if wide & {"any", "mac"}:
+            reviews.append("unfiltered-packet-capture-review-required")
+        if wide & {"ipv4", "ipv6"}:
+            reviews.append("capture-all-addresses-in-family-review-required")
     replay = render(profile, model)
     if parse(profile, replay) != model:
         raise ConfigError("Unstable offline declaration")

@@ -109,5 +109,640 @@
     "marker": "checkpoint-create",
     "checkpoint-name": "rosettalab",
     "description": "synthetic baseline"
+  },
+  "ios-epc-v4-in": {
+    "association": {
+      "buffer": "LABBUF",
+      "point": "EDGE"
+    },
+    "buffer": {
+      "max-size-bytes": 128,
+      "mode": "linear",
+      "name": "LABBUF",
+      "size-kib": 1024
+    },
+    "point": {
+      "direction": "in",
+      "family": "ipv4",
+      "interface": "GigabitEthernet0/1",
+      "name": "EDGE",
+      "switch-path": "cef"
+    },
+    "profile": "ios"
+  },
+  "ios-epc-v4-out": {
+    "association": {
+      "buffer": "LABBUF",
+      "point": "EDGE"
+    },
+    "buffer": {
+      "max-size-bytes": 256,
+      "mode": "circular",
+      "name": "LABBUF",
+      "size-kib": 512
+    },
+    "point": {
+      "direction": "out",
+      "family": "ipv4",
+      "interface": "GigabitEthernet0/2",
+      "name": "EDGE",
+      "switch-path": "cef"
+    },
+    "profile": "ios"
+  },
+  "ios-epc-v6-both": {
+    "association": {
+      "buffer": "LABBUF",
+      "point": "EDGE"
+    },
+    "buffer": {
+      "max-size-bytes": 1500,
+      "mode": "linear",
+      "name": "LABBUF",
+      "size-kib": 2048
+    },
+    "point": {
+      "direction": "both",
+      "family": "ipv6",
+      "interface": "GigabitEthernet0/2",
+      "name": "EDGE",
+      "switch-path": "cef"
+    },
+    "profile": "ios"
+  },
+  "ios-epc-v6-in": {
+    "association": {
+      "buffer": "LABBUF",
+      "point": "EDGE"
+    },
+    "buffer": {
+      "max-size-bytes": 192,
+      "mode": "circular",
+      "name": "LABBUF",
+      "size-kib": 512
+    },
+    "point": {
+      "direction": "in",
+      "family": "ipv6",
+      "interface": "GigabitEthernet0/1",
+      "name": "EDGE",
+      "switch-path": "cef"
+    },
+    "profile": "ios"
+  },
+  "iosxe-epc-all-frames": {
+    "capture": {
+      "buffer": {
+        "mode": "circular",
+        "size-mb": 1
+      },
+      "direction": "in",
+      "duration-seconds": 1,
+      "interface": "GigabitEthernet1/0/3",
+      "match": {
+        "family": "any"
+      },
+      "name": "L2ALL",
+      "packet-count": 3
+    },
+    "profile": "iosxe"
+  },
+  "iosxe-epc-c8000v-in1": {
+    "capture": {
+      "buffer": {
+        "mode": "circular",
+        "size-mb": 5
+      },
+      "direction": "in",
+      "duration-seconds": 60,
+      "interface": "GigabitEthernet1",
+      "match": {
+        "destination": {
+          "address": "198.51.100.10",
+          "kind": "host"
+        },
+        "family": "ipv4",
+        "source": {
+          "address": "192.0.2.53",
+          "kind": "host"
+        }
+      },
+      "name": "IN1"
+    },
+    "profile": "iosxe"
+  },
+  "iosxe-epc-c8000v-out2": {
+    "capture": {
+      "buffer": {
+        "mode": "circular",
+        "size-mb": 10
+      },
+      "direction": "out",
+      "duration-seconds": 60,
+      "interface": "GigabitEthernet2",
+      "match": {
+        "destination": {
+          "address": "198.51.100.10",
+          "kind": "host"
+        },
+        "family": "ipv4",
+        "source": {
+          "address": "192.0.2.53",
+          "kind": "host"
+        }
+      },
+      "name": "OUT2"
+    },
+    "profile": "iosxe"
+  },
+  "iosxe-epc-c8000v-rev2": {
+    "capture": {
+      "buffer": {
+        "mode": "circular",
+        "size-mb": 5
+      },
+      "direction": "in",
+      "duration-seconds": 60,
+      "interface": "GigabitEthernet2",
+      "match": {
+        "destination": {
+          "address": "192.0.2.53",
+          "kind": "host"
+        },
+        "family": "ipv4",
+        "source": {
+          "address": "198.51.100.10",
+          "kind": "host"
+        }
+      },
+      "name": "REV2"
+    },
+    "profile": "iosxe"
+  },
+  "iosxe-epc-core-acl": {
+    "capture": {
+      "access-list": "v4acl",
+      "buffer": {
+        "mode": "circular",
+        "size-mb": 10
+      },
+      "direction": "both",
+      "duration-seconds": 1000,
+      "interface": "GigabitEthernet0/0/1",
+      "name": "ACL4"
+    },
+    "profile": "iosxe"
+  },
+  "iosxe-epc-ipv6-any": {
+    "capture": {
+      "buffer": {
+        "mode": "circular",
+        "size-mb": 1
+      },
+      "direction": "in",
+      "duration-seconds": 5,
+      "interface": "GigabitEthernet1/0/3",
+      "match": {
+        "destination": {
+          "kind": "any"
+        },
+        "family": "ipv6",
+        "source": {
+          "kind": "any"
+        }
+      },
+      "name": "V6ALL"
+    },
+    "profile": "iosxe"
+  },
+  "iosxe-epc-ipv6-pair": {
+    "capture": {
+      "buffer": {
+        "mode": "circular",
+        "size-mb": 5
+      },
+      "direction": "both",
+      "duration-seconds": 20,
+      "interface": "GigabitEthernet1/0/3",
+      "match": {
+        "destination": {
+          "address": "2001:db8:2::10",
+          "kind": "host"
+        },
+        "family": "ipv6",
+        "source": {
+          "address": "2001:db8:1::53",
+          "kind": "host"
+        }
+      },
+      "name": "PAIR6"
+    },
+    "profile": "iosxe"
+  },
+  "iosxe-epc-ipv6-udp": {
+    "capture": {
+      "buffer": {
+        "mode": "circular",
+        "size-mb": 5
+      },
+      "direction": "out",
+      "duration-seconds": 10,
+      "interface": "GigabitEthernet1/0/3",
+      "match": {
+        "destination": {
+          "address": "2001:db8:2::53",
+          "kind": "host"
+        },
+        "family": "ipv6",
+        "protocol": "udp",
+        "source": {
+          "kind": "any"
+        }
+      },
+      "name": "UDP6",
+      "packet-length-bytes": 128
+    },
+    "profile": "iosxe"
+  },
+  "iosxe-epc-mac-destination": {
+    "capture": {
+      "buffer": {
+        "mode": "linear",
+        "size-mb": 1
+      },
+      "direction": "out",
+      "duration-seconds": 5,
+      "interface": "GigabitEthernet1/0/1",
+      "match": {
+        "destination": {
+          "address": "0200.0000.0010",
+          "kind": "host"
+        },
+        "family": "mac",
+        "source": {
+          "kind": "any"
+        }
+      },
+      "name": "DSTMAC"
+    },
+    "profile": "iosxe"
+  },
+  "iosxe-epc-mac-pair": {
+    "capture": {
+      "buffer": {
+        "mode": "circular",
+        "size-mb": 3
+      },
+      "direction": "both",
+      "duration-seconds": 10,
+      "interface": "GigabitEthernet1/0/1",
+      "match": {
+        "destination": {
+          "address": "0200.0000.0010",
+          "kind": "host"
+        },
+        "family": "mac",
+        "source": {
+          "address": "0200.0000.0053",
+          "kind": "host"
+        }
+      },
+      "name": "PAIR"
+    },
+    "profile": "iosxe"
+  },
+  "iosxe-epc-mac-source": {
+    "capture": {
+      "buffer": {
+        "mode": "circular",
+        "size-mb": 5
+      },
+      "direction": "in",
+      "duration-seconds": 20,
+      "interface": "GigabitEthernet1/0/2",
+      "match": {
+        "destination": {
+          "kind": "any"
+        },
+        "family": "mac",
+        "source": {
+          "address": "0200.0000.0053",
+          "kind": "host"
+        }
+      },
+      "name": "SRCMAC"
+    },
+    "profile": "iosxe"
+  },
+  "iosxe-epc-tcp-bounded": {
+    "capture": {
+      "buffer": {
+        "mode": "linear",
+        "size-mb": 1
+      },
+      "direction": "out",
+      "duration-seconds": 10,
+      "interface": "GigabitEthernet0/0/2",
+      "match": {
+        "destination": {
+          "address": "198.51.100.10",
+          "kind": "host"
+        },
+        "family": "ipv4",
+        "protocol": "tcp",
+        "source": {
+          "kind": "any"
+        }
+      },
+      "name": "TCP4",
+      "packet-count": 100,
+      "packet-length-bytes": 128
+    },
+    "profile": "iosxe"
+  },
+  "iosxe-epc-three-ethernet-points": {
+    "captures": [
+      {
+        "buffer": {
+          "mode": "circular",
+          "size-mb": 5
+        },
+        "direction": "in",
+        "duration-seconds": 60,
+        "interface": "GigabitEthernet1",
+        "match": {
+          "destination": {
+            "address": "198.51.100.10",
+            "kind": "host"
+          },
+          "family": "ipv4",
+          "source": {
+            "address": "192.0.2.53",
+            "kind": "host"
+          }
+        },
+        "name": "IN1"
+      },
+      {
+        "buffer": {
+          "mode": "circular",
+          "size-mb": 10
+        },
+        "direction": "out",
+        "duration-seconds": 60,
+        "interface": "GigabitEthernet2",
+        "match": {
+          "destination": {
+            "address": "198.51.100.10",
+            "kind": "host"
+          },
+          "family": "ipv4",
+          "source": {
+            "address": "192.0.2.53",
+            "kind": "host"
+          }
+        },
+        "name": "OUT2"
+      },
+      {
+        "buffer": {
+          "mode": "circular",
+          "size-mb": 5
+        },
+        "direction": "in",
+        "duration-seconds": 60,
+        "interface": "GigabitEthernet2",
+        "match": {
+          "destination": {
+            "address": "192.0.2.53",
+            "kind": "host"
+          },
+          "family": "ipv4",
+          "source": {
+            "address": "198.51.100.10",
+            "kind": "host"
+          }
+        },
+        "name": "REV2"
+      }
+    ],
+    "profile": "iosxe"
+  },
+  "iosxe-epc-udp-sampled": {
+    "capture": {
+      "buffer": {
+        "mode": "circular",
+        "size-mb": 2
+      },
+      "direction": "in",
+      "duration-seconds": 10,
+      "interface": "GigabitEthernet0/0/1",
+      "match": {
+        "destination": {
+          "kind": "any"
+        },
+        "family": "ipv4",
+        "protocol": "udp",
+        "source": {
+          "address": "192.0.2.53",
+          "kind": "host"
+        }
+      },
+      "name": "PSAMP",
+      "packet-count": 100,
+      "packet-length-bytes": 128,
+      "packets-per-second": 1000,
+      "sample-every": 10
+    },
+    "profile": "iosxe"
+  },
+  "iosxe-sdwan-epc-attached-acl": {
+    "capture": {
+      "access-list": "EDGE-IN",
+      "direction": "in",
+      "interface": "GigabitEthernet 2",
+      "name": "WAN"
+    },
+    "profile": "iosxe_sdwan"
+  },
+  "iosxe-sdwan-epc-attached-class": {
+    "capture": {
+      "class-map": "EDGE-VOICE",
+      "direction": "out",
+      "interface": "GigabitEthernet 3",
+      "name": "WAN"
+    },
+    "profile": "iosxe_sdwan"
+  },
+  "iosxe-sdwan-epc-named-acl": {
+    "capture": {
+      "access-list": "EDGE-IN",
+      "name": "WAN"
+    },
+    "profile": "iosxe_sdwan"
+  },
+  "iosxe-sdwan-epc-named-class": {
+    "capture": {
+      "class-map": "EDGE-VOICE",
+      "name": "WAN"
+    },
+    "profile": "iosxe_sdwan"
+  },
+  "iosxe-sdwan-epc-partner-v4": {
+    "capture": {
+      "match": {
+        "bidirectional": true,
+        "destination": {
+          "kind": "prefix",
+          "prefix": "198.51.100.0/24"
+        },
+        "family": "ipv4",
+        "source": {
+          "kind": "prefix",
+          "prefix": "192.0.2.0/24"
+        }
+      },
+      "name": "WAN"
+    },
+    "profile": "iosxe_sdwan"
+  },
+  "iosxe-sdwan-epc-v6-dns": {
+    "capture": {
+      "match": {
+        "bidirectional": true,
+        "destination": {
+          "address": "2001:db8:2::53",
+          "kind": "host"
+        },
+        "destination-port": {
+          "operator": "eq",
+          "port": 53
+        },
+        "family": "ipv6",
+        "protocol": "udp",
+        "source": {
+          "kind": "prefix",
+          "prefix": "2001:db8:1::/64"
+        }
+      },
+      "name": "WAN"
+    },
+    "profile": "iosxe_sdwan"
+  },
+  "iosxe-sdwan-epc-v6-excluded-port": {
+    "capture": {
+      "match": {
+        "destination": {
+          "kind": "any"
+        },
+        "family": "ipv6",
+        "protocol": "udp",
+        "source": {
+          "address": "2001:db8:1::1",
+          "kind": "host"
+        },
+        "source-port": {
+          "operator": "neg",
+          "port": 123
+        }
+      },
+      "name": "WAN"
+    },
+    "profile": "iosxe_sdwan"
+  },
+  "iosxe-sdwan-epc-v6-number": {
+    "capture": {
+      "match": {
+        "destination": {
+          "address": "2001:db8:1::10",
+          "kind": "host"
+        },
+        "family": "ipv6",
+        "protocol": 58,
+        "source": {
+          "kind": "any"
+        }
+      },
+      "name": "WAN"
+    },
+    "profile": "iosxe_sdwan"
+  },
+  "iosxe-sdwan-epc-v6-tcp-bounds": {
+    "capture": {
+      "match": {
+        "destination": {
+          "kind": "any"
+        },
+        "destination-port": {
+          "operator": "lt",
+          "port": 1024
+        },
+        "family": "ipv6",
+        "protocol": "tcp",
+        "source": {
+          "kind": "any"
+        },
+        "source-port": {
+          "operator": "gt",
+          "port": 1023
+        }
+      },
+      "name": "WAN"
+    },
+    "profile": "iosxe_sdwan"
+  },
+  "iosxe-sdwan-epc-v6-tcp-range": {
+    "capture": {
+      "match": {
+        "destination": {
+          "address": "2001:db8:2::10",
+          "kind": "host"
+        },
+        "destination-port": {
+          "operator": "eq",
+          "port": 443
+        },
+        "family": "ipv6",
+        "protocol": "tcp",
+        "source": {
+          "kind": "any"
+        },
+        "source-port": {
+          "last-port": 65535,
+          "operator": "range",
+          "port": 49152
+        }
+      },
+      "name": "WAN"
+    },
+    "profile": "iosxe_sdwan"
+  },
+  "iosxe-sdwan-epc-v6-udp-number": {
+    "capture": {
+      "direction": "in",
+      "interface": "GigabitEthernet 3",
+      "match": {
+        "destination": {
+          "address": "2001:db8:2::10",
+          "kind": "host"
+        },
+        "destination-port": {
+          "last-port": 65535,
+          "operator": "range",
+          "port": 1024
+        },
+        "family": "ipv6",
+        "protocol": 17,
+        "source": {
+          "kind": "any"
+        },
+        "source-port": {
+          "operator": "eq",
+          "port": 53
+        }
+      },
+      "name": "WAN"
+    },
+    "profile": "iosxe_sdwan"
   }
 }

@@ -30,7 +30,7 @@ ios,Visibility,SNMP,V,IOSv (documented),2,snmp-contact snmp-location,ios-snmp-lo
 ios,Visibility,NetFlow and IPFIX,P,IOSv (documented),3,,ios-netflow-export ios-netflow-interface-attach ios-netflow-record-monitor ios-netflow-v9-exporter ios-netflow-v9-ingress-export,,,
 ios,Visibility,sFlow,H,Catalyst 1000 15.2(7)Ex (caveat),427,,ios-c1000-sflow-dual-collector ios-c1000-sflow-interface-sampling,,,
 ios,Visibility,SPAN and ERSPAN,X,IOSvL2 (excluded),11,,ios-span-vlan-rx,,,ios-lab-hardware-span-session
-ios,Visibility,Packet capture,P,IOS EPC documented procedure (caveat),1086,,,,ios-epc-buffer-and-point,
+ios,Visibility,Packet capture,P,IOS EPC documented procedure (caveat),1086,,,,ios-epc-buffer-and-point ios-epc-v4-in ios-epc-v4-out ios-epc-v6-both ios-epc-v6-in,
 ios,Visibility,Active probes,V,IOSv (documented),3,,ios-ip-sla-icmp ios-ip-sla-track ios-links-sla-default ios-links-sla-reachability ios-links-sla-state ios-sla-source-ip-first ios-sla-source-ip-secondary ios-sla-vrf-ethernet-source ios-sla-vrf-explicit-address ios-sla-vrf-vrf-default-source,,,
 ios,Visibility,Counters and thresholds,P,,,,ios-rmon-absolute-threshold ios-rmon-delta-sample,,,
 ios,Visibility,Environmental alarms,H,,,,,,,ios-3750x-envmon-selected-variant ios-lab-hardware-environment-traps
@@ -242,7 +242,7 @@ iosxe,Visibility,SNMP,V,Catalyst 8000V 17.18.5 detached view controls (local-rea
 iosxe,Visibility,NetFlow and IPFIX,P,,,,iosxe-netflow-exporter iosxe-netflow-interface-attach iosxe-netflow-ipfix iosxe-netflow-monitor iosxe-netflow-record,,,
 iosxe,Visibility,sFlow,?,IOS XE NBAR Protocol Pack 52.0 (caveat),1033,,,,,
 iosxe,Visibility,SPAN and ERSPAN,P,,,,iosxe-erspan-source iosxe-span-local iosxe-span-two-ingress-sources,,,
-iosxe,Visibility,Packet capture,V,IOS XE 17 EPC documented procedure (caveat) / Catalyst 8000V 17.18.05 temporary EPC setup (local-mismatch) / IOS XE 17 temporary capture parameters (documented) / Catalyst switch inactive capture status (caveat) / Catalyst 8000V 17.18.05 inactive points trial 2 (local-mismatch),1087 1400 1424 1425 1427,,,,iosxe-packet-capture-epc,
+iosxe,Visibility,Packet capture,V,IOS XE 17 EPC documented procedure (caveat) / Catalyst 8000V 17.18.05 temporary EPC setup (local-mismatch) / IOS XE 17 temporary capture parameters (documented) / Catalyst switch inactive capture status (caveat) / Catalyst 8000V 17.18.05 inactive points trial 2 (local-mismatch),1087 1400 1424 1425 1427,,,,iosxe-epc-all-frames iosxe-epc-c8000v-in1 iosxe-epc-c8000v-out2 iosxe-epc-c8000v-rev2 iosxe-epc-core-acl iosxe-epc-ipv6-any iosxe-epc-ipv6-pair iosxe-epc-ipv6-udp iosxe-epc-mac-destination iosxe-epc-mac-pair iosxe-epc-mac-source iosxe-epc-tcp-bounded iosxe-epc-three-ethernet-points iosxe-epc-udp-sampled iosxe-packet-capture-epc,
 iosxe,Visibility,Active probes,V,Catalyst 8000V 17.18.5 IP SLA tracking trial 1 (local-readback) / IOS XE autonomous object tracking (caveat) / Catalyst 8000V 17.18.5 Ethernet tracking (local-readback) / Catalyst 8000V 17.18.5 Ethernet tracking (local-mismatch),927 951 1703 1705,,iosxe-active-probe-icmp iosxe-ip-sla-jitter iosxe-links-sla-default iosxe-links-sla-reachability iosxe-links-sla-state iosxe-sla-source-ip-first iosxe-sla-source-ip-secondary iosxe-sla-vrf-ethernet-source iosxe-sla-vrf-explicit-address iosxe-sla-vrf-vrf-default-source,,,
 iosxe,Visibility,Counters and thresholds,P,,,,iosxe-counters-threshold-track iosxe-rmon-absolute-if-counter iosxe-rmon-local-error-log,,,
 iosxe,Visibility,Environmental alarms,H,,,,,,,iosxe-c9300-envmon-selected-variant iosxe-lab-c9300-environment-traps
@@ -454,7 +454,7 @@ iosxe_sdwan,Visibility,SNMP,C,cEdge qualified CLI guide (documented),197,snmp-co
 iosxe_sdwan,Visibility,NetFlow and IPFIX,C,,,,iosxe-sdwan-flow-visibility-dual,,,
 iosxe_sdwan,Visibility,sFlow,?,Catalyst SD-WAN Manager Monitor and Maintain (caveat),1034,,,,,
 iosxe_sdwan,Visibility,SPAN and ERSPAN,H,Catalyst SD-WAN Cyber Vision integration (caveat) / Manager 20.18 SD-WAN Other Cyber Vision payload (caveat),541 589,,,,,
-iosxe_sdwan,Visibility,Packet capture,C,,,,,,iosxe-sdwan-capture-filter-v4-source-host iosxe-sdwan-capture-filter-v6-host-bidirectional iosxe-sdwan-capture-filter-v6-ingress,
+iosxe_sdwan,Visibility,Packet capture,C,,,,,,iosxe-sdwan-capture-filter-v4-source-host iosxe-sdwan-capture-filter-v6-host-bidirectional iosxe-sdwan-capture-filter-v6-ingress iosxe-sdwan-epc-attached-acl iosxe-sdwan-epc-attached-class iosxe-sdwan-epc-named-acl iosxe-sdwan-epc-named-class iosxe-sdwan-epc-partner-v4 iosxe-sdwan-epc-v6-dns iosxe-sdwan-epc-v6-excluded-port iosxe-sdwan-epc-v6-number iosxe-sdwan-epc-v6-tcp-bounds iosxe-sdwan-epc-v6-tcp-range iosxe-sdwan-epc-v6-udp-number,
 iosxe_sdwan,Visibility,Active probes,C,cEdge qualified CLI guide (documented),175,,,,,iosxe-sdwan-policy-icmp
 iosxe_sdwan,Visibility,Counters and thresholds,P,cEdge qualified CLI guide (documented),134,,iosxe-sdwan-low-watermark-0 iosxe-sdwan-low-watermark-4294967295 iosxe-sdwan-low-watermark-70694 iosxe-sdwan-processor-threshold,,,
 iosxe_sdwan,Visibility,Environmental alarms,H,,,,,,,

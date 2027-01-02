@@ -1,89 +1,66 @@
-# Cisco embedded packet capture setup plans
+# Checking a Cisco packet capture before you run it
 
-`opennv_rosetta.capture_plan` parses a bounded setup plan separately from
-device configuration. `parse_capture_plan(profile, native)` returns a typed
-dictionary. `render_capture_plan(profile, data)` returns only the canonical
-setup commands. A plan never starts or stops capture, displays or exports a
-buffer, or contains packet data. Profile names are explicit because the three
-command families are not interchangeable.
+Rosetta reads a temporary capture setup, shows the selected traffic as structured data and rebuilds the setup commands. It never starts recording or exports a packet. Use the offline audit for a shareable review that omits names, addresses and ports. The structured data and rebuilt commands **do contain** those details.
 
-## Offline check
+## Try it with an Ethernet port
 
-Use `rosetta audit-operation capture-setup iosxe setup.txt` with an ASCII file containing one setup. A successful report omits capture names, ports and endpoints and keeps deployment blocked. Choose `ios` or `iosxe_sdwan` for the corresponding variants.
+From the repository root, run the following commands with Rosetta installed.
 
-## IOS 15.1SG Ethernet capture
-
-The supported IOS shape consists of one explicit buffer, one CEF capture point
-on an Ethernet interface, and one reference association.
-
-```text
-monitor capture buffer LABBUF size 256 max-size 192 circular
-monitor capture point ip cef LABPOINT FastEthernet0/1 both
-monitor capture point associate LABPOINT LABBUF
+```sh
+rosetta parse-capture-setup iosxe docs/examples/cisco-capture/iosxe.txt > setup.json
+rosetta translate-capture-setup iosxe setup.json > setup.txt
+rosetta audit-operation capture-setup iosxe setup.txt
 ```
 
-The model records buffer size in KiB and maximum element size in bytes. It
-supports explicit circular or linear buffer mode, IPv4 or IPv6 CEF points, and
-`in`, `out`, or `both` direction. Buffer/point names and the association must
-match. Process-switched capture points are outside this subset.
+The [input](examples/cisco-capture/iosxe.txt) selects packets entering the first port from one host to another. The [structured result](examples/cisco-capture/iosxe.json) preserves the two hosts in order, a 5 MB circular buffer and a 60 second limit. Reversing the hosts changes the filter. An audit can pass the conversion while keeping deployment blocked.
 
-Cisco's [IOS 15.1SG EPC guide](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/epc/configuration/15-1sg/epc-15-1sg-book/nm-packet-capture.html)
-documents buffer, capture-point and association commands separately from
-`monitor capture point start`. The [IOS EPC command reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/epc/command/epc-cr-book/epc-cr-m1.html)
-documents circular and linear buffers and the maximum element-size range.
-The supported interface and resource choices do not establish availability on
-every IOS platform or release.
+| Profile | Raw setup | Structured example | What to check |
+|---|---|---|---|
+| `ios` | [Classic IOS](examples/cisco-capture/ios.txt) | [IPv6 CEF point](examples/cisco-capture/ios.json) | The point refers to the intended buffer. |
+| `iosxe` | [Standalone XE](examples/cisco-capture/iosxe.txt) | [IPv4 ingress](examples/cisco-capture/iosxe.json) | The interface, direction and host order agree. |
+| `iosxe_sdwan` | [Managed XE](examples/cisco-capture/managed-xe.txt) | [IPv6 DNS](examples/cisco-capture/managed-xe.json) | The destination port is 53 and return traffic is selected. |
+
+The [OpenNV YANG model](../opennv_rosetta/yang/opennv-cisco-capture-setup.yang) describes temporary setup separately from running configuration. `opennv_rosetta.capture_setup.parse(profile, text)` and `render(profile, tree)` provide the same conversions in Python. The existing `capture_plan` functions retain their compact dictionaries, including the single `capture` field for one point and `captures` for multiple autonomous points. Each conversion checks the selected dialect. An unrelated command or activation request rejects the whole input.
+
+For full, fixed example procedures with cleanup, see the separate [Cisco EPC procedure guide](cisco-ethernet-capture.md).
+
+## Classic IOS
+
+Each buffer has a size in KiB and a maximum packet size in bytes. The setup links one explicit buffer to one IPv4 or IPv6 CEF point on an Ethernet interface. Rosetta checks the association against both names. It supports circular and linear buffers and `in`, `out` and `both` directions. See the [IOS 15.1SG EPC guide](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/epc/configuration/15-1sg/epc-15-1sg-book/nm-packet-capture.html) and [Cisco command reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/epc/command/epc-cr-book/epc-cr-m1.html). Process-switched points are outside this model.
 
 ## Autonomous IOS XE EPC
 
-The autonomous XE form groups interface, filter, and buffer settings under a
-capture name. The vector uses a simple ICMP filter. The bounded parser also
-accepts IPv4 TCP/UDP filters with explicit `any`, host, or network endpoints.
-Command order may vary, but the three settings must use one capture name.
+Each name needs an Ethernet port and direction, an explicit buffer mode and size in MB, and one filter. The parser groups interleaved lines by name and preserves the order in which names first appeared. This lets you compare several setups. It says nothing about how many the device can run at once.
 
-```text
-monitor capture LAB_CAP interface GigabitEthernet0/0/0 both
-monitor capture LAB_CAP match ipv4 protocol icmp any any
-monitor capture LAB_CAP buffer circular size 10
+| Setting | Supported examples and checks |
+|---|---|
+| Inline IPv4 | Hosts, network prefixes or `any`, with optional TCP, UDP or ICMP. |
+| Inline IPv6 | Hosts, prefixes or `any`, with optional TCP or UDP. Verify protocol and prefix support on the target. |
+| Ethernet | An ordered MAC pair or one MAC and `any`. A combined interface and filter line expands to two commands. |
+| Named access list | Review the existing list and its rule order separately. The audit flags the reference. |
+| All frames | The audit flags `match any` and `match mac any any` as unfiltered. It also warns when a match selects an entire IP family. |
+| Limits | Duration, sampling interval, stored packet length, packet count and packets per second. Duplicate limits are rejected. |
+
+The [router guide](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services/m_nm-packet-capture-xe.html) shows an existing access list as a filter. The [Catalyst 9300 command reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/command_reference/b_1712_9300_cr/network_management_commands.html) covers inline IP and MAC filters. Cisco also shows a [MAC source filter attached directly to an Ethernet interface](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9300-switch/222771-understand-unexpected-mac-learning-on-ca.html).
+
+The [EPC limit command](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/epc/command/epc-cr-book/epc-cr-m1.html) gives ranges for duration and rate of 1 to 1,000,000 and a sampling interval of 2 to 100,000. Packet length and count use positive 16-bit and 32-bit model fields. Actual limits can be smaller. Verify the combination, memory use, capture permissions and stop conditions before activation. The device can keep recording until stopped when duration is omitted.
+
+On an [earlier 8000V run](iosxe-management.md#inactive-capture-points), both queries failed to find `LAB-CAP` but returned parts of `ROSE2`. Several settings changed between those trials. The reason for the difference is still open. Rosetta flags autonomous point names longer than eight characters or containing characters outside letters, numbers and underscores.
+
+## Catalyst SD-WAN
+
+Managed XE uses its own privileged EXEC commands. Rosetta reads a single filter with an optional Ethernet attachment. The [qualified command reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html) dates IPv4 matching to 17.7.1a and IPv6, access list and class map selectors to 17.9.1a. Compare the [monitoring guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/Monitor-And-Maintain/monitor-maintain-book.html) with the exact edge release.
+
+- Source and destination each accept a host, prefix or `any`. An explicit `bidirectional` keeps both directions.
+- IPv6 supports protocol numbers as well as TCP and UDP names. TCP and UDP accept independent source and destination comparisons, including `eq`, `lt`, `gt`, `neg` and `range`. Numeric ports run from 0 to 65535. The two ordered range endpoints and the spelling `neg` need confirmation on a managed edge.
+- The parser accepts a named access list or class map in place of an inline filter. The audit flags external definitions for review. It rejects configurations that replace an earlier selector in the same input.
+
+These are documentation examples. They need an onboarded edge to verify configuration and traffic.
+
+## Run the saved examples
+
+```sh
+python -m tools.replay_snippets --feature 'Packet capture' --jobs 3
 ```
 
-Cisco's [IOS XE 17 EPC guide](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/epc/configuration/xe-17/epc-xe-17-book/nm-packet-capture-xe.html)
-documents the named capture interface, inline match and circular buffer
-commands. The model expresses the buffer size in MB for this XE syntax. The
-guide's interface and platform support notes still apply. This parser makes no
-hardware qualification claim.
-
-Cisco’s [Catalyst capture guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/mgmt/management-configuration-guide/embedded-packet-capture.html) limits a capture name to eight letters, digits or underscores. Rosetta warns about longer names or other characters in autonomous IOS XE plans. It can still read saved examples from other releases, including earlier failed trials.
-
-On a [Catalyst 8000V](iosxe-management.md#inactive-capture-points), a point named `LAB-CAP` was unavailable on both queries. Both reads found a second point named `ROSE2`. The port, direction and buffer size also differed between attempts, so this test cannot isolate the effect of the name.
-
-## Catalyst SD-WAN inline filters
-
-Managed XE has a distinct privileged-EXEC inline filter form. The current
-subset accepts IPv4 or IPv6 endpoint filters, optional Ethernet attachment and
-direction, optional TCP/UDP protocol, and an IPv6 `bidirectional` selector.
-Endpoint selectors are `any`, `host address`, or a canonical network prefix.
-
-```text
-monitor capture cedge_flow match ipv4 192.0.2.0/24 host 198.51.100.10
-monitor capture edge6 interface GigabitEthernet 3 both match ipv6 protocol tcp host 2001:db8:34::10 host 2001:db8:62::20 bidirectional
-monitor capture path6 interface GigabitEthernet 4 in match ipv6 2001:db8:34::/64 2001:db8:62::/64
-```
-
-Cisco's [Catalyst SD-WAN monitor and maintain guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/Monitor-And-Maintain/monitor-maintain-book.html)
-and [qualified command reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html)
-document the inline IPv4 and IPv6 filter commands. The qualified reference
-records IPv4 support in 17.7.1a and IPv6 support in 17.9.1a. Those command
-history entries do not establish support on every managed XE device or
-software release.
-
-## Bounds
-
-The parser rejects unknown commands, mixed capture names, profile-crossed
-syntax, malformed or noncanonical endpoints, duplicate components, mismatched
-IOS point/buffer references, separators or command terminators that the
-general CLI inspector would otherwise discard, and extra lines inside a
-capture setup. It has no model keys for start, stop, export, access-list
-creation, saved packet data, or device activation. The small independent
-examples are in [operation models](../fixtures/operation-models.json).
-Offline regression tests are in [test_capture_plan.py](../tests/opennv/test_capture_plan.py).
+The replay checks the original setup, [expected fields](../fixtures/operation-models.json), YANG validation and regenerated commands. The normal running configuration parser continues to reject these temporary commands. See the [isolated traffic test](../lab/c8000v/README.md#check-temporary-capture-filters-on-two-ethernet-ports) for evidence about their effects.

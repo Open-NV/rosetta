@@ -4513,5 +4513,33 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_rip/command/irr-cr-book/irr-cr-rip.html",
     "native": "interface GigabitEthernet0/1.217\n encapsulation dot1Q 217\n ip address 192.0.2.1 255.255.255.252\n no ip split-horizon\n!\nrouter rip\n version 2\n no auto-summary\n network 192.0.2.0\n",
     "assumption": "Review disabled IPv4 split horizon on one tagged Ethernet handoff. Confirm the subinterface setting and partner routes on the target release."
+  },
+  {
+    "id": "ios-epc-v4-in",
+    "feature": "packet-capture",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/epc/command/epc-cr-book/epc-cr-m1.html",
+    "native": "monitor capture buffer LABBUF size 1024 max-size 128 linear\nmonitor capture point ip cef EDGE GigabitEthernet0/1 in\nmonitor capture point associate EDGE LABBUF\n",
+    "assumption": "Classic IOS CEF point on Ethernet with a linear buffer. Confirm release support for the family and direction. No activation or collection."
+  },
+  {
+    "id": "ios-epc-v4-out",
+    "feature": "packet-capture",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/epc/command/epc-cr-book/epc-cr-m1.html",
+    "native": "monitor capture buffer LABBUF size 512 max-size 256 circular\nmonitor capture point ip cef EDGE GigabitEthernet0/2 out\nmonitor capture point associate EDGE LABBUF\n",
+    "assumption": "Classic IOS CEF point on Ethernet with a circular buffer. Confirm release support for the family and direction. No activation or collection."
+  },
+  {
+    "id": "ios-epc-v6-in",
+    "feature": "packet-capture",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/epc/command/epc-cr-book/epc-cr-m1.html",
+    "native": "monitor capture buffer LABBUF size 512 max-size 192 circular\nmonitor capture point ipv6 cef EDGE GigabitEthernet0/1 in\nmonitor capture point associate EDGE LABBUF\n",
+    "assumption": "Classic IOS CEF point on Ethernet with a circular buffer. Confirm release support for the family and direction. No activation or collection."
+  },
+  {
+    "id": "ios-epc-v6-both",
+    "feature": "packet-capture",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/epc/command/epc-cr-book/epc-cr-m1.html",
+    "native": "monitor capture buffer LABBUF size 2048 max-size 1500 linear\nmonitor capture point ipv6 cef EDGE GigabitEthernet0/2 both\nmonitor capture point associate EDGE LABBUF\n",
+    "assumption": "Classic IOS CEF point on Ethernet with a linear buffer. Confirm release support for the family and direction. No activation or collection."
   }
 ]

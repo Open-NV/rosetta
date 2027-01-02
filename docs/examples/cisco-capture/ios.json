@@ -1,0 +1,23 @@
+{
+  "opennv-cisco-capture-setup:capture-setup": {
+    "ios": {
+      "buffer": {
+        "name": "LABBUF",
+        "size-kib": 2048,
+        "max-size-bytes": 1500,
+        "mode": "linear"
+      },
+      "point": {
+        "name": "EDGE",
+        "family": "ipv6",
+        "switch-path": "cef",
+        "interface": "GigabitEthernet0/2",
+        "direction": "both"
+      },
+      "association": {
+        "point": "EDGE",
+        "buffer": "LABBUF"
+      }
+    }
+  }
+}

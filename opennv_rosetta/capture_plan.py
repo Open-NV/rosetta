@@ -13,7 +13,30 @@ from .model import ConfigError
 from .native import inspect
 
 PROFILES = {"ios", "iosxe", "iosxe_sdwan"}
+# CLI keyword, model field, minimum, maximum. Packet length and count
+# use representation bounds. Each release and line card can impose tighter limits.
+_XE_LIMITS = {
+    "duration": ("duration-seconds", 1, 1_000_000),
+    "every": ("sample-every", 2, 100_000),
+    "packet-length": ("packet-length-bytes", 1, 65535),
+    "packets": ("packet-count", 1, 4_294_967_295),
+    "pps": ("packets-per-second", 1, 1_000_000),
+}
 _NAME = re.compile(r"[A-Za-z0-9_.-]{1,32}")
+_MAC = re.compile(r"[0-9a-f]{4}(?:\.[0-9a-f]{4}){2}")
+_ACL_NAME = re.compile(r"[A-Za-z][A-Za-z0-9_-]{0,31}")
+_ACL_RESERVED = {
+    "class-map",
+    "access-list",
+    "buffer",
+    "clear",
+    "export",
+    "interface",
+    "limit",
+    "match",
+    "start",
+    "stop",
+}
 _IOS_IFACE = re.compile(
     r"(?:FastEthernet|GigabitEthernet|TenGigabitEthernet|Ethernet|Port-channel)"
     r"[0-9]+(?:/[0-9]+){0,4}(?:\.[0-9]+)?",
@@ -101,7 +124,7 @@ def _endpoint(tokens: list[str], index: int, version: int) -> tuple[dict, int]:
             address = ipaddress.ip_address(raw)
         except ValueError:
             _fail()
-        if address.version != version or str(address) != raw.lower():
+        if "%" in raw or address.version != version or str(address) != raw.lower():
             _fail()
         return {"kind": "host", "address": str(address)}, index + 2
     raw = tokens[index]
@@ -109,7 +132,7 @@ def _endpoint(tokens: list[str], index: int, version: int) -> tuple[dict, int]:
         network = ipaddress.ip_network(raw, strict=True)
     except ValueError:
         _fail()
-    if network.version != version or str(network) != raw.lower():
+    if "%" in raw or network.version != version or str(network) != raw.lower():
         _fail()
     return {"kind": "prefix", "prefix": str(network)}, index + 1
 
@@ -168,36 +191,34 @@ def _validate(data: object) -> dict:
             _fail()
         return data
     if profile == "iosxe":
-        if set(data) != {"profile", "capture"}:
+        if set(data) == {"profile", "capture"}:
+            captures = [data["capture"]]
+        elif set(data) == {"profile", "captures"}:
+            captures = data["captures"]
+            if not isinstance(captures, list) or len(captures) < 2:
+                _fail()
+            names = []
+            for item in captures:
+                if not isinstance(item, dict):
+                    _fail()
+                names.append(_name(item.get("name")))
+            if len(set(names)) != len(names):
+                _fail()
+        else:
             _fail()
-        capture = data["capture"]
-        if (
-            not isinstance(capture, dict)
-            or set(capture) != {"name", "interface", "direction", "match", "buffer"}
-            or not isinstance(capture["direction"], str)
-            or capture["direction"] not in {"in", "out", "both"}
-        ):
-            _fail()
-        _name(capture["name"])
-        _interface(capture["interface"], profile)
-        buffer = capture["buffer"]
-        if (
-            not isinstance(buffer, dict)
-            or set(buffer) != {"mode", "size-mb"}
-            or not isinstance(buffer["mode"], str)
-            or buffer["mode"] not in {"circular", "linear"}
-            or type(buffer["size-mb"]) is not int
-            or not 1 <= buffer["size-mb"] <= 100
-        ):
-            _fail()
-        _validate_match(capture["match"], {4}, protocol_set={"icmp", "tcp", "udp"})
+        for capture in captures:
+            _validate_iosxe_capture(capture)
         return data
+
     if set(data) != {"profile", "capture"}:
         _fail()
     capture = data["capture"]
-    if not isinstance(capture, dict) or set(capture) not in (
-        {"name", "match"},
-        {"name", "interface", "direction", "match"},
+    if not isinstance(capture, dict):
+        _fail()
+    selectors = set(capture) & {"match", "access-list", "class-map"}
+    if len(selectors) != 1 or set(capture) - selectors not in (
+        {"name"},
+        {"name", "interface", "direction"},
     ):
         _fail()
     _name(capture["name"])
@@ -207,8 +228,119 @@ def _validate(data: object) -> dict:
             _fail()
         if capture["direction"] not in {"in", "out", "both"}:
             _fail()
-    _validate_match(capture["match"], {4, 6}, protocol_set={"tcp", "udp"}, allow_bidirectional=True)
+    selector = selectors.pop()
+    if selector == "match":
+        _validate_managed_match(capture[selector])
+    else:
+        _filter_name(capture[selector])
     return data
+
+
+def _validate_iosxe_capture(capture: object) -> None:
+    required = {"name", "interface", "direction", "buffer"}
+    if (
+        not isinstance(capture, dict)
+        or not required <= set(capture)
+        or set(capture)
+        - required
+        - {field for field, _, _ in _XE_LIMITS.values()}
+        - {"match", "access-list"}
+        or ("match" in capture) == ("access-list" in capture)
+        or not isinstance(capture["direction"], str)
+        or capture["direction"] not in {"in", "out", "both"}
+    ):
+        _fail()
+    _name(capture["name"])
+    _interface(capture["interface"], "iosxe")
+    buffer = capture["buffer"]
+    if (
+        not isinstance(buffer, dict)
+        or set(buffer) != {"mode", "size-mb"}
+        or not isinstance(buffer["mode"], str)
+        or buffer["mode"] not in {"circular", "linear"}
+        or type(buffer["size-mb"]) is not int
+        or not 1 <= buffer["size-mb"] <= 100
+    ):
+        _fail()
+    if "match" in capture:
+        _validate_xe_match(capture["match"])
+    else:
+        _filter_name(capture["access-list"])
+    for field, low, high in _XE_LIMITS.values():
+        if field in capture and (
+            type(capture[field]) is not int or not low <= capture[field] <= high
+        ):
+            _fail()
+
+
+def _filter_name(name: object) -> None:
+    if (
+        not isinstance(name, str)
+        or not _ACL_NAME.fullmatch(name)
+        or name.casefold() in _ACL_RESERVED
+    ):
+        _fail()
+
+
+_PORT_OPS = {"eq", "lt", "gt", "neg", "range"}
+
+
+def _validate_managed_match(match: object) -> None:
+    if not isinstance(match, dict):
+        _fail()
+    basic = match.copy()
+    protocol = match.get("protocol")
+    if type(protocol) is int:
+        if match.get("family") != "ipv6" or not 0 <= protocol <= 255:
+            _fail()
+        del basic["protocol"]
+    for key in ("source-port", "destination-port"):
+        if key not in basic:
+            continue
+        if match.get("family") != "ipv6" or protocol not in ("tcp", "udp", 6, 17):
+            _fail()
+        test = basic.pop(key)
+        if (
+            not isinstance(test, dict)
+            or not isinstance(test.get("operator"), str)
+            or test["operator"] not in _PORT_OPS
+        ):
+            _fail()
+        keys = {"operator", "port"}
+        if test["operator"] == "range":
+            keys.add("last-port")
+        if set(test) != keys or any(
+            type(test[k]) is not int or not 0 <= test[k] <= 65535 for k in keys - {"operator"}
+        ):
+            _fail()
+        if "last-port" in test and test["last-port"] < test["port"]:
+            _fail()
+    _validate_match(basic, {4, 6}, protocol_set={"tcp", "udp"}, allow_bidirectional=True)
+
+
+def _validate_xe_match(match: object) -> None:
+    if not isinstance(match, dict):
+        _fail()
+    if match == {"family": "any"}:
+        return
+    if match.get("family") == "mac":
+        if set(match) != {"family", "source", "destination"}:
+            _fail()
+        for side in ("source", "destination"):
+            endpoint = match[side]
+            if endpoint == {"kind": "any"}:
+                continue
+            if (
+                not isinstance(endpoint, dict)
+                or set(endpoint) != {"kind", "address"}
+                or endpoint["kind"] != "host"
+                or not isinstance(endpoint["address"], str)
+                or not _MAC.fullmatch(endpoint["address"])
+            ):
+                _fail()
+        return
+    protocols = {"icmp", "tcp", "udp"} if match.get("family") == "ipv4" else {"tcp", "udp"}
+    _validate_match(match, {4, 6}, protocol_set=protocols)
 
 
 def _validate_match(
@@ -244,7 +376,11 @@ def _validate_match(
                 address = ipaddress.ip_address(endpoint["address"])
             except (TypeError, ValueError):
                 _fail()
-            if address.version != version or str(address) != endpoint["address"]:
+            if (
+                "%" in str(address)
+                or address.version != version
+                or str(address) != endpoint["address"]
+            ):
                 _fail()
         else:
             if set(endpoint) != {"kind", "prefix"}:
@@ -253,14 +389,16 @@ def _validate_match(
                 network = ipaddress.ip_network(endpoint["prefix"], strict=True)
             except (TypeError, ValueError):
                 _fail()
-            if network.version != version or str(network) != endpoint["prefix"]:
+            if (
+                "%" in str(network)
+                or network.version != version
+                or str(network) != endpoint["prefix"]
+            ):
                 _fail()
     if "protocol" in match:
         if not isinstance(match["protocol"], str) or match["protocol"] not in protocol_set:
             _fail()
-    if "bidirectional" in match and (
-        not allow_bidirectional or type(match["bidirectional"]) is not bool
-    ):
+    if "bidirectional" in match and (not allow_bidirectional or match["bidirectional"] is not True):
         _fail()
 
 
@@ -328,6 +466,30 @@ def _parse_ios(statements) -> dict:
     return result
 
 
+def _unsigned(raw: str, high: int) -> int:
+    return 0 if raw == "0" else _decimal(raw, high)
+
+
+def _port_test(tokens: list[str], index: int) -> tuple[dict | None, int]:
+    if index >= len(tokens) or tokens[index].lower() not in _PORT_OPS:
+        return None, index
+    operator = tokens[index].lower()
+    end = index + (3 if operator == "range" else 2)
+    if end > len(tokens):
+        _fail()
+    value = {"operator": operator, "port": _unsigned(tokens[index + 1], 65535)}
+    if operator == "range":
+        value["last-port"] = _unsigned(tokens[index + 2], 65535)
+    return value, end
+
+
+def _port_text(test: dict) -> str:
+    text = f"{test['operator']} {test['port']}"
+    if "last-port" in test:
+        text += f" {test['last-port']}"
+    return text
+
+
 def _parse_match_tokens(
     tokens: list[str], *, allowed_versions: set[int], protocols: set[str], bidirectional: bool
 ) -> dict:
@@ -343,11 +505,18 @@ def _parse_match_tokens(
         if len(tokens) < 4:
             _fail()
         protocol = tokens[1].lower()
-        if protocol not in protocols:
+        if bidirectional and version == 6 and protocol.isdecimal():
+            protocol = _unsigned(protocol, 255)
+        elif protocol not in protocols:
             _fail()
         tokens = tokens[2:]
     source, index = _endpoint(tokens, 0, version)
+    source_port = destination_port = None
+    if bidirectional and version == 6:
+        source_port, index = _port_test(tokens, index)
     destination, index = _endpoint(tokens, index, version)
+    if bidirectional and version == 6:
+        destination_port, index = _port_test(tokens, index)
     is_bidirectional = False
     if index < len(tokens) and tokens[index].lower() == "bidirectional" and bidirectional:
         is_bidirectional = True
@@ -357,14 +526,42 @@ def _parse_match_tokens(
     result = {"family": family, "source": source, "destination": destination}
     if protocol is not None:
         result["protocol"] = protocol
+    if source_port:
+        result["source-port"] = source_port
+    if destination_port:
+        result["destination-port"] = destination_port
     if is_bidirectional:
         result["bidirectional"] = True
     return result
 
 
+def _parse_xe_match(tokens: list[str]) -> dict:
+    if len(tokens) == 1 and tokens[0].lower() == "any":
+        return {"family": "any"}
+    if tokens and tokens[0].lower() == "mac":
+        match = {"family": "mac"}
+        index = 1
+        for side in ("source", "destination"):
+            if index >= len(tokens):
+                _fail()
+            if tokens[index].lower() == "any":
+                match[side] = {"kind": "any"}
+                index += 1
+            elif tokens[index].lower() == "host" and index + 1 < len(tokens):
+                match[side] = {"kind": "host", "address": tokens[index + 1].lower()}
+                index += 2
+            else:
+                _fail()
+        if index != len(tokens):
+            _fail()
+        return match
+    return _parse_match_tokens(
+        tokens, allowed_versions={4, 6}, protocols={"icmp", "tcp", "udp"}, bidirectional=False
+    )
+
+
 def _parse_iosxe(statements) -> dict:
-    capture_name = None
-    capture = {"interface": None, "direction": None, "match": None, "buffer": None}
+    captures = {}
     for statement in statements:
         if statement.parents:
             _fail()
@@ -372,30 +569,34 @@ def _parse_iosxe(statements) -> dict:
         if len(tokens) < 3 or tokens[:2] != ["monitor", "capture"]:
             _fail()
         name = _name(tokens[2])
-        if capture_name is None:
-            capture_name = name
-        elif capture_name != name:
-            _fail()
+        if name not in captures:
+            captures[name] = {"name": name}
+        capture = captures[name]
         tail = tokens[3:]
-        if tail and tail[0].lower() == "interface" and len(tail) in {3, 4}:
-            if capture["interface"] is not None:
+        if tail and tail[0].lower() == "interface":
+            if "interface" in capture or len(tail) < 3:
                 _fail()
-            if len(tail) == 3:
-                iface, direction = tail[1], tail[2].lower()
-            else:
-                iface, direction = tail[1] + " " + tail[2], tail[3].lower()
+            end = 3 if tail[2].lower() in {"in", "out", "both"} else 4
+            if len(tail) < end:
+                _fail()
+            iface = " ".join(tail[1 : end - 1])
+            iface = re.sub(r"(?i)^gi(?=[0-9])", "GigabitEthernet", iface)
             capture["interface"] = _interface(iface, "iosxe")
-            capture["direction"] = direction
-            continue
-        if tail and tail[0].lower() == "match":
-            if capture["match"] is not None:
+            capture["direction"] = tail[end - 1].lower()
+            tail = tail[end:]
+            if not tail:
+                continue
+            if tail[0].lower() != "match":
                 _fail()
-            capture["match"] = _parse_match_tokens(
-                tail[1:],
-                allowed_versions={4},
-                protocols={"icmp", "tcp", "udp"},
-                bidirectional=False,
-            )
+        if tail and tail[0].lower() == "match":
+            if "match" in capture or "access-list" in capture:
+                _fail()
+            capture["match"] = _parse_xe_match(tail[1:])
+            continue
+        if tail and tail[0].lower() == "access-list" and len(tail) == 2:
+            if "match" in capture or "access-list" in capture:
+                _fail()
+            capture["access-list"] = tail[1]
             continue
         if (
             len(tail) == 4
@@ -403,55 +604,67 @@ def _parse_iosxe(statements) -> dict:
             and tail[1].lower() in {"circular", "linear"}
             and tail[2].lower() == "size"
         ):
-            if capture["buffer"] is not None:
+            if "buffer" in capture:
                 _fail()
             size = _decimal(tail[3], 100)
             capture["buffer"] = {"mode": tail[1].lower(), "size-mb": size}
             continue
+        if len(tail) >= 3 and len(tail) % 2 == 1 and tail[0].lower() == "limit":
+            for keyword, raw in zip(tail[1::2], tail[2::2], strict=True):
+                bounds = _XE_LIMITS.get(keyword.lower())
+                if bounds is None:
+                    _fail()
+                field, low, high = bounds
+                if field in capture:
+                    _fail()
+                capture[field] = _decimal(raw, high)
+                if capture[field] < low:
+                    _fail()
+            continue
         _fail()
-    if capture_name is None or any(value is None for value in capture.values()):
+    if not captures:
         _fail()
-    result = {"profile": "iosxe", "capture": {"name": capture_name, **capture}}
+    parsed = list(captures.values())
+    result = (
+        {"profile": "iosxe", "capture": parsed[0]}
+        if len(parsed) == 1
+        else {"profile": "iosxe", "captures": parsed}
+    )
     _validate(result)
     return result
 
 
 def _parse_sdwan(statements) -> dict:
-    if len(statements) != 1 or statements[0].parents:
-        _fail()
-    tokens = statements[0].command.split()
-    if len(tokens) < 5 or tokens[:2] != ["monitor", "capture"]:
-        _fail()
-    name = _name(tokens[2])
-    tail = tokens[3:]
-    capture = {"name": name}
-    if tail and tail[0].lower() == "interface":
-        if len(tail) < 5:
+    capture = {}
+    for statement in statements:
+        tokens = statement.command.split()
+        if statement.parents or len(tokens) < 5 or tokens[:2] != ["monitor", "capture"]:
             _fail()
-        if re.fullmatch(
-            r"(?:GigabitEthernet|TenGigabitEthernet|Ethernet)[0-9].*", tail[1], re.IGNORECASE
-        ):
-            interface, direction, marker, tail = tail[1], tail[2].lower(), tail[3].lower(), tail[4:]
-        else:
-            if len(tail) < 6:
+        name = _name(tokens[2])
+        if capture.setdefault("name", name) != name:
+            _fail()
+        tail = tokens[3:]
+        if tail[0].lower() == "interface":
+            if "interface" in capture or len(tail) < 4:
                 _fail()
-            interface, direction, marker, tail = (
-                tail[1] + " " + tail[2],
-                tail[3].lower(),
-                tail[4].lower(),
-                tail[5:],
-            )
-        capture["interface"] = _interface(interface, "iosxe_sdwan")
-        capture["direction"] = direction
-        if marker != "match":
+            capture["interface"] = _interface(" ".join(tail[1:3]), "iosxe_sdwan")
+            capture["direction"] = tail[3].lower()
+            tail = tail[4:]
+            if not tail:
+                continue
+            if tail[0].lower() != "match":
+                _fail()
+        if {"match", "access-list", "class-map"}.intersection(capture):
             _fail()
-    elif tail and tail[0].lower() == "match":
-        tail = tail[1:]
-    else:
-        _fail()
-    capture["match"] = _parse_match_tokens(
-        tail, allowed_versions={4, 6}, protocols={"tcp", "udp"}, bidirectional=True
-    )
+        selector = tail[0].lower()
+        if selector == "match":
+            capture[selector] = _parse_match_tokens(
+                tail[1:], allowed_versions={4, 6}, protocols={"tcp", "udp"}, bidirectional=True
+            )
+        elif selector in {"access-list", "class-map"} and len(tail) == 2:
+            capture[selector] = tail[1]
+        else:
+            _fail()
     result = {"profile": "iosxe_sdwan", "capture": capture}
     _validate(result)
     return result
@@ -461,8 +674,10 @@ def parse_capture_plan(profile: str, native: str) -> dict:
     """Parse a complete declarative capture setup; never accepts activation or data."""
     if not isinstance(profile, str) or profile not in PROFILES:
         _fail()
-    if not isinstance(native, str) or any(
-        ord(char) < 32 and char not in "\r\n" or ord(char) == 127 for char in native
+    if (
+        not isinstance(native, str)
+        or not native.isascii()
+        or any(ord(char) < 32 and char not in "\r\n" or ord(char) == 127 for char in native)
     ):
         _fail()
     if any(
@@ -492,24 +707,53 @@ def render_capture_plan(profile: str, data: dict) -> str:
             f"{point['interface']} {point['direction']}\n"
             f"monitor capture point associate {point['name']} {buffer['name']}\n"
         )
-    capture = data["capture"]
     if profile == "iosxe":
-        match = capture["match"]
-        proto = f" protocol {match['protocol']}" if "protocol" in match else ""
-        return (
-            f"monitor capture {capture['name']} interface {capture['interface']} {capture['direction']}\n"
-            f"monitor capture {capture['name']} match {match['family']}{proto} "
-            f"{_endpoint_text(match['source'])} {_endpoint_text(match['destination'])}\n"
-            f"monitor capture {capture['name']} buffer {capture['buffer']['mode']} size {capture['buffer']['size-mb']}\n"
-        )
-    match = capture["match"]
-    pieces = ["monitor", "capture", capture["name"]]
+        captures = data.get("captures", [data.get("capture")])
+        rendered = []
+        for item in captures:
+            rendered.append(
+                f"monitor capture {item['name']} interface {item['interface']} {item['direction']}"
+            )
+            if "match" in item:
+                match = item["match"]
+                selector = match["family"]
+                if "protocol" in match:
+                    selector += f" protocol {match['protocol']}"
+                if match["family"] != "any":
+                    selector += (
+                        f" {_endpoint_text(match['source'])} {_endpoint_text(match['destination'])}"
+                    )
+                rendered.append(f"monitor capture {item['name']} match {selector}")
+            else:
+                rendered.append(f"monitor capture {item['name']} access-list {item['access-list']}")
+            rendered.append(
+                f"monitor capture {item['name']} buffer {item['buffer']['mode']} size {item['buffer']['size-mb']}"
+            )
+            limits = [
+                f"{keyword} {item[field]}"
+                for keyword, (field, _, _) in _XE_LIMITS.items()
+                if field in item
+            ]
+            if limits:
+                rendered.append(f"monitor capture {item['name']} limit {' '.join(limits)}")
+        return "\n".join(rendered) + "\n"
+    capture = data["capture"]
+    prefix = ["monitor", "capture", capture["name"]]
+    pieces = prefix.copy()
     if "interface" in capture:
         pieces.extend(("interface", capture["interface"], capture["direction"]))
+    if "match" not in capture:
+        selector = "access-list" if "access-list" in capture else "class-map"
+        attachment = " ".join(pieces) + "\n" if "interface" in capture else ""
+        return attachment + " ".join([*prefix, selector, capture[selector]]) + "\n"
+    match = capture["match"]
     pieces.extend(("match", match["family"]))
     if "protocol" in match:
-        pieces.extend(("protocol", match["protocol"]))
-    pieces.extend((_endpoint_text(match["source"]), _endpoint_text(match["destination"])))
+        pieces.extend(("protocol", str(match["protocol"])))
+    for side in ("source", "destination"):
+        pieces.append(_endpoint_text(match[side]))
+        if side + "-port" in match:
+            pieces.append(_port_text(match[side + "-port"]))
     if match.get("bidirectional"):
         pieces.append("bidirectional")
     return " ".join(pieces) + "\n"

@@ -5193,3 +5193,32 @@ vyos-ripng-horizon-disable|RIP and RIPng
 vyos-ripng-horizon-poison|RIP and RIPng
 vyos-ripng-horizon-mixed|RIP and RIPng
 vyos-ripng-horizon-dual|RIP and RIPng
+ios-epc-v4-in|Packet capture
+ios-epc-v4-out|Packet capture
+ios-epc-v6-in|Packet capture
+ios-epc-v6-both|Packet capture
+iosxe-epc-c8000v-in1|Packet capture
+iosxe-epc-c8000v-out2|Packet capture
+iosxe-epc-c8000v-rev2|Packet capture
+iosxe-epc-three-ethernet-points|Packet capture
+iosxe-epc-core-acl|Packet capture
+iosxe-epc-udp-sampled|Packet capture
+iosxe-epc-tcp-bounded|Packet capture
+iosxe-epc-mac-source|Packet capture
+iosxe-epc-mac-destination|Packet capture
+iosxe-epc-mac-pair|Packet capture
+iosxe-epc-all-frames|Packet capture
+iosxe-epc-ipv6-pair|Packet capture
+iosxe-epc-ipv6-any|Packet capture
+iosxe-epc-ipv6-udp|Packet capture
+iosxe-sdwan-epc-named-acl|Packet capture
+iosxe-sdwan-epc-named-class|Packet capture
+iosxe-sdwan-epc-attached-acl|Packet capture
+iosxe-sdwan-epc-attached-class|Packet capture
+iosxe-sdwan-epc-partner-v4|Packet capture
+iosxe-sdwan-epc-v6-dns|Packet capture
+iosxe-sdwan-epc-v6-tcp-range|Packet capture
+iosxe-sdwan-epc-v6-tcp-bounds|Packet capture
+iosxe-sdwan-epc-v6-excluded-port|Packet capture
+iosxe-sdwan-epc-v6-number|Packet capture
+iosxe-sdwan-epc-v6-udp-number|Packet capture

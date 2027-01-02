@@ -6,9 +6,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [256](../fixtures/typed/ios.json) | [645](../fixtures/research/ios.json) | 637 | 0 | 168 |
-| iosxe | [303](../fixtures/typed/iosxe.json) | [881](../fixtures/research/iosxe.json) | 858 | 0 | 188 |
-| iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [343](../fixtures/research/iosxe_sdwan.json) | 333 | 0 | 109 |
+| ios | [256](../fixtures/typed/ios.json) | [649](../fixtures/research/ios.json) | 637 | 0 | 168 |
+| iosxe | [303](../fixtures/typed/iosxe.json) | [895](../fixtures/research/iosxe.json) | 858 | 0 | 188 |
+| iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [354](../fixtures/research/iosxe_sdwan.json) | 333 | 0 | 109 |
 | nxos | [249](../fixtures/typed/nxos.json) | [523](../fixtures/research/nxos.json) | 499 | 0 | 154 |
 | iosxr | [192](../fixtures/typed/iosxr.json) | [603](../fixtures/research/iosxr.json) | 528 | 52 | 148 |
 | eos | [274](../fixtures/typed/eos.json) | [719](../fixtures/research/eos.json) | 700 | 0 | 174 |
@@ -664,6 +664,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-ripng-process-split-and-poison-off | rip | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_10.html) |
 | ios-ripng-two-processes-two-ports | rip | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-s6.html) |
 | ios-rip-horizon-tagged-extranet | rip | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_rip/command/irr-cr-book/irr-cr-rip.html) |
+| ios-epc-v4-in | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/epc/command/epc-cr-book/epc-cr-m1.html) |
+| ios-epc-v4-out | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/epc/command/epc-cr-book/epc-cr-m1.html) |
+| ios-epc-v6-in | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/epc/command/epc-cr-book/epc-cr-m1.html) |
+| ios-epc-v6-both | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/epc/command/epc-cr-book/epc-cr-m1.html) |
 
 ## iosxe
 
@@ -1550,6 +1554,20 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-ripng-process-split-and-poison-off | rip | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_10.html) |
 | iosxe-ripng-two-processes-two-ports | rip | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-s6.html) |
 | iosxe-rip-horizon-tagged-extranet | rip | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irr-cfg-info-prot-0.html) |
+| iosxe-epc-c8000v-in1 | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services/m_nm-packet-capture-xe.html) |
+| iosxe-epc-c8000v-out2 | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services/m_nm-packet-capture-xe.html) |
+| iosxe-epc-c8000v-rev2 | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services/m_nm-packet-capture-xe.html) |
+| iosxe-epc-three-ethernet-points | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services/m_nm-packet-capture-xe.html) |
+| iosxe-epc-core-acl | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services/m_nm-packet-capture-xe.html) |
+| iosxe-epc-udp-sampled | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/epc/command/epc-cr-book/epc-cr-m1.html) |
+| iosxe-epc-tcp-bounded | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/epc/command/epc-cr-book/epc-cr-m1.html) |
+| iosxe-epc-mac-source | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9300-switch/222771-understand-unexpected-mac-learning-on-ca.html) |
+| iosxe-epc-mac-destination | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/command_reference/b_1712_9300_cr/network_management_commands.html) |
+| iosxe-epc-mac-pair | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/command_reference/b_1712_9300_cr/network_management_commands.html) |
+| iosxe-epc-all-frames | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/command_reference/b_1712_9300_cr/network_management_commands.html) |
+| iosxe-epc-ipv6-pair | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/command_reference/b_1712_9300_cr/network_management_commands.html) |
+| iosxe-epc-ipv6-any | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/command_reference/b_1712_9300_cr/network_management_commands.html) |
+| iosxe-epc-ipv6-udp | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/command_reference/b_1712_9300_cr/network_management_commands.html) |
 
 ## iosxe_sdwan
 
@@ -1898,6 +1916,17 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-macsec-shared-policy-two-ports | security-macsec | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-macsec.html) |
 | iosxe-sdwan-macsec-distinct-policies-two-ports | security-macsec | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-macsec.html) |
 | iosxe-sdwan-macsec-xpn256-lab-gigabitethernet1 | security-macsec | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-macsec.html) |
+| iosxe-sdwan-epc-named-acl | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html) |
+| iosxe-sdwan-epc-named-class | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html) |
+| iosxe-sdwan-epc-attached-acl | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html) |
+| iosxe-sdwan-epc-attached-class | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html) |
+| iosxe-sdwan-epc-partner-v4 | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html) |
+| iosxe-sdwan-epc-v6-dns | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html) |
+| iosxe-sdwan-epc-v6-tcp-range | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html) |
+| iosxe-sdwan-epc-v6-tcp-bounds | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html) |
+| iosxe-sdwan-epc-v6-excluded-port | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html) |
+| iosxe-sdwan-epc-v6-number | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html) |
+| iosxe-sdwan-epc-v6-udp-number | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html) |
 
 ## nxos
 

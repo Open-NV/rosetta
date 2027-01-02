@@ -1,0 +1,183 @@
+module opennv-cisco-capture-setup {
+  yang-version 1.1;
+  namespace "urn:opennv:cisco-capture-setup";
+  prefix occs;
+  organization "OpenNV";
+  description
+    "Temporary, declarative Ethernet capture setup for offline review.
+     These settings have no activation, packet data or export action.";
+  revision 2027-01-02 {
+    description "Separate classic IOS, autonomous XE and managed XE setup.";
+    reference
+      "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/epc/command/epc-cr-book/epc-cr-m1.html
+       https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html";
+  }
+  typedef identifier {
+    type string { pattern '[a-zA-Z0-9_.-]{1,32}'; }
+    description "Names accepted for offline review. Check target-specific limits.";
+  }
+  typedef direction {
+    type enumeration { enum in; enum out; enum both; }
+  }
+  typedef mode {
+    type enumeration { enum circular; enum linear; }
+  }
+  typedef family {
+    type enumeration { enum ipv4; enum ipv6; }
+  }
+  typedef port {
+    type string {
+      pattern '(FastEthernet|GigabitEthernet|TenGigabitEthernet|Ethernet|Port-channel)[0-9]+(/[0-9]+){0,4}(\.[0-9]+)?';
+    }
+  }
+  grouping endpoint {
+    leaf kind {
+      type enumeration { enum any; enum host; enum prefix; }
+      mandatory true;
+    }
+    leaf address {
+      type string { pattern '[0-9a-f:.]+'; }
+      when "../kind = 'host'";
+      mandatory true;
+      description "Rosetta checks the literal against the match family.";
+    }
+    leaf prefix {
+      type string { pattern '[0-9a-f:.]+/[0-9]+'; }
+      when "../kind = 'prefix'";
+      mandatory true;
+      description "Canonical network prefix in the match family.";
+    }
+  }
+  grouping endpoints {
+    container source { uses endpoint; }
+    container destination { uses endpoint; }
+  }
+  grouping service-port {
+    leaf operator {
+      type enumeration { enum eq; enum lt; enum gt; enum neg; enum range; }
+      mandatory true;
+    }
+    leaf port { type uint16; mandatory true; }
+    leaf last-port {
+      when "../operator = 'range'";
+      type uint16;
+      must ". >= ../port";
+      mandatory true;
+    }
+  }
+  container capture-setup {
+    choice dialect {
+      mandatory true;
+      case classic {
+        container ios {
+          container buffer {
+            leaf name { type identifier; mandatory true; }
+            leaf size-kib { type uint32 { range "246..102400"; } mandatory true; }
+            leaf max-size-bytes { type uint16 { range "68..9500"; } mandatory true; }
+            leaf mode { type mode; mandatory true; }
+          }
+          container point {
+            leaf name { type identifier; mandatory true; }
+            leaf family { type family; mandatory true; }
+            leaf switch-path { type enumeration { enum cef; } mandatory true; }
+            leaf interface { type port; mandatory true; }
+            leaf direction { type direction; mandatory true; }
+          }
+          container association {
+            leaf point { type leafref { path "../../point/name"; } mandatory true; }
+            leaf buffer { type leafref { path "../../buffer/name"; } mandatory true; }
+          }
+        }
+      }
+      case autonomous {
+        container iosxe {
+          list capture {
+            key "name";
+            ordered-by user;
+            min-elements 1;
+            description
+              "Points in first-seen order. The list can represent separate trials
+               and makes no claim about simultaneous capture resources.";
+            leaf name { type identifier; }
+            leaf interface { type port; mandatory true; }
+            leaf direction { type direction; mandatory true; }
+            choice selector {
+              mandatory true;
+              leaf access-list {
+                type identifier;
+                description "External ACL name. Verify family, direction and content separately.";
+              }
+              container match {
+                leaf family {
+                  type enumeration { enum ipv4; enum ipv6; enum mac; enum any; }
+                  mandatory true;
+                }
+                leaf protocol {
+                  when "../family = 'ipv4' or ../family = 'ipv6'";
+                  type enumeration { enum icmp; enum tcp; enum udp; }
+                  must ". != 'icmp' or ../family = 'ipv4'";
+                }
+                container source { when "../family != 'any'"; uses endpoint; }
+                container destination { when "../family != 'any'"; uses endpoint; }
+              }
+            }
+            container buffer {
+              leaf mode { type mode; mandatory true; }
+              leaf size-mb { type uint8 { range "1..100"; } mandatory true; }
+            }
+            leaf duration-seconds { type uint32 { range "1..1000000"; } }
+            leaf sample-every { type uint32 { range "2..100000"; } }
+            leaf packet-length-bytes { type uint16 { range "1..max"; } }
+            leaf packet-count { type uint32 { range "1..max"; } }
+            leaf packets-per-second { type uint32 { range "1..1000000"; } }
+          }
+        }
+      }
+      case managed {
+        container iosxe-sdwan {
+          container capture {
+            must "boolean(interface) = boolean(direction)";
+            leaf name { type identifier; mandatory true; }
+            leaf interface {
+              type string {
+                pattern '(GigabitEthernet|TenGigabitEthernet|Ethernet) [0-9]+(/[0-9]+){0,4}(\.[0-9]+)?';
+              }
+            }
+            leaf direction { type direction; }
+            choice selector {
+              mandatory true;
+              leaf access-list { type identifier; }
+              leaf class-map { type identifier; }
+              container match {
+                leaf family { type family; mandatory true; }
+                leaf protocol {
+                  type union {
+                    type enumeration { enum tcp; enum udp; }
+                    type uint8;
+                  }
+                  must "../family = 'ipv6' or . = 'tcp' or . = 'udp'";
+                }
+                leaf bidirectional {
+                  type boolean;
+                  must ". = 'true'";
+                  description "Presence of the bidirectional keyword.";
+                }
+                uses endpoints;
+                container source-port {
+                  presence "Apply a source port condition.";
+                  when "../family = 'ipv6' and (../protocol = 'tcp' or ../protocol = 'udp' or ../protocol = 6 or ../protocol = 17)";
+                  uses service-port;
+                }
+                container destination-port {
+                  presence "Apply a destination port condition.";
+                  when "../family = 'ipv6' and (../protocol = 'tcp' or ../protocol = 'udp' or ../protocol = 6 or ../protocol = 17)";
+                  uses service-port;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

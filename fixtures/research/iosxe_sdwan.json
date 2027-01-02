@@ -2399,5 +2399,82 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-macsec.html",
     "assumption": "Managed IOS XE SD-WAN single-port XPN-256 MKA policy on physical GigabitEthernet1. Verify exact Manager/device releases, port support and rendered preview; no keys are included.",
     "native": "mka policy LAB\n macsec-cipher-suite gcm-aes-xpn-256\n key-server priority 32\n!\ninterface GigabitEthernet1\n macsec\n mka policy LAB\n"
+  },
+  {
+    "id": "iosxe-sdwan-epc-named-acl",
+    "feature": "packet-capture",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html",
+    "native": "monitor capture WAN access-list EDGE-IN\n",
+    "assumption": "Managed IOS XE 17.9.1a or later, privileged EXEC only. Requires an existing ACL. Confirm the authorized rules in order."
+  },
+  {
+    "id": "iosxe-sdwan-epc-named-class",
+    "feature": "packet-capture",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html",
+    "native": "monitor capture WAN class-map EDGE-VOICE\n",
+    "assumption": "Managed IOS XE 17.9.1a or later, privileged EXEC only. The selected class map is an external dependency. Check packet classification independently."
+  },
+  {
+    "id": "iosxe-sdwan-epc-attached-acl",
+    "feature": "packet-capture",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html",
+    "native": "monitor capture WAN interface GigabitEthernet 2 in\nmonitor capture WAN access-list EDGE-IN\n",
+    "assumption": "Managed IOS XE 17.9.1a or later, privileged EXEC only. Two separate commands attach a named ACL and a physical interface. Confirm the binding on a managed edge."
+  },
+  {
+    "id": "iosxe-sdwan-epc-attached-class",
+    "feature": "packet-capture",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html",
+    "native": "monitor capture WAN interface GigabitEthernet 3 out\nmonitor capture WAN class-map EDGE-VOICE\n",
+    "assumption": "Managed IOS XE 17.9.1a or later, privileged EXEC only. Test outbound class-map support and the underlying matches on the actual managed release."
+  },
+  {
+    "id": "iosxe-sdwan-epc-partner-v4",
+    "feature": "packet-capture",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html",
+    "native": "monitor capture WAN match ipv4 192.0.2.0/24 198.51.100.0/24 bidirectional\n",
+    "assumption": "Managed IOS XE 17.9.1a or later, privileged EXEC only. The qualified grammar places the capture name before match. Check both partner prefixes and the reverse path."
+  },
+  {
+    "id": "iosxe-sdwan-epc-v6-dns",
+    "feature": "packet-capture",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html",
+    "native": "monitor capture WAN match ipv6 protocol udp 2001:db8:1::/64 host 2001:db8:2::53 eq 53 bidirectional\n",
+    "assumption": "Managed IOS XE 17.9.1a or later, privileged EXEC only. DNS port comparison after the second address. Confirm reverse traffic and the named IPv6 protocol."
+  },
+  {
+    "id": "iosxe-sdwan-epc-v6-tcp-range",
+    "feature": "packet-capture",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html",
+    "native": "monitor capture WAN match ipv6 protocol tcp any range 49152 65535 host 2001:db8:2::10 eq 443\n",
+    "assumption": "Managed IOS XE 17.9.1a or later, privileged EXEC only. The source range uses two ordered ports. Verify endpoint inclusivity and the HTTPS destination on the target release."
+  },
+  {
+    "id": "iosxe-sdwan-epc-v6-tcp-bounds",
+    "feature": "packet-capture",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html",
+    "native": "monitor capture WAN match ipv6 protocol tcp any gt 1023 any lt 1024\n",
+    "assumption": "Managed IOS XE 17.9.1a or later, privileged EXEC only. Separate source and destination comparisons. Test both ports at the boundary on device."
+  },
+  {
+    "id": "iosxe-sdwan-epc-v6-excluded-port",
+    "feature": "packet-capture",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html",
+    "native": "monitor capture WAN match ipv6 protocol udp host 2001:db8:1::1 neg 123 any\n",
+    "assumption": "Managed IOS XE 17.9.1a or later, privileged EXEC only. The qualified guide spells the inequality operator neg. Check whether the edge actually accepts that spelling."
+  },
+  {
+    "id": "iosxe-sdwan-epc-v6-number",
+    "feature": "packet-capture",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html",
+    "native": "monitor capture WAN match ipv6 protocol 58 any host 2001:db8:1::10\n",
+    "assumption": "Managed IOS XE 17.9.1a or later, privileged EXEC only. The numeric IPv6 next header has no transport ports. Verify ICMPv6 matching with the device."
+  },
+  {
+    "id": "iosxe-sdwan-epc-v6-udp-number",
+    "feature": "packet-capture",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html",
+    "native": "monitor capture WAN interface GigabitEthernet 3 in match ipv6 protocol 17 any eq 53 host 2001:db8:2::10 range 1024 65535\n",
+    "assumption": "Managed IOS XE 17.9.1a or later, privileged EXEC only. The UDP number, ingress target and numeric range are a combined grammar assumption. Confirm on an onboarded edge."
   }
 ]

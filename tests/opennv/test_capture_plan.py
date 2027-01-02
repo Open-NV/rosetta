@@ -162,6 +162,108 @@ def test_capture_syntax_cannot_cross_profile_boundaries():
             parse_capture_plan(profile, text)
 
 
+def test_iosxe_named_setup_points_and_duration_round_trip_without_lifecycle_commands():
+    source = """monitor capture IN1 interface GigabitEthernet 1 in
+monitor capture IN1 match ipv4 host 192.0.2.53 host 198.51.100.10
+monitor capture IN1 buffer circular size 5
+monitor capture IN1 limit duration 60
+monitor capture OUT2 interface GigabitEthernet 2 out
+monitor capture OUT2 match ipv4 host 192.0.2.53 host 198.51.100.10
+monitor capture OUT2 buffer circular size 10
+monitor capture OUT2 limit duration 60
+monitor capture REV2 interface GigabitEthernet 2 in
+monitor capture REV2 match ipv4 host 198.51.100.10 host 192.0.2.53
+monitor capture REV2 buffer circular size 5
+monitor capture REV2 limit duration 60
+"""
+    parsed = parse_capture_plan("iosxe", source)
+    assert [item["name"] for item in parsed["captures"]] == ["IN1", "OUT2", "REV2"]
+    assert [item["direction"] for item in parsed["captures"]] == ["in", "out", "in"]
+    assert [item["buffer"]["size-mb"] for item in parsed["captures"]] == [5, 10, 5]
+    assert all(item["duration-seconds"] == 60 for item in parsed["captures"])
+    rendered = render_capture_plan("iosxe", parsed)
+    assert parse_capture_plan("iosxe", rendered) == parsed
+    assert "monitor capture IN1 start" not in rendered
+    assert "monitor capture IN1 stop" not in rendered
+    assert "monitor capture IN1 clear" not in rendered
+    assert "no monitor capture IN1" not in rendered
+
+
+def test_iosxe_duration_is_optional_and_bounded():
+    source = """monitor capture IN1 interface GigabitEthernet 1 in
+monitor capture IN1 match ipv4 host 192.0.2.53 host 198.51.100.10
+monitor capture IN1 buffer circular size 5
+"""
+    parsed = parse_capture_plan("iosxe", source)
+    assert "duration-seconds" not in parsed["capture"]
+    for duration in ("0", "1000001", "999999999999"):
+        with pytest.raises(ConfigError):
+            parse_capture_plan("iosxe", source + f"monitor capture IN1 limit duration {duration}\n")
+
+
+def test_iosxe_acl_filter_alternative_round_trips():
+    source = """monitor capture WEB interface GigabitEthernet 1 in
+monitor capture WEB access-list v4acl
+monitor capture WEB buffer circular size 5
+monitor capture WEB limit duration 60
+"""
+    parsed = parse_capture_plan("iosxe", source)
+    assert parsed["capture"]["access-list"] == "v4acl"
+    assert "match" not in parsed["capture"]
+    rendered = render_capture_plan("iosxe", parsed)
+    assert "monitor capture WEB access-list v4acl\n" in rendered
+    assert parse_capture_plan("iosxe", rendered) == parsed
+
+
+@pytest.mark.parametrize(
+    "source",
+    [
+        "monitor capture WEB interface GigabitEthernet 1 in\n"
+        "monitor capture WEB access-list\n"
+        "monitor capture WEB buffer circular size 5\n",
+        "monitor capture WEB interface GigabitEthernet 1 in\n"
+        "monitor capture WEB access-list 42\n"
+        "monitor capture WEB buffer circular size 5\n",
+        "monitor capture WEB interface GigabitEthernet 1 in\n"
+        "monitor capture WEB access-list v4acl;reload\n"
+        "monitor capture WEB buffer circular size 5\n",
+        "monitor capture WEB interface GigabitEthernet 1 in\n"
+        "monitor capture WEB access-list match\n"
+        "monitor capture WEB buffer circular size 5\n",
+        "monitor capture WEB interface GigabitEthernet 1 in\n"
+        "monitor capture WEB access-list v4acl\n"
+        "monitor capture WEB match ipv4 any any\n"
+        "monitor capture WEB buffer circular size 5\n",
+        "monitor capture WEB interface GigabitEthernet 1 in\n"
+        "monitor capture WEB access-list v4acl\n"
+        "monitor capture WEB access-list v4acl\n"
+        "monitor capture WEB buffer circular size 5\n",
+    ],
+)
+def test_iosxe_acl_filter_rejects_malformed_or_conflicting_input(source):
+    with pytest.raises(ConfigError):
+        parse_capture_plan("iosxe", source)
+
+
+def test_acl_filter_reference_is_supported_on_managed_xe_but_excludes_inline_match():
+    managed = parse_capture_plan("iosxe_sdwan", "monitor capture WEB access-list v4acl\n")
+    assert managed["capture"] == {"name": "WEB", "access-list": "v4acl"}
+    parsed = parse_capture_plan(
+        "iosxe",
+        "monitor capture WEB interface GigabitEthernet 1 in\n"
+        "monitor capture WEB access-list v4acl\n"
+        "monitor capture WEB buffer circular size 5\n",
+    )
+    malformed = deepcopy(parsed)
+    malformed["capture"]["match"] = {
+        "family": "ipv4",
+        "source": {"kind": "any"},
+        "destination": {"kind": "any"},
+    }
+    with pytest.raises(ConfigError):
+        render_capture_plan("iosxe", malformed)
+
+
 @pytest.mark.parametrize(
     "native",
     [
@@ -212,7 +314,7 @@ def test_ios_rejects_duplicate_or_mismatched_point_association():
         (
             "iosxe",
             "monitor capture X interface GigabitEthernet0/1 both\n"
-            "monitor capture X match ipv6 any any\n"
+            "monitor capture X match ipv6 host 192.0.2.10 any\n"
             "monitor capture X buffer circular size 10\n",
         ),
         (

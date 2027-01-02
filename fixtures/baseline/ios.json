@@ -9971,6 +9971,30 @@
     "syntax_sha256": "05e27ee0e67eea12fb8debbfe1147647641a58be4e09a061f51b8f1baf125082",
     "typed": null
   },
+  "ios-epc-v4-in": {
+    "native_sha256": "72b0fd1042ba5e205368075da707db655a9e57f3eb366964c221b39fbc6b8da4",
+    "statements": 3,
+    "syntax_sha256": "388758a6d5aef1794ed0c88652d0950643a11f7511236826692b41c9c6eb3579",
+    "typed": null
+  },
+  "ios-epc-v4-out": {
+    "native_sha256": "6d3b3c8cf5a362a462dfde3d054cd21a190f55863dd7f2ea59410711dce3f235",
+    "statements": 3,
+    "syntax_sha256": "f824c8e087eebf5839f2d371ed57cf878f8e800c7c84744302874d0900321af4",
+    "typed": null
+  },
+  "ios-epc-v6-both": {
+    "native_sha256": "158be32f9b5b3b3494a58bd51e4b0d37433859dc8a809b1e22022ac8d897e248",
+    "statements": 3,
+    "syntax_sha256": "97f685f5278d00414326fcc38bc6ca25789b67123b3e23665360359d7e0bd3f5",
+    "typed": null
+  },
+  "ios-epc-v6-in": {
+    "native_sha256": "b0f87cf04bf80a86ddc9ff000689144d35913338542745134219b89e17db70b4",
+    "statements": 3,
+    "syntax_sha256": "2bcb61744f2dafb8db8af987c3519da612a88a1d6fcbe02d09b1e835afbb7839",
+    "typed": null
+  },
   "ios-etherchannel-lacp": {
     "native_sha256": "54edcc3b1ee566ecd7f586c9e34eb3812bdf4d7a59e7661f798fa7e5eef5b006",
     "statements": 5,
