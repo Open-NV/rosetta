@@ -1,10 +1,10 @@
 # One fixed, isolated edge-router configuration. Save only exact matches
 # from the expected parent scope. Never write the whole running config.
 proc edge_readback {{file_name edge.cfg}} {
-    if {$file_name ni {edge.cfg vrf-static.cfg vrf-mixed.cfg vrf-pat.cfg vrf-tcp.cfg vrf-idle.cfg dual-wan.cfg}} { full_mismatch "unknown-edge-input" }
+    if {$file_name ni {edge.cfg vrf-static.cfg vrf-mixed.cfg vrf-filter.cfg vrf-pat.cfg vrf-tcp.cfg vrf-idle.cfg dual-wan.cfg}} { full_mismatch "unknown-edge-input" }
     global full_command full_lines edge_parent edge_need edge_seen edge_banner edge_end
     global edge_header edge_echo
-    set ::edge_retry_readback [expr {$file_name in {"vrf-static.cfg" "vrf-mixed.cfg" "vrf-pat.cfg" "vrf-tcp.cfg" "vrf-idle.cfg" "dual-wan.cfg"}}]
+    set ::edge_retry_readback [expr {$file_name in {"vrf-static.cfg" "vrf-mixed.cfg" "vrf-filter.cfg" "vrf-pat.cfg" "vrf-tcp.cfg" "vrf-idle.cfg" "dual-wan.cfg"}}]
     set ::edge_trailer 0
     set edge_header 0
     set edge_echo 0
@@ -126,10 +126,10 @@ proc edge_line {raw} {
         [list "" "interface GigabitEthernet1.10"] in $edge_need} { return }
     if {$edge_parent eq "router bgp 64512" && $line eq " bgp log-neighbor-changes"} { return }
     if {[string match "interface *" $edge_parent]} {
-        if {[regexp {^ +(shutdown|(no +)?(ip +(address|nat)|vrf +forwarding|encapsulation|logging +event +link-status|snmp +trap +link-status))( |$)} $line]} {
+        if {[regexp {^ +(shutdown|(no +)?(ip +(address|nat|access-group)|vrf +forwarding|encapsulation|logging +event +link-status|snmp +trap +link-status))( |$)} $line]} {
             full_mismatch "unexpected-edge-interface-setting"
         }
-    } elseif {$edge_parent ne "" || [regexp {^(hostname |ip nat |ip route |ip prefix-list LAB-IN |router bgp |route-map (LAB-IN|ISP1|ISP2) |ip access-list standard (LAN|OUTBOUND)$)} $line]} {
+    } elseif {$edge_parent ne "" || [regexp {^(hostname |ip nat |ip route |ip prefix-list LAB-IN |router bgp |route-map (LAB-IN|ISP1|ISP2) |ip access-list standard (LAN|OUTBOUND|WAN-EGRESS)$)} $line]} {
         full_mismatch "unexpected-edge-setting-after-[llength $edge_seen]-matches"
     }
 }

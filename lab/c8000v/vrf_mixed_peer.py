@@ -17,6 +17,8 @@ else:
 peer, edge = static.peer, static.edge
 CLIENT, EXCLUDED = "192.0.2.128", "192.0.2.127"
 REPORT = Path("/captures/vrf-mixed.json")
+FILTER_REPORT = Path("/captures/vrf-filter.json")
+PHASES = (("before", True), ("removed", False), ("restored", True))
 HOSTS = {(0, edge.REMOTE): peer.MAC[0]}
 for tag in peer.VLAN:
     HOSTS[tag, peer.CLIENT] = peer.MAC[tag]
@@ -44,10 +46,10 @@ ORDER = (
 INBOUND = {"request", "return", "again"}
 
 
-def frame(kind, vlan, port, *, routed):
+def frame(kind, vlan, port, *, routed, phase=""):
     """Construct the expected Ethernet frame independently on each side."""
     if kind in ("request", "answer"):
-        return static.frame(vlan, kind == "request", routed=routed, phase="mixed")
+        return static.frame(vlan, kind == "request", routed=routed, phase=phase or "mixed")
     inbound = kind in INBOUND
     inside = inbound == routed
     host = EXCLUDED if kind == "boundary" else CLIENT
@@ -62,7 +64,7 @@ def frame(kind, vlan, port, *, routed):
     if inbound:
         src, dst, sport, dport = dst, src, dport, sport
     src, dst = socket.inet_aton(src), socket.inet_aton(dst)
-    payload = peer.MARKER + f"mixed-{kind}-{vlan}".encode()
+    payload = peer.MARKER + f"mixed-{kind}-{vlan}{phase}".encode()
     udp = struct.pack("!HHHH", sport, dport, len(payload) + 8, 0) + payload
     pseudo = src + dst + struct.pack("!BBH", 0, 17, len(udp))
     checksum = struct.pack("!H", edge.checksum(pseudo + udp) or 65535)
@@ -70,9 +72,9 @@ def frame(kind, vlan, port, *, routed):
     return link + b"\x08\x00" + ip
 
 
-def target(kind, vlan, port):
+def target(kind, vlan, port, *, phase=""):
     link = peer.LAN if kind in INBOUND else peer.WAN
-    return peer.digest(link, frame(kind, vlan, port, routed=True))
+    return peer.digest(link, frame(kind, vlan, port, routed=True, phase=phase))
 
 
 def initial(capture):
@@ -86,7 +88,7 @@ def initial(capture):
     }
 
 
-def expected(ports, controls, capture):
+def expected(ports, controls, capture, *, phase=""):
     if (
         not isinstance(ports, list)
         or len(ports) != 2
@@ -103,7 +105,7 @@ def expected(ports, controls, capture):
         index = peer.VLAN.index(vlan)
         if kind == "boundary" and controls[index] == "silent":
             continue
-        result["observed"].append([kind, vlan, target(kind, vlan, ports[index])])
+        result["observed"].append([kind, vlan, target(kind, vlan, ports[index], phase=phase)])
     return result
 
 
@@ -118,7 +120,7 @@ def replay(raw, capture):
     return result
 
 
-def exercise(links, report):
+def exercise(links, report, *, phase=""):
     confirmed = set()
 
     def receive(seconds):
@@ -139,7 +141,7 @@ def exercise(links, report):
     for kind, vlan in ORDER:
         index = peer.VLAN.index(vlan)
         side = peer.WAN if kind in INBOUND else peer.LAN
-        peer.send(links[side], frame(kind, vlan, ports[index], routed=False))
+        peer.send(links[side], frame(kind, vlan, ports[index], routed=False, phase=phase))
         packet = receive(3 if kind == "boundary" else 12)
         if packet is None:
             if kind == "boundary":
@@ -152,7 +154,7 @@ def exercise(links, report):
             ports[index] = int.from_bytes(data[34:36], "big")
             if not ports[index] or ports[0] == ports[1]:
                 raise ValueError("Expected separate public PAT ports")
-        if actual != target(kind, vlan, ports[index]):
+        if actual != target(kind, vlan, ports[index], phase=phase):
             raise ValueError(f"Wrong delivery for {kind} on VLAN {vlan}")
         report["observed"].append([kind, vlan, actual])
         if kind == "boundary":
@@ -162,14 +164,59 @@ def exercise(links, report):
     report["complete"] = True
 
 
+def filter_initial():
+    return {"schema": "opennv-c8000v-vrf-filter-v1", "phases": [], "complete": False}
+
+
+def expected_filter(ports, capture):
+    """Both clients keep their PAT ports while only the WAN filter changes."""
+    result = filter_initial()
+    for phase, attached in PHASES:
+        controls = ["silent" if attached else "untranslated"] * 2
+        packets = expected(ports, controls, capture, phase=phase)
+        result["phases"].append({"phase": phase, "outbound_acl": attached, "packets": packets})
+    result["complete"] = True
+    return result
+
+
+def replay_filter(raw, capture):
+    if not capture or len(capture) > 4096 or len(raw) > 16384:
+        raise ValueError("Invalid WAN filter capture size")
+    result = json.loads(raw)
+    try:
+        ports = result["phases"][0]["packets"]["ports"]
+    except (TypeError, KeyError, IndexError):
+        raise ValueError("Missing WAN filter exchange") from None
+    if raw != edge.encode(expected_filter(ports, capture)):
+        raise ValueError("Incomplete or inconsistent WAN filter evidence")
+    return result
+
+
+def filter_exercise(links, report, capture):
+    for phase, attached in PHASES:
+        # Expect positively verifies both filter directions on the live WAN.
+        print(phase, flush=True)
+        if input() != f"{phase} {int(attached)}":
+            raise ValueError("Unexpected interface state")
+        packets = initial(capture)
+        report["phases"].append({"phase": phase, "outbound_acl": attached, "packets": packets})
+        exercise(links, packets, phase=phase)
+    report["complete"] = True
+    replay_filter(edge.encode(report), capture)
+
+
 def main():
     if len(sys.argv) == 4 and sys.argv[1] == "--verify":
-        replay(Path(sys.argv[2]).read_bytes(), Path(sys.argv[3]).read_bytes())
+        source = Path(sys.argv[2])
+        verifier = replay_filter if source.name == FILTER_REPORT.name else replay
+        verifier(source.read_bytes(), Path(sys.argv[3]).read_bytes())
         return
-    if len(sys.argv) != 1 or REPORT.exists():
+    filtered = sys.argv[1:] == ["--filter"]
+    path = FILTER_REPORT if filtered else REPORT
+    if (len(sys.argv) != 1 and not filtered) or path.exists():
         raise ValueError("Use a fresh isolated lab")
     capture = edge.READBACK.read_bytes()
-    report = initial(capture)
+    report = filter_initial() if filtered else initial(capture)
     with ExitStack() as stack:
         links = []
         for side in (peer.LAN, peer.WAN):
@@ -178,11 +225,16 @@ def main():
             sock.connect((edge.LOCAL, 21711 + side))
             links.append(sock)
         try:
-            exercise(links, report)
-            replay(edge.encode(report), capture)
+            if filtered:
+                filter_exercise(links, report, capture)
+            else:
+                exercise(links, report)
+                replay(edge.encode(report), capture)
         finally:
-            with REPORT.open("xb") as output:
+            with path.open("xb") as output:
                 output.write(edge.encode(report))
+        if filtered:
+            print("finished", flush=True)
 
 
 if __name__ == "__main__":

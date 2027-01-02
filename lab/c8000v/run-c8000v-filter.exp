@@ -1,0 +1,49 @@
+# Only the filter on the private WAN interface changes between rounds.
+proc vrf_filter_state {phase attached} {
+    set expected [expr {$attached ? "WAN-EGRESS" : "not set"}]
+    for {set attempt 0} {$attempt < 4} {incr attempt} {
+        set text [alert_query "show ip interface GigabitEthernet2"]
+        set links {}
+        set inbound {}
+        set outbound {}
+        foreach raw [split $text "\n"] {
+            set line [string trim $raw]
+            if {[regexp {^(\S+) is (.+), line protocol is (.+)$} $line]} {
+                lappend links $line
+            }
+            if {[regexp {^Outgoing +access list is +(.+)$} $line -> value]} {
+                lappend outbound $value
+            }
+            if {[regexp {^Inbound +access list is +(.+)$} $line -> value]} {
+                lappend inbound $value
+            }
+        }
+        if {$links eq [list "GigabitEthernet2 is up, line protocol is up"] &&
+            $inbound eq [list "not set"] && $outbound eq [list $expected]} {
+            puts stderr "C8000V stage: WAN filter verified $phase"
+            return
+        }
+        after 1500
+    }
+    full_mismatch "unexpected-wan-filter-$phase"
+}
+
+proc vrf_filter_trial {} {
+    set channel [open {|timeout 660 python3 -I /lab/vrf_mixed_peer.py --filter 2>@stderr} r+]
+    fconfigure $channel -buffering line -translation lf
+    foreach {phase attached} {before 1 removed 0 restored 1} {
+        alert_wait $channel $phase
+        if {$phase ne "before"} {
+            checked_command "configure terminal" {ROSETTA-C8000V\(config\)# *$} "edit WAN filter"
+            checked_command "interface GigabitEthernet2" {ROSETTA-C8000V\(config-if\)# *$} "select private WAN"
+            set command "ip access-group WAN-EGRESS out"
+            if {!$attached} { set command "no $command" }
+            checked_command $command {ROSETTA-C8000V\(config-if\)# *$} "change WAN filter"
+            checked_command end {ROSETTA-C8000V# *$} "verify WAN filter"
+        }
+        vrf_filter_state $phase $attached
+        puts $channel "$phase $attached"
+    }
+    alert_wait $channel finished
+    close $channel
+}
