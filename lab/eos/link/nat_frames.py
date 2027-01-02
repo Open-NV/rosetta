@@ -17,6 +17,7 @@ else:
     from traffic import checksum
 
 PHASES = ("before", "configured", "removed")
+EXTENDED = PHASES + ("source-only", "after-source", "destination-only", "after-destination")
 MARKER = b"OpenNV-static-nat-"
 # Both original and translated destinations are reachable by ordinary routing.
 # The receiving peer can therefore distinguish an unchanged packet from a drop.
@@ -69,12 +70,12 @@ def classify(phase, name, attempt, link, packet):
 
 
 def replay(phase, rows):
-    if phase not in PHASES:
+    if phase not in EXTENDED:
         raise ValueError("Unknown NAT phase")
     expected = []
     for attempt in range(3):
         for name, (ingress, original, changed) in FLOWS.items():
-            header = changed if phase == "configured" and changed else original
+            header = changed if phase in ("configured", name + "-only") and changed else original
             label, digest = classify(
                 phase, name, attempt, 3 - ingress, datagram(phase, name, attempt, header, 63)
             )
@@ -87,7 +88,7 @@ def guest(phase):
     import acl_frames
     import traffic
 
-    if phase not in PHASES:
+    if phase not in EXTENDED:
         raise ValueError("Unknown NAT phase")
     rows = []
     with ExitStack() as stack:

@@ -24,13 +24,23 @@ RULES = (
 )
 
 
+def active_rules(phase):
+    if phase == "configured":
+        return RULES
+    if phase == "source-only":
+        return RULES[:1]
+    if phase == "destination-only":
+        return RULES[1:]
+    return ()
+
+
 def expected(phase):
-    if phase not in nat_frames.PHASES:
+    if phase not in nat_frames.EXTENDED:
         raise ValueError("Unknown static NAT stage")
     return [
         line
         for line in SOURCE.read_text().splitlines()
-        if line != "!" and (phase == "configured" or line.strip() not in RULES)
+        if line != "!" and (line.strip() in active_rules(phase) or line.strip() not in RULES)
     ]
 
 
@@ -38,23 +48,19 @@ def selected(text, phase):
     want = expected(phase)
     present, missing = filter_readback(text, want)
     rules = [s.strip() for s in text.splitlines() if s.strip().startswith("ip nat ")]
-    if (
-        missing
-        or sorted(present) != sorted(want)
-        or sorted(rules) != sorted(RULES if phase == "configured" else ())
-    ):
+    if missing or sorted(present) != sorted(want) or sorted(rules) != sorted(active_rules(phase)):
         raise ValueError("Missing or unexpected NAT or routing configuration")
     return present
 
 
-def check(report):
+def check(report, phases=nat_frames.EXTENDED):
     if (
         set(report) != {"network_mode", "rounds", "complete"}
         or report["network_mode"] != "none"
         or report["complete"] is not True
     ):
         raise ValueError("Incomplete isolated EOS trial")
-    for phase, row in zip(nat_frames.PHASES, report["rounds"], strict=True):
+    for phase, row in zip(phases, report["rounds"], strict=True):
         if set(row) != {"phase", "selected", "traffic"} or row["phase"] != phase:
             raise ValueError("Unexpected order or incomplete observations")
         text = "\n".join(row["selected"]) + "\n"
@@ -125,7 +131,8 @@ def run(cid, out):
     try:
         prepare(cid)
         cli.command("terminal length 0", "exec")
-        for phase in nat_frames.PHASES:
+        previous = ()
+        for phase in nat_frames.EXTENDED:
             cli.command("configure", "global")
             if phase == "before":
                 for command, mode in acl_traffic.ROUTING_SETUP:
@@ -133,11 +140,14 @@ def run(cid, out):
                         cli.command(command, mode)
             else:
                 cli.command("interface Ethernet2", "interface")
-                for rule in RULES:
-                    cli.command(("no " if phase == "removed" else "") + rule, "interface")
+                for rule in previous:
+                    cli.command("no " + rule, "interface")
+                for rule in active_rules(phase):
+                    cli.command(rule, "interface")
+            previous = active_rules(phase)
             cli.command("end", "exec")
             time.sleep(2)
-            if phase == "before":
+            if phase in {"before", "source-only", "destination-only"}:
                 for ip in ("192.0.2.53", "192.0.2.54", "192.0.2.55", "192.0.2.56", "198.51.100.10"):
                     cli.command("ping " + ip + " repeat 2 timeout 1", "exec")
             observed = selected(cli.command("show running-config", "exec"), phase)
@@ -156,7 +166,8 @@ def run(cid, out):
 if __name__ == "__main__":
     if len(sys.argv) != 3:
         raise SystemExit(2)
-    if sys.argv[1] == "--replay":
-        check(json.loads(Path(sys.argv[2]).read_text()))
+    if sys.argv[1] in ("--replay", "--replay-initial"):
+        phases = nat_frames.PHASES if sys.argv[1] == "--replay-initial" else nat_frames.EXTENDED
+        check(json.loads(Path(sys.argv[2]).read_text()), phases)
     else:
         run(sys.argv[1], Path(sys.argv[2]))
