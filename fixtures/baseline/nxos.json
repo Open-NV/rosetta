@@ -12314,6 +12314,117 @@
       }
     }
   },
+  "nxos-port-events-mixed": {
+    "native_sha256": "70c849574ea5df893e4b913aeaeeb285098e17c3c0df44ab720c216a986c28ff",
+    "statements": 6,
+    "syntax_sha256": "6bd2e321e382c1d426d0c1cc77158af25841acb907131c5ae73e2498b625ee9e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interface-logging": {
+          "global-event": [],
+          "interface": [
+            {
+              "link-status": "disabled",
+              "name": "Ethernet1/1",
+              "snmp-link-status": "enabled"
+            },
+            {
+              "link-status": "enabled",
+              "name": "Ethernet1/2",
+              "snmp-link-status": "disabled"
+            }
+          ],
+          "profile": "nxos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1/1"
+              },
+              "name": "Ethernet1/1"
+            },
+            {
+              "config": {
+                "name": "Ethernet1/2"
+              },
+              "name": "Ethernet1/2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-port-events-quiet": {
+    "native_sha256": "6763482b7a4345aebe607f0d6e406c0c225134bb53bd705a588e9bdfaec3047d",
+    "statements": 4,
+    "syntax_sha256": "ed7279ab2947e86bc1c3d9799a7d72922fd13f792bae3cd4b3d1499c6352cd7e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interface-logging": {
+          "global-event": [],
+          "interface": [
+            {
+              "link-status": "disabled",
+              "name": "Ethernet1/1",
+              "snmp-link-status": "disabled"
+            }
+          ],
+          "profile": "nxos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "ACCESS",
+                "name": "Ethernet1/1"
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-port-events-separate": {
+    "native_sha256": "aa3d1dd25dcad9cf60811be26e325aae5aee3ba349fa5102cdff7f14d4e687d6",
+    "statements": 4,
+    "syntax_sha256": "6b24f2f1772e9212f1d883443f034dd3ff3051fe1062441ef2dd2a9c84742d2c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interface-logging": {
+          "global-event": [],
+          "interface": [
+            {
+              "name": "Ethernet1/1",
+              "snmp-link-status": "disabled"
+            },
+            {
+              "link-status": "disabled",
+              "name": "Ethernet1/2"
+            }
+          ],
+          "profile": "nxos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1/1"
+              },
+              "name": "Ethernet1/1"
+            },
+            {
+              "config": {
+                "name": "Ethernet1/2"
+              },
+              "name": "Ethernet1/2"
+            }
+          ]
+        }
+      }
+    }
+  },
   "nxos-port-security": {
     "native_sha256": "5ccddacf6a2a96018221773d48d41590445af79efe91b8187a2b7ccc2dee1276",
     "statements": 6,

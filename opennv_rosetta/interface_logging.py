@@ -1,4 +1,4 @@
-"""Typed link-status logging controls for IOS, IOS XE, EOS, and NX-OS."""
+"""Preserve independent interface syslog events and SNMP link notifications."""
 
 from __future__ import annotations
 
@@ -7,12 +7,17 @@ import re
 from .model import ConfigError
 from .native import inspect
 
-PROFILES = {"ios", "iosxe", "eos", "nxos"}
+PROFILES = {"ios", "iosxe", "iosxe_sdwan", "eos", "nxos", "iosxr"}
 _ETHERNET = re.compile(
-    r"(?i)(?:(?:FastEthernet|GigabitEthernet|TenGigabitEthernet|Ethernet|Fa|Gi|Te|Eth)"
+    r"(?i)(?:(?:FastEthernet|GigabitEthernet|TenGigabitEthernet|TwentyFiveGigE|FortyGigabitEthernet|HundredGigE|Ethernet|Fa|Gi|Te|Eth)"
     r"[0-9]+(?:/[0-9]+){0,3})"
 )
+_XR_LOGICAL = re.compile(
+    r"(?i)(?:Bundle-Ether[1-9][0-9]*(?:\.[0-9]+)?|(?:GigabitEthernet|TenGigE|HundredGigE)[0-9]+(?:/[0-9]+){3}\.[0-9]+)"
+)
 _GLOBAL_MODES = {
+    "iosxe_sdwan": set(),
+    "iosxr": set(),
     "ios": {"default", "boot"},
     "iosxe": {"default", "boot"},
     "nxos": {"enable", "default"},
@@ -24,8 +29,9 @@ def _fail(message: str = "Unsupported interface link-status logging") -> None:
     raise ConfigError(message)
 
 
-def _interface(value: object) -> str:
-    if not isinstance(value, str) or not _ETHERNET.fullmatch(value):
+def _interface(value: object, profile: str = "") -> str:
+    pattern = _XR_LOGICAL if profile == "iosxr" else _ETHERNET
+    if not isinstance(value, str) or not pattern.fullmatch(value):
         _fail("Expected a supported Ethernet interface name")
     return value
 
@@ -49,13 +55,45 @@ class Projection:
         command = statement.command
         parents = statement.parents
 
+        trap = re.fullmatch(r"(no |default )?snmp trap (link-status|link-change)", command)
+        if trap:
+            if self.profile == "iosxr" or (
+                self.profile != "eos" and (trap[2] != "link-status" or trap[1] == "default ")
+            ):
+                _fail("Unsupported SNMP link notification syntax for this profile")
+            if len(parents) != 1 or not parents[0].startswith("interface "):
+                _fail("SNMP link notification requires an Ethernet interface")
+            name = _interface(parents[0].removeprefix("interface "))
+            row = _setting(self.settings["interface"], "name", name)
+            if "snmp-link-status" in row:
+                _fail("Duplicate or conflicting SNMP link notification")
+            row["snmp-link-status"] = {None: "enabled", "no ": "disabled", "default ": "default"}[
+                trap[1]
+            ]
+            if self.profile == "eos" and trap[2] == "link-status":
+                row["eos-trap-keyword"] = "link-status"
+            return True
+        if re.match(r"(?:(?:no|default) )?snmp trap link", command):
+            _fail("Invalid SNMP link notification command")
+
+        if self.profile == "iosxr":
+            event = re.fullmatch(r"(no )?logging events link-status", command)
+            if event and len(parents) == 1 and parents[0].startswith("interface "):
+                name = _interface(parents[0].removeprefix("interface "), self.profile)
+                row = _setting(self.settings["interface"], "name", name)
+                if "link-status" in row:
+                    _fail("Duplicate interface logging setting")
+                row["link-status"] = "disabled" if event[1] else "enabled"
+                return True
+            return False
+
         if command.startswith(
             ("logging event port link-status", "no logging event port link-status")
         ):
             if self.profile != "nxos":
                 _fail("NX-OS port logging syntax requires the NX-OS profile")
 
-        if self.profile in {"ios", "iosxe"}:
+        if self.profile in {"ios", "iosxe", "iosxe_sdwan"}:
             match = re.fullmatch(r"(no )?logging event link-status", command)
             if match and len(parents) == 1 and parents[0].startswith("interface "):
                 interface = _interface(parents[0].removeprefix("interface "))
@@ -66,7 +104,7 @@ class Projection:
                 row["link-status"] = state
                 return True
             match = re.fullmatch(r"(no )?logging event link-status (default|boot)", command)
-            if match and not parents:
+            if match and not parents and self.profile != "iosxe_sdwan":
                 mode = match[2]
                 row = _setting(self.settings["global-event"], "mode", mode)
                 if "state" in row:
@@ -193,18 +231,31 @@ def validate(data: object) -> dict:
     if profile in {"nxos", "eos"}:
         allowed_states.add("default")
     for row in interfaces:
-        if not isinstance(row, dict) or set(row) != {"name", "link-status"}:
-            _fail("Invalid interface link-status setting")
-        name = _interface(row["name"])
-        state = row["link-status"]
+        settings = {"link-status", "snmp-link-status"}
         if (
-            name.casefold() in seen_interfaces
-            or not isinstance(state, str)
-            or state not in allowed_states
+            not isinstance(row, dict)
+            or not settings.intersection(row)
+            or set(row) - settings - {"name", "eos-trap-keyword"}
         ):
-            _fail("Unsupported or duplicate interface link-status setting")
+            _fail("Invalid interface link-status setting")
+        name = _interface(row.get("name"), profile)
+        if name.casefold() in seen_interfaces:
+            _fail("Duplicate interface link-status setting")
+        for key in settings.intersection(row):
+            if not isinstance(row[key], str) or row[key] not in allowed_states:
+                _fail("Unsupported interface link-status setting")
+        if "snmp-link-status" in row and (
+            profile == "iosxr" or (row["snmp-link-status"] == "default" and profile != "eos")
+        ):
+            _fail("Unsupported SNMP interface state")
+        if "eos-trap-keyword" in row and (
+            profile != "eos"
+            or row["eos-trap-keyword"] != "link-status"
+            or "snmp-link-status" not in row
+        ):
+            _fail("Invalid EOS SNMP keyword")
         seen_interfaces.add(name.casefold())
-        checked_interfaces.append({"name": name, "link-status": state})
+        checked_interfaces.append(dict(row))
 
     if profile == "eos" and any(row["mode"] != "global" for row in checked_global):
         _fail("Unsupported EOS global event mode")
@@ -236,7 +287,7 @@ def interface_names(data: dict) -> list[str]:
 
 
 def interface_lines(profile: str, name: str, data: dict) -> list[str]:
-    return interface_commands(profile, data).get(_interface(name), [])
+    return interface_commands(profile, data).get(_interface(name, profile), [])
 
 
 def interface_commands(profile: str, data: dict) -> dict[str, list[str]]:
@@ -244,7 +295,21 @@ def interface_commands(profile: str, data: dict) -> dict[str, list[str]]:
     checked = validate(data)
     if profile != checked["profile"]:
         _fail("Profile mismatch for interface logging")
-    return {row["name"]: [_command(profile, row["link-status"])] for row in checked["interface"]}
+    result = {}
+    for row in checked["interface"]:
+        commands = []
+        if "link-status" in row:
+            commands.append(_command(profile, row["link-status"]))
+        if "snmp-link-status" in row:
+            prefix = {"enabled": "", "disabled": "no ", "default": "default "}[
+                row["snmp-link-status"]
+            ]
+            keyword = row.get(
+                "eos-trap-keyword", "link-change" if profile == "eos" else "link-status"
+            )
+            commands.append(f"{prefix}snmp trap {keyword}")
+        result[row["name"]] = commands
+    return result
 
 
 def _command(profile, state):
@@ -255,7 +320,9 @@ def _command(profile, state):
         elif state == "default":
             command += " default"
     else:
-        command = "logging event link-status"
+        command = (
+            "logging events link-status" if profile == "iosxr" else "logging event link-status"
+        )
         if state == "disabled":
             command = "no " + command
         elif state == "default":

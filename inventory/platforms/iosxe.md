@@ -61,8 +61,8 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Syslog | V | [local-readback 1140](#source-1140) · [local-readback 1181](#source-1181) | [Path](../schema/search.md#match-iosxe-syslog) | [Vector 3](../../fixtures/typed/iosxe.json#L2018) · [Strict 4](../../fixtures/research/iosxe.json#L157) | Buffer, severity, facility, remote transport, VRF, timestamps and rate limit |
-| SNMP | V | [local-readback 1335](#source-1335) | [Path](../schema/search.md#match-iosxe-snmp) | [Vector 2](../../fixtures/typed/iosxe.json#L1799) · [Strict 11](../../fixtures/research/iosxe.json#L346) · [Inspect 1](../../fixtures/research/iosxe.json#L150) | v2c/v3, views, groups, contexts, trap targets, informs and source |
+| Syslog | V | [local-readback 1140](#source-1140) · [local-readback 1181](#source-1181) | [Path](../schema/search.md#match-iosxe-syslog) | [Vector 3](../../fixtures/typed/iosxe.json#L2018) · [Strict 4](../../fixtures/research/iosxe.json#L157) | Buffer, severity, facility, remote transport, VRF, timestamps, rate limit and per-interface link event logging |
+| SNMP | V | [local-readback 1335](#source-1335) | [Path](../schema/search.md#match-iosxe-snmp) | [Vector 2](../../fixtures/typed/iosxe.json#L1799) · [Strict 14](../../fixtures/research/iosxe.json#L346) · [Inspect 1](../../fixtures/research/iosxe.json#L150) | v2c/v3, views, groups, contexts, trap targets, informs, source and per-interface link traps |
 | NetFlow and IPFIX | P | — | [Path](../schema/search.md#match-iosxe-netflow-and-ipfix) | [Strict 5](../../fixtures/research/iosxe.json#L73) | Records, exporters, caches, sampling, templates and direction |
 | sFlow | ? | [caveat 1033](#source-1033) | — | — | Collectors, polling, agent ID, ingress/egress and sample rates |
 | SPAN and ERSPAN | P | — | [Path](../schema/search.md#match-iosxe-span-and-erspan) | [Strict 3](../../fixtures/research/iosxe.json#L479) | Local, remote, tunnel session ID, filtering, truncation and replication |

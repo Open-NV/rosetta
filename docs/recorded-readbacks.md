@@ -111,6 +111,8 @@ historical fragments below remain unchanged.
 
 ## cEOS campaign reports
 
+The [interface alert trial](../fixtures/captures/eos/interface-events/trial-1.json) checks the SNMP and logging settings independently across three ports. Run `python -m pytest -q tests/opennv/test_common_link_alerts.py` to compare the filtered output with the three requested configurations. This check covers configuration readback only.
+
 The [static Ethernet unicast trial](static-fdb.md#static-unicast-across-access-and-trunk-ports)
 includes two independent samples in each of five states. Its
 [offline replay](../tests/opennv/test_eos_fdb_transition.py) checks the
@@ -136,12 +138,12 @@ The [per-trial ledger](../inventory/eos-campaigns.psv) pins each report digest, 
 
 | Recorded result | Checks | What to investigate |
 |---|---:|---|
-| Selected lines matched | 579 | Confirm dependencies and behavior before using any setting. |
+| Selected lines matched | 590 | Confirm dependencies and behavior before using any setting. |
 | CLI rejected a command | 59 | Check image, interface type, mode and release prerequisites. |
 | Unexpected prompt | 46 | Verify the runner recognized the right mode before interpreting acceptance. |
-| Expected lines missing after accepted commands | 50 | Inspect scope, defaults, syntax normalization and active state. |
+| Expected lines missing after accepted commands | 52 | Inspect scope, defaults, syntax normalization and active state. |
 
-The archive covers 734 attempts in 126 reports, including repeats. Of the 579 matches, 419 were identical, 120 produced equivalent structured data and 40 lacked a complete standalone comparison. Of the matched cases, 285 passed all offline checks.
+The archive covers 747 attempts in 128 reports, including repeats. Of the 590 matches, 429 were identical, 121 produced equivalent structured data and 40 lacked a complete standalone comparison. Of the matched cases, 285 passed all offline checks.
 
 The [shared switch trial](../lab/README.md#reuse-one-arista-switch-for-several-checks) repeated 75 of these checks in one boot. All 75 outcomes matched the original reports, including eight failures. The totals above count only the original reports.
 

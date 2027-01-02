@@ -6,12 +6,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [256](../fixtures/typed/ios.json) | [649](../fixtures/research/ios.json) | 637 | 0 | 168 |
-| iosxe | [303](../fixtures/typed/iosxe.json) | [895](../fixtures/research/iosxe.json) | 858 | 0 | 188 |
-| iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [354](../fixtures/research/iosxe_sdwan.json) | 333 | 0 | 109 |
-| nxos | [249](../fixtures/typed/nxos.json) | [523](../fixtures/research/nxos.json) | 499 | 0 | 154 |
-| iosxr | [192](../fixtures/typed/iosxr.json) | [603](../fixtures/research/iosxr.json) | 528 | 52 | 148 |
-| eos | [274](../fixtures/typed/eos.json) | [719](../fixtures/research/eos.json) | 700 | 0 | 174 |
+| ios | [256](../fixtures/typed/ios.json) | [652](../fixtures/research/ios.json) | 640 | 0 | 169 |
+| iosxe | [303](../fixtures/typed/iosxe.json) | [898](../fixtures/research/iosxe.json) | 861 | 0 | 189 |
+| iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [357](../fixtures/research/iosxe_sdwan.json) | 336 | 0 | 110 |
+| nxos | [249](../fixtures/typed/nxos.json) | [526](../fixtures/research/nxos.json) | 502 | 0 | 155 |
+| iosxr | [192](../fixtures/typed/iosxr.json) | [604](../fixtures/research/iosxr.json) | 529 | 52 | 149 |
+| eos | [274](../fixtures/typed/eos.json) | [724](../fixtures/research/eos.json) | 705 | 0 | 175 |
 | sonic | [147](../fixtures/typed/sonic.json) | [789](../fixtures/research/sonic.json) | 777 | 0 | 213 |
 | vyos | [260](../fixtures/typed/vyos.json) | [691](../fixtures/research/vyos.json) | 680 | 0 | 191 |
 
@@ -668,6 +668,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-epc-v4-out | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/epc/command/epc-cr-book/epc-cr-m1.html) |
 | ios-epc-v6-in | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/epc/command/epc-cr-book/epc-cr-m1.html) |
 | ios-epc-v6-both | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/epc/command/epc-cr-book/epc-cr-m1.html) |
+| ios-port-events-quiet | interface-link-traps | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/command/nm-snmp-cr-book/nm-snmp-cr-s5.pdf#page=60) |
+| ios-port-events-separate | interface-link-traps | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/command/nm-snmp-cr-book/nm-snmp-cr-s5.pdf#page=60) |
+| ios-port-events-mixed | interface-link-traps | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/command/nm-snmp-cr-book/nm-snmp-cr-s5.pdf#page=60) |
 
 ## iosxe
 
@@ -1568,6 +1571,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-epc-ipv6-pair | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/command_reference/b_1712_9300_cr/network_management_commands.html) |
 | iosxe-epc-ipv6-any | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/command_reference/b_1712_9300_cr/network_management_commands.html) |
 | iosxe-epc-ipv6-udp | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/command_reference/b_1712_9300_cr/network_management_commands.html) |
+| iosxe-port-events-quiet | interface-link-traps | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/command/nm-snmp-cr-book/nm-snmp-cr-s5.pdf#page=60) |
+| iosxe-port-events-separate | interface-link-traps | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/command/nm-snmp-cr-book/nm-snmp-cr-s5.pdf#page=60) |
+| iosxe-port-events-mixed | interface-link-traps | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/command/nm-snmp-cr-book/nm-snmp-cr-s5.pdf#page=60) |
 
 ## iosxe_sdwan
 
@@ -1927,6 +1933,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-epc-v6-excluded-port | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html) |
 | iosxe-sdwan-epc-v6-number | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html) |
 | iosxe-sdwan-epc-v6-udp-number | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html) |
+| iosxe-sdwan-port-events-quiet | interface-link-traps | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-snmp-commands.html) |
+| iosxe-sdwan-port-events-separate | interface-link-traps | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-snmp-commands.html) |
+| iosxe-sdwan-port-events-mixed | interface-link-traps | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-snmp-commands.html) |
 
 ## nxos
 
@@ -2455,6 +2464,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-ripng-poison-reverse-on | rip | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-configuring-ripng.html) |
 | nxos-ripng-poison-reverse-off | rip | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-configuring-ripng.html) |
 | nxos-rip-dual-stack-poison-reverse-contrast | rip | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-configuring-ripng.html) |
+| nxos-port-events-quiet | interface-link-traps | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/106x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-106x.pdf#page=311) |
+| nxos-port-events-separate | interface-link-traps | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/106x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-106x.pdf#page=311) |
+| nxos-port-events-mixed | interface-link-traps | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/106x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-106x.pdf#page=311) |
 
 ## iosxr
 
@@ -3063,6 +3075,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-rip-poison-reverse | rip | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/configuration-guide/routing-config-cisco8000/implementing-rip/configure-rip.html) |
 | iosxr-rip-poison-and-split-two-ports | rip | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/configuration-guide/routing-config-cisco8000/implementing-rip/configure-rip.html) |
 | iosxr-rip-two-port-explicit-opposites | rip | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/b-ncs5500-routing-cli-reference/m-rip-commands-fretta.html) |
+| iosxr-port-events-bundles | interface-link-logging | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-monitoring/b-system-monitoring-cr-cisco8k/logging_services_commands.pdf#page=19) |
 
 ## eos
 
@@ -3787,6 +3800,11 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-macsec-shared-policy-two-ports | macsec-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
 | eos-macsec-distinct-policies-two-ports | macsec-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
 | eos-macsec-xpn256-lab-ethernet2 | macsec-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
+| eos-port-events-quiet | interface-link-traps | Typed | [Source](https://www.arista.com/en/um-eos/eos-snmp) |
+| eos-port-events-separate | interface-link-traps | Typed | [Source](https://www.arista.com/en/um-eos/eos-snmp) |
+| eos-port-events-mixed | interface-link-traps | Typed | [Source](https://www.arista.com/en/um-eos/eos-snmp) |
+| eos-port-events-reset | interface-link-traps | Typed | [Source](https://www.arista.com/en/um-eos/eos-snmp) |
+| eos-port-events-status | interface-link-traps | Typed | [Source](https://www.arista.com/assets/data/docs/Manuals/EOS-4.17.2F-Manual.pdf#page=2189) |
 
 ## sonic
 

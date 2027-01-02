@@ -62,8 +62,8 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Syslog | V | — | [Path](../schema/search.md#match-nxos-syslog) | [Strict 11](../../fixtures/research/nxos.json#L122) | Buffer, severity, facility, remote transport, VRF, timestamps and rate limit |
-| SNMP | V | — | [Path](../schema/search.md#match-nxos-snmp) | [Vector 2](../../fixtures/typed/nxos.json#L1511) · [Strict 1](../../fixtures/research/nxos.json#L339) · [Inspect 2](../../fixtures/research/nxos.json#L101) | v2c/v3, views, groups, contexts, trap targets, informs and source |
+| Syslog | V | — | [Path](../schema/search.md#match-nxos-syslog) | [Strict 11](../../fixtures/research/nxos.json#L122) | Buffer, severity, facility, remote transport, VRF, timestamps, rate limit and per-interface link event logging |
+| SNMP | V | — | [Path](../schema/search.md#match-nxos-snmp) | [Vector 2](../../fixtures/typed/nxos.json#L1511) · [Strict 4](../../fixtures/research/nxos.json#L339) · [Inspect 2](../../fixtures/research/nxos.json#L101) | v2c/v3, views, groups, contexts, trap targets, informs, source and per-interface link traps |
 | NetFlow and IPFIX | P | — | [Path](../schema/search.md#match-nxos-netflow-and-ipfix) | [Strict 3](../../fixtures/research/nxos.json#L759) | Records, exporters, caches, sampling, templates and direction |
 | sFlow | P | — | [Path](../schema/search.md#match-nxos-sflow) | [Strict 1](../../fixtures/research/nxos.json#L773) | Collectors, polling, agent ID, ingress/egress and sample rates |
 | SPAN and ERSPAN | P | — | — | [Strict 4](../../fixtures/research/nxos.json#L780) | Local, remote, tunnel session ID, filtering, truncation and replication |

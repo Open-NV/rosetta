@@ -1,0 +1,179 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-interface-events-v1",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "ethernet1-disable-snmp-and-logging-events",
+      "expected_readback": [
+        "interface Ethernet1",
+        "description LAB-INTERFACE-EVENTS-ETHERNET1",
+        "no snmp trap link-change",
+        "no logging event link-status"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "description LAB-INTERFACE-EVENTS-ETHERNET1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "no snmp trap link-change",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "no logging event link-status",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet1",
+        "description LAB-INTERFACE-EVENTS-ETHERNET1",
+        "no logging event link-status",
+        "no snmp trap link-change"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "ethernet2-disable-snmp-events",
+      "expected_readback": [
+        "interface Ethernet2",
+        "description LAB-INTERFACE-EVENTS-ETHERNET2",
+        "no snmp trap link-change"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet2",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "description LAB-INTERFACE-EVENTS-ETHERNET2",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "no snmp trap link-change",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet2",
+        "description LAB-INTERFACE-EVENTS-ETHERNET2",
+        "no snmp trap link-change"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "ethernet3-disable-logging-events",
+      "expected_readback": [
+        "interface Ethernet3",
+        "description LAB-INTERFACE-EVENTS-ETHERNET3",
+        "no logging event link-status"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet3",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "description LAB-INTERFACE-EVENTS-ETHERNET3",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "no logging event link-status",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet3",
+        "description LAB-INTERFACE-EVENTS-ETHERNET3",
+        "no logging event link-status"
+      ],
+      "missing": [],
+      "status": "passed"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "passed",
+  "captured_utc": "2027-01-02T05:47:48.773486+00:00"
+}

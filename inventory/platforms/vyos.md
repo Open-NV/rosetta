@@ -61,8 +61,8 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Syslog | V | [local-readback 210](#source-210) | [Path](../schema/search.md#match-vyos-syslog) | [Strict 2](../../fixtures/research/vyos.json#L185) | Buffer, severity, facility, remote transport, VRF, timestamps and rate limit |
-| SNMP | V | [local-incomplete 1225](#source-1225) · [local-readback 1230](#source-1230) | [Path](../schema/search.md#match-vyos-snmp) | [Vector 2](../../fixtures/typed/vyos.json#L1117) · [Strict 1](../../fixtures/research/vyos.json#L360) · [Inspect 1](../../fixtures/research/vyos.json#L171) | v2c/v3, views, groups, contexts, trap targets, informs and source |
+| Syslog | V | [local-readback 210](#source-210) | [Path](../schema/search.md#match-vyos-syslog) | [Strict 2](../../fixtures/research/vyos.json#L185) | Buffer, severity, facility, remote transport, VRF, timestamps, rate limit and per-interface link event logging |
+| SNMP | V | [local-incomplete 1225](#source-1225) · [local-readback 1230](#source-1230) | [Path](../schema/search.md#match-vyos-snmp) | [Vector 2](../../fixtures/typed/vyos.json#L1117) · [Strict 1](../../fixtures/research/vyos.json#L360) · [Inspect 1](../../fixtures/research/vyos.json#L171) | v2c/v3, views, groups, contexts, trap targets, informs, source and per-interface link traps |
 | NetFlow and IPFIX | V | [local-readback 1102](#source-1102) · [local-readback 1103](#source-1103) | [Path](../schema/search.md#match-vyos-netflow-and-ipfix) | [Strict 39](../../fixtures/research/vyos.json#L647) | Records, exporters, caches, sampling, templates and direction |
 | sFlow | V | [local-readback 529](#source-529) | [Path](../schema/search.md#match-vyos-sflow) | [Strict 2](../../fixtures/research/vyos.json#L1151) | Collectors, polling, agent ID, ingress/egress and sample rates |
 | SPAN and ERSPAN | P | — | [Path](../schema/search.md#match-vyos-span-and-erspan) | [Strict 2](../../fixtures/research/vyos.json#L1039) | Local, remote, tunnel session ID, filtering, truncation and replication |

@@ -798,6 +798,8 @@ def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str
         manifest_path = SWITCH_CASE_SET_PATH.with_name("fabric-v1.json")
     elif case_set_id == "eos-access-v1":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("access-v1.json")
+    elif case_set_id == "eos-interface-events-v1":
+        manifest_path = Path(__file__).with_name("interface-events-v1.json")
     elif case_set_id == "eos-mirror-security-v1":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("mirror-security-v1.json")
     elif case_set_id == "eos-interconnect-dci-v1":
@@ -1313,6 +1315,7 @@ def run_campaign(
             "eos-esi-v1",
             "eos-esi-v2",
             "eos-access-v1",
+            "eos-interface-events-v1",
         }
         for case in cases:
             result = new_case_report(case)

@@ -17421,6 +17421,117 @@
       }
     }
   },
+  "ios-port-events-mixed": {
+    "native_sha256": "3764aaa7c00a161f7cd73256648f86fabbca912a10aef5c72380fc07a262d6cd",
+    "statements": 6,
+    "syntax_sha256": "b05c48afccb1da4931892b922167a51770ec46b574329732fb2dfa761f1a3be6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interface-logging": {
+          "global-event": [],
+          "interface": [
+            {
+              "link-status": "disabled",
+              "name": "GigabitEthernet0/1",
+              "snmp-link-status": "enabled"
+            },
+            {
+              "link-status": "enabled",
+              "name": "GigabitEthernet0/2",
+              "snmp-link-status": "disabled"
+            }
+          ],
+          "profile": "ios"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/1"
+              },
+              "name": "GigabitEthernet0/1"
+            },
+            {
+              "config": {
+                "name": "GigabitEthernet0/2"
+              },
+              "name": "GigabitEthernet0/2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-port-events-quiet": {
+    "native_sha256": "28674ce233a77075d1cceeb125c7b9b105029a6381755306ecc1c955ca3ad2f3",
+    "statements": 4,
+    "syntax_sha256": "6239d036ef4caa883f451ab6aa78a73a82133d81fe9fe7726e35f9f3cb5ccb9a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interface-logging": {
+          "global-event": [],
+          "interface": [
+            {
+              "link-status": "disabled",
+              "name": "GigabitEthernet0/1",
+              "snmp-link-status": "disabled"
+            }
+          ],
+          "profile": "ios"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "ACCESS",
+                "name": "GigabitEthernet0/1"
+              },
+              "name": "GigabitEthernet0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-port-events-separate": {
+    "native_sha256": "f7ebe6d4a860e76a4c1539a05bcb2d41d9f1366e231cd1f38a5db913aec937b3",
+    "statements": 4,
+    "syntax_sha256": "224e5e7e308d1726cce8ee9e4d95e9bad9a0973f6814670747312929bf7184fb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interface-logging": {
+          "global-event": [],
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "snmp-link-status": "disabled"
+            },
+            {
+              "link-status": "disabled",
+              "name": "GigabitEthernet0/2"
+            }
+          ],
+          "profile": "ios"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/1"
+              },
+              "name": "GigabitEthernet0/1"
+            },
+            {
+              "config": {
+                "name": "GigabitEthernet0/2"
+              },
+              "name": "GigabitEthernet0/2"
+            }
+          ]
+        }
+      }
+    }
+  },
   "ios-port-security": {
     "native_sha256": "bea2010eb3413624e49aae0d3891e43494309c6772267e9506da831280f2e876",
     "statements": 5,

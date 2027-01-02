@@ -5222,3 +5222,21 @@ iosxe-sdwan-epc-v6-tcp-bounds|Packet capture
 iosxe-sdwan-epc-v6-excluded-port|Packet capture
 iosxe-sdwan-epc-v6-number|Packet capture
 iosxe-sdwan-epc-v6-udp-number|Packet capture
+ios-port-events-quiet|SNMP
+ios-port-events-separate|SNMP
+ios-port-events-mixed|SNMP
+iosxe-port-events-quiet|SNMP
+iosxe-port-events-separate|SNMP
+iosxe-port-events-mixed|SNMP
+iosxe-sdwan-port-events-quiet|SNMP
+iosxe-sdwan-port-events-separate|SNMP
+iosxe-sdwan-port-events-mixed|SNMP
+nxos-port-events-quiet|SNMP
+nxos-port-events-separate|SNMP
+nxos-port-events-mixed|SNMP
+eos-port-events-quiet|SNMP
+eos-port-events-separate|SNMP
+eos-port-events-mixed|SNMP
+eos-port-events-reset|SNMP
+eos-port-events-status|SNMP
+iosxr-port-events-bundles|Syslog

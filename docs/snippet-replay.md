@@ -3,6 +3,9 @@
 Run these commands from the [development checkout](project-guide.md#try-it-offline). They use saved configurations and never start a guest or connect to a device.
 
 ```sh
+python -m pytest -q tests/opennv/test_common_*.py
+python -m tools.replay_snippets --common --jobs 3
+python -m tools.replay_snippets --common --platform nxos
 python -m tools.replay_snippets --feature 'Domain and resolver' --feature 'DNS proxy and forwarding' --jobs 2
 python -m tools.replay_snippets --feature 'Application optimization' --jobs 2
 python -m tools.replay_snippets --platform iosxe --feature 'GRE and IP tunnels'

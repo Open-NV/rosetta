@@ -2,7 +2,7 @@
 
 Rosetta checks network configuration files and translates supported settings between operating systems. The commands below work offline and leave your devices unchanged.
 
-**Pre-alpha.** Review the output and test it in a lab before deploying it.
+**Pre-alpha.** Review the output and test it in a lab before deploying it. See [what we’re testing first](inventory/common.md).
 
 **Help test Rosetta with real production configs.** We developed and tested most features in virtual labs. [Try an authorized copy offline](#help-test-rosetta-on-real-networks) and [contribute a sanitized example](CONTRIBUTING.md#share-a-production-example). Tell us what worked, what changed or what Rosetta missed. Keep the original file private.
 

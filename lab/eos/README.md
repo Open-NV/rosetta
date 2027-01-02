@@ -16,6 +16,8 @@ Run `bash lab/eos/run.sh acl-icmp` to compare routed traffic and first contact w
 
 See the [ND timer, GRE, SNMP and standard ACL trials](../../docs/eos-access-edge.md) for the fixed input, observed ordering and limits of each test.
 
+Use `bash lab/eos/run.sh campaign-interface-events` to compare [per-port SNMP traps and logging](../../docs/interface-logging.md) on three isolated Ethernet interfaces. The [saved report](../../fixtures/captures/eos/interface-events/trial-1.json) contains selected settings only.
+
 This directory prepares an ARM-native cEOS-lab 4.35.8M Docker runner. It uses `~/Downloads/cEOSarm-lab-4.35.8M.tar.xz` by default. Set `EOS_ARCHIVE_PATH` to use another local path. The runner verifies the adjacent `.sha512sum` file and expected SHA-512 before importing it as `opennv-rosetta-eos:4.35.8M` when the explicit `load` command runs.
 
 The runner creates the container with `--network none`, one CPU, a 3 GiB memory limit with no swap, a private cgroup namespace, and an isolated network namespace. It requests `NET_ADMIN`, `SYS_ADMIN`, `SYS_NICE`, and `SYS_RESOURCE`. The container is not privileged. A container-local tmpfs at `/sys/fs/cgroup` is used to mount cgroup2 inside the private namespace. No Docker socket, host network, host directory or host cgroup path is mounted. Routing mode also needs local TUN/TAP support. Raw serial and process diagnostics stay in private files outside the repository. After verification, the repository capture contains candidate commands, filtered actual running-config lines, and a separate `no shutdown` note.

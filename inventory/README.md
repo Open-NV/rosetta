@@ -75,8 +75,8 @@ A one-guest run can prove that a particular build accepted and retained a comman
 
 | Feature | IOS | XE | XE SD-WAN | NX-OS | XR | EOS | SONiC | VyOS | Variations to check |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| Syslog | V | V | C | V | V | V | V | V | Buffer, severity, facility, remote transport, VRF, timestamps and rate limit |
-| SNMP | V | V | C | V | V | V | V | V | v2c/v3, views, groups, contexts, trap targets, informs and source |
+| Syslog | V | V | C | V | V | V | V | V | Buffer, severity, facility, remote transport, VRF, timestamps, rate limit and per-interface link event logging |
+| SNMP | V | V | C | V | V | V | V | V | v2c/v3, views, groups, contexts, trap targets, informs, source and per-interface link traps |
 | NetFlow and IPFIX | P | P | C | P | P | P | ? | V | Records, exporters, caches, sampling, templates and direction |
 | sFlow | H | ? | ? | P | P | P | P | V | Collectors, polling, agent ID, ingress/egress and sample rates |
 | SPAN and ERSPAN | X | P | H | P | P | P | P | P | Local, remote, tunnel session ID, filtering, truncation and replication |

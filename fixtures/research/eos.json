@@ -5031,5 +5031,40 @@
     "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
     "assumption": "EOS single-port XPN-256 profile LAB on physical Ethernet2. Verify target model, release and MACsec license; no keys are included.",
     "native": "mac security\n profile LAB\n  cipher aes256-gcm-xpn\n  mka key-server priority 32\n !\n!\ninterface Ethernet2\n mac security profile LAB\n"
+  },
+  {
+    "id": "eos-port-events-quiet",
+    "feature": "interface-link-traps",
+    "source": "https://www.arista.com/en/um-eos/eos-snmp",
+    "assumption": "Suppress link notifications and interface logging independently. The lab checked selected no forms. Enabling a default may remove the command from the running configuration.",
+    "native": "interface Ethernet1\n description ACCESS\n no snmp trap link-change\n no logging event link-status\n"
+  },
+  {
+    "id": "eos-port-events-separate",
+    "feature": "interface-link-traps",
+    "source": "https://www.arista.com/en/um-eos/eos-snmp",
+    "assumption": "Leave unspecified controls absent on each port. The lab checked selected no forms. Enabling a default may remove the command from the running configuration.",
+    "native": "interface Ethernet1\n no snmp trap link-change\n!\ninterface Ethernet2\n no logging event link-status\n"
+  },
+  {
+    "id": "eos-port-events-mixed",
+    "feature": "interface-link-traps",
+    "source": "https://www.arista.com/en/um-eos/eos-snmp",
+    "assumption": "Set the two controls to opposite states on two ports. The lab checked selected no forms. Enabling a default may remove the command from the running configuration.",
+    "native": "interface Ethernet1\n snmp trap link-change\n no logging event link-status\n!\ninterface Ethernet2\n no snmp trap link-change\n logging event link-status\n"
+  },
+  {
+    "id": "eos-port-events-reset",
+    "feature": "interface-link-traps",
+    "source": "https://www.arista.com/en/um-eos/eos-snmp",
+    "assumption": "A reset may disappear from the running configuration. Neither default is an explicit disable.",
+    "native": "interface Ethernet1\n default snmp trap link-change\n default logging event link-status\n"
+  },
+  {
+    "id": "eos-port-events-status",
+    "feature": "interface-link-traps",
+    "source": "https://www.arista.com/assets/data/docs/Manuals/EOS-4.17.2F-Manual.pdf#page=2189",
+    "assumption": "Preserve the documented 4.17.2F spelling on import. Check the installed EOS version before applying.",
+    "native": "interface Ethernet1\n no snmp trap link-status\n"
   }
 ]

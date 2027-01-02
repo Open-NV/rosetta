@@ -1,4 +1,45 @@
-# Interface link-status logging
+# Interface link traps and logging
+
+## Keep the two settings independent
+
+These two commands are common on access ports. The first suppresses interface link notifications sent through SNMP. The second suppresses link event logging on that interface. Neither command shuts down the port.
+
+```text
+interface GigabitEthernet1/0/1
+ description ACCESS
+ no snmp trap link-status
+ no logging event link-status
+```
+
+Rosetta reads these [IOS XE](../fixtures/common/iosxe.cfg) commands into two separate settings. The selected row under `opennv-rosetta:device/interface-logging/interface` looks like this.
+
+```json
+{
+  "name": "GigabitEthernet1/0/1",
+  "snmp-link-status": "disabled",
+  "link-status": "disabled"
+}
+```
+
+Omitting one command leaves its field absent. That preserves the distinction between an inherited setting and an explicit override. Rosetta checks both changes separately when comparing a configuration with device output. OpenConfig export rejects this extension to avoid dropping either setting.
+
+| OS | SNMP suppression | Link logging suppression |
+|---|---|---|
+| [Cisco IOS and standalone IOS XE](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/command/nm-snmp-cr-book/nm-snmp-cr-s5.pdf#page=60) | `no snmp trap link-status` | `no logging event link-status` |
+| [Managed XE](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-snmp-commands.html) | `no snmp trap link-status` | Same syntax as standalone XE is an offline assumption. Check the Manager preview. |
+| [Nexus 9000](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/106x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-106x.pdf#page=311) | `no snmp trap link-status` | `no logging event port link-status` removes a port override. Check the global setting. |
+| [Arista EOS](https://www.arista.com/en/um-eos/eos-snmp) | `no snmp trap link-change` | `no logging event link-status` |
+| [Cisco IOS XR](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-monitoring/b-system-monitoring-cr-cisco8k/logging_services_commands.pdf#page=19) | Outside this projection | `no logging events link-status` on a bundle or supported Ethernet subinterface |
+
+The [earlier EOS command reference](https://www.arista.com/assets/data/docs/Manuals/EOS-4.17.2F-Manual.pdf#page=2189) uses `snmp trap link-status`. Rosetta retains that spelling if present. Global SNMP receiver settings, trap generation and interface overrides are separate. The interface parser rejects ambiguous duplicates and out-of-scope suffixes.
+
+## What the switch returned
+
+On [cEOSarm 4.35.8M](../fixtures/captures/eos/interface-events/trial-1.json), Ethernet1 returned both suppression commands. Ethernet2 returned the requested SNMP setting and Ethernet3 the requested logging setting. Only requested lines were collected. The lab had no SNMP manager or remote syslog collector. Delivery during a port flap still needs a separate test.
+
+Replay the [stored checks](../tests/opennv/test_common_link_alerts.py) with `python -m pytest -q tests/opennv/test_common_link_alerts.py`. To repeat the [isolated switch experiment](../lab/eos/README.md), use `bash lab/eos/run.sh campaign-interface-events`.
+
+## Logging scopes
 
 This projection covers the documented native settings that enable, disable, or
 inherit link up and down event logging. It keeps global controls separate from

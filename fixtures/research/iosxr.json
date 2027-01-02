@@ -4219,5 +4219,12 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/b-ncs5500-routing-cli-reference/m-rip-commands-fretta.html",
     "assumption": "IOS XR RIP Ethernet interface contrast. The first disables split horizon and configures poison reverse (which is ignored while split horizon is disabled). The second explicitly restores split horizon and leaves poison reverse unconfigured.",
     "native": "interface GigabitEthernet0/0/0/0\n ipv4 address 192.0.2.1 255.255.255.252\n!\ninterface GigabitEthernet0/0/0/1\n ipv4 address 192.0.2.5 255.255.255.252\n!\nrouter rip\n interface GigabitEthernet0/0/0/0\n  split-horizon disable\n  poison-reverse\n interface GigabitEthernet0/0/0/1\n  no split-horizon disable\n  no poison-reverse\n"
+  },
+  {
+    "id": "iosxr-port-events-bundles",
+    "feature": "interface-link-logging",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-monitoring/b-system-monitoring-cr-cisco8k/logging_services_commands.pdf#page=19",
+    "assumption": "Bundle override only. No physical member behavior, SNMP trap change or working bundle is assumed.",
+    "native": "interface Bundle-Ether10\n no logging events link-status\n!\ninterface Bundle-Ether20\n logging events link-status\n"
   }
 ]

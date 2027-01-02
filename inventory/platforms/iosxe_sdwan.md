@@ -60,8 +60,8 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Syslog | C | [documented 167](#source-167) | [Path](../schema/search.md#match-iosxe_sdwan-syslog) | [Vector 3](../../fixtures/typed/iosxe_sdwan.json#L3384) · [Strict 2](../../fixtures/research/iosxe_sdwan.json#L73) | Buffer, severity, facility, remote transport, VRF, timestamps and rate limit |
-| SNMP | C | [documented 197](#source-197) | [Path](../schema/search.md#match-iosxe_sdwan-snmp) | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L3230) · [Strict 7](../../fixtures/research/iosxe_sdwan.json#L346) | v2c/v3, views, groups, contexts, trap targets, informs and source |
+| Syslog | C | [documented 167](#source-167) | [Path](../schema/search.md#match-iosxe_sdwan-syslog) | [Vector 3](../../fixtures/typed/iosxe_sdwan.json#L3384) · [Strict 2](../../fixtures/research/iosxe_sdwan.json#L73) | Buffer, severity, facility, remote transport, VRF, timestamps, rate limit and per-interface link event logging |
+| SNMP | C | [documented 197](#source-197) | [Path](../schema/search.md#match-iosxe_sdwan-snmp) | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L3230) · [Strict 10](../../fixtures/research/iosxe_sdwan.json#L346) | v2c/v3, views, groups, contexts, trap targets, informs, source and per-interface link traps |
 | NetFlow and IPFIX | C | — | [Path](../schema/search.md#match-iosxe_sdwan-netflow-and-ipfix) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L696) | Records, exporters, caches, sampling, templates and direction |
 | sFlow | ? | [caveat 1034](#source-1034) | — | — | Collectors, polling, agent ID, ingress/egress and sample rates |
 | SPAN and ERSPAN | H | [caveat 541](#source-541) · [caveat 589](#source-589) | [Path](../schema/search.md#match-iosxe_sdwan-span-and-erspan) | — | Local, remote, tunnel session ID, filtering, truncation and replication |

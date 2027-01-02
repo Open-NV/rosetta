@@ -149,6 +149,7 @@ def saved_research_states(research):
 def generate(jobs=1, *, from_baselines=False):
     if __package__:
         from .case_workers import ordered_results
+        from .common_scope import report as common_report
         from .evidence import hardware_plan, matrix
         from .feature_paths import guide, references
         from .operations import guide as operation_guide
@@ -158,6 +159,7 @@ def generate(jobs=1, *, from_baselines=False):
         from .readme_features import readme_tables
     else:
         from case_workers import ordered_results
+        from common_scope import report as common_report
         from evidence import hardware_plan, matrix
         from feature_paths import guide, references
         from operations import guide as operation_guide
@@ -174,6 +176,7 @@ def generate(jobs=1, *, from_baselines=False):
     hints = references({row["feature"]: row for row in rows}, PLATFORMS)
     gaps, summary_md = qualification(csv_data, ops, hints)
     yield INV / "gaps.csv", gaps
+    yield INV / "common.md", common_report(gaps)
     readme = BASE / "README.md"
     yield readme, readme_tables(readme.read_text(), gaps)
     yield INV / "unresolved-references.csv", unresolved_examples()

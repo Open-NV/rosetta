@@ -1,0 +1,63 @@
+{
+  "case_set_id": "eos-interface-events-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "LAB-INTERFACE-EVENTS-ETHERNET1",
+    "LAB-INTERFACE-EVENTS-ETHERNET2",
+    "LAB-INTERFACE-EVENTS-ETHERNET3",
+    "no snmp trap link-change",
+    "no logging event link-status"
+  ],
+  "cases": [
+    {
+      "id": "ethernet1-disable-snmp-and-logging-events",
+      "source": "https://www.arista.com/en/um-eos/eos-switch-administration-commands",
+      "assumption": "cEOS 4.35.8M configuration readback only. The SNMP form is documented at https://www.arista.com/en/um-eos/eos-snmp. The SNMP manager and syslog receiver are absent; no notification or log delivery is tested.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "interface Ethernet1", "mode": "interface"},
+        {"command": "description LAB-INTERFACE-EVENTS-ETHERNET1", "mode": "interface"},
+        {"command": "no snmp trap link-change", "mode": "interface"},
+        {"command": "no logging event link-status", "mode": "interface"}
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "description LAB-INTERFACE-EVENTS-ETHERNET1",
+        "no snmp trap link-change",
+        "no logging event link-status"
+      ]
+    },
+    {
+      "id": "ethernet2-disable-snmp-events",
+      "source": "https://www.arista.com/en/um-eos/eos-snmp",
+      "assumption": "cEOS 4.35.8M configuration readback only. The SNMP manager is absent; no trap generation or delivery is tested.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "interface Ethernet2", "mode": "interface"},
+        {"command": "description LAB-INTERFACE-EVENTS-ETHERNET2", "mode": "interface"},
+        {"command": "no snmp trap link-change", "mode": "interface"}
+      ],
+      "expected": [
+        "interface Ethernet2",
+        "description LAB-INTERFACE-EVENTS-ETHERNET2",
+        "no snmp trap link-change"
+      ]
+    },
+    {
+      "id": "ethernet3-disable-logging-events",
+      "source": "https://www.arista.com/en/um-eos/eos-switch-administration-commands",
+      "assumption": "cEOS 4.35.8M configuration readback only. No link transition or syslog delivery is tested.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "interface Ethernet3", "mode": "interface"},
+        {"command": "description LAB-INTERFACE-EVENTS-ETHERNET3", "mode": "interface"},
+        {"command": "no logging event link-status", "mode": "interface"}
+      ],
+      "expected": [
+        "interface Ethernet3",
+        "description LAB-INTERFACE-EVENTS-ETHERNET3",
+        "no logging event link-status"
+      ]
+    }
+  ]
+}

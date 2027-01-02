@@ -6263,5 +6263,26 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/command_reference/b_1712_9300_cr/network_management_commands.html",
     "native": "monitor capture UDP6 interface GigabitEthernet1/0/3 out\nmonitor capture UDP6 match ipv6 protocol udp any host 2001:db8:2::53\nmonitor capture UDP6 buffer circular size 5\nmonitor capture UDP6 limit duration 10 packet-length 128\n",
     "assumption": "IPv6 protocol selector candidate based on the Catalyst grammar. Confirm UDP syntax and capture truncation on hardware."
+  },
+  {
+    "id": "iosxe-port-events-quiet",
+    "feature": "interface-link-traps",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/command/nm-snmp-cr-book/nm-snmp-cr-s5.pdf#page=60",
+    "assumption": "Suppress link notifications and interface logging independently. Check the interface and image against the IOS command reference and verify global trap targets.",
+    "native": "interface GigabitEthernet1/0/1\n description ACCESS\n no snmp trap link-status\n no logging event link-status\n"
+  },
+  {
+    "id": "iosxe-port-events-separate",
+    "feature": "interface-link-traps",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/command/nm-snmp-cr-book/nm-snmp-cr-s5.pdf#page=60",
+    "assumption": "Leave unspecified controls absent on each port. Check the interface and image against the IOS command reference and verify global trap targets.",
+    "native": "interface GigabitEthernet1/0/1\n no snmp trap link-status\n!\ninterface GigabitEthernet1/0/2\n no logging event link-status\n"
+  },
+  {
+    "id": "iosxe-port-events-mixed",
+    "feature": "interface-link-traps",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/command/nm-snmp-cr-book/nm-snmp-cr-s5.pdf#page=60",
+    "assumption": "Set the two controls to opposite states on two ports. Check the interface and image against the IOS command reference and verify global trap targets.",
+    "native": "interface GigabitEthernet1/0/1\n snmp trap link-status\n no logging event link-status\n!\ninterface GigabitEthernet1/0/2\n no snmp trap link-status\n logging event link-status\n"
   }
 ]

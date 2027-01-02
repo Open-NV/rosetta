@@ -1,0 +1,22 @@
+{
+  "DEVICE_METADATA": {
+    "localhost": {"hostname": "EDGE-SONIC"}
+  },
+  "PORT": {
+    "Ethernet0": {"description": "UPLINK", "admin_status": "up"},
+    "Ethernet4": {"description": "ACCESS VLAN 120", "admin_status": "up"}
+  },
+  "INTERFACE": {
+    "Ethernet0": {},
+    "Ethernet0|192.0.2.1/24": {}
+  },
+  "VLAN": {
+    "Vlan120": {"alias": "LAB_USERS", "vlanid": "120"}
+  },
+  "VLAN_MEMBER": {
+    "Vlan120|Ethernet4": {"tagging_mode": "untagged"}
+  },
+  "STATIC_ROUTE": {
+    "0.0.0.0/0": {"nexthop": "192.0.2.2"}
+  }
+}

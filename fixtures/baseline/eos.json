@@ -18003,6 +18003,177 @@
       }
     }
   },
+  "eos-port-events-mixed": {
+    "native_sha256": "ea56cb83ab0fb0b4e445b37236398338acabda9a49059c0aedd2a1c8ad1f458b",
+    "statements": 6,
+    "syntax_sha256": "40858e8ed807ea5675c5ef44a79c89869082c9afd29e7433b094cfd6cdce2b9b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interface-logging": {
+          "global-event": [],
+          "interface": [
+            {
+              "link-status": "disabled",
+              "name": "Ethernet1",
+              "snmp-link-status": "enabled"
+            },
+            {
+              "link-status": "enabled",
+              "name": "Ethernet2",
+              "snmp-link-status": "disabled"
+            }
+          ],
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            },
+            {
+              "config": {
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-port-events-quiet": {
+    "native_sha256": "0252c89100ae9351acd1275c2cf8917c28868b05cd1d7d786d7ae20e434d4cf8",
+    "statements": 4,
+    "syntax_sha256": "b3b52cccfdd8cd19ddae879b4d12ac81e97908323f8e9ded062b6bed4f8146ce",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interface-logging": {
+          "global-event": [],
+          "interface": [
+            {
+              "link-status": "disabled",
+              "name": "Ethernet1",
+              "snmp-link-status": "disabled"
+            }
+          ],
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "ACCESS",
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-port-events-reset": {
+    "native_sha256": "dc9c2a30519d68afab5e8bcc1e219a54ae62cb47ff64ec64fd317b45bfdcac0c",
+    "statements": 3,
+    "syntax_sha256": "b10818b14946802e18d8414709fb5ac19a6c60fe24d1ed5ac24922b2ddf821db",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interface-logging": {
+          "global-event": [],
+          "interface": [
+            {
+              "link-status": "default",
+              "name": "Ethernet1",
+              "snmp-link-status": "default"
+            }
+          ],
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-port-events-separate": {
+    "native_sha256": "dfaa5ab38fb9423f71d5ba5fb22cac23be71ea89a2d6cf1986432cccc8b3ef22",
+    "statements": 4,
+    "syntax_sha256": "bcf567d27723904f32e79304ddb008d64632959c27d37ae9ae945793b37720b7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interface-logging": {
+          "global-event": [],
+          "interface": [
+            {
+              "name": "Ethernet1",
+              "snmp-link-status": "disabled"
+            },
+            {
+              "link-status": "disabled",
+              "name": "Ethernet2"
+            }
+          ],
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            },
+            {
+              "config": {
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-port-events-status": {
+    "native_sha256": "a89435f6d21de9bbd36a9259b55b4c522a8dc7cfd76014cad3a773fe5261e63e",
+    "statements": 2,
+    "syntax_sha256": "5e47c9d7112c38be14c3a0dbc68bbf2c4cf870c831a54f3681f8339d191a687c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interface-logging": {
+          "global-event": [],
+          "interface": [
+            {
+              "eos-trap-keyword": "link-status",
+              "name": "Ethernet1",
+              "snmp-link-status": "disabled"
+            }
+          ],
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
   "eos-port-security": {
     "native_sha256": "7e7a217780b935702ebdc8c700a30788e33dc7dba2c2f7a6456c1438f3fe6290",
     "statements": 5,

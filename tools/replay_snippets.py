@@ -101,13 +101,21 @@ def read_inventory(root: Path) -> list[dict[str, str]]:
 
 
 def select(
-    root: Path, features: list[str], case_ids: list[str], platforms: list[str]
+    root: Path, features: list[str], case_ids: list[str], platforms: list[str], *, common=False
 ) -> list[dict]:
-    if not (features or case_ids or platforms):
+    if not (features or case_ids or platforms or common):
         raise ValueError("choose --feature, --case-id, --platform or --all")
     if set(platforms) - set(PLATFORMS):
         raise ValueError("unknown platform")
     rows = read_inventory(root)
+    if common:
+        from tools.common_scope import areas, select_rows
+
+        if features or case_ids:
+            raise ValueError("common accepts only platform and jobs filters")
+        scope = areas(root / "inventory/common.psv")
+        rows = select_rows(rows, scope)
+        features = list(scope)
     features, case_ids = set(features), set(case_ids)
     aliases = features - {row["feature"] for row in rows}
     # A successful syntax fingerprint alone cannot catch a regression in a
@@ -213,7 +221,9 @@ def select(
     missing = case_ids - {case["id"] for case in selected.values()}
     if missing:
         raise ValueError("unknown case ID for selection: " + ", ".join(sorted(missing)))
-    if features - matched:
+    # A platform-specific core replay may have no native cases for several
+    # topics. The roadmap lists them. Explicit feature filters stay strict.
+    if features - matched and not common:
         raise ValueError("feature matched no snippets: " + ", ".join(sorted(features - matched)))
     if not selected:
         raise ValueError("selection matched no snippets")
@@ -308,6 +318,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--feature", action="append", default=[], help="inventory feature or native fixture feature"
     )
+    parser.add_argument(
+        "--common", action="store_true", help="Replay the everyday network feature list"
+    )
     parser.add_argument("--case-id", action="append", default=[], help="fixture ID (repeatable)")
     parser.add_argument(
         "--platform",
@@ -323,12 +336,17 @@ def main(argv: list[str] | None = None) -> int:
         "--jobs", type=int, choices=range(1, 9), help="Worker processes (default automatic)"
     )
     args = parser.parse_args(argv)
+    if args.common and (args.all or args.feature or args.case_id):
+        parser.error("--common accepts only platform and jobs filters")
     if args.all:
         if args.platform or args.feature or args.case_id:
             parser.error("--all cannot be combined with filters")
         args.platform = list(PLATFORMS)
     try:
-        cases = select(ROOT, args.feature, args.case_id, args.platform)
+        if args.common:
+            cases = select(ROOT, [], [], args.platform, common=True)
+        else:
+            cases = select(ROOT, args.feature, args.case_id, args.platform)
     except (OSError, ValueError, KeyError) as exc:
         print(f"replay-snippets: {exc}", file=sys.stderr)
         return 2

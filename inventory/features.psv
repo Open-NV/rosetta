@@ -25,8 +25,8 @@ API|RESTCONF|Data paths, media types, PATCH, DELETE and errors|?|T|P|V|P|V|P|-
 API|gNMI and OpenConfig|Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE|?|V|?|V|V|V|V|?
 API|Vendor APIs|NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework|-|P|C|V|V|V|V|V
 API|Telemetry|Dial-in/out, subscriptions, sensor paths, encoding, TLS, sample intervals|?|V|C|V|V|V|V|P
-Visibility|Syslog|Buffer, severity, facility, remote transport, VRF, timestamps and rate limit|V|V|C|V|V|V|V|V
-Visibility|SNMP|v2c/v3, views, groups, contexts, trap targets, informs and source|V|V|C|V|V|V|V|V
+Visibility|Syslog|Buffer, severity, facility, remote transport, VRF, timestamps, rate limit and per-interface link event logging|V|V|C|V|V|V|V|V
+Visibility|SNMP|v2c/v3, views, groups, contexts, trap targets, informs, source and per-interface link traps|V|V|C|V|V|V|V|V
 Visibility|NetFlow and IPFIX|Records, exporters, caches, sampling, templates and direction|P|P|C|P|P|P|?|V
 Visibility|sFlow|Collectors, polling, agent ID, ingress/egress and sample rates|H|?|?|P|P|P|P|V
 Visibility|SPAN and ERSPAN|Local, remote, tunnel session ID, filtering, truncation and replication|X|P|H|P|P|P|P|P

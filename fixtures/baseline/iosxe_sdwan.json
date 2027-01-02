@@ -7684,6 +7684,117 @@
       }
     }
   },
+  "iosxe-sdwan-port-events-mixed": {
+    "native_sha256": "7f412af9513cc9bdfdc880c7646644254bb3bedc1426298da3816ecc40492380",
+    "statements": 6,
+    "syntax_sha256": "24e3bcf9e3777e09f4bd9d444d7a11e1130fee9be850bf324c9e409bbb1e7ce4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interface-logging": {
+          "global-event": [],
+          "interface": [
+            {
+              "link-status": "disabled",
+              "name": "GigabitEthernet0/0/0",
+              "snmp-link-status": "enabled"
+            },
+            {
+              "link-status": "enabled",
+              "name": "GigabitEthernet0/0/1",
+              "snmp-link-status": "disabled"
+            }
+          ],
+          "profile": "iosxe_sdwan"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/0/0"
+              },
+              "name": "GigabitEthernet0/0/0"
+            },
+            {
+              "config": {
+                "name": "GigabitEthernet0/0/1"
+              },
+              "name": "GigabitEthernet0/0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-port-events-quiet": {
+    "native_sha256": "002669e28af3cbe99be778f38266c81302643088aa251e2663887f1f5570ba7b",
+    "statements": 4,
+    "syntax_sha256": "3d7c16ac76ea516cc9b55c2fb48f8fbec4d3a4b35ce2a613abd01a0a439b9290",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interface-logging": {
+          "global-event": [],
+          "interface": [
+            {
+              "link-status": "disabled",
+              "name": "GigabitEthernet0/0/0",
+              "snmp-link-status": "disabled"
+            }
+          ],
+          "profile": "iosxe_sdwan"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "ACCESS",
+                "name": "GigabitEthernet0/0/0"
+              },
+              "name": "GigabitEthernet0/0/0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-port-events-separate": {
+    "native_sha256": "b1a986a6c1b1ba759274769e98e9e721a21d55474a995da78bb69243fecd5195",
+    "statements": 4,
+    "syntax_sha256": "40ec4ce369a087c17b767bc22111fc7107a1dd993523ab15adf10f265b090452",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interface-logging": {
+          "global-event": [],
+          "interface": [
+            {
+              "name": "GigabitEthernet0/0/0",
+              "snmp-link-status": "disabled"
+            },
+            {
+              "link-status": "disabled",
+              "name": "GigabitEthernet0/0/1"
+            }
+          ],
+          "profile": "iosxe_sdwan"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/0/0"
+              },
+              "name": "GigabitEthernet0/0/0"
+            },
+            {
+              "config": {
+                "name": "GigabitEthernet0/0/1"
+              },
+              "name": "GigabitEthernet0/0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-sdwan-port-protection": {
     "native_sha256": "26c20985abfb03375838acdee07334977ae50304e29eec427682cac4285aa4fa",
     "statements": 4,

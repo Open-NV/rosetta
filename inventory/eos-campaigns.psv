@@ -24,6 +24,7 @@ copp/trial-3.json|d11ad03958c5a4c82f6d5fb51d5f3db29f3f28812f8d04ff9300d63c73030e
 copp/trial-4.json|43a70fdc74cbd3a9836a75b6fae9b186776b0d10c0d1d187d7bdbdc8d7f51a3c|current-plan|0|0|3|0|0|0|0|0|0|
 copp/trial-5.json|d1b249e43a660b1af82f5698aa3dd7cfa2753f8a1f6d859d3b8a9056330645e2|current-plan|0|3|0|0|0|0|0|0|0|
 counters/trial-1.json|ae85645cf84b57e99f50c1ce3fb541a116cfd8cfa5875d26a690f980e4b8dc8c|current-plan|0|2|0|0|0|0|0|0|0|
+dcbx/campaign.json|e1a69d612bab131177c8720bbba59877480c77254dbaf6d4c0babd37a378bf33|current-plan|8|0|0|2|8|0|0|0|0|
 dhcp-client/trial-1.json|53b9374c49e3cfb82d6f5a20e1e9e4057f83c121ffc726067aa11d66090814af|current-plan|1|0|0|0|1|0|0|0|0|
 dhcpv6/trial-1.json|86a50208d35a77a3a2ddf44b964999938d61b5ca3a8562edd1b984582c6ed2d0|current-plan|0|0|2|0|0|0|0|0|0|
 dhcpv6/trial-2.json|ee14deb126d4a06d639a03f0c435247934e8a52ede5c2577529792809e34c182|current-plan|3|0|0|0|3|0|0|0|0|
@@ -52,6 +53,7 @@ icmp6/trial-3/observations.json|5c718c914da919f1d6370d3eea2e4fdaa4941e35b51f4ad5
 interconnect/trial-1.json|864c2ee222c8f79c1b1af1529dbf3815010f8fb64a13a27b8750514f77a9493a|current-plan|0|0|1|0|0|0|0|0|0|
 interconnect/trial-2.json|2cff288324e96639975a5f5f3a8a40da8d3b15c1af51aa4b2f8003ddb46d7d67|current-plan|0|0|0|1|0|0|0|0|0|
 interconnect/trial-3.json|a3dab9471e0e8a6f15d6ad9c30ae578b4371add697f1f32e5ae9b65894ecc0f2|current-plan|0|0|0|1|0|0|0|0|0|
+interface-events/trial-1.json|f3c40f8078c2a6202840a52013fddfd9f681e2ad74b4df87bda86fab15c43312|current-plan|3|0|0|0|2|1|0|0|0|
 isis/passive/trial-1/baseline.json|58251ebf88d01762061b619bcc989fd979193a6e9d4ab76115744c0f59955cbb|current-plan|2|0|0|0|1|0|0|1|1|isis-peer-link
 isis/passive/trial-2/baseline.json|0807c8b5323c1badce387c1713c498a2aceeca8efd585feb37e6012c70e4bad0|current-plan|2|0|0|0|1|0|0|1|1|isis-peer-link
 isis/passive/trial-3/baseline.json|40f5403cb5199746f03c4f92c604c381ef4cd5881b1d3cf7b782a2affa5fb518|current-plan|2|0|0|0|1|0|0|1|1|isis-peer-link

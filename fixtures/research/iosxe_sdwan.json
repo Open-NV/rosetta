@@ -2476,5 +2476,26 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html",
     "native": "monitor capture WAN interface GigabitEthernet 3 in match ipv6 protocol 17 any eq 53 host 2001:db8:2::10 range 1024 65535\n",
     "assumption": "Managed IOS XE 17.9.1a or later, privileged EXEC only. The UDP number, ingress target and numeric range are a combined grammar assumption. Confirm on an onboarded edge."
+  },
+  {
+    "id": "iosxe-sdwan-port-events-quiet",
+    "feature": "interface-link-traps",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-snmp-commands.html",
+    "assumption": "Suppress link notifications and interface logging independently. The qualified template reference covers the SNMP command. The logging form assumes the underlying XE interface syntax. Confirm Manager preview and attachment.",
+    "native": "interface GigabitEthernet0/0/0\n description ACCESS\n no snmp trap link-status\n no logging event link-status\n"
+  },
+  {
+    "id": "iosxe-sdwan-port-events-separate",
+    "feature": "interface-link-traps",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-snmp-commands.html",
+    "assumption": "Leave unspecified controls absent on each port. The qualified template reference covers the SNMP command. The logging form assumes the underlying XE interface syntax. Confirm Manager preview and attachment.",
+    "native": "interface GigabitEthernet0/0/0\n no snmp trap link-status\n!\ninterface GigabitEthernet0/0/1\n no logging event link-status\n"
+  },
+  {
+    "id": "iosxe-sdwan-port-events-mixed",
+    "feature": "interface-link-traps",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-snmp-commands.html",
+    "assumption": "Set the two controls to opposite states on two ports. The qualified template reference covers the SNMP command. The logging form assumes the underlying XE interface syntax. Confirm Manager preview and attachment.",
+    "native": "interface GigabitEthernet0/0/0\n snmp trap link-status\n no logging event link-status\n!\ninterface GigabitEthernet0/0/1\n no snmp trap link-status\n logging event link-status\n"
   }
 ]

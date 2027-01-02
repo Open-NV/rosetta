@@ -16238,6 +16238,45 @@
       }
     }
   },
+  "iosxr-port-events-bundles": {
+    "native_sha256": "505f4cec282a906a4e91dca81827c02de8a4d4055da019d37837ffe26e290b85",
+    "statements": 4,
+    "syntax_sha256": "15ffaedf167e120af162467858334fff2af5e5831030d70d52721f2a607bd8ed",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interface-logging": {
+          "global-event": [],
+          "interface": [
+            {
+              "link-status": "disabled",
+              "name": "Bundle-Ether10"
+            },
+            {
+              "link-status": "enabled",
+              "name": "Bundle-Ether20"
+            }
+          ],
+          "profile": "iosxr"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Bundle-Ether10"
+              },
+              "name": "Bundle-Ether10"
+            },
+            {
+              "config": {
+                "name": "Bundle-Ether20"
+              },
+              "name": "Bundle-Ether20"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxr-prefix-set": {
     "native_sha256": "8458eaae9fec4d10d52e3eb16bafc0206056d178d02f82dee5be5decdd58da9c",
     "statements": 4,

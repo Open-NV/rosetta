@@ -5573,6 +5573,9 @@ module opennv-rosetta {
       must "profile = 'nxos' or not(global-event[mode = 'enable'])";
       must "profile = 'nxos' or profile = 'eos' or not(interface[link-status = 'default'])";
       must "profile = 'ios' or profile = 'iosxe' or not(global-event[mode = 'boot'])";
+      must "(profile != 'iosxr' and profile != 'iosxe_sdwan') or not(global-event)";
+      must "profile != 'iosxr' or not(interface/snmp-link-status)";
+      must "profile = 'eos' or not(interface[snmp-link-status = 'default'] or interface/eos-trap-keyword)";
       list global-event {
         key "mode";
         leaf mode { type enumeration { enum default; enum boot; enum global; enum enable; } }
@@ -5584,10 +5587,19 @@ module opennv-rosetta {
       list interface {
         key "name";
         leaf name { type identifier; }
+        must "link-status or snmp-link-status";
         leaf link-status {
           type enumeration { enum enabled; enum disabled; enum default; }
-          mandatory true;
-          description "Explicit notification setting or inheritance from a global control.";
+          description "Explicit link event logging. Omission leaves the local setting unspecified.";
+        }
+        leaf snmp-link-status {
+          type enumeration { enum enabled; enum disabled; enum default; }
+          description "Interface SNMP link notifications, independent of syslog and global traps.";
+        }
+        leaf eos-trap-keyword {
+          type enumeration { enum link-status; }
+          must "../snmp-link-status";
+          description "Retain an explicit EOS link-status spelling instead of link-change.";
         }
       }
     }

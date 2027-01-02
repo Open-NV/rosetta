@@ -1,0 +1,58 @@
+area|feature
+Interfaces and alerts|Ethernet identity
+Interfaces and alerts|Administrative state
+Interfaces and alerts|Frame size
+Interfaces and alerts|Port speed and duplex
+Interfaces and alerts|Routed Ethernet
+Interfaces and alerts|Ethernet WAN
+Interfaces and alerts|802.1Q subinterfaces
+Interfaces and alerts|Port aggregation
+Interfaces and alerts|LACP
+Interfaces and alerts|SNMP
+Interfaces and alerts|Syslog
+VLANs and switching|VLAN database
+VLANs and switching|Access VLAN
+VLANs and switching|Trunk VLANs
+VLANs and switching|SVI and IRB
+VLANs and switching|STP
+VLANs and switching|STP edge protection
+IP and gateways|IPv4 addressing
+IP and gateways|IPv6 addressing
+IP and gateways|Loopback
+IP and gateways|VRF and route leaking
+IP and gateways|Static routes
+IP and gateways|DHCP relay
+IP and gateways|FHRP HSRP
+IP and gateways|FHRP VRRP
+BGP and policy|Instance and AS
+BGP and policy|Neighbors
+BGP and policy|Templates
+BGP and policy|Address families
+BGP and policy|Policy attachment
+BGP and policy|Prefix sets
+BGP and policy|Community sets
+BGP and policy|Route maps
+BGP and policy|Routing Policy Language
+BGP and policy|Redistribution
+Routing protocols|OSPFv2
+Routing protocols|OSPF areas
+Routing protocols|OSPFv3
+Routing protocols|EIGRP
+Routing protocols|IS-IS
+Routing protocols|BFD
+Routing protocols|RIP and RIPng
+Data center fabric|VXLAN
+Data center fabric|EVPN
+NAT and access lists|NAT44
+NAT and access lists|Standard IPv4 ACLs
+NAT and access lists|Extended IPv4 ACLs
+NAT and access lists|IPv6 ACLs
+NAT and access lists|ACL bindings
+Device basics|Hostname
+Device basics|Domain and resolver
+Device basics|NTP
+Device basics|SSH
+Managed SD-WAN|Controller connections
+Managed SD-WAN|Transport VPN
+Managed SD-WAN|Service VPNs
+Managed SD-WAN|OMP
