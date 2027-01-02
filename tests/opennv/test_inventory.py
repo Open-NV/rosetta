@@ -159,6 +159,11 @@ def test_sensitive_material_and_images_are_not_in_new_fixtures():
             from lab.c8000v.survey_report import levels
 
             assert levels(path)["matched_platform_and_release"]
+        elif path == FIXTURES / "captures/iosxe/c8000v-appnav/projection.psv":
+            from lab.c8000v.replay_appnav import replay
+
+            result = replay(path.read_text(encoding="ascii"))
+            assert result["readback"] == {"first": ["interface"], "repeat": ["interface"]}
         else:
             assert path.suffix in {".json", ".md", ".cfg", ".txt", ".sha256", ".set"}
         assert path.stat().st_size < 2_000_000

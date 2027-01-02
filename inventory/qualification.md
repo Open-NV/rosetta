@@ -10,7 +10,7 @@ The table counts each platform and feature pair separately. The working set excl
 
 | Profile | Working set | Unresolved | Missing example | Native only | Typed example | Local readback | Control plane | Software forwarding | Negative history |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| [ios](platforms/ios.md) | 177 | 20 | 20 | 2 | 155 | 0 | 0 | 0 | 0 |
+| [ios](platforms/ios.md) | 177 | 19 | 19 | 2 | 156 | 0 | 0 | 0 | 0 |
 | [iosxe](platforms/iosxe.md) | 180 | 6 | 6 | 1 | 173 | 82 | 7 | 8 | 45 |
 | [iosxe_sdwan](platforms/iosxe_sdwan.md) | 196 | 41 | 46 | 4 | 146 | 0 | 0 | 0 | 0 |
 | [nxos](platforms/nxos.md) | 175 | 13 | 14 | 1 | 160 | 0 | 0 | 0 | 0 |
@@ -18,7 +18,7 @@ The table counts each platform and feature pair separately. The working set excl
 | [eos](platforms/eos.md) | 173 | 15 | 16 | 1 | 156 | 128 | 29 | 32 | 73 |
 | [sonic](platforms/sonic.md) | 169 | 34 | 45 | 0 | 124 | 128 | 27 | 10 | 34 |
 | [vyos](platforms/vyos.md) | 161 | 15 | 17 | 0 | 144 | 123 | 24 | 28 | 19 |
-| Total | 1404 | 156 | 177 | 10 | 1217 | 461 | 87 | 78 | 171 |
+| Total | 1404 | 155 | 176 | 10 | 1218 | 461 | 87 | 78 | 171 |
 
 Missing, native only and typed example partition the working set. The CSV indexes [SONiC PAC setup commands](../docs/sonic-pac.md), [SONiC host files](../docs/sonic-host.md), [IOS XR ZTP host files](../docs/iosxr-host.md), [EOS flash and USB ZTP inputs](../docs/eos-host.md), [VyOS cloud-init](../docs/vyos-cloud.md) and operational commands separately. These do not close a native configuration gap. A typed example requires a primary vector, a strict research fragment or a hardware/controller fragment with a typed round trip. The [platform pages](README.md#platform-and-image-references) count hardware/controller cases separately as plans. [Native only](../docs/audit.md#what-to-do-if-the-file-is-unsupported) includes separate checks for operations, transactions and Controller policies as well as deliberate rejections. Some cases in a family can remain unsupported even when one is typed.
 

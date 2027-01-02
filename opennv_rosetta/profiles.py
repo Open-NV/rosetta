@@ -44,6 +44,7 @@ from . import (
     flow_export,
     flowspec,
     interface_logging,
+    ios_campus,
     ios_cgn,
     ios_instant_access,
     ios_nat64,
@@ -185,6 +186,7 @@ FEATURES = {
     "stack-members": stack_members,
     "stackwise-ports": stackwise_ports,
     "iox": iox,
+    "ios-campus-vxlan": ios_campus,
     "lisp-itr": lisp_itr,
     "control-plane-rates": control_plane_rates,
     "managed-ha": managed_ha,
@@ -313,6 +315,8 @@ def projections(platform):
 
 
 def validate(device):
+    if "ios-campus-vxlan" in device and {"lisp-itr", "xr-lisp", "cisco-nve"} & device.keys():
+        raise ConfigError("Campus LISP requires its own IOS fabric configuration")
     if (
         "iox" in device
         and "cisco-app-hosting" in device
@@ -383,7 +387,14 @@ def validate(device):
             elif key in {"mpls", "nxos-l2vpn", "nxos-segment", "cisco-nve"}:
                 module.validate(device[key])
                 module.validate_device(device)
-            elif key in {"ios-te", "nx-te", "cisco-l2vpn", "flexvpn", "xr-snoop"}:
+            elif key in {
+                "ios-te",
+                "nx-te",
+                "cisco-l2vpn",
+                "flexvpn",
+                "xr-snoop",
+                "ios-campus-vxlan",
+            }:
                 module.validate(device[key])
                 module.validate_device(device[key], device)
             elif key == "vyos-bgp-policy":
@@ -424,6 +435,7 @@ def validate(device):
 # Definitions for these subtrees have to follow ACLs and precede the port
 # stanzas. VyOS emits a flat command set through render() as usual.
 EMBEDDED = (
+    "ios-campus-vxlan",
     "stackwise-ports",
     "cisco-carrier",
     "managed-ha",
@@ -581,7 +593,7 @@ def render(profile, device, native):
             if profile == "vyos":
                 native += "".join(module.vyos_lines(data))
             continue
-        if key in EMBEDDED and profile != "vyos":
+        if key in EMBEDDED and profile != "vyos" and module is not ios_campus:
             # CLI policy definitions are emitted after the ACL, before the binding.
             continue
         if profile == "sonic":

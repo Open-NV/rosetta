@@ -950,6 +950,22 @@ IEEE 802.3x pause applies to the entire link. Only explicit directions are reque
 
 **Verification required**  Capture the existing receive setting before and after enabling send. Confirm the other direction did not change.
 
+### ios-campus-vxlan-border
+
+**VXLAN** · Catalyst 6500 IOS SY campus fabric, licensed hardware and supported Ethernet modules · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-5SY/config_guide/sup2T/15_4_sy_swcg_2T/Campus_Fabric.html)
+
+Synthetic dual-stack combination of the guide's two border examples. The default table and BLUE have distinct instances. Both use IPv4 locators.
+
+**Verification required**  Confirm the installed supervisor, license, source loopback, VRF isolation, map-cache and SGT handling. Capture VXLAN traffic for both endpoint families.
+
+### ios-campus-vxlan-control
+
+**VXLAN** · Catalyst 6500 IOS SY campus fabric, licensed hardware and supported Ethernet modules · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-5SY/config_guide/sup2T/15_4_sy_swcg_2T/Campus_Fabric.html)
+
+Synthetic dual-stack control node. Authentication is intentionally omitted. Each IPv4 pool permits more-specific registrations and each IPv6 entry is exact.
+
+**Verification required**  Configure authentication privately in an isolated fabric. Verify accepted registrations and rejection of a wrong instance or unauthorized more-specific prefix.
+
 ## [iosxe](../fixtures/hardware/iosxe.json)
 
 ### iosxe-c9300-ptp-boundary

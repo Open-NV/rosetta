@@ -459,6 +459,201 @@
       }
     }
   },
+  "ios-campus-vxlan-border": {
+    "native_sha256": "20cbe89e042f2b6c1ae95984a5573ade05d5dc698823f28f9a07eca05a36fbea",
+    "statements": 35,
+    "syntax_sha256": "f84b09f13305ecffaf948acc9dc2b5d2fe3a12c30cc74a7bb46515d20cb3b30a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.10/32"
+                ],
+                "name": "Loopback10"
+              },
+              "name": "Loopback10"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.129/25",
+                  "2001:db8:100::1/64"
+                ],
+                "name": "TenGigabitEthernet2/9",
+                "routed": true,
+                "vrf": "BLUE"
+              },
+              "name": "TenGigabitEthernet2/9"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.10/25"
+                ],
+                "name": "TenGigabitEthernet4/12",
+                "routed": true
+              },
+              "name": "TenGigabitEthernet4/12"
+            }
+          ]
+        },
+        "ios-campus-vxlan": {
+          "campus-source": [
+            {
+              "name": "TenGigabitEthernet4/12",
+              "source-locator": "Loopback10"
+            }
+          ],
+          "encapsulation": "vxlan",
+          "lisp-address-family": [
+            {
+              "afi": "ipv4",
+              "itr-map-resolver": [
+                "192.0.2.20"
+              ],
+              "proxy-etr": true,
+              "proxy-itr": "192.0.2.10",
+              "sgt": true
+            },
+            {
+              "afi": "ipv6",
+              "itr-map-resolver": [
+                "192.0.2.20"
+              ],
+              "proxy-etr": true,
+              "proxy-itr": "192.0.2.10",
+              "sgt": true
+            }
+          ],
+          "lisp-eid-table": [
+            {
+              "instance-id": 0,
+              "map-request-prefix": [
+                "203.0.113.0/25",
+                "2001:db8:203::/64"
+              ],
+              "table": "default"
+            },
+            {
+              "instance-id": 51,
+              "map-request-prefix": [
+                "203.0.113.128/25",
+                "2001:db8:51::/64"
+              ],
+              "table": "BLUE"
+            }
+          ],
+          "lisp-locator-set": [
+            {
+              "campus-locator": [
+                {
+                  "address": "192.0.2.10",
+                  "priority": 1,
+                  "weight": 100
+                }
+              ],
+              "name": "set1"
+            }
+          ],
+          "profile": "ios"
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4",
+                  "ipv6"
+                ],
+                "ios-vrf-definition": true,
+                "name": "BLUE",
+                "route-distinguisher": "65000:51"
+              },
+              "name": "BLUE"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-campus-vxlan-control": {
+    "native_sha256": "b6f92d488ebefacc597cf4592984915ee8772534f30aba0a001d5c95ee35cd52",
+    "statements": 15,
+    "syntax_sha256": "0e44be529854ac29fe2f3233199b8749c8a197f2e047d11824aeb57be738f79a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.20/32"
+                ],
+                "name": "Loopback10"
+              },
+              "name": "Loopback10"
+            }
+          ]
+        },
+        "ios-campus-vxlan": {
+          "campus-site": [
+            {
+              "campus-eid-prefix": [
+                {
+                  "accept-more-specifics": true,
+                  "instance-id": 0,
+                  "prefix": "203.0.113.0/25"
+                },
+                {
+                  "accept-more-specifics": true,
+                  "instance-id": 51,
+                  "prefix": "203.0.113.128/25"
+                },
+                {
+                  "instance-id": 0,
+                  "prefix": "2001:db8:203::/64"
+                },
+                {
+                  "instance-id": 51,
+                  "prefix": "2001:db8:51::/64"
+                }
+              ],
+              "name": "site1"
+            }
+          ],
+          "encapsulation": "vxlan",
+          "lisp-address-family": [
+            {
+              "afi": "ipv4",
+              "map-resolver": true,
+              "map-server": true
+            },
+            {
+              "afi": "ipv6",
+              "map-resolver": true,
+              "map-server": true
+            }
+          ],
+          "lisp-locator-set": [
+            {
+              "campus-locator": [
+                {
+                  "address": "192.0.2.20",
+                  "priority": 1,
+                  "weight": 100
+                }
+              ],
+              "name": "set1"
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
+  },
   "ios-catalyst-fourx-standalone": {
     "native_sha256": "1da70659d3188993645c6c376f43e36682ee04e7eb4620e2c1a74bc14012ad8d",
     "statements": 1,

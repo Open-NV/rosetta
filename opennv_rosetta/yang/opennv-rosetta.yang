@@ -8,7 +8,8 @@ module opennv-rosetta {
      identify resources. Omitted configuration is unspecified.";
   revision 2027-01-01 {
     description
-      "Keep resolver search order, source interfaces, per-VRF settings and host mappings.
+      "Model Catalyst 6500 campus VXLAN control planes and borders.
+       Keep resolver search order, source interfaces, per-VRF settings and host mappings.
        Model IOS XE AppNav-XE controllers, service nodes and traffic policies.
        Distinguish managed WAAS interception from autonomous WAN attachment.
        Preserve ingress NX-OS port ACLs separately from routed filters.
@@ -8234,6 +8235,11 @@ module opennv-rosetta {
             type boolean;
             description "Preserve managed IOS XE SD-WAN VRF profile identity, including RD-only VRFs.";
           }
+          leaf ios-vrf-definition {
+            type boolean;
+            must ". = 'true'";
+            description "Preserve the modern vrf definition declaration form on classic IOS.";
+          }
           uses explicit-vpn-targets;
           leaf ios-mdt-default {
             type ip-literal;
@@ -12656,6 +12662,56 @@ module opennv-rosetta {
       }
       leaf distribute { type boolean; must ". = 'true'"; }
       leaf default-locator-table { type boolean; must ". = 'true'"; }
+    }
+    container ios-campus-vxlan {
+      presence "Catalyst 6500 campus LISP border and control-plane configuration.";
+      leaf profile { type enumeration { enum ios; } mandatory true; }
+      leaf encapsulation { type enumeration { enum vxlan; } mandatory true; }
+      list campus-source {
+        key name;
+        leaf name { type identifier; description "Ethernet interface towards the fabric."; }
+        leaf source-locator { type identifier; mandatory true; }
+      }
+      list lisp-locator-set {
+        key name;
+        leaf name { type identifier; }
+        list campus-locator {
+          key address;
+          min-elements 1;
+          leaf address { type ip-literal; }
+          leaf priority { type uint8; mandatory true; }
+          leaf weight { type uint8 { range "0..100"; } mandatory true; }
+        }
+      }
+      list lisp-eid-table {
+        key table;
+        unique instance-id;
+        max-elements 512;
+        leaf table { type identifier; description "default or a VRF name."; }
+        leaf instance-id { type uint32 { range "0..16777215"; } mandatory true; }
+        leaf-list map-request-prefix { type prefix; ordered-by user; min-elements 1; }
+      }
+      list campus-site {
+        key name;
+        leaf name { type identifier; }
+        list campus-eid-prefix {
+          key "instance-id prefix";
+          min-elements 1;
+          leaf instance-id { type uint32 { range "0..16777215"; } }
+          leaf prefix { type prefix; }
+          leaf accept-more-specifics { type boolean; must ". = 'true'"; }
+        }
+      }
+      list lisp-address-family {
+        key afi;
+        leaf afi { type enumeration { enum ipv4; enum ipv6; } }
+        leaf sgt { type boolean; must ". = 'true'"; }
+        leaf proxy-etr { type boolean; must ". = 'true'"; }
+        leaf proxy-itr { type ip-literal; description "IPv4 source, including for IPv6 EIDs."; }
+        leaf-list itr-map-resolver { type ip-literal; ordered-by user; max-elements 2; }
+        leaf map-server { type boolean; must ". = 'true'"; }
+        leaf map-resolver { type boolean; must ". = 'true'"; }
+      }
     }
     container lisp-itr {
       presence "IOS, autonomous IOS XE or Nexus 7000 LISP ITR settings.";

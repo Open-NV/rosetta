@@ -11,6 +11,7 @@ from typing import Any
 from . import (
     cisco_provisioning,
     eos_l2_forwarding,
+    ios_campus,
     lacp,
     managed_appqoe,
     sonic,
@@ -836,6 +837,8 @@ def check_references(
     nxos_features = set(device.get("system", {}).get("config", {}).get("nxos-feature", []))
     if "analytics-enabled" in device.get("nxos-geneve", {}):
         ref("nxos-geneve-analytics-feature", 1, "analytics" in nxos_features)
+    if campus := device.get("ios-campus-vxlan"):
+        ios_campus.references(campus, interfaces, vrfs, ref)
     if lisp := device.get("xr-lisp"):
         sets = {row["name"] for row in lisp.get("lisp-locator-set", [])}
         for index, table in enumerate(lisp.get("lisp-eid-table", []), 1):

@@ -1060,5 +1060,23 @@
     "native": "interface TenGigabitEthernet1/2\n flowcontrol send on\n",
     "scope": "Catalyst 6500, Cisco IOS 15.4SY, fixed-rate 10G fiber Ethernet port",
     "verification": "Capture the existing receive setting before and after enabling send. Confirm the other direction did not change."
+  },
+  {
+    "id": "ios-campus-vxlan-border",
+    "feature": "VXLAN",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-5SY/config_guide/sup2T/15_4_sy_swcg_2T/Campus_Fabric.html",
+    "assumption": "Synthetic dual-stack combination of the guide's two border examples. The default table and BLUE have distinct instances. Both use IPv4 locators.",
+    "native": "! Synthetic documentation-only IOS Campus Fabric border configuration.\n! Addresses use RFC 5737 and RFC 3849 documentation ranges.\n! IOS 15.4SY Cisco Campus Fabric guide style; no authentication material.\n!\nvrf definition BLUE\n rd 65000:51\n address-family ipv4\n exit-address-family\n address-family ipv6\n exit-address-family\n!\ninterface Loopback10\n ip address 192.0.2.10 255.255.255.255\n!\ninterface TenGigabitEthernet2/9\n no switchport\n vrf forwarding BLUE\n ip address 198.51.100.129 255.255.255.128\n ipv6 address 2001:db8:100::1/64\n!\ninterface TenGigabitEthernet4/12\n no switchport\n ip address 198.51.100.10 255.255.255.128\n ip lisp source-locator Loopback10\n!\nrouter lisp\n encapsulation vxlan\n locator-set set1\n  192.0.2.10 priority 1 weight 100\n exit\n eid-table default instance-id 0\n  map-cache 203.0.113.0/25 map-request\n  map-cache 2001:db8:203::/64 map-request\n exit\n eid-table vrf BLUE instance-id 51\n  map-cache 203.0.113.128/25 map-request\n  map-cache 2001:db8:51::/64 map-request\n exit\n ipv4 sgt\n ipv4 proxy-etr\n ipv4 proxy-itr 192.0.2.10\n ipv4 itr map-resolver 192.0.2.20\n ipv6 sgt\n ipv6 proxy-etr\n ipv6 proxy-itr 192.0.2.10\n ipv6 itr map-resolver 192.0.2.20\n!\n",
+    "scope": "Catalyst 6500 IOS SY campus fabric, licensed hardware and supported Ethernet modules",
+    "verification": "Confirm the installed supervisor, license, source loopback, VRF isolation, map-cache and SGT handling. Capture VXLAN traffic for both endpoint families."
+  },
+  {
+    "id": "ios-campus-vxlan-control",
+    "feature": "VXLAN",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-5SY/config_guide/sup2T/15_4_sy_swcg_2T/Campus_Fabric.html",
+    "assumption": "Synthetic dual-stack control node. Authentication is intentionally omitted. Each IPv4 pool permits more-specific registrations and each IPv6 entry is exact.",
+    "native": "! Synthetic documentation-only IOS Campus Fabric control-plane configuration.\n! Addresses use RFC 5737 and RFC 3849 documentation ranges.\n! IOS 15.4SY Cisco Campus Fabric guide style; no authentication material.\n!\ninterface Loopback10\n ip address 192.0.2.20 255.255.255.255\n!\nrouter lisp\n encapsulation vxlan\n locator-set set1\n  192.0.2.20 priority 1 weight 100\n exit\n site site1\n  eid-prefix 203.0.113.0/25 accept-more-specifics\n  eid-prefix instance-id 51 203.0.113.128/25 accept-more-specifics\n  eid-prefix 2001:db8:203::/64\n  eid-prefix instance-id 51 2001:db8:51::/64\n exit\n ipv4 map-server\n ipv4 map-resolver\n ipv6 map-server\n ipv6 map-resolver\n!\n",
+    "scope": "Catalyst 6500 IOS SY campus fabric, licensed hardware and supported Ethernet modules",
+    "verification": "Configure authentication privately in an isolated fabric. Verify accepted registrations and rejection of a wrong instance or unauthorized more-specific prefix."
   }
 ]

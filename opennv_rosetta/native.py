@@ -115,12 +115,22 @@ def inspect(platform, text):
             statements.append(Statement(i, (), line, tuple(words)))
             continue
         indent = len(raw.expandtabs(8)) - len(raw.expandtabs(8).lstrip())
+        # IOS may align a submode exit with its header. In that form the
+        # indentation walk already closes the submode, leaving router lisp open.
+        closing_lisp_child = (
+            line == "exit"
+            and platform == "ios"
+            and len(stack) >= 2
+            and stack[0][1] == "router lisp"
+            and stack[1][0] == indent
+            and stack[1][1].startswith(("site ", "locator-set ", "eid-table "))
+        )
         while stack and stack[-1][0] >= indent:
             stack.pop()
         if line.startswith("!"):
             continue
         if line == "exit":
-            if stack:
+            if stack and not closing_lisp_child:
                 stack.pop()
             continue
         if line == "end":

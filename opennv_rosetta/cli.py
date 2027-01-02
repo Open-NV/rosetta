@@ -28,6 +28,7 @@ from . import (
     validate,
 )
 from .audit import audit
+from .campus_pair import check_campus_pair
 from .cybervision import check_cybervision
 from .eos_vrf import check_eos_vrf
 from .ethernet_pair import check_ethernet_pair
@@ -365,6 +366,12 @@ def main():
     pair.add_argument(
         "--topology", type=Path, help="Expected managed XE RII and tracker mappings in JSON"
     )
+    campus_pair = commands.add_parser(
+        "check-campus-pair",
+        help="Check saved classic IOS Campus Fabric border and control-plane configurations",
+    )
+    campus_pair.add_argument("input", type=Path, metavar="BORDER")
+    campus_pair.add_argument("peer", type=Path, metavar="CONTROL")
     forwarding = commands.add_parser(
         "check-eos-l2-forwarding",
         help="Compare EOS forwarding profiles with saved interface detail",
@@ -968,13 +975,16 @@ def main():
             return
         if args.action in {
             "check-pair",
+            "check-campus-pair",
             "check-macsec-pair",
             "check-sdwan-pair",
             "check-ethernet-pair",
             "check-vpn-pair",
         }:
             peer = args.peer.read_bytes().decode()
-            if args.action == "check-pair":
+            if args.action == "check-campus-pair":
+                result = check_campus_pair(text, peer)
+            elif args.action == "check-pair":
                 topology = None
                 if args.topology is not None:
                     try:
@@ -1230,6 +1240,7 @@ def main():
             "check-eos-l2-forwarding",
             "check-macsec-pair",
             "check-sdwan-pair",
+            "check-campus-pair",
             "check-vpn-pair",
             "check-ethernet-pair",
             "check-fleet",

@@ -15,6 +15,7 @@ NAMES = {
 }
 # Some inventory rows group several protocols. Name just the part represented here.
 FEATURE_NAMES = {
+    ("ios", "VXLAN"): "[Campus VXLAN border and control plane](docs/ios-campus.md)",
     ("iosxe", "Application optimization"): "[AppNav-XE and WAAS](docs/appnav.md)",
     ("iosxe_sdwan", "Application optimization"): "AppQoE · [WAAS interception](docs/appnav.md)",
     ("ios", "Lossless Ethernet"): "[10G link pause](docs/ethernet-pause.md)",

@@ -4968,3 +4968,11 @@ nxos-dns-source-only|Domain and resolver
 nxos-dns-six-servers|Domain and resolver
 nxos-dns-static-hosts|Domain and resolver
 vyos-dns-suffix-order|Domain and resolver
+ios-campus-vxlan-default-ipv4|VXLAN
+ios-campus-vxlan-named-ipv6|VXLAN
+ios-campus-vxlan-source-ethernet|VXLAN
+ios-campus-vxlan-ipv6-over-ipv4|VXLAN
+ios-campus-vxlan-site-overlap|VXLAN
+ios-campus-vxlan-site-exact-ipv6|VXLAN
+ios-campus-vxlan-resolver-roles|VXLAN
+ios-campus-vxlan-two-pools|VXLAN

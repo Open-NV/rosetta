@@ -230,6 +230,7 @@ def _cli(
     lines.extend(ethernet.global_lines(system))
     lines.extend(eos_tracking.lines(system))
     vrf_lines = instances(os, vrfs, routing.get("vrf-static-route", []))
+    modern_ios_vrfs = {row["name"] for row in vrfs if row["config"].get("ios-vrf-definition")}
     # A prefix tracker needs its VRF before the tracker. Route maps and scoped
     # routes can in turn depend on a tracker. Preserve the usual order otherwise.
     if any("vrf" in row for row in system.get("route-track", [])):
@@ -495,7 +496,7 @@ def _cli(
             lines.extend(" " + cmd for cmd in lacp.lines(os, row["name"], cfg))
         if "vrf" in cfg:
             vrf = {
-                "ios": "ip vrf forwarding",
+                "ios": ("vrf forwarding" if cfg["vrf"] in modern_ios_vrfs else "ip vrf forwarding"),
                 "iosxe": "vrf forwarding",
                 "iosxe_sdwan": "vrf forwarding",
                 "nxos": "vrf member",

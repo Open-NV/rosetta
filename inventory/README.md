@@ -237,7 +237,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | GRE and IP tunnels | V | V | C | P | V | V | P | V | Source/destination, key, keepalives, DF, tunnel VRF, IPv6 and PMTUD |
 | DMVPN and NHRP | P | V | ? | ? | - | - | - | P | Hub/spoke, NHS, redirect, shortcut, multicast mapping and tunnel protection |
-| VXLAN | ? | P | ? | V | P | V | V | V | VTEP/NVE, source loopback, UDP port, VLAN/VNI, VRF/VNI, replication and flood lists |
+| VXLAN | H | P | ? | V | P | V | V | V | VTEP/NVE, source loopback, UDP port, VLAN/VNI, VRF/VNI, replication and flood lists. Classic IOS covers Catalyst 6500 campus LISP border and control-plane roles only |
 | EVPN | ? | P | ? | V | V | V | P | V | Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB, E-Tree leaf scope and suppression |
 | EVPN multihoming | ? | P | ? | P | V | P | P | P | ESI, DF election, aliasing, mass withdrawal and split horizon |
 | DC interconnect | ? | P | ? | P | P | P | ? | ? | Multisite, border gateway, split horizon, VNI translation and storm control |

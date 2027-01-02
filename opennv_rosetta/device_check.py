@@ -794,6 +794,10 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
                     "map-resolver"
                 ):
                     issues.add("xr-lisp-map-resolver-missing-in-family")
+    if campus := device.get("ios-campus-vxlan"):
+        issues.add("ios-campus-hardware-underlay-and-forwarding-review-required")
+        if "campus-site" in campus:
+            issues.add("ios-campus-site-authentication-review-required")
     if "lisp-itr" in device:
         issues.add("lisp-itr-map-resolver-and-underlay-review-required")
     if licensing := device.get("cisco-licensing"):

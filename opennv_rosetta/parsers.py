@@ -1015,7 +1015,16 @@ class Projection:
                     return False
                 assign(self.system, "hostname", m[1])
             elif name := declaration(os, line):
-                self.instances.setdefault(name, {"name": name})
+                modern = os == "ios" and line.startswith("vrf definition ")
+                if (
+                    os == "ios"
+                    and name in self.instances
+                    and (modern or self.instances[name].get("ios-vrf-definition"))
+                ):
+                    raise ConfigError("Conflicting IOS VRF declarations")
+                cfg = self.instances.setdefault(name, {"name": name})
+                if modern:
+                    cfg["ios-vrf-definition"] = True
             elif os == "eos" and (
                 m := re.fullmatch(r"(no )?(ip routing|ipv6 unicast-routing) vrf (\S+)", line)
             ):
@@ -1188,7 +1197,8 @@ class Projection:
                 assign(cfg, "ios-mdt-default", ip(m[1], family=4))
                 return True
             if (os == "iosxe" and vpn.XE_VRF_FAMILY.fullmatch(line)) or (
-                os == "iosxe_sdwan" and line in {"address-family ipv4", "address-family ipv6"}
+                (os == "iosxe_sdwan" or cfg.get("ios-vrf-definition"))
+                and line in {"address-family ipv4", "address-family ipv6"}
             ):
                 self.open_family = s.parents
                 append(cfg, "address-family", line.split()[1])
@@ -2179,6 +2189,8 @@ def parse(platform, text, *, mirror_platform: str | None = None):
         if platform == "eos"
         else set()
     )
+    if "ios-campus-vxlan" in extensions:
+        extensions["ios-campus-vxlan"].prepare(statements)
     if "managed-waas" in extensions:
         extensions["managed-waas"].prepare(statements)
     if "ios-instant-access" in extensions:

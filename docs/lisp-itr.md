@@ -1,5 +1,6 @@
 # LISP ingress tunnel router settings
 
+For Catalyst 6500 configurations with `encapsulation vxlan`, see [IOS campus border and control-plane checks](ios-campus.md).
 For ASR 9000 routers, see [IOS XR LISP mapping and filtering](xr-lisp.md).
 
 ## IOS and autonomous IOS XE

@@ -4100,5 +4100,61 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr/command/ipaddr-cr-book/ipaddr-i3.html",
     "assumption": "The older hyphenated IOS spelling renders as ip domain list. Both entries retain their relative order.",
     "native": "ip domain-list staff.lab.invalid\nip domain-list lab.invalid\n"
+  },
+  {
+    "id": "ios-campus-vxlan-default-ipv4",
+    "feature": "campus-vxlan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-5SY/config_guide/sup2T/15_4_sy_swcg_2T/Campus_Fabric.html",
+    "assumption": "IPv4 queries use the default routing table with explicit instance zero. Underlay reachability is outside the snippet.",
+    "native": "router lisp\n encapsulation vxlan\n eid-table default instance-id 0\n  map-cache 192.0.2.0/24 map-request\n exit\n ipv4 proxy-etr\n"
+  },
+  {
+    "id": "ios-campus-vxlan-named-ipv6",
+    "feature": "campus-vxlan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-5SY/config_guide/sup2T/15_4_sy_swcg_2T/Campus_Fabric.html",
+    "assumption": "A named IPv6 pool uses a separate instance and SGT handling. This does not establish IPv6 mobility support.",
+    "native": "vrf definition PARTNER\n rd 65000:90\n address-family ipv6\n exit-address-family\n!\nrouter lisp\n encapsulation vxlan\n eid-table vrf PARTNER instance-id 90\n  map-cache 2001:db8:90::/64 map-request\n exit\n ipv6 sgt\n ipv6 proxy-etr\n"
+  },
+  {
+    "id": "ios-campus-vxlan-source-ethernet",
+    "feature": "campus-vxlan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-5SY/config_guide/sup2T/15_4_sy_swcg_2T/Campus_Fabric.html",
+    "assumption": "The source belongs to the routed Ethernet interface. Its global loopback address is also the proxy identifier.",
+    "native": "interface Loopback22\n ip address 192.0.2.22 255.255.255.255\n!\ninterface TenGigabitEthernet2/3\n no switchport\n ip address 198.51.100.1 255.255.255.252\n ip lisp source-locator Loopback22\n!\nrouter lisp\n encapsulation vxlan\n locator-set SOUTH\n  192.0.2.22 priority 1 weight 100\n exit\n ipv4 proxy-itr 192.0.2.22\n"
+  },
+  {
+    "id": "ios-campus-vxlan-ipv6-over-ipv4",
+    "feature": "campus-vxlan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-5SY/config_guide/sup2T/15_4_sy_swcg_2T/Campus_Fabric.html",
+    "assumption": "IPv6 denotes the endpoint family. Both proxy and resolver are IPv4 addresses in the complete Cisco example.",
+    "native": "interface Loopback11\n ip address 192.0.2.11 255.255.255.255\n!\nrouter lisp\n encapsulation vxlan\n ipv6 proxy-itr 192.0.2.11\n ipv6 itr map-resolver 192.0.2.21\n"
+  },
+  {
+    "id": "ios-campus-vxlan-site-overlap",
+    "feature": "campus-vxlan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-5SY/config_guide/sup2T/15_4_sy_swcg_2T/Campus_Fabric.html",
+    "assumption": "Overlapping IPv4 pools in different contexts are separate registration authorizations. Site authentication is omitted.",
+    "native": "router lisp\n encapsulation vxlan\n site PARTNER\n  eid-prefix 198.51.100.0/24 accept-more-specifics\n  eid-prefix instance-id 61 198.51.100.0/24 accept-more-specifics\n exit\n ipv4 map-server\n ipv4 map-resolver\n"
+  },
+  {
+    "id": "ios-campus-vxlan-site-exact-ipv6",
+    "feature": "campus-vxlan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-5SY/config_guide/sup2T/15_4_sy_swcg_2T/Campus_Fabric.html",
+    "assumption": "The IPv6 control-plane example omits permission for more-specific registrations. Private authentication must be checked separately.",
+    "native": "router lisp\n encapsulation vxlan\n site NORTH\n  eid-prefix 2001:db8:a::/64\n  eid-prefix instance-id 77 2001:db8:b::/64\n exit\n ipv6 map-server\n ipv6 map-resolver\n"
+  },
+  {
+    "id": "ios-campus-vxlan-resolver-roles",
+    "feature": "campus-vxlan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-5SY/config_guide/sup2T/15_4_sy_swcg_2T/Campus_Fabric.html",
+    "assumption": "An enabled resolver role is distinct from the address of a remote resolver used by an ITR.",
+    "native": "router lisp\n encapsulation vxlan\n ipv4 map-resolver\n ipv6 map-resolver\n"
+  },
+  {
+    "id": "ios-campus-vxlan-two-pools",
+    "feature": "campus-vxlan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-5SY/config_guide/sup2T/15_4_sy_swcg_2T/Campus_Fabric.html",
+    "assumption": "Two distinct IPv4 pools exercise repeated map requests in one context. Confirm their reachability and registrations independently.",
+    "native": "router lisp\n encapsulation vxlan\n eid-table default instance-id 0\n  map-cache 198.51.100.0/24 map-request\n  map-cache 203.0.113.0/24 map-request\n exit\n ipv4 itr map-resolver 192.0.2.20\n"
   }
 ]

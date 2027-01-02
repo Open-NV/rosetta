@@ -6471,6 +6471,299 @@
       }
     }
   },
+  "ios-campus-vxlan-default-ipv4": {
+    "native_sha256": "20917e6050ebd72ccccd6237e8b77c19f9b0b71194ca89f55b297595b79f5d71",
+    "statements": 5,
+    "syntax_sha256": "6772ba745571911db265650877056a177adc55e7a86ddd0ad8a5264bb38113b4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ios-campus-vxlan": {
+          "encapsulation": "vxlan",
+          "lisp-address-family": [
+            {
+              "afi": "ipv4",
+              "proxy-etr": true
+            }
+          ],
+          "lisp-eid-table": [
+            {
+              "instance-id": 0,
+              "map-request-prefix": [
+                "192.0.2.0/24"
+              ],
+              "table": "default"
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
+  },
+  "ios-campus-vxlan-ipv6-over-ipv4": {
+    "native_sha256": "99a18643f83730121811707ea14a21200d24fdfd861f9c022b245044e4fe4ebc",
+    "statements": 6,
+    "syntax_sha256": "506be86c35b3351525445447724aed026f301638fbad9844d13a806b44d9a338",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.11/32"
+                ],
+                "name": "Loopback11"
+              },
+              "name": "Loopback11"
+            }
+          ]
+        },
+        "ios-campus-vxlan": {
+          "encapsulation": "vxlan",
+          "lisp-address-family": [
+            {
+              "afi": "ipv6",
+              "itr-map-resolver": [
+                "192.0.2.21"
+              ],
+              "proxy-itr": "192.0.2.11"
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
+  },
+  "ios-campus-vxlan-named-ipv6": {
+    "native_sha256": "561af83558c32dee5037e4a0d2ed645266c01a7dfa99edf78fefefef368e8057",
+    "statements": 10,
+    "syntax_sha256": "3f0633f674652cc3e2217b81169bd66675ca30c75e1a28430c2df48007094d74",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ios-campus-vxlan": {
+          "encapsulation": "vxlan",
+          "lisp-address-family": [
+            {
+              "afi": "ipv6",
+              "proxy-etr": true,
+              "sgt": true
+            }
+          ],
+          "lisp-eid-table": [
+            {
+              "instance-id": 90,
+              "map-request-prefix": [
+                "2001:db8:90::/64"
+              ],
+              "table": "PARTNER"
+            }
+          ],
+          "profile": "ios"
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv6"
+                ],
+                "ios-vrf-definition": true,
+                "name": "PARTNER",
+                "route-distinguisher": "65000:90"
+              },
+              "name": "PARTNER"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-campus-vxlan-resolver-roles": {
+    "native_sha256": "190c74cad71719978866a0e3f00ba98c84d504d07268f6909463835b440dd57b",
+    "statements": 4,
+    "syntax_sha256": "4ac65d220f57e6822ba15b4e86a17988128da5588a8820fc93ea71d52ff4b138",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ios-campus-vxlan": {
+          "encapsulation": "vxlan",
+          "lisp-address-family": [
+            {
+              "afi": "ipv4",
+              "map-resolver": true
+            },
+            {
+              "afi": "ipv6",
+              "map-resolver": true
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
+  },
+  "ios-campus-vxlan-site-exact-ipv6": {
+    "native_sha256": "cfd46326a1ebd694fe05d5a79fe826ec0911027e5f53b26f976f581ef766faa5",
+    "statements": 7,
+    "syntax_sha256": "b955c575d4a5a2bacbd8dc9231439dd1aaba75343ffa5173e3261d795c1e3aba",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ios-campus-vxlan": {
+          "campus-site": [
+            {
+              "campus-eid-prefix": [
+                {
+                  "instance-id": 0,
+                  "prefix": "2001:db8:a::/64"
+                },
+                {
+                  "instance-id": 77,
+                  "prefix": "2001:db8:b::/64"
+                }
+              ],
+              "name": "NORTH"
+            }
+          ],
+          "encapsulation": "vxlan",
+          "lisp-address-family": [
+            {
+              "afi": "ipv6",
+              "map-resolver": true,
+              "map-server": true
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
+  },
+  "ios-campus-vxlan-site-overlap": {
+    "native_sha256": "0d60309de7d01df5e17f3af7fcbb71705fe58a60e107ecc51dc3c689684f8767",
+    "statements": 7,
+    "syntax_sha256": "71b86e7eb6373e44c62d747a1e3a79aa1b12ae79984b3f5a7d22542599f072ce",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ios-campus-vxlan": {
+          "campus-site": [
+            {
+              "campus-eid-prefix": [
+                {
+                  "accept-more-specifics": true,
+                  "instance-id": 0,
+                  "prefix": "198.51.100.0/24"
+                },
+                {
+                  "accept-more-specifics": true,
+                  "instance-id": 61,
+                  "prefix": "198.51.100.0/24"
+                }
+              ],
+              "name": "PARTNER"
+            }
+          ],
+          "encapsulation": "vxlan",
+          "lisp-address-family": [
+            {
+              "afi": "ipv4",
+              "map-resolver": true,
+              "map-server": true
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
+  },
+  "ios-campus-vxlan-source-ethernet": {
+    "native_sha256": "e41be37f825cce1ace4c3996bf516c06217dc83972a26ca0efeabc81855a50ce",
+    "statements": 11,
+    "syntax_sha256": "0806f6ca963372d8a74231ef2499458e1d6cb73c7a9502b0e9a580753d498c75",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.22/32"
+                ],
+                "name": "Loopback22"
+              },
+              "name": "Loopback22"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "name": "TenGigabitEthernet2/3",
+                "routed": true
+              },
+              "name": "TenGigabitEthernet2/3"
+            }
+          ]
+        },
+        "ios-campus-vxlan": {
+          "campus-source": [
+            {
+              "name": "TenGigabitEthernet2/3",
+              "source-locator": "Loopback22"
+            }
+          ],
+          "encapsulation": "vxlan",
+          "lisp-address-family": [
+            {
+              "afi": "ipv4",
+              "proxy-itr": "192.0.2.22"
+            }
+          ],
+          "lisp-locator-set": [
+            {
+              "campus-locator": [
+                {
+                  "address": "192.0.2.22",
+                  "priority": 1,
+                  "weight": 100
+                }
+              ],
+              "name": "SOUTH"
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
+  },
+  "ios-campus-vxlan-two-pools": {
+    "native_sha256": "fc3f6a4e94a7b673cada175ffc3281db53463206bfcdc9a84a336051f9a12c26",
+    "statements": 6,
+    "syntax_sha256": "1b8f332b9239a54b1bb8413f9cca900bb5733ac695c0e3f62dac394f0bd737ff",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ios-campus-vxlan": {
+          "encapsulation": "vxlan",
+          "lisp-address-family": [
+            {
+              "afi": "ipv4",
+              "itr-map-resolver": [
+                "192.0.2.20"
+              ]
+            }
+          ],
+          "lisp-eid-table": [
+            {
+              "instance-id": 0,
+              "map-request-prefix": [
+                "198.51.100.0/24",
+                "203.0.113.0/24"
+              ],
+              "table": "default"
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
+  },
   "ios-campus-web-fallback": {
     "native_sha256": "dcaf108543141ea84d6e1eb03566d923383196b73bda41f3e728e7dd8b3fe3bc",
     "statements": 27,

@@ -551,6 +551,11 @@ def validate(candidate):
     for row in device.get("network-instances", {}).get("network-instance", []):
         cfg = row["config"]
         vpn.validate_targets(cfg)
+        if "ios-vrf-definition" in cfg and (
+            cfg["ios-vrf-definition"] is not True
+            or cfg.keys() - {"name", "ios-vrf-definition", "route-distinguisher", "address-family"}
+        ):
+            raise ConfigError("Unsupported combination with IOS vrf definition")
         if "nxos-dns" in cfg:
             resolver = cfg["nxos-dns"]
             validate_management(resolver)
@@ -1061,6 +1066,10 @@ KEYS = {
     "ipoe-client": ("interface", "mac"),
     "vyos-ring-buffer": ("interface",),
     "container": ("name",),
+    "campus-locator": ("address",),
+    "campus-site": ("name",),
+    "campus-source": ("name",),
+    "campus-eid-prefix": ("instance-id", "prefix"),
     "lisp-address-family": ("afi",),
     "lisp-eid-table": ("table",),
     "lisp-locator-set": ("name",),

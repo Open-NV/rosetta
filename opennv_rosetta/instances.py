@@ -20,9 +20,11 @@ HEADERS = {
 
 
 def declaration(platform, command):
-    head = HEADERS[platform] + " "
-    if command.startswith(head) and re.fullmatch(r"\S+", command[len(head) :]):
-        return command[len(head) :]
+    heads = ("ip vrf", "vrf definition") if platform == "ios" else (HEADERS[platform],)
+    for header in heads:
+        head = header + " "
+        if command.startswith(head) and re.fullmatch(r"\S+", command[len(head) :]):
+            return command[len(head) :]
     return None
 
 
@@ -77,6 +79,8 @@ def instances(platform, rows, scoped_routes=()):
     for row in rows:
         cfg = row["config"]
         name = row["name"]
+        if cfg.get("ios-vrf-definition") and platform != "ios":
+            raise ConfigError("Modern classic IOS VRF syntax cannot render in another profile")
         if "nxos-dns" in cfg and platform != "nxos":
             raise ConfigError("Per-VRF resolver settings require NX-OS")
         if cfg.get("iosxe-sdwan-vrf"):
@@ -89,7 +93,10 @@ def instances(platform, rows, scoped_routes=()):
                 raise ConfigError("VyOS requires a unique routing table ID for the VRF")
             lines.append(f"set vrf name {name} table {cfg['table']}")
         elif platform in HEADERS:
-            lines.append(f"{HEADERS[platform]} {name}")
+            header = HEADERS[platform]
+            if platform == "ios" and cfg.get("ios-vrf-definition"):
+                header = "vrf definition"
+            lines.append(f"{header} {name}")
             lines.extend(by_name.pop(name, ()))
             if "nxos-dns" in cfg:
                 lines.extend(" " + cmd for cmd in nexus_mgmt_vrf.client_lines(cfg["nxos-dns"]))
@@ -109,7 +116,7 @@ def instances(platform, rows, scoped_routes=()):
                 if platform in {"nxos", "iosxr"} and "vpn-targets" in cfg:
                     lines.append(f" address-family {af} unicast")
                     lines.extend(vpn.lines(platform, cfg, af))
-                elif platform in {"iosxe", "iosxe_sdwan"}:
+                elif platform in {"iosxe", "iosxe_sdwan"} or cfg.get("ios-vrf-definition"):
                     lines.append(" address-family " + af)
                     lines.extend(vpn.lines(platform, cfg, af))
                     lines.append(" exit-address-family")

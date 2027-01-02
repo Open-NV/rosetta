@@ -336,6 +336,11 @@ SUPPLEMENT_FILES = {
 }
 
 LAB_OBJECTIVES = {
+    ("ios", "VXLAN"): (
+        "On supported Catalyst 6500 hardware verify campus licensing, LISP registrations, "
+        "resolution per instance, SGT policy and bidirectional VXLAN traffic. "
+        "Check IPv6 endpoint prefixes over the IPv4 underlay separately."
+    ),
     ("ios", "Cisco REP"): (
         "Compare trunk membership, administrative VLANs, link timers and both elected edges on a "
         "supported Catalyst ring. Verify blocked VLANs, interrupt one link and time recovery and preemption."

@@ -6,7 +6,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [256](../fixtures/typed/ios.json) | [586](../fixtures/research/ios.json) | 578 | 0 | 166 |
+| ios | [256](../fixtures/typed/ios.json) | [594](../fixtures/research/ios.json) | 586 | 0 | 167 |
 | iosxe | [303](../fixtures/typed/iosxe.json) | [818](../fixtures/research/iosxe.json) | 795 | 0 | 187 |
 | iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [338](../fixtures/research/iosxe_sdwan.json) | 328 | 0 | 107 |
 | nxos | [249](../fixtures/typed/nxos.json) | [489](../fixtures/research/nxos.json) | 465 | 0 | 152 |
@@ -605,6 +605,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-dns-scoped-search | domain-and-resolver | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr/command/ipaddr-cr-book/ipaddr-i3.html) |
 | ios-dns-default-and-search | domain-and-resolver | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr/command/ipaddr-cr-book/ipaddr-i3.html) |
 | ios-dns-suffix-legacy-spelling | domain-and-resolver | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr/command/ipaddr-cr-book/ipaddr-i3.html) |
+| ios-campus-vxlan-default-ipv4 | campus-vxlan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-5SY/config_guide/sup2T/15_4_sy_swcg_2T/Campus_Fabric.html) |
+| ios-campus-vxlan-named-ipv6 | campus-vxlan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-5SY/config_guide/sup2T/15_4_sy_swcg_2T/Campus_Fabric.html) |
+| ios-campus-vxlan-source-ethernet | campus-vxlan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-5SY/config_guide/sup2T/15_4_sy_swcg_2T/Campus_Fabric.html) |
+| ios-campus-vxlan-ipv6-over-ipv4 | campus-vxlan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-5SY/config_guide/sup2T/15_4_sy_swcg_2T/Campus_Fabric.html) |
+| ios-campus-vxlan-site-overlap | campus-vxlan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-5SY/config_guide/sup2T/15_4_sy_swcg_2T/Campus_Fabric.html) |
+| ios-campus-vxlan-site-exact-ipv6 | campus-vxlan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-5SY/config_guide/sup2T/15_4_sy_swcg_2T/Campus_Fabric.html) |
+| ios-campus-vxlan-resolver-roles | campus-vxlan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-5SY/config_guide/sup2T/15_4_sy_swcg_2T/Campus_Fabric.html) |
+| ios-campus-vxlan-two-pools | campus-vxlan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-5SY/config_guide/sup2T/15_4_sy_swcg_2T/Campus_Fabric.html) |
 
 ## iosxe
 

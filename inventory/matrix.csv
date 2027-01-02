@@ -146,11 +146,11 @@ ios,Transport,SR policy and PCEP,?,,,,,,,
 ios,Transport,Ethernet OAM,H,,,,,,,ios-ethernet-link-discovery
 ios,Overlay,GRE and IP tunnels,V,IOSv (documented),5,,ios-gre,,ios-gre-keepalive,
 ios,Overlay,DMVPN and NHRP,P,,,,ios-dmvpn-mgre-hub-ethernet ios-dmvpn-mgre-spoke ios-dmvpn-mgre-spoke-static-hub ios-dmvpn-nhrp-mgre-base,,,
-ios,Overlay,VXLAN,?,,,,,,,
+ios,Overlay,VXLAN,H,Catalyst 6500 IOS SY campus fabric (documented),1855,,ios-campus-vxlan-default-ipv4 ios-campus-vxlan-ipv6-over-ipv4 ios-campus-vxlan-named-ipv6 ios-campus-vxlan-resolver-roles ios-campus-vxlan-site-exact-ipv6 ios-campus-vxlan-site-overlap ios-campus-vxlan-source-ethernet ios-campus-vxlan-two-pools,,,ios-campus-vxlan-border ios-campus-vxlan-control
 ios,Overlay,EVPN,?,,,,,,,
 ios,Overlay,EVPN multihoming,?,,,,,,,
 ios,Overlay,DC interconnect,?,,,,,,,
-ios,Overlay,LISP and fabric access,P,IOSv (caveat),6,lisp-ipv4-resolver-only lisp-ipv6-resolver-only,ios-lisp-itr-dual ios-lisp-itr-v4-over-v6 ios-lisp-itr-v4-role ios-lisp-itr-v4-two ios-lisp-itr-v6-over-v4 ios-lisp-itr-v6-resolver ios-lisp-itr-v6-role ios-lisp-map-resolver,,,
+ios,Overlay,LISP and fabric access,P,IOSv (caveat) / Catalyst 6500 IOS SY campus fabric (documented),6 1855,lisp-ipv4-resolver-only lisp-ipv6-resolver-only,ios-lisp-itr-dual ios-lisp-itr-v4-over-v6 ios-lisp-itr-v4-role ios-lisp-itr-v4-two ios-lisp-itr-v6-over-v4 ios-lisp-itr-v6-resolver ios-lisp-itr-v6-role ios-lisp-map-resolver,,,
 ios,Overlay,OTV,X,IOSv (excluded) / IOSv and IOS XE ASR 1000 scope (caveat),8 933,,,,,ios-lab-iosv-otv-unsupported-command
 ios,Overlay,GENEVE and GRETAP,?,,,,,,,
 ios,Security,Standard IPv4 ACLs,V,,,,ios-acl-standard-numbered-negative ios-acl-standard-sequenced-wildcard ios-named-standard-acl,,,

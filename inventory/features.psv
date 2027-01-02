@@ -146,7 +146,7 @@ Transport|SR policy and PCEP|Color, binding SID, preference, segment lists, dyna
 Transport|Ethernet OAM|CFM maintenance levels, MEP, CCM, Y.1731 delay, loss and faults|H|H|H|H|H|H|?|?
 Overlay|GRE and IP tunnels|Source/destination, key, keepalives, DF, tunnel VRF, IPv6 and PMTUD|V|V|C|P|V|V|P|V
 Overlay|DMVPN and NHRP|Hub/spoke, NHS, redirect, shortcut, multicast mapping and tunnel protection|P|V|?|?|-|-|-|P
-Overlay|VXLAN|VTEP/NVE, source loopback, UDP port, VLAN/VNI, VRF/VNI, replication and flood lists|?|P|?|V|P|V|V|V
+Overlay|VXLAN|VTEP/NVE, source loopback, UDP port, VLAN/VNI, VRF/VNI, replication and flood lists. Classic IOS covers Catalyst 6500 campus LISP border and control-plane roles only|H|P|?|V|P|V|V|V
 Overlay|EVPN|Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB, E-Tree leaf scope and suppression|?|P|?|V|V|V|P|V
 Overlay|EVPN multihoming|ESI, DF election, aliasing, mass withdrawal and split horizon|?|P|?|P|V|P|P|P
 Overlay|DC interconnect|Multisite, border gateway, split horizon, VNI translation and storm control|?|P|?|P|P|P|?|?
