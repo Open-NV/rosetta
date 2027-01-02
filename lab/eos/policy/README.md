@@ -1,5 +1,29 @@
 # Isolated BGP prefix-policy campaign
 
+## Check an inbound preference of 150
+
+The original `eos-prefix-list-route-map` [example](../../../fixtures/research/eos.json) names a neighbor without giving its AS number. Rosetta keeps this as an incomplete input. The [regression test](../../../tests/opennv/test_eos_policy_preference.py) shows exactly which line supplies the missing context.
+
+The separate `eos-bgp-inbound-policy-complete` case uses peer 192.0.2.102 in AS 64513. The import and export maps have different names and match different prefixes. A filter moved to the wrong direction can still look like valid configuration.
+
+Run `ROSETTA_CACHE_DIR="$(mktemp -d)" bash lab/eos/run.sh policy-preference` from the repository root with the [local image](../README.md#image-and-isolation) and Rosetta installed. The runner checks Rosetta's commands against a fixed list before applying them. It reads back the route maps and neighbor attachments in context, then checks the local preference on the selected route before and after verifying exports.
+
+| Direction | Required result |
+|---|---|
+| Inbound | Select 203.0.113.0/25 through 192.0.2.102 at local preference 150. Exclude 203.0.113.128/25. |
+| Outbound | Keep both 198.51.100.0/25 and 198.51.100.128/25 locally. Send the peer only 198.51.100.0/25. |
+| Withdrawal | Remove the imported route. Keep both locally originated routes. |
+
+The [filtered configuration](../../../fixtures/captures/eos/policy-preference/preference.cfg) preserves the order returned by the switch. The [Arista BGP reference](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) shows the optional AIGP column. The test checks the labeled local preference field so a matching metric or weight cannot count as success.
+
+### What the switch returned
+
+In the [recorded exchange](../../../fixtures/captures/eos/policy-preference/exchange.json), cEOSarm-lab 4.35.8M returned the AIGP column. Both samples identified 150 as the local preference. All three checks above passed. This one-peer experiment cannot show how two competing paths would be ranked or whether packets would reach the destination.
+
+The first attempt matched the configuration but the checker expected fewer columns. A second stopped when a hostname change altered the CLI prompt. [Trial 3](https://github.com/Open-NV/rosetta/commit/e99bc27ddf7ddf8e1b6513454dfce3e7b2d1b039) kept the guest hostname and completed the exchange. Use `python -m pytest -q tests/opennv/test_eos_policy_preference.py` for offline replay.
+
+## Check prefix filters alone
+
 Run this experiment with `bash lab/eos/run.sh policy`. It starts one new guest using the same verified
 local image, one CPU, 3 GiB memory cap, Docker `--network none`, internal
 veth-only peer link, and existing owned-container cleanup.

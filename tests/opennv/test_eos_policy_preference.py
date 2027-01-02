@@ -100,3 +100,37 @@ def test_extract_selected_preference_and_keep_separate_capture(tmp_path, monkeyp
         invoke.save_evidence({"inbound_path_samples": [plain, plain]}).parent
         == tmp_path / "policy-preference"
     )
+
+
+def test_live_preference_matches_the_intended_policy_and_peer():
+    folder = BASE / "fixtures/captures/eos/policy-preference"
+    readback = (folder / "preference.cfg").read_text()
+    assert check_device("eos", CONFIG, readback=readback).comparison == "equivalent-model"
+    exchange = json.loads((folder / "exchange.json").read_text())
+    assert exchange["container_network_mode"] == "none"
+    assert exchange["synthetic_policy"] == {
+        "accepted_inbound": "203.0.113.0/25",
+        "denied_inbound": "203.0.113.128/25",
+        "accepted_outbound": "198.51.100.0/25",
+        "denied_outbound": "198.51.100.128/25",
+    }
+    checks = exchange["checks"]
+    first, second = checks["inbound_path_samples"]
+    assert first == second
+    assert first["local_preference"] == 150
+    assert first["header"] == "Network Next Hop Metric AIGP LocPref Weight Path"
+    fields = first["selected"].split()
+    assert fields[:2] == ["203.0.113.0/25", "192.0.2.102"]
+    assert fields[2:] == ["0", "-", "150", "0", "64513", "i"]
+    assert checks["outbound_exact_set"] == ["198.51.100.0/25"]
+    for label in (
+        "inbound_allowed_selected_via_peer",
+        "inbound_denied_absent",
+        "inbound_rechecked_after_export",
+        "both_export_candidates_selected_locally",
+        "outbound_denied_absent",
+        "accepted_inbound_absent_after_withdrawal",
+        "local_allowed_export_still_present",
+        "local_denied_export_still_present",
+    ):
+        assert checks[label] is True
