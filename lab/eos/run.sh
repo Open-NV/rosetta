@@ -50,6 +50,7 @@ Commands:
   stp-guard      read back Ethernet1 PortFast, BPDU guard, root guard and loop guard
   license-help   check licensing command help and keyless hardware entropy selection
   ospf-paths     verify OSPF equal-cost path limits across two routing contexts
+  link-alerts    observe SNMP and syslog as four Ethernet links go down and up
   acl-icmp       test ICMPv6 filters and first contact with new IPv6 neighbors
   acl-traffic    test translated IPv4 and IPv6 rules across two isolated Ethernet links
   acl-portable   read back dual-stack filters and Ethernet1 bindings
@@ -331,6 +332,13 @@ run_configuration() {
     return 0
   fi
   case "$mode" in
+    link-alerts)
+      local alerts_dir="$CAPTURE_DIR/link-alerts"
+      mkdir -m700 "$alerts_dir" || return 1
+      run_bounded 240 "$alerts_dir/session.log" python3 "$SCRIPT_DIR/link/alerts.py" "$cid" "$alerts_dir/observations.json" || return $?
+      test -s "$alerts_dir/observations.json"
+      return $?
+      ;;
     acl-traffic|acl-icmp)
       local acl_script="acl_traffic.py"
       if [[ "$mode" == acl-icmp ]]; then acl_script="acl_icmp.py"; fi
@@ -1019,7 +1027,7 @@ start_container() {
   if [[ "$scenario" == isis-exchange ]]; then mode=isis-peer; fi
   if [[ "$scenario" == ospf-portable || "$scenario" == pause-link || "$scenario" == pause-priority || "$scenario" == acl-portable ]]; then mode=rip-peer; fi
   if [[ "$scenario" == dcbx || "$scenario" == lldp || "$scenario" == vmtracer || "$scenario" == extranet || "$scenario" == extranet-offset ]]; then mode=rip-peer; fi
-  if [[ "$scenario" == l2_forwarding ]]; then mode=ethernet-security; fi
+  if [[ "$scenario" == l2_forwarding || "$scenario" == link-alerts ]]; then mode=ethernet-security; fi
   if [[ "$scenario" == bgp-openconfig || "$scenario" == bgp-reflector ]]; then mode=peer; fi
   if [[ "$scenario" == policy-openconfig ]]; then mode=policy; fi
   if [[ "$scenario" == ipv6-filter-restart ]]; then mode=ipv6-policy; fi
@@ -1297,6 +1305,7 @@ case "$command_name" in
   vlan-restart|vlan-path|ethernet-security|source-guard|views|secondary|smart-relay|client-lease|static-paths|management|transactions|timed-session|dns-order|stp-guard|stp-filter|license-help|macsec-status|macsec-portable|macsec-attachment|ospf-paths|fdb|fdb-context|bfd-static|bfd-auto|bfd-distance|bfd-help|declarations|repositories|hierarchy|repo-update) start_container "$command_name" ;;
   fdb-openconfig) start_container fdb-context ;;
   static-traffic) start_container static-traffic ;;
+  link-alerts) start_container link-alerts ;;
   acl-traffic) start_container acl-traffic ;;
   acl-icmp) start_container acl-icmp ;;
   environment) start_container environment ;;
