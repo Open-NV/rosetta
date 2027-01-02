@@ -16,7 +16,24 @@ Run `bash lab/eos/run.sh acl-icmp` to compare routed traffic and first contact w
 
 See the [ND timer, GRE, SNMP and standard ACL trials](../../docs/eos-access-edge.md) for the fixed input, observed ordering and limits of each test.
 
+## Check link notifications
+
+Use a fresh private directory for each trial. The [four-port test](../../docs/interface-logging.md#which-alerts-arrived-on-arista-eos) needs the local licensed image and a Python environment with Rosetta installed.
+
+```sh
+export ROSETTA_CACHE_DIR="$(mktemp -d)"
+bash lab/eos/run.sh link-alerts
+```
+
+The [runner](link/alerts.py) verifies ownership and network isolation. It compares the translated commands with a fixed list before applying them. Inside the guest, two loopback UDP listeners receive traps on port 162 and syslog on port 5514. The guest generates a temporary read-only community for this trial. The container is removed on exit.
+
+The test confirms each port's link state independently and checks the same ports before the change, with the overrides and after rollback. A missing positive control, late link notification or receive error fails the test. Only verified settings and port numbers go into `$ROSETTA_CACHE_DIR/captures/link-alerts/observations.json`. Keep the cache private.
+
+## Read back alert settings
+
 Use `bash lab/eos/run.sh campaign-interface-events` to compare [per-port SNMP traps and logging](../../docs/interface-logging.md) on three isolated Ethernet interfaces. The [saved report](../../fixtures/captures/eos/interface-events/trial-1.json) contains selected settings only.
+
+## Image and isolation
 
 This directory prepares an ARM-native cEOS-lab 4.35.8M Docker runner. It uses `~/Downloads/cEOSarm-lab-4.35.8M.tar.xz` by default. Set `EOS_ARCHIVE_PATH` to use another local path. The runner verifies the adjacent `.sha512sum` file and expected SHA-512 before importing it as `opennv-rosetta-eos:4.35.8M` when the explicit `load` command runs.
 

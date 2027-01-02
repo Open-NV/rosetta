@@ -1,0 +1,153 @@
+{
+  "image": "cEOSarm-lab 4.35.8M",
+  "runner_revision": "be9c215657efdeaa35da8e5540da04ae6951dc91",
+  "started_utc": "2027-01-02T07:27:54Z",
+  "stopped_utc": "2027-01-02T07:29:38Z",
+  "observations_sha256": "5bb56d0c37b126514684d3e5e523de10b53a1701e2bb3d77aa5e36b2bb5d059f",
+  "seconds_per_transition": 5,
+  "samples": {
+    "before": {
+      "settings": {
+        "Ethernet1": [],
+        "Ethernet2": [],
+        "Ethernet3": [],
+        "Ethernet4": []
+      },
+      "down": {
+        "confirmed": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "syslog": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "snmp": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "up": {
+        "confirmed": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "syslog": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "snmp": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    "changed": {
+      "settings": {
+        "Ethernet1": [
+          "no logging event link-status",
+          "no snmp trap link-change"
+        ],
+        "Ethernet2": [
+          "no snmp trap link-change"
+        ],
+        "Ethernet3": [
+          "no logging event link-status"
+        ],
+        "Ethernet4": []
+      },
+      "down": {
+        "confirmed": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "syslog": [
+          2,
+          4
+        ],
+        "snmp": [
+          3,
+          4
+        ]
+      },
+      "up": {
+        "confirmed": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "syslog": [
+          2,
+          4
+        ],
+        "snmp": [
+          3,
+          4
+        ]
+      }
+    },
+    "restored": {
+      "settings": {
+        "Ethernet1": [],
+        "Ethernet2": [],
+        "Ethernet3": [],
+        "Ethernet4": []
+      },
+      "down": {
+        "confirmed": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "syslog": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "snmp": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "up": {
+        "confirmed": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "syslog": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "snmp": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    }
+  }
+}

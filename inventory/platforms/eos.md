@@ -60,8 +60,8 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Syslog | V | [local-rejection 907](#source-907) · [local-readback 908](#source-908) · [local-mismatch 909](#source-909) · [local-readback 910](#source-910) · [local-mismatch 911](#source-911) · [local-readback 912](#source-912) · [local-readback 1119](#source-1119) · [local-readback 1120](#source-1120) · [local-readback 1910](#source-1910) | — | [Vector 8](../../fixtures/typed/eos.json#L5149) · [Strict 7](../../fixtures/research/eos.json#L185) | Buffer, severity, facility, remote transport, VRF, timestamps, rate limit and per-interface link event logging |
-| SNMP | V | [local-readback 922](#source-922) · [local-incomplete 1330](#source-1330) · [local-mismatch 1331](#source-1331) · [local-readback 1332](#source-1332) · [local-readback 1910](#source-1910) | — | [Vector 2](../../fixtures/typed/eos.json#L1630) · [Strict 13](../../fixtures/research/eos.json#L353) | v2c/v3, views, groups, contexts, trap targets, informs, source and per-interface link traps |
+| Syslog | V | [local-rejection 907](#source-907) · [local-readback 908](#source-908) · [local-mismatch 909](#source-909) · [local-readback 910](#source-910) · [local-mismatch 911](#source-911) · [local-readback 912](#source-912) · [local-readback 1119](#source-1119) · [local-readback 1120](#source-1120) · [local-readback 1910](#source-1910) · [local-operation 1915](#source-1915) | — | [Vector 8](../../fixtures/typed/eos.json#L5149) · [Strict 7](../../fixtures/research/eos.json#L185) | Buffer, severity, facility, remote transport, VRF, timestamps, rate limit and per-interface link event logging |
+| SNMP | V | [local-readback 922](#source-922) · [local-incomplete 1330](#source-1330) · [local-mismatch 1331](#source-1331) · [local-readback 1332](#source-1332) · [local-readback 1910](#source-1910) · [local-operation 1915](#source-1915) | — | [Vector 2](../../fixtures/typed/eos.json#L1630) · [Strict 13](../../fixtures/research/eos.json#L353) | v2c/v3, views, groups, contexts, trap targets, informs, source and per-interface link traps |
 | NetFlow and IPFIX | P | — | — | [Strict 2](../../fixtures/research/eos.json#L1200) | Records, exporters, caches, sampling, templates and direction |
 | sFlow | P | [local-readback 525](#source-525) | [Path](../schema/search.md#match-eos-sflow) | [Vector 3](../../fixtures/typed/eos.json#L4593) · [Strict 1](../../fixtures/research/eos.json#L192) | Collectors, polling, agent ID, ingress/egress and sample rates |
 | SPAN and ERSPAN | P | [local-incomplete 593](#source-593) · [local-mismatch 596](#source-596) · [local-readback 600](#source-600) | — | [Strict 3](../../fixtures/research/eos.json#L745) | Local, remote, tunnel session ID, filtering, truncation and replication |
@@ -3263,3 +3263,9 @@ A shared client learned the virtual MAC once. With that entry pinned, two replie
 **local-readback** · [cEOSarm-lab 4.35.8M separate link notifications](../../fixtures/captures/eos/interface-events/trial-1.json)
 
 Ethernet1 returned both link suppression commands. Ethernet2 returned the requested SNMP setting and Ethernet3 the requested logging setting. The filtered read checked selected commands only. No receiver or event delivery was measured.
+
+### Source 1915
+
+**local-operation** · [cEOSarm-lab 4.35.8M Ethernet alert delivery](../../fixtures/captures/eos/interface-events/delivery-1.json)
+
+Four Ethernet ports went down and up before, during and after separate overrides. Loopback receivers observed 20 link traps and 20 line protocol messages. The unchanged port kept both. Five seconds per transition, no remote collector or physical link.

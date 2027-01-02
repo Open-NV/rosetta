@@ -27,7 +27,7 @@ Omitting one command leaves its field absent. That preserves the distinction bet
 |---|---|---|
 | [Cisco IOS and standalone IOS XE](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/command/nm-snmp-cr-book/nm-snmp-cr-s5.pdf#page=60) | `no snmp trap link-status` | `no logging event link-status` |
 | [Managed XE](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-snmp-commands.html) | `no snmp trap link-status` | Same syntax as standalone XE is an offline assumption. Check the Manager preview. |
-| [Nexus 9000](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/106x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-106x.pdf#page=311) | `no snmp trap link-status` | `no logging event port link-status` removes a port override. Check the global setting. |
+| [Nexus 9000](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/106x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-106x.pdf#page=311) | `no snmp trap link-status` | `no logging event port link-status` is the port command. Check global precedence below. |
 | [Arista EOS](https://www.arista.com/en/um-eos/eos-snmp) | `no snmp trap link-change` | `no logging event link-status` |
 | [Cisco IOS XR](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-monitoring/b-system-monitoring-cr-cisco8k/logging_services_commands.pdf#page=19) | Outside this projection | `no logging events link-status` on a bundle or supported Ethernet subinterface |
 
@@ -37,9 +37,26 @@ The [earlier EOS command reference](https://www.arista.com/assets/data/docs/Manu
 
 On [Catalyst 8000V IOS XE 17.18.5](../fixtures/captures/iosxe/c8000v-edge/README.md), GigabitEthernet1 returned `no snmp trap link-status` and GigabitEthernet2 returned `no logging event link-status`. The [recorded comparison](../tests/opennv/test_c8000v_edge.py) catches removal of either line. The lab did not verify actual trap or syslog delivery.
 
-On [cEOSarm 4.35.8M](../fixtures/captures/eos/interface-events/trial-1.json), Ethernet1 returned both suppression commands. Ethernet2 returned the requested SNMP setting and Ethernet3 the requested logging setting. Only requested lines were collected. The lab had no SNMP manager or remote syslog collector. Delivery during a port flap still needs a separate test.
+On [cEOSarm 4.35.8M](../fixtures/captures/eos/interface-events/trial-1.json), Ethernet1 returned both suppression commands. Ethernet2 returned the requested SNMP setting and Ethernet3 the requested logging setting. This first trial collected only the requested lines.
 
 Replay the [stored checks](../tests/opennv/test_common_link_alerts.py) with `python -m pytest -q tests/opennv/test_common_link_alerts.py`. To repeat the [isolated switch experiment](../lab/eos/README.md), use `bash lab/eos/run.sh campaign-interface-events`.
+
+## Which alerts arrived on Arista EOS?
+
+In the [delivery trial](../fixtures/captures/eos/interface-events/delivery-1.json), Rosetta read and rewrote the three port configurations. The lab applied them to a fresh cEOSarm 4.35.8M switch. It left Ethernet4 unchanged and took the far ends of four virtual Ethernet links down and back up together.
+
+| Port | Setting during the change | SNMP linkDown and linkUp | Syslog down and up |
+|---|---|---|---|
+| Ethernet1 | Both disabled | Neither | Neither |
+| Ethernet2 | SNMP link traps disabled | Neither | Both |
+| Ethernet3 | Link logging disabled | Both | Neither |
+| Ethernet4 | Unchanged | Both | Both |
+
+Before the change and after restoring the defaults, all four ports sent both types of alert in each direction. The switch confirmed all 24 changes in link state. Two UDP receivers inside the switch counted 20 SNMPv2c link notifications and 20 `LINEPROTO-5-UPDOWN` messages. Each observation covered five seconds after the links changed. The check matches traps by interface index and logs by interface name. It excludes other notification types.
+
+This verifies delivery to local receivers on this image. Physical transceivers, loss on the way to a remote collector and behavior on other releases still need testing.
+
+Replay the saved observations and packet tests with `python -m pytest -q tests/opennv/test_eos_alerts.py tests/opennv/test_eos_alert_packets.py`. See the [isolated lab instructions](../lab/eos/README.md#check-link-notifications) to repeat the live test.
 
 ## Logging scopes
 
@@ -67,8 +84,11 @@ NX-OS separates a global setting from an interface port override. Global
 `logging event link-status enable` overrides port-level configuration. Global
 `default` restores the global default. Under an interface, `logging event port
 link-status` enables the port event and the `default` suffix inherits the
-global setting. The `no` form removes the explicit port setting. The projection
-preserves these scopes and the inherit mode. See the [Nexus 9000 NX-OS 10.6
+global setting. Rosetta keeps all three port commands distinct. On NX-OS,
+`disabled` records the port's `no` command. It cannot establish silence on
+the wire, especially under global `enable`. Check the [global logging
+rules](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/106x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-106x.pdf#page=187)
+and the [Nexus 9000 NX-OS 10.6
 command reference](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_l_cmds.pdf).
 
 The [EOS switch administration
