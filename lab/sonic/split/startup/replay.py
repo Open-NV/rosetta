@@ -8,7 +8,8 @@ from lab.sonic.rip.probe import IMAGE, PIN
 from opennv_rosetta import sonic_split
 
 from .guest import FILES
-from .run import PHASES, fingerprint, inputs
+from .peer import LOCAL, REMOTE, STAGES
+from .run import PHASES, exchange_inputs, fingerprint, inputs
 
 CONTROL = ["bgpd", "mgmtd", "staticd", "zebra"]
 
@@ -18,13 +19,13 @@ def _require(ok):
         raise ValueError("Unexpected split-mode restart evidence")
 
 
-def _readback(sample, plan):
+def _readback(sample, plan, definitions):
     """The observer retained the exact matching DB rows as booleans and selected BGP lines."""
     _require(sample["saved_database_matches"] is True)
     _require(sample["active_tables"] == {"PORT": True, "DEVICE_METADATA": True, "INTERFACE": True})
     _require(sample["saved_files"] == dict.fromkeys(FILES, "matched"))
     _require(sample["other_bgp_lines"] == 0)
-    bgp = "\n".join(sample["selected_bgp"]) + "\n"
+    bgp = "\n".join([*definitions, *sample["selected_bgp"]]) + "\n"
     expected = {name: plan[name] for name in ("config_db.json", "bgpd.conf")}
     running = {**expected, "bgpd.conf": bgp}
     result = sonic_split.check(
@@ -60,7 +61,9 @@ def _detail(sample, plan, phase):
     expected = {name: plan[name] for name in ("config_db.json", "ripd.conf", "ripngd.conf")}
     running = {"config_db.json": plan["config_db.json"]}
     for daemon, info in sample["rip"].items():
-        _require(info["other"] == 0)
+        prefix = "ip prefix-list " if daemon == "ripd" else "ipv6 prefix-list "
+        # The RIP collector counts global BGP lists as outside its scope.
+        _require(info["other"] == sum(s.startswith(prefix) for s in plan["bgpd.conf"].splitlines()))
         name = daemon + ".conf"
         lines = expected[name].splitlines()
         if phase == "installed":
@@ -76,9 +79,42 @@ def _detail(sample, plan, phase):
     _require(result["issues"] == issues and not result["passed_known_checks"])
 
 
-def verify(report):
+def _exchange(capture, filtered):
+    """Require the session, routes and actual packet counts at each transition."""
+    _require(capture["step"] == "observed" and "error" not in capture)
+    # Four global definitions belong to the two RIP files. _detail verifies
+    # the actual text for each one in both samples from the same boot.
+    _require(capture["tx_offload_disabled"] is True and capture["other_definitions"] == 4)
+    rounds = capture["rounds"]
+    _require(tuple(rounds) == STAGES)
+    for stage, row in rounds.items():
+        sent = filtered and stage in {"advertised", "restored"}
+        for key in ("start", "end", "exported", "received"):
+            _require(set(row[key]) == {"4", "6"})
+        for version in (4, 6):
+            key = str(version)
+            prefix = [REMOTE[version][0]] if sent else []
+            target = {
+                "established": True,
+                "local": sorted(LOCAL[version]),
+                "learned": prefix,
+                "kernel": prefix,
+                "app_db": prefix,
+            }
+            _require(row["start"][key] == target == row["end"][key])
+            _require(row["exported"][key] == ([LOCAL[version][0]] if filtered else []))
+            packets = {
+                "control": [0, 1, 2, 3],
+                "allowed": [0, 1, 2, 3] if sent else [],
+                "denied": [],
+            }
+            _require(row["received"][key] == packets)
+    return capture["definitions"]
+
+
+def verify(report, *, exchange=False):
     """Accept the expected activation gaps only when both post-boot samples agree."""
-    plans = inputs()
+    plans = exchange_inputs() if exchange else inputs()
     _require(report["image_config_id"] == IMAGE and report["build"] == PIN["build_label"])
     _require(report["source_revision"] == PIN["source_revision"])
     _require(report["archive_sha256"] == PIN["artifact_sha256"])
@@ -95,7 +131,11 @@ def verify(report):
         entry = stages[phase]
         _require(entry["step"] == "observed" and "error" not in entry)
         _require(entry["registered"] == CONTROL and len(entry["samples"]) == 2)
+        definitions = []
         if phase != "baseline":
+            if exchange:
+                _require(collector == second)
+                definitions = _exchange(entry["exchange"], phase == "changed")
             _require(
                 entry["syntax"]
                 == {d: {"exit": 0, "diagnostics": False, "executable": True} for d in FILES}
@@ -111,9 +151,13 @@ def verify(report):
                 )
             else:
                 _require(sample["router_sections"] == ["bgpd", "ripd", "ripngd"])
-                observed[phase] = _readback(sample, plans[phase])
+                observed[phase] = _readback(sample, plans[phase], definitions)
             if collector == second:
-                _detail(sample, plans.get(phase), phase)
+                _detail(
+                    sample,
+                    plans.get(phase),
+                    "installed" if exchange and phase != "baseline" else phase,
+                )
             else:
                 _require(not {"processes", "bgp", "rip", "udp_bound"}.intersection(sample))
     _require(observed["installed"] != observed["changed"])
@@ -123,8 +167,15 @@ def verify(report):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("trial", type=Path)
-    report = json.loads(parser.parse_args().trial.read_text())
-    verify(report)
+    parser.add_argument(
+        "--exchange", action="store_true", help="Require routes, peer exports and traffic evidence"
+    )
+    args = parser.parse_args()
+    report = json.loads(args.trial.read_text())
+    verify(report, exchange=args.exchange)
+    if args.exchange:
+        print("Both peers, route filters and packet checks matched across all four stages.")
+        return
     print(
         "Both BGP configurations matched. Only bgpd responded among the seven tested routing services."
     )

@@ -95,10 +95,23 @@ def _check_scope(models, database):
         port["name"]: port["config"]
         for port in models[DB][ROOT].get("interfaces", {}).get("interface", [])
     }
+    filters = {}
     for name in models.keys() - {DB}:
         prefix = conflicts[name]
         _require(not any(k == prefix or k.startswith(prefix + "_") for k in database))
         body = models[name][ROUTING[name].ROOT]
+        # FRR shares named prefix lists across services in the same family.
+        # A BGP edit must not silently change a RIP policy (or vice versa).
+        if name in {"bgpd.conf", "ripd.conf", "ripngd.conf"}:
+            for item in body.get("prefix-list", []):
+                key = item["family"], item["name"]
+                entries = {
+                    row.get("seq", row.get("sequence")): {
+                        k: v for k, v in row.items() if k not in {"seq", "sequence"}
+                    }
+                    for row in item["entry"]
+                }
+                _require(filters.setdefault(key, entries) == entries)
         for port in _references(name, body):
             _require(port in ports and ports[port].get("enabled", True))
             if port.startswith("Ethernet") and "." not in port:
@@ -163,7 +176,20 @@ def _compare(name, intended, observed, source):
             return "different"
     except ConfigError:
         return "unsupported"
+    if name == "bgpd.conf":
+        # FRR sorts network statements on readback. Compare these as a
+        # set while preserving the input order for parse and render.
+        return "matched" if _bgp_order(actual) == _bgp_order(intended) else "different"
     return "matched" if actual == intended else "different"
+
+
+def _bgp_order(model):
+    config = model[sonic_frr_bgp.ROOT]
+    families = [
+        {**row, "network": sorted(row["network"])} if "network" in row else row
+        for row in config["afi-safi"]
+    ]
+    return {**config, "afi-safi": families}
 
 
 def check(expected, *, startup, running, daemons):

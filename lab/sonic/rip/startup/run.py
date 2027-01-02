@@ -73,14 +73,18 @@ def runners():
     return {str(path.relative_to(ROOT)): digest(path) for path in paths}
 
 
-def verify_control(row, boot, *, traffic=False):
+def verify_control(row, boot, *, traffic=False, ipv6=False):
     """Permit the packaged zebra capability only in this isolated, pinned experiment."""
     host = row["HostConfig"]
     require(row["Image"] == IMAGE and row["State"]["Status"] == "created")
     require(row["Config"]["Entrypoint"] == ["/bin/bash"] and row["Config"]["Cmd"] == ["-ec", boot])
     require(host["NetworkMode"] == "none" and not host["Privileged"])
     require(not host["PidMode"] and host["IpcMode"] in ("private", "none"))
-    require((host.get("Sysctls") or {}) == ({"net.ipv4.ip_forward": "1"} if traffic else {}))
+    forwarding = {"net.ipv4.ip_forward": "1"} if traffic else {}
+    if ipv6:
+        require(traffic)
+        forwarding["net.ipv6.conf.all.forwarding"] = "1"
+    require((host.get("Sysctls") or {}) == forwarding)
     require(not (row["Mounts"] or host["Binds"] or host["PortBindings"]))
     require(
         host["Devices"]

@@ -47,8 +47,41 @@ def inputs():
     return {"installed": installed, "changed": changed}
 
 
-def observe(target):
-    plans = inputs()
+def exchange_inputs():
+    installed = inputs()["installed"]
+    files = sonic_split.read_directory(ROOT / "examples/sonic-split-filters")
+    require(
+        fingerprint(files) == "d3d880f02bf9bc2ba3076b6dfa0b1bae86975ca5e1db0c88d12714b83a77cb0b"
+    )
+    require(sonic_split.render(sonic_split.parse(files)) == files)
+    require(installed["config_db.json"] == files["config_db.json"])
+    changed = {**installed, **files}
+    installed["bgpd.conf"] = "".join(
+        line for line in files["bgpd.conf"].splitlines(keepends=True) if " prefix-list " not in line
+    )
+    for plan in (installed, changed):
+        require(sonic_split.render(sonic_split.parse(plan)) == plan)
+    return {"installed": installed, "changed": changed}
+
+
+def exchange_sources():
+    files = {
+        "peer.py": BASE / "peer.py",
+        "delivery.py": BASE / "delivery.py",
+        **{
+            name: ROOT / name
+            for name in (
+                "lab/eos/peer/peer_worker.py",
+                "lab/eos/ipv6/peer_worker.py",
+                "lab/vyos/bgp_transit/peer.py",
+            )
+        },
+    }
+    return {name: path.read_text("ascii") for name, path in files.items()}, list(files.values())
+
+
+def observe(target, *, exchange=False):
+    plans = exchange_inputs() if exchange else inputs()
     require(IMAGE == "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934")
     require(digest(BOOT) == "36dab10873e865b1a04bb8bb3306697d55ab16ddf08ce5578d4319fd865ac664")
     require(not docker("ps", "--all", "--filter", "name=^/" + NAME + "$", "--format", "{{.ID}}"))
@@ -71,6 +104,12 @@ def observe(target):
         "stages": {},
         "removed": False,
     }
+    if exchange:
+        payload, paths = exchange_sources()
+        exchange_worker = BASE / "exchange.py"
+        report["runner_sha256"].update(
+            {str(p.relative_to(ROOT)): digest(p) for p in [exchange_worker, *paths]}
+        )
     cid = docker(
         "create",
         "--platform",
@@ -83,6 +122,11 @@ def observe(target):
         LABEL + "=" + token,
         "--network",
         "none",
+        *(
+            ["--sysctl", "net.ipv4.ip_forward=1", "--sysctl", "net.ipv6.conf.all.forwarding=1"]
+            if exchange
+            else []
+        ),
         "--cap-add",
         "NET_ADMIN",
         "--cap-add",
@@ -113,7 +157,7 @@ def observe(target):
         return row["State"]["StartedAt"]
 
     try:
-        verify_control(owned(cid, token, LABEL), boot)
+        verify_control(owned(cid, token, LABEL), boot, traffic=exchange, ipv6=exchange)
         docker("start", cid)
         before = current()
         for phase in PHASES:
@@ -141,6 +185,32 @@ def observe(target):
             report["stages"][phase] = data
             print(phase, data["step"], data.get("error", ""), flush=True)
             require(data["step"] == "observed")
+            if exchange and phase != "baseline":
+                result = json.loads(
+                    docker(
+                        "exec",
+                        cid,
+                        "python3",
+                        "-I",
+                        "-B",
+                        "-c",
+                        exchange_worker.read_text("ascii"),
+                        json.dumps(payload),
+                        plans[phase]["bgpd.conf"],
+                        timeout=185,
+                    )
+                )
+                data["exchange"] = result
+                print(
+                    phase,
+                    result.get("step"),
+                    result.get("error", ""),
+                    result.get("line", ""),
+                    flush=True,
+                )
+                require(
+                    current() == before and result["step"] == "observed" and "error" not in result
+                )
     finally:
         owned(cid, token, LABEL)
         docker("rm", "--force", cid, timeout=40)
@@ -153,4 +223,8 @@ def observe(target):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("target", type=Path)
-    observe(cli.parse_args().target)
+    cli.add_argument(
+        "--exchange", action="store_true", help="Test dual-stack eBGP with and without prefix lists"
+    )
+    args = cli.parse_args()
+    observe(args.target, exchange=args.exchange)

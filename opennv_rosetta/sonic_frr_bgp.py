@@ -61,6 +61,41 @@ def validate(candidate: object) -> None:
         if json.dumps(node.raw_value(), sort_keys=True) != json.dumps(candidate, sort_keys=True):
             raise _bad()
         config = candidate[ROOT]
+        peers = {neighbor["address"] for neighbor in config["neighbor"]}
+        lists = set()
+        for item in config.get("prefix-list", []):
+            family_name = item["family"]
+            key = (family_name, item["name"])
+            if key in lists:
+                raise _bad()
+            lists.add(key)
+            version = 4 if family_name == "ipv4" else 6
+            sequences = set()
+            for entry in item["entry"]:
+                seq = entry["seq"]
+                if isinstance(seq, bool) or seq in sequences:
+                    raise _bad()
+                sequences.add(seq)
+                prefix = entry["prefix"]
+                if not isinstance(prefix, str) or "%" in prefix:
+                    raise _bad()
+                try:
+                    network = ip_network(prefix, strict=True)
+                except ValueError:
+                    raise _bad() from None
+                if network.version != version or str(network) != prefix:
+                    raise _bad()
+                ge, le = entry.get("ge"), entry.get("le")
+                if ge is not None and (
+                    isinstance(ge, bool) or ge <= network.prefixlen or ge > network.max_prefixlen
+                ):
+                    raise _bad()
+                if le is not None and (
+                    isinstance(le, bool) or le < network.prefixlen or le > network.max_prefixlen
+                ):
+                    raise _bad()
+                if ge is not None and le is not None and ge > le:
+                    raise _bad()
         if "router-id" in config:
             _address(config["router-id"], router_id=True)
         for neighbor in config["neighbor"]:
@@ -70,10 +105,35 @@ def validate(candidate: object) -> None:
             name = family["name"]
             if name in {"ipv4-unicast", "ipv6-unicast"}:
                 expected_version = 4 if name == "ipv4-unicast" else 6
-                if set(family) - {"name", "activate", "network"}:
+                if set(family) - {
+                    "name",
+                    "activate",
+                    "network",
+                    "prefix-list-in",
+                    "prefix-list-out",
+                }:
                     raise _bad()
-                if not family.get("activate") and not family.get("network"):
+                if not any(
+                    family.get(key)
+                    for key in ("activate", "network", "prefix-list-in", "prefix-list-out")
+                ):
                     raise _bad()
+                version_name = "ipv4" if expected_version == 4 else "ipv6"
+                active = set(family.get("activate", []))
+                if not active <= peers or len(active) != len(family.get("activate", [])):
+                    raise _bad()
+                for direction in ("prefix-list-in", "prefix-list-out"):
+                    refs = family.get(direction, [])
+                    used = set()
+                    for ref in refs:
+                        address, list_name = ref["neighbor"], ref["name"]
+                        if (
+                            address not in active
+                            or address in used
+                            or (version_name, list_name) not in lists
+                        ):
+                            raise _bad()
+                        used.add(address)
                 networks = family.get("network", [])
                 if len(networks) != len(set(networks)):
                     raise _bad()
@@ -121,6 +181,14 @@ def _family_line(family, words):
             family["activate"].append(_address(addr))
         case ["network", prefix] if family["name"] in {"ipv4-unicast", "ipv6-unicast"}:
             family.setdefault("network", []).append(prefix)
+        case ["neighbor", addr, "prefix-list", name, direction] if family["name"] in {
+            "ipv4-unicast",
+            "ipv6-unicast",
+        } and direction in {"in", "out"}:
+            address = _address(addr)
+            family.setdefault(f"prefix-list-{direction}", []).append(
+                {"neighbor": address, "name": name}
+            )
         case ["local-install", port] if family["name"] in {"ipv4-flowspec", "ipv6-flowspec"}:
             family.setdefault("local-install", []).append(port)
         case ["distribute", "bgp-fabric-link-state"] if family["name"] == "link-state":
@@ -139,11 +207,46 @@ def parse(text: str) -> dict:
         raise _bad()
     config = {}
     neighbors = {}
+    prefix_lists = {}
     family = None
     ended = False
     for line in text.splitlines():
         words = line.split()
         if not words or words == ["!"]:
+            continue
+        if words[:2] in (["ip", "prefix-list"], ["ipv6", "prefix-list"]):
+            if family is not None:
+                raise _bad()
+            if len(words) not in (7, 9, 11) or not re.fullmatch(r"[A-Za-z0-9_.-]{1,64}", words[2]):
+                raise _bad()
+            if words[3] != "seq" or not re.fullmatch(r"[1-9][0-9]{0,9}", words[4]):
+                raise _bad()
+            if words[5] not in {"permit", "deny"}:
+                raise _bad()
+            version = "ipv4" if words[0] == "ip" else "ipv6"
+            entry = {"seq": int(words[4]), "action": words[5], "prefix": words[6]}
+            if words[6] == "any":
+                if len(words) != 7:
+                    raise _bad()
+                entry.update(
+                    {"prefix": "0.0.0.0/0", "le": 32}
+                    if version == "ipv4"
+                    else {"prefix": "::/0", "le": 128}
+                )
+            pos = 7
+            while pos < len(words):
+                key = words[pos]
+                if pos + 1 >= len(words) or key not in {"ge", "le"} or key in entry:
+                    raise _bad()
+                if not re.fullmatch(r"0|[1-9][0-9]{0,2}", words[pos + 1]):
+                    raise _bad()
+                entry[key] = int(words[pos + 1])
+                pos += 2
+            row_key = (version, words[2])
+            row = prefix_lists.setdefault(
+                row_key, {"family": version, "name": words[2], "entry": []}
+            )
+            row["entry"].append(entry)
             continue
         if ended:
             raise _bad()
@@ -183,6 +286,16 @@ def parse(text: str) -> dict:
     if not config or family is not None:
         raise _bad()
     config["neighbor"] = list(neighbors.values())
+    for af in config["afi-safi"]:
+        for direction in ("prefix-list-in", "prefix-list-out"):
+            if direction in af:
+                af[direction].sort(key=lambda ref: ref["neighbor"])
+    if prefix_lists:
+        config["prefix-list"] = sorted(
+            prefix_lists.values(), key=lambda row: (row["family"], row["name"])
+        )
+        for row in config["prefix-list"]:
+            row["entry"].sort(key=lambda entry: entry["seq"])
     candidate = {ROOT: config}
     validate(candidate)
     return candidate
@@ -192,7 +305,16 @@ def render(candidate: dict) -> str:
     """Generate FRR file syntax without inferring any omitted settings."""
     validate(candidate)
     config = candidate[ROOT]
-    lines = [f"router bgp {config['local-as']}"]
+    lines = []
+    for item in sorted(config.get("prefix-list", []), key=lambda row: (row["family"], row["name"])):
+        command = "ip" if item["family"] == "ipv4" else "ipv6"
+        for entry in sorted(item["entry"], key=lambda row: row["seq"]):
+            line = f"{command} prefix-list {item['name']} seq {entry['seq']} {entry['action']} {entry['prefix']}"
+            for bound in ("ge", "le"):
+                if bound in entry:
+                    line += f" {bound} {entry[bound]}"
+            lines.append(line)
+    lines.append(f"router bgp {config['local-as']}")
     if "router-id" in config:
         lines.append(f" bgp router-id {config['router-id']}")
     if "default-ipv4-unicast" in config:
@@ -212,6 +334,10 @@ def render(candidate: dict) -> str:
                 command += f" instance-id {family['fabric']['instance-id']}"
             lines.append(command)
         lines.extend(f"  neighbor {addr} activate" for addr in family.get("activate", []))
+        for direction in ("in", "out"):
+            refs = family.get(f"prefix-list-{direction}", [])
+            for ref in sorted(refs, key=lambda row: row["neighbor"]):
+                lines.append(f"  neighbor {ref['neighbor']} prefix-list {ref['name']} {direction}")
         lines.extend(f"  network {prefix}" for prefix in family.get("network", []))
         lines.extend(f"  local-install {port}" for port in family.get("local-install", []))
         lines.append(" exit-address-family")

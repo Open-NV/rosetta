@@ -9,7 +9,7 @@ module opennv-sonic-frr-bgp {
      fabric export. The SONiC configuration database is managed separately.";
 
   revision 2027-01-02 {
-    description "Add selected IPv4 and IPv6 unicast controls.";
+    description "Add IPv4 and IPv6 unicast settings and neighbor prefix lists.";
     reference "https://docs.frrouting.org/en/stable-10.7/bgp.html";
   }
 
@@ -35,6 +35,35 @@ module opennv-sonic-frr-bgp {
     }
     leaf default-ipv4-unicast {
       type boolean;
+    }
+    list prefix-list {
+      key "family name";
+      leaf family {
+        type enumeration {
+          enum ipv4;
+          enum ipv6;
+        }
+      }
+      leaf name {
+        type string {
+          pattern '[A-Za-z0-9_.-]{1,64}';
+        }
+      }
+      list entry {
+        key "seq";
+        min-elements 1;
+        leaf seq { type uint32 { range "1..4294967295"; } }
+        leaf action {
+          type enumeration { enum permit; enum deny; }
+          mandatory true;
+        }
+        leaf prefix {
+          type string;
+          mandatory true;
+        }
+        leaf ge { type uint8 { range "0..128"; } }
+        leaf le { type uint8 { range "0..128"; } }
+      }
     }
     list neighbor {
       key "address";
@@ -73,6 +102,18 @@ module opennv-sonic-frr-bgp {
         when "../name = 'ipv4-unicast' or ../name = 'ipv6-unicast'";
         type string;
         description "Canonical IPv4 or IPv6 network prefix advertised by this address family.";
+      }
+      list prefix-list-in {
+        when "../name = 'ipv4-unicast' or ../name = 'ipv6-unicast'";
+        key "neighbor";
+        leaf neighbor { type leafref { path "../../activate"; } }
+        leaf name { type string; mandatory true; }
+      }
+      list prefix-list-out {
+        when "../name = 'ipv4-unicast' or ../name = 'ipv6-unicast'";
+        key "neighbor";
+        leaf neighbor { type leafref { path "../../activate"; } }
+        leaf name { type string; mandatory true; }
       }
       leaf-list local-install {
         when "../name = 'ipv4-flowspec' or ../name = 'ipv6-flowspec'";

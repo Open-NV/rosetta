@@ -70,6 +70,28 @@ Use the exact interface names from the switch. The sample profile requires `dock
 
 For a single combined routing file, see [the FRR commands](frr-split.md) for supported sections. Do not rename an integrated file to a daemon file. Preserve all other switch configuration outside this scoped conversion.
 
+## Limit what a BGP neighbor can send and receive
+
+The [two-port example](../examples/sonic-split-filters/bgpd.conf) has separate inbound and outbound filters for IPv4 and IPv6. Read and regenerate the file locally.
+
+```sh
+work=$(mktemp -d)
+rosetta parse-sonic-split examples/sonic-split-filters > "$work/router.json"
+rosetta translate-sonic-split "$work/router.json" --file bgpd.conf > "$work/bgpd.conf"
+diff -u examples/sonic-split-filters/bgpd.conf "$work/bgpd.conf"
+```
+
+| Direction | IPv4 | IPv6 |
+|---|---|---|
+| Accept from the peer | `198.51.100.0/25` | `2001:db8:56::/64` |
+| Reject from the peer | `198.51.100.128/25` | `2001:db8:57::/64` |
+| Advertise to the peer | `203.0.113.0/24` | `2001:db8:34::/64` |
+| Keep local | `192.0.2.0/30` | `2001:db8:12::/64` |
+
+Rosetta keeps the [FRR prefix lists](https://docs.frrouting.org/en/stable-10.7/filter.html) in the BGP file and attaches each list to an explicitly activated neighbor in one unicast address family. Use numbered entries. The first matching sequence decides. An exact prefix has no length range. Use `ge` and `le` to match longer prefixes. Rosetta expands `any` to the full range for that family. A missing list, conflicting direction or duplicate sequence stops conversion.
+
+Check both directions on the target. A connected [BGP session](https://docs.frrouting.org/en/stable-10.7/bgp.html#require-policy-on-ebgp) can exchange zero routes when policy is missing.
+
 ## Check after a restart
 
 Use three directories with the same set of reviewed files. Keep the intended files in `planned`, the files read from disk after restart in `saved`, and the corresponding active settings in `active`. For active settings, include the relevant CONFIG_DB rows and separate the matching sections of `show running-config` by routing service. Include unexpected settings within that scope. Capture the single output line from `vtysh -c 'show daemons'` in `daemons.txt` outside those directories. Collect all observations from the same boot.
