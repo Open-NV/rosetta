@@ -14,7 +14,7 @@ Start with the settings below. Keep existing support for other features. Revisit
 
 The [working list](common.psv) has **57 topics**. We count a topic once per operating system. **407** combinations have at least one example that Rosetta can read and write. **4** need a native example and **9** need confirmation that the feature applies.
 
-Virtual labs returned at least one saved setting for **185** combinations and recorded software packet forwarding for **58**. A test can cover a separate routing process even when the operating system has no native example. This evidence covers the specific test. It does not prove every variation, packet forwarding, alert delivery or production readiness.
+Virtual labs returned at least one saved setting for **186** combinations and recorded software packet forwarding for **58**. A test can cover a separate routing process even when the operating system has no native example. This evidence covers the specific test. It does not prove every variation, packet forwarding, alert delivery or production readiness.
 
 | Area | OS and topic pairs with examples | Pairs read back | Topics |
 |---|---:|---:|---|
@@ -24,7 +24,7 @@ Virtual labs returned at least one saved setting for **185** combinations and re
 | BGP and policy | 72/74 | 36 | Instance and AS, Neighbors, Templates, Address families, Policy attachment, Prefix sets, Community sets, Route maps, Routing Policy Language, Redistribution |
 | Routing protocols | 49/55 | 26 | OSPFv2, OSPF areas, OSPFv3, EIGRP, IS-IS, BFD, RIP and RIPng |
 | Data center fabric | 13/16 | 6 | VXLAN, EVPN |
-| NAT and access lists | 40/40 | 17 | NAT44, Standard IPv4 ACLs, Extended IPv4 ACLs, IPv6 ACLs, ACL bindings |
+| NAT and access lists | 40/40 | 18 | NAT44, Standard IPv4 ACLs, Extended IPv4 ACLs, IPv6 ACLs, ACL bindings |
 | Device basics | 32/32 | 16 | Hostname, Domain and resolver, NTP, SSH |
 | Managed SD-WAN | 4/4 | 0 | Controller connections, Transport VPN, Service VPNs, OMP |
 

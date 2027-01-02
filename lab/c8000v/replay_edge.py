@@ -21,8 +21,9 @@ def verify(capture: bytes) -> str:
         [
             INPUT,
             "configure terminal",
+            commands[0],  # hostname is set by the common boot sequence
             "no logging console",
-            *commands,
+            *commands[1:],
             "end",
             "terminal length 0",
             OUTPUT,

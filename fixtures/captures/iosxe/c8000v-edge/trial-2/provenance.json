@@ -1,0 +1,45 @@
+{
+  "platform": "iosxe",
+  "release": "17.18.5",
+  "image": "c8000v-universalk9_8G_serial.17.18.05.qcow2",
+  "image_sha512": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "source": "https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5",
+  "emulator": "QEMU x86_64 TCG, snapshot disk, isolated NICs",
+  "resources": {
+    "cpus": 1,
+    "container_memory_gib": 6,
+    "network": "none",
+    "host_mounts": false
+  },
+  "trial": 2,
+  "started_utc": "2027-01-02T06:30:01Z",
+  "finished_utc": "2027-01-02T06:48:20Z",
+  "container_image_id": "sha256:64bb59964488cae2b73d6d5ff7b9706c3c120d46786368eaf12a8f842f4afb7a",
+  "removed": true,
+  "runner_revision": "1d4cd15d6e1253f4451fccb232d311d92d7e6d35",
+  "runner_sha256": {
+    "lab/c8000v/Dockerfile": "dc5780d5cf5516c27b6462065bae3d4dfcce30bec848faffff97b0166f8762fe",
+    "lab/c8000v/run.sh": "6e186d2c3ed2c044c3931a92340c77c3f8c4116209f451630734788b645da051",
+    "lab/c8000v/run-container.sh": "33e5ddb86c072851030639b16eb9c6e02f4a6416481c2a17567c68bbc1eafca8",
+    "lab/c8000v/run-c8000v.exp": "4b871b806a8e1d0baf8dfe804486fa0838f27de3da1e8c7141f8ea4d660e064f",
+    "lab/c8000v/run-c8000v-full-readback.exp": "888cad6570635f1a6e673f390fb298da81f7f6b2bb55e538a65307613ee3b54a",
+    "lab/c8000v/run-c8000v-edge.exp": "f57013d0823582964a631e1594f185db3f7ea6f945c1a9f5087fe818ef66f891",
+    "lab/c8000v/edge.cfg": "c14db7e44cf2b4cf243908ba90eff1c36862e3c40be678445e283218ad45eb8f",
+    "lab/c8000v/replay_edge.py": "9ea98276b4991b9aa1520ff3bc1a08d287421a6869d046755326a43b2ad42017"
+  },
+  "candidate": "lab/c8000v/edge.cfg",
+  "verified_readback": true,
+  "result": "matched",
+  "selected_lines": 24,
+  "readback_sha256": "4d9ba67f088732bca6f695aa2f831f2c14ca380252b133e3d414473ced8a0b2f",
+  "scope": "Selected settings from show running-config. Excludes administrative state, event delivery, route exchange and packet forwarding.",
+  "filtered_sha256": "bf58b8cf48504e6c705ffbc5c268a3498b6a85f9b25cea731f3391f09e2fa242",
+  "runner_exit": 1,
+  "collector_result": "24 of 24 selected rows matched with the end marker present.",
+  "replay_note": "The original host verifier expected the hostname after the console command. The common boot code set it first. The router also listed UDP before TCP. The corrected offline verifier checked the unchanged capture in its actual command order and compared the selected settings by protocol.",
+  "omitted": [
+    "no shutdown on GigabitEthernet1",
+    "no shutdown on GigabitEthernet2"
+  ],
+  "comparison": "equivalent-model"
+}

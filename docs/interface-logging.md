@@ -33,7 +33,9 @@ Omitting one command leaves its field absent. That preserves the distinction bet
 
 The [earlier EOS command reference](https://www.arista.com/assets/data/docs/Manuals/EOS-4.17.2F-Manual.pdf#page=2189) uses `snmp trap link-status`. Rosetta retains that spelling if present. Global SNMP receiver settings, trap generation and interface overrides are separate. The interface parser rejects ambiguous duplicates and out-of-scope suffixes.
 
-## What the switch returned
+## What the devices returned
+
+On [Catalyst 8000V IOS XE 17.18.5](../fixtures/captures/iosxe/c8000v-edge/README.md), GigabitEthernet1 returned `no snmp trap link-status` and GigabitEthernet2 returned `no logging event link-status`. The [recorded comparison](../tests/opennv/test_c8000v_edge.py) catches removal of either line. The lab did not verify actual trap or syslog delivery.
 
 On [cEOSarm 4.35.8M](../fixtures/captures/eos/interface-events/trial-1.json), Ethernet1 returned both suppression commands. Ethernet2 returned the requested SNMP setting and Ethernet3 the requested logging setting. Only requested lines were collected. The lab had no SNMP manager or remote syslog collector. Delivery during a port flap still needs a separate test.
 

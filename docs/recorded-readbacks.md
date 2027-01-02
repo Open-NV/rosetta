@@ -1,5 +1,7 @@
 # Replaying stored configuration evidence
 
+The [Catalyst 8000V edge example](../fixtures/captures/iosxe/c8000v-edge/README.md) checks IOS XE NAT, TCP and UDP port forwarding, separate link notifications, BGP import policy and a default route in one saved configuration. Replay its 24 selected settings with `python -m pytest -q tests/opennv/test_c8000v_edge.py`.
+
 The [EOS route tracking experiments](bfd.md#eos-static-neighbors-and-route-tracking)
 pair repeated configuration, neighbor and route-table reads with per-destination
 forwarding counts. Replay the untracked control and the tracked variants with

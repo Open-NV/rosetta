@@ -332,6 +332,15 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         intent = normalized(candidate)
         if normalized(parse(profile, rendered, mirror_platform=mirror_platform)) != intent:
             return InputCheck(count, False, ("projection-mismatch",), ()), None
+        if profile == "iosxe":
+            # C8000V can return UDP forwards before TCP on the same WAN
+            # interface. These protocols cannot match one another. Keep order
+            # within each protocol and preserve native order when rendering.
+            forwards = intent[ROOT].get("nat44", {}).get("static-mapping", [])
+            if forwards and all("global-interface" in row for row in forwards):
+                forwards.sort(key=lambda row: row["protocol"])
+                for position, row in enumerate(forwards, 1):
+                    row["position"] = position
         if profile in {"eos", "iosxe"}:
             # Compare known numeric/name rewrites only after verifying that
             # the original spelling survives an independent round trip.
