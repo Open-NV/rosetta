@@ -1,0 +1,205 @@
+{
+  "archive_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "build": "master.1318746-cbd805516",
+  "forwarding_tested": false,
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "inputs_sha256": {
+    "fixtures/devices/acl/icmpv6/iosxe.cfg": "e44003918b566f12a4564d2673e4ce98e0e086cc32c8bdeb9c0ba1a9f8040ef3",
+    "fixtures/devices/acl/icmpv6/sonic.json": "1a38d454b420b1d0f73ff0c38b7bf83242fdf56e145975e9d0f091378ca8a967",
+    "lab/sonic/acl_portable/guest.py": "87033375c4a9185199a765f6b50b01cfc3d2df7d2015d3e8ed1af5193a435c8d",
+    "lab/sonic/acl_portable/icmp.py": "9dafe1b242dd078d87a9741e9b032a5a08adb2b9e8cc91d74bfd81229a3cb7e9",
+    "lab/sonic/acl_portable/icmp_guest.py": "b549cd379e9a4b1854ce58b97f5fb46e8c47cd5f518647b469c5628698aa9be8",
+    "lab/sonic/acl_portable/traffic.py": "48b16b26045ddb8d4343862ba6e60dee05d106539a0b6d85d4dcb717ac27805b",
+    "lab/sonic/acl_redirect/boot.sh": "36dab10873e865b1a04bb8bb3306697d55ab16ddf08ce5578d4319fd865ac664"
+  },
+  "network": "none",
+  "observation": {
+    "asic_counts": {
+      "ACL_COUNTER": 7,
+      "ACL_ENTRY": 7,
+      "ACL_TABLE": 2,
+      "ACL_TABLE_GROUP_MEMBER": 1
+    },
+    "config_readback": {
+      "ACL_RULE": {
+        "WEB6|RULE_10": {
+          "L4_DST_PORT": "5300",
+          "NEXT_HEADER": "17",
+          "PACKET_ACTION": "FORWARD",
+          "SRC_IPV6": "2001:db8:1::53/128",
+          "priority": "7"
+        },
+        "WEB6|RULE_30": {
+          "ICMPV6_CODE": "0",
+          "ICMPV6_TYPE": "2",
+          "NEXT_HEADER": "58",
+          "PACKET_ACTION": "FORWARD",
+          "priority": "6"
+        },
+        "WEB6|RULE_40": {
+          "ICMPV6_TYPE": "135",
+          "NEXT_HEADER": "58",
+          "PACKET_ACTION": "FORWARD",
+          "priority": "5"
+        },
+        "WEB6|RULE_50": {
+          "ICMPV6_TYPE": "136",
+          "NEXT_HEADER": "58",
+          "PACKET_ACTION": "FORWARD",
+          "priority": "4"
+        },
+        "WEB6|RULE_60": {
+          "ICMPV6_CODE": "4",
+          "ICMPV6_TYPE": "1",
+          "NEXT_HEADER": "58",
+          "PACKET_ACTION": "FORWARD",
+          "priority": "3"
+        },
+        "WEB6|RULE_70": {
+          "ICMPV6_TYPE": "128",
+          "NEXT_HEADER": "58",
+          "PACKET_ACTION": "FORWARD",
+          "priority": "2"
+        },
+        "WEB6|RULE_90": {
+          "PACKET_ACTION": "DROP",
+          "SRC_IPV6": "::/0",
+          "priority": "1"
+        }
+      },
+      "ACL_TABLE": {
+        "WEB6": {
+          "ports": [
+            "Ethernet0"
+          ],
+          "stage": "EGRESS",
+          "type": "L3V6"
+        }
+      }
+    },
+    "entries": [
+      {
+        "action": "SAI_PACKET_ACTION_DROP",
+        "priority": 1,
+        "selectors": [
+          "SRC_IPV6"
+        ]
+      },
+      {
+        "action": "SAI_PACKET_ACTION_FORWARD",
+        "priority": 2,
+        "selectors": [
+          "ICMPV6_TYPE",
+          "IPV6_NEXT_HEADER"
+        ]
+      },
+      {
+        "action": "SAI_PACKET_ACTION_FORWARD",
+        "priority": 3,
+        "selectors": [
+          "ICMPV6_CODE",
+          "ICMPV6_TYPE",
+          "IPV6_NEXT_HEADER"
+        ]
+      },
+      {
+        "action": "SAI_PACKET_ACTION_FORWARD",
+        "priority": 4,
+        "selectors": [
+          "ICMPV6_TYPE",
+          "IPV6_NEXT_HEADER"
+        ]
+      },
+      {
+        "action": "SAI_PACKET_ACTION_FORWARD",
+        "priority": 5,
+        "selectors": [
+          "ICMPV6_TYPE",
+          "IPV6_NEXT_HEADER"
+        ]
+      },
+      {
+        "action": "SAI_PACKET_ACTION_FORWARD",
+        "priority": 6,
+        "selectors": [
+          "ICMPV6_CODE",
+          "ICMPV6_TYPE",
+          "IPV6_NEXT_HEADER"
+        ]
+      },
+      {
+        "action": "SAI_PACKET_ACTION_FORWARD",
+        "priority": 7,
+        "selectors": [
+          "IPV6_NEXT_HEADER",
+          "L4_DST_PORT",
+          "SRC_IPV6"
+        ]
+      }
+    ],
+    "forwarding_tested": false,
+    "header_matches": {
+      "1": {},
+      "2": {
+        "ICMPV6_TYPE": "128&mask:0xff",
+        "IPV6_NEXT_HEADER": "58&mask:0xff"
+      },
+      "3": {
+        "ICMPV6_CODE": "4&mask:0xff",
+        "ICMPV6_TYPE": "1&mask:0xff",
+        "IPV6_NEXT_HEADER": "58&mask:0xff"
+      },
+      "4": {
+        "ICMPV6_TYPE": "136&mask:0xff",
+        "IPV6_NEXT_HEADER": "58&mask:0xff"
+      },
+      "5": {
+        "ICMPV6_TYPE": "135&mask:0xff",
+        "IPV6_NEXT_HEADER": "58&mask:0xff"
+      },
+      "6": {
+        "ICMPV6_CODE": "0&mask:0xff",
+        "ICMPV6_TYPE": "2&mask:0xff",
+        "IPV6_NEXT_HEADER": "58&mask:0xff"
+      },
+      "7": {
+        "IPV6_NEXT_HEADER": "17&mask:0xff"
+      }
+    },
+    "port_description_matched": true,
+    "repeat_matched": true,
+    "state_db": {
+      "rules": {
+        "WEB6|RULE_10": {
+          "status": "Active"
+        },
+        "WEB6|RULE_30": {
+          "status": "Active"
+        },
+        "WEB6|RULE_40": {
+          "status": "Active"
+        },
+        "WEB6|RULE_50": {
+          "status": "Active"
+        },
+        "WEB6|RULE_60": {
+          "status": "Active"
+        },
+        "WEB6|RULE_70": {
+          "status": "Active"
+        },
+        "WEB6|RULE_90": {
+          "status": "Active"
+        }
+      },
+      "tables": {
+        "WEB6": {
+          "status": "Active"
+        }
+      }
+    }
+  },
+  "removed": true,
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "tap": true
+}

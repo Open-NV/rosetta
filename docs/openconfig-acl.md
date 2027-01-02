@@ -40,9 +40,39 @@ rosetta parse ios fixtures/devices/acl/ios-definitions.cfg --openconfig > defini
 rosetta translate vyos definitions.json --openconfig
 ```
 
-The portable subset requires an explicit sequence from 1 through 65535 on every rule, in increasing order. Each list ends with an explicit permit or deny covering its entire family. It supports all-IP, TCP and UDP rules with host, aligned contiguous subnet or any-address matches. TCP and UDP can match either or both ports by exact number or inclusive range. The bundled [ACL model](../ntc_rosetta/yang/openconfig/release/models/acl/openconfig-acl.yang) uses identity-aware checks. OpenNV also corrected the [port range pattern](../ntc_rosetta/yang/openconfig/release/models/acl/openconfig-packet-match-types.yang) so valid endpoints such as 60006 survive validation.
+The portable subset requires an explicit sequence from 1 through 65535 on every rule, in increasing order. Each list ends with an explicit permit or deny covering its entire family. It supports all-IP, TCP, UDP and selected ICMPv6 rules with host, aligned contiguous subnet or any-address matches. TCP and UDP can match either or both ports by exact number or inclusive range. The bundled [ACL model](../ntc_rosetta/yang/openconfig/release/models/acl/openconfig-acl.yang) uses identity-aware checks. OpenNV also corrected the [port range pattern](../ntc_rosetta/yang/openconfig/release/models/acl/openconfig-packet-match-types.yang) so valid endpoints such as 60006 survive validation.
 
-Use the native model for options such as logging, remarks, TCP flags, noncontiguous wildcards and ICMP types. Rosetta rejects an OpenConfig conversion that would lose these options. It also refuses to substitute a drop for a reject action. Packet fragmentation, IPv6 extension headers, control traffic and counters need separate tests on the target release.
+Use the native model for options such as logging, remarks, TCP flags, noncontiguous wildcards and IPv4 ICMP types. Rosetta rejects an OpenConfig conversion that would lose these options. It also refuses to substitute a drop for a reject action. Packet fragmentation, IPv6 extension headers, control traffic and counters need separate tests on the target release.
+
+## Can I move IPv6 control messages?
+
+Rosetta preserves selected ICMPv6 message types in a named IPv6 list. For example, the [standalone IOS XE configuration](../fixtures/devices/acl/icmpv6/iosxe.cfg) permits a port unreachable message but drops an address unreachable message. Both have type 1. Code 4 identifies the one to allow.
+
+| Rule | IOS XE selector | [OpenConfig type](../fixtures/devices/acl/icmpv6/openconfig.json) | [EOS selector](../fixtures/devices/acl/icmpv6/eos.cfg) |
+|---|---|---|---|
+| 30 | `2 0` | `PACKET_TOO_BIG` with `PACKET_TOO_BIG_NO_CODE` | `2 0` |
+| 40 | `nd-ns` | `NEIGHBOR_SOLICITATION` | `135` |
+| 50 | `nd-na` | `NEIGHBOR_ADVERTISEMENT` | `136` |
+| 60 | `1 4` | `DESTINATION_UNREACHABLE` with `DST_UNREACHABLE_PORT` | `1 4` |
+| 70 | `echo-request` | `ECHO_REQUEST` | `128` |
+
+```sh
+rosetta parse iosxe fixtures/devices/acl/icmpv6/iosxe.cfg --openconfig > ipv6.json
+rosetta translate eos ipv6.json --openconfig --rename-interface GigabitEthernet1=Ethernet1 > eos.cfg
+rosetta check-acl eos eos.cfg --interface Ethernet1 --flows fixtures/devices/acl/icmpv6/flows.json
+```
+
+For ICMPv6 packets, supply `"protocol": "icmpv6"` and both `icmp-type` and `icmp-code` as integers from 0 to 255 in place of the two ports. An **omitted rule code** matches any packet code. An **explicit zero** matches only zero. The [nine examples](../fixtures/devices/acl/icmpv6/flows.json) include an intentionally unexpected code to test this distinction.
+
+The [offline tests](../tests/opennv/test_openconfig_icmp_paths.py) cover bound lists on IOS, standalone IOS XE, IOS XR, NX-OS, EOS and SONiC. VyOS rolling 2026.12.24-0014 committed [all 23 commands](../lab/vyos/icmp_review/candidate.set). [Both configuration reads](../fixtures/captures/vyos/icmp-review/observations.json) preserved codes zero and four. The list remained unattached, so this trial establishes configuration behavior only. Rosetta outputs a numeric type and a separate numeric code when present. It refuses to discard an interface attachment. [Cisco’s managed command reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-acl-commands.html) shows a general IPv6 permit rule. The managed profile still needs confirmation of the ICMPv6 selectors in Manager and on a matching edge. Check [Nexus platform rules](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-105x/m-configuring-ip-acls.html) before relying on any implicit neighbor handling.
+
+[VyOS documents](https://docs.vyos.io/en/rolling/configuration/firewall/ipv6.html) that a type name overrides both numeric selectors. Rosetta accepts [recognized names](https://netfilter.org/projects/nftables/manpage.html) such as `nd-neighbor-solicit` alone. It rejects a name combined with a code, or a code without a numeric type. Use the following to check the unbound VyOS example.
+
+```sh
+rosetta check-acl vyos lab/vyos/icmp_review/candidate.set --flows fixtures/devices/acl/icmpv6/flows.json
+```
+
+The portable model matches IPv6 protocol 58 and the [OpenConfig ICMPv6 configuration leaves](https://github.com/openconfig/public/blob/966c94ea195b33f7d597e438cd667bf1e98fe15c/release/models/acl/openconfig-packet-match.yang#L668-L741). The bundled model includes a backport of those leaves and the [OpenConfig type identities](../ntc_rosetta/yang/openconfig/release/models/acl/openconfig-icmpv6-types.yang). Rosetta maps [IANA types](https://www.iana.org/assignments/icmpv6-parameters/icmpv6-parameters.xhtml) 1–4, 128–137 and 143. It accepts codes 0–8 for type 1, 0 for type 2, 0–1 for type 3, 0–10 for type 4 and 0 for types 128–137. Type 143 supports only an omitted code. Other combinations stop conversion.
 
 ## Would the policy allow this connection?
 
@@ -71,7 +101,7 @@ To check your own policy, start with a **sanitized configuration fragment** and 
 ]
 ```
 
-Choose `ingress` or `egress`, `tcp` or `udp`, and `permit` or `deny`. Use addresses in the same family and numeric ports from 1 through 65535. With `--interface`, the named list must also be attached to that port in that direction. Omit the option to evaluate the named definitions alone on any of the eight profiles, including VyOS. The result then has `binding_checked: false`.
+Choose `ingress` or `egress` and `permit` or `deny`. Use addresses in the same family. For `tcp` or `udp`, specify numeric ports from 1 through 65535. For `icmpv6`, use the [message fields above](#can-i-move-ipv6-control-messages). With `--interface`, the named list must also be attached to that port in that direction. Omit the option to evaluate the named definitions alone on any of the eight profiles, including VyOS. The result then has `binding_checked: false`.
 
 Exit code 0 means all predictions match your expectations. Code 1 identifies a difference and code 2 means Rosetta could not validate the inputs or the requested attachment. The report omits addresses and rule text. It always returns `forwarding_verified: false`. A router can still have missing routes, an inactive policy or another filter in the path.
 
@@ -92,6 +122,26 @@ rosetta check-acl ios fixtures/devices/acl/ordering/ios-late.cfg --interface Gig
 | UDP 5299 and 5311 | Blocked by rule 90 | Blocked by rule 90 |
 
 The results apply to both IPv4 and IPv6. The [Arista ACL guide](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) describes inserting and removing rules by sequence number.
+
+## Does the egress filter apply to the switch itself?
+
+**On cEOSarm-lab 4.35.8M, a neighbor request left Ethernet1 even when rule 40 explicitly denied that message.** The switch sent the request to find a new destination on the local link. The same port blocked all 45 routed packets that the list denied. The offline checker predicts a match against the written rules. It cannot determine whether a switch applies those rules to its own messages.
+
+The [saved trial](../fixtures/captures/eos/link/acl-icmp/observations.json) used a new IPv6 address at every step. The receiver watched for a [neighbor solicitation](https://www.rfc-editor.org/rfc/rfc4861#section-7.2.2) for that address, then checked delivery of three permitted UDP packets. All seven addresses were separate from the destinations used for warm-up.
+
+| Policy on Ethernet1 | Routed packets received out of 24 | Requests seen for the new address | UDP packets received at that address |
+|---|---:|---:|---:|
+| No ACL | 24 | 1 | 3 |
+| Drop unmatched traffic | 15 | 1 | 3 |
+| Add explicit neighbor permits | 15 | 1 | 3 |
+| Remove the permits | 15 | 1 | 3 |
+| Explicitly deny neighbor messages | 15 | 1 | 3 |
+| Restore the permits | 15 | 1 | 3 |
+| Detach the ACL | 24 | 1 | 3 |
+
+Across **168 routed packets**, 123 arrived and 45 were blocked as expected. The receiver distinguished ICMPv6 port unreachable from address unreachable, echo requests from replies and permitted UDP port 5300 from denied port 5299. It also received Packet Too Big with code zero. The receiver reported no duplicates or capture drops. The neighbor requests are separate from the 168 transit packets. This test did not isolate outgoing neighbor advertisements, determine why the solicitation passed, test previously cached entries expiring or check a physical switch.
+
+The [regression test](../tests/opennv/test_eos_icmp_traffic.py) checks the saved configuration at each step against the translation and replays all transit decisions. Run it offline with `python -m pytest -q tests/opennv/test_eos_icmp_traffic.py`.
 
 ## What crossed the virtual Ethernet links?
 
@@ -141,6 +191,16 @@ rosetta check-sonic-acl fixtures/devices/acl/sonic.json --status fixtures/captur
 
 For your own offline check, supply the desired SONiC configuration and an observation containing `config_readback` and `state_db`, as shown under `observation` in the trial. Include the complete ACL_TABLE and ACL_RULE slice and matching table and rule status rows from the same switch and time. Compare the same scope in both files. The check reports counts of missing, changed, extra or inactive rows without printing names or rules. Exit code 0 means the rows match and report Active. Differences return 1 and unreadable or invalid input returns 2. The report always leaves `forwarding_verified` false.
 
+### Were ICMPv6 codes programmed exactly?
+
+[SONiC VS](../fixtures/captures/sonic/acl-icmp/trial.json) read back all seven rules and reported them active. Its simulated hardware recorded code 0 for Packet Too Big, code 4 for port unreachable and no code match for neighbor solicitation. Removing and reinstalling the rules gave the same result.
+
+```sh
+rosetta check-sonic-acl fixtures/devices/acl/icmpv6/sonic.json --status fixtures/captures/sonic/acl-icmp/trial.json
+```
+
+When the observation includes `header_matches`, Rosetta checks the next header, ICMPv6 type and code under each rule priority. The check expects one built-in L3V6 table and the exact-byte masks used by this build. A missing code, an extra code or a changed mask fails the check even when every rule reports active. Without this optional section, Rosetta compares only configuration and status. Both forms leave `forwarding_verified` false.
+
 ### Does an active SONiC rule block a packet?
 
 **The [SONiC VS packet trial](../fixtures/captures/sonic/acl-portable/traffic/trial.json) delivered all 240 packets, including all 60 that the rules should have stopped.** The six rules reported Active and the virtual switch showed six programmed entries. Removing and reinstalling them produced the same outcome. The two peers and both switch CPU ports saw all the expected packet copies.
@@ -159,6 +219,8 @@ Use only disposable labs with authorized local images. The launchers isolate bot
 
 ```sh
 cache=$(mktemp -d)
+python -m lab.sonic.acl_portable.icmp "$cache/sonic-icmp"
+ROSETTA_CACHE_DIR="$cache/icmp" bash lab/eos/run.sh acl-icmp
 ROSETTA_CACHE_DIR="$cache/eos" bash lab/eos/run.sh acl-traffic
 python -m lab.acl_delivery eos "$cache/eos/captures/acl-traffic/observations.json"
 ```

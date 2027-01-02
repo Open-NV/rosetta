@@ -237,7 +237,7 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | Standard IPv4 ACLs | V | [local-readback 210](#source-210) | — | [Strict 2](../../fixtures/research/vyos.json#L269) | Numbered, named, wildcard, host, remark, sequence and ordered actions |
 | Extended IPv4 ACLs | V | [local-readback 210](#source-210) · [local-readback 1833](#source-1833) | — | [Vector 2](../../fixtures/typed/vyos.json#L3) · [Strict 3](../../fixtures/research/vyos.json#L283) | Protocols, object groups, ranges, fragments, flags, logging and time windows |
-| IPv6 ACLs | V | [local-rejection 209](#source-209) · [local-readback 210](#source-210) · [local-readback 1833](#source-1833) | [Path](../schema/search.md#match-vyos-ipv6-acls) | [Vector 2](../../fixtures/typed/vyos.json#L79) · [Strict 2](../../fixtures/research/vyos.json#L304) | Prefix, extension headers, ND/ICMPv6, ports, fragments and direction |
+| IPv6 ACLs | V | [local-rejection 209](#source-209) · [local-readback 210](#source-210) · [local-readback 1833](#source-1833) · [local-readback 1845](#source-1845) | [Path](../schema/search.md#match-vyos-ipv6-acls) | [Vector 2](../../fixtures/typed/vyos.json#L79) · [Strict 2](../../fixtures/research/vyos.json#L304) | Prefix, extension headers, ND/ICMPv6, ports, fragments and direction |
 | MAC ACLs | P | [local-readback 529](#source-529) · [local-readback 1091](#source-1091) · [local-software-forwarding 1092](#source-1092) | — | [Vector 8](../../fixtures/typed/vyos.json#L3058) · [Strict 1](../../fixtures/research/vyos.json#L871) | EtherType, VLAN, masks, port/VLAN ACLs, statistics and hardware resources |
 | ACL bindings | V | [local-incomplete 1225](#source-1225) · [local-mismatch 1226](#source-1226) · [local-readback 1228](#source-1228) | — | [Strict 2](../../fixtures/research/vyos.json#L1095) | Routed, bridged, management, control plane, ingress/egress and detach order |
 | Control-plane policing | P | — | — | [Strict 1](../../fixtures/research/vyos.json#L878) | Class maps, system policies, ACL match, exception rates and punt paths |
@@ -1830,3 +1830,9 @@ The cloud image build and seed file are separate deployment inputs. Verify the o
 **local-readback** · [2026.12.24-0014-rolling named firewall lists from IOS](../../fixtures/captures/vyos/acl-review/observations.json)
 
 The guest committed 11 IPv4 commands, then 11 IPv6 commands. Both final readings mapped back to the same OpenConfig definitions. The lists remained unattached. No packet or reboot test.
+
+### Source 1845
+
+**local-readback** · [VyOS 2026.12.24-0014 rolling ICMPv6 types and codes](../../fixtures/captures/vyos/icmp-review/observations.json)
+
+The guest committed 23 commands and returned all 23 twice. Both reads preserved the OpenConfig definition, including codes zero and four. The named list was unattached. No forwarding test.

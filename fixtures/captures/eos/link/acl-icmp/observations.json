@@ -1,0 +1,139 @@
+{
+  "complete": true,
+  "network_mode": "none",
+  "phases": {
+    "unbound": {
+      "selected": "",
+      "traffic": {
+        "counts": {
+          "echo-request": 3,
+          "echo-reply": 3,
+          "packet-too-big": 3,
+          "port-unreachable": 3,
+          "address-unreachable": 3,
+          "udp-permitted": 3,
+          "udp-denied": 3,
+          "new-neighbor": 3
+        },
+        "duplicates": 0,
+        "drops": 0,
+        "fresh": "2001:db8:2::20",
+        "solicitations": 1
+      }
+    },
+    "restricted": {
+      "selected": "interface Ethernet1\n description ROSETTA-ACL\n ipv6 access-group WEB6 out\nipv6 access-list WEB6\n 10 permit udp host 2001:db8:1::53 any eq 5300\n 30 permit icmpv6 any any 2 0\n 60 permit icmpv6 any any port-unreachable\n 70 permit icmpv6 any any echo-request\n 90 deny ipv6 any any\n",
+      "traffic": {
+        "counts": {
+          "echo-request": 3,
+          "echo-reply": 0,
+          "packet-too-big": 3,
+          "port-unreachable": 3,
+          "address-unreachable": 0,
+          "udp-permitted": 3,
+          "udp-denied": 0,
+          "new-neighbor": 3
+        },
+        "duplicates": 0,
+        "drops": 0,
+        "fresh": "2001:db8:2::21",
+        "solicitations": 1
+      }
+    },
+    "neighbors": {
+      "selected": "interface Ethernet1\n description ROSETTA-ACL\n ipv6 access-group WEB6 out\nipv6 access-list WEB6\n 10 permit udp host 2001:db8:1::53 any eq 5300\n 30 permit icmpv6 any any 2 0\n 40 permit icmpv6 any any neighbor-solicitation\n 50 permit icmpv6 any any neighbor-advertisement\n 60 permit icmpv6 any any port-unreachable\n 70 permit icmpv6 any any echo-request\n 90 deny ipv6 any any\n",
+      "traffic": {
+        "counts": {
+          "echo-request": 3,
+          "echo-reply": 0,
+          "packet-too-big": 3,
+          "port-unreachable": 3,
+          "address-unreachable": 0,
+          "udp-permitted": 3,
+          "udp-denied": 0,
+          "new-neighbor": 3
+        },
+        "duplicates": 0,
+        "drops": 0,
+        "fresh": "2001:db8:2::22",
+        "solicitations": 1
+      }
+    },
+    "removed": {
+      "selected": "interface Ethernet1\n description ROSETTA-ACL\n ipv6 access-group WEB6 out\nipv6 access-list WEB6\n 10 permit udp host 2001:db8:1::53 any eq 5300\n 30 permit icmpv6 any any 2 0\n 60 permit icmpv6 any any port-unreachable\n 70 permit icmpv6 any any echo-request\n 90 deny ipv6 any any\n",
+      "traffic": {
+        "counts": {
+          "echo-request": 3,
+          "echo-reply": 0,
+          "packet-too-big": 3,
+          "port-unreachable": 3,
+          "address-unreachable": 0,
+          "udp-permitted": 3,
+          "udp-denied": 0,
+          "new-neighbor": 3
+        },
+        "duplicates": 0,
+        "drops": 0,
+        "fresh": "2001:db8:2::23",
+        "solicitations": 1
+      }
+    },
+    "explicit-deny": {
+      "selected": "interface Ethernet1\n description ROSETTA-ACL\n ipv6 access-group WEB6 out\nipv6 access-list WEB6\n 10 permit udp host 2001:db8:1::53 any eq 5300\n 30 permit icmpv6 any any 2 0\n 40 deny icmpv6 any any neighbor-solicitation\n 50 deny icmpv6 any any neighbor-advertisement\n 60 permit icmpv6 any any port-unreachable\n 70 permit icmpv6 any any echo-request\n 90 deny ipv6 any any\n",
+      "traffic": {
+        "counts": {
+          "echo-request": 3,
+          "echo-reply": 0,
+          "packet-too-big": 3,
+          "port-unreachable": 3,
+          "address-unreachable": 0,
+          "udp-permitted": 3,
+          "udp-denied": 0,
+          "new-neighbor": 3
+        },
+        "duplicates": 0,
+        "drops": 0,
+        "fresh": "2001:db8:2::24",
+        "solicitations": 1
+      }
+    },
+    "reapplied": {
+      "selected": "interface Ethernet1\n description ROSETTA-ACL\n ipv6 access-group WEB6 out\nipv6 access-list WEB6\n 10 permit udp host 2001:db8:1::53 any eq 5300\n 30 permit icmpv6 any any 2 0\n 40 permit icmpv6 any any neighbor-solicitation\n 50 permit icmpv6 any any neighbor-advertisement\n 60 permit icmpv6 any any port-unreachable\n 70 permit icmpv6 any any echo-request\n 90 deny ipv6 any any\n",
+      "traffic": {
+        "counts": {
+          "echo-request": 3,
+          "echo-reply": 0,
+          "packet-too-big": 3,
+          "port-unreachable": 3,
+          "address-unreachable": 0,
+          "udp-permitted": 3,
+          "udp-denied": 0,
+          "new-neighbor": 3
+        },
+        "duplicates": 0,
+        "drops": 0,
+        "fresh": "2001:db8:2::25",
+        "solicitations": 1
+      }
+    },
+    "detached": {
+      "selected": "interface Ethernet1\n description ROSETTA-ACL\nipv6 access-list WEB6\n 10 permit udp host 2001:db8:1::53 any eq 5300\n 30 permit icmpv6 any any 2 0\n 40 permit icmpv6 any any neighbor-solicitation\n 50 permit icmpv6 any any neighbor-advertisement\n 60 permit icmpv6 any any port-unreachable\n 70 permit icmpv6 any any echo-request\n 90 deny ipv6 any any\n",
+      "traffic": {
+        "counts": {
+          "echo-request": 3,
+          "echo-reply": 3,
+          "packet-too-big": 3,
+          "port-unreachable": 3,
+          "address-unreachable": 3,
+          "udp-permitted": 3,
+          "udp-denied": 3,
+          "new-neighbor": 3
+        },
+        "duplicates": 0,
+        "drops": 0,
+        "fresh": "2001:db8:2::26",
+        "solicitations": 1
+      }
+    }
+  }
+}

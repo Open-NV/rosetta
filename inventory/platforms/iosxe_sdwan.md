@@ -166,7 +166,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Redistribution | C | [documented 120](#source-120) | [Path](../schema/search.md#match-iosxe_sdwan-redistribution) | [Vector 3](../../fixtures/typed/iosxe_sdwan.json#L6072) · [Strict 3](../../fixtures/research/iosxe_sdwan.json#L171) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
 | Prefix sets | C | [documented 186](#source-186) | [Path](../schema/search.md#match-iosxe_sdwan-prefix-sets) | [Vector 7](../../fixtures/typed/iosxe_sdwan.json#L2751) · [Strict 6](../../fixtures/research/iosxe_sdwan.json#L52) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
 | Community sets | C | [documented 158](#source-158) | [Path](../schema/search.md#match-iosxe_sdwan-community-sets) | [Strict 2](../../fixtures/research/iosxe_sdwan.json#L535) | Standard, expanded, extended, regex, exact and additive |
-| BGP large communities | ? | — | — | — | RFC 8092 triples, lists, regex, exact matching, add, replace, selective delete, clear and peer export |
+| BGP large communities | ? | [caveat 1839](#source-1839) | — | — | RFC 8092 triples, lists, regex, exact matching, add, replace, selective delete, clear and peer export |
 | AS path lists | C | [documented 176](#source-176) | [Path](../schema/search.md#match-iosxe_sdwan-as-path-lists) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L556) | Regex, AS sets, dotted notation, private AS and ordering |
 | Route maps | C | [documented 187](#source-187) · [documented 991](#source-991) | [Path](../schema/search.md#match-iosxe_sdwan-route-maps) | [Vector 7](../../fixtures/typed/iosxe_sdwan.json#L2595) · [Strict 6](../../fixtures/research/iosxe_sdwan.json#L241) | Sequence, match groups, set actions, next and numbered continuation, call, permit and deny |
 | Routing Policy Language | - | — | — | — | Parameter sets, nested apply, pass/drop/done, elseif and end-policy |
@@ -236,7 +236,7 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | Standard IPv4 ACLs | C | — | [Path](../schema/search.md#match-iosxe_sdwan-standard-ipv4-acls) | [Strict 2](../../fixtures/research/iosxe_sdwan.json#L269) | Numbered, named, wildcard, host, remark, sequence and ordered actions |
 | Extended IPv4 ACLs | C | [documented 105](#source-105) | [Path](../schema/search.md#match-iosxe_sdwan-extended-ipv4-acls) | [Vector 4](../../fixtures/typed/iosxe_sdwan.json#L3) · [Strict 3](../../fixtures/research/iosxe_sdwan.json#L283) | Protocols, object groups, ranges, fragments, flags, logging and time windows |
-| IPv6 ACLs | C | [documented 106](#source-106) | [Path](../schema/search.md#match-iosxe_sdwan-ipv6-acls) | [Vector 4](../../fixtures/typed/iosxe_sdwan.json#L200) · [Strict 2](../../fixtures/research/iosxe_sdwan.json#L304) | Prefix, extension headers, ND/ICMPv6, ports, fragments and direction |
+| IPv6 ACLs | C | [documented 106](#source-106) · [caveat 1840](#source-1840) | [Path](../schema/search.md#match-iosxe_sdwan-ipv6-acls) | [Vector 4](../../fixtures/typed/iosxe_sdwan.json#L200) · [Strict 2](../../fixtures/research/iosxe_sdwan.json#L304) | Prefix, extension headers, ND/ICMPv6, ports, fragments and direction |
 | MAC ACLs | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-mac-acls) | — | EtherType, VLAN, masks, port/VLAN ACLs, statistics and hardware resources |
 | ACL bindings | C | [documented 194](#source-194) | [Path](../schema/search.md#match-iosxe_sdwan-acl-bindings) | [Vector 4](../../fixtures/typed/iosxe_sdwan.json#L148) | Routed, bridged, management, control plane, ingress/egress and detach order |
 | Control-plane policing | C | [documented 182](#source-182) | [Path](../schema/search.md#match-iosxe_sdwan-control-plane-policing) | [Plan 6](../../fixtures/hardware/iosxe_sdwan.json#L597) | Class maps, system policies, ACL match, exception rates and punt paths |
@@ -1385,3 +1385,15 @@ Cisco describes Boolean and threshold lists with up to 16 members for service-si
 **caveat** · [Catalyst SD-WAN qualified troubleshooting reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html)
 
 One VPNv4 neighbor policy display contains the client flag. It does not establish a configurable default unicast reflector on a Manager-controlled router. Verify CLI qualification, template preview, applied configuration and reflected paths on the same release.
+
+### Source 1839
+
+**caveat** · [Catalyst SD-WAN qualified BGP commands](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html)
+
+Cisco describes send-community both as standard and extended communities. Large communities still need a qualified command or Manager workflow and an onboarded edge.
+
+### Source 1840
+
+**caveat** · [Catalyst SD-WAN qualified IPv6 ACLs](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-acl-commands.html)
+
+The guide qualifies IPv6 lists in 17.4.1a and shows a permit ipv6 rule. Confirm ICMPv6 type and code selectors on a matching Manager and edge release before enabling portable translation.

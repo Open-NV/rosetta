@@ -11,6 +11,25 @@ _STAGE = {"INGRESS": "in", "EGRESS": "out"}
 _NEXT = {"6": "tcp", "17": "udp"}
 _ACTION = {"accept": "permit", "drop": "deny"}
 _DIRECTIONS = ("source", "destination")
+# The VyOS type-name selector follows nftables keywords. Keep the native
+# parser's spelling and canonicalize only inside the portable projection.
+_VYOS_TYPES = {
+    "destination-unreachable": 1,
+    "packet-too-big": 2,
+    "time-exceeded": 3,
+    "parameter-problem": 4,
+    "echo-request": 128,
+    "echo-reply": 129,
+    "mld-listener-query": 130,
+    "mld-listener-report": 131,
+    "mld-listener-reduction": 132,
+    "nd-router-solicit": 133,
+    "nd-router-advert": 134,
+    "nd-neighbor-solicit": 135,
+    "nd-neighbor-advert": 136,
+    "nd-redirect": 137,
+    "mld2-listener-report": 143,
+}
 
 
 def _check(ok):
@@ -44,6 +63,9 @@ def _entry(table, rule, index):
     icmp_code = matches.pop("icmpv6-code", None)
     if icmp_type is not None or icmp_code is not None:
         _check(family == "ipv6" and protocol == "icmpv6")
+    if not sonic and icmp_type in _VYOS_TYPES:
+        _check(icmp_code is None)
+        icmp_type = str(_VYOS_TYPES[icmp_type])
     _check(icmp_type is None or icmp_type.isdecimal())
     _check(icmp_code is None or icmp_code.isdecimal())
     result = {

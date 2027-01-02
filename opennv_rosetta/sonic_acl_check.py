@@ -30,10 +30,38 @@ def _scope(data):
     return result
 
 
+def _ipv6_headers(desired, observed):
+    """Compare the three captured header bytes by priority within one L3V6 table."""
+    _require(isinstance(observed, dict) and len(desired["ACL_TABLE"]) == 1)
+    table = next(iter(desired["ACL_TABLE"].values()))
+    _require(table.get("type") == "L3V6")
+    fields = {
+        "NEXT_HEADER": "IPV6_NEXT_HEADER",
+        "ICMPV6_TYPE": "ICMPV6_TYPE",
+        "ICMPV6_CODE": "ICMPV6_CODE",
+    }
+    expected = {}
+    for rule in desired["ACL_RULE"].values():
+        priority = str(rule["priority"])
+        _require(priority not in expected and "IP_PROTOCOL" not in rule)
+        expected[priority] = {
+            field: f"{rule[key]}&mask:0xff" for key, field in fields.items() if key in rule
+        }
+    for priority, row in observed.items():
+        _require(priority.isdecimal() and isinstance(row, dict))
+        _require(set(row) <= set(fields.values()) and all(isinstance(v, str) for v in row.values()))
+    return {
+        "expected": len(expected),
+        "missing": len(expected.keys() - observed.keys()),
+        "unexpected": len(observed.keys() - expected.keys()),
+        "changed": sum(expected[k] != observed[k] for k in expected.keys() & observed.keys()),
+    }
+
+
 def _check(expected, sample):
     _require(isinstance(sample, dict))
     if "observation" in sample:
-        _require(not sample.keys() & {"config_readback", "state_db"})
+        _require(not sample.keys() & {"config_readback", "state_db", "header_matches"})
         sample = sample["observation"]
     desired = _scope(expected)
     actual = _scope(sample["config_readback"])
@@ -57,6 +85,8 @@ def _check(expected, sample):
                 state[k]["status"] != "Active" for k in targets.keys() & state.keys()
             ),
         }
+    if "header_matches" in sample:
+        checks["ipv6_headers"] = _ipv6_headers(desired, sample["header_matches"])
     return {
         "passed_known_checks": not any(
             value for row in checks.values() for key, value in row.items() if key != "expected"

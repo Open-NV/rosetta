@@ -20,6 +20,7 @@ PLANS = {
         "snmp": (7, 8),
     },
     "bgp_review": {"ipv4": tuple(range(7)), "ipv6": (7, 8)},
+    "icmp_review": {"ipv6": tuple(range(23))},
     "acl_review": {"ipv4": tuple(range(11)), "ipv6": tuple(range(11, 22))},
     "filter_review": {"ipv4": tuple(range(20)), "ipv6": tuple(range(20, 38))},
     "access_review": {
@@ -33,6 +34,7 @@ INPUTS = {
     "bgp_review": "4a814a2caec75b251179b962bd51dae73976f1ae93e081e79e33698f62c8e833",
     "commit_review": "0d3d5d765ef4c24bd5891a4ef524cee11b60cfa623aa265ff911bb3ce4ff5ed3",
     "access_review": "2bfe74c2809ed92564266bb09cf843bce9d1747c574d691bd26e761d523f4320",
+    "icmp_review": "4ac9d5bfa943a1e20c937f0247c71d72a741be75e64d63569fb35af14f54f74b",
     "acl_review": "2561fe4dbc145cfaac45ed65f76b2368c1e986c4e3816c3fd55845358431b47c",
     "filter_review": "820663ac22ed3a8555ac99ab3567d58a0a792c11eb0e84dbe2e345a17f836303",
 }
@@ -59,7 +61,9 @@ def sanitize(plan: str, raw: str, *, missing_monitor: bool = False):
     """Keep only known command tokens, optionally quoted as a complete word."""
     known = inputs(plan)
     # One signed live-CD default may precede both candidate values.
-    whitelist_rows = known if plan in {"filter_review", "acl_review"} else known + [FIRST + "100"]
+    whitelist_rows = (
+        known if plan in {"filter_review", "acl_review", "icmp_review"} else known + [FIRST + "100"]
+    )
     whitelist = {tuple(shlex.split(row)) for row in whitelist_rows}
     require(len(raw) < 131072 and raw.endswith("\n"))
     records = iter(raw.splitlines())
@@ -78,7 +82,7 @@ def sanitize(plan: str, raw: str, *, missing_monitor: bool = False):
         seen = set()
         for line in records:
             if line == "end\t" + tag:
-                if plan in {"filter_review", "acl_review"}:
+                if plan in {"filter_review", "acl_review", "icmp_review"}:
                     require(unknown == 0)
                 return {"selected": rows, "unknown": unknown}
             require(line.startswith("row\t") and line.count("\t") == 1)

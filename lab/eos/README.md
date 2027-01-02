@@ -8,6 +8,8 @@
 
 [The VLAN traffic trial](vlan_path/README.md) checks delivery and tags across six ports before and after changing the allowed and native VLANs. It also covers access modes omitted from the saved configuration.
 
+Run `bash lab/eos/run.sh acl-icmp` to compare routed traffic and first contact with seven new IPv6 neighbors. The [ICMPv6 trial](../../docs/openconfig-acl.md#does-the-egress-filter-apply-to-the-switch-itself) explains the explicit denial, expected deliveries and offline replay. The launcher uses two private Ethernet links and writes only selected settings and counts to `captures/acl-icmp/observations.json` in the private cache.
+
 See the [ND timer, GRE, SNMP and standard ACL trials](../../docs/eos-access-edge.md) for the fixed input, observed ordering and limits of each test.
 
 This directory prepares an ARM-native cEOS-lab 4.35.8M Docker runner. It uses `~/Downloads/cEOSarm-lab-4.35.8M.tar.xz` by default. Set `EOS_ARCHIVE_PATH` to use another local path. The runner verifies the adjacent `.sha512sum` file and expected SHA-512 before importing it as `opennv-rosetta-eos:4.35.8M` when the explicit `load` command runs.

@@ -109,6 +109,55 @@ def test_icmpv6_acl_stays_unbound_for_vyos():
     assert to_openconfig(returned, platform="vyos") == data
 
 
+def test_vyos_numeric_type_and_zero_or_nonzero_codes_round_trip_unbound():
+    raw = """ipv6 access-list CODE6
+ permit icmp any any 1 0 sequence 10
+ permit icmp any any 1 7 sequence 20
+ deny ipv6 any any sequence 90
+!
+"""
+    source = parse(SOURCE, raw)
+    data = to_openconfig(source, platform=SOURCE)
+    assert "interfaces" not in data[ACL]
+    entries = data[ACL]["acl-sets"]["acl-set"][0]["acl-entries"]["acl-entry"]
+    assert [entry["ipv6"]["icmpv6"]["config"]["code"] for entry in entries[:2]] == [
+        "openconfig-icmpv6-types:DST_UNREACHABLE_NO_ROUTE_TO_DST",
+        "openconfig-icmpv6-types:DST_UNREACHABLE_ERR_IN_SRC_ROUTING_HDR",
+    ]
+    model = from_openconfig(data, platform="vyos")
+    rendered = translate("vyos", model)
+    assert "icmpv6 type 1" in rendered and "icmpv6 code 0" in rendered
+    assert "icmpv6 code 7" in rendered
+    returned = parse("vyos", rendered)
+    assert to_openconfig(returned, platform="vyos") == data
+
+
+def test_vyos_neighbor_name_spellings_export_to_standard_openconfig_identities():
+    vyos = """set firewall ipv6 name WEB6 rule 10 protocol icmpv6
+set firewall ipv6 name WEB6 rule 10 icmpv6 type-name nd-neighbor-solicit
+set firewall ipv6 name WEB6 rule 10 action accept
+set firewall ipv6 name WEB6 rule 20 protocol icmpv6
+set firewall ipv6 name WEB6 rule 20 icmpv6 type-name nd-neighbor-advert
+set firewall ipv6 name WEB6 rule 20 action accept
+set firewall ipv6 name WEB6 rule 90 protocol all
+set firewall ipv6 name WEB6 rule 90 action drop
+"""
+    iosxe = """ipv6 access-list WEB6
+ permit icmp any any 135 sequence 10
+ permit icmp any any 136 sequence 20
+ deny ipv6 any any sequence 90
+!
+"""
+    expected = to_openconfig(parse(SOURCE, iosxe), platform=SOURCE)
+    observed = to_openconfig(parse("vyos", vyos), platform="vyos")
+    assert observed == expected
+    assert [entry["ipv6"]["icmpv6"]["config"]["type"] for entry in rows(observed)[:2]] == [
+        TYPES["nd-ns"],
+        TYPES["nd-na"],
+    ]
+    assert "icmpv6" not in rows(observed)[-1]["ipv6"]
+
+
 @pytest.mark.parametrize(
     "mutate",
     [
@@ -158,8 +207,8 @@ def test_fixed_policy_predicts_nine_decisions_including_zero_and_omitted_code(ta
         assert "ICMPV6_CODE" not in rules["WEB6|RULE_40"]
 
 
-def test_explicit_icmpv6_code_cannot_be_silently_dropped_on_vyos():
-    raw = (BASE / "fixtures/devices/acl/icmpv6/iosxe.cfg").read_text()
-    data = to_openconfig(parse(SOURCE, raw.partition("interface ")[0]), platform=SOURCE)
+def test_vyos_rejects_an_existing_interface_binding_when_converting_icmpv6_code():
+    data = to_openconfig(parse(SOURCE, enhanced_iosxe()), platform=SOURCE)
+    assert "interfaces" in data[ACL]
     with pytest.raises(ConfigError):
-        from_openconfig(data, platform="vyos")
+        from_openconfig(data, platform="vyos", interface_map={"GigabitEthernet1": "eth0"})

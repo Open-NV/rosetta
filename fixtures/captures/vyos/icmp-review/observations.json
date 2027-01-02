@@ -1,0 +1,95 @@
+{
+  "plan": "icmp_review",
+  "candidate_sha256": "4ac9d5bfa943a1e20c937f0247c71d72a741be75e64d63569fb35af14f54f74b",
+  "baseline": {
+    "selected": [],
+    "unknown": 0
+  },
+  "phases": {
+    "ipv6": {
+      "set": [
+        "prompt",
+        "prompt",
+        "prompt",
+        "prompt",
+        "prompt",
+        "prompt",
+        "prompt",
+        "prompt",
+        "prompt",
+        "prompt",
+        "prompt",
+        "prompt",
+        "prompt",
+        "prompt",
+        "prompt",
+        "prompt",
+        "prompt",
+        "prompt",
+        "prompt",
+        "prompt",
+        "prompt",
+        "prompt",
+        "prompt"
+      ],
+      "commit": "prompt",
+      "immediate": {
+        "selected": [
+          "set firewall ipv6 name WEB6 rule 10 action 'accept'",
+          "set firewall ipv6 name WEB6 rule 10 destination port '5300'",
+          "set firewall ipv6 name WEB6 rule 10 protocol 'udp'",
+          "set firewall ipv6 name WEB6 rule 10 source address '2001:db8:1::53/128'",
+          "set firewall ipv6 name WEB6 rule 30 action 'accept'",
+          "set firewall ipv6 name WEB6 rule 30 icmpv6 code '0'",
+          "set firewall ipv6 name WEB6 rule 30 icmpv6 type '2'",
+          "set firewall ipv6 name WEB6 rule 30 protocol 'icmpv6'",
+          "set firewall ipv6 name WEB6 rule 40 action 'accept'",
+          "set firewall ipv6 name WEB6 rule 40 icmpv6 type '135'",
+          "set firewall ipv6 name WEB6 rule 40 protocol 'icmpv6'",
+          "set firewall ipv6 name WEB6 rule 50 action 'accept'",
+          "set firewall ipv6 name WEB6 rule 50 icmpv6 type '136'",
+          "set firewall ipv6 name WEB6 rule 50 protocol 'icmpv6'",
+          "set firewall ipv6 name WEB6 rule 60 action 'accept'",
+          "set firewall ipv6 name WEB6 rule 60 icmpv6 code '4'",
+          "set firewall ipv6 name WEB6 rule 60 icmpv6 type '1'",
+          "set firewall ipv6 name WEB6 rule 60 protocol 'icmpv6'",
+          "set firewall ipv6 name WEB6 rule 70 action 'accept'",
+          "set firewall ipv6 name WEB6 rule 70 icmpv6 type '128'",
+          "set firewall ipv6 name WEB6 rule 70 protocol 'icmpv6'",
+          "set firewall ipv6 name WEB6 rule 90 action 'drop'",
+          "set firewall ipv6 name WEB6 rule 90 protocol 'all'"
+        ],
+        "unknown": 0
+      },
+      "repeat": {
+        "selected": [
+          "set firewall ipv6 name WEB6 rule 10 action 'accept'",
+          "set firewall ipv6 name WEB6 rule 10 destination port '5300'",
+          "set firewall ipv6 name WEB6 rule 10 protocol 'udp'",
+          "set firewall ipv6 name WEB6 rule 10 source address '2001:db8:1::53/128'",
+          "set firewall ipv6 name WEB6 rule 30 action 'accept'",
+          "set firewall ipv6 name WEB6 rule 30 icmpv6 code '0'",
+          "set firewall ipv6 name WEB6 rule 30 icmpv6 type '2'",
+          "set firewall ipv6 name WEB6 rule 30 protocol 'icmpv6'",
+          "set firewall ipv6 name WEB6 rule 40 action 'accept'",
+          "set firewall ipv6 name WEB6 rule 40 icmpv6 type '135'",
+          "set firewall ipv6 name WEB6 rule 40 protocol 'icmpv6'",
+          "set firewall ipv6 name WEB6 rule 50 action 'accept'",
+          "set firewall ipv6 name WEB6 rule 50 icmpv6 type '136'",
+          "set firewall ipv6 name WEB6 rule 50 protocol 'icmpv6'",
+          "set firewall ipv6 name WEB6 rule 60 action 'accept'",
+          "set firewall ipv6 name WEB6 rule 60 icmpv6 code '4'",
+          "set firewall ipv6 name WEB6 rule 60 icmpv6 type '1'",
+          "set firewall ipv6 name WEB6 rule 60 protocol 'icmpv6'",
+          "set firewall ipv6 name WEB6 rule 70 action 'accept'",
+          "set firewall ipv6 name WEB6 rule 70 icmpv6 type '128'",
+          "set firewall ipv6 name WEB6 rule 70 protocol 'icmpv6'",
+          "set firewall ipv6 name WEB6 rule 90 action 'drop'",
+          "set firewall ipv6 name WEB6 rule 90 protocol 'all'"
+        ],
+        "unknown": 0
+      }
+    }
+  },
+  "monitor": "listening-zero"
+}

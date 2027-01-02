@@ -493,6 +493,8 @@ class FilterNative:
             kind, value = "icmpv6-type", tail[2]
         elif tail[:2] == ["icmpv6", "type"] and len(tail) == 3 and tail[2].isdecimal():
             kind, value = "icmpv6-type", tail[2]
+        elif tail[:2] == ["icmpv6", "code"] and len(tail) == 3:
+            kind, value = "icmpv6-code", _canonical_number(tail[2], 0, 255)
         if kind is None:
             return False
         converted = _match(kind, value, family)
@@ -510,6 +512,8 @@ class FilterNative:
             rule = {"sequence": sequence, "action": None, "match": []}
             row["rule"].append(rule)
             row["rule"].sort(key=lambda item: item["sequence"])
+        if kind == "icmpv6-code" and any(item["kind"] == kind for item in rule["match"]):
+            return False
         self._vyos[name] = row
         if converted not in rule["match"]:
             rule["match"].append(converted)
@@ -682,10 +686,18 @@ def validate_filters(filters: object) -> dict:
                 raise ConfigError("Repeated ACL match")
             if (platform != "sonic" or acl.get("sonic-type")) and {
                 "icmp-code",
-                "icmpv6-code",
                 "outer-vlan-id",
             } & conditions.keys():
                 raise ConfigError("Match requires a built-in SONiC L3 or L3V6 table")
+            if "icmpv6-code" in conditions:
+                if platform == "sonic" and acl.get("sonic-type"):
+                    raise ConfigError("Match requires a built-in SONiC L3V6 table")
+                if platform not in {"sonic", "vyos"}:
+                    raise ConfigError("Unsupported ICMPv6 code match")
+                if platform == "vyos" and (
+                    "icmpv6-type" not in conditions or not conditions["icmpv6-type"].isdigit()
+                ):
+                    raise ConfigError("VyOS ICMPv6 code requires a numeric ICMPv6 type")
             if (
                 ({"icmp-type", "icmp-code"} & conditions.keys() and proto != "icmp")
                 or ({"icmpv6-type", "icmpv6-code"} & conditions.keys() and proto != "icmpv6")
@@ -821,6 +833,7 @@ def render(platform: str, filters: object, db: dict | None = None) -> list[str]:
                     "icmpv6-type": (
                         f"icmpv6 type {value}" if value.isdecimal() else f"icmpv6 type-name {value}"
                     ),
+                    "icmpv6-code": f"icmpv6 code {value}",
                 }.get(kind)
                 if kind == "icmp-type" and not value.isdecimal():
                     suffix = f"icmp type-name {value}"

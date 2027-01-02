@@ -126,6 +126,5 @@ def native(config, platform):
         return {"protocol": protocol, "icmp-type": "nd-ns" if number == 135 else "nd-na"}
     fields = {"protocol": protocol, "icmp-type-number": number}
     if code is not None:
-        _require(platform != "vyos")
         fields["icmp-code"] = code
     return fields

@@ -7016,7 +7016,10 @@ module opennv-rosetta {
             must "kind != 'icmpv6-code' or (number(value) >= 0 and number(value) <= 255 and string(number(value)) = value)";
             must "kind != 'outer-vlan-id' or (number(value) >= 1 and number(value) <= 4094 and string(number(value)) = value)";
             must "kind != 'icmp-code' or (../../native-platform = 'sonic' and ../../family = 'ipv4' and ../match[kind='protocol']/value = 'icmp' and not(../../sonic-type))";
-            must "kind != 'icmpv6-code' or (../../native-platform = 'sonic' and ../../family = 'ipv6' and (../match[kind='protocol']/value = 'icmpv6' or ../match[kind='next-header']/value = '58') and not(../../sonic-type))";
+            must "kind != 'icmpv6-code' or (../../family = 'ipv6' and not(../../sonic-type) and "
+               + "((../../native-platform = 'sonic' and (../match[kind='protocol']/value = 'icmpv6' or ../match[kind='next-header']/value = '58')) or "
+               + "(../../native-platform = 'vyos' and ../match[kind='protocol']/value = 'icmpv6' and "
+               + "../match[kind='icmpv6-type' and number(value) >= 0 and number(value) <= 255 and string(number(value)) = value])))";
             must "kind != 'outer-vlan-id' or (../../native-platform = 'sonic' and not(../../sonic-type))";
           }
         }

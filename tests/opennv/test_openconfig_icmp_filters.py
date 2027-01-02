@@ -60,20 +60,34 @@ def test_sonic_icmpv6_type_and_optional_code_round_trip(code):
     assert result.get("icmp-code") == code
 
 
-def test_vyos_numeric_icmpv6_type_round_trip():
-    filters = pack(_group("vyos"), {}, "vyos")
+@pytest.mark.parametrize(
+    "type_number,code",
+    ((2, None), (1, 0), (1, 7)),
+    ids=("omitted-code", "explicit-zero", "explicit-nonzero"),
+)
+def test_vyos_numeric_icmpv6_type_and_code_round_trip(type_number, code):
+    fields = {"icmp-type-number": type_number}
+    if code is not None:
+        fields["icmp-code"] = code
+    filters = pack(_group("vyos", **fields), {}, "vyos")
     native = _vyos_readback(filters)
-    assert "set firewall ipv6 name ICMP6 rule 10 protocol icmpv6" in render("vyos", filters)
-    assert "set firewall ipv6 name ICMP6 rule 10 icmpv6 type 2" in render("vyos", filters)
+    lines = render("vyos", filters)
+    assert "set firewall ipv6 name ICMP6 rule 10 protocol icmpv6" in lines
+    assert f"set firewall ipv6 name ICMP6 rule 10 icmpv6 type {type_number}" in lines
+    if code is not None:
+        assert f"set firewall ipv6 name ICMP6 rule 10 icmpv6 code {code}" in lines
     groups, links = unpack(native, "vyos")
     assert links == {}
-    assert groups[0]["access-entry"][0]["icmp-type-number"] == 2
+    assert groups[0]["access-entry"][0]["icmp-type-number"] == type_number
+    assert groups[0]["access-entry"][0].get("icmp-code") == code
 
 
 @pytest.mark.parametrize(
     "platform,fields",
     [
-        ("vyos", {"icmp-code": 0}),
+        ("vyos", {"icmp-code": -1}),
+        ("vyos", {"icmp-code": 256}),
+        ("vyos", {"icmp-code": True}),
         ("sonic", {"icmp-type-number": 256}),
         ("sonic", {"icmp-code": -1}),
         ("sonic", {"icmp-type-number": True}),
@@ -107,3 +121,9 @@ def test_rejects_native_icmpv6_type_with_non_icmp_next_header():
     )
     with pytest.raises(ConfigError):
         unpack(native.data(), "sonic")
+
+
+def test_vyos_rejects_existing_acl_bindings():
+    links = {"eth0": [{"name": "ICMP6", "family": "ipv6", "direction": "in"}]}
+    with pytest.raises(ConfigError):
+        pack(_group("vyos", **{"icmp-code": 0}), links, "vyos")

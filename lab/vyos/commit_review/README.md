@@ -123,3 +123,17 @@ python3 lab/vyos/commit_review/sanitize.py acl_review "$HOME/rosetta-acl-review/
 ```
 
 [Both final reads](../../../fixtures/captures/vyos/acl-review/observations.json) map back to the [same OpenConfig definitions](../../../docs/openconfig-acl.md).
+
+## ICMPv6 message types and codes
+
+The [preflight](../icmp_review/preflight.py) selects the unbound WEB6
+definition from the [standalone IOS XE example](../../../fixtures/devices/acl/icmpv6/iosxe.cfg).
+It compares the translation with the [23 reviewed VyOS lines](../icmp_review/candidate.set)
+before the signed guest boots. This trial commits a named ruleset with no
+traffic hook. [Both reads](../../../fixtures/captures/vyos/icmp-review/observations.json)
+preserved all seven rules including the explicit codes zero and four.
+
+```sh
+bash lab/vyos/commit_review/run.sh "$HOME/rosetta-icmp-review" icmp_review
+python3 lab/vyos/commit_review/sanitize.py icmp_review "$HOME/rosetta-icmp-review/observed.tsv"
+```

@@ -9,7 +9,7 @@ image=opennv-rosetta-vyos-lab:local
 test -r "$iso" && test -r "$iso.minisig" || exit 2
 test "$#" -ge 1 && test "$#" -le 2 && test ! -e "$1" && test ! -L "$1" || exit 2
 plan=${2:-commit_review}
-case "$plan" in commit_review|access_review|bgp_review|filter_review|acl_review|ntp_review|ntp_recovery) ;; *) exit 2 ;; esac
+case "$plan" in commit_review|access_review|bgp_review|filter_review|acl_review|icmp_review|ntp_review|ntp_recovery) ;; *) exit 2 ;; esac
 candidate="$here/../$plan"
 commands="$candidate/candidate.set"
 if [[ "$plan" == acl_review ]]; then commands="$root/fixtures/devices/acl/vyos.cfg"; fi
