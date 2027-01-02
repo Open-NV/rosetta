@@ -77,6 +77,9 @@ if {$acl6 || $portable || $cdp_wire || $epc || $edge_traffic || $vrf_pat || $lin
     set mac0 ",mac=52:54:00:12:34:56"
     set mac1 ",mac=52:54:00:12:34:57"
 }
+# Deliver both VLANs on this private trunk to IOS XE. The receiver checks
+# tags and MACs independently. Keep ordinary NIC defaults on every other link.
+if {$vrf_pat} { append mac0 ",ctrl_vlan=off" }
 if {$rip_peer || $bfd_static || $acl6 || $portable || $cdp_wire || $epc || $edge_traffic || $vrf_pat || $link_alerts} {
     set partner socket,id=isolated0,udp=127.0.0.1:21701,localaddr=127.0.0.1:21711
     set lan socket,id=isolated1,udp=127.0.0.1:21702,localaddr=127.0.0.1:21712
