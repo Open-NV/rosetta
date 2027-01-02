@@ -43,6 +43,8 @@ Commands:
   macsec-status  compare switch status with a detached MACsec profile
   dns-order      check resolver suffix order, source, host overrides and removal
   stp-filter     check explicit BPDU filter and guard overrides and removal
+  stp-precedence compare BPDU Guard on and off with the same filter
+  stp-recovery   check guard recovery timers and BPDU filtering on a private link
   stp-live       check an OpenConfig edge port against an isolated Linux bridge
   stp-guard      read back Ethernet1 PortFast, BPDU guard, root guard and loop guard
   license-help   check licensing command help and keyless hardware entropy selection
@@ -413,6 +415,13 @@ run_configuration() {
       local relay_dir="$CAPTURE_DIR/$mode"
       mkdir -m700 "$relay_dir" || return 1
       run_bounded 420 "$relay_dir/session.log" python3 "$SCRIPT_DIR/smart_relay/probe.py" "$cid" "$relay_dir/observations.json" || return $?
+      return 0
+      ;;
+    stp-recovery|stp-precedence)
+      local recovery_dir="$CAPTURE_DIR/$mode" recovery_script=recovery
+      if [[ "$mode" == stp-precedence ]]; then recovery_script=precedence; fi
+      mkdir -m700 "$recovery_dir" || return 1
+      run_bounded 530 "$recovery_dir/session.log" python3 "$SCRIPT_DIR/stp_live/$recovery_script.py" "$cid" "$recovery_dir/observations.json" || return $?
       return 0
       ;;
     views|secondary|macsec|l2_forwarding|learning|stp_live)
@@ -996,7 +1005,7 @@ start_container() {
   if [[ "$scenario" == static-traffic || "$scenario" == acl-traffic || "$scenario" == acl-icmp ]]; then mode=static-paths; fi
   # Use the same isolated switch as the view check. No network peer is needed.
   if [[ "$scenario" == macsec || "$scenario" == macsec-portable || "$scenario" == environment ]]; then mode=views; fi
-  if [[ "$scenario" == learning || "$scenario" == stp_live ]]; then mode=fdb; fi
+  if [[ "$scenario" == learning || "$scenario" == stp_live || "$scenario" == stp-recovery || "$scenario" == stp-precedence ]]; then mode=fdb; fi
   if [[ "$scenario" == isis-exchange ]]; then mode=isis-peer; fi
   if [[ "$scenario" == ospf-portable || "$scenario" == pause-link || "$scenario" == pause-priority || "$scenario" == acl-portable ]]; then mode=rip-peer; fi
   if [[ "$scenario" == dcbx || "$scenario" == lldp || "$scenario" == extranet || "$scenario" == extranet-offset ]]; then mode=rip-peer; fi
@@ -1273,6 +1282,7 @@ case "$command_name" in
   ospf-portable|pause-link|pause-priority|acl-portable) start_container "$command_name" ;;
   learning) start_container learning ;;
   stp-live) start_container stp_live ;;
+  stp-recovery|stp-precedence) start_container "$command_name" ;;
   l2-forwarding) start_container l2_forwarding ;;
   bindings) start_container bindings ;;
   routing) start_container routing ;;

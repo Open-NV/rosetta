@@ -6,13 +6,13 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [256](../fixtures/typed/ios.json) | [620](../fixtures/research/ios.json) | 612 | 0 | 167 |
-| iosxe | [303](../fixtures/typed/iosxe.json) | [845](../fixtures/research/iosxe.json) | 822 | 0 | 187 |
+| ios | [256](../fixtures/typed/ios.json) | [626](../fixtures/research/ios.json) | 618 | 0 | 167 |
+| iosxe | [303](../fixtures/typed/iosxe.json) | [854](../fixtures/research/iosxe.json) | 831 | 0 | 187 |
 | iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [340](../fixtures/research/iosxe_sdwan.json) | 330 | 0 | 108 |
-| nxos | [249](../fixtures/typed/nxos.json) | [510](../fixtures/research/nxos.json) | 486 | 0 | 153 |
+| nxos | [249](../fixtures/typed/nxos.json) | [517](../fixtures/research/nxos.json) | 493 | 0 | 153 |
 | iosxr | [192](../fixtures/typed/iosxr.json) | [598](../fixtures/research/iosxr.json) | 523 | 52 | 147 |
-| eos | [274](../fixtures/typed/eos.json) | [699](../fixtures/research/eos.json) | 680 | 0 | 174 |
-| sonic | [147](../fixtures/typed/sonic.json) | [779](../fixtures/research/sonic.json) | 767 | 0 | 213 |
+| eos | [274](../fixtures/typed/eos.json) | [716](../fixtures/research/eos.json) | 697 | 0 | 174 |
+| sonic | [147](../fixtures/typed/sonic.json) | [789](../fixtures/research/sonic.json) | 777 | 0 | 213 |
 | vyos | [260](../fixtures/typed/vyos.json) | [682](../fixtures/research/vyos.json) | 671 | 0 | 189 |
 
 ## ios
@@ -639,6 +639,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-stp-default-reset-role-network | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/lanswitch/command/reference/lsw_book/lsw_s2.html) |
 | ios-stp-default-role-normal | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/lanswitch/command/reference/lsw_book/lsw_s2.html) |
 | ios-stp-default-reset-role-normal | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/lanswitch/command/reference/lsw_book/lsw_s2.html) |
+| ios-bpdu-recovery-enabled | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/fundamentals/command/Cisco_IOS_Configuration_Fundamentals_Command_Reference/D_through_E.html) |
+| ios-bpdu-recovery-disabled | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/fundamentals/command/Cisco_IOS_Configuration_Fundamentals_Command_Reference/D_through_E.html) |
+| ios-bpdu-recovery-host | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/fundamentals/command/Cisco_IOS_Configuration_Fundamentals_Command_Reference/D_through_E.html) |
+| ios-bpdu-recovery-long | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/fundamentals/command/Cisco_IOS_Configuration_Fundamentals_Command_Reference/D_through_E.html) |
+| ios-bpdu-recovery-no-retry | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/fundamentals/command/Cisco_IOS_Configuration_Fundamentals_Command_Reference/D_through_E.html) |
+| ios-bpdu-recovery-numeric-reset | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/fundamentals/command/Cisco_IOS_Configuration_Fundamentals_Command_Reference/D_through_E.html) |
 
 ## iosxe
 
@@ -1489,6 +1495,15 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-stp-default-reset-role-network | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/26-x/command_reference/b_26x_9200_cr/layer_2_3_commands.html) |
 | iosxe-stp-default-role-normal | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/26-x/command_reference/b_26x_9200_cr/layer_2_3_commands.html) |
 | iosxe-stp-default-reset-role-normal | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/26-x/command_reference/b_26x_9200_cr/layer_2_3_commands.html) |
+| iosxe-bpdu-recovery-enabled | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/16-10/command_reference/b_1610_9300_cr/interface_and_hardware_commands.html) |
+| iosxe-bpdu-recovery-disabled | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/16-10/command_reference/b_1610_9300_cr/interface_and_hardware_commands.html) |
+| iosxe-bpdu-recovery-host | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/16-10/command_reference/b_1610_9300_cr/interface_and_hardware_commands.html) |
+| iosxe-bpdu-recovery-long | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/16-10/command_reference/b_1610_9300_cr/interface_and_hardware_commands.html) |
+| iosxe-bpdu-recovery-no-retry | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/16-10/command_reference/b_1610_9300_cr/interface_and_hardware_commands.html) |
+| iosxe-bpdu-recovery-numeric-reset | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/16-10/command_reference/b_1610_9300_cr/interface_and_hardware_commands.html) |
+| iosxe-bpdu-recovery-vlan-only | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/16-10/command_reference/b_1610_9300_cr/interface_and_hardware_commands.html) |
+| iosxe-bpdu-recovery-vlan-reset | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/16-10/command_reference/b_1610_9300_cr/interface_and_hardware_commands.html) |
+| iosxe-bpdu-recovery-multi-vlan | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/16-10/command_reference/b_1610_9300_cr/interface_and_hardware_commands.html) |
 
 ## iosxe_sdwan
 
@@ -2349,6 +2364,13 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-stp-default-protected-access | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/layer2/command/cisco_nexus7000_layer2_command_ref/cisco_nexus7000_layer2_command_ref_chapter_0111.html) |
 | nxos-stp-default-role-network | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/layer2/command/cisco_nexus7000_layer2_command_ref/cisco_nexus7000_layer2_command_ref_chapter_0111.html) |
 | nxos-stp-default-reset-role-network | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/layer2/command/cisco_nexus7000_layer2_command_ref/cisco_nexus7000_layer2_command_ref_chapter_0111.html) |
+| nxos-bpdu-recovery-enabled | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_basic_interface_parameters_93x.html) |
+| nxos-bpdu-recovery-disabled | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_basic_interface_parameters_93x.html) |
+| nxos-bpdu-recovery-host | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_basic_interface_parameters_93x.html) |
+| nxos-bpdu-recovery-long | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_basic_interface_parameters_93x.html) |
+| nxos-bpdu-recovery-no-retry | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_basic_interface_parameters_93x.html) |
+| nxos-bpdu-recovery-numeric-reset | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_e_cmds.html) |
+| nxos-bpdu-recovery-shared-reset | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_e_cmds.html) |
 
 ## iosxr
 
@@ -3656,6 +3678,23 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-stp-default-inherited | stp-edge-protection | Typed | [Source](https://www.arista.com/en/um-eos/eos-spanning-tree-protocol) |
 | eos-stp-default-guard-exception | stp-edge-protection | Typed | [Source](https://www.arista.com/en/um-eos/eos-spanning-tree-protocol) |
 | eos-stp-default-filter-exception | stp-edge-protection | Typed | [Source](https://www.arista.com/en/um-eos/eos-spanning-tree-protocol) |
+| eos-bpdu-recovery-enabled | stp-edge-protection | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-bpdu-recovery-disabled | stp-edge-protection | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-bpdu-recovery-host | stp-edge-protection | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-bpdu-recovery-long | stp-edge-protection | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-bpdu-recovery-no-retry | stp-edge-protection | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-bpdu-recovery-shared-reset | stp-edge-protection | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-bpdu-recovery-cause-default | stp-edge-protection | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-bpdu-recovery-shared-default | stp-edge-protection | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-bpdu-recovery-timer-only | stp-edge-protection | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-bpdu-recovery-override | stp-edge-protection | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-bpdu-recovery-specific-upper | stp-edge-protection | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-bpdu-recovery-remove-override | stp-edge-protection | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-bpdu-recovery-default-override | stp-edge-protection | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-bpdu-recovery-separate-causes | stp-edge-protection | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-bpdu-recovery-filter-guard-enable | stp-edge-protection | Typed | [Source](https://www.arista.com/en/um-eos/eos-spanning-tree-protocol) |
+| eos-bpdu-recovery-filter-guard-disable | stp-edge-protection | Typed | [Source](https://www.arista.com/en/um-eos/eos-spanning-tree-protocol) |
+| eos-bpdu-recovery-global-filter | stp-edge-protection | Typed | [Source](https://www.arista.com/en/um-eos/eos-spanning-tree-protocol) |
 
 ## sonic
 
@@ -4440,6 +4479,16 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-stp-mst-root-guard | stp-edge-protection | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-spanning-tree.yang) |
 | sonic-stp-mst-shared | stp-edge-protection | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-spanning-tree.yang) |
 | sonic-stp-pvst-protected | stp-edge-protection | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-spanning-tree.yang) |
+| sonic-stp-vlan-guarded-access | stp-edge-protection | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-spanning-tree.yang) |
+| sonic-stp-vlan-disabled | stp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-spanning-tree.yang) |
+| sonic-stp-vlan-lowest | stp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-spanning-tree.yang) |
+| sonic-stp-vlan-highest | stp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-spanning-tree.yang) |
+| sonic-stp-vlan-timers | stp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-spanning-tree.yang) |
+| sonic-stp-vlan-cost | stp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-spanning-tree.yang) |
+| sonic-stp-vlan-aggregate | stp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-spanning-tree.yang) |
+| sonic-stp-vlan-tagged-pair | stp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-spanning-tree.yang) |
+| sonic-stp-vlan-inactive-parent | stp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-spanning-tree.yang) |
+| sonic-stp-vlan-bundle | stp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-spanning-tree.yang) |
 
 ## vyos
 

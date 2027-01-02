@@ -270,6 +270,12 @@ def validate(candidate):
     xr_bundle.validate_interfaces(device.get("interfaces", {}).get("interface", []))
     system = device.get("system", {}).get("config", {})
     defaults_profile = system.get("stp-edge-defaults", {}).get("profile")
+    ethernet_settings = system.get("ethernet", {})
+    if any(k.startswith(("bpduguard-", "recovery-interval")) for k in ethernet_settings):
+        recovery_profile = ethernet_settings["profile"]
+        if defaults_profile is not None and defaults_profile != recovery_profile:
+            raise ConfigError("BPDU recovery and global STP defaults require the same profile")
+        defaults_profile = recovery_profile
     if defaults_profile is not None and (
         ("eos-spanning-tree" in system and defaults_profile != "eos")
         or (
@@ -1150,6 +1156,8 @@ KEYS = {
     "remote-console-port": ("name",),
     "session": ("name",),
     "port": ("interface",),
+    "vlan-stp": ("vlan-id",),
+    "vlan-port-stp": ("vlan-id", "interface"),
     "mclag-domain": ("domain-id",),
     "mclag-unique-ip": ("vlan-id",),
     "mclag-member": ("domain-id", "interface"),

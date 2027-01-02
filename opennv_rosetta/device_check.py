@@ -1093,8 +1093,22 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
             "nxos-evpn-multisite-platform-license-underlay-and-site-consistency-review-required"
         )
     if switching := device.get("sonic-switching"):
-        if "port" in switching or "global" in switching:
+        if switching.keys() & {"port", "global", "vlan-stp", "vlan-port-stp"}:
             issues.add("sonic-stp-topology-and-mode-review-required")
+        if switching.keys() & {"vlan-stp", "vlan-port-stp"}:
+            if switching.get("global", {}).get("mode") != "pvst":
+                issues.add("sonic-stp-vlan-mode-unconfirmed")
+            disabled_vlans = {
+                v["vlan-id"] for v in switching.get("vlan-stp", []) if not v["enabled"]
+            }
+            disabled_ports = {
+                p["interface"] for p in switching.get("port", []) if p.get("enabled") is False
+            }
+            if any(
+                p["vlan-id"] in disabled_vlans or p["interface"] in disabled_ports
+                for p in switching.get("vlan-port-stp", [])
+            ):
+                issues.add("sonic-stp-vlan-port-disabled-parent-review-required")
         if switching.get("mclag-domain") or switching.get("mclag-member"):
             issues.add("sonic-mclag-peer-and-dual-active-review-required")
             if any(
@@ -1706,6 +1720,23 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         )
         if any(not name.isascii() or not name.isalnum() for name in objects):
             issues.add("eos-track-name-punctuation-rejected-on-ceos")
+    issues.update(ethernet.recovery_review(system))
+    if profile == "eos":
+        global_filter = system.get("stp-edge-defaults", {}).get("bpdu-filter")
+        if any(
+            cfg.get("eos-bpdu-guard")
+            and cfg.get("stp-bpdu-filter", {}).get(
+                "enabled", global_filter and cfg.get("eos-portfast") in {"edge", "enabled"}
+            )
+            for cfg in port_configs
+        ):
+            issues.add("eos-bpduguard-with-filter-can-disable-port")
+        settings = system.get("ethernet", {})
+        if (
+            "bpduguard-recovery-interval" in settings
+            and settings.get("bpduguard-recovery-mode") != "enabled"
+        ):
+            issues.add("eos-bpduguard-retry-enablement-unconfirmed")
     if profile in cisco_rep.PROFILES:
         issues.update(cisco_rep.review(system, port_configs))
     if profile == "eos":

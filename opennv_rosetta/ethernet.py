@@ -89,8 +89,45 @@ def _validate_catalyst_10g(name, settings):
         )
 
 
+_RECOVERY = re.compile(
+    r"(?:(no|default) )?errdisable "
+    r"(detect cause bpduguard shutdown vlan|recovery cause bpduguard(?: interval)?|recovery interval)"
+    r"(?: ([1-9][0-9]{1,4}))?"
+)
+
+
+def _recovery_command(profile, match):
+    """Keep cause enablement, timer overrides and explicit reset commands separate."""
+    prefix, action, value = match.groups()
+    _require(profile in IOS | {"nxos", "eos"})
+    _require(prefix != "default" or profile == "eos")
+    if action == "detect cause bpduguard shutdown vlan":
+        _require(profile == "iosxe" and value is None)
+        return {"bpduguard-shutdown-vlan": prefix is None}
+    if action == "recovery cause bpduguard":
+        _require(value is None)
+        mode = {None: "enabled", "no": "disabled", "default": "default"}[prefix]
+        return {"bpduguard-recovery-mode": mode}
+    specific = action == "recovery cause bpduguard interval"
+    _require(not specific or profile == "eos")
+    field = "bpduguard-recovery-interval" if specific else "recovery-interval"
+    if prefix is None:
+        _require(value is not None)
+        return {field: int(value)}
+    if value is None:
+        _require(profile in {"eos", "nxos"})
+        return {field + "-reset": prefix}
+    _require(profile in IOS | {"nxos"})
+    return {field + "-reset": "no-with-value", field + "-reset-value": int(value)}
+
+
 def global_command(profile, stmt, system):
     cmd = stmt.command
+    if recovery := _RECOVERY.fullmatch(cmd):
+        _require(not stmt.parents)
+        fields = _recovery_command(profile, recovery)
+        _add(system.setdefault("ethernet", {"profile": profile}), fields)
+        return True
     if profile in IOS and stmt.parents == ("transceiver type all",):
         if m := re.fullmatch(r"monitoring interval ([1-9][0-9]{1,3})", cmd):
             settings = system.setdefault("ethernet", {"profile": profile})
@@ -137,10 +174,6 @@ def global_command(profile, stmt, system):
             system.setdefault("ethernet", {"profile": profile}),
             {"link-flap-recovery": not cmd.startswith("no ")},
         )
-    elif profile == "eos" and (
-        m := re.fullmatch(r"errdisable recovery interval ([1-9][0-9]{0,4})", cmd)
-    ):
-        _add(system.setdefault("ethernet", {"profile": profile}), {"recovery-interval": int(m[1])})
     else:
         return False
     return True
@@ -179,8 +212,29 @@ def global_lines(system):
     if "link-flap-recovery" in settings:
         prefix = "" if settings["link-flap-recovery"] else "no "
         result.append(prefix + "errdisable recovery cause link-flap")
+    if "bpduguard-recovery-mode" in settings:
+        mode = settings["bpduguard-recovery-mode"]
+        prefix = {"enabled": "", "disabled": "no ", "default": "default "}[mode]
+        result.append(prefix + "errdisable recovery cause bpduguard")
     if "recovery-interval" in settings:
         result.append(f"errdisable recovery interval {settings['recovery-interval']}")
+    elif settings.get("recovery-interval-reset"):
+        mode = settings["recovery-interval-reset"]
+        prefix = "default" if mode == "default" else "no"
+        value = settings.get("recovery-interval-reset-value")
+        suffix = f" {value}" if value is not None else ""
+        result.append(f"{prefix} errdisable recovery interval{suffix}")
+    if "bpduguard-recovery-interval" in settings:
+        result.append(
+            f"errdisable recovery cause bpduguard interval {settings['bpduguard-recovery-interval']}"
+        )
+    elif "bpduguard-recovery-interval-reset" in settings:
+        result.append(
+            f"{settings['bpduguard-recovery-interval-reset']} errdisable recovery cause bpduguard interval"
+        )
+    if "bpduguard-shutdown-vlan" in settings:
+        prefix = "" if settings["bpduguard-shutdown-vlan"] else "no "
+        result.append(prefix + "errdisable detect cause bpduguard shutdown vlan")
     if "dom-interval-s" in settings:
         result.extend(
             ["transceiver type all", f" monitoring interval {settings['dom-interval-s']}", "!"]
@@ -476,9 +530,23 @@ def _validate_globals(settings):
             "tracking-threshold",
             "link-flap",
             "link-flap-recovery",
-            "recovery-interval",
         },
     }
+    recovery = {
+        "bpduguard-recovery-mode",
+        "recovery-interval",
+        "recovery-interval-reset",
+        "recovery-interval-reset-value",
+    }
+    if profile in {"ios", "iosxe", "nxos", "eos"}:
+        allowed[profile] = allowed.get(profile, set()) | recovery
+    if profile == "iosxe":
+        allowed[profile] |= {"bpduguard-shutdown-vlan"}
+    if profile == "eos":
+        allowed[profile] |= {
+            "bpduguard-recovery-interval",
+            "bpduguard-recovery-interval-reset",
+        }
     _require(len(settings) > 1 and (settings.keys() - {"profile"}) <= allowed.get(profile, set()))
     if "dom-interval-s" in settings:
         low, high = (30, 599) if profile == "ios" else (300, 3600)
@@ -494,6 +562,48 @@ def _validate_globals(settings):
         _require(
             settings["tracking-group"]
             and all(re.fullmatch(GROUP, name) for name in settings["tracking-group"])
+        )
+    if "bpduguard-recovery-mode" in settings:
+        mode = settings["bpduguard-recovery-mode"]
+        _require(mode in {"enabled", "disabled", "default"})
+        _require(profile == "eos" or mode != "default")
+    if "bpduguard-shutdown-vlan" in settings:
+        _require(type(settings["bpduguard-shutdown-vlan"]) is bool and profile == "iosxe")
+    if "recovery-interval" in settings:
+        high = 65535 if profile == "nxos" else 86400
+        _require(
+            type(settings["recovery-interval"]) is int
+            and 30 <= settings["recovery-interval"] <= high
+        )
+    if "recovery-interval-reset" in settings:
+        mode = settings["recovery-interval-reset"]
+        _require(mode in {"no", "default", "no-with-value"})
+        _require("recovery-interval" not in settings)
+        has_value = "recovery-interval-reset-value" in settings
+        _require(has_value == (mode == "no-with-value"))
+        if profile in {"ios", "iosxe"}:
+            _require(mode == "no-with-value")
+        elif profile == "nxos":
+            _require(mode in {"no", "no-with-value"})
+        else:
+            _require(mode in {"no", "default"})
+        if has_value:
+            value = settings["recovery-interval-reset-value"]
+            high = 65535 if profile == "nxos" else 86400
+            _require(type(value) is int and 30 <= value <= high)
+    else:
+        _require("recovery-interval-reset-value" not in settings)
+    if "bpduguard-recovery-interval" in settings:
+        _require(
+            profile == "eos"
+            and type(settings["bpduguard-recovery-interval"]) is int
+            and 30 <= settings["bpduguard-recovery-interval"] <= 86400
+        )
+    if "bpduguard-recovery-interval-reset" in settings:
+        _require(
+            profile == "eos"
+            and settings["bpduguard-recovery-interval-reset"] in {"no", "default"}
+            and "bpduguard-recovery-interval" not in settings
         )
 
 
@@ -655,6 +765,26 @@ def eos_review(system, ports):
             issues.add("eos-tracking-insufficient-upstreams")
         if group not in downstream:
             issues.add("eos-tracking-no-downstream")
+    return issues
+
+
+def recovery_review(system):
+    """Flag errdisable recovery choices for explicit operational review."""
+    settings = system.get("ethernet", {})
+    profile = settings.get("profile")
+    issues = set()
+    if settings.get("bpduguard-recovery-mode") == "enabled":
+        issues.add(f"{profile}-bpduguard-auto-recovery-review-required")
+    if "bpduguard-shutdown-vlan" in settings:
+        issues.add("iosxe-bpduguard-vlan-shutdown-review-required")
+    if (
+        "recovery-interval" in settings or "recovery-interval-reset" in settings
+    ) and profile != "eos":
+        issues.add(f"{profile}-global-errdisable-recovery-interval-review-required")
+    if profile == "eos" and "recovery-interval-reset" in settings:
+        issues.add("eos-global-errdisable-recovery-interval-review-required")
+    if "bpduguard-recovery-interval" in settings or "bpduguard-recovery-interval-reset" in settings:
+        issues.add("eos-bpduguard-recovery-interval-review-required")
     return issues
 
 

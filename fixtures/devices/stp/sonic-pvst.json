@@ -1,0 +1,48 @@
+{
+  "STP": {
+    "GLOBAL": {
+      "mode": "pvst"
+    }
+  },
+  "PORT": {
+    "Ethernet0": {
+      "lanes": "0,1,2,3",
+      "speed": "100000",
+      "admin_status": "up"
+    }
+  },
+  "VLAN": {
+    "Vlan53": {
+      "vlanid": "53"
+    }
+  },
+  "VLAN_MEMBER": {
+    "Vlan53|Ethernet0": {
+      "tagging_mode": "untagged"
+    }
+  },
+  "STP_PORT": {
+    "Ethernet0": {
+      "enabled": "true",
+      "portfast": "true",
+      "bpdu_guard": "true",
+      "bpdu_guard_do_disable": "true"
+    }
+  },
+  "STP_VLAN": {
+    "Vlan53": {
+      "vlanid": "53",
+      "enabled": "true",
+      "priority": "4096",
+      "forward_delay": "15",
+      "hello_time": "2",
+      "max_age": "20"
+    }
+  },
+  "STP_VLAN_PORT": {
+    "Vlan53|Ethernet0": {
+      "path_cost": "200",
+      "priority": "128"
+    }
+  }
+}

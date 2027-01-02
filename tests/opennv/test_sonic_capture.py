@@ -280,6 +280,7 @@ CAMPAIGNS = [
     (json.loads((ROOT / "lab/sonic/campaign-ntp-8.json").read_text()), 8, 0),
     (json.loads((ROOT / "lab/sonic/campaign-dns-order-5.json").read_text()), 5, 0),
     (json.loads((ROOT / "lab/sonic/campaign-stp-5.json").read_text()), 5, 0),
+    (json.loads((ROOT / "lab/sonic/campaign-stp-vlan-10.json").read_text()), 10, 0),
     (DHCP_SERVER, 6, 0),
     (FABRIC, 6, 0),
     (FABRIC_GLOBALS, 3, 0),
@@ -488,8 +489,8 @@ def test_all_database_campaigns_are_accounted_for_without_double_counting():
         for manifest in CAPTURES.rglob("manifest.json")
         for case in json.loads(manifest.read_text())["cases"]
     ]
-    assert len(results) == len({row["case_id"] for row in results}) == 741
-    assert sum(row["status"] == "passed" for row in results) == 735
+    assert len(results) == len({row["case_id"] for row in results}) == 751
+    assert sum(row["status"] == "passed" for row in results) == 745
     assert {row["case_id"] for row in results if row["status"] == "failed"} == set(OBSERVED_TYPES)
 
 

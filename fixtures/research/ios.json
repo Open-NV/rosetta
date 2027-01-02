@@ -4338,5 +4338,47 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios/lanswitch/command/reference/lsw_book/lsw_s2.html",
     "assumption": "Remove only the named global role setting. Review interface overrides and read back the resulting default on the target.",
     "native": "no spanning-tree portfast normal default\n"
+  },
+  {
+    "id": "ios-bpdu-recovery-enabled",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/fundamentals/command/Cisco_IOS_Configuration_Fundamentals_Command_Reference/D_through_E.html",
+    "assumption": "Enable retries after a BPDU Guard shutdown. The interval can come from other global settings. A continuing fault may disable the port again.",
+    "native": "errdisable recovery cause bpduguard\n"
+  },
+  {
+    "id": "ios-bpdu-recovery-disabled",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/fundamentals/command/Cisco_IOS_Configuration_Fundamentals_Command_Reference/D_through_E.html",
+    "assumption": "Disable automatic recovery for BPDU Guard only. Clearing other recovery causes requires their own commands.",
+    "native": "no errdisable recovery cause bpduguard\n"
+  },
+  {
+    "id": "ios-bpdu-recovery-host",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/fundamentals/command/Cisco_IOS_Configuration_Fundamentals_Command_Reference/D_through_E.html",
+    "assumption": "Explicitly protect a directly connected host on VLAN 53 and retry after the shared minimum interval. Validate the operational role and peer before using automatic recovery.",
+    "native": "errdisable recovery cause bpduguard\nerrdisable recovery interval 30\ninterface GigabitEthernet1/0/9\n switchport mode access\n switchport access vlan 53\n spanning-tree portfast\n spanning-tree bpduguard enable\n"
+  },
+  {
+    "id": "ios-bpdu-recovery-long",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/fundamentals/command/Cisco_IOS_Configuration_Fundamentals_Command_Reference/D_through_E.html",
+    "assumption": "The supported upper shared timer bound is 86400 seconds on this profile. Check every enabled cause before changing it.",
+    "native": "errdisable recovery cause bpduguard\nerrdisable recovery interval 86400\n"
+  },
+  {
+    "id": "ios-bpdu-recovery-no-retry",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/fundamentals/command/Cisco_IOS_Configuration_Fundamentals_Command_Reference/D_through_E.html",
+    "assumption": "The timer may affect other causes. An explicit no command requests disabled BPDU Guard recovery despite that timer.",
+    "native": "no errdisable recovery cause bpduguard\nerrdisable recovery interval 600\n"
+  },
+  {
+    "id": "ios-bpdu-recovery-numeric-reset",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/fundamentals/command/Cisco_IOS_Configuration_Fundamentals_Command_Reference/D_through_E.html",
+    "assumption": "Retain the numeric reset argument. The command requests a return to the default interval and does not configure a period of 600 seconds.",
+    "native": "no errdisable recovery interval 600\n"
   }
 ]

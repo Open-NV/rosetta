@@ -5072,3 +5072,52 @@ nxos-stp-default-reset-role-edge|STP edge protection
 nxos-stp-default-protected-access|STP edge protection
 nxos-stp-default-role-network|STP edge protection
 nxos-stp-default-reset-role-network|STP edge protection
+sonic-stp-vlan-guarded-access|STP edge protection
+sonic-stp-vlan-disabled|STP
+sonic-stp-vlan-lowest|STP
+sonic-stp-vlan-highest|STP
+sonic-stp-vlan-timers|STP
+sonic-stp-vlan-cost|STP
+sonic-stp-vlan-aggregate|STP
+sonic-stp-vlan-tagged-pair|STP
+sonic-stp-vlan-inactive-parent|STP
+sonic-stp-vlan-bundle|STP
+ios-bpdu-recovery-enabled|STP edge protection
+ios-bpdu-recovery-disabled|STP edge protection
+ios-bpdu-recovery-host|STP edge protection
+ios-bpdu-recovery-long|STP edge protection
+ios-bpdu-recovery-no-retry|STP edge protection
+ios-bpdu-recovery-numeric-reset|STP edge protection
+iosxe-bpdu-recovery-enabled|STP edge protection
+iosxe-bpdu-recovery-disabled|STP edge protection
+iosxe-bpdu-recovery-host|STP edge protection
+iosxe-bpdu-recovery-long|STP edge protection
+iosxe-bpdu-recovery-no-retry|STP edge protection
+iosxe-bpdu-recovery-numeric-reset|STP edge protection
+iosxe-bpdu-recovery-vlan-only|STP edge protection
+iosxe-bpdu-recovery-vlan-reset|STP edge protection
+iosxe-bpdu-recovery-multi-vlan|STP edge protection
+eos-bpdu-recovery-enabled|STP edge protection
+eos-bpdu-recovery-disabled|STP edge protection
+eos-bpdu-recovery-host|STP edge protection
+eos-bpdu-recovery-long|STP edge protection
+eos-bpdu-recovery-no-retry|STP edge protection
+eos-bpdu-recovery-shared-reset|STP edge protection
+eos-bpdu-recovery-cause-default|STP edge protection
+eos-bpdu-recovery-shared-default|STP edge protection
+eos-bpdu-recovery-timer-only|STP edge protection
+eos-bpdu-recovery-override|STP edge protection
+eos-bpdu-recovery-specific-upper|STP edge protection
+eos-bpdu-recovery-remove-override|STP edge protection
+eos-bpdu-recovery-default-override|STP edge protection
+eos-bpdu-recovery-separate-causes|STP edge protection
+eos-bpdu-recovery-filter-guard-enable|STP edge protection
+eos-bpdu-recovery-filter-guard-disable|STP edge protection
+eos-bpdu-recovery-global-filter|STP edge protection
+nxos-bpdu-recovery-enabled|STP edge protection
+nxos-bpdu-recovery-disabled|STP edge protection
+nxos-bpdu-recovery-host|STP edge protection
+nxos-bpdu-recovery-long|STP edge protection
+nxos-bpdu-recovery-no-retry|STP edge protection
+nxos-bpdu-recovery-numeric-reset|STP edge protection
+nxos-bpdu-recovery-shared-reset|STP edge protection

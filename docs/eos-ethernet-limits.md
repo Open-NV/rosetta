@@ -21,6 +21,8 @@ These observations cover one software switch and one direction. The initial and 
 
 ## Link timers and recovery
 
+See [BPDU Guard timing and filter behavior](openconfig-stp.md#can-a-guarded-port-recover-automatically) for the separate cause timer, reset forms and measured frame delivery.
+
 The first [configuration trial](../fixtures/captures/eos/ethernet-limits/trial-1.json) matched 15 of 16 exact requests. It missed the one-value delay command. The second guest showed why. The [Ethernet ports manual](https://www.arista.com/en/um-eos/eos-ethernet-ports) describes a single delay as applying to both transitions.
 
 ```text
@@ -42,7 +44,7 @@ Rosetta keeps either spelling when writing the configuration. It treats them as 
 | `links minimum 2` under a tracking group | Rosetta warns if the supplied group lacks two upstream members or has no downstream port. Check actual carrier and the intended shutdown scope. |
 | `errdisable flap-setting cause link-flap max-flaps 15 time 30` | A threshold counts changes in a window measured in seconds. The documented ranges are 1–100 changes and 1–1800 seconds. |
 | `errdisable recovery cause link-flap` | Decide whether a flapping port may return automatically. The explicit `no` form disables that cause. |
-| `errdisable recovery interval 600` | The 30–86400 second interval is shared across enabled recovery causes. The timer alone does not enable recovery. |
+| `errdisable recovery interval 600` | The 30–86400 second interval applies to enabled causes without a more specific timer. The timer alone does not enable recovery. |
 
 The [fixed inputs](../lab/eos/campaign/ethernet-limits-v1.json), [additional variations](../fixtures/research/eos.json) and [expected models](../fixtures/typed/eos.json) cover configured settings. Link failure timing, error-disable behavior and the effect on downstream carrier still need a controlled physical test.
 

@@ -1674,6 +1674,31 @@ module opennv-rosetta {
         leaf path-cost { type uint32 { range "1..200000000"; } }
         leaf priority { type uint8 { range "0..240"; } }
       }
+      list vlan-stp {
+        key "vlan-id";
+        description "Explicit SONiC STP_VLAN_TABLE row; per-VLAN attributes are retained as configured.";
+        leaf vlan-id { type uint16 { range "1..4094"; } }
+        leaf configured-vlan-id {
+          type uint16 { range "1..4094"; }
+          must ". = ../vlan-id";
+          description "Preserves the optional CONFIG_DB vlanid attribute when it was explicitly present.";
+        }
+        leaf enabled { type boolean; mandatory true; }
+        leaf forward-delay { type uint8 { range "4..30"; } units seconds; }
+        leaf hello-time { type uint8 { range "1..10"; } units seconds; }
+        leaf max-age { type uint8 { range "6..40"; } units seconds; }
+        leaf priority { type uint16 { range "0..61440"; } }
+      }
+      list vlan-port-stp {
+        key "vlan-id interface";
+        description "Explicit SONiC STP_VLAN_PORT_TABLE row with per-VLAN port attributes.";
+        leaf vlan-id { type uint16 { range "1..4094"; } }
+        leaf interface {
+          type string { pattern '(Ethernet[0-9]+|PortChannel[0-9]+)'; }
+        }
+        leaf path-cost { type uint32 { range "1..200000000"; } }
+        leaf priority { type uint8 { range "0..240"; } }
+      }
       leaf fdb-sync-mode { type enumeration { enum kernel; enum fpm; } }
       list mclag-domain {
         key "domain-id";
@@ -7753,10 +7778,51 @@ module opennv-rosetta {
             leaf window { type uint16 { range "1..1800"; } units seconds; mandatory true; }
           }
           leaf link-flap-recovery { type boolean; }
+          leaf bpduguard-recovery-mode {
+            type enumeration { enum enabled; enum disabled; enum default; }
+            must "../profile = 'eos' or . != 'default'";
+            must "../profile = 'ios' or ../profile = 'iosxe' or ../profile = 'nxos' or ../profile = 'eos'";
+            description "Explicit BPDU Guard errdisable recovery cause state.";
+          }
+          leaf bpduguard-shutdown-vlan {
+            type boolean;
+            must "../profile = 'iosxe'";
+            description "IOS XE BPDU Guard errdisable only the offending VLAN on the port.";
+          }
           leaf recovery-interval {
             type uint32 { range "30..86400"; }
             units seconds;
-            description "Applies to all enabled error recovery causes.";
+            must "../profile != 'nxos' or . <= 65535";
+            must "../profile = 'ios' or ../profile = 'iosxe' or ../profile = 'nxos' or ../profile = 'eos'";
+            must "not(../recovery-interval-reset)";
+            description "Shared retry interval for enabled errdisable recovery causes.";
+          }
+          leaf recovery-interval-reset {
+            type enumeration { enum no; enum default; enum no-with-value; }
+            must "(../profile = 'eos' and . != 'no-with-value') or (../profile = 'nxos' and (. = 'no' or . = 'no-with-value')) or ((../profile = 'ios' or ../profile = 'iosxe') and . = 'no-with-value')";
+            must "not(../recovery-interval)";
+            must "(. = 'no-with-value' and ../recovery-interval-reset-value) or (. != 'no-with-value' and not(../recovery-interval-reset-value))";
+            description "Preserves an explicit global recovery interval reset command.";
+          }
+          leaf recovery-interval-reset-value {
+            type uint32 { range "30..86400"; }
+            units seconds;
+            must "../recovery-interval-reset = 'no-with-value'";
+            must "../profile != 'nxos' or . <= 65535";
+            description "Argument preserved on IOS, IOS XE, and numeric NX-OS reset forms.";
+          }
+          leaf bpduguard-recovery-interval {
+            type uint32 { range "30..86400"; }
+            units seconds;
+            must "../profile = 'eos'";
+            must "not(../bpduguard-recovery-interval-reset)";
+            description "EOS BPDU Guard specific recovery interval, independent of cause enablement.";
+          }
+          leaf bpduguard-recovery-interval-reset {
+            type enumeration { enum no; enum default; }
+            must "../profile = 'eos'";
+            must "not(../bpduguard-recovery-interval)";
+            description "EOS BPDU Guard interval reset to the shared recovery interval.";
           }
           container fast-linkup {
             presence "SONiC SWITCH_FAST_LINKUP global controls.";

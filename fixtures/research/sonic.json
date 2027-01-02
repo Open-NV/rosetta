@@ -5451,5 +5451,75 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-spanning-tree.yang",
     "assumption": "PVST PortFast and BPDU guard with port disablement. Never infer Rapid PVST or silently discard the shutdown action.",
     "native": "{\n  \"STP\": {\n    \"GLOBAL\": {\n      \"mode\": \"pvst\"\n    }\n  },\n  \"STP_PORT\": {\n    \"Ethernet8\": {\n      \"enabled\": \"true\",\n      \"portfast\": \"true\",\n      \"bpdu_guard\": \"true\",\n      \"bpdu_guard_do_disable\": \"true\",\n      \"root_guard\": \"false\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-stp-vlan-guarded-access",
+    "feature": "stp-edge-protection",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-spanning-tree.yang",
+    "assumption": "One declared access port on VLAN 53. The VLAN, port and STP rows are present. Verify the STP process and response to a peer before deployment.",
+    "native": "{\n  \"STP\": {\n    \"GLOBAL\": {\n      \"mode\": \"pvst\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"lanes\": \"0,1,2,3\",\n      \"speed\": \"100000\",\n      \"admin_status\": \"up\"\n    }\n  },\n  \"VLAN\": {\n    \"Vlan53\": {\n      \"vlanid\": \"53\"\n    }\n  },\n  \"VLAN_MEMBER\": {\n    \"Vlan53|Ethernet0\": {\n      \"tagging_mode\": \"untagged\"\n    }\n  },\n  \"STP_PORT\": {\n    \"Ethernet0\": {\n      \"enabled\": \"true\",\n      \"portfast\": \"true\",\n      \"bpdu_guard\": \"true\",\n      \"bpdu_guard_do_disable\": \"true\"\n    }\n  },\n  \"STP_VLAN\": {\n    \"Vlan53\": {\n      \"vlanid\": \"53\",\n      \"enabled\": \"true\",\n      \"priority\": \"4096\",\n      \"forward_delay\": \"15\",\n      \"hello_time\": \"2\",\n      \"max_age\": \"20\"\n    }\n  },\n  \"STP_VLAN_PORT\": {\n    \"Vlan53|Ethernet0\": {\n      \"path_cost\": \"200\",\n      \"priority\": \"128\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-stp-vlan-disabled",
+    "feature": "stp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-spanning-tree.yang",
+    "assumption": "Only this VLAN requests disabled spanning tree. Do not infer the global mode or add the optional vlanid field.",
+    "native": "{\n  \"STP_VLAN\": {\n    \"Vlan53\": {\n      \"enabled\": \"false\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-stp-vlan-lowest",
+    "feature": "stp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-spanning-tree.yang",
+    "assumption": "VLAN 1 with explicit zero bridge priority. This choice influences root selection and needs a topology review.",
+    "native": "{\n  \"STP_VLAN\": {\n    \"Vlan1\": {\n      \"enabled\": \"true\",\n      \"vlanid\": \"1\",\n      \"priority\": \"0\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-stp-vlan-highest",
+    "feature": "stp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-spanning-tree.yang",
+    "assumption": "Upper non-reserved VLAN ID with the maximum modeled bridge priority. The VLAN itself is a separate declaration.",
+    "native": "{\n  \"STP_VLAN\": {\n    \"Vlan4094\": {\n      \"enabled\": \"true\",\n      \"priority\": \"61440\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-stp-vlan-timers",
+    "feature": "stp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-spanning-tree.yang",
+    "assumption": "An explicit set of timers scoped to one VLAN. Verify root election, consistency with peer timers and reconvergence on the target.",
+    "native": "{\n  \"STP_VLAN\": {\n    \"Vlan20\": {\n      \"enabled\": \"true\",\n      \"forward_delay\": \"10\",\n      \"hello_time\": \"1\",\n      \"max_age\": \"12\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-stp-vlan-cost",
+    "feature": "stp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-spanning-tree.yang",
+    "assumption": "Only the minimum path cost is explicit. Supply the corresponding VLAN, membership and STP parents before deployment.",
+    "native": "{\n  \"STP_VLAN_PORT\": {\n    \"Vlan53|Ethernet4\": {\n      \"path_cost\": \"1\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-stp-vlan-aggregate",
+    "feature": "stp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-spanning-tree.yang",
+    "assumption": "Keep the maximum cost and port priority attached to the logical aggregate. Check bundle ownership and member states independently.",
+    "native": "{\n  \"STP_VLAN_PORT\": {\n    \"Vlan20|PortChannel10\": {\n      \"path_cost\": \"200000000\",\n      \"priority\": \"240\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-stp-vlan-tagged-pair",
+    "feature": "stp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-spanning-tree.yang",
+    "assumption": "One tagged physical port has different priorities and path costs for each VLAN. The two VLAN-port rows must remain independent.",
+    "native": "{\n  \"STP\": {\n    \"GLOBAL\": {\n      \"mode\": \"pvst\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"lanes\": \"0,1,2,3\",\n      \"speed\": \"100000\",\n      \"admin_status\": \"up\"\n    }\n  },\n  \"VLAN\": {\n    \"Vlan53\": {\n      \"vlanid\": \"53\"\n    },\n    \"Vlan54\": {\n      \"vlanid\": \"54\"\n    }\n  },\n  \"VLAN_MEMBER\": {\n    \"Vlan53|Ethernet0\": {\n      \"tagging_mode\": \"tagged\"\n    },\n    \"Vlan54|Ethernet0\": {\n      \"tagging_mode\": \"tagged\"\n    }\n  },\n  \"STP_PORT\": {\n    \"Ethernet0\": {\n      \"enabled\": \"true\"\n    }\n  },\n  \"STP_VLAN\": {\n    \"Vlan53\": {\n      \"vlanid\": \"53\",\n      \"enabled\": \"true\",\n      \"priority\": \"4096\",\n      \"forward_delay\": \"15\",\n      \"hello_time\": \"2\",\n      \"max_age\": \"20\"\n    },\n    \"Vlan54\": {\n      \"enabled\": \"true\",\n      \"priority\": \"8192\"\n    }\n  },\n  \"STP_VLAN_PORT\": {\n    \"Vlan53|Ethernet0\": {\n      \"path_cost\": \"200\",\n      \"priority\": \"128\"\n    },\n    \"Vlan54|Ethernet0\": {\n      \"priority\": \"0\",\n      \"path_cost\": \"500\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-stp-vlan-inactive-parent",
+    "feature": "stp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-spanning-tree.yang",
+    "assumption": "A saved port cost remains under a disabled VLAN. Preserve it for review without implying operational enforcement.",
+    "native": "{\n  \"STP\": {\n    \"GLOBAL\": {\n      \"mode\": \"pvst\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"lanes\": \"0,1,2,3\",\n      \"speed\": \"100000\",\n      \"admin_status\": \"up\"\n    }\n  },\n  \"VLAN\": {\n    \"Vlan53\": {\n      \"vlanid\": \"53\"\n    },\n    \"Vlan54\": {\n      \"vlanid\": \"54\"\n    }\n  },\n  \"VLAN_MEMBER\": {\n    \"Vlan53|Ethernet0\": {\n      \"tagging_mode\": \"tagged\"\n    },\n    \"Vlan54|Ethernet0\": {\n      \"tagging_mode\": \"tagged\"\n    }\n  },\n  \"STP_PORT\": {\n    \"Ethernet0\": {\n      \"enabled\": \"true\"\n    }\n  },\n  \"STP_VLAN\": {\n    \"Vlan53\": {\n      \"vlanid\": \"53\",\n      \"enabled\": \"true\",\n      \"priority\": \"4096\",\n      \"forward_delay\": \"15\",\n      \"hello_time\": \"2\",\n      \"max_age\": \"20\"\n    },\n    \"Vlan54\": {\n      \"enabled\": \"false\",\n      \"priority\": \"8192\"\n    }\n  },\n  \"STP_VLAN_PORT\": {\n    \"Vlan53|Ethernet0\": {\n      \"path_cost\": \"200\",\n      \"priority\": \"128\"\n    },\n    \"Vlan54|Ethernet0\": {\n      \"priority\": \"0\",\n      \"path_cost\": \"500\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-stp-vlan-bundle",
+    "feature": "stp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-spanning-tree.yang",
+    "assumption": "A tagged VLAN and its STP port cost refer to PortChannel10. Ethernet0 belongs to the bundle. Confirm the release runs STP on the logical interface.",
+    "native": "{\n  \"STP\": {\n    \"GLOBAL\": {\n      \"mode\": \"pvst\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"lanes\": \"0,1,2,3\",\n      \"speed\": \"100000\",\n      \"admin_status\": \"up\"\n    }\n  },\n  \"VLAN\": {\n    \"Vlan53\": {\n      \"vlanid\": \"53\"\n    }\n  },\n  \"VLAN_MEMBER\": {\n    \"Vlan53|PortChannel10\": {\n      \"tagging_mode\": \"tagged\"\n    }\n  },\n  \"STP_PORT\": {\n    \"PortChannel10\": {\n      \"enabled\": \"true\"\n    }\n  },\n  \"STP_VLAN\": {\n    \"Vlan53\": {\n      \"vlanid\": \"53\",\n      \"enabled\": \"true\",\n      \"priority\": \"4096\",\n      \"forward_delay\": \"15\",\n      \"hello_time\": \"2\",\n      \"max_age\": \"20\"\n    }\n  },\n  \"STP_VLAN_PORT\": {\n    \"Vlan53|PortChannel10\": {\n      \"path_cost\": \"5000\",\n      \"priority\": \"112\"\n    }\n  },\n  \"PORTCHANNEL\": {\n    \"PortChannel10\": {\n      \"admin_status\": \"up\",\n      \"min_links\": \"1\"\n    }\n  },\n  \"PORTCHANNEL_MEMBER\": {\n    \"PortChannel10|Ethernet0\": {}\n  }\n}\n"
   }
 ]

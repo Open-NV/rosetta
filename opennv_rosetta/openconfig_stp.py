@@ -50,6 +50,12 @@ def _mst(campus, priorities, timers):
 def _global(device, platform):
     cfg = device.get("system", {}).get("config", {})
     _require(
+        not any(
+            key.startswith(("bpduguard-", "recovery-interval")) for key in cfg.get("ethernet", {})
+        ),
+        "Keep error recovery and BPDU shutdown scope native",
+    )
+    _require(
         "stp-edge-defaults" not in cfg,
         "Keep global STP edge defaults native. Per-port settings cannot preserve inheritance",
     )

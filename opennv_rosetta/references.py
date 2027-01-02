@@ -572,6 +572,19 @@ def check_references(
             "sonic-fg-ecmp-link", index, not member.get("link") or member["link"] in interface_names
         )
     vlan_ids = {row["vlan-id"] for row in device.get("vlans", {}).get("vlan", [])}
+    if switching.get("vlan-stp") or switching.get("vlan-port-stp"):
+        active_vlans = {v["vlan-id"] for v in switching.get("vlan-stp", [])}
+        stp_ports = {p["interface"] for p in switching.get("port", [])}
+        members = {
+            (r["vlan-id"], r["interface"]) for r in device.get("vlans", {}).get("member", [])
+        }
+        for index, row in enumerate(switching.get("vlan-stp", []), 1):
+            ref("sonic-stp-vlan", index, row["vlan-id"] in vlan_ids)
+        for index, row in enumerate(switching.get("vlan-port-stp", []), 1):
+            vlan, port = row["vlan-id"], row["interface"]
+            ref("sonic-stp-vlan-port-instance", index, vlan in active_vlans)
+            ref("sonic-stp-vlan-port-interface", index, port in stp_ports)
+            ref("sonic-stp-vlan-port-membership", index, (vlan, port) in members)
     for index, row in enumerate(device.get("mac-learning", {}).get("vlan", []), 1):
         ref("mac-learning-vlan", index, row["vlan-id"] in vlan_ids)
     for index, timer in enumerate(device.get("mac-aging", {}).get("vlan-timer", []), 1):

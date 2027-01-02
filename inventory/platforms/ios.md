@@ -108,7 +108,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Private VLAN | X | [excluded 11](#source-11) · [documented 1645](#source-1645) | — | [Strict 6](../../fixtures/research/ios.json#L437) · [Plan 1](../../fixtures/hardware/ios.json#L84) | Local protected ports, isolated bridge members, XR attachment split horizon, isolated and community VLANs, promiscuous ports, associations and trunk mapping |
 | Bridging and FDB | P | [documented 1648](#source-1648) | — | [Vector 4](../../fixtures/typed/ios.json#L3624) · [Strict 19](../../fixtures/research/ios.json#L1312) · [Inspect 1](../../fixtures/research/ios.json#L948) | Bridge groups, STP domains, global and scoped MAC aging, per-port and VLAN learning, static unicast forwarding and discard, unknown unicast and multicast flood blocking |
 | STP | T | [excluded 9](#source-9) · [vendor-pass 10](#source-10) | — | [Strict 3](../../fixtures/research/ios.json#L444) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
-| STP edge protection | V | [documented 1280](#source-1280) · [documented 1860](#source-1860) · [documented 1866](#source-1866) | — | [Vector 1](../../fixtures/typed/ios.json#L2631) · [Strict 31](../../fixtures/research/ios.json#L451) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
+| STP edge protection | V | [documented 1280](#source-1280) · [documented 1860](#source-1860) · [documented 1866](#source-1866) · [documented 1868](#source-1868) | — | [Vector 1](../../fixtures/typed/ios.json#L2631) · [Strict 37](../../fixtures/research/ios.json#L451) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Cisco REP | H | — | — | [Plan 14](../../fixtures/hardware/ios.json#L885) | Ethernet ring segment IDs, edge roles, link timers, topology change notices, administrative VLANs, alternate ports and preemption |
 | Storm control | P | — | — | [Strict 1](../../fixtures/research/ios.json#L458) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
 | CDP | T | [vendor-pass 7](#source-7) | — | [Strict 4](../../fixtures/research/ios.json#L864) | Version, timers, holdtime, global and per-interface overrides |
@@ -619,3 +619,9 @@ Global guard and filtering commands for operational PortFast ports. A direct int
 **documented** · [Catalyst 2960 IOS 15.0(1)SE unqualified PortFast](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_1_se/command/reference/cr_2960/cli3.html)
 
 The global PortFast command omits the role keyword. Do not assume SXI syntax on this family.
+
+### Source 1868
+
+**documented** · [IOS configuration fundamentals errdisable recovery](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/fundamentals/command/Cisco_IOS_Configuration_Fundamentals_Command_Reference/D_through_E.html)
+
+Guard cause and shared retry interval with numeric reset. Check the hardware role and repeated fault behavior on the intended IOS release.

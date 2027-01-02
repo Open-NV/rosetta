@@ -67,7 +67,7 @@ Ethernet3 sent four test broadcasts per stage. Ethernet4 was on the same VLAN as
 | Global guard removed and global filtering enabled | No | Connected | 4 of 4 |
 | Both defaults removed | No | Connected | 4 of 4 |
 
-The other VLAN 53 port received all 32 frames. VLAN 54 received none. Each recovery used `shutdown` followed by `no shutdown` after disconnecting the peer. These observations cover manual recovery and outbound delivery on one virtual release. Hardware behavior, recovery timers, startup persistence and the response to BPDUs while global filtering is enabled remain open.
+The other VLAN 53 port received all 32 frames. VLAN 54 received none. Each recovery used `shutdown` followed by `no shutdown` after disconnecting the peer. These observations cover manual recovery and outbound delivery on one virtual release. The [automatic recovery and filter tests](#can-a-guarded-port-recover-automatically) below used separate guests. Hardware behavior and startup persistence remain open.
 
 [Saved results](../fixtures/captures/eos/stp-live/observations.json) · [Image and test details](../fixtures/captures/eos/stp-live/provenance.json) · [Lab steps](../lab/eos/stp_live/probe.py) · [Offline tests](../tests/opennv/test_stp_live.py)
 
@@ -104,16 +104,83 @@ Rosetta also preserves `spanning-tree port type network default` on NX-OS. With 
 
 The corresponding filter command uses `bpdufilter` in place of `bpduguard`. Use `rosetta parse` without `--openconfig` for these switch-wide settings. The bundled OpenConfig model represents the port controls, so Rosetta rejects conversion of global defaults. Expanding them to today's port list would lose the policy for future ports. The managed IOS XE profile still needs separate evidence.
 
+## Can a guarded port recover automatically?
+
+**Setting a timer alone left the test port down.** We connected a Linux bridge to the translated Ethernet2 access port, observed the shutdown and disconnected the bridge. On cEOSarm-lab 4.35.8M we then watched for recovery without changing the port configuration.
+
+| Recovery setting | Last blocked sample | First connected sample | Frames delivered after the wait |
+| --- | ---: | ---: | ---: |
+| Recovery off, BPDU timer 30 s, shared timer 90 s | 43.2 s | Manual reset needed | 0 of 4 |
+| Recovery on, BPDU timer 30 s, shared timer 90 s | 31.2 s | 33.2 s | 4 of 4 |
+| Recovery on, BPDU timer removed, shared timer 30 s | 31.0 s | 33.0 s | 4 of 4 |
+
+Times start immediately before creating the peer. They include guest setup and polling. They do not measure the exact delay from receipt of the first BPDU. The second VLAN 53 port received all four broadcasts at each sample. The control port on VLAN 54 received none.
+
+[Recovery samples](../fixtures/captures/eos/stp-recovery/observations.json) · [Initial run](../fixtures/captures/eos/stp-recovery/provenance.json) · [Tests](../tests/opennv/test_stp_recovery_lab.py)
+
+### Can filtering prevent a guard shutdown?
+
+Our first prediction was wrong. We expected a port with `spanning-tree bpdufilter enable` to keep forwarding while the guard was enabled. It entered the error-disabled state. The global filter with an explicit port guard also left the port down.
+
+On a fresh switch, we kept the interface filter enabled and changed only the guard. Each time the peer sent two BPDUs. We removed the peer and reset the port between tests.
+
+| BPDU Guard | Reason reported by EOS | Test frames received |
+| --- | --- | ---: |
+| Enabled | `bpduguard` | 0 of 4 |
+| Disabled | No error | 4 of 4 |
+| Enabled again | `bpduguard` | 0 of 4 |
+
+[Fresh-switch observations](../fixtures/captures/eos/stp-precedence/observations.json) · [Test details](../fixtures/captures/eos/stp-precedence/provenance.json)
+
+Rosetta flags this combination for review. The tests retain the original failed prediction and compare new runs against the repeated observation. This result covers one cEOS release and an isolated access link. It does not establish general BPDU forwarding behavior, recovery with a continuing fault, or what physical hardware will do.
+
+### Which settings belong together?
+
+Use the native model for recovery. In the following EOS example, the first line authorizes a retry for BPDU Guard, the second sets the shared interval, and the last sets a different interval for this cause.
+
+```text
+errdisable recovery cause bpduguard
+errdisable recovery interval 90
+errdisable recovery cause bpduguard interval 30
+```
+
+`no errdisable recovery cause bpduguard interval` restores the shared interval for this cause. Dropping the last word changes the command to disable retries. Rosetta keeps the two operations separate.
+
+| Native profile | Shared timer | Scope and reference |
+| --- | --- | --- |
+| [Cisco IOS](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/fundamentals/command/Cisco_IOS_Configuration_Fundamentals_Command_Reference/D_through_E.html) | 30–86,400 s | Separate cause and timer. Preserve the argument on a numeric timer reset. |
+| [Standalone IOS XE, Catalyst 9300](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/16-10/command_reference/b_1610_9300_cr/interface_and_hardware_commands.html) | 30–86,400 s | `errdisable detect cause bpduguard shutdown vlan` requests per-VLAN shutdown. Verify containment on hardware. |
+| [Nexus 9000 NX-OS](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_basic_interface_parameters_93x.html) | 30–65,535 s | The [timer reset](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_e_cmds.html) can include the numeric argument. |
+| [Arista EOS](https://www.arista.com/en/um-eos/eos-data-transfer) | 30–86,400 s | On the virtual switch the separate BPDU timer accepted 30 and 86,400 and rejected 29 and 86,401. We checked recovery at 30 seconds only. |
+
+Cisco examples here follow the cited command references. No managed IOS XE behavior is implied. Keep cause settings and timers in their source profile. The OpenConfig export rejects these controls to avoid losing the shutdown or retry policy.
+
+## What SONiC stored
+
+Rosetta reads and writes `STP_VLAN` and `STP_VLAN_PORT` alongside the global and interface configuration. The [source schema](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-spanning-tree.yang) makes the VLAN and port separate references. Rosetta checks the VLAN declaration, STP rows and matching VLAN membership, and warns about costs left under disabled settings. It preserves an absent optional `vlanid` and keeps the port cost scoped to a VLAN and interface pair.
+
+```sh
+rosetta parse sonic fixtures/devices/stp/sonic-pvst.json > tree.json
+rosetta translate sonic tree.json > returned.json
+```
+
+[Ten database comparisons](../fixtures/captures/sonic/campaigns/sonic-stp-vlan-10/manifest.json) covered tagged and untagged links, a port channel, priorities, costs, timers and disabled settings. In a separate [service check](../fixtures/captures/sonic/stp-service/observation.json) all 18 fields in the [VLAN 53 example](../fixtures/devices/stp/sonic-pvst.json) came back. The number of spanning-tree keys in CONFIG_DB rose from zero to four. The application and state databases had none at either snapshot.
+
+The [SONiC PVST design](https://github.com/sonic-net/SONiC/blob/master/doc/stp/SONiC_PVST_HLD.md) describes a management process and a protocol daemon. On this isolated VS build, `stpmgrd` was on disk, neither process was running, and `orchagent` and `start.sh` had exited. This leaves switch behavior open. Repeat with a build that starts the service and check actual BPDU, port state and forwarding results.
+
 ## Replay the checks
 
 ```sh
 python -m tools.replay_snippets --feature STP --feature 'STP edge protection' --jobs 3
 ```
 
-With the verified local images configured, the following runs the two independent guests together when resources permit. The next command checks filter changes on a fresh Arista instance. The final command runs the eight-stage forwarding test.
+With the verified local images configured, the following runs the two independent guests together when resources permit. The next command checks filter changes on a fresh Arista instance. The remaining commands check guard behavior and SONiC storage. Run the service probe on its own disposable guest.
 
 ```sh
 python -m lab.batch --eos stp-guard --sonic campaign-stp-5.json
 python -m lab.batch --eos stp-filter
 python -m lab.batch --eos stp-live
+python -m lab.batch --eos stp-recovery --sonic campaign-stp-vlan-10.json
+python -m lab.batch --eos stp-precedence
+python lab/sonic/stp/probe.py
 ```

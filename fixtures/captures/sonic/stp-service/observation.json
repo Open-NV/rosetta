@@ -1,0 +1,91 @@
+{
+  "schema": "opennv-rosetta-sonic-stp-service/v1",
+  "build": "master.1318746-cbd805516",
+  "image": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "input_sha256": "350b4bc75f55abd4a69f10f7ae3977c5a399439b9fb1de96f7f42b524671a69f",
+  "network": "none",
+  "removed": true,
+  "privileged": false,
+  "before": {
+    "supervisor": {
+      "lldpd": "RUNNING",
+      "orchagent": "EXITED",
+      "redis-server": "RUNNING",
+      "start.sh": "EXITED"
+    },
+    "processes": [],
+    "executables": [
+      "stpmgrd"
+    ],
+    "stp_key_counts": {
+      "APPL_DB": 0,
+      "CONFIG_DB": 0,
+      "STATE_DB": 0
+    }
+  },
+  "after": {
+    "supervisor": {
+      "lldpd": "RUNNING",
+      "orchagent": "EXITED",
+      "redis-server": "RUNNING",
+      "start.sh": "EXITED"
+    },
+    "processes": [],
+    "executables": [
+      "stpmgrd"
+    ],
+    "stp_key_counts": {
+      "APPL_DB": 0,
+      "CONFIG_DB": 4,
+      "STATE_DB": 0
+    }
+  },
+  "fields_match": {
+    "STP": {
+      "GLOBAL": {
+        "mode": true
+      }
+    },
+    "PORT": {
+      "Ethernet0": {
+        "lanes": true,
+        "speed": true,
+        "admin_status": true
+      }
+    },
+    "VLAN": {
+      "Vlan53": {
+        "vlanid": true
+      }
+    },
+    "VLAN_MEMBER": {
+      "Vlan53|Ethernet0": {
+        "tagging_mode": true
+      }
+    },
+    "STP_PORT": {
+      "Ethernet0": {
+        "enabled": true,
+        "portfast": true,
+        "bpdu_guard": true,
+        "bpdu_guard_do_disable": true
+      }
+    },
+    "STP_VLAN": {
+      "Vlan53": {
+        "vlanid": true,
+        "enabled": true,
+        "priority": true,
+        "forward_delay": true,
+        "hello_time": true,
+        "max_age": true
+      }
+    },
+    "STP_VLAN_PORT": {
+      "Vlan53|Ethernet0": {
+        "path_cost": true,
+        "priority": true
+      }
+    }
+  }
+}

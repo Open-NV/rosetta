@@ -94,7 +94,8 @@ for a target build.
 | [NTP servers and pools](../fixtures/captures/sonic/campaigns/sonic-ntp-8/manifest.json) | 8 of 8 | Named and numeric sources, explicit and omitted association types, pool membership and burst settings |
 | [DNS search order](../fixtures/captures/sonic/campaigns/sonic-dns-order-5/manifest.json) | 5 of 5 | Ordered multi-suffix and singleton lists, including nonalphabetical order; resolver addresses and option string types |
 | [Spanning tree](../fixtures/captures/sonic/campaigns/sonic-stp-5/manifest.json) | 5 of 5 | MST mode, edge and shared links, root guard and PVST PortFast with BPDU shutdown. Database fields only. |
-| Total | 735 of 741 | Six distinct input cases with type changes |
+| [Per-VLAN spanning tree](../fixtures/captures/sonic/campaigns/sonic-stp-vlan-10/manifest.json) | 10 of 10 | VLAN priorities, port costs, timers, disabled parents and tagged aggregates. [Service check](openconfig-stp.md#what-sonic-stored) |
+| Total | 745 of 751 | Six distinct input cases with type changes |
 
 All manifests record the same SONiC VS build, `master.1318746-cbd805516`, and the same local image digest. The totals count each case ID once. A retry with different input types has its own ID. The suite compares each supplied row against an isolated CONFIG_DB write and read. It checks the serialized input digest, each observed field and its JSON type. The public projection omits unrelated rows. A matching port-channel reference, for instance, does not prove the port exists or that the switch can apply that queue map. This test covers database representation only. No MACsec profile, production configuration or key material was used.
 

@@ -5717,6 +5717,205 @@
       }
     }
   },
+  "iosxe-bpdu-recovery-disabled": {
+    "native_sha256": "0eaedfdebd1961f1a2dfafd22120b369d34851b915de805094719151ef380844",
+    "statements": 1,
+    "syntax_sha256": "515eae8fdf2e08489133860e96b871d2d1665ecf2195a641674727b6661fc743",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ethernet": {
+              "bpduguard-recovery-mode": "disabled",
+              "profile": "iosxe"
+            }
+          }
+        }
+      }
+    }
+  },
+  "iosxe-bpdu-recovery-enabled": {
+    "native_sha256": "342faa0d83194f1b57f4b2dc41d63f5149d81d5c27283baa886e871fa751a305",
+    "statements": 1,
+    "syntax_sha256": "7fd81f831b1495a746b3c0acdd94261aeda6698aa12473efd7d8fab3538d796d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ethernet": {
+              "bpduguard-recovery-mode": "enabled",
+              "profile": "iosxe"
+            }
+          }
+        }
+      }
+    }
+  },
+  "iosxe-bpdu-recovery-host": {
+    "native_sha256": "16adb9f8296dfe89f714c2245eba7b183671c5d08b28e7412d92b3fbbee45b9f",
+    "statements": 7,
+    "syntax_sha256": "0470e647b80597500b7ac43dc5d7443cec239622190bad43a4234e42902cdade",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 53,
+                "ios-bpdu-guard": {
+                  "enabled": true,
+                  "profile": "iosxe"
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/9",
+                "stp-edge-mode": {
+                  "form": "edge",
+                  "profile": "iosxe"
+                }
+              },
+              "name": "GigabitEthernet1/0/9"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ethernet": {
+              "bpduguard-recovery-mode": "enabled",
+              "profile": "iosxe",
+              "recovery-interval": 30
+            }
+          }
+        }
+      }
+    }
+  },
+  "iosxe-bpdu-recovery-long": {
+    "native_sha256": "d734c2b7c75340c86a7ab86cb0044b59a458a0867bb9704b015ff7d1cf515b0e",
+    "statements": 2,
+    "syntax_sha256": "b5dc4bb9226ffc964e669bb98eed01f9eeb535e88301ee8c76ab78ccde109755",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ethernet": {
+              "bpduguard-recovery-mode": "enabled",
+              "profile": "iosxe",
+              "recovery-interval": 86400
+            }
+          }
+        }
+      }
+    }
+  },
+  "iosxe-bpdu-recovery-multi-vlan": {
+    "native_sha256": "90d96268b9030300aade12a5d254124901b370ffc1d3af05c0bcf369ba9b7486",
+    "statements": 8,
+    "syntax_sha256": "6eb1a88d1114e8bc342372e2f0b9286f7bb00b1976ac3a9fbe5514954ee6a7cd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ios-bpdu-guard": {
+                  "enabled": true,
+                  "profile": "iosxe"
+                },
+                "mode": "trunk",
+                "name": "GigabitEthernet1/0/9",
+                "stp-edge-mode": {
+                  "form": "edge-trunk",
+                  "profile": "iosxe"
+                },
+                "trunk-allowed": "53-54"
+              },
+              "name": "GigabitEthernet1/0/9"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ethernet": {
+              "bpduguard-recovery-mode": "enabled",
+              "bpduguard-shutdown-vlan": true,
+              "profile": "iosxe",
+              "recovery-interval": 300
+            }
+          }
+        }
+      }
+    }
+  },
+  "iosxe-bpdu-recovery-no-retry": {
+    "native_sha256": "e12f884a93601dd480347e2a76e67ec1cec8d923214df6ee27f9e78c7da66f80",
+    "statements": 2,
+    "syntax_sha256": "d921c114a86dc34f3d178f98b27a6a380e2cb168fa09fa9fa10a8366d3138960",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ethernet": {
+              "bpduguard-recovery-mode": "disabled",
+              "profile": "iosxe",
+              "recovery-interval": 600
+            }
+          }
+        }
+      }
+    }
+  },
+  "iosxe-bpdu-recovery-numeric-reset": {
+    "native_sha256": "1b2f9dbda0d9494835510d5cefd9fa963c867da31c9eccde3c56ed1c37c91b31",
+    "statements": 1,
+    "syntax_sha256": "beb256978507ffb3286a93b81035664a85593e4e744065a8273d4bc31460a53d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ethernet": {
+              "profile": "iosxe",
+              "recovery-interval-reset": "no-with-value",
+              "recovery-interval-reset-value": 600
+            }
+          }
+        }
+      }
+    }
+  },
+  "iosxe-bpdu-recovery-vlan-only": {
+    "native_sha256": "b648bf5d56bd87055417d978d44632d44b971bcc1dd33e3ce9215b3b39955d90",
+    "statements": 1,
+    "syntax_sha256": "5ea158acf903062b4dd5f8c7f97c9db799e7c6082a27e20548ecb1ec2d82d52c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ethernet": {
+              "bpduguard-shutdown-vlan": true,
+              "profile": "iosxe"
+            }
+          }
+        }
+      }
+    }
+  },
+  "iosxe-bpdu-recovery-vlan-reset": {
+    "native_sha256": "3bd07e37173691dbd4d51ffb3a5de09791f0a52d30ffc740c9ccc78c6cdf9479",
+    "statements": 1,
+    "syntax_sha256": "570a00d4239efb1ea1b28edf30f0b71972caff936b4c3643a8aacacc1a0bb7be",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ethernet": {
+              "bpduguard-shutdown-vlan": false,
+              "profile": "iosxe"
+            }
+          }
+        }
+      }
+    }
+  },
   "iosxe-c8000v-bundle-boot-variable": {
     "native_sha256": "199b73e2a601e61a358902dc6b373b41ff249d5a22d5ddf3899f7b5588786724",
     "statements": 1,

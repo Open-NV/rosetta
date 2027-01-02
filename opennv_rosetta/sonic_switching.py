@@ -23,6 +23,8 @@ FIELDS = {
     "path_cost",
     "priority",
 }
+VLAN_FIELDS = {"enabled", "forward_delay", "hello_time", "max_age", "priority"}
+VLAN_PORT_FIELDS = {"path_cost", "priority"}
 
 
 def _bool(value):
@@ -85,6 +87,57 @@ def parse(tables):
                 else:
                     row[native.replace("_", "-")] = _bool(value)
             result["port"].append(row)
+    vlan_rows = tables.get("STP_VLAN", {})
+    if vlan_rows:
+        result["vlan-stp"] = []
+        for name, fields in vlan_rows.items():
+            match = re.fullmatch(r"Vlan([1-9][0-9]{0,3})", name) if isinstance(name, str) else None
+            if (
+                not match
+                or int(match[1]) > 4094
+                or not isinstance(fields, dict)
+                or set(fields) - (VLAN_FIELDS | {"vlanid"})
+                or "enabled" not in fields
+            ):
+                raise ConfigError("Unsupported SONiC STP VLAN row")
+            vlan_id = int(match[1])
+            if "vlanid" in fields and _uint(fields["vlanid"], 1, 4094) != vlan_id:
+                raise ConfigError("SONiC STP VLAN id does not match its key")
+            row = {"vlan-id": vlan_id, "enabled": _bool(fields["enabled"])}
+            if "vlanid" in fields:
+                row["configured-vlan-id"] = vlan_id
+            for native, leaf, bounds in (
+                ("forward_delay", "forward-delay", (4, 30)),
+                ("hello_time", "hello-time", (1, 10)),
+                ("max_age", "max-age", (6, 40)),
+                ("priority", "priority", (0, 61440)),
+            ):
+                if native in fields:
+                    row[leaf] = _uint(fields[native], *bounds)
+            result["vlan-stp"].append(row)
+    vlan_ports = tables.get("STP_VLAN_PORT", {})
+    if vlan_ports:
+        result["vlan-port-stp"] = []
+        for key, fields in vlan_ports.items():
+            vlan_name, sep, interface = key.partition("|") if isinstance(key, str) else ("", "", "")
+            match = re.fullmatch(r"Vlan([1-9][0-9]{0,3})", vlan_name)
+            if (
+                not sep
+                or not match
+                or int(match[1]) > 4094
+                or not PORT.fullmatch(interface)
+                or not isinstance(fields, dict)
+                or set(fields) - VLAN_PORT_FIELDS
+            ):
+                raise ConfigError("Unsupported SONiC STP VLAN port row")
+            row = {"vlan-id": int(match[1]), "interface": interface}
+            for native, leaf, bounds in (
+                ("path_cost", "path-cost", (1, 200000000)),
+                ("priority", "priority", (0, 240)),
+            ):
+                if native in fields:
+                    row[leaf] = _uint(fields[native], *bounds)
+            result["vlan-port-stp"].append(row)
     fdb = tables.get("FDB_SYNC", {})
     if fdb:
         if (
@@ -174,6 +227,8 @@ def validate(data):
             "profile",
             "global",
             "port",
+            "vlan-stp",
+            "vlan-port-stp",
             "fdb-sync-mode",
             "mclag-domain",
             "mclag-member",
@@ -183,7 +238,15 @@ def validate(data):
         raise ConfigError("Invalid SONiC switching profile")
     if len(data) == 1 or any(
         k in data and not data[k]
-        for k in ("port", "global", "mclag-member", "mclag-domain", "mclag-unique-ip")
+        for k in (
+            "port",
+            "global",
+            "vlan-stp",
+            "vlan-port-stp",
+            "mclag-member",
+            "mclag-domain",
+            "mclag-unique-ip",
+        )
     ):
         raise ConfigError("Empty SONiC switching settings")
     if "global" in data:
@@ -248,6 +311,54 @@ def validate(data):
                 and type(v) is not bool
             ):
                 raise ConfigError("Invalid SONiC STP port boolean")
+    for name, key_fields, numeric_fields in (
+        (
+            "vlan-stp",
+            ("vlan-id",),
+            {
+                "forward-delay": (4, 30),
+                "hello-time": (1, 10),
+                "max-age": (6, 40),
+                "priority": (0, 61440),
+            },
+        ),
+        (
+            "vlan-port-stp",
+            ("vlan-id", "interface"),
+            {"path-cost": (1, 200000000), "priority": (0, 240)},
+        ),
+    ):
+        rows = data.get(name, [])
+        if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
+            raise ConfigError(f"Invalid SONiC {name} list")
+        seen_rows = set()
+        for row in rows:
+            allowed = set(key_fields) | set(numeric_fields)
+            if name == "vlan-stp":
+                allowed |= {"enabled", "configured-vlan-id"}
+            if set(row) - allowed:
+                raise ConfigError(f"Invalid SONiC {name} row")
+            vlan = _integer(row.get("vlan-id"), 1, 4094)
+            if name == "vlan-stp":
+                if "enabled" not in row or type(row["enabled"]) is not bool:
+                    raise ConfigError("Invalid SONiC STP VLAN enabled setting")
+                if (
+                    "configured-vlan-id" in row
+                    and _integer(row["configured-vlan-id"], 1, 4094) != vlan
+                ):
+                    raise ConfigError("SONiC STP VLAN id does not match its key")
+                key = (vlan,)
+            else:
+                interface = row.get("interface")
+                if not isinstance(interface, str) or not PORT.fullmatch(interface):
+                    raise ConfigError("Invalid SONiC STP VLAN port interface")
+                key = (vlan, interface)
+            if key in seen_rows:
+                raise ConfigError(f"Duplicate SONiC {name} row")
+            seen_rows.add(key)
+            for leaf, bounds in numeric_fields.items():
+                if leaf in row:
+                    _integer(row[leaf], *bounds)
     if "fdb-sync-mode" in data and data["fdb-sync-mode"] not in {"kernel", "fpm"}:
         raise ConfigError("Invalid SONiC FDB synchronization mode")
     domains = data.get("mclag-domain", [])
@@ -325,6 +436,32 @@ def config_db(data):
             }
             for r in ports
         }
+    if vlans := data.get("vlan-stp"):
+        out["STP_VLAN"] = {
+            f"Vlan{row['vlan-id']}": {
+                **{"enabled": str(row["enabled"]).lower()},
+                **(
+                    {"vlanid": str(row["configured-vlan-id"])}
+                    if "configured-vlan-id" in row
+                    else {}
+                ),
+                **{
+                    key.replace("-", "_"): str(row[key])
+                    for key in ("forward-delay", "hello-time", "max-age", "priority")
+                    if key in row
+                },
+            }
+            for row in vlans
+        }
+    if vlan_ports := data.get("vlan-port-stp"):
+        out["STP_VLAN_PORT"] = {
+            f"Vlan{row['vlan-id']}|{row['interface']}": {
+                key.replace("-", "_"): str(row[key])
+                for key in ("path-cost", "priority")
+                if key in row
+            }
+            for row in vlan_ports
+        }
     if "fdb-sync-mode" in data:
         out["FDB_SYNC"] = {"global": {"mac_sync_mode": data["fdb-sync-mode"]}}
     if domains := data.get("mclag-domain"):
@@ -376,6 +513,8 @@ class Projection:
             "MCLAG_DOMAIN",
             "MCLAG_INTERFACE",
             "MCLAG_UNIQUE_IP",
+            "STP_VLAN",
+            "STP_VLAN_PORT",
         }:
             table = stmt.parents[0]
             rows = self.tables.setdefault(table, {})
@@ -385,7 +524,7 @@ class Projection:
                 len(stmt.parents) != 1
                 or not isinstance(stmt.command, str)
                 or not isinstance(stmt.fields, dict)
-                or not stmt.fields
+                or (not stmt.fields and table != "STP_VLAN_PORT")
                 or any(not isinstance(v, str) for v in stmt.fields.values())
             ):
                 raise ConfigError("Expected CONFIG_DB string attributes")

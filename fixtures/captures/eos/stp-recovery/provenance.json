@@ -1,0 +1,32 @@
+{
+  "platform": "eos",
+  "image": "cEOSarm-lab 4.35.8M",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "docker_image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "network": "none",
+  "removed": true,
+  "input": "fixtures/devices/stp/iosxe.cfg",
+  "source_port": "GigabitEthernet1/0/9",
+  "target_port": "Ethernet2",
+  "receivers": [
+    "Ethernet2",
+    "Ethernet4",
+    "Ethernet6"
+  ],
+  "sender": "Ethernet3",
+  "command": "python -m lab.batch --eos stp-recovery",
+  "plan_sha256": "2e956f2bdeecb4cafa4ea9235027644738f2a83c91658ff9cf22ad7e31569390",
+  "peer_sha256": "2e2352fd6a51f5f7e5419ab3f4665946aaeb5a36949c5b44045e0b02c012b936",
+  "capture_sha256": "4d164620befcd51feff6bc3f8dbe11d4a8e6f907552477fbbad595279e273909",
+  "frames_per_sample": 4,
+  "initial_run": {
+    "inputs": [
+      "stp-recovery"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 268.7,
+    "passed": 5,
+    "failed": 1
+  },
+  "scope": "Observed port and delivery samples after connecting then removing a private Linux bridge. Times start before peer creation. The first run predicted a port filter would suppress the guard. That prediction failed. The subsequent precedence trial measured the reported shutdown reason on a fresh guest."
+}

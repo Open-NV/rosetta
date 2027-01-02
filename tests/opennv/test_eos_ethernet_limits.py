@@ -165,8 +165,6 @@ def test_reject_bad_scopes_duplicates_and_ranges(text):
         "interface Ethernet1\n link-debounce time 0",
         "interface Ethernet1\n link-debounce time 0 30000",
         "link tracking group ACCESS\n links minimum 100000",
-        "errdisable recovery interval 30",
-        "errdisable recovery interval 86400",
         "no errdisable recovery cause link-flap",
         WINDOW,
     ],
@@ -178,6 +176,18 @@ def test_eos_specific_controls_cannot_change_profile(text):
         translate("iosxe", model)
     with pytest.raises(ConfigError):
         parse("iosxe", text)
+
+
+@pytest.mark.parametrize("seconds", [30, 86400])
+def test_shared_timer_syntax_does_not_allow_a_profile_change(seconds):
+    text = f"errdisable recovery interval {seconds}"
+    eos = parse("eos", text)
+    xe = parse("iosxe", text)
+    assert eos != xe
+    for source, target, model in (("eos", "iosxe", eos), ("iosxe", "eos", xe)):
+        assert parse(source, translate(source, model)) == model
+        with pytest.raises(ConfigError):
+            translate(target, model)
 
 
 def test_insufficient_upstream_members_and_structured_threshold_rejected():

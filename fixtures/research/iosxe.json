@@ -5913,5 +5913,68 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/26-x/command_reference/b_26x_9200_cr/layer_2_3_commands.html",
     "assumption": "Remove only the named global role setting. Review interface overrides and read back the resulting default on the target.",
     "native": "no spanning-tree portfast normal default\n"
+  },
+  {
+    "id": "iosxe-bpdu-recovery-enabled",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/16-10/command_reference/b_1610_9300_cr/interface_and_hardware_commands.html",
+    "assumption": "Enable retries after a BPDU Guard shutdown. The interval can come from other global settings. A continuing fault may disable the port again.",
+    "native": "errdisable recovery cause bpduguard\n"
+  },
+  {
+    "id": "iosxe-bpdu-recovery-disabled",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/16-10/command_reference/b_1610_9300_cr/interface_and_hardware_commands.html",
+    "assumption": "Disable automatic recovery for BPDU Guard only. Clearing other recovery causes requires their own commands.",
+    "native": "no errdisable recovery cause bpduguard\n"
+  },
+  {
+    "id": "iosxe-bpdu-recovery-host",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/16-10/command_reference/b_1610_9300_cr/interface_and_hardware_commands.html",
+    "assumption": "Explicitly protect a directly connected host on VLAN 53 and retry after the shared minimum interval. Validate the operational role and peer before using automatic recovery.",
+    "native": "errdisable recovery cause bpduguard\nerrdisable recovery interval 30\ninterface GigabitEthernet1/0/9\n switchport mode access\n switchport access vlan 53\n spanning-tree portfast edge\n spanning-tree bpduguard enable\n"
+  },
+  {
+    "id": "iosxe-bpdu-recovery-long",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/16-10/command_reference/b_1610_9300_cr/interface_and_hardware_commands.html",
+    "assumption": "The supported upper shared timer bound is 86400 seconds on this profile. Check every enabled cause before changing it.",
+    "native": "errdisable recovery cause bpduguard\nerrdisable recovery interval 86400\n"
+  },
+  {
+    "id": "iosxe-bpdu-recovery-no-retry",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/16-10/command_reference/b_1610_9300_cr/interface_and_hardware_commands.html",
+    "assumption": "The timer may affect other causes. An explicit no command requests disabled BPDU Guard recovery despite that timer.",
+    "native": "no errdisable recovery cause bpduguard\nerrdisable recovery interval 600\n"
+  },
+  {
+    "id": "iosxe-bpdu-recovery-numeric-reset",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/16-10/command_reference/b_1610_9300_cr/interface_and_hardware_commands.html",
+    "assumption": "Retain the numeric reset argument. The command requests a return to the default interval and does not configure a period of 600 seconds.",
+    "native": "no errdisable recovery interval 600\n"
+  },
+  {
+    "id": "iosxe-bpdu-recovery-vlan-only",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/16-10/command_reference/b_1610_9300_cr/interface_and_hardware_commands.html",
+    "assumption": "Request per-VLAN error disablement. Check switch model and software before relying on other VLANs staying up.",
+    "native": "errdisable detect cause bpduguard shutdown vlan\n"
+  },
+  {
+    "id": "iosxe-bpdu-recovery-vlan-reset",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/16-10/command_reference/b_1610_9300_cr/interface_and_hardware_commands.html",
+    "assumption": "Request removal of per-VLAN isolation. Check the resulting fault scope on the target release.",
+    "native": "no errdisable detect cause bpduguard shutdown vlan\n"
+  },
+  {
+    "id": "iosxe-bpdu-recovery-multi-vlan",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/16-10/command_reference/b_1610_9300_cr/interface_and_hardware_commands.html",
+    "assumption": "Isolated multi-VLAN host example. Verify which VLAN is disabled by an incoming BPDU and whether the other continues forwarding. No live Catalyst scope test.",
+    "native": "errdisable detect cause bpduguard shutdown vlan\nerrdisable recovery cause bpduguard\nerrdisable recovery interval 300\ninterface GigabitEthernet1/0/9\n switchport mode trunk\n switchport trunk allowed vlan 53,54\n spanning-tree portfast edge trunk\n spanning-tree bpduguard enable\n"
   }
 ]

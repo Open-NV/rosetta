@@ -1,5 +1,7 @@
 # Arista cEOS isolated lab
 
+[Automatic recovery and guard precedence](../../docs/openconfig-stp.md#can-a-guarded-port-recover-automatically) covers the shared and cause-specific timers, an unexpected filter result and a repeat trial on a fresh guest. Run `python -m lab.batch --eos stp-recovery` and then `python -m lab.batch --eos stp-precedence`.
+
 [The BPDU Guard trial](../../docs/openconfig-stp.md#what-happened-to-traffic) tests an IOS XE port translated for EOS, an explicit exception, inheritance and manual recovery. Run `python -m lab.batch --eos stp-live` with the local image. A single Linux bridge connects only to the private test port inside the guest.
 
 [DCBX and storage traffic priorities](dcbx/README.md) compares switch settings with the LLDP advertisements received at the peer.

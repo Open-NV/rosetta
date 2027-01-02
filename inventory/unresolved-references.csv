@@ -1234,6 +1234,16 @@ sonic,research,sonic-stp-mst-edge-link,sonic-stp-port,1
 sonic,research,sonic-stp-mst-root-guard,sonic-stp-port,1
 sonic,research,sonic-stp-mst-shared,sonic-stp-port,1
 sonic,research,sonic-stp-pvst-protected,sonic-stp-port,1
+sonic,research,sonic-stp-vlan-aggregate,sonic-stp-vlan-port-instance,1
+sonic,research,sonic-stp-vlan-aggregate,sonic-stp-vlan-port-interface,1
+sonic,research,sonic-stp-vlan-aggregate,sonic-stp-vlan-port-membership,1
+sonic,research,sonic-stp-vlan-cost,sonic-stp-vlan-port-instance,1
+sonic,research,sonic-stp-vlan-cost,sonic-stp-vlan-port-interface,1
+sonic,research,sonic-stp-vlan-cost,sonic-stp-vlan-port-membership,1
+sonic,research,sonic-stp-vlan-disabled,sonic-stp-vlan,1
+sonic,research,sonic-stp-vlan-highest,sonic-stp-vlan,1
+sonic,research,sonic-stp-vlan-lowest,sonic-stp-vlan,1
+sonic,research,sonic-stp-vlan-timers,sonic-stp-vlan,1
 sonic,hardware,sonic-hw-pfc-disable-masks,sonic-qos-port,1
 sonic,hardware,sonic-hw-pfc-priorities,sonic-qos-port,1
 sonic,hardware,sonic-hw-pfc-watchdog,sonic-pfc-watchdog-port,1

@@ -1,0 +1,32 @@
+{
+  "platform": "eos",
+  "image": "cEOSarm-lab 4.35.8M",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "docker_image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "network": "none",
+  "removed": true,
+  "input": "fixtures/devices/stp/iosxe.cfg",
+  "source_port": "GigabitEthernet1/0/9",
+  "target_port": "Ethernet2",
+  "receivers": [
+    "Ethernet2",
+    "Ethernet4",
+    "Ethernet6"
+  ],
+  "sender": "Ethernet3",
+  "command": "python -m lab.batch --eos stp-precedence",
+  "plan_sha256": "0231285d854e213d57d8c9676201595bc5bf4247cf59b1d2b873eaf98ea83e16",
+  "peer_sha256": "2e2352fd6a51f5f7e5419ab3f4665946aaeb5a36949c5b44045e0b02c012b936",
+  "capture_sha256": "01a83aebff5f77b0d59ffeda12f55ee2a4fb7eed302fd9959ba54bd6f975db4b",
+  "frames_per_sample": 4,
+  "initial_run": {
+    "inputs": [
+      "stp-precedence"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 126.8,
+    "passed": 3,
+    "failed": 0
+  },
+  "scope": "Repeated the filter test with protection on, off and on. The interface filter stayed enabled. A manual reset separated trials. The recorded cause comes from show interfaces status errdisabled. This is a single software build."
+}

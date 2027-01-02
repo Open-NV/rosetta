@@ -234,6 +234,8 @@ def arguments(argv=None):
                 "dns-order",
                 "stp-guard",
                 "stp-live",
+                "stp-recovery",
+                "stp-precedence",
                 "stp-filter",
                 "license-help",
                 "macsec-status",
@@ -485,6 +487,16 @@ def case_counts(job, folder):
         from lab.eos.peer.reflect_session import counts
 
         report = json.loads((folder / "captures/bgp-reflector/observations.json").read_bytes())
+        passed, total = counts(report)
+    elif job.profile == "eos" and job.args == ("stp-precedence",):
+        from lab.eos.stp_live.precedence import counts
+
+        report = json.loads((folder / "captures/stp-precedence/observations.json").read_bytes())
+        passed, total = counts(report)
+    elif job.profile == "eos" and job.args == ("stp-recovery",):
+        from lab.eos.stp_live.recovery import counts
+
+        report = json.loads((folder / "captures/stp-recovery/observations.json").read_bytes())
         passed, total = counts(report)
     elif job.profile == "eos" and job.args == ("stp-live",):
         from lab.eos.stp_live.probe import counts

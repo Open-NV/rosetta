@@ -1,0 +1,572 @@
+{
+  "plan": "2e956f2bdeecb4cafa4ea9235027644738f2a83c91658ff9cf22ad7e31569390",
+  "peer": "2e2352fd6a51f5f7e5419ab3f4665946aaeb5a36949c5b44045e0b02c012b936",
+  "range": [
+    [
+      29,
+      false,
+      false
+    ],
+    [
+      30,
+      true,
+      true
+    ],
+    [
+      86400,
+      true,
+      true
+    ],
+    [
+      86401,
+      false,
+      false
+    ]
+  ],
+  "phases": {
+    "timer-only": {
+      "accepted": [
+        true,
+        true
+      ],
+      "before": [
+        "errdisable recovery cause bpduguard interval 30",
+        "errdisable recovery interval 90",
+        "spanning-tree bpduguard enable",
+        "spanning-tree portfast edge",
+        "switchport access vlan 53"
+      ],
+      "policy": {
+        "enabled": false,
+        "seconds": 30
+      },
+      "baseline": {
+        "status": "connected",
+        "received": [
+          4,
+          4,
+          0
+        ]
+      },
+      "sent": 2,
+      "during": {
+        "status": "errdisabled",
+        "received": [
+          0,
+          4,
+          0
+        ]
+      },
+      "removed": true,
+      "samples": [
+        [
+          6.8,
+          "errdisabled"
+        ],
+        [
+          8.8,
+          "errdisabled"
+        ],
+        [
+          10.8,
+          "errdisabled"
+        ],
+        [
+          12.9,
+          "errdisabled"
+        ],
+        [
+          14.9,
+          "errdisabled"
+        ],
+        [
+          16.9,
+          "errdisabled"
+        ],
+        [
+          18.9,
+          "errdisabled"
+        ],
+        [
+          21.0,
+          "errdisabled"
+        ],
+        [
+          23.0,
+          "errdisabled"
+        ],
+        [
+          25.0,
+          "errdisabled"
+        ],
+        [
+          27.0,
+          "errdisabled"
+        ],
+        [
+          29.1,
+          "errdisabled"
+        ],
+        [
+          31.1,
+          "errdisabled"
+        ],
+        [
+          33.1,
+          "errdisabled"
+        ],
+        [
+          35.1,
+          "errdisabled"
+        ],
+        [
+          37.1,
+          "errdisabled"
+        ],
+        [
+          39.2,
+          "errdisabled"
+        ],
+        [
+          41.2,
+          "errdisabled"
+        ],
+        [
+          43.2,
+          "errdisabled"
+        ]
+      ],
+      "after": {
+        "status": "errdisabled",
+        "received": [
+          0,
+          4,
+          0
+        ]
+      },
+      "repeat": [
+        "errdisable recovery cause bpduguard interval 30",
+        "errdisable recovery interval 90",
+        "spanning-tree bpduguard enable",
+        "spanning-tree portfast edge",
+        "switchport access vlan 53"
+      ],
+      "manual": true,
+      "ready": {
+        "status": "connected",
+        "received": [
+          4,
+          4,
+          0
+        ]
+      }
+    },
+    "cause-specific": {
+      "accepted": [
+        true
+      ],
+      "before": [
+        "errdisable recovery cause bpduguard",
+        "errdisable recovery cause bpduguard interval 30",
+        "errdisable recovery interval 90",
+        "spanning-tree bpduguard enable",
+        "spanning-tree portfast edge",
+        "switchport access vlan 53"
+      ],
+      "policy": {
+        "enabled": true,
+        "seconds": 30
+      },
+      "baseline": {
+        "status": "connected",
+        "received": [
+          4,
+          4,
+          0
+        ]
+      },
+      "sent": 2,
+      "during": {
+        "status": "errdisabled",
+        "received": [
+          0,
+          4,
+          0
+        ]
+      },
+      "removed": true,
+      "samples": [
+        [
+          6.9,
+          "errdisabled"
+        ],
+        [
+          8.9,
+          "errdisabled"
+        ],
+        [
+          10.9,
+          "errdisabled"
+        ],
+        [
+          12.9,
+          "errdisabled"
+        ],
+        [
+          15.0,
+          "errdisabled"
+        ],
+        [
+          17.0,
+          "errdisabled"
+        ],
+        [
+          19.0,
+          "errdisabled"
+        ],
+        [
+          21.0,
+          "errdisabled"
+        ],
+        [
+          23.1,
+          "errdisabled"
+        ],
+        [
+          25.1,
+          "errdisabled"
+        ],
+        [
+          27.1,
+          "errdisabled"
+        ],
+        [
+          29.1,
+          "errdisabled"
+        ],
+        [
+          31.2,
+          "errdisabled"
+        ],
+        [
+          33.2,
+          "connected"
+        ]
+      ],
+      "after": {
+        "status": "connected",
+        "received": [
+          4,
+          4,
+          0
+        ]
+      },
+      "repeat": [
+        "errdisable recovery cause bpduguard",
+        "errdisable recovery cause bpduguard interval 30",
+        "errdisable recovery interval 90",
+        "spanning-tree bpduguard enable",
+        "spanning-tree portfast edge",
+        "switchport access vlan 53"
+      ],
+      "manual": false,
+      "ready": {
+        "status": "connected",
+        "received": [
+          4,
+          4,
+          0
+        ]
+      }
+    },
+    "shared": {
+      "accepted": [
+        true,
+        true
+      ],
+      "before": [
+        "errdisable recovery cause bpduguard",
+        "errdisable recovery interval 30",
+        "spanning-tree bpduguard enable",
+        "spanning-tree portfast edge",
+        "switchport access vlan 53"
+      ],
+      "policy": {
+        "enabled": true,
+        "seconds": 30
+      },
+      "baseline": {
+        "status": "connected",
+        "received": [
+          4,
+          4,
+          0
+        ]
+      },
+      "sent": 2,
+      "during": {
+        "status": "errdisabled",
+        "received": [
+          0,
+          4,
+          0
+        ]
+      },
+      "removed": true,
+      "samples": [
+        [
+          6.8,
+          "errdisabled"
+        ],
+        [
+          8.8,
+          "errdisabled"
+        ],
+        [
+          10.8,
+          "errdisabled"
+        ],
+        [
+          12.8,
+          "errdisabled"
+        ],
+        [
+          14.9,
+          "errdisabled"
+        ],
+        [
+          16.9,
+          "errdisabled"
+        ],
+        [
+          18.9,
+          "errdisabled"
+        ],
+        [
+          20.9,
+          "errdisabled"
+        ],
+        [
+          22.9,
+          "errdisabled"
+        ],
+        [
+          24.9,
+          "errdisabled"
+        ],
+        [
+          27.0,
+          "errdisabled"
+        ],
+        [
+          29.0,
+          "errdisabled"
+        ],
+        [
+          31.0,
+          "errdisabled"
+        ],
+        [
+          33.0,
+          "connected"
+        ]
+      ],
+      "after": {
+        "status": "connected",
+        "received": [
+          4,
+          4,
+          0
+        ]
+      },
+      "repeat": [
+        "errdisable recovery cause bpduguard",
+        "errdisable recovery interval 30",
+        "spanning-tree bpduguard enable",
+        "spanning-tree portfast edge",
+        "switchport access vlan 53"
+      ],
+      "manual": false,
+      "ready": {
+        "status": "connected",
+        "received": [
+          4,
+          4,
+          0
+        ]
+      }
+    },
+    "interface-filter": {
+      "accepted": [
+        true,
+        true,
+        true
+      ],
+      "before": [
+        "spanning-tree bpdufilter enable",
+        "spanning-tree bpduguard enable",
+        "spanning-tree portfast edge",
+        "switchport access vlan 53"
+      ],
+      "policy": {
+        "enabled": false,
+        "seconds": 300
+      },
+      "baseline": {
+        "status": "connected",
+        "received": [
+          4,
+          4,
+          0
+        ]
+      },
+      "sent": 2,
+      "during": {
+        "status": "errdisabled",
+        "received": [
+          0,
+          4,
+          0
+        ]
+      },
+      "removed": true,
+      "samples": [],
+      "after": {
+        "status": "errdisabled",
+        "received": [
+          0,
+          4,
+          0
+        ]
+      },
+      "repeat": [
+        "spanning-tree bpdufilter enable",
+        "spanning-tree bpduguard enable",
+        "spanning-tree portfast edge",
+        "switchport access vlan 53"
+      ],
+      "manual": true,
+      "ready": {
+        "status": "connected",
+        "received": [
+          4,
+          4,
+          0
+        ]
+      }
+    },
+    "edge-filter": {
+      "accepted": [
+        true,
+        true
+      ],
+      "before": [
+        "spanning-tree bpduguard enable",
+        "spanning-tree edge-port bpdufilter default",
+        "spanning-tree portfast edge",
+        "switchport access vlan 53"
+      ],
+      "policy": {
+        "enabled": false,
+        "seconds": 300
+      },
+      "baseline": {
+        "status": "connected",
+        "received": [
+          4,
+          4,
+          0
+        ]
+      },
+      "sent": 2,
+      "during": {
+        "status": "errdisabled",
+        "received": [
+          0,
+          4,
+          0
+        ]
+      },
+      "removed": true,
+      "samples": [],
+      "after": {
+        "status": "errdisabled",
+        "received": [
+          0,
+          4,
+          0
+        ]
+      },
+      "repeat": [
+        "spanning-tree bpduguard enable",
+        "spanning-tree edge-port bpdufilter default",
+        "spanning-tree portfast edge",
+        "switchport access vlan 53"
+      ],
+      "manual": true,
+      "ready": {
+        "status": "connected",
+        "received": [
+          4,
+          4,
+          0
+        ]
+      }
+    },
+    "filter-removed": {
+      "accepted": [
+        true
+      ],
+      "before": [
+        "spanning-tree bpduguard enable",
+        "spanning-tree portfast edge",
+        "switchport access vlan 53"
+      ],
+      "policy": {
+        "enabled": false,
+        "seconds": 300
+      },
+      "baseline": {
+        "status": "connected",
+        "received": [
+          4,
+          4,
+          0
+        ]
+      },
+      "sent": 2,
+      "during": {
+        "status": "errdisabled",
+        "received": [
+          0,
+          4,
+          0
+        ]
+      },
+      "removed": true,
+      "samples": [],
+      "after": {
+        "status": "errdisabled",
+        "received": [
+          0,
+          4,
+          0
+        ]
+      },
+      "repeat": [
+        "spanning-tree bpduguard enable",
+        "spanning-tree portfast edge",
+        "switchport access vlan 53"
+      ],
+      "manual": true,
+      "ready": {
+        "status": "connected",
+        "received": [
+          4,
+          4,
+          0
+        ]
+      }
+    }
+  }
+}

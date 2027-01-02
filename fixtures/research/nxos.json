@@ -3568,5 +3568,54 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/layer2/command/cisco_nexus7000_layer2_command_ref/cisco_nexus7000_layer2_command_ref_chapter_0111.html",
     "assumption": "Remove only the named global role setting. Review interface overrides and read back the resulting default on the target.",
     "native": "no spanning-tree port type network default\n"
+  },
+  {
+    "id": "nxos-bpdu-recovery-enabled",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_basic_interface_parameters_93x.html",
+    "assumption": "Enable retries after a BPDU Guard shutdown. The interval can come from other global settings. A continuing fault may disable the port again.",
+    "native": "errdisable recovery cause bpduguard\n"
+  },
+  {
+    "id": "nxos-bpdu-recovery-disabled",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_basic_interface_parameters_93x.html",
+    "assumption": "Disable automatic recovery for BPDU Guard only. Clearing other recovery causes requires their own commands.",
+    "native": "no errdisable recovery cause bpduguard\n"
+  },
+  {
+    "id": "nxos-bpdu-recovery-host",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_basic_interface_parameters_93x.html",
+    "assumption": "Explicitly protect a directly connected host on VLAN 53 and retry after the shared minimum interval. Validate the operational role and peer before using automatic recovery.",
+    "native": "errdisable recovery cause bpduguard\nerrdisable recovery interval 30\ninterface Ethernet1/2\n switchport mode access\n switchport access vlan 53\n spanning-tree port type edge\n spanning-tree bpduguard enable\n"
+  },
+  {
+    "id": "nxos-bpdu-recovery-long",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_basic_interface_parameters_93x.html",
+    "assumption": "The supported upper shared timer bound is 65535 seconds on this profile. Check every enabled cause before changing it.",
+    "native": "errdisable recovery cause bpduguard\nerrdisable recovery interval 65535\n"
+  },
+  {
+    "id": "nxos-bpdu-recovery-no-retry",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_basic_interface_parameters_93x.html",
+    "assumption": "The timer may affect other causes. An explicit no command requests disabled BPDU Guard recovery despite that timer.",
+    "native": "no errdisable recovery cause bpduguard\nerrdisable recovery interval 600\n"
+  },
+  {
+    "id": "nxos-bpdu-recovery-numeric-reset",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_e_cmds.html",
+    "assumption": "Retain the numeric reset argument. The command requests a return to the default interval and does not configure a period of 600 seconds.",
+    "native": "no errdisable recovery interval 600\n"
+  },
+  {
+    "id": "nxos-bpdu-recovery-shared-reset",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_e_cmds.html",
+    "assumption": "Reset the shared error recovery period. Check any per-cause overrides and automatic recovery policy independently.",
+    "native": "no errdisable recovery interval\n"
   }
 ]

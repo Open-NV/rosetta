@@ -26906,6 +26906,459 @@
       }
     }
   },
+  "sonic-stp-vlan-aggregate": {
+    "native_sha256": "9e0836b6214bdf79d3663e776c4aa325f7d70bdb4112ec2bd393ca864e83f129",
+    "statements": 1,
+    "syntax_sha256": "5408b6436866edacbe7ded2af8217fbf1e85343415d5bf2b74dcf67626d49e37",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-switching": {
+          "profile": "sonic",
+          "vlan-port-stp": [
+            {
+              "interface": "PortChannel10",
+              "path-cost": 200000000,
+              "priority": 240,
+              "vlan-id": 20
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-stp-vlan-bundle": {
+    "native_sha256": "ba03ec7d18580b4a40a3ca040bb12c474ff61b93337d4a5833429e4bdbbb1590",
+    "statements": 9,
+    "syntax_sha256": "630d0b199febd21c77f00a69130ef9f5bcdb1ecc65c1d3d05539ea0f80bc11d1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "aggregate-id": "PortChannel10",
+                "enabled": true,
+                "lanes": "0,1,2,3",
+                "name": "Ethernet0",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel10"
+              },
+              "name": "PortChannel10"
+            }
+          ]
+        },
+        "sonic-switching": {
+          "global": {
+            "mode": "pvst"
+          },
+          "port": [
+            {
+              "enabled": true,
+              "interface": "PortChannel10"
+            }
+          ],
+          "profile": "sonic",
+          "vlan-port-stp": [
+            {
+              "interface": "PortChannel10",
+              "path-cost": 5000,
+              "priority": 112,
+              "vlan-id": 53
+            }
+          ],
+          "vlan-stp": [
+            {
+              "configured-vlan-id": 53,
+              "enabled": true,
+              "forward-delay": 15,
+              "hello-time": 2,
+              "max-age": 20,
+              "priority": 4096,
+              "vlan-id": 53
+            }
+          ]
+        },
+        "vlans": {
+          "member": [
+            {
+              "interface": "PortChannel10",
+              "tagging-mode": "tagged",
+              "vlan-id": 53
+            }
+          ],
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 53
+              },
+              "vlan-id": 53
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-stp-vlan-cost": {
+    "native_sha256": "b2d3b818f21475050921eefd0790eb6bb423392a0c8c29b5a4c67f2ccc1756ff",
+    "statements": 1,
+    "syntax_sha256": "34ca80f944d6484d8b37c7fb0f2f1ab3f5309486944d3a3fd8e191451f2dae44",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-switching": {
+          "profile": "sonic",
+          "vlan-port-stp": [
+            {
+              "interface": "Ethernet4",
+              "path-cost": 1,
+              "vlan-id": 53
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-stp-vlan-disabled": {
+    "native_sha256": "07e8ff87277957bfc7866fab8531c098f6598ec487af52a20aeb5a79214075f3",
+    "statements": 1,
+    "syntax_sha256": "4c84e751dd642ed37aeaa56bb45dd0abd5db3d2b4bc660c3ac7be11be6f9aff3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-switching": {
+          "profile": "sonic",
+          "vlan-stp": [
+            {
+              "enabled": false,
+              "vlan-id": 53
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-stp-vlan-guarded-access": {
+    "native_sha256": "350b4bc75f55abd4a69f10f7ae3977c5a399439b9fb1de96f7f42b524671a69f",
+    "statements": 7,
+    "syntax_sha256": "6bebbd8138291073b07700888d4ea29d8ad45293009a0bbdda69e3b768340335",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "lanes": "0,1,2,3",
+                "name": "Ethernet0",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "sonic-switching": {
+          "global": {
+            "mode": "pvst"
+          },
+          "port": [
+            {
+              "bpdu-guard": true,
+              "bpdu-guard-do-disable": true,
+              "enabled": true,
+              "interface": "Ethernet0",
+              "portfast": true
+            }
+          ],
+          "profile": "sonic",
+          "vlan-port-stp": [
+            {
+              "interface": "Ethernet0",
+              "path-cost": 200,
+              "priority": 128,
+              "vlan-id": 53
+            }
+          ],
+          "vlan-stp": [
+            {
+              "configured-vlan-id": 53,
+              "enabled": true,
+              "forward-delay": 15,
+              "hello-time": 2,
+              "max-age": 20,
+              "priority": 4096,
+              "vlan-id": 53
+            }
+          ]
+        },
+        "vlans": {
+          "member": [
+            {
+              "interface": "Ethernet0",
+              "tagging-mode": "untagged",
+              "vlan-id": 53
+            }
+          ],
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 53
+              },
+              "vlan-id": 53
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-stp-vlan-highest": {
+    "native_sha256": "a2c95287f85ee3378e3dff11ff9ef575d95c346c586436b9b539aca43e40e207",
+    "statements": 1,
+    "syntax_sha256": "3de996c1b336a7a8bbd9c6a9449a1b156fa2bb072529fd71de7b79942679da7f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-switching": {
+          "profile": "sonic",
+          "vlan-stp": [
+            {
+              "enabled": true,
+              "priority": 61440,
+              "vlan-id": 4094
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-stp-vlan-inactive-parent": {
+    "native_sha256": "d411b6221124718cbba328f2e9b7d4d6afe63de0ba87bc54f99b5e74f4b3b56e",
+    "statements": 11,
+    "syntax_sha256": "2ec320bd383a17b23dd0a9d509d0352e0cde371f1b5c34bcc19997eed13ba466",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "lanes": "0,1,2,3",
+                "name": "Ethernet0",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "sonic-switching": {
+          "global": {
+            "mode": "pvst"
+          },
+          "port": [
+            {
+              "enabled": true,
+              "interface": "Ethernet0"
+            }
+          ],
+          "profile": "sonic",
+          "vlan-port-stp": [
+            {
+              "interface": "Ethernet0",
+              "path-cost": 200,
+              "priority": 128,
+              "vlan-id": 53
+            },
+            {
+              "interface": "Ethernet0",
+              "path-cost": 500,
+              "priority": 0,
+              "vlan-id": 54
+            }
+          ],
+          "vlan-stp": [
+            {
+              "configured-vlan-id": 53,
+              "enabled": true,
+              "forward-delay": 15,
+              "hello-time": 2,
+              "max-age": 20,
+              "priority": 4096,
+              "vlan-id": 53
+            },
+            {
+              "enabled": false,
+              "priority": 8192,
+              "vlan-id": 54
+            }
+          ]
+        },
+        "vlans": {
+          "member": [
+            {
+              "interface": "Ethernet0",
+              "tagging-mode": "tagged",
+              "vlan-id": 53
+            },
+            {
+              "interface": "Ethernet0",
+              "tagging-mode": "tagged",
+              "vlan-id": 54
+            }
+          ],
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 53
+              },
+              "vlan-id": 53
+            },
+            {
+              "config": {
+                "vlan-id": 54
+              },
+              "vlan-id": 54
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-stp-vlan-lowest": {
+    "native_sha256": "17097cd4b5089e00ad3d9248f169abc89fdf9c873de33a6343d5dc6edd359833",
+    "statements": 1,
+    "syntax_sha256": "6bee5f28f83f107b21d912f9e1e22caa0cc9577eff6ebc6b35b15f54d541f79b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-switching": {
+          "profile": "sonic",
+          "vlan-stp": [
+            {
+              "configured-vlan-id": 1,
+              "enabled": true,
+              "priority": 0,
+              "vlan-id": 1
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-stp-vlan-tagged-pair": {
+    "native_sha256": "b71e906a3fa01115d11b3cf0c61cac90aa75ffe45ebdc791dc38f3c772b5d144",
+    "statements": 11,
+    "syntax_sha256": "998371fad38cf55a02041656134fcf32763516efc1246638067e240493a71369",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "lanes": "0,1,2,3",
+                "name": "Ethernet0",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "sonic-switching": {
+          "global": {
+            "mode": "pvst"
+          },
+          "port": [
+            {
+              "enabled": true,
+              "interface": "Ethernet0"
+            }
+          ],
+          "profile": "sonic",
+          "vlan-port-stp": [
+            {
+              "interface": "Ethernet0",
+              "path-cost": 200,
+              "priority": 128,
+              "vlan-id": 53
+            },
+            {
+              "interface": "Ethernet0",
+              "path-cost": 500,
+              "priority": 0,
+              "vlan-id": 54
+            }
+          ],
+          "vlan-stp": [
+            {
+              "configured-vlan-id": 53,
+              "enabled": true,
+              "forward-delay": 15,
+              "hello-time": 2,
+              "max-age": 20,
+              "priority": 4096,
+              "vlan-id": 53
+            },
+            {
+              "enabled": true,
+              "priority": 8192,
+              "vlan-id": 54
+            }
+          ]
+        },
+        "vlans": {
+          "member": [
+            {
+              "interface": "Ethernet0",
+              "tagging-mode": "tagged",
+              "vlan-id": 53
+            },
+            {
+              "interface": "Ethernet0",
+              "tagging-mode": "tagged",
+              "vlan-id": 54
+            }
+          ],
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 53
+              },
+              "vlan-id": 53
+            },
+            {
+              "config": {
+                "vlan-id": 54
+              },
+              "vlan-id": 54
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-stp-vlan-timers": {
+    "native_sha256": "b332c5f78c29752e8d8d2884861cf8b980d61321dd2540cf5d3b91296415bd2b",
+    "statements": 1,
+    "syntax_sha256": "b828c30885e998766272a00a9598b89800f5b73b1a6e0b6695569f1c3db75a94",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-switching": {
+          "profile": "sonic",
+          "vlan-stp": [
+            {
+              "enabled": true,
+              "forward-delay": 10,
+              "hello-time": 1,
+              "max-age": 12,
+              "vlan-id": 20
+            }
+          ]
+        }
+      }
+    }
+  },
   "sonic-system-banner": {
     "native_sha256": "b982aa799700a1c9654384212b83cfc784a4e77df7971b446d05bcfb6e8014ae",
     "statements": 1,

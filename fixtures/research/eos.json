@@ -4891,5 +4891,124 @@
     "source": "https://www.arista.com/en/um-eos/eos-spanning-tree-protocol",
     "assumption": "Override the global filtering policy only for this port. Confirm the effective filter state separately from the saved command.",
     "native": "spanning-tree edge-port bpdufilter default\ninterface Ethernet2\n switchport mode access\n switchport access vlan 53\n spanning-tree portfast edge\n spanning-tree bpdufilter disable\n"
+  },
+  {
+    "id": "eos-bpdu-recovery-enabled",
+    "feature": "stp-edge-protection",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "Enable retries after a BPDU Guard shutdown. The interval can come from other global settings. A continuing fault may disable the port again.",
+    "native": "errdisable recovery cause bpduguard\n"
+  },
+  {
+    "id": "eos-bpdu-recovery-disabled",
+    "feature": "stp-edge-protection",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "Disable automatic recovery for BPDU Guard only. Clearing other recovery causes requires their own commands.",
+    "native": "no errdisable recovery cause bpduguard\n"
+  },
+  {
+    "id": "eos-bpdu-recovery-host",
+    "feature": "stp-edge-protection",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "Explicitly protect a directly connected host on VLAN 53 and retry after the shared minimum interval. Validate the operational role and peer before using automatic recovery.",
+    "native": "errdisable recovery cause bpduguard\nerrdisable recovery interval 30\ninterface Ethernet2\n switchport mode access\n switchport access vlan 53\n spanning-tree portfast edge\n spanning-tree bpduguard enable\n"
+  },
+  {
+    "id": "eos-bpdu-recovery-long",
+    "feature": "stp-edge-protection",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "The supported upper shared timer bound is 86400 seconds on this profile. Check every enabled cause before changing it.",
+    "native": "errdisable recovery cause bpduguard\nerrdisable recovery interval 86400\n"
+  },
+  {
+    "id": "eos-bpdu-recovery-no-retry",
+    "feature": "stp-edge-protection",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "The timer may affect other causes. An explicit no command requests disabled BPDU Guard recovery despite that timer.",
+    "native": "no errdisable recovery cause bpduguard\nerrdisable recovery interval 600\n"
+  },
+  {
+    "id": "eos-bpdu-recovery-shared-reset",
+    "feature": "stp-edge-protection",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "Reset the shared error recovery period. Check any per-cause overrides and automatic recovery policy independently.",
+    "native": "no errdisable recovery interval\n"
+  },
+  {
+    "id": "eos-bpdu-recovery-cause-default",
+    "feature": "stp-edge-protection",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "Restore the default BPDU Guard recovery behavior. Read the active cause state before assuming recovery will occur.",
+    "native": "default errdisable recovery cause bpduguard\n"
+  },
+  {
+    "id": "eos-bpdu-recovery-shared-default",
+    "feature": "stp-edge-protection",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "Restore the global default interval while preserving the native reset spelling.",
+    "native": "default errdisable recovery interval\n"
+  },
+  {
+    "id": "eos-bpdu-recovery-timer-only",
+    "feature": "stp-edge-protection",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "The cause-specific interval differs from the shared timer. There is no command enabling recovery.",
+    "native": "errdisable recovery interval 90\nerrdisable recovery cause bpduguard interval 30\ninterface Ethernet2\n switchport mode access\n switchport access vlan 53\n spanning-tree portfast edge\n spanning-tree bpduguard enable\n"
+  },
+  {
+    "id": "eos-bpdu-recovery-override",
+    "feature": "stp-edge-protection",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "The cause-specific timer overrides the longer shared timer. Read back both timers and observe recovery separately.",
+    "native": "errdisable recovery cause bpduguard\nerrdisable recovery interval 90\nerrdisable recovery cause bpduguard interval 30\ninterface Ethernet2\n switchport mode access\n switchport access vlan 53\n spanning-tree portfast edge\n spanning-tree bpduguard enable\n"
+  },
+  {
+    "id": "eos-bpdu-recovery-specific-upper",
+    "feature": "stp-edge-protection",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "Maximum cause-specific timer accepted by the tested cEOS release. No wait of this duration was performed.",
+    "native": "errdisable recovery cause bpduguard interval 86400\n"
+  },
+  {
+    "id": "eos-bpdu-recovery-remove-override",
+    "feature": "stp-edge-protection",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "Reset only the BPDU Guard timer to inherit the shared value. The recovery cause stays enabled.",
+    "native": "errdisable recovery cause bpduguard\nerrdisable recovery interval 30\nno errdisable recovery cause bpduguard interval\n"
+  },
+  {
+    "id": "eos-bpdu-recovery-default-override",
+    "feature": "stp-edge-protection",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "Restore inheritance using the EOS default command. A shared timer may remain configured.",
+    "native": "default errdisable recovery cause bpduguard interval\n"
+  },
+  {
+    "id": "eos-bpdu-recovery-separate-causes",
+    "feature": "stp-edge-protection",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "The link-flap and BPDU Guard triggers share a global interval but the specific override applies to BPDU Guard alone.",
+    "native": "errdisable recovery cause bpduguard\nerrdisable recovery cause link-flap\nerrdisable recovery interval 600\nerrdisable recovery cause bpduguard interval 30\n"
+  },
+  {
+    "id": "eos-bpdu-recovery-filter-guard-enable",
+    "feature": "stp-edge-protection",
+    "source": "https://www.arista.com/en/um-eos/eos-spanning-tree-protocol",
+    "assumption": "Check the actual error-disable reason and traffic when an interface filter coexists with a local guard setting. Do not infer precedence from the configuration.",
+    "native": "interface Ethernet2\n switchport mode access\n switchport access vlan 53\n spanning-tree portfast edge\n spanning-tree bpduguard enable\n spanning-tree bpdufilter enable\n"
+  },
+  {
+    "id": "eos-bpdu-recovery-filter-guard-disable",
+    "feature": "stp-edge-protection",
+    "source": "https://www.arista.com/en/um-eos/eos-spanning-tree-protocol",
+    "assumption": "Check the actual error-disable reason and traffic when an interface filter coexists with a local guard setting. Do not infer precedence from the configuration.",
+    "native": "interface Ethernet2\n switchport mode access\n switchport access vlan 53\n spanning-tree portfast edge\n spanning-tree bpduguard disable\n spanning-tree bpdufilter enable\n"
+  },
+  {
+    "id": "eos-bpdu-recovery-global-filter",
+    "feature": "stp-edge-protection",
+    "source": "https://www.arista.com/en/um-eos/eos-spanning-tree-protocol",
+    "assumption": "The global edge filter and explicit local guard are independent settings. Verify the effective behavior with a peer.",
+    "native": "spanning-tree edge-port bpdufilter default\ninterface Ethernet2\n switchport mode access\n switchport access vlan 53\n spanning-tree portfast edge\n spanning-tree bpduguard enable\n"
   }
 ]

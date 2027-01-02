@@ -2296,6 +2296,143 @@
       }
     }
   },
+  "nxos-bpdu-recovery-disabled": {
+    "native_sha256": "0eaedfdebd1961f1a2dfafd22120b369d34851b915de805094719151ef380844",
+    "statements": 1,
+    "syntax_sha256": "515eae8fdf2e08489133860e96b871d2d1665ecf2195a641674727b6661fc743",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ethernet": {
+              "bpduguard-recovery-mode": "disabled",
+              "profile": "nxos"
+            }
+          }
+        }
+      }
+    }
+  },
+  "nxos-bpdu-recovery-enabled": {
+    "native_sha256": "342faa0d83194f1b57f4b2dc41d63f5149d81d5c27283baa886e871fa751a305",
+    "statements": 1,
+    "syntax_sha256": "7fd81f831b1495a746b3c0acdd94261aeda6698aa12473efd7d8fab3538d796d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ethernet": {
+              "bpduguard-recovery-mode": "enabled",
+              "profile": "nxos"
+            }
+          }
+        }
+      }
+    }
+  },
+  "nxos-bpdu-recovery-host": {
+    "native_sha256": "4b09c93130fdb6ffc5ab8ed4ae18334e32bed5f5eb74019cd46e9104558ff658",
+    "statements": 7,
+    "syntax_sha256": "8de8b9afc1c9e0d7c2c1e5ab9e05e7b8bed27279b1b388d777d6328df16e1f13",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 53,
+                "edge-port": true,
+                "mode": "access",
+                "name": "Ethernet1/2",
+                "nxos-bpdu-guard": true
+              },
+              "name": "Ethernet1/2"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ethernet": {
+              "bpduguard-recovery-mode": "enabled",
+              "profile": "nxos",
+              "recovery-interval": 30
+            }
+          }
+        }
+      }
+    }
+  },
+  "nxos-bpdu-recovery-long": {
+    "native_sha256": "a9233d782e7040d9cf614cf5ee59c0639bbaf42afddc80d8e9f148af27159307",
+    "statements": 2,
+    "syntax_sha256": "f5480b01de644b0b0c215bdeddd245b41b95145ee08fe5b853e022033579a00c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ethernet": {
+              "bpduguard-recovery-mode": "enabled",
+              "profile": "nxos",
+              "recovery-interval": 65535
+            }
+          }
+        }
+      }
+    }
+  },
+  "nxos-bpdu-recovery-no-retry": {
+    "native_sha256": "e12f884a93601dd480347e2a76e67ec1cec8d923214df6ee27f9e78c7da66f80",
+    "statements": 2,
+    "syntax_sha256": "d921c114a86dc34f3d178f98b27a6a380e2cb168fa09fa9fa10a8366d3138960",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ethernet": {
+              "bpduguard-recovery-mode": "disabled",
+              "profile": "nxos",
+              "recovery-interval": 600
+            }
+          }
+        }
+      }
+    }
+  },
+  "nxos-bpdu-recovery-numeric-reset": {
+    "native_sha256": "1b2f9dbda0d9494835510d5cefd9fa963c867da31c9eccde3c56ed1c37c91b31",
+    "statements": 1,
+    "syntax_sha256": "beb256978507ffb3286a93b81035664a85593e4e744065a8273d4bc31460a53d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ethernet": {
+              "profile": "nxos",
+              "recovery-interval-reset": "no-with-value",
+              "recovery-interval-reset-value": 600
+            }
+          }
+        }
+      }
+    }
+  },
+  "nxos-bpdu-recovery-shared-reset": {
+    "native_sha256": "68e499b276ab4d953ad9502033bba8b8ed6a5ad831f18f24902e813f3cbf583d",
+    "statements": 1,
+    "syntax_sha256": "da0b7c85260e19c9f8f31b043428a9f7717f01c05f4206bc99c192f2ddefb6ea",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ethernet": {
+              "profile": "nxos",
+              "recovery-interval-reset": "no"
+            }
+          }
+        }
+      }
+    }
+  },
   "nxos-capture-cpu-filtered-rx": {
     "native_sha256": "18024d20e5c7c9dd909f37447db8bbaa3de838dd6fba59d07e6b49d2caa34cde",
     "statements": 5,

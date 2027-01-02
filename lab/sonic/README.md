@@ -22,6 +22,10 @@ The standalone runner and comparison use the same private cache. The batch sched
 
 Each case checks guest identity and state in one Docker request. A single session then stages the JSON, resets the isolated database, runs the image's two `sonic-cfggen` commands and removes the temporary input. Each stage has a separate failure result. One before-and-after comparison on the same host took 142 and 122 seconds respectively, including guest startup and cleanup. The 20 sanitized reports and manifest matched byte for byte. Timing depends on the host.
 
+## Check spanning-tree configuration and services
+
+[The VLAN 53 trial](../../docs/openconfig-stp.md#what-sonic-stored) compares seven configuration tables and checks the processes and STP database keys before and after the write. Run `python lab/sonic/stp/probe.py` with the pinned local VS image. The disposable guest has no external links. The probe emits only selected states, counts and field comparisons.
+
 ## Check LLDP advertisements on the wire
 
 [The discovery manager trials](../discovery/README.md#sonic-kept-advertising-its-management-address) found nine differences in twelve examples even though the database matched every request. The peer still saw the management address when the settings asked to hide it.

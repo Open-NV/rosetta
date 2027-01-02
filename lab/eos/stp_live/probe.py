@@ -86,7 +86,7 @@ def peer(cid, action):
     return json.loads(result.stdout)
 
 
-def settings(raw):
+def settings(raw, *, globals_allowed=(), port_allowed=()):
     selected = []
     port = False
     found = 0
@@ -107,13 +107,17 @@ def settings(raw):
             found += int(port)
             if line == "end":
                 end = True
-            elif line in {GLOBAL, FILTER}:
+            elif line in {GLOBAL, FILTER, *globals_allowed}:
                 selected.append(line)
+            elif globals_allowed and line.startswith(
+                ("errdisable recovery", "no errdisable recovery")
+            ):
+                raise CampaignError("Unexpected recovery setting")
             elif line.startswith(("spanning-tree ", "no spanning-tree ")) and "bpdu" in line:
                 raise CampaignError("Unexpected global BPDU setting")
         elif port and line.strip():
             cmd = line.strip()
-            if cmd in {*ACCESS, GUARD + "enable", GUARD + "disable"}:
+            if cmd in {*ACCESS, GUARD + "enable", GUARD + "disable", *port_allowed}:
                 selected.append(cmd)
             elif cmd.startswith(("switchport", "spanning-tree", "no ", "shutdown")):
                 raise CampaignError("Unexpected test port setting")

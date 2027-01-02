@@ -106,7 +106,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Private VLAN | P | [local-readback 614](#source-614) · [local-incomplete 1667](#source-1667) · [local-incomplete 1668](#source-1668) · [local-software-forwarding 1669](#source-1669) | — | [Strict 5](../../fixtures/research/eos.json#L773) | Local protected ports, isolated bridge members, XR attachment split horizon, isolated and community VLANs, promiscuous ports, associations and trunk mapping |
 | Bridging and FDB | V | [local-mismatch 394](#source-394) · [local-readback 396](#source-396) · [local-readback 868](#source-868) · [local-mismatch 1114](#source-1114) · [local-readback 1115](#source-1115) · [local-software-forwarding 1116](#source-1116) · [local-mismatch 1117](#source-1117) · [local-software-forwarding 1118](#source-1118) · [local-readback 1305](#source-1305) · [local-software-forwarding 1306](#source-1306) · [local-control-plane 1495](#source-1495) · [local-software-forwarding 1496](#source-1496) · [local-readback 1698](#source-1698) · [local-control-plane 1699](#source-1699) · [local-software-forwarding 1700](#source-1700) · [local-readback 1783](#source-1783) · [local-software-forwarding 1784](#source-1784) | — | [Vector 3](../../fixtures/typed/eos.json#L4425) · [Strict 26](../../fixtures/research/eos.json#L962) · [Inspect 1](../../fixtures/research/eos.json#L780) | Bridge groups, STP domains, global and scoped MAC aging, per-port and VLAN learning, static unicast forwarding and discard, unknown unicast and multicast flood blocking |
 | STP | V | [local-readback 499](#source-499) · [local-readback 786](#source-786) | [Path](../schema/search.md#match-eos-stp) | [Strict 1](../../fixtures/research/eos.json#L164) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
-| STP edge protection | V | [local-readback 499](#source-499) · [local-readback 1856](#source-1856) · [local-readback 1858](#source-1858) · [caveat 1859](#source-1859) · [local-readback 1863](#source-1863) · [local-control-plane 1864](#source-1864) · [local-software-forwarding 1865](#source-1865) | [Path](../schema/search.md#match-eos-stp-edge-protection) | [Strict 16](../../fixtures/research/eos.json#L787) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
+| STP edge protection | V | [local-readback 499](#source-499) · [local-readback 1856](#source-1856) · [local-readback 1858](#source-1858) · [caveat 1859](#source-1859) · [local-readback 1863](#source-1863) · [local-control-plane 1864](#source-1864) · [local-software-forwarding 1865](#source-1865) · [local-readback 1871](#source-1871) · [local-software-forwarding 1872](#source-1872) · [local-mismatch 1873](#source-1873) · [local-control-plane 1874](#source-1874) · [local-software-forwarding 1875](#source-1875) | [Path](../schema/search.md#match-eos-stp-edge-protection) | [Strict 33](../../fixtures/research/eos.json#L787) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Cisco REP | - | — | — | — | Ethernet ring segment IDs, edge roles, link timers, topology change notices, administrative VLANs, alternate ports and preemption |
 | Storm control | P | [local-rejection 523](#source-523) | — | [Strict 2](../../fixtures/research/eos.json#L752) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
 | CDP | ? | [caveat 389](#source-389) · [caveat 588](#source-588) | — | — | Version, timers, holdtime, global and per-interface overrides |
@@ -3173,3 +3173,33 @@ The isolated Linux bridge sent two BPDUs per encounter. The port reported errdis
 **local-software-forwarding** · [cEOSarm-lab 4.35.8M edge policy](../../fixtures/captures/eos/stp-live/observations.json)
 
 The translated port received 0 of 4 broadcasts during each guarded encounter and 4 of 4 with the exception or after manual recovery. The other VLAN 53 port received all 32 and VLAN 54 received none. No automated recovery, filter response or hardware test.
+
+### Source 1871
+
+**local-readback** · [cEOSarm-lab 4.35.8M BPDU Guard timers](../../fixtures/captures/eos/stp-recovery/observations.json)
+
+Per-cause timers 30 and 86400 were accepted and retained. The switch rejected 29 and 86401. A 30 second override appeared with recovery disabled and a shared 90 second timer.
+
+### Source 1872
+
+**local-software-forwarding** · [cEOSarm-lab 4.35.8M automatic guard recovery](../../fixtures/captures/eos/stp-recovery/observations.json)
+
+After peer removal, both enabled 30 second retries restored all four test frames. With the cause disabled the test port was still blocked at 43.2 seconds. Times start before peer creation.
+
+### Source 1873
+
+**local-mismatch** · [cEOSarm-lab 4.35.8M BPDU filter first trial](../../fixtures/captures/eos/stp-recovery/provenance.json)
+
+An explicit port filter did not prevent the guard shutdown as initially predicted. A new isolated guest confirmed the shutdown reason and the guard-disabled control.
+
+### Source 1874
+
+**local-control-plane** · [cEOSarm-lab 4.35.8M BPDU Guard and explicit port filter](../../fixtures/captures/eos/stp-precedence/observations.json)
+
+A fresh switch named bpduguard on both shutdowns with the port filter enabled. Disabling just the guard kept the link connected while the peer sent two BPDUs.
+
+### Source 1875
+
+**local-software-forwarding** · [cEOSarm-lab 4.35.8M filtered edge delivery](../../fixtures/captures/eos/stp-precedence/observations.json)
+
+With the interface filter held on, the guarded port received zero, four and zero of four broadcasts as the guard was enabled, disabled and restored. The same-VLAN control received all frames. The other VLAN received none.

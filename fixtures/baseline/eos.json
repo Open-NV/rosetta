@@ -4061,6 +4061,382 @@
       }
     }
   },
+  "eos-bpdu-recovery-cause-default": {
+    "native_sha256": "36d4276c2c8f121835184e129d8b6fa551b7be5455ac414dfc3ed74d626c1bc9",
+    "statements": 1,
+    "syntax_sha256": "0f44c9aecf5b0214a8d287e37d46879d0e578cf19b5ca805b13a71e57445f068",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ethernet": {
+              "bpduguard-recovery-mode": "default",
+              "profile": "eos"
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-bpdu-recovery-default-override": {
+    "native_sha256": "1e4db18567b009720a0aa85cd3e5941189717343f4dabdcafa74e9a5212456c9",
+    "statements": 1,
+    "syntax_sha256": "8d5870a380056975872c0740dfc48462bbfb76f6f151a6e98b0736f97072517d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ethernet": {
+              "bpduguard-recovery-interval-reset": "default",
+              "profile": "eos"
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-bpdu-recovery-disabled": {
+    "native_sha256": "0eaedfdebd1961f1a2dfafd22120b369d34851b915de805094719151ef380844",
+    "statements": 1,
+    "syntax_sha256": "515eae8fdf2e08489133860e96b871d2d1665ecf2195a641674727b6661fc743",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ethernet": {
+              "bpduguard-recovery-mode": "disabled",
+              "profile": "eos"
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-bpdu-recovery-enabled": {
+    "native_sha256": "342faa0d83194f1b57f4b2dc41d63f5149d81d5c27283baa886e871fa751a305",
+    "statements": 1,
+    "syntax_sha256": "7fd81f831b1495a746b3c0acdd94261aeda6698aa12473efd7d8fab3538d796d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ethernet": {
+              "bpduguard-recovery-mode": "enabled",
+              "profile": "eos"
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-bpdu-recovery-filter-guard-disable": {
+    "native_sha256": "71a9b51382a6c7e7a2b47103b9ea8cc807b579002ce47156a71a01eba6997d2f",
+    "statements": 6,
+    "syntax_sha256": "6e333ba7fcbc0c889f2280c234d3d116ee8ac56df697a04939082e55978bb044",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 53,
+                "eos-bpdu-guard": false,
+                "eos-portfast": "edge",
+                "mode": "access",
+                "name": "Ethernet2",
+                "stp-bpdu-filter": {
+                  "enabled": true,
+                  "profile": "eos"
+                }
+              },
+              "name": "Ethernet2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-bpdu-recovery-filter-guard-enable": {
+    "native_sha256": "ed24704af2e25ebd33741261cfa1945b3cd02db9754e1ddb06b93cb468ca7afe",
+    "statements": 6,
+    "syntax_sha256": "3f6fdab2ae0b5c45dc2f79b09ed52f61f171a01461386cfb4f59cba864fb2526",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 53,
+                "eos-bpdu-guard": true,
+                "eos-portfast": "edge",
+                "mode": "access",
+                "name": "Ethernet2",
+                "stp-bpdu-filter": {
+                  "enabled": true,
+                  "profile": "eos"
+                }
+              },
+              "name": "Ethernet2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-bpdu-recovery-global-filter": {
+    "native_sha256": "c94d88166ba1d6a2f16d73275ba292225ea648f41ded432c5b8f0c5ef6f540a2",
+    "statements": 6,
+    "syntax_sha256": "a3abea8d9ffb7ec3524762b1eac680e3fb4eac9de278c4eeb9b586d7252c8d1b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 53,
+                "eos-bpdu-guard": true,
+                "eos-portfast": "edge",
+                "mode": "access",
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "stp-edge-defaults": {
+              "bpdu-filter": true,
+              "profile": "eos"
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-bpdu-recovery-host": {
+    "native_sha256": "e4aeaf3880604e120075d1d31cd61144b06f3fc6e4ec51cda908d5c19c3e0e54",
+    "statements": 7,
+    "syntax_sha256": "be2defd5e4f38a9a80e43bc3ff6f41fc47907011518ca7d3505f4facd2986340",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 53,
+                "eos-bpdu-guard": true,
+                "eos-portfast": "edge",
+                "mode": "access",
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ethernet": {
+              "bpduguard-recovery-mode": "enabled",
+              "profile": "eos",
+              "recovery-interval": 30
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-bpdu-recovery-long": {
+    "native_sha256": "d734c2b7c75340c86a7ab86cb0044b59a458a0867bb9704b015ff7d1cf515b0e",
+    "statements": 2,
+    "syntax_sha256": "b5dc4bb9226ffc964e669bb98eed01f9eeb535e88301ee8c76ab78ccde109755",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ethernet": {
+              "bpduguard-recovery-mode": "enabled",
+              "profile": "eos",
+              "recovery-interval": 86400
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-bpdu-recovery-no-retry": {
+    "native_sha256": "e12f884a93601dd480347e2a76e67ec1cec8d923214df6ee27f9e78c7da66f80",
+    "statements": 2,
+    "syntax_sha256": "d921c114a86dc34f3d178f98b27a6a380e2cb168fa09fa9fa10a8366d3138960",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ethernet": {
+              "bpduguard-recovery-mode": "disabled",
+              "profile": "eos",
+              "recovery-interval": 600
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-bpdu-recovery-override": {
+    "native_sha256": "ff5d54f1e6e0e4c8566992c1558334261bdb96d8961e4855e9286d47f52929c8",
+    "statements": 8,
+    "syntax_sha256": "da0b2185dcab497b2176fd7763052eb4f62ebe7c30b7d2c28a55ae36994b4fda",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 53,
+                "eos-bpdu-guard": true,
+                "eos-portfast": "edge",
+                "mode": "access",
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ethernet": {
+              "bpduguard-recovery-interval": 30,
+              "bpduguard-recovery-mode": "enabled",
+              "profile": "eos",
+              "recovery-interval": 90
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-bpdu-recovery-remove-override": {
+    "native_sha256": "fe81ec57d7ef9ab6c28ba3fd3a4281aedbe1e6bae59d6da8cd36ae7976f8539c",
+    "statements": 3,
+    "syntax_sha256": "9d90a08fd7af6cf983eb8f400e37ec9fc5d3bffe8e868d3f82ab90eedfe9fe3a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ethernet": {
+              "bpduguard-recovery-interval-reset": "no",
+              "bpduguard-recovery-mode": "enabled",
+              "profile": "eos",
+              "recovery-interval": 30
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-bpdu-recovery-separate-causes": {
+    "native_sha256": "8dc63bb2a6ad80d076fd62993843cd5134e6e85aecef6d045cfe52504c75c047",
+    "statements": 4,
+    "syntax_sha256": "c354ee5cf880d991bd1b516d07f1237d63552feafddc36c3babf9cdb8653b685",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ethernet": {
+              "bpduguard-recovery-interval": 30,
+              "bpduguard-recovery-mode": "enabled",
+              "link-flap-recovery": true,
+              "profile": "eos",
+              "recovery-interval": 600
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-bpdu-recovery-shared-default": {
+    "native_sha256": "8cc555d8a0139eadb4175f760f241549201fcab749c1b5b98fa250b01f777e3d",
+    "statements": 1,
+    "syntax_sha256": "f8e714f4d4c361e372554bfe53fd9515845ae47dce12815d8a0ff60bda98a3d1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ethernet": {
+              "profile": "eos",
+              "recovery-interval-reset": "default"
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-bpdu-recovery-shared-reset": {
+    "native_sha256": "68e499b276ab4d953ad9502033bba8b8ed6a5ad831f18f24902e813f3cbf583d",
+    "statements": 1,
+    "syntax_sha256": "da0b7c85260e19c9f8f31b043428a9f7717f01c05f4206bc99c192f2ddefb6ea",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ethernet": {
+              "profile": "eos",
+              "recovery-interval-reset": "no"
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-bpdu-recovery-specific-upper": {
+    "native_sha256": "038f112fd592b093ad8638be90ed780a6b97acc46f78c309958f404c28722be0",
+    "statements": 1,
+    "syntax_sha256": "54072f8f959bf66933163b456fb297bdfd17eb4042925da26b85b5f8817b5618",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ethernet": {
+              "bpduguard-recovery-interval": 86400,
+              "profile": "eos"
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-bpdu-recovery-timer-only": {
+    "native_sha256": "c9c72fad6304fbad7ee7890e80c4634fd2ae7d735c8f3f160d47b2cb2a0dedfa",
+    "statements": 7,
+    "syntax_sha256": "25983e2a8f7dad91941979562a43410cf37bcae2cb55e6ef4d6d54c48c728333",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 53,
+                "eos-bpdu-guard": true,
+                "eos-portfast": "edge",
+                "mode": "access",
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ethernet": {
+              "bpduguard-recovery-interval": 30,
+              "profile": "eos",
+              "recovery-interval": 90
+            }
+          }
+        }
+      }
+    }
+  },
   "eos-config-session-description": {
     "native_sha256": "b460870969e0f74e80768bbfa9b68880ff988f69165852d3c064342c6d5ae609",
     "statements": 1,

@@ -107,7 +107,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Private VLAN | P | [documented 1646](#source-1646) | [Path](../schema/search.md#match-iosxe-private-vlan) | [Strict 7](../../fixtures/research/iosxe.json#L542) | Local protected ports, isolated bridge members, XR attachment split horizon, isolated and community VLANs, promiscuous ports, associations and trunk mapping |
 | Bridging and FDB | P | [documented 1649](#source-1649) | [Path](../schema/search.md#match-iosxe-bridging-and-fdb) | [Vector 3](../../fixtures/typed/iosxe.json#L4071) · [Strict 20](../../fixtures/research/iosxe.json#L1515) · [Inspect 1](../../fixtures/research/iosxe.json#L1074) | Bridge groups, STP domains, global and scoped MAC aging, per-port and VLAN learning, static unicast forwarding and discard, unknown unicast and multicast flood blocking |
 | STP | P | — | [Path](../schema/search.md#match-iosxe-stp) | [Strict 3](../../fixtures/research/iosxe.json#L563) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
-| STP edge protection | P | [documented 1281](#source-1281) · [documented 1861](#source-1861) · [documented 1867](#source-1867) | [Path](../schema/search.md#match-iosxe-stp-edge-protection) | [Vector 1](../../fixtures/typed/iosxe.json#L2993) · [Strict 31](../../fixtures/research/iosxe.json#L3573) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
+| STP edge protection | P | [documented 1281](#source-1281) · [documented 1861](#source-1861) · [documented 1867](#source-1867) · [documented 1869](#source-1869) | [Path](../schema/search.md#match-iosxe-stp-edge-protection) | [Vector 1](../../fixtures/typed/iosxe.json#L2993) · [Strict 40](../../fixtures/research/iosxe.json#L3573) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Cisco REP | H | — | — | [Plan 14](../../fixtures/hardware/iosxe.json#L633) | Ethernet ring segment IDs, edge roles, link timers, topology change notices, administrative VLANs, alternate ports and preemption |
 | Storm control | P | [documented 896](#source-896) | [Path](../schema/search.md#match-iosxe-storm-control) | [Strict 1](../../fixtures/research/iosxe.json#L556) · [Plan 3](../../fixtures/hardware/iosxe.json#L345) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
 | CDP | T | [vendor-pass 12](#source-12) | [Path](../schema/search.md#match-iosxe-cdp) | [Strict 3](../../fixtures/research/iosxe.json#L941) | Version, timers, holdtime, global and per-interface overrides |
@@ -1968,3 +1968,9 @@ Global PortFast edge BPDU Guard and filter defaults and their no forms. Treat a 
 **documented** · [Catalyst 3850 IOS XE 16.9 PortFast](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3850/software/release/16-9/configuration_guide/lyr2/b_169_lyr2_3850_cg.pdf#page=81)
 
 The shorter PortFast default command applies to nontrunking ports. Verify the release before using the edge-qualified form.
+
+### Source 1869
+
+**documented** · [Catalyst 9300 IOS XE 16.10 guard shutdown scope](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/16-10/command_reference/b_1610_9300_cr/interface_and_hardware_commands.html)
+
+The per-VLAN shutdown command is separate from enabling recovery and selecting a shared retry interval. Verify containment on physical VLANs.
