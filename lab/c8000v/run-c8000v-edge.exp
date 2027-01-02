@@ -2,6 +2,9 @@
 # from the expected parent scope. Never write the whole running config.
 proc edge_readback {} {
     global full_command full_lines edge_parent edge_need edge_seen edge_banner edge_end
+    global edge_header edge_echo
+    set edge_header 0
+    set edge_echo 0
     set full_command "show running-config"
     set full_lines {}
     set edge_end 0
@@ -11,6 +14,8 @@ proc edge_readback {} {
     set edge_parent ""
     set global_prompt {ROSETTA-C8000V\(config\)# *$}
     set prompt $global_prompt
+    # Lab console only. This does not change either interface event setting.
+    checked_command "no logging console" $global_prompt "quiet the isolated edge console"
     set source [open [file join [file dirname [info script]] edge.cfg] r]
     set rows [split [string trimright [read $source]] "\n"]
     close $source
@@ -48,7 +53,23 @@ proc edge_line {raw} {
     global full_lines edge_parent edge_need edge_seen edge_banner edge_end
     if {[catch {full_clean_line $raw} line]} { full_mismatch "control-sequence" }
     if {$line eq ""} { return }
+    global edge_header edge_echo
     if {$edge_end} { full_mismatch "data-after-end" }
+    if {[regexp {^(ROSETTA-C8000V# *)?show running-config$} $line]} {
+        if {$edge_echo || $edge_header} { full_mismatch "duplicate-query" }
+        set edge_echo 1
+        return
+    }
+    if {[regexp {^Current configuration *: [0-9]+ bytes$} $line]} {
+        if {!$edge_echo || $edge_header} { full_mismatch "unexpected-header" }
+        set edge_header 1
+        return
+    }
+    # A previous command echo or delayed startup message cannot supply data.
+    if {!$edge_header} {
+        if {[regexp -nocase {(% invalid input|% error|--more--)} $line]} { full_mismatch "cli-error" }
+        return
+    }
     if {$edge_banner ne ""} {
         if {$line eq $edge_banner} { set edge_banner "" }
         return
@@ -61,9 +82,18 @@ proc edge_line {raw} {
         set edge_banner $delimiter
         return
     }
-    if {$line eq "end"} { set edge_end 1; return }
+    if {$line eq "end"} {
+        set edge_end 1
+        puts stderr "C8000V stage: read [llength $edge_seen] of [llength $edge_need] edge settings before end"
+        return
+    }
     if {![regexp {^[ \t]} $line]} { set edge_parent "" }
     set key [list $edge_parent $line]
+    # Keep a device-added suffix in the actual readback. The offline
+    # comparison must still distinguish the literal command from its variant.
+    if {[regexp {^(ip nat inside source static (tcp|udp) .+) extendable$} $line -> base]} {
+        set key [list $edge_parent $base]
+    }
     if {$key in $edge_need} {
         if {$key in $edge_seen} { full_mismatch "duplicate-edge-target" }
         lappend edge_seen $key
@@ -83,7 +113,7 @@ proc edge_line {raw} {
 
 proc edge_complete {} {
     global edge_banner edge_end edge_seen edge_need
-    if {!$edge_end || $edge_banner ne ""} { full_mismatch "missing-end-marker" }
+    if {!$::edge_echo || !$::edge_header || !$edge_end || $edge_banner ne ""} { full_mismatch "missing-end-marker" }
     foreach key $edge_need {
         if {$key ni $edge_seen} {
             full_mismatch "missing-edge-row-[lsearch -exact $edge_need $key]-of-[llength $edge_need]"

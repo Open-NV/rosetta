@@ -691,6 +691,9 @@ PY
   local capture_file="$CAPTURE_DIR/c8000v-readback-verified.txt"
   docker cp "$OWNED_CID:/captures/c8000v-readback-verified.txt" "$capture_file" >/dev/null
   chmod 600 "$capture_file"
+  if [[ "$readback_mode" == 'edge' ]]; then
+    PYTHONPATH="$SCRIPT_DIR/../.." python3 -m lab.c8000v.replay_edge "$capture_file" || return 1
+  fi
   if [[ "$readback_mode" == 'nat64' || "$readback_mode" == 'nat64-numbered' ]]; then
     if [[ "$readback_mode" == 'nat64-numbered' ]]; then
       python3 "$SCRIPT_DIR/replay_nat64.py" --numbered "$capture_file" || return 1

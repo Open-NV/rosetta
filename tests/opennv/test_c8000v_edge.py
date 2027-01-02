@@ -11,7 +11,18 @@ from opennv_rosetta import ROOT, ConfigError, parse
 
 LINES = SOURCE.read_text().splitlines()
 COMMANDS = ["exit" if line == "!" else line.strip() for line in LINES]
-HEADER = "\n".join([INPUT, "configure terminal", *COMMANDS, "end", "terminal length 0", OUTPUT, ""])
+HEADER = "\n".join(
+    [
+        INPUT,
+        "configure terminal",
+        "no logging console",
+        *COMMANDS,
+        "end",
+        "terminal length 0",
+        OUTPUT,
+        "",
+    ]
+)
 BODY = "\n".join(line for line in LINES if line not in ("!", " no shutdown")) + "\n"
 
 
@@ -24,7 +35,7 @@ def test_selected_settings_stay_with_their_interface_and_peer():
     assert partner["config"]["peer-controls"]["route-map-in"] == "LAB-IN"
     assert "peer-controls" not in other["config"]
     assert "no shutdown" not in raw
-    assert len(raw.splitlines()) == 22
+    assert len(raw.splitlines()) == 24
 
 
 @pytest.mark.parametrize(
@@ -56,7 +67,20 @@ def test_wrong_scope_or_incomplete_capture_is_rejected(capture):
 
 @pytest.mark.skipif(not shutil.which("tclsh"), reason="requires Tcl")
 @pytest.mark.parametrize(
-    "scenario", ["ordered", "wrong-parent", "banner", "duplicate", "truncated"]
+    "scenario",
+    [
+        "ordered",
+        "wrong-parent",
+        "banner",
+        "duplicate",
+        "truncated",
+        "extra-output",
+        "no-echo",
+        "no-header",
+        "duplicate-echo",
+        "duplicate-header",
+        "pre-header-only",
+    ],
 )
 def test_stream_reader_stops_on_unverified_output(scenario):
     # Exercise the same callbacks as the booted router, without a device or serial transcript.
@@ -66,9 +90,16 @@ source run-c8000v-edge.exp
 set sent_commands {}
 proc checked_command {cmd prompt desc} { lappend ::sent_commands $cmd }
 proc stream_projection {consumer complete} {
+    $consumer "end"
+    if {$::scenario eq "pre-header-only"} { $consumer "hostname ROSETTA-C8000V" }
+    if {$::scenario ne "no-echo"} { $consumer "show running-config" }
+    if {$::scenario eq "duplicate-echo"} { $consumer "show running-config" }
+    if {$::scenario ne "no-header"} { $consumer "Current configuration : 5500 bytes" }
+    if {$::scenario eq "duplicate-header"} { $consumer "Current configuration : 5500 bytes" }
     set handle [open edge.cfg r]
     foreach line [split [read $handle] "\n"] {
         if {$line eq " no shutdown"} { continue }
+        if {$::scenario eq "pre-header-only" && $line eq "hostname ROSETTA-C8000V"} { continue }
         if {$line eq " no snmp trap link-status"} {
             switch -- $::scenario {
                 wrong-parent { $consumer "!"; $consumer "interface GigabitEthernet9" }
@@ -81,6 +112,7 @@ proc stream_projection {consumer complete} {
     }
     close $handle
     if {$::scenario ne "truncated"} { $consumer end }
+    if {$::scenario eq "extra-output"} { $consumer "unexpected output after end" }
     $complete
 }
 if {[catch edge_readback]} { exit 2 }

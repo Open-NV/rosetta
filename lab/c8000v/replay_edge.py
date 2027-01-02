@@ -18,15 +18,24 @@ def verify(capture: bytes) -> str:
     lines = SOURCE.read_text(encoding="ascii").splitlines()
     commands = ["exit" if line == "!" else line.strip() for line in lines]
     header = "\n".join(
-        [INPUT, "configure terminal", *commands, "end", "terminal length 0", OUTPUT, ""]
+        [
+            INPUT,
+            "configure terminal",
+            "no logging console",
+            *commands,
+            "end",
+            "terminal length 0",
+            OUTPUT,
+            "",
+        ]
     ).encode("ascii")
     if not capture.startswith(header):
         raise ConfigError("Unexpected command order or missing readback heading")
     observed = capture[len(header) :].decode("ascii")
     # The two enable commands can be absent from show running-config.
-    # Compare only the 22 settings that the collector explicitly selects.
+    # Compare only the 24 settings that the collector explicitly selects.
     expected = [line for line in lines if line not in {"!", " no shutdown"}]
-    if len(expected) != 22 or sorted(observed.split("\n")) != sorted([*expected, ""]):
+    if len(expected) != 24 or sorted(observed.split("\n")) != sorted([*expected, ""]):
         raise ConfigError("Missing, unexpected or repeated edge setting")
     result = check_device("iosxe", "\n".join(expected) + "\n", readback=observed)
     if result.comparison not in {"identical", "equivalent-model"}:
@@ -51,7 +60,7 @@ def main():
             verify(source.read(4097))
     except (OSError, ConfigError, ValueError):
         parser.exit(1, "Missing or invalid edge readback.\n")
-    print("22 selected settings matched. Port state, events and traffic need separate tests.")
+    print("24 selected settings matched. Port state, events and traffic need separate tests.")
 
 
 if __name__ == "__main__":
