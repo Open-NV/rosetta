@@ -7319,6 +7319,82 @@
     "syntax_sha256": "7463186b5862067dea9c6d455bcbe0ab1af0485e648f1216ea00487891195b22",
     "typed": null
   },
+  "nxos-isis-ethernet-pair": {
+    "native_sha256": "b19e66c207fcde71e0f09bf2f6d9acf9291c0e9a6488856d4f79740eab0ff89b",
+    "statements": 17,
+    "syntax_sha256": "997a42948a81477cb7fe408f43dd0923811413f584afcce8dcbb8f80c4adadb1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "Ethernet1/24",
+                "routed": true
+              },
+              "name": "Ethernet1/24"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "name": "Ethernet1/31",
+                "routed": true
+              },
+              "name": "Ethernet1/31"
+            }
+          ]
+        },
+        "routing": {
+          "isis-process": [
+            {
+              "address-family": [
+                "ipv4-unicast"
+              ],
+              "id": "LAB",
+              "interface": [
+                {
+                  "activation-family": [
+                    "ipv4"
+                  ],
+                  "enabled": true,
+                  "name": "Ethernet1/24"
+                },
+                {
+                  "activation-family": [
+                    "ipv4"
+                  ],
+                  "enabled": true,
+                  "hello-interval-level-2": 5,
+                  "hello-multiplier-level-2": 3,
+                  "metric-level-2": 20,
+                  "name": "Ethernet1/31"
+                }
+              ],
+              "level": "level-2-only",
+              "net": [
+                "49.0001.0000.0000.0101.00"
+              ],
+              "overload-mode": "on-startup",
+              "overload-seconds": 60,
+              "profile": "nxos"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "isis"
+            ]
+          }
+        }
+      }
+    }
+  },
   "nxos-isis-hello-interval-both-levels": {
     "native_sha256": "ecb96a31362898b33ba35c29a80e52297788d31f0c4ad75514575b30496e490f",
     "statements": 8,
@@ -8007,7 +8083,29 @@
     "native_sha256": "e3255e3106a4077ba0f197e11860513c60074bfea23aefb8cbb2a9627a1c9b00",
     "statements": 4,
     "syntax_sha256": "3987332033904805955c87996935e5ce702e827fdac2b5cca80241f9bdcde14e",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "isis-process": [
+            {
+              "id": "LAB",
+              "level": "level-2-only",
+              "net": [
+                "49.0001.0000.0000.0101.00"
+              ],
+              "profile": "nxos"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "isis"
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-isis-lsp-interval-ms": {
     "native_sha256": "217818dfb1ef120606b1fa70a9ffe2b8f3354ea60d9eb98fcefaae3b99b69c9c",

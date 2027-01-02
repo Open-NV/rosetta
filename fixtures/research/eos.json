@@ -983,14 +983,14 @@
     "id": "eos-isis-passive-interface",
     "feature": "is-is",
     "source": "https://www.arista.com/en/um-eos/eos-is-is",
-    "assumption": "EOS IS-IS passive interface variation prevents adjacency formation on the configured interface. The named interface must exist and the routing instance must be in the intended VRF.",
+    "assumption": "Keep passive-interface ethernet rejected on EOS. See eos-isis-ethernet-pair for the documented passive ethernet form and its interface representation.",
     "native": "router isis LAB\n   passive-interface ethernet 4\n"
   },
   {
     "id": "eos-isis-ipv6-multitopology",
     "feature": "is-is",
     "source": "https://www.arista.com/en/um-eos/eos-is-is",
-    "assumption": "EOS IS-IS interface multi-topology IPv6 example is documented. Multi-topology behavior requires matching configuration on adjacent routers. This is a separate IPv6 variation of the IS-IS family.",
+    "assumption": "Keep the family selector without activation rejected. Use eos-isis-ethernet-pair with IPv6 multi-topology enabled under the process.",
     "native": "interface ethernet 4\n   isis multi-topology address-family ipv6 unicast\n"
   },
   {
@@ -1067,7 +1067,7 @@
     "id": "eos-isis-metric-interface",
     "feature": "is-is",
     "source": "https://www.arista.com/en/um-eos/eos-is-is",
-    "assumption": "EOS IS-IS interface metric is configured per interface and affects route costs. The metric value is illustrative and may need adjustment to the deployed topology.",
+    "assumption": "Keep the cost without interface activation rejected. See eos-isis-ethernet-pair for costs on the activated port.",
     "native": "interface ethernet 4\n   isis metric 30\n"
   },
   {
@@ -5073,5 +5073,12 @@
     "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
     "assumption": "Use a private eBGP peer to verify local preference 150 only on the matching inbound prefix. Check the separate export filter and withdrawal on a live session.",
     "native": "ip prefix-list LAB-PEER-IN seq 10 permit 203.0.113.0/25\nip prefix-list LAB-EOS-OUT seq 10 permit 198.51.100.0/25\nroute-map LAB-PEER-IN permit 10\n   match ip address prefix-list LAB-PEER-IN\n   set local-preference 150\nroute-map LAB-EOS-OUT permit 10\n   match ip address prefix-list LAB-EOS-OUT\nrouter bgp 64512\n   neighbor 192.0.2.102 remote-as 64513\n   neighbor 192.0.2.102 route-map LAB-PEER-IN in\n   neighbor 192.0.2.102 route-map LAB-EOS-OUT out\n"
+  },
+  {
+    "id": "eos-isis-ethernet-pair",
+    "feature": "is-is",
+    "source": "https://www.arista.com/en/um-eos/eos-is-is",
+    "assumption": "Separate the dual-stack transit link from a passive Ethernet port. Verify the IPv6 topology and both metrics on Ethernet4. The command order tests offline parsing.",
+    "native": "router isis LAB\n net 49.0001.0000.0000.0101.00\n is-type level-2\n address-family ipv4 unicast\n address-family ipv6 unicast\n  multi-topology\n passive ethernet 7\ninterface ethernet 4\n no switchport\n ip address 192.0.2.1/30\n ipv6 address 2001:db8:4::1/64\n isis metric 30\n isis ipv6 metric 70\n isis multi-topology address-family ipv6 unicast\n isis enable LAB\ninterface Ethernet7\n no switchport\n ip address 198.51.100.1/24\n isis enable LAB\n"
   }
 ]

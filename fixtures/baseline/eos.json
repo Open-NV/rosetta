@@ -10609,6 +10609,75 @@
       }
     }
   },
+  "eos-isis-ethernet-pair": {
+    "native_sha256": "7c8060d762c6359a787d4b420445f134afc211910722d255f57be2cbede22d63",
+    "statements": 19,
+    "syntax_sha256": "0a3125441780a80d1d5a8e030f5405ab6898e7583b801ffe1e218d9ad664bfb8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30",
+                  "2001:db8:4::1/64"
+                ],
+                "name": "Ethernet4",
+                "routed": true
+              },
+              "name": "Ethernet4"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "name": "Ethernet7",
+                "routed": true
+              },
+              "name": "Ethernet7"
+            }
+          ]
+        },
+        "routing": {
+          "isis-process": [
+            {
+              "address-family": [
+                "ipv4-unicast",
+                "ipv6-unicast"
+              ],
+              "eos-multi-topology": [
+                "ipv6-unicast"
+              ],
+              "id": "LAB",
+              "interface": [
+                {
+                  "enabled": true,
+                  "ipv6-metric": 70,
+                  "metric": 30,
+                  "multi-topology-family": [
+                    "ipv6-unicast"
+                  ],
+                  "name": "Ethernet4"
+                },
+                {
+                  "enabled": true,
+                  "name": "Ethernet7",
+                  "passive": true
+                }
+              ],
+              "level": "level-2-only",
+              "net": [
+                "49.0001.0000.0000.0101.00"
+              ],
+              "profile": "eos"
+            }
+          ]
+        }
+      }
+    }
+  },
   "eos-isis-ipv6-multitopology": {
     "native_sha256": "fc595a519f868601f55d57b4e3740982ac1cc1b282add3fdffe526738362c5b8",
     "statements": 2,

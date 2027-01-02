@@ -353,23 +353,17 @@ class Projection:
         if self.profile not in {"ios", "iosxe", "nxos", "eos"}:
             return False
 
-        def active_link():
-            return next(
-                (
-                    row
-                    for process in self.processes.values()
-                    for row in process.get("interface", [])
-                    if row["name"] == interface
-                ),
-                None,
-            )
+        def link_settings():
+            # A running configuration may list interface options before
+            # activation. Only activation on this same port can claim them.
+            for process in self.processes.values():
+                for row in process.get("interface", []):
+                    if row["name"] == interface:
+                        return row
+            return self.pending_links.setdefault(interface, {})
 
         def put_link(key, value):
-            # Running configurations may list cost and link type before activation.
-            row = active_link()
-            if row is None:
-                row = self.pending_links.setdefault(interface, {})
-            _put(row, key, value)
+            _put(link_settings(), key, value)
             return True
 
         activation = (
@@ -414,41 +408,22 @@ class Projection:
             value = int(match[1])
             if not 1 <= value <= 16777214:
                 raise ConfigError("EOS IPv6 IS-IS metric outside wide range")
-            for process in self.processes.values():
-                row = next(
-                    (x for x in process.get("interface", []) if x["name"] == interface), None
-                )
-                if row is not None:
-                    _put(row, "ipv6-metric", value)
-                    return True
+            return put_link("ipv6-metric", value)
         if self.profile == "eos" and (
             match := re.fullmatch(r"isis multi-topology address-family (ipv4|ipv6) unicast", line)
         ):
             family = match[1] + "-unicast"
-            for process in self.processes.values():
-                row = next(
-                    (x for x in process.get("interface", []) if x["name"] == interface), None
-                )
-                if row is not None:
-                    families = row.setdefault("multi-topology-family", [])
-                    if family in families:
-                        raise ConfigError("Duplicate EOS IS-IS interface multi-topology family")
-                    families.append(family)
-                    return True
+            families = link_settings().setdefault("multi-topology-family", [])
+            if family in families:
+                raise ConfigError("Duplicate EOS IS-IS interface multi-topology family")
+            families.append(family)
+            return True
         if self.profile == "nxos" and (
             passive := re.fullmatch(r"isis passive (level-1|level-2|level-1-2)", line)
         ):
-            for process in self.processes.values():
-                row = next(
-                    (x for x in process.get("interface", []) if x["name"] == interface), None
-                )
-                if row is not None:
-                    _put(
-                        row,
-                        "passive-level",
-                        "level-2-only" if passive[1] == "level-2" else passive[1],
-                    )
-                    return True
+            return put_link(
+                "passive-level", "level-2-only" if passive[1] == "level-2" else passive[1]
+            )
         if self.profile == "nxos" and (
             hello := re.fullmatch(
                 r"isis hello-(interval|multiplier) ([0-9]{1,5})(?: (level-1|level-2))?", line
@@ -460,9 +435,7 @@ class Projection:
             if not minimum <= value <= maximum:
                 raise ConfigError(f"NX-OS IS-IS hello {kind} outside range {minimum}..{maximum}")
             key = f"hello-{kind}" + (f"-{level}" if level else "")
-            if row := active_link():
-                _put(row, key, value)
-                return True
+            return put_link(key, value)
         if self.profile == "nxos" and (
             csnp := re.fullmatch(r"isis csnp-interval ([0-9]{1,5})(?: (level-1|level-2))?", line)
         ):
@@ -470,31 +443,23 @@ class Projection:
             if not 1 <= value <= 65535:
                 raise ConfigError("NX-OS IS-IS CSNP interval outside range 1..65535")
             key = "csnp-interval" + (f"-{csnp[2]}" if csnp[2] else "")
-            if row := active_link():
-                _put(row, key, value)
-                return True
+            return put_link(key, value)
         if self.profile == "nxos" and (
             lsp := re.fullmatch(r"isis lsp-interval ([0-9]{1,5})", line)
         ):
             value = int(lsp[1])
             if not 10 <= value <= 65535:
                 raise ConfigError("NX-OS IS-IS LSP interval outside range 10..65535")
-            if row := active_link():
-                _put(row, "lsp-interval", value)
-                return True
+            return put_link("lsp-interval", value)
         if self.profile == "nxos" and line in {"isis hello-padding", "no isis hello-padding"}:
-            if row := active_link():
-                _put(row, "hello-padding", line == "isis hello-padding")
-                return True
+            return put_link("hello-padding", line == "isis hello-padding")
         if self.profile == "nxos" and (
             auth_type := re.fullmatch(
                 r"isis authentication-type (cleartext|md5) (level-1|level-2)", line
             )
         ):
             key = "hello-auth-type-" + auth_type[2]
-            if row := active_link():
-                _put(row, key, auth_type[1])
-                return True
+            return put_link(key, auth_type[1])
         if self.profile == "nxos" and (
             auth_chain := re.fullmatch(
                 r"isis authentication key-chain ([A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}) (level-1|level-2)",
@@ -502,16 +467,12 @@ class Projection:
             )
         ):
             key = "hello-auth-key-chain-" + auth_chain[2]
-            if row := active_link():
-                _put(row, key, auth_chain[1])
-                return True
+            return put_link(key, auth_chain[1])
         if self.profile == "nxos" and (
             auth_check := re.fullmatch(r"isis authentication-check (level-1|level-2)", line)
         ):
             key = "hello-auth-check-" + auth_check[1]
-            if row := active_link():
-                _put(row, key, True)
-                return True
+            return put_link(key, True)
         if self.profile == "eos" and line == "isis passive":
             _put(self.passive_ports, interface, None)
             return True
@@ -838,7 +799,10 @@ def validate(processes: list[dict], *, nxos_feature: bool = False) -> None:
             or set(eos_multi_topology) - set(afs)
         ):
             raise ConfigError("Invalid EOS IS-IS multi-topology address family")
-        if profile in {"eos", "nxos", "iosxr"} and "ipv4-unicast" not in afs:
+        # NX-OS permits the process and NET to be staged before adding
+        # interfaces or entering any address family. Preserve that absence.
+        staged = profile == "nxos" and not afs and not process.get("interface")
+        if profile in {"eos", "nxos", "iosxr"} and "ipv4-unicast" not in afs and not staged:
             raise ConfigError("Native profile requires an explicit IPv4 IS-IS address family")
         if profile == "iosxr" and process.get("metric-style") == "wide" and len(afs) != 1:
             raise ConfigError("XR wide metric style is modeled for one address family at a time")

@@ -969,14 +969,14 @@
     "id": "nxos-isis-level-instance",
     "feature": "is-is",
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html",
-    "assumption": "NX-OS 10.7 IS-IS instance candidate. NET is a synthetic private lab identifier. Ensure uniqueness and verify address-family support.",
+    "assumption": "Nexus 9000 NX-OS 10.7 process creation before address families and interface attachment. This example establishes no adjacency.",
     "native": "feature isis\nrouter isis LAB\n net 49.0001.0000.0000.0101.00\n is-type level-2"
   },
   {
     "id": "nxos-isis-interface-attach",
     "feature": "is-is",
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html",
-    "assumption": "NX-OS IS-IS interface attachment candidate. Configured instance must exist and peer link settings must match.",
+    "assumption": "Keep a port without a matching IS-IS process and NET rejected. See nxos-isis-ethernet-pair for two explicitly attached ports.",
     "native": "interface ethernet 1/24\n ip router isis LAB"
   },
   {
@@ -1073,8 +1073,8 @@
   {
     "id": "nxos-isis-overload-bit",
     "feature": "is-is",
-    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/vxlan/cisco-n9000-series-nx-os-vxlan-configuration-guide-release-107x/m_configuring_the_underlay.html",
-    "assumption": "NX-OS IS-IS overload bit configuration used to signal transit avoidance in the documented fabric context. Confirm exact release syntax and intended lifecycle.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html",
+    "assumption": "Keep the ambiguous bare overload command rejected. See nxos-isis-ethernet-pair for an explicit startup interval.",
     "native": "router isis LAB\n set-overload-bit"
   },
   {
@@ -1116,7 +1116,7 @@
     "id": "nxos-isis-interface-metric",
     "feature": "is-is",
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html",
-    "assumption": "NX-OS IS-IS per-interface metric candidate. Check level, instance and metric style against adjacent devices.",
+    "assumption": "Keep the orphan cost rejected. Compare nxos-isis-ethernet-pair with and without activation on Ethernet1/31.",
     "native": "interface ethernet 1/31\n isis metric 20 level-2"
   },
   {
@@ -3729,5 +3729,12 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html",
     "assumption": "Two tables reuse the same peer address with reversed import and export filters. BGP must already be enabled. Test predictions offline before checking actual route exchange.",
     "native": "ip prefix-list BLOCKED seq 10 permit 203.0.113.128/25 le 32\nip prefix-list PARTNER seq 10 permit 203.0.113.0/24 ge 25 le 26\nip prefix-list LOCAL seq 10 permit 198.51.100.0/25\nroute-map FROM-PARTNER deny 10\n match ip address prefix-list BLOCKED\n!\nroute-map FROM-PARTNER permit 20\n match ip address prefix-list PARTNER\n!\nroute-map TO-PARTNER permit 10\n match ip address prefix-list LOCAL\n!\nvrf context RED\n!\nvrf context BLUE\n!\nrouter bgp 64512\n vrf RED\n  router-id 192.0.2.101\n  address-family ipv4 unicast\n  neighbor 192.0.2.102\n   remote-as 64513\n   address-family ipv4 unicast\n    route-map FROM-PARTNER in\n    route-map TO-PARTNER out\n !\n vrf BLUE\n  router-id 192.0.2.103\n  address-family ipv4 unicast\n  neighbor 192.0.2.102\n   remote-as 64514\n   address-family ipv4 unicast\n    route-map TO-PARTNER in\n    route-map FROM-PARTNER out\n !\n!\n"
+  },
+  {
+    "id": "nxos-isis-ethernet-pair",
+    "feature": "is-is",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html",
+    "assumption": "Two routed Ethernet ports in a level 2 process with startup overload for 60 seconds. Verify hello and metric settings on Ethernet1/31 only. The command order tests offline parsing.",
+    "native": "feature isis\nrouter isis LAB\n net 49.0001.0000.0000.0101.00\n is-type level-2\n set-overload-bit on-startup 60\n address-family ipv4 unicast\ninterface ethernet 1/24\n no switchport\n ip address 192.0.2.1/30\n ip router isis LAB\ninterface ethernet 1/31\n no switchport\n ip address 198.51.100.1/30\n isis hello-interval 5 level-2\n isis hello-multiplier 3 level-2\n isis metric 20 level-2\n ip router isis LAB\n"
   }
 ]

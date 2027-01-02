@@ -8,6 +8,19 @@ The parser uses the native statement tree, so commands are accepted only under a
 
 On EOS, a passive setting can remain on an Ethernet or loopback interface after its IS-IS activation disappears. The [withdrawal capture](../fixtures/captures/extranet/isis/withdrawn.cfg) shows this on Loopback0. The native model stores `eos-isis-passive` on the interface and leaves the loopback out of the process. See the [two-router exchange](../lab/extranet/isis/) for the routing and reachability checks.
 
+## Which port owns the setting?
+
+A running configuration can list costs or timers above the line that enables IS-IS on a port. Rosetta holds those settings until it finds the matching activation **on the same port**. Enabling a different port cannot claim them.
+
+| Example | What Rosetta checks |
+|---|---|
+| [Arista EOS](../fixtures/research/eos.json) `eos-isis-ethernet-pair` | Ethernet4 carries the IPv4 and IPv6 costs and the IPv6 topology selection. Ethernet7 stays passive. |
+| [Cisco NX-OS](../fixtures/research/nxos.json) `nxos-isis-ethernet-pair` | Ethernet1/31 carries the Level 2 cost and hello settings. Ethernet1/24 has its own attachment. Startup overload lasts 60 seconds. |
+
+The [Nexus 9000 10.7 guide](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html) also shows a Level 2 process with a NET before any address family or port is configured. Rosetta now preserves this stage without adding a family or port. For an attached Nexus process, this profile still requires the explicit IPv4 family. The [EOS guide](https://www.arista.com/en/um-eos/eos-is-is) documents `passive ethernet 7` in router configuration and `isis passive` at interface scope. The renderer uses the interface form for attached Ethernet ports.
+
+The [paired tests](../tests/opennv/test_isis_ethernet_pair.py) retain the short inputs as negative cases when they lack a matching process or activation, use the wrong passive syntax or leave the Nexus overload mode unspecified. These are offline configuration checks. Adjacency state and resulting route costs need separate measurements.
+
 ### IOS XR Ethernet candidates
 
 The four [IS-IS candidates](../fixtures/research/iosxr.json) beginning `iosxr-pure-isis-` cover a level-2 point-to-point port, a dual-stack bundle with an active Ethernet member, an IPv6 attachment and a two-link transit router. They follow the [Cisco 8000 routing guide](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/25xx/configuration/guide/b-routing-cg-cisco8000-25xx.pdf#page=95). The current projection includes an IPv4 process family even in the IPv6 attachment example. A dual-stack link omits per-family metrics because the model has one metric per link. Verify adjacency formation, MTUs, levels, learned routes, and recovery on the target.

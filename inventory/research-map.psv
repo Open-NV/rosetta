@@ -5257,3 +5257,5 @@ eos-bgp-inbound-policy-complete|Route maps
 iosxr-vxlan-shared-group|VXLAN
 iosxr-vxlan-individual-groups|VXLAN
 iosxr-vxlan-single-zero-suffix|VXLAN
+nxos-isis-ethernet-pair|IS-IS
+eos-isis-ethernet-pair|IS-IS
