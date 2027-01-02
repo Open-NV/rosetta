@@ -1,0 +1,13 @@
+{
+  "arp_confirmed": [
+    0
+  ],
+  "complete": false,
+  "observed": [],
+  "ports": [
+    0,
+    0
+  ],
+  "readback_sha256": "a25ee1fb2419b022b6800d9a6aa22cb173a56ee707a0f0698dd804975f9b7d9f",
+  "schema": "opennv-c8000v-vrf-pat-v1"
+}

@@ -1,0 +1,41 @@
+{
+  "platform": "iosxe",
+  "release": "17.18.5",
+  "image": "c8000v-universalk9_8G_serial.17.18.05.qcow2",
+  "image_sha512": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "source": "https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5",
+  "resources": {
+    "cpus": 1,
+    "container_memory_gib": 6,
+    "network": "none",
+    "host_mounts": false
+  },
+  "emulator": "QEMU x86_64 TCG, snapshot disk and two isolated Ethernet links on container loopback",
+  "trial": 2,
+  "mode": "vrf-pat",
+  "candidate": "lab/c8000v/vrf-pat.cfg",
+  "started_utc": "2027-01-02T09:58:06Z",
+  "finished_utc": "2027-01-02T10:16:42Z",
+  "container_image_id": "sha256:ab7253af458e6be36ceb2e49aa25167100140df25cda4348c95ad4aad594e858",
+  "removed": true,
+  "runner_revision": "4b2285e5b98b3474f9a83dc47d96a89b711e8134",
+  "runner_sha256": {
+    "lab/c8000v/Dockerfile": "31eb13dc800451e33ac1b325cbccc90572bf6ac5a27fa82b2ca351347267deac",
+    "lab/c8000v/run.sh": "5f2d05c207dc85dc1b3e1f25811d02b4c4c747dcfda57c592d6117d8500fa829",
+    "lab/c8000v/run-container.sh": "f4a56f517daf603978d369faeccc704f1726c0931448794c5075b793680f9f6b",
+    "lab/c8000v/run-c8000v.exp": "909dd52030d6b69f5a8f682d4c0ac43f12866033844dac57f58db60cb6c85c72",
+    "lab/c8000v/run-c8000v-full-readback.exp": "888cad6570635f1a6e673f390fb298da81f7f6b2bb55e538a65307613ee3b54a",
+    "lab/c8000v/run-c8000v-edge.exp": "576fb478cb9f0743c78148be219db56a2dd191f247ed1496e287eff143eae78e",
+    "lab/c8000v/vrf-pat.cfg": "4bb97f4191b6ec7a4c5612fc6a4c9be72dfcb69fa9f11e8be68a05070e0e84d7",
+    "lab/c8000v/vrf_pat_peer.py": "7f2ded4ab4bfab3853356a8d319f293757366bc63435b03178af59ac32f97d8d",
+    "lab/c8000v/acl6_peer.py": "53014de97d0d6eeb42dffc70b3d400af7f51ce70d6fa30a6cb2041a50bee4b2b",
+    "lab/c8000v/edge_peer.py": "a5b78d8cc6b3345eb591f3f4bada9cb89801460e92d7de0b3964c650bbf960df",
+    "lab/c8000v/rip_peer.py": "572a9cf3042158fb67b57e985491b496f85bb1e12f69ca11c06279bd5a9e4f3d",
+    "lab/c8000v/replay_edge.py": "21b23b56693808b6cb471fb6ee4211bcdb0c595ed966082885864a5ffa00e365",
+    "lab/c8000v/replay_vrf_pat.py": "9cc3a6bc3aa6f0af2b0b51f324b92be8405bb2a39182fc77e707b0202cb2654e"
+  },
+  "runner_exit": 1,
+  "result": "incomplete",
+  "scope": "The console detected extra data after the end marker. The complete readback was discarded. No ARP or NAT traffic was attempted.",
+  "lan_ctrl_vlan": "off"
+}

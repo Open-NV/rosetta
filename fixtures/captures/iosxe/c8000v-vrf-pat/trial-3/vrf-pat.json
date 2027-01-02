@@ -1,0 +1,38 @@
+{
+  "arp_confirmed": [
+    0,
+    10,
+    20
+  ],
+  "complete": true,
+  "observed": [
+    [
+      10,
+      "request",
+      "6604377dfe2ba97b6c681a6858ecadfb9ec53382d8e4fabc30ed6bd3744cd1c0"
+    ],
+    [
+      20,
+      "request",
+      "cd36ded60646c19537736ded2405caca313bc130053a67aab9347549f28e5352"
+    ],
+    [
+      20,
+      "reply",
+      "3738e0bce76ceffd88e4d6602cf7203aba5ea4673c1f7b736f29ae518c39bdae"
+    ],
+    [
+      10,
+      "reply",
+      "da8048f99fb95a72b58fbfb6bc0f343fec6183c7eef7b61e4c118e82faa86d9b"
+    ]
+  ],
+  "ports": [
+    5062,
+    5063
+  ],
+  "readback_sha256": "a25ee1fb2419b022b6800d9a6aa22cb173a56ee707a0f0698dd804975f9b7d9f",
+  "schema": "opennv-c8000v-vrf-pat-v1",
+  "silent_seconds": 3,
+  "unmapped_port": 65529
+}

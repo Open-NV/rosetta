@@ -1,5 +1,6 @@
 """Cross-check the CLI selection, native readback and the packet report together."""
 
+import hashlib
 import json
 import shutil
 import subprocess
@@ -8,6 +9,7 @@ import pytest
 
 from lab.c8000v import vrf_pat_peer as peer
 from lab.c8000v.replay import INPUT, OUTPUT
+from lab.c8000v.replay_edge import verify_projection
 from lab.c8000v.replay_vrf_pat import SOURCE, verify
 from opennv_rosetta import ConfigError, check_device
 
@@ -117,3 +119,119 @@ puts [join $full_lines "\n"]
         assert run.returncode == 0 and run.stdout == BODY
     else:
         assert run.returncode == 1 and "mismatch" in run.stderr and not run.stdout
+
+
+@pytest.mark.skipif(not shutil.which("tclsh"), reason="requires Tcl")
+@pytest.mark.parametrize("mode", ["vrf-pat", "edge-traffic", "link-alerts"])
+def test_private_trunk_option_is_scoped_to_the_first_vrf_pat_nic(mode):
+    source = SOURCE.with_name("run-c8000v.exp").read_text()
+    setup = source[source.index("set rip_peer [expr") : source.index('set_stage_timeout "boot"')]
+    # Intercept the generated command before any emulator can run.
+    script = (
+        f"set env(ROSETTA_C8000V_READBACK) {mode}\n"
+        "set image fixture.qcow2\nproc spawn {args} { puts [join $args \\n] }\n" + setup
+    )
+    run = subprocess.run(["tclsh"], input=script, capture_output=True, text=True, timeout=5)
+    assert run.returncode == 0 and not run.stderr
+    args = run.stdout.splitlines()
+    trunk = ",ctrl_vlan=off" if mode == "vrf-pat" else ""
+    assert [arg for arg in args if arg.startswith("virtio-net-pci,")] == [
+        "virtio-net-pci,netdev=isolated0,mac=52:54:00:12:34:56" + trunk,
+        "virtio-net-pci,netdev=isolated1,mac=52:54:00:12:34:57",
+    ]
+    assert [arg for arg in args if arg.startswith("socket,id=")] == [
+        f"socket,id=isolated{i},udp=127.0.0.1:{21701 + i},localaddr=127.0.0.1:{21711 + i}"
+        for i in (0, 1)
+    ]
+
+
+def recorded(number):
+    folder = BASE / f"fixtures/captures/iosxe/c8000v-vrf-pat/trial-{number}"
+    meta = json.loads((folder / "provenance.json").read_bytes())
+    capture = (folder / "filtered.txt").read_bytes()
+    traffic = (folder / "vrf-pat.json").read_bytes()
+    assert meta["trial"] == number and meta["mode"] == "vrf-pat"
+    assert meta["platform"] == "iosxe" and meta["release"] == "17.18.5"
+    assert meta["removed"] and meta["resources"]["network"] == "none"
+    assert meta["filtered_sha256"] == hashlib.sha256(capture).hexdigest()
+    assert meta["observations_sha256"] == hashlib.sha256(traffic).hexdigest()
+    assert (
+        meta["runner_sha256"][meta["candidate"]] == hashlib.sha256(SOURCE.read_bytes()).hexdigest()
+    )
+    assert json.loads(traffic)["readback_sha256"] == meta["filtered_sha256"]
+    observed = verify_projection(capture, SOURCE, 29, ())
+    assert observed == (folder / "running-readback.cfg").read_text()
+    assert len(observed.splitlines()) == meta["selected_lines"] == 29
+    return meta, capture, traffic
+
+
+def test_first_guest_returned_configuration_but_failed_before_nat():
+    meta, capture, traffic = recorded(1)
+    assert meta["runner_exit"] == 1 and meta["lan_ctrl_vlan"] == "default"
+    report = json.loads(traffic)
+    assert report["arp_confirmed"] == [0] and not report["observed"] and not report["complete"]
+    with pytest.raises(ValueError):
+        verify(capture, traffic)
+
+
+def test_second_guest_discarded_noisy_console_response():
+    folder = BASE / "fixtures/captures/iosxe/c8000v-vrf-pat/trial-2"
+    meta = json.loads((folder / "provenance.json").read_bytes())
+    assert meta["trial"] == 2 and meta["runner_exit"] == 1 and meta["removed"]
+    assert meta["result"] == "incomplete" and meta["lan_ctrl_vlan"] == "off"
+    assert "filtered_sha256" not in meta and "observations_sha256" not in meta
+    assert not (folder / "filtered.txt").exists() and not (folder / "vrf-pat.json").exists()
+
+
+def test_overlapping_clients_returned_on_their_own_lan():
+    meta, capture, traffic = recorded(3)
+    assert meta["runner_exit"] == 0 and meta["result"] == "matched"
+    assert meta["lan_ctrl_vlan"] == "off"
+    assert capture == recorded(1)[1]
+    assert len(verify(capture, traffic).splitlines()) == 29
+    report = json.loads(traffic)
+    assert report["arp_confirmed"] == [0, 10, 20]
+    assert report["ports"] == [5062, 5063]
+    assert report["unmapped_port"] == 65529 and report["silent_seconds"] == 3
+    assert [(vlan, step) for vlan, step, _ in report["observed"]] == [
+        (10, "request"),
+        (20, "request"),
+        (20, "reply"),
+        (10, "reply"),
+    ]
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        "swapped-ports",
+        "same-port",
+        "missing-arp",
+        "lost-reply",
+        "wrong-tenant",
+        "no-control",
+        "incomplete",
+        "forged-digest",
+    ],
+)
+def test_recorded_exchange_rejects_drift_and_partial_evidence(change):
+    _, capture, traffic = recorded(3)
+    report = json.loads(traffic)
+    if change == "swapped-ports":
+        report["ports"].reverse()
+    elif change == "same-port":
+        report["ports"][1] = report["ports"][0]
+    elif change == "missing-arp":
+        report["arp_confirmed"].pop()
+    elif change == "lost-reply":
+        report["observed"].pop()
+    elif change == "wrong-tenant":
+        report["observed"][-1][0] = 20
+    elif change == "no-control":
+        report["silent_seconds"] = 0
+    elif change == "incomplete":
+        report["complete"] = False
+    elif change == "forged-digest":
+        report["observed"][-1][-1] = report["observed"][-2][-1]
+    with pytest.raises(ValueError):
+        peer.replay(peer.edge.encode(report), capture)
