@@ -1,0 +1,31 @@
+{
+  "platform": "eos",
+  "release": "4.35.8M",
+  "image": "cEOSarm-lab-4.35.8M.tar.xz",
+  "image_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "source": "https://www.arista.com/en/support/software-download",
+  "trial": 1,
+  "mode": "campaign-nat-static",
+  "started_utc": "2027-01-02T14:16:35Z",
+  "finished_utc": "2027-01-02T14:17:40Z",
+  "container_image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "removed": true,
+  "resources": {
+    "cpus": 1,
+    "container_memory_gib": 3,
+    "network": "none",
+    "host_mounts": false
+  },
+  "runner_revision": "565861fab5c7266fe92500930cd4c94f90e1f2d4",
+  "runner_sha256": {
+    "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+    "lab/eos/run.sh": "c766b5ae11fab757a4ae09ec64ee0dc638e811ef3ef3d4614969e738fadeb6ca",
+    "lab/eos/campaign/nat-static-v1.json": "8e2e08906c1dafbf3adfc3e94876fcd7c8d24b60f5743cad90602a20929e54ec",
+    "lab/eos/campaign/run.py": "5dfa6a4a6c02152dea842c9c682e848f52a2d6ebbcb24fa6247bdd9416b8f8e8",
+    "lab/eos/campaign/validate_report.py": "ed615afceee843de619c51e8d990aa70c40b1bc2ed29863f4c1eb633754b1553"
+  },
+  "runner_exit": 0,
+  "observations_sha256": "f835a22722117db5882d35631275fe8daa17dff28cde7edef099148cf08fe887",
+  "result": "matched",
+  "scope": "Four independent CLI attempts on the same routed Ethernet interface. Each selected rule was returned in running-config. No traffic was sent during this trial."
+}

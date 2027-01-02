@@ -1,0 +1,36 @@
+{
+  "platform": "eos",
+  "release": "4.35.8M",
+  "image": "cEOSarm-lab-4.35.8M.tar.xz",
+  "image_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "source": "https://www.arista.com/en/support/software-download",
+  "trial": 2,
+  "mode": "nat-traffic",
+  "started_utc": "2027-01-02T14:21:59Z",
+  "finished_utc": "2027-01-02T14:24:35Z",
+  "container_image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "removed": true,
+  "resources": {
+    "cpus": 1,
+    "container_memory_gib": 3,
+    "network": "none",
+    "host_mounts": false
+  },
+  "runner_revision": "a6432b9ab4cb3073551dfc342c998d42c21b8df3",
+  "runner_sha256": {
+    "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+    "lab/eos/run.sh": "d9f9e4ffc38787a4ba9ce946177bef3fb8895a85d8b585bba54169ad6b9e8cfd",
+    "lab/eos/campaign/run.py": "5dfa6a4a6c02152dea842c9c682e848f52a2d6ebbcb24fa6247bdd9416b8f8e8",
+    "lab/eos/link/acl_frames.py": "277da9d1edadbf9b9418a7496eaf1f25b30e6f89c8f233ac1007ae7737094f9d",
+    "lab/eos/link/acl_traffic.py": "562f3cd686c691cba9eaa99cf4a8e7eabd3834b994b3e20243893f0cf1797f63",
+    "lab/eos/link/nat-static.cfg": "37b510bb28c165b35db29f9e9b540bd073e0be76beadcc2b9447b07d7e609cce",
+    "lab/eos/link/nat_traffic.py": "bf53cda74bd5a9bf94cde2fe18a969ca32bab9ba60fddd60d3f80fa7cf3a6e80",
+    "lab/eos/link/nat_frames.py": "67f3a48b2c8feba24c1a0e0897cf4b10f6dee29138a3fdb11f7cd0932aa4deb3",
+    "lab/eos/static_paths/traffic.py": "3fbcdecd6e2f19343fe8104c5d6d6385f19ff25e4efe7a1ea39328281e3c1234",
+    "lab/eos/static_paths/probe.py": "2dd070b20ba97507dbf79b392bde15901ce730c5602d6ac4698f03dc3778923f"
+  },
+  "runner_exit": 1,
+  "observations_sha256": "515793758cb44f302293ece01039d94d526cf4ec4c73674d0e71689d1a2e6532",
+  "result": "mismatch",
+  "scope": "The same configuration failure recurred in a second guest. No marked UDP probe arrived with both rules, only the source rule or only the destination rule. All 12 probes arrived in each of four rounds without the rules."
+}

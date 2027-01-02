@@ -63,7 +63,7 @@ cap="$ROSETTA_CACHE_DIR/captures"
 python -m lab.c8000v.replay_vrf_filter "$cap/c8000v-readback-verified.txt" "$cap/vrf-filter.json"
 ```
 
-The [candidate](vrf-filter.cfg) adds a WAN output list to the mixed NAT example. The runner checks the interface state and both ACL directions with [show ip interface](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr/command/ipaddr-xe-3se-3850-cr-book/ipaddr-xe-3se-3850-cr-book_chapter_010.pdf#page=72) before each round. It removes only the output binding on GigabitEthernet2 and then puts it back. The list and NAT rules stay in place.
+The [recorded test](../../fixtures/captures/iosxe/c8000v-vrf-filter/README.md) includes all three rounds. The [candidate](vrf-filter.cfg) adds a WAN output list to the mixed NAT example. The runner checks the interface state and both ACL directions with [show ip interface](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr/command/ipaddr-xe-3se-3850-cr-book/ipaddr-xe-3se-3850-cr-book_chapter_010.pdf#page=72) before each round. It removes only the output binding on GigabitEthernet2 and then puts it back. The list and NAT rules stay in place.
 
 Each round sends 14 UDP probes with distinct payloads. Both translated clients must keep their assigned ports and all four hosts must receive the correct traffic on their VLAN. A probe from each excluded host should reach the WAN unchanged only during the middle round. The peer waits three seconds for each excluded probe and checks for late packets. This tests a single software release, two synthetic networks and a directly connected peer. Actual provider filtering and hardware capacity need separate tests.
 

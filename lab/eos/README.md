@@ -1,5 +1,7 @@
 # Arista cEOS isolated lab
 
+[Static NAT](../../fixtures/captures/eos/nat-static/README.md) covers four interface configuration checks and two traffic trials. All four rules were accepted. The receiver saw no marked traffic during the rounds with NAT active, including traffic outside the configured rules.
+
 [Two VXLAN networks](vxlan/README.md) check forwarding and tenant isolation with native EOS and translated Nexus configurations.
 
 [Automatic recovery and guard precedence](../../docs/openconfig-stp.md#can-a-guarded-port-recover-automatically) covers the shared and cause-specific timers, an unexpected filter result and a repeat trial on a fresh guest. Run `python -m lab.batch --eos stp-recovery` and then `python -m lab.batch --eos stp-precedence`.

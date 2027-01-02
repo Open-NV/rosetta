@@ -13,7 +13,7 @@ def _valid_rows(phase):
     rows = []
     for attempt in range(3):
         for name, (ingress, original, changed) in nat_frames.FLOWS.items():
-            endpoints = changed if phase == "configured" and changed else original
+            endpoints = changed if phase in ("configured", name + "-only") and changed else original
             label, digest = nat_frames.classify(
                 phase,
                 name,
@@ -41,12 +41,12 @@ def test_datagram_has_real_ipv4_udp_addresses_ports_and_checksums():
     assert checksum(pseudo + udp) == 0
 
 
-@pytest.mark.parametrize("phase", nat_frames.PHASES)
+@pytest.mark.parametrize("phase", nat_frames.EXTENDED)
 def test_replay_accepts_each_phase(phase):
     nat_frames.replay(phase, _valid_rows(phase))
 
 
-@pytest.mark.parametrize("phase", nat_frames.PHASES)
+@pytest.mark.parametrize("phase", nat_frames.EXTENDED)
 def test_classify_rejects_wrong_port_ttl_link_delay_and_corruption(phase):
     name = "source"
     ingress, original, _ = nat_frames.FLOWS[name]
@@ -71,7 +71,7 @@ def test_classify_rejects_wrong_port_ttl_link_delay_and_corruption(phase):
             nat_frames.classify(phase, name, 0, link, candidate)
 
 
-@pytest.mark.parametrize("phase", nat_frames.PHASES)
+@pytest.mark.parametrize("phase", nat_frames.EXTENDED)
 def test_replay_rejects_missing_delayed_or_corrupt_delivery(phase):
     rows = _valid_rows(phase)
 

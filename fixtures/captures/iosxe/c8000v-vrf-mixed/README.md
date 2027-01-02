@@ -1,6 +1,6 @@
 # Static NAT and outbound address sharing on the same WAN
 
-**Both packets excluded from NAT reached the simulated WAN with their private source address intact.** The access list in this [IOS XE configuration](../../../../lab/c8000v/vrf-mixed.cfg) selects traffic for translation. Check separate filtering rules if those packets must stay off the WAN.
+**Both packets excluded from NAT reached the simulated WAN with their private source address intact.** The access list in this [IOS XE configuration](../../../../lab/c8000v/vrf-mixed.cfg) selects traffic for translation. In the [follow-up test](../c8000v-vrf-filter/README.md), those packets reached the WAN only while its output filter was removed.
 
 ## Observed addresses
 

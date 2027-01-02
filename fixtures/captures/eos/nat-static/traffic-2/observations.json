@@ -1,0 +1,528 @@
+{
+  "network_mode": "none",
+  "rounds": [
+    {
+      "phase": "before",
+      "selected": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   ip address 192.0.2.1/24",
+        "interface Ethernet2",
+        "   no switchport",
+        "   ip address 198.51.100.1/24",
+        "ip routing"
+      ],
+      "traffic": [
+        [
+          "source",
+          "unchanged",
+          "b34a19146f51b03599d1949ca601f0ee1bb0d1d5384e247d54487c186f11f378"
+        ],
+        [
+          "source-control",
+          "unchanged",
+          "b63b46794d6372a8c26dd2cf89bc150e49bdab474c3e63166f5a967a2295c006"
+        ],
+        [
+          "destination",
+          "unchanged",
+          "c6c9100d4a059634a1ef87dc6545a8181878274679d4c34f38c3b87e7f37f6d2"
+        ],
+        [
+          "port-control",
+          "unchanged",
+          "d4fb3a51d99cfdce6d83d1a48a5405e20e8396acfa8372dd9cfa1711fe8f1b8e"
+        ],
+        [
+          "source",
+          "unchanged",
+          "c13c84a4b81c5ac24b77006bf5ac063f64ac203d33de0ab48da84650193a5fc4"
+        ],
+        [
+          "source-control",
+          "unchanged",
+          "6c8a8883d3ebf977bc0791d4b025389d402bfaf89c4f363d72b66dfdde760b77"
+        ],
+        [
+          "destination",
+          "unchanged",
+          "47a0f47c3aeddae82bdb318994b92a18fefcf3a589eae8b01c501f18321ffc32"
+        ],
+        [
+          "port-control",
+          "unchanged",
+          "cfbe76262028c8ce8b5b6d47d8d967ffdd4aa97282455f84accae93dbcd5bd50"
+        ],
+        [
+          "source",
+          "unchanged",
+          "c481df0c393c7f28d1a34c948325a431c8ca5cdc314834d5da58a3201183dc3d"
+        ],
+        [
+          "source-control",
+          "unchanged",
+          "6297e1b57f48a9e4470defd2057434ad8777bf9326d23e859f74729d81b0ac00"
+        ],
+        [
+          "destination",
+          "unchanged",
+          "c8736d0e2318c508cf758198f9143071d27a6fcb5f7edd74665d13d2c8002a71"
+        ],
+        [
+          "port-control",
+          "unchanged",
+          "2c92cd5a23355cde80041194dc5fa875119dcfe451f48720652b0e306e18e558"
+        ]
+      ]
+    },
+    {
+      "phase": "configured",
+      "selected": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   ip address 192.0.2.1/24",
+        "interface Ethernet2",
+        "   no switchport",
+        "   ip address 198.51.100.1/24",
+        "   ip nat source static 192.0.2.53 198.51.100.53",
+        "   ip nat destination static 192.0.2.55 5300 192.0.2.56 53 protocol udp",
+        "ip routing"
+      ],
+      "traffic": [
+        [
+          "source",
+          "unseen",
+          null
+        ],
+        [
+          "source-control",
+          "unseen",
+          null
+        ],
+        [
+          "destination",
+          "unseen",
+          null
+        ],
+        [
+          "port-control",
+          "unseen",
+          null
+        ],
+        [
+          "source",
+          "unseen",
+          null
+        ],
+        [
+          "source-control",
+          "unseen",
+          null
+        ],
+        [
+          "destination",
+          "unseen",
+          null
+        ],
+        [
+          "port-control",
+          "unseen",
+          null
+        ],
+        [
+          "source",
+          "unseen",
+          null
+        ],
+        [
+          "source-control",
+          "unseen",
+          null
+        ],
+        [
+          "destination",
+          "unseen",
+          null
+        ],
+        [
+          "port-control",
+          "unseen",
+          null
+        ]
+      ]
+    },
+    {
+      "phase": "removed",
+      "selected": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   ip address 192.0.2.1/24",
+        "interface Ethernet2",
+        "   no switchport",
+        "   ip address 198.51.100.1/24",
+        "ip routing"
+      ],
+      "traffic": [
+        [
+          "source",
+          "unchanged",
+          "5c89a37d5c887339812d3d1bf3e844292aa3210900524b2eaab3d302ddb92ba8"
+        ],
+        [
+          "source-control",
+          "unchanged",
+          "07179ca02f56ce028c5b9bd499bb9cd594cee3d90e42a7170763b5b175b87895"
+        ],
+        [
+          "destination",
+          "unchanged",
+          "155732ffb5bdc1674cf0775de2a1adb18a2b1bfcb87493c7828e81b4e6e46f3e"
+        ],
+        [
+          "port-control",
+          "unchanged",
+          "bd0e47ad64a5f163bf9bcb8858f95a37975632156ee0b0e843a0b8d5b821e9e4"
+        ],
+        [
+          "source",
+          "unchanged",
+          "502eda047cf336b39fc1712cd47b4bbf14fa1c6595fba2ec796c9e0fd969c7bf"
+        ],
+        [
+          "source-control",
+          "unchanged",
+          "27d1622c1db1cabc746de5898469a145469e57593f3efbdd2613427e79572fd1"
+        ],
+        [
+          "destination",
+          "unchanged",
+          "450e6a6311eaa7937e632d38fb01083bb89f978fe793a8e6757a036c183e54e8"
+        ],
+        [
+          "port-control",
+          "unchanged",
+          "09d96f9f974cbc3e7e18bc1cefb229b7621136c8278d2adb4150b1bd0bc5813d"
+        ],
+        [
+          "source",
+          "unchanged",
+          "cbe3828021668d7f4507c5e68cbf00747e22d66acd1448ec846a3d6496dd0f51"
+        ],
+        [
+          "source-control",
+          "unchanged",
+          "2b784c4c7530ed31ec4a4b8d10b9ed8e32639218e29ab57debd100868b8614d4"
+        ],
+        [
+          "destination",
+          "unchanged",
+          "db9f23f3b4d2f3959937bc11ccc677362a1e4e609471482b5bdbb6bf0675f68c"
+        ],
+        [
+          "port-control",
+          "unchanged",
+          "b1b0fc208723ab5727bc4b54e4bbbe2876eabf4be25905a717eac3cacd9ea488"
+        ]
+      ]
+    },
+    {
+      "phase": "source-only",
+      "selected": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   ip address 192.0.2.1/24",
+        "interface Ethernet2",
+        "   no switchport",
+        "   ip address 198.51.100.1/24",
+        "   ip nat source static 192.0.2.53 198.51.100.53",
+        "ip routing"
+      ],
+      "traffic": [
+        [
+          "source",
+          "unseen",
+          null
+        ],
+        [
+          "source-control",
+          "unseen",
+          null
+        ],
+        [
+          "destination",
+          "unseen",
+          null
+        ],
+        [
+          "port-control",
+          "unseen",
+          null
+        ],
+        [
+          "source",
+          "unseen",
+          null
+        ],
+        [
+          "source-control",
+          "unseen",
+          null
+        ],
+        [
+          "destination",
+          "unseen",
+          null
+        ],
+        [
+          "port-control",
+          "unseen",
+          null
+        ],
+        [
+          "source",
+          "unseen",
+          null
+        ],
+        [
+          "source-control",
+          "unseen",
+          null
+        ],
+        [
+          "destination",
+          "unseen",
+          null
+        ],
+        [
+          "port-control",
+          "unseen",
+          null
+        ]
+      ]
+    },
+    {
+      "phase": "after-source",
+      "selected": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   ip address 192.0.2.1/24",
+        "interface Ethernet2",
+        "   no switchport",
+        "   ip address 198.51.100.1/24",
+        "ip routing"
+      ],
+      "traffic": [
+        [
+          "source",
+          "unchanged",
+          "1aa919d77314d8c88f5715e121cd630f46562fef2bf275a79b1aad90cd4846ee"
+        ],
+        [
+          "source-control",
+          "unchanged",
+          "e665480058535349336de88d37643aab9d72964273369548532e9e5f557b11ee"
+        ],
+        [
+          "destination",
+          "unchanged",
+          "0b5eca9ba84a5b599fd3f62f1f89c32ee0911c379608cdf607fe2df0ee8fcf23"
+        ],
+        [
+          "port-control",
+          "unchanged",
+          "2225aa85a17e04a8cb4420cb008662ff0a4f450c2c76bcde0aef0d45402175d8"
+        ],
+        [
+          "source",
+          "unchanged",
+          "047dd6e378ab1cdfcb5a137af30f5f3aa329de1bf44b062f791d97bf6463cabb"
+        ],
+        [
+          "source-control",
+          "unchanged",
+          "8c1594d759f54f6545b6477a26cf10c13bdd15697dadd6805b29db3142560a70"
+        ],
+        [
+          "destination",
+          "unchanged",
+          "070393a99b69da8b0b2f1b9d06e69273240c47d25c0899fda6215a0d3002ed90"
+        ],
+        [
+          "port-control",
+          "unchanged",
+          "c1e0c6082c87acec1d41f48d155c8a4631ea0998cea25e2cece534b2971f7a90"
+        ],
+        [
+          "source",
+          "unchanged",
+          "5f74a2f0a79d2bb3670094455add741cfec713d8fe06b0c3109387e9e3312123"
+        ],
+        [
+          "source-control",
+          "unchanged",
+          "61e7bccd8cefff12e0a0f50f53bdf189d22608ec64213d70ba80baa1c9083e1a"
+        ],
+        [
+          "destination",
+          "unchanged",
+          "f220bb150f54f216db2c9ab4a3e5fc4498b6480514b94af9c354e2f66ca78675"
+        ],
+        [
+          "port-control",
+          "unchanged",
+          "f4124e9bd6b96214db460f1d432b33b974dc834091bb8d67c2a688720948f499"
+        ]
+      ]
+    },
+    {
+      "phase": "destination-only",
+      "selected": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   ip address 192.0.2.1/24",
+        "interface Ethernet2",
+        "   no switchport",
+        "   ip address 198.51.100.1/24",
+        "   ip nat destination static 192.0.2.55 5300 192.0.2.56 53 protocol udp",
+        "ip routing"
+      ],
+      "traffic": [
+        [
+          "source",
+          "unseen",
+          null
+        ],
+        [
+          "source-control",
+          "unseen",
+          null
+        ],
+        [
+          "destination",
+          "unseen",
+          null
+        ],
+        [
+          "port-control",
+          "unseen",
+          null
+        ],
+        [
+          "source",
+          "unseen",
+          null
+        ],
+        [
+          "source-control",
+          "unseen",
+          null
+        ],
+        [
+          "destination",
+          "unseen",
+          null
+        ],
+        [
+          "port-control",
+          "unseen",
+          null
+        ],
+        [
+          "source",
+          "unseen",
+          null
+        ],
+        [
+          "source-control",
+          "unseen",
+          null
+        ],
+        [
+          "destination",
+          "unseen",
+          null
+        ],
+        [
+          "port-control",
+          "unseen",
+          null
+        ]
+      ]
+    },
+    {
+      "phase": "after-destination",
+      "selected": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   ip address 192.0.2.1/24",
+        "interface Ethernet2",
+        "   no switchport",
+        "   ip address 198.51.100.1/24",
+        "ip routing"
+      ],
+      "traffic": [
+        [
+          "source",
+          "unchanged",
+          "a6748d0e36ae54340f63ed91c45c8f12cedf6b648cc4edca120d6d220f276eef"
+        ],
+        [
+          "source-control",
+          "unchanged",
+          "88fda26eaaa04852f807b3e40713f436c31708979d05e5dc51db3f3c3bcbfc54"
+        ],
+        [
+          "destination",
+          "unchanged",
+          "d65bf9b974be79d496232f4fe1454d5f5da0a6540ea07728c4663f452d4b2b6c"
+        ],
+        [
+          "port-control",
+          "unchanged",
+          "44f9c4ab2e8a18c61f7e5203a4900b7ac5a61a8fe6834a1932cc71c79a85df33"
+        ],
+        [
+          "source",
+          "unchanged",
+          "9f960c67b28e57ccc5de25504fb1b2bd2d78eb59b22e30fb1a4ed9038b0ef467"
+        ],
+        [
+          "source-control",
+          "unchanged",
+          "ef4cf93c937e4df53634db8ad5a53914f0f24a7b59b161ffa0d1470f8c891fcc"
+        ],
+        [
+          "destination",
+          "unchanged",
+          "1f3e68a00dc471478f5e073da9696365b7b8260ea95da34d51e9522cce809893"
+        ],
+        [
+          "port-control",
+          "unchanged",
+          "9d67a874cd07dd5893f5b5dbe93348a200d020e0d68557e0c93e76063a4d2f79"
+        ],
+        [
+          "source",
+          "unchanged",
+          "89d19bb8917b6c720dda7aee69cdb84f0c9c1900dbcb84586fe0f0f7357dbbb0"
+        ],
+        [
+          "source-control",
+          "unchanged",
+          "2cea898b6ea665375c81fd51ec4cc4fb382643d0efb05747774ec073a50092ed"
+        ],
+        [
+          "destination",
+          "unchanged",
+          "9162b73a8fcc90c1fb04b07056592c18f8eb011fe542d876d254d7208a30e80c"
+        ],
+        [
+          "port-control",
+          "unchanged",
+          "8fb47aa68baddef5a1a3b6f90025c3a8038c361b6f7082fb441503c10aa863d2"
+        ]
+      ]
+    }
+  ],
+  "complete": true
+}

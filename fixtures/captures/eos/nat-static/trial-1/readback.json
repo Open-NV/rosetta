@@ -1,0 +1,259 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-nat44-static-v1",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "eos-nat44-static-ethernet-source",
+      "expected_readback": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   ip address 198.51.100.1/24",
+        "   ip nat source static 192.0.2.10 198.51.100.10"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "no switchport",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "ip address 198.51.100.1/24",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "ip nat source static 192.0.2.10 198.51.100.10",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   ip address 198.51.100.1/24",
+        "   ip nat source static 192.0.2.10 198.51.100.10"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "eos-nat44-static-ethernet-destination",
+      "expected_readback": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   ip address 198.51.100.1/24",
+        "   ip nat destination static 198.51.100.20 192.0.2.20"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "no switchport",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "ip address 198.51.100.1/24",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "ip nat destination static 198.51.100.20 192.0.2.20",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   ip address 198.51.100.1/24",
+        "   ip nat destination static 198.51.100.20 192.0.2.20"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "eos-nat44-static-ports-destination",
+      "expected_readback": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   ip address 198.51.100.1/24",
+        "   ip nat destination static 198.51.100.30 8443 192.0.2.30 443 protocol tcp"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "no switchport",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "ip address 198.51.100.1/24",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "ip nat destination static 198.51.100.30 8443 192.0.2.30 443 protocol tcp",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   ip address 198.51.100.1/24",
+        "   ip nat destination static 198.51.100.30 8443 192.0.2.30 443 protocol tcp"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "eos-nat44-static-ports-source",
+      "expected_readback": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   ip address 198.51.100.1/24",
+        "   ip nat source static 192.0.2.40 5300 198.51.100.40 1053 protocol udp"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "no switchport",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "ip address 198.51.100.1/24",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "ip nat source static 192.0.2.40 5300 198.51.100.40 1053 protocol udp",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   ip address 198.51.100.1/24",
+        "   ip nat source static 192.0.2.40 5300 198.51.100.40 1053 protocol udp"
+      ],
+      "missing": [],
+      "status": "passed"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "passed",
+  "captured_utc": "2027-01-02T14:17:38.979019+00:00"
+}

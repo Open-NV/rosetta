@@ -1,0 +1,256 @@
+{
+  "complete": true,
+  "phases": [
+    {
+      "outbound_acl": true,
+      "packets": {
+        "arp_confirmed": 7,
+        "complete": true,
+        "controls": [
+          "silent",
+          "silent"
+        ],
+        "observed": [
+          [
+            "open",
+            10,
+            "8287b3188c17a67359748c086bbe38ef6e2d28180e45139c2a01019da9cb68db"
+          ],
+          [
+            "request",
+            20,
+            "2239984c2ec36d72be1a2bbe905738b8021c8d813674282cb3f79da3cb4a6a3d"
+          ],
+          [
+            "open",
+            20,
+            "69928eb97aab819acbe5b9915877817c5891749f2101f51def690a4742bdeb5d"
+          ],
+          [
+            "request",
+            10,
+            "c1aa5d25eadce48484f250358341e3b3b0fbae4adb49a11d0e210eefbf27f730"
+          ],
+          [
+            "answer",
+            20,
+            "c5050b1bbde6b2ec235cef3823721b26ebda1ca955e91f54404c84dcfbfa8de6"
+          ],
+          [
+            "return",
+            10,
+            "84e7c2fea317b4f5726941de14c723faa338f697b2a9d299b5171fc2dff25afd"
+          ],
+          [
+            "answer",
+            10,
+            "b677195a4b3baea3ae319c5e04b4b22981d0e332b2e831a5aaeae2fb0c4ae35d"
+          ],
+          [
+            "return",
+            20,
+            "ee10d7699ecb7aeeec7c1b7a8ec809786f24ae880c2702f5717ec922c0e4a1c5"
+          ],
+          [
+            "reuse",
+            20,
+            "b3be6a908a236597c3e1d9981a7a1ec634f93747941e8ddc3517892817e528ff"
+          ],
+          [
+            "reuse",
+            10,
+            "92237472637c1aa1b6243468f549e9836ccedd0d2ac189eb6a8e6fd571182c82"
+          ],
+          [
+            "again",
+            20,
+            "53e1c91ffd2c97f405a61651eabe1fbc9857bf478c659f7aafb8222b8c537bd9"
+          ],
+          [
+            "again",
+            10,
+            "f7c13f4dd605ddae25157fbe80f0914941d346e0b8c6b8e68ab88cb5fc03b973"
+          ]
+        ],
+        "ports": [
+          5062,
+          5063
+        ],
+        "readback_sha256": "03f5975f7324ed019e5eefe60a7a1e1539422a52cf7ce771dbc7004ce2112724",
+        "schema": "opennv-c8000v-vrf-mixed-v1"
+      },
+      "phase": "before"
+    },
+    {
+      "outbound_acl": false,
+      "packets": {
+        "arp_confirmed": 7,
+        "complete": true,
+        "controls": [
+          "untranslated",
+          "untranslated"
+        ],
+        "observed": [
+          [
+            "open",
+            10,
+            "0ee84971aecc1b58b6dadf5b3ae978e85ea5ac406ad0d55cd41a291912bd14ac"
+          ],
+          [
+            "request",
+            20,
+            "d22fb2c3d69c52968a9917675fb3c8e7633f60d5a4dbcf884e57c1915178582c"
+          ],
+          [
+            "open",
+            20,
+            "fc05c483c9d5e207f6a06298b029cd1f4c169ccae89f16f8af50fac85809fea3"
+          ],
+          [
+            "request",
+            10,
+            "7da7565a4578493ca2c5286627cc5ccc91ba7c5ea241067f7e1224f8a42c7339"
+          ],
+          [
+            "answer",
+            20,
+            "8825ebea098c2713471bd745c38458c428c35756ed75f20db3466abf736df31e"
+          ],
+          [
+            "return",
+            10,
+            "64f2f54711553f2cef79b9d83356f75baaecbcb68865168aced31045c82349ba"
+          ],
+          [
+            "answer",
+            10,
+            "a5d4be34ba31a152cb92fa74030cce331b6d90be8f4e37a00b5762b5b88b31b1"
+          ],
+          [
+            "return",
+            20,
+            "ddfaa27665d5d4c02073e649943d6e037607d729db8fd9928c611ec3dfc0e4f0"
+          ],
+          [
+            "boundary",
+            10,
+            "fe6caad1057a161278fd0e3fec2292f68cbb07291ac4eaa69d21841788f8d73c"
+          ],
+          [
+            "boundary",
+            20,
+            "391c9a85b5ea1d94ff8f84be8c8964e41e5103ec208d12b99b7f2eb072044d58"
+          ],
+          [
+            "reuse",
+            20,
+            "e3b83a378bacd2e318897e398489c69949561d619b8a0064851e108e444b6ec0"
+          ],
+          [
+            "reuse",
+            10,
+            "673bf1ec16fe57263551f03a39272e0510e3ee3dee0132a8fdb0e71d33e02f65"
+          ],
+          [
+            "again",
+            20,
+            "339a7244af6981edb7830386d5eb67f81ae54c772e068388561d3a1db85882be"
+          ],
+          [
+            "again",
+            10,
+            "e0f1ede7837e66d8fdd62c8302f3979e8d2def8d7c9d1b33cd54a913f1ab8754"
+          ]
+        ],
+        "ports": [
+          5062,
+          5063
+        ],
+        "readback_sha256": "03f5975f7324ed019e5eefe60a7a1e1539422a52cf7ce771dbc7004ce2112724",
+        "schema": "opennv-c8000v-vrf-mixed-v1"
+      },
+      "phase": "removed"
+    },
+    {
+      "outbound_acl": true,
+      "packets": {
+        "arp_confirmed": 7,
+        "complete": true,
+        "controls": [
+          "silent",
+          "silent"
+        ],
+        "observed": [
+          [
+            "open",
+            10,
+            "e3a5a6154f05a29d88204ed9373d14065a243ebc5aa78debe41e6f83ea182151"
+          ],
+          [
+            "request",
+            20,
+            "23621a8abd4d3a750399aad124fbbef9c5cd7668847dd320baaacf707b01c695"
+          ],
+          [
+            "open",
+            20,
+            "c259a739309bcd355b859749716a7816f411f3cd665073bbfc51621889b06d81"
+          ],
+          [
+            "request",
+            10,
+            "bff937ce8908028b7dcdebfe413eb78d308e01165c5a4c391d87c4e65f49c4de"
+          ],
+          [
+            "answer",
+            20,
+            "aa0a222d29940b1086fa889e2995a5f5128fb900943e4b524bfbc29946679a0a"
+          ],
+          [
+            "return",
+            10,
+            "ebcf584aba4a99f6e26e83cca50eeb7c65d84956036e1c9bfd701d7225e309d3"
+          ],
+          [
+            "answer",
+            10,
+            "5418b5c6d9a72e6ad8d03cd775c702a23f30ff9627a2995642b16abdf6e1ef8c"
+          ],
+          [
+            "return",
+            20,
+            "acae154d1fed62a3f95bc7aa4d6ad1ba7004ec2ddb090430dbc61751ed8915aa"
+          ],
+          [
+            "reuse",
+            20,
+            "96cfc352202f2f8e518cbe1670d717386729aa7574969a4c775a5301af4db7ac"
+          ],
+          [
+            "reuse",
+            10,
+            "104d3fe8f6fd940e5f719f06bef4e84f723389f75978ba1b73194535098ed1e0"
+          ],
+          [
+            "again",
+            20,
+            "af6944f2ca526d2c59cd642b14f8b414f80b913fee25221305391019e6139886"
+          ],
+          [
+            "again",
+            10,
+            "4ace8b16c5228b129846d575ec27328d678381f49194066f1dc4e27f5dd22f19"
+          ]
+        ],
+        "ports": [
+          5062,
+          5063
+        ],
+        "readback_sha256": "03f5975f7324ed019e5eefe60a7a1e1539422a52cf7ce771dbc7004ce2112724",
+        "schema": "opennv-c8000v-vrf-mixed-v1"
+      },
+      "phase": "restored"
+    }
+  ],
+  "schema": "opennv-c8000v-vrf-filter-v1"
+}

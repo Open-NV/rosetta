@@ -53,7 +53,8 @@ def selected(text, phase):
     return present
 
 
-def check(report, phases=nat_frames.EXTENDED):
+def compare(report, phases=nat_frames.EXTENDED):
+    differences = {}
     if (
         set(report) != {"network_mode", "rounds", "complete"}
         or report["network_mode"] != "none"
@@ -68,7 +69,16 @@ def check(report, phases=nat_frames.EXTENDED):
             "eos", "\n".join(expected(phase)) + "\n"
         ):
             raise ValueError("Different configuration on the routed interface")
-        nat_frames.replay(phase, row["traffic"])
+        differences[phase] = nat_frames.mismatches(phase, row["traffic"])
+    return differences
+
+
+def check(report, phases=nat_frames.EXTENDED):
+    differences = compare(report, phases)
+    if any(differences.values()):
+        raise ValueError(
+            "Unexpected UDP deliveries in " + ", ".join(p for p, n in differences.items() if n)
+        )
 
 
 def prepare(cid):
@@ -168,6 +178,9 @@ if __name__ == "__main__":
         raise SystemExit(2)
     if sys.argv[1] in ("--replay", "--replay-initial"):
         phases = nat_frames.PHASES if sys.argv[1] == "--replay-initial" else nat_frames.EXTENDED
-        check(json.loads(Path(sys.argv[2]).read_text()), phases)
+        counts = compare(json.loads(Path(sys.argv[2]).read_text()), phases)
+        for phase, count in counts.items():
+            print(f"{phase}  {12 - count} of 12 probes matched")
+        raise SystemExit(int(any(counts.values())))
     else:
         run(sys.argv[1], Path(sys.argv[2]))

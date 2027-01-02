@@ -69,18 +69,33 @@ def classify(phase, name, attempt, link, packet):
     raise ValueError("Unexpected NAT packet, checksum, or probe identifier")
 
 
+def mismatches(phase, rows):
+    """Validate each packet record before comparing its outcome with the rules."""
+    if phase not in EXTENDED or not isinstance(rows, list) or len(rows) != 3 * len(FLOWS):
+        raise ValueError("Missing or invalid observations")
+    differences = 0
+    for index, row in enumerate(rows):
+        attempt, offset = divmod(index, len(FLOWS))
+        name = tuple(FLOWS)[offset]
+        if not isinstance(row, list) or len(row) != 3 or row[0] != name:
+            raise ValueError("Out-of-order UDP evidence")
+        if row[1:] == ["unseen", None]:
+            differences += 1
+            continue
+        ingress, original, changed = FLOWS[name]
+        endpoints = {"translated": changed, "unchanged": original}.get(row[1])
+        if endpoints is None:
+            raise ValueError("Unrecognized UDP delivery")
+        packet = datagram(phase, name, attempt, endpoints, 63)
+        if tuple(row[1:]) != classify(phase, name, attempt, 3 - ingress, packet):
+            raise ValueError("Unexpected UDP packet digest")
+        should_translate = changed is not None and phase in ("configured", name + "-only")
+        differences += (row[1] == "translated") != should_translate
+    return differences
+
+
 def replay(phase, rows):
-    if phase not in EXTENDED:
-        raise ValueError("Unknown NAT phase")
-    expected = []
-    for attempt in range(3):
-        for name, (ingress, original, changed) in FLOWS.items():
-            header = changed if phase in ("configured", name + "-only") and changed else original
-            label, digest = classify(
-                phase, name, attempt, 3 - ingress, datagram(phase, name, attempt, header, 63)
-            )
-            expected.append([name, label, digest])
-    if rows != expected:
+    if mismatches(phase, rows):
         raise ValueError("Recorded UDP deliveries differ from the configured translations")
 
 

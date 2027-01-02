@@ -67,7 +67,7 @@ These checks assume the supplied path and a new connection. Interface address se
 
 ## Verify the output filter after translation
 
-An address excluded from NAT can still reach the WAN. To check both decisions, add `"egress-acl": {"name": "WAN-EGRESS", "action": "deny", "sequence": 10}` next to `expected` in a flow. Omit `egress-acl` to check translation alone.
+An address excluded from NAT can still reach the WAN. In the [IOS XE packet test](../fixtures/captures/iosxe/c8000v-vrf-filter/README.md), both untranslated hosts reached the WAN only while the output filter was removed. To check both decisions, add `"egress-acl": {"name": "WAN-EGRESS", "action": "deny", "sequence": 10}` next to `expected` in a flow. Omit `egress-acl` to check translation alone.
 
 ```sh
 rosetta check-nat iosxe lab/c8000v/vrf-filter.cfg --flows examples/iosxe-nat-vrf-filter-flows.json
@@ -277,6 +277,8 @@ The interface's `eos-static-nat` list stores each rule in order, including its d
 Verify the exact switch model, available translation resources, interactions with other rules and the return path. A configuration tied to an interface can still share hardware resources and matches with other ports. The IOS `check-nat` flow command does not evaluate EOS packet behavior.
 
 ## cEOS 4.35.8M limitation
+
+**Static NAT forwarding failed in two virtual guests.** The switch [saved four interface rules](../fixtures/captures/eos/nat-static/README.md). In the [extended test](../fixtures/captures/eos/nat-static/traffic-2/observations.json), the receiver saw all 48 UDP probes from rounds without rules. It saw none of the 36 probes sent with the source rule, destination rule or both active. This includes traffic that should have remained unchanged. The cause is unresolved. Confirm forwarding on the target hardware before use.
 
 In the [second routing feature trial](../fixtures/captures/eos/routing-features/#trial-two)
 the cEOSarm CLI reported the NAT profile command unavailable and remained
