@@ -192,7 +192,54 @@ def _bgp_order(model):
     return {**config, "afi-safi": families}
 
 
-def check(expected, *, startup, running, daemons):
+def _peer_status(models, peers, issues):
+    """Check activated unicast neighbors in a saved FRR neighbor report."""
+    _require("bgpd.conf" in models and isinstance(peers, dict))
+    config = models["bgpd.conf"][sonic_frr_bgp.ROOT]
+    expected = {n["address"]: n["remote-as"] for n in config["neighbor"]}
+    results = {}
+    for af in config["afi-safi"]:
+        name = af["name"]
+        active = af.get("activate", [])
+        if not active or name not in ("ipv4-unicast", "ipv6-unicast"):
+            continue
+        key = name.replace("-unicast", "Unicast")
+        status = results[name] = {
+            "configured": len(active),
+            "established": 0,
+            "accepted": 0,
+            "sent": 0,
+        }
+        for address in active:
+            peer = peers.get(address)
+            if not isinstance(peer, dict):
+                issues.add(name + "-neighbor-missing")
+                continue
+            if type(peer.get("remoteAs")) is not int or peer["remoteAs"] != expected[address]:
+                issues.add(name + "-remote-as-different")
+            if peer.get("bgpState") != "Established":
+                issues.add(name + "-neighbor-down")
+                continue
+            status["established"] += 1
+            families = peer.get("addressFamilyInfo")
+            info = families.get(key) if isinstance(families, dict) else None
+            if not isinstance(info, dict):
+                issues.add(name + "-family-missing")
+                continue
+            for direction in ("inbound", "outbound"):
+                if direction + "EbgpRequiresPolicy" in info:
+                    issues.add(f"{name}-{direction}-policy-required")
+            for counter in ("accepted", "sent"):
+                value = info.get(counter + "PrefixCounter")
+                if type(value) is int and 0 <= value <= 4294967295:
+                    status[counter] += value
+                else:
+                    issues.add(name + "-prefix-count-unavailable")
+    _require(results)
+    return results
+
+
+def check(expected, *, startup, running, daemons, neighbors=None):
     """Compare matching excerpts of the same switch after a single restart."""
     models = parse(expected)
     _require(all(isinstance(d, dict) and d.keys() <= set(NAMES) for d in (startup, running)))
@@ -214,4 +261,7 @@ def check(expected, *, startup, running, daemons):
         result[name] = values
     for stage, observed in (("startup", startup), ("running", running)):
         issues.update(f"{stage}-{name}-unexpected" for name in observed.keys() - models.keys())
-    return {"passed_known_checks": not issues, "files": result, "issues": sorted(issues)}
+    report = {"files": result}
+    if neighbors is not None:
+        report["neighbors"] = _peer_status(models, neighbors, issues)
+    return {"passed_known_checks": not issues, **report, "issues": sorted(issues)}

@@ -50,3 +50,36 @@ python -m lab.sonic.split.startup.replay "$work/restart/trial.json"
 ```
 
 The guest uses one CPU, 3 GiB of memory, private Ethernet pairs, the TUN device, and the NET_ADMIN and SYS_ADMIN capabilities required by the lab setup and packaged routing service. It has no external network, host mounts or published ports. The [collector](guest.py) records selected lines from the fixed example and counts other lines. It does not save the full running configuration. Use this disposable lab procedure only with the reviewed image and synthetic inputs.
+
+## Test external BGP after a restart
+
+The [filtered example](../../../../examples/sonic-split-filters/bgpd.conf) uses one IPv4 and one IPv6 session to the same external router. Each run boots a fresh switch, stages the same seven daemon files as the earlier test with two additional local BGP networks, then restarts the switch twice. The first restart has no policy. The second adds inbound and outbound prefix lists. Only the BGP file changes. The switch boots each configuration using the packaged services.
+
+The peer announces two prefixes per family, withdraws both, then announces both again. A sender behind Ethernet4 sends four marked UDP packets to each destination at every stage. The receiver behind Ethernet0 checks the source, sequence, unique trial marker and a TTL or hop limit of 63 after one routed hop. The guest supplies neighbor MAC addresses and enables forwarding. It installs no test routes on the switch. The peer and sender have their own network namespaces inside the guest.
+
+| What the switch did | Without policy | With filters |
+|---|---|---|
+| Connected IPv4 and IPv6 peers | Both up | Both up |
+| Learned routes from each family | None | One of two, removed on withdrawal and restored on readvertisement |
+| Advertised routes to each family | None | One of two local networks |
+| Delivered probes to the allowed remote addresses | 0 of 32 | 16 of 16 while advertised, 0 of 16 before or after withdrawal |
+| Delivered probes to excluded addresses | 0 of 32 | 0 of 32 |
+| Delivered probes to directly connected peer addresses | 32 of 32 | 32 of 32 |
+
+The counts are per run. The [first run](../../../../fixtures/captures/sonic/split/exchange/trial-1.json) compared the BGP table, Linux routes, SONiC application database, exports received by the peer and packets delivered across the switch. The [second run](../../../../fixtures/captures/sonic/split/exchange/trial-2.json) also recorded neighbor counters and the presence of FRR's missing-policy warnings. Both runs use the same image. They test software forwarding in one direction, with static neighbor entries. They do not verify hardware, neighbor discovery, production scale or a route's convergence time.
+
+Replay the saved results locally without Docker.
+
+```sh
+dir=fixtures/captures/sonic/split/exchange
+python -m lab.sonic.split.startup.replay --exchange "$dir/trial-1.json"
+python -m lab.sonic.split.startup.replay --exchange "$dir/trial-2.json"
+```
+
+For a fresh run, use the same pinned image and isolation described above.
+
+```sh
+work=$(mktemp -d)
+python -m lab.sonic.split.startup.run --exchange "$work/exchange"
+python -m lab.sonic.split.startup.replay --exchange "$work/exchange/trial.json"
+```

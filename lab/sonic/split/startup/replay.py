@@ -79,12 +79,15 @@ def _detail(sample, plan, phase):
     _require(result["issues"] == issues and not result["passed_known_checks"])
 
 
-def _exchange(capture, filtered):
+def _exchange(capture, filtered, observer):
     """Require the session, routes and actual packet counts at each transition."""
     _require(capture["step"] == "observed" and "error" not in capture)
     # Four global definitions belong to the two RIP files. _detail verifies
     # the actual text for each one in both samples from the same boot.
     _require(capture["tx_offload_disabled"] is True and capture["other_definitions"] == 4)
+    original = "dd48f12dfd5c0d21f1c1504341bde2138f4694c7756b2f3c2f7b354e2939cc0e"
+    counters = "368e72c58eccd8ba1272257f2fc4fc524c4f7577fec40392553e446d92996616"
+    _require(observer in (original, counters))
     rounds = capture["rounds"]
     _require(tuple(rounds) == STAGES)
     for stage, row in rounds.items():
@@ -101,6 +104,11 @@ def _exchange(capture, filtered):
                 "kernel": prefix,
                 "app_db": prefix,
             }
+            if observer == counters:
+                info = {"acceptedPrefixCounter": int(sent), "sentPrefixCounter": int(filtered)}
+                if not filtered:
+                    info.update(inboundEbgpRequiresPolicy=True, outboundEbgpRequiresPolicy=True)
+                target["neighbor"] = info
             _require(row["start"][key] == target == row["end"][key])
             _require(row["exported"][key] == ([LOCAL[version][0]] if filtered else []))
             packets = {
@@ -135,7 +143,8 @@ def verify(report, *, exchange=False):
         if phase != "baseline":
             if exchange:
                 _require(collector == second)
-                definitions = _exchange(entry["exchange"], phase == "changed")
+                observer = report["runner_sha256"]["lab/sonic/split/startup/exchange.py"]
+                definitions = _exchange(entry["exchange"], phase == "changed", observer)
             _require(
                 entry["syntax"]
                 == {d: {"exit": 0, "diagnostics": False, "executable": True} for d in FILES}

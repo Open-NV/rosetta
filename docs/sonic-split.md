@@ -101,3 +101,18 @@ rosetta check-sonic-split planned --startup saved --running active --daemons dae
 ```
 
 The report shows each file as matched, different, missing, empty or unsupported. It checks that Zebra, the management daemon and each requested routing service respond. The report omits addresses, policies and raw device text. Exit status 0 means all comparisons passed, 1 means a difference or missing evidence, and 2 means invalid input. Separately verify neighbor state, installed paths and traffic, including after withdrawals.
+
+### Catch an established neighbor that is blocking routes
+
+Save `vtysh -c 'show bgp neighbors json'` on the same switch and from the same boot. Keep that file private. It can contain sensitive details. Include it in the comparison.
+
+```sh
+rosetta check-sonic-split planned --startup saved --running active \
+  --daemons daemons.txt --neighbors neighbors.json
+```
+
+For each explicitly activated unicast neighbor, Rosetta checks the remote AS, the session state and the address family. A missing policy warning from FRR fails the check even if the two routers are connected. The report totals configured and established peers and accepted and sent prefixes by family. Counts are summed over peers. A prefix received from two peers counts twice.
+
+Zero prefixes can be intentional. Verify the expected routes and packet path separately. Without `--neighbors`, the command checks configuration and responding services only. When BGP and RIP files define a prefix list with the same name and address family, their entries must agree.
+
+See the [virtual switch experiment](../lab/sonic/split/startup/README.md#test-external-bgp-after-a-restart) for the route and packet evidence.

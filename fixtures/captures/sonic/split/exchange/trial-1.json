@@ -1,0 +1,1322 @@
+{
+  "build": "master.1318746-cbd805516",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "archive_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "started_utc": "2027-01-02T15:30:37+00:00",
+  "input_sha256": {
+    "installed": "d52a65f115171d905b5182e6c40cc2ef857481572ed81e90833ebe4590912e98",
+    "changed": "7e1e8c790346fde483744da6ee050f8485a07dc859c484848f50279ecd820b59"
+  },
+  "runner_sha256": {
+    "lab/sonic/split/startup/run.py": "4957ee30908dbfb39af770c79d9c7284bf878aae3cd4a771a6a404a01bc70b51",
+    "lab/sonic/split/startup/guest.py": "7b70c7b8c8465e72a05e44e2d676e40acc8fa3f8b7e6c3f86b7c46b343dc416d",
+    "lab/sonic/acl_redirect/boot.sh": "36dab10873e865b1a04bb8bb3306697d55ab16ddf08ce5578d4319fd865ac664",
+    "lab/sonic/split/startup/exchange.py": "dd48f12dfd5c0d21f1c1504341bde2138f4694c7756b2f3c2f7b354e2939cc0e",
+    "lab/sonic/split/startup/peer.py": "08ea2ca880d94d40cc7d6ddaf899d2b6d81ca3129583603da5e3f2037b619e9b",
+    "lab/sonic/split/startup/delivery.py": "77b5e497d2f672c7499164e0aee49534065101ea4a22fb7b3d3b1caf34ef083b",
+    "lab/eos/peer/peer_worker.py": "2aef2c864a3063ae57e6770f7a1033e7bbe325e129e9186cce77c2af80b2ff19",
+    "lab/eos/ipv6/peer_worker.py": "69a9e5b55360475a7cfd1ab4995b2dd14639e7ec2ac679faf23e70892b7babb1",
+    "lab/vyos/bgp_transit/peer.py": "82390984e6afbf1b5d52fc43302a7fc83ca273755344bb2c5fe5a71bd9bf8787"
+  },
+  "network": "none",
+  "stages": {
+    "baseline": {
+      "step": "observed",
+      "registered": [
+        "bgpd",
+        "mgmtd",
+        "staticd",
+        "zebra"
+      ],
+      "samples": [
+        {
+          "saved_database_matches": false,
+          "active_tables": {
+            "PORT": false,
+            "INTERFACE": false,
+            "DEVICE_METADATA": false
+          },
+          "saved_files": {
+            "bgpd": "absent",
+            "eigrpd": "absent",
+            "isisd": "absent",
+            "ospfd": "absent",
+            "ospf6d": "absent",
+            "ripd": "absent",
+            "ripngd": "absent"
+          },
+          "responding": [
+            "bgpd",
+            "mgmtd",
+            "staticd",
+            "zebra"
+          ],
+          "router_sections": [],
+          "selected_bgp": [],
+          "processes": [
+            "bgpd",
+            "mgmtd",
+            "staticd",
+            "zebra"
+          ],
+          "udp_bound": {
+            "ripd": false,
+            "ripngd": false
+          },
+          "rip": {
+            "ripd": {
+              "selected": [],
+              "other": 0
+            },
+            "ripngd": {
+              "selected": [],
+              "other": 0
+            }
+          },
+          "bgp": {},
+          "other_bgp_lines": 0
+        },
+        {
+          "saved_database_matches": false,
+          "active_tables": {
+            "PORT": false,
+            "INTERFACE": false,
+            "DEVICE_METADATA": false
+          },
+          "saved_files": {
+            "bgpd": "absent",
+            "eigrpd": "absent",
+            "isisd": "absent",
+            "ospfd": "absent",
+            "ospf6d": "absent",
+            "ripd": "absent",
+            "ripngd": "absent"
+          },
+          "responding": [
+            "bgpd",
+            "mgmtd",
+            "staticd",
+            "zebra"
+          ],
+          "router_sections": [],
+          "selected_bgp": [],
+          "processes": [
+            "bgpd",
+            "mgmtd",
+            "staticd",
+            "zebra"
+          ],
+          "udp_bound": {
+            "ripd": false,
+            "ripngd": false
+          },
+          "rip": {
+            "ripd": {
+              "selected": [],
+              "other": 0
+            },
+            "ripngd": {
+              "selected": [],
+              "other": 0
+            }
+          },
+          "bgp": {},
+          "other_bgp_lines": 0
+        }
+      ]
+    },
+    "installed": {
+      "step": "observed",
+      "registered": [
+        "bgpd",
+        "mgmtd",
+        "staticd",
+        "zebra"
+      ],
+      "samples": [
+        {
+          "saved_database_matches": true,
+          "active_tables": {
+            "PORT": true,
+            "INTERFACE": true,
+            "DEVICE_METADATA": true
+          },
+          "saved_files": {
+            "bgpd": "matched",
+            "eigrpd": "matched",
+            "isisd": "matched",
+            "ospfd": "matched",
+            "ospf6d": "matched",
+            "ripd": "matched",
+            "ripngd": "matched"
+          },
+          "responding": [
+            "bgpd",
+            "mgmtd",
+            "staticd",
+            "zebra"
+          ],
+          "router_sections": [
+            "bgpd",
+            "ripd",
+            "ripngd"
+          ],
+          "selected_bgp": [
+            "router bgp 64512",
+            " bgp router-id 192.0.2.2",
+            " no bgp default ipv4-unicast",
+            " neighbor 192.0.2.1 remote-as 64513",
+            " neighbor 2001:db8:12::1 remote-as 64513",
+            " address-family ipv4 unicast",
+            "  network 192.0.2.0/30",
+            "  network 203.0.113.0/24",
+            "  neighbor 192.0.2.1 activate",
+            " exit-address-family",
+            " address-family ipv6 unicast",
+            "  network 2001:db8:12::/64",
+            "  network 2001:db8:34::/64",
+            "  neighbor 2001:db8:12::1 activate",
+            " exit-address-family",
+            "exit"
+          ],
+          "processes": [
+            "bgpd",
+            "mgmtd",
+            "staticd",
+            "zebra"
+          ],
+          "udp_bound": {
+            "ripd": false,
+            "ripngd": false
+          },
+          "rip": {
+            "ripd": {
+              "selected": [
+                "ip prefix-list PARTNER-IN seq 10 permit 198.51.100.0/24",
+                "ip prefix-list PARTNER-OUT seq 10 permit 203.0.113.0/24",
+                "router rip",
+                " network Ethernet0",
+                " network Ethernet4",
+                " passive-interface Ethernet4",
+                " distribute-list prefix PARTNER-IN in Ethernet0",
+                " distribute-list prefix PARTNER-OUT out Ethernet0",
+                " version 2"
+              ],
+              "other": 0
+            },
+            "ripngd": {
+              "selected": [
+                "ipv6 prefix-list PARTNER-IN seq 10 permit 2001:db8:56::/64",
+                "ipv6 prefix-list PARTNER-OUT seq 10 permit 2001:db8:34::/64",
+                "router ripng",
+                " network Ethernet0",
+                " network Ethernet4",
+                " passive-interface Ethernet4",
+                " ipv6 distribute-list prefix PARTNER-IN in Ethernet0",
+                " ipv6 distribute-list prefix PARTNER-OUT out Ethernet0"
+              ],
+              "other": 0
+            }
+          },
+          "bgp": {
+            "ipv4": {
+              "configured": true,
+              "established": false,
+              "remote_as": 64513,
+              "in_bgp_table": true
+            },
+            "ipv6": {
+              "configured": true,
+              "established": false,
+              "remote_as": 64513,
+              "in_bgp_table": true
+            }
+          },
+          "other_bgp_lines": 0
+        },
+        {
+          "saved_database_matches": true,
+          "active_tables": {
+            "PORT": true,
+            "INTERFACE": true,
+            "DEVICE_METADATA": true
+          },
+          "saved_files": {
+            "bgpd": "matched",
+            "eigrpd": "matched",
+            "isisd": "matched",
+            "ospfd": "matched",
+            "ospf6d": "matched",
+            "ripd": "matched",
+            "ripngd": "matched"
+          },
+          "responding": [
+            "bgpd",
+            "mgmtd",
+            "staticd",
+            "zebra"
+          ],
+          "router_sections": [
+            "bgpd",
+            "ripd",
+            "ripngd"
+          ],
+          "selected_bgp": [
+            "router bgp 64512",
+            " bgp router-id 192.0.2.2",
+            " no bgp default ipv4-unicast",
+            " neighbor 192.0.2.1 remote-as 64513",
+            " neighbor 2001:db8:12::1 remote-as 64513",
+            " address-family ipv4 unicast",
+            "  network 192.0.2.0/30",
+            "  network 203.0.113.0/24",
+            "  neighbor 192.0.2.1 activate",
+            " exit-address-family",
+            " address-family ipv6 unicast",
+            "  network 2001:db8:12::/64",
+            "  network 2001:db8:34::/64",
+            "  neighbor 2001:db8:12::1 activate",
+            " exit-address-family",
+            "exit"
+          ],
+          "processes": [
+            "bgpd",
+            "mgmtd",
+            "staticd",
+            "zebra"
+          ],
+          "udp_bound": {
+            "ripd": false,
+            "ripngd": false
+          },
+          "rip": {
+            "ripd": {
+              "selected": [
+                "ip prefix-list PARTNER-IN seq 10 permit 198.51.100.0/24",
+                "ip prefix-list PARTNER-OUT seq 10 permit 203.0.113.0/24",
+                "router rip",
+                " network Ethernet0",
+                " network Ethernet4",
+                " passive-interface Ethernet4",
+                " distribute-list prefix PARTNER-IN in Ethernet0",
+                " distribute-list prefix PARTNER-OUT out Ethernet0",
+                " version 2"
+              ],
+              "other": 0
+            },
+            "ripngd": {
+              "selected": [
+                "ipv6 prefix-list PARTNER-IN seq 10 permit 2001:db8:56::/64",
+                "ipv6 prefix-list PARTNER-OUT seq 10 permit 2001:db8:34::/64",
+                "router ripng",
+                " network Ethernet0",
+                " network Ethernet4",
+                " passive-interface Ethernet4",
+                " ipv6 distribute-list prefix PARTNER-IN in Ethernet0",
+                " ipv6 distribute-list prefix PARTNER-OUT out Ethernet0"
+              ],
+              "other": 0
+            }
+          },
+          "bgp": {
+            "ipv4": {
+              "configured": true,
+              "established": false,
+              "remote_as": 64513,
+              "in_bgp_table": true
+            },
+            "ipv6": {
+              "configured": true,
+              "established": false,
+              "remote_as": 64513,
+              "in_bgp_table": true
+            }
+          },
+          "other_bgp_lines": 0
+        }
+      ],
+      "syntax": {
+        "bgpd": {
+          "exit": 0,
+          "diagnostics": false,
+          "executable": true
+        },
+        "eigrpd": {
+          "exit": 0,
+          "diagnostics": false,
+          "executable": true
+        },
+        "isisd": {
+          "exit": 0,
+          "diagnostics": false,
+          "executable": true
+        },
+        "ospfd": {
+          "exit": 0,
+          "diagnostics": false,
+          "executable": true
+        },
+        "ospf6d": {
+          "exit": 0,
+          "diagnostics": false,
+          "executable": true
+        },
+        "ripd": {
+          "exit": 0,
+          "diagnostics": false,
+          "executable": true
+        },
+        "ripngd": {
+          "exit": 0,
+          "diagnostics": false,
+          "executable": true
+        }
+      },
+      "exchange": {
+        "step": "observed",
+        "tx_offload_disabled": true,
+        "definitions": [],
+        "other_definitions": 4,
+        "rounds": {
+          "before": {
+            "start": {
+              "4": {
+                "established": true,
+                "local": [
+                  "192.0.2.0/30",
+                  "203.0.113.0/24"
+                ],
+                "learned": [],
+                "kernel": [],
+                "app_db": []
+              },
+              "6": {
+                "established": true,
+                "local": [
+                  "2001:db8:12::/64",
+                  "2001:db8:34::/64"
+                ],
+                "learned": [],
+                "kernel": [],
+                "app_db": []
+              }
+            },
+            "exported": {
+              "4": [],
+              "6": []
+            },
+            "received": {
+              "4": {
+                "control": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "allowed": [],
+                "denied": []
+              },
+              "6": {
+                "control": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "allowed": [],
+                "denied": []
+              }
+            },
+            "end": {
+              "4": {
+                "established": true,
+                "local": [
+                  "192.0.2.0/30",
+                  "203.0.113.0/24"
+                ],
+                "learned": [],
+                "kernel": [],
+                "app_db": []
+              },
+              "6": {
+                "established": true,
+                "local": [
+                  "2001:db8:12::/64",
+                  "2001:db8:34::/64"
+                ],
+                "learned": [],
+                "kernel": [],
+                "app_db": []
+              }
+            }
+          },
+          "advertised": {
+            "start": {
+              "4": {
+                "established": true,
+                "local": [
+                  "192.0.2.0/30",
+                  "203.0.113.0/24"
+                ],
+                "learned": [],
+                "kernel": [],
+                "app_db": []
+              },
+              "6": {
+                "established": true,
+                "local": [
+                  "2001:db8:12::/64",
+                  "2001:db8:34::/64"
+                ],
+                "learned": [],
+                "kernel": [],
+                "app_db": []
+              }
+            },
+            "exported": {
+              "4": [],
+              "6": []
+            },
+            "received": {
+              "4": {
+                "control": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "allowed": [],
+                "denied": []
+              },
+              "6": {
+                "control": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "allowed": [],
+                "denied": []
+              }
+            },
+            "end": {
+              "4": {
+                "established": true,
+                "local": [
+                  "192.0.2.0/30",
+                  "203.0.113.0/24"
+                ],
+                "learned": [],
+                "kernel": [],
+                "app_db": []
+              },
+              "6": {
+                "established": true,
+                "local": [
+                  "2001:db8:12::/64",
+                  "2001:db8:34::/64"
+                ],
+                "learned": [],
+                "kernel": [],
+                "app_db": []
+              }
+            }
+          },
+          "withdrawn": {
+            "start": {
+              "4": {
+                "established": true,
+                "local": [
+                  "192.0.2.0/30",
+                  "203.0.113.0/24"
+                ],
+                "learned": [],
+                "kernel": [],
+                "app_db": []
+              },
+              "6": {
+                "established": true,
+                "local": [
+                  "2001:db8:12::/64",
+                  "2001:db8:34::/64"
+                ],
+                "learned": [],
+                "kernel": [],
+                "app_db": []
+              }
+            },
+            "exported": {
+              "4": [],
+              "6": []
+            },
+            "received": {
+              "4": {
+                "control": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "allowed": [],
+                "denied": []
+              },
+              "6": {
+                "control": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "allowed": [],
+                "denied": []
+              }
+            },
+            "end": {
+              "4": {
+                "established": true,
+                "local": [
+                  "192.0.2.0/30",
+                  "203.0.113.0/24"
+                ],
+                "learned": [],
+                "kernel": [],
+                "app_db": []
+              },
+              "6": {
+                "established": true,
+                "local": [
+                  "2001:db8:12::/64",
+                  "2001:db8:34::/64"
+                ],
+                "learned": [],
+                "kernel": [],
+                "app_db": []
+              }
+            }
+          },
+          "restored": {
+            "start": {
+              "4": {
+                "established": true,
+                "local": [
+                  "192.0.2.0/30",
+                  "203.0.113.0/24"
+                ],
+                "learned": [],
+                "kernel": [],
+                "app_db": []
+              },
+              "6": {
+                "established": true,
+                "local": [
+                  "2001:db8:12::/64",
+                  "2001:db8:34::/64"
+                ],
+                "learned": [],
+                "kernel": [],
+                "app_db": []
+              }
+            },
+            "exported": {
+              "4": [],
+              "6": []
+            },
+            "received": {
+              "4": {
+                "control": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "allowed": [],
+                "denied": []
+              },
+              "6": {
+                "control": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "allowed": [],
+                "denied": []
+              }
+            },
+            "end": {
+              "4": {
+                "established": true,
+                "local": [
+                  "192.0.2.0/30",
+                  "203.0.113.0/24"
+                ],
+                "learned": [],
+                "kernel": [],
+                "app_db": []
+              },
+              "6": {
+                "established": true,
+                "local": [
+                  "2001:db8:12::/64",
+                  "2001:db8:34::/64"
+                ],
+                "learned": [],
+                "kernel": [],
+                "app_db": []
+              }
+            }
+          }
+        }
+      }
+    },
+    "changed": {
+      "step": "observed",
+      "registered": [
+        "bgpd",
+        "mgmtd",
+        "staticd",
+        "zebra"
+      ],
+      "samples": [
+        {
+          "saved_database_matches": true,
+          "active_tables": {
+            "PORT": true,
+            "INTERFACE": true,
+            "DEVICE_METADATA": true
+          },
+          "saved_files": {
+            "bgpd": "matched",
+            "eigrpd": "matched",
+            "isisd": "matched",
+            "ospfd": "matched",
+            "ospf6d": "matched",
+            "ripd": "matched",
+            "ripngd": "matched"
+          },
+          "responding": [
+            "bgpd",
+            "mgmtd",
+            "staticd",
+            "zebra"
+          ],
+          "router_sections": [
+            "bgpd",
+            "ripd",
+            "ripngd"
+          ],
+          "selected_bgp": [
+            "router bgp 64512",
+            " bgp router-id 192.0.2.2",
+            " no bgp default ipv4-unicast",
+            " neighbor 192.0.2.1 remote-as 64513",
+            " neighbor 2001:db8:12::1 remote-as 64513",
+            " address-family ipv4 unicast",
+            "  network 192.0.2.0/30",
+            "  network 203.0.113.0/24",
+            "  neighbor 192.0.2.1 activate",
+            "  neighbor 192.0.2.1 prefix-list IN4 in",
+            "  neighbor 192.0.2.1 prefix-list OUT4 out",
+            " exit-address-family",
+            " address-family ipv6 unicast",
+            "  network 2001:db8:12::/64",
+            "  network 2001:db8:34::/64",
+            "  neighbor 2001:db8:12::1 activate",
+            "  neighbor 2001:db8:12::1 prefix-list IN6 in",
+            "  neighbor 2001:db8:12::1 prefix-list OUT6 out",
+            " exit-address-family",
+            "exit"
+          ],
+          "processes": [
+            "bgpd",
+            "mgmtd",
+            "staticd",
+            "zebra"
+          ],
+          "udp_bound": {
+            "ripd": false,
+            "ripngd": false
+          },
+          "rip": {
+            "ripd": {
+              "selected": [
+                "ip prefix-list PARTNER-IN seq 10 permit 198.51.100.0/24",
+                "ip prefix-list PARTNER-OUT seq 10 permit 203.0.113.0/24",
+                "router rip",
+                " network Ethernet0",
+                " network Ethernet4",
+                " passive-interface Ethernet4",
+                " distribute-list prefix PARTNER-IN in Ethernet0",
+                " distribute-list prefix PARTNER-OUT out Ethernet0",
+                " version 2"
+              ],
+              "other": 4
+            },
+            "ripngd": {
+              "selected": [
+                "ipv6 prefix-list PARTNER-IN seq 10 permit 2001:db8:56::/64",
+                "ipv6 prefix-list PARTNER-OUT seq 10 permit 2001:db8:34::/64",
+                "router ripng",
+                " network Ethernet0",
+                " network Ethernet4",
+                " passive-interface Ethernet4",
+                " ipv6 distribute-list prefix PARTNER-IN in Ethernet0",
+                " ipv6 distribute-list prefix PARTNER-OUT out Ethernet0"
+              ],
+              "other": 4
+            }
+          },
+          "bgp": {
+            "ipv4": {
+              "configured": true,
+              "established": false,
+              "remote_as": 64513,
+              "in_bgp_table": true
+            },
+            "ipv6": {
+              "configured": true,
+              "established": false,
+              "remote_as": 64513,
+              "in_bgp_table": true
+            }
+          },
+          "other_bgp_lines": 0
+        },
+        {
+          "saved_database_matches": true,
+          "active_tables": {
+            "PORT": true,
+            "INTERFACE": true,
+            "DEVICE_METADATA": true
+          },
+          "saved_files": {
+            "bgpd": "matched",
+            "eigrpd": "matched",
+            "isisd": "matched",
+            "ospfd": "matched",
+            "ospf6d": "matched",
+            "ripd": "matched",
+            "ripngd": "matched"
+          },
+          "responding": [
+            "bgpd",
+            "mgmtd",
+            "staticd",
+            "zebra"
+          ],
+          "router_sections": [
+            "bgpd",
+            "ripd",
+            "ripngd"
+          ],
+          "selected_bgp": [
+            "router bgp 64512",
+            " bgp router-id 192.0.2.2",
+            " no bgp default ipv4-unicast",
+            " neighbor 192.0.2.1 remote-as 64513",
+            " neighbor 2001:db8:12::1 remote-as 64513",
+            " address-family ipv4 unicast",
+            "  network 192.0.2.0/30",
+            "  network 203.0.113.0/24",
+            "  neighbor 192.0.2.1 activate",
+            "  neighbor 192.0.2.1 prefix-list IN4 in",
+            "  neighbor 192.0.2.1 prefix-list OUT4 out",
+            " exit-address-family",
+            " address-family ipv6 unicast",
+            "  network 2001:db8:12::/64",
+            "  network 2001:db8:34::/64",
+            "  neighbor 2001:db8:12::1 activate",
+            "  neighbor 2001:db8:12::1 prefix-list IN6 in",
+            "  neighbor 2001:db8:12::1 prefix-list OUT6 out",
+            " exit-address-family",
+            "exit"
+          ],
+          "processes": [
+            "bgpd",
+            "mgmtd",
+            "staticd",
+            "zebra"
+          ],
+          "udp_bound": {
+            "ripd": false,
+            "ripngd": false
+          },
+          "rip": {
+            "ripd": {
+              "selected": [
+                "ip prefix-list PARTNER-IN seq 10 permit 198.51.100.0/24",
+                "ip prefix-list PARTNER-OUT seq 10 permit 203.0.113.0/24",
+                "router rip",
+                " network Ethernet0",
+                " network Ethernet4",
+                " passive-interface Ethernet4",
+                " distribute-list prefix PARTNER-IN in Ethernet0",
+                " distribute-list prefix PARTNER-OUT out Ethernet0",
+                " version 2"
+              ],
+              "other": 4
+            },
+            "ripngd": {
+              "selected": [
+                "ipv6 prefix-list PARTNER-IN seq 10 permit 2001:db8:56::/64",
+                "ipv6 prefix-list PARTNER-OUT seq 10 permit 2001:db8:34::/64",
+                "router ripng",
+                " network Ethernet0",
+                " network Ethernet4",
+                " passive-interface Ethernet4",
+                " ipv6 distribute-list prefix PARTNER-IN in Ethernet0",
+                " ipv6 distribute-list prefix PARTNER-OUT out Ethernet0"
+              ],
+              "other": 4
+            }
+          },
+          "bgp": {
+            "ipv4": {
+              "configured": true,
+              "established": false,
+              "remote_as": 64513,
+              "in_bgp_table": true
+            },
+            "ipv6": {
+              "configured": true,
+              "established": false,
+              "remote_as": 64513,
+              "in_bgp_table": true
+            }
+          },
+          "other_bgp_lines": 0
+        }
+      ],
+      "syntax": {
+        "bgpd": {
+          "exit": 0,
+          "diagnostics": false,
+          "executable": true
+        },
+        "eigrpd": {
+          "exit": 0,
+          "diagnostics": false,
+          "executable": true
+        },
+        "isisd": {
+          "exit": 0,
+          "diagnostics": false,
+          "executable": true
+        },
+        "ospfd": {
+          "exit": 0,
+          "diagnostics": false,
+          "executable": true
+        },
+        "ospf6d": {
+          "exit": 0,
+          "diagnostics": false,
+          "executable": true
+        },
+        "ripd": {
+          "exit": 0,
+          "diagnostics": false,
+          "executable": true
+        },
+        "ripngd": {
+          "exit": 0,
+          "diagnostics": false,
+          "executable": true
+        }
+      },
+      "exchange": {
+        "step": "observed",
+        "tx_offload_disabled": true,
+        "definitions": [
+          "ip prefix-list IN4 seq 10 permit 198.51.100.0/25",
+          "ip prefix-list IN4 seq 20 deny 0.0.0.0/0 le 32",
+          "ip prefix-list OUT4 seq 10 permit 203.0.113.0/24",
+          "ip prefix-list OUT4 seq 20 deny 0.0.0.0/0 le 32",
+          "ipv6 prefix-list IN6 seq 10 permit 2001:db8:56::/64",
+          "ipv6 prefix-list IN6 seq 20 deny ::/0 le 128",
+          "ipv6 prefix-list OUT6 seq 10 permit 2001:db8:34::/64",
+          "ipv6 prefix-list OUT6 seq 20 deny ::/0 le 128"
+        ],
+        "other_definitions": 4,
+        "rounds": {
+          "before": {
+            "start": {
+              "4": {
+                "established": true,
+                "local": [
+                  "192.0.2.0/30",
+                  "203.0.113.0/24"
+                ],
+                "learned": [],
+                "kernel": [],
+                "app_db": []
+              },
+              "6": {
+                "established": true,
+                "local": [
+                  "2001:db8:12::/64",
+                  "2001:db8:34::/64"
+                ],
+                "learned": [],
+                "kernel": [],
+                "app_db": []
+              }
+            },
+            "exported": {
+              "4": [
+                "203.0.113.0/24"
+              ],
+              "6": [
+                "2001:db8:34::/64"
+              ]
+            },
+            "received": {
+              "4": {
+                "control": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "allowed": [],
+                "denied": []
+              },
+              "6": {
+                "control": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "allowed": [],
+                "denied": []
+              }
+            },
+            "end": {
+              "4": {
+                "established": true,
+                "local": [
+                  "192.0.2.0/30",
+                  "203.0.113.0/24"
+                ],
+                "learned": [],
+                "kernel": [],
+                "app_db": []
+              },
+              "6": {
+                "established": true,
+                "local": [
+                  "2001:db8:12::/64",
+                  "2001:db8:34::/64"
+                ],
+                "learned": [],
+                "kernel": [],
+                "app_db": []
+              }
+            }
+          },
+          "advertised": {
+            "start": {
+              "4": {
+                "established": true,
+                "local": [
+                  "192.0.2.0/30",
+                  "203.0.113.0/24"
+                ],
+                "learned": [
+                  "198.51.100.0/25"
+                ],
+                "kernel": [
+                  "198.51.100.0/25"
+                ],
+                "app_db": [
+                  "198.51.100.0/25"
+                ]
+              },
+              "6": {
+                "established": true,
+                "local": [
+                  "2001:db8:12::/64",
+                  "2001:db8:34::/64"
+                ],
+                "learned": [
+                  "2001:db8:56::/64"
+                ],
+                "kernel": [
+                  "2001:db8:56::/64"
+                ],
+                "app_db": [
+                  "2001:db8:56::/64"
+                ]
+              }
+            },
+            "exported": {
+              "4": [
+                "203.0.113.0/24"
+              ],
+              "6": [
+                "2001:db8:34::/64"
+              ]
+            },
+            "received": {
+              "4": {
+                "control": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "allowed": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "denied": []
+              },
+              "6": {
+                "control": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "allowed": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "denied": []
+              }
+            },
+            "end": {
+              "4": {
+                "established": true,
+                "local": [
+                  "192.0.2.0/30",
+                  "203.0.113.0/24"
+                ],
+                "learned": [
+                  "198.51.100.0/25"
+                ],
+                "kernel": [
+                  "198.51.100.0/25"
+                ],
+                "app_db": [
+                  "198.51.100.0/25"
+                ]
+              },
+              "6": {
+                "established": true,
+                "local": [
+                  "2001:db8:12::/64",
+                  "2001:db8:34::/64"
+                ],
+                "learned": [
+                  "2001:db8:56::/64"
+                ],
+                "kernel": [
+                  "2001:db8:56::/64"
+                ],
+                "app_db": [
+                  "2001:db8:56::/64"
+                ]
+              }
+            }
+          },
+          "withdrawn": {
+            "start": {
+              "4": {
+                "established": true,
+                "local": [
+                  "192.0.2.0/30",
+                  "203.0.113.0/24"
+                ],
+                "learned": [],
+                "kernel": [],
+                "app_db": []
+              },
+              "6": {
+                "established": true,
+                "local": [
+                  "2001:db8:12::/64",
+                  "2001:db8:34::/64"
+                ],
+                "learned": [],
+                "kernel": [],
+                "app_db": []
+              }
+            },
+            "exported": {
+              "4": [
+                "203.0.113.0/24"
+              ],
+              "6": [
+                "2001:db8:34::/64"
+              ]
+            },
+            "received": {
+              "4": {
+                "control": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "allowed": [],
+                "denied": []
+              },
+              "6": {
+                "control": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "allowed": [],
+                "denied": []
+              }
+            },
+            "end": {
+              "4": {
+                "established": true,
+                "local": [
+                  "192.0.2.0/30",
+                  "203.0.113.0/24"
+                ],
+                "learned": [],
+                "kernel": [],
+                "app_db": []
+              },
+              "6": {
+                "established": true,
+                "local": [
+                  "2001:db8:12::/64",
+                  "2001:db8:34::/64"
+                ],
+                "learned": [],
+                "kernel": [],
+                "app_db": []
+              }
+            }
+          },
+          "restored": {
+            "start": {
+              "4": {
+                "established": true,
+                "local": [
+                  "192.0.2.0/30",
+                  "203.0.113.0/24"
+                ],
+                "learned": [
+                  "198.51.100.0/25"
+                ],
+                "kernel": [
+                  "198.51.100.0/25"
+                ],
+                "app_db": [
+                  "198.51.100.0/25"
+                ]
+              },
+              "6": {
+                "established": true,
+                "local": [
+                  "2001:db8:12::/64",
+                  "2001:db8:34::/64"
+                ],
+                "learned": [
+                  "2001:db8:56::/64"
+                ],
+                "kernel": [
+                  "2001:db8:56::/64"
+                ],
+                "app_db": [
+                  "2001:db8:56::/64"
+                ]
+              }
+            },
+            "exported": {
+              "4": [
+                "203.0.113.0/24"
+              ],
+              "6": [
+                "2001:db8:34::/64"
+              ]
+            },
+            "received": {
+              "4": {
+                "control": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "allowed": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "denied": []
+              },
+              "6": {
+                "control": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "allowed": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "denied": []
+              }
+            },
+            "end": {
+              "4": {
+                "established": true,
+                "local": [
+                  "192.0.2.0/30",
+                  "203.0.113.0/24"
+                ],
+                "learned": [
+                  "198.51.100.0/25"
+                ],
+                "kernel": [
+                  "198.51.100.0/25"
+                ],
+                "app_db": [
+                  "198.51.100.0/25"
+                ]
+              },
+              "6": {
+                "established": true,
+                "local": [
+                  "2001:db8:12::/64",
+                  "2001:db8:34::/64"
+                ],
+                "learned": [
+                  "2001:db8:56::/64"
+                ],
+                "kernel": [
+                  "2001:db8:56::/64"
+                ],
+                "app_db": [
+                  "2001:db8:56::/64"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "removed": true,
+  "finished_utc": "2027-01-02T15:34:43+00:00",
+  "runner_revision": "068fb9157ad66a132ec8123978f59f0cb7da4d44"
+}

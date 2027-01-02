@@ -519,6 +519,11 @@ def main():
         "check-sonic-split", help="Compare saved and active SONiC routing files after a restart"
     )
     split_check.add_argument("input", type=Path, metavar="directory")
+    split_check.add_argument(
+        "--neighbors",
+        type=Path,
+        help="Check activated unicast peers against saved FRR show bgp neighbors json",
+    )
     for option in ("--startup", "--running", "--daemons"):
         split_check.add_argument(option, type=Path, required=True)
     args = cli.parse_args()
@@ -543,11 +548,21 @@ def main():
                 raise ConfigError("Requested routing file is absent")
             return
         if args.action == "check-sonic-split":
+            peers = None
+            if args.neighbors is not None:
+                with args.neighbors.open("rb") as stream:
+                    raw = stream.read(2**24 + 1)
+                if len(raw) > 2**24:
+                    raise ConfigError("Oversized neighbor input")
+                peers = decode_json(raw.decode("utf-8"))
+                if not isinstance(peers, dict):
+                    raise ConfigError("Expected FRR neighbor data")
             result = sonic_split.check(
                 sonic_split.read_directory(args.input),
                 startup=sonic_split.read_directory(args.startup),
                 running=sonic_split.read_directory(args.running),
                 daemons=_read_routing_file(args.daemons),
+                neighbors=peers,
             )
             print(json.dumps(result, indent=2))
             if not result["passed_known_checks"]:

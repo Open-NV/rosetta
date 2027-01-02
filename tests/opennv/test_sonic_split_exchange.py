@@ -1,12 +1,13 @@
 """Regression controls for the SONiC split-mode BGP exchange."""
 
+import json
 from unittest.mock import Mock
 
 import pytest
 
 from lab.eos.ipv6 import peer_worker as v6
 from lab.eos.peer import peer_worker as v4
-from lab.sonic.split.startup import peer, run
+from lab.sonic.split.startup import peer, replay, run
 from opennv_rosetta import ConfigError, sonic_frr_bgp, sonic_split
 
 
@@ -109,3 +110,95 @@ def test_conflicting_bgp_and_rip_definitions_fail_even_after_structured_edit():
     common["entry"][0]["action"] = "deny"
     with pytest.raises(ConfigError):
         sonic_split.render(models)
+
+
+def trial(number):
+    path = run.ROOT / f"fixtures/captures/sonic/split/exchange/trial-{number}.json"
+    return json.loads(path.read_text())
+
+
+@pytest.mark.parametrize("number", [1, 2])
+def test_established_neighbors_do_not_imply_exchange_or_delivery(number):
+    assert set(replay.verify(trial(number), exchange=True)) == {"installed", "changed"}
+
+
+@pytest.mark.parametrize("phase", ["installed", "changed"])
+def test_real_switch_counters_and_policy_warnings_feed_the_checker(phase):
+    report = trial(2)["stages"][phase]
+    snapshot = report["exchange"]["rounds"]["advertised"]["start"]
+    neighbors = {
+        addr: {
+            "remoteAs": 64513,
+            "bgpState": "Established" if state["established"] else "Idle",
+            "addressFamilyInfo": {f"ipv{version}Unicast": state["neighbor"]},
+        }
+        for version, addr in (("4", "192.0.2.1"), ("6", "2001:db8:12::1"))
+        for state in (snapshot[version],)
+    }
+    files = run.exchange_inputs()[phase]
+    expected = {key: files[key] for key in ("config_db.json", "bgpd.conf")}
+    config = (
+        "\n".join([*report["exchange"]["definitions"], *report["samples"][1]["selected_bgp"]])
+        + "\n"
+    )
+    result = sonic_split.check(
+        expected,
+        startup=expected,
+        running={**expected, "bgpd.conf": config},
+        daemons=" ".join(report["samples"][1]["responding"]),
+        neighbors=neighbors,
+    )
+    assert result["passed_known_checks"] == (phase == "changed")
+    assert result["issues"] == (
+        [
+            f"ipv{v}-unicast-{direction}-policy-required"
+            for v in (4, 6)
+            for direction in ("inbound", "outbound")
+        ]
+        if phase == "installed"
+        else []
+    )
+    assert all(
+        item["established"] == 1 and item["sent"] == item["accepted"] == int(phase == "changed")
+        for item in result["neighbors"].values()
+    )
+
+
+@pytest.mark.parametrize(
+    "fault",
+    [
+        "control",
+        "withdrawn",
+        "wrong-family",
+        "stale",
+        "extra-export",
+        "leak",
+        "wrong-counter",
+        "unknown-collector",
+        "missing-rule",
+    ],
+)
+def test_replay_rejects_partial_or_inconsistent_results(fault):
+    capture = trial(2)
+    exchange = capture["stages"]["changed"]["exchange"]
+    rounds = exchange["rounds"]
+    if fault == "control":
+        rounds["before"]["received"]["6"]["control"].clear()
+    elif fault == "withdrawn":
+        rounds["withdrawn"]["received"]["4"]["allowed"] = [1]
+    elif fault == "wrong-family":
+        rounds["advertised"]["start"]["6"]["learned"] = [peer.REMOTE[4][0]]
+    elif fault == "stale":
+        rounds["withdrawn"]["end"]["4"]["kernel"] = [peer.REMOTE[4][0]]
+    elif fault == "extra-export":
+        rounds["before"]["exported"]["6"].append(peer.LOCAL[6][1])
+    elif fault == "leak":
+        rounds["restored"]["received"]["6"]["denied"] = [2]
+    elif fault == "wrong-counter":
+        rounds["restored"]["end"]["4"]["neighbor"]["acceptedPrefixCounter"] = 2
+    elif fault == "unknown-collector":
+        capture["runner_sha256"]["lab/sonic/split/startup/exchange.py"] = "unknown"
+    else:
+        exchange["definitions"].pop()
+    with pytest.raises(ValueError):
+        replay.verify(capture, exchange=True)
