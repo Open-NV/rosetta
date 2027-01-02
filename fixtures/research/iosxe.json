@@ -6305,5 +6305,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-addr-consv-xe.html",
     "assumption": "Static PAT uses the WAN interface address. The TCP and UDP services share a public port with different inside hosts. The named interface spelling follows the Cisco Community example in docs/nat44.md. Verify interface support, overload coexistence and return traffic on the target release.",
     "native": "hostname EDGE-IOSXE\ninterface GigabitEthernet0/0\n description LAB LAN\n ip address 192.0.2.1 255.255.255.0\n ip nat inside\n!\ninterface GigabitEthernet0/1\n description LAB WAN\n ip address 198.51.100.1 255.255.255.0\n ip nat outside\n!\nip route 0.0.0.0 0.0.0.0 198.51.100.2\nip access-list standard LAN\n permit 192.0.2.0 0.0.0.255\n!\nip nat inside source list LAN interface GigabitEthernet0/1 overload\nip nat inside source static tcp 192.0.2.10 443 interface GigabitEthernet0/1 8443\nip nat inside source static udp 192.0.2.11 443 interface GigabitEthernet0/1 8443\n"
+  },
+  {
+    "id": "iosxe-nat44-vrf-pool-pat",
+    "feature": "nat44",
+    "source": "https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/200255-Configure-VRF-Aware-Software-Infrastruct.pdf#page=6",
+    "assumption": "Two VRFs reuse one source ACL with distinct public pools. Confirm reachability and the VRF of every return packet on the target release. No VASI or live forwarding test.",
+    "native": "hostname EDGE-VRF-NAT\n!\nvrf definition BLUE\n rd 65000:101\n address-family ipv4\n exit-address-family\n!\nvrf definition GREEN\n rd 65000:102\n address-family ipv4\n exit-address-family\n!\ninterface GigabitEthernet0/0/0\n description INTERNET-HANDOFF\n ip address 198.51.100.2 255.255.255.252\n ip nat outside\n!\ninterface GigabitEthernet0/0/1\n description CUSTOMER-BLUE\n vrf forwarding BLUE\n ip address 10.10.0.1 255.255.255.0\n ip nat inside\n!\ninterface GigabitEthernet0/0/2\n description CUSTOMER-GREEN\n vrf forwarding GREEN\n ip address 10.10.0.1 255.255.255.0\n ip nat inside\n!\nip access-list standard SHARED-SOURCES\n permit 10.10.0.0 0.0.0.255\n!\nip nat pool BLUE-PUBLIC 198.51.100.10 198.51.100.19 netmask 255.255.255.0\nip nat pool GREEN-PUBLIC 203.0.113.10 203.0.113.19 netmask 255.255.255.0\nip nat inside source list SHARED-SOURCES pool BLUE-PUBLIC vrf BLUE overload\nip nat inside source list SHARED-SOURCES pool GREEN-PUBLIC vrf GREEN overload\n"
+  },
+  {
+    "id": "iosxe-nat44-vrf-interface-pat",
+    "feature": "nat44",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-addr-consv-xe.html",
+    "assumption": "Two inside VRFs select the same Internet interface and source list. Verify overlapping clients and return routing separately. Routes are outside this example.",
+    "native": "hostname EDGE-VRF-NAT\n!\nvrf definition BLUE\n rd 65000:101\n address-family ipv4\n exit-address-family\n!\nvrf definition GREEN\n rd 65000:102\n address-family ipv4\n exit-address-family\n!\ninterface GigabitEthernet0/0/0\n description INTERNET-HANDOFF\n ip address 198.51.100.2 255.255.255.252\n ip nat outside\n!\ninterface GigabitEthernet0/0/1\n description CUSTOMER-BLUE\n vrf forwarding BLUE\n ip address 10.10.0.1 255.255.255.0\n ip nat inside\n!\ninterface GigabitEthernet0/0/2\n description CUSTOMER-GREEN\n vrf forwarding GREEN\n ip address 10.10.0.1 255.255.255.0\n ip nat inside\n!\nip access-list standard SHARED-SOURCES\n permit 10.10.0.0 0.0.0.255\n!\nip nat inside source list SHARED-SOURCES interface GigabitEthernet0/0/0 vrf BLUE overload\nip nat inside source list SHARED-SOURCES interface GigabitEthernet0/0/0 vrf GREEN overload\n"
   }
 ]

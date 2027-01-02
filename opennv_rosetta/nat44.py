@@ -117,10 +117,18 @@ class Parser:
                 },
             )
         if m := re.fullmatch(
-            r"ip nat inside source list (\S+) (interface|pool) (\S+)( overload)?", line
+            r"ip nat inside source list (\S+) (interface|pool) ([A-Za-z-]+ [0-9./]+|\S+)"
+            r"(?: vrf (\S+))?( overload)?",
+            line,
         ):
-            row = {"access-list": m[1], m[2]: m[3]}
+            target = m[3]
+            if " " in target:
+                target = target.replace(" ", "")
+                _check(os == "iosxe" and m[2] == "interface" and _PORT_INTERFACE.fullmatch(target))
+            row = {"access-list": m[1], m[2]: target}
             if m[4]:
+                row["vrf"] = m[4]
+            if m[5]:
                 row["overload"] = True
             return _append(self.data, DYNAMIC, row)
         if os in POOLS and (m := re.fullmatch(r"ip nat inside source static (\S+) (\S+)", line)):
@@ -399,6 +407,12 @@ def validate(device):
     seen = set()
     for pos, row in enumerate(data.get(DYNAMIC, []), 1):
         _check(row["position"] == pos)
+        if "vrf" in row:
+            _check(
+                os == "iosxe" and row["vrf"].casefold() not in {"overload", "match-in-vrf", "vrf"}
+            )
+            if "interface" in row:
+                _check(_PORT_INTERFACE.fullmatch(row["interface"]))
         if os == "eos":
             _check("eos-profile" in row and row.get("overload"))
             key = row["eos-profile"]
@@ -408,7 +422,7 @@ def validate(device):
                 _check(os != "nxos" and "interface" in row and row.get("overload"))
             if os == "nxos":
                 _check("pool" in row and "overload" not in row)
-            key = row["access-list"]
+            key = (row["access-list"], row.get("vrf"))
         _check(key not in seen)
         seen.add(key)
     for row in data.get(RULES, []):
@@ -517,6 +531,7 @@ def lines(data):
                 + kind
                 + " "
                 + row[kind]
+                + (" vrf " + row["vrf"] if "vrf" in row else "")
                 + (" overload" if row.get("overload") else "")
             )
     for row in data.get(RULES, []):

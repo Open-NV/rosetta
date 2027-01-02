@@ -49,6 +49,19 @@ For a literal address, the [Cisco command reference](https://www.cisco.com/c/en/
 | [SONiC](https://github.com/sonic-net/SONiC/blob/master/doc/nat/nat_design_spec.md) | STATIC_NAT, STATIC_NAPT, NAT_GLOBAL, NAT_POOL and NAT_BINDINGS | Confirm table schemas on the selected image, NAT zones, ACLs and ASIC programming |
 | [VyOS](https://docs.vyos.io/en/rolling/configuration/nat/nat44.html) | Numbered source and destination rules, masquerade, fixed address, source pool, translated port and paired hairpin rules | Rule execution order, route lookup, connection tracking, firewall direction and unintended matches |
 
+## Keep NAT rules in their own routing tables
+
+On standalone IOS XE, two customers can use the same private subnet and the same access list. The `vrf` on each dynamic mapping identifies which customer's traffic the rule selects. In the [saved configurations](../fixtures/research/iosxe.json), both LAN ports have address `10.10.0.1/24`. One example uses separate public pools and the other uses a shared WAN interface.
+
+```text
+ip nat inside source list SHARED-SOURCES pool BLUE-PUBLIC vrf BLUE overload
+ip nat inside source list SHARED-SOURCES pool GREEN-PUBLIC vrf GREEN overload
+```
+
+Rosetta keeps the VRF on each row of `nat44/dynamic-mapping`. The [offline tests](../tests/opennv/test_iosxe_nat_vrf.py) catch swapped pools, a duplicate ACL in the same VRF and missing references to VRFs, pools, interfaces or ACLs. Omitting `overload` preserves one-to-one dynamic pool selection. The interface form requires `overload`.
+
+Cisco documents [pool overload](https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/200255-Configure-VRF-Aware-Software-Infrastruct.pdf#page=6), [a shared WAN interface](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-addr-consv-xe.html) and [pool rules with and without match-in-vrf](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-match-vrf.html). Rosetta rejects `match-in-vrf` in this profile. The two examples still need a router test with overlapping clients, correct return paths and isolation between customers. The earlier [packet test](../fixtures/captures/iosxe/c8000v-edge/README.md#nat-traffic-on-two-isolated-links) used the global routing table.
+
 ## Evidence and limits
 
 The [IOS XE router](../fixtures/captures/iosxe/c8000v-edge/trial-2/running-readback.cfg) returned UDP before TCP on the same WAN port. When all IOS XE static mappings use interfaces, Rosetta compares each protocol separately and preserves order within that protocol. It keeps the original order when rendering. A change to the address, interface, protocol or port still fails comparison.

@@ -10,6 +10,7 @@ module opennv-rosetta {
     description
       "Keep Nexus BGP sessions, unicast families and routing policy in their VRFs.
        Keep a static IOS port mapping bound to its global address or interface.
+       Preserve the inside VRF on IOS XE dynamic pool and interface mappings.
        Preserve interface SNMP link notifications independently from link event logging.";
   }
   revision 2027-01-01 {
@@ -11054,6 +11055,11 @@ module opennv-rosetta {
           leaf pool { type identifier; }
           leaf interface { type identifier; }
           leaf eos-profile { type identifier; }
+        }
+        leaf vrf {
+          type identifier;
+          must "../../profile='iosxe'";
+          description "Inside routing instance for this dynamic ACL mapping on autonomous IOS XE.";
         }
         leaf overload { type boolean; must ". = 'true'"; }
       }

@@ -1041,10 +1041,12 @@ def check_references(
             index,
             (translation["profile"], "ipv4", mapping["access-list"]) in acl_definitions,
         )
+        if "vrf" in mapping:
+            ref("nat-vrf", index, mapping["vrf"] in vrfs)
         if "pool" in mapping:
             ref("nat-address-pool", index, mapping["pool"] in pools)
         if "interface" in mapping:
-            ref("nat-egress-interface", index, mapping["interface"] in interface_names)
+            ref("nat-egress-interface", index, mapping["interface"].casefold() in cli_interfaces)
     for index, binding in enumerate(translation.get("binding", []), 1):
         ref("nat-address-pool", index, binding["pool"] in pools)
     for index, rule in enumerate(translation.get("translation-rule", []), 1):

@@ -5261,3 +5261,5 @@ nxos-isis-ethernet-pair|IS-IS
 eos-isis-ethernet-pair|IS-IS
 iosxr-dhcp-two-profile-bindings|DHCP relay
 iosxe-sdwan-dhcp-overlapping-vpns|DHCP relay
+iosxe-nat44-vrf-pool-pat|NAT44
+iosxe-nat44-vrf-interface-pat|NAT44

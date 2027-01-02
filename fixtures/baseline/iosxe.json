@@ -23009,6 +23009,270 @@
       }
     }
   },
+  "iosxe-nat44-vrf-interface-pat": {
+    "native_sha256": "1849ebf3af44bd5f498c506e8158fc27fb536a431e5aab8f16b43103d3cea465",
+    "statements": 27,
+    "syntax_sha256": "6f77684e85e3cff5ba27c7daa362c7ea043b1efbd3f33b27e475f71d67593767",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "position": 1,
+                  "source": {
+                    "address": "10.10.0.0",
+                    "wildcard": "0.0.0.255"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "SHARED-SOURCES",
+              "platform": "iosxe",
+              "type": "standard"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.2/30"
+                ],
+                "description": "INTERNET-HANDOFF",
+                "name": "GigabitEthernet0/0/0",
+                "nat44-role": {
+                  "profile": "iosxe",
+                  "side": "outside"
+                }
+              },
+              "name": "GigabitEthernet0/0/0"
+            },
+            {
+              "config": {
+                "address": [
+                  "10.10.0.1/24"
+                ],
+                "description": "CUSTOMER-BLUE",
+                "name": "GigabitEthernet0/0/1",
+                "nat44-role": {
+                  "profile": "iosxe",
+                  "side": "inside"
+                },
+                "vrf": "BLUE"
+              },
+              "name": "GigabitEthernet0/0/1"
+            },
+            {
+              "config": {
+                "address": [
+                  "10.10.0.1/24"
+                ],
+                "description": "CUSTOMER-GREEN",
+                "name": "GigabitEthernet0/0/2",
+                "nat44-role": {
+                  "profile": "iosxe",
+                  "side": "inside"
+                },
+                "vrf": "GREEN"
+              },
+              "name": "GigabitEthernet0/0/2"
+            }
+          ]
+        },
+        "nat44": {
+          "dynamic-mapping": [
+            {
+              "access-list": "SHARED-SOURCES",
+              "interface": "GigabitEthernet0/0/0",
+              "overload": true,
+              "position": 1,
+              "vrf": "BLUE"
+            },
+            {
+              "access-list": "SHARED-SOURCES",
+              "interface": "GigabitEthernet0/0/0",
+              "overload": true,
+              "position": 2,
+              "vrf": "GREEN"
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "BLUE",
+                "route-distinguisher": "65000:101"
+              },
+              "name": "BLUE"
+            },
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "GREEN",
+                "route-distinguisher": "65000:102"
+              },
+              "name": "GREEN"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "hostname": "EDGE-VRF-NAT"
+          }
+        }
+      }
+    }
+  },
+  "iosxe-nat44-vrf-pool-pat": {
+    "native_sha256": "495c734304d9c935dc1c497f1b89c6cd627523ce36974d20eb192234e6ce7041",
+    "statements": 29,
+    "syntax_sha256": "581aa26bf64563f7006b425c7e9a6ba9e4f6b2276cab9a10a3efada532508091",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "position": 1,
+                  "source": {
+                    "address": "10.10.0.0",
+                    "wildcard": "0.0.0.255"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "SHARED-SOURCES",
+              "platform": "iosxe",
+              "type": "standard"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.2/30"
+                ],
+                "description": "INTERNET-HANDOFF",
+                "name": "GigabitEthernet0/0/0",
+                "nat44-role": {
+                  "profile": "iosxe",
+                  "side": "outside"
+                }
+              },
+              "name": "GigabitEthernet0/0/0"
+            },
+            {
+              "config": {
+                "address": [
+                  "10.10.0.1/24"
+                ],
+                "description": "CUSTOMER-BLUE",
+                "name": "GigabitEthernet0/0/1",
+                "nat44-role": {
+                  "profile": "iosxe",
+                  "side": "inside"
+                },
+                "vrf": "BLUE"
+              },
+              "name": "GigabitEthernet0/0/1"
+            },
+            {
+              "config": {
+                "address": [
+                  "10.10.0.1/24"
+                ],
+                "description": "CUSTOMER-GREEN",
+                "name": "GigabitEthernet0/0/2",
+                "nat44-role": {
+                  "profile": "iosxe",
+                  "side": "inside"
+                },
+                "vrf": "GREEN"
+              },
+              "name": "GigabitEthernet0/0/2"
+            }
+          ]
+        },
+        "nat44": {
+          "address-pool": [
+            {
+              "first": "198.51.100.10",
+              "last": "198.51.100.19",
+              "name": "BLUE-PUBLIC",
+              "netmask": "255.255.255.0"
+            },
+            {
+              "first": "203.0.113.10",
+              "last": "203.0.113.19",
+              "name": "GREEN-PUBLIC",
+              "netmask": "255.255.255.0"
+            }
+          ],
+          "dynamic-mapping": [
+            {
+              "access-list": "SHARED-SOURCES",
+              "overload": true,
+              "pool": "BLUE-PUBLIC",
+              "position": 1,
+              "vrf": "BLUE"
+            },
+            {
+              "access-list": "SHARED-SOURCES",
+              "overload": true,
+              "pool": "GREEN-PUBLIC",
+              "position": 2,
+              "vrf": "GREEN"
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "BLUE",
+                "route-distinguisher": "65000:101"
+              },
+              "name": "BLUE"
+            },
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "GREEN",
+                "route-distinguisher": "65000:102"
+              },
+              "name": "GREEN"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "hostname": "EDGE-VRF-NAT"
+          }
+        }
+      }
+    }
+  },
   "iosxe-nat64-ethernet-translation": {
     "native_sha256": "ae16c417e4de5836af6e32bcf3601e542b8a1e116dad86ce446afa02e1737113",
     "statements": 13,
